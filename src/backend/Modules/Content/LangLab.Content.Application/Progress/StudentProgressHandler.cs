@@ -392,6 +392,101 @@ public sealed class StudentProgressHandler(
         return (xpAwarded, dailyGoalBonusXp, stats.TotalXp, effectiveStreak);
     }
 
+    public async Task<(int XpAwarded, int DailyGoalBonusXp, int TotalXp, int CurrentStreak)> RecordSrsSessionCompletionAsync(
+        Guid userId,
+        string sessionKey,
+        string targetLanguageCode,
+        int durationSeconds,
+        StudentLearningPreferences preferences,
+        CancellationToken cancellationToken = default)
+    {
+        var nowUtc = _timeProvider.GetUtcNow();
+        var timezone = NormalizeTimezone(preferences.Timezone);
+        var localDate = StreakCalculator.ToLocalDate(nowUtc, timezone);
+        var targetLanguage = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
+        var dailyGoalMinutes = NormalizeDailyGoal(preferences.DailyMinutes);
+        var clampedDuration = Math.Clamp(durationSeconds, 0, ContentLimits.MaxActiveIntervalSeconds);
+
+        var stats = await GetOrCreateStatsAsync(userId, targetLanguage, nowUtc, cancellationToken);
+        var normalizedKey = string.IsNullOrWhiteSpace(sessionKey) ? Guid.CreateVersion7().ToString("N") : sessionKey.Trim();
+        var eventKey = $"srs-session:{normalizedKey}";
+        var alreadyRewarded = await repository.HasXpTransactionAsync(userId, eventKey, cancellationToken);
+
+        var xpAwarded = 0;
+        var dailyGoalBonusXp = 0;
+
+        if (!alreadyRewarded)
+        {
+            xpAwarded = XpRulesV1.SrsSessionCompletedXp;
+            var xpTx = XpTransaction.Create(
+                userId,
+                targetLanguage,
+                XpEventType.SrsSessionCompleted,
+                xpAwarded,
+                eventKey,
+                localDate,
+                timezone,
+                nowUtc);
+            await repository.AddXpTransactionAsync(xpTx, cancellationToken);
+            stats.ApplyXp(xpAwarded, nowUtc);
+
+            if (clampedDuration > 0)
+            {
+                stats.RecordStudyDuration(clampedDuration, nowUtc);
+            }
+
+            var activityEventId = $"srs:{userId:N}:{normalizedKey}";
+            if (!await repository.HasActivityEventAsync(activityEventId, cancellationToken))
+            {
+                var activity = LearningActivity.Create(
+                    userId,
+                    lessonId: null,
+                    targetLanguage,
+                    LearningActivityKind.PracticeCompleted,
+                    nowUtc,
+                    localDate,
+                    timezone,
+                    clampedDuration,
+                    activityEventId);
+                await repository.AddActivityAsync(activity, cancellationToken);
+            }
+
+            var activeDatesLast7 = await GetDistinctActiveDaysIncludingAsync(
+                userId,
+                targetLanguage,
+                localDate,
+                cancellationToken);
+            stats.ApplyStreakUpdate(localDate, activeDatesLast7, nowUtc);
+
+            var priorTodaySeconds = await repository.GetStudySecondsOnLocalDateAsync(
+                userId,
+                targetLanguage,
+                localDate,
+                cancellationToken);
+            dailyGoalBonusXp = await TryAwardDailyGoalAsync(
+                userId,
+                lessonId: null,
+                targetLanguage,
+                localDate,
+                timezone,
+                priorTodaySeconds + clampedDuration,
+                dailyGoalMinutes,
+                stats,
+                nowUtc,
+                cancellationToken);
+
+            await repository.SaveChangesAsync(cancellationToken);
+        }
+
+        var effectiveStreak = StreakCalculator.ComputeEffectiveStreak(
+            stats.LastActivityLocalDate,
+            stats.CurrentStreak,
+            stats.StreakFreezes,
+            localDate);
+
+        return (xpAwarded, dailyGoalBonusXp, stats.TotalXp, effectiveStreak);
+    }
+
     public async Task<RewardsSummaryDto> GetRewardsSummaryAsync(
         Guid userId,
         StudentLearningPreferences preferences,

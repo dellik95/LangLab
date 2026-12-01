@@ -81,6 +81,12 @@ try
         {
             Console.WriteLine($"Seeded {seededExercises} Spanish exercises into the exercise bank.");
         }
+
+        var seededLexemes = await SpanishLexemeBankSeeder.SeedAsync(contentDb);
+        if (seededLexemes > 0)
+        {
+            Console.WriteLine($"Seeded {seededLexemes} Spanish lexemes into the vocabulary bank.");
+        }
     }
 
     Console.WriteLine("All module migrations applied successfully.");
