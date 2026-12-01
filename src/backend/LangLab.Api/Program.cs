@@ -73,6 +73,7 @@ app.MapLanguageEndpoints();
 app.MapAuthEndpoints();
 app.MapProfileEndpoints();
 app.MapAdminUserEndpoints();
+app.MapAdminCourseEndpoints();
 
 app.Run();
 

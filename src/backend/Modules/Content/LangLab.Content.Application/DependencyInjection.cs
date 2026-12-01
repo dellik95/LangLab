@@ -1,4 +1,5 @@
 using FluentValidation;
+using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Languages;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -10,6 +11,7 @@ public static class DependencyInjection
     {
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
         services.AddScoped<TargetLanguageValidator>();
+        services.AddScoped<AdminCoursesHandler>();
         return services;
     }
 }

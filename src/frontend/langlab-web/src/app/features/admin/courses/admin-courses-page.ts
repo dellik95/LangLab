@@ -1,0 +1,238 @@
+import { Component, computed, inject, resource, signal } from '@angular/core';
+import { disabled, form, FormField, readonly, required } from '@angular/forms/signals';
+import { RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { isApiError } from '../../../core/api/api-error.model';
+import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
+import { I18nStore } from '../../../core/i18n/i18n.store';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
+import {
+  BadgeTone,
+  PillOption,
+  UiAlert,
+  UiBadge,
+  UiButton,
+  UiCard,
+  UiDataTable,
+  UiField,
+  UiPillFilter,
+} from '../../../shared/ui';
+import {
+  AdminCoursesApiService,
+  AdminCourseSummaryDto,
+  PublicationStatusValue,
+} from './admin-courses-api.service';
+
+const DEFAULT_PAGE_SIZE = 20;
+const CEFR_SCALE = 'CEFR';
+const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+
+interface CourseFormModel {
+  slug: string;
+  targetLanguage: string;
+  instructionLocale: string;
+  levelCode: string;
+  title: string;
+  summary: string;
+}
+
+@Component({
+  selector: 'll-admin-courses-page',
+  imports: [
+    FormField,
+    RouterLink,
+    TranslatePipe,
+    UiAlert,
+    UiBadge,
+    UiButton,
+    UiCard,
+    UiDataTable,
+    UiField,
+    UiPillFilter,
+  ],
+  templateUrl: './admin-courses-page.html',
+})
+export class AdminCoursesPage {
+  private readonly api = inject(AdminCoursesApiService);
+  private readonly i18n = inject(I18nStore);
+  protected readonly languageStore = inject(LanguageRegistryStore);
+
+  protected readonly cefrLevels = CEFR_LEVELS;
+  protected readonly searchText = signal('');
+  protected readonly statusFilter = signal('');
+  protected readonly page = signal(1);
+  protected readonly showCreateForm = signal(false);
+  protected readonly editingCourse = signal<AdminCourseSummaryDto | null>(null);
+  protected readonly saving = signal(false);
+  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly traceId = signal<string | null>(null);
+
+  protected readonly formModel = signal<CourseFormModel>({
+    slug: '',
+    targetLanguage: DEFAULT_LOCALES.defaultTarget,
+    instructionLocale: DEFAULT_LOCALES.uk,
+    levelCode: 'A1',
+    title: '',
+    summary: '',
+  });
+
+  protected readonly courseForm = form(this.formModel, (schema) => {
+    required(schema.slug);
+    required(schema.title);
+    required(schema.targetLanguage);
+    required(schema.levelCode);
+    readonly(schema.slug, () => this.editingCourse() !== null);
+    disabled(schema.targetLanguage, () => this.editingCourse() !== null);
+  });
+
+  protected readonly statusOptions = computed<readonly PillOption[]>(() => [
+    { value: '', label: this.i18n.translate('common.all') },
+    { value: 'Draft', label: this.i18n.translate('admin.statusDraft') },
+    { value: 'Published', label: this.i18n.translate('admin.statusPublished') },
+    { value: 'Archived', label: this.i18n.translate('admin.statusArchived') },
+  ]);
+
+  protected readonly coursesResource = resource({
+    params: () => ({
+      search: this.searchText().trim() || null,
+      targetLanguage: null,
+      levelCode: null,
+      status: (this.statusFilter() || null) as PublicationStatusValue | null,
+      page: this.page(),
+      pageSize: DEFAULT_PAGE_SIZE,
+    }),
+    loader: ({ params }) => firstValueFrom(this.api.queryCourses(params)),
+  });
+
+  protected readonly items = computed(() => this.coursesResource.value()?.items ?? []);
+  protected readonly totalPages = computed(() => this.coursesResource.value()?.totalPages ?? 1);
+
+  protected onSearchInput(event: Event): void {
+    this.searchText.set((event.target as HTMLInputElement).value);
+    this.page.set(1);
+  }
+
+  protected onStatusChange(next: string): void {
+    this.statusFilter.set(next);
+    this.page.set(1);
+  }
+
+  protected onPageChange(nextPage: number): void {
+    this.page.set(nextPage);
+  }
+
+  protected openCreateForm(): void {
+    this.editingCourse.set(null);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+    this.formModel.set({
+      slug: '',
+      targetLanguage: DEFAULT_LOCALES.defaultTarget,
+      instructionLocale: this.i18n.locale(),
+      levelCode: 'A1',
+      title: '',
+      summary: '',
+    });
+    this.showCreateForm.set(true);
+  }
+
+  protected openEditForm(course: AdminCourseSummaryDto): void {
+    this.editingCourse.set(course);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+    this.formModel.set({
+      slug: course.slug,
+      targetLanguage: course.targetLanguage,
+      instructionLocale: course.instructionLocale,
+      levelCode: course.levelCode,
+      title: course.title,
+      summary: course.summary,
+    });
+    this.showCreateForm.set(true);
+  }
+
+  protected closeForm(): void {
+    this.showCreateForm.set(false);
+    this.editingCourse.set(null);
+  }
+
+  protected statusTone(status: PublicationStatusValue): BadgeTone {
+    switch (status) {
+      case 'Published':
+        return 'success';
+      case 'Archived':
+        return 'neutral';
+      default:
+        return 'warning';
+    }
+  }
+
+  protected statusLabelKey(status: PublicationStatusValue): string {
+    switch (status) {
+      case 'Published':
+        return 'admin.statusPublished';
+      case 'Archived':
+        return 'admin.statusArchived';
+      default:
+        return 'admin.statusDraft';
+    }
+  }
+
+  protected async onSubmit(event: Event): Promise<void> {
+    event.preventDefault();
+    if (this.saving()) {
+      return;
+    }
+
+    const value = this.formModel();
+    if (!value.title.trim() || (!this.editingCourse() && !value.slug.trim())) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+
+    try {
+      const editing = this.editingCourse();
+      if (editing) {
+        await firstValueFrom(
+          this.api.updateCourse(editing.id, {
+            title: value.title.trim(),
+            summary: value.summary.trim(),
+            levelScale: CEFR_SCALE,
+            levelCode: value.levelCode,
+            instructionLocale: value.instructionLocale,
+            coverUrl: editing.coverUrl,
+            expectedVersion: editing.version,
+          }),
+        );
+      } else {
+        await firstValueFrom(
+          this.api.createCourse({
+            slug: value.slug.trim().toLowerCase(),
+            targetLanguage: value.targetLanguage,
+            instructionLocale: value.instructionLocale,
+            levelScale: CEFR_SCALE,
+            levelCode: value.levelCode,
+            title: value.title.trim(),
+            summary: value.summary.trim(),
+          }),
+        );
+      }
+
+      this.closeForm();
+      this.coursesResource.reload();
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
+        this.traceId.set(error.traceId);
+      } else {
+        this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      }
+    } finally {
+      this.saving.set(false);
+    }
+  }
+}

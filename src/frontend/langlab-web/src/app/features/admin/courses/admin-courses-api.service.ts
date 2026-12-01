@@ -1,0 +1,146 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { Observable } from 'rxjs';
+import { API_BASE_URL, buildApiUrl } from '../../../core/api/api-config';
+import { API_ROUTES } from '../../../core/constants/app.constants';
+
+export type PublicationStatusValue = 'Draft' | 'Published' | 'Archived';
+
+export interface AdminCourseSummaryDto {
+  readonly id: string;
+  readonly slug: string;
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly levelScale: string;
+  readonly levelCode: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly coverUrl: string | null;
+  readonly status: PublicationStatusValue;
+  readonly version: number;
+  readonly moduleCount: number;
+  readonly lessonCount: number;
+  readonly createdAtUtc: string;
+}
+
+export interface AdminLessonDetailDto {
+  readonly id: string;
+  readonly moduleId: string;
+  readonly slug: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly theoryText: string;
+  readonly examplesText: string;
+  readonly position: number;
+  readonly status: PublicationStatusValue;
+  readonly version: number;
+}
+
+export interface AdminModuleDetailDto {
+  readonly id: string;
+  readonly courseId: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly position: number;
+  readonly status: PublicationStatusValue;
+  readonly version: number;
+  readonly lessons: readonly AdminLessonDetailDto[];
+}
+
+export interface AdminCourseDetailDto {
+  readonly id: string;
+  readonly slug: string;
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly levelScale: string;
+  readonly levelCode: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly coverUrl: string | null;
+  readonly status: PublicationStatusValue;
+  readonly version: number;
+  readonly modules: readonly AdminModuleDetailDto[];
+}
+
+export interface PagedCoursesDto {
+  readonly items: readonly AdminCourseSummaryDto[];
+  readonly page: number;
+  readonly pageSize: number;
+  readonly totalCount: number;
+  readonly totalPages: number;
+}
+
+export interface AdminCoursesQueryDto {
+  readonly search: string | null;
+  readonly targetLanguage: string | null;
+  readonly levelCode: string | null;
+  readonly status: PublicationStatusValue | null;
+  readonly page: number;
+  readonly pageSize: number;
+}
+
+export interface CreateCourseDto {
+  readonly slug: string;
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly levelScale: string;
+  readonly levelCode: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly coverUrl?: string | null;
+}
+
+export interface UpdateCourseDto {
+  readonly title: string;
+  readonly summary: string;
+  readonly levelScale: string;
+  readonly levelCode: string;
+  readonly instructionLocale: string;
+  readonly coverUrl?: string | null;
+  readonly expectedVersion: number;
+}
+
+export interface ChangeCourseStatusDto {
+  readonly targetStatus: PublicationStatusValue;
+  readonly expectedVersion: number;
+}
+
+@Service()
+export class AdminCoursesApiService {
+  private readonly http = inject(HttpClient);
+  private readonly apiBaseUrl = inject(API_BASE_URL);
+
+  queryCourses(query: AdminCoursesQueryDto): Observable<PagedCoursesDto> {
+    return this.http.query<PagedCoursesDto>(
+      buildApiUrl(this.apiBaseUrl, API_ROUTES.adminCourses),
+      query,
+    );
+  }
+
+  getCourse(id: string): Observable<AdminCourseDetailDto> {
+    return this.http.get<AdminCourseDetailDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminCourses}/${id}`),
+    );
+  }
+
+  createCourse(payload: CreateCourseDto): Observable<AdminCourseDetailDto> {
+    return this.http.post<AdminCourseDetailDto>(
+      buildApiUrl(this.apiBaseUrl, API_ROUTES.adminCourses),
+      payload,
+    );
+  }
+
+  updateCourse(id: string, payload: UpdateCourseDto): Observable<AdminCourseDetailDto> {
+    return this.http.put<AdminCourseDetailDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminCourses}/${id}`),
+      payload,
+    );
+  }
+
+  changeStatus(id: string, payload: ChangeCourseStatusDto): Observable<AdminCourseDetailDto> {
+    return this.http.patch<AdminCourseDetailDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminCourses}/${id}/status`),
+      payload,
+    );
+  }
+}
