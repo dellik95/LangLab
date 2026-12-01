@@ -236,6 +236,16 @@ public sealed class AdminCoursesHandlerTests
             return Task.CompletedTask;
         }
 
+        public Task ReorderModulesAsync(IReadOnlyList<CourseModule> orderedModules, CancellationToken cancellationToken = default)
+        {
+            for (var i = 0; i < orderedModules.Count; i++)
+            {
+                orderedModules[i].SetPosition(i + 1);
+            }
+
+            return Task.CompletedTask;
+        }
+
         public Task<Lesson?> FindLessonByIdAsync(Guid lessonId, CancellationToken cancellationToken = default) =>
             Task.FromResult(Lessons.SingleOrDefault(l => l.Id == lessonId));
 

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { AdminCourseEditorPage } from '../../features/admin/courses/admin-course-editor-page';
 import { AdminCoursesPage } from '../../features/admin/courses/admin-courses-page';
 import { AdminUsersPage } from '../../features/admin/users/admin-users-page';
 import { UiCard } from '../../shared/ui';
@@ -35,6 +36,10 @@ export const ADMIN_ROUTES: Routes = [
       {
         path: APP_ROUTES.courses,
         component: AdminCoursesPage,
+      },
+      {
+        path: `${APP_ROUTES.courses}/:id`,
+        component: AdminCourseEditorPage,
       },
       {
         path: APP_ROUTES.users,

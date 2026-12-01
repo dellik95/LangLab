@@ -105,6 +105,22 @@ export interface ChangeCourseStatusDto {
   readonly expectedVersion: number;
 }
 
+export interface CreateModuleDto {
+  readonly title: string;
+  readonly summary: string;
+}
+
+export interface UpdateModuleDto {
+  readonly title: string;
+  readonly summary: string;
+  readonly status: PublicationStatusValue;
+  readonly expectedVersion: number;
+}
+
+export interface ReorderModulesDto {
+  readonly orderedModuleIds: readonly string[];
+}
+
 @Service()
 export class AdminCoursesApiService {
   private readonly http = inject(HttpClient);
@@ -141,6 +157,34 @@ export class AdminCoursesApiService {
     return this.http.patch<AdminCourseDetailDto>(
       buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminCourses}/${id}/status`),
       payload,
+    );
+  }
+
+  createModule(courseId: string, payload: CreateModuleDto): Observable<AdminModuleDetailDto> {
+    return this.http.post<AdminModuleDetailDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminCourses}/${courseId}/modules`),
+      payload,
+    );
+  }
+
+  updateModule(moduleId: string, payload: UpdateModuleDto): Observable<AdminModuleDetailDto> {
+    return this.http.put<AdminModuleDetailDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminModules}/${moduleId}`),
+      payload,
+    );
+  }
+
+  reorderModules(courseId: string, orderedModuleIds: readonly string[]): Observable<readonly AdminModuleDetailDto[]> {
+    const body: ReorderModulesDto = { orderedModuleIds };
+    return this.http.put<readonly AdminModuleDetailDto[]>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminCourses}/${courseId}/modules/reorder`),
+      body,
+    );
+  }
+
+  deleteModule(moduleId: string): Observable<void> {
+    return this.http.delete<void>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminModules}/${moduleId}`),
     );
   }
 }
