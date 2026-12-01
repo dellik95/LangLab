@@ -1,6 +1,7 @@
 using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
+using LangLab.BuildingBlocks.Infrastructure.Localization;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.Constants;
@@ -47,6 +48,7 @@ public sealed class OutboxEmailDeliveryTests
         var processor = new IdentityOutboxProcessor(
             db,
             sender,
+            new JsonResourceLocalizationService(),
             Options.Create(new PublicAppOptions { BaseUrl = "http://localhost:4200" }),
             new FixedClock(now),
             NullLogger<IdentityOutboxProcessor>.Instance);
