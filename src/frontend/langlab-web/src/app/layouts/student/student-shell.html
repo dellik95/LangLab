@@ -88,17 +88,44 @@
     </p>
   </a>
 
-  <a
+  <form
     topBarLeft
-    routerLink="/app/courses"
-    class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3.5 py-1.5 text-xs text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] transition-colors w-72"
+    (submit)="onSearchSubmit($event)"
+    role="search"
+    class="relative flex items-center w-80"
   >
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+      class="pointer-events-none absolute left-3.5 text-[var(--color-text-secondary)]"
+    >
       <circle cx="11" cy="11" r="8" />
       <line x1="21" y1="21" x2="16.65" y2="16.65" />
     </svg>
-    <span class="truncate">{{ 'catalog.searchPlaceholder' | t }}</span>
-  </a>
+    <input
+      type="search"
+      [value]="searchQuery()"
+      (input)="onSearchInput($event)"
+      [placeholder]="'catalog.searchPlaceholder' | t"
+      [attr.aria-label]="'common.search' | t"
+      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] pl-10 pr-8 py-2 text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:border-[var(--color-primary)] focus:outline-none transition-colors"
+    />
+    @if (searchQuery().length > 0) {
+      <button
+        type="button"
+        (click)="clearSearch()"
+        [attr.aria-label]="'common.close' | t"
+        class="absolute right-2.5 inline-flex h-5 w-5 items-center justify-center rounded-full text-xs text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] cursor-pointer"
+      >
+        ×
+      </button>
+    }
+  </form>
 
   <ng-container topBarExtra>
     <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-warm-soft)] px-3 py-1 text-xs font-bold text-[var(--color-accent-warm-text)]">
