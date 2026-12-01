@@ -15,4 +15,5 @@ export { UiPillFilter } from './pill-filter/ui-pill-filter';
 export type { PillOption } from './pill-filter/ui-pill-filter';
 export { UiStateBox } from './state-box/ui-state-box';
 export type { UiStateKind } from './state-box/ui-state-box';
+export { TargetLanguageSelector } from './target-language-selector/target-language-selector';
 export { TargetLangDirective, TargetText } from './target-text/target-text';
