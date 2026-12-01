@@ -17,6 +17,7 @@ builder.Services.AddContentModule(builder.Configuration);
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddLangLabRateLimiting(builder.Configuration);
 
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseReadinessHealthCheck>(
@@ -27,6 +28,7 @@ var app = builder.Build();
 
 app.UseMiddleware<RequestTraceLoggingMiddleware>();
 app.UseExceptionHandler();
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
