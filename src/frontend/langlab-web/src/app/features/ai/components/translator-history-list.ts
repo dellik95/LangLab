@@ -2,12 +2,12 @@ import { DatePipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { TranslationHistoryItemDto } from '../../../core/ai/ai.models';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiBadge, UiCard, UiSpeakButton, UiStateBox } from '../../../shared/ui';
+import { UiBadge, UiCard, UiIcon, UiSpeakButton, UiStateBox } from '../../../shared/ui';
 
 @Component({
   selector: 'll-translator-history-list',
   host: { class: 'block' },
-  imports: [DatePipe, TranslatePipe, UiBadge, UiCard, UiSpeakButton, UiStateBox],
+  imports: [DatePipe, TranslatePipe, UiBadge, UiCard, UiIcon, UiSpeakButton, UiStateBox],
   template: `
     @if (loading()) {
       <ll-state-box kind="loading" [title]="'common.loading' | t" />
@@ -59,9 +59,9 @@ import { UiBadge, UiCard, UiSpeakButton, UiStateBox } from '../../../shared/ui';
                   type="button"
                   (click)="deleteRequested.emit(item.id)"
                   [attr.aria-label]="'common.delete' | t"
-                  class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-2.5 py-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] hover:border-[var(--color-danger)] cursor-pointer"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] hover:border-[var(--color-danger)] cursor-pointer"
                 >
-                  🗑️
+                  <ll-icon name="trash" [size]="15" />
                 </button>
               </div>
             </div>

@@ -23,6 +23,7 @@ public static class AiEndpoints
         async Task<IResult> HandleTranslateAsync(
             TranslateTextRequest request,
             ICurrentUser currentUser,
+            IUserLearningContextReader contextReader,
             ContextualTranslatorHandler handler,
             HttpContext httpContext,
             CancellationToken ct)
@@ -36,6 +37,12 @@ public static class AiEndpoints
             var effectiveRequest = string.IsNullOrWhiteSpace(request.RequestId) && !string.IsNullOrWhiteSpace(headerIdempotencyKey)
                 ? request with { RequestId = headerIdempotencyKey.Trim() }
                 : request;
+
+            if (string.IsNullOrWhiteSpace(effectiveRequest.LevelCode))
+            {
+                var userCtx = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
+                effectiveRequest = effectiveRequest with { LevelCode = userCtx.LevelCode };
+            }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
             var outcome = await handler.TranslateAsync(userId, effectiveRequest, traceId, ct);
