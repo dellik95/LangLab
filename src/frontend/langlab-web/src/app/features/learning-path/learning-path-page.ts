@@ -1,5 +1,4 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
@@ -12,14 +11,16 @@ import {
   UiCard,
   UiLink,
   UiPageHeader,
+  UiProgressBar,
   UiProgressRing,
   UiStateBox,
 } from '../../shared/ui';
+import { LearningPathModuleCard } from './components/learning-path-module-card';
 
 @Component({
   selector: 'll-learning-path-page',
   imports: [
-    RouterLink,
+    LearningPathModuleCard,
     TranslatePipe,
     UiAlert,
     UiBadge,
@@ -27,6 +28,7 @@ import {
     UiCard,
     UiLink,
     UiPageHeader,
+    UiProgressBar,
     UiProgressRing,
     UiStateBox,
   ],
