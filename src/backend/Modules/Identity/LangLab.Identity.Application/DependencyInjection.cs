@@ -15,6 +15,8 @@ public static class DependencyInjection
         services.AddScoped<VerifyEmailHandler>();
         services.AddScoped<ResendVerificationHandler>();
         services.AddScoped<LoginHandler>();
+        services.AddScoped<RefreshSessionHandler>();
+        services.AddScoped<LogoutHandler>();
         services.AddScoped<GetCurrentUserHandler>();
         return services;
     }
