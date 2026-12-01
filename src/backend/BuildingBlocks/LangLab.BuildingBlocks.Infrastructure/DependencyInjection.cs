@@ -1,5 +1,6 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure.Constants;
+using LangLab.BuildingBlocks.Infrastructure.Localization;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Infrastructure.Runtime;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,6 +18,7 @@ public static class DependencyInjection
     {
         services.AddHttpContextAccessor();
         services.AddSingleton<IClock, SystemClock>();
+        services.AddSingleton<ILocalizationService, JsonResourceLocalizationService>();
         services.AddScoped<ICurrentUser, HttpContextCurrentUser>();
 
         services.AddScoped<AuditingSaveChangesInterceptor>();

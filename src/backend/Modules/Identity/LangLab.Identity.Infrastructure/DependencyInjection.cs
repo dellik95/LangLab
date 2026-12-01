@@ -2,6 +2,7 @@ using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Application;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Verification;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Infrastructure.Email;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -24,6 +25,7 @@ public static class DependencyInjection
         services.AddSingleton<ICryptoTokenService, CryptoTokenService>();
         services.AddScoped<IEmailSender, MailKitEmailSender>();
         services.AddScoped<IRegistrationRepository, RegistrationRepository>();
+        services.AddScoped<IVerificationRepository, VerificationRepository>();
         services.AddScoped<IIdentityOutboxProcessor, IdentityOutboxProcessor>();
         services.AddHostedService<IdentityOutboxBackgroundService>();
 
