@@ -3,13 +3,16 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using LangLab.Api.Constants;
+using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
 using LangLab.Api.Http;
+using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
@@ -115,6 +118,39 @@ public sealed class ApiContractTests
         Assert.Equal(StatusCodes.Status409Conflict, conflictDoc.GetProperty("status").GetInt32());
         Assert.Equal(ProblemDetailsConstants.ConflictType, conflictDoc.GetProperty("type").GetString());
         Assert.True(conflictDoc.TryGetProperty(ProblemDetailsConstants.TraceIdExtension, out _));
+    }
+
+    [Fact]
+    public async Task PublicAuthEndpoints_EnforceRateLimitAndReturn429WithRetryAfter()
+    {
+        await using var factory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder =>
+            {
+                builder.ConfigureAppConfiguration((_, config) =>
+                {
+                    config.AddInMemoryCollection(new Dictionary<string, string?>
+                    {
+                        [$"{RateLimitPolicies.SectionName}:AuthPermitLimit"] = "2",
+                        [$"{RateLimitPolicies.SectionName}:AuthWindowSeconds"] = "60"
+                    });
+                });
+            });
+
+        using var client = factory.CreateClient();
+        var invalidPayload = new { email = "", password = "" };
+
+        using var r1 = await client.PostAsJsonAsync(AuthEndpoints.LoginRoute, invalidPayload);
+        using var r2 = await client.PostAsJsonAsync(AuthEndpoints.LoginRoute, invalidPayload);
+        using var r3 = await client.PostAsJsonAsync(AuthEndpoints.LoginRoute, invalidPayload);
+
+        Assert.Equal(HttpStatusCode.BadRequest, r1.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, r2.StatusCode);
+        Assert.Equal(HttpStatusCode.TooManyRequests, r3.StatusCode);
+        Assert.True(r3.Headers.Contains(ApiHeaders.RetryAfter));
+
+        var problem = await r3.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(ErrorCodes.RateLimited, problem.GetProperty(ProblemDetailsConstants.CodeExtension).GetString());
+        Assert.True(problem.TryGetProperty(ProblemDetailsConstants.TraceIdExtension, out _));
     }
 
     private sealed class InMemoryLoggerProvider : ILoggerProvider
