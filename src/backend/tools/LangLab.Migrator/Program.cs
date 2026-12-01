@@ -1,14 +1,19 @@
-using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Infrastructure.Runtime;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Identity.Domain.Constants;
+using LangLab.Identity.Infrastructure.Bootstrap;
 using LangLab.Identity.Infrastructure.Persistence;
+using LangLab.Identity.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 
 const int ExitSuccess = 0;
 const int ExitFailure = 1;
 const string ConnectionEnvVar = "ConnectionStrings__DefaultConnection";
 const string LegacyConnectionEnvVar = "LANGLAB_CONNECTION_STRING";
+const string BootstrapEmailEnvVar = "BootstrapAdmin__Email";
+const string BootstrapPasswordEnvVar = "BootstrapAdmin__Password";
+const string BootstrapDisplayNameEnvVar = "BootstrapAdmin__DisplayName";
 
 var connectionString = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal))
     ?? Environment.GetEnvironmentVariable(ConnectionEnvVar)
@@ -31,6 +36,35 @@ try
     await using (var identityDb = new IdentityDbContext(identityOptions))
     {
         await identityDb.Database.MigrateAsync();
+
+        var adminEmail = Environment.GetEnvironmentVariable(BootstrapEmailEnvVar);
+        var adminPassword = Environment.GetEnvironmentVariable(BootstrapPasswordEnvVar);
+        var adminDisplayName = Environment.GetEnvironmentVariable(BootstrapDisplayNameEnvVar)
+            ?? IdentityRoleNames.AdministratorDisplayName;
+
+        if (!string.IsNullOrWhiteSpace(adminEmail) && !string.IsNullOrWhiteSpace(adminPassword))
+        {
+            var bootstrap = new BootstrapAdminService(
+                identityDb,
+                new AspNetPasswordHasherService(),
+                new SystemClock());
+
+            var outcome = await bootstrap.EnsureFirstAdminAsync(
+                new BootstrapAdminInput(adminEmail, adminPassword, adminDisplayName));
+
+            switch (outcome.Value)
+            {
+                case BootstrapAdminStatus.Created:
+                    Console.WriteLine("Bootstrapped initial Administrator account (credentials never logged).");
+                    break;
+                case BootstrapAdminStatus.SkippedAlreadyExists:
+                    Console.WriteLine("Administrator bootstrap skipped (already exists).");
+                    break;
+                default:
+                    Console.Error.WriteLine("Administrator bootstrap validation failed.");
+                    return ExitFailure;
+            }
+        }
     }
 
     Console.WriteLine("Applying Content module migrations...");
