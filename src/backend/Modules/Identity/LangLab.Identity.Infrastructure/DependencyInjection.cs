@@ -1,7 +1,11 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Application;
+using LangLab.Identity.Application.Abstractions;
+using LangLab.Identity.Application.Register;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Infrastructure.Persistence;
+using LangLab.Identity.Infrastructure.Repositories;
+using LangLab.Identity.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,6 +17,9 @@ public static class DependencyInjection
     public static IServiceCollection AddIdentityModule(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddIdentityApplication();
+        services.AddSingleton<IPasswordHasherService, AspNetPasswordHasherService>();
+        services.AddSingleton<ICryptoTokenService, CryptoTokenService>();
+        services.AddScoped<IRegistrationRepository, RegistrationRepository>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
 
