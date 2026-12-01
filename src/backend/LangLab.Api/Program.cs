@@ -4,7 +4,9 @@ using LangLab.Api.Constants;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
 using LangLab.Api.Middleware;
+using LangLab.Api.Privacy;
 using LangLab.Api.Speech;
+using LangLab.Api.Telemetry;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure;
 using LangLab.Content.Infrastructure;
@@ -29,6 +31,8 @@ builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddLangLabRateLimiting(builder.Configuration);
 builder.Services.AddLangLabSpeech(builder.Configuration);
+builder.Services.AddLangLabTelemetry(builder.Configuration);
+builder.Services.AddScoped<PrivacyDataRequestService>();
 
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseReadinessHealthCheck>(
@@ -83,6 +87,7 @@ app.MapAiEndpoints();
 app.MapSpeechEndpoints();
 app.MapAuthEndpoints();
 app.MapProfileEndpoints();
+app.MapPrivacyEndpoints();
 app.MapAdminUserEndpoints();
 app.MapAdminCourseEndpoints();
 app.MapAdminModuleEndpoints();

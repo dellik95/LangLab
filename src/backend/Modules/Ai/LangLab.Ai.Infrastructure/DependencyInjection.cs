@@ -4,7 +4,9 @@ using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Infrastructure.AgentFramework;
 using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Ai.Infrastructure.Retention;
 using LangLab.Ai.Infrastructure.Testing;
+using LangLab.BuildingBlocks.Application.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -34,6 +36,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IAiRepository, EfAiRepository>();
+        services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
         services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
 
         var configuredOptions = new AiGatewayOptions();

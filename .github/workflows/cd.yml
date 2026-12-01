@@ -1,4 +1,4 @@
-name: CD Staging
+name: CD (Staging & Prod)
 
 on:
   push:
@@ -12,21 +12,73 @@ on:
         type: choice
         options:
           - staging
+          - prod
+      run_pulumi_preview:
+        description: "Run Pulumi preview gate before deployment"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   id-token: write
   contents: read
+  packages: write
 
 concurrency:
   group: cd-${{ inputs.environment || 'staging' }}
   cancel-in-progress: false
 
 jobs:
+  pulumi-preview:
+    name: Pulumi Preview Gate (${{ inputs.environment || 'staging' }})
+    if: ${{ (inputs.environment == 'prod') || (inputs.run_pulumi_preview == true) }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'staging' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Pulumi program dependencies & typecheck
+        working-directory: infrastructure/pulumi
+        run: |
+          npm ci
+          npm run typecheck
+
+      - name: Azure OIDC login
+        if: ${{ secrets.AZURE_CLIENT_ID != '' }}
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Run Pulumi Preview (non-destructive drift & cost gate)
+        if: ${{ secrets.PULUMI_ACCESS_TOKEN != '' }}
+        uses: pulumi/actions@v5
+        with:
+          command: preview
+          stack-name: ${{ inputs.environment || 'staging' }}
+          work-dir: infrastructure/pulumi
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+          ARM_USE_OIDC: "true"
+          ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
   deploy:
     name: Build, Migrate & Deploy (${{ inputs.environment || 'staging' }})
+    needs: [pulumi-preview]
+    if: ${{ always() && (needs.pulumi-preview.result == 'success' || needs.pulumi-preview.result == 'skipped') }}
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment || 'staging' }}
     env:
+      TARGET_ENV: ${{ inputs.environment || 'staging' }}
       IMAGE_TAG: ${{ github.sha }}
 
     steps:
@@ -40,16 +92,25 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Login to Azure Container Registry
-        run: az acr login --name "${{ vars.AZURE_ACR_NAME }}"
+      - name: Resolve Container Registry (defaults to free ghcr.io; uses ACR if AZURE_ACR_NAME is set)
+        id: registry
+        run: |
+          if [ -n "${{ vars.AZURE_ACR_NAME }}" ]; then
+            az acr login --name "${{ vars.AZURE_ACR_NAME }}"
+            echo "server=${{ vars.AZURE_ACR_NAME }}.azurecr.io" >> "$GITHUB_OUTPUT"
+          else
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+            echo "server=ghcr.io/${OWNER_LOWER}" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build and push immutable SHA-tagged images
         run: |
-          ACR_SERVER="${{ vars.AZURE_ACR_NAME }}.azurecr.io"
-          docker build -f src/backend/LangLab.Api/Dockerfile -t "$ACR_SERVER/langlab-api:$IMAGE_TAG" .
-          docker build -f src/frontend/langlab-web/Dockerfile -t "$ACR_SERVER/langlab-web:$IMAGE_TAG" .
-          docker push "$ACR_SERVER/langlab-api:$IMAGE_TAG"
-          docker push "$ACR_SERVER/langlab-web:$IMAGE_TAG"
+          REG="${{ steps.registry.outputs.server }}"
+          docker build -f src/backend/LangLab.Api/Dockerfile -t "$REG/langlab-api:$IMAGE_TAG" .
+          docker build -f src/frontend/langlab-web/Dockerfile -t "$REG/langlab-web:$IMAGE_TAG" .
+          docker push "$REG/langlab-api:$IMAGE_TAG"
+          docker push "$REG/langlab-web:$IMAGE_TAG"
 
       - name: Setup .NET 11 SDK for database migrator
         uses: actions/setup-dotnet@v4
@@ -59,10 +120,10 @@ jobs:
 
       - name: Run EF Core migrations before rollout (blocks deploy on failure)
         env:
-          ConnectionStrings__DefaultConnection: ${{ secrets.STAGING_SQL_CONNECTION_STRING }}
-          BootstrapAdmin__Email: ${{ secrets.STAGING_BOOTSTRAP_ADMIN_EMAIL }}
-          BootstrapAdmin__Password: ${{ secrets.STAGING_BOOTSTRAP_ADMIN_PASSWORD }}
-          BootstrapAdmin__DisplayName: "LangLab Staging Admin"
+          ConnectionStrings__DefaultConnection: ${{ secrets.SQL_CONNECTION_STRING || secrets.STAGING_SQL_CONNECTION_STRING }}
+          BootstrapAdmin__Email: ${{ secrets.BOOTSTRAP_ADMIN_EMAIL || secrets.STAGING_BOOTSTRAP_ADMIN_EMAIL }}
+          BootstrapAdmin__Password: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD || secrets.STAGING_BOOTSTRAP_ADMIN_PASSWORD }}
+          BootstrapAdmin__DisplayName: "LangLab ${{ inputs.environment || 'staging' }} Admin"
         run: dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release
 
       - name: Capture previous healthy Container App revisions for rollback
@@ -72,25 +133,30 @@ jobs:
             --name "${{ vars.AZURE_API_APP_NAME }}" \
             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
             --query "[?properties.active].name | [0]" -o tsv)
+          PREV_WEB=$(az containerapp revision list \
+            --name "${{ vars.AZURE_WEB_APP_NAME }}" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --query "[?properties.active].name | [0]" -o tsv)
           echo "api_revision=$PREV_API" >> "$GITHUB_OUTPUT"
+          echo "web_revision=$PREV_WEB" >> "$GITHUB_OUTPUT"
 
       - name: Roll out immutable API and Web images to Azure Container Apps
         run: |
-          ACR_SERVER="${{ vars.AZURE_ACR_NAME }}.azurecr.io"
+          REG="${{ steps.registry.outputs.server }}"
           az containerapp update \
             --name "${{ vars.AZURE_API_APP_NAME }}" \
             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-            --image "$ACR_SERVER/langlab-api:$IMAGE_TAG"
+            --image "$REG/langlab-api:$IMAGE_TAG"
           az containerapp update \
             --name "${{ vars.AZURE_WEB_APP_NAME }}" \
             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-            --image "$ACR_SERVER/langlab-web:$IMAGE_TAG"
+            --image "$REG/langlab-web:$IMAGE_TAG"
 
       - name: Post-deploy smoke test (/health/live, /health/ready, /api/languages)
         id: smoke
         run: |
           API_URL="https://${{ vars.AZURE_API_FQDN }}"
-          for attempt in 1 2 3 4 5; do
+          for attempt in 1 2 3 4 5 6; do
             if curl -fsS "$API_URL/health/live" && curl -fsS "$API_URL/health/ready" && curl -fsS "$API_URL/api/languages" | grep -q '"es"'; then
               echo "Smoke check passed on attempt $attempt"
               exit 0
@@ -98,7 +164,7 @@ jobs:
             echo "Smoke check attempt $attempt failed, retrying in 10s..."
             sleep 10
           done
-          echo "Smoke check failed after 5 attempts."
+          echo "Smoke check failed after 6 attempts."
           exit 1
 
       - name: Automatic rollback on smoke failure
@@ -109,3 +175,9 @@ jobs:
             --name "${{ vars.AZURE_API_APP_NAME }}" \
             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
             --revision-weight "${{ steps.prev.outputs.api_revision }}=100"
+          if [ -n "${{ steps.prev.outputs.web_revision }}" ]; then
+            az containerapp ingress traffic set \
+              --name "${{ vars.AZURE_WEB_APP_NAME }}" \
+              --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+              --revision-weight "${{ steps.prev.outputs.web_revision }}=100"
+          fi

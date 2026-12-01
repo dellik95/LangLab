@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.Text;
+using LangLab.BuildingBlocks.Application.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Application;
 using LangLab.Identity.Application.Abstractions;
@@ -15,6 +16,7 @@ using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Email;
 using LangLab.Identity.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Repositories;
+using LangLab.Identity.Infrastructure.Retention;
 using LangLab.Identity.Infrastructure.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -32,6 +34,7 @@ public static class DependencyInjection
         services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
         services.Configure<PublicAppOptions>(configuration.GetSection(PublicAppOptions.SectionName));
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+        services.Configure<DataRetentionPolicyOptions>(configuration.GetSection(DataRetentionPolicyOptions.SectionName));
 
         var jwtOptions = configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();
 
@@ -94,7 +97,10 @@ public static class DependencyInjection
         services.AddScoped<IProfileRepository, ProfileRepository>();
         services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();
         services.AddScoped<IIdentityOutboxProcessor, IdentityOutboxProcessor>();
+        services.AddScoped<IDataRetentionHandler, IdentityDataRetentionHandler>();
+        services.AddScoped<DataRetentionCoordinator>();
         services.AddHostedService<IdentityOutboxBackgroundService>();
+        services.AddHostedService<DataRetentionHostedService>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
 
