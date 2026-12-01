@@ -27,6 +27,8 @@ var app = builder.Build();
 
 app.UseMiddleware<RequestTraceLoggingMiddleware>();
 app.UseExceptionHandler();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapOpenApi();
 

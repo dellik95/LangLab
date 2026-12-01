@@ -1,5 +1,6 @@
 using FluentValidation;
 using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Application.Verification;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,6 +14,8 @@ public static class DependencyInjection
         services.AddScoped<RegisterUserHandler>();
         services.AddScoped<VerifyEmailHandler>();
         services.AddScoped<ResendVerificationHandler>();
+        services.AddScoped<LoginHandler>();
+        services.AddScoped<GetCurrentUserHandler>();
         return services;
     }
 }
