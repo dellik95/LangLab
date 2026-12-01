@@ -1,22 +1,24 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { LocaleSwitcher } from '../../shared/ui';
 
 @Component({
   selector: 'll-student-shell',
-  imports: [RouterLink, RouterOutlet],
-  template: `
-    <div class="min-h-screen flex bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
-      <aside class="w-64 shrink-0 border-r border-[var(--color-border)] bg-[var(--color-surface-card)] p-4">
-        <a routerLink="/app" class="block text-lg font-bold text-[var(--color-primary)] mb-6">LangLab</a>
-        <nav aria-label="Student navigation" class="space-y-1 text-sm font-medium">
-          <a routerLink="/app" class="block px-3 py-2 rounded-lg hover:bg-[var(--color-primary-soft)]">Dashboard</a>
-          <a routerLink="/courses" class="block px-3 py-2 rounded-lg hover:bg-[var(--color-primary-soft)]">Courses</a>
-        </nav>
-      </aside>
-      <main id="main-content" class="flex-1 p-6">
-        <router-outlet />
-      </main>
-    </div>
-  `,
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe, LocaleSwitcher],
+  templateUrl: './student-shell.html',
+  host: {
+    '(document:keydown.escape)': 'closeDrawer()',
+  },
 })
-export class StudentShell {}
+export class StudentShell {
+  protected readonly drawerOpen = signal(false);
+
+  protected toggleDrawer(): void {
+    this.drawerOpen.update((v) => !v);
+  }
+
+  protected closeDrawer(): void {
+    this.drawerOpen.set(false);
+  }
+}
