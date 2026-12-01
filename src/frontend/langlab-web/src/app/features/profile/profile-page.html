@@ -1,123 +1,150 @@
-<section class="max-w-3xl mx-auto space-y-6">
-  <header>
-    <h1 class="text-2xl font-bold text-[var(--color-text-primary)]">{{ 'profile.title' | t }}</h1>
+<section class="max-w-5xl mx-auto space-y-6">
+  <header class="space-y-1">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+      {{ 'profile.title' | t }}
+    </h1>
   </header>
 
   @if (loading()) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else {
-    <ll-card padding="lg">
-      <form (submit)="onSave($event)" class="space-y-5" novalidate>
-        @if (savedNotice()) {
-          <ll-alert tone="success" [message]="'profile.saved' | t" />
-        }
-        @if (errorMessage()) {
-          <ll-alert tone="error" [message]="errorMessage()!" [traceId]="traceId()" />
-        }
+    <div class="grid gap-6 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-8">
+        <ll-card padding="lg">
+          <form (submit)="onSave($event)" class="space-y-6" novalidate>
+            <div class="flex items-center gap-4 pb-4 border-b border-[var(--color-border)]">
+              <ll-user-avatar [name]="model().displayName || email()" size="lg" />
+              <div>
+                <div class="text-lg font-bold text-[var(--color-text-primary)]">
+                  {{ model().displayName || email() }}
+                </div>
+                <div class="text-sm text-[var(--color-text-secondary)]">{{ email() }}</div>
+              </div>
+            </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
-          <ll-field fieldId="prof-email" [label]="'auth.emailLabel' | t">
-            <input
-              id="prof-email"
-              type="email"
-              [value]="email()"
-              readonly
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3.5 py-2.5 text-sm text-[var(--color-text-secondary)]"
-            />
-          </ll-field>
+            @if (savedNotice()) {
+              <ll-alert tone="success" [message]="'profile.saved' | t" />
+            }
+            @if (errorMessage()) {
+              <ll-alert tone="error" [message]="errorMessage()!" [traceId]="traceId()" />
+            }
 
-          <ll-field
-            fieldId="prof-name"
-            [label]="'profile.displayName' | t"
-            [required]="true"
-          >
-            <input
-              id="prof-name"
-              type="text"
-              [formField]="profileForm.displayName"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
-            />
-          </ll-field>
-        </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <ll-field fieldId="prof-email" [label]="'auth.emailLabel' | t">
+                <input
+                  id="prof-email"
+                  type="email"
+                  [value]="email()"
+                  readonly
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3.5 py-2.5 text-sm text-[var(--color-text-secondary)]"
+                />
+              </ll-field>
 
-        <div class="grid gap-4 sm:grid-cols-2">
-          <ll-field fieldId="prof-locale" [label]="'profile.uiLocale' | t">
-            <select
-              id="prof-locale"
-              [formField]="profileForm.uiLocale"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
-            >
-              <option value="uk">Українська (UK)</option>
-              <option value="en">English (EN)</option>
-            </select>
-          </ll-field>
+              <ll-field
+                fieldId="prof-name"
+                [label]="'profile.displayName' | t"
+                [required]="true"
+              >
+                <input
+                  id="prof-name"
+                  type="text"
+                  [formField]="profileForm.displayName"
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+                />
+              </ll-field>
+            </div>
 
-          <ll-field fieldId="prof-theme" [label]="'profile.theme' | t">
-            <select
-              id="prof-theme"
-              [formField]="profileForm.theme"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
-            >
-              <option value="System">{{ 'profile.themeSystem' | t }}</option>
-              <option value="Light">{{ 'profile.themeLight' | t }}</option>
-              <option value="Dark">{{ 'profile.themeDark' | t }}</option>
-            </select>
-          </ll-field>
-        </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <ll-field fieldId="prof-locale" [label]="'profile.uiLocale' | t">
+                <select
+                  id="prof-locale"
+                  [formField]="profileForm.uiLocale"
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+                >
+                  <option value="uk">Українська (UK)</option>
+                  <option value="en">English (EN)</option>
+                </select>
+              </ll-field>
 
-        <div class="grid gap-4 sm:grid-cols-3">
-          <ll-field fieldId="prof-level" [label]="'profile.level' | t">
-            <select
-              id="prof-level"
-              [formField]="profileForm.levelCode"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
-            >
-              @for (lvl of cefrLevels; track lvl) {
-                <option [value]="lvl">{{ lvl }}</option>
-              }
-            </select>
-          </ll-field>
+              <ll-field fieldId="prof-theme" [label]="'profile.theme' | t">
+                <select
+                  id="prof-theme"
+                  [formField]="profileForm.theme"
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+                >
+                  <option value="System">{{ 'profile.themeSystem' | t }}</option>
+                  <option value="Light">{{ 'profile.themeLight' | t }}</option>
+                  <option value="Dark">{{ 'profile.themeDark' | t }}</option>
+                </select>
+              </ll-field>
+            </div>
 
-          <ll-field fieldId="prof-minutes" [label]="'profile.dailyMinutes' | t">
-            <select
-              id="prof-minutes"
-              [value]="model().dailyMinutes"
-              (change)="onDailyMinutesChange($event)"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
-            >
-              @for (mins of allowedDailyMinutes; track mins) {
-                <option [value]="mins">{{ mins }}</option>
-              }
-            </select>
-          </ll-field>
+            <div class="grid gap-4 sm:grid-cols-3">
+              <ll-field fieldId="prof-level" [label]="'profile.level' | t">
+                <select
+                  id="prof-level"
+                  [formField]="profileForm.levelCode"
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+                >
+                  @for (lvl of cefrLevels; track lvl) {
+                    <option [value]="lvl">{{ lvl }}</option>
+                  }
+                </select>
+              </ll-field>
 
-          <ll-field fieldId="prof-tz" [label]="'profile.timezone' | t">
-            <input
-              id="prof-tz"
-              type="text"
-              [formField]="profileForm.timezone"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
-            />
-          </ll-field>
-        </div>
+              <ll-field fieldId="prof-minutes" [label]="'profile.dailyMinutes' | t">
+                <select
+                  id="prof-minutes"
+                  [value]="model().dailyMinutes"
+                  (change)="onDailyMinutesChange($event)"
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+                >
+                  @for (mins of allowedDailyMinutes; track mins) {
+                    <option [value]="mins">{{ mins }}</option>
+                  }
+                </select>
+              </ll-field>
 
-        <div class="flex items-center justify-end gap-3 pt-4 border-t border-[var(--color-border)]">
-          <ll-button
-            variant="secondary"
-            [disabled]="!isDirty() || saving()"
-            (clicked)="onCancel()"
-          >
-            {{ 'common.cancel' | t }}
-          </ll-button>
-          <ll-button
-            type="submit"
-            [disabled]="!isDirty()"
-            [loading]="saving()"
-          >
-            {{ 'common.save' | t }}
-          </ll-button>
-        </div>
-      </form>
-    </ll-card>
+              <ll-field fieldId="prof-tz" [label]="'profile.timezone' | t">
+                <input
+                  id="prof-tz"
+                  type="text"
+                  [formField]="profileForm.timezone"
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+                />
+              </ll-field>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-[var(--color-border)]">
+              <ll-button
+                variant="secondary"
+                [disabled]="!isDirty() || saving()"
+                (clicked)="onCancel()"
+              >
+                {{ 'common.cancel' | t }}
+              </ll-button>
+              <ll-button
+                type="submit"
+                [disabled]="!isDirty()"
+                [loading]="saving()"
+              >
+                {{ 'common.save' | t }}
+              </ll-button>
+            </div>
+          </form>
+        </ll-card>
+      </div>
+
+      <aside class="hidden lg:block lg:col-span-4 overflow-hidden rounded-3xl border border-[var(--color-border)] shadow-sm">
+        <img
+          ngSrc="/images/course-cover-spain.jpg"
+          width="480"
+          height="360"
+          priority
+          alt="Sunlit Spanish plaza illustration"
+          class="w-full h-96 object-cover"
+        />
+      </aside>
+    </div>
   }
 </section>
