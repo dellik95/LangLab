@@ -3,6 +3,13 @@ import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
 import { API_ROUTES } from '../constants/app.constants';
+import { AuthenticatedUserDto, AuthSessionDto } from '../session/session.store';
+
+export interface LoginRequestDto {
+  readonly email: string;
+  readonly password: string;
+  readonly rememberMe: boolean;
+}
 
 export interface RegisterRequestDto {
   readonly email: string;
@@ -52,6 +59,36 @@ export class AuthApiService {
     return this.http.post<RegisterAcceptedDto>(
       buildApiUrl(this.apiBaseUrl, API_ROUTES.authResendVerification),
       { email },
+    );
+  }
+
+  login(payload: LoginRequestDto): Observable<AuthSessionDto> {
+    return this.http.post<AuthSessionDto>(
+      buildApiUrl(this.apiBaseUrl, API_ROUTES.authLogin),
+      payload,
+      { withCredentials: true },
+    );
+  }
+
+  refresh(): Observable<AuthSessionDto> {
+    return this.http.post<AuthSessionDto>(
+      buildApiUrl(this.apiBaseUrl, API_ROUTES.authRefresh),
+      {},
+      { withCredentials: true },
+    );
+  }
+
+  logout(): Observable<void> {
+    return this.http.post<void>(
+      buildApiUrl(this.apiBaseUrl, API_ROUTES.authLogout),
+      {},
+      { withCredentials: true },
+    );
+  }
+
+  getMe(): Observable<AuthenticatedUserDto> {
+    return this.http.get<AuthenticatedUserDto>(
+      buildApiUrl(this.apiBaseUrl, API_ROUTES.me),
     );
   }
 }
