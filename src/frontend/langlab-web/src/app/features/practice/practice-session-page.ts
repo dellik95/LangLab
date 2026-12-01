@@ -10,7 +10,6 @@ import {
 } from '../../core/practice/practice.models';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
-import { SpeechService } from '../../core/speech/speech.service';
 import {
   CharPaletteInput,
   UiAlert,
@@ -18,19 +17,25 @@ import {
   UiButton,
   UiCard,
   UiLink,
+  UiSpeakButton,
   UiStateBox,
 } from '../../shared/ui';
+import { PracticeExerciseSetSidebar } from './components/practice-exercise-set-sidebar';
+import { PracticeFeedbackBanner } from './components/practice-feedback-banner';
 
 @Component({
   selector: 'll-practice-session-page',
   imports: [
     CharPaletteInput,
+    PracticeExerciseSetSidebar,
+    PracticeFeedbackBanner,
     TranslatePipe,
     UiAlert,
     UiBadge,
     UiButton,
     UiCard,
     UiLink,
+    UiSpeakButton,
     UiStateBox,
   ],
   templateUrl: './practice-session-page.html',
@@ -44,7 +49,6 @@ export class PracticeSessionPage implements OnInit {
   private readonly practiceApi = inject(PracticeApiService);
   private readonly progressStore = inject(StudentProgressStore);
   private readonly sessionStore = inject(SessionStore);
-  protected readonly speech = inject(SpeechService);
 
   protected readonly loading = signal(true);
   protected readonly submitting = signal(false);
@@ -291,10 +295,6 @@ export class PracticeSessionPage implements OnInit {
 
   protected revealHint(): void {
     this.hintRevealed.set(true);
-  }
-
-  protected speakText(text: string): void {
-    void this.speech.speak(text, 'es-ES');
   }
 
   protected async onSubmit(): Promise<void> {

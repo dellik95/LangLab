@@ -68,34 +68,7 @@
         <ll-card padding="lg">
           <form (submit)="onSave($event)" class="space-y-7" novalidate>
             <!-- Interactive Section Tabs -->
-            <div class="flex items-center gap-6 border-b border-[var(--color-border)] text-sm font-bold" role="tablist">
-              <button
-                type="button"
-                role="tab"
-                [attr.aria-selected]="activeTab() === 'account'"
-                (click)="activeTab.set('account')"
-                class="pb-3.5 -mb-px border-b-2 transition-colors cursor-pointer"
-                [class.border-[var(--color-primary)]]="activeTab() === 'account'"
-                [class.text-[var(--color-primary-on-soft)]]="activeTab() === 'account'"
-                [class.border-transparent]="activeTab() !== 'account'"
-                [class.text-[var(--color-text-secondary)]]="activeTab() !== 'account'"
-              >
-                👤 {{ 'placeholder.tabAccount' | t }}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                [attr.aria-selected]="activeTab() === 'learning'"
-                (click)="activeTab.set('learning')"
-                class="pb-3.5 -mb-px border-b-2 transition-colors cursor-pointer"
-                [class.border-[var(--color-primary)]]="activeTab() === 'learning'"
-                [class.text-[var(--color-primary-on-soft)]]="activeTab() === 'learning'"
-                [class.border-transparent]="activeTab() !== 'learning'"
-                [class.text-[var(--color-text-secondary)]]="activeTab() !== 'learning'"
-              >
-                🎓 {{ 'placeholder.tabLearning' | t }}
-              </button>
-            </div>
+            <ll-tabs [items]="profileTabs()" [(activeId)]="activeTab" />
 
             @if (savedNotice()) {
               <ll-alert tone="success" [message]="'profile.saved' | t" />
