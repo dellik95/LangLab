@@ -114,6 +114,7 @@ public interface IAdminContentRepository
     Task<IReadOnlyList<CourseModule>> GetCourseModulesOrderedAsync(Guid courseId, CancellationToken cancellationToken = default);
     Task AddModuleAsync(CourseModule module, CancellationToken cancellationToken = default);
     Task RemoveModuleAsync(CourseModule module, CancellationToken cancellationToken = default);
+    Task ReorderModulesAsync(IReadOnlyList<CourseModule> orderedModules, CancellationToken cancellationToken = default);
     Task<Lesson?> FindLessonByIdAsync(Guid lessonId, CancellationToken cancellationToken = default);
     Task<bool> LessonSlugExistsInModuleAsync(Guid moduleId, string slug, Guid? excludeLessonId, CancellationToken cancellationToken = default);
     Task<int> GetNextLessonPositionAsync(Guid moduleId, CancellationToken cancellationToken = default);
