@@ -71,6 +71,6 @@ describe('App Shell Routing & Guards (#58, #68)', () => {
 
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/admin');
-    expect(harness.routeNativeElement?.textContent).toContain('Admin Console');
+    expect(harness.routeNativeElement?.querySelector('aside')).not.toBeNull();
   });
 });
