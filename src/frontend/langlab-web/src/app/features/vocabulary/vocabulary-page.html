@@ -1,0 +1,659 @@
+<section class="max-w-6xl mx-auto space-y-7 pb-8">
+  <ll-page-header [title]="'vocab.title' | t" [subtitle]="'vocab.subtitle' | t">
+    <span headerIcon class="text-sm font-extrabold">Aa</span>
+
+    <div headerActions class="flex items-center gap-2.5">
+      <ll-button variant="secondary" [loading]="importingStarter()" (clicked)="onImportStarterPack()">
+        ✨ {{ 'vocab.importStarterBtn' | t }}
+      </ll-button>
+      <ll-button (clicked)="activeTab.set('dictionary'); showAddForm.set(!showAddForm())">
+        + {{ 'vocab.addWordBtn' | t }}
+      </ll-button>
+    </div>
+  </ll-page-header>
+
+  @if (actionNotice()) {
+    <ll-alert tone="success" [message]="actionNotice()! | t" />
+  }
+  @if (actionError()) {
+    <ll-alert tone="error" [message]="actionError()! | t" />
+  }
+
+  <!-- 4 Pastel KPI Cards -->
+  @if (dictionary(); as dict) {
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ll-stat-card [value]="'' + dict.summary.totalWords" [label]="'vocab.kpiMyWords' | t" tone="primary">
+        <span statIcon class="text-lg">📚</span>
+      </ll-stat-card>
+      <ll-stat-card [value]="'' + dict.summary.dueCount" [label]="'vocab.kpiToReview' | t" tone="warm">
+        <span statIcon class="text-lg">🔄</span>
+      </ll-stat-card>
+      <ll-stat-card [value]="'' + dict.summary.masteredCount" [label]="'vocab.kpiMastered' | t" tone="success">
+        <span statIcon class="text-lg">✓</span>
+      </ll-stat-card>
+      <ll-stat-card [value]="'+' + dict.summary.addedThisWeek" [label]="'vocab.kpiThisWeek' | t" tone="sky">
+        <span statIcon class="text-lg">📅</span>
+      </ll-stat-card>
+    </div>
+  }
+
+  <!-- Main Tabs: My Dictionary / SRS Flashcards / Word Lists -->
+  <div class="flex flex-wrap items-center gap-6 border-b border-[var(--color-border)] text-sm font-bold" role="tablist">
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'dictionary'"
+      (click)="setTab('dictionary')"
+      class="pb-3 -mb-px border-b-2 transition-colors cursor-pointer"
+      [class.border-[var(--color-primary)]]="activeTab() === 'dictionary'"
+      [class.text-[var(--color-primary-on-soft)]]="activeTab() === 'dictionary'"
+      [class.border-transparent]="activeTab() !== 'dictionary'"
+      [class.text-[var(--color-text-secondary)]]="activeTab() !== 'dictionary'"
+    >
+      📖 {{ 'vocab.tabDictionary' | t }}
+    </button>
+
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'flashcards'"
+      (click)="setTab('flashcards')"
+      class="pb-3 -mb-px border-b-2 transition-colors flex items-center gap-2 cursor-pointer"
+      [class.border-[var(--color-primary)]]="activeTab() === 'flashcards'"
+      [class.text-[var(--color-primary-on-soft)]]="activeTab() === 'flashcards'"
+      [class.border-transparent]="activeTab() !== 'flashcards'"
+      [class.text-[var(--color-text-secondary)]]="activeTab() !== 'flashcards'"
+    >
+      <span>🗂️ {{ 'vocab.tabFlashcards' | t }}</span>
+      @if ((dueQueue()?.totalDueCount ?? 0) > 0) {
+        <ll-badge tone="primary">{{ dueQueue()!.totalDueCount }}</ll-badge>
+      }
+    </button>
+
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'lists'"
+      (click)="setTab('lists')"
+      class="pb-3 -mb-px border-b-2 transition-colors cursor-pointer"
+      [class.border-[var(--color-primary)]]="activeTab() === 'lists'"
+      [class.text-[var(--color-primary-on-soft)]]="activeTab() === 'lists'"
+      [class.border-transparent]="activeTab() !== 'lists'"
+      [class.text-[var(--color-text-secondary)]]="activeTab() !== 'lists'"
+    >
+      ✨ {{ 'vocab.tabWordLists' | t }}
+    </button>
+  </div>
+
+  <!-- TAB 1: PERSONAL DICTIONARY -->
+  @if (activeTab() === 'dictionary') {
+    @if (showAddForm()) {
+      <ll-card padding="lg">
+        <form (submit)="onAddWord($event)" class="space-y-5" novalidate>
+          <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+            {{ 'vocab.addWordTitle' | t }}
+          </h2>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <ll-char-palette-input
+              inputId="vocab-lemma"
+              [label]="'vocab.lemmaLabel' | t"
+              placeholder="la ciudad / viajar"
+              [targetLanguage]="activeLanguage()"
+              [value]="newLemma()"
+              (valueChange)="newLemma.set($event)"
+            />
+
+            <ll-field fieldId="vocab-translation" [label]="'vocab.translationLabel' | t" [required]="true">
+              <input
+                id="vocab-translation"
+                type="text"
+                [value]="newTranslation()"
+                (input)="newTranslation.set($any($event.target).value)"
+                class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+              />
+            </ll-field>
+          </div>
+
+          <ll-char-palette-input
+            inputId="vocab-example"
+            [label]="'vocab.exampleLabel' | t"
+            placeholder="Madrid es una ciudad increíble."
+            [targetLanguage]="activeLanguage()"
+            [value]="newExample()"
+            (valueChange)="newExample.set($event)"
+          />
+
+          <div class="grid gap-4 sm:grid-cols-3">
+            <ll-field fieldId="vocab-topic" [label]="'admin.exerciseTopic' | t">
+              <input
+                id="vocab-topic"
+                type="text"
+                [value]="newTopic()"
+                (input)="newTopic.set($any($event.target).value)"
+                class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+              />
+            </ll-field>
+
+            <ll-field fieldId="vocab-level" [label]="'admin.courseLevel' | t">
+              <select
+                id="vocab-level"
+                [value]="newLevel()"
+                (change)="newLevel.set($any($event.target).value)"
+                class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+              >
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2</option>
+              </select>
+            </ll-field>
+
+            <ll-field fieldId="vocab-pos" [label]="'vocab.posLabel' | t">
+              <select
+                id="vocab-pos"
+                [value]="newPos()"
+                (change)="newPos.set($any($event.target).value)"
+                class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+              >
+                <option value="noun">noun</option>
+                <option value="verb">verb</option>
+                <option value="adjective">adjective</option>
+                <option value="adverb">adverb</option>
+                <option value="phrase">phrase</option>
+              </select>
+            </ll-field>
+          </div>
+
+          <div class="flex justify-end gap-3">
+            <ll-button variant="secondary" (clicked)="showAddForm.set(false)">
+              {{ 'common.cancel' | t }}
+            </ll-button>
+            <ll-button type="submit" [loading]="addingWord()">
+              {{ 'common.save' | t }}
+            </ll-button>
+          </div>
+        </form>
+      </ll-card>
+    }
+
+    <!-- Filter Toolbar -->
+    <div class="flex flex-wrap items-center gap-3">
+      <input
+        type="search"
+        [value]="searchQuery()"
+        (input)="searchQuery.set($any($event.target).value)"
+        [placeholder]="'vocab.searchPlaceholder' | t"
+        [attr.aria-label]="'common.search' | t"
+        class="w-full sm:w-72 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2 text-sm"
+      />
+
+      <select
+        [value]="levelFilter() ?? ''"
+        (change)="levelFilter.set($any($event.target).value || null)"
+        [attr.aria-label]="'admin.courseLevel' | t"
+        class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+      >
+        <option value="">{{ 'catalog.allLevels' | t }}</option>
+        <option value="A1">A1</option>
+        <option value="A2">A2</option>
+        <option value="B1">B1</option>
+      </select>
+
+      <select
+        [value]="statusFilter() ?? ''"
+        (change)="statusFilter.set($any($event.target).value || null)"
+        [attr.aria-label]="'vocab.statusFilterLabel' | t"
+        class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+      >
+        <option value="">{{ 'vocab.statusAll' | t }}</option>
+        <option value="due">{{ 'vocab.statusDue' | t }}</option>
+        <option value="learning">{{ 'vocab.statusLearning' | t }}</option>
+        <option value="mastered">{{ 'vocab.statusMastered' | t }}</option>
+      </select>
+
+      <button
+        type="button"
+        (click)="favoritesOnly.set(!favoritesOnly())"
+        [attr.aria-pressed]="favoritesOnly()"
+        class="rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer"
+        [class.border-[var(--color-accent-warm)]]="favoritesOnly()"
+        [class.bg-[var(--color-accent-warm-soft)]]="favoritesOnly()"
+        [class.text-[var(--color-accent-warm-text)]]="favoritesOnly()"
+        [class.border-[var(--color-border)]]="!favoritesOnly()"
+        [class.bg-[var(--color-surface-card)]]="!favoritesOnly()"
+        [class.text-[var(--color-text-secondary)]]="!favoritesOnly()"
+      >
+        ★ {{ 'vocab.favoritesFilter' | t }}
+      </button>
+    </div>
+
+    @if (dictionaryResource.isLoading() && !dictionary()) {
+      <ll-state-box kind="loading" [title]="'common.loading' | t" />
+    } @else if ((dictionary()?.items.length ?? 0) === 0) {
+      <ll-state-box
+        kind="empty"
+        [title]="'vocab.emptyTitle' | t"
+        [description]="'vocab.emptyDesc' | t"
+        [actionLabel]="'vocab.importStarterBtn' | t"
+        (action)="onImportStarterPack()"
+      />
+    } @else {
+      <ll-card>
+        <ul class="divide-y divide-[var(--color-border)]">
+          @for (word of dictionary()!.items; track word.id) {
+            <li class="py-4 first:pt-1 last:pb-1 flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                <button
+                  type="button"
+                  (click)="toggleFavorite(word)"
+                  [attr.aria-pressed]="word.isFavorite"
+                  [attr.aria-label]="'vocab.toggleFavorite' | t"
+                  class="mt-0.5 text-lg leading-none cursor-pointer"
+                  [class.text-[var(--color-accent-warm)]]="word.isFavorite"
+                  [class.text-[var(--color-border)]]="!word.isFavorite"
+                >
+                  {{ word.isFavorite ? '★' : '☆' }}
+                </button>
+
+                <button
+                  type="button"
+                  (click)="speakSpanish(word.lemma)"
+                  [attr.aria-label]="('lesson.listen' | t) + ': ' + word.lemma"
+                  class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] hover:opacity-85 cursor-pointer"
+                >
+                  🔊
+                </button>
+
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]" lang="es">
+                      {{ word.lemma }}
+                    </span>
+                    @if (word.pronunciationIpa) {
+                      <span class="text-xs font-mono text-[var(--color-text-secondary)]">
+                        {{ word.pronunciationIpa }}
+                      </span>
+                    }
+                    <ll-badge tone="primary">{{ word.levelCode }}</ll-badge>
+                    <ll-badge tone="neutral">{{ word.partOfSpeech }}</ll-badge>
+                  </div>
+
+                  @if (editingWordId() === word.id) {
+                    <div class="grid gap-2 sm:grid-cols-2 pt-2">
+                      <input
+                        type="text"
+                        [value]="editTranslation()"
+                        (input)="editTranslation.set($any($event.target).value)"
+                        [attr.aria-label]="'vocab.translationLabel' | t"
+                        class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs"
+                      />
+                      <input
+                        type="text"
+                        [value]="editExample()"
+                        (input)="editExample.set($any($event.target).value)"
+                        [attr.aria-label]="'vocab.exampleLabel' | t"
+                        class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs"
+                      />
+                    </div>
+                  } @else {
+                    <p class="text-sm font-semibold text-[var(--color-text-primary)]">
+                      {{ word.translation }}
+                    </p>
+                    @if (word.example) {
+                      <p class="text-xs text-[var(--color-text-secondary)] italic" lang="es">
+                        «{{ word.example }}»
+                      </p>
+                    }
+                  }
+                </div>
+              </div>
+
+              <div class="shrink-0 flex flex-wrap items-center gap-2">
+                @if (word.isMastered) {
+                  <ll-badge tone="success">✓ {{ 'vocab.statusMastered' | t }}</ll-badge>
+                } @else if (word.isDue) {
+                  <ll-badge tone="warm">{{ 'vocab.statusDue' | t }}</ll-badge>
+                } @else {
+                  <ll-badge tone="neutral">{{ formatDaysInterval(word.intervalDays) }}</ll-badge>
+                }
+
+                @if (editingWordId() === word.id) {
+                  <ll-button size="sm" [loading]="savingEdit()" (clicked)="saveEdit(word.id)">
+                    {{ 'common.save' | t }}
+                  </ll-button>
+                  <ll-button size="sm" variant="secondary" (clicked)="cancelEdit()">
+                    {{ 'common.cancel' | t }}
+                  </ll-button>
+                } @else {
+                  <button
+                    type="button"
+                    (click)="startEdit(word)"
+                    class="rounded-lg border border-[var(--color-border)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+                  >
+                    ✏️
+                  </button>
+                  <button
+                    type="button"
+                    (click)="deleteWord(word.id)"
+                    [attr.aria-label]="'common.delete' | t"
+                    class="rounded-lg border border-[var(--color-border)] px-2.5 py-1 text-xs font-semibold text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] cursor-pointer"
+                  >
+                    🗑️
+                  </button>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      </ll-card>
+    }
+  }
+
+  <!-- TAB 2: FSRS-5 SPACED REPETITION FLASHCARDS -->
+  @if (activeTab() === 'flashcards') {
+    @if (srsSessionDone(); as summary) {
+      <ll-card padding="lg">
+        <div class="max-w-lg mx-auto text-center space-y-5 py-4">
+          <div class="text-4xl" aria-hidden="true">🎉</div>
+          <h2 class="text-2xl font-extrabold text-[var(--color-text-primary)]">
+            {{ 'vocab.srsCompleteTitle' | t }}
+          </h2>
+          <p class="text-sm text-[var(--color-text-secondary)]">
+            {{ 'vocab.srsCompleteSub' | t : { count: summary.reviewedCount } }}
+          </p>
+          <div class="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary-soft)] px-5 py-2 text-base font-extrabold text-[var(--color-primary-on-soft)]">
+            <span aria-hidden="true">⚡</span>
+            <span>+{{ summary.xpAwarded }} XP</span>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <ll-button (clicked)="restartFlashcardsQueue()">
+              🔄 {{ 'vocab.checkMoreDueBtn' | t }}
+            </ll-button>
+            <ll-button variant="secondary" (clicked)="setTab('dictionary')">
+              📖 {{ 'vocab.tabDictionary' | t }}
+            </ll-button>
+          </div>
+        </div>
+      </ll-card>
+    } @else if (dueQueueResource.isLoading() && !dueQueue()) {
+      <ll-state-box kind="loading" [title]="'common.loading' | t" />
+    } @else if (!currentCard()) {
+      <ll-state-box
+        kind="empty"
+        [title]="'vocab.noDueTitle' | t"
+        [description]="'vocab.noDueDesc' | t"
+        [actionLabel]="'vocab.importStarterBtn' | t"
+        (action)="onImportStarterPack()"
+      />
+    } @else if (currentCard(); as card) {
+      <div class="grid gap-6 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-8 space-y-5">
+          <!-- Progress + Mode Switch -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex-1 min-w-48 space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-[var(--color-text-primary)]">
+                  {{ 'vocab.dailyReviewLabel' | t }} (FSRS-5)
+                </span>
+                <span class="text-[var(--color-text-secondary)]">
+                  {{ reviewedInSession() }} / {{ dueQueue()!.cards.length }}
+                </span>
+              </div>
+              <div class="h-2 rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
+                <div
+                  class="h-full rounded-full bg-[var(--color-primary)] transition-all duration-300"
+                  [style.width.%]="srsProgressPercent()"
+                ></div>
+              </div>
+            </div>
+
+            <div class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1 gap-1">
+              <button
+                type="button"
+                (click)="cardMode.set('classic')"
+                [attr.aria-pressed]="cardMode() === 'classic'"
+                class="rounded-lg px-3 py-1 text-xs font-bold cursor-pointer"
+                [class.bg-[var(--color-primary)]]="cardMode() === 'classic'"
+                [class.text-white]="cardMode() === 'classic'"
+                [class.text-[var(--color-text-secondary)]]="cardMode() !== 'classic'"
+              >
+                {{ 'vocab.modeClassic' | t }}
+              </button>
+              <button
+                type="button"
+                (click)="cardMode.set('cloze')"
+                [attr.aria-pressed]="cardMode() === 'cloze'"
+                class="rounded-lg px-3 py-1 text-xs font-bold cursor-pointer"
+                [class.bg-[var(--color-primary)]]="cardMode() === 'cloze'"
+                [class.text-white]="cardMode() === 'cloze'"
+                [class.text-[var(--color-text-secondary)]]="cardMode() !== 'cloze'"
+              >
+                {{ 'vocab.modeCloze' | t }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Centered SRS Flashcard -->
+          <ll-card padding="lg">
+            <div class="min-h-72 flex flex-col justify-between space-y-6">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <ll-badge tone="primary">CEFR {{ card.levelCode }}</ll-badge>
+                  <ll-badge tone="neutral">{{ card.partOfSpeech }}</ll-badge>
+                </div>
+
+                <button
+                  type="button"
+                  (click)="speakSpanish(cardMode() === 'cloze' && card.example ? card.example : card.lemma)"
+                  [attr.aria-label]="'lesson.listen' | t"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs font-bold text-[var(--color-primary-on-soft)] hover:border-[var(--color-primary)] cursor-pointer"
+                >
+                  🔊 {{ 'lesson.listen' | t }} (R)
+                </button>
+              </div>
+
+              <!-- Card Prompt -->
+              <div class="text-center space-y-3 py-4">
+                @if (cardMode() === 'cloze' && card.clozeSentence) {
+                  <p class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                    {{ 'vocab.clozePromptHint' | t }}
+                  </p>
+                  <p class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug" lang="es">
+                    {{ card.clozeSentence }}
+                  </p>
+                  <p class="text-xs text-[var(--color-text-secondary)]">
+                    ({{ card.translation }})
+                  </p>
+                } @else {
+                  <h2 class="text-3xl sm:text-4xl font-extrabold text-[var(--color-text-primary)] tracking-tight" lang="es">
+                    {{ card.lemma }}
+                  </h2>
+                  @if (card.pronunciationIpa) {
+                    <p class="text-sm font-mono text-[var(--color-text-secondary)]">
+                      {{ card.pronunciationIpa }}
+                    </p>
+                  }
+                }
+              </div>
+
+              <!-- Reveal / Back Side (accessible aria-pressed + aria-live) -->
+              <div class="text-center">
+                <button
+                  type="button"
+                  (click)="flipCard()"
+                  [attr.aria-pressed]="cardFlipped()"
+                  class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-primary-soft)] px-5 py-2.5 text-sm font-bold text-[var(--color-primary-on-soft)] hover:opacity-90 cursor-pointer"
+                >
+                  👁️ {{ cardFlipped() ? ('vocab.hideAnswerBtn' | t) : ('vocab.showAnswerBtn' | t) }}
+                </button>
+              </div>
+
+              <div aria-live="polite">
+                @if (cardFlipped()) {
+                  <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-5 text-center space-y-2">
+                    @if (cardMode() === 'cloze') {
+                      <div class="text-xl font-extrabold text-[var(--color-primary-on-soft)]" lang="es">
+                        {{ card.lemma }}
+                      </div>
+                    }
+                    <div class="text-lg font-extrabold text-[var(--color-text-primary)]">
+                      {{ card.translation }}
+                    </div>
+                    @if (card.example) {
+                      <p class="text-sm text-[var(--color-text-secondary)] italic" lang="es">
+                        «{{ card.example }}»
+                      </p>
+                    }
+                  </div>
+                }
+              </div>
+
+              <!-- 4-Button FSRS-5 Rating Bar -->
+              @if (cardFlipped()) {
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                  <button
+                    type="button"
+                    [disabled]="ratingBusy()"
+                    (click)="rateCurrentCard('Again')"
+                    class="rounded-2xl border border-[var(--color-danger)]/40 bg-[var(--color-danger-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
+                  >
+                    <div class="text-sm font-extrabold text-[var(--color-danger)]">1 · {{ 'vocab.rateAgain' | t }}</div>
+                    <div class="text-[11px] font-semibold text-[var(--color-text-secondary)] mt-0.5">
+                      ~{{ card.intervals.againMinutes }} {{ 'progress.minShort' | t }}
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    [disabled]="ratingBusy()"
+                    (click)="rateCurrentCard('Hard')"
+                    class="rounded-2xl border border-[#F5A623]/40 bg-[var(--color-accent-warm-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
+                  >
+                    <div class="text-sm font-extrabold text-[var(--color-accent-warm-text)]">2 · {{ 'vocab.rateHard' | t }}</div>
+                    <div class="text-[11px] font-semibold text-[var(--color-text-secondary)] mt-0.5">
+                      ~{{ formatDaysInterval(card.intervals.hardDays) }}
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    [disabled]="ratingBusy()"
+                    (click)="rateCurrentCard('Good')"
+                    class="rounded-2xl border border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
+                  >
+                    <div class="text-sm font-extrabold text-[var(--color-primary-on-soft)]">3 · {{ 'vocab.rateGood' | t }}</div>
+                    <div class="text-[11px] font-semibold text-[var(--color-text-secondary)] mt-0.5">
+                      ~{{ formatDaysInterval(card.intervals.goodDays) }}
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    [disabled]="ratingBusy()"
+                    (click)="rateCurrentCard('Easy')"
+                    class="rounded-2xl border border-[var(--color-success)]/40 bg-[var(--color-success-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
+                  >
+                    <div class="text-sm font-extrabold text-[var(--color-success)]">4 · {{ 'vocab.rateEasy' | t }}</div>
+                    <div class="text-[11px] font-semibold text-[var(--color-text-secondary)] mt-0.5">
+                      ~{{ formatDaysInterval(card.intervals.easyDays) }}
+                    </div>
+                  </button>
+                </div>
+              }
+            </div>
+          </ll-card>
+        </div>
+
+        <!-- Right Session Stats Sidebar -->
+        <aside class="lg:col-span-4 space-y-4">
+          <ll-card padding="lg">
+            <div class="space-y-3 text-xs">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                {{ 'vocab.sessionStatsTitle' | t }}
+              </h2>
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--color-text-secondary)]">{{ 'vocab.reviewedLabel' | t }}</span>
+                <strong class="text-[var(--color-text-primary)]">{{ reviewedInSession() }}</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--color-text-secondary)]">{{ 'vocab.dueTodayLabel' | t }}</span>
+                <strong class="text-[var(--color-text-primary)]">{{ dueQueue()!.totalDueCount }}</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--color-text-secondary)]">{{ 'vocab.algorithmLabel' | t }}</span>
+                <ll-badge tone="primary">{{ dueQueue()!.algorithmVersion }}</ll-badge>
+              </div>
+              <p class="text-[11px] text-[var(--color-text-secondary)] pt-2 border-t border-[var(--color-border)] leading-relaxed">
+                ⌨️ {{ 'vocab.srsKeyboardHint' | t }}
+              </p>
+            </div>
+          </ll-card>
+        </aside>
+      </div>
+    }
+  }
+
+  <!-- TAB 3: CURATED SPANISH LEXEME LISTS -->
+  @if (activeTab() === 'lists') {
+    @if (curatedLexemesResource.isLoading() && curatedLexemes().length === 0) {
+      <ll-state-box kind="loading" [title]="'common.loading' | t" />
+    } @else {
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @for (lex of curatedLexemes(); track lex.lexemeId) {
+          <ll-card>
+            <div class="h-full flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <ll-badge tone="primary">{{ lex.levelCode }}</ll-badge>
+                    <ll-badge tone="neutral">{{ lex.partOfSpeech }}</ll-badge>
+                  </div>
+                  <button
+                    type="button"
+                    (click)="speakSpanish(lex.lemma)"
+                    [attr.aria-label]="'lesson.listen' | t"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs cursor-pointer"
+                  >
+                    🔊
+                  </button>
+                </div>
+
+                <div>
+                  <div class="text-base font-extrabold text-[var(--color-text-primary)]" lang="es">
+                    {{ lex.lemma }}
+                  </div>
+                  @if (lex.pronunciationIpa) {
+                    <div class="text-[11px] font-mono text-[var(--color-text-secondary)]">
+                      {{ lex.pronunciationIpa }}
+                    </div>
+                  }
+                </div>
+
+                <p class="text-sm font-semibold text-[var(--color-text-primary)]">
+                  {{ lex.translation }}
+                </p>
+
+                @if (lex.contextExample) {
+                  <p class="text-xs text-[var(--color-text-secondary)] italic" lang="es">
+                    «{{ lex.contextExample }}»
+                  </p>
+                }
+              </div>
+
+              <div class="pt-2 border-t border-[var(--color-border)]">
+                @if (lex.savedUserWordId) {
+                  <ll-badge tone="success">✓ {{ 'vocab.savedInDictBadge' | t }}</ll-badge>
+                } @else {
+                  <ll-button size="sm" variant="secondary" (clicked)="onSaveCuratedLexeme(lex)">
+                    + {{ 'vocab.saveToDictBtn' | t }}
+                  </ll-button>
+                }
+              </div>
+            </div>
+          </ll-card>
+        }
+      </div>
+    }
+  }
+</section>
