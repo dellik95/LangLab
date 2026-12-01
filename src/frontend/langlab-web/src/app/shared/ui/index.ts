@@ -1,5 +1,6 @@
 export { UiAlert } from './alert/ui-alert';
 export type { AlertTone } from './alert/ui-alert';
+export { AuthSplitLayout } from './auth-split-layout/auth-split-layout';
 export { UiBadge } from './badge/ui-badge';
 export type { BadgeTone } from './badge/ui-badge';
 export { UiButton } from './button/ui-button';
