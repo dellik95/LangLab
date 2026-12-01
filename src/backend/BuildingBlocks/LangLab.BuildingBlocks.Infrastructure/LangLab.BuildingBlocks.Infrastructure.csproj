@@ -17,4 +17,7 @@
     <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" />
     <PackageReference Include="OpenTelemetry.Instrumentation.Http" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\i18n\*.json" />
+  </ItemGroup>
 </Project>
