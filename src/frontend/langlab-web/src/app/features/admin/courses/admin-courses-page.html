@@ -1,0 +1,175 @@
+<section class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <h1 class="text-2xl font-bold text-[var(--color-text-primary)]">{{ 'admin.coursesTitle' | t }}</h1>
+    <ll-button variant="primary" (clicked)="openCreateForm()">
+      {{ 'admin.newCourse' | t }}
+    </ll-button>
+  </div>
+
+  @if (errorMessage(); as message) {
+    <ll-alert tone="error" [message]="message" [traceId]="traceId()" />
+  }
+
+  @if (showCreateForm()) {
+    <ll-card>
+      <form class="space-y-4" (submit)="onSubmit($event)" novalidate>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-semibold">
+            {{ (editingCourse() ? 'admin.editCourse' : 'admin.newCourse') | t }}
+          </h2>
+          <ll-button variant="ghost" size="sm" (clicked)="closeForm()">
+            {{ 'common.close' | t }}
+          </ll-button>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <ll-field [label]="'admin.courseTitle' | t" fieldId="course-title" [required]="true">
+            <input
+              id="course-title"
+              type="text"
+              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+              [formField]="courseForm.title"
+            />
+          </ll-field>
+
+          <ll-field [label]="'admin.courseSlug' | t" fieldId="course-slug" [required]="true">
+            <input
+              id="course-slug"
+              type="text"
+              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm read-only:opacity-60"
+              [formField]="courseForm.slug"
+            />
+          </ll-field>
+
+          <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="course-lang" [required]="true">
+            <select
+              id="course-lang"
+              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm disabled:opacity-60"
+              [formField]="courseForm.targetLanguage"
+            >
+              @for (lang of languageStore.languages(); track lang.code) {
+                <option [value]="lang.code">{{ lang.nativeName }} ({{ lang.code }})</option>
+              }
+              @if (languageStore.languages().length === 0) {
+                <option value="es">Español (es)</option>
+              }
+            </select>
+          </ll-field>
+
+          <ll-field [label]="'admin.courseLevel' | t" fieldId="course-level" [required]="true">
+            <select
+              id="course-level"
+              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+              [formField]="courseForm.levelCode"
+            >
+              @for (level of cefrLevels; track level) {
+                <option [value]="level">CEFR {{ level }}</option>
+              }
+            </select>
+          </ll-field>
+
+          <ll-field [label]="'admin.courseInstructionLocale' | t" fieldId="course-instruction">
+            <select
+              id="course-instruction"
+              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+              [formField]="courseForm.instructionLocale"
+            >
+              <option value="uk">Українська (uk)</option>
+              <option value="en">English (en)</option>
+            </select>
+          </ll-field>
+        </div>
+
+        <ll-field [label]="'admin.courseSummary' | t" fieldId="course-summary">
+          <textarea
+            id="course-summary"
+            rows="3"
+            class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+            [formField]="courseForm.summary"
+          ></textarea>
+        </ll-field>
+
+        <div class="flex justify-end gap-2">
+          <ll-button variant="secondary" (clicked)="closeForm()">
+            {{ 'common.cancel' | t }}
+          </ll-button>
+          <ll-button type="submit" variant="primary" [loading]="saving()">
+            {{ 'common.save' | t }}
+          </ll-button>
+        </div>
+      </form>
+    </ll-card>
+  }
+
+  <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+    <input
+      type="search"
+      class="w-full md:max-w-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-sm"
+      [value]="searchText()"
+      [placeholder]="'catalog.searchPlaceholder' | t"
+      [attr.aria-label]="'common.search' | t"
+      (input)="onSearchInput($event)"
+    />
+
+    <ll-pill-filter
+      [options]="statusOptions()"
+      [selected]="statusFilter()"
+      [ariaLabel]="'common.status' | t"
+      (selectedChange)="onStatusChange($event)"
+    />
+  </div>
+
+  <ll-data-table
+    [caption]="'admin.coursesTitle' | t"
+    [loading]="coursesResource.isLoading()"
+    [empty]="!coursesResource.isLoading() && items().length === 0"
+    [loadingLabel]="'common.loading' | t"
+    [emptyTitle]="'common.noResults' | t"
+    [page]="page()"
+    [totalPages]="totalPages()"
+    [prevLabel]="'common.back' | t"
+    [nextLabel]="'common.next' | t"
+    (pageChange)="onPageChange($event)"
+  >
+    <tr tableHeader>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.courseTitle' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.courseLevel' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.courseTargetLanguage' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'common.status' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold text-right">{{ 'common.actions' | t }}</th>
+    </tr>
+
+    <ng-container tableBody>
+      @for (course of items(); track course.id) {
+        <tr class="hover:bg-[var(--color-surface-canvas)]/70">
+          <td class="px-4 py-3">
+            <a
+              class="font-medium text-[var(--color-primary)] hover:underline"
+              [routerLink]="['/admin/courses', course.id]"
+            >
+              {{ course.title }}
+            </a>
+            <div class="text-xs text-[var(--color-text-secondary)]">
+              /{{ course.slug }} · {{ 'catalog.modulesCount' | t: { count: course.moduleCount } }} ·
+              {{ 'catalog.lessonsCount' | t: { count: course.lessonCount } }}
+            </div>
+          </td>
+          <td class="px-4 py-3">
+            <ll-badge tone="primary">{{ course.levelCode }}</ll-badge>
+          </td>
+          <td class="px-4 py-3 uppercase text-xs font-semibold">{{ course.targetLanguage }}</td>
+          <td class="px-4 py-3">
+            <ll-badge [tone]="statusTone(course.status)">
+              {{ statusLabelKey(course.status) | t }}
+            </ll-badge>
+          </td>
+          <td class="px-4 py-3 text-right space-x-2">
+            <ll-button variant="secondary" size="sm" (clicked)="openEditForm(course)">
+              {{ 'common.edit' | t }}
+            </ll-button>
+          </td>
+        </tr>
+      }
+    </ng-container>
+  </ll-data-table>
+</section>
