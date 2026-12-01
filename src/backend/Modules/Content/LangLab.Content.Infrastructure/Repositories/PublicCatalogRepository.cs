@@ -10,7 +10,7 @@ namespace LangLab.Content.Infrastructure.Repositories;
 
 public sealed class PublicCatalogRepository(
     ContentDbContext dbContext,
-    HybridCache cache) : IPublicCatalogRepository
+    HybridCache cache) : IPublicCatalogRepository, ILessonPlayerRepository
 {
     private static readonly HybridCacheEntryOptions CatalogCacheOptions = new()
     {
@@ -154,5 +154,32 @@ public sealed class PublicCatalogRepository(
             CatalogCacheOptions,
             tags: [ContentCacheKeys.CatalogTag],
             cancellationToken: cancellationToken);
+    }
+
+    public async Task<Domain.Entities.Course?> FindPublishedCourseContainingLessonAsync(
+        Guid lessonId,
+        CancellationToken cancellationToken = default)
+    {
+        var courseId = await (
+            from lesson in dbContext.Lessons.AsNoTracking()
+            join module in dbContext.Modules.AsNoTracking() on lesson.ModuleId equals module.Id
+            join course in dbContext.Courses.AsNoTracking() on module.CourseId equals course.Id
+            where lesson.Id == lessonId &&
+                  lesson.Status == PublicationStatus.Published &&
+                  module.Status == PublicationStatus.Published &&
+                  course.Status == PublicationStatus.Published
+            select (Guid?)course.Id).SingleOrDefaultAsync(cancellationToken);
+
+        if (!courseId.HasValue)
+        {
+            return null;
+        }
+
+        return await dbContext.Courses
+            .AsNoTracking()
+            .Where(c => c.Id == courseId.Value && c.Status == PublicationStatus.Published)
+            .Include(c => c.Modules.Where(m => m.Status == PublicationStatus.Published))
+                .ThenInclude(m => m.Lessons.Where(l => l.Status == PublicationStatus.Published))
+            .SingleOrDefaultAsync(cancellationToken);
     }
 }
