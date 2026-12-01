@@ -1,0 +1,55 @@
+namespace LangLab.Ai.Domain.Constants;
+
+public static class AiSchema
+{
+    public const string Name = "ai";
+    public const string MigrationsHistoryTable = "__EFMigrationsHistory";
+}
+
+public static class AiAgentKeys
+{
+    public const string Translator = "translator";
+    public const string Tutor = "tutor";
+}
+
+public static class AiErrorCodes
+{
+    public const string InvalidLanguagePair = "ai.invalid_language_pair";
+    public const string TextRequired = "ai.text_required";
+    public const string TextTooLong = "ai.text_too_long";
+    public const string AgentNotConfigured = "ai.agent_not_configured";
+    public const string UnresolvedPromptPlaceholder = "ai.unresolved_prompt_placeholder";
+    public const string QuotaExceeded = "ai.quota_exceeded";
+    public const string MonthlySpendCapExceeded = "ai.monthly_spend_cap_exceeded";
+    public const string ContentModerated = "ai.content_moderated";
+    public const string PromptInjectionBlocked = "ai.prompt_injection_blocked";
+    public const string SchemaValidationFailed = "ai.schema_validation_failed";
+    public const string ProviderTimeout = "ai.provider_timeout";
+    public const string ProviderRateLimited = "ai.provider_rate_limited";
+    public const string ProviderUnavailable = "ai.provider_unavailable";
+    public const string NonEuRegionRejected = "ai.non_eu_region_rejected";
+    public const string TranslationNotFound = "ai.translation_not_found";
+    public const string ReportValidationFailed = "ai.report_validation_failed";
+}
+
+public static class AiLimits
+{
+    public const int AgentKeyMaxLength = 64;
+    public const int ProviderMaxLength = 64;
+    public const int ModelMaxLength = 128;
+    public const int VersionMaxLength = 32;
+    public const int RequestIdMaxLength = 128;
+    public const int BucketMaxLength = 32;
+    public const int TraceIdMaxLength = 128;
+    public const int LanguageCodeMaxLength = 16;
+    public const int LevelCodeMaxLength = 16;
+    public const int CurrencyMaxLength = 8;
+    public const int ErrorCodeMaxLength = 64;
+    public const int TranslationTextMaxLength = 500;
+    public const int TranslationContextMaxLength = 300;
+    public const int ReportReasonMaxLength = 500;
+    public const int ReportSnippetMaxLength = 500;
+    public const int DefaultMonthlyTokenLimit = 100_000;
+    public const decimal DefaultMonthlySpendCapUsd = 5.00m;
+    public const int DefaultTimeoutSeconds = 30;
+}

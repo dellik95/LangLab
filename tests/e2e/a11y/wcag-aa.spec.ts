@@ -93,7 +93,7 @@ test('Authenticated Student Dashboard and Progress page pass WCAG 2.1 AA in Ligh
       document.documentElement.setAttribute('data-theme', t.toLowerCase());
     }, theme);
 
-    for (const routePath of ['/app', '/app/progress', '/app/practice', '/app/learning-path', '/app/vocabulary']) {
+    for (const routePath of ['/app', '/app/progress', '/app/practice', '/app/learning-path', '/app/vocabulary', '/app/ai-tutor']) {
       await page.goto(routePath, { waitUntil: 'networkidle' });
       await page.waitForSelector('h1', { timeout: 10000 });
 

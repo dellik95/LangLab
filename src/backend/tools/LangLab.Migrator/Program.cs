@@ -1,3 +1,5 @@
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Infrastructure.Runtime;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Persistence;
@@ -86,6 +88,22 @@ try
         if (seededLexemes > 0)
         {
             Console.WriteLine($"Seeded {seededLexemes} Spanish lexemes into the vocabulary bank.");
+        }
+    }
+
+    Console.WriteLine("Applying AI module migrations...");
+    var aiOptions = new DbContextOptionsBuilder<AiDbContext>()
+        .UseSqlServer(connectionString, sql =>
+            sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name))
+        .Options;
+
+    await using (var aiDb = new AiDbContext(aiOptions))
+    {
+        await aiDb.Database.MigrateAsync();
+        var seededAgents = await AiAgentSeeder.SeedAsync(aiDb);
+        if (seededAgents > 0)
+        {
+            Console.WriteLine($"Seeded {seededAgents} AI agent configuration(s).");
         }
     }
 
