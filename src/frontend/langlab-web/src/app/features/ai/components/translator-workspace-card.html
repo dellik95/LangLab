@@ -1,62 +1,44 @@
 <ll-card padding="lg">
   <div class="space-y-5">
-    <!-- Top Language Pair & CEFR Level Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
-        <select
-          [value]="sourceLanguage()"
-          (change)="onSourceLangChange($event)"
-          [attr.aria-label]="'ai.sourceLangLabel' | t"
-          class="flex-1 min-w-[130px] max-w-[220px] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3.5 py-2.5 text-sm font-bold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none cursor-pointer"
-        >
-          @for (code of sourceOptions(); track code) {
-            <option [value]="code" [selected]="code === sourceLanguage()">{{ langLabelKey(code) | t }}</option>
-          }
-        </select>
+    <!-- Clean Aligned 2-Panel Language Selector Bar (matches ai-translator-uk.png) -->
+    <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-3">
+      <select
+        [value]="sourceLanguage()"
+        (change)="onSourceLangChange($event)"
+        [attr.aria-label]="'ai.sourceLangLabel' | t"
+        class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none cursor-pointer"
+      >
+        @for (code of sourceOptions(); track code) {
+          <option [value]="code" [selected]="code === sourceLanguage()">{{ langLabelKey(code) | t }}</option>
+        }
+      </select>
 
-        <button
-          type="button"
-          (click)="swapRequested.emit()"
-          [attr.aria-label]="'ai.swapLanguages' | t"
-          [title]="'ai.swapLanguages' | t"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-primary-on-soft)] hover:bg-[var(--color-primary-soft)] transition-colors cursor-pointer shrink-0"
-        >
-          <span aria-hidden="true" class="text-base font-bold">⇄</span>
-        </button>
+      <button
+        type="button"
+        (click)="swapRequested.emit()"
+        [attr.aria-label]="'ai.swapLanguages' | t"
+        [title]="'ai.swapLanguages' | t"
+        class="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-primary-on-soft)] hover:bg-[var(--color-primary-soft)] transition-colors cursor-pointer shrink-0"
+      >
+        <ll-icon name="swap" [size]="17" />
+      </button>
 
-        <select
-          [value]="targetLanguage()"
-          (change)="onTargetLangChange($event)"
-          [attr.aria-label]="'ai.targetLangLabel' | t"
-          class="flex-1 min-w-[130px] max-w-[220px] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3.5 py-2.5 text-sm font-bold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none cursor-pointer"
-        >
-          @for (code of targetOptions(); track code) {
-            <option [value]="code" [selected]="code === targetLanguage()">{{ langLabelKey(code) | t }}</option>
-          }
-        </select>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <label class="text-xs font-semibold text-[var(--color-text-secondary)]" for="ai-cefr-select">
-          CEFR
-        </label>
-        <select
-          id="ai-cefr-select"
-          [value]="levelCode()"
-          (change)="onLevelChange($event)"
-          class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-2 text-xs font-extrabold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none cursor-pointer"
-        >
-          @for (lvl of levels; track lvl) {
-            <option [value]="lvl" [selected]="lvl === levelCode()">{{ lvl }}</option>
-          }
-        </select>
-      </div>
+      <select
+        [value]="targetLanguage()"
+        (change)="onTargetLangChange($event)"
+        [attr.aria-label]="'ai.targetLangLabel' | t"
+        class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none cursor-pointer"
+      >
+        @for (code of targetOptions(); track code) {
+          <option [value]="code" [selected]="code === targetLanguage()">{{ langLabelKey(code) | t }}</option>
+        }
+      </select>
     </div>
 
-    <!-- Two-panel Translator Grid -->
+    <!-- Two-Panel Translator Grid -->
     <div class="grid gap-5 lg:grid-cols-2">
       <!-- Source Input Panel -->
-      <div class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 min-h-[190px] focus-within:border-[var(--color-primary)] transition-colors">
+      <div class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-5 min-h-[196px] focus-within:border-[var(--color-primary)] transition-colors">
         <textarea
           [value]="sourceText()"
           (input)="onSourceInput($event)"
@@ -66,10 +48,10 @@
           [placeholder]="'ai.inputPlaceholder' | t"
           maxlength="500"
           rows="5"
-          class="w-full flex-1 resize-none bg-transparent text-base font-medium text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none leading-relaxed"
+          class="w-full flex-1 resize-none bg-transparent text-base font-semibold text-[var(--color-text-primary)] placeholder:font-normal placeholder:text-[var(--color-text-secondary)] focus:outline-none leading-relaxed"
         ></textarea>
 
-        <div class="flex items-center justify-between gap-2 pt-3 border-t border-[var(--color-border)]/70">
+        <div class="flex items-center justify-between gap-2 pt-3">
           <div class="flex items-center gap-2">
             @if (sourceLanguage() === 'es' && sourceText().trim().length > 0) {
               <ll-speak-button [text]="sourceText()" size="sm" />
@@ -78,18 +60,12 @@
               <button
                 type="button"
                 (click)="clearInput()"
-                class="text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
               >
-                {{ 'ai.clearBtn' | t }}
+                <ll-icon name="x" [size]="13" />
+                <span>{{ 'ai.clearBtn' | t }}</span>
               </button>
             }
-            <button
-              type="button"
-              (click)="showContext.set(!showContext())"
-              class="text-xs font-semibold text-[var(--color-primary-on-soft)] hover:underline cursor-pointer"
-            >
-              {{ showContext() ? ('ai.hideContext' | t) : ('ai.addContext' | t) }}
-            </button>
           </div>
 
           <span
@@ -102,9 +78,9 @@
         </div>
       </div>
 
-      <!-- Translated Output Panel -->
+      <!-- Translated Output Panel (soft lavender surface matching design mockups) -->
       <div
-        class="flex flex-col justify-between rounded-2xl border border-[var(--color-primary)]/25 bg-[var(--color-primary-soft)]/55 p-4 min-h-[190px]"
+        class="flex flex-col justify-between rounded-2xl border border-[var(--color-primary)]/20 bg-[var(--color-primary-soft)]/70 p-5 min-h-[196px]"
         aria-live="polite"
       >
         <div class="space-y-2.5 flex-1">
@@ -126,33 +102,19 @@
               {{ res.translation }}
             </p>
           } @else {
-            <p class="text-sm text-[var(--color-text-secondary)] py-2 leading-relaxed">
+            <p class="text-sm text-[var(--color-text-secondary)] py-1 leading-relaxed">
               {{ 'ai.outputPlaceholder' | t }}
             </p>
           }
         </div>
 
         @if (result(); as res) {
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--color-border)]/60">
-            <div class="flex items-center gap-2">
-              @if (res.targetLanguage === 'es') {
-                <ll-speak-button [text]="res.translation" size="sm" />
-              }
-              <button
-                type="button"
-                (click)="copyTranslation()"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-2.5 py-1.5 text-xs font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
-              >
-                <span aria-hidden="true">{{ copied() ? '✓' : '📋' }}</span>
-                <span>{{ copied() ? ('ai.copiedBtn' | t) : ('ai.copyBtn' | t) }}</span>
-              </button>
-            </div>
-
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3">
             <button
               type="button"
               [disabled]="savingWord() || savedMainPhrase()"
               (click)="saveMainPhraseRequested.emit()"
-              class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer disabled:opacity-70"
+              class="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer disabled:opacity-75"
               [class.bg-[var(--color-success-soft)]]="savedMainPhrase()"
               [class.text-[var(--color-success-text)]]="savedMainPhrase()"
               [class.bg-[var(--color-surface-card)]]="!savedMainPhrase()"
@@ -160,29 +122,30 @@
               [class.border-[var(--color-border)]]="!savedMainPhrase()"
               [class.text-[var(--color-primary-on-soft)]]="!savedMainPhrase()"
             >
-              <span>{{ savedMainPhrase() ? ('✓ ' + ('vocab.savedInDictBadge' | t)) : ('+ ' + ('vocab.saveToDictBtn' | t)) }}</span>
+              <ll-icon [name]="savedMainPhrase() ? 'check' : 'plus'" [size]="14" />
+              <span>{{ savedMainPhrase() ? ('vocab.savedInDictBadge' | t) : ('vocab.saveToDictBtn' | t) }}</span>
             </button>
+
+            <div class="flex items-center gap-2">
+              @if (res.targetLanguage === 'es') {
+                <ll-speak-button [text]="res.translation" size="sm" />
+              }
+              <button
+                type="button"
+                (click)="copyTranslation()"
+                [attr.aria-label]="copied() ? ('ai.copiedBtn' | t) : ('ai.copyBtn' | t)"
+                [title]="copied() ? ('ai.copiedBtn' | t) : ('ai.copyBtn' | t)"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-surface-card)] border border-[var(--color-border)] text-[var(--color-primary-on-soft)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
+              >
+                <ll-icon [name]="copied() ? 'check' : 'copy'" [size]="15" />
+              </button>
+            </div>
           </div>
         }
       </div>
     </div>
 
-    <!-- Optional Context Input -->
-    @if (showContext()) {
-      <div>
-        <input
-          type="text"
-          [value]="contextText()"
-          (input)="onContextInput($event)"
-          maxlength="300"
-          [placeholder]="'ai.contextPlaceholder' | t"
-          [attr.aria-label]="'ai.contextLabel' | t"
-          class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3.5 py-2.5 text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:border-[var(--color-primary)] focus:outline-none"
-        />
-      </div>
-    }
-
-    <!-- Action Bar -->
+    <!-- Clean Action Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3">
       <span class="text-xs text-[var(--color-text-secondary)]">
         {{ 'ai.shortcutHint' | t }}
@@ -190,9 +153,10 @@
       <ll-button
         variant="primary"
         [disabled]="!canTranslate()"
-        (click)="translateRequested.emit()"
+        (clicked)="translateRequested.emit()"
       >
-        <span>✨ {{ translating() ? ('ai.translating' | t) : ('ai.translateBtn' | t) }}</span>
+        <ll-icon name="sparkles" [size]="15" />
+        <span>{{ translating() ? ('ai.translating' | t) : ('ai.translateBtn' | t) }}</span>
       </ll-button>
     </div>
   </div>

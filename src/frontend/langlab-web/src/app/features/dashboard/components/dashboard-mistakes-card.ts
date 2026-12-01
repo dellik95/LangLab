@@ -3,12 +3,12 @@ import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { MistakesApiService } from '../../../core/practice/mistakes-api.service';
-import { UiBadge, UiButton, UiCard, UiLink } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon, UiLink } from '../../../shared/ui';
 
 @Component({
   selector: 'll-dashboard-mistakes-card',
   host: { class: 'block' },
-  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiLink],
+  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiIcon, UiLink],
   template: `
     @if (queue(); as data) {
       @if (data.recommendMicroSession) {
@@ -16,10 +16,10 @@ import { UiBadge, UiButton, UiCard, UiLink } from '../../../shared/ui';
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-start gap-4 min-w-0 flex-1">
               <span
-                class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-xl"
+                class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]"
                 aria-hidden="true"
               >
-                🎯
+                <ll-icon name="target" [size]="22" />
               </span>
               <div class="min-w-0 space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
@@ -44,7 +44,8 @@ import { UiBadge, UiButton, UiCard, UiLink } from '../../../shared/ui';
                   [loading]="starting()"
                   (clicked)="startMicroSession()"
                 >
-                  <span>⚡ {{ 'ux.startMicroSessionCta' | t }}</span>
+                  <ll-icon name="bolt" [size]="15" />
+                  <span>{{ 'ux.startMicroSessionCta' | t }}</span>
                 </ll-button>
               }
               <ll-link to="/app/practice/mistakes" variant="secondary" size="sm">
