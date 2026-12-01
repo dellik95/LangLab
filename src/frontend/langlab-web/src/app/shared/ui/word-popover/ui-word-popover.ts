@@ -2,6 +2,7 @@ import { Component, ElementRef, inject, input, output } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LexemeLookupDto } from '../../../core/vocabulary/word-lookup.service';
 import { UiBadge } from '../badge/ui-badge';
+import { UiIcon } from '../icon/ui-icon';
 import { UiSpeakButton } from '../speak-button/ui-speak-button';
 
 @Component({
@@ -11,7 +12,7 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
     '(document:keydown.escape)': 'onEscape()',
     '(document:mousedown)': 'onDocumentClick($event)',
   },
-  imports: [TranslatePipe, UiBadge, UiSpeakButton],
+  imports: [TranslatePipe, UiBadge, UiIcon, UiSpeakButton],
   template: `
     <div
       role="dialog"
@@ -41,9 +42,9 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
           type="button"
           (click)="closed.emit()"
           [attr.aria-label]="'common.close' | t"
-          class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-xs text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] cursor-pointer shrink-0"
+          class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] cursor-pointer shrink-0"
         >
-          ×
+          <ll-icon name="x" [size]="14" />
         </button>
       </div>
 
@@ -85,8 +86,9 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
               [class.bg-[var(--color-primary)]]="!res.savedUserWordId"
               [class.text-white]="!res.savedUserWordId"
             >
+              <ll-icon [name]="res.savedUserWordId ? 'check' : 'plus'" [size]="13" />
               <span>
-                {{ res.savedUserWordId ? ('✓ ' + ('vocab.savedInDictBadge' | t)) : ('+ ' + ('vocab.saveToDictBtn' | t)) }}
+                {{ res.savedUserWordId ? ('vocab.savedInDictBadge' | t) : ('vocab.saveToDictBtn' | t) }}
               </span>
             </button>
           </div>

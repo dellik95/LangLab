@@ -1,20 +1,18 @@
 import { Component, computed, input, model, output, signal } from '@angular/core';
 import { TranslationLangCode, TranslationResultDto } from '../../../core/ai/ai.models';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiBadge, UiButton, UiCard, UiSpeakButton } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton } from '../../../shared/ui';
 
 @Component({
   selector: 'll-translator-workspace-card',
   host: { class: 'block' },
-  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiSpeakButton],
+  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton],
   templateUrl: './translator-workspace-card.html',
 })
 export class TranslatorWorkspaceCard {
   readonly sourceLanguage = model.required<TranslationLangCode>();
   readonly targetLanguage = model.required<TranslationLangCode>();
   readonly sourceText = model.required<string>();
-  readonly contextText = model<string>('');
-  readonly levelCode = model<string>('A1');
 
   readonly result = input<TranslationResultDto | null>(null);
   readonly isStale = input(false);
@@ -26,9 +24,7 @@ export class TranslatorWorkspaceCard {
   readonly swapRequested = output<void>();
   readonly saveMainPhraseRequested = output<void>();
 
-  protected readonly showContext = signal(false);
   protected readonly copied = signal(false);
-  protected readonly levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
   protected readonly charCount = computed(() => this.sourceText().length);
   protected readonly canTranslate = computed(
@@ -65,14 +61,6 @@ export class TranslatorWorkspaceCard {
 
   protected onSourceInput(event: Event): void {
     this.sourceText.set((event.target as HTMLTextAreaElement).value);
-  }
-
-  protected onContextInput(event: Event): void {
-    this.contextText.set((event.target as HTMLInputElement).value);
-  }
-
-  protected onLevelChange(event: Event): void {
-    this.levelCode.set((event.target as HTMLSelectElement).value);
   }
 
   protected onKeydown(event: KeyboardEvent): void {

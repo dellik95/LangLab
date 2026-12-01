@@ -31,19 +31,23 @@ public sealed class UserLearningContextReader(IdentityDbContext dbContext) : IUs
                 ? profile.ActiveTargetLanguage.Trim().ToLowerInvariant()
                 : DefaultLocales.Spanish;
 
-        var dailyMinutes = await dbContext.UserLanguageProfiles
+        var languageProfiles = await dbContext.UserLanguageProfiles
             .AsNoTracking()
             .Where(lp => lp.UserId == userId)
-            .Select(lp => new { TargetLanguage = lp.TargetLanguage.Value, lp.DailyMinutes })
+            .Select(lp => new { TargetLanguage = lp.TargetLanguage.Value, lp.DailyMinutes, lp.LevelCode })
             .ToListAsync(cancellationToken);
 
-        var matched = dailyMinutes.FirstOrDefault(lp =>
+        var matched = languageProfiles.FirstOrDefault(lp =>
             string.Equals(lp.TargetLanguage, activeLanguage, StringComparison.OrdinalIgnoreCase));
 
         var goalMinutes = matched is not null && matched.DailyMinutes > 0
             ? matched.DailyMinutes
             : DefaultDailyMinutes;
 
-        return new UserLearningContext(timezone, activeLanguage, goalMinutes);
+        var levelCode = !string.IsNullOrWhiteSpace(matched?.LevelCode)
+            ? matched.LevelCode.Trim().ToUpperInvariant()
+            : "A1";
+
+        return new UserLearningContext(timezone, activeLanguage, goalMinutes, levelCode);
     }
 }

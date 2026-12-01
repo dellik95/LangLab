@@ -1,54 +1,55 @@
 import { Component, input, output, signal } from '@angular/core';
 import { RelatedExpressionDto, TranslationResultDto } from '../../../core/ai/ai.models';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiBadge, UiButton, UiCard, UiSpeakButton } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton } from '../../../shared/ui';
 
 @Component({
   selector: 'll-translator-insights-panel',
   host: { class: 'block' },
-  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiSpeakButton],
+  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton],
   template: `
     @if (result(); as res) {
-      <div class="space-y-6">
-        <!-- Explanation & Grammar Breakdown Card -->
-        <ll-card padding="lg">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-                <span aria-hidden="true">ℹ️</span>
-                <span>{{ 'ai.explanationTitle' | t }}</span>
-              </h2>
-              <ll-badge tone="primary">CEFR {{ res.levelCode }}</ll-badge>
-            </div>
-
-            <p class="text-sm text-[var(--color-text-primary)] leading-relaxed">
-              {{ res.explanation }}
-            </p>
-
-            @if (res.grammarBreakdown.length > 0) {
-              <ul class="space-y-2 pt-2 border-t border-[var(--color-border)]">
-                @for (item of res.grammarBreakdown; track item.term) {
-                  <li class="flex flex-wrap items-baseline gap-2 text-sm">
-                    <span class="font-extrabold text-[var(--color-primary-on-soft)]" lang="es">{{ item.term }}</span>
-                    <span class="text-[var(--color-text-secondary)]">—</span>
-                    <span class="font-semibold text-[var(--color-text-primary)]">{{ item.meaning }}</span>
-                    @if (item.grammarNote) {
-                      <span class="text-xs text-[var(--color-text-secondary)]">({{ item.grammarNote }})</span>
-                    }
-                  </li>
-                }
-              </ul>
-            }
+      <div class="space-y-5">
+        <!-- Explanation & Grammar Breakdown (soft lavender tinted block matching ai-translator-uk.png) -->
+        <div class="rounded-2xl border border-[var(--color-primary)]/18 bg-[var(--color-primary-soft)]/50 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2.5">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-surface-card)] text-[var(--color-primary-on-soft)]">
+                <ll-icon name="info" [size]="16" />
+              </span>
+              <span>{{ 'ai.explanationTitle' | t }}</span>
+            </h2>
+            <ll-badge tone="primary">CEFR {{ res.levelCode }}</ll-badge>
           </div>
-        </ll-card>
 
-        <!-- Related Expressions & Usage Note Grid -->
-        <div class="grid gap-6 lg:grid-cols-2">
-          <!-- Related Expressions -->
+          <p class="text-sm text-[var(--color-text-primary)] leading-relaxed">
+            {{ res.explanation }}
+          </p>
+
+          @if (res.grammarBreakdown.length > 0) {
+            <ul class="space-y-2 pt-3 border-t border-[var(--color-primary)]/15">
+              @for (item of res.grammarBreakdown; track item.term) {
+                <li class="flex flex-wrap items-baseline gap-2 text-sm">
+                  <span class="font-extrabold text-[var(--color-primary-on-soft)]" lang="es">{{ item.term }}</span>
+                  <span class="text-[var(--color-text-secondary)]">—</span>
+                  <span class="font-semibold text-[var(--color-text-primary)]">{{ item.meaning }}</span>
+                  @if (item.grammarNote) {
+                    <span class="text-xs text-[var(--color-text-secondary)]">({{ item.grammarNote }})</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </div>
+
+        <!-- Related Expressions & Usage Note Grid (matches ai-translator-context-es.png) -->
+        <div class="grid gap-5 lg:grid-cols-2">
           <ll-card padding="lg">
             <div class="space-y-4">
-              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-                <span aria-hidden="true">💬</span>
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2.5">
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]">
+                  <ll-icon name="sparkles" [size]="15" />
+                </span>
                 <span>{{ 'ai.relatedTitle' | t }}</span>
               </h2>
 
@@ -79,13 +80,14 @@ import { UiBadge, UiButton, UiCard, UiSpeakButton } from '../../../shared/ui';
                         type="button"
                         [disabled]="savedExpressions().has(expr.expression)"
                         (click)="saveExpressionRequested.emit(expr)"
-                        class="shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-70"
+                        class="shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-75"
                         [class.bg-[var(--color-success-soft)]]="savedExpressions().has(expr.expression)"
                         [class.text-[var(--color-success-text)]]="savedExpressions().has(expr.expression)"
                         [class.bg-[var(--color-primary-soft)]]="!savedExpressions().has(expr.expression)"
                         [class.text-[var(--color-primary-on-soft)]]="!savedExpressions().has(expr.expression)"
                       >
-                        {{ savedExpressions().has(expr.expression) ? '✓' : '+ ' + ('vocab.saveToDictBtn' | t) }}
+                        <ll-icon [name]="savedExpressions().has(expr.expression) ? 'check' : 'plus'" [size]="12" />
+                        <span>{{ savedExpressions().has(expr.expression) ? ('vocab.savedInDictBadge' | t) : ('vocab.saveToDictBtn' | t) }}</span>
                       </button>
                     </li>
                   }
@@ -94,11 +96,12 @@ import { UiBadge, UiButton, UiCard, UiSpeakButton } from '../../../shared/ui';
             </div>
           </ll-card>
 
-          <!-- Usage Note & Examples -->
           <ll-card padding="lg">
             <div class="space-y-4">
-              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-                <span aria-hidden="true">💡</span>
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2.5">
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]">
+                  <ll-icon name="info" [size]="15" />
+                </span>
                 <span>{{ 'ai.usageNoteTitle' | t }}</span>
               </h2>
 
@@ -124,30 +127,33 @@ import { UiBadge, UiButton, UiCard, UiSpeakButton } from '../../../shared/ui';
           </ll-card>
         </div>
 
-        <!-- Metadata & Safety Report Footer (#115) -->
+        <!-- Minimal Metadata & Safety Report Footer (#115) -->
         <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--color-text-secondary)]">
             <div class="flex flex-wrap items-center gap-2">
+              <ll-icon name="shield" [size]="14" class="text-[var(--color-primary-on-soft)]" />
+              <span>{{ 'ai.euResidencyBadge' | t }}</span>
+              <span>·</span>
               <ll-badge tone="neutral">{{ res.model }}</ll-badge>
               <span>{{ res.promptVersion }}</span>
-              <span>·</span>
-              <span>🇪🇺 {{ 'ai.euResidencyBadge' | t }}</span>
               @if (res.fromIdempotentCache) {
                 <ll-badge tone="success">{{ 'ai.cachedBadge' | t }}</ll-badge>
               }
             </div>
 
             @if (reportSubmitted()) {
-              <span class="font-bold text-[var(--color-success-text)]">
-                ✓ {{ 'ai.reportSubmitted' | t }}
+              <span class="inline-flex items-center gap-1.5 font-bold text-[var(--color-success-text)]">
+                <ll-icon name="check" [size]="14" />
+                <span>{{ 'ai.reportSubmitted' | t }}</span>
               </span>
             } @else {
               <button
                 type="button"
                 (click)="showReportForm.set(!showReportForm())"
-                class="font-bold text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] transition-colors cursor-pointer"
               >
-                🚩 {{ 'ai.reportBtn' | t }}
+                <ll-icon name="flag" [size]="14" />
+                <span>{{ 'ai.reportBtn' | t }}</span>
               </button>
             }
           </div>

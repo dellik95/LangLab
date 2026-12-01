@@ -3,7 +3,8 @@ namespace LangLab.Identity.Contracts;
 public sealed record UserLearningContext(
     string Timezone,
     string ActiveTargetLanguage,
-    int DailyMinutes);
+    int DailyMinutes,
+    string LevelCode = "A1");
 
 public interface IUserLearningContextReader
 {
