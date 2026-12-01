@@ -1,0 +1,17 @@
+{
+  "name": "langlab-azure-pulumi",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pulumi/azure-native": "^3.0.0",
+    "@pulumi/pulumi": "^3.160.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
