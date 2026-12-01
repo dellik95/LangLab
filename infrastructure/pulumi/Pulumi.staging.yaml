@@ -1,0 +1,9 @@
+config:
+  azure-native:location: westeurope
+  langlab:environment: staging
+  langlab:apiImageTag: latest
+  langlab:webImageTag: latest
+  langlab:sqlSkuName: Basic
+  langlab:redisCapacity: "0"
+  langlab:minReplicas: "1"
+  langlab:maxReplicas: "2"
