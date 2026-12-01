@@ -1,25 +1,39 @@
 import { Component } from '@angular/core';
 import { Routes } from '@angular/router';
+import { APP_ROUTES } from '../../core/constants/app.constants';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { AdminUsersPage } from '../../features/admin/users/admin-users-page';
+import { UiCard } from '../../shared/ui';
 import { AdminShell } from './admin-shell';
 
 @Component({
-  selector: 'll-admin-home-placeholder',
+  selector: 'll-admin-overview-page',
+  imports: [TranslatePipe, UiCard],
   template: `
-    <section>
-      <h1 class="text-2xl font-bold">Admin Console</h1>
+    <section class="space-y-4">
+      <h1 class="text-2xl font-bold">{{ 'admin.overviewTitle' | t }}</h1>
+      <ll-card>
+        <p class="text-sm text-[var(--color-text-secondary)]">
+          {{ 'admin.overviewSubtitle' | t }}
+        </p>
+      </ll-card>
     </section>
   `,
 })
-class AdminHomePlaceholder {}
+class AdminOverviewPage {}
 
 export const ADMIN_ROUTES: Routes = [
   {
-    path: '',
+    path: APP_ROUTES.root,
     component: AdminShell,
     children: [
       {
-        path: '',
-        component: AdminHomePlaceholder,
+        path: APP_ROUTES.root,
+        component: AdminOverviewPage,
+      },
+      {
+        path: APP_ROUTES.users,
+        component: AdminUsersPage,
       },
     ],
   },
