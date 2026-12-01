@@ -1,13 +1,13 @@
 <div class="min-h-screen flex flex-col lg:flex-row bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
   >
     {{ 'common.skipToContent' | t }}
   </a>
 
-  <header class="lg:hidden flex items-center justify-between bg-[var(--color-admin-sidebar)] text-white px-4 h-14">
-    <a routerLink="/admin" class="font-extrabold">{{ 'nav.adminConsole' | t }}</a>
+  <header class="lg:hidden flex items-center justify-between bg-[var(--color-admin-sidebar)] text-white px-4 h-16">
+    <a routerLink="/admin"><ll-brand-logo theme="dark" /></a>
     <div class="flex items-center gap-2">
       <ll-locale-switcher />
       <button
@@ -15,7 +15,7 @@
         [attr.aria-expanded]="drawerOpen()"
         aria-controls="admin-sidebar-nav"
         (click)="toggleDrawer()"
-        class="rounded-lg border border-white/20 px-3 py-1 text-xs font-semibold cursor-pointer"
+        class="rounded-xl border border-white/20 px-3 py-1.5 text-xs font-semibold cursor-pointer"
       >
         {{ 'nav.menu' | t }}
       </button>
@@ -24,53 +24,75 @@
 
   <aside
     id="admin-sidebar-nav"
-    class="w-full lg:w-64 shrink-0 bg-[var(--color-admin-sidebar)] text-white p-4 flex-col justify-between gap-6"
+    class="w-full lg:w-64 shrink-0 bg-[var(--color-admin-sidebar)] text-white p-5 flex-col justify-between gap-6"
     [class.flex]="drawerOpen()"
     [class.hidden]="!drawerOpen()"
     [class.lg:flex]="true"
   >
-    <div class="space-y-6">
-      <a routerLink="/admin" class="hidden lg:flex items-center gap-2 text-lg font-extrabold text-white">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white text-sm font-bold">
-          LL
-        </span>
-        <span>{{ 'nav.adminConsole' | t }}</span>
+    <div class="space-y-7">
+      <a routerLink="/admin" class="hidden lg:block">
+        <ll-brand-logo theme="dark" [subtitle]="'nav.adminConsole' | t" />
       </a>
 
-      <nav [attr.aria-label]="'nav.adminConsole' | t" class="space-y-1 text-sm font-medium">
+      <nav [attr.aria-label]="'nav.adminConsole' | t" class="space-y-1.5 text-sm font-medium">
         <a
           routerLink="/admin"
-          routerLinkActive="bg-[var(--color-admin-sidebar-active)] text-white font-semibold"
+          routerLinkActive="bg-gradient-to-r from-[#6C5CE7] to-[#5B50E8] text-white font-semibold shadow-sm"
           [routerLinkActiveOptions]="{ exact: true }"
           (click)="closeDrawer()"
-          class="block px-3 py-2 rounded-xl text-indigo-100 hover:bg-[var(--color-admin-sidebar-active)] transition-colors"
+          class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-indigo-100 hover:bg-white/10 transition-colors"
         >
-          {{ 'nav.adminOverview' | t }}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span>{{ 'nav.adminOverview' | t }}</span>
         </a>
-        <a
-          routerLink="/admin/courses"
-          routerLinkActive="bg-[var(--color-admin-sidebar-active)] text-white font-semibold"
-          (click)="closeDrawer()"
-          class="block px-3 py-2 rounded-xl text-indigo-100 hover:bg-[var(--color-admin-sidebar-active)] transition-colors"
-        >
-          {{ 'nav.adminCourses' | t }}
-        </a>
+
         <a
           routerLink="/admin/users"
-          routerLinkActive="bg-[var(--color-admin-sidebar-active)] text-white font-semibold"
+          routerLinkActive="bg-gradient-to-r from-[#6C5CE7] to-[#5B50E8] text-white font-semibold shadow-sm"
           (click)="closeDrawer()"
-          class="block px-3 py-2 rounded-xl text-indigo-100 hover:bg-[var(--color-admin-sidebar-active)] transition-colors"
+          class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-indigo-100 hover:bg-white/10 transition-colors"
         >
-          {{ 'nav.adminUsers' | t }}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>{{ 'nav.adminUsers' | t }}</span>
+        </a>
+
+        <a
+          routerLink="/admin/courses"
+          routerLinkActive="bg-gradient-to-r from-[#6C5CE7] to-[#5B50E8] text-white font-semibold shadow-sm"
+          (click)="closeDrawer()"
+          class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-indigo-100 hover:bg-white/10 transition-colors"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>{{ 'nav.adminCourses' | t }}</span>
         </a>
       </nav>
     </div>
 
     <div class="space-y-3 pt-4 border-t border-white/10">
+      @if (sessionStore.user(); as adminUser) {
+        <div class="flex items-center gap-2.5 px-1">
+          <ll-user-avatar [name]="adminUser.displayName" size="sm" />
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-white truncate">{{ adminUser.displayName }}</p>
+            <p class="text-[11px] text-indigo-200 truncate">{{ 'admin.roleAdmin' | t }}</p>
+          </div>
+        </div>
+      }
       <a
         routerLink="/app"
         (click)="closeDrawer()"
-        class="block px-3 py-2 rounded-xl text-xs text-indigo-200 hover:bg-[var(--color-admin-sidebar-active)] transition-colors"
+        class="block px-3 py-2 rounded-xl text-xs text-indigo-200 hover:bg-white/10 transition-colors"
       >
         ← {{ 'nav.dashboard' | t }}
       </a>
@@ -80,7 +102,7 @@
           <button
             type="button"
             (click)="logout()"
-            class="rounded-lg px-2.5 py-1 text-xs font-semibold text-indigo-200 hover:bg-red-500/20 hover:text-red-200 cursor-pointer"
+            class="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-indigo-200 hover:bg-red-500/20 hover:text-red-200 cursor-pointer transition-colors"
           >
             {{ 'nav.logout' | t }}
           </button>

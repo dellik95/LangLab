@@ -5,7 +5,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Readonly<Record<ButtonVariant, string>> = {
   primary:
-    'bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)] shadow-sm',
+    'bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white hover:from-[var(--color-primary)] hover:to-[var(--color-primary-hover)] shadow-sm',
   secondary:
     'bg-[var(--color-surface-card)] text-[var(--color-text-primary)] border border-[var(--color-border)] hover:bg-[var(--color-primary-soft)]',
   ghost:
@@ -50,7 +50,7 @@ export class UiButton {
 
   protected readonly buttonClasses = computed(() => {
     const base =
-      'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+      'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
     const width = this.fullWidth() ? 'w-full' : '';
     return `${base} ${VARIANT_CLASSES[this.variant()]} ${SIZE_CLASSES[this.size()]} ${width}`.trim();
   });

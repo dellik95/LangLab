@@ -2,12 +2,15 @@ import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'll-selection-card',
+  host: {
+    class: 'block h-full',
+  },
   template: `
     <button
       type="button"
       [attr.aria-pressed]="selected()"
       (click)="toggled.emit()"
-      class="w-full text-left rounded-2xl border-2 p-4 transition-all cursor-pointer flex items-center justify-between gap-3"
+      class="w-full h-full text-left rounded-2xl border-2 p-4 transition-all cursor-pointer flex items-center justify-between gap-3"
       [class.border-[var(--color-primary)]]="selected()"
       [class.bg-[var(--color-primary-soft)]]="selected()"
       [class.border-[var(--color-border)]]="!selected()"
