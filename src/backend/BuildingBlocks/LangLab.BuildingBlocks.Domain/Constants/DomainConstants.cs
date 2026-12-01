@@ -29,6 +29,8 @@ public static class FieldNames
     public const string Title = "title";
     public const string Token = "token";
     public const string Consent = "consent";
+    public const string TargetStatus = "targetStatus";
+    public const string Position = "position";
 }
 
 public static class ErrorCodes
