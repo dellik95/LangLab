@@ -1,0 +1,111 @@
+name: CD Staging
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target deployment environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: cd-${{ inputs.environment || 'staging' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, Migrate & Deploy (${{ inputs.environment || 'staging' }})
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'staging' }}
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Azure OIDC login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Login to Azure Container Registry
+        run: az acr login --name "${{ vars.AZURE_ACR_NAME }}"
+
+      - name: Build and push immutable SHA-tagged images
+        run: |
+          ACR_SERVER="${{ vars.AZURE_ACR_NAME }}.azurecr.io"
+          docker build -f src/backend/LangLab.Api/Dockerfile -t "$ACR_SERVER/langlab-api:$IMAGE_TAG" .
+          docker build -f src/frontend/langlab-web/Dockerfile -t "$ACR_SERVER/langlab-web:$IMAGE_TAG" .
+          docker push "$ACR_SERVER/langlab-api:$IMAGE_TAG"
+          docker push "$ACR_SERVER/langlab-web:$IMAGE_TAG"
+
+      - name: Setup .NET 11 SDK for database migrator
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+          dotnet-quality: preview
+
+      - name: Run EF Core migrations before rollout (blocks deploy on failure)
+        env:
+          ConnectionStrings__DefaultConnection: ${{ secrets.STAGING_SQL_CONNECTION_STRING }}
+          BootstrapAdmin__Email: ${{ secrets.STAGING_BOOTSTRAP_ADMIN_EMAIL }}
+          BootstrapAdmin__Password: ${{ secrets.STAGING_BOOTSTRAP_ADMIN_PASSWORD }}
+          BootstrapAdmin__DisplayName: "LangLab Staging Admin"
+        run: dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release
+
+      - name: Capture previous healthy Container App revisions for rollback
+        id: prev
+        run: |
+          PREV_API=$(az containerapp revision list \
+            --name "${{ vars.AZURE_API_APP_NAME }}" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --query "[?properties.active].name | [0]" -o tsv)
+          echo "api_revision=$PREV_API" >> "$GITHUB_OUTPUT"
+
+      - name: Roll out immutable API and Web images to Azure Container Apps
+        run: |
+          ACR_SERVER="${{ vars.AZURE_ACR_NAME }}.azurecr.io"
+          az containerapp update \
+            --name "${{ vars.AZURE_API_APP_NAME }}" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --image "$ACR_SERVER/langlab-api:$IMAGE_TAG"
+          az containerapp update \
+            --name "${{ vars.AZURE_WEB_APP_NAME }}" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --image "$ACR_SERVER/langlab-web:$IMAGE_TAG"
+
+      - name: Post-deploy smoke test (/health/live, /health/ready, /api/languages)
+        id: smoke
+        run: |
+          API_URL="https://${{ vars.AZURE_API_FQDN }}"
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS "$API_URL/health/live" && curl -fsS "$API_URL/health/ready" && curl -fsS "$API_URL/api/languages" | grep -q '"es"'; then
+              echo "Smoke check passed on attempt $attempt"
+              exit 0
+            fi
+            echo "Smoke check attempt $attempt failed, retrying in 10s..."
+            sleep 10
+          done
+          echo "Smoke check failed after 5 attempts."
+          exit 1
+
+      - name: Automatic rollback on smoke failure
+        if: failure() && steps.prev.outputs.api_revision != ''
+        run: |
+          echo "Rolling back API traffic to previous revision ${{ steps.prev.outputs.api_revision }}"
+          az containerapp ingress traffic set \
+            --name "${{ vars.AZURE_API_APP_NAME }}" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --revision-weight "${{ steps.prev.outputs.api_revision }}=100"
