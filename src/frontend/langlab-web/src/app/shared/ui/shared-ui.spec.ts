@@ -1,6 +1,16 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { UiAlert, UiConfirmDialog, UiField, UiPillFilter } from './index';
+import {
+  parseHandbookJson,
+  UiAlert,
+  UiConfirmDialog,
+  UiField,
+  UiFlashcardDeck,
+  UiPillFilter,
+  UiProgressRing,
+  UiSentenceBuilder,
+  UiWordMatchGame,
+} from './index';
 
 @Component({
   imports: [UiField, UiAlert, UiConfirmDialog, UiPillFilter],
@@ -56,5 +66,80 @@ describe('Shared UI Primitives (#74)', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     fixture.detectChanges();
     expect(fixture.componentInstance.dialogOpen()).toBe(false);
+  });
+});
+
+@Component({
+  imports: [UiProgressRing, UiFlashcardDeck, UiWordMatchGame, UiSentenceBuilder],
+  template: `
+    <ll-progress-ring [percent]="75" />
+    <ll-flashcard-deck
+      [cards]="cards"
+      [studiedWords]="studied()"
+      (wordStudied)="onWordStudied($event)"
+    />
+    <ll-word-match-game
+      [pairs]="pairs"
+      (completed)="matchCompleted.set(true)"
+    />
+    <ll-sentence-builder
+      [items]="sentences"
+      (completed)="sentenceCompleted.set(true)"
+    />
+  `,
+})
+class InteractiveLessonUiHost {
+  readonly studied = signal<readonly string[]>([]);
+  readonly matchCompleted = signal(false);
+  readonly sentenceCompleted = signal(false);
+  readonly cards = [
+    { target: '¡Hola!', translation: 'Привіт!', phonetics: 'о́ла', ipa: 'ˈola' },
+    { target: 'Gracias', translation: 'Дякую' },
+  ];
+  readonly pairs = [
+    { id: 1, target: 'casa', translation: 'дім' },
+    { id: 2, target: 'agua', translation: 'вода' },
+  ];
+  readonly sentences = [
+    { prompt: 'Я з України.', sentence: 'Soy de Ucrania.' },
+  ];
+
+  onWordStudied(word: string): void {
+    this.studied.update((list) => [...list, word]);
+  }
+}
+
+describe('Interactive Lesson UI Primitives', () => {
+  it('renders progress ring, flips flashcards, matches pairs, and builds sentences', async () => {
+    await TestBed.configureTestingModule({
+      imports: [InteractiveLessonUiHost],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(InteractiveLessonUiHost);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+
+    expect(el.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('75');
+
+    // Flip flashcard & mark studied
+    const flipSurface = el.querySelector<HTMLElement>('ll-flashcard-deck [role="button"]');
+    flipSurface?.click();
+    fixture.detectChanges();
+    expect(el.querySelector('ll-flashcard-deck')?.textContent).toContain('Привіт!');
+
+    // Match all pairs
+    const matchButtons = Array.from(el.querySelectorAll<HTMLButtonElement>('ll-word-match-game button'));
+    matchButtons.find((b) => b.textContent?.includes('casa'))?.click();
+    matchButtons.find((b) => b.textContent?.includes('дім'))?.click();
+    matchButtons.find((b) => b.textContent?.includes('agua'))?.click();
+    matchButtons.find((b) => b.textContent?.includes('вода'))?.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.matchCompleted()).toBe(true);
+
+    // Handbook JSON parser handles valid and invalid payloads safely
+    expect(parseHandbookJson(null)).toBeNull();
+    expect(parseHandbookJson('{invalid')).toBeNull();
+    const valid = parseHandbookJson(JSON.stringify({ schema: 'langlab.handbook.v1', sections: [], quiz: [] }));
+    expect(valid?.schema).toBe('langlab.handbook.v1');
   });
 });

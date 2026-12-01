@@ -12,7 +12,9 @@ import {
   UiButton,
   UiConfirmDialog,
   UiDataTable,
+  UiPageHeader,
   UiPillFilter,
+  UiStatCard,
   UserAvatar,
 } from '../../../shared/ui';
 import {
@@ -38,7 +40,9 @@ interface PendingUserAction {
     UiButton,
     UiConfirmDialog,
     UiDataTable,
+    UiPageHeader,
     UiPillFilter,
+    UiStatCard,
     UserAvatar,
   ],
   templateUrl: './admin-users-page.html',
@@ -74,6 +78,10 @@ export class AdminUsersPage {
 
   protected readonly items = computed(() => this.usersResource.value()?.items ?? []);
   protected readonly totalPages = computed(() => this.usersResource.value()?.totalPages ?? 1);
+  protected readonly totalUsersCount = computed(() => this.usersResource.value()?.totalCount ?? 0);
+  protected readonly activeCount = computed(() => this.items().filter((u) => u.status === 'Active').length);
+  protected readonly pendingCount = computed(() => this.items().filter((u) => u.status === 'Pending').length);
+  protected readonly adminCount = computed(() => this.items().filter((u) => u.role === IDENTITY_ROLES.administrator).length);
 
   protected readonly confirmMessage = computed(() => {
     const action = this.pendingAction();

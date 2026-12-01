@@ -20,6 +20,9 @@ public static class ContentLimits
     public const int SourceKeyMaxLength = 256;
     public const int SourceHashMaxLength = 128;
     public const int InitialPosition = 1;
+    public const int MinProgressPercent = 0;
+    public const int MaxProgressPercent = 100;
+    public const int MaxProgressStateJsonLength = 65536;
 }
 
 public static class SpanishLanguageSeed

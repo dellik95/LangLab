@@ -1,32 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { SessionCoordinator } from '../../core/session/session-coordinator.service';
-import { SessionStore } from '../../core/session/session.store';
-import { BrandLogo, LocaleSwitcher, UserAvatar } from '../../shared/ui';
+import { UiAppShell, UiLink } from '../../shared/ui';
 
 @Component({
   selector: 'll-admin-shell',
-  imports: [BrandLogo, LocaleSwitcher, RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe, UserAvatar],
+  imports: [TranslatePipe, UiAppShell, UiLink],
   templateUrl: './admin-shell.html',
-  host: {
-    '(document:keydown.escape)': 'closeDrawer()',
-  },
 })
-export class AdminShell {
-  protected readonly sessionStore = inject(SessionStore);
-  private readonly sessionCoordinator = inject(SessionCoordinator);
-  protected readonly drawerOpen = signal(false);
-
-  protected toggleDrawer(): void {
-    this.drawerOpen.update((v) => !v);
-  }
-
-  protected closeDrawer(): void {
-    this.drawerOpen.set(false);
-  }
-
-  protected logout(): void {
-    void this.sessionCoordinator.logout();
-  }
-}
+export class AdminShell {}
