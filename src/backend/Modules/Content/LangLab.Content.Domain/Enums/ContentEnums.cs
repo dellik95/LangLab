@@ -19,3 +19,19 @@ public enum ImportEntityType
     Module = 1,
     Lesson = 2
 }
+
+public enum LearningActivityKind
+{
+    LessonStudy = 0,
+    LessonCompleted = 1,
+    PracticeCompleted = 2,
+    DailyGoalMet = 3
+}
+
+public enum XpEventType
+{
+    LessonCompleted = 0,
+    PracticeCompleted = 1,
+    SrsSessionCompleted = 2,
+    DailyGoalMet = 3
+}
