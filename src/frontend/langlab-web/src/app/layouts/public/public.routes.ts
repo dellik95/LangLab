@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
+import { VerifyEmailPage } from '../../features/auth/verify-email/verify-email-page';
 import { LandingPage } from '../../features/landing/landing-page';
 import { LegalPage } from '../../features/legal/legal-page';
 import { PublicShell } from './public-shell';
@@ -12,6 +13,10 @@ export const PUBLIC_ROUTES: Routes = [
       {
         path: APP_ROUTES.root,
         component: LandingPage,
+      },
+      {
+        path: `${APP_ROUTES.auth}/${APP_ROUTES.verifyEmail}`,
+        component: VerifyEmailPage,
       },
       {
         path: `${APP_ROUTES.legal}/${APP_ROUTES.privacy}`,
