@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201195355_MakeLearningActivityLessonIdNullable";
+    public override string LastMigrationId => "20261201200304_AddLearningPathLexemesAndSrs";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -167,6 +167,31 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("TargetLanguage", "Status", "LevelCode");
 
                 b.ToTable("Courses", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.CourseEnrollment", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("CourseId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("StartedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CourseId");
+
+                b.HasIndex("UserId", "CourseId")
+                    .IsUnique();
+
+                b.ToTable("CourseEnrollments", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.CourseModule", b =>
@@ -818,6 +843,38 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("LessonExercises", "content");
             });
 
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LessonLexeme", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ContextExample")
+                    .IsRequired()
+                    .HasMaxLength(600)
+                    .HasColumnType("nvarchar(600)");
+
+                b.Property<Guid>("LessonId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("LexemeId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Position")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("LexemeId");
+
+                b.HasIndex("LessonId", "LexemeId")
+                    .IsUnique();
+
+                b.HasIndex("LessonId", "Position");
+
+                b.ToTable("LessonLexemes", "content");
+            });
+
         modelBuilder.Entity("LangLab.Content.Domain.Entities.LessonProgress", b =>
             {
                 b.Property<Guid>("Id")
@@ -868,6 +925,102 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("LessonProgresses", "content");
             });
 
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.Lexeme", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("GrammarAttributesJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Lemma")
+                    .IsRequired()
+                    .HasMaxLength(160)
+                    .HasColumnType("nvarchar(160)");
+
+                b.Property<string>("LevelCode")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("NormalizedLemma")
+                    .IsRequired()
+                    .HasMaxLength(160)
+                    .HasColumnType("nvarchar(160)");
+
+                b.Property<string>("PartOfSpeech")
+                    .IsRequired()
+                    .HasMaxLength(40)
+                    .HasColumnType("nvarchar(40)");
+
+                b.Property<string>("PronunciationIpa")
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("UpdatedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TargetLanguage", "NormalizedLemma", "PartOfSpeech")
+                    .IsUnique();
+
+                b.ToTable("Lexemes", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LexemeTranslation", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("InstructionLocale")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<Guid>("LexemeId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Notes")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("Translation")
+                    .IsRequired()
+                    .HasMaxLength(300)
+                    .HasColumnType("nvarchar(300)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("LexemeId", "InstructionLocale")
+                    .IsUnique();
+
+                b.ToTable("LexemeTranslations", "content");
+            });
+
         modelBuilder.Entity("LangLab.Content.Domain.Entities.UserLanguageStats", b =>
             {
                 b.Property<Guid>("Id")
@@ -912,6 +1065,180 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("UserLanguageStats", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.UserWord", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Example")
+                    .IsRequired()
+                    .HasMaxLength(600)
+                    .HasColumnType("nvarchar(600)");
+
+                b.Property<bool>("IsFavorite")
+                    .HasColumnType("bit");
+
+                b.Property<string>("Lemma")
+                    .IsRequired()
+                    .HasMaxLength(160)
+                    .HasColumnType("nvarchar(160)");
+
+                b.Property<string>("LevelCode")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<Guid?>("LexemeId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("PartOfSpeech")
+                    .IsRequired()
+                    .HasMaxLength(40)
+                    .HasColumnType("nvarchar(40)");
+
+                b.Property<string>("PronunciationIpa")
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<string>("SourceId")
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("SourceType")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("Topic")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("Translation")
+                    .IsRequired()
+                    .HasMaxLength(300)
+                    .HasColumnType("nvarchar(300)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("LexemeId");
+
+                b.HasIndex("UserId", "LexemeId")
+                    .IsUnique()
+                    .HasFilter("[LexemeId] IS NOT NULL");
+
+                b.HasIndex("UserId", "TargetLanguage", "CreatedAtUtc");
+
+                b.ToTable("UserWords", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.UserWordReviewState", b =>
+            {
+                b.Property<Guid>("UserWordId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("AlgorithmVersion")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<double>("Difficulty")
+                    .HasColumnType("float");
+
+                b.Property<DateTimeOffset>("DueAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<double>("IntervalDays")
+                    .HasColumnType("float");
+
+                b.Property<int>("Lapses")
+                    .HasColumnType("int");
+
+                b.Property<DateTimeOffset?>("LastReviewedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<int>("Repetitions")
+                    .HasColumnType("int");
+
+                b.Property<double>("Stability")
+                    .HasColumnType("float");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.HasKey("UserWordId");
+
+                b.HasIndex("DueAtUtc");
+
+                b.ToTable("UserWordReviewStates", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.WordReviewEvent", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("AlgorithmVersion")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<double>("NewIntervalDays")
+                    .HasColumnType("float");
+
+                b.Property<DateTimeOffset>("NextDueAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("PreviousDueAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Rating")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("RequestId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<DateTimeOffset>("ReviewedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("UserWordId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "RequestId")
+                    .IsUnique();
+
+                b.HasIndex("UserWordId", "ReviewedAtUtc");
+
+                b.ToTable("WordReviewEvents", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.XpTransaction", b =>
@@ -971,6 +1298,15 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("TargetLanguage")
                     .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.CourseEnrollment", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.Course", null)
+                    .WithMany()
+                    .HasForeignKey("CourseId")
+                    .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
 
@@ -1042,11 +1378,61 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
             });
 
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LessonLexeme", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.Lesson", null)
+                    .WithMany()
+                    .HasForeignKey("LessonId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("LangLab.Content.Domain.Entities.Lexeme", null)
+                    .WithMany("LessonLinks")
+                    .HasForeignKey("LexemeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
         modelBuilder.Entity("LangLab.Content.Domain.Entities.LessonProgress", b =>
             {
                 b.HasOne("LangLab.Content.Domain.Entities.Lesson", null)
                     .WithMany()
                     .HasForeignKey("LessonId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LexemeTranslation", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.Lexeme", null)
+                    .WithMany("Translations")
+                    .HasForeignKey("LexemeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.UserWord", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.Lexeme", null)
+                    .WithMany()
+                    .HasForeignKey("LexemeId")
+                    .OnDelete(DeleteBehavior.SetNull);
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.UserWordReviewState", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.UserWord", null)
+                    .WithOne("ReviewState")
+                    .HasForeignKey("LangLab.Content.Domain.Entities.UserWordReviewState", "UserWordId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.WordReviewEvent", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.UserWord", null)
+                    .WithMany()
+                    .HasForeignKey("UserWordId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
@@ -1073,6 +1459,18 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Attempts");
 
                 b.Navigation("Items");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.Lexeme", b =>
+            {
+                b.Navigation("LessonLinks");
+
+                b.Navigation("Translations");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.UserWord", b =>
+            {
+                b.Navigation("ReviewState");
             });
 #pragma warning restore 612, 618
     }

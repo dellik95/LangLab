@@ -17,9 +17,12 @@ public static class ApiTags
     public const string Catalog = "Catalog";
     public const string Progress = "Progress";
     public const string Practice = "Practice";
+    public const string LearningPath = "LearningPath";
+    public const string Vocabulary = "Vocabulary";
     public const string Speech = "Speech";
     public const string AdminCourses = "AdminCourses";
     public const string AdminExercises = "AdminExercises";
+    public const string AdminLexemes = "AdminLexemes";
     public const string AdminUsers = "AdminUsers";
 }
 
