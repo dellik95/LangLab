@@ -67,6 +67,10 @@
               <span>▶ {{ 'practice.resumeSessionCta' | t : { done: data.activeSessionAnswered, total: data.activeSessionTotal } }}</span>
             </ll-link>
           }
+
+          <ll-link to="/app/practice/mistakes" variant="white" size="md">
+            <span>🔁 {{ 'ux.mistakesPageTitle' | t }}</span>
+          </ll-link>
         </div>
       </div>
 

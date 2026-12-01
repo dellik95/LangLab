@@ -365,7 +365,11 @@
                     >
                       <div class="space-y-1 min-w-0 flex-1">
                         <div class="font-bold text-sm sm:text-base text-[var(--color-text-primary)] leading-snug">
-                          <ll-target-text [targetLanguage]="targetLanguage()">{{ ex.target }}</ll-target-text>
+                          <ll-interactive-text
+                            [text]="ex.target"
+                            [targetLanguage]="targetLanguage()"
+                            [lessonId]="lessonId()"
+                          />
                         </div>
                         @if (ex.translation) {
                           <div class="text-xs sm:text-sm text-[var(--color-text-secondary)]">

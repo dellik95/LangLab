@@ -6,6 +6,7 @@ import { WeeklyActivityDayDto } from '../../core/progress/progress.models';
 import { formatXpCount, StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
 import { UiBadge, UiCard, UiLink, UiStatCard } from '../../shared/ui';
+import { DashboardMistakesCard } from './components/dashboard-mistakes-card';
 
 interface ActivityBarView {
   readonly date: string;
@@ -21,7 +22,7 @@ interface ActivityBarView {
 
 @Component({
   selector: 'll-student-dashboard-page',
-  imports: [NgOptimizedImage, RouterLink, TranslatePipe, UiBadge, UiCard, UiLink, UiStatCard],
+  imports: [DashboardMistakesCard, NgOptimizedImage, RouterLink, TranslatePipe, UiBadge, UiCard, UiLink, UiStatCard],
   templateUrl: './student-dashboard-page.html',
 })
 export class StudentDashboardPage implements OnInit {
