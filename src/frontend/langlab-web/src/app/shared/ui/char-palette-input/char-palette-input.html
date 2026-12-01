@@ -1,0 +1,42 @@
+<div class="space-y-2">
+  @if (label()) {
+    <label [attr.for]="inputId()" class="block text-sm font-medium text-[var(--color-text-primary)]">
+      {{ label() }}
+    </label>
+  }
+
+  <input
+    #answerInput
+    [id]="inputId()"
+    type="text"
+    [attr.lang]="profile().code"
+    [attr.dir]="profile().writingDirection"
+    spellcheck="false"
+    autocomplete="off"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    (input)="onInput($event)"
+    class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-soft)]"
+  />
+
+  @if (specialChars().length > 0) {
+    <div
+      role="toolbar"
+      [attr.aria-label]="paletteAriaLabel()"
+      class="flex flex-wrap gap-1.5"
+    >
+      @for (ch of specialChars(); track ch) {
+        <button
+          type="button"
+          [attr.lang]="profile().code"
+          [attr.aria-label]="ch"
+          (mousedown)="$event.preventDefault()"
+          (click)="insertCharacter(ch)"
+          class="min-w-9 h-9 px-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-primary-soft)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
+        >
+          {{ ch }}
+        </button>
+      }
+    </div>
+  }
+</div>
