@@ -5,6 +5,7 @@ using LangLab.Identity.Application;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.AdminUsers;
 using LangLab.Identity.Application.PasswordRecovery;
+using LangLab.Identity.Application.Profile;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Application.Verification;
@@ -90,6 +91,7 @@ public static class DependencyInjection
         services.AddScoped<ISessionRepository, SessionRepository>();
         services.AddScoped<IPasswordRecoveryRepository, PasswordRecoveryRepository>();
         services.AddScoped<IAdminUserRepository, AdminUserRepository>();
+        services.AddScoped<IProfileRepository, ProfileRepository>();
         services.AddScoped<IIdentityOutboxProcessor, IdentityOutboxProcessor>();
         services.AddHostedService<IdentityOutboxBackgroundService>();
 
