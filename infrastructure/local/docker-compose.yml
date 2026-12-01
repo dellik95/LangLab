@@ -1,0 +1,56 @@
+name: langlab-local
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: langlab-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${LANGLAB_SQL_SA_PASSWORD:?LANGLAB_SQL_SA_PASSWORD is required (see .env.example)}"
+    ports:
+      - "${LANGLAB_SQL_PORT:-14333}:1433"
+    volumes:
+      - langlab-sql-data:/var/opt/mssql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" || /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\""
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  redis:
+    image: redis:7-alpine
+    container_name: langlab-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${LANGLAB_REDIS_PORT:-63799}:6379"
+    volumes:
+      - langlab-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: langlab-mailpit
+    ports:
+      - "${LANGLAB_MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${LANGLAB_MAILPIT_UI_PORT:-8025}:8025"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8025/livez"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  langlab-sql-data:
+    name: langlab-sql-data
+  langlab-redis-data:
+    name: langlab-redis-data
