@@ -1,0 +1,86 @@
+<div class="min-h-screen flex flex-col lg:flex-row bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
+  >
+    {{ 'common.skipToContent' | t }}
+  </a>
+
+  <header class="lg:hidden flex items-center justify-between bg-[var(--color-admin-sidebar)] text-white px-4 h-14">
+    <a routerLink="/admin" class="font-extrabold">{{ 'nav.adminConsole' | t }}</a>
+    <div class="flex items-center gap-2">
+      <ll-locale-switcher />
+      <button
+        type="button"
+        [attr.aria-expanded]="drawerOpen()"
+        aria-controls="admin-sidebar-nav"
+        (click)="toggleDrawer()"
+        class="rounded-lg border border-white/20 px-3 py-1 text-xs font-semibold cursor-pointer"
+      >
+        {{ 'nav.menu' | t }}
+      </button>
+    </div>
+  </header>
+
+  <aside
+    id="admin-sidebar-nav"
+    class="w-full lg:w-64 shrink-0 bg-[var(--color-admin-sidebar)] text-white p-4 flex-col justify-between gap-6"
+    [class.flex]="drawerOpen()"
+    [class.hidden]="!drawerOpen()"
+    [class.lg:flex]="true"
+  >
+    <div class="space-y-6">
+      <a routerLink="/admin" class="hidden lg:flex items-center gap-2 text-lg font-extrabold text-white">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white text-sm font-bold">
+          LL
+        </span>
+        <span>{{ 'nav.adminConsole' | t }}</span>
+      </a>
+
+      <nav [attr.aria-label]="'nav.adminConsole' | t" class="space-y-1 text-sm font-medium">
+        <a
+          routerLink="/admin"
+          routerLinkActive="bg-[var(--color-admin-sidebar-active)] text-white font-semibold"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeDrawer()"
+          class="block px-3 py-2 rounded-xl text-indigo-100 hover:bg-[var(--color-admin-sidebar-active)] transition-colors"
+        >
+          {{ 'nav.adminOverview' | t }}
+        </a>
+        <a
+          routerLink="/admin/courses"
+          routerLinkActive="bg-[var(--color-admin-sidebar-active)] text-white font-semibold"
+          (click)="closeDrawer()"
+          class="block px-3 py-2 rounded-xl text-indigo-100 hover:bg-[var(--color-admin-sidebar-active)] transition-colors"
+        >
+          {{ 'nav.adminCourses' | t }}
+        </a>
+        <a
+          routerLink="/admin/users"
+          routerLinkActive="bg-[var(--color-admin-sidebar-active)] text-white font-semibold"
+          (click)="closeDrawer()"
+          class="block px-3 py-2 rounded-xl text-indigo-100 hover:bg-[var(--color-admin-sidebar-active)] transition-colors"
+        >
+          {{ 'nav.adminUsers' | t }}
+        </a>
+      </nav>
+    </div>
+
+    <div class="space-y-3 pt-4 border-t border-white/10">
+      <a
+        routerLink="/app"
+        (click)="closeDrawer()"
+        class="block px-3 py-2 rounded-xl text-xs text-indigo-200 hover:bg-[var(--color-admin-sidebar-active)] transition-colors"
+      >
+        ← {{ 'nav.dashboard' | t }}
+      </a>
+      <div class="hidden lg:block">
+        <ll-locale-switcher />
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+    <router-outlet />
+  </main>
+</div>
