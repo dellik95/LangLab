@@ -67,6 +67,7 @@ export class AdminCourseEditorPage {
   protected readonly activeLessonModuleId = signal<string | null>(null);
   protected readonly editingLesson = signal<AdminLessonDetailDto | null>(null);
   protected readonly lessonToDelete = signal<AdminLessonDetailDto | null>(null);
+  protected readonly pendingCourseStatus = signal<PublicationStatusValue | null>(null);
 
   protected readonly saving = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
@@ -344,6 +345,33 @@ export class AdminCourseEditorPage {
     } catch (error: unknown) {
       this.handleError(error);
       this.lessonToDelete.set(null);
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  protected async confirmCourseStatusChange(): Promise<void> {
+    const course = this.course();
+    const targetStatus = this.pendingCourseStatus();
+    if (!course || !targetStatus || this.saving()) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+    try {
+      await firstValueFrom(
+        this.api.changeStatus(course.id, {
+          targetStatus,
+          expectedVersion: course.version,
+        }),
+      );
+      this.pendingCourseStatus.set(null);
+      this.courseResource.reload();
+    } catch (error: unknown) {
+      this.handleError(error);
+      this.pendingCourseStatus.set(null);
     } finally {
       this.saving.set(false);
     }

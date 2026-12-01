@@ -14,6 +14,7 @@ import {
   UiBadge,
   UiButton,
   UiCard,
+  UiConfirmDialog,
   UiDataTable,
   UiField,
   UiPillFilter,
@@ -47,6 +48,7 @@ interface CourseFormModel {
     UiBadge,
     UiButton,
     UiCard,
+    UiConfirmDialog,
     UiDataTable,
     UiField,
     UiPillFilter,
@@ -64,6 +66,10 @@ export class AdminCoursesPage {
   protected readonly page = signal(1);
   protected readonly showCreateForm = signal(false);
   protected readonly editingCourse = signal<AdminCourseSummaryDto | null>(null);
+  protected readonly pendingStatusChange = signal<{
+    course: AdminCourseSummaryDto;
+    targetStatus: PublicationStatusValue;
+  } | null>(null);
   protected readonly saving = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
@@ -176,6 +182,45 @@ export class AdminCoursesPage {
         return 'admin.statusArchived';
       default:
         return 'admin.statusDraft';
+    }
+  }
+
+  protected promptStatusChange(
+    course: AdminCourseSummaryDto,
+    targetStatus: PublicationStatusValue,
+  ): void {
+    this.pendingStatusChange.set({ course, targetStatus });
+  }
+
+  protected async confirmStatusChange(): Promise<void> {
+    const pending = this.pendingStatusChange();
+    if (!pending || this.saving()) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+
+    try {
+      await firstValueFrom(
+        this.api.changeStatus(pending.course.id, {
+          targetStatus: pending.targetStatus,
+          expectedVersion: pending.course.version,
+        }),
+      );
+      this.pendingStatusChange.set(null);
+      this.coursesResource.reload();
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
+        this.traceId.set(error.traceId);
+      } else {
+        this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      }
+      this.pendingStatusChange.set(null);
+    } finally {
+      this.saving.set(false);
     }
   }
 
