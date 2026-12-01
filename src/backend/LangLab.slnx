@@ -23,5 +23,8 @@
     <Project Path="LangLab.Api.Tests/LangLab.Api.Tests.csproj" />
     <Project Path="../../tests/architecture/LangLab.ArchitectureTests/LangLab.ArchitectureTests.csproj" />
   </Folder>
+  <Folder Name="/Tools/">
+    <Project Path="tools/LangLab.Migrator/LangLab.Migrator.csproj" />
+  </Folder>
   <Project Path="LangLab.Api/LangLab.Api.csproj" />
 </Solution>
