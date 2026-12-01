@@ -4,8 +4,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
+import { IDENTITY_ROLES, SessionStore } from './core/session/session.store';
 
-describe('App Shell Routing', () => {
+describe('App Shell Routing & Guards (#58, #68)', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
@@ -18,13 +19,56 @@ describe('App Shell Routing', () => {
     expect(harness.routeNativeElement?.textContent).toContain('LangLab');
   });
 
-  it('opens the lazy-loaded student shell on /app', async () => {
+  it('redirects unauthenticated guest from /app to /auth/login with returnUrl', async () => {
+    const store = TestBed.inject(SessionStore);
+    store.clearSession();
+
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/app');
+    expect(harness.routeNativeElement?.querySelector('form')).not.toBeNull();
+  });
+
+  it('opens student shell for authenticated student and blocks /admin', async () => {
+    const store = TestBed.inject(SessionStore);
+    store.setSession({
+      accessToken: 'jwt-student',
+      expiresAtUtc: '2099-01-01T00:00:00Z',
+      user: {
+        id: 'u1',
+        email: 'student@langlab.eu',
+        displayName: 'Student',
+        roles: [IDENTITY_ROLES.student],
+        uiLocale: 'uk',
+        activeTargetLanguage: 'es',
+        onboardingCompleted: true,
+      },
+    });
+
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/app');
     expect(harness.routeNativeElement?.textContent).toContain('Student Workspace');
+
+    // Non-admin attempting /admin is redirected back to /app
+    await harness.navigateByUrl('/admin');
+    expect(harness.routeNativeElement?.textContent).toContain('Student Workspace');
   });
 
-  it('opens the lazy-loaded admin shell on /admin', async () => {
+  it('opens admin shell for authenticated administrator', async () => {
+    const store = TestBed.inject(SessionStore);
+    store.setSession({
+      accessToken: 'jwt-admin',
+      expiresAtUtc: '2099-01-01T00:00:00Z',
+      user: {
+        id: 'a1',
+        email: 'admin@langlab.eu',
+        displayName: 'Admin',
+        roles: [IDENTITY_ROLES.administrator],
+        uiLocale: 'uk',
+        activeTargetLanguage: 'es',
+        onboardingCompleted: true,
+      },
+    });
+
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/admin');
     expect(harness.routeNativeElement?.textContent).toContain('Admin Console');
