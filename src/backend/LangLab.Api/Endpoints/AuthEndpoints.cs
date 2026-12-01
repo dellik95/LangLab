@@ -1,5 +1,6 @@
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
+using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Sessions;
@@ -61,6 +62,7 @@ public static class AuthEndpoints
             var outcome = await handler.HandleAsync(request, clientIp, ct);
             return outcome.ToHttpResult(httpContext, accepted => Results.Accepted(value: accepted));
         })
+        .RequireRateLimiting(RateLimitPolicies.PublicAuth)
         .WithName("RegisterUser")
         .WithTags(ApiTags.Auth)
         .Produces<RegisterAcceptedResponse>(StatusCodes.Status202Accepted)
@@ -89,6 +91,7 @@ public static class AuthEndpoints
             var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, accepted => Results.Accepted(value: accepted));
         })
+        .RequireRateLimiting(RateLimitPolicies.PublicAuth)
         .WithName("ResendVerification")
         .WithTags(ApiTags.Auth)
         .Produces<RegisterAcceptedResponse>(StatusCodes.Status202Accepted)
@@ -108,6 +111,7 @@ public static class AuthEndpoints
                 return Results.Ok(new AuthSessionResponse(pair.AccessToken, pair.AccessTokenExpiresAtUtc, pair.User));
             });
         })
+        .RequireRateLimiting(RateLimitPolicies.PublicAuth)
         .WithName("Login")
         .WithTags(ApiTags.Auth)
         .Produces<AuthSessionResponse>(StatusCodes.Status200OK)
