@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using LangLab.Ai.Infrastructure;
 using LangLab.Api.Constants;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
@@ -20,6 +21,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 builder.Services.AddBuildingBlocksInfrastructure();
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddContentModule(builder.Configuration);
+builder.Services.AddAiModule(builder.Configuration);
 
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
@@ -76,6 +78,7 @@ app.MapCatalogEndpoints();
 app.MapProgressEndpoints();
 app.MapPracticeEndpoints();
 app.MapVocabularyEndpoints();
+app.MapAiEndpoints();
 app.MapSpeechEndpoints();
 app.MapAuthEndpoints();
 app.MapProfileEndpoints();

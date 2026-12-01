@@ -1,0 +1,144 @@
+using LangLab.Ai.Domain.Entities;
+using LangLab.Ai.Domain.Enums;
+
+namespace LangLab.Ai.Application.Abstractions;
+
+public sealed record AgentRuntimeOverride(
+    string? Model,
+    string? SystemPromptTemplate,
+    IReadOnlyList<string>? EnabledTools,
+    float? Temperature,
+    int? MaxOutputTokens);
+
+public interface IAiGatewayOptions
+{
+    string Provider { get; }
+    string Region { get; }
+    bool EnforceEuResidency { get; }
+    int DefaultMonthlyTokenLimit { get; }
+    decimal DefaultMonthlySpendCapUsd { get; }
+    string DefaultModel { get; }
+    AgentRuntimeOverride? GetAgentOverride(string agentKey);
+}
+
+public sealed record AiProviderRequest(
+    string AgentKey,
+    string Model,
+    string SystemPrompt,
+    string UserPrompt,
+    string CorrelationId,
+    string InstructionLocale,
+    IReadOnlyList<string> EnabledTools,
+    float Temperature,
+    int MaxOutputTokens,
+    bool RequireJsonObject);
+
+public sealed record AiProviderResponse<TOutput>(
+    TOutput? TypedOutput,
+    string RawContent,
+    int InputTokens,
+    int OutputTokens,
+    string ProviderName,
+    string ModelName)
+    where TOutput : notnull;
+
+public enum AiProviderErrorKind
+{
+    TimedOut = 0,
+    RateLimited = 1,
+    Unavailable = 2,
+    Cancelled = 3
+}
+
+public sealed class AiProviderException(
+    AiProviderErrorKind kind,
+    string message,
+    int? retryAfterSeconds = null,
+    Exception? innerException = null) : Exception(message, innerException)
+{
+    public AiProviderErrorKind Kind { get; } = kind;
+    public int? RetryAfterSeconds { get; } = retryAfterSeconds;
+}
+
+public interface IAiChatProvider
+{
+    string ProviderName { get; }
+    Task<AiProviderResponse<TOutput>> CompleteStructuredAsync<TOutput>(
+        AiProviderRequest request,
+        CancellationToken cancellationToken = default)
+        where TOutput : notnull;
+}
+
+public sealed record ModerationDecision(
+    bool IsAllowed,
+    string? Category,
+    string? UserFriendlyMessage);
+
+public interface IAiContentModerator
+{
+    Task<ModerationDecision> ModerateInputAsync(string text, string instructionLocale, CancellationToken cancellationToken = default);
+    Task<ModerationDecision> ModerateOutputAsync(string text, string instructionLocale, CancellationToken cancellationToken = default);
+}
+
+public sealed record BudgetReservationResult(
+    BudgetReservationStatus Status,
+    UsageReservation? Reservation,
+    string? CachedResultJson,
+    int RetryAfterSeconds = 60);
+
+public enum BudgetReservationStatus
+{
+    Reserved = 0,
+    IdempotentReplay = 1,
+    InProgressDuplicate = 2,
+    TokenQuotaExceeded = 3,
+    SpendCapExceeded = 4
+}
+
+public interface IAiRepository
+{
+    Task<AgentVersion?> GetActiveAgentVersionAsync(string agentKey, CancellationToken cancellationToken = default);
+    Task<AiQuota> GetOrCreateQuotaAsync(
+        Guid userId,
+        string agentKey,
+        string periodKey,
+        int defaultTokenLimit,
+        decimal defaultSpendCapUsd,
+        DateTimeOffset nowUtc,
+        CancellationToken cancellationToken = default);
+
+    Task<BudgetReservationResult> TryReserveBudgetAsync(
+        Guid userId,
+        string requestId,
+        string agentKey,
+        string periodKey,
+        int estimatedTokens,
+        decimal estimatedCostUsd,
+        int defaultTokenLimit,
+        decimal defaultSpendCapUsd,
+        string traceId,
+        DateTimeOffset nowUtc,
+        CancellationToken cancellationToken = default);
+
+    Task CommitReservationAsync(
+        Guid reservationId,
+        int actualTokens,
+        decimal actualCostUsd,
+        string serializedResultJson,
+        DateTimeOffset nowUtc,
+        CancellationToken cancellationToken = default);
+
+    Task ReleaseReservationAsync(
+        Guid reservationId,
+        ReservationState terminalState,
+        DateTimeOffset nowUtc,
+        CancellationToken cancellationToken = default);
+
+    Task AddExecutionLogAsync(AiExecutionLog log, CancellationToken cancellationToken = default);
+    Task<TranslationEntry?> GetTranslationByRequestIdAsync(Guid userId, string requestId, CancellationToken cancellationToken = default);
+    Task AddTranslationEntryAsync(TranslationEntry entry, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<TranslationEntry>> GetUserTranslationsAsync(Guid userId, int limit, CancellationToken cancellationToken = default);
+    Task<bool> DeleteUserTranslationAsync(Guid userId, Guid entryId, CancellationToken cancellationToken = default);
+    Task AddSafetyReportAsync(AiSafetyReport report, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<AiSafetyReport>> GetRecentSafetyReportsAsync(int limit, CancellationToken cancellationToken = default);
+}
