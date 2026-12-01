@@ -15,6 +15,7 @@ public static class ApiTags
     public const string Auth = "Auth";
     public const string Profile = "Profile";
     public const string Catalog = "Catalog";
+    public const string Speech = "Speech";
     public const string AdminCourses = "AdminCourses";
     public const string AdminUsers = "AdminUsers";
 }

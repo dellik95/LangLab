@@ -72,5 +72,9 @@ describe('App Shell Routing & Guards (#58, #68)', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/admin');
     expect(harness.routeNativeElement?.querySelector('aside')).not.toBeNull();
+
+    // Public landing must NEVER render an Admin Console link even for signed-in admins
+    await harness.navigateByUrl('/');
+    expect(harness.routeNativeElement?.querySelector('header a[href="/admin"]')).toBeNull();
   });
 });

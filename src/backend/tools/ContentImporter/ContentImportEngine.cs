@@ -170,7 +170,8 @@ public sealed class ContentImportEngine(
             input.InstructionLocale,
             (Level)levelOutcome.Value!,
             input.Title,
-            input.Summary);
+            input.Summary,
+            input.CoverUrl);
 
         if (courseOutcome.Value is DomainFailure failure)
         {
@@ -248,7 +249,7 @@ public sealed class ContentImportEngine(
         List<string> errors,
         CancellationToken cancellationToken)
     {
-        var sourceHash = ComputeHash($"{input.Title}|{input.Summary}|{input.TheoryText}|{input.ExamplesText}|{input.Position}");
+        var sourceHash = ComputeHash($"{input.Title}|{input.Summary}|{input.TheoryText}|{input.ExamplesText}|{input.ContentJson ?? string.Empty}|{input.Position}");
         var existingMap = await repository.FindImportMapAsync(input.SourceKey, cancellationToken);
 
         if (existingMap is not null)
@@ -274,7 +275,8 @@ public sealed class ContentImportEngine(
                         input.Summary,
                         input.TheoryText,
                         input.ExamplesText,
-                        input.Position);
+                        input.Position,
+                        input.ContentJson);
                     existingMap.RecordReimport(sourceHash, now);
                 }
 
@@ -298,7 +300,8 @@ public sealed class ContentImportEngine(
             input.ExamplesText,
             input.Position,
             input.SourceKey,
-            sourceManaged: true);
+            sourceManaged: true,
+            contentJson: input.ContentJson);
 
         if (lessonOutcome.Value is DomainFailure failure)
         {

@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201091802_InitialContent";
+    public override string LastMigrationId => "20261201144938_AddLessonInteractiveContentAndProgress";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -348,6 +348,9 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<string>("ContentJson")
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<DateTimeOffset>("CreatedAtUtc")
                     .HasColumnType("datetimeoffset");
 
@@ -424,6 +427,46 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Lessons", "content");
             });
 
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LessonProgress", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("CompletedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<bool>("IsCompleted")
+                    .HasColumnType("bit");
+
+                b.Property<Guid>("LessonId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("ProgressPercent")
+                    .HasColumnType("int");
+
+                b.Property<string>("StateJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("LessonId");
+
+                b.HasIndex("UserId");
+
+                b.HasIndex("UserId", "LessonId")
+                    .IsUnique();
+
+                b.ToTable("LessonProgresses", "content");
+            });
+
         modelBuilder.Entity("LangLab.Content.Domain.Entities.Course", b =>
             {
                 b.HasOne("LangLab.Content.Domain.Entities.Language", null)
@@ -447,6 +490,15 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.HasOne("LangLab.Content.Domain.Entities.CourseModule", null)
                     .WithMany("Lessons")
                     .HasForeignKey("ModuleId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LessonProgress", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.Lesson", null)
+                    .WithMany()
+                    .HasForeignKey("LessonId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });

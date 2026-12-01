@@ -38,6 +38,38 @@ public sealed class LessonPlayerHandlerTests
         Assert.Equal(ContentErrorCodes.LessonNotFound, Assert.IsType<NotFoundFailure>(draftFailure.Value).Code);
     }
 
+    [Fact]
+    public async Task SaveProgressAndGetCourseProgress_PersistsCompletionAndPercentage()
+    {
+        var course = BuildCourseGraph(
+            out var lesson1,
+            out _,
+            out _);
+
+        var userId = Guid.CreateVersion7();
+        var handler = new LessonPlayerHandler(new SingleCourseRepository(course));
+
+        var saveOutcome = await handler.SaveProgressAsync(
+            userId,
+            lesson1.Id,
+            new SaveLessonProgressRequest(100, true, """{"completedSections":["sec-1"]}"""));
+        var saved = Assert.IsType<LessonProgressDto>(saveOutcome.Value);
+        Assert.True(saved.IsCompleted);
+        Assert.Equal(100, saved.ProgressPercent);
+
+        var loadedOutcome = await handler.GetPublishedLessonAsync(lesson1.Id, userId);
+        var loaded = Assert.IsType<PublishedLessonDto>(loadedOutcome.Value);
+        Assert.NotNull(loaded.Progress);
+        Assert.True(loaded.Progress!.IsCompleted);
+        Assert.Contains(lesson1.Id, loaded.CompletedLessonIds);
+
+        var courseProgressOutcome = await handler.GetCourseProgressAsync(userId, course.Slug);
+        var courseProgress = Assert.IsType<CourseProgressSummaryDto>(courseProgressOutcome.Value);
+        Assert.Equal(2, courseProgress.TotalLessons);
+        Assert.Equal(1, courseProgress.CompletedLessons);
+        Assert.Equal(50, courseProgress.ProgressPercent);
+    }
+
     private static Course BuildCourseGraph(out Lesson lesson1, out Lesson draftLesson, out Lesson lesson2InModule2)
     {
         var course = (Course)Course.Create(
@@ -75,7 +107,39 @@ public sealed class LessonPlayerHandlerTests
 
     private sealed class SingleCourseRepository(Course course) : ILessonPlayerRepository
     {
+        private readonly Dictionary<(Guid UserId, Guid LessonId), LessonProgress> _progress = new();
+
         public Task<Course?> FindPublishedCourseContainingLessonAsync(Guid lessonId, CancellationToken cancellationToken = default) =>
             Task.FromResult<Course?>(course);
+
+        public Task<Course?> FindPublishedCourseBySlugAsync(string slug, CancellationToken cancellationToken = default) =>
+            Task.FromResult<Course?>(string.Equals(course.Slug, slug, StringComparison.OrdinalIgnoreCase) ? course : null);
+
+        public Task<LessonProgress?> FindLessonProgressAsync(Guid userId, Guid lessonId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(_progress.GetValueOrDefault((userId, lessonId)));
+
+        public Task<IReadOnlyList<Guid>> FindCompletedLessonIdsForCourseAsync(Guid userId, Guid courseId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<Guid>>(
+                _progress.Values.Where(p => p.UserId == userId && p.IsCompleted).Select(p => p.LessonId).ToArray());
+
+        public Task<LessonProgress> UpsertLessonProgressAsync(
+            Guid userId,
+            Guid lessonId,
+            int progressPercent,
+            bool isCompleted,
+            string stateJson,
+            DateTimeOffset nowUtc,
+            CancellationToken cancellationToken = default)
+        {
+            if (_progress.TryGetValue((userId, lessonId), out var existing))
+            {
+                existing.Update(progressPercent, isCompleted, stateJson, nowUtc);
+                return Task.FromResult(existing);
+            }
+
+            var created = LessonProgress.Create(userId, lessonId, progressPercent, isCompleted, stateJson, nowUtc);
+            _progress[(userId, lessonId)] = created;
+            return Task.FromResult(created);
+        }
     }
 }

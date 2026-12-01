@@ -8,61 +8,29 @@
 
   <header class="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-surface-card)]/95 backdrop-blur">
     <div class="max-w-6xl mx-auto px-4 h-18 flex items-center justify-between gap-4">
-      <a routerLink="/" (click)="closeMenu()" class="inline-flex items-center">
-        <ll-brand-logo />
-      </a>
+      <ll-brand-logo link="/" (navigated)="closeMenu()" />
 
       <nav [attr.aria-label]="'nav.home' | t" class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a
-          routerLink="/"
-          routerLinkActive="text-[var(--color-primary)] font-semibold"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors"
-        >
-          {{ 'nav.home' | t }}
-        </a>
-        <a
-          routerLink="/courses"
-          routerLinkActive="text-[var(--color-primary)] font-semibold"
-          class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors"
-        >
-          {{ 'nav.courses' | t }}
-        </a>
-        <a
-          routerLink="/legal/privacy"
-          routerLinkActive="text-[var(--color-primary)] font-semibold"
-          class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors"
-        >
-          {{ 'nav.privacy' | t }}
-        </a>
+        <ll-link to="/" variant="nav" [exact]="true">{{ 'nav.home' | t }}</ll-link>
+        <ll-link to="/" fragment="features" variant="nav">{{ 'nav.features' | t }}</ll-link>
+        <ll-link to="/courses" variant="nav">{{ 'nav.courses' | t }}</ll-link>
+        <ll-link to="/pricing" variant="nav">{{ 'nav.pricing' | t }}</ll-link>
+        <ll-link to="/legal/privacy" variant="nav">{{ 'nav.about' | t }}</ll-link>
       </nav>
 
-      <div class="hidden md:flex items-center gap-3 text-sm font-medium">
+      <div class="hidden md:flex items-center gap-2.5 text-sm font-medium">
+        <ll-theme-switcher />
         <ll-locale-switcher />
         @if (session.isAuthenticated()) {
-          <a
-            [routerLink]="session.isAdmin() ? '/admin' : '/app'"
-            class="px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white font-semibold shadow-xs hover:opacity-95 transition-opacity"
-          >
-            {{ (session.isAdmin() ? 'nav.adminConsole' : 'nav.dashboard') | t }}
-          </a>
+          <ll-link to="/app" variant="primary" size="md">{{ 'nav.dashboard' | t }}</ll-link>
         } @else {
-          <a
-            routerLink="/auth/login"
-            class="px-4 py-2 rounded-xl border border-[var(--color-primary)]/40 bg-[var(--color-surface-card)] text-[var(--color-primary)] font-semibold hover:bg-[var(--color-primary-soft)] transition-colors"
-          >
-            {{ 'nav.login' | t }}
-          </a>
-          <a
-            routerLink="/auth/register"
-            class="px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white font-semibold shadow-xs hover:opacity-95 transition-opacity"
-          >
-            {{ 'nav.register' | t }}
-          </a>
+          <ll-link to="/auth/login" variant="outline" size="md">{{ 'nav.login' | t }}</ll-link>
+          <ll-link to="/auth/register" variant="primary" size="md">{{ 'nav.register' | t }}</ll-link>
         }
       </div>
 
       <div class="flex md:hidden items-center gap-2">
+        <ll-theme-switcher />
         <ll-locale-switcher />
         <button
           type="button"
@@ -82,19 +50,13 @@
         [attr.aria-label]="'nav.menu' | t"
         class="md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 flex flex-col gap-2 text-sm font-medium"
       >
-        <a routerLink="/courses" (click)="closeMenu()" class="px-3 py-2 rounded-xl hover:bg-[var(--color-primary-soft)]">
-          {{ 'nav.courses' | t }}
-        </a>
-        <a routerLink="/auth/login" (click)="closeMenu()" class="px-3 py-2 rounded-xl hover:bg-[var(--color-primary-soft)]">
-          {{ 'nav.login' | t }}
-        </a>
-        <a
-          routerLink="/auth/register"
-          (click)="closeMenu()"
-          class="px-3 py-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white text-center font-semibold"
-        >
-          {{ 'nav.register' | t }}
-        </a>
+        <ll-link to="/courses" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.courses' | t }}</ll-link>
+        @if (session.isAuthenticated()) {
+          <ll-link to="/app" variant="primary" [fullWidth]="true" (navigated)="closeMenu()">{{ 'nav.dashboard' | t }}</ll-link>
+        } @else {
+          <ll-link to="/auth/login" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.login' | t }}</ll-link>
+          <ll-link to="/auth/register" variant="primary" [fullWidth]="true" (navigated)="closeMenu()">{{ 'nav.register' | t }}</ll-link>
+        }
       </nav>
     }
   </header>
@@ -107,12 +69,8 @@
     <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-text-secondary)]">
       <p>{{ 'brand.name' | t }} · {{ 'brand.tagline' | t }}</p>
       <div class="flex items-center gap-4">
-        <a routerLink="/legal/privacy" class="hover:text-[var(--color-primary)] underline-offset-2 hover:underline">
-          {{ 'nav.privacy' | t }}
-        </a>
-        <a routerLink="/legal/terms" class="hover:text-[var(--color-primary)] underline-offset-2 hover:underline">
-          {{ 'nav.terms' | t }}
-        </a>
+        <ll-link to="/legal/privacy" variant="inline">{{ 'nav.privacy' | t }}</ll-link>
+        <ll-link to="/legal/terms" variant="inline">{{ 'nav.terms' | t }}</ll-link>
       </div>
     </div>
   </footer>
