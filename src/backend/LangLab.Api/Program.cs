@@ -1,8 +1,11 @@
 using LangLab.Api.Constants;
+using LangLab.Api.Health;
+using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure;
 using LangLab.Content.Infrastructure;
 using LangLab.Identity.Infrastructure;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +13,21 @@ builder.Services.AddBuildingBlocksInfrastructure();
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddContentModule(builder.Configuration);
 
+builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+builder.Services.AddHealthChecks()
+    .AddCheck<DatabaseReadinessHealthCheck>(
+        HealthStatusValues.DatabaseCheckName,
+        tags: [HealthStatusValues.ReadyTag]);
+
 var app = builder.Build();
+
+app.UseMiddleware<RequestTraceLoggingMiddleware>();
+app.UseExceptionHandler();
+
+app.MapOpenApi();
 
 app.MapGet(ApiRoutes.HealthLive, (IClock clock) => Results.Ok(new HealthResponse(
     HealthStatusValues.Healthy,
@@ -18,8 +35,29 @@ app.MapGet(ApiRoutes.HealthLive, (IClock clock) => Results.Ok(new HealthResponse
 .WithName(nameof(ApiRoutes.HealthLive))
 .WithTags(ApiTags.Health);
 
-app.Run();
+app.MapGet(ApiRoutes.HealthReady, async (HealthCheckService healthCheckService, IClock clock, CancellationToken ct) =>
+{
+    var report = await healthCheckService.CheckHealthAsync(
+        check => check.Tags.Contains(HealthStatusValues.ReadyTag),
+        ct);
 
-public sealed record HealthResponse(string Status, DateTimeOffset TimestampUtc);
+    var dependencies = report.Entries
+        .Select(entry => new DependencyHealthEntry(
+            entry.Key,
+            entry.Value.Status.ToString(),
+            entry.Value.Description))
+        .ToArray();
+
+    var payload = new ReadinessHealthResponse(report.Status.ToString(), clock.UtcNow, dependencies);
+    var statusCode = report.Status == HealthStatus.Healthy
+        ? StatusCodes.Status200OK
+        : StatusCodes.Status503ServiceUnavailable;
+
+    return Results.Json(payload, statusCode: statusCode);
+})
+.WithName(nameof(ApiRoutes.HealthReady))
+.WithTags(ApiTags.Health);
+
+app.Run();
 
 public partial class Program;
