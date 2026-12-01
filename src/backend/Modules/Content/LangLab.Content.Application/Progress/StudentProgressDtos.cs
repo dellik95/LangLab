@@ -94,7 +94,7 @@ public sealed record CourseProgressItemDto(
 
 public sealed record RecentActivityItemDto(
     Guid Id,
-    Guid LessonId,
+    Guid? LessonId,
     string LessonTitle,
     string CourseTitle,
     string Kind,

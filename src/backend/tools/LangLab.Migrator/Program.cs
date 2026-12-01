@@ -76,6 +76,11 @@ try
     await using (var contentDb = new ContentDbContext(contentOptions))
     {
         await contentDb.Database.MigrateAsync();
+        var seededExercises = await SpanishExerciseBankSeeder.SeedAsync(contentDb);
+        if (seededExercises > 0)
+        {
+            Console.WriteLine($"Seeded {seededExercises} Spanish exercises into the exercise bank.");
+        }
     }
 
     Console.WriteLine("All module migrations applied successfully.");

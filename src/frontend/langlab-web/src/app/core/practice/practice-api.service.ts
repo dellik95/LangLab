@@ -1,0 +1,96 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { API_ROUTES } from '../constants/app.constants';
+import {
+  AdminExerciseDto,
+  CompleteSessionResponse,
+  CreateAdminExerciseRequest,
+  ExerciseSessionDto,
+  ExerciseTypeValue,
+  GradeResultDto,
+  PagedAdminExercisesResponse,
+  PracticeOverviewDto,
+  StartExerciseSessionRequest,
+  SubmitSessionAnswerRequest,
+  SubmitSessionAnswerResponse,
+} from './practice.models';
+
+@Injectable({ providedIn: 'root' })
+export class PracticeApiService {
+  private readonly http = inject(HttpClient);
+
+  getOverview(language?: string): Observable<PracticeOverviewDto> {
+    let params = new HttpParams();
+    if (language) {
+      params = params.set('language', language);
+    }
+    return this.http.get<PracticeOverviewDto>(API_ROUTES.practiceOverview, { params });
+  }
+
+  startSession(request: StartExerciseSessionRequest = {}): Observable<ExerciseSessionDto> {
+    return this.http.post<ExerciseSessionDto>(API_ROUTES.exerciseSessions, request);
+  }
+
+  getSession(sessionId: string): Observable<ExerciseSessionDto> {
+    return this.http.get<ExerciseSessionDto>(
+      `${API_ROUTES.exerciseSessions}/${encodeURIComponent(sessionId)}`,
+    );
+  }
+
+  submitAnswer(
+    sessionId: string,
+    request: SubmitSessionAnswerRequest,
+  ): Observable<SubmitSessionAnswerResponse> {
+    return this.http.post<SubmitSessionAnswerResponse>(
+      `${API_ROUTES.exerciseSessions}/${encodeURIComponent(sessionId)}/answers`,
+      request,
+    );
+  }
+
+  completeSession(sessionId: string): Observable<CompleteSessionResponse> {
+    return this.http.post<CompleteSessionResponse>(
+      `${API_ROUTES.exerciseSessions}/${encodeURIComponent(sessionId)}/complete`,
+      {},
+    );
+  }
+
+  retryErrors(sessionId: string): Observable<ExerciseSessionDto> {
+    return this.http.post<ExerciseSessionDto>(
+      `${API_ROUTES.exerciseSessions}/${encodeURIComponent(sessionId)}/retry-errors`,
+      {},
+    );
+  }
+
+  checkSingleExercise(
+    exerciseId: string,
+    exerciseVersion: number,
+    answer: unknown,
+    usedHint = false,
+  ): Observable<GradeResultDto> {
+    return this.http.post<GradeResultDto>(
+      `${API_ROUTES.exercises}/${encodeURIComponent(exerciseId)}/check`,
+      { exerciseVersion, answer, usedHint },
+    );
+  }
+
+  searchAdminExercises(filters: {
+    q?: string | null;
+    level?: string | null;
+    type?: ExerciseTypeValue | null;
+    page?: number;
+    pageSize?: number;
+  }): Observable<PagedAdminExercisesResponse> {
+    let params = new HttpParams();
+    if (filters.q) params = params.set('q', filters.q);
+    if (filters.level) params = params.set('level', filters.level);
+    if (filters.type) params = params.set('type', filters.type);
+    if (filters.page) params = params.set('page', String(filters.page));
+    if (filters.pageSize) params = params.set('pageSize', String(filters.pageSize));
+    return this.http.get<PagedAdminExercisesResponse>(API_ROUTES.adminExercises, { params });
+  }
+
+  createAdminExercise(request: CreateAdminExerciseRequest): Observable<AdminExerciseDto> {
+    return this.http.post<AdminExerciseDto>(API_ROUTES.adminExercises, request);
+  }
+}
