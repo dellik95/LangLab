@@ -6,6 +6,7 @@ import { StudentDashboardPage } from '../../features/dashboard/student-dashboard
 import { LessonPlayerPage } from '../../features/lesson-player/lesson-player-page';
 import { OnboardingPage } from '../../features/onboarding/onboarding-page';
 import { ProfilePage } from '../../features/profile/profile-page';
+import { ProgressPage } from '../../features/progress/progress-page';
 import { ComingSoonPage, ComingSoonRouteData } from '../../shared/ui';
 import { StudentShell } from './student-shell';
 
@@ -94,15 +95,8 @@ export const STUDENT_ROUTES: Routes = [
         } satisfies ComingSoonRouteData,
       },
       {
-        path: 'progress',
-        component: ComingSoonPage,
-        data: {
-          titleKey: 'nav.progress',
-          subtitleKey: 'placeholder.progressDesc',
-          icon: '📊',
-          ctaRoute: '/app/courses',
-          ctaLabelKey: 'nav.courses',
-        } satisfies ComingSoonRouteData,
+        path: APP_ROUTES.progress,
+        component: ProgressPage,
       },
       {
         path: 'achievements',

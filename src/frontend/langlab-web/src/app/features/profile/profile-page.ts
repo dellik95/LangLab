@@ -10,6 +10,7 @@ import {
   UiThemeValue,
   UserProfileDto,
 } from '../../core/profile/profile-api.service';
+import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
 import { ThemeService } from '../../core/theme/theme.service';
 import {
@@ -87,6 +88,7 @@ type ProfileTab = 'account' | 'learning';
 export class ProfilePage implements OnInit {
   private readonly profileApi = inject(ProfileApiService);
   protected readonly sessionStore = inject(SessionStore);
+  protected readonly progressStore = inject(StudentProgressStore);
   private readonly i18n = inject(I18nStore);
   private readonly themeService = inject(ThemeService);
 
@@ -128,6 +130,7 @@ export class ProfilePage implements OnInit {
   );
 
   async ngOnInit(): Promise<void> {
+    void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
     try {
       const profile = await firstValueFrom(this.profileApi.getProfile());
       this.applyServerProfile(profile);
@@ -193,6 +196,7 @@ export class ProfilePage implements OnInit {
       }
 
       this.savedNotice.set(true);
+      void this.progressStore.loadRewards(updated.activeTargetLanguage);
     } catch (error: unknown) {
       if (isApiError(error)) {
         this.traceId.set(error.traceId);

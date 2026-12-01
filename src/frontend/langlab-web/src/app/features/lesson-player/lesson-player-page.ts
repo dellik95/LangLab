@@ -1,8 +1,12 @@
-import { Component, computed, DestroyRef, inject, resource, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, computed, DestroyRef, effect, inject, resource, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom, map } from 'rxjs';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { ProgressApiService } from '../../core/progress/progress-api.service';
+import { StudentProgressStore } from '../../core/progress/student-progress.store';
+import { SessionStore } from '../../core/session/session.store';
 import {
   LessonProgressChangeEvent,
   LessonReader,
@@ -15,6 +19,9 @@ import {
 import { CatalogApiService } from '../catalog/catalog-api.service';
 
 const PROGRESS_DEBOUNCE_MS = 350;
+const ACTIVE_TICK_MS = 5000;
+const FLUSH_THRESHOLD_SEC = 30;
+const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
 
 @Component({
   selector: 'll-lesson-player-page',
@@ -24,9 +31,17 @@ const PROGRESS_DEBOUNCE_MS = 350;
 export class LessonPlayerPage {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(CatalogApiService);
+  private readonly progressApi = inject(ProgressApiService);
+  private readonly progressStore = inject(StudentProgressStore);
+  private readonly sessionStore = inject(SessionStore);
+  private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
+  private activityTimer: ReturnType<typeof setInterval> | null = null;
+  private lastInteractionAt = Date.now();
+  private bufferedActiveSec = 0;
+  private activeLessonIdForTracking = '';
 
   protected readonly lessonId = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('id') ?? '')),
@@ -63,10 +78,58 @@ export class LessonPlayerPage {
   });
 
   constructor() {
+    effect(() => {
+      const nextLessonId = this.lessonId();
+      if (this.activeLessonIdForTracking && this.activeLessonIdForTracking !== nextLessonId) {
+        this.flushActiveDuration(this.activeLessonIdForTracking);
+      }
+      this.activeLessonIdForTracking = nextLessonId;
+      this.lastInteractionAt = Date.now();
+    });
+
+    const onUserActivity = () => {
+      this.lastInteractionAt = Date.now();
+    };
+
+    const onVisibilityChange = () => {
+      if (this.document.visibilityState === 'hidden') {
+        this.flushActiveDuration(this.activeLessonIdForTracking);
+      } else {
+        this.lastInteractionAt = Date.now();
+      }
+    };
+
+    const win = this.document.defaultView;
+    win?.addEventListener('pointerdown', onUserActivity, { passive: true });
+    win?.addEventListener('keydown', onUserActivity, { passive: true });
+    win?.addEventListener('scroll', onUserActivity, { passive: true });
+    this.document.addEventListener('visibilitychange', onVisibilityChange);
+
+    this.activityTimer = setInterval(() => {
+      if (
+        this.document.visibilityState === 'visible' &&
+        Date.now() - this.lastInteractionAt < IDLE_TIMEOUT_MS &&
+        this.activeLessonIdForTracking
+      ) {
+        this.bufferedActiveSec += Math.round(ACTIVE_TICK_MS / 1000);
+        if (this.bufferedActiveSec >= FLUSH_THRESHOLD_SEC) {
+          this.flushActiveDuration(this.activeLessonIdForTracking);
+        }
+      }
+    }, ACTIVE_TICK_MS);
+
     this.destroyRef.onDestroy(() => {
       if (this.saveTimer !== null) {
         clearTimeout(this.saveTimer);
       }
+      if (this.activityTimer !== null) {
+        clearInterval(this.activityTimer);
+      }
+      win?.removeEventListener('pointerdown', onUserActivity);
+      win?.removeEventListener('keydown', onUserActivity);
+      win?.removeEventListener('scroll', onUserActivity);
+      this.document.removeEventListener('visibilitychange', onVisibilityChange);
+      this.flushActiveDuration(this.activeLessonIdForTracking);
     });
   }
 
@@ -77,6 +140,8 @@ export class LessonPlayerPage {
   protected onProgressChange(event: LessonProgressChangeEvent): void {
     const currentLessonId = this.lessonId();
     if (!currentLessonId) return;
+
+    this.lastInteractionAt = Date.now();
 
     if (event.isCompleted) {
       this.localCompletedIds.update((set) => new Set([...set, currentLessonId]));
@@ -96,6 +161,11 @@ export class LessonPlayerPage {
           stateJson: event.stateJson,
         }),
       )
+        .then(() => {
+          if (event.isCompleted) {
+            void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
+          }
+        })
         .catch(() => {
           // Keep local interactive state usable even on transient network hiccups
         })
@@ -109,5 +179,30 @@ export class LessonPlayerPage {
     } else {
       this.saveTimer = setTimeout(persist, PROGRESS_DEBOUNCE_MS);
     }
+  }
+
+  private flushActiveDuration(lessonId: string): void {
+    const seconds = this.bufferedActiveSec;
+    if (!lessonId || seconds <= 0) {
+      return;
+    }
+
+    this.bufferedActiveSec = 0;
+    const eventId = `pos-${lessonId}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+    void firstValueFrom(
+      this.progressApi.recordLessonPosition(lessonId, {
+        activeDurationSec: seconds,
+        eventId,
+      }),
+    )
+      .then((res) => {
+        if (res.dailyGoalBonusXp > 0) {
+          void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
+        }
+      })
+      .catch(() => {
+        // Non-blocking background heartbeat
+      });
   }
 }

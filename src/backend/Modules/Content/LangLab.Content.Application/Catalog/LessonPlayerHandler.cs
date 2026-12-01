@@ -11,7 +11,9 @@ public sealed record LessonProgressDto(
     bool IsCompleted,
     string StateJson,
     DateTimeOffset UpdatedAtUtc,
-    DateTimeOffset? CompletedAtUtc);
+    DateTimeOffset? CompletedAtUtc,
+    string? LastSectionId = null,
+    int ActiveDurationSec = 0);
 
 public sealed record SaveLessonProgressRequest(
     int ProgressPercent,
@@ -237,5 +239,7 @@ public sealed class LessonPlayerHandler(
             progress.IsCompleted,
             progress.StateJson,
             progress.UpdatedAtUtc,
-            progress.CompletedAtUtc);
+            progress.CompletedAtUtc,
+            progress.LastSectionId,
+            progress.ActiveDurationSec);
 }

@@ -128,13 +128,32 @@
   </form>
 
   <ng-container topBarExtra>
-    <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-warm-soft)] px-3 py-1 text-xs font-bold text-[var(--color-accent-warm-text)]">
+    <a
+      routerLink="/app/progress"
+      class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-warm-soft)] px-3 py-1 text-xs font-bold text-[var(--color-accent-warm-text)] hover:opacity-90 transition-opacity"
+      [attr.aria-label]="('dashboard.streakLabel' | t) + ': ' + progressStore.currentStreak() + ' ' + ('progress.daysUnit' | t)"
+    >
       <span aria-hidden="true">🔥</span>
-      <span>{{ 'dashboard.streakValue' | t }}</span>
-    </span>
-    <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-bold text-[var(--color-primary)]">
+      <span>{{ progressStore.currentStreak() }} {{ 'progress.daysUnit' | t }}</span>
+    </a>
+    @if (progressStore.streakFreezes() > 0) {
+      <a
+        routerLink="/app/progress"
+        class="hidden sm:inline-flex items-center gap-1 rounded-full bg-[var(--color-pastel-sky)] px-2.5 py-1 text-xs font-bold text-[var(--color-text-primary)] hover:opacity-90 transition-opacity"
+        [title]="'progress.freezesTitle' | t"
+        [attr.aria-label]="('progress.freezesTitle' | t) + ': ' + progressStore.streakFreezes()"
+      >
+        <span aria-hidden="true">❄️</span>
+        <span>{{ progressStore.streakFreezes() }}</span>
+      </a>
+    }
+    <a
+      routerLink="/app/progress"
+      class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-bold text-[var(--color-primary-on-soft)] hover:opacity-90 transition-opacity"
+      [attr.aria-label]="('dashboard.xpLabel' | t) + ': ' + progressStore.formattedXp() + ' XP'"
+    >
       <span aria-hidden="true">⚡</span>
-      <span>1 240 XP</span>
-    </span>
+      <span>{{ progressStore.formattedXp() }} XP</span>
+    </a>
   </ng-container>
 </ll-app-shell>

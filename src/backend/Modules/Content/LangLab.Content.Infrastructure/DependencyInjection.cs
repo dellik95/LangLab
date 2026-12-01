@@ -2,6 +2,7 @@ using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
+using LangLab.Content.Application.Progress;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Languages;
@@ -22,6 +23,7 @@ public static class DependencyInjection
         services.AddScoped<IAdminContentRepository, AdminContentRepository>();
         services.AddScoped<IPublicCatalogRepository, PublicCatalogRepository>();
         services.AddScoped<ILessonPlayerRepository, PublicCatalogRepository>();
+        services.AddScoped<IStudentProgressRepository, StudentProgressRepository>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
 
