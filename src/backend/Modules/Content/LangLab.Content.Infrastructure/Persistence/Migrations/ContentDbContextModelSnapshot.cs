@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201144938_AddLessonInteractiveContentAndProgress";
+    public override string LastMigrationId => "20261201161636_AddProgressXpAndStreaks";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -342,6 +342,59 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LearningActivity", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("DurationSec")
+                    .HasColumnType("int");
+
+                b.Property<string>("EventId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Kind")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<Guid>("LessonId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateOnly>("LocalDate")
+                    .HasColumnType("date");
+
+                b.Property<DateTimeOffset>("OccurredAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("Timezone")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("EventId")
+                    .IsUnique();
+
+                b.HasIndex("LessonId");
+
+                b.HasIndex("UserId", "TargetLanguage", "LocalDate");
+
+                b.ToTable("LearningActivities", "content");
+            });
+
         modelBuilder.Entity("LangLab.Content.Domain.Entities.Lesson", b =>
             {
                 b.Property<Guid>("Id")
@@ -433,11 +486,18 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<int>("ActiveDurationSec")
+                    .HasColumnType("int");
+
                 b.Property<DateTimeOffset?>("CompletedAtUtc")
                     .HasColumnType("datetimeoffset");
 
                 b.Property<bool>("IsCompleted")
                     .HasColumnType("bit");
+
+                b.Property<string>("LastSectionId")
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
 
                 b.Property<Guid>("LessonId")
                     .HasColumnType("uniqueidentifier");
@@ -455,6 +515,9 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("UserId")
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<int>("Version")
+                    .HasColumnType("int");
+
                 b.HasKey("Id");
 
                 b.HasIndex("LessonId");
@@ -465,6 +528,103 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("LessonProgresses", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.UserLanguageStats", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("CompletedLessonsCount")
+                    .HasColumnType("int");
+
+                b.Property<int>("CurrentStreak")
+                    .HasColumnType("int");
+
+                b.Property<DateOnly?>("LastActivityLocalDate")
+                    .HasColumnType("date");
+
+                b.Property<int>("LongestStreak")
+                    .HasColumnType("int");
+
+                b.Property<int>("StreakFreezes")
+                    .HasColumnType("int");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<int>("TotalStudySeconds")
+                    .HasColumnType("int");
+
+                b.Property<int>("TotalXp")
+                    .HasColumnType("int");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "TargetLanguage")
+                    .IsUnique();
+
+                b.ToTable("UserLanguageStats", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.XpTransaction", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Delta")
+                    .HasColumnType("int");
+
+                b.Property<string>("EventKey")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("EventType")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateOnly>("LocalDate")
+                    .HasColumnType("date");
+
+                b.Property<DateTimeOffset>("OccurredAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<int>("RuleVersion")
+                    .HasColumnType("int");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("Timezone")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "EventKey")
+                    .IsUnique();
+
+                b.HasIndex("UserId", "TargetLanguage", "LocalDate");
+
+                b.ToTable("XpTransactions", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.Course", b =>
@@ -481,6 +641,15 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.HasOne("LangLab.Content.Domain.Entities.Course", null)
                     .WithMany("Modules")
                     .HasForeignKey("CourseId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LearningActivity", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.Lesson", null)
+                    .WithMany()
+                    .HasForeignKey("LessonId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
