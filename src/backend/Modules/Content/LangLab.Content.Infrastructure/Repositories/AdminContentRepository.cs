@@ -118,6 +118,37 @@ public sealed class AdminContentRepository(
         return Task.CompletedTask;
     }
 
+    public async Task ReorderModulesAsync(
+        IReadOnlyList<CourseModule> orderedModules,
+        CancellationToken cancellationToken = default)
+    {
+        if (orderedModules.Count == 0)
+        {
+            return;
+        }
+
+        var strategy = dbContext.Database.CreateExecutionStrategy();
+        await strategy.ExecuteAsync(async () =>
+        {
+            await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
+
+            for (var i = 0; i < orderedModules.Count; i++)
+            {
+                orderedModules[i].SetPosition(AdminModulesHandler.ReorderTempOffset + i + 1);
+            }
+
+            await dbContext.SaveChangesAsync(cancellationToken);
+
+            for (var i = 0; i < orderedModules.Count; i++)
+            {
+                orderedModules[i].SetPosition(i + 1);
+            }
+
+            await dbContext.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+        });
+    }
+
     public Task<Lesson?> FindLessonByIdAsync(Guid lessonId, CancellationToken cancellationToken = default) =>
         dbContext.Lessons.SingleOrDefaultAsync(l => l.Id == lessonId, cancellationToken);
 
