@@ -1,0 +1,225 @@
+@if (srsSessionDone(); as summary) {
+  <ll-card padding="lg">
+    <div class="max-w-lg mx-auto text-center space-y-5 py-4">
+      <div class="text-4xl" aria-hidden="true">🎉</div>
+      <h2 class="text-2xl font-extrabold text-[var(--color-text-primary)]">
+        {{ 'vocab.srsCompleteTitle' | t }}
+      </h2>
+      <p class="text-sm text-[var(--color-text-secondary)]">
+        {{ 'vocab.srsCompleteSub' | t : { count: summary.reviewedCount } }}
+      </p>
+      <div class="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary-soft)] px-5 py-2 text-base font-extrabold text-[var(--color-primary-on-soft)]">
+        <span aria-hidden="true">⚡</span>
+        <span>+{{ summary.xpAwarded }} XP</span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <ll-button (clicked)="restartQueue()">
+          🔄 {{ 'vocab.checkMoreDueBtn' | t }}
+        </ll-button>
+        <ll-button variant="secondary" (clicked)="switchToDictionary.emit()">
+          📖 {{ 'vocab.tabDictionary' | t }}
+        </ll-button>
+      </div>
+    </div>
+  </ll-card>
+} @else if (loading() && !dueQueue()) {
+  <ll-state-box kind="loading" [title]="'common.loading' | t" />
+} @else if (!currentCard()) {
+  <ll-state-box
+    kind="empty"
+    [title]="'vocab.noDueTitle' | t"
+    [description]="'vocab.noDueDesc' | t"
+    [actionLabel]="'vocab.importStarterBtn' | t"
+    (action)="importStarterRequested.emit()"
+  />
+} @else if (currentCard(); as card) {
+  <div class="grid gap-6 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-8 space-y-5">
+      <!-- Progress + Mode Switch -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex-1 min-w-48">
+          <ll-progress-bar
+            [percent]="srsProgressPercent()"
+            [label]="('vocab.dailyReviewLabel' | t) + ' (FSRS-5)'"
+            [valueText]="reviewedInSession() + ' / ' + dueQueue()!.cards.length"
+          />
+        </div>
+
+        <div class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1 gap-1">
+          <button
+            type="button"
+            (click)="cardMode.set('classic')"
+            [attr.aria-pressed]="cardMode() === 'classic'"
+            class="rounded-lg px-3 py-1 text-xs font-bold cursor-pointer"
+            [class.bg-[var(--color-primary)]]="cardMode() === 'classic'"
+            [class.text-white]="cardMode() === 'classic'"
+            [class.text-[var(--color-text-secondary)]]="cardMode() !== 'classic'"
+          >
+            {{ 'vocab.modeClassic' | t }}
+          </button>
+          <button
+            type="button"
+            (click)="cardMode.set('cloze')"
+            [attr.aria-pressed]="cardMode() === 'cloze'"
+            class="rounded-lg px-3 py-1 text-xs font-bold cursor-pointer"
+            [class.bg-[var(--color-primary)]]="cardMode() === 'cloze'"
+            [class.text-white]="cardMode() === 'cloze'"
+            [class.text-[var(--color-text-secondary)]]="cardMode() !== 'cloze'"
+          >
+            {{ 'vocab.modeCloze' | t }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Centered SRS Flashcard -->
+      <ll-card padding="lg">
+        <div class="min-h-72 flex flex-col justify-between space-y-6">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <ll-badge tone="primary">CEFR {{ card.levelCode }}</ll-badge>
+              <ll-badge tone="neutral">{{ card.partOfSpeech }}</ll-badge>
+            </div>
+
+            <ll-speak-button
+              variant="pill"
+              [text]="speakableCardText()"
+              [label]="('lesson.listen' | t) + ' (R)'"
+              [ariaLabel]="'lesson.listen' | t"
+            />
+          </div>
+
+          <div class="text-center space-y-3 py-4">
+            @if (cardMode() === 'cloze' && card.clozeSentence) {
+              <p class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                {{ 'vocab.clozePromptHint' | t }}
+              </p>
+              <p class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug" lang="es">
+                {{ card.clozeSentence }}
+              </p>
+              <p class="text-xs text-[var(--color-text-secondary)]">
+                ({{ card.translation }})
+              </p>
+            } @else {
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-[var(--color-text-primary)] tracking-tight" lang="es">
+                {{ card.lemma }}
+              </h2>
+              @if (card.pronunciationIpa) {
+                <p class="text-sm font-mono text-[var(--color-text-secondary)]">
+                  {{ card.pronunciationIpa }}
+                </p>
+              }
+            }
+          </div>
+
+          <div class="text-center">
+            <button
+              type="button"
+              (click)="flipCard()"
+              [attr.aria-pressed]="cardFlipped()"
+              class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-primary-soft)] px-5 py-2.5 text-sm font-bold text-[var(--color-primary-on-soft)] hover:opacity-90 cursor-pointer"
+            >
+              👁️ {{ cardFlipped() ? ('vocab.hideAnswerBtn' | t) : ('vocab.showAnswerBtn' | t) }}
+            </button>
+          </div>
+
+          <div aria-live="polite">
+            @if (cardFlipped()) {
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-5 text-center space-y-2">
+                @if (cardMode() === 'cloze') {
+                  <div class="text-xl font-extrabold text-[var(--color-primary-on-soft)]" lang="es">
+                    {{ card.lemma }}
+                  </div>
+                }
+                <div class="text-lg font-extrabold text-[var(--color-text-primary)]">
+                  {{ card.translation }}
+                </div>
+                @if (card.example) {
+                  <p class="text-sm text-[var(--color-text-secondary)] italic" lang="es">
+                    «{{ card.example }}»
+                  </p>
+                }
+              </div>
+            }
+          </div>
+
+          @if (cardFlipped()) {
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <button
+                type="button"
+                [disabled]="ratingBusy()"
+                (click)="rateCurrentCard('Again')"
+                class="rounded-2xl border border-[var(--color-danger)]/40 bg-[var(--color-danger-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
+              >
+                <div class="text-sm font-extrabold text-[var(--color-danger)]">1 · {{ 'vocab.rateAgain' | t }}</div>
+                <div class="text-[11px] font-semibold text-[var(--color-text-secondary)] mt-0.5">
+                  ~{{ card.intervals.againMinutes }} {{ 'progress.minShort' | t }}
+                </div>
+              </button>
+
+              <button
+                type="button"
+                [disabled]="ratingBusy()"
+                (click)="rateCurrentCard('Hard')"
+                class="rounded-2xl border border-[#F5A623]/40 bg-[var(--color-accent-warm-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
+              >
+                <div class="text-sm font-extrabold text-[var(--color-accent-warm-text)]">2 · {{ 'vocab.rateHard' | t }}</div>
+                <div class="text-[11px] font-semibold text-[var(--color-text-secondary)] mt-0.5">
+                  ~{{ formatDaysInterval(card.intervals.hardDays) }}
+                </div>
+              </button>
+
+              <button
+                type="button"
+                [disabled]="ratingBusy()"
+                (click)="rateCurrentCard('Good')"
+                class="rounded-2xl border border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
+              >
+                <div class="text-sm font-extrabold text-[var(--color-primary-on-soft)]">3 · {{ 'vocab.rateGood' | t }}</div>
+                <div class="text-[11px] font-semibold text-[var(--color-text-secondary)] mt-0.5">
+                  ~{{ formatDaysInterval(card.intervals.goodDays) }}
+                </div>
+              </button>
+
+              <button
+                type="button"
+                [disabled]="ratingBusy()"
+                (click)="rateCurrentCard('Easy')"
+                class="rounded-2xl border border-[var(--color-success)]/40 bg-[var(--color-success-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
+              >
+                <div class="text-sm font-extrabold text-[var(--color-success)]">4 · {{ 'vocab.rateEasy' | t }}</div>
+                <div class="text-[11px] font-semibold text-[var(--color-text-secondary)] mt-0.5">
+                  ~{{ formatDaysInterval(card.intervals.easyDays) }}
+                </div>
+              </button>
+            </div>
+          }
+        </div>
+      </ll-card>
+    </div>
+
+    <aside class="lg:col-span-4 space-y-5">
+      <ll-card padding="lg">
+        <div class="space-y-3 text-xs">
+          <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+            {{ 'vocab.sessionStatsTitle' | t }}
+          </h2>
+          <div class="flex items-center justify-between">
+            <span class="text-[var(--color-text-secondary)]">{{ 'vocab.reviewedLabel' | t }}</span>
+            <strong class="text-[var(--color-text-primary)]">{{ reviewedInSession() }}</strong>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-[var(--color-text-secondary)]">{{ 'vocab.dueTodayLabel' | t }}</span>
+            <strong class="text-[var(--color-text-primary)]">{{ dueQueue()!.totalDueCount }}</strong>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-[var(--color-text-secondary)]">{{ 'vocab.algorithmLabel' | t }}</span>
+            <ll-badge tone="primary">{{ dueQueue()!.algorithmVersion }}</ll-badge>
+          </div>
+          <p class="text-[11px] text-[var(--color-text-secondary)] pt-2 border-t border-[var(--color-border)] leading-relaxed">
+            ⌨️ {{ 'vocab.srsKeyboardHint' | t }}
+          </p>
+        </div>
+      </ll-card>
+    </aside>
+  </div>
+}

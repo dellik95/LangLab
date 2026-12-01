@@ -3,14 +3,15 @@ import { Component, computed, input, output } from '@angular/core';
 export type AlertTone = 'info' | 'success' | 'warning' | 'error';
 
 const ALERT_CLASSES: Readonly<Record<AlertTone, string>> = {
-  info: 'border-indigo-200 bg-[var(--color-primary-soft)] text-[var(--color-text-primary)]',
-  success: 'border-green-200 bg-[var(--color-success-soft)] text-green-900',
-  warning: 'border-amber-200 bg-[var(--color-warning-soft)] text-amber-900',
-  error: 'border-red-200 bg-[var(--color-danger-soft)] text-red-900',
+  info: 'border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)] text-[var(--color-text-primary)]',
+  success: 'border-[var(--color-success)]/30 bg-[var(--color-success-soft)] text-[var(--color-text-primary)]',
+  warning: 'border-[var(--color-warning)]/30 bg-[var(--color-warning-soft)] text-[var(--color-text-primary)]',
+  error: 'border-[var(--color-danger)]/35 bg-[var(--color-danger-soft)] text-[var(--color-text-primary)]',
 };
 
 @Component({
   selector: 'll-alert',
+  host: { class: 'block' },
   template: `
     <div
       [attr.role]="tone() === 'error' ? 'alert' : 'status'"
