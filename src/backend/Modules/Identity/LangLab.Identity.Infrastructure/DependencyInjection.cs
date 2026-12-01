@@ -6,6 +6,7 @@ using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Application.Verification;
+using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Email;
@@ -73,7 +74,10 @@ public static class DependencyInjection
                 };
             });
 
-        services.AddAuthorization();
+        services.AddAuthorizationBuilder()
+            .AddPolicy(AuthorizationPolicies.AuthenticatedUser, policy => policy.RequireAuthenticatedUser())
+            .AddPolicy(AuthorizationPolicies.StudentOrAdmin, policy => policy.RequireRole(IdentityRoles.Student, IdentityRoles.Administrator))
+            .AddPolicy(AuthorizationPolicies.AdminOnly, policy => policy.RequireRole(IdentityRoles.Administrator));
 
         services.AddSingleton<IPasswordHasherService, AspNetPasswordHasherService>();
         services.AddSingleton<ICryptoTokenService, CryptoTokenService>();
