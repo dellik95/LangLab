@@ -3,11 +3,11 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionCoordinator } from '../../core/session/session-coordinator.service';
 import { SessionStore } from '../../core/session/session.store';
-import { LocaleSwitcher } from '../../shared/ui';
+import { BrandLogo, LocaleSwitcher, UserAvatar } from '../../shared/ui';
 
 @Component({
   selector: 'll-admin-shell',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe, LocaleSwitcher],
+  imports: [BrandLogo, LocaleSwitcher, RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe, UserAvatar],
   templateUrl: './admin-shell.html',
   host: {
     '(document:keydown.escape)': 'closeDrawer()',

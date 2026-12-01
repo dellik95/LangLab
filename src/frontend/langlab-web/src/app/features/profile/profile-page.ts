@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -11,7 +12,7 @@ import {
 } from '../../core/profile/profile-api.service';
 import { SessionStore } from '../../core/session/session.store';
 import { ThemeService } from '../../core/theme/theme.service';
-import { UiAlert, UiButton, UiCard, UiField, UiStateBox } from '../../shared/ui';
+import { UiAlert, UiButton, UiCard, UiField, UiStateBox, UserAvatar } from '../../shared/ui';
 
 interface ProfileFormModel {
   readonly displayName: string;
@@ -24,7 +25,7 @@ interface ProfileFormModel {
 
 @Component({
   selector: 'll-profile-page',
-  imports: [FormField, TranslatePipe, UiAlert, UiButton, UiCard, UiField, UiStateBox],
+  imports: [FormField, NgOptimizedImage, TranslatePipe, UiAlert, UiButton, UiCard, UiField, UiStateBox, UserAvatar],
   templateUrl: './profile-page.html',
 })
 export class ProfilePage implements OnInit {

@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -15,7 +16,6 @@ import {
   TargetLanguageSelector,
   UiAlert,
   UiButton,
-  UiCard,
   UiField,
   UiSelectionCard,
   UiStateBox,
@@ -33,10 +33,10 @@ const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
 @Component({
   selector: 'll-onboarding-page',
   imports: [
+    NgOptimizedImage,
     TranslatePipe,
     UiAlert,
     UiButton,
-    UiCard,
     UiField,
     UiSelectionCard,
     UiStateBox,
