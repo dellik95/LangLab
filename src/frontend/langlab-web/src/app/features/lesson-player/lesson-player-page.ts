@@ -7,10 +7,14 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ProgressApiService } from '../../core/progress/progress-api.service';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
+import { SpeechService } from '../../core/speech/speech.service';
+import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
+import { LessonLexemeItemDto } from '../../core/vocabulary/vocabulary.models';
 import {
   LessonProgressChangeEvent,
   LessonReader,
   parseHandbookJson,
+  UiBadge,
   UiCard,
   UiLessonHandbook,
   UiLink,
@@ -25,7 +29,7 @@ const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
 
 @Component({
   selector: 'll-lesson-player-page',
-  imports: [LessonReader, RouterLink, TranslatePipe, UiCard, UiLessonHandbook, UiLink, UiStateBox],
+  imports: [LessonReader, RouterLink, TranslatePipe, UiBadge, UiCard, UiLessonHandbook, UiLink, UiStateBox],
   templateUrl: './lesson-player-page.html',
 })
 export class LessonPlayerPage {
@@ -34,6 +38,8 @@ export class LessonPlayerPage {
   private readonly progressApi = inject(ProgressApiService);
   private readonly progressStore = inject(StudentProgressStore);
   private readonly sessionStore = inject(SessionStore);
+  private readonly vocabApi = inject(VocabularyApiService);
+  protected readonly speech = inject(SpeechService);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -52,6 +58,18 @@ export class LessonPlayerPage {
     params: () => this.lessonId(),
     loader: ({ params }) => firstValueFrom(this.api.getLesson(params)),
   });
+
+  protected readonly vocabRefreshTick = signal(0);
+  protected readonly lessonVocabResource = resource({
+    params: () => ({ id: this.lessonId(), tick: this.vocabRefreshTick() }),
+    loader: ({ params }) =>
+      params.id ? firstValueFrom(this.vocabApi.getLessonVocabulary(params.id)) : Promise.resolve([]),
+  });
+
+  protected readonly lessonLexemes = computed<readonly LessonLexemeItemDto[]>(
+    () => this.lessonVocabResource.value() ?? [],
+  );
+  protected readonly savingLexemeId = signal<string | null>(null);
 
   protected readonly lesson = computed(() => this.lessonResource.value() ?? null);
   protected readonly handbook = computed(() => parseHandbookJson(this.lesson()?.contentJson));
@@ -135,6 +153,28 @@ export class LessonPlayerPage {
 
   protected isLessonCompleted(id: string): boolean {
     return this.completedLessonIds().has(id);
+  }
+
+  protected speakLexeme(text: string): void {
+    void this.speech.speak(text, 'es-ES');
+  }
+
+  protected async saveLexemeToDictionary(lex: LessonLexemeItemDto): Promise<void> {
+    if (lex.savedUserWordId || this.savingLexemeId()) return;
+    this.savingLexemeId.set(lex.lexemeId);
+    try {
+      await firstValueFrom(
+        this.vocabApi.saveWord({
+          lexemeId: lex.lexemeId,
+          example: lex.contextExample,
+          sourceType: 'Lesson',
+          sourceId: this.lessonId(),
+        }),
+      );
+      this.vocabRefreshTick.update((t) => t + 1);
+    } finally {
+      this.savingLexemeId.set(null);
+    }
   }
 
   protected onProgressChange(event: LessonProgressChangeEvent): void {

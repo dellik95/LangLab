@@ -71,3 +71,28 @@ public enum ExerciseSessionStatus
     Completed = 1,
     Abandoned = 2
 }
+
+public enum WordSourceType
+{
+    Manual = 0,
+    Lesson = 1,
+    StarterPack = 2,
+    AiTranslator = 3,
+    AiTutor = 4
+}
+
+public enum SrsCardState
+{
+    New = 0,
+    Learning = 1,
+    Review = 2,
+    Relearning = 3
+}
+
+public enum SrsRating
+{
+    Again = 1,
+    Hard = 2,
+    Good = 3,
+    Easy = 4
+}

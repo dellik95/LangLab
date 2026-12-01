@@ -78,6 +78,26 @@ public static class ContentErrorCodes
     public const string SessionAlreadyCompleted = "content.session.already_completed";
     public const string SessionNoExercisesAvailable = "content.session.no_exercises";
     public const string SessionNoErrorsToRetry = "content.session.no_errors_to_retry";
+    public const string LexemeNotFound = "content.lexeme.not_found";
+    public const string LexemeDuplicate = "content.lexeme.duplicate";
+    public const string UserWordNotFound = "content.vocabulary.word_not_found";
+    public const string UserWordForbidden = "content.vocabulary.word_forbidden";
+}
+
+public static class VocabularyLimits
+{
+    public const int LemmaMaxLength = 160;
+    public const int PartOfSpeechMaxLength = 40;
+    public const int PronunciationMaxLength = 120;
+    public const int TranslationMaxLength = 300;
+    public const int NotesMaxLength = 500;
+    public const int ExampleMaxLength = 600;
+    public const int TopicMaxLength = 100;
+    public const int SourceIdMaxLength = 128;
+    public const int AlgorithmVersionMaxLength = 32;
+    public const int DefaultDueQueueLimit = 20;
+    public const int MaxDueQueueLimit = 50;
+    public const string Fsrs5AlgorithmVersion = "FSRS-5";
 }
 
 public static class ExerciseLimits

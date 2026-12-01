@@ -75,6 +75,7 @@ app.MapLanguageEndpoints();
 app.MapCatalogEndpoints();
 app.MapProgressEndpoints();
 app.MapPracticeEndpoints();
+app.MapVocabularyEndpoints();
 app.MapSpeechEndpoints();
 app.MapAuthEndpoints();
 app.MapProfileEndpoints();
