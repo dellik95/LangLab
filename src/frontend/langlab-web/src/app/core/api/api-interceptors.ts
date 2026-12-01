@@ -1,9 +1,18 @@
-import { HttpHandlerFn, HttpRequest } from '@angular/common/http';
+import { HttpErrorResponse, HttpHandlerFn, HttpRequest } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { catchError, throwError } from 'rxjs';
-import { DEFAULT_LOCALES, HTTP_HEADERS, HTTP_METHODS, STORAGE_KEYS } from '../constants/app.constants';
+import { Router } from '@angular/router';
+import { catchError, switchMap, throwError } from 'rxjs';
+import { API_ROUTES, DEFAULT_LOCALES, HTTP_HEADERS, HTTP_METHODS, HttpStatus, STORAGE_KEYS } from '../constants/app.constants';
+import { SessionCoordinator } from '../session/session-coordinator.service';
 import { SessionStore } from '../session/session.store';
 import { normalizeHttpError } from './api-error.model';
+
+const AUTH_SKIP_REFRESH_PATHS: readonly string[] = [
+  API_ROUTES.authLogin,
+  API_ROUTES.authRefresh,
+  API_ROUTES.authLogout,
+  API_ROUTES.authRegister,
+];
 
 export function localeAndAuthInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
   const sessionStore = inject(SessionStore);
@@ -31,6 +40,39 @@ export function idempotencyKeyInterceptor(req: HttpRequest<unknown>, next: HttpH
       : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
   return next(req.clone({ setHeaders: { [HTTP_HEADERS.idempotencyKey]: key } }));
+}
+
+export function refreshTokenInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
+  const coordinator = inject(SessionCoordinator);
+  const router = inject(Router);
+  const isSkipped = AUTH_SKIP_REFRESH_PATHS.some((path) => req.url.includes(path));
+
+  return next(req).pipe(
+    catchError((error: unknown) => {
+      if (isSkipped || !(error instanceof HttpErrorResponse) || error.status !== HttpStatus.Unauthorized) {
+        return throwError(() => error);
+      }
+
+      return coordinator.refreshSingleFlight().pipe(
+        switchMap((session) =>
+          next(
+            req.clone({
+              setHeaders: {
+                [HTTP_HEADERS.authorization]: `Bearer ${session.accessToken}`,
+              },
+            }),
+          ),
+        ),
+        catchError((refreshErr) => {
+          const returnUrl = router.url && !router.url.startsWith('/auth/') ? router.url : undefined;
+          void router.navigate(['/auth/login'], {
+            queryParams: returnUrl ? { returnUrl } : undefined,
+          });
+          return throwError(() => refreshErr);
+        }),
+      );
+    }),
+  );
 }
 
 export function problemDetailsErrorInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {

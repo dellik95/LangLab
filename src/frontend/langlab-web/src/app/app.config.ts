@@ -5,6 +5,7 @@ import {
   idempotencyKeyInterceptor,
   localeAndAuthInterceptor,
   problemDetailsErrorInterceptor,
+  refreshTokenInterceptor,
 } from './core/api/api-interceptors';
 import { routes } from './app.routes';
 
@@ -16,6 +17,7 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([
         localeAndAuthInterceptor,
         idempotencyKeyInterceptor,
+        refreshTokenInterceptor,
         problemDetailsErrorInterceptor,
       ]),
     ),
