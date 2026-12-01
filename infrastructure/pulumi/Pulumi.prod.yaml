@@ -1,9 +1,26 @@
 config:
   azure-native:location: westeurope
   langlab:environment: prod
+  langlab:containerRegistryServer: ghcr.io/dellik95
   langlab:apiImageTag: latest
   langlab:webImageTag: latest
-  langlab:sqlSkuName: S0
-  langlab:redisCapacity: "0"
-  langlab:minReplicas: "1"
-  langlab:maxReplicas: "5"
+  # Free-tier / Ultra-low-cost EU Production FinOps defaults
+  # Scale-to-zero Consumption Container Apps + SQL Serverless Free Offer + in-memory cache (Redis opt-in) + ghcr.io (ACR opt-in)
+  langlab:enableRedis: "false"
+  langlab:enableAcr: "false"
+  langlab:sqlUseFreeOffer: "true"
+  langlab:sqlSkuName: GP_S_Gen5
+  langlab:sqlAutoPauseDelayMinutes: "60"
+  langlab:sqlBackupRetentionDays: "35"
+  langlab:blobRetentionDays: "30"
+  langlab:enableDeletionLocks: "true"
+  langlab:minReplicas: "0"
+  langlab:maxReplicas: "3"
+  langlab:apiCpu: "0.25"
+  langlab:apiMemory: 0.5Gi
+  langlab:webCpu: "0.25"
+  langlab:webMemory: 0.5Gi
+  langlab:logDailyQuotaGb: "0.1"
+  langlab:alertEmail: ops-prod@langlab.local
+  langlab:sloErrorRateThresholdPercent: "1"
+  langlab:sloP95LatencyMs: "1000"
