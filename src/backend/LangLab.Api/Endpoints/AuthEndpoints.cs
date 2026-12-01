@@ -1,6 +1,7 @@
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Verification;
 
 namespace LangLab.Api.Endpoints;
 
@@ -28,6 +29,34 @@ public static class AuthEndpoints
             return outcome.ToHttpResult(httpContext, accepted => Results.Accepted(value: accepted));
         })
         .WithName("RegisterUser")
+        .WithTags(ApiTags.Auth)
+        .Produces<RegisterAcceptedResponse>(StatusCodes.Status202Accepted)
+        .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        app.MapPost(VerifyEmailRoute, async (
+            VerifyEmailRequest request,
+            VerifyEmailHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var outcome = await handler.HandleAsync(request, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .WithName("VerifyEmail")
+        .WithTags(ApiTags.Auth)
+        .Produces<VerifyEmailResponse>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        app.MapPost(ResendVerificationRoute, async (
+            ResendVerificationRequest request,
+            ResendVerificationHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var outcome = await handler.HandleAsync(request, ct);
+            return outcome.ToHttpResult(httpContext, accepted => Results.Accepted(value: accepted));
+        })
+        .WithName("ResendVerification")
         .WithTags(ApiTags.Auth)
         .Produces<RegisterAcceptedResponse>(StatusCodes.Status202Accepted)
         .ProducesProblem(StatusCodes.Status400BadRequest);
