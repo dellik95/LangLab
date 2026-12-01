@@ -4,16 +4,58 @@ public static class ApiRoutes
 {
     public const string HealthLive = "/health/live";
     public const string HealthReady = "/health/ready";
+    public const string OpenApiDocument = "/openapi/v1.json";
     public const string ApiPrefix = "/api";
 }
 
 public static class ApiTags
 {
     public const string Health = "Health";
+    public const string Languages = "Languages";
+    public const string Auth = "Auth";
+    public const string Profile = "Profile";
+    public const string Catalog = "Catalog";
+    public const string AdminCourses = "AdminCourses";
+    public const string AdminUsers = "AdminUsers";
 }
 
 public static class HealthStatusValues
 {
     public const string Healthy = "Healthy";
+    public const string Degraded = "Degraded";
     public const string Unhealthy = "Unhealthy";
+    public const string DatabaseCheckName = "sqlserver";
+    public const string ReadyTag = "ready";
+}
+
+public static class ApiHeaders
+{
+    public const string TraceId = "X-Trace-Id";
+    public const string RetryAfter = "Retry-After";
+    public const string AcceptLanguage = "Accept-Language";
+    public const string IdempotencyKey = "Idempotency-Key";
+}
+
+public static class ProblemDetailsConstants
+{
+    public const string ContentType = "application/problem+json";
+    public const string TraceIdExtension = "traceId";
+    public const string CodeExtension = "code";
+    public const string ErrorsExtension = "errors";
+
+    public const string ValidationType = "https://langlab.eu/problems/validation-error";
+    public const string UnauthorizedType = "https://langlab.eu/problems/unauthorized";
+    public const string ForbiddenType = "https://langlab.eu/problems/forbidden";
+    public const string NotFoundType = "https://langlab.eu/problems/not-found";
+    public const string ConflictType = "https://langlab.eu/problems/conflict";
+    public const string RateLimitedType = "https://langlab.eu/problems/too-many-requests";
+    public const string ServerErrorType = "https://langlab.eu/problems/internal-error";
+
+    public const string ValidationTitle = "Validation error";
+    public const string UnauthorizedTitle = "Unauthorized";
+    public const string ForbiddenTitle = "Forbidden";
+    public const string NotFoundTitle = "Resource not found";
+    public const string ConflictTitle = "Conflict";
+    public const string RateLimitedTitle = "Too many requests";
+    public const string ServerErrorTitle = "Internal server error";
 }
