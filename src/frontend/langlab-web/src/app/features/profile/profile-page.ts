@@ -27,6 +27,7 @@ import {
   UiTabs,
   UserAvatar,
 } from '../../shared/ui';
+import { ProfilePrivacyTab } from './components/profile-privacy-tab';
 
 interface ProfileFormModel {
   readonly displayName: string;
@@ -71,6 +72,7 @@ const COMMON_TIMEZONES: readonly TimezoneOption[] = [
   imports: [
     FormField,
     NgOptimizedImage,
+    ProfilePrivacyTab,
     TranslatePipe,
     UiAlert,
     UiBadge,
@@ -97,8 +99,9 @@ export class ProfilePage implements OnInit {
   protected readonly allowedDailyMinutes = [5, 10, 15, 20, 30] as const;
   protected readonly activeTab = signal<string>('account');
   protected readonly profileTabs = computed<readonly UiTabItem[]>(() => [
-    { id: 'account', icon: '👤', label: this.i18n.translate('placeholder.tabAccount') },
-    { id: 'learning', icon: '🎓', label: this.i18n.translate('placeholder.tabLearning') },
+    { id: 'account', iconName: 'edit', label: this.i18n.translate('placeholder.tabAccount') },
+    { id: 'learning', iconName: 'book-open', label: this.i18n.translate('placeholder.tabLearning') },
+    { id: 'privacy', iconName: 'shield', label: this.i18n.translate('privacy.tabPrivacy') },
   ]);
   protected readonly timezoneOptions = computed<readonly TimezoneOption[]>(() => {
     const currentTz = this.model().timezone?.trim();

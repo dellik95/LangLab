@@ -141,6 +141,25 @@ public sealed class User : AuditableAggregateRoot<Guid>
         return Success.Value;
     }
 
+    public bool AnonymizeForDeletion(DateTimeOffset nowUtc)
+    {
+        if (Status == UserStatus.Deleted)
+        {
+            return false;
+        }
+
+        var anonymizedEmail = $"deleted-{Id:N}@anonymized.langlab.local";
+        Email = anonymizedEmail;
+        NormalizedEmail = anonymizedEmail.ToUpperInvariant();
+        PasswordHash = "DELETED";
+        Status = UserStatus.Deleted;
+        CredentialsVersion++;
+        ResetFailedLogins();
+
+        Profile?.AnonymizeForDeletion();
+        return true;
+    }
+
     public CommandOutcome Unblock()
     {
         if (Status != UserStatus.Blocked)
@@ -329,6 +348,13 @@ public sealed class UserProfile
             ActiveTargetLanguage = activeTargetLanguage;
         }
 
+        Version++;
+    }
+
+    public void AnonymizeForDeletion()
+    {
+        DisplayName = "Deleted User";
+        Timezone = OnboardingConstants.DefaultTimezone;
         Version++;
     }
 }

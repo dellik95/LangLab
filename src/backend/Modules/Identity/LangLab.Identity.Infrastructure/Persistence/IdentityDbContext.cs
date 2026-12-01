@@ -21,6 +21,7 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     public DbSet<UserLanguageProfile> UserLanguageProfiles => Set<UserLanguageProfile>();
     public DbSet<UserConsent> UserConsents => Set<UserConsent>();
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
+    public DbSet<DataRequest> DataRequests => Set<DataRequest>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
@@ -170,6 +171,17 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             entity.Property(x => x.TraceId).HasMaxLength(IdentityLimits.TraceIdMaxLength).IsRequired();
             entity.HasIndex(x => x.CreatedAtUtc);
             entity.HasIndex(x => x.TargetId);
+        });
+
+        modelBuilder.Entity<DataRequest>(entity =>
+        {
+            entity.ToTable("DataRequests");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Type).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.DownloadToken).HasMaxLength(128);
+            entity.HasIndex(x => new { x.OwnerId, x.CreatedAtUtc });
+            entity.HasIndex(x => x.ExpiresAtUtc);
         });
 
         modelBuilder.ConfigureOutboxTables(IdentitySchema.Name);
