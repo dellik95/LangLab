@@ -1,0 +1,56 @@
+<section class="max-w-lg mx-auto px-4 py-16">
+  <ll-card padding="lg">
+    <div class="space-y-6">
+      <h1 class="text-2xl font-bold text-[var(--color-text-primary)]">
+        {{ 'auth.verifyTitle' | t }}
+      </h1>
+
+      @switch (state()) {
+        @case ('pending') {
+          <ll-state-box kind="loading" [title]="'auth.verifyPending' | t" />
+        }
+        @case ('success') {
+          <ll-alert tone="success" [message]="'auth.verifySuccess' | t" />
+          <a
+            routerLink="/auth/login"
+            class="inline-flex items-center justify-center w-full rounded-xl bg-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-primary-hover)] transition-colors"
+          >
+            {{ 'nav.login' | t }}
+          </a>
+        }
+        @case ('error') {
+          <ll-alert
+            tone="error"
+            [message]="'auth.verifyError' | t"
+            [traceId]="traceId()"
+          />
+
+          <form (submit)="onResend($event)" class="space-y-4 pt-2" novalidate>
+            <ll-field
+              fieldId="resend-email"
+              [label]="'auth.emailLabel' | t"
+              [required]="true"
+              [errorMessage]="emailError()"
+            >
+              <input
+                id="resend-email"
+                type="email"
+                [formField]="resendForm.email"
+                [placeholder]="'auth.emailPlaceholder' | t"
+                class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+              />
+            </ll-field>
+
+            @if (resendSent()) {
+              <ll-alert tone="success" [message]="'auth.resendSuccess' | t" />
+            }
+
+            <ll-button type="submit" [loading]="resending()" [fullWidth]="true">
+              {{ 'auth.resendVerification' | t }}
+            </ll-button>
+          </form>
+        }
+      }
+    </div>
+  </ll-card>
+</section>

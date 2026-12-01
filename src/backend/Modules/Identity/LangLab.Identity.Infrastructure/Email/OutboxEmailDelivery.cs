@@ -79,49 +79,51 @@ public static class IdentityEmailTemplates
 {
     private const string VerifyPath = "/auth/verify-email";
     private const string ResetPath = "/auth/reset-password";
+    private const string DisplayNameParam = "displayName";
+    private const string DisplayNameHtmlParam = "displayNameHtml";
+    private const string LinkParam = "link";
+    private const string ExpiryHoursParam = "expiryHours";
 
     public static TransactionalEmailMessage BuildActivationEmail(
         ActivationEmailOutboxPayload payload,
-        string publicBaseUrl)
+        string publicBaseUrl,
+        ILocalizationService localization)
     {
         var link = $"{publicBaseUrl.TrimEnd('/')}{VerifyPath}?token={Uri.EscapeDataString(payload.RawToken)}";
-        var isEnglish = string.Equals(payload.UiLocale, DefaultLocales.English, StringComparison.OrdinalIgnoreCase);
+        var parameters = new Dictionary<string, object?>
+        {
+            [DisplayNameParam] = payload.DisplayName,
+            [DisplayNameHtmlParam] = System.Net.WebUtility.HtmlEncode(payload.DisplayName),
+            [LinkParam] = link,
+            [ExpiryHoursParam] = IdentityApplicationConstants.VerificationTokenExpiryHours
+        };
 
-        var subject = isEnglish
-            ? "Confirm your LangLab email address"
-            : "Підтвердіть електронну пошту в LangLab";
-
-        var textBody = isEnglish
-            ? $"Hello {payload.DisplayName},\n\nConfirm your email by opening this link:\n{link}\n\nThis link expires in {IdentityApplicationConstants.VerificationTokenExpiryHours} hours."
-            : $"Вітаємо, {payload.DisplayName}!\n\nПідтвердіть електронну пошту за посиланням:\n{link}\n\nПосилання дійсне {IdentityApplicationConstants.VerificationTokenExpiryHours} год.";
-
-        var htmlBody = isEnglish
-            ? $"<p>Hello {System.Net.WebUtility.HtmlEncode(payload.DisplayName)},</p><p><a href=\"{link}\">Confirm your email</a></p><p>Link expires in {IdentityApplicationConstants.VerificationTokenExpiryHours} hours.</p>"
-            : $"<p>Вітаємо, {System.Net.WebUtility.HtmlEncode(payload.DisplayName)}!</p><p><a href=\"{link}\">Підтвердити електронну пошту</a></p><p>Посилання дійсне {IdentityApplicationConstants.VerificationTokenExpiryHours} год.</p>";
-
-        return new TransactionalEmailMessage(payload.Email, subject, htmlBody, textBody);
+        return new TransactionalEmailMessage(
+            payload.Email,
+            localization.GetString(LocalizationKeys.EmailActivationSubject, payload.UiLocale, parameters),
+            localization.GetString(LocalizationKeys.EmailActivationHtmlBody, payload.UiLocale, parameters),
+            localization.GetString(LocalizationKeys.EmailActivationTextBody, payload.UiLocale, parameters));
     }
 
     public static TransactionalEmailMessage BuildPasswordResetEmail(
         PasswordResetEmailOutboxPayload payload,
-        string publicBaseUrl)
+        string publicBaseUrl,
+        ILocalizationService localization)
     {
         var link = $"{publicBaseUrl.TrimEnd('/')}{ResetPath}?token={Uri.EscapeDataString(payload.RawToken)}";
-        var isEnglish = string.Equals(payload.UiLocale, DefaultLocales.English, StringComparison.OrdinalIgnoreCase);
+        var parameters = new Dictionary<string, object?>
+        {
+            [DisplayNameParam] = payload.DisplayName,
+            [DisplayNameHtmlParam] = System.Net.WebUtility.HtmlEncode(payload.DisplayName),
+            [LinkParam] = link,
+            [ExpiryHoursParam] = IdentityApplicationConstants.PasswordResetTokenExpiryHours
+        };
 
-        var subject = isEnglish
-            ? "Reset your LangLab password"
-            : "Відновлення пароля LangLab";
-
-        var textBody = isEnglish
-            ? $"Hello {payload.DisplayName},\n\nReset your password using this link:\n{link}\n\nThis link expires in {IdentityApplicationConstants.PasswordResetTokenExpiryHours} hours."
-            : $"Вітаємо, {payload.DisplayName}!\n\nВстановіть новий пароль за посиланням:\n{link}\n\nПосилання дійсне {IdentityApplicationConstants.PasswordResetTokenExpiryHours} год.";
-
-        var htmlBody = isEnglish
-            ? $"<p>Hello {System.Net.WebUtility.HtmlEncode(payload.DisplayName)},</p><p><a href=\"{link}\">Reset password</a></p>"
-            : $"<p>Вітаємо, {System.Net.WebUtility.HtmlEncode(payload.DisplayName)}!</p><p><a href=\"{link}\">Відновити пароль</a></p>";
-
-        return new TransactionalEmailMessage(payload.Email, subject, htmlBody, textBody);
+        return new TransactionalEmailMessage(
+            payload.Email,
+            localization.GetString(LocalizationKeys.EmailPasswordResetSubject, payload.UiLocale, parameters),
+            localization.GetString(LocalizationKeys.EmailPasswordResetHtmlBody, payload.UiLocale, parameters),
+            localization.GetString(LocalizationKeys.EmailPasswordResetTextBody, payload.UiLocale, parameters));
     }
 }
 
@@ -133,6 +135,7 @@ public interface IIdentityOutboxProcessor
 public sealed class IdentityOutboxProcessor(
     IdentityDbContext dbContext,
     IEmailSender emailSender,
+    ILocalizationService localizationService,
     IOptions<PublicAppOptions> publicAppOptions,
     IClock clock,
     ILogger<IdentityOutboxProcessor> logger) : IIdentityOutboxProcessor
@@ -208,12 +211,12 @@ public sealed class IdentityOutboxProcessor(
         {
             OutboxMessageTypes.ActivationEmail =>
                 JsonSerializer.Deserialize<ActivationEmailOutboxPayload>(message.PayloadJson) is { } activation
-                    ? IdentityEmailTemplates.BuildActivationEmail(activation, baseUrl)
+                    ? IdentityEmailTemplates.BuildActivationEmail(activation, baseUrl, localizationService)
                     : null,
 
             OutboxMessageTypes.PasswordResetEmail =>
                 JsonSerializer.Deserialize<PasswordResetEmailOutboxPayload>(message.PayloadJson) is { } reset
-                    ? IdentityEmailTemplates.BuildPasswordResetEmail(reset, baseUrl)
+                    ? IdentityEmailTemplates.BuildPasswordResetEmail(reset, baseUrl, localizationService)
                     : null,
 
             _ => null

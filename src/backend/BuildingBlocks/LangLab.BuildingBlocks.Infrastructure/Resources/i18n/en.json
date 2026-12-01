@@ -1,0 +1,14 @@
+{
+  "email": {
+    "activation": {
+      "subject": "Confirm your LangLab email address",
+      "textBody": "Hello {{displayName}},\n\nConfirm your email by opening this link:\n{{link}}\n\nThis link expires in {{expiryHours}} hours.",
+      "htmlBody": "<p>Hello {{displayNameHtml}},</p><p><a href=\"{{link}}\">Confirm your email</a></p><p>This link expires in {{expiryHours}} hours.</p>"
+    },
+    "passwordReset": {
+      "subject": "Reset your LangLab password",
+      "textBody": "Hello {{displayName}},\n\nReset your password using this link:\n{{link}}\n\nThis link expires in {{expiryHours}} hours.",
+      "htmlBody": "<p>Hello {{displayNameHtml}},</p><p><a href=\"{{link}}\">Reset password</a></p><p>This link expires in {{expiryHours}} hours.</p>"
+    }
+  }
+}
