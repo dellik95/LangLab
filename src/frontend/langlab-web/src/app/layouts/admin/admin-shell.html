@@ -1,117 +1,72 @@
-<div class="min-h-screen flex flex-col lg:flex-row bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
-  <a
-    href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
-  >
-    {{ 'common.skipToContent' | t }}
-  </a>
+<ll-app-shell
+  brandLink="/admin"
+  [brandSubtitle]="'nav.adminConsole' | t"
+  [navAriaLabel]="'nav.adminConsole' | t"
+  sidebarTone="admin"
+  [profileSubtitle]="'admin.roleAdmin' | t"
+  backLinkTo="/app"
+  [backLinkLabel]="'nav.dashboard' | t"
+>
+  <ng-container sidebarNav>
+    <ll-link to="/admin" variant="sidebar" [exact]="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      <span>{{ 'nav.adminOverview' | t }}</span>
+    </ll-link>
 
-  <header class="lg:hidden flex items-center justify-between bg-[var(--color-admin-sidebar)] text-white px-4 h-16">
-    <a routerLink="/admin"><ll-brand-logo theme="dark" /></a>
-    <div class="flex items-center gap-2">
-      <ll-locale-switcher />
-      <button
-        type="button"
-        [attr.aria-expanded]="drawerOpen()"
-        aria-controls="admin-sidebar-nav"
-        (click)="toggleDrawer()"
-        class="rounded-xl border border-white/20 px-3 py-1.5 text-xs font-semibold cursor-pointer"
-      >
-        {{ 'nav.menu' | t }}
-      </button>
-    </div>
-  </header>
+    <ll-link to="/admin/users" variant="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+      <span>{{ 'nav.adminUsers' | t }}</span>
+    </ll-link>
 
-  <aside
-    id="admin-sidebar-nav"
-    class="w-full lg:w-64 shrink-0 bg-[var(--color-admin-sidebar)] text-white p-5 flex-col justify-between gap-6"
-    [class.flex]="drawerOpen()"
-    [class.hidden]="!drawerOpen()"
-    [class.lg:flex]="true"
-  >
-    <div class="space-y-7">
-      <a routerLink="/admin" class="hidden lg:block">
-        <ll-brand-logo theme="dark" [subtitle]="'nav.adminConsole' | t" />
-      </a>
+    <ll-link to="/admin/courses" variant="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>{{ 'nav.adminCourses' | t }}</span>
+    </ll-link>
 
-      <nav [attr.aria-label]="'nav.adminConsole' | t" class="space-y-1.5 text-sm font-medium">
-        <a
-          routerLink="/admin"
-          routerLinkActive="bg-gradient-to-r from-[#6C5CE7] to-[#5B50E8] text-white font-semibold shadow-sm"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="closeDrawer()"
-          class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-indigo-100 hover:bg-white/10 transition-colors"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
-          </svg>
-          <span>{{ 'nav.adminOverview' | t }}</span>
-        </a>
+    <ll-link to="/admin/roles" variant="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+      <span>{{ 'nav.adminRoles' | t }}</span>
+    </ll-link>
 
-        <a
-          routerLink="/admin/users"
-          routerLinkActive="bg-gradient-to-r from-[#6C5CE7] to-[#5B50E8] text-white font-semibold shadow-sm"
-          (click)="closeDrawer()"
-          class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-indigo-100 hover:bg-white/10 transition-colors"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-          </svg>
-          <span>{{ 'nav.adminUsers' | t }}</span>
-        </a>
+    <ll-link to="/admin/ai" variant="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
+      </svg>
+      <span>{{ 'nav.adminAi' | t }}</span>
+    </ll-link>
 
-        <a
-          routerLink="/admin/courses"
-          routerLinkActive="bg-gradient-to-r from-[#6C5CE7] to-[#5B50E8] text-white font-semibold shadow-sm"
-          (click)="closeDrawer()"
-          class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-indigo-100 hover:bg-white/10 transition-colors"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-          </svg>
-          <span>{{ 'nav.adminCourses' | t }}</span>
-        </a>
-      </nav>
-    </div>
+    <ll-link to="/admin/analytics" variant="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="18" y1="20" x2="18" y2="10" />
+        <line x1="12" y1="20" x2="12" y2="4" />
+        <line x1="6" y1="20" x2="6" y2="14" />
+      </svg>
+      <span>{{ 'nav.adminAnalytics' | t }}</span>
+    </ll-link>
 
-    <div class="space-y-3 pt-4 border-t border-white/10">
-      @if (sessionStore.user(); as adminUser) {
-        <div class="flex items-center gap-2.5 px-1">
-          <ll-user-avatar [name]="adminUser.displayName" size="sm" />
-          <div class="min-w-0">
-            <p class="text-xs font-semibold text-white truncate">{{ adminUser.displayName }}</p>
-            <p class="text-[11px] text-indigo-200 truncate">{{ 'admin.roleAdmin' | t }}</p>
-          </div>
-        </div>
-      }
-      <a
-        routerLink="/app"
-        (click)="closeDrawer()"
-        class="block px-3 py-2 rounded-xl text-xs text-indigo-200 hover:bg-white/10 transition-colors"
-      >
-        ← {{ 'nav.dashboard' | t }}
-      </a>
-      <div class="flex items-center justify-between gap-2">
-        <ll-locale-switcher />
-        @if (sessionStore.isAuthenticated()) {
-          <button
-            type="button"
-            (click)="logout()"
-            class="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-indigo-200 hover:bg-red-500/20 hover:text-red-200 cursor-pointer transition-colors"
-          >
-            {{ 'nav.logout' | t }}
-          </button>
-        }
-      </div>
-    </div>
-  </aside>
+    <ll-link to="/admin/settings" variant="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+      <span>{{ 'nav.adminSettings' | t }}</span>
+    </ll-link>
+  </ng-container>
 
-  <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
-    <router-outlet />
-  </main>
-</div>
+  <span topBarLeft class="text-xs font-medium text-[var(--color-text-secondary)]">
+    {{ 'nav.adminConsole' | t }}
+  </span>
+</ll-app-shell>

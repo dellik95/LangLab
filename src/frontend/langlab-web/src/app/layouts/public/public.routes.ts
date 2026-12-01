@@ -9,6 +9,7 @@ import { CatalogPage } from '../../features/catalog/catalog-page';
 import { CourseDetailPage } from '../../features/catalog/course-detail-page';
 import { LandingPage } from '../../features/landing/landing-page';
 import { LegalPage } from '../../features/legal/legal-page';
+import { ComingSoonPage, ComingSoonRouteData } from '../../shared/ui';
 import { PublicShell } from './public-shell';
 
 export const PUBLIC_ROUTES: Routes = [
@@ -23,10 +24,22 @@ export const PUBLIC_ROUTES: Routes = [
       {
         path: APP_ROUTES.courses,
         component: CatalogPage,
+        data: { publicPreview: true },
       },
       {
         path: `${APP_ROUTES.courses}/:slug`,
         component: CourseDetailPage,
+      },
+      {
+        path: 'pricing',
+        component: ComingSoonPage,
+        data: {
+          titleKey: 'nav.pricing',
+          subtitleKey: 'placeholder.pricingDesc',
+          icon: '💎',
+          ctaRoute: '/auth/register',
+          ctaLabelKey: 'landing.primaryCta',
+        } satisfies ComingSoonRouteData,
       },
       {
         path: `${APP_ROUTES.auth}/${APP_ROUTES.login}`,

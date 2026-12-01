@@ -1,12 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
-import { BrandLogo, LocaleSwitcher } from '../../shared/ui';
+import { BrandLogo, LocaleSwitcher, ThemeSwitcher, UiLink } from '../../shared/ui';
 
 @Component({
   selector: 'll-public-shell',
-  imports: [BrandLogo, LocaleSwitcher, RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe],
+  imports: [BrandLogo, LocaleSwitcher, RouterOutlet, ThemeSwitcher, TranslatePipe, UiLink],
   templateUrl: './public-shell.html',
   host: {
     '(document:keydown.escape)': 'closeMenu()',
