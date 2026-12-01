@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using LangLab.Api.Constants;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
@@ -9,6 +10,11 @@ using LangLab.Identity.Infrastructure;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+});
 
 builder.Services.AddBuildingBlocksInfrastructure();
 builder.Services.AddIdentityModule(builder.Configuration);
@@ -65,6 +71,7 @@ app.MapGet(ApiRoutes.HealthReady, async (HealthCheckService healthCheckService, 
 
 app.MapLanguageEndpoints();
 app.MapAuthEndpoints();
+app.MapAdminUserEndpoints();
 
 app.Run();
 
