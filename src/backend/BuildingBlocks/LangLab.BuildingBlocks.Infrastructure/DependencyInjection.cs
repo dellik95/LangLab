@@ -1,0 +1,40 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Infrastructure.Constants;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Infrastructure.Runtime;
+using Microsoft.Extensions.DependencyInjection;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
+
+namespace LangLab.BuildingBlocks.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddBuildingBlocksInfrastructure(
+        this IServiceCollection services,
+        string serviceName = InfrastructureDefaults.ServiceName)
+    {
+        services.AddHttpContextAccessor();
+        services.AddSingleton<IClock, SystemClock>();
+        services.AddScoped<ICurrentUser, HttpContextCurrentUser>();
+
+        services.AddScoped<AuditingSaveChangesInterceptor>();
+        services.AddScoped<SoftDeleteSaveChangesInterceptor>();
+        services.AddScoped<DomainEventsAndOutboxInterceptor>();
+        services.AddSingleton<SlowQueryDbCommandInterceptor>();
+
+        services.AddHybridCache();
+
+        services.AddOpenTelemetry()
+            .ConfigureResource(resource => resource.AddService(serviceName))
+            .WithTracing(tracing => tracing
+                .AddAspNetCoreInstrumentation()
+                .AddHttpClientInstrumentation())
+            .WithMetrics(metrics => metrics
+                .AddAspNetCoreInstrumentation()
+                .AddHttpClientInstrumentation());
+
+        return services;
+    }
+}
