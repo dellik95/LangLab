@@ -1,6 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { SessionCoordinator } from '../../core/session/session-coordinator.service';
+import { SessionStore } from '../../core/session/session.store';
 import { LocaleSwitcher } from '../../shared/ui';
 
 @Component({
@@ -12,6 +14,8 @@ import { LocaleSwitcher } from '../../shared/ui';
   },
 })
 export class StudentShell {
+  protected readonly sessionStore = inject(SessionStore);
+  private readonly sessionCoordinator = inject(SessionCoordinator);
   protected readonly drawerOpen = signal(false);
 
   protected toggleDrawer(): void {
@@ -20,5 +24,9 @@ export class StudentShell {
 
   protected closeDrawer(): void {
     this.drawerOpen.set(false);
+  }
+
+  protected logout(): void {
+    void this.sessionCoordinator.logout();
   }
 }
