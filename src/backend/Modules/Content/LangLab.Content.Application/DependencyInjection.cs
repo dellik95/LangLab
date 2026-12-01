@@ -16,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<AdminModulesHandler>();
         services.AddScoped<AdminLessonsHandler>();
         services.AddScoped<PublicCatalogHandler>();
+        services.AddScoped<LessonPlayerHandler>();
         return services;
     }
 }
