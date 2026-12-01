@@ -1,0 +1,348 @@
+using System.Security.Cryptography;
+using System.Text;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.Languages;
+using LangLab.Content.Domain.Entities;
+using LangLab.Content.Domain.Enums;
+
+namespace LangLab.ContentImporter;
+
+public sealed class ContentImportEngine(
+    IContentImportRepository repository,
+    TargetLanguageValidator languageValidator,
+    TimeProvider timeProvider)
+{
+    public async Task<ImportSummaryReport> RunAsync(
+        IContentSourceAdapter adapter,
+        string sourcePath,
+        string targetLanguage,
+        bool dryRun,
+        bool publishImported = false,
+        CancellationToken cancellationToken = default)
+    {
+        var warnings = new List<string>();
+        var errors = new List<string>();
+
+        var langOutcome = await languageValidator.ValidateActiveLanguageAsync(targetLanguage, cancellationToken);
+        if (langOutcome.Value is DomainFailure langFailure)
+        {
+            errors.Add($"Target language '{targetLanguage}' is invalid or disabled: {langFailure}");
+            return new ImportSummaryReport(
+                adapter.AdapterName,
+                targetLanguage,
+                dryRun,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                warnings,
+                errors);
+        }
+
+        var courses = await adapter.ReadAsync(sourcePath, targetLanguage, cancellationToken);
+        var now = timeProvider.GetUtcNow();
+
+        var createdCourses = 0;
+        var createdModules = 0;
+        var createdLessons = 0;
+        var updatedLessons = 0;
+        var skippedLessons = 0;
+        var conflicts = 0;
+
+        foreach (var courseInput in courses)
+        {
+            var (course, courseCreated) = await EnsureCourseAsync(courseInput, dryRun, now, errors);
+            if (courseCreated)
+            {
+                createdCourses++;
+            }
+
+            if (course is null)
+            {
+                continue;
+            }
+
+            foreach (var moduleInput in courseInput.Modules.OrderBy(m => m.Position))
+            {
+                var (module, moduleCreated) = await EnsureModuleAsync(course.Id, moduleInput, dryRun, publishImported, now, errors);
+                if (moduleCreated)
+                {
+                    createdModules++;
+                }
+
+                if (module is null)
+                {
+                    continue;
+                }
+
+                foreach (var lessonInput in moduleInput.Lessons.OrderBy(l => l.Position))
+                {
+                    var action = await SyncLessonAsync(
+                        module.Id,
+                        lessonInput,
+                        dryRun,
+                        publishImported,
+                        now,
+                        warnings,
+                        errors,
+                        cancellationToken);
+
+                    switch (action)
+                    {
+                        case LessonSyncAction.Created:
+                            createdLessons++;
+                            break;
+                        case LessonSyncAction.Updated:
+                            updatedLessons++;
+                            break;
+                        case LessonSyncAction.Skipped:
+                            skippedLessons++;
+                            break;
+                        case LessonSyncAction.Conflict:
+                            conflicts++;
+                            break;
+                    }
+                }
+            }
+
+            if (publishImported && !dryRun && course.Status != PublicationStatus.Published)
+            {
+                var hasAnyLesson = courseInput.Modules.Any(m => m.Lessons.Count > 0);
+                course.Publish(hasAnyLesson, course.Version);
+            }
+        }
+
+        if (!dryRun && errors.Count == 0)
+        {
+            await repository.SaveChangesAsync(cancellationToken);
+        }
+
+        return new ImportSummaryReport(
+            adapter.AdapterName,
+            targetLanguage,
+            dryRun,
+            createdCourses,
+            createdModules,
+            createdLessons,
+            updatedLessons,
+            skippedLessons,
+            conflicts,
+            warnings,
+            errors);
+    }
+
+    private async Task<(Course? Course, bool Created)> EnsureCourseAsync(
+        ImportedCourseInput input,
+        bool dryRun,
+        DateTimeOffset now,
+        List<string> errors)
+    {
+        var existingMap = await repository.FindImportMapAsync(input.SourceKey);
+        if (existingMap is not null)
+        {
+            var existingCourse = await repository.FindCourseByIdAsync(existingMap.TargetId);
+            if (existingCourse is not null)
+            {
+                return (existingCourse, false);
+            }
+        }
+
+        var bySlug = await repository.FindCourseBySlugAsync(input.Slug);
+        if (bySlug is not null)
+        {
+            return (bySlug, false);
+        }
+
+        var slugOutcome = Slug.Create(input.Slug);
+        var levelOutcome = Level.Create(input.LevelScale, input.LevelCode);
+        if (slugOutcome.Value is DomainFailure || levelOutcome.Value is DomainFailure)
+        {
+            errors.Add($"Invalid course metadata for '{input.SourceKey}'.");
+            return (null, false);
+        }
+
+        var courseOutcome = Course.Create(
+            (Slug)slugOutcome.Value!,
+            LanguageCode.FromTrusted(input.TargetLanguage),
+            input.InstructionLocale,
+            (Level)levelOutcome.Value!,
+            input.Title,
+            input.Summary);
+
+        if (courseOutcome.Value is DomainFailure failure)
+        {
+            errors.Add($"Failed to create course '{input.SourceKey}': {failure}");
+            return (null, false);
+        }
+
+        var course = (Course)courseOutcome.Value!;
+        if (!dryRun)
+        {
+            await repository.AddCourseAsync(course);
+            await repository.AddImportMapAsync(ImportMap.Create(
+                input.SourceKey,
+                ComputeHash($"{input.Slug}|{input.Title}|{input.Summary}"),
+                course.Id,
+                ImportEntityType.Course,
+                now));
+        }
+
+        return (course, true);
+    }
+
+    private async Task<(CourseModule? Module, bool Created)> EnsureModuleAsync(
+        Guid courseId,
+        ImportedModuleInput input,
+        bool dryRun,
+        bool publishImported,
+        DateTimeOffset now,
+        List<string> errors)
+    {
+        var existingMap = await repository.FindImportMapAsync(input.SourceKey);
+        if (existingMap is not null)
+        {
+            var existing = await repository.FindModuleByIdAsync(existingMap.TargetId);
+            if (existing is not null)
+            {
+                return (existing, false);
+            }
+        }
+
+        var moduleOutcome = CourseModule.Create(courseId, input.Title, input.Summary, input.Position);
+        if (moduleOutcome.Value is DomainFailure failure)
+        {
+            errors.Add($"Failed to create module '{input.SourceKey}': {failure}");
+            return (null, false);
+        }
+
+        var module = (CourseModule)moduleOutcome.Value!;
+        if (publishImported)
+        {
+            module.Update(module.Title, module.Summary, PublicationStatus.Published, module.Version);
+        }
+
+        if (!dryRun)
+        {
+            await repository.AddModuleAsync(module);
+            await repository.AddImportMapAsync(ImportMap.Create(
+                input.SourceKey,
+                ComputeHash($"{input.Title}|{input.Summary}|{input.Position}"),
+                module.Id,
+                ImportEntityType.Module,
+                now));
+        }
+
+        return (module, true);
+    }
+
+    private async Task<LessonSyncAction> SyncLessonAsync(
+        Guid moduleId,
+        ImportedLessonInput input,
+        bool dryRun,
+        bool publishImported,
+        DateTimeOffset now,
+        List<string> warnings,
+        List<string> errors,
+        CancellationToken cancellationToken)
+    {
+        var sourceHash = ComputeHash($"{input.Title}|{input.Summary}|{input.TheoryText}|{input.ExamplesText}|{input.Position}");
+        var existingMap = await repository.FindImportMapAsync(input.SourceKey, cancellationToken);
+
+        if (existingMap is not null)
+        {
+            var existingLesson = await repository.FindLessonByIdAsync(existingMap.TargetId, cancellationToken);
+            if (existingLesson is not null)
+            {
+                if (existingMap.HasManualEdits || !existingLesson.SourceManaged)
+                {
+                    warnings.Add($"Skipped manually edited lesson '{input.SourceKey}' (conflict preserved).");
+                    return LessonSyncAction.Conflict;
+                }
+
+                if (string.Equals(existingMap.SourceHash, sourceHash, StringComparison.Ordinal))
+                {
+                    return LessonSyncAction.Skipped;
+                }
+
+                if (!dryRun)
+                {
+                    existingLesson.UpdateFromImport(
+                        input.Title,
+                        input.Summary,
+                        input.TheoryText,
+                        input.ExamplesText,
+                        input.Position);
+                    existingMap.RecordReimport(sourceHash, now);
+                }
+
+                return LessonSyncAction.Updated;
+            }
+        }
+
+        var slugOutcome = Slug.Create(input.Slug);
+        if (slugOutcome.Value is DomainFailure slugFailure)
+        {
+            errors.Add($"Invalid lesson slug '{input.Slug}' for '{input.SourceKey}': {slugFailure}");
+            return LessonSyncAction.Error;
+        }
+
+        var lessonOutcome = Lesson.Create(
+            moduleId,
+            (Slug)slugOutcome.Value!,
+            input.Title,
+            input.Summary,
+            input.TheoryText,
+            input.ExamplesText,
+            input.Position,
+            input.SourceKey,
+            sourceManaged: true);
+
+        if (lessonOutcome.Value is DomainFailure failure)
+        {
+            errors.Add($"Failed to create lesson '{input.SourceKey}': {failure}");
+            return LessonSyncAction.Error;
+        }
+
+        var lesson = (Lesson)lessonOutcome.Value!;
+        if (publishImported)
+        {
+            lesson.Update(
+                lesson.Title,
+                lesson.Summary,
+                lesson.TheoryText,
+                lesson.ExamplesText,
+                lesson.Position,
+                PublicationStatus.Published,
+                lesson.Version,
+                markManuallyEdited: false);
+        }
+
+        if (!dryRun)
+        {
+            await repository.AddLessonAsync(lesson, cancellationToken);
+            await repository.AddImportMapAsync(
+                ImportMap.Create(input.SourceKey, sourceHash, lesson.Id, ImportEntityType.Lesson, now),
+                cancellationToken);
+        }
+
+        return LessonSyncAction.Created;
+    }
+
+    private static string ComputeHash(string payload)
+    {
+        var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(payload));
+        return Convert.ToHexStringLower(bytes);
+    }
+
+    private enum LessonSyncAction
+    {
+        Created,
+        Updated,
+        Skipped,
+        Conflict,
+        Error
+    }
+}
