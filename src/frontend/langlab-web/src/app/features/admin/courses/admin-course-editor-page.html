@@ -17,9 +17,28 @@
       }
     </div>
 
-    <ll-button variant="primary" (clicked)="openCreateModule()">
-      {{ 'admin.addModule' | t }}
-    </ll-button>
+    <div class="flex flex-wrap items-center gap-2">
+      @if (course(); as c) {
+        @if (c.status !== 'Published') {
+          <ll-button variant="primary" (clicked)="pendingCourseStatus.set('Published')">
+            {{ 'admin.publish' | t }}
+          </ll-button>
+        }
+        @if (c.status === 'Published') {
+          <ll-button variant="secondary" (clicked)="pendingCourseStatus.set('Draft')">
+            {{ 'admin.toDraft' | t }}
+          </ll-button>
+        }
+        @if (c.status !== 'Archived') {
+          <ll-button variant="danger" (clicked)="pendingCourseStatus.set('Archived')">
+            {{ 'admin.archive' | t }}
+          </ll-button>
+        }
+      }
+      <ll-button variant="primary" (clicked)="openCreateModule()">
+        {{ 'admin.addModule' | t }}
+      </ll-button>
+    </div>
   </div>
 
   @if (errorMessage(); as message) {
@@ -294,5 +313,21 @@
     [loading]="saving()"
     (confirmed)="confirmDeleteLesson()"
     (cancelled)="lessonToDelete.set(null)"
+  />
+
+  <ll-confirm-dialog
+    [open]="pendingCourseStatus() !== null"
+    [title]="'admin.confirmActionTitle' | t"
+    [message]="
+      pendingCourseStatus() && course()
+        ? course()!.title + ' → ' + (statusLabelKey(pendingCourseStatus()!) | t)
+        : ''
+    "
+    [confirmLabel]="'common.confirm' | t"
+    [cancelLabel]="'common.cancel' | t"
+    [destructive]="pendingCourseStatus() === 'Archived'"
+    [loading]="saving()"
+    (confirmed)="confirmCourseStatusChange()"
+    (cancelled)="pendingCourseStatus.set(null)"
   />
 </section>
