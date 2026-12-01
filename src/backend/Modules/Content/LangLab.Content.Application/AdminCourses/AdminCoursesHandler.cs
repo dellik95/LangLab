@@ -109,6 +109,7 @@ public interface IAdminContentRepository
     Task<Course?> FindCourseWithTreeAsync(Guid courseId, CancellationToken cancellationToken = default);
     Task<Course?> FindCourseByIdAsync(Guid courseId, CancellationToken cancellationToken = default);
     Task<bool> CourseSlugExistsAsync(string slug, CancellationToken cancellationToken = default);
+    Task<bool> HasPublishedVisibleLessonAsync(Guid courseId, CancellationToken cancellationToken = default);
     Task AddCourseAsync(Course course, CancellationToken cancellationToken = default);
     Task<CourseModule?> FindModuleWithLessonsAsync(Guid moduleId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<CourseModule>> GetCourseModulesOrderedAsync(Guid courseId, CancellationToken cancellationToken = default);
@@ -271,9 +272,8 @@ public sealed class AdminCoursesHandler(
             return (DomainFailure)new NotFoundFailure(ContentErrorCodes.CourseNotFound, "Course not found.");
         }
 
-        var hasVisibleLesson = course.Modules.Any(m =>
-            m.Status == PublicationStatus.Published &&
-            m.Lessons.Any(l => l.Status == PublicationStatus.Published));
+        var hasVisibleLesson = request.TargetStatus == PublicationStatus.Published &&
+            await repository.HasPublishedVisibleLessonAsync(courseId, cancellationToken);
 
         CommandOutcome statusOutcome = request.TargetStatus switch
         {
