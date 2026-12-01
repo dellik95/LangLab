@@ -13,6 +13,7 @@ import {
   UiConfirmDialog,
   UiDataTable,
   UiPillFilter,
+  UserAvatar,
 } from '../../../shared/ui';
 import {
   AdminUsersApiService,
@@ -38,6 +39,7 @@ interface PendingUserAction {
     UiConfirmDialog,
     UiDataTable,
     UiPillFilter,
+    UserAvatar,
   ],
   templateUrl: './admin-users-page.html',
 })

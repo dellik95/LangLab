@@ -1,39 +1,66 @@
 <div class="min-h-screen flex flex-col bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
   >
     {{ 'common.skipToContent' | t }}
   </a>
 
   <header class="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-surface-card)]/95 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <a
-        routerLink="/"
-        (click)="closeMenu()"
-        class="inline-flex items-center gap-2 text-lg font-extrabold tracking-tight text-[var(--color-primary)]"
-      >
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white text-sm font-bold">
-          LL
-        </span>
-        <span>{{ 'brand.name' | t }}</span>
+    <div class="max-w-6xl mx-auto px-4 h-18 flex items-center justify-between gap-4">
+      <a routerLink="/" (click)="closeMenu()" class="inline-flex items-center">
+        <ll-brand-logo />
       </a>
 
-      <nav [attr.aria-label]="'nav.home' | t" class="hidden md:flex items-center gap-5 text-sm font-medium">
-        <a routerLink="/courses" class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+      <nav [attr.aria-label]="'nav.home' | t" class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a
+          routerLink="/"
+          routerLinkActive="text-[var(--color-primary)] font-semibold"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors"
+        >
+          {{ 'nav.home' | t }}
+        </a>
+        <a
+          routerLink="/courses"
+          routerLinkActive="text-[var(--color-primary)] font-semibold"
+          class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors"
+        >
           {{ 'nav.courses' | t }}
         </a>
-        <a routerLink="/auth/login" class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
-          {{ 'nav.login' | t }}
-        </a>
-        <ll-locale-switcher />
         <a
-          routerLink="/auth/register"
-          class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white font-semibold hover:bg-[var(--color-primary-hover)] transition-colors"
+          routerLink="/legal/privacy"
+          routerLinkActive="text-[var(--color-primary)] font-semibold"
+          class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors"
         >
-          {{ 'nav.getStarted' | t }}
+          {{ 'nav.privacy' | t }}
         </a>
       </nav>
+
+      <div class="hidden md:flex items-center gap-3 text-sm font-medium">
+        <ll-locale-switcher />
+        @if (session.isAuthenticated()) {
+          <a
+            [routerLink]="session.isAdmin() ? '/admin' : '/app'"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white font-semibold shadow-xs hover:opacity-95 transition-opacity"
+          >
+            {{ (session.isAdmin() ? 'nav.adminConsole' : 'nav.dashboard') | t }}
+          </a>
+        } @else {
+          <a
+            routerLink="/auth/login"
+            class="px-4 py-2 rounded-xl border border-[var(--color-primary)]/40 bg-[var(--color-surface-card)] text-[var(--color-primary)] font-semibold hover:bg-[var(--color-primary-soft)] transition-colors"
+          >
+            {{ 'nav.login' | t }}
+          </a>
+          <a
+            routerLink="/auth/register"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white font-semibold shadow-xs hover:opacity-95 transition-opacity"
+          >
+            {{ 'nav.register' | t }}
+          </a>
+        }
+      </div>
 
       <div class="flex md:hidden items-center gap-2">
         <ll-locale-switcher />
@@ -42,7 +69,7 @@
           [attr.aria-expanded]="mobileMenuOpen()"
           aria-controls="public-mobile-nav"
           (click)="toggleMenu()"
-          class="rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-sm font-semibold text-[var(--color-text-primary)] cursor-pointer"
+          class="rounded-xl border border-[var(--color-border)] px-3 py-1.5 text-sm font-semibold text-[var(--color-text-primary)] cursor-pointer"
         >
           {{ 'nav.menu' | t }}
         </button>
@@ -55,18 +82,18 @@
         [attr.aria-label]="'nav.menu' | t"
         class="md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 flex flex-col gap-2 text-sm font-medium"
       >
-        <a routerLink="/courses" (click)="closeMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--color-primary-soft)]">
+        <a routerLink="/courses" (click)="closeMenu()" class="px-3 py-2 rounded-xl hover:bg-[var(--color-primary-soft)]">
           {{ 'nav.courses' | t }}
         </a>
-        <a routerLink="/auth/login" (click)="closeMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--color-primary-soft)]">
+        <a routerLink="/auth/login" (click)="closeMenu()" class="px-3 py-2 rounded-xl hover:bg-[var(--color-primary-soft)]">
           {{ 'nav.login' | t }}
         </a>
         <a
           routerLink="/auth/register"
           (click)="closeMenu()"
-          class="px-3 py-2 rounded-lg bg-[var(--color-primary)] text-white text-center font-semibold"
+          class="px-3 py-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white text-center font-semibold"
         >
-          {{ 'nav.getStarted' | t }}
+          {{ 'nav.register' | t }}
         </a>
       </nav>
     }
