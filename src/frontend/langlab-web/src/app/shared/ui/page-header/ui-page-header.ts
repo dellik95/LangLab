@@ -8,7 +8,7 @@ import { Component, input } from '@angular/core';
       <div class="flex items-center gap-3.5 min-w-0">
         @if (hasIcon()) {
           <span
-            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]"
             aria-hidden="true"
           >
             <ng-content select="[headerIcon]" />

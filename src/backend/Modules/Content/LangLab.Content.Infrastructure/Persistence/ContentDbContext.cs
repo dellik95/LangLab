@@ -26,6 +26,13 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<ExerciseSession> ExerciseSessions => Set<ExerciseSession>();
     public DbSet<ExerciseSessionItem> ExerciseSessionItems => Set<ExerciseSessionItem>();
     public DbSet<ExerciseAttempt> ExerciseAttempts => Set<ExerciseAttempt>();
+    public DbSet<CourseEnrollment> CourseEnrollments => Set<CourseEnrollment>();
+    public DbSet<Lexeme> Lexemes => Set<Lexeme>();
+    public DbSet<LexemeTranslation> LexemeTranslations => Set<LexemeTranslation>();
+    public DbSet<LessonLexeme> LessonLexemes => Set<LessonLexeme>();
+    public DbSet<UserWord> UserWords => Set<UserWord>();
+    public DbSet<UserWordReviewState> UserWordReviewStates => Set<UserWordReviewState>();
+    public DbSet<WordReviewEvent> WordReviewEvents => Set<WordReviewEvent>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -319,6 +326,130 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.FeedbackJson).IsRequired();
             entity.HasIndex(x => new { x.SessionId, x.RequestId }).IsUnique();
             entity.HasIndex(x => x.SessionItemId);
+        });
+
+        modelBuilder.Entity<CourseEnrollment>(entity =>
+        {
+            entity.ToTable("CourseEnrollments");
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => new { x.UserId, x.CourseId }).IsUnique();
+            entity.HasOne<Course>()
+                .WithMany()
+                .HasForeignKey(x => x.CourseId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Lexeme>(entity =>
+        {
+            entity.ToTable("Lexemes");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.Property(x => x.Lemma).HasMaxLength(VocabularyLimits.LemmaMaxLength).IsRequired();
+            entity.Property(x => x.NormalizedLemma).HasMaxLength(VocabularyLimits.LemmaMaxLength).IsRequired();
+            entity.Property(x => x.PartOfSpeech).HasMaxLength(VocabularyLimits.PartOfSpeechMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(ValidationLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.GrammarAttributesJson).IsRequired();
+            entity.Property(x => x.PronunciationIpa).HasMaxLength(VocabularyLimits.PronunciationMaxLength);
+            entity.Property(x => x.RowVersion).IsRowVersion();
+
+            entity.HasIndex(x => new { x.TargetLanguage, x.NormalizedLemma, x.PartOfSpeech }).IsUnique();
+
+            entity.HasMany(x => x.Translations)
+                .WithOne()
+                .HasForeignKey(t => t.LexemeId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasMany(x => x.LessonLinks)
+                .WithOne()
+                .HasForeignKey(ll => ll.LexemeId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<LexemeTranslation>(entity =>
+        {
+            entity.ToTable("LexemeTranslations");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.InstructionLocale).HasMaxLength(ContentLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.Translation).HasMaxLength(VocabularyLimits.TranslationMaxLength).IsRequired();
+            entity.Property(x => x.Notes).HasMaxLength(VocabularyLimits.NotesMaxLength);
+            entity.HasIndex(x => new { x.LexemeId, x.InstructionLocale }).IsUnique();
+        });
+
+        modelBuilder.Entity<LessonLexeme>(entity =>
+        {
+            entity.ToTable("LessonLexemes");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ContextExample).HasMaxLength(VocabularyLimits.ExampleMaxLength).IsRequired();
+            entity.HasIndex(x => new { x.LessonId, x.LexemeId }).IsUnique();
+            entity.HasIndex(x => new { x.LessonId, x.Position });
+
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(x => x.LessonId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<UserWord>(entity =>
+        {
+            entity.ToTable("UserWords");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.Property(x => x.Lemma).HasMaxLength(VocabularyLimits.LemmaMaxLength).IsRequired();
+            entity.Property(x => x.Translation).HasMaxLength(VocabularyLimits.TranslationMaxLength).IsRequired();
+            entity.Property(x => x.Example).HasMaxLength(VocabularyLimits.ExampleMaxLength).IsRequired();
+            entity.Property(x => x.Topic).HasMaxLength(VocabularyLimits.TopicMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(ValidationLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.PartOfSpeech).HasMaxLength(VocabularyLimits.PartOfSpeechMaxLength).IsRequired();
+            entity.Property(x => x.PronunciationIpa).HasMaxLength(VocabularyLimits.PronunciationMaxLength);
+            entity.Property(x => x.SourceType).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(x => x.SourceId).HasMaxLength(VocabularyLimits.SourceIdMaxLength);
+
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.CreatedAtUtc });
+            entity.HasIndex(x => new { x.UserId, x.LexemeId })
+                .IsUnique()
+                .HasFilter("[LexemeId] IS NOT NULL");
+
+            entity.HasOne<Lexeme>()
+                .WithMany()
+                .HasForeignKey(x => x.LexemeId)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(x => x.ReviewState)
+                .WithOne()
+                .HasForeignKey<UserWordReviewState>(rs => rs.UserWordId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<UserWordReviewState>(entity =>
+        {
+            entity.ToTable("UserWordReviewStates");
+            entity.HasKey(x => x.UserWordId);
+            entity.Property(x => x.AlgorithmVersion).HasMaxLength(VocabularyLimits.AlgorithmVersionMaxLength).IsRequired();
+            entity.Property(x => x.State).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.HasIndex(x => x.DueAtUtc);
+        });
+
+        modelBuilder.Entity<WordReviewEvent>(entity =>
+        {
+            entity.ToTable("WordReviewEvents");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.RequestId).HasMaxLength(ExerciseLimits.RequestIdMaxLength).IsRequired();
+            entity.Property(x => x.Rating).HasConversion<string>().HasMaxLength(16).IsRequired();
+            entity.Property(x => x.AlgorithmVersion).HasMaxLength(VocabularyLimits.AlgorithmVersionMaxLength).IsRequired();
+            entity.HasIndex(x => new { x.UserId, x.RequestId }).IsUnique();
+            entity.HasIndex(x => new { x.UserWordId, x.ReviewedAtUtc });
+
+            entity.HasOne<UserWord>()
+                .WithMany()
+                .HasForeignKey(x => x.UserWordId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);
