@@ -38,6 +38,7 @@ public union DomainFailure(
     TooManyRequestsFailure,
     UnexpectedFailure);
 
-public union Outcome<TValue>(TValue, DomainFailure);
+public union Outcome<TValue>(TValue, DomainFailure)
+    where TValue : notnull;
 
 public union CommandOutcome(Success, DomainFailure);
