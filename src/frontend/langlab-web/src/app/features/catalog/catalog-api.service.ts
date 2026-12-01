@@ -64,6 +64,24 @@ export interface PublicCourseDetailDto {
   readonly modules: readonly PublicSyllabusModuleDto[];
 }
 
+export interface PublishedLessonDto {
+  readonly id: string;
+  readonly courseId: string;
+  readonly courseSlug: string;
+  readonly courseTitle: string;
+  readonly targetLanguage: string;
+  readonly moduleId: string;
+  readonly moduleTitle: string;
+  readonly slug: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly theoryText: string;
+  readonly examplesText: string;
+  readonly previousLessonId: string | null;
+  readonly nextLessonId: string | null;
+  readonly syllabus: readonly PublicSyllabusModuleDto[];
+}
+
 @Service()
 export class CatalogApiService {
   private readonly http = inject(HttpClient);
@@ -79,6 +97,12 @@ export class CatalogApiService {
   getCourseBySlug(slug: string): Observable<PublicCourseDetailDto> {
     return this.http.get<PublicCourseDetailDto>(
       buildApiUrl(this.apiBaseUrl, `${API_ROUTES.courses}/${encodeURIComponent(slug)}`),
+    );
+  }
+
+  getLesson(id: string): Observable<PublishedLessonDto> {
+    return this.http.get<PublishedLessonDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.lessons}/${encodeURIComponent(id)}`),
     );
   }
 }
