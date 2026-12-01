@@ -89,6 +89,14 @@ public sealed class AdminContentRepository(
     public Task<bool> CourseSlugExistsAsync(string slug, CancellationToken cancellationToken = default) =>
         dbContext.Courses.AsNoTracking().AnyAsync(c => c.Slug == slug, cancellationToken);
 
+    public Task<bool> HasPublishedVisibleLessonAsync(Guid courseId, CancellationToken cancellationToken = default) =>
+        dbContext.Modules
+            .AsNoTracking()
+            .Where(m => m.CourseId == courseId && m.Status == Domain.Enums.PublicationStatus.Published)
+            .AnyAsync(
+                m => m.Lessons.Any(l => l.Status == Domain.Enums.PublicationStatus.Published),
+                cancellationToken);
+
     public Task AddCourseAsync(Course course, CancellationToken cancellationToken = default)
     {
         dbContext.Courses.Add(course);

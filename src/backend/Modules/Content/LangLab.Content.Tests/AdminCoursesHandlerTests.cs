@@ -140,6 +140,59 @@ public sealed class AdminCoursesHandlerTests
         Assert.Equal(ContentErrorCodes.CourseVersionConflict, conflict.Code);
     }
 
+    [Fact]
+    public async Task ChangeStatusAsync_PublishRequiresPublishedModuleAndLesson_ArchiveAndDraftInvalidateCache()
+    {
+        var repo = new InMemoryAdminContentRepository();
+        var handler = new AdminCoursesHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
+
+        var created = Assert.IsType<AdminCourseDetailDto>((await handler.CreateAsync(new CreateCourseRequest(
+            "spanish-lifecycle",
+            DefaultLocales.Spanish,
+            DefaultLocales.Ukrainian,
+            DefaultLocales.CefrScale,
+            "A1",
+            "Іспанська Lifecycle",
+            "Опис"))).Value);
+
+        // Cannot publish empty course
+        var emptyPublish = await handler.ChangeStatusAsync(
+            created.Id,
+            new ChangeCourseStatusRequest(PublicationStatus.Published, created.Version));
+        var emptyFailure = Assert.IsType<DomainFailure>(emptyPublish.Value);
+        Assert.Equal(
+            ContentErrorCodes.CourseCannotPublishWithoutVisibleLesson,
+            Assert.IsType<ConflictFailure>(emptyFailure.Value).Code);
+
+        // Add published module + published lesson
+        var module = (CourseModule)CourseModule.Create(created.Id, "M1", "", 1).Value!;
+        module.Update("M1", "", PublicationStatus.Published, module.Version);
+        repo.Modules.Add(module);
+
+        var lesson = (Lesson)Lesson.Create(module.Id, (Slug)Slug.Create("l1").Value!, "L1", "", "T", "E", 1).Value!;
+        lesson.Update("L1", "", "T", "E", 1, PublicationStatus.Published, lesson.Version);
+        repo.Lessons.Add(lesson);
+
+        var published = Assert.IsType<AdminCourseDetailDto>((await handler.ChangeStatusAsync(
+            created.Id,
+            new ChangeCourseStatusRequest(PublicationStatus.Published, created.Version))).Value);
+        Assert.Equal(PublicationStatus.Published, published.Status);
+        Assert.Equal(2, published.Version);
+
+        var archived = Assert.IsType<AdminCourseDetailDto>((await handler.ChangeStatusAsync(
+            created.Id,
+            new ChangeCourseStatusRequest(PublicationStatus.Archived, published.Version))).Value);
+        Assert.Equal(PublicationStatus.Archived, archived.Status);
+        Assert.Equal(3, archived.Version);
+
+        var drafted = Assert.IsType<AdminCourseDetailDto>((await handler.ChangeStatusAsync(
+            created.Id,
+            new ChangeCourseStatusRequest(PublicationStatus.Draft, archived.Version))).Value);
+        Assert.Equal(PublicationStatus.Draft, drafted.Status);
+        Assert.Equal(4, drafted.Version);
+        Assert.True(repo.CacheInvalidations >= 4);
+    }
+
     private sealed class FakeLanguageRegistry(IReadOnlyList<LanguageProfileDto> active) : ILanguageRegistryReader
     {
         public Task<IReadOnlyList<LanguageProfileDto>> GetActiveLanguagesAsync(CancellationToken cancellationToken = default) =>
@@ -211,6 +264,20 @@ public sealed class AdminCoursesHandlerTests
 
         public Task<bool> CourseSlugExistsAsync(string slug, CancellationToken cancellationToken = default) =>
             Task.FromResult(Courses.Any(c => string.Equals(c.Slug, slug, StringComparison.OrdinalIgnoreCase)));
+
+        public Task<bool> HasPublishedVisibleLessonAsync(Guid courseId, CancellationToken cancellationToken = default)
+        {
+            var publishedModuleIds = Modules
+                .Where(m => m.CourseId == courseId && m.Status == PublicationStatus.Published)
+                .Select(m => m.Id)
+                .ToHashSet();
+
+            var hasVisible = Lessons.Any(l =>
+                publishedModuleIds.Contains(l.ModuleId) &&
+                l.Status == PublicationStatus.Published);
+
+            return Task.FromResult(hasVisible);
+        }
 
         public Task AddCourseAsync(Course course, CancellationToken cancellationToken = default)
         {

@@ -164,6 +164,33 @@
             </ll-badge>
           </td>
           <td class="px-4 py-3 text-right space-x-2">
+            @if (course.status !== 'Published') {
+              <ll-button
+                variant="primary"
+                size="sm"
+                (clicked)="promptStatusChange(course, 'Published')"
+              >
+                {{ 'admin.publish' | t }}
+              </ll-button>
+            }
+            @if (course.status === 'Published') {
+              <ll-button
+                variant="secondary"
+                size="sm"
+                (clicked)="promptStatusChange(course, 'Draft')"
+              >
+                {{ 'admin.toDraft' | t }}
+              </ll-button>
+            }
+            @if (course.status !== 'Archived') {
+              <ll-button
+                variant="danger"
+                size="sm"
+                (clicked)="promptStatusChange(course, 'Archived')"
+              >
+                {{ 'admin.archive' | t }}
+              </ll-button>
+            }
             <ll-button variant="secondary" size="sm" (clicked)="openEditForm(course)">
               {{ 'common.edit' | t }}
             </ll-button>
@@ -172,4 +199,22 @@
       }
     </ng-container>
   </ll-data-table>
+
+  <ll-confirm-dialog
+    [open]="pendingStatusChange() !== null"
+    [title]="'admin.confirmActionTitle' | t"
+    [message]="
+      pendingStatusChange()
+        ? pendingStatusChange()!.course.title +
+          ' → ' +
+          (statusLabelKey(pendingStatusChange()!.targetStatus) | t)
+        : ''
+    "
+    [confirmLabel]="'common.confirm' | t"
+    [cancelLabel]="'common.cancel' | t"
+    [destructive]="pendingStatusChange()?.targetStatus === 'Archived'"
+    [loading]="saving()"
+    (confirmed)="confirmStatusChange()"
+    (cancelled)="pendingStatusChange.set(null)"
+  />
 </section>
