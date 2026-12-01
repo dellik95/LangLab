@@ -12,6 +12,7 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
         services.AddScoped<TargetLanguageValidator>();
         services.AddScoped<AdminCoursesHandler>();
+        services.AddScoped<AdminModulesHandler>();
         return services;
     }
 }

@@ -33,6 +33,9 @@ export const API_ROUTES = {
   meProfile: '/api/me/profile',
   courses: '/api/courses',
   adminCourses: '/api/admin/courses',
+  adminModules: '/api/admin/modules',
+  adminLessons: '/api/admin/lessons',
+  lessons: '/api/lessons',
   adminUsers: '/api/admin/users',
 } as const;
 
