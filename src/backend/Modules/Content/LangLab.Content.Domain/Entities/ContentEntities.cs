@@ -263,6 +263,7 @@ public sealed class Lesson : AuditableEntity<Guid>
     public string Summary { get; private set; } = string.Empty;
     public string TheoryText { get; private set; } = string.Empty;
     public string ExamplesText { get; private set; } = string.Empty;
+    public string? ContentJson { get; private set; }
     public int Position { get; private set; } = ContentLimits.InitialPosition;
     public PublicationStatus Status { get; private set; } = PublicationStatus.Draft;
     public string? SourceKey { get; private set; }
@@ -278,7 +279,8 @@ public sealed class Lesson : AuditableEntity<Guid>
         string examplesText,
         int position,
         string? sourceKey = null,
-        bool sourceManaged = false)
+        bool sourceManaged = false,
+        string? contentJson = null)
     {
         if (string.IsNullOrWhiteSpace(title) || title.Trim().Length > ValidationLimits.TitleMaxLength)
         {
@@ -296,6 +298,7 @@ public sealed class Lesson : AuditableEntity<Guid>
             Summary = summary.Trim(),
             TheoryText = theoryText,
             ExamplesText = examplesText,
+            ContentJson = string.IsNullOrWhiteSpace(contentJson) ? null : contentJson,
             Position = Math.Max(ContentLimits.InitialPosition, position),
             Status = PublicationStatus.Draft,
             SourceKey = sourceKey,
@@ -343,14 +346,71 @@ public sealed class Lesson : AuditableEntity<Guid>
         return Success.Value;
     }
 
-    public void UpdateFromImport(string title, string summary, string theoryText, string examplesText, int position)
+    public void UpdateFromImport(
+        string title,
+        string summary,
+        string theoryText,
+        string examplesText,
+        int position,
+        string? contentJson = null)
     {
         Title = title.Trim();
         Summary = summary.Trim();
         TheoryText = theoryText;
         ExamplesText = examplesText;
+        ContentJson = string.IsNullOrWhiteSpace(contentJson) ? null : contentJson;
         Position = Math.Max(ContentLimits.InitialPosition, position);
         Version++;
+    }
+}
+
+public sealed class LessonProgress : Entity<Guid>
+{
+    private LessonProgress() { }
+
+    public Guid UserId { get; private set; }
+    public Guid LessonId { get; private set; }
+    public int ProgressPercent { get; private set; }
+    public bool IsCompleted { get; private set; }
+    public string StateJson { get; private set; } = "{}";
+    public DateTimeOffset UpdatedAtUtc { get; private set; }
+    public DateTimeOffset? CompletedAtUtc { get; private set; }
+
+    public static LessonProgress Create(
+        Guid userId,
+        Guid lessonId,
+        int progressPercent,
+        bool isCompleted,
+        string stateJson,
+        DateTimeOffset nowUtc)
+    {
+        var clampedPercent = Math.Clamp(progressPercent, ContentLimits.MinProgressPercent, ContentLimits.MaxProgressPercent);
+        var completed = isCompleted || clampedPercent >= ContentLimits.MaxProgressPercent;
+        return new LessonProgress
+        {
+            Id = Guid.CreateVersion7(),
+            UserId = userId,
+            LessonId = lessonId,
+            ProgressPercent = completed ? ContentLimits.MaxProgressPercent : clampedPercent,
+            IsCompleted = completed,
+            StateJson = string.IsNullOrWhiteSpace(stateJson) ? "{}" : stateJson,
+            UpdatedAtUtc = nowUtc,
+            CompletedAtUtc = completed ? nowUtc : null
+        };
+    }
+
+    public void Update(int progressPercent, bool isCompleted, string stateJson, DateTimeOffset nowUtc)
+    {
+        var clampedPercent = Math.Clamp(progressPercent, ContentLimits.MinProgressPercent, ContentLimits.MaxProgressPercent);
+        var completed = IsCompleted || isCompleted || clampedPercent >= ContentLimits.MaxProgressPercent;
+        ProgressPercent = completed ? ContentLimits.MaxProgressPercent : clampedPercent;
+        IsCompleted = completed;
+        StateJson = string.IsNullOrWhiteSpace(stateJson) ? "{}" : stateJson;
+        UpdatedAtUtc = nowUtc;
+        if (completed && CompletedAtUtc is null)
+        {
+            CompletedAtUtc = nowUtc;
+        }
     }
 }
 

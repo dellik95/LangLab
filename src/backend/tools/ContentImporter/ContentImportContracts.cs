@@ -5,10 +5,21 @@ namespace LangLab.ContentImporter;
 public static class ImportConstants
 {
     public const string SpanishLessonsAdapterName = "spanish-lessons";
+    public const int StarterCourseLastUnitNumber = 16;
+
     public const string DefaultStarterCourseSlug = "spanish-starter-a1";
     public const string DefaultStarterCourseTitle = "Іспанська з нуля (A1)";
-    public const string DefaultStarterCourseSummary = "Стартовий курс іспанської мови з поясненнями українською та живими прикладами.";
+    public const string DefaultStarterCourseSummary = "Повний стартовий курс іспанської мови (4 модулі · 16 інтерактивних уроків): алфавіт, читання, знайомство, місто, їжа, ресторани та повторення A1.";
     public const string DefaultStarterLevelCode = "A1";
+    public const string DefaultStarterCoverUrl = "/images/course-cover-spain.jpg";
+
+    public const string DefaultEverydayCourseSlug = "spanish-everyday-a2";
+    public const string DefaultEverydayCourseTitle = "Іспанська для життя та подорожей (A2)";
+    public const string DefaultEverydayCourseSummary = "Поглиблений курс розмовної іспанської (5 модулів · 19 інтерактивних уроків): минулий час, герундій, неправильні та зворотні дієслова, наказовий спосіб і жива мова Іспанії.";
+    public const string DefaultEverydayLevelCode = "A2";
+    public const string DefaultEverydayCoverUrl = "/images/hero-spain.jpg";
+    public const string HandbookSchemaVersion = "langlab.handbook.v1";
+    public const int DefaultLessonXpReward = 50;
 }
 
 public sealed record ImportedLessonInput(
@@ -18,7 +29,8 @@ public sealed record ImportedLessonInput(
     string Summary,
     string TheoryText,
     string ExamplesText,
-    int Position);
+    int Position,
+    string? ContentJson = null);
 
 public sealed record ImportedModuleInput(
     string SourceKey,
@@ -36,7 +48,8 @@ public sealed record ImportedCourseInput(
     string LevelCode,
     string Title,
     string Summary,
-    IReadOnlyList<ImportedModuleInput> Modules);
+    IReadOnlyList<ImportedModuleInput> Modules,
+    string? CoverUrl = null);
 
 public sealed record ImportSummaryReport(
     string Adapter,

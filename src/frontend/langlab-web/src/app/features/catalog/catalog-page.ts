@@ -1,15 +1,15 @@
-import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { SessionStore } from '../../core/session/session.store';
 import {
+  CourseCardData,
   PillOption,
   TargetLanguageSelector,
-  UiBadge,
   UiButton,
-  UiCard,
+  UiCourseCard,
   UiPillFilter,
   UiStateBox,
 } from '../../shared/ui';
@@ -21,13 +21,10 @@ const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 @Component({
   selector: 'll-catalog-page',
   imports: [
-    NgOptimizedImage,
-    RouterLink,
     TargetLanguageSelector,
     TranslatePipe,
-    UiBadge,
     UiButton,
-    UiCard,
+    UiCourseCard,
     UiPillFilter,
     UiStateBox,
   ],
@@ -38,13 +35,27 @@ export class CatalogPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nStore);
+  protected readonly session = inject(SessionStore);
 
   private readonly initialParams = this.route.snapshot.queryParamMap;
+  protected readonly isPublicPreview = Boolean(this.route.snapshot.data['publicPreview']);
 
   protected readonly searchText = signal(this.initialParams.get('q') ?? '');
   protected readonly selectedLevel = signal(this.initialParams.get('level') ?? '');
   protected readonly selectedLanguage = signal(this.initialParams.get('language') ?? '');
   protected readonly page = signal(Math.max(1, Number(this.initialParams.get('page')) || 1));
+  protected readonly viewMode = signal<'grid' | 'list'>('grid');
+
+  protected readonly guestPreviewMode = computed(
+    () => this.isPublicPreview && !this.session.isAuthenticated(),
+  );
+
+  protected courseLink(course: CourseCardData): string | readonly unknown[] {
+    if (this.guestPreviewMode()) {
+      return '/auth/register';
+    }
+    return ['/app/courses', course.slug];
+  }
 
   protected readonly levelOptions = computed<readonly PillOption[]>(() => [
     { value: '', label: this.i18n.translate('catalog.allLevels') },
