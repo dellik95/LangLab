@@ -2,6 +2,20 @@ using LangLab.Content.Domain.Enums;
 
 namespace LangLab.Content.Application.Vocabulary;
 
+public sealed record LexemeLookupDto(
+    string Term,
+    string Lemma,
+    string TargetLanguage,
+    string Translation,
+    string PartOfSpeech,
+    string LevelCode,
+    string? PronunciationIpa,
+    string? GrammarNote,
+    string ContextExample,
+    string Source,
+    Guid? LexemeId,
+    Guid? SavedUserWordId);
+
 // --- Learning Path & Enrollments (#21 [L02]) ---
 
 public sealed record EnrollCourseRequest(Guid CourseId);

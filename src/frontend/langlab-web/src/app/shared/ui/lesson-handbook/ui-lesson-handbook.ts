@@ -12,6 +12,7 @@ import { UiProgressRing } from '../progress-ring/ui-progress-ring';
 import { SentenceBuilderItem, UiSentenceBuilder } from '../sentence-builder/ui-sentence-builder';
 import { TargetText } from '../target-text/target-text';
 import { UiWordMatchGame, WordPairItem } from '../word-match-game/ui-word-match-game';
+import { UiInteractiveText } from '../word-popover/ui-interactive-text';
 import {
   EMPTY_PROGRESS_STATE,
   HandbookAlphabetLetter,
@@ -42,6 +43,7 @@ type PracticeTab = 'reading' | 'gaps' | 'translations';
     UiBadge,
     UiButton,
     UiFlashcardDeck,
+    UiInteractiveText,
     UiLink,
     UiProgressRing,
     UiSentenceBuilder,
