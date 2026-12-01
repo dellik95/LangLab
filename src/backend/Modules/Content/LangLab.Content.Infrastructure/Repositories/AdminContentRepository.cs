@@ -184,6 +184,40 @@ public sealed class AdminContentRepository(
         return Task.CompletedTask;
     }
 
+    public async Task<AdminLessonPreviewDto?> FindLessonPreviewAsync(
+        Guid lessonId,
+        CancellationToken cancellationToken = default)
+    {
+        var query = from lesson in dbContext.Lessons.AsNoTracking()
+                    join module in dbContext.Modules.AsNoTracking() on lesson.ModuleId equals module.Id
+                    join course in dbContext.Courses.AsNoTracking() on module.CourseId equals course.Id
+                    where lesson.Id == lessonId
+                    select new AdminLessonPreviewDto(
+                        lesson.Id,
+                        course.Id,
+                        course.Slug,
+                        course.Title,
+                        course.TargetLanguage.Value,
+                        module.Id,
+                        module.Title,
+                        lesson.Slug,
+                        lesson.Title,
+                        lesson.Summary,
+                        lesson.TheoryText,
+                        lesson.ExamplesText,
+                        lesson.Status,
+                        lesson.Version);
+
+        return await query.SingleOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task MarkImportManuallyEditedAsync(Guid targetId, CancellationToken cancellationToken = default)
+    {
+        var importMap = await dbContext.ImportMaps
+            .SingleOrDefaultAsync(m => m.TargetId == targetId, cancellationToken);
+        importMap?.MarkManuallyEdited();
+    }
+
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
         dbContext.SaveChangesAsync(cancellationToken);
 

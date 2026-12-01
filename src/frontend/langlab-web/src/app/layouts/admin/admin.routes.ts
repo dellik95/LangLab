@@ -4,6 +4,7 @@ import { APP_ROUTES } from '../../core/constants/app.constants';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AdminCourseEditorPage } from '../../features/admin/courses/admin-course-editor-page';
 import { AdminCoursesPage } from '../../features/admin/courses/admin-courses-page';
+import { AdminLessonPreviewPage } from '../../features/admin/courses/admin-lesson-preview-page';
 import { AdminUsersPage } from '../../features/admin/users/admin-users-page';
 import { UiCard } from '../../shared/ui';
 import { AdminShell } from './admin-shell';
@@ -40,6 +41,10 @@ export const ADMIN_ROUTES: Routes = [
       {
         path: `${APP_ROUTES.courses}/:id`,
         component: AdminCourseEditorPage,
+      },
+      {
+        path: 'lessons/:id/preview',
+        component: AdminLessonPreviewPage,
       },
       {
         path: APP_ROUTES.users,
