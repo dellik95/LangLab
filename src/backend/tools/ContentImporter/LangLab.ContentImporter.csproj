@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LangLab.ContentImporter</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\LangLab.BuildingBlocks.Infrastructure\LangLab.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Content\LangLab.Content.Infrastructure\LangLab.Content.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
