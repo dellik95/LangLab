@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201200304_AddLearningPathLexemesAndSrs";
+    public override string LastMigrationId => "20261201211352_AddUserMistakes";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1065,6 +1065,67 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("UserLanguageStats", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.UserMistake", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("ConsecutiveCorrectCount")
+                    .HasColumnType("int");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("ExpectedAnswer")
+                    .IsRequired()
+                    .HasMaxLength(300)
+                    .HasColumnType("nvarchar(300)");
+
+                b.Property<DateTimeOffset>("LastMistakeAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("LastSubmittedAnswer")
+                    .HasMaxLength(300)
+                    .HasColumnType("nvarchar(300)");
+
+                b.Property<DateTimeOffset?>("MasteredAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("PromptPreview")
+                    .IsRequired()
+                    .HasMaxLength(400)
+                    .HasColumnType("nvarchar(400)");
+
+                b.Property<Guid>("SourceId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("SourceType")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("WrongCount")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "TargetLanguage", "MasteredAtUtc", "LastMistakeAtUtc");
+
+                b.HasIndex("UserId", "TargetLanguage", "SourceType", "SourceId")
+                    .IsUnique();
+
+                b.ToTable("UserMistakes", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.UserWord", b =>

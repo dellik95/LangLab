@@ -82,6 +82,17 @@ public static class ContentErrorCodes
     public const string LexemeDuplicate = "content.lexeme.duplicate";
     public const string UserWordNotFound = "content.vocabulary.word_not_found";
     public const string UserWordForbidden = "content.vocabulary.word_forbidden";
+    public const string MistakesNoActiveItems = "content.mistakes.no_active_items";
+}
+
+public static class MistakeLimits
+{
+    public const int PromptPreviewMaxLength = 400;
+    public const int AnswerPreviewMaxLength = 300;
+    public const int MasteryRequiredConsecutiveCorrect = 2;
+    public const int DashboardRecommendationThreshold = 3;
+    public const int MicroSessionMinItems = 5;
+    public const int MicroSessionMaxItems = 8;
 }
 
 public static class VocabularyLimits
