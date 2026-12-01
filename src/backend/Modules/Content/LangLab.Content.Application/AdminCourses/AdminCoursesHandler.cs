@@ -120,6 +120,8 @@ public interface IAdminContentRepository
     Task<int> GetNextLessonPositionAsync(Guid moduleId, CancellationToken cancellationToken = default);
     Task AddLessonAsync(Lesson lesson, CancellationToken cancellationToken = default);
     Task RemoveLessonAsync(Lesson lesson, CancellationToken cancellationToken = default);
+    Task<AdminLessonPreviewDto?> FindLessonPreviewAsync(Guid lessonId, CancellationToken cancellationToken = default);
+    Task MarkImportManuallyEditedAsync(Guid targetId, CancellationToken cancellationToken = default);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
     Task InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default);
 }
