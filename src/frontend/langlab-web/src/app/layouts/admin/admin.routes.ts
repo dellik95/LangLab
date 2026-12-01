@@ -8,6 +8,7 @@ import { AdminCourseEditorPage } from '../../features/admin/courses/admin-course
 import { AdminCoursesApiService } from '../../features/admin/courses/admin-courses-api.service';
 import { AdminCoursesPage } from '../../features/admin/courses/admin-courses-page';
 import { AdminLessonPreviewPage } from '../../features/admin/courses/admin-lesson-preview-page';
+import { AdminExercisesPage } from '../../features/admin/exercises/admin-exercises-page';
 import { AdminUsersApiService } from '../../features/admin/users/admin-users-api.service';
 import { AdminUsersPage } from '../../features/admin/users/admin-users-page';
 import { ComingSoonPage, ComingSoonRouteData, UiCard, UiStatCard } from '../../shared/ui';
@@ -222,6 +223,10 @@ export const ADMIN_ROUTES: Routes = [
       {
         path: 'lessons/:id/preview',
         component: AdminLessonPreviewPage,
+      },
+      {
+        path: APP_ROUTES.exercises,
+        component: AdminExercisesPage,
       },
       {
         path: APP_ROUTES.users,

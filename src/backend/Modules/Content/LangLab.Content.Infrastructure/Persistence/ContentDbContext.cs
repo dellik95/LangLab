@@ -20,6 +20,12 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<LearningActivity> LearningActivities => Set<LearningActivity>();
     public DbSet<XpTransaction> XpTransactions => Set<XpTransaction>();
     public DbSet<UserLanguageStats> UserLanguageStats => Set<UserLanguageStats>();
+    public DbSet<Exercise> Exercises => Set<Exercise>();
+    public DbSet<ExerciseOption> ExerciseOptions => Set<ExerciseOption>();
+    public DbSet<LessonExercise> LessonExercises => Set<LessonExercise>();
+    public DbSet<ExerciseSession> ExerciseSessions => Set<ExerciseSession>();
+    public DbSet<ExerciseSessionItem> ExerciseSessionItems => Set<ExerciseSessionItem>();
+    public DbSet<ExerciseAttempt> ExerciseAttempts => Set<ExerciseAttempt>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -164,7 +170,8 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.HasOne<Lesson>()
                 .WithMany()
                 .HasForeignKey(x => x.LessonId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.SetNull);
         });
 
         modelBuilder.Entity<XpTransaction>(entity =>
@@ -203,6 +210,115 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.SourceHash).HasMaxLength(ContentLimits.SourceHashMaxLength).IsRequired();
             entity.Property(x => x.TargetEntityType).HasConversion<string>().HasMaxLength(32).IsRequired();
             entity.HasIndex(x => x.SourceKey).IsUnique();
+        });
+
+        modelBuilder.Entity<Exercise>(entity =>
+        {
+            entity.ToTable("Exercises");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(ContentLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelScale).HasMaxLength(ContentLimits.LevelScaleMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(ValidationLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.Type).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(x => x.Difficulty).HasConversion<string>().HasMaxLength(16).IsRequired();
+            entity.Property(x => x.AccentPolicy).HasConversion<string>().HasMaxLength(16).IsRequired();
+            entity.Property(x => x.Direction).HasConversion<string>().HasMaxLength(32);
+            entity.Property(x => x.Topic).HasMaxLength(ExerciseLimits.TopicMaxLength).IsRequired();
+            entity.Property(x => x.Prompt).HasMaxLength(ExerciseLimits.PromptMaxLength).IsRequired();
+            entity.Property(x => x.Hint).HasMaxLength(ExerciseLimits.HintMaxLength);
+            entity.Property(x => x.Explanation).HasMaxLength(ExerciseLimits.ExplanationMaxLength).IsRequired();
+            entity.Property(x => x.PayloadJson).IsRequired();
+            entity.Property(x => x.AnswerKeyJson).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(x => x.SourceKey).HasMaxLength(ContentLimits.SourceKeyMaxLength);
+            entity.Property(x => x.RowVersion).IsRowVersion();
+
+            entity.HasIndex(x => new { x.TargetLanguage, x.Status, x.Type, x.LevelCode });
+            entity.HasIndex(x => x.SourceKey)
+                .IsUnique()
+                .HasFilter("[SourceKey] IS NOT NULL");
+
+            entity.HasMany(x => x.Options)
+                .WithOne()
+                .HasForeignKey(o => o.ExerciseId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasMany(x => x.LessonLinks)
+                .WithOne()
+                .HasForeignKey(le => le.ExerciseId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ExerciseOption>(entity =>
+        {
+            entity.ToTable("ExerciseOptions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Text).HasMaxLength(ExerciseLimits.OptionTextMaxLength).IsRequired();
+            entity.HasIndex(x => new { x.ExerciseId, x.Position });
+        });
+
+        modelBuilder.Entity<LessonExercise>(entity =>
+        {
+            entity.ToTable("LessonExercises");
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => new { x.LessonId, x.ExerciseId }).IsUnique();
+            entity.HasIndex(x => new { x.LessonId, x.Position });
+
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(x => x.LessonId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ExerciseSession>(entity =>
+        {
+            entity.ToTable("ExerciseSessions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.Property(x => x.CourseSlug).HasMaxLength(ValidationLimits.SlugMaxLength);
+            entity.Property(x => x.Mode).HasMaxLength(ExerciseLimits.ModeMaxLength).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.Status, x.LastActivityAtUtc });
+
+            entity.HasMany(x => x.Items)
+                .WithOne()
+                .HasForeignKey(i => i.SessionId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasMany(x => x.Attempts)
+                .WithOne()
+                .HasForeignKey(a => a.SessionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ExerciseSessionItem>(entity =>
+        {
+            entity.ToTable("ExerciseSessionItems");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ExerciseType).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(x => x.AccentPolicy).HasConversion<string>().HasMaxLength(16).IsRequired();
+            entity.Property(x => x.PromptSnapshotJson).IsRequired();
+            entity.Property(x => x.AnswerKeySnapshotJson).IsRequired();
+            entity.HasIndex(x => new { x.SessionId, x.Position }).IsUnique();
+        });
+
+        modelBuilder.Entity<ExerciseAttempt>(entity =>
+        {
+            entity.ToTable("ExerciseAttempts");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.RequestId).HasMaxLength(ExerciseLimits.RequestIdMaxLength).IsRequired();
+            entity.Property(x => x.SubmittedAnswerJson).IsRequired();
+            entity.Property(x => x.FeedbackJson).IsRequired();
+            entity.HasIndex(x => new { x.SessionId, x.RequestId }).IsUnique();
+            entity.HasIndex(x => x.SessionItemId);
         });
 
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);

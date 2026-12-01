@@ -1,8 +1,10 @@
 using FluentValidation;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
+using LangLab.Content.Application.Exercises;
 using LangLab.Content.Application.Languages;
 using LangLab.Content.Application.Progress;
+using LangLab.Content.Domain.Normalization;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LangLab.Content.Application;
@@ -12,13 +14,18 @@ public static class DependencyInjection
     public static IServiceCollection AddContentApplication(this IServiceCollection services)
     {
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
+        services.AddSingleton<ITextNormalizer, SpanishTextNormalizer>();
+        services.AddSingleton<LanguageNormalizerRegistry>();
+        services.AddSingleton<ExerciseGradingService>();
         services.AddScoped<TargetLanguageValidator>();
         services.AddScoped<AdminCoursesHandler>();
         services.AddScoped<AdminModulesHandler>();
         services.AddScoped<AdminLessonsHandler>();
+        services.AddScoped<AdminExercisesHandler>();
         services.AddScoped<PublicCatalogHandler>();
         services.AddScoped<LessonPlayerHandler>();
         services.AddScoped<StudentProgressHandler>();
+        services.AddScoped<PracticeSessionHandler>();
         return services;
     }
 }

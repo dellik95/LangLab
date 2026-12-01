@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'll-page-header',
+  host: { class: 'block' },
   template: `
     <header class="flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5 min-w-0">
