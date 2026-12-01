@@ -1,0 +1,161 @@
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { form, FormField, required } from '@angular/forms/signals';
+import { firstValueFrom } from 'rxjs';
+import { ApiErrorKind, isApiError } from '../../core/api/api-error.model';
+import { I18nStore, UiLocale } from '../../core/i18n/i18n.store';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import {
+  ProfileApiService,
+  UiThemeValue,
+  UserProfileDto,
+} from '../../core/profile/profile-api.service';
+import { SessionStore } from '../../core/session/session.store';
+import { ThemeService } from '../../core/theme/theme.service';
+import { UiAlert, UiButton, UiCard, UiField, UiStateBox } from '../../shared/ui';
+
+interface ProfileFormModel {
+  readonly displayName: string;
+  readonly uiLocale: UiLocale;
+  readonly theme: UiThemeValue;
+  readonly timezone: string;
+  readonly levelCode: string;
+  readonly dailyMinutes: number;
+}
+
+@Component({
+  selector: 'll-profile-page',
+  imports: [FormField, TranslatePipe, UiAlert, UiButton, UiCard, UiField, UiStateBox],
+  templateUrl: './profile-page.html',
+})
+export class ProfilePage implements OnInit {
+  private readonly profileApi = inject(ProfileApiService);
+  private readonly sessionStore = inject(SessionStore);
+  private readonly i18n = inject(I18nStore);
+  private readonly themeService = inject(ThemeService);
+
+  protected readonly cefrLevels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+  protected readonly allowedDailyMinutes = [5, 10, 15, 20, 30] as const;
+
+  protected readonly loading = signal(true);
+  protected readonly saving = signal(false);
+  protected readonly savedNotice = signal(false);
+  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly traceId = signal<string | null>(null);
+  protected readonly email = signal('');
+  protected readonly version = signal(1);
+
+  private readonly snapshot = signal<ProfileFormModel>({
+    displayName: '',
+    uiLocale: 'uk',
+    theme: 'System',
+    timezone: 'UTC',
+    levelCode: 'A1',
+    dailyMinutes: 15,
+  });
+
+  protected readonly model = signal<ProfileFormModel>({ ...this.snapshot() });
+  protected readonly profileForm = form(this.model, (path) => {
+    required(path.displayName);
+  });
+
+  protected readonly isDirty = computed(
+    () => JSON.stringify(this.model()) !== JSON.stringify(this.snapshot()),
+  );
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const profile = await firstValueFrom(this.profileApi.getProfile());
+      this.applyServerProfile(profile);
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.errorMessage.set(error.detail);
+        this.traceId.set(error.traceId);
+      }
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  protected onDailyMinutesChange(event: Event): void {
+    const minutes = Number.parseInt((event.target as HTMLSelectElement).value, 10);
+    if (Number.isFinite(minutes)) {
+      this.model.update((m) => ({ ...m, dailyMinutes: minutes }));
+    }
+  }
+
+  protected onCancel(): void {
+    this.model.set({ ...this.snapshot() });
+    this.errorMessage.set(null);
+    this.savedNotice.set(false);
+  }
+
+  protected async onSave(event: Event): Promise<void> {
+    event.preventDefault();
+    if (!this.isDirty() || this.saving() || this.profileForm().invalid()) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.savedNotice.set(false);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+
+    try {
+      const current = this.model();
+      const updated = await firstValueFrom(
+        this.profileApi.patchProfile({
+          expectedVersion: this.version(),
+          displayName: current.displayName.trim(),
+          uiLocale: current.uiLocale,
+          theme: current.theme,
+          timezone: current.timezone.trim(),
+          levelCode: current.levelCode,
+          dailyMinutes: current.dailyMinutes,
+        }),
+      );
+
+      this.applyServerProfile(updated);
+      this.i18n.setLocale(current.uiLocale);
+      this.themeService.setTheme(current.theme);
+
+      const user = this.sessionStore.user();
+      if (user) {
+        this.sessionStore.updateUser({
+          ...user,
+          displayName: updated.displayName,
+          uiLocale: updated.uiLocale,
+        });
+      }
+
+      this.savedNotice.set(true);
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.traceId.set(error.traceId);
+        this.errorMessage.set(
+          error.kind === ApiErrorKind.Conflict
+            ? this.i18n.translate('common.errorConflict')
+            : error.detail || this.i18n.translate('common.errorGeneric'),
+        );
+      } else {
+        this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      }
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  private applyServerProfile(profile: UserProfileDto): void {
+    this.email.set(profile.email);
+    this.version.set(profile.version);
+    const next: ProfileFormModel = {
+      displayName: profile.displayName,
+      uiLocale: profile.uiLocale === 'en' ? 'en' : 'uk',
+      theme: profile.theme,
+      timezone: profile.timezone || 'UTC',
+      levelCode: profile.activeLanguageProfile.levelCode ?? 'A1',
+      dailyMinutes: profile.activeLanguageProfile.dailyMinutes,
+    };
+    this.snapshot.set(next);
+    this.model.set({ ...next });
+  }
+}
