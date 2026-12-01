@@ -1,5 +1,5 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
-import { form, FormField, required } from '@angular/forms/signals';
+import { form, FormField, readonly, required } from '@angular/forms/signals';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
@@ -17,6 +17,7 @@ import {
 } from '../../../shared/ui';
 import {
   AdminCoursesApiService,
+  AdminLessonDetailDto,
   AdminModuleDetailDto,
   PublicationStatusValue,
 } from './admin-courses-api.service';
@@ -24,6 +25,16 @@ import {
 interface ModuleFormModel {
   title: string;
   summary: string;
+  status: PublicationStatusValue;
+}
+
+interface LessonFormModel {
+  slug: string;
+  title: string;
+  summary: string;
+  theoryText: string;
+  examplesText: string;
+  position: number;
   status: PublicationStatusValue;
 }
 
@@ -52,6 +63,11 @@ export class AdminCourseEditorPage {
   protected readonly showModuleForm = signal(false);
   protected readonly editingModule = signal<AdminModuleDetailDto | null>(null);
   protected readonly moduleToDelete = signal<AdminModuleDetailDto | null>(null);
+
+  protected readonly activeLessonModuleId = signal<string | null>(null);
+  protected readonly editingLesson = signal<AdminLessonDetailDto | null>(null);
+  protected readonly lessonToDelete = signal<AdminLessonDetailDto | null>(null);
+
   protected readonly saving = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
@@ -64,6 +80,22 @@ export class AdminCourseEditorPage {
 
   protected readonly moduleForm = form(this.moduleModel, (schema) => {
     required(schema.title);
+  });
+
+  protected readonly lessonModel = signal<LessonFormModel>({
+    slug: '',
+    title: '',
+    summary: '',
+    theoryText: '',
+    examplesText: '',
+    position: 1,
+    status: 'Draft',
+  });
+
+  protected readonly lessonForm = form(this.lessonModel, (schema) => {
+    required(schema.slug);
+    required(schema.title);
+    readonly(schema.slug, () => this.editingLesson() !== null);
   });
 
   protected readonly courseResource = resource({
@@ -119,6 +151,41 @@ export class AdminCourseEditorPage {
     this.editingModule.set(null);
   }
 
+  protected openCreateLesson(module: AdminModuleDetailDto): void {
+    this.activeLessonModuleId.set(module.id);
+    this.editingLesson.set(null);
+    this.errorMessage.set(null);
+    this.lessonModel.set({
+      slug: '',
+      title: '',
+      summary: '',
+      theoryText: '',
+      examplesText: '',
+      position: module.lessons.length + 1,
+      status: 'Draft',
+    });
+  }
+
+  protected openEditLesson(lesson: AdminLessonDetailDto): void {
+    this.activeLessonModuleId.set(lesson.moduleId);
+    this.editingLesson.set(lesson);
+    this.errorMessage.set(null);
+    this.lessonModel.set({
+      slug: lesson.slug,
+      title: lesson.title,
+      summary: lesson.summary,
+      theoryText: lesson.theoryText,
+      examplesText: lesson.examplesText,
+      position: lesson.position,
+      status: lesson.status,
+    });
+  }
+
+  protected closeLessonForm(): void {
+    this.activeLessonModuleId.set(null);
+    this.editingLesson.set(null);
+  }
+
   protected async saveModule(event: Event): Promise<void> {
     event.preventDefault();
     if (this.saving()) {
@@ -155,6 +222,58 @@ export class AdminCourseEditorPage {
       }
 
       this.closeModuleForm();
+      this.courseResource.reload();
+    } catch (error: unknown) {
+      this.handleError(error);
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  protected async saveLesson(event: Event): Promise<void> {
+    event.preventDefault();
+    const moduleId = this.activeLessonModuleId();
+    if (!moduleId || this.saving()) {
+      return;
+    }
+
+    const value = this.lessonModel();
+    if (!value.title.trim() || (!this.editingLesson() && !value.slug.trim())) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+
+    try {
+      const editing = this.editingLesson();
+      if (editing) {
+        await firstValueFrom(
+          this.api.updateLesson(editing.id, {
+            title: value.title.trim(),
+            summary: value.summary.trim(),
+            theoryText: value.theoryText,
+            examplesText: value.examplesText,
+            position: Number(value.position) || editing.position,
+            status: value.status,
+            expectedVersion: editing.version,
+          }),
+        );
+      } else {
+        await firstValueFrom(
+          this.api.createLesson(moduleId, {
+            slug: value.slug.trim().toLowerCase(),
+            title: value.title.trim(),
+            summary: value.summary.trim(),
+            theoryText: value.theoryText,
+            examplesText: value.examplesText,
+            position: Number(value.position) || null,
+          }),
+        );
+      }
+
+      this.closeLessonForm();
       this.courseResource.reload();
     } catch (error: unknown) {
       this.handleError(error);
@@ -205,6 +324,26 @@ export class AdminCourseEditorPage {
     } catch (error: unknown) {
       this.handleError(error);
       this.moduleToDelete.set(null);
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  protected async confirmDeleteLesson(): Promise<void> {
+    const target = this.lessonToDelete();
+    if (!target || this.saving()) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    try {
+      await firstValueFrom(this.api.deleteLesson(target.id));
+      this.lessonToDelete.set(null);
+      this.courseResource.reload();
+    } catch (error: unknown) {
+      this.handleError(error);
+      this.lessonToDelete.set(null);
     } finally {
       this.saving.set(false);
     }

@@ -13,6 +13,7 @@ public static class DependencyInjection
         services.AddScoped<TargetLanguageValidator>();
         services.AddScoped<AdminCoursesHandler>();
         services.AddScoped<AdminModulesHandler>();
+        services.AddScoped<AdminLessonsHandler>();
         return services;
     }
 }

@@ -273,6 +273,41 @@ public sealed class AdminCoursesHandlerTests
             return Task.CompletedTask;
         }
 
+        public Task<AdminLessonPreviewDto?> FindLessonPreviewAsync(Guid lessonId, CancellationToken cancellationToken = default)
+        {
+            var lesson = Lessons.SingleOrDefault(l => l.Id == lessonId);
+            if (lesson is null)
+            {
+                return Task.FromResult<AdminLessonPreviewDto?>(null);
+            }
+
+            var module = Modules.SingleOrDefault(m => m.Id == lesson.ModuleId);
+            var course = module is null ? null : Courses.SingleOrDefault(c => c.Id == module.CourseId);
+            if (module is null || course is null)
+            {
+                return Task.FromResult<AdminLessonPreviewDto?>(null);
+            }
+
+            return Task.FromResult<AdminLessonPreviewDto?>(new AdminLessonPreviewDto(
+                lesson.Id,
+                course.Id,
+                course.Slug,
+                course.Title,
+                course.TargetLanguage.Value,
+                module.Id,
+                module.Title,
+                lesson.Slug,
+                lesson.Title,
+                lesson.Summary,
+                lesson.TheoryText,
+                lesson.ExamplesText,
+                lesson.Status,
+                lesson.Version));
+        }
+
+        public Task MarkImportManuallyEditedAsync(Guid targetId, CancellationToken cancellationToken = default) =>
+            Task.CompletedTask;
+
         public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
 
         public Task InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default)
