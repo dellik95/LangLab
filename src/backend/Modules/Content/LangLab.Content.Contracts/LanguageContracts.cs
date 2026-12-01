@@ -3,6 +3,8 @@ namespace LangLab.Content.Contracts;
 public sealed record LanguageProfileDto(
     string Code,
     string DefaultVariant,
+    string NativeName,
+    IReadOnlyDictionary<string, string> DisplayNames,
     bool IsEnabled,
     string LevelScale,
     string WritingDirection,
