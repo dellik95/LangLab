@@ -33,6 +33,7 @@ export class RegisterPage {
     email: '',
     password: '',
     confirmPassword: '',
+    acceptedConsent: false,
   });
 
   protected readonly registerForm = form(this.model, (path) => {
@@ -48,6 +49,9 @@ export class RegisterPage {
         ? { kind: 'mismatch', message: this.i18n.translate('auth.validationPasswordMismatch') }
         : null,
     );
+    validate(path.acceptedConsent, ({ value }) =>
+      value() ? null : { kind: 'consentRequired', message: this.i18n.translate('auth.validationConsent') },
+    );
   });
 
   protected readonly displayNameError = computed(() =>
@@ -61,6 +65,9 @@ export class RegisterPage {
   );
   protected readonly confirmPasswordError = computed(() =>
     this.resolveFieldError('confirmPassword', this.registerForm.confirmPassword()),
+  );
+  protected readonly consentError = computed(() =>
+    this.resolveFieldError('confirmedMinimumAge', this.registerForm.acceptedConsent()),
   );
 
   protected togglePasswordVisibility(): void {
@@ -93,7 +100,7 @@ export class RegisterPage {
           uiLocale: this.i18n.locale(),
           acceptedPrivacyVersion: LEGAL_DOCUMENT_VERSIONS.privacy,
           acceptedTermsVersion: LEGAL_DOCUMENT_VERSIONS.terms,
-          confirmedMinimumAge: true,
+          confirmedMinimumAge: value.acceptedConsent,
         }),
       );
       this.submitted.set(true);
@@ -129,6 +136,7 @@ export class RegisterPage {
     this.registerForm.email().markAsTouched();
     this.registerForm.password().markAsTouched();
     this.registerForm.confirmPassword().markAsTouched();
+    this.registerForm.acceptedConsent().markAsTouched();
   }
 
   private resolveFieldError(
