@@ -46,11 +46,11 @@ describe('App Shell Routing & Guards (#58, #68)', () => {
 
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/app');
-    expect(harness.routeNativeElement?.textContent).toContain('Student Workspace');
+    expect(harness.routeNativeElement?.querySelector('ll-student-dashboard-page')).toBeTruthy();
 
     // Non-admin attempting /admin is redirected back to /app
     await harness.navigateByUrl('/admin');
-    expect(harness.routeNativeElement?.textContent).toContain('Student Workspace');
+    expect(harness.routeNativeElement?.querySelector('ll-student-dashboard-page')).toBeTruthy();
   });
 
   it('opens admin shell for authenticated administrator', async () => {

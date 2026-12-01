@@ -21,6 +21,7 @@ public static class DependencyInjection
         services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
         services.AddScoped<IAdminContentRepository, AdminContentRepository>();
         services.AddScoped<IPublicCatalogRepository, PublicCatalogRepository>();
+        services.AddScoped<ILessonPlayerRepository, PublicCatalogRepository>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
 
