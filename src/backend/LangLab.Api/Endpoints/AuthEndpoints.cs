@@ -1,7 +1,10 @@
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Application.Verification;
+using LangLab.Identity.Infrastructure.Security;
 
 namespace LangLab.Api.Endpoints;
 
@@ -15,6 +18,36 @@ public static class AuthEndpoints
     public const string LogoutRoute = "/api/auth/logout";
     public const string ForgotPasswordRoute = "/api/auth/forgot-password";
     public const string ResetPasswordRoute = "/api/auth/reset-password";
+    public const string MeRoute = "/api/me";
+    private const string AuthCookiePath = "/api/auth";
+
+    public static void AppendRefreshCookie(HttpContext httpContext, string rawToken, DateTimeOffset expiresAtUtc)
+    {
+        httpContext.Response.Cookies.Append(
+            JwtOptions.RefreshCookieName,
+            rawToken,
+            new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = httpContext.Request.IsHttps,
+                SameSite = SameSiteMode.Lax,
+                Path = AuthCookiePath,
+                Expires = expiresAtUtc
+            });
+    }
+
+    public static void ClearRefreshCookie(HttpContext httpContext)
+    {
+        httpContext.Response.Cookies.Delete(
+            JwtOptions.RefreshCookieName,
+            new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = httpContext.Request.IsHttps,
+                SameSite = SameSiteMode.Lax,
+                Path = AuthCookiePath
+            });
+    }
 
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder app)
     {
@@ -60,6 +93,47 @@ public static class AuthEndpoints
         .WithTags(ApiTags.Auth)
         .Produces<RegisterAcceptedResponse>(StatusCodes.Status202Accepted)
         .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        app.MapPost(LoginRoute, async (
+            LoginRequest request,
+            LoginHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var deviceInfo = httpContext.Request.Headers.UserAgent.ToString();
+            var outcome = await handler.HandleAsync(request, deviceInfo, ct);
+            return outcome.ToHttpResult(httpContext, pair =>
+            {
+                AppendRefreshCookie(httpContext, pair.RawRefreshToken, pair.RefreshTokenExpiresAtUtc);
+                return Results.Ok(new AuthSessionResponse(pair.AccessToken, pair.AccessTokenExpiresAtUtc, pair.User));
+            });
+        })
+        .WithName("Login")
+        .WithTags(ApiTags.Auth)
+        .Produces<AuthSessionResponse>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status401Unauthorized)
+        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+
+        app.MapGet(MeRoute, async (
+            ICurrentUser currentUser,
+            GetCurrentUserHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.HandleAsync(userId, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization()
+        .WithName("GetCurrentUser")
+        .WithTags(ApiTags.Auth)
+        .Produces<AuthenticatedUserDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status401Unauthorized);
 
         return app;
     }

@@ -1,0 +1,113 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { email as emailValidator, form, FormField, required } from '@angular/forms/signals';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { ApiErrorKind, isApiError } from '../../../core/api/api-error.model';
+import { AuthApiService } from '../../../core/auth/auth-api.service';
+import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
+import { I18nStore, UiLocale } from '../../../core/i18n/i18n.store';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { sanitizeLocalReturnUrl, SessionStore } from '../../../core/session/session.store';
+import { AuthSplitLayout, UiAlert, UiButton, UiField } from '../../../shared/ui';
+
+@Component({
+  selector: 'll-login-page',
+  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, UiField, UiButton, UiAlert],
+  templateUrl: './login-page.html',
+})
+export class LoginPage {
+  private readonly authApi = inject(AuthApiService);
+  private readonly sessionStore = inject(SessionStore);
+  private readonly i18n = inject(I18nStore);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+
+  protected readonly showPassword = signal(false);
+  protected readonly submitting = signal(false);
+  protected readonly formError = signal<string | null>(null);
+  protected readonly traceId = signal<string | null>(null);
+
+  protected readonly model = signal({
+    email: '',
+    password: '',
+    rememberMe: false,
+  });
+
+  protected readonly loginForm = form(this.model, (path) => {
+    required(path.email, { message: this.i18n.translate('auth.validationEmail') });
+    emailValidator(path.email, { message: this.i18n.translate('auth.validationEmail') });
+    required(path.password, { message: this.i18n.translate('auth.validationPasswordLength') });
+  });
+
+  protected readonly emailError = computed(() => {
+    const field = this.loginForm.email();
+    return field.touched() && field.invalid() ? (field.errors()[0]?.message ?? null) : null;
+  });
+
+  protected readonly passwordError = computed(() => {
+    const field = this.loginForm.password();
+    return field.touched() && field.invalid() ? (field.errors()[0]?.message ?? null) : null;
+  });
+
+  protected togglePasswordVisibility(): void {
+    this.showPassword.update((v) => !v);
+  }
+
+  protected async onSubmit(event: Event): Promise<void> {
+    event.preventDefault();
+    if (this.submitting()) {
+      return;
+    }
+
+    this.loginForm.email().markAsTouched();
+    this.loginForm.password().markAsTouched();
+    this.formError.set(null);
+    this.traceId.set(null);
+
+    if (this.loginForm().invalid()) {
+      return;
+    }
+
+    this.submitting.set(true);
+    try {
+      const value = this.model();
+      const session = await firstValueFrom(
+        this.authApi.login({
+          email: value.email.trim(),
+          password: value.password,
+          rememberMe: value.rememberMe,
+        }),
+      );
+
+      this.sessionStore.setSession(session);
+      const userLocale: UiLocale =
+        session.user.uiLocale === DEFAULT_LOCALES.en ? DEFAULT_LOCALES.en : DEFAULT_LOCALES.uk;
+      this.i18n.setLocale(userLocale);
+
+      const rawReturnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+      const defaultDest = session.user.onboardingCompleted ? '/app' : '/app/onboarding';
+      const destination = sanitizeLocalReturnUrl(rawReturnUrl, defaultDest);
+
+      await this.router.navigateByUrl(destination);
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.traceId.set(error.traceId);
+        if (error.kind === ApiErrorKind.RateLimited) {
+          this.formError.set(
+            this.i18n.translate('common.errorRateLimited', {
+              seconds: error.retryAfterSeconds ?? 60,
+            }),
+          );
+        } else if (error.kind === ApiErrorKind.Unauthorized) {
+          this.formError.set(this.i18n.translate('auth.invalidCredentials'));
+        } else {
+          this.formError.set(error.detail || this.i18n.translate('common.errorGeneric'));
+        }
+      } else {
+        this.formError.set(this.i18n.translate('common.errorGeneric'));
+      }
+    } finally {
+      this.submitting.set(false);
+    }
+  }
+}

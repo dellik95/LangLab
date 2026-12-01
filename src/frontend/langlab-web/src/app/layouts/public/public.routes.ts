@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
+import { LoginPage } from '../../features/auth/login/login-page';
 import { RegisterPage } from '../../features/auth/register/register-page';
 import { VerifyEmailPage } from '../../features/auth/verify-email/verify-email-page';
 import { LandingPage } from '../../features/landing/landing-page';
@@ -14,6 +15,10 @@ export const PUBLIC_ROUTES: Routes = [
       {
         path: APP_ROUTES.root,
         component: LandingPage,
+      },
+      {
+        path: `${APP_ROUTES.auth}/${APP_ROUTES.login}`,
+        component: LoginPage,
       },
       {
         path: `${APP_ROUTES.auth}/${APP_ROUTES.register}`,
