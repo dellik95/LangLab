@@ -1,0 +1,56 @@
+using LangLab.Ai.Application;
+using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Infrastructure.AgentFramework;
+using LangLab.Ai.Infrastructure.Options;
+using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Ai.Infrastructure.Testing;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+
+namespace LangLab.Ai.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddAiModule(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services.AddAiApplication();
+
+        services.Configure<AiGatewayOptions>(configuration.GetSection(AiGatewayOptions.SectionName));
+        services.AddSingleton<IAiGatewayOptions>(sp => sp.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
+
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? DatabaseConfiguration.DesignTimeConnectionString;
+
+        services.AddDbContext<AiDbContext>((sp, options) =>
+        {
+            options.UseSqlServer(connectionString, sql =>
+                sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name));
+        });
+
+        services.AddScoped<IAiRepository, EfAiRepository>();
+        services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
+
+        var configuredOptions = new AiGatewayOptions();
+        configuration.GetSection(AiGatewayOptions.SectionName).Bind(configuredOptions);
+
+        var useAzure = string.Equals(configuredOptions.Provider, "AzureOpenAI", StringComparison.OrdinalIgnoreCase)
+            && !string.IsNullOrWhiteSpace(configuredOptions.AzureOpenAi.Endpoint);
+
+        if (useAzure)
+        {
+            services.AddSingleton<IAiChatProvider, AzureAgentFrameworkProvider>();
+        }
+        else
+        {
+            services.AddSingleton<IAiChatProvider, MockLlmProvider>();
+        }
+
+        return services;
+    }
+}
