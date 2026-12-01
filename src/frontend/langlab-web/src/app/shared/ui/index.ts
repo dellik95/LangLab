@@ -13,6 +13,7 @@ export { UiField } from './field/ui-field';
 export { LocaleSwitcher } from './locale-switcher/locale-switcher';
 export { UiPillFilter } from './pill-filter/ui-pill-filter';
 export type { PillOption } from './pill-filter/ui-pill-filter';
+export { UiSelectionCard } from './selection-card/ui-selection-card';
 export { UiStateBox } from './state-box/ui-state-box';
 export type { UiStateKind } from './state-box/ui-state-box';
 export { TargetLanguageSelector } from './target-language-selector/target-language-selector';
