@@ -1,0 +1,141 @@
+<section class="max-w-3xl mx-auto space-y-6">
+  <header class="space-y-3">
+    <div class="flex items-center justify-between gap-4">
+      <h1 class="text-2xl font-bold text-[var(--color-text-primary)]">
+        {{ 'onboarding.title' | t }}
+      </h1>
+      <span class="text-xs font-semibold text-[var(--color-primary)]">
+        {{ 'onboarding.stepCounter' | t : { step: step() } }}
+      </span>
+    </div>
+
+    <ol class="grid grid-cols-4 gap-2" aria-label="Onboarding progress">
+      @for (idx of stepNumbers; track idx) {
+        <li
+          [attr.aria-current]="step() === idx ? 'step' : null"
+          class="h-2 rounded-full transition-colors"
+          [class.bg-[var(--color-primary)]]="idx <= step()"
+          [class.bg-[var(--color-border)]]="idx > step()"
+        ></li>
+      }
+    </ol>
+  </header>
+
+  @if (loading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else {
+    <ll-card padding="lg">
+      <div class="space-y-6">
+        @if (errorMessage()) {
+          <ll-alert tone="error" [message]="errorMessage()!" [traceId]="traceId()" />
+        }
+
+        <ll-target-language-selector
+          [label]="'profile.activeLanguage' | t"
+          [(selected)]="activeTargetLanguage"
+        />
+
+        @switch (step()) {
+          @case (1) {
+            <h2 class="text-lg font-bold">{{ 'onboarding.goalsTitle' | t }}</h2>
+            <div class="grid gap-3 sm:grid-cols-2">
+              @for (goal of goalOptions; track goal.id) {
+                <ll-selection-card
+                  [label]="goal.labelKey | t"
+                  [selected]="selectedGoals().includes(goal.id)"
+                  (toggled)="toggleGoal(goal.id)"
+                />
+              }
+            </div>
+          }
+
+          @case (2) {
+            <h2 class="text-lg font-bold">
+              {{ 'onboarding.levelTitle' | t : { language: activeTargetLanguage().toUpperCase() } }}
+            </h2>
+            <div class="grid gap-3 sm:grid-cols-3">
+              @for (level of cefrLevels; track level) {
+                <ll-selection-card
+                  [label]="level"
+                  [selected]="selectedLevel() === level"
+                  (toggled)="selectedLevel.set(level)"
+                />
+              }
+            </div>
+          }
+
+          @case (3) {
+            <h2 class="text-lg font-bold">{{ 'onboarding.interestsTitle' | t }}</h2>
+            <div class="grid gap-3 sm:grid-cols-2">
+              @for (interest of interestOptions; track interest.id) {
+                <ll-selection-card
+                  [label]="interest.labelKey | t"
+                  [selected]="selectedInterests().includes(interest.id)"
+                  (toggled)="toggleInterest(interest.id)"
+                />
+              }
+            </div>
+          }
+
+          @case (4) {
+            <h2 class="text-lg font-bold">{{ 'onboarding.planTitle' | t }}</h2>
+
+            <div class="space-y-3">
+              <p class="text-sm font-medium">{{ 'onboarding.dailyMinutesLabel' | t }}</p>
+              <div class="grid gap-2 grid-cols-2 sm:grid-cols-5">
+                @for (mins of allowedDailyMinutes; track mins) {
+                  <ll-selection-card
+                    [label]="mins + ' ' + ('onboarding.minutesSuffix' | t)"
+                    [selected]="dailyMinutes() === mins"
+                    (toggled)="dailyMinutes.set(mins)"
+                  />
+                }
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 pt-2">
+              <ll-field fieldId="onboard-locale" [label]="'onboarding.uiLocaleLabel' | t">
+                <select
+                  id="onboard-locale"
+                  [value]="uiLocale()"
+                  (change)="onLocaleSelect($event)"
+                  class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+                >
+                  <option value="uk">Українська (UK)</option>
+                  <option value="en">English (EN)</option>
+                </select>
+              </ll-field>
+
+              <ll-field fieldId="onboard-tz" [label]="'onboarding.timezoneLabel' | t">
+                <input
+                  id="onboard-tz"
+                  type="text"
+                  [value]="timezone()"
+                  (input)="onTimezoneInput($event)"
+                  class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+                />
+              </ll-field>
+            </div>
+          }
+        }
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--color-border)]">
+          <div class="flex items-center gap-2">
+            @if (step() > 1) {
+              <ll-button variant="secondary" [disabled]="saving()" (clicked)="goBack()">
+                {{ 'common.back' | t }}
+              </ll-button>
+            }
+            <ll-button variant="ghost" [disabled]="saving()" (clicked)="skipOnboarding()">
+              {{ 'common.skip' | t }}
+            </ll-button>
+          </div>
+
+          <ll-button [loading]="saving()" (clicked)="saveAndContinue()">
+            {{ (step() === 4 ? 'common.finish' : 'common.next') | t }}
+          </ll-button>
+        </div>
+      </div>
+    </ll-card>
+  }
+</section>
