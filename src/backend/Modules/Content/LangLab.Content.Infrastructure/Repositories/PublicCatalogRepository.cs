@@ -182,4 +182,68 @@ public sealed class PublicCatalogRepository(
                 .ThenInclude(m => m.Lessons.Where(l => l.Status == PublicationStatus.Published))
             .SingleOrDefaultAsync(cancellationToken);
     }
+
+    public Task<Domain.Entities.Course?> FindPublishedCourseBySlugAsync(
+        string slug,
+        CancellationToken cancellationToken = default) =>
+        dbContext.Courses
+            .AsNoTracking()
+            .Where(c => c.Slug == slug && c.Status == PublicationStatus.Published)
+            .Include(c => c.Modules.Where(m => m.Status == PublicationStatus.Published))
+                .ThenInclude(m => m.Lessons.Where(l => l.Status == PublicationStatus.Published))
+            .SingleOrDefaultAsync(cancellationToken);
+
+    public Task<Domain.Entities.LessonProgress?> FindLessonProgressAsync(
+        Guid userId,
+        Guid lessonId,
+        CancellationToken cancellationToken = default) =>
+        dbContext.LessonProgresses
+            .AsNoTracking()
+            .SingleOrDefaultAsync(p => p.UserId == userId && p.LessonId == lessonId, cancellationToken);
+
+    public async Task<IReadOnlyList<Guid>> FindCompletedLessonIdsForCourseAsync(
+        Guid userId,
+        Guid courseId,
+        CancellationToken cancellationToken = default)
+    {
+        return await (
+            from progress in dbContext.LessonProgresses.AsNoTracking()
+            join lesson in dbContext.Lessons.AsNoTracking() on progress.LessonId equals lesson.Id
+            join module in dbContext.Modules.AsNoTracking() on lesson.ModuleId equals module.Id
+            where progress.UserId == userId &&
+                  progress.IsCompleted &&
+                  module.CourseId == courseId
+            select progress.LessonId).ToListAsync(cancellationToken);
+    }
+
+    public async Task<Domain.Entities.LessonProgress> UpsertLessonProgressAsync(
+        Guid userId,
+        Guid lessonId,
+        int progressPercent,
+        bool isCompleted,
+        string stateJson,
+        DateTimeOffset nowUtc,
+        CancellationToken cancellationToken = default)
+    {
+        var existing = await dbContext.LessonProgresses
+            .SingleOrDefaultAsync(p => p.UserId == userId && p.LessonId == lessonId, cancellationToken);
+
+        if (existing is null)
+        {
+            var created = Domain.Entities.LessonProgress.Create(
+                userId,
+                lessonId,
+                progressPercent,
+                isCompleted,
+                stateJson,
+                nowUtc);
+            dbContext.LessonProgresses.Add(created);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return created;
+        }
+
+        existing.Update(progressPercent, isCompleted, stateJson, nowUtc);
+        await dbContext.SaveChangesAsync(cancellationToken);
+        return existing;
+    }
 }

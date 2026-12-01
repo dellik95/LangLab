@@ -64,6 +64,30 @@ export interface PublicCourseDetailDto {
   readonly modules: readonly PublicSyllabusModuleDto[];
 }
 
+export interface LessonProgressDto {
+  readonly lessonId: string;
+  readonly progressPercent: number;
+  readonly isCompleted: boolean;
+  readonly stateJson: string;
+  readonly updatedAtUtc: string;
+  readonly completedAtUtc: string | null;
+}
+
+export interface SaveLessonProgressPayload {
+  readonly progressPercent: number;
+  readonly isCompleted: boolean;
+  readonly stateJson: string;
+}
+
+export interface CourseProgressSummaryDto {
+  readonly courseId: string;
+  readonly courseSlug: string;
+  readonly totalLessons: number;
+  readonly completedLessons: number;
+  readonly progressPercent: number;
+  readonly completedLessonIds: readonly string[];
+}
+
 export interface PublishedLessonDto {
   readonly id: string;
   readonly courseId: string;
@@ -77,9 +101,12 @@ export interface PublishedLessonDto {
   readonly summary: string;
   readonly theoryText: string;
   readonly examplesText: string;
+  readonly contentJson: string | null;
   readonly previousLessonId: string | null;
   readonly nextLessonId: string | null;
   readonly syllabus: readonly PublicSyllabusModuleDto[];
+  readonly progress: LessonProgressDto | null;
+  readonly completedLessonIds: readonly string[];
 }
 
 @Service()
@@ -100,9 +127,22 @@ export class CatalogApiService {
     );
   }
 
+  getCourseProgress(slug: string): Observable<CourseProgressSummaryDto> {
+    return this.http.get<CourseProgressSummaryDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.courses}/${encodeURIComponent(slug)}/progress`),
+    );
+  }
+
   getLesson(id: string): Observable<PublishedLessonDto> {
     return this.http.get<PublishedLessonDto>(
       buildApiUrl(this.apiBaseUrl, `${API_ROUTES.lessons}/${encodeURIComponent(id)}`),
+    );
+  }
+
+  saveLessonProgress(id: string, payload: SaveLessonProgressPayload): Observable<LessonProgressDto> {
+    return this.http.put<LessonProgressDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.lessons}/${encodeURIComponent(id)}/progress`),
+      payload,
     );
   }
 }

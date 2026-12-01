@@ -51,3 +51,27 @@ test('Landing page has working skip-to-content link and target-language Spanish 
   const spanishSample = page.locator('[lang="es"]').first();
   await expect(spanishSample).toBeVisible();
 });
+
+test('Dark theme passes WCAG 2.1 AA audit on landing and public catalog', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('langlab.uiLocale', 'uk');
+    localStorage.setItem('langlab.theme', 'Dark');
+  });
+
+  for (const routePath of ['/', '/courses']) {
+    await page.goto(routePath, { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+      .analyze();
+
+    const blocking = results.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious',
+    );
+    expect(
+      blocking,
+      blocking.map((v) => `[${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} nodes)`).join('\n'),
+    ).toEqual([]);
+  }
+});

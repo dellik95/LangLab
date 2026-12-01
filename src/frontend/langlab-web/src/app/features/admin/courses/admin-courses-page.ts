@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { disabled, form, FormField, readonly, required } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
@@ -17,7 +18,9 @@ import {
   UiConfirmDialog,
   UiDataTable,
   UiField,
+  UiPageHeader,
   UiPillFilter,
+  UiStatCard,
 } from '../../../shared/ui';
 import {
   AdminCoursesApiService,
@@ -42,6 +45,7 @@ interface CourseFormModel {
   selector: 'll-admin-courses-page',
   imports: [
     FormField,
+    NgOptimizedImage,
     RouterLink,
     TranslatePipe,
     UiAlert,
@@ -51,7 +55,9 @@ interface CourseFormModel {
     UiConfirmDialog,
     UiDataTable,
     UiField,
+    UiPageHeader,
     UiPillFilter,
+    UiStatCard,
   ],
   templateUrl: './admin-courses-page.html',
 })
@@ -113,6 +119,10 @@ export class AdminCoursesPage {
 
   protected readonly items = computed(() => this.coursesResource.value()?.items ?? []);
   protected readonly totalPages = computed(() => this.coursesResource.value()?.totalPages ?? 1);
+  protected readonly totalCoursesCount = computed(() => this.coursesResource.value()?.totalCount ?? 0);
+  protected readonly publishedCount = computed(() => this.items().filter((c) => c.status === 'Published').length);
+  protected readonly draftCount = computed(() => this.items().filter((c) => c.status === 'Draft').length);
+  protected readonly archivedCount = computed(() => this.items().filter((c) => c.status === 'Archived').length);
 
   protected onSearchInput(event: Event): void {
     this.searchText.set((event.target as HTMLInputElement).value);

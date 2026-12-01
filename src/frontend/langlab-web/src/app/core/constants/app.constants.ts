@@ -36,6 +36,8 @@ export const API_ROUTES = {
   adminModules: '/api/admin/modules',
   adminLessons: '/api/admin/lessons',
   lessons: '/api/lessons',
+  speechVoices: '/api/speech/voices',
+  speechSynthesize: '/api/speech/synthesize',
   adminUsers: '/api/admin/users',
 } as const;
 
@@ -64,6 +66,8 @@ export enum HttpStatus {
 export const STORAGE_KEYS = {
   uiLocale: 'langlab.uiLocale',
   theme: 'langlab.theme',
+  speechVoice: 'langlab.speech.voice',
+  speechRate: 'langlab.speech.rate',
 } as const;
 
 export const DEFAULT_LOCALES = {
