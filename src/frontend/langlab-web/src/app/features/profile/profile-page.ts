@@ -23,6 +23,8 @@ import {
   UiPageHeader,
   UiStatCard,
   UiStateBox,
+  UiTabItem,
+  UiTabs,
   UserAvatar,
 } from '../../shared/ui';
 
@@ -64,8 +66,6 @@ const COMMON_TIMEZONES: readonly TimezoneOption[] = [
   { value: 'Asia/Tokyo', label: '(UTC+09:00) Asia/Tokyo' },
 ];
 
-type ProfileTab = 'account' | 'learning';
-
 @Component({
   selector: 'll-profile-page',
   imports: [
@@ -81,6 +81,7 @@ type ProfileTab = 'account' | 'learning';
     UiPageHeader,
     UiStatCard,
     UiStateBox,
+    UiTabs,
     UserAvatar,
   ],
   templateUrl: './profile-page.html',
@@ -94,7 +95,11 @@ export class ProfilePage implements OnInit {
 
   protected readonly cefrLevels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
   protected readonly allowedDailyMinutes = [5, 10, 15, 20, 30] as const;
-  protected readonly activeTab = signal<ProfileTab>('account');
+  protected readonly activeTab = signal<string>('account');
+  protected readonly profileTabs = computed<readonly UiTabItem[]>(() => [
+    { id: 'account', icon: '👤', label: this.i18n.translate('placeholder.tabAccount') },
+    { id: 'learning', icon: '🎓', label: this.i18n.translate('placeholder.tabLearning') },
+  ]);
   protected readonly timezoneOptions = computed<readonly TimezoneOption[]>(() => {
     const currentTz = this.model().timezone?.trim();
     if (!currentTz || COMMON_TIMEZONES.some((t) => t.value === currentTz)) {

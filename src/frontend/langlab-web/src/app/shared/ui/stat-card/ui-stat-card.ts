@@ -3,7 +3,7 @@ import { Component, computed, input } from '@angular/core';
 export type StatTone = 'primary' | 'warm' | 'success' | 'sky' | 'rose';
 
 const TONE_CLASSES: Readonly<Record<StatTone, string>> = {
-  primary: 'bg-[var(--color-primary-soft)] text-[var(--color-primary)]',
+  primary: 'bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]',
   warm: 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]',
   success: 'bg-[var(--color-success-soft)] text-[var(--color-success)]',
   sky: 'bg-[var(--color-sky-soft)] text-[var(--color-sky)]',
@@ -12,6 +12,7 @@ const TONE_CLASSES: Readonly<Record<StatTone, string>> = {
 
 @Component({
   selector: 'll-stat-card',
+  host: { class: 'block' },
   template: `
     <div
       class="flex items-center gap-3.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-2xs"

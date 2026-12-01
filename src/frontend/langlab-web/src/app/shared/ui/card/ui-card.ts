@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'll-card',
+  host: { class: 'block' },
   template: `
     <div [class]="cardClasses()">
       <ng-content />
