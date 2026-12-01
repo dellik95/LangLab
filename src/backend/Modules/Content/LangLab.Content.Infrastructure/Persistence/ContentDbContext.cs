@@ -17,6 +17,9 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<CourseModule> Modules => Set<CourseModule>();
     public DbSet<Lesson> Lessons => Set<Lesson>();
     public DbSet<LessonProgress> LessonProgresses => Set<LessonProgress>();
+    public DbSet<LearningActivity> LearningActivities => Set<LearningActivity>();
+    public DbSet<XpTransaction> XpTransactions => Set<XpTransaction>();
+    public DbSet<UserLanguageStats> UserLanguageStats => Set<UserLanguageStats>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -132,6 +135,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         {
             entity.ToTable("LessonProgresses");
             entity.HasKey(x => x.Id);
+            entity.Property(x => x.LastSectionId).HasMaxLength(ContentLimits.LastSectionIdMaxLength);
             entity.Property(x => x.StateJson).IsRequired();
             entity.HasIndex(x => new { x.UserId, x.LessonId }).IsUnique();
             entity.HasIndex(x => x.UserId);
@@ -140,6 +144,55 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
                 .WithMany()
                 .HasForeignKey(x => x.LessonId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<LearningActivity>(entity =>
+        {
+            entity.ToTable("LearningActivities");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.Property(x => x.Kind).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(x => x.Timezone).HasMaxLength(ContentLimits.TimezoneMaxLength).IsRequired();
+            entity.Property(x => x.EventId).HasMaxLength(ContentLimits.EventIdMaxLength).IsRequired();
+
+            entity.HasIndex(x => x.EventId).IsUnique();
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.LocalDate });
+
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(x => x.LessonId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<XpTransaction>(entity =>
+        {
+            entity.ToTable("XpTransactions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.Property(x => x.EventType).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(x => x.EventKey).HasMaxLength(ContentLimits.EventIdMaxLength).IsRequired();
+            entity.Property(x => x.Timezone).HasMaxLength(ContentLimits.TimezoneMaxLength).IsRequired();
+
+            entity.HasIndex(x => new { x.UserId, x.EventKey }).IsUnique();
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.LocalDate });
+        });
+
+        modelBuilder.Entity<UserLanguageStats>(entity =>
+        {
+            entity.ToTable("UserLanguageStats");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage }).IsUnique();
         });
 
         modelBuilder.Entity<ImportMap>(entity =>
