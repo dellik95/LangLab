@@ -1,4 +1,5 @@
 using System.Reflection;
+using LangLab.Ai.Domain;
 using LangLab.BuildingBlocks.Domain.Primitives;
 using LangLab.Content.Domain;
 using LangLab.Identity.Domain;
@@ -19,6 +20,9 @@ public sealed class ModularMonolithArchitectureTests
         public const string ContentDomain = "LangLab.Content.Domain";
         public const string ContentApplication = "LangLab.Content.Application";
         public const string ContentInfrastructure = "LangLab.Content.Infrastructure";
+        public const string AiDomain = "LangLab.Ai.Domain";
+        public const string AiApplication = "LangLab.Ai.Application";
+        public const string AiInfrastructure = "LangLab.Ai.Infrastructure";
         public const string Api = "LangLab.Api";
         public const string EntityFrameworkCore = "Microsoft.EntityFrameworkCore";
         public const string AspNetCore = "Microsoft.AspNetCore";
@@ -29,7 +33,8 @@ public sealed class ModularMonolithArchitectureTests
     [
         typeof(Entity<>).Assembly,
         IdentityDomainAssembly.Reference,
-        ContentDomainAssembly.Reference
+        ContentDomainAssembly.Reference,
+        AiDomainAssembly.Reference
     ];
 
     [Fact]
@@ -46,6 +51,8 @@ public sealed class ModularMonolithArchitectureTests
                     LayerNamespaces.IdentityInfrastructure,
                     LayerNamespaces.ContentApplication,
                     LayerNamespaces.ContentInfrastructure,
+                    LayerNamespaces.AiApplication,
+                    LayerNamespaces.AiInfrastructure,
                     LayerNamespaces.Api,
                     LayerNamespaces.EntityFrameworkCore,
                     LayerNamespaces.AspNetCore,
@@ -64,7 +71,8 @@ public sealed class ModularMonolithArchitectureTests
         Assembly[] applicationAssemblies =
         [
             typeof(LangLab.Identity.Application.DependencyInjection).Assembly,
-            typeof(LangLab.Content.Application.DependencyInjection).Assembly
+            typeof(LangLab.Content.Application.DependencyInjection).Assembly,
+            typeof(LangLab.Ai.Application.DependencyInjection).Assembly
         ];
 
         foreach (var assembly in applicationAssemblies)
@@ -75,6 +83,7 @@ public sealed class ModularMonolithArchitectureTests
                     LayerNamespaces.BuildingBlocksInfrastructure,
                     LayerNamespaces.IdentityInfrastructure,
                     LayerNamespaces.ContentInfrastructure,
+                    LayerNamespaces.AiInfrastructure,
                     LayerNamespaces.Api,
                     LayerNamespaces.EntityFrameworkCore)
                 .GetResult();
@@ -82,6 +91,35 @@ public sealed class ModularMonolithArchitectureTests
             Assert.True(
                 result.IsSuccessful,
                 $"Application assembly {assembly.GetName().Name} violated dependency rules: {string.Join(", ", result.FailingTypeNames ?? [])}");
+        }
+    }
+
+    [Fact]
+    public void AiModule_ShouldNotDependOn_IdentityOrContentInternalLayers()
+    {
+        Assembly[] aiAssemblies =
+        [
+            AiDomainAssembly.Reference,
+            typeof(LangLab.Ai.Application.DependencyInjection).Assembly,
+            typeof(LangLab.Ai.Infrastructure.DependencyInjection).Assembly
+        ];
+
+        foreach (var assembly in aiAssemblies)
+        {
+            var result = Types.InAssembly(assembly)
+                .ShouldNot()
+                .HaveDependencyOnAny(
+                    LayerNamespaces.IdentityDomain,
+                    LayerNamespaces.IdentityApplication,
+                    LayerNamespaces.IdentityInfrastructure,
+                    LayerNamespaces.ContentDomain,
+                    LayerNamespaces.ContentApplication,
+                    LayerNamespaces.ContentInfrastructure)
+                .GetResult();
+
+            Assert.True(
+                result.IsSuccessful,
+                $"AI assembly {assembly.GetName().Name} referenced Identity/Content internals: {string.Join(", ", result.FailingTypeNames ?? [])}");
         }
     }
 

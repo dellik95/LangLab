@@ -15,6 +15,8 @@ export const APP_ROUTES = {
   practice: 'practice',
   learningPath: 'learning-path',
   vocabulary: 'vocabulary',
+  aiTutor: 'ai-tutor',
+  aiTranslator: 'ai/translator',
   exercises: 'exercises',
   legal: 'legal',
   privacy: 'privacy',
@@ -58,6 +60,10 @@ export const API_ROUTES = {
   lessons: '/api/lessons',
   speechVoices: '/api/speech/voices',
   speechSynthesize: '/api/speech/synthesize',
+  aiTranslations: '/api/ai/translations',
+  meTranslations: '/api/me/translations',
+  aiQuota: '/api/ai/quota',
+  aiReports: '/api/ai/reports',
   adminUsers: '/api/admin/users',
 } as const;
 
