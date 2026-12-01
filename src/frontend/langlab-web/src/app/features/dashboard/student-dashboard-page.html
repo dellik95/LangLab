@@ -43,6 +43,9 @@
     </ll-stat-card>
   </div>
 
+  <!-- Smart Mistakes Review 3-min Micro-Session Card (#123 [UX02], shown when active mistakes >= 3) -->
+  <ll-dashboard-mistakes-card [targetLanguage]="activeLanguage()" />
+
   <!-- 2-Column Middle Row: Continue Learning Hero (8 cols) + Live 7-Day Activity Chart (4 cols) -->
   <div class="grid gap-5 lg:grid-cols-12 items-stretch">
     <div class="lg:col-span-8 relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#4F46E5] via-[#5B4FE9] to-[#7C3AED] text-white shadow-md grid sm:grid-cols-12 items-stretch">

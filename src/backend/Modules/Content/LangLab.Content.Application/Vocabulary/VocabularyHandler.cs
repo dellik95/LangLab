@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.Mistakes;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
@@ -15,9 +16,176 @@ public sealed class VocabularyHandler(
     IVocabularyRepository repository,
     LanguageNormalizerRegistry normalizerRegistry,
     StudentProgressHandler progressHandler,
-    TimeProvider? timeProvider = null)
+    TimeProvider? timeProvider = null,
+    IMistakeRepository? mistakeRepository = null)
 {
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
+
+    // --- Instant Lexeme Lookup for Tap-to-Translate (#122 [UX01]) ---
+
+    public async Task<LexemeLookupDto?> LookupLexemeAsync(
+        Guid userId,
+        string targetLanguageCode,
+        string term,
+        string instructionLocale = "uk",
+        Guid? lessonId = null,
+        string? contextSentence = null,
+        CancellationToken cancellationToken = default)
+    {
+        var cleaned = CleanLookupTerm(term);
+        if (string.IsNullOrWhiteSpace(cleaned))
+        {
+            return null;
+        }
+
+        var lang = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
+        var normalizer = normalizerRegistry.Resolve(lang.Value);
+        var normalizedTerm = normalizer.Normalize(cleaned);
+        var normalizedLocale = string.Equals(instructionLocale, "en", StringComparison.OrdinalIgnoreCase) ? "en" : "uk";
+
+        Lexeme? matchedLexeme = null;
+        string? matchedExample = null;
+
+        // 1. Check current lesson's linked lexemes first (highest contextual relevance, <10ms)
+        if (lessonId is { } lid)
+        {
+            var lessonPairs = await repository.GetLessonLexemesAsync(lid, cancellationToken);
+            foreach (var (link, lexeme) in lessonPairs)
+            {
+                if (IsLexemeTermMatch(lexeme.Lemma, normalizedTerm, normalizer))
+                {
+                    matchedLexeme = lexeme;
+                    matchedExample = link.ContextExample;
+                    break;
+                }
+            }
+        }
+
+        // 2. Fallback to curated Lexemes bank
+        if (matchedLexeme is null)
+        {
+            var candidates = await repository.SearchLexemesAsync(lang, cleaned, limit: 20, cancellationToken);
+            matchedLexeme = candidates.FirstOrDefault(l => IsLexemeTermMatch(l.Lemma, normalizedTerm, normalizer));
+            if (matchedLexeme is null)
+            {
+                var broader = await repository.SearchLexemesAsync(lang, null, limit: 100, cancellationToken);
+                matchedLexeme = broader.FirstOrDefault(l => IsLexemeTermMatch(l.Lemma, normalizedTerm, normalizer));
+            }
+        }
+
+        var userWords = await repository.GetUserWordsAsync(userId, lang, cancellationToken);
+
+        if (matchedLexeme is not null)
+        {
+            var translation = matchedLexeme.Translations.FirstOrDefault(t =>
+                    string.Equals(t.InstructionLocale, normalizedLocale, StringComparison.OrdinalIgnoreCase))
+                ?? matchedLexeme.Translations.FirstOrDefault();
+
+            var savedWord = userWords.FirstOrDefault(w =>
+                w.LexemeId == matchedLexeme.Id
+                || IsLexemeTermMatch(w.Lemma, normalizedTerm, normalizer));
+
+            return new LexemeLookupDto(
+                Term: cleaned,
+                Lemma: matchedLexeme.Lemma,
+                TargetLanguage: lang.Value,
+                Translation: translation?.Translation ?? cleaned,
+                PartOfSpeech: matchedLexeme.PartOfSpeech,
+                LevelCode: matchedLexeme.LevelCode,
+                PronunciationIpa: matchedLexeme.PronunciationIpa,
+                GrammarNote: translation?.Notes,
+                ContextExample: !string.IsNullOrWhiteSpace(contextSentence)
+                    ? contextSentence.Trim()
+                    : matchedExample ?? matchedLexeme.Lemma,
+                Source: "Lexeme",
+                LexemeId: matchedLexeme.Id,
+                SavedUserWordId: savedWord?.Id);
+        }
+
+        // 3. Also check user's personal dictionary before falling back to AI
+        var personalMatch = userWords.FirstOrDefault(w => IsLexemeTermMatch(w.Lemma, normalizedTerm, normalizer));
+        if (personalMatch is not null)
+        {
+            return new LexemeLookupDto(
+                Term: cleaned,
+                Lemma: personalMatch.Lemma,
+                TargetLanguage: lang.Value,
+                Translation: personalMatch.Translation,
+                PartOfSpeech: personalMatch.PartOfSpeech,
+                LevelCode: personalMatch.LevelCode,
+                PronunciationIpa: personalMatch.PronunciationIpa,
+                GrammarNote: null,
+                ContextExample: !string.IsNullOrWhiteSpace(contextSentence)
+                    ? contextSentence.Trim()
+                    : personalMatch.Example,
+                Source: "Dictionary",
+                LexemeId: personalMatch.LexemeId,
+                SavedUserWordId: personalMatch.Id);
+        }
+
+        return null;
+    }
+
+    public async Task<Guid?> FindSavedUserWordIdAsync(
+        Guid userId,
+        string targetLanguageCode,
+        string term,
+        CancellationToken cancellationToken = default)
+    {
+        var cleaned = CleanLookupTerm(term);
+        if (string.IsNullOrWhiteSpace(cleaned))
+        {
+            return null;
+        }
+
+        var lang = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
+        var normalizer = normalizerRegistry.Resolve(lang.Value);
+        var normalizedTerm = normalizer.Normalize(cleaned);
+        var userWords = await repository.GetUserWordsAsync(userId, lang, cancellationToken);
+        return userWords.FirstOrDefault(w => IsLexemeTermMatch(w.Lemma, normalizedTerm, normalizer))?.Id;
+    }
+
+    private static string CleanLookupTerm(string term) =>
+        term.Trim().Trim('¡', '¿', '.', ',', '!', '?', ';', ':', '"', '\'', '«', '»', '(', ')', '[', ']');
+
+    private static bool IsLexemeTermMatch(string lemma, string normalizedTerm, ITextNormalizer normalizer)
+    {
+        var normLemma = normalizer.Normalize(CleanLookupTerm(lemma));
+        if (normalizer.Compare(normLemma, normalizedTerm, AccentPolicy.Lenient).IsMatch)
+        {
+            return true;
+        }
+
+        var strippedArticle = StripLeadingArticle(normLemma);
+        if (normalizer.Compare(strippedArticle, normalizedTerm, AccentPolicy.Lenient).IsMatch)
+        {
+            return true;
+        }
+
+        // Match individual token inside short multi-word lexeme when term is >= 4 chars
+        if (normalizedTerm.Length >= 4)
+        {
+            var tokens = normLemma.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (tokens.Length <= 3 && tokens.Any(t => normalizer.Compare(t, normalizedTerm, AccentPolicy.Lenient).IsMatch))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static string StripLeadingArticle(string normalizedLemma)
+    {
+        foreach (var prefix in new[] { "el ", "la ", "los ", "las ", "un ", "una ", "unos ", "unas " })
+        {
+            if (normalizedLemma.StartsWith(prefix, StringComparison.Ordinal))
+            {
+                return normalizedLemma[prefix.Length..];
+            }
+        }
+        return normalizedLemma;
+    }
 
     // --- Personal Dictionary (#34 [V01]) ---
 
@@ -431,6 +599,46 @@ public sealed class VocabularyHandler(
 
         await repository.AddReviewEventAsync(reviewEvent, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
+
+        // Automatically capture SRS Again ratings into Smart Mistakes Review (#123 [UX02])
+        if (mistakeRepository is not null)
+        {
+            var existingMistake = await mistakeRepository.FindAsync(
+                userId,
+                word.TargetLanguage,
+                MistakeSourceType.SrsCard,
+                word.Id,
+                cancellationToken);
+
+            if (request.Rating == SrsRating.Again)
+            {
+                if (existingMistake is null)
+                {
+                    await mistakeRepository.AddAsync(
+                        UserMistake.Create(
+                            userId,
+                            word.TargetLanguage,
+                            MistakeSourceType.SrsCard,
+                            word.Id,
+                            word.Lemma,
+                            word.Translation,
+                            submittedAnswer: null,
+                            nowUtc),
+                        cancellationToken);
+                }
+                else
+                {
+                    existingMistake.RecordMistake(word.Lemma, word.Translation, submittedAnswer: null, nowUtc);
+                }
+
+                await mistakeRepository.SaveChangesAsync(cancellationToken);
+            }
+            else if (request.Rating is SrsRating.Good or SrsRating.Easy && existingMistake is { IsActive: true })
+            {
+                existingMistake.RecordCorrectReview(nowUtc);
+                await mistakeRepository.SaveChangesAsync(cancellationToken);
+            }
+        }
 
         return new RateReviewCardResponse(
             word.Id,
