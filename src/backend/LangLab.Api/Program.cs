@@ -73,6 +73,7 @@ app.MapGet(ApiRoutes.HealthReady, async (HealthCheckService healthCheckService, 
 
 app.MapLanguageEndpoints();
 app.MapCatalogEndpoints();
+app.MapProgressEndpoints();
 app.MapSpeechEndpoints();
 app.MapAuthEndpoints();
 app.MapProfileEndpoints();

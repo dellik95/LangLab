@@ -372,6 +372,9 @@ public sealed class LessonProgress : Entity<Guid>
     public Guid LessonId { get; private set; }
     public int ProgressPercent { get; private set; }
     public bool IsCompleted { get; private set; }
+    public string? LastSectionId { get; private set; }
+    public int ActiveDurationSec { get; private set; }
+    public int Version { get; private set; } = 1;
     public string StateJson { get; private set; } = "{}";
     public DateTimeOffset UpdatedAtUtc { get; private set; }
     public DateTimeOffset? CompletedAtUtc { get; private set; }
@@ -382,7 +385,9 @@ public sealed class LessonProgress : Entity<Guid>
         int progressPercent,
         bool isCompleted,
         string stateJson,
-        DateTimeOffset nowUtc)
+        DateTimeOffset nowUtc,
+        string? lastSectionId = null,
+        int activeDurationSec = 0)
     {
         var clampedPercent = Math.Clamp(progressPercent, ContentLimits.MinProgressPercent, ContentLimits.MaxProgressPercent);
         var completed = isCompleted || clampedPercent >= ContentLimits.MaxProgressPercent;
@@ -393,24 +398,222 @@ public sealed class LessonProgress : Entity<Guid>
             LessonId = lessonId,
             ProgressPercent = completed ? ContentLimits.MaxProgressPercent : clampedPercent,
             IsCompleted = completed,
+            LastSectionId = NormalizeSection(lastSectionId),
+            ActiveDurationSec = Math.Max(0, activeDurationSec),
+            Version = 1,
             StateJson = string.IsNullOrWhiteSpace(stateJson) ? "{}" : stateJson,
             UpdatedAtUtc = nowUtc,
             CompletedAtUtc = completed ? nowUtc : null
         };
     }
 
-    public void Update(int progressPercent, bool isCompleted, string stateJson, DateTimeOffset nowUtc)
+    public bool Update(
+        int progressPercent,
+        bool isCompleted,
+        string stateJson,
+        DateTimeOffset nowUtc,
+        string? lastSectionId = null,
+        int additionalDurationSec = 0)
     {
         var clampedPercent = Math.Clamp(progressPercent, ContentLimits.MinProgressPercent, ContentLimits.MaxProgressPercent);
-        var completed = IsCompleted || isCompleted || clampedPercent >= ContentLimits.MaxProgressPercent;
-        ProgressPercent = completed ? ContentLimits.MaxProgressPercent : clampedPercent;
+        var wasCompleted = IsCompleted;
+        var completed = wasCompleted || isCompleted || clampedPercent >= ContentLimits.MaxProgressPercent;
+
+        // Non-regressive progress: late updates from another device never reduce progress or undo completion
+        ProgressPercent = completed
+            ? ContentLimits.MaxProgressPercent
+            : Math.Max(ProgressPercent, clampedPercent);
         IsCompleted = completed;
-        StateJson = string.IsNullOrWhiteSpace(stateJson) ? "{}" : stateJson;
+
+        if (!string.IsNullOrWhiteSpace(lastSectionId))
+        {
+            LastSectionId = NormalizeSection(lastSectionId);
+        }
+
+        if (additionalDurationSec > 0)
+        {
+            ActiveDurationSec += Math.Min(additionalDurationSec, ContentLimits.MaxActiveIntervalSeconds);
+        }
+
+        if (!string.IsNullOrWhiteSpace(stateJson))
+        {
+            StateJson = stateJson;
+        }
+
         UpdatedAtUtc = nowUtc;
+        Version++;
+
         if (completed && CompletedAtUtc is null)
         {
             CompletedAtUtc = nowUtc;
         }
+
+        return !wasCompleted && completed;
+    }
+
+    private static string? NormalizeSection(string? section)
+    {
+        if (string.IsNullOrWhiteSpace(section))
+        {
+            return null;
+        }
+
+        var trimmed = section.Trim();
+        return trimmed.Length <= ContentLimits.LastSectionIdMaxLength
+            ? trimmed
+            : trimmed[..ContentLimits.LastSectionIdMaxLength];
+    }
+}
+
+public sealed class LearningActivity : Entity<Guid>, ILanguageScoped
+{
+    private LearningActivity() { }
+
+    public Guid UserId { get; private set; }
+    public Guid LessonId { get; private set; }
+    public LanguageCode TargetLanguage { get; private set; }
+    public LearningActivityKind Kind { get; private set; }
+    public DateTimeOffset OccurredAtUtc { get; private set; }
+    public DateOnly LocalDate { get; private set; }
+    public string Timezone { get; private set; } = "UTC";
+    public int DurationSec { get; private set; }
+    public string EventId { get; private set; } = string.Empty;
+
+    public static LearningActivity Create(
+        Guid userId,
+        Guid lessonId,
+        LanguageCode targetLanguage,
+        LearningActivityKind kind,
+        DateTimeOffset occurredAtUtc,
+        DateOnly localDate,
+        string timezone,
+        int durationSec,
+        string eventId) => new()
+    {
+        Id = Guid.CreateVersion7(),
+        UserId = userId,
+        LessonId = lessonId,
+        TargetLanguage = targetLanguage,
+        Kind = kind,
+        OccurredAtUtc = occurredAtUtc,
+        LocalDate = localDate,
+        Timezone = string.IsNullOrWhiteSpace(timezone) ? "UTC" : timezone.Trim(),
+        DurationSec = Math.Clamp(durationSec, 0, ContentLimits.MaxActiveIntervalSeconds),
+        EventId = eventId.Trim()
+    };
+}
+
+public sealed class XpTransaction : Entity<Guid>, ILanguageScoped
+{
+    private XpTransaction() { }
+
+    public Guid UserId { get; private set; }
+    public LanguageCode TargetLanguage { get; private set; }
+    public XpEventType EventType { get; private set; }
+    public int RuleVersion { get; private set; } = XpRulesV1.RuleVersion;
+    public int Delta { get; private set; }
+    public string EventKey { get; private set; } = string.Empty;
+    public DateOnly LocalDate { get; private set; }
+    public string Timezone { get; private set; } = "UTC";
+    public DateTimeOffset OccurredAtUtc { get; private set; }
+
+    public static XpTransaction Create(
+        Guid userId,
+        LanguageCode targetLanguage,
+        XpEventType eventType,
+        int delta,
+        string eventKey,
+        DateOnly localDate,
+        string timezone,
+        DateTimeOffset occurredAtUtc) => new()
+    {
+        Id = Guid.CreateVersion7(),
+        UserId = userId,
+        TargetLanguage = targetLanguage,
+        EventType = eventType,
+        RuleVersion = XpRulesV1.RuleVersion,
+        Delta = Math.Max(0, delta),
+        EventKey = eventKey.Trim(),
+        LocalDate = localDate,
+        Timezone = string.IsNullOrWhiteSpace(timezone) ? "UTC" : timezone.Trim(),
+        OccurredAtUtc = occurredAtUtc
+    };
+}
+
+public sealed class UserLanguageStats : Entity<Guid>, ILanguageScoped
+{
+    private UserLanguageStats() { }
+
+    public Guid UserId { get; private set; }
+    public LanguageCode TargetLanguage { get; private set; }
+    public int TotalXp { get; private set; }
+    public int CurrentStreak { get; private set; }
+    public int LongestStreak { get; private set; }
+    public DateOnly? LastActivityLocalDate { get; private set; }
+    public int StreakFreezes { get; private set; }
+    public int CompletedLessonsCount { get; private set; }
+    public int TotalStudySeconds { get; private set; }
+    public DateTimeOffset UpdatedAtUtc { get; private set; }
+
+    public static UserLanguageStats Create(Guid userId, LanguageCode targetLanguage, DateTimeOffset nowUtc) => new()
+    {
+        Id = Guid.CreateVersion7(),
+        UserId = userId,
+        TargetLanguage = targetLanguage,
+        TotalXp = 0,
+        CurrentStreak = 0,
+        LongestStreak = 0,
+        LastActivityLocalDate = null,
+        StreakFreezes = 0,
+        CompletedLessonsCount = 0,
+        TotalStudySeconds = 0,
+        UpdatedAtUtc = nowUtc
+    };
+
+    public void ApplyXp(int delta, DateTimeOffset nowUtc)
+    {
+        if (delta > 0)
+        {
+            TotalXp += delta;
+        }
+
+        UpdatedAtUtc = nowUtc;
+    }
+
+    public void RecordStudyDuration(int seconds, DateTimeOffset nowUtc)
+    {
+        if (seconds > 0)
+        {
+            TotalStudySeconds += Math.Min(seconds, ContentLimits.MaxActiveIntervalSeconds);
+        }
+
+        UpdatedAtUtc = nowUtc;
+    }
+
+    public void IncrementCompletedLessons(DateTimeOffset nowUtc)
+    {
+        CompletedLessonsCount++;
+        UpdatedAtUtc = nowUtc;
+    }
+
+    public void ApplyStreakUpdate(
+        DateOnly activityLocalDate,
+        int distinctActiveDaysInLast7Days,
+        DateTimeOffset nowUtc)
+    {
+        var result = StreakCalculator.Calculate(
+            LastActivityLocalDate,
+            CurrentStreak,
+            LongestStreak,
+            StreakFreezes,
+            activityLocalDate,
+            distinctActiveDaysInLast7Days);
+
+        CurrentStreak = result.CurrentStreak;
+        LongestStreak = result.LongestStreak;
+        LastActivityLocalDate = result.LastActivityLocalDate;
+        StreakFreezes = result.StreakFreezes;
+        UpdatedAtUtc = nowUtc;
     }
 }
 
