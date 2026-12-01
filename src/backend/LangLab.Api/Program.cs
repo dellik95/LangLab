@@ -1,4 +1,5 @@
 using LangLab.Api.Constants;
+using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
 using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Application.Abstractions;
@@ -57,6 +58,8 @@ app.MapGet(ApiRoutes.HealthReady, async (HealthCheckService healthCheckService, 
 })
 .WithName(nameof(ApiRoutes.HealthReady))
 .WithTags(ApiTags.Health);
+
+app.MapLanguageEndpoints();
 
 app.Run();
 

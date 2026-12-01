@@ -1,6 +1,8 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application;
+using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Constants;
+using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -13,6 +15,7 @@ public static class DependencyInjection
     public static IServiceCollection AddContentModule(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddContentApplication();
+        services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
 
