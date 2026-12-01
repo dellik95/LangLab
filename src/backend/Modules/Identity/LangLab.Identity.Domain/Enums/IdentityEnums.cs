@@ -1,0 +1,58 @@
+namespace LangLab.Identity.Domain.Enums;
+
+public enum UserStatus
+{
+    Pending = 0,
+    Active = 1,
+    Blocked = 2
+}
+
+public enum RoleScopeType
+{
+    Global = 0,
+    Language = 1,
+    Course = 2
+}
+
+public enum SecurityTokenPurpose
+{
+    VerifyEmail = 0,
+    ResetPassword = 1
+}
+
+public enum UiTheme
+{
+    System = 0,
+    Light = 1,
+    Dark = 2
+}
+
+public enum OnboardingStep
+{
+    NotStarted = 0,
+    Goals = 1,
+    Level = 2,
+    Interests = 3,
+    Plan = 4,
+    Completed = 5
+}
+
+public enum ConsentDocumentType
+{
+    Privacy = 0,
+    Terms = 1,
+    Marketing = 2,
+    Voice = 3
+}
+
+public enum AuditAction
+{
+    UserRegistered = 0,
+    UserActivated = 1,
+    UserBlocked = 2,
+    UserUnblocked = 3,
+    UserRoleChanged = 4,
+    AdminBootstrapped = 5,
+    PasswordResetRequested = 6,
+    PasswordResetCompleted = 7
+}
