@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { Routes } from '@angular/router';
+import { APP_ROUTES } from '../../core/constants/app.constants';
+import { OnboardingPage } from '../../features/onboarding/onboarding-page';
 import { StudentShell } from './student-shell';
 
 @Component({
@@ -14,12 +16,16 @@ class StudentHomePlaceholder {}
 
 export const STUDENT_ROUTES: Routes = [
   {
-    path: '',
+    path: APP_ROUTES.root,
     component: StudentShell,
     children: [
       {
-        path: '',
+        path: APP_ROUTES.root,
         component: StudentHomePlaceholder,
+      },
+      {
+        path: APP_ROUTES.onboarding,
+        component: OnboardingPage,
       },
     ],
   },
