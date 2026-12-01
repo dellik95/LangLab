@@ -2,6 +2,7 @@ using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Application.Exercises;
+using LangLab.Content.Application.Mistakes;
 using LangLab.Content.Application.Progress;
 using LangLab.Identity.Contracts;
 
@@ -16,6 +17,8 @@ public static class PracticeEndpoints
     public const string SessionAnswersRoute = "/api/exercise-sessions/{id:guid}/answers";
     public const string SessionCompleteRoute = "/api/exercise-sessions/{id:guid}/complete";
     public const string SessionRetryErrorsRoute = "/api/exercise-sessions/{id:guid}/retry-errors";
+    public const string MyMistakesRoute = "/api/me/mistakes";
+    public const string StartMistakesSessionRoute = "/api/me/mistakes/session";
 
     public static IEndpointRouteBuilder MapPracticeEndpoints(this IEndpointRouteBuilder app)
     {
@@ -182,6 +185,57 @@ public static class PracticeEndpoints
         .ProducesProblem(StatusCodes.Status400BadRequest)
         .ProducesProblem(StatusCodes.Status401Unauthorized)
         .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        // --- Smart Mistakes Review & Micro-Sessions (#123 [UX02]) ---
+
+        app.MapGet(MyMistakesRoute, async (
+            string? language,
+            int? limit,
+            ICurrentUser currentUser,
+            IUserLearningContextReader contextReader,
+            SmartMistakesHandler handler,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var context = await contextReader.GetAsync(userId, language, ct);
+            var queue = await handler.GetQueueAsync(userId, context.ActiveTargetLanguage, limit ?? 30, ct);
+            return Results.Ok(queue);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .WithName("GetMyMistakes")
+        .WithTags(ApiTags.Practice)
+        .Produces<MistakesQueueDto>(StatusCodes.Status200OK);
+
+        app.MapPost(StartMistakesSessionRoute, async (
+            StartMistakesSessionRequest? request,
+            ICurrentUser currentUser,
+            IUserLearningContextReader contextReader,
+            SmartMistakesHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var context = await contextReader.GetAsync(userId, request?.TargetLanguage, ct);
+            var outcome = await handler.StartMicroSessionAsync(
+                userId,
+                context.ActiveTargetLanguage,
+                request?.MaxItems,
+                ct);
+            return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/exercise-sessions/{dto.SessionId}", dto));
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .WithName("StartMistakesMicroSession")
+        .WithTags(ApiTags.Practice)
+        .Produces<ExerciseSessionDto>(StatusCodes.Status201Created)
         .ProducesProblem(StatusCodes.Status404NotFound);
 
         return app;

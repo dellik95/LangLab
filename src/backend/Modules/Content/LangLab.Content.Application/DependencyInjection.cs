@@ -3,6 +3,7 @@ using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
 using LangLab.Content.Application.Exercises;
 using LangLab.Content.Application.Languages;
+using LangLab.Content.Application.Mistakes;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary;
 using LangLab.Content.Domain.Normalization;
@@ -27,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<LessonPlayerHandler>();
         services.AddScoped<StudentProgressHandler>();
         services.AddScoped<PracticeSessionHandler>();
+        services.AddScoped<SmartMistakesHandler>();
         services.AddScoped<LearningPathHandler>();
         services.AddScoped<VocabularyHandler>();
         return services;
