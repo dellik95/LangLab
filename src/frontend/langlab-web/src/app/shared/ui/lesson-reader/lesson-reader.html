@@ -1,0 +1,65 @@
+<article class="space-y-6">
+  @if (previewMode()) {
+    <ll-alert tone="info" [message]="'lesson.previewBanner' | t" />
+  }
+
+  <header class="space-y-2">
+    @if (moduleTitle()) {
+      <ll-badge tone="primary">{{ moduleTitle() }}</ll-badge>
+    }
+    <h1 class="text-2xl md:text-3xl font-bold text-[var(--color-text-primary)]">
+      {{ title() }}
+    </h1>
+    @if (summary()) {
+      <p class="text-base text-[var(--color-text-secondary)] max-w-3xl">
+        {{ summary() }}
+      </p>
+    }
+  </header>
+
+  @if (theoryParagraphs().length > 0) {
+    <ll-card>
+      <section class="space-y-3" aria-labelledby="lesson-theory-heading">
+        <h2 id="lesson-theory-heading" class="text-lg font-semibold text-[var(--color-text-primary)]">
+          {{ 'lesson.theory' | t }}
+        </h2>
+        <div class="space-y-3 text-sm md:text-base leading-relaxed text-[var(--color-text-primary)] whitespace-pre-line">
+          @for (paragraph of theoryParagraphs(); track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
+      </section>
+    </ll-card>
+  }
+
+  @if (exampleLines().length > 0) {
+    <ll-card>
+      <section class="space-y-3" aria-labelledby="lesson-examples-heading">
+        <h2 id="lesson-examples-heading" class="text-lg font-semibold text-[var(--color-text-primary)]">
+          {{ 'lesson.examples' | t }}
+        </h2>
+        <ul class="space-y-2.5">
+          @for (line of exampleLines(); track $index) {
+            <li class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-4 py-3 text-base">
+              <ll-target-text [targetLanguage]="targetLanguage()">
+                {{ line }}
+              </ll-target-text>
+            </li>
+          }
+        </ul>
+      </section>
+    </ll-card>
+  }
+
+  @if (showPracticeInput()) {
+    <ll-card>
+      <ll-char-palette-input
+        inputId="lesson-practice-input"
+        [label]="'lesson.practiceInputLabel' | t"
+        [paletteAriaLabel]="'lesson.specialCharsLabel' | t"
+        [targetLanguage]="targetLanguage()"
+        [(value)]="practiceText"
+      />
+    </ll-card>
+  }
+</article>

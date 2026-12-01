@@ -121,6 +121,42 @@ export interface ReorderModulesDto {
   readonly orderedModuleIds: readonly string[];
 }
 
+export interface CreateLessonDto {
+  readonly slug: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly theoryText: string;
+  readonly examplesText: string;
+  readonly position?: number | null;
+}
+
+export interface UpdateLessonDto {
+  readonly title: string;
+  readonly summary: string;
+  readonly theoryText: string;
+  readonly examplesText: string;
+  readonly position: number;
+  readonly status: PublicationStatusValue;
+  readonly expectedVersion: number;
+}
+
+export interface AdminLessonPreviewDto {
+  readonly id: string;
+  readonly courseId: string;
+  readonly courseSlug: string;
+  readonly courseTitle: string;
+  readonly targetLanguage: string;
+  readonly moduleId: string;
+  readonly moduleTitle: string;
+  readonly slug: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly theoryText: string;
+  readonly examplesText: string;
+  readonly status: PublicationStatusValue;
+  readonly version: number;
+}
+
 @Service()
 export class AdminCoursesApiService {
   private readonly http = inject(HttpClient);
@@ -185,6 +221,32 @@ export class AdminCoursesApiService {
   deleteModule(moduleId: string): Observable<void> {
     return this.http.delete<void>(
       buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminModules}/${moduleId}`),
+    );
+  }
+
+  createLesson(moduleId: string, payload: CreateLessonDto): Observable<AdminLessonDetailDto> {
+    return this.http.post<AdminLessonDetailDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminModules}/${moduleId}/lessons`),
+      payload,
+    );
+  }
+
+  updateLesson(lessonId: string, payload: UpdateLessonDto): Observable<AdminLessonDetailDto> {
+    return this.http.put<AdminLessonDetailDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminLessons}/${lessonId}`),
+      payload,
+    );
+  }
+
+  deleteLesson(lessonId: string): Observable<void> {
+    return this.http.delete<void>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminLessons}/${lessonId}`),
+    );
+  }
+
+  previewLesson(lessonId: string): Observable<AdminLessonPreviewDto> {
+    return this.http.get<AdminLessonPreviewDto>(
+      buildApiUrl(this.apiBaseUrl, `${API_ROUTES.adminLessons}/${lessonId}/preview`),
     );
   }
 }

@@ -10,6 +10,7 @@ export { CharPaletteInput } from './char-palette-input/char-palette-input';
 export { UiConfirmDialog } from './confirm-dialog/ui-confirm-dialog';
 export { UiDataTable } from './data-table/ui-data-table';
 export { UiField } from './field/ui-field';
+export { LessonReader } from './lesson-reader/lesson-reader';
 export { LocaleSwitcher } from './locale-switcher/locale-switcher';
 export { UiPillFilter } from './pill-filter/ui-pill-filter';
 export type { PillOption } from './pill-filter/ui-pill-filter';

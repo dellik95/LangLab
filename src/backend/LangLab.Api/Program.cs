@@ -75,6 +75,7 @@ app.MapProfileEndpoints();
 app.MapAdminUserEndpoints();
 app.MapAdminCourseEndpoints();
 app.MapAdminModuleEndpoints();
+app.MapAdminLessonEndpoints();
 
 app.Run();
 
