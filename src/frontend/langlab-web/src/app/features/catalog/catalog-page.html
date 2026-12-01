@@ -1,6 +1,6 @@
-<section class="mx-auto max-w-6xl px-4 py-10 space-y-8">
+<section class="mx-auto max-w-5xl px-4 py-10 space-y-8">
   <header class="space-y-2">
-    <h1 class="text-3xl font-bold text-[var(--color-text-primary)]">
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
       {{ 'catalog.title' | t }}
     </h1>
     <p class="text-base text-[var(--color-text-secondary)] max-w-2xl">
@@ -8,15 +8,13 @@
     </p>
   </header>
 
-  <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-    <div class="flex flex-wrap items-center gap-3 flex-1">
-      <input
-        type="search"
-        class="w-full md:max-w-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
-        [value]="searchText()"
-        [placeholder]="'catalog.searchPlaceholder' | t"
-        [attr.aria-label]="'common.search' | t"
-        (input)="onSearchInput($event)"
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <ll-pill-filter
+        [options]="levelOptions()"
+        [selected]="selectedLevel()"
+        [ariaLabel]="'admin.courseLevel' | t"
+        (selectedChange)="onLevelChange($event)"
       />
 
       <ll-target-language-selector
@@ -26,12 +24,29 @@
       />
     </div>
 
-    <ll-pill-filter
-      [options]="levelOptions()"
-      [selected]="selectedLevel()"
-      [ariaLabel]="'admin.courseLevel' | t"
-      (selectedChange)="onLevelChange($event)"
-    />
+    <div class="relative max-w-md">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+        class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)]"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input
+        type="search"
+        class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] pl-10 pr-4 py-2.5 text-sm shadow-2xs"
+        [value]="searchText()"
+        [placeholder]="'catalog.searchPlaceholder' | t"
+        [attr.aria-label]="'common.search' | t"
+        (input)="onSearchInput($event)"
+      />
+    </div>
   </div>
 
   @if (coursesResource.isLoading()) {
@@ -52,40 +67,66 @@
       (action)="clearFilters()"
     />
   } @else {
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="space-y-4">
       @for (course of items(); track course.id) {
-        <ll-card>
-          <article class="flex h-full flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <ll-badge tone="primary">{{ course.levelScale }} {{ course.levelCode }}</ll-badge>
-                <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
-                  {{ course.targetLanguage }}
-                </span>
-              </div>
-
-              <h2 class="text-lg font-semibold text-[var(--color-text-primary)]">
-                <a [routerLink]="['/courses', course.slug]" class="hover:text-[var(--color-primary)]">
-                  {{ course.title }}
-                </a>
-              </h2>
-
-              <p class="text-sm text-[var(--color-text-secondary)] line-clamp-3">
-                {{ course.summary }}
-              </p>
+        <ll-card padding="sm">
+          <article class="flex flex-col sm:flex-row sm:items-center gap-5 p-2">
+            <div class="relative shrink-0 overflow-hidden rounded-xl w-full sm:w-48 h-32 bg-[var(--color-primary-soft)]">
+              <img
+                [ngSrc]="course.coverUrl || '/images/course-cover-spain.jpg'"
+                width="320"
+                height="200"
+                [priority]="$first"
+                [alt]="course.title"
+                class="h-full w-full object-cover"
+              />
             </div>
 
-            <div class="space-y-3 pt-2 border-t border-[var(--color-border)]">
-              <div class="flex items-center justify-between text-xs text-[var(--color-text-secondary)]">
-                <span>{{ 'catalog.modulesCount' | t: { count: course.moduleCount } }}</span>
-                <span>{{ 'catalog.lessonsCount' | t: { count: course.lessonCount } }}</span>
+            <div class="flex-1 min-w-0 space-y-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <ll-badge tone="warm">{{ course.levelCode }}</ll-badge>
+                <h2 class="text-lg font-bold text-[var(--color-text-primary)] truncate">
+                  <a [routerLink]="['/courses', course.slug]" class="hover:text-[var(--color-primary)] transition-colors">
+                    {{ course.title }}
+                  </a>
+                </h2>
               </div>
 
+              <p class="text-sm text-[var(--color-text-secondary)] line-clamp-2 leading-relaxed">
+                {{ course.summary }}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-[var(--color-text-secondary)]">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                  </svg>
+                  {{ 'catalog.modulesCount' | t: { count: course.moduleCount } }}
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                  {{ 'catalog.lessonsCount' | t: { count: course.lessonCount } }}
+                </span>
+                <span class="uppercase font-semibold text-[var(--color-primary)]">
+                  {{ course.targetLanguage }} · {{ course.instructionLocale }}
+                </span>
+              </div>
+            </div>
+
+            <div class="shrink-0 flex sm:flex-col items-center justify-end">
               <a
                 [routerLink]="['/courses', course.slug]"
-                class="inline-flex w-full items-center justify-center rounded-lg bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-95"
+                [attr.aria-label]="('catalog.startCourse' | t) + ': ' + course.title"
+                class="inline-flex h-11 w-full sm:w-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white font-semibold shadow-sm hover:opacity-95 transition-opacity px-4 sm:px-0"
               >
-                {{ 'catalog.startCourse' | t }}
+                <span class="sm:hidden text-sm">{{ 'catalog.startCourse' | t }}</span>
+                <span aria-hidden="true" class="text-lg leading-none">→</span>
               </a>
             </div>
           </article>

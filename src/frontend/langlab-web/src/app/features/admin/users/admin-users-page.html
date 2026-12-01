@@ -41,8 +41,7 @@
   >
     <tr tableHeader>
       <th scope="col" class="px-4 py-3 font-semibold">{{ 'auth.displayNameLabel' | t }}</th>
-      <th scope="col" class="px-4 py-3 font-semibold">{{ 'auth.emailLabel' | t }}</th>
-      <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.changeRole' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.roleColumn' | t }}</th>
       <th scope="col" class="px-4 py-3 font-semibold">{{ 'common.status' | t }}</th>
       <th scope="col" class="px-4 py-3 font-semibold text-right">{{ 'common.actions' | t }}</th>
     </tr>
@@ -50,8 +49,15 @@
     <ng-container tableBody>
       @for (user of items(); track user.id) {
         <tr class="hover:bg-[var(--color-surface-canvas)]/70">
-          <td class="px-4 py-3 font-medium">{{ user.displayName }}</td>
-          <td class="px-4 py-3 text-[var(--color-text-secondary)]">{{ user.email }}</td>
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-3">
+              <ll-user-avatar [name]="user.displayName" size="sm" />
+              <div class="min-w-0">
+                <div class="font-semibold text-[var(--color-text-primary)] truncate">{{ user.displayName }}</div>
+                <div class="text-xs text-[var(--color-text-secondary)] truncate">{{ user.email }}</div>
+              </div>
+            </div>
+          </td>
           <td class="px-4 py-3">
             <ll-badge [tone]="user.role === 'Administrator' ? 'primary' : 'neutral'">
               {{ user.role === 'Administrator' ? ('admin.roleAdmin' | t) : ('admin.roleStudent' | t) }}
