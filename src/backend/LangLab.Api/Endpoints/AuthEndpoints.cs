@@ -2,6 +2,7 @@ using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.Identity.Application.PasswordRecovery;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Application.Verification;
@@ -151,6 +152,41 @@ public static class AuthEndpoints
         .WithName("Logout")
         .WithTags(ApiTags.Auth)
         .Produces(StatusCodes.Status204NoContent);
+
+        app.MapPost(ForgotPasswordRoute, async (
+            ForgotPasswordRequest request,
+            ForgotPasswordHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var outcome = await handler.HandleAsync(request, ct);
+            return outcome.ToHttpResult(httpContext, accepted => Results.Accepted(value: accepted));
+        })
+        .RequireRateLimiting(RateLimitPolicies.PublicAuth)
+        .WithName("ForgotPassword")
+        .WithTags(ApiTags.Auth)
+        .Produces<RegisterAcceptedResponse>(StatusCodes.Status202Accepted)
+        .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        app.MapPost(ResetPasswordRoute, async (
+            ResetPasswordRequest request,
+            ResetPasswordHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
+            var outcome = await handler.HandleAsync(request, traceId, ct);
+            return outcome.ToHttpResult(httpContext, response =>
+            {
+                ClearRefreshCookie(httpContext);
+                return Results.Ok(response);
+            });
+        })
+        .RequireRateLimiting(RateLimitPolicies.PublicAuth)
+        .WithName("ResetPassword")
+        .WithTags(ApiTags.Auth)
+        .Produces<ResetPasswordResponse>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status400BadRequest);
 
         app.MapGet(MeRoute, async (
             ICurrentUser currentUser,
