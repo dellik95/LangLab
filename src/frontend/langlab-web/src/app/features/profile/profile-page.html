@@ -46,17 +46,17 @@
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <ll-stat-card value="26" [label]="'dashboard.lessonsDoneLabel' | t" tone="primary">
+          <ll-stat-card [value]="'' + progressStore.completedLessonsCount()" [label]="'dashboard.lessonsDoneLabel' | t" tone="primary">
             <span statIcon>🎯</span>
           </ll-stat-card>
-          <ll-stat-card [value]="'dashboard.streakValue' | t" [label]="'dashboard.streakLabel' | t" tone="warm">
+          <ll-stat-card [value]="progressStore.currentStreak() + ' ' + ('progress.daysUnit' | t)" [label]="'dashboard.streakLabel' | t" tone="warm">
             <span statIcon>🔥</span>
           </ll-stat-card>
-          <ll-stat-card value="1 240 XP" [label]="'dashboard.xpLabel' | t" tone="sky">
+          <ll-stat-card [value]="progressStore.formattedXp() + ' XP'" [label]="'dashboard.xpLabel' | t" tone="sky">
             <span statIcon>⚡</span>
           </ll-stat-card>
-          <ll-stat-card value="8" [label]="'nav.achievements' | t" tone="rose">
-            <span statIcon>🏆</span>
+          <ll-stat-card [value]="progressStore.totalStudyMinutes() + ' ' + ('progress.minShort' | t)" [label]="'progress.studyTimeLabel' | t" tone="rose">
+            <span statIcon>⏱</span>
           </ll-stat-card>
         </div>
       </div>

@@ -92,6 +92,7 @@ public static class DependencyInjection
         services.AddScoped<IPasswordRecoveryRepository, PasswordRecoveryRepository>();
         services.AddScoped<IAdminUserRepository, AdminUserRepository>();
         services.AddScoped<IProfileRepository, ProfileRepository>();
+        services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();
         services.AddScoped<IIdentityOutboxProcessor, IdentityOutboxProcessor>();
         services.AddHostedService<IdentityOutboxBackgroundService>();
 
