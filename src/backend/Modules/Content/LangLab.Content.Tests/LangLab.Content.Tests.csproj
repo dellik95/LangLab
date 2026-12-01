@@ -6,6 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="..\LangLab.Content.Domain\LangLab.Content.Domain.csproj" />
     <ProjectReference Include="..\LangLab.Content.Application\LangLab.Content.Application.csproj" />
+    <ProjectReference Include="..\..\..\tools\ContentImporter\LangLab.ContentImporter.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
