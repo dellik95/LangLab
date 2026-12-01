@@ -1,0 +1,93 @@
+<section class="space-y-6">
+  <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-[var(--color-text-primary)]">{{ 'admin.usersTitle' | t }}</h1>
+    </div>
+  </header>
+
+  @if (errorMessage()) {
+    <ll-alert tone="error" [message]="errorMessage()!" [traceId]="traceId()" />
+  }
+
+  <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+    <input
+      type="search"
+      [value]="searchText()"
+      (input)="onSearchInput($event)"
+      [placeholder]="'admin.usersSearchPlaceholder' | t"
+      [attr.aria-label]="'admin.usersSearchPlaceholder' | t"
+      class="w-full md:max-w-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-sm"
+    />
+
+    <ll-pill-filter
+      [ariaLabel]="'common.status' | t"
+      [options]="statusOptions()"
+      [selected]="statusFilter()"
+      (selectedChange)="onStatusChange($event)"
+    />
+  </div>
+
+  <ll-data-table
+    [caption]="'admin.usersTitle' | t"
+    [loading]="usersResource.isLoading()"
+    [empty]="!usersResource.isLoading() && items().length === 0"
+    [loadingLabel]="'common.loading' | t"
+    [emptyTitle]="'common.noResults' | t"
+    [page]="page()"
+    [totalPages]="totalPages()"
+    [prevLabel]="'common.back' | t"
+    [nextLabel]="'common.next' | t"
+    (pageChange)="onPageChange($event)"
+  >
+    <tr tableHeader>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'auth.displayNameLabel' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'auth.emailLabel' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.changeRole' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'common.status' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold text-right">{{ 'common.actions' | t }}</th>
+    </tr>
+
+    <ng-container tableBody>
+      @for (user of items(); track user.id) {
+        <tr class="hover:bg-[var(--color-surface-canvas)]/70">
+          <td class="px-4 py-3 font-medium">{{ user.displayName }}</td>
+          <td class="px-4 py-3 text-[var(--color-text-secondary)]">{{ user.email }}</td>
+          <td class="px-4 py-3">
+            <ll-badge [tone]="user.role === 'Administrator' ? 'primary' : 'neutral'">
+              {{ user.role === 'Administrator' ? ('admin.roleAdmin' | t) : ('admin.roleStudent' | t) }}
+            </ll-badge>
+          </td>
+          <td class="px-4 py-3">
+            <ll-badge [tone]="statusTone(user.status)">
+              {{ statusLabelKey(user.status) | t }}
+            </ll-badge>
+          </td>
+          <td class="px-4 py-3 text-right space-x-2">
+            <ll-button variant="secondary" size="sm" (clicked)="promptRoleToggle(user)">
+              {{ 'admin.changeRole' | t }}
+            </ll-button>
+            <ll-button
+              [variant]="user.status === 'Blocked' ? 'secondary' : 'danger'"
+              size="sm"
+              (clicked)="promptStatusToggle(user)"
+            >
+              {{ (user.status === 'Blocked' ? 'admin.unblockUser' : 'admin.blockUser') | t }}
+            </ll-button>
+          </td>
+        </tr>
+      }
+    </ng-container>
+  </ll-data-table>
+
+  <ll-confirm-dialog
+    [open]="pendingAction() !== null"
+    [title]="'admin.confirmActionTitle' | t"
+    [message]="confirmMessage()"
+    [confirmLabel]="'common.confirm' | t"
+    [cancelLabel]="'common.cancel' | t"
+    [destructive]="pendingAction()?.kind === 'block'"
+    [loading]="saving()"
+    (confirmed)="executePendingAction()"
+    (cancelled)="pendingAction.set(null)"
+  />
+</section>
