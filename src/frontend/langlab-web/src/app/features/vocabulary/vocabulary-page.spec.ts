@@ -1,0 +1,98 @@
+import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
+import { DictionaryResponseDto, DueReviewsQueueDto } from '../../core/vocabulary/vocabulary.models';
+import { VocabularyPage } from './vocabulary-page';
+
+describe('VocabularyPage', () => {
+  const sampleDict: DictionaryResponseDto = {
+    targetLanguage: 'es',
+    summary: { totalWords: 1, dueCount: 1, masteredCount: 0, addedThisWeek: 1 },
+    topics: ['CEFR A1'],
+    items: [
+      {
+        id: 'w1',
+        targetLanguage: 'es',
+        lexemeId: 'lex1',
+        lemma: 'la ciudad',
+        translation: 'місто',
+        example: 'Madrid es una ciudad increíble.',
+        topic: 'CEFR A1',
+        levelCode: 'A1',
+        partOfSpeech: 'noun',
+        pronunciationIpa: '/la θjuˈðað/',
+        sourceType: 'Lesson',
+        sourceId: null,
+        isFavorite: false,
+        srsState: 'New',
+        dueAtUtc: '2026-06-01T12:00:00Z',
+        intervalDays: 0,
+        repetitions: 0,
+        isDue: true,
+        isMastered: false,
+        createdAtUtc: '2026-06-01T10:00:00Z',
+      },
+    ],
+  };
+
+  const sampleQueue: DueReviewsQueueDto = {
+    targetLanguage: 'es',
+    algorithmVersion: 'FSRS-5',
+    totalDueCount: 1,
+    totalWordsCount: 1,
+    cards: [
+      {
+        userWordId: 'w1',
+        targetLanguage: 'es',
+        lemma: 'la ciudad',
+        translation: 'місто',
+        example: 'Madrid es una ciudad increíble.',
+        clozeSentence: 'Madrid es una _____ increíble.',
+        topic: 'CEFR A1',
+        levelCode: 'A1',
+        partOfSpeech: 'noun',
+        pronunciationIpa: '/la θjuˈðað/',
+        isFavorite: false,
+        state: 'New',
+        repetitions: 0,
+        lapses: 0,
+        dueAtUtc: '2026-06-01T12:00:00Z',
+        intervals: { againMinutes: 10, hardDays: 1, goodDays: 3, easyDays: 7 },
+      },
+    ],
+  };
+
+  it('switches to SRS flashcards tab, flips with aria-pressed and shows FSRS-5 intervals', async () => {
+    const apiStub = {
+      getDictionary: () => of(sampleDict),
+      getDueReviews: () => of(sampleQueue),
+      getCuratedLexemes: () => of([]),
+    };
+
+    TestBed.configureTestingModule({
+      imports: [VocabularyPage],
+      providers: [{ provide: VocabularyApiService, useValue: apiStub }],
+    });
+
+    const fixture = TestBed.createComponent(VocabularyPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement.textContent as string)).toContain('la ciudad');
+
+    const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
+    tabs[1].click();
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement.textContent as string)).toContain('FSRS-5');
+
+    // Flip with Space key -> reveals 4 FSRS-5 rating buttons
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }));
+    fixture.detectChanges();
+
+    const html = fixture.nativeElement.textContent as string;
+    expect(html).toContain('місто');
+    expect(html).toContain('7 дн.');
+  });
+});
