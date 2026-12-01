@@ -1,6 +1,7 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application;
 using LangLab.Content.Application.AdminCourses;
+using LangLab.Content.Application.Catalog;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Languages;
@@ -19,6 +20,7 @@ public static class DependencyInjection
         services.AddContentApplication();
         services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
         services.AddScoped<IAdminContentRepository, AdminContentRepository>();
+        services.AddScoped<IPublicCatalogRepository, PublicCatalogRepository>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
 

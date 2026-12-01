@@ -5,6 +5,8 @@ import { LoginPage } from '../../features/auth/login/login-page';
 import { RegisterPage } from '../../features/auth/register/register-page';
 import { ResetPasswordPage } from '../../features/auth/reset-password/reset-password-page';
 import { VerifyEmailPage } from '../../features/auth/verify-email/verify-email-page';
+import { CatalogPage } from '../../features/catalog/catalog-page';
+import { CourseDetailPage } from '../../features/catalog/course-detail-page';
 import { LandingPage } from '../../features/landing/landing-page';
 import { LegalPage } from '../../features/legal/legal-page';
 import { PublicShell } from './public-shell';
@@ -17,6 +19,14 @@ export const PUBLIC_ROUTES: Routes = [
       {
         path: APP_ROUTES.root,
         component: LandingPage,
+      },
+      {
+        path: APP_ROUTES.courses,
+        component: CatalogPage,
+      },
+      {
+        path: `${APP_ROUTES.courses}/:slug`,
+        component: CourseDetailPage,
       },
       {
         path: `${APP_ROUTES.auth}/${APP_ROUTES.login}`,
