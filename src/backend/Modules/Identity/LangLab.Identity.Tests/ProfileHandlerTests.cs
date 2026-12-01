@@ -63,6 +63,39 @@ public sealed class ProfileHandlerTests
         Assert.Equal(OnboardingStep.Completed, completed.ActiveLanguageProfile.OnboardingStep);
     }
 
+    [Fact]
+    public async Task PatchProfile_KeepsLanguageProfilesIsolatedPerTargetLanguage()
+    {
+        var dbOptions = new DbContextOptionsBuilder<IdentityDbContext>()
+            .UseInMemoryDatabase($"profile-multilang-{Guid.NewGuid()}")
+            .Options;
+
+        await using var db = new IdentityDbContext(dbOptions);
+        var user = User.Register(Email.FromTrusted("polyglot@langlab.eu"), "h", "Polyglot", DefaultLocales.Ukrainian, DefaultLocales.Spanish);
+        user.ConfirmEmail(FixedNow);
+        db.Users.Add(user);
+        await db.SaveChangesAsync();
+
+        var repo = new ProfileRepository(db);
+        var multiHandler = new ProfileHandler(repo, new MultiLanguageRegistry(), new FixedClock(FixedNow));
+
+        var esUpdated = Assert.IsType<UserProfileDto>((await multiHandler.PatchAsync(
+            user.Id,
+            new PatchUserProfileRequest(ExpectedVersion: 1, ActiveTargetLanguage: "es", LevelCode: "B1", DailyMinutes: 20))).Value);
+
+        var enUpdated = Assert.IsType<UserProfileDto>((await multiHandler.PatchAsync(
+            user.Id,
+            new PatchUserProfileRequest(ExpectedVersion: esUpdated.Version, ActiveTargetLanguage: "en", LevelCode: "A1", DailyMinutes: 10))).Value);
+
+        Assert.Equal("en", enUpdated.ActiveTargetLanguage);
+        Assert.Equal("A1", enUpdated.ActiveLanguageProfile.LevelCode);
+        Assert.Equal(10, enUpdated.ActiveLanguageProfile.DailyMinutes);
+
+        var esReloaded = Assert.IsType<UserProfileDto>((await multiHandler.GetAsync(user.Id, "es")).Value);
+        Assert.Equal("B1", esReloaded.ActiveLanguageProfile.LevelCode);
+        Assert.Equal(20, esReloaded.ActiveLanguageProfile.DailyMinutes);
+    }
+
     private sealed class FixedClock(DateTimeOffset now) : IClock
     {
         public DateTimeOffset UtcNow => now;
@@ -80,5 +113,20 @@ public sealed class ProfileHandlerTests
 
         public Task<LanguageProfileDto?> FindActiveByCodeAsync(string code, CancellationToken cancellationToken = default) =>
             Task.FromResult<LanguageProfileDto?>(string.Equals(code, "es", StringComparison.OrdinalIgnoreCase) ? Spanish : null);
+    }
+
+    private sealed class MultiLanguageRegistry : ILanguageRegistryReader
+    {
+        private static readonly LanguageProfileDto[] All =
+        [
+            new("es", "es-ES", "Español", new Dictionary<string, string> { ["uk"] = "Іспанська" }, true, "CEFR", "ltr", "#F5A623", ["ñ"], "es-ES-ElviraNeural", "es-ES", "es-default"),
+            new("en", "en-GB", "English", new Dictionary<string, string> { ["uk"] = "Англійська" }, true, "CEFR", "ltr", "#2563EB", [], "en-GB-SoniaNeural", "en-GB", "en-default")
+        ];
+
+        public Task<IReadOnlyList<LanguageProfileDto>> GetActiveLanguagesAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<LanguageProfileDto>>(All);
+
+        public Task<LanguageProfileDto?> FindActiveByCodeAsync(string code, CancellationToken cancellationToken = default) =>
+            Task.FromResult(All.FirstOrDefault(l => string.Equals(l.Code, code, StringComparison.OrdinalIgnoreCase)));
     }
 }
