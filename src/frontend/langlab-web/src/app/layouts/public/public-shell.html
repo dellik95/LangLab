@@ -1,0 +1,92 @@
+<div class="min-h-screen flex flex-col bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
+  >
+    {{ 'common.skipToContent' | t }}
+  </a>
+
+  <header class="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-surface-card)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a
+        routerLink="/"
+        (click)="closeMenu()"
+        class="inline-flex items-center gap-2 text-lg font-extrabold tracking-tight text-[var(--color-primary)]"
+      >
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white text-sm font-bold">
+          LL
+        </span>
+        <span>{{ 'brand.name' | t }}</span>
+      </a>
+
+      <nav [attr.aria-label]="'nav.home' | t" class="hidden md:flex items-center gap-5 text-sm font-medium">
+        <a routerLink="/courses" class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          {{ 'nav.courses' | t }}
+        </a>
+        <a routerLink="/auth/login" class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          {{ 'nav.login' | t }}
+        </a>
+        <ll-locale-switcher />
+        <a
+          routerLink="/auth/register"
+          class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white font-semibold hover:bg-[var(--color-primary-hover)] transition-colors"
+        >
+          {{ 'nav.getStarted' | t }}
+        </a>
+      </nav>
+
+      <div class="flex md:hidden items-center gap-2">
+        <ll-locale-switcher />
+        <button
+          type="button"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-controls="public-mobile-nav"
+          (click)="toggleMenu()"
+          class="rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-sm font-semibold text-[var(--color-text-primary)] cursor-pointer"
+        >
+          {{ 'nav.menu' | t }}
+        </button>
+      </div>
+    </div>
+
+    @if (mobileMenuOpen()) {
+      <nav
+        id="public-mobile-nav"
+        [attr.aria-label]="'nav.menu' | t"
+        class="md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 flex flex-col gap-2 text-sm font-medium"
+      >
+        <a routerLink="/courses" (click)="closeMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--color-primary-soft)]">
+          {{ 'nav.courses' | t }}
+        </a>
+        <a routerLink="/auth/login" (click)="closeMenu()" class="px-3 py-2 rounded-lg hover:bg-[var(--color-primary-soft)]">
+          {{ 'nav.login' | t }}
+        </a>
+        <a
+          routerLink="/auth/register"
+          (click)="closeMenu()"
+          class="px-3 py-2 rounded-lg bg-[var(--color-primary)] text-white text-center font-semibold"
+        >
+          {{ 'nav.getStarted' | t }}
+        </a>
+      </nav>
+    }
+  </header>
+
+  <main id="main-content" class="flex-1">
+    <router-outlet />
+  </main>
+
+  <footer class="border-t border-[var(--color-border)] bg-[var(--color-surface-card)]">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-text-secondary)]">
+      <p>{{ 'brand.name' | t }} · {{ 'brand.tagline' | t }}</p>
+      <div class="flex items-center gap-4">
+        <a routerLink="/legal/privacy" class="hover:text-[var(--color-primary)] underline-offset-2 hover:underline">
+          {{ 'nav.privacy' | t }}
+        </a>
+        <a routerLink="/legal/terms" class="hover:text-[var(--color-primary)] underline-offset-2 hover:underline">
+          {{ 'nav.terms' | t }}
+        </a>
+      </div>
+    </div>
+  </footer>
+</div>
