@@ -12,7 +12,18 @@ import {
 } from '../../core/profile/profile-api.service';
 import { SessionStore } from '../../core/session/session.store';
 import { ThemeService } from '../../core/theme/theme.service';
-import { UiAlert, UiButton, UiCard, UiField, UiStateBox, UserAvatar } from '../../shared/ui';
+import {
+  UiAlert,
+  UiBadge,
+  UiButton,
+  UiCard,
+  UiField,
+  UiLink,
+  UiPageHeader,
+  UiStatCard,
+  UiStateBox,
+  UserAvatar,
+} from '../../shared/ui';
 
 interface ProfileFormModel {
   readonly displayName: string;
@@ -25,12 +36,26 @@ interface ProfileFormModel {
 
 @Component({
   selector: 'll-profile-page',
-  imports: [FormField, NgOptimizedImage, TranslatePipe, UiAlert, UiButton, UiCard, UiField, UiStateBox, UserAvatar],
+  imports: [
+    FormField,
+    NgOptimizedImage,
+    TranslatePipe,
+    UiAlert,
+    UiBadge,
+    UiButton,
+    UiCard,
+    UiField,
+    UiLink,
+    UiPageHeader,
+    UiStatCard,
+    UiStateBox,
+    UserAvatar,
+  ],
   templateUrl: './profile-page.html',
 })
 export class ProfilePage implements OnInit {
   private readonly profileApi = inject(ProfileApiService);
-  private readonly sessionStore = inject(SessionStore);
+  protected readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
   private readonly themeService = inject(ThemeService);
 

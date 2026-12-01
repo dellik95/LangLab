@@ -16,6 +16,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<Course> Courses => Set<Course>();
     public DbSet<CourseModule> Modules => Set<CourseModule>();
     public DbSet<Lesson> Lessons => Set<Lesson>();
+    public DbSet<LessonProgress> LessonProgresses => Set<LessonProgress>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -117,6 +118,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.Summary).HasMaxLength(ValidationLimits.SummaryMaxLength).IsRequired();
             entity.Property(x => x.TheoryText).IsRequired();
             entity.Property(x => x.ExamplesText).IsRequired();
+            entity.Property(x => x.ContentJson);
             entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
             entity.Property(x => x.SourceKey).HasMaxLength(ContentLimits.SourceKeyMaxLength);
             entity.Property(x => x.RowVersion).IsRowVersion();
@@ -124,6 +126,20 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.HasIndex(x => new { x.ModuleId, x.Slug }).IsUnique();
             entity.HasIndex(x => new { x.ModuleId, x.Position });
             entity.HasIndex(x => x.SourceKey).IsUnique().HasFilter("[SourceKey] IS NOT NULL");
+        });
+
+        modelBuilder.Entity<LessonProgress>(entity =>
+        {
+            entity.ToTable("LessonProgresses");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.StateJson).IsRequired();
+            entity.HasIndex(x => new { x.UserId, x.LessonId }).IsUnique();
+            entity.HasIndex(x => x.UserId);
+
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(x => x.LessonId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<ImportMap>(entity =>

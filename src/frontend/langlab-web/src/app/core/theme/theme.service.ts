@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { effect, inject, Service, signal } from '@angular/core';
+import { computed, effect, inject, Service, signal } from '@angular/core';
 import { STORAGE_KEYS } from '../constants/app.constants';
 import { UiThemeValue } from '../profile/profile-api.service';
 
@@ -9,19 +9,24 @@ export class ThemeService {
   private readonly themeSignal = signal<UiThemeValue>(this.readInitialTheme());
 
   readonly theme = this.themeSignal.asReadonly();
+  readonly resolvedTheme = computed<'light' | 'dark'>(() => {
+    const current = this.themeSignal();
+    if (current === 'System') {
+      return this.prefersDark() ? 'dark' : 'light';
+    }
+    return current === 'Dark' ? 'dark' : 'light';
+  });
 
   constructor() {
     effect(() => {
-      const current = this.themeSignal();
-      const resolved =
-        current === 'System'
-          ? this.prefersDark()
-            ? 'dark'
-            : 'light'
-          : current.toLowerCase();
-
+      const resolved = this.resolvedTheme();
       this.documentRef.documentElement.setAttribute('data-theme', resolved);
+      this.documentRef.documentElement.style.colorScheme = resolved;
     });
+  }
+
+  toggleLightDark(): void {
+    this.setTheme(this.resolvedTheme() === 'dark' ? 'Light' : 'Dark');
   }
 
   setTheme(theme: UiThemeValue): void {

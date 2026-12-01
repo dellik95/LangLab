@@ -191,9 +191,9 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
     await page.click('button[type="submit"]');
     await page.waitForURL('**/app**');
 
-    // 6. Browse public catalog -> open published course -> open published lesson
-    await page.goto(`/courses/${courseSlug}`, { waitUntil: 'networkidle' });
-    await expect(page.getByText(`Іспанська E2E ${suffix}`)).toBeVisible();
+    // 6. Browse cabinet catalog -> open published course -> open published lesson
+    await page.goto(`/app/courses/${courseSlug}`, { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: `Іспанська E2E ${suffix}` })).toBeVisible();
     await expect(page.getByText('Прихована чернетка')).toHaveCount(0);
 
     await page.locator(`a[href="/app/lessons/${pubLesson.id}"]`).click();
@@ -209,7 +209,7 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
     await page.getByRole('button', { name: 'ñ', exact: true }).click();
     await expect(practiceInput).toHaveValue('Españ');
 
-    // 7. Verify Student RBAC (403 on admin API + 404 on draft lesson)
+    // 7. Verify Student RBAC (403 on admin API + 404 on draft lesson) + Lesson Progress Persistence + Speech API
     const studentLoginApi = await request.post(`${API_URL}/api/auth/login`, {
       data: { email: studentEmail, password: initialPassword },
     });
@@ -219,6 +219,25 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
 
     expect((await request.get(`${API_URL}/api/admin/users`, { headers: studentHeaders })).status()).toBe(403);
     expect((await request.get(`${API_URL}/api/lessons/${draftLesson.id}`, { headers: studentHeaders })).status()).toBe(404);
+
+    // Save lesson progress and verify persistence in course progress summary
+    const saveProgRes = await request.put(`${API_URL}/api/lessons/${pubLesson.id}/progress`, {
+      headers: studentHeaders,
+      data: { progressPercent: 100, isCompleted: true, stateJson: '{"completedSections":["sec-1"]}' },
+    });
+    expect(saveProgRes.status()).toBe(200);
+
+    const courseProgRes = await request.get(`${API_URL}/api/courses/${courseSlug}/progress`, {
+      headers: studentHeaders,
+    });
+    expect(courseProgRes.status()).toBe(200);
+    const courseProg = (await courseProgRes.json()) as { completedLessons: number; progressPercent: number };
+    expect(courseProg.completedLessons).toBe(1);
+    expect(courseProg.progressPercent).toBe(100);
+
+    // Speech voices endpoint responds cleanly for authenticated student
+    const voicesRes = await request.get(`${API_URL}/api/speech/voices`, { headers: studentHeaders });
+    expect(voicesRes.status()).toBe(200);
 
     // 8. Password recovery via Mailpit -> revokes old token & allows login with new password
     // Clear Mailpit messages first so we fetch the reset email cleanly

@@ -49,8 +49,26 @@ services:
       timeout: 3s
       retries: 10
 
+  tts:
+    image: kamilkrawiec/piper-openai-tts:latest
+    container_name: langlab-tts
+    environment:
+      API_KEY: "${LANGLAB_TTS_API_KEY:-langlab-local-tts-dev-key}"
+    ports:
+      - "${LANGLAB_TTS_PORT:-5055}:5000"
+    volumes:
+      - langlab-tts-models:/data
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5000/healthz')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
 volumes:
   langlab-sql-data:
     name: langlab-sql-data
   langlab-redis-data:
     name: langlab-redis-data
+  langlab-tts-models:
+    name: langlab-tts-models
