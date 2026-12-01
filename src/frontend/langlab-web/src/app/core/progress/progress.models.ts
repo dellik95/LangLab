@@ -54,7 +54,7 @@ export interface CourseProgressItemDto {
 
 export interface RecentActivityItemDto {
   readonly id: string;
-  readonly lessonId: string;
+  readonly lessonId: string | null;
   readonly lessonTitle: string;
   readonly courseTitle: string;
   readonly kind: string;

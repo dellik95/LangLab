@@ -74,6 +74,7 @@ app.MapGet(ApiRoutes.HealthReady, async (HealthCheckService healthCheckService, 
 app.MapLanguageEndpoints();
 app.MapCatalogEndpoints();
 app.MapProgressEndpoints();
+app.MapPracticeEndpoints();
 app.MapSpeechEndpoints();
 app.MapAuthEndpoints();
 app.MapProfileEndpoints();
@@ -81,6 +82,7 @@ app.MapAdminUserEndpoints();
 app.MapAdminCourseEndpoints();
 app.MapAdminModuleEndpoints();
 app.MapAdminLessonEndpoints();
+app.MapAdminExerciseEndpoints();
 
 app.Run();
 

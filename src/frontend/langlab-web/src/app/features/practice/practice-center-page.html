@@ -1,0 +1,200 @@
+<section class="max-w-6xl mx-auto space-y-7 pb-8">
+  <ll-page-header [title]="'practice.centerTitle' | t" [subtitle]="'practice.centerSubtitle' | t">
+    <svg headerIcon width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" />
+    </svg>
+
+    <div headerActions class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1 gap-1" role="group" [attr.aria-label]="'admin.courseLevel' | t">
+      @for (lvl of [null, 'A1', 'A2']; track lvl ?? 'all') {
+        <button
+          type="button"
+          (click)="selectedLevel.set(lvl)"
+          [attr.aria-pressed]="selectedLevel() === lvl"
+          class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+          [class.bg-[var(--color-primary)]]="selectedLevel() === lvl"
+          [class.text-white]="selectedLevel() === lvl"
+          [class.text-[var(--color-text-secondary)]]="selectedLevel() !== lvl"
+        >
+          {{ lvl ?? ('catalog.allLevels' | t) }}
+        </button>
+      }
+    </div>
+  </ll-page-header>
+
+  @if (startError()) {
+    <ll-alert tone="error" [message]="startError()! | t" />
+  }
+
+  @if (overviewResource.isLoading() && !overview()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (overviewResource.error() && !overview()) {
+    <ll-state-box kind="error" [title]="'common.errorGeneric' | t" />
+  } @else if (overview(); as data) {
+    <!-- Top Row: Hero Banner (8 cols) + Weekly Practice Progress Ring (4 cols) -->
+    <div class="grid gap-6 lg:grid-cols-12 items-stretch">
+      <div class="lg:col-span-8 relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#4F46E5] via-[#5B4FE9] to-[#7C3AED] text-white p-7 shadow-md flex flex-col justify-between gap-5">
+        <div class="space-y-2.5 max-w-xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+              <span lang="es">¡Practiquemos español!</span>
+            </span>
+            <span class="inline-block rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold">
+              {{ data.totalExercisesAvailable }} {{ 'practice.exercisesCountUnit' | t }}
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            {{ 'practice.heroHeading' | t }}
+          </h2>
+          <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+            {{ 'practice.heroDesc' | t }}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <ll-button
+            variant="secondary"
+            [loading]="starting()"
+            (clicked)="startPractice(null, 'mixed')"
+          >
+            <span>🎯 {{ 'practice.startMixedCta' | t }}</span>
+            <span aria-hidden="true">→</span>
+          </ll-button>
+
+          @if (data.activeSessionId) {
+            <ll-link [to]="['/app/practice/session', data.activeSessionId]" variant="white" size="md">
+              <span>▶ {{ 'practice.resumeSessionCta' | t : { done: data.activeSessionAnswered, total: data.activeSessionTotal } }}</span>
+            </ll-link>
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <ll-card padding="lg">
+          <div class="h-full flex flex-col justify-between space-y-5">
+            <div>
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                {{ 'practice.weeklyProgressTitle' | t }}
+              </h2>
+              <p class="text-xs text-[var(--color-text-secondary)] mt-0.5">
+                {{ 'practice.weeklyProgressSub' | t : { done: data.completedSessionsThisWeek, goal: data.weeklyGoalSessions } }}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-5">
+              <ll-progress-ring
+                [percent]="data.weeklyGoalPercent"
+                [size]="96"
+                [strokeWidth]="9"
+                [ariaLabel]="'practice.weeklyProgressTitle' | t"
+              />
+              <div class="space-y-1.5 text-xs">
+                <div class="font-extrabold text-[var(--color-text-primary)] text-sm">
+                  +15 XP / {{ 'practice.perSession' | t }}
+                </div>
+                <p class="text-[var(--color-text-secondary)] leading-relaxed">
+                  {{ 'practice.xpRewardNote' | t }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </ll-card>
+      </div>
+    </div>
+
+    <!-- Bottom Row: 6 Practice Modes (8 cols) + Recent Practice Sessions (4 cols) -->
+    <div class="grid gap-6 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-8 space-y-4">
+        <h2 class="text-lg font-extrabold text-[var(--color-text-primary)]">
+          {{ 'practice.chooseModeTitle' | t }}
+        </h2>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          @for (mode of skillModes(); track mode.modeKey) {
+            <button
+              type="button"
+              [disabled]="starting() || mode.availableCount === 0"
+              (click)="startPractice(mode.exerciseType, mode.modeKey)"
+              class="group text-left rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 hover:border-[var(--color-primary)] hover:shadow-sm transition-all flex items-start gap-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <span
+                class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl"
+                [class]="modeBgClass(mode.modeKey)"
+                aria-hidden="true"
+              >
+                {{ modeIcon(mode.modeKey) }}
+              </span>
+
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] group-hover:text-[var(--color-primary-on-soft)] transition-colors">
+                    {{ ('practice.mode_' + mode.modeKey) | t }}
+                  </h3>
+                  <span aria-hidden="true" class="text-sm text-[var(--color-text-secondary)] group-hover:translate-x-0.5 transition-transform">›</span>
+                </div>
+                <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                  {{ ('practice.modeDesc_' + mode.modeKey) | t }}
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <ll-badge tone="neutral">
+                    {{ mode.availableCount }} {{ 'practice.exercisesCountUnit' | t }}
+                  </ll-badge>
+                  @for (lvl of mode.levels; track lvl) {
+                    <ll-badge tone="primary">{{ lvl }}</ll-badge>
+                  }
+                </div>
+              </div>
+            </button>
+          }
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 space-y-4">
+        <h2 class="text-lg font-extrabold text-[var(--color-text-primary)]">
+          {{ 'practice.recentTitle' | t }}
+        </h2>
+
+        <ll-card padding="lg">
+          @if (data.recentSessions.length === 0) {
+            <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+              {{ 'practice.recentEmpty' | t }}
+            </p>
+          } @else {
+            <ul class="divide-y divide-[var(--color-border)]">
+              @for (s of data.recentSessions; track s.sessionId) {
+                <li class="py-3 first:pt-0 last:pb-0">
+                  <a
+                    [routerLink]="s.status === 'Completed' ? ['/app/practice/results', s.sessionId] : ['/app/practice/session', s.sessionId]"
+                    class="flex items-center justify-between gap-3 group"
+                  >
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="text-xs font-extrabold text-[var(--color-text-primary)] group-hover:text-[var(--color-primary-on-soft)] truncate">
+                        {{ modeIcon(s.mode) }} {{ ('practice.mode_' + s.mode) | t }}
+                      </div>
+                      <div class="text-[11px] text-[var(--color-text-secondary)]">
+                        {{ s.startedAtUtc | date : 'short' }}
+                      </div>
+                    </div>
+
+                    <div class="shrink-0 flex items-center gap-1.5">
+                      @if (s.status === 'Completed') {
+                        <ll-badge [tone]="s.scorePercent >= 80 ? 'success' : 'warm'">
+                          {{ s.scorePercent }}%
+                        </ll-badge>
+                      } @else if (s.status === 'InProgress') {
+                        <ll-badge tone="primary">{{ 'practice.statusInProgress' | t }}</ll-badge>
+                      } @else {
+                        <ll-badge tone="neutral">{{ 'practice.statusAbandoned' | t }}</ll-badge>
+                      }
+                    </div>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </ll-card>
+      </aside>
+    </div>
+  }
+</section>

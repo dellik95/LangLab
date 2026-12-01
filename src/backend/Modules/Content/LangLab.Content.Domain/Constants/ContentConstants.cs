@@ -70,4 +70,30 @@ public static class ContentErrorCodes
     public const string LessonNotFound = "content.lesson.not_found";
     public const string LessonDuplicateSlug = "content.lesson.duplicate_slug";
     public const string LessonVersionConflict = "content.lesson.version_conflict";
+    public const string ExerciseNotFound = "content.exercise.not_found";
+    public const string ExerciseInvalidPayload = "content.exercise.invalid_payload";
+    public const string ExerciseVersionConflict = "content.exercise.version_conflict";
+    public const string SessionNotFound = "content.session.not_found";
+    public const string SessionForbidden = "content.session.forbidden";
+    public const string SessionAlreadyCompleted = "content.session.already_completed";
+    public const string SessionNoExercisesAvailable = "content.session.no_exercises";
+    public const string SessionNoErrorsToRetry = "content.session.no_errors_to_retry";
+}
+
+public static class ExerciseLimits
+{
+    public const int MinOptionsCount = 2;
+    public const int MaxOptionsCount = 8;
+    public const int PromptMaxLength = 1000;
+    public const int HintMaxLength = 500;
+    public const int ExplanationMaxLength = 2000;
+    public const int TopicMaxLength = 128;
+    public const int OptionTextMaxLength = 300;
+    public const int RequestIdMaxLength = 128;
+    public const int ModeMaxLength = 64;
+    public const int DefaultSessionSize = 8;
+    public const int MaxSessionSize = 25;
+    public const int SessionAbandonDays = 7;
+    public const double HintScoreMultiplier = 0.75;
+    public const int WeeklyPracticeGoalSessions = 5;
 }
