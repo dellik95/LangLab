@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LangLab.BuildingBlocks.Infrastructure.Localization;
 
@@ -17,6 +18,7 @@ public sealed partial class JsonResourceLocalizationService : ILocalizationServi
 
     private readonly FrozenDictionary<string, FrozenDictionary<string, string>> _catalogs;
 
+    [ActivatorUtilitiesConstructor]
     public JsonResourceLocalizationService()
         : this([typeof(JsonResourceLocalizationService).Assembly])
     {
@@ -24,9 +26,15 @@ public sealed partial class JsonResourceLocalizationService : ILocalizationServi
 
     public JsonResourceLocalizationService(IEnumerable<Assembly> assemblies)
     {
+        var sourceAssemblies = assemblies.ToArray();
+        if (sourceAssemblies.Length == 0)
+        {
+            sourceAssemblies = [typeof(JsonResourceLocalizationService).Assembly];
+        }
+
         var loaded = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var assembly in assemblies)
+        foreach (var assembly in sourceAssemblies)
         {
             foreach (var resourceName in assembly.GetManifestResourceNames())
             {
