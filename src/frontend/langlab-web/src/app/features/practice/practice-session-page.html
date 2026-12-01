@@ -1,0 +1,473 @@
+<section class="max-w-6xl mx-auto space-y-6 pb-8">
+  <!-- Top Session Bar -->
+  <header class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <ll-link to="/app/practice" variant="secondary" size="sm">
+        ← {{ 'nav.practice' | t }}
+      </ll-link>
+      @if (session(); as s) {
+        <ll-badge tone="primary">
+          {{ ('practice.mode_' + s.mode) | t }}
+        </ll-badge>
+      }
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <button
+        type="button"
+        (click)="focusMode.set(!focusMode())"
+        [attr.aria-pressed]="focusMode()"
+        class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-bold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer transition-colors"
+      >
+        {{ focusMode() ? ('practice.exitFocusMode' | t) : ('practice.focusMode' | t) }}
+      </button>
+    </div>
+  </header>
+
+  @if (errorMessage()) {
+    <ll-alert tone="error" [message]="errorMessage()! | t" />
+  }
+
+  @if (loading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (session(); as s) {
+    @if (currentItem(); as item) {
+      <div class="grid gap-6 items-start" [class.lg:grid-cols-12]="!focusMode()">
+        <!-- Main Exercise Card -->
+        <div [class.lg:col-span-8]="!focusMode()" [class.max-w-3xl]="focusMode()" [class.mx-auto]="focusMode()" class="w-full space-y-5">
+          <ll-card padding="lg">
+            <div class="space-y-6">
+              <!-- Segmented Progress Bar -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-[var(--color-text-primary)]">
+                    {{ 'practice.exerciseProgress' | t : { current: currentIndex() + 1, total: s.totalItems } }}
+                  </span>
+                  <span class="text-[var(--color-text-secondary)]">
+                    {{ progressPercent() }}%
+                  </span>
+                </div>
+                <div class="grid gap-1.5" [style.grid-template-columns]="'repeat(' + s.totalItems + ', minmax(0, 1fr))'">
+                  @for (step of s.items; track step.sessionItemId; let idx = $index) {
+                    <div
+                      class="h-2 rounded-full transition-all"
+                      [class.bg-[var(--color-success)]]="step.isAnswered && step.isCorrect"
+                      [class.bg-[var(--color-danger)]]="step.isAnswered && !step.isCorrect"
+                      [class.bg-[var(--color-primary)]]="!step.isAnswered && idx === currentIndex()"
+                      [class.bg-[var(--color-surface-subtle)]]="!step.isAnswered && idx !== currentIndex()"
+                    ></div>
+                  }
+                </div>
+              </div>
+
+              <!-- Topic, Level & TTS -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <ll-badge tone="primary">CEFR {{ item.prompt.levelCode }}</ll-badge>
+                  @if (item.prompt.topic) {
+                    <ll-badge tone="neutral">{{ item.prompt.topic }}</ll-badge>
+                  }
+                </div>
+
+                @if (speakableSpanishText(); as textToSpeak) {
+                  <button
+                    type="button"
+                    (click)="speakText(textToSpeak)"
+                    class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs font-bold text-[var(--color-primary-on-soft)] hover:border-[var(--color-primary)] cursor-pointer transition-colors"
+                  >
+                    <span aria-hidden="true">🔊</span>
+                    <span>{{ 'lesson.listen' | t }}</span>
+                  </button>
+                }
+              </div>
+
+              <!-- Prompt Heading -->
+              <h1 class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)] leading-snug">
+                {{ item.prompt.prompt }}
+              </h1>
+
+              <!-- Exercise Type Renderers -->
+              @switch (item.prompt.type) {
+                @case ('MultipleChoice') {
+                  <div class="space-y-2.5" role="radiogroup" [attr.aria-label]="item.prompt.prompt">
+                    @for (opt of promptOptions(); track opt; let idx = $index) {
+                      <button
+                        type="button"
+                        role="radio"
+                        [disabled]="currentFeedback() !== null"
+                        [attr.aria-checked]="selectedChoiceIndex() === idx"
+                        (click)="selectedChoiceIndex.set(idx)"
+                        class="w-full text-left rounded-2xl border px-4 py-3.5 text-sm font-semibold transition-all flex items-center justify-between gap-3 cursor-pointer disabled:cursor-default"
+                        [class.border-[var(--color-primary)]]="selectedChoiceIndex() === idx"
+                        [class.bg-[var(--color-primary-soft)]]="selectedChoiceIndex() === idx"
+                        [class.text-[var(--color-primary-on-soft)]]="selectedChoiceIndex() === idx"
+                        [class.border-[var(--color-border)]]="selectedChoiceIndex() !== idx"
+                        [class.bg-[var(--color-surface-card)]]="selectedChoiceIndex() !== idx"
+                        [class.text-[var(--color-text-primary)]]="selectedChoiceIndex() !== idx"
+                      >
+                        <span class="flex items-center gap-3">
+                          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-current text-xs font-extrabold">
+                            {{ idx + 1 }}
+                          </span>
+                          <span lang="es">{{ opt }}</span>
+                        </span>
+                      </button>
+                    }
+                  </div>
+                }
+
+                @case ('TrueFalse') {
+                  <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-5 text-sm sm:text-base font-bold text-[var(--color-text-primary)]">
+                    {{ trueFalseStatement() }}
+                  </div>
+                  <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" [attr.aria-label]="item.prompt.prompt">
+                    <button
+                      type="button"
+                      role="radio"
+                      [disabled]="currentFeedback() !== null"
+                      [attr.aria-checked]="selectedBool() === true"
+                      (click)="selectedBool.set(true)"
+                      class="rounded-2xl border px-5 py-4 text-sm font-extrabold transition-all cursor-pointer disabled:cursor-default"
+                      [class.border-[var(--color-primary)]]="selectedBool() === true"
+                      [class.bg-[var(--color-primary-soft)]]="selectedBool() === true"
+                      [class.text-[var(--color-primary-on-soft)]]="selectedBool() === true"
+                      [class.border-[var(--color-border)]]="selectedBool() !== true"
+                      [class.bg-[var(--color-surface-card)]]="selectedBool() !== true"
+                    >
+                      ✓ {{ 'practice.trueOption' | t }}
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      [disabled]="currentFeedback() !== null"
+                      [attr.aria-checked]="selectedBool() === false"
+                      (click)="selectedBool.set(false)"
+                      class="rounded-2xl border px-5 py-4 text-sm font-extrabold transition-all cursor-pointer disabled:cursor-default"
+                      [class.border-[var(--color-primary)]]="selectedBool() === false"
+                      [class.bg-[var(--color-primary-soft)]]="selectedBool() === false"
+                      [class.text-[var(--color-primary-on-soft)]]="selectedBool() === false"
+                      [class.border-[var(--color-border)]]="selectedBool() !== false"
+                      [class.bg-[var(--color-surface-card)]]="selectedBool() !== false"
+                    >
+                      ✕ {{ 'practice.falseOption' | t }}
+                    </button>
+                  </div>
+                }
+
+                @case ('FillInBlank') {
+                  <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-5 text-base sm:text-lg font-extrabold text-[var(--color-text-primary)]" lang="es">
+                    {{ fillSentence() }}
+                  </div>
+
+                  <div class="space-y-4">
+                    @for (ans of fillAnswers(); track $index; let idx = $index) {
+                      <ll-char-palette-input
+                        [inputId]="'fib-input-' + idx"
+                        [label]="'practice.blankInputLabel' | t : { index: idx + 1 }"
+                        [placeholder]="'lesson.answerPlaceholder' | t"
+                        [targetLanguage]="item.prompt.targetLanguage"
+                        [value]="ans"
+                        (valueChange)="onFillChange(idx, $event)"
+                      />
+                    }
+                  </div>
+                }
+
+                @case ('Translation') {
+                  <div
+                    class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-5 text-base sm:text-lg font-extrabold text-[var(--color-text-primary)]"
+                    [attr.lang]="item.prompt.direction === 'TargetToInstruction' ? item.prompt.targetLanguage : null"
+                  >
+                    {{ translationSource() }}
+                  </div>
+
+                  @if (item.prompt.direction === 'TargetToInstruction') {
+                    <div class="space-y-1.5">
+                      <label for="tr-uk-input" class="block text-xs font-bold text-[var(--color-text-secondary)]">
+                        {{ 'practice.yourTranslationLabel' | t }}
+                      </label>
+                      <input
+                        id="tr-uk-input"
+                        type="text"
+                        [disabled]="currentFeedback() !== null"
+                        [value]="translationText()"
+                        (input)="translationText.set($any($event.target).value)"
+                        [placeholder]="'practice.yourTranslationPlaceholder' | t"
+                        class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 text-sm text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none"
+                      />
+                    </div>
+                  } @else {
+                    <ll-char-palette-input
+                      inputId="tr-target-input"
+                      [label]="'practice.yourTranslationLabel' | t"
+                      [placeholder]="'lesson.translatePlaceholder' | t"
+                      [targetLanguage]="item.prompt.targetLanguage"
+                      [value]="translationText()"
+                      (valueChange)="translationText.set($event)"
+                    />
+                  }
+                }
+
+                @case ('WordOrder') {
+                  <div class="space-y-4">
+                    <!-- Assembled Sentence Zone -->
+                    <div class="min-h-16 rounded-2xl border-2 border-dashed border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3.5 flex flex-wrap items-center gap-2">
+                      @if (orderedTokens().length === 0) {
+                        <span class="text-xs text-[var(--color-text-secondary)]">
+                          {{ 'lesson.sentenceBuilderPlaceholder' | t }}
+                        </span>
+                      } @else {
+                        @for (token of orderedTokens(); track $index; let idx = $index) {
+                          <div class="inline-flex items-center gap-1 rounded-xl bg-[var(--color-primary-soft)] px-2.5 py-1.5 text-sm font-bold text-[var(--color-primary-on-soft)]">
+                            <button
+                              type="button"
+                              [disabled]="currentFeedback() !== null || idx === 0"
+                              (click)="moveWordToken(idx, -1)"
+                              [attr.aria-label]="'admin.moveUp' | t"
+                              class="px-1 text-xs opacity-70 hover:opacity-100 disabled:opacity-30 cursor-pointer"
+                            >‹</button>
+                            <button
+                              type="button"
+                              [disabled]="currentFeedback() !== null"
+                              (click)="removeWordToken(idx)"
+                              lang="es"
+                              class="cursor-pointer"
+                            >{{ token }}</button>
+                            <button
+                              type="button"
+                              [disabled]="currentFeedback() !== null || idx === orderedTokens().length - 1"
+                              (click)="moveWordToken(idx, 1)"
+                              [attr.aria-label]="'admin.moveDown' | t"
+                              class="px-1 text-xs opacity-70 hover:opacity-100 disabled:opacity-30 cursor-pointer"
+                            >›</button>
+                          </div>
+                        }
+                      }
+                    </div>
+
+                    <!-- Word Bank -->
+                    <div class="flex flex-wrap gap-2">
+                      @for (token of remainingTokens(); track $index; let idx = $index) {
+                        <button
+                          type="button"
+                          [disabled]="currentFeedback() !== null"
+                          (click)="pickWordToken(idx)"
+                          lang="es"
+                          class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer transition-colors disabled:opacity-50"
+                        >
+                          {{ token }}
+                        </button>
+                      }
+                    </div>
+
+                    @if (orderedTokens().length > 0 && currentFeedback() === null) {
+                      <button
+                        type="button"
+                        (click)="clearWordOrder()"
+                        class="text-xs font-bold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] underline cursor-pointer"
+                      >
+                        {{ 'lesson.clearAnswer' | t }}
+                      </button>
+                    }
+                  </div>
+                }
+
+                @case ('Matching') {
+                  <p class="text-xs text-[var(--color-text-secondary)]">
+                    {{ 'lesson.matchInstructions' | t }}
+                  </p>
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="space-y-2">
+                      @for (left of matchingLeftItems(); track left) {
+                        <button
+                          type="button"
+                          [disabled]="currentFeedback() !== null"
+                          (click)="matchedPairs()[left] ? unmatchLeft(left) : selectLeft(left)"
+                          class="w-full text-left rounded-xl border px-4 py-3 text-sm font-bold transition-all flex items-center justify-between gap-2 cursor-pointer"
+                          [class.border-[var(--color-primary)]]="selectedLeftItem() === left"
+                          [class.bg-[var(--color-primary-soft)]]="selectedLeftItem() === left"
+                          [class.border-[var(--color-success)]]="!!matchedPairs()[left]"
+                          [class.bg-[var(--color-success-soft)]]="!!matchedPairs()[left]"
+                          [class.border-[var(--color-border)]]="selectedLeftItem() !== left && !matchedPairs()[left]"
+                        >
+                          <span lang="es">{{ left }}</span>
+                          @if (matchedPairs()[left]; as pairedRight) {
+                            <span class="text-xs text-[var(--color-text-secondary)]">→ {{ pairedRight }} ✕</span>
+                          }
+                        </button>
+                      }
+                    </div>
+
+                    <div class="space-y-2">
+                      @for (right of matchingRightItems(); track right) {
+                        <button
+                          type="button"
+                          [disabled]="currentFeedback() !== null || !selectedLeftItem()"
+                          (click)="selectRight(right)"
+                          class="w-full text-left rounded-xl border px-4 py-3 text-sm font-semibold transition-all cursor-pointer disabled:opacity-60"
+                          [class.border-[var(--color-success)]]="isRightUsed(right)"
+                          [class.bg-[var(--color-success-soft)]]="isRightUsed(right)"
+                          [class.border-[var(--color-border)]]="!isRightUsed(right)"
+                          [class.hover:border-[var(--color-primary)]]="!!selectedLeftItem()"
+                        >
+                          {{ right }}
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+              }
+
+              <!-- Hint Card -->
+              @if (hintRevealed() && item.prompt.hint) {
+                <div class="rounded-2xl border border-[#F5A623]/40 bg-[var(--color-accent-warm-soft)] p-4 text-xs sm:text-sm text-[var(--color-accent-warm-text)] space-y-1">
+                  <div class="font-extrabold">💡 {{ 'practice.hintHeading' | t }}</div>
+                  <p>{{ item.prompt.hint }}</p>
+                </div>
+              }
+
+              <!-- Graded Feedback Banner (aria-live) -->
+              <div aria-live="polite">
+                @if (currentFeedback(); as fb) {
+                  @if (fb.isCorrect && !fb.accentWarning) {
+                    <div class="rounded-2xl border border-[var(--color-success)]/40 bg-[var(--color-success-soft)] p-4 space-y-1.5">
+                      <div class="text-sm font-extrabold text-[var(--color-success)] flex items-center gap-2">
+                        <span aria-hidden="true">✓</span>
+                        <span>{{ 'practice.feedbackCorrect' | t }}</span>
+                      </div>
+                      @if (fb.explanation) {
+                        <p class="text-xs sm:text-sm text-[var(--color-text-primary)] leading-relaxed">
+                          {{ fb.explanation }}
+                        </p>
+                      }
+                    </div>
+                  } @else if (fb.isCorrect && fb.accentWarning) {
+                    <div class="rounded-2xl border border-[#F5A623]/50 bg-[var(--color-accent-warm-soft)] p-4 space-y-1.5">
+                      <div class="text-sm font-extrabold text-[var(--color-accent-warm-text)] flex items-center gap-2">
+                        <span aria-hidden="true">⚠️</span>
+                        <span>{{ 'practice.feedbackAccentWarning' | t }}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm font-bold text-[var(--color-text-primary)]">
+                        {{ 'practice.canonicalAnswerLabel' | t }}: <span lang="es">{{ fb.canonicalAnswer }}</span>
+                      </p>
+                      @if (fb.explanation) {
+                        <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                          {{ fb.explanation }}
+                        </p>
+                      }
+                    </div>
+                  } @else {
+                    <div class="rounded-2xl border border-[var(--color-danger)]/40 bg-[var(--color-danger-soft)] p-4 space-y-1.5">
+                      <div class="text-sm font-extrabold text-[var(--color-danger)] flex items-center gap-2">
+                        <span aria-hidden="true">✕</span>
+                        <span>{{ 'practice.feedbackIncorrect' | t }}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm font-bold text-[var(--color-text-primary)]">
+                        {{ 'practice.canonicalAnswerLabel' | t }}:
+                        @if (item.prompt.type === 'TrueFalse') {
+                          <span>{{ fb.canonicalAnswer === 'true' ? ('practice.trueOption' | t) : ('practice.falseOption' | t) }}</span>
+                        } @else {
+                          <span lang="es">{{ fb.canonicalAnswer }}</span>
+                        }
+                      </p>
+                      @if (fb.explanation) {
+                        <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                          {{ fb.explanation }}
+                        </p>
+                      }
+                    </div>
+                  }
+                }
+              </div>
+
+              <!-- Footer Action Buttons -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--color-border)]">
+                <div>
+                  @if (item.prompt.hasHint && !hintRevealed() && currentFeedback() === null) {
+                    <ll-button variant="secondary" (clicked)="revealHint()">
+                      💡 {{ 'practice.showHintBtn' | t }}
+                    </ll-button>
+                  }
+                </div>
+
+                <div class="flex items-center gap-3">
+                  @if (currentFeedback() === null) {
+                    <ll-button
+                      [disabled]="!canSubmit()"
+                      [loading]="submitting()"
+                      (clicked)="onSubmit()"
+                    >
+                      {{ 'lesson.checkAnswer' | t }}
+                    </ll-button>
+                  } @else {
+                    <ll-button
+                      [loading]="completing()"
+                      (clicked)="onNextOrFinish()"
+                    >
+                      {{ allAnswered() ? ('practice.finishSessionCta' | t) : ('practice.nextExerciseCta' | t) }} →
+                    </ll-button>
+                  }
+                </div>
+              </div>
+            </div>
+          </ll-card>
+        </div>
+
+        <!-- Right Exercise Set Sidebar (hidden in Focus Mode) -->
+        @if (!focusMode()) {
+          <aside class="lg:col-span-4 space-y-4">
+            <ll-card padding="lg">
+              <div class="space-y-4">
+                <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                  {{ 'practice.exerciseSetTitle' | t }}
+                </h2>
+
+                <ol class="space-y-1.5">
+                  @for (step of s.items; track step.sessionItemId; let idx = $index) {
+                    <li>
+                      <button
+                        type="button"
+                        (click)="selectItemIndex(idx)"
+                        class="w-full text-left rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors flex items-center gap-3 cursor-pointer"
+                        [class.bg-[var(--color-primary-soft)]]="idx === currentIndex()"
+                        [class.text-[var(--color-primary-on-soft)]]="idx === currentIndex()"
+                        [class.text-[var(--color-text-primary)]]="idx !== currentIndex()"
+                      >
+                        <span
+                          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
+                          [class.bg-[var(--color-success)]]="step.isAnswered && step.isCorrect"
+                          [class.text-white]="step.isAnswered || idx === currentIndex()"
+                          [class.bg-[var(--color-danger)]]="step.isAnswered && !step.isCorrect"
+                          [class.bg-[var(--color-primary)]]="!step.isAnswered && idx === currentIndex()"
+                          [class.bg-[var(--color-surface-subtle)]]="!step.isAnswered && idx !== currentIndex()"
+                        >
+                          @if (step.isAnswered && step.isCorrect) {
+                            ✓
+                          } @else if (step.isAnswered && !step.isCorrect) {
+                            ✕
+                          } @else {
+                            {{ idx + 1 }}
+                          }
+                        </span>
+                        <span class="truncate">
+                          {{ ('practice.mode_' + step.prompt.type.toLowerCase()) | t }}
+                          @if (step.prompt.topic) {
+                            · {{ step.prompt.topic }}
+                          }
+                        </span>
+                      </button>
+                    </li>
+                  }
+                </ol>
+
+                <p class="text-[11px] text-[var(--color-text-secondary)] pt-2 border-t border-[var(--color-border)]">
+                  ⌨️ {{ 'practice.keyboardHint' | t }}
+                </p>
+              </div>
+            </ll-card>
+          </aside>
+        }
+      </div>
+    }
+  }
+</section>

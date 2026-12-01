@@ -297,6 +297,101 @@ public sealed class StudentProgressHandler(
             progress.CompletedAtUtc);
     }
 
+    public async Task<(int XpAwarded, int DailyGoalBonusXp, int TotalXp, int CurrentStreak)> RecordPracticeCompletionAsync(
+        Guid userId,
+        Guid sessionId,
+        Guid? lessonId,
+        string targetLanguageCode,
+        int durationSeconds,
+        StudentLearningPreferences preferences,
+        CancellationToken cancellationToken = default)
+    {
+        var nowUtc = _timeProvider.GetUtcNow();
+        var timezone = NormalizeTimezone(preferences.Timezone);
+        var localDate = StreakCalculator.ToLocalDate(nowUtc, timezone);
+        var targetLanguage = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
+        var dailyGoalMinutes = NormalizeDailyGoal(preferences.DailyMinutes);
+        var clampedDuration = Math.Clamp(durationSeconds, 0, ContentLimits.MaxActiveIntervalSeconds);
+
+        var stats = await GetOrCreateStatsAsync(userId, targetLanguage, nowUtc, cancellationToken);
+        var eventKey = $"practice-complete:{sessionId:D}";
+        var alreadyRewarded = await repository.HasXpTransactionAsync(userId, eventKey, cancellationToken);
+
+        var xpAwarded = 0;
+        var dailyGoalBonusXp = 0;
+
+        if (!alreadyRewarded)
+        {
+            xpAwarded = XpRulesV1.PracticeCompletedXp;
+            var xpTx = XpTransaction.Create(
+                userId,
+                targetLanguage,
+                XpEventType.PracticeCompleted,
+                xpAwarded,
+                eventKey,
+                localDate,
+                timezone,
+                nowUtc);
+            await repository.AddXpTransactionAsync(xpTx, cancellationToken);
+            stats.ApplyXp(xpAwarded, nowUtc);
+
+            if (clampedDuration > 0)
+            {
+                stats.RecordStudyDuration(clampedDuration, nowUtc);
+            }
+
+            var activityEventId = $"practice:{userId:N}:{sessionId:N}";
+            if (!await repository.HasActivityEventAsync(activityEventId, cancellationToken))
+            {
+                var activity = LearningActivity.Create(
+                    userId,
+                    lessonId,
+                    targetLanguage,
+                    LearningActivityKind.PracticeCompleted,
+                    nowUtc,
+                    localDate,
+                    timezone,
+                    clampedDuration,
+                    activityEventId);
+                await repository.AddActivityAsync(activity, cancellationToken);
+            }
+
+            var activeDatesLast7 = await GetDistinctActiveDaysIncludingAsync(
+                userId,
+                targetLanguage,
+                localDate,
+                cancellationToken);
+            stats.ApplyStreakUpdate(localDate, activeDatesLast7, nowUtc);
+
+            var priorTodaySeconds = await repository.GetStudySecondsOnLocalDateAsync(
+                userId,
+                targetLanguage,
+                localDate,
+                cancellationToken);
+            dailyGoalBonusXp = await TryAwardDailyGoalAsync(
+                userId,
+                lessonId,
+                targetLanguage,
+                localDate,
+                timezone,
+                priorTodaySeconds + clampedDuration,
+                dailyGoalMinutes,
+                stats,
+                nowUtc,
+                cancellationToken);
+
+            await repository.SaveChangesAsync(cancellationToken);
+        }
+
+        var effectiveStreak = StreakCalculator.ComputeEffectiveStreak(
+            stats.LastActivityLocalDate,
+            stats.CurrentStreak,
+            stats.StreakFreezes,
+            localDate);
+
+        return (xpAwarded, dailyGoalBonusXp, stats.TotalXp, effectiveStreak);
+    }
+
     public async Task<RewardsSummaryDto> GetRewardsSummaryAsync(
         Guid userId,
         StudentLearningPreferences preferences,
@@ -521,7 +616,7 @@ public sealed class StudentProgressHandler(
 
     private async Task<int> TryAwardDailyGoalAsync(
         Guid userId,
-        Guid lessonId,
+        Guid? lessonId,
         LanguageCode targetLanguage,
         DateOnly localDate,
         string timezone,
@@ -809,7 +904,11 @@ public sealed class StudentProgressHandler(
 
         return activities.Select(a =>
         {
-            metaByLessonId.TryGetValue(a.LessonId, out var meta);
+            PublishedLessonMeta? meta = null;
+            if (a.LessonId is { } lid)
+            {
+                metaByLessonId.TryGetValue(lid, out meta);
+            }
             var xpDelta = a.Kind switch
             {
                 LearningActivityKind.LessonCompleted => XpRulesV1.LessonCompletedXp,

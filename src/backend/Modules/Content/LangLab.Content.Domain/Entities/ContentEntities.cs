@@ -470,7 +470,7 @@ public sealed class LearningActivity : Entity<Guid>, ILanguageScoped
     private LearningActivity() { }
 
     public Guid UserId { get; private set; }
-    public Guid LessonId { get; private set; }
+    public Guid? LessonId { get; private set; }
     public LanguageCode TargetLanguage { get; private set; }
     public LearningActivityKind Kind { get; private set; }
     public DateTimeOffset OccurredAtUtc { get; private set; }
@@ -481,7 +481,7 @@ public sealed class LearningActivity : Entity<Guid>, ILanguageScoped
 
     public static LearningActivity Create(
         Guid userId,
-        Guid lessonId,
+        Guid? lessonId,
         LanguageCode targetLanguage,
         LearningActivityKind kind,
         DateTimeOffset occurredAtUtc,
