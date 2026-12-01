@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
+import { AiTranslatorPage } from '../../features/ai/ai-translator-page';
 import { CatalogPage } from '../../features/catalog/catalog-page';
 import { CourseDetailPage } from '../../features/catalog/course-detail-page';
 import { StudentDashboardPage } from '../../features/dashboard/student-dashboard-page';
@@ -61,15 +62,12 @@ export const STUDENT_ROUTES: Routes = [
         component: PracticeResultsPage,
       },
       {
-        path: 'ai-tutor',
-        component: ComingSoonPage,
-        data: {
-          titleKey: 'nav.aiTutor',
-          subtitleKey: 'placeholder.aiTutorDesc',
-          icon: '🤖',
-          ctaRoute: '/app/courses',
-          ctaLabelKey: 'nav.courses',
-        } satisfies ComingSoonRouteData,
+        path: APP_ROUTES.aiTutor,
+        component: AiTranslatorPage,
+      },
+      {
+        path: APP_ROUTES.aiTranslator,
+        component: AiTranslatorPage,
       },
       {
         path: APP_ROUTES.vocabulary,

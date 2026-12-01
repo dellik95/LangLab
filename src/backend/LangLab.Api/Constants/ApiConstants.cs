@@ -19,6 +19,7 @@ public static class ApiTags
     public const string Practice = "Practice";
     public const string LearningPath = "LearningPath";
     public const string Vocabulary = "Vocabulary";
+    public const string Ai = "Ai";
     public const string Speech = "Speech";
     public const string AdminCourses = "AdminCourses";
     public const string AdminExercises = "AdminExercises";
