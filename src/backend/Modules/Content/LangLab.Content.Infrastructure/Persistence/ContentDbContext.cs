@@ -33,6 +33,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<UserWord> UserWords => Set<UserWord>();
     public DbSet<UserWordReviewState> UserWordReviewStates => Set<UserWordReviewState>();
     public DbSet<WordReviewEvent> WordReviewEvents => Set<WordReviewEvent>();
+    public DbSet<UserMistake> UserMistakes => Set<UserMistake>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -450,6 +451,23 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
                 .WithMany()
                 .HasForeignKey(x => x.UserWordId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<UserMistake>(entity =>
+        {
+            entity.ToTable("UserMistakes");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.Property(x => x.SourceType).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(x => x.PromptPreview).HasMaxLength(MistakeLimits.PromptPreviewMaxLength).IsRequired();
+            entity.Property(x => x.ExpectedAnswer).HasMaxLength(MistakeLimits.AnswerPreviewMaxLength).IsRequired();
+            entity.Property(x => x.LastSubmittedAnswer).HasMaxLength(MistakeLimits.AnswerPreviewMaxLength);
+
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.SourceType, x.SourceId }).IsUnique();
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.MasteredAtUtc, x.LastMistakeAtUtc });
         });
 
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);

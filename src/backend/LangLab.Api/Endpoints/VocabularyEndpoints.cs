@@ -1,9 +1,12 @@
+using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Contracts;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary;
 using LangLab.Identity.Contracts;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace LangLab.Api.Endpoints;
 
@@ -14,6 +17,7 @@ public static class VocabularyEndpoints
     public const string CoursePathRoute = "/api/me/courses/{id:guid}/path";
     public const string LessonVocabularyRoute = "/api/lessons/{id:guid}/vocabulary";
     public const string CuratedLexemesRoute = "/api/lexemes";
+    public const string LexemeLookupRoute = "/api/lexemes/lookup";
 
     public const string MyWordsRoute = "/api/me/words";
     public const string MyWordByIdRoute = "/api/me/words/{id:guid}";
@@ -134,6 +138,130 @@ public static class VocabularyEndpoints
         .WithName("GetCuratedLexemes")
         .WithTags(ApiTags.Vocabulary)
         .Produces<IReadOnlyList<LessonLexemeItemDto>>(StatusCodes.Status200OK);
+
+        // --- Tap-to-Translate & Save Instant Lexeme Lookup (#122 [UX01]) ---
+
+        app.MapGet(LexemeLookupRoute, async (
+            string? language,
+            string? term,
+            string? context,
+            Guid? lessonId,
+            string? locale,
+            ICurrentUser currentUser,
+            IUserLearningContextReader contextReader,
+            VocabularyHandler vocabHandler,
+            ContextualTranslatorHandler aiTranslator,
+            IMemoryCache memoryCache,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var cleanedTerm = (term ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(cleanedTerm) || cleanedTerm.Length > 120)
+            {
+                return Results.BadRequest(new { error = "A valid term (1-120 chars) is required." });
+            }
+
+            var userContext = await contextReader.GetAsync(userId, language, ct);
+            var targetLang = userContext.ActiveTargetLanguage;
+            var instructionLocale = !string.IsNullOrWhiteSpace(locale) && (locale.Equals("uk", StringComparison.OrdinalIgnoreCase) || locale.Equals("en", StringComparison.OrdinalIgnoreCase))
+                ? locale.Trim().ToLowerInvariant()
+                : ResolveLocale(httpContext);
+
+            // 1. Instant local Lexeme / LessonLexeme / Personal Dictionary lookup (<100ms)
+            var localHit = await vocabHandler.LookupLexemeAsync(
+                userId,
+                targetLang,
+                cleanedTerm,
+                instructionLocale,
+                lessonId,
+                context,
+                ct);
+
+            if (localHit is not null)
+            {
+                return Results.Ok(localHit);
+            }
+
+            // 2. Server cache check for prior AI contextual lookup
+            var normalizedContextKey = (context ?? string.Empty).Trim();
+            if (normalizedContextKey.Length > 140)
+            {
+                normalizedContextKey = normalizedContextKey[..140];
+            }
+            var cacheKey = $"lexeme-lookup:{targetLang}:{instructionLocale}:{cleanedTerm.ToLowerInvariant()}:{normalizedContextKey.ToLowerInvariant()}";
+
+            if (memoryCache.TryGetValue<LexemeLookupDto>(cacheKey, out var cached) && cached is not null)
+            {
+                var savedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, cleanedTerm, ct);
+                return Results.Ok(cached with
+                {
+                    Source = "AiCached",
+                    SavedUserWordId = savedId
+                });
+            }
+
+            // 3. Contextual AI Translator fallback (#39) + 24h server cache
+            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
+            var aiOutcome = await aiTranslator.TranslateAsync(
+                userId,
+                new TranslateTextRequest(
+                    SourceLanguage: targetLang,
+                    TargetLanguage: instructionLocale,
+                    Text: cleanedTerm,
+                    LevelCode: "A1",
+                    Context: string.IsNullOrWhiteSpace(context) ? null : context.Trim(),
+                    InstructionLocale: instructionLocale,
+                    RequestId: $"lookup-{targetLang}-{instructionLocale}-{cleanedTerm.ToLowerInvariant()}-{Guid.NewGuid():N}"),
+                traceId,
+                ct);
+
+            if (aiOutcome.Value is TranslationResultDto aiResult)
+            {
+                var firstBreakdown = aiResult.GrammarBreakdown.FirstOrDefault();
+                var savedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, cleanedTerm, ct);
+                var dto = new LexemeLookupDto(
+                    Term: cleanedTerm,
+                    Lemma: !string.IsNullOrWhiteSpace(firstBreakdown?.Term) ? firstBreakdown.Term : cleanedTerm,
+                    TargetLanguage: targetLang,
+                    Translation: aiResult.Translation,
+                    PartOfSpeech: "word",
+                    LevelCode: aiResult.LevelCode,
+                    PronunciationIpa: null,
+                    GrammarNote: firstBreakdown?.GrammarNote ?? aiResult.Explanation,
+                    ContextExample: !string.IsNullOrWhiteSpace(context) ? context.Trim() : aiResult.Examples.FirstOrDefault() ?? cleanedTerm,
+                    Source: "AiLive",
+                    LexemeId: null,
+                    SavedUserWordId: savedId);
+
+                memoryCache.Set(cacheKey, dto with { SavedUserWordId = null }, TimeSpan.FromHours(24));
+                return Results.Ok(dto);
+            }
+
+            // Graceful fallback when AI quota is exhausted
+            return Results.Ok(new LexemeLookupDto(
+                Term: cleanedTerm,
+                Lemma: cleanedTerm,
+                TargetLanguage: targetLang,
+                Translation: cleanedTerm,
+                PartOfSpeech: "word",
+                LevelCode: "A1",
+                PronunciationIpa: null,
+                GrammarNote: null,
+                ContextExample: !string.IsNullOrWhiteSpace(context) ? context.Trim() : cleanedTerm,
+                Source: "Fallback",
+                LexemeId: null,
+                SavedUserWordId: null));
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .WithName("LookupLexeme")
+        .WithTags(ApiTags.Vocabulary)
+        .Produces<LexemeLookupDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status400BadRequest);
 
         // --- Personal Dictionary (#34 [V01]) ---
 

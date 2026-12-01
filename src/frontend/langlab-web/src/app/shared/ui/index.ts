@@ -50,3 +50,5 @@ export { ThemeSwitcher } from './theme-switcher/theme-switcher';
 export { UserAvatar } from './user-avatar/user-avatar';
 export { UiWordMatchGame } from './word-match-game/ui-word-match-game';
 export type { WordPairItem } from './word-match-game/ui-word-match-game';
+export { UiInteractiveText } from './word-popover/ui-interactive-text';
+export { UiWordPopover } from './word-popover/ui-word-popover';

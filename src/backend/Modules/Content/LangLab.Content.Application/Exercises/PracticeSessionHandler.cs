@@ -2,6 +2,7 @@ using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.Mistakes;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
@@ -13,7 +14,8 @@ public sealed class PracticeSessionHandler(
     IExerciseRepository repository,
     ExerciseGradingService gradingService,
     StudentProgressHandler progressHandler,
-    TimeProvider? timeProvider = null)
+    TimeProvider? timeProvider = null,
+    IMistakeRepository? mistakeRepository = null)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
@@ -205,6 +207,42 @@ public sealed class PracticeSessionHandler(
         return MapSessionDto(session);
     }
 
+    public async Task<ExerciseSessionDto> CreateCustomSessionFromExercisesAsync(
+        Guid userId,
+        LanguageCode targetLanguage,
+        IReadOnlyList<Exercise> exercises,
+        string mode,
+        DateTimeOffset nowUtc,
+        CancellationToken cancellationToken = default)
+    {
+        var session = ExerciseSession.Create(
+            userId,
+            targetLanguage,
+            mode,
+            nowUtc,
+            lessonId: null,
+            courseSlug: null);
+
+        for (var i = 0; i < exercises.Count; i++)
+        {
+            var ex = exercises[i];
+            var snapshot = BuildPromptSnapshotJson(ex);
+            session.AddItem(
+                ex.Id,
+                ex.Version,
+                ex.Type,
+                ex.AccentPolicy,
+                snapshot,
+                ex.AnswerKeyJson,
+                position: i + 1);
+        }
+
+        await repository.AddSessionAsync(session, cancellationToken);
+        await repository.SaveChangesAsync(cancellationToken);
+
+        return MapSessionDto(session);
+    }
+
     public async Task<Outcome<ExerciseSessionDto>> GetSessionAsync(
         Guid userId,
         Guid sessionId,
@@ -324,6 +362,50 @@ public sealed class PracticeSessionHandler(
 
         await repository.AddAttemptAsync(attempt, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
+
+        // Automatically capture mistakes or track mastery progress (#123 [UX02])
+        if (mistakeRepository is not null)
+        {
+            var existingMistake = await mistakeRepository.FindAsync(
+                userId,
+                session.TargetLanguage,
+                MistakeSourceType.PracticeExercise,
+                item.ExerciseId,
+                cancellationToken);
+
+            var promptPreview = promptSnapshot?.Prompt ?? string.Empty;
+            var expectedPreview = grade.CanonicalAnswer ?? string.Empty;
+            var submittedPreview = ExtractSubmittedPreview(request.Answer);
+
+            if (!grade.IsCorrect)
+            {
+                if (existingMistake is null)
+                {
+                    await mistakeRepository.AddAsync(
+                        UserMistake.Create(
+                            userId,
+                            session.TargetLanguage,
+                            MistakeSourceType.PracticeExercise,
+                            item.ExerciseId,
+                            promptPreview,
+                            expectedPreview,
+                            submittedPreview,
+                            nowUtc),
+                        cancellationToken);
+                }
+                else
+                {
+                    existingMistake.RecordMistake(promptPreview, expectedPreview, submittedPreview, nowUtc);
+                }
+
+                await mistakeRepository.SaveChangesAsync(cancellationToken);
+            }
+            else if (existingMistake is { IsActive: true })
+            {
+                existingMistake.RecordCorrectReview(nowUtc);
+                await mistakeRepository.SaveChangesAsync(cancellationToken);
+            }
+        }
 
         var itemsAfter = session.Items.OrderBy(i => i.Position).ToArray();
         var answeredCount = itemsAfter.Count(i => i.IsAnswered);
@@ -605,6 +687,16 @@ public sealed class PracticeSessionHandler(
 
     private static string NormalizeLanguage(string? language) =>
         string.IsNullOrWhiteSpace(language) ? DefaultLocales.Spanish : language.Trim().ToLowerInvariant();
+
+    private static string? ExtractSubmittedPreview(JsonElement answer) =>
+        answer.ValueKind switch
+        {
+            JsonValueKind.String => answer.GetString(),
+            JsonValueKind.Object when answer.TryGetProperty("text", out var t) => t.GetString(),
+            JsonValueKind.Object when answer.TryGetProperty("optionText", out var ot) => ot.GetString(),
+            JsonValueKind.Object when answer.TryGetProperty("selectedOptionId", out var oid) => oid.GetString(),
+            _ => answer.GetRawText()
+        };
 
     private sealed record StoredPromptSnapshot(
         Guid ExerciseId,

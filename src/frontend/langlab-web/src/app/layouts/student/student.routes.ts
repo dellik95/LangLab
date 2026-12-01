@@ -7,6 +7,7 @@ import { StudentDashboardPage } from '../../features/dashboard/student-dashboard
 import { LearningPathPage } from '../../features/learning-path/learning-path-page';
 import { LessonPlayerPage } from '../../features/lesson-player/lesson-player-page';
 import { OnboardingPage } from '../../features/onboarding/onboarding-page';
+import { MistakesReviewPage } from '../../features/practice/mistakes/mistakes-review-page';
 import { PracticeCenterPage } from '../../features/practice/practice-center-page';
 import { PracticeResultsPage } from '../../features/practice/practice-results-page';
 import { PracticeSessionPage } from '../../features/practice/practice-session-page';
@@ -52,6 +53,10 @@ export const STUDENT_ROUTES: Routes = [
       {
         path: APP_ROUTES.practice,
         component: PracticeCenterPage,
+      },
+      {
+        path: `${APP_ROUTES.practice}/mistakes`,
+        component: MistakesReviewPage,
       },
       {
         path: `${APP_ROUTES.practice}/session/:id`,
