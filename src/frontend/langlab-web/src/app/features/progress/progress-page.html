@@ -416,7 +416,7 @@
                     <li class="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
                       <div class="min-w-0 space-y-0.5">
                         <a
-                          [routerLink]="['/app/lessons', item.lessonId]"
+                          [routerLink]="item.lessonId ? ['/app/lessons', item.lessonId] : ['/app/practice']"
                           class="block truncate text-xs font-bold text-[var(--color-text-primary)] hover:text-[var(--color-primary-on-soft)]"
                         >
                           {{ item.lessonTitle || (activityKindKey(item.kind) | t) }}
