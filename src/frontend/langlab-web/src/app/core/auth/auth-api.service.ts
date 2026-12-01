@@ -91,4 +91,19 @@ export class AuthApiService {
       buildApiUrl(this.apiBaseUrl, API_ROUTES.me),
     );
   }
+
+  forgotPassword(email: string): Observable<RegisterAcceptedDto> {
+    return this.http.post<RegisterAcceptedDto>(
+      buildApiUrl(this.apiBaseUrl, API_ROUTES.authForgotPassword),
+      { email },
+    );
+  }
+
+  resetPassword(token: string, newPassword: string): Observable<{ status: string; message: string }> {
+    return this.http.post<{ status: string; message: string }>(
+      buildApiUrl(this.apiBaseUrl, API_ROUTES.authResetPassword),
+      { token, newPassword },
+      { withCredentials: true },
+    );
+  }
 }
