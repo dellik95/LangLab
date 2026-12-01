@@ -34,6 +34,37 @@ interface ProfileFormModel {
   readonly dailyMinutes: number;
 }
 
+interface TimezoneOption {
+  readonly value: string;
+  readonly label: string;
+}
+
+const COMMON_TIMEZONES: readonly TimezoneOption[] = [
+  { value: 'Europe/Kyiv', label: '(UTC+02:00) Europe/Kyiv' },
+  { value: 'Europe/Madrid', label: '(UTC+01:00) Europe/Madrid' },
+  { value: 'Europe/Warsaw', label: '(UTC+01:00) Europe/Warsaw' },
+  { value: 'Europe/Berlin', label: '(UTC+01:00) Europe/Berlin' },
+  { value: 'Europe/Paris', label: '(UTC+01:00) Europe/Paris' },
+  { value: 'Europe/Rome', label: '(UTC+01:00) Europe/Rome' },
+  { value: 'Europe/Prague', label: '(UTC+01:00) Europe/Prague' },
+  { value: 'Europe/Vienna', label: '(UTC+01:00) Europe/Vienna' },
+  { value: 'Europe/London', label: '(UTC+00:00) Europe/London' },
+  { value: 'Europe/Lisbon', label: '(UTC+00:00) Europe/Lisbon' },
+  { value: 'UTC', label: '(UTC+00:00) UTC' },
+  { value: 'Europe/Athens', label: '(UTC+02:00) Europe/Athens' },
+  { value: 'Europe/Bucharest', label: '(UTC+02:00) Europe/Bucharest' },
+  { value: 'America/New_York', label: '(UTC-05:00) America/New_York' },
+  { value: 'America/Toronto', label: '(UTC-05:00) America/Toronto' },
+  { value: 'America/Chicago', label: '(UTC-06:00) America/Chicago' },
+  { value: 'America/Mexico_City', label: '(UTC-06:00) America/Mexico_City' },
+  { value: 'America/Los_Angeles', label: '(UTC-08:00) America/Los_Angeles' },
+  { value: 'America/Bogota', label: '(UTC-05:00) America/Bogota' },
+  { value: 'America/Argentina/Buenos_Aires', label: '(UTC-03:00) America/Buenos_Aires' },
+  { value: 'Asia/Tokyo', label: '(UTC+09:00) Asia/Tokyo' },
+];
+
+type ProfileTab = 'account' | 'learning';
+
 @Component({
   selector: 'll-profile-page',
   imports: [
@@ -61,6 +92,14 @@ export class ProfilePage implements OnInit {
 
   protected readonly cefrLevels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
   protected readonly allowedDailyMinutes = [5, 10, 15, 20, 30] as const;
+  protected readonly activeTab = signal<ProfileTab>('account');
+  protected readonly timezoneOptions = computed<readonly TimezoneOption[]>(() => {
+    const currentTz = this.model().timezone?.trim();
+    if (!currentTz || COMMON_TIMEZONES.some((t) => t.value === currentTz)) {
+      return COMMON_TIMEZONES;
+    }
+    return [{ value: currentTz, label: currentTz }, ...COMMON_TIMEZONES];
+  });
 
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);

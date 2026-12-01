@@ -1,13 +1,17 @@
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
+import { Component, computed, effect, inject, resource, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
 import {
+  BadgeTone,
   CourseCardData,
   PillOption,
   TargetLanguageSelector,
+  UiBadge,
   UiButton,
   UiCourseCard,
   UiPillFilter,
@@ -18,11 +22,62 @@ import { CatalogApiService } from './catalog-api.service';
 const CATALOG_PAGE_SIZE = 12;
 const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
+interface UpcomingCoursePreview {
+  readonly levelCode: string;
+  readonly tone: BadgeTone;
+  readonly titleKey: string;
+  readonly descKey: string;
+  readonly lessons: number;
+  readonly hours: number;
+  readonly coverUrl: string;
+}
+
+const UPCOMING_COURSES: readonly UpcomingCoursePreview[] = [
+  {
+    levelCode: 'B1',
+    tone: 'sky',
+    titleKey: 'catalog.upcomingB1Title',
+    descKey: 'landing.levelB1',
+    lessons: 20,
+    hours: 7,
+    coverUrl: '/images/onboarding-arch.jpg',
+  },
+  {
+    levelCode: 'B2',
+    tone: 'rose',
+    titleKey: 'catalog.upcomingB2Title',
+    descKey: 'landing.levelB2',
+    lessons: 22,
+    hours: 8,
+    coverUrl: '/images/auth-tower.jpg',
+  },
+  {
+    levelCode: 'C1',
+    tone: 'primary',
+    titleKey: 'catalog.upcomingC1Title',
+    descKey: 'landing.levelC1',
+    lessons: 24,
+    hours: 9,
+    coverUrl: '/images/course-cover-spain.jpg',
+  },
+  {
+    levelCode: 'C2',
+    tone: 'primary',
+    titleKey: 'catalog.upcomingC2Title',
+    descKey: 'landing.levelC2',
+    lessons: 24,
+    hours: 10,
+    coverUrl: '/images/hero-spain.jpg',
+  },
+];
+
 @Component({
   selector: 'll-catalog-page',
   imports: [
+    NgOptimizedImage,
     TargetLanguageSelector,
     TranslatePipe,
+    UiBadge,
     UiButton,
     UiCourseCard,
     UiPillFilter,
@@ -37,14 +92,29 @@ export class CatalogPage {
   private readonly i18n = inject(I18nStore);
   protected readonly session = inject(SessionStore);
 
-  private readonly initialParams = this.route.snapshot.queryParamMap;
+  private readonly queryParamMap = toSignal(this.route.queryParamMap, {
+    initialValue: this.route.snapshot.queryParamMap,
+  });
+
   protected readonly isPublicPreview = Boolean(this.route.snapshot.data['publicPreview']);
 
-  protected readonly searchText = signal(this.initialParams.get('q') ?? '');
-  protected readonly selectedLevel = signal(this.initialParams.get('level') ?? '');
-  protected readonly selectedLanguage = signal(this.initialParams.get('language') ?? '');
-  protected readonly page = signal(Math.max(1, Number(this.initialParams.get('page')) || 1));
+  protected readonly searchText = signal(this.route.snapshot.queryParamMap.get('q') ?? '');
+  protected readonly selectedLevel = signal(this.route.snapshot.queryParamMap.get('level') ?? '');
+  protected readonly selectedLanguage = signal(this.route.snapshot.queryParamMap.get('language') ?? '');
+  protected readonly page = signal(Math.max(1, Number(this.route.snapshot.queryParamMap.get('page')) || 1));
   protected readonly viewMode = signal<'grid' | 'list'>('grid');
+  protected readonly upcomingCourses = UPCOMING_COURSES;
+
+  constructor() {
+    // Keep search filter synchronized when user submits a search from the top header bar
+    effect(() => {
+      const q = this.queryParamMap().get('q') ?? '';
+      if (q !== this.searchText()) {
+        this.searchText.set(q);
+        this.page.set(1);
+      }
+    });
+  }
 
   protected readonly guestPreviewMode = computed(
     () => this.isPublicPreview && !this.session.isAuthenticated(),
@@ -75,6 +145,12 @@ export class CatalogPage {
   });
 
   protected readonly items = computed(() => this.coursesResource.value()?.items ?? []);
+  protected readonly totalModules = computed(() =>
+    this.items().reduce((acc, c) => acc + c.moduleCount, 0),
+  );
+  protected readonly totalLessons = computed(() =>
+    this.items().reduce((acc, c) => acc + c.lessonCount, 0),
+  );
   protected readonly totalPages = computed(() => this.coursesResource.value()?.totalPages ?? 1);
   protected readonly hasActiveFilters = computed(
     () =>

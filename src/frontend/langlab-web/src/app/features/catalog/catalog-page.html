@@ -1,41 +1,123 @@
-<section class="mx-auto max-w-6xl px-4 py-10 space-y-7">
-  <header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-    <div class="space-y-1.5">
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
-        {{ 'catalog.title' | t }}
-      </h1>
-      <p class="text-base text-[var(--color-text-secondary)] max-w-2xl">
-        {{ 'catalog.subtitle' | t }}
-      </p>
-    </div>
+<section
+  class="space-y-8"
+  [class.mx-auto]="isPublicPreview"
+  [class.max-w-6xl]="isPublicPreview"
+  [class.px-4]="isPublicPreview"
+  [class.py-10]="isPublicPreview"
+>
+  <!-- 1. Illustrated Catalog Hero Banner (1-to-1 with Catálogo de cursos de español-6.webp) -->
+  <header class="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-gradient-to-r from-[var(--color-surface-card)] via-[var(--color-pastel-lavender)] to-[var(--color-pastel-warm)] p-6 sm:p-8 shadow-xs">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <ll-badge tone="primary">🇪🇸 Español · CEFR A1–C2</ll-badge>
+          @if (items().length > 0) {
+            <ll-badge tone="warm">
+              {{ 'catalog.modulesCount' | t: { count: totalModules() } }} · {{ 'catalog.lessonsCount' | t: { count: totalLessons() } }}
+            </ll-badge>
+          }
+        </div>
 
-    <div class="relative w-full md:w-80">
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-        class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)]"
-      >
-        <circle cx="11" cy="11" r="8" />
-        <line x1="21" y1="21" x2="16.65" y2="16.65" />
-      </svg>
-      <input
-        type="search"
-        class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] pl-10 pr-4 py-2.5 text-sm shadow-2xs"
-        [value]="searchText()"
-        [placeholder]="'catalog.searchPlaceholder' | t"
-        [attr.aria-label]="'common.search' | t"
-        (input)="onSearchInput($event)"
-      />
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+          {{ 'catalog.title' | t }}
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--color-text-secondary)] max-w-2xl leading-relaxed">
+          {{ 'catalog.subtitle' | t }}
+        </p>
+      </div>
+
+      <div class="hidden lg:block lg:col-span-5">
+        <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] shadow-sm h-40">
+          <img
+            ngSrc="/images/hero-spain.jpg"
+            width="460"
+            height="220"
+            priority
+            alt="Spanish architecture skyline"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
     </div>
   </header>
 
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <div class="flex flex-wrap items-center gap-3">
+  <!-- 2. Elevated Filter Toolbar Card -->
+  <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 sm:p-5 shadow-2xs space-y-4">
+    <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between">
+      <div class="relative flex-1 md:max-w-md">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+          class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)]"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="search"
+          class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] pl-10 pr-4 py-2.5 text-sm"
+          [value]="searchText()"
+          [placeholder]="'catalog.searchPlaceholder' | t"
+          [attr.aria-label]="'common.search' | t"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <ll-target-language-selector
+          [label]="'profile.activeLanguage' | t"
+          [selected]="selectedLanguage()"
+          (selectedChange)="onLanguageChange($event)"
+        />
+
+        <!-- Grid / List View Switcher -->
+        <div class="inline-flex items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-1 gap-1">
+          <button
+            type="button"
+            (click)="viewMode.set('grid')"
+            [attr.aria-pressed]="viewMode() === 'grid'"
+            aria-label="Grid view"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
+            [class.bg-[var(--color-primary-soft)]]="viewMode() === 'grid'"
+            [class.text-[var(--color-primary-on-soft)]]="viewMode() === 'grid'"
+            [class.text-[var(--color-text-secondary)]]="viewMode() !== 'grid'"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            (click)="viewMode.set('list')"
+            [attr.aria-pressed]="viewMode() === 'list'"
+            aria-label="List view"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
+            [class.bg-[var(--color-primary-soft)]]="viewMode() === 'list'"
+            [class.text-[var(--color-primary-on-soft)]]="viewMode() === 'list'"
+            [class.text-[var(--color-text-secondary)]]="viewMode() !== 'list'"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <line x1="3" y1="6" x2="3.01" y2="6" />
+              <line x1="3" y1="12" x2="3.01" y2="12" />
+              <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--color-border)]">
       <ll-pill-filter
         [options]="levelOptions()"
         [selected]="selectedLevel()"
@@ -43,54 +125,15 @@
         (selectedChange)="onLevelChange($event)"
       />
 
-      <ll-target-language-selector
-        [label]="'profile.activeLanguage' | t"
-        [selected]="selectedLanguage()"
-        (selectedChange)="onLanguageChange($event)"
-      />
-    </div>
-
-    <!-- Grid / List View Switcher -->
-    <div class="inline-flex items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1 gap-1">
-      <button
-        type="button"
-        (click)="viewMode.set('grid')"
-        [attr.aria-pressed]="viewMode() === 'grid'"
-        aria-label="Grid view"
-        class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
-        [class.bg-[var(--color-primary-soft)]]="viewMode() === 'grid'"
-        [class.text-[var(--color-primary)]]="viewMode() === 'grid'"
-        [class.text-[var(--color-text-secondary)]]="viewMode() !== 'grid'"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7" />
-          <rect x="14" y="3" width="7" height="7" />
-          <rect x="14" y="14" width="7" height="7" />
-          <rect x="3" y="14" width="7" height="7" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        (click)="viewMode.set('list')"
-        [attr.aria-pressed]="viewMode() === 'list'"
-        aria-label="List view"
-        class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
-        [class.bg-[var(--color-primary-soft)]]="viewMode() === 'list'"
-        [class.text-[var(--color-primary)]]="viewMode() === 'list'"
-        [class.text-[var(--color-text-secondary)]]="viewMode() !== 'list'"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <line x1="8" y1="6" x2="21" y2="6" />
-          <line x1="8" y1="12" x2="21" y2="12" />
-          <line x1="8" y1="18" x2="21" y2="18" />
-          <line x1="3" y1="6" x2="3.01" y2="6" />
-          <line x1="3" y1="12" x2="3.01" y2="12" />
-          <line x1="3" y1="18" x2="3.01" y2="18" />
-        </svg>
-      </button>
+      @if (hasActiveFilters()) {
+        <ll-button variant="ghost" size="sm" (clicked)="clearFilters()">
+          {{ 'common.clearFilters' | t }}
+        </ll-button>
+      }
     </div>
   </div>
 
+  <!-- 3. Available Published Courses -->
   @if (coursesResource.isLoading()) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else if (coursesResource.error()) {
@@ -109,27 +152,37 @@
       (action)="clearFilters()"
     />
   } @else {
-    <div
-      [class.grid]="viewMode() === 'grid'"
-      [class.gap-6]="viewMode() === 'grid'"
-      [class.sm:grid-cols-2]="viewMode() === 'grid'"
-      [class.lg:grid-cols-3]="viewMode() === 'grid'"
-      [class.space-y-4]="viewMode() === 'list'"
-    >
-      @for (course of items(); track course.id) {
-        <ll-course-card
-          [course]="course"
-          [linkTo]="courseLink(course)"
-          [mode]="viewMode()"
-          [guestPreview]="guestPreviewMode()"
-          [priority]="$first"
-        />
-      }
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-[var(--color-text-primary)]">
+          ✨ {{ 'catalog.availableNow' | t }}
+        </h2>
+        <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
+          {{ items().length }} {{ 'catalog.coursesUnit' | t }}
+        </span>
+      </div>
+
+      <div
+        [class.grid]="viewMode() === 'grid'"
+        [class.gap-6]="viewMode() === 'grid'"
+        [class.sm:grid-cols-2]="viewMode() === 'grid'"
+        [class.space-y-4]="viewMode() === 'list'"
+      >
+        @for (course of items(); track course.id) {
+          <ll-course-card
+            [course]="course"
+            [linkTo]="courseLink(course)"
+            [mode]="viewMode()"
+            [guestPreview]="guestPreviewMode()"
+            [priority]="$first"
+          />
+        }
+      </div>
     </div>
   }
 
   @if (totalPages() > 1) {
-    <nav aria-label="Catalog pagination" class="flex items-center justify-center gap-3 pt-4">
+    <nav aria-label="Catalog pagination" class="flex items-center justify-center gap-3 pt-2">
       <ll-button
         variant="secondary"
         size="sm"
@@ -150,5 +203,59 @@
         {{ 'common.next' | t }}
       </ll-button>
     </nav>
+  }
+
+  <!-- 4. Upcoming CEFR Roadmap Courses (shown when browsing full catalog) -->
+  @if (!hasActiveFilters()) {
+    <section class="space-y-4 pt-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-[var(--color-text-primary)]">
+            🗺️ {{ 'catalog.upcomingTitle' | t }}
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+            {{ 'catalog.upcomingSubtitle' | t }}
+          </p>
+        </div>
+        <ll-badge tone="warm">{{ 'placeholder.comingSoonBadge' | t }}</ll-badge>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        @for (up of upcomingCourses; track up.levelCode) {
+          <article class="overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/90 flex flex-col">
+            <div class="relative h-32 w-full overflow-hidden">
+              <img
+                [ngSrc]="up.coverUrl"
+                width="320"
+                height="160"
+                [alt]="up.titleKey | t"
+                class="h-full w-full object-cover opacity-80"
+              />
+              <div class="absolute top-3 left-3">
+                <ll-badge [tone]="up.tone">{{ up.levelCode }}</ll-badge>
+              </div>
+              <div class="absolute top-3 right-3">
+                <ll-badge tone="warm">{{ 'placeholder.comingSoonBadge' | t }}</ll-badge>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <h3 class="text-sm font-extrabold text-[var(--color-text-primary)]">
+                  {{ up.titleKey | t }}
+                </h3>
+                <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                  {{ up.descKey | t }}
+                </p>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-[var(--color-border)] text-[11px] font-semibold text-[var(--color-text-secondary)]">
+                <span>📖 {{ 'catalog.lessonsCount' | t: { count: up.lessons } }}</span>
+                <span>·</span>
+                <span>⏱ ~{{ up.hours }} {{ 'catalog.hoursSuffix' | t }}</span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
   }
 </section>

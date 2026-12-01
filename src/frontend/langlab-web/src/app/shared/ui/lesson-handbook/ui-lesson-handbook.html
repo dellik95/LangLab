@@ -239,7 +239,7 @@
                 @for (ltr of sec.letters; track ltr.letter; let ltrIdx = $index) {
                   <button
                     type="button"
-                    (click)="selectedLetterIndex.set(ltrIdx); speak(ltr.word)"
+                    (click)="selectedLetterIndex.set(ltrIdx)"
                     class="h-11 min-w-11 px-3 rounded-xl border font-extrabold text-sm transition-all cursor-pointer"
                     [class.border-[var(--color-primary)]]="selectedLetterIndex() === ltrIdx"
                     [class.bg-[var(--color-primary)]]="selectedLetterIndex() === ltrIdx"
