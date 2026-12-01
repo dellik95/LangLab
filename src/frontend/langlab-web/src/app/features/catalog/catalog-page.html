@@ -1,0 +1,120 @@
+<section class="mx-auto max-w-6xl px-4 py-10 space-y-8">
+  <header class="space-y-2">
+    <h1 class="text-3xl font-bold text-[var(--color-text-primary)]">
+      {{ 'catalog.title' | t }}
+    </h1>
+    <p class="text-base text-[var(--color-text-secondary)] max-w-2xl">
+      {{ 'catalog.subtitle' | t }}
+    </p>
+  </header>
+
+  <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div class="flex flex-wrap items-center gap-3 flex-1">
+      <input
+        type="search"
+        class="w-full md:max-w-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+        [value]="searchText()"
+        [placeholder]="'catalog.searchPlaceholder' | t"
+        [attr.aria-label]="'common.search' | t"
+        (input)="onSearchInput($event)"
+      />
+
+      <ll-target-language-selector
+        [label]="'profile.activeLanguage' | t"
+        [selected]="selectedLanguage()"
+        (selectedChange)="onLanguageChange($event)"
+      />
+    </div>
+
+    <ll-pill-filter
+      [options]="levelOptions()"
+      [selected]="selectedLevel()"
+      [ariaLabel]="'admin.courseLevel' | t"
+      (selectedChange)="onLevelChange($event)"
+    />
+  </div>
+
+  @if (coursesResource.isLoading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (coursesResource.error()) {
+    <ll-state-box
+      kind="error"
+      [title]="'common.errorGeneric' | t"
+      [actionLabel]="'common.retry' | t"
+      (action)="coursesResource.reload()"
+    />
+  } @else if (items().length === 0) {
+    <ll-state-box
+      kind="empty"
+      [title]="'catalog.emptyTitle' | t"
+      [description]="'catalog.emptySubtitle' | t"
+      [actionLabel]="hasActiveFilters() ? ('common.clearFilters' | t) : null"
+      (action)="clearFilters()"
+    />
+  } @else {
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      @for (course of items(); track course.id) {
+        <ll-card>
+          <article class="flex h-full flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <ll-badge tone="primary">{{ course.levelScale }} {{ course.levelCode }}</ll-badge>
+                <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
+                  {{ course.targetLanguage }}
+                </span>
+              </div>
+
+              <h2 class="text-lg font-semibold text-[var(--color-text-primary)]">
+                <a [routerLink]="['/courses', course.slug]" class="hover:text-[var(--color-primary)]">
+                  {{ course.title }}
+                </a>
+              </h2>
+
+              <p class="text-sm text-[var(--color-text-secondary)] line-clamp-3">
+                {{ course.summary }}
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-[var(--color-border)]">
+              <div class="flex items-center justify-between text-xs text-[var(--color-text-secondary)]">
+                <span>{{ 'catalog.modulesCount' | t: { count: course.moduleCount } }}</span>
+                <span>{{ 'catalog.lessonsCount' | t: { count: course.lessonCount } }}</span>
+              </div>
+
+              <a
+                [routerLink]="['/courses', course.slug]"
+                class="inline-flex w-full items-center justify-center rounded-lg bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-95"
+              >
+                {{ 'catalog.startCourse' | t }}
+              </a>
+            </div>
+          </article>
+        </ll-card>
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <nav aria-label="Catalog pagination" class="flex items-center justify-center gap-3 pt-4">
+        <ll-button
+          variant="secondary"
+          size="sm"
+          [disabled]="page() <= 1"
+          (clicked)="goToPage(page() - 1)"
+        >
+          {{ 'common.back' | t }}
+        </ll-button>
+        <span class="text-sm text-[var(--color-text-secondary)]">
+          {{ page() }} / {{ totalPages() }}
+        </span>
+        <ll-button
+          variant="secondary"
+          size="sm"
+          [disabled]="page() >= totalPages()"
+          (clicked)="goToPage(page() + 1)"
+        >
+          {{ 'common.next' | t }}
+        </ll-button>
+      </nav>
+    }
+  }
+</section>

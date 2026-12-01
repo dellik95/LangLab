@@ -1,5 +1,6 @@
 using FluentValidation;
 using LangLab.Content.Application.AdminCourses;
+using LangLab.Content.Application.Catalog;
 using LangLab.Content.Application.Languages;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,6 +15,7 @@ public static class DependencyInjection
         services.AddScoped<AdminCoursesHandler>();
         services.AddScoped<AdminModulesHandler>();
         services.AddScoped<AdminLessonsHandler>();
+        services.AddScoped<PublicCatalogHandler>();
         return services;
     }
 }
