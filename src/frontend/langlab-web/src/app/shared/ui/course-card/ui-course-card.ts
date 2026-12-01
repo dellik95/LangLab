@@ -31,10 +31,22 @@ export class UiCourseCard {
   readonly guestPreview = input(false);
   readonly priority = input(false);
 
+  protected readonly estimatedHours = computed(() =>
+    Math.max(1, Math.round((this.course().lessonCount * 20) / 60)),
+  );
+
   protected readonly levelTone = computed<BadgeTone>(() => {
-    const code = this.course().levelCode;
-    if (code === 'A1' || code === 'A2') return 'warm';
-    if (code === 'B1' || code === 'B2') return 'primary';
-    return 'success';
+    switch (this.course().levelCode.toUpperCase()) {
+      case 'A1':
+        return 'success';
+      case 'A2':
+        return 'warm';
+      case 'B1':
+        return 'sky';
+      case 'B2':
+        return 'rose';
+      default:
+        return 'primary';
+    }
   });
 }
