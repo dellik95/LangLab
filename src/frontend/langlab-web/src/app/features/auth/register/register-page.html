@@ -106,6 +106,32 @@
         />
       </ll-field>
 
+      <div class="space-y-1">
+        <label class="flex items-start gap-2.5 text-xs text-[var(--color-text-secondary)] cursor-pointer">
+          <input
+            id="reg-consent"
+            type="checkbox"
+            [formField]="registerForm.acceptedConsent"
+            class="mt-0.5 h-4 w-4 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
+          />
+          <span>
+            {{ 'auth.consentPrefix' | t }}
+            <a routerLink="/legal/terms" class="font-semibold text-[var(--color-primary)] hover:underline">
+              {{ 'nav.terms' | t }}
+            </a>
+            {{ 'auth.consentAnd' | t }}
+            <a routerLink="/legal/privacy" class="font-semibold text-[var(--color-primary)] hover:underline">
+              {{ 'nav.privacy' | t }}
+            </a>.
+          </span>
+        </label>
+        <div role="status" aria-live="polite">
+          @if (consentError()) {
+            <p class="text-xs font-medium text-[var(--color-danger)]">{{ consentError() }}</p>
+          }
+        </div>
+      </div>
+
       <ll-button
         type="submit"
         [loading]="submitting()"
