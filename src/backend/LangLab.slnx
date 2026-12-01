@@ -19,6 +19,13 @@
     <Project Path="Modules/Content/LangLab.Content.Infrastructure/LangLab.Content.Infrastructure.csproj" />
     <Project Path="Modules/Content/LangLab.Content.Tests/LangLab.Content.Tests.csproj" />
   </Folder>
+  <Folder Name="/Modules/Ai/">
+    <Project Path="Modules/Ai/LangLab.Ai.Contracts/LangLab.Ai.Contracts.csproj" />
+    <Project Path="Modules/Ai/LangLab.Ai.Domain/LangLab.Ai.Domain.csproj" />
+    <Project Path="Modules/Ai/LangLab.Ai.Application/LangLab.Ai.Application.csproj" />
+    <Project Path="Modules/Ai/LangLab.Ai.Infrastructure/LangLab.Ai.Infrastructure.csproj" />
+    <Project Path="Modules/Ai/LangLab.Ai.Tests/LangLab.Ai.Tests.csproj" />
+  </Folder>
   <Folder Name="/Tests/">
     <Project Path="LangLab.Api.Tests/LangLab.Api.Tests.csproj" />
     <Project Path="../../tests/architecture/LangLab.ArchitectureTests/LangLab.ArchitectureTests.csproj" />
