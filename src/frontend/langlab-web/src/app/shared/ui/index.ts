@@ -19,6 +19,8 @@ export { UiDataTable } from './data-table/ui-data-table';
 export { UiFeatureCard } from './feature-card/ui-feature-card';
 export type { FeatureAccent } from './feature-card/ui-feature-card';
 export { UiField } from './field/ui-field';
+export { UiIcon } from './icon/ui-icon';
+export type { UiIconName } from './icon/ui-icon';
 export { UiFlashcardDeck } from './flashcard-deck/ui-flashcard-deck';
 export type { FlashcardItem } from './flashcard-deck/ui-flashcard-deck';
 export { LessonReader } from './lesson-reader/lesson-reader';
