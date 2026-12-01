@@ -1,4 +1,5 @@
 using FluentValidation;
+using LangLab.Identity.Application.AdminUsers;
 using LangLab.Identity.Application.PasswordRecovery;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Sessions;
@@ -21,6 +22,7 @@ public static class DependencyInjection
         services.AddScoped<GetCurrentUserHandler>();
         services.AddScoped<ForgotPasswordHandler>();
         services.AddScoped<ResetPasswordHandler>();
+        services.AddScoped<AdminUsersHandler>();
         return services;
     }
 }
