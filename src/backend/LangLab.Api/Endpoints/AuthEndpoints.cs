@@ -115,6 +115,39 @@ public static class AuthEndpoints
         .ProducesProblem(StatusCodes.Status401Unauthorized)
         .ProducesProblem(StatusCodes.Status429TooManyRequests);
 
+        app.MapPost(RefreshRoute, async (
+            RefreshSessionHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var rawToken = httpContext.Request.Cookies[JwtOptions.RefreshCookieName];
+            var deviceInfo = httpContext.Request.Headers.UserAgent.ToString();
+            var outcome = await handler.HandleAsync(rawToken, deviceInfo, ct);
+            return outcome.ToHttpResult(httpContext, pair =>
+            {
+                AppendRefreshCookie(httpContext, pair.RawRefreshToken, pair.RefreshTokenExpiresAtUtc);
+                return Results.Ok(new AuthSessionResponse(pair.AccessToken, pair.AccessTokenExpiresAtUtc, pair.User));
+            });
+        })
+        .WithName("RefreshSession")
+        .WithTags(ApiTags.Auth)
+        .Produces<AuthSessionResponse>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status401Unauthorized);
+
+        app.MapPost(LogoutRoute, async (
+            LogoutHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var rawToken = httpContext.Request.Cookies[JwtOptions.RefreshCookieName];
+            await handler.HandleAsync(rawToken, ct);
+            ClearRefreshCookie(httpContext);
+            return Results.NoContent();
+        })
+        .WithName("Logout")
+        .WithTags(ApiTags.Auth)
+        .Produces(StatusCodes.Status204NoContent);
+
         app.MapGet(MeRoute, async (
             ICurrentUser currentUser,
             GetCurrentUserHandler handler,
