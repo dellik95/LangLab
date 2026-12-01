@@ -14,9 +14,8 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
 import {
   UiAlert,
-  UiBadge,
+  UiIcon,
   UiPageHeader,
-  UiProgressBar,
   UiTabItem,
   UiTabs,
 } from '../../shared/ui';
@@ -32,9 +31,8 @@ import { TranslatorWorkspaceCard } from './components/translator-workspace-card'
     TranslatorInsightsPanel,
     TranslatorWorkspaceCard,
     UiAlert,
-    UiBadge,
+    UiIcon,
     UiPageHeader,
-    UiProgressBar,
     UiTabs,
   ],
   templateUrl: './ai-translator-page.html',
@@ -48,8 +46,6 @@ export class AiTranslatorPage implements OnInit {
   protected readonly sourceLanguage = signal<TranslationLangCode>('uk');
   protected readonly targetLanguage = signal<TranslationLangCode>('es');
   protected readonly sourceText = signal('');
-  protected readonly contextText = signal('');
-  protected readonly levelCode = signal('A1');
 
   protected readonly result = signal<TranslationResultDto | null>(null);
   protected readonly translating = signal(false);
@@ -69,10 +65,10 @@ export class AiTranslatorPage implements OnInit {
   protected readonly reportSubmitted = signal(false);
 
   protected readonly tabs = computed<readonly UiTabItem[]>(() => [
-    { id: 'translator', icon: '✨', label: this.i18n.translate('ai.tabTranslator') },
+    { id: 'translator', iconName: 'sparkles', label: this.i18n.translate('ai.tabTranslator') },
     {
       id: 'history',
-      icon: '🕒',
+      iconName: 'clock',
       label: this.i18n.translate('ai.tabHistory'),
       badge: this.history().length > 0 ? this.history().length : null,
     },
@@ -88,10 +84,9 @@ export class AiTranslatorPage implements OnInit {
     );
   });
 
-  protected readonly quotaUsagePercent = computed(() => {
-    const q = this.quota();
-    if (!q || q.monthlyTokenLimit <= 0) return 0;
-    return Math.min(100, Math.round((q.usedTokens / q.monthlyTokenLimit) * 100));
+  protected readonly compactRemainingTokens = computed(() => {
+    const tokens = this.quota()?.remainingTokens ?? 0;
+    return tokens >= 1000 ? `${(tokens / 1000).toFixed(1)}k` : String(tokens);
   });
 
   protected readonly samplePrompts = computed(() =>
@@ -154,13 +149,12 @@ export class AiTranslatorPage implements OnInit {
     const requestId = this.createRequestId();
 
     try {
+      // CEFR level is resolved automatically on the server from the learner's active language profile
       const response = await firstValueFrom(
         this.aiApi.translate({
           sourceLanguage: this.sourceLanguage(),
           targetLanguage: this.targetLanguage(),
           text,
-          levelCode: this.levelCode(),
-          context: this.contextText().trim() || null,
           instructionLocale: this.i18n.locale(),
           requestId,
         }),
@@ -272,7 +266,6 @@ export class AiTranslatorPage implements OnInit {
     this.sourceLanguage.set(item.sourceLanguage);
     this.targetLanguage.set(item.targetLanguage);
     this.sourceText.set(item.sourceText);
-    this.levelCode.set(item.levelCode);
     this.result.set({
       entryId: item.id,
       requestId: item.id,
@@ -287,7 +280,7 @@ export class AiTranslatorPage implements OnInit {
       relatedExpressions: item.relatedExpressions,
       usageNote: item.usageNote,
       examples: item.examples,
-      promptVersion: 'translator-v1',
+      promptVersion: 'translator-v2',
       model: this.quota()?.provider === 'AzureOpenAI' ? 'gpt-4.1-nano' : 'MockLlmProvider',
       traceId: item.traceId,
       fromIdempotentCache: true,
@@ -313,7 +306,7 @@ export class AiTranslatorPage implements OnInit {
       const q = await firstValueFrom(this.aiApi.getQuota('translator'));
       this.quota.set(q);
     } catch {
-      // Non-blocking quota widget
+      // Non-blocking quota pill
     }
   }
 

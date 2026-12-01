@@ -1,17 +1,19 @@
 import { Component, input, model } from '@angular/core';
 import { UiBadge } from '../badge/ui-badge';
+import { UiIcon, UiIconName } from '../icon/ui-icon';
 
 export interface UiTabItem {
   readonly id: string;
   readonly label: string;
   readonly icon?: string;
+  readonly iconName?: UiIconName;
   readonly badge?: number | string | null;
 }
 
 @Component({
   selector: 'll-tabs',
   host: { class: 'block' },
-  imports: [UiBadge],
+  imports: [UiBadge, UiIcon],
   template: `
     <div
       class="flex flex-wrap items-center gap-6 border-b border-[var(--color-border)] text-sm font-bold"
@@ -30,7 +32,9 @@ export interface UiTabItem {
           [class.border-transparent]="activeId() !== tab.id"
           [class.text-[var(--color-text-secondary)]]="activeId() !== tab.id"
         >
-          @if (tab.icon) {
+          @if (tab.iconName) {
+            <ll-icon [name]="tab.iconName" [size]="15" />
+          } @else if (tab.icon) {
             <span aria-hidden="true">{{ tab.icon }}</span>
           }
           <span>{{ tab.label }}</span>

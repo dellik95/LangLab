@@ -1,6 +1,6 @@
 <section class="max-w-5xl mx-auto space-y-7 pb-10">
   <ll-page-header [title]="'ux.mistakesPageTitle' | t" [subtitle]="'ux.mistakesPageSubtitle' | t">
-    <span headerIcon class="text-lg" aria-hidden="true">🎯</span>
+    <ll-icon headerIcon name="target" [size]="22" />
 
     <div headerActions class="flex flex-wrap items-center gap-2.5">
       <ll-link to="/app/practice" variant="secondary" size="sm">
@@ -13,7 +13,8 @@
           [loading]="starting()"
           (clicked)="startMicroSession()"
         >
-          <span>⚡ {{ 'ux.startMicroSessionCta' | t }}</span>
+          <ll-icon name="bolt" [size]="15" />
+          <span>{{ 'ux.startMicroSessionCta' | t }}</span>
         </ll-button>
       }
     </div>
@@ -28,14 +29,14 @@
   } @else if (queueResource.error() && !queue()) {
     <ll-state-box kind="error" [title]="'common.errorGeneric' | t" />
   } @else if (queue(); as data) {
-    <!-- KPI Row -->
+    <!-- KPI Row with custom SVGs -->
     <div class="grid gap-4 sm:grid-cols-3">
       <ll-stat-card
         [value]="'' + data.activeCount"
         [label]="'ux.mistakesActiveLabel' | t"
         tone="warm"
       >
-        <span statIcon class="text-lg">🔥</span>
+        <ll-icon statIcon name="flame" [size]="20" />
       </ll-stat-card>
 
       <ll-stat-card
@@ -43,7 +44,7 @@
         [label]="'ux.mistakesPracticeLabel' | t"
         tone="primary"
       >
-        <span statIcon class="text-lg">✍️</span>
+        <ll-icon statIcon name="edit" [size]="20" />
       </ll-stat-card>
 
       <ll-stat-card
@@ -51,7 +52,7 @@
         [label]="'ux.mistakesMasteredLabel' | t"
         tone="success"
       >
-        <span statIcon class="text-lg">✓</span>
+        <ll-icon statIcon name="check" [size]="20" />
       </ll-stat-card>
     </div>
 
@@ -88,12 +89,14 @@
                 </p>
 
                 <div class="flex flex-wrap items-center gap-4 text-xs">
-                  <span class="text-[var(--color-success-text)] font-bold">
-                    ✓ {{ 'ux.expectedLabel' | t }}: <span [attr.lang]="item.targetLanguage">{{ item.expectedAnswer }}</span>
+                  <span class="inline-flex items-center gap-1 text-[var(--color-success-text)] font-bold">
+                    <ll-icon name="check" [size]="14" />
+                    <span>{{ 'ux.expectedLabel' | t }}: <span [attr.lang]="item.targetLanguage">{{ item.expectedAnswer }}</span></span>
                   </span>
                   @if (item.lastSubmittedAnswer) {
-                    <span class="text-[var(--color-danger)] font-semibold">
-                      ✕ {{ 'ux.lastAttemptLabel' | t }}: {{ item.lastSubmittedAnswer }}
+                    <span class="inline-flex items-center gap-1 text-[var(--color-danger)] font-semibold">
+                      <ll-icon name="x" [size]="14" />
+                      <span>{{ 'ux.lastAttemptLabel' | t }}: {{ item.lastSubmittedAnswer }}</span>
                     </span>
                   }
                 </div>
