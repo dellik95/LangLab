@@ -683,7 +683,9 @@
     "privacyUpdated": "Document version: 2026-01",
     "privacySummary": "LangLab processes personal data in compliance with the EU GDPR. We collect only the minimum data needed for your account and learning progress.",
     "privacyProcessorsTitle": "EU Data Processors & Storage",
-    "privacyProcessorsBody": "Application infrastructure and databases are hosted in Microsoft Azure EU regions. Transactional email delivery is used solely for account activation and password reset emails.",
+    "privacyProcessorsBody": "Application infrastructure, databases, and AI providers are hosted in Microsoft Azure EU regions with customer data excluded from model training.",
+    "privacyRetentionTitle": "Data Retention & Automatic Cleanup",
+    "privacyRetentionBody": "Under GDPR storage limitation, AI translation and chat history is automatically purged after 180 days (or earlier upon manual deletion), pronunciation audio recordings after 30 days, personal data export archives after 7 days, expired verification/reset tokens 7 days after expiry, and security audit logs after 365 days. Account deletion is processed promptly (within ≤ 30 days per GDPR Art. 12).",
     "privacyCookiesTitle": "Cookies",
     "privacyCookiesBody": "The MVP uses strictly necessary technical cookies only (HttpOnly refresh session and UI locale preference) with no advertising or analytics tracking.",
     "privacyContactTitle": "GDPR Privacy Contact",
@@ -695,5 +697,25 @@
     "termsAccountBody": "You are responsible for safeguarding your credentials. Administrators may restrict access in case of security policy violations.",
     "termsContentTitle": "Learning Content",
     "termsContentBody": "Courses, modules, and text lessons are provided for personal, non-commercial learning."
+  },
+  "privacy": {
+    "tabPrivacy": "Privacy",
+    "exportTitle": "Export My Data (GDPR)",
+    "exportDesc": "Request a full JSON copy of your personal data across all target languages (profile, learning progress, dictionary, mistakes, and AI translation history). Download links remain valid for 7 days.",
+    "exportBtn": "Request Data Export",
+    "exportReadyNotice": "Your data export archive is ready! You can download it within 7 days.",
+    "requestsHistoryTitle": "Request history",
+    "typeExport": "Export",
+    "typeDelete": "Deletion",
+    "statusExpired": "Expired",
+    "expiresLabel": "Expires",
+    "downloadJsonBtn": "Download JSON",
+    "deleteTitle": "Delete Account",
+    "deleteDesc": "Account deletion is permanent: all active sessions are immediately revoked and your profile, progress, vocabulary, and AI history are deleted or anonymized per GDPR Art. 12 (≤ 30 days).",
+    "deleteStartBtn": "Delete Account",
+    "deleteAcknowledge": "I understand that deleting my account and learning progress cannot be undone.",
+    "confirmPasswordLabel": "Confirm your current password",
+    "confirmPasswordPlaceholder": "Enter your current password",
+    "deleteConfirmBtn": "Confirm Account Deletion"
   }
 }

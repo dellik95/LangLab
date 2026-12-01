@@ -16,7 +16,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201091711_InitialIdentity";
+    public override string LastMigrationId => "20261201214322_AddPrivacyDataRequests";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -126,6 +126,50 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("TargetId");
 
                 b.ToTable("AuditEntries", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.DataRequest", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("CompletedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("DownloadToken")
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<DateTimeOffset>("ExpiresAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("OwnerId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("PayloadJson")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("Type")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ExpiresAtUtc");
+
+                b.HasIndex("OwnerId", "CreatedAtUtc");
+
+                b.ToTable("DataRequests", "identity");
             });
 
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.RefreshSession", b =>

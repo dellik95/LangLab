@@ -4,7 +4,8 @@ public enum UserStatus
 {
     Pending = 0,
     Active = 1,
-    Blocked = 2
+    Blocked = 2,
+    Deleted = 3
 }
 
 public enum RoleScopeType
@@ -54,5 +55,21 @@ public enum AuditAction
     UserRoleChanged = 4,
     AdminBootstrapped = 5,
     PasswordResetRequested = 6,
-    PasswordResetCompleted = 7
+    PasswordResetCompleted = 7,
+    DataExportRequested = 8,
+    AccountDeleted = 9
+}
+
+public enum DataRequestType
+{
+    Export = 0,
+    Delete = 1
+}
+
+public enum DataRequestStatus
+{
+    Pending = 0,
+    Completed = 1,
+    Expired = 2,
+    Failed = 3
 }

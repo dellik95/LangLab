@@ -1,7 +1,9 @@
 using System.Diagnostics;
+using System.Diagnostics.Metrics;
 using FluentValidation;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
+using LangLab.Api.Telemetry;
 using LangLab.BuildingBlocks.Domain.Constants;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
@@ -90,9 +92,14 @@ public sealed class RequestTraceLoggingMiddleware(
     RequestDelegate next,
     ILogger<RequestTraceLoggingMiddleware> logger)
 {
+    private static readonly Meter HttpMeter = new("LangLab.Api.Http", "1.0.0");
+    private static readonly Counter<long> RequestCounter = HttpMeter.CreateCounter<long>("langlab.http.requests");
+    private static readonly Histogram<double> LatencyHistogram = HttpMeter.CreateHistogram<double>("langlab.http.duration_ms", "ms");
+
     public async Task InvokeAsync(HttpContext context)
     {
         var traceId = ApiOutcomeMapper.ResolveTraceId(context);
+        Activity.Current?.SetTag("langlab.trace_id", traceId);
         context.Response.OnStarting(() =>
         {
             context.Response.Headers[ApiHeaders.TraceId] = traceId;
@@ -103,11 +110,23 @@ public sealed class RequestTraceLoggingMiddleware(
         await next(context);
         stopwatch.Stop();
 
+        var statusCode = context.Response.StatusCode;
+        var statusClass = $"{statusCode / 100}xx";
+        var route = PrivacyLogSanitizer.Sanitize(context.Request.Path.Value);
+        var tags = new TagList
+        {
+            { "method", context.Request.Method },
+            { "status_class", statusClass },
+            { "status_code", statusCode }
+        };
+        RequestCounter.Add(1, tags);
+        LatencyHistogram.Record(stopwatch.Elapsed.TotalMilliseconds, tags);
+
         logger.LogInformation(
             "HTTP {Method} {Route} responded {StatusCode} in {ElapsedMs:F1}ms traceId={TraceId}",
             context.Request.Method,
-            context.Request.Path.Value,
-            context.Response.StatusCode,
+            route,
+            statusCode,
             stopwatch.Elapsed.TotalMilliseconds,
             traceId);
     }
