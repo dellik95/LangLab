@@ -38,6 +38,7 @@ export const API_ROUTES = {
   authResetPassword: '/api/auth/reset-password',
   me: '/api/me',
   meProfile: '/api/me/profile',
+  meDataRequests: '/api/me/data-requests',
   meDashboard: '/api/me/dashboard',
   meProgress: '/api/me/progress',
   meRewardsSummary: '/api/me/rewards/summary',

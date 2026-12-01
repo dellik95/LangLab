@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application;
 using LangLab.Content.Application.AdminCourses;
@@ -11,6 +12,7 @@ using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Repositories;
+using LangLab.Content.Infrastructure.Retention;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,6 +32,7 @@ public static class DependencyInjection
         services.AddScoped<IExerciseRepository, ExerciseRepository>();
         services.AddScoped<IMistakeRepository, MistakeRepository>();
         services.AddScoped<IVocabularyRepository, VocabularyRepository>();
+        services.AddScoped<IDataRetentionHandler, ContentDataRetentionHandler>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
 
