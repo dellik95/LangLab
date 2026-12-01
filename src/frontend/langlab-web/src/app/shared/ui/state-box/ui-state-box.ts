@@ -5,6 +5,7 @@ export type UiStateKind = 'loading' | 'empty' | 'error';
 
 @Component({
   selector: 'll-state-box',
+  host: { class: 'block' },
   imports: [UiButton],
   template: `
     <div

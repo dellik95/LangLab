@@ -73,47 +73,7 @@
     </div>
 
     <!-- Section Tabs -->
-    <div class="flex items-center gap-6 border-b border-[var(--color-border)] text-sm font-bold" role="tablist">
-      <button
-        type="button"
-        role="tab"
-        [attr.aria-selected]="activeTab() === 'overview'"
-        (click)="activeTab.set('overview')"
-        class="pb-3 -mb-px border-b-2 transition-colors cursor-pointer"
-        [class.border-[var(--color-primary)]]="activeTab() === 'overview'"
-        [class.text-[var(--color-primary-on-soft)]]="activeTab() === 'overview'"
-        [class.border-transparent]="activeTab() !== 'overview'"
-        [class.text-[var(--color-text-secondary)]]="activeTab() !== 'overview'"
-      >
-        📊 {{ 'progress.tabOverview' | t }}
-      </button>
-      <button
-        type="button"
-        role="tab"
-        [attr.aria-selected]="activeTab() === 'skills'"
-        (click)="activeTab.set('skills')"
-        class="pb-3 -mb-px border-b-2 transition-colors cursor-pointer"
-        [class.border-[var(--color-primary)]]="activeTab() === 'skills'"
-        [class.text-[var(--color-primary-on-soft)]]="activeTab() === 'skills'"
-        [class.border-transparent]="activeTab() !== 'skills'"
-        [class.text-[var(--color-text-secondary)]]="activeTab() !== 'skills'"
-      >
-        🎯 {{ 'progress.tabSkills' | t }}
-      </button>
-      <button
-        type="button"
-        role="tab"
-        [attr.aria-selected]="activeTab() === 'courses'"
-        (click)="activeTab.set('courses')"
-        class="pb-3 -mb-px border-b-2 transition-colors cursor-pointer"
-        [class.border-[var(--color-primary)]]="activeTab() === 'courses'"
-        [class.text-[var(--color-primary-on-soft)]]="activeTab() === 'courses'"
-        [class.border-transparent]="activeTab() !== 'courses'"
-        [class.text-[var(--color-text-secondary)]]="activeTab() !== 'courses'"
-      >
-        📚 {{ 'progress.tabCourses' | t }}
-      </button>
-    </div>
+    <ll-tabs [items]="progressTabs()" [(activeId)]="activeTab" />
 
     @if (activeTab() === 'overview') {
       <!-- Row 1: Overall Progress Ring + Streak Freeze Card (5 cols) & Learning Dynamics SVG Chart (7 cols) -->
@@ -143,38 +103,22 @@
                 />
 
                 <div class="flex-1 w-full space-y-4">
-                  <div class="space-y-1.5">
-                    <div class="flex items-center justify-between text-xs">
-                      <span class="font-semibold text-[var(--color-text-primary)]">
-                        ⏱ {{ 'progress.dailyGoalLabel' | t }}
-                      </span>
-                      <span class="font-bold text-[var(--color-text-secondary)]">
-                        {{ data.rewards.todayStudyMinutes }} / {{ data.rewards.dailyGoalMinutes }} {{ 'progress.minShort' | t }}
-                      </span>
-                    </div>
-                    <div class="h-2 rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
-                      <div
-                        class="h-full rounded-full bg-[var(--color-success)] transition-all duration-300"
-                        [style.width.%]="dailyGoalPercent()"
-                      ></div>
-                    </div>
-                  </div>
+                  <ll-progress-bar
+                    [percent]="dailyGoalPercent()"
+                    tone="success"
+                    [label]="'⏱ ' + ('progress.dailyGoalLabel' | t)"
+                    [valueText]="data.rewards.todayStudyMinutes + ' / ' + data.rewards.dailyGoalMinutes + ' ' + ('progress.minShort' | t)"
+                    [ariaLabel]="'progress.dailyGoalLabel' | t"
+                  />
 
                   <div class="space-y-1.5">
-                    <div class="flex items-center justify-between text-xs">
-                      <span class="font-semibold text-[var(--color-text-primary)]">
-                        ❄️ {{ 'progress.freezesTitle' | t }}
-                      </span>
-                      <span class="font-bold text-[var(--color-primary-on-soft)]">
-                        {{ data.rewards.streakFreezes }} / {{ data.rewards.maxStreakFreezes }}
-                      </span>
-                    </div>
-                    <div class="h-2 rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
-                      <div
-                        class="h-full rounded-full bg-[#0EA5E9] transition-all duration-300"
-                        [style.width.%]="freezeProgressPercent()"
-                      ></div>
-                    </div>
+                    <ll-progress-bar
+                      [percent]="freezeProgressPercent()"
+                      tone="sky"
+                      [label]="'❄️ ' + ('progress.freezesTitle' | t)"
+                      [valueText]="data.rewards.streakFreezes + ' / ' + data.rewards.maxStreakFreezes"
+                      [ariaLabel]="'progress.freezesTitle' | t"
+                    />
                     <p class="text-[11px] text-[var(--color-text-secondary)]">
                       {{ 'progress.freezeEarnHint' | t : { active: data.rewards.weeklyActiveDays, target: data.rewards.weeklyDaysForFreeze } }}
                     </p>
@@ -348,20 +292,11 @@
                         {{ skill.percent }}%
                       </span>
                     </div>
-                    <div
-                      class="h-2 rounded-full bg-[var(--color-surface-subtle)] overflow-hidden"
-                      role="progressbar"
-                      [attr.aria-valuenow]="skill.percent"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      [attr.aria-label]="('progress.skill_' + skill.skillKey) | t"
-                    >
-                      <div
-                        class="h-full rounded-full transition-all duration-300"
-                        [class]="skillColorClass(skill.skillKey)"
-                        [style.width.%]="skill.percent"
-                      ></div>
-                    </div>
+                    <ll-progress-bar
+                      [percent]="skill.percent"
+                      [customBarClass]="skillColorClass(skill.skillKey)"
+                      [ariaLabel]="('progress.skill_' + skill.skillKey) | t"
+                    />
                     <div class="text-[11px] text-[var(--color-text-secondary)]">
                       {{ skill.completedCount }} / {{ skill.targetCount }} {{ 'progress.lessonsShort' | t }}
                     </div>
@@ -459,13 +394,12 @@
                 </span>
               </div>
 
-              <div class="h-2.5 rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
-                <div
-                  class="h-full rounded-full transition-all duration-300"
-                  [class]="skillColorClass(skill.skillKey)"
-                  [style.width.%]="skill.percent"
-                ></div>
-              </div>
+              <ll-progress-bar
+                [percent]="skill.percent"
+                size="md"
+                [customBarClass]="skillColorClass(skill.skillKey)"
+                [ariaLabel]="('progress.skill_' + skill.skillKey) | t"
+              />
 
               <p class="text-xs text-[var(--color-text-secondary)]">
                 {{ skill.completedCount }} / {{ skill.targetCount }} {{ 'progress.lessonsShort' | t }}

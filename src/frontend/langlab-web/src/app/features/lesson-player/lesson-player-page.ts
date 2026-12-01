@@ -7,7 +7,6 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ProgressApiService } from '../../core/progress/progress-api.service';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
-import { SpeechService } from '../../core/speech/speech.service';
 import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
 import { LessonLexemeItemDto } from '../../core/vocabulary/vocabulary.models';
 import {
@@ -18,6 +17,7 @@ import {
   UiCard,
   UiLessonHandbook,
   UiLink,
+  UiSpeakButton,
   UiStateBox,
 } from '../../shared/ui';
 import { CatalogApiService } from '../catalog/catalog-api.service';
@@ -29,7 +29,17 @@ const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
 
 @Component({
   selector: 'll-lesson-player-page',
-  imports: [LessonReader, RouterLink, TranslatePipe, UiBadge, UiCard, UiLessonHandbook, UiLink, UiStateBox],
+  imports: [
+    LessonReader,
+    RouterLink,
+    TranslatePipe,
+    UiBadge,
+    UiCard,
+    UiLessonHandbook,
+    UiLink,
+    UiSpeakButton,
+    UiStateBox,
+  ],
   templateUrl: './lesson-player-page.html',
 })
 export class LessonPlayerPage {
@@ -39,7 +49,6 @@ export class LessonPlayerPage {
   private readonly progressStore = inject(StudentProgressStore);
   private readonly sessionStore = inject(SessionStore);
   private readonly vocabApi = inject(VocabularyApiService);
-  protected readonly speech = inject(SpeechService);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -153,10 +162,6 @@ export class LessonPlayerPage {
 
   protected isLessonCompleted(id: string): boolean {
     return this.completedLessonIds().has(id);
-  }
-
-  protected speakLexeme(text: string): void {
-    void this.speech.speak(text, 'es-ES');
   }
 
   protected async saveLexemeToDictionary(lex: LessonLexemeItemDto): Promise<void> {

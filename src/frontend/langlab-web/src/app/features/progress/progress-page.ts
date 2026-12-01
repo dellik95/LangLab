@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ProgressApiService } from '../../core/progress/progress-api.service';
 import { WeeklyActivityDayDto } from '../../core/progress/progress.models';
@@ -12,12 +13,13 @@ import {
   UiCard,
   UiLink,
   UiPageHeader,
+  UiProgressBar,
   UiProgressRing,
   UiStatCard,
   UiStateBox,
+  UiTabItem,
+  UiTabs,
 } from '../../shared/ui';
-
-type ProgressTab = 'overview' | 'skills' | 'courses';
 
 interface ChartPoint {
   readonly x: number;
@@ -46,18 +48,26 @@ const CHART_PAD_BOTTOM = 28;
     UiCard,
     UiLink,
     UiPageHeader,
+    UiProgressBar,
     UiProgressRing,
     UiStatCard,
     UiStateBox,
+    UiTabs,
   ],
   templateUrl: './progress-page.html',
 })
 export class ProgressPage {
   private readonly progressApi = inject(ProgressApiService);
   private readonly sessionStore = inject(SessionStore);
+  private readonly i18n = inject(I18nStore);
 
   protected readonly periodDays = signal<7 | 30>(7);
-  protected readonly activeTab = signal<ProgressTab>('overview');
+  protected readonly activeTab = signal<string>('overview');
+  protected readonly progressTabs = computed<readonly UiTabItem[]>(() => [
+    { id: 'overview', icon: '📊', label: this.i18n.translate('progress.tabOverview') },
+    { id: 'skills', icon: '🎯', label: this.i18n.translate('progress.tabSkills') },
+    { id: 'courses', icon: '📚', label: this.i18n.translate('progress.tabCourses') },
+  ]);
   protected readonly chartWidth = CHART_WIDTH;
   protected readonly chartHeight = CHART_HEIGHT;
   protected readonly chartBaseY = CHART_HEIGHT - CHART_PAD_BOTTOM;
