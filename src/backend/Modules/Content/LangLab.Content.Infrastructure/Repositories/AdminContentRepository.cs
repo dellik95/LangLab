@@ -1,0 +1,164 @@
+using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.AdminCourses;
+using LangLab.Content.Domain.Entities;
+using LangLab.Content.Infrastructure.Languages;
+using LangLab.Content.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Hybrid;
+
+namespace LangLab.Content.Infrastructure.Repositories;
+
+public sealed class AdminContentRepository(
+    ContentDbContext dbContext,
+    HybridCache cache) : IAdminContentRepository
+{
+    public async Task<PagedCoursesResponse> SearchCoursesAsync(
+        AdminCoursesQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        var q = dbContext.Courses
+            .AsNoTracking()
+            .Include(c => c.Modules)
+                .ThenInclude(m => m.Lessons)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var term = query.Search.ToUpperInvariant();
+            q = q.Where(c =>
+                c.Title.ToUpper().Contains(term) ||
+                c.Slug.ToUpper().Contains(term) ||
+                c.Summary.ToUpper().Contains(term));
+        }
+
+        if (!string.IsNullOrWhiteSpace(query.TargetLanguage))
+        {
+            var lang = LanguageCode.FromTrusted(query.TargetLanguage);
+            q = q.Where(c => c.TargetLanguage == lang);
+        }
+
+        if (!string.IsNullOrWhiteSpace(query.LevelCode))
+        {
+            q = q.Where(c => c.LevelCode == query.LevelCode);
+        }
+
+        if (query.Status.HasValue)
+        {
+            q = q.Where(c => c.Status == query.Status.Value);
+        }
+
+        var totalCount = await q.CountAsync(cancellationToken);
+        var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)query.PageSize));
+        var skip = (query.Page - 1) * query.PageSize;
+
+        var courses = await q
+            .OrderByDescending(c => c.CreatedAtUtc)
+            .ThenBy(c => c.Title)
+            .Skip(skip)
+            .Take(query.PageSize)
+            .ToListAsync(cancellationToken);
+
+        var items = courses.Select(c => new AdminCourseSummaryDto(
+            c.Id,
+            c.Slug,
+            c.TargetLanguage.Value,
+            c.InstructionLocale,
+            c.LevelScale,
+            c.LevelCode,
+            c.Title,
+            c.Summary,
+            c.CoverUrl,
+            c.Status,
+            c.Version,
+            c.Modules.Count,
+            c.Modules.Sum(m => m.Lessons.Count),
+            c.CreatedAtUtc)).ToArray();
+
+        return new PagedCoursesResponse(items, query.Page, query.PageSize, totalCount, totalPages);
+    }
+
+    public Task<Course?> FindCourseWithTreeAsync(Guid courseId, CancellationToken cancellationToken = default) =>
+        dbContext.Courses
+            .Include(c => c.Modules)
+                .ThenInclude(m => m.Lessons)
+            .SingleOrDefaultAsync(c => c.Id == courseId, cancellationToken);
+
+    public Task<Course?> FindCourseByIdAsync(Guid courseId, CancellationToken cancellationToken = default) =>
+        dbContext.Courses.SingleOrDefaultAsync(c => c.Id == courseId, cancellationToken);
+
+    public Task<bool> CourseSlugExistsAsync(string slug, CancellationToken cancellationToken = default) =>
+        dbContext.Courses.AsNoTracking().AnyAsync(c => c.Slug == slug, cancellationToken);
+
+    public Task AddCourseAsync(Course course, CancellationToken cancellationToken = default)
+    {
+        dbContext.Courses.Add(course);
+        return Task.CompletedTask;
+    }
+
+    public Task<CourseModule?> FindModuleWithLessonsAsync(Guid moduleId, CancellationToken cancellationToken = default) =>
+        dbContext.Modules
+            .Include(m => m.Lessons)
+            .SingleOrDefaultAsync(m => m.Id == moduleId, cancellationToken);
+
+    public async Task<IReadOnlyList<CourseModule>> GetCourseModulesOrderedAsync(Guid courseId, CancellationToken cancellationToken = default) =>
+        await dbContext.Modules
+            .Where(m => m.CourseId == courseId)
+            .OrderBy(m => m.Position)
+            .ToListAsync(cancellationToken);
+
+    public Task AddModuleAsync(CourseModule module, CancellationToken cancellationToken = default)
+    {
+        dbContext.Modules.Add(module);
+        return Task.CompletedTask;
+    }
+
+    public Task RemoveModuleAsync(CourseModule module, CancellationToken cancellationToken = default)
+    {
+        dbContext.Modules.Remove(module);
+        return Task.CompletedTask;
+    }
+
+    public Task<Lesson?> FindLessonByIdAsync(Guid lessonId, CancellationToken cancellationToken = default) =>
+        dbContext.Lessons.SingleOrDefaultAsync(l => l.Id == lessonId, cancellationToken);
+
+    public Task<bool> LessonSlugExistsInModuleAsync(
+        Guid moduleId,
+        string slug,
+        Guid? excludeLessonId,
+        CancellationToken cancellationToken = default) =>
+        dbContext.Lessons.AsNoTracking().AnyAsync(
+            l => l.ModuleId == moduleId && l.Slug == slug && (!excludeLessonId.HasValue || l.Id != excludeLessonId.Value),
+            cancellationToken);
+
+    public async Task<int> GetNextLessonPositionAsync(Guid moduleId, CancellationToken cancellationToken = default)
+    {
+        var max = await dbContext.Lessons
+            .AsNoTracking()
+            .Where(l => l.ModuleId == moduleId)
+            .Select(l => (int?)l.Position)
+            .MaxAsync(cancellationToken);
+
+        return (max ?? 0) + 1;
+    }
+
+    public Task AddLessonAsync(Lesson lesson, CancellationToken cancellationToken = default)
+    {
+        dbContext.Lessons.Add(lesson);
+        return Task.CompletedTask;
+    }
+
+    public Task RemoveLessonAsync(Lesson lesson, CancellationToken cancellationToken = default)
+    {
+        dbContext.Lessons.Remove(lesson);
+        return Task.CompletedTask;
+    }
+
+    public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
+        dbContext.SaveChangesAsync(cancellationToken);
+
+    public ValueTask InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default) =>
+        cache.RemoveByTagAsync(ContentCacheKeys.CatalogTag, cancellationToken);
+
+    Task IAdminContentRepository.InvalidateCatalogCacheAsync(CancellationToken cancellationToken) =>
+        InvalidateCatalogCacheAsync(cancellationToken).AsTask();
+}
