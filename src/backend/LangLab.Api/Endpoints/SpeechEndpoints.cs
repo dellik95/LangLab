@@ -8,6 +8,7 @@ public static class SpeechEndpoints
 {
     public const string VoicesRoute = "/api/speech/voices";
     public const string SynthesizeRoute = "/api/speech/synthesize";
+    public const string AdminPrewarmCourseRoute = "/api/admin/speech/prewarm-course/{courseId:guid}";
 
     public static IEndpointRouteBuilder MapSpeechEndpoints(this IEndpointRouteBuilder app)
     {
@@ -44,6 +45,19 @@ public static class SpeechEndpoints
         .Produces(StatusCodes.Status200OK, contentType: "audio/mpeg")
         .Produces(StatusCodes.Status400BadRequest)
         .Produces(StatusCodes.Status503ServiceUnavailable);
+
+        app.MapPost(AdminPrewarmCourseRoute, async (
+            Guid courseId,
+            SpeechSynthesisService speechService,
+            CancellationToken ct) =>
+        {
+            var result = await speechService.PrewarmCourseAsync(courseId, ct);
+            return Results.Ok(result);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .WithName("PrewarmCourseSpeechAudio")
+        .WithTags(ApiTags.Speech)
+        .Produces<SpeechPrewarmResultDto>(StatusCodes.Status200OK);
 
         return app;
     }
