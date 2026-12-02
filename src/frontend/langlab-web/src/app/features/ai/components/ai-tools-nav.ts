@@ -43,6 +43,12 @@ const ALL_AI_TOOLS: readonly AiNavLink[] = [
     entitlementKey: ENTITLEMENT_KEYS.aiWritingReview,
   },
   {
+    route: '/app/ai/speaking',
+    labelKey: 'ai.navSpeaking',
+    icon: 'flame',
+    entitlementKey: ENTITLEMENT_KEYS.aiPronunciation,
+  },
+  {
     route: '/app/ai/study-plan',
     labelKey: 'ai.navStudyPlan',
     icon: 'target',
