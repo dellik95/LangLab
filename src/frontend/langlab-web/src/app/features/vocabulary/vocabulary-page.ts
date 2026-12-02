@@ -34,7 +34,7 @@ import { VocabularyListsTab } from './components/vocabulary-lists-tab';
 })
 export class VocabularyPage {
   private readonly vocabApi = inject(VocabularyApiService);
-  private readonly sessionStore = inject(SessionStore);
+  protected readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
 
   protected readonly activeTab = signal<string>('dictionary');
@@ -66,10 +66,13 @@ export class VocabularyPage {
   });
 
   protected readonly dueQueueResource = resource({
-    params: () => ({
-      language: this.activeLanguage(),
-      tick: this.refreshTick(),
-    }),
+    params: () =>
+      this.sessionStore.hasSrsFlashcards()
+        ? {
+            language: this.activeLanguage(),
+            tick: this.refreshTick(),
+          }
+        : undefined,
     loader: ({ params }) => firstValueFrom(this.vocabApi.getDueReviews(params.language, 20)),
   });
 
@@ -87,16 +90,21 @@ export class VocabularyPage {
     () => this.curatedLexemesResource.value() ?? [],
   );
 
-  protected readonly tabs = computed<readonly UiTabItem[]>(() => [
-    { id: 'dictionary', icon: '📖', label: this.i18n.translate('vocab.tabDictionary') },
-    {
-      id: 'flashcards',
-      icon: '🗂️',
-      label: this.i18n.translate('vocab.tabFlashcards'),
-      badge: this.dueQueue()?.totalDueCount ?? 0,
-    },
-    { id: 'lists', icon: '✨', label: this.i18n.translate('vocab.tabWordLists') },
-  ]);
+  protected readonly tabs = computed<readonly UiTabItem[]>(() => {
+    const items: UiTabItem[] = [
+      { id: 'dictionary', icon: '📖', label: this.i18n.translate('vocab.tabDictionary') },
+    ];
+    if (this.sessionStore.hasSrsFlashcards()) {
+      items.push({
+        id: 'flashcards',
+        icon: '🗂️',
+        label: this.i18n.translate('vocab.tabFlashcards'),
+        badge: this.dueQueue()?.totalDueCount ?? 0,
+      });
+    }
+    items.push({ id: 'lists', icon: '✨', label: this.i18n.translate('vocab.tabWordLists') });
+    return items;
+  });
 
   protected onTabChange(tabId: string): void {
     this.activeTab.set(tabId);

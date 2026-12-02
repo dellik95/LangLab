@@ -2,6 +2,7 @@ using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.Authorization;
 using LangLab.Identity.Application.PasswordRecovery;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Sessions;
@@ -21,6 +22,7 @@ public static class AuthEndpoints
     public const string ForgotPasswordRoute = "/api/auth/forgot-password";
     public const string ResetPasswordRoute = "/api/auth/reset-password";
     public const string MeRoute = "/api/me";
+    public const string MeEntitlementsRoute = "/api/me/entitlements";
     private const string AuthCookiePath = "/api/auth";
 
     public static void AppendRefreshCookie(HttpContext httpContext, string rawToken, DateTimeOffset expiresAtUtc)
@@ -206,6 +208,25 @@ public static class AuthEndpoints
         .WithName("GetCurrentUser")
         .WithTags(ApiTags.Auth)
         .Produces<AuthenticatedUserDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status401Unauthorized);
+
+        app.MapGet(MeEntitlementsRoute, async (
+            ICurrentUser currentUser,
+            IEntitlementChecker entitlementChecker,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var snapshot = await entitlementChecker.GetUserEntitlementsAsync(userId, ct);
+            return Results.Ok(snapshot);
+        })
+        .RequireAuthorization()
+        .WithName("GetMyEntitlements")
+        .WithTags(ApiTags.Auth)
+        .Produces<UserEntitlementSnapshot>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status401Unauthorized);
 
         return app;

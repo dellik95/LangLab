@@ -36,6 +36,10 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IAiRepository, EfAiRepository>();
+        services.AddScoped<IAiTutorRepository, EfAiTutorRepository>();
+        services.AddScoped<IExerciseGeneratorRepository, EfExerciseGeneratorRepository>();
+        services.AddScoped<IRoleplayRepository, EfRoleplayRepository>();
+        services.AddScoped<IWritingReviewRepository, EfWritingReviewRepository>();
         services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
         services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
 

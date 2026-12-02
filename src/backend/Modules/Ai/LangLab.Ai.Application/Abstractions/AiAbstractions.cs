@@ -142,3 +142,42 @@ public interface IAiRepository
     Task AddSafetyReportAsync(AiSafetyReport report, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<AiSafetyReport>> GetRecentSafetyReportsAsync(int limit, CancellationToken cancellationToken = default);
 }
+
+public interface IAiTutorRepository
+{
+    Task<IReadOnlyList<AiConversation>> GetUserConversationsAsync(Guid ownerId, int limit, CancellationToken cancellationToken = default);
+    Task<AiConversation?> FindConversationByIdAsync(Guid conversationId, bool includeMessages, CancellationToken cancellationToken = default);
+    Task AddConversationAsync(AiConversation conversation, CancellationToken cancellationToken = default);
+    Task<AiMessage?> FindMessageByClientIdAsync(Guid conversationId, string clientMessageId, CancellationToken cancellationToken = default);
+    Task<AiMessage?> FindAssistantReplyAfterAsync(Guid conversationId, int userSequence, CancellationToken cancellationToken = default);
+    Task<int> GetNextSequenceAsync(Guid conversationId, CancellationToken cancellationToken = default);
+    Task AddMessageAsync(AiMessage message, CancellationToken cancellationToken = default);
+    Task<bool> DeleteConversationAsync(Guid ownerId, Guid conversationId, CancellationToken cancellationToken = default);
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+}
+
+public interface IExerciseGeneratorRepository
+{
+    Task<IReadOnlyList<GenerationJob>> GetUserJobsAsync(Guid userId, int limit, CancellationToken cancellationToken = default);
+    Task<GenerationJob?> FindJobByIdAsync(Guid jobId, bool includeExercises, CancellationToken cancellationToken = default);
+    Task<GenerationJob?> FindJobByRequestIdAsync(Guid userId, string requestId, CancellationToken cancellationToken = default);
+    Task AddJobAsync(GenerationJob job, CancellationToken cancellationToken = default);
+    Task AddExercisesAsync(IEnumerable<GeneratedExercise> exercises, CancellationToken cancellationToken = default);
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+}
+
+public interface IRoleplayRepository
+{
+    Task<IReadOnlyList<RoleplaySession>> GetUserSessionsAsync(Guid ownerId, int limit, CancellationToken cancellationToken = default);
+    Task<RoleplaySession?> FindSessionByIdAsync(Guid sessionId, CancellationToken cancellationToken = default);
+    Task AddSessionAsync(RoleplaySession session, CancellationToken cancellationToken = default);
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+}
+
+public interface IWritingReviewRepository
+{
+    Task<IReadOnlyList<WritingReview>> GetUserReviewsAsync(Guid ownerId, int limit, CancellationToken cancellationToken = default);
+    Task<WritingReview?> FindReviewByIdAsync(Guid reviewId, CancellationToken cancellationToken = default);
+    Task AddReviewAsync(WritingReview review, CancellationToken cancellationToken = default);
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+}

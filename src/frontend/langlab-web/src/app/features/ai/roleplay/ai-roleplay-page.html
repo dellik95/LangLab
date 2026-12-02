@@ -1,0 +1,436 @@
+<section class="max-w-7xl mx-auto pb-8">
+  <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 items-start">
+    <!-- Left Vertical AI Tools Sidebar + Recent Roleplay History -->
+    <ll-ai-tools-nav>
+      <div class="border-t border-[var(--color-border)] pt-3.5 space-y-2.5">
+        <div class="flex items-center justify-between px-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+            {{ 'ai.roleplayHistory' | t }}
+          </h3>
+          @if (activeSession()) {
+            <button
+              type="button"
+              (click)="onBackToScenarios()"
+              [title]="'ai.roleplayAllScenarios' | t"
+              [attr.aria-label]="'ai.roleplayAllScenarios' | t"
+              class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[var(--color-primary-on-soft)] hover:bg-[var(--color-primary-soft)] transition-colors cursor-pointer"
+            >
+              <ll-icon name="plus" [size]="14" />
+            </button>
+          }
+        </div>
+
+        @if (recentSessions().length === 0) {
+          <p class="px-2 text-xs text-[var(--color-text-secondary)] leading-relaxed">
+            {{ 'ai.roleplayNoHistory' | t }}
+          </p>
+        } @else {
+          <ul class="space-y-1 max-h-[280px] overflow-y-auto pr-0.5">
+            @for (item of recentSessions(); track item.id) {
+              <li>
+                <button
+                  type="button"
+                  (click)="onSelectSession(item)"
+                  [class]="
+                    activeSession()?.id === item.id
+                      ? 'w-full text-left rounded-xl bg-[var(--color-primary-soft)]/70 px-2.5 py-2 cursor-pointer'
+                      : 'w-full text-left rounded-xl hover:bg-[var(--color-surface-subtle)] px-2.5 py-2 cursor-pointer'
+                  "
+                >
+                  <p class="text-xs font-semibold text-[var(--color-text-primary)] truncate">
+                    {{ item.scenarioTitle }}
+                  </p>
+                  <div class="flex items-center justify-between gap-2 text-[11px] text-[var(--color-text-secondary)] mt-0.5">
+                    <span>{{ item.levelCode }} · {{ item.completedMissionCount }}/{{ item.totalMissionCount }}</span>
+                    @if (item.status === 'Completed') {
+                      <span class="text-[var(--color-success)] font-bold">✓</span>
+                    }
+                  </div>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </ll-ai-tools-nav>
+
+    <!-- Main Roleplay Workspace Card -->
+    <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-xs flex flex-col min-h-[640px]">
+      @if (errorMessage(); as err) {
+        <div class="px-6 pt-5">
+          <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
+        </div>
+      }
+
+      @if (loading() && !activeSession() && scenarios().length === 0) {
+        <div class="p-8">
+          <ll-state-box kind="loading" [title]="'common.loading' | t" />
+        </div>
+      } @else if (!activeSession()) {
+        <!-- Scenario Selection View -->
+        <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)]/70 px-6 py-5">
+          <div class="flex items-center gap-3.5">
+            <span
+              class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]"
+              aria-hidden="true"
+            >
+              <ll-icon name="users" [size]="22" />
+            </span>
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+                {{ 'ai.roleplayTitle' | t }}
+              </h1>
+              <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] mt-0.5">
+                {{ 'ai.roleplaySubtitle' | t }}
+              </p>
+            </div>
+          </div>
+
+          @if (quota(); as q) {
+            <span
+              class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)]"
+              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString()"
+            >
+              <ll-icon name="shield" [size]="13" class="text-[var(--color-primary-on-soft)]" />
+              <span>EU · {{ compactRemainingTokens() }}</span>
+            </span>
+          }
+        </header>
+
+        <div class="p-6 grid gap-5 md:grid-cols-2">
+          @for (sc of scenarios(); track sc.id) {
+            <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/50 p-5 hover:border-[var(--color-primary)] transition-colors space-y-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                    {{ sc.title }}
+                  </h2>
+                  <ll-badge tone="primary">{{ sc.levelCode }}</ll-badge>
+                </div>
+
+                <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                  {{ sc.description }}
+                </p>
+
+                <div class="grid grid-cols-2 gap-2 rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)] p-3 text-xs">
+                  <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                      {{ 'ai.roleplayYourRole' | t }}
+                    </span>
+                    <span class="font-semibold text-[var(--color-text-primary)]">{{ sc.studentRole }}</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                      {{ 'ai.roleplayPartnerRole' | t }}
+                    </span>
+                    <span class="font-semibold text-[var(--color-text-primary)]">{{ sc.agentRole }}</span>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                    {{ 'ai.roleplayMissionsTitle' | t }}
+                  </span>
+                  <ul class="space-y-1 text-xs text-[var(--color-text-primary)]">
+                    @for (m of sc.missions; track m.id) {
+                      <li class="flex items-start gap-2">
+                        <span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0" aria-hidden="true"></span>
+                        <span>{{ m.label }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </div>
+
+              <ll-button
+                variant="primary"
+                [fullWidth]="true"
+                [loading]="starting()"
+                (clicked)="onStartScenario(sc)"
+              >
+                <span>{{ 'ai.roleplayStartCta' | t }}</span>
+              </ll-button>
+            </article>
+          }
+        </div>
+      } @else {
+        <!-- Active / Completed Roleplay Conversation View -->
+        @if (activeSession(); as session) {
+          <header class="border-b border-[var(--color-border)]/70 px-6 py-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    (click)="onBackToScenarios()"
+                    class="text-xs font-semibold text-[var(--color-primary-on-soft)] hover:underline cursor-pointer"
+                  >
+                    ← {{ 'ai.roleplayAllScenarios' | t }}
+                  </button>
+                  <ll-badge tone="primary">{{ session.scenario.levelCode }}</ll-badge>
+                  @if (session.status === 'Completed') {
+                    <ll-badge tone="success">{{ 'ai.roleplayCompletedBadge' | t }}</ll-badge>
+                  }
+                </div>
+                <h1 class="text-xl font-extrabold text-[var(--color-text-primary)] truncate">
+                  {{ session.scenario.title }}
+                </h1>
+                <p class="text-xs text-[var(--color-text-secondary)]">
+                  {{ 'ai.roleplayYourRole' | t }}: <strong class="text-[var(--color-text-primary)]">{{ session.scenario.studentRole }}</strong>
+                  · {{ 'ai.roleplayPartnerRole' | t }}: <strong class="text-[var(--color-text-primary)]">{{ session.scenario.agentRole }}</strong>
+                </p>
+              </div>
+
+              @if (session.status === 'Active') {
+                <ll-button
+                  variant="secondary"
+                  size="sm"
+                  [loading]="finishing()"
+                  (clicked)="onFinishSession()"
+                >
+                  <ll-icon name="check" [size]="15" />
+                  <span>{{ 'ai.roleplayFinishCta' | t }}</span>
+                </ll-button>
+              }
+            </div>
+
+            <!-- Live 3-Mission Checklist Bar (#88) -->
+            <div class="rounded-2xl bg-[var(--color-surface-subtle)] px-4 py-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[var(--color-text-primary)]">
+                  {{ 'ai.roleplayGoalLabel' | t }}: {{ session.scenario.goal }}
+                </span>
+                <span class="font-bold text-[var(--color-primary-on-soft)]">
+                  {{ completedMissionsCount() }}/{{ totalMissionsCount() }}
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                @for (m of session.missions; track m.id) {
+                  <span
+                    [class]="
+                      m.completed
+                        ? 'inline-flex items-center gap-1.5 rounded-full bg-[var(--color-success-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-success)]'
+                        : 'inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1 text-xs text-[var(--color-text-secondary)]'
+                    "
+                  >
+                    <span aria-hidden="true">{{ m.completed ? '✓' : '○' }}</span>
+                    <span>{{ m.label }}</span>
+                  </span>
+                }
+              </div>
+            </div>
+          </header>
+
+          <!-- Chat Stream (aria-live="polite") -->
+          <div
+            class="flex-1 overflow-y-auto px-6 py-5 space-y-4 max-h-[460px]"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text"
+          >
+            @for (msg of session.messages; track msg.id) {
+              @if (msg.role === 'User') {
+                <div class="flex flex-col items-end gap-1">
+                  <div
+                    [class]="
+                      msg.state === 'Failed'
+                        ? 'max-w-[82%] rounded-2xl rounded-tr-md border border-[var(--color-danger)] bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-text-primary)]'
+                        : 'max-w-[82%] rounded-2xl rounded-tr-md bg-[var(--color-primary-soft)] px-4 py-3 text-sm text-[var(--color-text-primary)]'
+                    "
+                  >
+                    <p class="whitespace-pre-wrap leading-relaxed">{{ msg.content }}</p>
+                    <p class="mt-1 text-right text-[11px] text-[var(--color-text-secondary)]">
+                      {{ msg.createdAtUtc | date : 'HH:mm' }}
+                    </p>
+                  </div>
+
+                  @if (msg.state === 'Failed') {
+                    <div class="flex items-center gap-2 text-xs text-[var(--color-danger)]">
+                      <span>{{ 'ai.tutorSendFailed' | t }}</span>
+                      <button
+                        type="button"
+                        (click)="onSendTurn(msg)"
+                        class="inline-flex items-center gap-1 font-semibold underline cursor-pointer"
+                      >
+                        <ll-icon name="refresh" [size]="12" />
+                        <span>{{ 'ai.tutorRetry' | t }}</span>
+                      </button>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div class="flex items-start gap-3.5 max-w-[90%]">
+                  <span
+                    class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-xs mt-0.5"
+                    aria-hidden="true"
+                  >
+                    <ll-icon name="users" [size]="16" />
+                  </span>
+
+                  <div class="flex-1 min-w-0 rounded-2xl rounded-tl-md bg-[var(--color-surface-subtle)] px-5 py-3.5 space-y-2.5">
+                    <div class="flex items-start justify-between gap-3">
+                      <p lang="es" class="text-sm sm:text-[15px] text-[var(--color-text-primary)] whitespace-pre-wrap leading-relaxed">
+                        {{ msg.content }}
+                      </p>
+                      <ll-speak-button [text]="msg.content" language="es" />
+                    </div>
+
+                    @if (msg.corrections.length > 0) {
+                      <div class="rounded-xl border border-[var(--color-warning)]/35 bg-[var(--color-warning-soft)]/50 px-3.5 py-2 space-y-1 text-xs">
+                        @for (c of msg.corrections; track c.original + c.corrected) {
+                          <p>
+                            <span lang="es" class="line-through text-[var(--color-danger)]">{{ c.original }}</span>
+                            <span class="mx-1.5">→</span>
+                            <span lang="es" class="font-bold text-[var(--color-success)]">{{ c.corrected }}</span>
+                            <span class="text-[var(--color-text-secondary)]"> · {{ c.reason }}</span>
+                          </p>
+                        }
+                      </div>
+                    }
+
+                    @if (msg.tips.length > 0) {
+                      <p class="flex items-start gap-1.5 text-xs text-[var(--color-text-secondary)]">
+                        <ll-icon name="lightbulb" [size]="13" class="text-[var(--color-warning)] shrink-0 mt-0.5" />
+                        <span>{{ msg.tips[0] }}</span>
+                      </p>
+                    }
+                  </div>
+                </div>
+              }
+            }
+
+            @if (sending()) {
+              <div class="flex items-center gap-2 pl-12 text-xs text-[var(--color-text-secondary)]">
+                <ll-icon name="sparkles" [size]="14" class="animate-pulse text-[var(--color-primary)]" />
+                <span>{{ 'ai.tutorThinking' | t }}</span>
+              </div>
+            }
+
+            <!-- Roleplay Completion Summary Card (#88) -->
+            @if (session.summary; as summary) {
+              <div class="rounded-2xl border-2 border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)]/35 p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                    {{ 'ai.roleplaySummaryTitle' | t }}
+                  </h2>
+                  <div class="flex items-center gap-2">
+                    <ll-badge tone="primary">{{ summary.overallScore }}/100</ll-badge>
+                    <ll-badge [tone]="summary.goalAchieved ? 'success' : 'warning'">
+                      {{ summary.goalAchieved ? ('ai.roleplayGoalAchieved' | t) : ('ai.roleplayGoalPartial' | t) }}
+                    </ll-badge>
+                  </div>
+                </div>
+
+                @if (summary.strongPhrases.length > 0) {
+                  <div class="space-y-1.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                      {{ 'ai.roleplayStrongPhrases' | t }}
+                    </h3>
+                    <ul class="space-y-1.5">
+                      @for (phrase of summary.strongPhrases; track phrase) {
+                        <li class="flex items-center justify-between gap-2 rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)] px-3 py-2 text-xs">
+                          <span lang="es" class="font-semibold text-[var(--color-text-primary)]">{{ phrase }}</span>
+                          <ll-speak-button [text]="phrase" language="es" />
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+
+                @if (summary.improvementTips.length > 0) {
+                  <div class="space-y-1">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                      {{ 'ai.roleplayTipsTitle' | t }}
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-1 text-xs text-[var(--color-text-secondary)]">
+                      @for (tip of summary.improvementTips; track tip) {
+                        <li>{{ tip }}</li>
+                      }
+                    </ul>
+                  </div>
+                }
+
+                <p class="rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)] px-3.5 py-2.5 text-xs text-[var(--color-text-primary)]">
+                  <strong>{{ 'ai.roleplayNextStep' | t }}:</strong> {{ summary.nextStepHint }}
+                </p>
+
+                <ll-button variant="primary" size="sm" (clicked)="onBackToScenarios()">
+                  <span>{{ 'ai.roleplayTryAnother' | t }}</span>
+                </ll-button>
+              </div>
+            }
+          </div>
+
+          @if (session.status === 'Active') {
+            @if (followUpPrompts().length > 0 && !sending()) {
+              <div class="flex flex-wrap gap-1.5 px-6 pb-2">
+                @for (prompt of followUpPrompts(); track prompt) {
+                  <button
+                    type="button"
+                    lang="es"
+                    (click)="draftText.set(prompt)"
+                    class="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1 text-xs text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer"
+                  >
+                    {{ prompt }}
+                  </button>
+                }
+              </div>
+            }
+
+            <!-- Sleek Pill Composer -->
+            <div class="border-t border-[var(--color-border)]/70 px-5 py-4 space-y-2.5">
+              @if (showDiacritics()) {
+                <div class="flex flex-wrap items-center gap-1.5 pl-12" role="toolbar" [attr.aria-label]="'ai.spanishCharsLabel' | t">
+                  @for (ch of spanishChars; track ch) {
+                    <button
+                      type="button"
+                      (click)="appendSpecialChar(ch)"
+                      class="h-7 min-w-7 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-2 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer"
+                    >
+                      {{ ch }}
+                    </button>
+                  }
+                </div>
+              }
+
+              <form (submit)="$event.preventDefault(); onSendTurn()" class="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  (click)="showDiacritics.set(!showDiacritics())"
+                  [attr.aria-expanded]="showDiacritics()"
+                  [attr.aria-label]="'ai.spanishCharsLabel' | t"
+                  class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] cursor-pointer"
+                >
+                  <ll-icon name="plus" [size]="18" />
+                </button>
+
+                <label for="roleplay-message-input" class="sr-only">{{ 'ai.roleplayInputPlaceholder' | t }}</label>
+                <textarea
+                  id="roleplay-message-input"
+                  rows="1"
+                  [value]="draftText()"
+                  (input)="onDraftInput($event)"
+                  (keydown)="onKeyDown($event)"
+                  [placeholder]="'ai.roleplayInputPlaceholder' | t"
+                  class="flex-1 resize-none rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-primary)]"
+                ></textarea>
+
+                <button
+                  type="submit"
+                  [disabled]="!draftText().trim() || sending()"
+                  [attr.aria-label]="'ai.tutorSend' | t"
+                  class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-xs hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          }
+        }
+      }
+    </div>
+  </div>
+</section>

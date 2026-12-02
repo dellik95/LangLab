@@ -1,9 +1,14 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Application.Tutor;
+using LangLab.Ai.Application.Writing;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
 
 namespace LangLab.Ai.Infrastructure.Testing;
 
@@ -34,6 +39,12 @@ public sealed partial class MockLlmProvider : IAiChatProvider
 
     [GeneratedRegex(@"Instruction locale for all explanations:\s*([a-z]{2})", RegexOptions.IgnoreCase)]
     private static partial Regex LocaleRegex();
+
+    [GeneratedRegex(@"Requested exercise count:\s*(\d+)", RegexOptions.IgnoreCase)]
+    private static partial Regex ExerciseCountRegex();
+
+    [GeneratedRegex(@"Requested exercise type:\s*([a-zA-Z_]+)", RegexOptions.IgnoreCase)]
+    private static partial Regex ExerciseTypeRegex();
 
     private static readonly Dictionary<string, (string Es, string Uk, string En, string NoteUk, string NoteEn)> PhraseBook =
         new(StringComparer.OrdinalIgnoreCase)
@@ -148,7 +159,17 @@ public sealed partial class MockLlmProvider : IAiChatProvider
         var instructionLocale = localeMatch.Success ? localeMatch.Groups[1].Value.ToLowerInvariant() : "uk";
         var isUk = instructionLocale == "uk";
 
-        var output = BuildDeterministicTranslation(sourceText, sourceLang, targetLang, isUk);
+        object output = request.AgentKey switch
+        {
+            AiAgentKeys.Tutor => BuildDeterministicTutorReply(sourceText, isUk),
+            AiAgentKeys.ExerciseGenerator => BuildDeterministicExerciseSet(request.UserPrompt, sourceText, isUk),
+            AiAgentKeys.Roleplay => request.UserPrompt.Contains("ACTION=FINISH_SUMMARY", StringComparison.OrdinalIgnoreCase)
+                ? BuildDeterministicRoleplaySummary(request.UserPrompt, sourceText, isUk)
+                : BuildDeterministicRoleplayTurn(request.UserPrompt, sourceText, isUk),
+            AiAgentKeys.WritingCoach => BuildDeterministicWritingReview(sourceText, isUk),
+            _ => BuildDeterministicTranslation(sourceText, sourceLang, targetLang, isUk)
+        };
+
         var rawJson = JsonSerializer.Serialize(output, JsonOptions);
         var typedOutput = output is TOutput direct
             ? direct
@@ -157,6 +178,378 @@ public sealed partial class MockLlmProvider : IAiChatProvider
         var inputTokens = Math.Max(80, (request.SystemPrompt.Length + request.UserPrompt.Length) / 4);
         var outputTokens = Math.Max(60, rawJson.Length / 4);
         return new AiProviderResponse<TOutput>(typedOutput, rawJson, inputTokens, outputTokens, ProviderName, request.Model);
+    }
+
+    private static TutorAgentOutput BuildDeterministicTutorReply(string studentMessage, bool isUk)
+    {
+        var corrections = new List<TutorCorrectionDto>();
+        if (studentMessage.Contains("soy en", StringComparison.OrdinalIgnoreCase))
+        {
+            corrections.Add(new TutorCorrectionDto(
+                "soy en",
+                "estoy en",
+                isUk
+                    ? "Для місця перебування в іспанській завжди вживається дієслово «estar», а не «ser»."
+                    : "In Spanish, physical location always uses 'estar' instead of 'ser'."));
+        }
+        else if (studentMessage.Contains("tengo mucha calor", StringComparison.OrdinalIgnoreCase))
+        {
+            corrections.Add(new TutorCorrectionDto(
+                "mucha calor",
+                "mucho calor",
+                isUk
+                    ? "Іменник «el calor» чоловічого роду, тому потрібно «mucho calor»."
+                    : "The noun 'el calor' is masculine, so use 'mucho calor'."));
+        }
+
+        var reply = corrections.Count > 0
+            ? "¡Muy buen intento! Recuerda usar «estoy» para hablar de dónde estás. ¿Qué te gustaría practicar ahora?"
+            : "¡Genial! Me alegra practicar español contigo. ¿Puedes contarme un poco más sobre tu día o preguntar sobre alguna regla gramatical?";
+
+        var explanation = corrections.Count > 0
+            ? (isUk
+                ? "Я помітив невелику помилку з вибором дієслова/роду — подивись блок виправлень нижче. В іншому речення звучить дуже природно!"
+                : "I noticed a small verb/gender mistake — check the correction card below. Otherwise your sentence sounds very natural!")
+            : (isUk
+                ? "Чудовий запит! Відповідай іспанською повними реченнями, а я підкажу граматику та додам корисні вирази."
+                : "Great prompt! Reply in full Spanish sentences and I will coach your grammar and add useful expressions.");
+
+        return new TutorAgentOutput(
+            Reply: reply,
+            Explanation: explanation,
+            Corrections: corrections,
+            Tips: isUk
+                ? [
+                    "Для розташування використовуй «estar», для постійних характеристик — «ser».",
+                    "Не забувай про початкові знаки «¿» та «¡» у питаннях і вигуках."
+                  ]
+                : [
+                    "Use 'estar' for location/states and 'ser' for identity or permanent traits.",
+                    "Remember opening punctuation '¿' and '¡' for Spanish questions and exclamations."
+                  ],
+            UsefulVocabulary:
+            [
+                new TutorVocabItemDto(
+                    "por supuesto",
+                    isUk ? "звісно / звичайно" : "of course",
+                    "¡Por supuesto, podemos practicar hoy!"),
+                new TutorVocabItemDto(
+                    "sin embargo",
+                    isUk ? "проте / однак" : "however",
+                    "Estudio mucho; sin embargo, quiero hablar más.")
+            ],
+            FollowUpPrompts:
+            [
+                "¿Puedes explicar la diferencia entre ser y estar?",
+                "Hoy fui al café y pedí un té con limón.",
+                "Quiero practicar frases para viajar a Madrid."
+            ]);
+    }
+
+    private static ExerciseGeneratorAgentOutput BuildDeterministicExerciseSet(string userPrompt, string topic, bool isUk)
+    {
+        var countMatch = ExerciseCountRegex().Match(userPrompt);
+        var count = countMatch.Success && int.TryParse(countMatch.Groups[1].Value, out var parsed)
+            ? Math.Clamp(parsed, 1, 10)
+            : 5;
+
+        var typeMatch = ExerciseTypeRegex().Match(userPrompt);
+        var requestedType = typeMatch.Success ? typeMatch.Groups[1].Value : "Mixed";
+        var isMixed = string.Equals(requestedType, "Mixed", StringComparison.OrdinalIgnoreCase);
+
+        string[] cycle = ["MultipleChoice", "FillInBlank", "TrueFalse", "Translation", "WordOrder"];
+        var items = new List<GeneratedExerciseItemOutput>(count);
+
+        for (var i = 0; i < count; i++)
+        {
+            var itemType = isMixed ? cycle[i % cycle.Length] : requestedType;
+            var n = i + 1;
+            items.Add(itemType switch
+            {
+                "FillInBlank" => new GeneratedExerciseItemOutput(
+                    ExerciseType: "FillInBlank",
+                    Difficulty: "Medium",
+                    Prompt: isUk
+                        ? $"({topic} #{n}) Заповніть пропуск правильною формою дієслова:"
+                        : $"({topic} #{n}) Fill in the blank with the right verb form:",
+                    Hint: isUk ? "Зверніть увагу на особу «yo»." : "Pay attention to the first-person singular 'yo'.",
+                    Explanation: isUk
+                        ? "Для «yo» у теперішньому часі дієслово «hablar» має форму «hablo»."
+                        : "For 'yo' in present tense, 'hablar' conjugates as 'hablo'.",
+                    Sentence: "Yo ___ español cada día.",
+                    AcceptedBlanks: [["hablo"]]),
+
+                "TrueFalse" => new GeneratedExerciseItemOutput(
+                    ExerciseType: "TrueFalse",
+                    Difficulty: "Easy",
+                    Prompt: isUk
+                        ? $"({topic} #{n}) Визначте, чи правильне твердження:"
+                        : $"({topic} #{n}) Decide whether the statement is true or false:",
+                    Hint: isUk ? "Згадайте правило вживання «estar»." : "Recall when 'estar' is used.",
+                    Explanation: isUk
+                        ? "Так! Для розташування в іспанській вживається «estar»."
+                        : "Correct! Physical location in Spanish uses 'estar'.",
+                    Statement: isUk
+                        ? "Для опису місцезнаходження в іспанській мові використовується дієслово «estar»."
+                        : "In Spanish, physical location is expressed with the verb 'estar'.",
+                    CorrectBool: true),
+
+                "Translation" => new GeneratedExerciseItemOutput(
+                    ExerciseType: "Translation",
+                    Difficulty: "Medium",
+                    Prompt: isUk
+                        ? $"({topic} #{n}) Перекладіть речення іспанською:"
+                        : $"({topic} #{n}) Translate the sentence into Spanish:",
+                    Hint: isUk ? "Ввічливе «будь ласка» — «por favor»." : "Polite 'please' is 'por favor'.",
+                    Explanation: isUk
+                        ? "Правильний варіант: «Un café con leche, por favor.»"
+                        : "Natural translation: 'Un café con leche, por favor.'",
+                    SourceText: isUk ? "Каву з молоком, будь ласка." : "A coffee with milk, please.",
+                    Direction: "InstructionToTarget",
+                    AcceptedTranslations: ["Un café con leche, por favor", "Un café con leche, por favor."]),
+
+                "WordOrder" => new GeneratedExerciseItemOutput(
+                    ExerciseType: "WordOrder",
+                    Difficulty: "Medium",
+                    Prompt: isUk
+                        ? $"({topic} #{n}) Складіть правильне речення зі слів:"
+                        : $"({topic} #{n}) Arrange the words into a correct Spanish sentence:",
+                    Hint: isUk ? "Почніть із «Me»." : "Start with 'Me'.",
+                    Explanation: isUk
+                        ? "Правильний порядок слів: «Me gusta aprender español»."
+                        : "Correct word order: 'Me gusta aprender español'.",
+                    OrderedTokens: ["Me", "gusta", "aprender", "español"],
+                    ShuffledTokens: ["español", "gusta", "Me", "aprender"]),
+
+                _ => new GeneratedExerciseItemOutput(
+                    ExerciseType: "MultipleChoice",
+                    Difficulty: "Easy",
+                    Prompt: isUk
+                        ? $"({topic} #{n}) Оберіть правильну форму: «Nosotros ___ en Madrid.»"
+                        : $"({topic} #{n}) Choose the correct form: \"Nosotros ___ en Madrid.\"",
+                    Hint: isUk ? "Місцезнаходження + множина «nosotros»." : "Location + 'nosotros' plural.",
+                    Explanation: isUk
+                        ? "Для розташування використовується «estar», а для «nosotros» — «estamos»."
+                        : "Location takes 'estar', and for 'nosotros' it is 'estamos'.",
+                    Options: ["somos", "estamos", "son", "están"],
+                    CorrectIndex: 1)
+            });
+        }
+
+        return new ExerciseGeneratorAgentOutput(items);
+    }
+
+    private static RoleplayTurnOutput BuildDeterministicRoleplayTurn(string userPrompt, string learnerTurn, bool isUk)
+    {
+        var lower = learnerTurn.ToLowerInvariant();
+        var completed = new List<string>();
+        var isRestaurant = userPrompt.Contains("SCENARIO_ID=restaurant-madrid", StringComparison.OrdinalIgnoreCase);
+        var isHotel = userPrompt.Contains("SCENARIO_ID=hotel-checkin", StringComparison.OrdinalIgnoreCase);
+        var isCafe = userPrompt.Contains("SCENARIO_ID=cafe-smalltalk", StringComparison.OrdinalIgnoreCase);
+
+        if (isRestaurant)
+        {
+            if (lower.Contains("hola") || lower.Contains("buenas") || lower.Contains("agua") || lower.Contains("café") || lower.Contains("vino") || lower.Contains("bebida"))
+                completed.Add("greet");
+            if (lower.Contains("paella") || lower.Contains("tapas") || lower.Contains("tortilla") || lower.Contains("quiero") || lower.Contains("quisiera") || lower.Contains("pedir") || lower.Contains("plato") || lower.Contains("comer"))
+                completed.Add("order");
+            if (lower.Contains("cuenta") || lower.Contains("pagar") || lower.Contains("tarjeta"))
+                completed.Add("bill");
+        }
+        else if (isHotel)
+        {
+            if (lower.Contains("reserva") || lower.Contains("nombre") || lower.Contains("llamo") || lower.Contains("habitación"))
+                completed.Add("confirm");
+            if (lower.Contains("desayuno") || lower.Contains("hora") || lower.Contains("piscina"))
+                completed.Add("breakfast");
+            if (lower.Contains("wifi") || lower.Contains("wi-fi") || lower.Contains("contraseña") || lower.Contains("salida") || lower.Contains("check-out"))
+                completed.Add("wifi");
+        }
+        else if (isCafe)
+        {
+            if (lower.Contains("llamo") || lower.Contains("soy de") || lower.Contains("hola"))
+                completed.Add("intro");
+            if (lower.Contains("gusta") || lower.Contains("tiempo libre") || lower.Contains("música") || lower.Contains("leer") || lower.Contains("viajar"))
+                completed.Add("hobby");
+            if (lower.Contains("?") || lower.Contains("y tú") || lower.Contains("qué te"))
+                completed.Add("question");
+        }
+        else
+        {
+            if (lower.Contains("dolor") || lower.Contains("duele") || lower.Contains("tos") || lower.Contains("fiebre") || lower.Contains("días"))
+                completed.Add("symptoms");
+            if (lower.Contains("alerg") || lower.Contains("temperatura") || lower.Contains("no tengo"))
+                completed.Add("allergies");
+            if (lower.Contains("pastilla") || lower.Contains("medicamento") || lower.Contains("dosis") || lower.Contains("receta") || lower.Contains("cuántas"))
+                completed.Add("prescription");
+        }
+
+        string reply;
+        if (isRestaurant && completed.Contains("bill"))
+        {
+            reply = "¡Por supuesto! Aquí tiene la cuenta: son 24 euros. ¿Prefiere pagar con tarjeta o en efectivo? ¡Muchas gracias por su visita!";
+        }
+        else if (isRestaurant && completed.Contains("order"))
+        {
+            reply = "¡Excelente elección! Nuestra paella está deliciosa hoy. Se la traigo enseguida. ¿Desea algo más o le traigo la cuenta cuando termine?";
+        }
+        else if (isRestaurant)
+        {
+            reply = "¡Muy bien! Enseguida le traigo la bebida. ¿Ya sabe qué plato principal desea pedir?";
+        }
+        else if (isHotel)
+        {
+            reply = "¡Perfecto! Aquí tiene la llave de la habitación 304. El desayuno es de 7:30 a 10:30 y la clave del Wi-Fi es Sol2026. ¿Necesita algo más?";
+        }
+        else if (isCafe)
+        {
+            reply = "¡Qué interesante! A mí también me encanta conocer gente nueva y explorar la ciudad los fines de semana. ¿Qué te gusta hacer en tu tiempo libre?";
+        }
+        else
+        {
+            reply = "Entiendo perfectamente. Voy a recetarle un jarabe cada ocho horas durante cinco días y mucho descanso. ¿Tiene alguna alergia a medicamentos?";
+        }
+
+        var corrections = new List<TutorCorrectionDto>();
+        if (lower.Contains("soy en"))
+        {
+            corrections.Add(new TutorCorrectionDto(
+                "soy en",
+                "estoy en",
+                isUk ? "Для місця розташування вживаємо «estar»." : "Use 'estar' for physical location."));
+        }
+
+        return new RoleplayTurnOutput(
+            Reply: reply,
+            Explanation: isUk
+                ? "Чудова репліка в межах сценарію! Продовжуйте діалог іспанською, щоб закрити всі місії."
+                : "Great in-character turn! Keep the conversation flowing in Spanish to complete all missions.",
+            Corrections: corrections,
+            Tips: isUk
+                ? ["Використовуйте «Quisiera...» або «¿Me podría traer...?» для ввічливого прохання."]
+                : ["Use 'Quisiera...' or '¿Me podría traer...?' for polite requests."],
+            CompletedMissionIds: completed,
+            FollowUpPrompts: isRestaurant
+                ? ["Quisiera una paella de verduras, por favor.", "¿Me podría traer la cuenta, por favor?"]
+                : ["Muchas gracias, todo está muy claro.", "¿A qué hora empieza mañana?"]);
+    }
+
+    private static RoleplayFinishAgentOutput BuildDeterministicRoleplaySummary(string userPrompt, string transcript, bool isUk)
+    {
+        var hasMultipleMissions = userPrompt.Contains("bill", StringComparison.OrdinalIgnoreCase)
+            || userPrompt.Contains("wifi", StringComparison.OrdinalIgnoreCase)
+            || userPrompt.Contains("question", StringComparison.OrdinalIgnoreCase)
+            || userPrompt.Contains("prescription", StringComparison.OrdinalIgnoreCase);
+
+        var score = hasMultipleMissions ? 92 : 78;
+        return new RoleplayFinishAgentOutput(
+            OverallScore: score,
+            GoalAchieved: hasMultipleMissions,
+            StrongPhrases:
+            [
+                "Quisiera pedir el plato del día, por favor.",
+                "¿Me podría traer la cuenta, por favor?"
+            ],
+            ImprovementTips: isUk
+                ? [
+                    "Додавайте ввічливі формули на початку прохання («Disculpe», «Por favor»).",
+                    "Використовуйте повні речення для уточнення деталей замовлення."
+                  ]
+                : [
+                    "Add polite openers like 'Disculpe' and 'Por favor' to sound more natural.",
+                    "Use complete sentences when clarifying details."
+                  ],
+            NextStepHint: isUk
+                ? "Спробуйте сценарій рівня A2 («Заселення в готель»), щоб закріпити запитання про час та умови."
+                : "Try the A2 Hotel Check-in scenario next to practice asking practical travel questions.");
+    }
+
+    private static WritingCoachAgentOutput BuildDeterministicWritingReview(string sourceText, bool isUk)
+    {
+        var annotations = new List<RawWritingAnnotation>();
+        var corrected = sourceText;
+
+        // Specific #89 acceptance case: "Ayer voy" -> highlight "voy", explain preterite "fui"
+        var ayerVoyIdx = sourceText.IndexOf("Ayer voy", StringComparison.OrdinalIgnoreCase);
+        if (ayerVoyIdx >= 0)
+        {
+            var voyStart = ayerVoyIdx + 5;
+            annotations.Add(new RawWritingAnnotation(
+                Start: voyStart,
+                Length: 3,
+                OriginalText: sourceText.Substring(voyStart, 3),
+                Category: "grammar",
+                Replacement: "fui",
+                Explanation: isUk
+                    ? "Слово «Ayer» (учора) вказує на завершену дію в минулому, тому замість теперішнього часу «voy» потрібен Pretérito Indefinido — «fui»."
+                    : "'Ayer' (yesterday) marks a completed past action, so use the preterite 'fui' instead of present tense 'voy'."));
+            corrected = corrected.Replace("Ayer voy", "Ayer fui", StringComparison.OrdinalIgnoreCase);
+        }
+
+        var soyEnIdx = sourceText.IndexOf("soy en", StringComparison.OrdinalIgnoreCase);
+        if (soyEnIdx >= 0)
+        {
+            annotations.Add(new RawWritingAnnotation(
+                Start: soyEnIdx,
+                Length: 6,
+                OriginalText: sourceText.Substring(soyEnIdx, 6),
+                Category: "grammar",
+                Replacement: "estoy en",
+                Explanation: isUk
+                    ? "Для місця перебування в іспанській вживається дієслово «estar» («estoy en»), а не «ser»."
+                    : "Physical location in Spanish requires 'estar' ('estoy en'), not 'ser'."));
+            corrected = corrected.Replace("soy en", "estoy en", StringComparison.OrdinalIgnoreCase);
+        }
+
+        var cafeIdx = sourceText.IndexOf("cafe", StringComparison.OrdinalIgnoreCase);
+        if (cafeIdx >= 0 && !sourceText.Contains("café", StringComparison.OrdinalIgnoreCase))
+        {
+            annotations.Add(new RawWritingAnnotation(
+                Start: cafeIdx,
+                Length: 4,
+                OriginalText: sourceText.Substring(cafeIdx, 4),
+                Category: "spelling",
+                Replacement: "café",
+                Explanation: isUk
+                    ? "Слово «café» закінчується на голосний із наголосом на останньому складі, тому обов’язково ставиться тильда (é)."
+                    : "'café' is stressed on the final vowel, so it requires a written accent mark (é)."));
+            corrected = corrected.Replace("cafe", "café", StringComparison.OrdinalIgnoreCase);
+        }
+
+        var muyBuenoIdx = sourceText.IndexOf("muy bueno", StringComparison.OrdinalIgnoreCase);
+        if (muyBuenoIdx >= 0)
+        {
+            annotations.Add(new RawWritingAnnotation(
+                Start: muyBuenoIdx,
+                Length: 9,
+                OriginalText: sourceText.Substring(muyBuenoIdx, 9),
+                Category: "style",
+                Replacement: "excelente",
+                Explanation: isUk
+                    ? "Для більш виразного стилю можна замінити базове «muy bueno» на «excelente» або «delicioso»."
+                    : "For richer style, consider upgrading basic 'muy bueno' to 'excelente' or 'delicioso'."));
+        }
+
+        var penalty = Math.Min(30, annotations.Count * 8);
+        var overall = Math.Max(65, 94 - penalty);
+        var grammar = Math.Max(60, 95 - annotations.Count(a => a.Category == "grammar") * 12);
+        var spelling = Math.Max(70, 95 - annotations.Count(a => a.Category == "spelling") * 10);
+
+        return new WritingCoachAgentOutput(
+            CorrectedText: corrected,
+            OverallScore: overall,
+            GrammarScore: grammar,
+            VocabularyScore: 86,
+            CoherenceScore: 88,
+            StyleScore: spelling,
+            SummaryFeedback: annotations.Count > 0
+                ? (isUk
+                    ? $"Гарна робота! Текст зрозумілий і логічний. Я знайшов {annotations.Count} фрагмент(и), які варто підправити — натисніть на підсвічені слова, щоб побачити пояснення."
+                    : $"Nice work! Your message is clear and easy to follow. I found {annotations.Count} span(s) to improve — click any highlighted fragment to view the explanation.")
+                : (isUk
+                    ? "Чудовий текст іспанською! Граматика та орфографія виглядають дуже впевнено."
+                    : "Great Spanish writing! Your grammar and spelling look very solid."),
+            Annotations: annotations);
     }
 
     private static TranslationAgentOutput BuildDeterministicTranslation(
