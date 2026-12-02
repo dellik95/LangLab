@@ -29,7 +29,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: cd-${{ inputs.environment || 'dev' }}
+  group: cd-azure-deploy
   cancel-in-progress: false
 
 jobs:

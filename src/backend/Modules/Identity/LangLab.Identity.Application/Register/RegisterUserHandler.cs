@@ -32,9 +32,16 @@ public sealed record ActivationEmailOutboxPayload(
     string RawToken,
     DateTimeOffset ExpiresAtUtc);
 
+public sealed class RegistrationPolicy
+{
+    public const string SectionName = "Registration";
+    public bool RequireEmailVerification { get; init; } = true;
+}
+
 public interface IRegistrationRepository
 {
     Task<bool> ExistsByNormalizedEmailAsync(string normalizedEmail, CancellationToken cancellationToken = default);
+    Task<bool> TryPersistNewUserAsync(User user, CancellationToken cancellationToken = default);
     Task<bool> TryPersistNewUserWithOutboxAsync(
         User user,
         SecurityToken verificationToken,
@@ -85,11 +92,17 @@ public sealed class RegisterUserHandler(
     IRegistrationRepository repository,
     IPasswordHasherService passwordHasher,
     ICryptoTokenService cryptoTokenService,
-    IClock clock)
+    IClock clock,
+    RegistrationPolicy? policy = null)
 {
     public const string AcceptedStatus = "Accepted";
+    public const string ActivatedStatus = "Active";
     public const string NeutralAcceptedMessage =
         "If this email can be registered, an activation message has been queued.";
+    public const string ImmediateActivationMessage =
+        "Your account is active and ready. You can sign in now.";
+
+    private readonly RegistrationPolicy _policy = policy ?? new RegistrationPolicy();
 
     public async Task<Outcome<RegisterAcceptedResponse>> HandleAsync(
         RegisterUserRequest request,
@@ -118,7 +131,9 @@ public sealed class RegisterUserHandler(
         var exists = await repository.ExistsByNormalizedEmailAsync(email.Normalized, cancellationToken);
         if (exists)
         {
-            return new RegisterAcceptedResponse(AcceptedStatus, NeutralAcceptedMessage);
+            return _policy.RequireEmailVerification
+                ? new RegisterAcceptedResponse(AcceptedStatus, NeutralAcceptedMessage)
+                : new RegisterAcceptedResponse(ActivatedStatus, ImmediateActivationMessage);
         }
 
         var nowUtc = clock.UtcNow;
@@ -133,6 +148,13 @@ public sealed class RegisterUserHandler(
         var ipHash = cryptoTokenService.ComputeSha256Hex(string.IsNullOrWhiteSpace(clientIpAddress) ? "unknown" : clientIpAddress);
         user.RecordConsent(ConsentDocumentType.Privacy, request.AcceptedPrivacyVersion, nowUtc, ipHash);
         user.RecordConsent(ConsentDocumentType.Terms, request.AcceptedTermsVersion, nowUtc, ipHash);
+
+        if (!_policy.RequireEmailVerification)
+        {
+            user.ConfirmEmail(nowUtc);
+            _ = await repository.TryPersistNewUserAsync(user, cancellationToken);
+            return new RegisterAcceptedResponse(ActivatedStatus, ImmediateActivationMessage);
+        }
 
         var rawToken = cryptoTokenService.GenerateOpaqueToken();
         var tokenHash = cryptoTokenService.ComputeSha256Hex(rawToken);

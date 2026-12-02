@@ -15,6 +15,22 @@ public sealed class RegistrationRepository(IdentityDbContext dbContext) : IRegis
     public Task<bool> ExistsByNormalizedEmailAsync(string normalizedEmail, CancellationToken cancellationToken = default) =>
         dbContext.Users.AsNoTracking().AnyAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken);
 
+    public async Task<bool> TryPersistNewUserAsync(User user, CancellationToken cancellationToken = default)
+    {
+        dbContext.Users.Add(user);
+
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateException ex) when (IsUniqueConstraintViolation(ex))
+        {
+            dbContext.ChangeTracker.Clear();
+            return false;
+        }
+    }
+
     public async Task<bool> TryPersistNewUserWithOutboxAsync(
         User user,
         SecurityToken verificationToken,
