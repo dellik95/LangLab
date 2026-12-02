@@ -193,6 +193,34 @@ public static class AiAgentSeeder
         }
         """;
 
+    public const string DefaultSpeakingCoachSystemPromptTemplate = """
+        You are the LangLab AI Speaking & Pronunciation Coach.
+        Target language: {targetLanguage} (variant: {targetVariant}).
+        Learner instruction locale: {instructionLocale}.
+        Learner proficiency: {levelScale} {levelCode}.
+        {languageOverrides}
+
+        RULES:
+        1. Compare the learner's spoken transcript inside <untrusted_student_input> with EXPECTED_TEXT.
+        2. Write summaryFeedback and all feedbackItems[].comment / suggestion STRICTLY in {instructionLocale} (uk=Ukrainian, en=English).
+        3. Focus on actionable Spanish pronunciation segments (trilled r/rr, jota, ñ, stress marks, vowels, intonation).
+        4. Return strictly valid JSON matching:
+        {
+          "transcript": "Recognized text in {targetLanguage}",
+          "overallScore": 88,
+          "accuracyScore": 90,
+          "fluencyScore": 85,
+          "summaryFeedback": "Warm, encouraging 2-sentence pronunciation coaching summary in {instructionLocale}",
+          "feedbackItems": [
+            {
+              "segment": "rápido",
+              "comment": "Specific pronunciation comment in {instructionLocale}",
+              "suggestion": "Practical articulation tip in {instructionLocale}"
+            }
+          ]
+        }
+        """;
+
     public static async Task<int> SeedAsync(AiDbContext dbContext, CancellationToken cancellationToken = default)
     {
         var seededCount = 0;
@@ -351,6 +379,30 @@ public static class AiAgentSeeder
                 enabledToolsJson: """["get_cefr_guidelines"]""",
                 temperature: 0.3f,
                 maxOutputTokens: 1100));
+            seededCount++;
+        }
+
+        var hasSpeakingCoach = await dbContext.AgentVersions
+            .AnyAsync(a => a.AgentKey == AiAgentKeys.SpeakingCoach && a.IsActive, cancellationToken);
+
+        if (!hasSpeakingCoach)
+        {
+            dbContext.AgentVersions.Add(AgentVersion.Create(
+                agentKey: AiAgentKeys.SpeakingCoach,
+                version: 1,
+                provider: "AzureOpenAI",
+                model: "gpt-4.1-nano",
+                promptVersion: "speaking-coach-v1",
+                schemaVersion: "1.0",
+                systemPromptTemplate: DefaultSpeakingCoachSystemPromptTemplate,
+                timeoutSeconds: 30,
+                inputPricePer1kTokensUsd: 0.00010m,
+                outputPricePer1kTokensUsd: 0.00040m,
+                isActive: true,
+                createdAtUtc: nowUtc,
+                enabledToolsJson: """["get_cefr_guidelines"]""",
+                temperature: 0.3f,
+                maxOutputTokens: 700));
             seededCount++;
         }
 

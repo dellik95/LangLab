@@ -8,6 +8,7 @@ import {
   AiQuotaSummaryDto,
   AiReportDto,
   CreateAiConversationRequest,
+  CreateSpeechAttemptRequest,
   CreateWritingReviewRequest,
   ExerciseSetDetailDto,
   ExerciseSetSummaryDto,
@@ -20,6 +21,9 @@ import {
   SendRoleplayMessageResponse,
   SendTutorMessageRequest,
   SendTutorMessageResponse,
+  SpeakingPromptDto,
+  SpeechAttemptDto,
+  SpeechAttemptSummaryDto,
   StartExerciseSetResponse,
   StartRoleplayRequest,
   StudyPlanItemDto,
@@ -192,6 +196,30 @@ export class AiApiService {
       `${API_ROUTES.meStudyPlans}/items/${encodeURIComponent(itemId)}/toggle`,
       {},
     );
+  }
+
+  // --- AI Speaking Coach / Pronunciation (#90 [AI3]) ---
+
+  listSpeakingPrompts(language = 'es', locale = 'uk'): Observable<readonly SpeakingPromptDto[]> {
+    const params = new HttpParams().set('language', language).set('locale', locale);
+    return this.http.get<readonly SpeakingPromptDto[]>(`${API_ROUTES.aiSpeechAttempts}/prompts`, { params });
+  }
+
+  listSpeechAttempts(limit = 20): Observable<readonly SpeechAttemptSummaryDto[]> {
+    const params = new HttpParams().set('limit', String(limit));
+    return this.http.get<readonly SpeechAttemptSummaryDto[]>(API_ROUTES.aiSpeechAttempts, { params });
+  }
+
+  createSpeechAttempt(request: CreateSpeechAttemptRequest): Observable<SpeechAttemptDto> {
+    return this.http.post<SpeechAttemptDto>(API_ROUTES.aiSpeechAttempts, request);
+  }
+
+  getSpeechAttempt(attemptId: string): Observable<SpeechAttemptDto> {
+    return this.http.get<SpeechAttemptDto>(`${API_ROUTES.aiSpeechAttempts}/${encodeURIComponent(attemptId)}`);
+  }
+
+  deleteSpeechAttemptAudio(attemptId: string): Observable<SpeechAttemptDto> {
+    return this.http.delete<SpeechAttemptDto>(`${API_ROUTES.aiSpeechAttempts}/${encodeURIComponent(attemptId)}/audio`);
   }
 
   // --- Quota & Safety (#38, #115) ---
