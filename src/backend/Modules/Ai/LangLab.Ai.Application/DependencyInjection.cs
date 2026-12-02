@@ -1,8 +1,12 @@
 using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
+using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Application.Tutor;
+using LangLab.Ai.Application.Writing;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LangLab.Ai.Application;
@@ -15,6 +19,10 @@ public static class DependencyInjection
         services.AddSingleton<IAiContentModerator, RuleBasedAiContentModerator>();
         services.AddScoped<IAgentRunner, AgentRunner>();
         services.AddScoped<ContextualTranslatorHandler>();
+        services.AddScoped<AiTutorHandler>();
+        services.AddScoped<ExerciseGeneratorHandler>();
+        services.AddScoped<AiRoleplayHandler>();
+        services.AddScoped<AiWritingReviewHandler>();
         services.AddScoped<AiSafetyReportHandler>();
         return services;
     }

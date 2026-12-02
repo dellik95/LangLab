@@ -43,8 +43,10 @@
     </ll-stat-card>
   </div>
 
-  <!-- Smart Mistakes Review 3-min Micro-Session Card (#123 [UX02], shown when active mistakes >= 3) -->
-  <ll-dashboard-mistakes-card [targetLanguage]="activeLanguage()" />
+  <!-- Smart Mistakes Review 3-min Micro-Session Card (#123 [UX02], shown when entitled & active mistakes >= 3) -->
+  @if (session.hasPracticeUnlimited()) {
+    <ll-dashboard-mistakes-card [targetLanguage]="activeLanguage()" />
+  }
 
   <!-- 2-Column Middle Row: Continue Learning Hero (8 cols) + Live 7-Day Activity Chart (4 cols) -->
   <div class="grid gap-5 lg:grid-cols-12 items-stretch">

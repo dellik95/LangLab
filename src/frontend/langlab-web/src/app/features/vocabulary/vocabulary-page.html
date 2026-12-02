@@ -55,15 +55,17 @@
       />
     }
     @case ('flashcards') {
-      <ll-vocabulary-flashcards-tab
-        [activeLanguage]="activeLanguage()"
-        [dueQueue]="dueQueue()"
-        [loading]="dueQueueResource.isLoading()"
-        (sessionCompleted)="refreshTick.set(refreshTick() + 1)"
-        (switchToDictionary)="onTabChange('dictionary')"
-        (importStarterRequested)="onImportStarterPack()"
-        (errorOccurred)="onError($event)"
-      />
+      @if (sessionStore.hasSrsFlashcards()) {
+        <ll-vocabulary-flashcards-tab
+          [activeLanguage]="activeLanguage()"
+          [dueQueue]="dueQueue()"
+          [loading]="dueQueueResource.isLoading()"
+          (sessionCompleted)="refreshTick.set(refreshTick() + 1)"
+          (switchToDictionary)="onTabChange('dictionary')"
+          (importStarterRequested)="onImportStarterPack()"
+          (errorOccurred)="onError($event)"
+        />
+      }
     }
     @case ('lists') {
       <ll-vocabulary-lists-tab
