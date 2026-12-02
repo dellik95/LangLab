@@ -227,3 +227,140 @@ export interface StartExerciseSetResponse {
   readonly itemCount: number;
   readonly reusedExistingSession: boolean;
 }
+
+// --- AI Roleplay (#88 [AI1]) ---
+
+export interface RoleplayMissionDto {
+  readonly id: string;
+  readonly label: string;
+  readonly completed: boolean;
+}
+
+export interface RoleplayScenarioDto {
+  readonly id: string;
+  readonly version: number;
+  readonly targetLanguage: string;
+  readonly levelCode: string;
+  readonly title: string;
+  readonly description: string;
+  readonly studentRole: string;
+  readonly agentRole: string;
+  readonly goal: string;
+  readonly openingLine: string;
+  readonly missions: readonly RoleplayMissionDto[];
+}
+
+export interface StartRoleplayRequest {
+  readonly scenarioId: string;
+  readonly instructionLocale?: string;
+}
+
+export interface SendRoleplayMessageRequest {
+  readonly content: string;
+  readonly clientMessageId: string;
+}
+
+export interface RoleplaySummaryDto {
+  readonly overallScore: number;
+  readonly goalAchieved: boolean;
+  readonly strongPhrases: readonly string[];
+  readonly improvementTips: readonly string[];
+  readonly nextStepHint: string;
+  readonly completedMissionIds: readonly string[];
+}
+
+export interface RoleplaySessionSummaryDto {
+  readonly id: string;
+  readonly scenarioId: string;
+  readonly scenarioVersion: number;
+  readonly scenarioTitle: string;
+  readonly conversationId: string;
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly levelCode: string;
+  readonly status: 'Active' | 'Completed';
+  readonly completedMissionCount: number;
+  readonly totalMissionCount: number;
+  readonly createdAtUtc: string;
+  readonly updatedAtUtc: string;
+  readonly finishedAtUtc: string | null;
+}
+
+export interface RoleplaySessionDetailDto {
+  readonly id: string;
+  readonly scenario: RoleplayScenarioDto;
+  readonly conversationId: string;
+  readonly status: 'Active' | 'Completed';
+  readonly missions: readonly RoleplayMissionDto[];
+  readonly messages: readonly AiMessageDto[];
+  readonly summary: RoleplaySummaryDto | null;
+  readonly createdAtUtc: string;
+  readonly updatedAtUtc: string;
+  readonly finishedAtUtc: string | null;
+}
+
+export interface SendRoleplayMessageResponse {
+  readonly session: RoleplaySessionDetailDto;
+  readonly userMessage: AiMessageDto;
+  readonly assistantMessage: AiMessageDto;
+  readonly fromIdempotentCache: boolean;
+}
+
+// --- AI Writing Review (#89 [AI2]) ---
+
+export type WritingType = 'essay' | 'email' | 'message' | 'story';
+export type WritingAnnotationCategory = 'grammar' | 'spelling' | 'vocabulary' | 'style';
+
+export interface WritingAnnotationDto {
+  readonly start: number;
+  readonly length: number;
+  readonly originalText: string;
+  readonly category: WritingAnnotationCategory;
+  readonly replacement: string;
+  readonly explanation: string;
+}
+
+export interface CreateWritingReviewRequest {
+  readonly sourceText: string;
+  readonly targetLanguage?: string;
+  readonly instructionLocale?: string;
+  readonly levelCode?: string;
+  readonly writingType?: WritingType;
+  readonly sourceVersion?: number;
+  readonly requestId?: string;
+}
+
+export interface WritingReviewSummaryDto {
+  readonly id: string;
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly levelCode: string;
+  readonly writingType: string;
+  readonly sourceVersion: number;
+  readonly textPreview: string;
+  readonly overallScore: number;
+  readonly annotationCount: number;
+  readonly createdAtUtc: string;
+}
+
+export interface WritingReviewDto {
+  readonly id: string;
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly levelCode: string;
+  readonly writingType: string;
+  readonly sourceText: string;
+  readonly sourceVersion: number;
+  readonly correctedText: string;
+  readonly overallScore: number;
+  readonly grammarScore: number;
+  readonly vocabularyScore: number;
+  readonly coherenceScore: number;
+  readonly styleScore: number;
+  readonly summaryFeedback: string;
+  readonly annotations: readonly WritingAnnotationDto[];
+  readonly promptVersion: string;
+  readonly model: string;
+  readonly traceId: string;
+  readonly createdAtUtc: string;
+}

@@ -55,3 +55,9 @@ public enum GeneratedExerciseReviewStatus
     Approved = 2,
     Rejected = 3
 }
+
+public enum RoleplaySessionStatus
+{
+    Active = 0,
+    Completed = 1
+}

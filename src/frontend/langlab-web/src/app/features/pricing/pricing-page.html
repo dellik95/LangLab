@@ -1,0 +1,315 @@
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+  <!-- Hero Header (matches pricing-en.png) -->
+  <header class="text-center max-w-2xl mx-auto space-y-4">
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+      {{ 'pricing.title' | t }}
+    </h1>
+    <p class="text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed">
+      {{ 'pricing.subtitle' | t }}
+    </p>
+
+    <!-- Billing Cycle Toggle (WCAG AA aria-pressed) -->
+    <div
+      class="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1.5 shadow-xs mt-2"
+      role="group"
+      [attr.aria-label]="'pricing.billingCycleLabel' | t"
+    >
+      <button
+        type="button"
+        (click)="setBillingCycle('monthly')"
+        [attr.aria-pressed]="billingCycle() === 'monthly'"
+        [class]="
+          billingCycle() === 'monthly'
+            ? 'rounded-full bg-[var(--color-primary)] px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-colors cursor-pointer'
+            : 'rounded-full px-5 py-2 text-xs sm:text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer'
+        "
+      >
+        {{ 'pricing.monthly' | t }}
+      </button>
+
+      <button
+        type="button"
+        (click)="setBillingCycle('annual')"
+        [attr.aria-pressed]="billingCycle() === 'annual'"
+        [class]="
+          billingCycle() === 'annual'
+            ? 'inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-colors cursor-pointer'
+            : 'inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs sm:text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer'
+        "
+      >
+        <span>{{ 'pricing.annual' | t }}</span>
+        <span
+          [class]="
+            billingCycle() === 'annual'
+              ? 'rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold text-white'
+              : 'rounded-full bg-[var(--color-accent-warm-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--color-accent-warm-text)]'
+          "
+        >
+          {{ 'pricing.save20' | t }}
+        </span>
+      </button>
+    </div>
+  </header>
+
+  @if (requestedFeature()) {
+    <div class="max-w-3xl mx-auto">
+      <ll-alert tone="info" [message]="'pricing.featureLockedBanner' | t" />
+    </div>
+  }
+
+  @if (upgradeRequestedPlan(); as plan) {
+    <div class="max-w-3xl mx-auto">
+      <ll-alert
+        tone="info"
+        [message]="plan === 'team' ? ('pricing.teamContactNotice' | t) : ('pricing.checkoutComingSoon' | t)"
+      />
+    </div>
+  }
+
+  <!-- 3 Plan Cards (matches pricing-en.png) -->
+  <div class="grid gap-6 lg:grid-cols-3 items-stretch">
+    <!-- Free Plan -->
+    <article class="flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-7 shadow-xs space-y-6">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span
+            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]"
+            aria-hidden="true"
+          >
+            <ll-icon name="book-open" [size]="20" />
+          </span>
+          @if (isFreeCurrent()) {
+            <ll-badge tone="neutral">{{ 'pricing.currentPlan' | t }}</ll-badge>
+          }
+        </div>
+
+        <div class="space-y-1">
+          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">Free</h2>
+          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+            {{ 'pricing.freeDesc' | t }}
+          </p>
+        </div>
+
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">€0</span>
+          <span class="text-sm text-[var(--color-text-secondary)]">/ {{ 'pricing.perMonth' | t }}</span>
+        </div>
+
+        <ul class="space-y-2.5 text-sm text-[var(--color-text-primary)]">
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.freeBullet1' | t }}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.freeBullet2' | t }}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.freeBullet3' | t }}</span>
+          </li>
+        </ul>
+      </div>
+
+      @if (sessionStore.isAuthenticated()) {
+        <a
+          routerLink="/app"
+          class="inline-flex w-full items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
+        >
+          {{ isFreeCurrent() ? ('pricing.goToApp' | t) : ('pricing.currentPlan' | t) }}
+        </a>
+      } @else {
+        <a
+          routerLink="/auth/register"
+          class="inline-flex w-full items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
+        >
+          {{ 'pricing.startFreeCta' | t }}
+        </a>
+      }
+    </article>
+
+    <!-- Premium Plan (Most Popular — soft warm highlight matching pricing-en.png) -->
+    <article class="relative flex flex-col justify-between rounded-3xl border-2 border-[var(--color-primary)]/40 bg-gradient-to-b from-[var(--color-accent-warm-soft)]/55 via-[var(--color-surface-card)] to-[var(--color-surface-card)] p-7 shadow-md space-y-6">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span
+            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)] text-xl"
+            aria-hidden="true"
+          >
+            👑
+          </span>
+          <span class="rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-bold text-white shadow-xs">
+            {{ isPremiumCurrent() ? ('pricing.currentPlan' | t) : ('pricing.mostPopular' | t) }}
+          </span>
+        </div>
+
+        <div class="space-y-1">
+          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">Premium</h2>
+          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+            {{ 'pricing.premiumDesc' | t }}
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+              {{ premiumPrice() }}
+            </span>
+            <span class="text-sm text-[var(--color-text-secondary)]">/ {{ 'pricing.perMonth' | t }}</span>
+          </div>
+          @if (billingCycle() === 'annual') {
+            <p class="text-xs font-medium text-[var(--color-text-secondary)]">
+              {{ 'pricing.billedAnnuallyPremium' | t }}
+            </p>
+          }
+        </div>
+
+        <ul class="space-y-2.5 text-sm text-[var(--color-text-primary)]">
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.premiumBullet1' | t }}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.premiumBullet2' | t }}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.premiumBullet3' | t }}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.premiumBullet4' | t }}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.premiumBullet5' | t }}</span>
+          </li>
+        </ul>
+      </div>
+
+      @if (isPremiumCurrent() || sessionStore.isAdmin()) {
+        <a
+          routerLink="/app/ai-tutor"
+          class="inline-flex w-full items-center justify-center rounded-xl bg-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white shadow-xs hover:opacity-95 transition-opacity"
+        >
+          {{ 'pricing.openAiTools' | t }}
+        </a>
+      } @else {
+        <button
+          type="button"
+          (click)="onRequestPaidPlan('premium')"
+          class="inline-flex w-full items-center justify-center rounded-xl bg-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white shadow-xs hover:opacity-95 transition-opacity cursor-pointer"
+        >
+          {{ 'pricing.getPremiumCta' | t }}
+        </button>
+      }
+    </article>
+
+    <!-- Team Plan -->
+    <article class="flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-7 shadow-xs space-y-6">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span
+            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]"
+            aria-hidden="true"
+          >
+            <ll-icon name="users" [size]="20" />
+          </span>
+          @if (isTeamCurrent()) {
+            <ll-badge tone="primary">{{ 'pricing.currentPlan' | t }}</ll-badge>
+          }
+        </div>
+
+        <div class="space-y-1">
+          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">Team</h2>
+          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+            {{ 'pricing.teamDesc' | t }}
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+              {{ teamPrice() }}
+            </span>
+            <span class="text-sm text-[var(--color-text-secondary)]">/ {{ 'pricing.perUserMonth' | t }}</span>
+          </div>
+          @if (billingCycle() === 'annual') {
+            <p class="text-xs font-medium text-[var(--color-text-secondary)]">
+              {{ 'pricing.billedAnnuallyTeam' | t }}
+            </p>
+          }
+        </div>
+
+        <ul class="space-y-2.5 text-sm text-[var(--color-text-primary)]">
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.teamBullet1' | t }}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.teamBullet2' | t }}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+            <span>{{ 'pricing.teamBullet3' | t }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <button
+        type="button"
+        (click)="onRequestPaidPlan('team')"
+        class="inline-flex w-full items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
+      >
+        {{ 'pricing.contactUsCta' | t }}
+      </button>
+    </article>
+  </div>
+
+  <!-- EU VAT & Transparency Note -->
+  <p class="text-center text-xs text-[var(--color-text-secondary)]">
+    {{ 'pricing.vatNote' | t }}
+  </p>
+
+  <!-- Detailed Feature Comparison Matrix (WCAG AA semantic table) -->
+  <section class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] overflow-hidden shadow-xs">
+    <div class="px-6 py-5 border-b border-[var(--color-border)]">
+      <h2 class="text-lg font-extrabold text-[var(--color-text-primary)]">
+        {{ 'pricing.compareTitle' | t }}
+      </h2>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)]/70 text-xs uppercase tracking-wider text-[var(--color-text-secondary)]">
+            <th scope="col" class="px-6 py-3.5 font-bold">{{ 'pricing.colFeature' | t }}</th>
+            <th scope="col" class="px-6 py-3.5 font-bold">Free</th>
+            <th scope="col" class="px-6 py-3.5 font-bold text-[var(--color-primary-on-soft)]">Premium</th>
+            <th scope="col" class="px-6 py-3.5 font-bold">Team</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--color-border)]">
+          @for (row of comparisonRows; track row.featureKey) {
+            <tr class="hover:bg-[var(--color-surface-subtle)]/40 transition-colors">
+              <th scope="row" class="px-6 py-4 font-semibold text-[var(--color-text-primary)]">
+                {{ row.featureKey | t }}
+              </th>
+              <td class="px-6 py-4 text-xs sm:text-sm" [class]="row.freeIncluded ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'">
+                {{ row.freeKey | t }}
+              </td>
+              <td class="px-6 py-4 text-xs sm:text-sm font-medium text-[var(--color-text-primary)] bg-[var(--color-primary-soft)]/20">
+                {{ row.premiumKey | t }}
+              </td>
+              <td class="px-6 py-4 text-xs sm:text-sm text-[var(--color-text-primary)]">
+                {{ row.teamKey | t }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

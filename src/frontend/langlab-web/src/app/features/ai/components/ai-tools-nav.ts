@@ -19,6 +19,12 @@ const ALL_AI_TOOLS: readonly AiNavLink[] = [
     entitlementKey: ENTITLEMENT_KEYS.aiTutor,
   },
   {
+    route: '/app/ai/roleplay',
+    labelKey: 'ai.navRoleplay',
+    icon: 'users',
+    entitlementKey: ENTITLEMENT_KEYS.aiRoleplay,
+  },
+  {
     route: '/app/ai/translator',
     labelKey: 'ai.navTranslator',
     icon: 'sparkles',
@@ -29,6 +35,12 @@ const ALL_AI_TOOLS: readonly AiNavLink[] = [
     labelKey: 'ai.navGenerator',
     icon: 'bolt',
     entitlementKey: ENTITLEMENT_KEYS.aiExerciseGenerator,
+  },
+  {
+    route: '/app/ai/writing',
+    labelKey: 'ai.navWriting',
+    icon: 'edit',
+    entitlementKey: ENTITLEMENT_KEYS.aiWritingReview,
   },
 ];
 

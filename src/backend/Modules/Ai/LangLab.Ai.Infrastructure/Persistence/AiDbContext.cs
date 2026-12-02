@@ -19,6 +19,8 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
     public DbSet<AiMessage> AiMessages => Set<AiMessage>();
     public DbSet<GenerationJob> GenerationJobs => Set<GenerationJob>();
     public DbSet<GeneratedExercise> GeneratedExercises => Set<GeneratedExercise>();
+    public DbSet<RoleplaySession> RoleplaySessions => Set<RoleplaySession>();
+    public DbSet<WritingReview> WritingReviews => Set<WritingReview>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
@@ -208,6 +210,40 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.Property(x => x.ReviewStatus).HasConversion<string>().HasMaxLength(32).IsRequired();
 
             entity.HasIndex(x => new { x.JobId, x.Position }).IsUnique();
+        });
+
+        modelBuilder.Entity<RoleplaySession>(entity =>
+        {
+            entity.ToTable("RoleplaySessions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ScenarioId).HasMaxLength(AiLimits.ScenarioIdMaxLength).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.CompletedMissionsJson).IsRequired();
+
+            entity.HasIndex(x => new { x.OwnerUserId, x.UpdatedAtUtc });
+            entity.HasIndex(x => x.ConversationId).IsUnique();
+        });
+
+        modelBuilder.Entity<WritingReview>(entity =>
+        {
+            entity.ToTable("WritingReviews");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.WritingType).HasMaxLength(AiLimits.WritingTypeMaxLength).IsRequired();
+            entity.Property(x => x.SourceText).IsRequired();
+            entity.Property(x => x.CorrectedText).IsRequired();
+            entity.Property(x => x.SummaryFeedback).IsRequired();
+            entity.Property(x => x.AnnotationsJson).IsRequired();
+            entity.Property(x => x.PromptVersion).HasMaxLength(AiLimits.VersionMaxLength).IsRequired();
+            entity.Property(x => x.Model).HasMaxLength(AiLimits.ModelMaxLength).IsRequired();
+            entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength).IsRequired();
+
+            entity.HasIndex(x => new { x.OwnerUserId, x.CreatedAtUtc });
         });
 
         modelBuilder.ConfigureOutboxTables(AiSchema.Name);
