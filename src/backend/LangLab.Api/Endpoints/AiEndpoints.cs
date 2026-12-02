@@ -1,6 +1,7 @@
 using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Safety;
+using LangLab.Ai.Application.Speaking;
 using LangLab.Ai.Application.StudyPlanner;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Application.Tutor;
@@ -51,6 +52,12 @@ public static class AiEndpoints
     public const string GenerateStudyPlanRoute = "/api/me/study-plans/generate";
     public const string AcceptStudyPlanRoute = "/api/me/study-plans/{id:guid}/accept";
     public const string ToggleStudyPlanItemRoute = "/api/me/study-plans/items/{itemId:guid}/toggle";
+
+    // AI Speaking Coach / Pronunciation (#90 [AI3])
+    public const string SpeakingPromptsRoute = "/api/ai/speech-attempts/prompts";
+    public const string SpeechAttemptsRoute = "/api/ai/speech-attempts";
+    public const string SpeechAttemptByIdRoute = "/api/ai/speech-attempts/{id:guid}";
+    public const string SpeechAttemptAudioRoute = "/api/ai/speech-attempts/{id:guid}/audio";
 
     public static IEndpointRouteBuilder MapAiEndpoints(this IEndpointRouteBuilder app)
     {
@@ -760,6 +767,139 @@ public static class AiEndpoints
         .WithName("ToggleStudyPlanItem")
         .WithTags(ApiTags.Ai)
         .Produces<StudyPlanItemDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        // --- AI Speaking Coach / Pronunciation (#90 [AI3]) ---
+
+        app.MapGet(SpeakingPromptsRoute, (
+            string? language,
+            string? locale,
+            AiSpeakingHandler handler) =>
+            Results.Ok(handler.ListPrompts(language, locale)))
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiPronunciation)
+        .WithName("ListAiSpeakingPrompts")
+        .WithTags(ApiTags.Ai)
+        .Produces<IReadOnlyList<SpeakingPromptDto>>(StatusCodes.Status200OK);
+
+        app.MapGet(SpeechAttemptsRoute, async (
+            int? limit,
+            ICurrentUser currentUser,
+            AiSpeakingHandler handler,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var items = await handler.ListAttemptsAsync(userId, limit ?? 20, ct);
+            return Results.Ok(items);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiPronunciation)
+        .WithName("ListAiSpeechAttempts")
+        .WithTags(ApiTags.Ai)
+        .Produces<IReadOnlyList<SpeechAttemptSummaryDto>>(StatusCodes.Status200OK);
+
+        app.MapPost(SpeechAttemptsRoute, async (
+            CreateSpeechAttemptRequest request,
+            ICurrentUser currentUser,
+            AiSpeakingHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
+            var outcome = await handler.CreateAttemptAsync(userId, request, traceId, ct);
+            return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/ai/speech-attempts/{dto.Id}", dto));
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiPronunciation)
+        .WithName("CreateAiSpeechAttempt")
+        .WithTags(ApiTags.Ai)
+        .Produces<SpeechAttemptDto>(StatusCodes.Status201Created)
+        .ProducesProblem(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+
+        app.MapGet(SpeechAttemptByIdRoute, async (
+            Guid id,
+            ICurrentUser currentUser,
+            AiSpeakingHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.GetAttemptAsync(userId, id, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiPronunciation)
+        .WithName("GetAiSpeechAttempt")
+        .WithTags(ApiTags.Ai)
+        .Produces<SpeechAttemptDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        app.MapGet(SpeechAttemptAudioRoute, async (
+            Guid id,
+            ICurrentUser currentUser,
+            AiSpeakingHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.GetAudioAsync(userId, id, ct);
+            if (outcome.Value is SpeechAudioPayload audio)
+            {
+                httpContext.Response.Headers.CacheControl = "private, no-store";
+                return Results.File(audio.Data, audio.ContentType);
+            }
+
+            return outcome.ToHttpResult(httpContext, _ => Results.NoContent());
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiPronunciation)
+        .WithName("GetAiSpeechAttemptAudio")
+        .WithTags(ApiTags.Ai)
+        .Produces(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        app.MapDelete(SpeechAttemptAudioRoute, async (
+            Guid id,
+            ICurrentUser currentUser,
+            AiSpeakingHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.DeleteAudioAsync(userId, id, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiPronunciation)
+        .WithName("DeleteAiSpeechAttemptAudio")
+        .WithTags(ApiTags.Ai)
+        .Produces<SpeechAttemptDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status403Forbidden)
         .ProducesProblem(StatusCodes.Status404NotFound);
 

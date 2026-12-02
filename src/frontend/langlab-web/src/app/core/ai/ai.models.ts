@@ -413,3 +413,71 @@ export interface StudyPlansOverviewDto {
   readonly activePlan: StudyPlanDto | null;
   readonly draftPlan: StudyPlanDto | null;
 }
+
+// --- AI Speaking Coach / Pronunciation (#90 [AI3]) ---
+
+export interface SpeakingPromptDto {
+  readonly id: string;
+  readonly targetLanguage: string;
+  readonly levelCode: string;
+  readonly category: string;
+  readonly targetText: string;
+  readonly translation: string;
+  readonly pronunciationTip: string;
+}
+
+export interface PronunciationFeedbackItemDto {
+  readonly segment: string;
+  readonly comment: string;
+  readonly suggestion: string | null;
+}
+
+export interface CreateSpeechAttemptRequest {
+  readonly expectedText: string;
+  readonly promptId?: string;
+  readonly targetLanguage?: string;
+  readonly instructionLocale?: string;
+  readonly levelCode?: string;
+  readonly consentGranted: boolean;
+  readonly audioBase64?: string | null;
+  readonly audioContentType?: string | null;
+  readonly spokenTranscriptHint?: string | null;
+}
+
+export interface SpeechAttemptSummaryDto {
+  readonly id: string;
+  readonly targetLanguage: string;
+  readonly levelCode: string;
+  readonly expectedText: string;
+  readonly transcript: string;
+  readonly overallScore: number;
+  readonly hasAudio: boolean;
+  readonly status: string;
+  readonly createdAtUtc: string;
+  readonly expiresAtUtc: string;
+}
+
+export interface SpeechAttemptDto {
+  readonly id: string;
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly levelCode: string;
+  readonly promptId: string;
+  readonly expectedText: string;
+  readonly transcript: string;
+  readonly overallScore: number;
+  readonly accuracyScore: number;
+  readonly fluencyScore: number;
+  readonly summaryFeedback: string;
+  readonly feedbackItems: readonly PronunciationFeedbackItemDto[];
+  readonly hasAudio: boolean;
+  readonly audioUrl: string | null;
+  readonly status: string;
+  readonly consentAtUtc: string;
+  readonly createdAtUtc: string;
+  readonly expiresAtUtc: string;
+  readonly audioDeletedAtUtc: string | null;
+  readonly promptVersion: string;
+  readonly model: string;
+  readonly traceId: string;
+}
