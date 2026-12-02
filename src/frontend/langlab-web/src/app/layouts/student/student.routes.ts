@@ -6,6 +6,7 @@ import { AchievementsPage } from '../../features/achievements/achievements-page'
 import { AiTranslatorPage } from '../../features/ai/ai-translator-page';
 import { AiExerciseGeneratorPage } from '../../features/ai/exercise-generator/ai-exercise-generator-page';
 import { AiRoleplayPage } from '../../features/ai/roleplay/ai-roleplay-page';
+import { AiSpeakingPage } from '../../features/ai/speaking/ai-speaking-page';
 import { AiStudyPlanPage } from '../../features/ai/study-plan/ai-study-plan-page';
 import { AiTutorPage } from '../../features/ai/tutor/ai-tutor-page';
 import { AiWritingPage } from '../../features/ai/writing/ai-writing-page';
@@ -104,6 +105,11 @@ export const STUDENT_ROUTES: Routes = [
         path: APP_ROUTES.aiStudyPlan,
         canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTutor)],
         component: AiStudyPlanPage,
+      },
+      {
+        path: APP_ROUTES.aiSpeaking,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiPronunciation)],
+        component: AiSpeakingPage,
       },
       {
         path: APP_ROUTES.vocabulary,

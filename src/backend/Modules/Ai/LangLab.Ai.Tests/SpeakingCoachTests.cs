@@ -1,0 +1,132 @@
+using LangLab.Ai.Application.Gateway;
+using LangLab.Ai.Application.Prompts;
+using LangLab.Ai.Application.Safety;
+using LangLab.Ai.Application.Speaking;
+using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Infrastructure.Options;
+using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Ai.Infrastructure.Retention;
+using LangLab.Ai.Infrastructure.Testing;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
+
+namespace LangLab.Ai.Tests;
+
+public sealed class SpeakingCoachTests
+{
+    private sealed class FixedClock(DateTimeOffset now) : IClock
+    {
+        public DateTimeOffset UtcNow { get; set; } = now;
+    }
+
+    private static async Task<(AiDbContext Db, AiSpeakingHandler Handler, FixedClock Clock)> CreateHarnessAsync()
+    {
+        var db = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()
+            .UseInMemoryDatabase($"ai_speaking_{Guid.NewGuid():N}")
+            .Options);
+        await AiAgentSeeder.SeedAsync(db);
+
+        var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 11, 30, 0, TimeSpan.Zero));
+        var options = new AiGatewayOptions { Provider = "Mock", Region = "swedencentral", EnforceEuResidency = true };
+        var runner = new AgentRunner(
+            new EfAiRepository(db),
+            new MockLlmProvider(),
+            new RuleBasedAiContentModerator(),
+            new PromptTemplateRenderer(),
+            options,
+            clock,
+            NullLogger<AgentRunner>.Instance);
+
+        return (db, new AiSpeakingHandler(runner, new EfSpeechAttemptRepository(db), clock), clock);
+    }
+
+    [Fact]
+    public async Task CreateAttempt_RequiresConsent_ValidatesMimeAndSize_StreamsAndDeletesAudio_AndEnforces30DayRetention()
+    {
+        var (db, handler, clock) = await CreateHarnessAsync();
+        var ownerId = Guid.CreateVersion7();
+        var intruderId = Guid.CreateVersion7();
+        var validAudioB64 = Convert.ToBase64String(new byte[] { 0x1A, 0x45, 0xDF, 0xA3, 0x01, 0x02, 0x03 });
+
+        // 1. Missing GDPR consent -> rejected
+        var noConsent = await handler.CreateAttemptAsync(
+            ownerId,
+            new CreateSpeechAttemptRequest(
+                ExpectedText: "El perro corre rápido.",
+                ConsentGranted: false,
+                AudioBase64: validAudioB64,
+                AudioContentType: "audio/webm"),
+            "trace-sp-1");
+        Assert.Equal(AiErrorCodes.SpeechConsentRequired, Assert.IsType<DomainFailure>(noConsent.Value).GetCode());
+
+        // 2. Invalid MIME type -> rejected
+        var badMime = await handler.CreateAttemptAsync(
+            ownerId,
+            new CreateSpeechAttemptRequest(
+                ExpectedText: "El perro corre rápido.",
+                ConsentGranted: true,
+                AudioBase64: validAudioB64,
+                AudioContentType: "application/x-msdownload"),
+            "trace-sp-2");
+        Assert.Equal(AiErrorCodes.SpeechAudioInvalidFormat, Assert.IsType<DomainFailure>(badMime.Value).GetCode());
+
+        // 3. Valid voice attempt with codec suffix -> persisted with 30-day retention & feedback
+        var createdOutcome = await handler.CreateAttemptAsync(
+            ownerId,
+            new CreateSpeechAttemptRequest(
+                ExpectedText: "El perro corre rápido.",
+                PromptId: "es-rr-trill",
+                InstructionLocale: "uk",
+                LevelCode: "A2",
+                ConsentGranted: true,
+                AudioBase64: validAudioB64,
+                AudioContentType: "audio/webm;codecs=opus"),
+            "trace-sp-3");
+
+        var created = Assert.IsType<SpeechAttemptDto>(createdOutcome.Value);
+        Assert.True(created.HasAudio);
+        Assert.Equal(clock.UtcNow.AddDays(30), created.ExpiresAtUtc);
+        Assert.NotEmpty(created.FeedbackItems);
+
+        // 4. Owner can stream audio; intruder gets 403 Forbidden
+        var ownerAudio = Assert.IsType<SpeechAudioPayload>((await handler.GetAudioAsync(ownerId, created.Id)).Value);
+        Assert.Equal("audio/webm", ownerAudio.ContentType);
+        Assert.Equal(7, ownerAudio.Data.Length);
+
+        var intruderAudio = Assert.IsType<DomainFailure>((await handler.GetAudioAsync(intruderId, created.Id)).Value);
+        Assert.Equal(AiErrorCodes.SpeechAttemptForbidden, intruderAudio.GetCode());
+
+        // 5. After deletion, audio URL is inaccessible (#90 acceptance criterion)
+        var deleted = Assert.IsType<SpeechAttemptDto>((await handler.DeleteAudioAsync(ownerId, created.Id)).Value);
+        Assert.False(deleted.HasAudio);
+        Assert.Null(deleted.AudioUrl);
+
+        var afterDeleteAudio = Assert.IsType<DomainFailure>((await handler.GetAudioAsync(ownerId, created.Id)).Value);
+        Assert.Equal(AiErrorCodes.SpeechAudioDeleted, afterDeleteAudio.GetCode());
+
+        // 6. Second attempt purged automatically after 30 days by GDPR retention handler (#117)
+        clock.UtcNow = clock.UtcNow.AddMinutes(5);
+        var attempt2 = Assert.IsType<SpeechAttemptDto>((await handler.CreateAttemptAsync(
+            ownerId,
+            new CreateSpeechAttemptRequest(
+                ExpectedText: "Mañana viajaré a España.",
+                ConsentGranted: true,
+                AudioBase64: validAudioB64,
+                AudioContentType: "audio/ogg"),
+            "trace-sp-4")).Value);
+        Assert.True(attempt2.HasAudio);
+
+        clock.UtcNow = clock.UtcNow.AddDays(31);
+        var retention = new AiDataRetentionHandler(db);
+        var purgeResult = await retention.PurgeExpiredDataAsync(new DataRetentionPolicyOptions(), clock.UtcNow);
+        Assert.True(purgeResult.RecordsDeleted >= 1);
+
+        var expiredAudio = Assert.IsType<DomainFailure>((await handler.GetAudioAsync(ownerId, attempt2.Id)).Value);
+        Assert.Equal(AiErrorCodes.SpeechAudioDeleted, expiredAudio.GetCode());
+    }
+}

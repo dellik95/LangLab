@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261202101407_AddAiStudyPlans";
+    public override string LastMigrationId => "20261202103356_AddAiSpeechAttempts";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -638,6 +638,113 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("OwnerUserId", "UpdatedAtUtc");
 
                 b.ToTable("RoleplaySessions", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.SpeechAttempt", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("AccuracyScore")
+                    .HasColumnType("int");
+
+                b.Property<int>("AudioByteSize")
+                    .HasColumnType("int");
+
+                b.Property<string>("AudioContentType")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<byte[]>("AudioData")
+                    .HasColumnType("varbinary(max)");
+
+                b.Property<DateTimeOffset?>("AudioDeletedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("ConsentAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("ExpectedText")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<DateTimeOffset>("ExpiresAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("FeedbackJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("FluencyScore")
+                    .HasColumnType("int");
+
+                b.Property<string>("InstructionLocale")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("LevelCode")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<int>("OverallScore")
+                    .HasColumnType("int");
+
+                b.Property<Guid>("OwnerUserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("PromptId")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("PromptVersion")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("SummaryFeedback")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("TraceId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Transcript")
+                    .IsRequired()
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ExpiresAtUtc", "AudioDeletedAtUtc");
+
+                b.HasIndex("OwnerUserId", "CreatedAtUtc");
+
+                b.ToTable("SpeechAttempts", "ai");
             });
 
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.StudyPlan", b =>

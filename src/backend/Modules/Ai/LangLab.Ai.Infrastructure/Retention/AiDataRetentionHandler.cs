@@ -80,6 +80,19 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
             deleted += oldReviews.Count;
         }
 
+        // 1c. GDPR 30-day automatic audio deletion for SpeechAttempts (#90, #117)
+        var expiredSpeechAudio = await dbContext.SpeechAttempts
+            .Where(s => s.ExpiresAtUtc <= nowUtc && s.AudioData != null)
+            .OrderBy(s => s.ExpiresAtUtc)
+            .Take(batchSize)
+            .ToListAsync(cancellationToken);
+
+        foreach (var attempt in expiredSpeechAudio)
+        {
+            attempt.DeleteAudio(nowUtc);
+            deleted++;
+        }
+
         // 2. Purge old idempotency reservations (>30 days)
         var oldReservations = await dbContext.UsageReservations
             .Where(r => r.CreatedAtUtc < reservationCutoff)
@@ -180,6 +193,9 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
 
         var studyPlans = await dbContext.StudyPlans.Where(p => p.OwnerUserId == userId).ToListAsync(cancellationToken);
         if (studyPlans.Count > 0) { dbContext.StudyPlans.RemoveRange(studyPlans); deleted += studyPlans.Count; }
+
+        var speechAttempts = await dbContext.SpeechAttempts.Where(s => s.OwnerUserId == userId).ToListAsync(cancellationToken);
+        if (speechAttempts.Count > 0) { dbContext.SpeechAttempts.RemoveRange(speechAttempts); deleted += speechAttempts.Count; }
 
         var reservations = await dbContext.UsageReservations.Where(r => r.UserId == userId).ToListAsync(cancellationToken);
         if (reservations.Count > 0) { dbContext.UsageReservations.RemoveRange(reservations); deleted += reservations.Count; }
