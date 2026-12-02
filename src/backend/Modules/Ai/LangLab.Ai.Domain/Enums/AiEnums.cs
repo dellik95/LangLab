@@ -61,3 +61,10 @@ public enum RoleplaySessionStatus
     Active = 0,
     Completed = 1
 }
+
+public enum StudyPlanState
+{
+    Draft = 0,
+    Active = 1,
+    Superseded = 2
+}

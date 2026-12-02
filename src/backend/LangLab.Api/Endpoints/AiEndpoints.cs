@@ -1,6 +1,7 @@
 using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Safety;
+using LangLab.Ai.Application.StudyPlanner;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Application.Writing;
@@ -44,6 +45,12 @@ public static class AiEndpoints
     // AI Writing Review (#89 [AI2])
     public const string WritingReviewsRoute = "/api/ai/writing-reviews";
     public const string WritingReviewByIdRoute = "/api/ai/writing-reviews/{id:guid}";
+
+    // AI Personalized Study Plan (#43 [A06])
+    public const string CurrentStudyPlanRoute = "/api/me/study-plans/current";
+    public const string GenerateStudyPlanRoute = "/api/me/study-plans/generate";
+    public const string AcceptStudyPlanRoute = "/api/me/study-plans/{id:guid}/accept";
+    public const string ToggleStudyPlanItemRoute = "/api/me/study-plans/items/{itemId:guid}/toggle";
 
     public static IEndpointRouteBuilder MapAiEndpoints(this IEndpointRouteBuilder app)
     {
@@ -650,6 +657,109 @@ public static class AiEndpoints
         .WithName("GetAiWritingReview")
         .WithTags(ApiTags.Ai)
         .Produces<WritingReviewDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        // --- AI Personalized Study Plan (#43 [A06]) ---
+
+        app.MapGet(CurrentStudyPlanRoute, async (
+            string? language,
+            ICurrentUser currentUser,
+            IUserLearningContextReader contextReader,
+            AiStudyPlanHandler handler,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var ctx = await contextReader.GetAsync(userId, language, ct);
+            var overview = await handler.GetCurrentAsync(userId, ctx.ActiveTargetLanguage, ct);
+            return Results.Ok(overview);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTutor)
+        .WithName("GetCurrentStudyPlan")
+        .WithTags(ApiTags.Ai)
+        .Produces<StudyPlansOverviewDto>(StatusCodes.Status200OK);
+
+        app.MapPost(GenerateStudyPlanRoute, async (
+            GenerateStudyPlanRequest? request,
+            ICurrentUser currentUser,
+            IUserLearningContextReader contextReader,
+            AiStudyPlanHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var req = request ?? new GenerateStudyPlanRequest();
+            var ctx = await contextReader.GetAsync(userId, req.TargetLanguage, ct);
+            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
+            var outcome = await handler.GenerateAsync(
+                userId,
+                req,
+                ctx.DailyMinutes,
+                ctx.ActiveTargetLanguage,
+                traceId,
+                ct);
+            return outcome.ToHttpResult(httpContext, dto => Results.Created(CurrentStudyPlanRoute, dto));
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTutor)
+        .WithName("GenerateStudyPlan")
+        .WithTags(ApiTags.Ai)
+        .Produces<StudyPlansOverviewDto>(StatusCodes.Status201Created)
+        .ProducesProblem(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+
+        app.MapPost(AcceptStudyPlanRoute, async (
+            Guid id,
+            ICurrentUser currentUser,
+            AiStudyPlanHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.AcceptAsync(userId, id, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTutor)
+        .WithName("AcceptStudyPlan")
+        .WithTags(ApiTags.Ai)
+        .Produces<StudyPlansOverviewDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        app.MapPost(ToggleStudyPlanItemRoute, async (
+            Guid itemId,
+            ICurrentUser currentUser,
+            AiStudyPlanHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.ToggleItemAsync(userId, itemId, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTutor)
+        .WithName("ToggleStudyPlanItem")
+        .WithTags(ApiTags.Ai)
+        .Produces<StudyPlanItemDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status403Forbidden)
         .ProducesProblem(StatusCodes.Status404NotFound);
 

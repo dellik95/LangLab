@@ -178,6 +178,9 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         var writingReviews = await dbContext.WritingReviews.Where(w => w.OwnerUserId == userId).ToListAsync(cancellationToken);
         if (writingReviews.Count > 0) { dbContext.WritingReviews.RemoveRange(writingReviews); deleted += writingReviews.Count; }
 
+        var studyPlans = await dbContext.StudyPlans.Where(p => p.OwnerUserId == userId).ToListAsync(cancellationToken);
+        if (studyPlans.Count > 0) { dbContext.StudyPlans.RemoveRange(studyPlans); deleted += studyPlans.Count; }
+
         var reservations = await dbContext.UsageReservations.Where(r => r.UserId == userId).ToListAsync(cancellationToken);
         if (reservations.Count > 0) { dbContext.UsageReservations.RemoveRange(reservations); deleted += reservations.Count; }
 
