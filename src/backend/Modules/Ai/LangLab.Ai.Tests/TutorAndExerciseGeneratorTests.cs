@@ -1,0 +1,300 @@
+using System.Text.Json;
+using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Gateway;
+using LangLab.Ai.Application.Prompts;
+using LangLab.Ai.Application.Safety;
+using LangLab.Ai.Application.Tutor;
+using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Domain.Enums;
+using LangLab.Ai.Infrastructure.Options;
+using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Ai.Infrastructure.Testing;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.Content.Contracts;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
+
+namespace LangLab.Ai.Tests;
+
+public sealed class TutorAndExerciseGeneratorTests
+{
+    private sealed class StubPrivateSessionLauncher : IPrivatePracticeSessionLauncher
+    {
+        public int LaunchCount { get; private set; }
+        public StartPrivatePracticeSessionCommand? LastCommand { get; private set; }
+
+        public Task<Guid> StartPrivateSessionAsync(
+            StartPrivatePracticeSessionCommand command,
+            CancellationToken cancellationToken = default)
+        {
+            LaunchCount++;
+            LastCommand = command;
+            return Task.FromResult(Guid.NewGuid());
+        }
+    }
+
+    private static async Task<(
+        AiDbContext Db,
+        AiTutorHandler Tutor,
+        ExerciseGeneratorHandler Generator,
+        MockLlmProvider Provider,
+        StubPrivateSessionLauncher Launcher)> CreateHarnessAsync()
+    {
+        var dbOptions = new DbContextOptionsBuilder<AiDbContext>()
+            .UseInMemoryDatabase($"AiTutorGenTests_{Guid.NewGuid():N}")
+            .Options;
+
+        var db = new AiDbContext(dbOptions);
+        await AiAgentSeeder.SeedAsync(db);
+
+        var options = new AiGatewayOptions
+        {
+            Provider = "Mock",
+            Region = "swedencentral",
+            EnforceEuResidency = true,
+            DefaultMonthlyTokenLimit = 50_000,
+            DefaultMonthlySpendCapUsd = 5.00m
+        };
+
+        var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 10, 0, 0, TimeSpan.Zero));
+        var provider = new MockLlmProvider();
+        var aiRepo = new EfAiRepository(db);
+        var tutorRepo = new EfAiTutorRepository(db);
+        var genRepo = new EfExerciseGeneratorRepository(db);
+        var launcher = new StubPrivateSessionLauncher();
+
+        var runner = new AgentRunner(
+            aiRepo,
+            provider,
+            new RuleBasedAiContentModerator(),
+            new PromptTemplateRenderer(),
+            options,
+            clock,
+            NullLogger<AgentRunner>.Instance);
+
+        var tutor = new AiTutorHandler(runner, tutorRepo, clock);
+        var generator = new ExerciseGeneratorHandler(runner, genRepo, launcher, clock);
+
+        return (db, tutor, generator, provider, launcher);
+    }
+
+    [Fact]
+    public async Task Tutor_Conversation_PersistsMessageOrderAndLevelAcrossReload()
+    {
+        var (db, tutor, _, _, _) = await CreateHarnessAsync();
+        await using var _ = db;
+        var userId = Guid.NewGuid();
+
+        var created = await tutor.CreateConversationAsync(
+            userId,
+            new CreateAiConversationRequest("es", "uk", "B1", "grammar"));
+        var conv = Assert.IsType<AiConversationSummaryDto>(created.Value);
+
+        var first = await tutor.SendMessageAsync(
+            userId,
+            conv.Id,
+            new SendTutorMessageRequest("Hola, soy en Madrid hoy!", "msg-1"),
+            "trace-1");
+        var firstResp = Assert.IsType<SendTutorMessageResponse>(first.Value);
+        Assert.Equal(1, firstResp.UserMessage.Sequence);
+        Assert.Equal(2, firstResp.AssistantMessage.Sequence);
+        Assert.NotEmpty(firstResp.AssistantMessage.Corrections);
+        Assert.Equal("tutor-v1", firstResp.AssistantMessage.PromptVersion);
+
+        var second = await tutor.SendMessageAsync(
+            userId,
+            conv.Id,
+            new SendTutorMessageRequest("Gracias, ahora digo: estoy en Madrid.", "msg-2"),
+            "trace-2");
+        Assert.IsType<SendTutorMessageResponse>(second.Value);
+
+        // Reload conversation and verify order, roles, level, and count
+        var reloaded = await tutor.GetConversationAsync(userId, conv.Id);
+        var detail = Assert.IsType<AiConversationDetailDto>(reloaded.Value);
+        Assert.Equal("B1", detail.Conversation.LevelCode);
+        Assert.Equal("es", detail.Conversation.TargetLanguage);
+        Assert.Equal("uk", detail.Conversation.InstructionLocale);
+        Assert.Equal(4, detail.Messages.Count);
+        Assert.Equal([1, 2, 3, 4], detail.Messages.Select(m => m.Sequence).ToArray());
+        Assert.Equal(["User", "Assistant", "User", "Assistant"], detail.Messages.Select(m => m.Role).ToArray());
+    }
+
+    [Fact]
+    public async Task Tutor_SameClientMessageId_IsIdempotentAndDoesNotDuplicate()
+    {
+        var (db, tutor, _, provider, _) = await CreateHarnessAsync();
+        await using var _ = db;
+        var userId = Guid.NewGuid();
+
+        var conv = Assert.IsType<AiConversationSummaryDto>(
+            (await tutor.CreateConversationAsync(userId, new CreateAiConversationRequest("es", "uk", "A2", "practice"))).Value);
+
+        var first = Assert.IsType<SendTutorMessageResponse>(
+            (await tutor.SendMessageAsync(userId, conv.Id, new SendTutorMessageRequest("¡Hola!", "client-dup-1"), "t1")).Value);
+        var second = Assert.IsType<SendTutorMessageResponse>(
+            (await tutor.SendMessageAsync(userId, conv.Id, new SendTutorMessageRequest("¡Hola!", "client-dup-1"), "t2")).Value);
+
+        Assert.False(first.FromIdempotentCache);
+        Assert.True(second.FromIdempotentCache);
+        Assert.Equal(first.UserMessage.Id, second.UserMessage.Id);
+        Assert.Equal(first.AssistantMessage.Id, second.AssistantMessage.Id);
+        Assert.Equal(1, provider.CallCount);
+        Assert.Equal(2, await db.AiMessages.CountAsync(m => m.ConversationId == conv.Id));
+    }
+
+    [Fact]
+    public async Task Tutor_ProviderFailure_SavesFailedUserMessageAndAllowsRetryWithoutDuplication()
+    {
+        var (db, tutor, _, provider, _) = await CreateHarnessAsync();
+        await using var _ = db;
+        var userId = Guid.NewGuid();
+
+        var conv = Assert.IsType<AiConversationSummaryDto>(
+            (await tutor.CreateConversationAsync(userId, new CreateAiConversationRequest("es", "en", "A2", "conversation"))).Value);
+
+        // 1. Simulate timeout
+        provider.FaultMode = MockLlmFaultMode.Timeout;
+        var failedOutcome = await tutor.SendMessageAsync(
+            userId,
+            conv.Id,
+            new SendTutorMessageRequest("¿Cómo estás hoy?", "retry-msg-1"),
+            "trace-fail");
+        Assert.IsType<DomainFailure>(failedOutcome.Value);
+
+        var afterFail = Assert.IsType<AiConversationDetailDto>((await tutor.GetConversationAsync(userId, conv.Id)).Value);
+        var failedMsg = Assert.Single(afterFail.Messages);
+        Assert.Equal("Failed", failedMsg.State);
+        Assert.Equal(AiErrorCodes.ProviderTimeout, failedMsg.ErrorCode);
+
+        // 2. Recover provider and retry with SAME clientMessageId
+        provider.FaultMode = MockLlmFaultMode.None;
+        var retriedOutcome = await tutor.SendMessageAsync(
+            userId,
+            conv.Id,
+            new SendTutorMessageRequest("¿Cómo estás hoy?", "retry-msg-1"),
+            "trace-ok");
+        var retried = Assert.IsType<SendTutorMessageResponse>(retriedOutcome.Value);
+
+        Assert.Equal(failedMsg.Id, retried.UserMessage.Id);
+        Assert.Equal("Completed", retried.UserMessage.State);
+        Assert.Equal("Completed", retried.AssistantMessage.State);
+        Assert.Equal(2, await db.AiMessages.CountAsync(m => m.ConversationId == conv.Id));
+    }
+
+    [Fact]
+    public async Task Tutor_IsolationAndDeletion_EnforcesOwnership()
+    {
+        var (db, tutor, _, _, _) = await CreateHarnessAsync();
+        await using var _ = db;
+        var ownerId = Guid.NewGuid();
+        var otherUserId = Guid.NewGuid();
+
+        var conv = Assert.IsType<AiConversationSummaryDto>(
+            (await tutor.CreateConversationAsync(ownerId, new CreateAiConversationRequest("es", "uk", "A1", "practice"))).Value);
+
+        var otherRead = await tutor.GetConversationAsync(otherUserId, conv.Id);
+        Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(otherRead.Value).Value);
+
+        var otherSend = await tutor.SendMessageAsync(otherUserId, conv.Id, new SendTutorMessageRequest("Hi", "m1"), "t1");
+        Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(otherSend.Value).Value);
+
+        var otherDelete = await tutor.DeleteConversationAsync(otherUserId, conv.Id);
+        Assert.IsType<NotFoundFailure>(Assert.IsType<DomainFailure>(otherDelete.Value).Value);
+
+        var ownerDelete = await tutor.DeleteConversationAsync(ownerId, conv.Id);
+        Assert.IsType<Success>(ownerDelete.Value);
+        Assert.Empty(await db.AiConversations.ToListAsync());
+    }
+
+    [Fact]
+    public async Task ExerciseGenerator_FiveRequestedExercises_ProducesValidatedSetWithoutAnswerKeysInStudentPayload()
+    {
+        var (db, _, generator, _, _) = await CreateHarnessAsync();
+        await using var _ = db;
+        var userId = Guid.NewGuid();
+
+        var outcome = await generator.GenerateSetAsync(
+            userId,
+            new GenerateExerciseSetRequest("Ser vs Estar", "es", "uk", "A2", "Mixed", Count: 5, RequestId: "gen-1"),
+            "trace-gen-1");
+
+        var detail = Assert.IsType<ExerciseSetDetailDto>(outcome.Value);
+        Assert.Equal("Completed", detail.Job.Status);
+        Assert.Equal(5, detail.Job.RequestedCount);
+        Assert.Equal(5, detail.Exercises.Count);
+        Assert.All(detail.Exercises, ex => Assert.StartsWith("ai:exercise-generator:", ex.AiAuthorAttribution));
+
+        // Verify student-facing serialized JSON NEVER exposes answer keys!
+        var serializedStudentPayload = JsonSerializer.Serialize(detail);
+        Assert.DoesNotContain("correctIndex", serializedStudentPayload, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("acceptedAnswers", serializedStudentPayload, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("orderedTokens", serializedStudentPayload, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("AnswerKeyJson", serializedStudentPayload, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task ExerciseGenerator_InvalidAiOutput_MarksValidationFailedAndBlocksSessionStart()
+    {
+        var (db, _, generator, provider, launcher) = await CreateHarnessAsync();
+        await using var _ = db;
+        var userId = Guid.NewGuid();
+
+        provider.FaultMode = MockLlmFaultMode.InvalidJsonSchema;
+        var outcome = await generator.GenerateSetAsync(
+            userId,
+            new GenerateExerciseSetRequest("Подорожі", "es", "uk", "A2", "MultipleChoice", Count: 5, RequestId: "gen-bad"),
+            "trace-bad");
+
+        var failure = Assert.IsType<DomainFailure>(outcome.Value);
+        Assert.Equal(AiErrorCodes.SchemaValidationFailed, failure.GetCode());
+
+        var job = Assert.Single(await db.GenerationJobs.Include(j => j.Exercises).ToListAsync());
+        Assert.Equal(GenerationJobStatus.ValidationFailed, job.Status);
+        Assert.Empty(job.Exercises);
+
+        var startOutcome = await generator.StartPrivateSessionAsync(userId, job.Id, "start-bad");
+        Assert.IsType<DomainFailure>(startOutcome.Value);
+        Assert.Equal(0, launcher.LaunchCount);
+    }
+
+    [Fact]
+    public async Task ExerciseGenerator_StartPrivateSession_IsIdempotentWithSameStartKeyAndEnforcesIsolation()
+    {
+        var (db, _, generator, _, launcher) = await CreateHarnessAsync();
+        await using var _ = db;
+        var ownerId = Guid.NewGuid();
+        var otherUserId = Guid.NewGuid();
+
+        var detail = Assert.IsType<ExerciseSetDetailDto>(
+            (await generator.GenerateSetAsync(
+                ownerId,
+                new GenerateExerciseSetRequest("У кав'ярні", "es", "uk", "A1", "Mixed", Count: 5, RequestId: "gen-start"),
+                "trace-s1")).Value);
+
+        // Other user is blocked
+        var forbiddenStart = await generator.StartPrivateSessionAsync(otherUserId, detail.Job.Id, "k1");
+        Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(forbiddenStart.Value).Value);
+
+        // First start launches private session with all 5 exercises
+        var firstStart = Assert.IsType<StartExerciseSetResponse>(
+            (await generator.StartPrivateSessionAsync(ownerId, detail.Job.Id, "start-key-1")).Value);
+        Assert.False(firstStart.ReusedExistingSession);
+        Assert.Equal(5, firstStart.ItemCount);
+        Assert.Equal(1, launcher.LaunchCount);
+        Assert.Equal(5, launcher.LastCommand?.Items.Count);
+
+        // Repeated start with same key returns EXACT same SessionId without creating a duplicate session
+        var secondStart = Assert.IsType<StartExerciseSetResponse>(
+            (await generator.StartPrivateSessionAsync(ownerId, detail.Job.Id, "start-key-1")).Value);
+        Assert.True(secondStart.ReusedExistingSession);
+        Assert.Equal(firstStart.SessionId, secondStart.SessionId);
+        Assert.Equal(1, launcher.LaunchCount);
+
+        // Editorial review submission keeps private exercises gated for approval
+        var submitted = Assert.IsType<ExerciseSetDetailDto>(
+            (await generator.SubmitForEditorialReviewAsync(ownerId, detail.Job.Id)).Value);
+        Assert.All(submitted.Exercises, ex => Assert.Equal("PendingEditorialReview", ex.ReviewStatus));
+    }
+}

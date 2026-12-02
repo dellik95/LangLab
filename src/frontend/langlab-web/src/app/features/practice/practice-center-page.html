@@ -68,10 +68,12 @@
             </ll-link>
           }
 
-          <ll-link to="/app/practice/mistakes" variant="white" size="md">
-            <ll-icon name="refresh" [size]="15" />
-            <span>{{ 'ux.mistakesPageTitle' | t }}</span>
-          </ll-link>
+          @if (sessionStore.hasPracticeUnlimited()) {
+            <ll-link to="/app/practice/mistakes" variant="white" size="md">
+              <ll-icon name="refresh" [size]="15" />
+              <span>{{ 'ux.mistakesPageTitle' | t }}</span>
+            </ll-link>
+          }
         </div>
       </div>
 
