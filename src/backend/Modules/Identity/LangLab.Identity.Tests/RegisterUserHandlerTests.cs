@@ -103,13 +103,47 @@ public sealed class RegisterUserHandlerTests
         Assert.Empty(repo.Users);
     }
 
-    private static RegisterUserHandler CreateHandler(InMemoryRegistrationRepository repo) =>
+    [Fact]
+    public async Task HandleAsync_EmailVerificationDisabled_ActivatesUserImmediatelyWithoutTokenOrOutbox()
+    {
+        var repo = new InMemoryRegistrationRepository();
+        var handler = CreateHandler(repo, new RegistrationPolicy { RequireEmailVerification = false });
+
+        var outcome = await handler.HandleAsync(
+            new RegisterUserRequest(
+                "instant@langlab.eu",
+                "StrongPass123",
+                "Instant User",
+                DefaultLocales.Ukrainian,
+                LegalDocumentVersions.CurrentPrivacyVersion,
+                LegalDocumentVersions.CurrentTermsVersion,
+                true),
+            "127.0.0.1");
+
+        var response = outcome switch
+        {
+            RegisterAcceptedResponse r => r,
+            DomainFailure f => throw new Xunit.Sdk.XunitException($"Unexpected failure: {f}")
+        };
+
+        Assert.Equal(RegisterUserHandler.ActivatedStatus, response.Status);
+        var saved = Assert.Single(repo.Users);
+        Assert.Equal(UserStatus.Active, saved.Status);
+        Assert.Equal(FixedNow, saved.EmailConfirmedAtUtc);
+        Assert.Empty(repo.Tokens);
+        Assert.Empty(repo.OutboxTypes);
+    }
+
+    private static RegisterUserHandler CreateHandler(
+        InMemoryRegistrationRepository repo,
+        RegistrationPolicy? policy = null) =>
         new(
             new RegisterUserRequestValidator(),
             repo,
             new StubPasswordHasher(),
             new StubTokenService(),
-            new StubClock(FixedNow));
+            new StubClock(FixedNow),
+            policy);
 
     private sealed class StubClock(DateTimeOffset now) : IClock
     {
@@ -137,6 +171,17 @@ public sealed class RegisterUserHandlerTests
 
         public Task<bool> ExistsByNormalizedEmailAsync(string normalizedEmail, CancellationToken cancellationToken = default) =>
             Task.FromResult(Users.Any(u => u.NormalizedEmail == normalizedEmail));
+
+        public Task<bool> TryPersistNewUserAsync(User user, CancellationToken cancellationToken = default)
+        {
+            if (Users.Any(u => u.NormalizedEmail == user.NormalizedEmail))
+            {
+                return Task.FromResult(false);
+            }
+
+            Users.Add(user);
+            return Task.FromResult(true);
+        }
 
         public Task<bool> TryPersistNewUserWithOutboxAsync(
             User user,

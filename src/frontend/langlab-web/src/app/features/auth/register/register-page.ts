@@ -22,6 +22,7 @@ export class RegisterPage {
   protected readonly showPassword = signal(false);
   protected readonly submitting = signal(false);
   protected readonly submitted = signal(false);
+  protected readonly requiresEmailVerification = signal(true);
   protected readonly resending = signal(false);
   protected readonly resendSuccess = signal(false);
   protected readonly formError = signal<string | null>(null);
@@ -92,7 +93,7 @@ export class RegisterPage {
     this.submitting.set(true);
     try {
       const value = this.model();
-      await firstValueFrom(
+      const response = await firstValueFrom(
         this.authApi.register({
           email: value.email.trim(),
           password: value.password,
@@ -103,6 +104,7 @@ export class RegisterPage {
           confirmedMinimumAge: value.acceptedConsent,
         }),
       );
+      this.requiresEmailVerification.set(response.status !== 'Active');
       this.submitted.set(true);
     } catch (error: unknown) {
       if (isApiError(error)) {

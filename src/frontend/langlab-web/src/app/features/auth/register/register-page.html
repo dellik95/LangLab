@@ -1,13 +1,13 @@
 <ll-auth-split-layout
   variant="split"
-  [title]="submitted() ? ('auth.registerSuccessTitle' | t) : ('auth.registerTitle' | t)"
+  [title]="submitted() ? ((requiresEmailVerification() ? 'auth.registerSuccessTitle' : 'auth.registerActiveTitle') | t) : ('auth.registerTitle' | t)"
   [subtitle]="submitted() ? null : ('auth.registerSubtitle' | t)"
 >
   @if (submitted()) {
     <div class="space-y-5">
       <ll-alert
         tone="success"
-        [message]="'auth.registerSuccessBody' | t : { email: model().email }"
+        [message]="(requiresEmailVerification() ? 'auth.registerSuccessBody' : 'auth.registerActiveBody') | t : { email: model().email }"
       />
 
       @if (resendSuccess()) {
@@ -21,13 +21,15 @@
         >
           {{ 'nav.login' | t }}
         </a>
-        <ll-button
-          variant="secondary"
-          [loading]="resending()"
-          (clicked)="onResend()"
-        >
-          {{ 'auth.resendVerification' | t }}
-        </ll-button>
+        @if (requiresEmailVerification()) {
+          <ll-button
+            variant="secondary"
+            [loading]="resending()"
+            (clicked)="onResend()"
+          >
+            {{ 'auth.resendVerification' | t }}
+          </ll-button>
+        }
       </div>
     </div>
   } @else {

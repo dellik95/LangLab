@@ -27,6 +27,7 @@ const webImageTag = config.get("webImageTag") ?? "latest";
 const enableRedis = config.getBoolean("enableRedis") ?? false;
 const enableAcr = config.getBoolean("enableAcr") ?? false;
 const enableMonitoring = config.getBoolean("enableMonitoring") ?? true;
+const requireEmailVerification = config.getBoolean("requireEmailVerification") ?? false;
 const sqlUseFreeOffer = config.getBoolean("sqlUseFreeOffer") ?? true;
 const sqlSkuName = config.get("sqlSkuName") ?? "GP_S_Gen5";
 const sqlAutoPauseDelayMinutes = config.getNumber("sqlAutoPauseDelayMinutes") ?? 60;
@@ -254,6 +255,7 @@ const apiEnv: inputTypes.app.EnvironmentVarArgs[] = [
   { name: "ConnectionStrings__DefaultConnection", secretRef: "sql-connection" },
   { name: "Jwt__SigningKey", secretRef: "jwt-signing-key" },
   { name: "PublicApp__BaseUrl", value: effectivePublicAppBaseUrl },
+  { name: "Registration__RequireEmailVerification", value: String(requireEmailVerification) },
   { name: "APPLICATIONINSIGHTS_CONNECTION_STRING", value: appInsights.connectionString },
   { name: "KeyVault__Uri", value: keyVault.properties.vaultUri },
   { name: "Storage__AccountName", value: storageAccount.name },

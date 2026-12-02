@@ -10,6 +10,7 @@ config:
   langlab:enableRedis: "false"
   langlab:enableAcr: "false"
   langlab:enableMonitoring: "true"
+  langlab:requireEmailVerification: "false"
   langlab:sqlUseFreeOffer: "true"
   langlab:sqlSkuName: GP_S_Gen5
   langlab:sqlAutoPauseDelayMinutes: "60"
