@@ -325,7 +325,7 @@ const apiApp = new app.ContainerApp("api", {
   tags: commonTags,
 });
 
-const apiIngressFqdn = apiApp.configuration.apply((c) => c?.ingress?.fqdn ?? "");
+const apiIngressFqdn = pulumi.unsecret(apiApp.configuration.apply((c) => c?.ingress?.fqdn ?? ""));
 
 const webApp = new app.ContainerApp("web", {
   resourceGroupName: resourceGroup.name,
@@ -406,7 +406,7 @@ export const storageAccountName = storageAccount.name;
 export const apiAppName = apiApp.name;
 export const webAppName = webApp.name;
 export const apiFqdn = apiIngressFqdn;
-export const webFqdn = webApp.configuration.apply((c) => c?.ingress?.fqdn ?? "");
+export const webFqdn = pulumi.unsecret(webApp.configuration.apply((c) => c?.ingress?.fqdn ?? ""));
 export const apiUrl = pulumi.interpolate`https://${apiIngressFqdn}`;
 export const webUrl = pulumi.interpolate`https://${webFqdn}`;
 export const monitoringActionGroupId = monitoring ? monitoring.actionGroupId : pulumi.output("");
