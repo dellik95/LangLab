@@ -51,6 +51,7 @@ const sloP95LatencyMs = config.getNumber("sloP95LatencyMs") ?? 1000;
 
 // Runtime secrets MUST be set via `pulumi config set --secret`, never committed to git.
 const sqlAdminLogin = config.get("sqlAdminLogin") ?? "langlabadmin";
+const sqlServerCustomName = config.get("sqlServerName");
 const sqlAdminPassword = config.requireSecret("sqlAdminPassword");
 const jwtSigningKey = config.requireSecret("jwtSigningKey");
 const azureOpenAiEndpoint = config.get("azureOpenAiEndpoint") ?? "";
@@ -139,7 +140,7 @@ const effectiveRegistryServer: pulumi.Input<string> = registry
 
 const sqlServer = new sql.Server("sql", {
   resourceGroupName: resourceGroup.name,
-  serverName: `sql-${namePrefix}`,
+  serverName: sqlServerCustomName ?? `sql-${namePrefix}`,
   location: sqlLocation,
   administratorLogin: sqlAdminLogin,
   administratorLoginPassword: sqlAdminPassword,

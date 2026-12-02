@@ -1,6 +1,7 @@
 config:
   azure-native:location: westeurope
   langlab:sqlLocation: francecentral
+  langlab:sqlServerName: sql-langlab-dev-eu
   langlab:environment: dev
   langlab:containerRegistryServer: ghcr.io/dellik95
   langlab:apiImageTag: latest
