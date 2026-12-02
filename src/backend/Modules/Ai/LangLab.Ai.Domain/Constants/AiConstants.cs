@@ -11,6 +11,8 @@ public static class AiAgentKeys
     public const string Translator = "translator";
     public const string Tutor = "tutor";
     public const string ExerciseGenerator = "exercise-generator";
+    public const string Roleplay = "roleplay";
+    public const string WritingCoach = "writing-coach";
 }
 
 public static class AiErrorCodes
@@ -36,6 +38,12 @@ public static class AiErrorCodes
     public const string ExerciseSetNotFound = "ai.exercise_set_not_found";
     public const string ExerciseSetForbidden = "ai.exercise_set_forbidden";
     public const string ExerciseSetInvalidState = "ai.exercise_set_invalid_state";
+    public const string RoleplayScenarioNotFound = "ai.roleplay_scenario_not_found";
+    public const string RoleplaySessionNotFound = "ai.roleplay_session_not_found";
+    public const string RoleplaySessionForbidden = "ai.roleplay_session_forbidden";
+    public const string RoleplayAlreadyFinished = "ai.roleplay_already_finished";
+    public const string WritingReviewNotFound = "ai.writing_review_not_found";
+    public const string WritingReviewForbidden = "ai.writing_review_forbidden";
     public const string ReportValidationFailed = "ai.report_validation_failed";
 }
 
@@ -62,6 +70,10 @@ public static class AiLimits
     public const int ExerciseTopicMaxLength = 160;
     public const int ExerciseMinCount = 1;
     public const int ExerciseMaxCount = 10;
+    public const int WritingTextMinLength = 5;
+    public const int WritingTextMaxLength = 4000;
+    public const int WritingTypeMaxLength = 32;
+    public const int ScenarioIdMaxLength = 64;
     public const int ReportReasonMaxLength = 500;
     public const int ReportSnippetMaxLength = 500;
     public const int DefaultMonthlyTokenLimit = 100_000;
