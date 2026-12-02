@@ -101,7 +101,7 @@ jobs:
         run: npm test -- --watch=false
 
   docker-build:
-    name: Verify Docker images
+    name: Verify Docker image (API + SPA monolith)
     runs-on: ubuntu-latest
     needs: [backend, frontend]
 
@@ -109,8 +109,5 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build API image
+      - name: Build unified App image (ASP.NET Core + Angular wwwroot)
         run: docker build -f src/backend/LangLab.Api/Dockerfile -t langlab-api:ci .
-
-      - name: Build Web SPA image
-        run: docker build -f src/frontend/langlab-web/Dockerfile -t langlab-web:ci .

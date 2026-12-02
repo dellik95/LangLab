@@ -196,6 +196,7 @@ foreach ($fic in $fics) {
 Write-Host "==> 6. Assigning Azure RBAC roles to OIDC Service Principal..." -ForegroundColor Cyan
 az role assignment create --assignee-object-id $spObjectId --assignee-principal-type ServicePrincipal --role "Contributor" --scope "/subscriptions/$subscriptionId" --output none
 az role assignment create --assignee-object-id $spObjectId --assignee-principal-type ServicePrincipal --role "User Access Administrator" --scope "/subscriptions/$subscriptionId" --output none
+az role assignment create --assignee-object-id $spObjectId --assignee-principal-type ServicePrincipal --role "Key Vault Secrets Officer" --scope "/subscriptions/$subscriptionId" --output none
 $saId = az storage account show --name $StateStorageAccount --resource-group $StateResourceGroup --query "id" -o tsv
 az role assignment create --assignee-object-id $spObjectId --assignee-principal-type ServicePrincipal --role "Storage Blob Data Contributor" --scope $saId --output none
 

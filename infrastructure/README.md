@@ -59,7 +59,8 @@ Run the idempotent bootstrap script from the repository root:
    - Federated Identity Credentials for `dev`, `staging`, `prod` environments and `develop` branch using GitHub's immutable ID subject claim (`repo:<owner>@<ownerId>/<repo>@<repoId>:environment:<env>`).
 4. **Azure RBAC Roles on OIDC Service Principal:**
    - `Contributor` (subscription scope — provisions `rg-langlab-<env>` and Azure resources)
-   - `User Access Administrator` (subscription scope — allows Pulumi `LangLabDataProtection` to assign least-privilege Managed Identity roles on Key Vault & Storage)
+   - `User Access Administrator` (subscription scope — allows Pulumi `LangLabDataProtection` to assign least-privilege Managed Identity roles on Key Vault, Storage & Azure OpenAI)
+   - `Key Vault Secrets Officer` (subscription scope — allows Pulumi to write runtime secrets into `kv-langlab<env>`)
    - `Storage Blob Data Contributor` (scoped to `stlanglabpulumistate`)
 5. **GitHub Repository Variables & Secrets:**
 
