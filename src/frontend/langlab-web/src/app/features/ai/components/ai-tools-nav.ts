@@ -42,6 +42,12 @@ const ALL_AI_TOOLS: readonly AiNavLink[] = [
     icon: 'edit',
     entitlementKey: ENTITLEMENT_KEYS.aiWritingReview,
   },
+  {
+    route: '/app/ai/study-plan',
+    labelKey: 'ai.navStudyPlan',
+    icon: 'target',
+    entitlementKey: ENTITLEMENT_KEYS.aiTutor,
+  },
 ];
 
 @Component({

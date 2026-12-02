@@ -13,6 +13,7 @@ public static class AiAgentKeys
     public const string ExerciseGenerator = "exercise-generator";
     public const string Roleplay = "roleplay";
     public const string WritingCoach = "writing-coach";
+    public const string StudyPlanner = "study-planner";
 }
 
 public static class AiErrorCodes
@@ -44,6 +45,9 @@ public static class AiErrorCodes
     public const string RoleplayAlreadyFinished = "ai.roleplay_already_finished";
     public const string WritingReviewNotFound = "ai.writing_review_not_found";
     public const string WritingReviewForbidden = "ai.writing_review_forbidden";
+    public const string StudyPlanNotFound = "ai.study_plan_not_found";
+    public const string StudyPlanForbidden = "ai.study_plan_forbidden";
+    public const string StudyPlanInvalidState = "ai.study_plan_invalid_state";
     public const string ReportValidationFailed = "ai.report_validation_failed";
 }
 

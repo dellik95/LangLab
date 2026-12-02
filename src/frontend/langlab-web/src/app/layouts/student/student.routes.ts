@@ -2,14 +2,17 @@ import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
 import { entitlementGuard } from '../../core/guards/auth.guards';
 import { ENTITLEMENT_KEYS } from '../../core/session/session.store';
+import { AchievementsPage } from '../../features/achievements/achievements-page';
 import { AiTranslatorPage } from '../../features/ai/ai-translator-page';
 import { AiExerciseGeneratorPage } from '../../features/ai/exercise-generator/ai-exercise-generator-page';
 import { AiRoleplayPage } from '../../features/ai/roleplay/ai-roleplay-page';
+import { AiStudyPlanPage } from '../../features/ai/study-plan/ai-study-plan-page';
 import { AiTutorPage } from '../../features/ai/tutor/ai-tutor-page';
 import { AiWritingPage } from '../../features/ai/writing/ai-writing-page';
 import { CatalogPage } from '../../features/catalog/catalog-page';
 import { CourseDetailPage } from '../../features/catalog/course-detail-page';
 import { StudentDashboardPage } from '../../features/dashboard/student-dashboard-page';
+import { GrammarPage } from '../../features/grammar/grammar-page';
 import { LearningPathPage } from '../../features/learning-path/learning-path-page';
 import { LessonPlayerPage } from '../../features/lesson-player/lesson-player-page';
 import { OnboardingPage } from '../../features/onboarding/onboarding-page';
@@ -20,7 +23,6 @@ import { PracticeSessionPage } from '../../features/practice/practice-session-pa
 import { ProfilePage } from '../../features/profile/profile-page';
 import { ProgressPage } from '../../features/progress/progress-page';
 import { VocabularyPage } from '../../features/vocabulary/vocabulary-page';
-import { ComingSoonPage, ComingSoonRouteData } from '../../shared/ui';
 import { StudentShell } from './student-shell';
 
 export const STUDENT_ROUTES: Routes = [
@@ -99,19 +101,17 @@ export const STUDENT_ROUTES: Routes = [
         component: AiWritingPage,
       },
       {
+        path: APP_ROUTES.aiStudyPlan,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTutor)],
+        component: AiStudyPlanPage,
+      },
+      {
         path: APP_ROUTES.vocabulary,
         component: VocabularyPage,
       },
       {
         path: 'grammar',
-        component: ComingSoonPage,
-        data: {
-          titleKey: 'nav.grammar',
-          subtitleKey: 'placeholder.grammarDesc',
-          icon: '📘',
-          ctaRoute: '/app/courses',
-          ctaLabelKey: 'nav.courses',
-        } satisfies ComingSoonRouteData,
+        component: GrammarPage,
       },
       {
         path: APP_ROUTES.progress,
@@ -119,14 +119,7 @@ export const STUDENT_ROUTES: Routes = [
       },
       {
         path: 'achievements',
-        component: ComingSoonPage,
-        data: {
-          titleKey: 'nav.achievements',
-          subtitleKey: 'placeholder.achievementsDesc',
-          icon: '🏆',
-          ctaRoute: '/app/courses',
-          ctaLabelKey: 'nav.courses',
-        } satisfies ComingSoonRouteData,
+        component: AchievementsPage,
       },
     ],
   },
