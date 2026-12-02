@@ -65,7 +65,7 @@ jobs:
             echo "server=ghcr.io/${OWNER_LOWER}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build and push immutable SHA-tagged images
+      - name: Build and push unified App image (ASP.NET Core API + Angular SPA)
         if: ${{ env.PULUMI_ACTION == 'up' }}
         run: |
           REG="${{ steps.registry.outputs.server }}"
@@ -78,17 +78,8 @@ jobs:
             -t "${REG}/langlab-api:${TARGET_ENV}" \
             .
 
-          docker build \
-            -f src/frontend/langlab-web/Dockerfile \
-            --label "org.opencontainers.image.source=${SOURCE_URL}" \
-            -t "${REG}/langlab-web:${IMAGE_TAG}" \
-            -t "${REG}/langlab-web:${TARGET_ENV}" \
-            .
-
           docker push "${REG}/langlab-api:${IMAGE_TAG}"
           docker push "${REG}/langlab-api:${TARGET_ENV}"
-          docker push "${REG}/langlab-web:${IMAGE_TAG}"
-          docker push "${REG}/langlab-web:${TARGET_ENV}"
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -121,7 +112,6 @@ jobs:
           ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           SQL_ADMIN_PASSWORD: ${{ secrets.SQL_ADMIN_PASSWORD }}
           JWT_SIGNING_KEY: ${{ secrets.JWT_SIGNING_KEY }}
-          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
         run: |
           STATE_CONTAINER="${{ vars.PULUMI_STATE_CONTAINER }}"
           STATE_ACCOUNT="${{ vars.PULUMI_STATE_STORAGE_ACCOUNT }}"
@@ -141,13 +131,9 @@ jobs:
           pulumi config set langlab:containerRegistryServer "${REG}"
           if [ "${PULUMI_ACTION}" = "up" ]; then
             pulumi config set langlab:apiImageTag "${IMAGE_TAG}"
-            pulumi config set langlab:webImageTag "${IMAGE_TAG}"
           fi
           pulumi config set --secret langlab:sqlAdminPassword "${SQL_ADMIN_PASSWORD}"
           pulumi config set --secret langlab:jwtSigningKey "${JWT_SIGNING_KEY}"
-          if [ -n "${AZURE_OPENAI_API_KEY}" ]; then
-            pulumi config set --secret langlab:azureOpenAiApiKey "${AZURE_OPENAI_API_KEY}"
-          fi
 
           if [ "${PULUMI_ACTION}" = "preview" ]; then
             pulumi preview --diff
@@ -159,9 +145,7 @@ jobs:
               echo "sql_server_fqdn=$(pulumi stack output sqlServerFqdn)"
               echo "sql_database_name=$(pulumi stack output sqlDatabaseName)"
               echo "api_app_name=$(pulumi stack output apiAppName)"
-              echo "web_app_name=$(pulumi stack output webAppName)"
-              echo "api_fqdn=$(pulumi stack output apiFqdn)"
-              echo "web_fqdn=$(pulumi stack output webFqdn)"
+              echo "app_fqdn=$(pulumi stack output apiFqdn)"
             } >> "$GITHUB_OUTPUT"
           fi
 
@@ -221,25 +205,22 @@ jobs:
           echo "LangLab.Migrator failed after 3 attempts."
           exit 1
 
-      - name: Post-deploy smoke test (API & Web reverse proxy)
+      - name: Post-deploy smoke test (Monolith SPA + API)
         if: ${{ env.PULUMI_ACTION == 'up' }}
         run: |
-          API_URL="https://${{ steps.pulumi.outputs.api_fqdn }}"
-          WEB_URL="https://${{ steps.pulumi.outputs.web_fqdn }}"
+          APP_URL="https://${{ steps.pulumi.outputs.app_fqdn }}"
 
           for attempt in 1 2 3 4 5 6 7 8; do
-            echo "Smoke check attempt ${attempt}/8..."
-            if curl -fsS --max-time 20 "${API_URL}/health/live" > /dev/null \
-              && curl -fsS --max-time 20 "${API_URL}/health/ready" > /dev/null \
-              && curl -fsS --max-time 20 "${API_URL}/api/languages" | grep -q '"es"' \
-              && curl -fsS --max-time 20 "${WEB_URL}/" | grep -qi '<html' \
-              && curl -fsS --max-time 20 "${WEB_URL}/api/languages" | grep -q '"es"'; then
-              echo "All API & Web smoke checks passed on attempt ${attempt}!"
+            echo "Smoke check attempt ${attempt}/8 against ${APP_URL}..."
+            if curl -fsS --max-time 20 "${APP_URL}/health/live" > /dev/null \
+              && curl -fsS --max-time 20 "${APP_URL}/health/ready" > /dev/null \
+              && curl -fsS --max-time 20 "${APP_URL}/api/languages" | grep -q '"es"' \
+              && curl -fsS --max-time 20 "${APP_URL}/" | grep -qi '<html'; then
+              echo "All SPA & API smoke checks passed on attempt ${attempt}!"
               {
                 echo "## LangLab \`${TARGET_ENV}\` Deployment"
                 echo ""
-                echo "- **Web App:** ${WEB_URL}"
-                echo "- **API:** ${API_URL}"
+                echo "- **App URL (SPA + API):** ${APP_URL}"
                 echo "- **Image Tag:** \`${IMAGE_TAG}\`"
                 echo "- **Resource Group:** \`${{ steps.pulumi.outputs.resource_group }}\`"
               } >> "$GITHUB_STEP_SUMMARY"
