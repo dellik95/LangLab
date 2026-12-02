@@ -1,0 +1,189 @@
+<section class="max-w-5xl mx-auto">
+  @if (loading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else {
+    <div class="overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-lg grid lg:grid-cols-12">
+      <!-- Left Lavender Inspiration Column (Objetivos de aprendizaje en español-4.webp) -->
+      <aside class="hidden lg:flex lg:col-span-4 flex-col justify-between bg-gradient-to-b from-[var(--color-pastel-lavender)] via-[var(--color-primary-soft)] to-[var(--color-pastel-warm)] border-r border-[var(--color-border)]">
+        <div class="p-7 space-y-3">
+          <h2 class="text-2xl font-extrabold tracking-tight leading-snug text-[var(--color-text-primary)]">
+            {{ 'placeholder.onboardingAsideTitle' | t }}
+          </h2>
+          <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            {{ 'placeholder.onboardingAsideSubtitle' | t }}
+          </p>
+        </div>
+
+        <img
+          ngSrc="/images/onboarding-arch.jpg"
+          width="420"
+          height="500"
+          priority
+          alt="Andalusian sunlit courtyard with bougainvillea"
+          class="w-full h-72 object-cover"
+        />
+      </aside>
+
+      <!-- Right Interactive Stepper + Selection Cards -->
+      <div class="lg:col-span-8 p-6 sm:p-10 space-y-7">
+        <header class="space-y-5">
+          <ol class="grid grid-cols-4 gap-2" aria-label="Onboarding progress">
+            @for (idx of stepNumbers; track idx) {
+              <li class="flex flex-col items-center gap-1.5 text-center" [attr.aria-current]="step() === idx ? 'step' : null">
+                <div class="flex items-center w-full">
+                  <span
+                    class="mx-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition-colors border-2"
+                    [class.bg-[var(--color-primary)]]="idx < step()"
+                    [class.border-[var(--color-primary)]]="idx <= step()"
+                    [class.text-white]="idx < step()"
+                    [class.bg-[var(--color-primary-soft)]]="idx === step()"
+                    [class.text-[var(--color-primary)]]="idx === step()"
+                    [class.border-[var(--color-border)]]="idx > step()"
+                    [class.text-[var(--color-text-secondary)]]="idx > step()"
+                  >
+                    @if (idx < step()) {
+                      ✓
+                    } @else {
+                      {{ idx }}
+                    }
+                  </span>
+                </div>
+                <span
+                  class="text-xs font-semibold"
+                  [class.text-[var(--color-primary)]]="idx === step()"
+                  [class.text-[var(--color-text-secondary)]]="idx !== step()"
+                >
+                  {{ ('placeholder.step' + idx + 'Label') | t }}
+                </span>
+              </li>
+            }
+          </ol>
+
+          <div class="space-y-1">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+              {{ 'onboarding.title' | t }}
+            </h1>
+            <p class="text-xs font-semibold text-[var(--color-primary)]">
+              {{ 'onboarding.stepCounter' | t : { step: step() } }}
+            </p>
+          </div>
+        </header>
+
+        @if (errorMessage()) {
+          <ll-alert tone="error" [message]="errorMessage()!" [traceId]="traceId()" />
+        }
+
+        <ll-target-language-selector
+          [label]="'profile.activeLanguage' | t"
+          [(selected)]="activeTargetLanguage"
+        />
+
+        @switch (step()) {
+          @case (1) {
+            <h2 class="text-lg font-bold">{{ 'onboarding.goalsTitle' | t }}</h2>
+            <div class="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3">
+              @for (goal of goalOptions; track goal.id; let idx = $index) {
+                <ll-selection-card
+                  [icon]="['✈️', '💼', '🎓', '🏡', '🎭'][idx] || '✨'"
+                  [label]="goal.labelKey | t"
+                  [selected]="selectedGoals().includes(goal.id)"
+                  (toggled)="toggleGoal(goal.id)"
+                />
+              }
+            </div>
+          }
+
+          @case (2) {
+            <h2 class="text-lg font-bold">
+              {{ 'onboarding.levelTitle' | t : { language: activeTargetLanguage().toUpperCase() } }}
+            </h2>
+            <div class="grid gap-3.5 sm:grid-cols-3">
+              @for (level of cefrLevels; track level; let idx = $index) {
+                <ll-selection-card
+                  [icon]="['🌱', '🌿', '🌳', '🔥', '⭐', '👑'][idx]"
+                  [label]="'CEFR ' + level"
+                  [description]="('landing.level' + level) | t"
+                  [selected]="selectedLevel() === level"
+                  (toggled)="selectedLevel.set(level)"
+                />
+              }
+            </div>
+          }
+
+          @case (3) {
+            <h2 class="text-lg font-bold">{{ 'onboarding.interestsTitle' | t }}</h2>
+            <div class="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3">
+              @for (interest of interestOptions; track interest.id; let idx = $index) {
+                <ll-selection-card
+                  [icon]="['🥘', '🎬', '💻', '🗺️', '☕', '📊'][idx] || '✨'"
+                  [label]="interest.labelKey | t"
+                  [selected]="selectedInterests().includes(interest.id)"
+                  (toggled)="toggleInterest(interest.id)"
+                />
+              }
+            </div>
+          }
+
+          @case (4) {
+            <h2 class="text-lg font-bold">{{ 'onboarding.planTitle' | t }}</h2>
+
+            <div class="space-y-3">
+              <p class="text-sm font-medium">{{ 'onboarding.dailyMinutesLabel' | t }}</p>
+              <div class="grid gap-2.5 grid-cols-2 sm:grid-cols-5">
+                @for (mins of allowedDailyMinutes; track mins) {
+                  <ll-selection-card
+                    icon="⏱️"
+                    [label]="mins + ' ' + ('onboarding.minutesSuffix' | t)"
+                    [selected]="dailyMinutes() === mins"
+                    (toggled)="dailyMinutes.set(mins)"
+                  />
+                }
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 pt-2">
+              <ll-field fieldId="onboard-locale" [label]="'onboarding.uiLocaleLabel' | t">
+                <select
+                  id="onboard-locale"
+                  [value]="uiLocale()"
+                  (change)="onLocaleSelect($event)"
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2.5 text-sm"
+                >
+                  <option value="uk">Українська (UK)</option>
+                  <option value="en">English (EN)</option>
+                </select>
+              </ll-field>
+
+              <ll-field fieldId="onboard-tz" [label]="'onboarding.timezoneLabel' | t">
+                <input
+                  id="onboard-tz"
+                  type="text"
+                  [value]="timezone()"
+                  (input)="onTimezoneInput($event)"
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2.5 text-sm"
+                />
+              </ll-field>
+            </div>
+          }
+        }
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--color-border)]">
+          <div class="flex items-center gap-2">
+            @if (step() > 1) {
+              <ll-button variant="secondary" [disabled]="saving()" (clicked)="goBack()">
+                ← {{ 'common.back' | t }}
+              </ll-button>
+            }
+            <ll-button variant="ghost" [disabled]="saving()" (clicked)="skipOnboarding()">
+              {{ 'common.skip' | t }}
+            </ll-button>
+          </div>
+
+          <ll-button [loading]="saving()" (clicked)="saveAndContinue()">
+            {{ (step() === 4 ? 'common.finish' : 'common.next') | t }} →
+          </ll-button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

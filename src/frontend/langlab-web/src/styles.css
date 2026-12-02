@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+:root {
+  --color-primary: #5b4fe9;
+  --color-primary-start: #6c5ce7;
+  --color-primary-hover: #493fd4;
+  --color-primary-soft: #f0eeff;
+  --color-primary-on-soft: #493fd4;
+  --color-accent-warm: #f5a623;
+  --color-accent-warm-soft: #fff6e5;
+  --color-accent-warm-text: #92400e;
+  --color-surface-canvas: #f7f7fc;
+  --color-surface-card: #ffffff;
+  --color-surface-subtle: #f3f4fa;
+  --color-text-primary: #15142b;
+  --color-text-secondary: #525870;
+  --color-border: #e6e7f2;
+  --color-admin-sidebar: #ffffff;
+  --color-admin-sidebar-active: #f0eeff;
+  --color-success: #15803d;
+  --color-success-soft: #e8faef;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef4d6;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee8e8;
+  --color-sky: #0369a1;
+  --color-sky-soft: #e8f4ff;
+  --color-rose: #be185d;
+  --color-rose-soft: #fce8f3;
+  --color-pastel-lavender: #f4f2ff;
+  --color-pastel-warm: #fff7eb;
+  --color-pastel-mint: #eefbf3;
+  --color-pastel-sky: #eff7ff;
+  --color-lang-accent: #f5a623;
+}
+
+[data-theme='dark'] {
+  --color-primary: #5b4fe9;
+  --color-primary-start: #6458ec;
+  --color-primary-hover: #493fd4;
+  --color-primary-soft: #262250;
+  --color-primary-on-soft: #c4bfff;
+  --color-accent-warm: #fbbf24;
+  --color-accent-warm-soft: #332712;
+  --color-accent-warm-text: #fde68a;
+  --color-surface-canvas: #0e101c;
+  --color-surface-card: #171a2b;
+  --color-surface-subtle: #1f2338;
+  --color-text-primary: #f5f6fc;
+  --color-text-secondary: #a5acc7;
+  --color-border: #2a2f4a;
+  --color-admin-sidebar: #141727;
+  --color-admin-sidebar-active: #262250;
+  --color-success: #4ade80;
+  --color-success-soft: #122e22;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #332712;
+  --color-danger: #f87171;
+  --color-danger-soft: #361920;
+  --color-sky: #38bdf8;
+  --color-sky-soft: #13283d;
+  --color-rose: #f472b6;
+  --color-rose-soft: #351a2e;
+  --color-pastel-lavender: #1d1b38;
+  --color-pastel-warm: #2b2316;
+  --color-pastel-mint: #132920;
+  --color-pastel-sky: #142436;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background-color: var(--color-surface-canvas);
+    color: var(--color-text-primary);
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

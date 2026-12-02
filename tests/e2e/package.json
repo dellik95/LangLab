@@ -1,0 +1,15 @@
+{
+  "name": "langlab-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:a11y": "playwright test a11y",
+    "test:e2e": "playwright test acceptance",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0"
+  }
+}

@@ -1,0 +1,516 @@
+import { NgOptimizedImage } from '@angular/common';
+import { Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { SpeechService } from '../../../core/speech/speech.service';
+import { UiAudioControls } from '../audio-controls/ui-audio-controls';
+import { UiBadge } from '../badge/ui-badge';
+import { UiButton } from '../button/ui-button';
+import { CharPaletteInput } from '../char-palette-input/char-palette-input';
+import { FlashcardItem, UiFlashcardDeck } from '../flashcard-deck/ui-flashcard-deck';
+import { UiLink } from '../link/ui-link';
+import { UiProgressRing } from '../progress-ring/ui-progress-ring';
+import { SentenceBuilderItem, UiSentenceBuilder } from '../sentence-builder/ui-sentence-builder';
+import { TargetText } from '../target-text/target-text';
+import { UiWordMatchGame, WordPairItem } from '../word-match-game/ui-word-match-game';
+import { UiInteractiveText } from '../word-popover/ui-interactive-text';
+import {
+  EMPTY_PROGRESS_STATE,
+  HandbookAlphabetLetter,
+  HandbookDocument,
+  LessonProgressChangeEvent,
+  LessonProgressState,
+  normalizeAnswer,
+  parseProgressState,
+} from './handbook.models';
+
+const SPANISH_SPECIAL_CHARS = ['ñ', 'á', 'é', 'í', 'ó', 'ú', 'ü', '¿', '¡'] as const;
+const HERO_IMAGES = [
+  '/images/course-cover-spain.jpg',
+  '/images/hero-spain.jpg',
+  '/images/onboarding-arch.jpg',
+] as const;
+
+type PracticeTab = 'reading' | 'gaps' | 'translations';
+
+@Component({
+  selector: 'll-lesson-handbook',
+  imports: [
+    CharPaletteInput,
+    NgOptimizedImage,
+    TargetText,
+    TranslatePipe,
+    UiAudioControls,
+    UiBadge,
+    UiButton,
+    UiFlashcardDeck,
+    UiInteractiveText,
+    UiLink,
+    UiProgressRing,
+    UiSentenceBuilder,
+    UiWordMatchGame,
+  ],
+  templateUrl: './ui-lesson-handbook.html',
+})
+export class UiLessonHandbook {
+  readonly lessonId = input.required<string>();
+  readonly title = input.required<string>();
+  readonly summary = input<string>('');
+  readonly moduleTitle = input<string>('');
+  readonly targetLanguage = input<string>('es');
+  readonly handbook = input.required<HandbookDocument>();
+  readonly initialStateJson = input<string | null>(null);
+  readonly initialCompleted = input(false);
+  readonly savingProgress = input(false);
+  readonly nextLessonId = input<string | null>(null);
+
+  readonly progressChange = output<LessonProgressChangeEvent>();
+
+  private readonly speech = inject(SpeechService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  protected readonly state = signal<LessonProgressState>({ ...EMPTY_PROGRESS_STATE });
+  protected readonly isCompleted = signal(false);
+  protected readonly showPhonetics = signal(true);
+  protected readonly selectedLetterIndex = signal(0);
+  protected readonly collapsedSections = signal<ReadonlySet<string>>(new Set());
+  protected readonly activePracticeTab = signal<PracticeTab>('reading');
+  protected readonly revealedTranslations = signal<ReadonlySet<number>>(new Set());
+  protected readonly revealedGaps = signal<ReadonlySet<number>>(new Set());
+  protected readonly activeTranslationIndex = signal<number | null>(null);
+  protected readonly specialChars = SPANISH_SPECIAL_CHARS;
+  protected readonly speechSupported = this.speech.supported;
+
+  private lastHydratedKey = '';
+
+  constructor() {
+    this.destroyRef.onDestroy(() => this.speech.stop());
+
+    effect(() => {
+      const key = `${this.lessonId()}|${this.initialStateJson() ?? ''}|${this.initialCompleted()}`;
+      if (key === this.lastHydratedKey) {
+        return;
+      }
+      this.lastHydratedKey = key;
+      this.state.set(parseProgressState(this.initialStateJson()));
+      this.isCompleted.set(this.initialCompleted());
+      this.selectedLetterIndex.set(0);
+      this.collapsedSections.set(new Set());
+      this.revealedTranslations.set(new Set());
+      this.revealedGaps.set(new Set());
+
+      const p = this.handbook().practice;
+      if (p) {
+        if (p.words.length > 0) this.activePracticeTab.set('reading');
+        else if (p.gaps.length > 0) this.activePracticeTab.set('gaps');
+        else if (p.translations.length > 0) this.activePracticeTab.set('translations');
+      }
+    });
+  }
+
+  protected readonly heroImage = computed(() => {
+    const id = this.lessonId();
+    let hash = 0;
+    for (let i = 0; i < id.length; i++) {
+      hash = (hash * 31 + id.charCodeAt(i)) % HERO_IMAGES.length;
+    }
+    return HERO_IMAGES[Math.abs(hash) % HERO_IMAGES.length];
+  });
+
+  protected readonly alphabetLetters = computed<readonly HandbookAlphabetLetter[]>(() => {
+    for (const sec of this.handbook().sections) {
+      if (sec.letters && sec.letters.length > 0) {
+        return sec.letters;
+      }
+    }
+    return [];
+  });
+
+  protected readonly selectedLetter = computed<HandbookAlphabetLetter | null>(() => {
+    const letters = this.alphabetLetters();
+    if (letters.length === 0) return null;
+    const idx = Math.min(this.selectedLetterIndex(), letters.length - 1);
+    return letters[idx] ?? null;
+  });
+
+  // Extract up to 14 unique flashcards from lesson examples, review phrase lists, or alphabet
+  protected readonly flashcards = computed<readonly FlashcardItem[]>(() => {
+    const hb = this.handbook();
+    const seen = new Set<string>();
+    const cards: FlashcardItem[] = [];
+
+    const add = (target: string, translation: string, phonetics?: string | null, ipa?: string | null) => {
+      const clean = target.trim();
+      const tr = translation.trim();
+      if (!clean || !tr || seen.has(clean.toLowerCase())) return;
+      seen.add(clean.toLowerCase());
+      cards.push({ target: clean, translation: tr, phonetics, ipa });
+    };
+
+    for (const sec of hb.sections) {
+      for (const block of sec.blocks) {
+        for (const ex of block.examples ?? []) {
+          add(ex.target, ex.translation, ex.phonetics, ex.ipa);
+        }
+      }
+    }
+
+    for (const list of hb.reviewLists) {
+      for (const item of list.items) {
+        if (item.meaning) {
+          add(item.term, item.meaning);
+        }
+      }
+    }
+
+    if (cards.length < 6) {
+      for (const ltr of this.alphabetLetters()) {
+        add(ltr.word, ltr.translation);
+      }
+    }
+
+    return cards.slice(0, 14);
+  });
+
+  // Extract 5 crisp pairs for the Match-the-Pairs game
+  protected readonly matchPairs = computed<readonly WordPairItem[]>(() =>
+    this.flashcards()
+      .filter((c) => c.target.length <= 42 && c.translation.length <= 54)
+      .slice(0, 5)
+      .map((c, idx) => ({ id: idx + 1, target: c.target, translation: c.translation })),
+  );
+
+  // Extract 3 multi-word sentences for the Sentence Builder game
+  protected readonly sentenceBuilderItems = computed<readonly SentenceBuilderItem[]>(() => {
+    const hb = this.handbook();
+    const candidates: SentenceBuilderItem[] = [];
+    const seen = new Set<string>();
+
+    const tryAdd = (prompt: string, sentence: string) => {
+      const words = sentence.trim().split(/\s+/).filter((w) => w.length > 0);
+      if (words.length < 3 || words.length > 7 || !prompt.trim()) return;
+      const key = sentence.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      candidates.push({ prompt: prompt.trim(), sentence: sentence.trim() });
+    };
+
+    for (const tr of hb.practice?.translations ?? []) {
+      tryAdd(tr.prompt, tr.solution);
+    }
+
+    if (candidates.length < 3) {
+      for (const card of this.flashcards()) {
+        tryAdd(card.translation, card.target);
+      }
+    }
+
+    return candidates.slice(0, 3);
+  });
+
+  protected readonly hasGames = computed(
+    () => this.matchPairs().length >= 3 || this.sentenceBuilderItems().length > 0,
+  );
+
+  protected readonly hasPractice = computed(() => {
+    const p = this.handbook().practice;
+    return Boolean(p && (p.words.length > 0 || p.gaps.length > 0 || p.translations.length > 0));
+  });
+
+  protected readonly quizScore = computed(() => {
+    const quiz = this.handbook().quiz;
+    const answers = this.state().quizAnswers;
+    let correct = 0;
+    let answered = 0;
+    quiz.forEach((q, idx) => {
+      const chosen = answers[String(idx)];
+      if (chosen !== undefined) {
+        answered++;
+        if (chosen === q.answer) {
+          correct++;
+        }
+      }
+    });
+    return { correct, answered, total: quiz.length };
+  });
+
+  protected readonly totalActivities = computed(() => {
+    const hb = this.handbook();
+    let total = hb.sections.length;
+    if (this.matchPairs().length >= 3) total += 1;
+    if (this.sentenceBuilderItems().length > 0) total += 1;
+    if (hb.practice && hb.practice.gaps.length > 0) total += Math.min(hb.practice.gaps.length, 6);
+    if (hb.practice && hb.practice.translations.length > 0) total += Math.min(hb.practice.translations.length, 6);
+    if (hb.quiz.length > 0) total += hb.quiz.length;
+    if (hb.mission) total += 1;
+    return Math.max(1, total);
+  });
+
+  protected readonly completedActivities = computed(() => {
+    const hb = this.handbook();
+    const st = this.state();
+    let done = st.completedSections.filter((id) => hb.sections.some((s) => s.id === id)).length;
+    if (this.matchPairs().length >= 3 && st.matchGameDone) done += 1;
+    if (this.sentenceBuilderItems().length > 0 && st.sentenceGameDone) done += 1;
+    if (hb.practice) {
+      done += Math.min(st.gapSolved.length, Math.min(hb.practice.gaps.length, 6));
+      done += Math.min(st.translationSolved.length, Math.min(hb.practice.translations.length, 6));
+    }
+    done += this.quizScore().answered;
+    if (hb.mission && (st.missionText.trim().length >= 10 || st.missionCriteria.length > 0)) {
+      done += 1;
+    }
+    return Math.min(done, this.totalActivities());
+  });
+
+  protected readonly progressPercent = computed(() => {
+    if (this.isCompleted()) {
+      return 100;
+    }
+    return Math.min(100, Math.round((this.completedActivities() / this.totalActivities()) * 100));
+  });
+
+  protected isSectionCollapsed(sectionId: string): boolean {
+    return this.collapsedSections().has(sectionId);
+  }
+
+  protected toggleSectionCollapsed(sectionId: string): void {
+    this.collapsedSections.update((set) => {
+      const next = new Set(set);
+      if (next.has(sectionId)) next.delete(sectionId);
+      else next.add(sectionId);
+      return next;
+    });
+  }
+
+  protected isSectionCompleted(sectionId: string): boolean {
+    return this.state().completedSections.includes(sectionId);
+  }
+
+  protected toggleSectionCompleted(sectionId: string): void {
+    this.updateState((prev) => {
+      const exists = prev.completedSections.includes(sectionId);
+      const completedSections = exists
+        ? prev.completedSections.filter((id) => id !== sectionId)
+        : [...prev.completedSections, sectionId];
+      return { ...prev, completedSections };
+    });
+  }
+
+  protected isWordStudied(word: string): boolean {
+    return this.state().studiedWords.includes(word);
+  }
+
+  protected markWordStudiedFromDeck(word: string): void {
+    if (this.isWordStudied(word)) return;
+    this.updateState((prev) => ({
+      ...prev,
+      studiedWords: [...prev.studiedWords, word],
+    }));
+  }
+
+  protected toggleWordStudied(word: string, speak = false): void {
+    if (speak) {
+      this.speak(word);
+    }
+    this.updateState((prev) => {
+      const exists = prev.studiedWords.includes(word);
+      const studiedWords = exists
+        ? prev.studiedWords.filter((w) => w !== word)
+        : [...prev.studiedWords, word];
+      return { ...prev, studiedWords };
+    });
+  }
+
+  protected onMatchGameCompleted(): void {
+    this.updateState((prev) => ({ ...prev, matchGameDone: true }));
+  }
+
+  protected onSentenceGameCompleted(): void {
+    this.updateState((prev) => ({ ...prev, sentenceGameDone: true }));
+  }
+
+  protected speak(text: string): void {
+    void this.speech.speak(text, this.targetLanguage());
+  }
+
+  protected scrollToSection(elementId: string): void {
+    if (typeof document === 'undefined') return;
+    document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Gap-fill exercises
+  protected gapInputValue(index: number): string {
+    return this.state().gapInputs[String(index)] ?? '';
+  }
+
+  protected onGapInput(index: number, event: Event): void {
+    const val = (event.target as HTMLInputElement).value;
+    this.updateState((prev) => ({
+      ...prev,
+      gapInputs: { ...prev.gapInputs, [String(index)]: val },
+    }));
+  }
+
+  protected isGapSolved(index: number): boolean {
+    return this.state().gapSolved.includes(index);
+  }
+
+  protected isGapRevealed(index: number): boolean {
+    return this.revealedGaps().has(index);
+  }
+
+  protected checkGap(index: number, solution: string): void {
+    const current = normalizeAnswer(this.gapInputValue(index));
+    const expected = normalizeAnswer(solution);
+    if (current.length > 0 && current === expected) {
+      this.updateState((prev) => ({
+        ...prev,
+        gapSolved: prev.gapSolved.includes(index) ? prev.gapSolved : [...prev.gapSolved, index],
+      }));
+    } else {
+      this.revealedGaps.update((set) => new Set([...set, index]));
+    }
+  }
+
+  protected revealGap(index: number, solution: string): void {
+    this.revealedGaps.update((set) => new Set([...set, index]));
+    this.updateState((prev) => ({
+      ...prev,
+      gapInputs: { ...prev.gapInputs, [String(index)]: solution },
+      gapSolved: prev.gapSolved.includes(index) ? prev.gapSolved : [...prev.gapSolved, index],
+    }));
+  }
+
+  // Translation exercises
+  protected translationInputValue(index: number): string {
+    return this.state().translationInputs[String(index)] ?? '';
+  }
+
+  protected onTranslationInput(index: number, event: Event): void {
+    const val = (event.target as HTMLInputElement).value;
+    this.updateState((prev) => ({
+      ...prev,
+      translationInputs: { ...prev.translationInputs, [String(index)]: val },
+    }));
+  }
+
+  protected insertCharIntoActiveTranslation(ch: string): void {
+    const idx = this.activeTranslationIndex() ?? 0;
+    const current = this.translationInputValue(idx);
+    this.updateState((prev) => ({
+      ...prev,
+      translationInputs: { ...prev.translationInputs, [String(idx)]: `${current}${ch}` },
+    }));
+  }
+
+  protected isTranslationSolved(index: number): boolean {
+    return this.state().translationSolved.includes(index);
+  }
+
+  protected isTranslationRevealed(index: number): boolean {
+    return this.revealedTranslations().has(index);
+  }
+
+  protected checkTranslation(index: number, solution: string): void {
+    const current = normalizeAnswer(this.translationInputValue(index));
+    const expected = normalizeAnswer(solution);
+    if (current.length > 0 && current === expected) {
+      this.updateState((prev) => ({
+        ...prev,
+        translationSolved: prev.translationSolved.includes(index)
+          ? prev.translationSolved
+          : [...prev.translationSolved, index],
+      }));
+    } else {
+      this.revealedTranslations.update((set) => new Set([...set, index]));
+    }
+  }
+
+  protected revealTranslation(index: number, solution: string): void {
+    this.revealedTranslations.update((set) => new Set([...set, index]));
+    this.updateState((prev) => ({
+      ...prev,
+      translationInputs: { ...prev.translationInputs, [String(index)]: solution },
+      translationSolved: prev.translationSolved.includes(index)
+        ? prev.translationSolved
+        : [...prev.translationSolved, index],
+    }));
+  }
+
+  // Self-check Quiz
+  protected quizChoice(questionIndex: number): number | undefined {
+    return this.state().quizAnswers[String(questionIndex)];
+  }
+
+  protected selectQuizOption(questionIndex: number, optionIndex: number): void {
+    this.updateState((prev) => ({
+      ...prev,
+      quizAnswers: { ...prev.quizAnswers, [String(questionIndex)]: optionIndex },
+    }));
+  }
+
+  protected resetQuiz(): void {
+    this.updateState((prev) => ({
+      ...prev,
+      quizAnswers: {},
+    }));
+  }
+
+  // Review checklist
+  protected isChecklistItemDone(key: string): boolean {
+    return this.state().checklistDone.includes(key);
+  }
+
+  protected toggleChecklistItem(key: string): void {
+    this.updateState((prev) => {
+      const exists = prev.checklistDone.includes(key);
+      const checklistDone = exists
+        ? prev.checklistDone.filter((k) => k !== key)
+        : [...prev.checklistDone, key];
+      return { ...prev, checklistDone };
+    });
+  }
+
+  // Practical Mission
+  protected isMissionCriterionChecked(index: number): boolean {
+    return this.state().missionCriteria.includes(index);
+  }
+
+  protected toggleMissionCriterion(index: number): void {
+    this.updateState((prev) => {
+      const exists = prev.missionCriteria.includes(index);
+      const missionCriteria = exists
+        ? prev.missionCriteria.filter((i) => i !== index)
+        : [...prev.missionCriteria, index];
+      return { ...prev, missionCriteria };
+    });
+  }
+
+  protected onMissionTextChange(text: string): void {
+    this.updateState((prev) => ({ ...prev, missionText: text }));
+  }
+
+  protected markLessonCompleted(): void {
+    const allSectionIds = this.handbook().sections.map((s) => s.id);
+    this.isCompleted.set(true);
+    this.state.update((prev) => ({
+      ...prev,
+      completedSections: Array.from(new Set([...prev.completedSections, ...allSectionIds])),
+    }));
+    this.emitProgress(true);
+  }
+
+  private updateState(updater: (prev: LessonProgressState) => LessonProgressState): void {
+    this.state.update(updater);
+    this.emitProgress(this.isCompleted());
+  }
+
+  private emitProgress(completed: boolean): void {
+    const percent = completed ? 100 : this.progressPercent();
+    this.progressChange.emit({
+      progressPercent: percent,
+      isCompleted: completed || percent >= 100,
+      stateJson: JSON.stringify(this.state()),
+    });
+  }
+}

@@ -1,0 +1,98 @@
+# LangLab Infrastructure & Azure Deployment Runbook
+
+This directory holds the local development stack, Pulumi Azure IaC program, disaster recovery tools, and bootstrap scripts for reproducible cloud deployments.
+
+## Directory Layout
+
+- `local/` — Docker Compose stack for local SQL Server, Redis, Mailpit, and Piper TTS.
+- `pulumi/` — Pulumi Azure Native TypeScript program (`Pulumi.dev.yaml`, `Pulumi.staging.yaml`, `Pulumi.prod.yaml`).
+- `scripts/bootstrap-azure-github.ps1` — Idempotent bootstrap script that configures Azure OIDC, Pulumi Blob state backend, RBAC roles, and GitHub Environment variables/secrets.
+- `recovery/` — Disaster recovery & backup verification runbooks.
+
+---
+
+## One-Time Environment Bootstrap (Reproducible Procedure)
+
+### Prerequisites
+
+1. **Azure CLI** (`az`) logged into the target subscription:
+   ```powershell
+   az login
+   az account show
+   ```
+2. **GitHub CLI** (`gh`) logged into GitHub with `repo`, `workflow`, and `write:packages` scopes:
+   ```powershell
+   gh auth login
+   gh auth status
+   ```
+3. **Pulumi CLI** (`pulumi`) — optional locally; installed automatically by GitHub Actions during CD.
+
+### Automated Setup (Recommended)
+
+Run the idempotent bootstrap script from the repository root:
+
+```powershell
+# Dev environment (with existing EU Azure OpenAI resource)
+.\infrastructure\scripts\bootstrap-azure-github.ps1 `
+  -Environment dev `
+  -AzureOpenAiResourceGroup rg-dellik95-4841 `
+  -AzureOpenAiAccountName ai-preparation-resource
+
+# Staging or Production (add -RotateEnvironmentSecrets only when intentionally rotating credentials)
+.\infrastructure\scripts\bootstrap-azure-github.ps1 `
+  -Environment prod `
+  -AdminEmail "admin@langlab.eu" `
+  -AzureOpenAiResourceGroup rg-dellik95-4841 `
+  -AzureOpenAiAccountName ai-preparation-resource
+```
+
+### What the Bootstrap Script Configures Step-by-Step
+
+1. **Azure Resource Providers:** Registers `Microsoft.App`, `Microsoft.Sql`, `Microsoft.KeyVault`, `Microsoft.OperationalInsights`, `Microsoft.Insights`, `Microsoft.AlertsManagement`, and `Microsoft.Storage`.
+2. **Pulumi Remote State (Azure Blob Storage — ~$0.02/mo):**
+   - Resource Group: `rg-langlab-pulumi-state` (`westeurope`)
+   - Storage Account: `stlanglabpulumistate` (`Standard_LRS`, TLS 1.2, private blobs)
+   - Blob Container: `pulumi-state`
+   - Backend URL: `azblob://pulumi-state?storage_account=stlanglabpulumistate`
+3. **GitHub Actions OIDC (Passwordless Azure Login):**
+   - Entra ID App Registration + Service Principal: `langlab-github-oidc`
+   - Federated Identity Credentials for `dev`, `staging`, `prod` environments and `develop` branch using GitHub's immutable ID subject claim (`repo:<owner>@<ownerId>/<repo>@<repoId>:environment:<env>`).
+4. **Azure RBAC Roles on OIDC Service Principal:**
+   - `Contributor` (subscription scope — provisions `rg-langlab-<env>` and Azure resources)
+   - `User Access Administrator` (subscription scope — allows Pulumi `LangLabDataProtection` to assign least-privilege Managed Identity roles on Key Vault, Storage & Azure OpenAI)
+   - `Key Vault Secrets Officer` (subscription scope — allows Pulumi to write runtime secrets into `kv-langlab<env>`)
+   - `Storage Blob Data Contributor` (scoped to `stlanglabpulumistate`)
+5. **GitHub Repository Variables & Secrets:**
+
+| Scope | Kind | Name | Purpose |
+| --- | --- | --- | --- |
+| Repository | Variable | `PULUMI_STATE_RG` | Resource group of Pulumi state storage (`rg-langlab-pulumi-state`) |
+| Repository | Variable | `PULUMI_STATE_STORAGE_ACCOUNT` | Storage account name (`stlanglabpulumistate`) |
+| Repository | Variable | `PULUMI_STATE_CONTAINER` | Blob container name (`pulumi-state`) |
+| Repository | Variable | `SQL_ADMIN_LOGIN` | Azure SQL admin username (`langlabadmin`) |
+| Repository | Secret | `AZURE_CLIENT_ID` | Entra ID OIDC App Client ID |
+| Repository | Secret | `AZURE_TENANT_ID` | Entra ID Tenant ID |
+| Repository | Secret | `AZURE_SUBSCRIPTION_ID` | Target Azure Subscription ID |
+| Env (`dev`/`staging`/`prod`) | Secret | `PULUMI_CONFIG_PASSPHRASE` | Encrypts secrets in Azure Blob Pulumi stack state |
+| Env (`dev`/`staging`/`prod`) | Secret | `SQL_ADMIN_PASSWORD` | Azure SQL administrator password |
+| Env (`dev`/`staging`/`prod`) | Secret | `JWT_SIGNING_KEY` | 64-char HMAC-SHA256 JWT signing key |
+| Env (`dev`/`staging`/`prod`) | Secret | `BOOTSTRAP_ADMIN_EMAIL` | Initial administrator email for `LangLab.Migrator` |
+| Env (`dev`/`staging`/`prod`) | Secret | `BOOTSTRAP_ADMIN_PASSWORD` | Initial administrator password for `LangLab.Migrator` |
+| Env (`dev`/`staging`/`prod`) | Secret | `AZURE_OPENAI_API_KEY` | Optional Azure OpenAI key (EU `swedencentral`) |
+
+---
+
+## CI/CD Flow
+
+- **CI (`.github/workflows/ci.yml`):** Runs on pushes and PRs to `develop`/`main` (Backend .NET 11 + migrations check, Frontend Angular 22 + i18n parity + unit tests, Docker image verification).
+- **Accessibility Audit (`.github/workflows/a11y.yml`):** Manual-only (`workflow_dispatch`) Playwright + axe-core WCAG 2.1 AA audit.
+- **CD (`.github/workflows/cd.yml`):**
+  - Triggers automatically on pushes to `develop` (targeting `dev`), or manually via `workflow_dispatch` for `dev`/`staging`/`prod` (`up` or `preview`).
+  - Uses a single serialized concurrency queue (`cd-azure-deploy`, `cancel-in-progress: false`) so deployments never run in parallel.
+  - Builds & pushes immutable SHA-tagged images to `ghcr.io`, runs `pulumi up` against Azure Blob state, applies EF Core migrations & seed data (`LangLab.Migrator` with a temporary firewall rule), and runs API + Web reverse-proxy smoke tests.
+
+## Known Azure EU Operational Notes
+
+- **Azure SQL in `westeurope`:** Some Pay-as-you-go subscriptions return `RegionDoesNotAllowProvisioning` when creating new SQL Servers in `westeurope`. Use `langlab:sqlLocation: francecentral` (still EU GDPR, ~10ms latency to `westeurope`) and a unique `langlab:sqlServerName` (e.g. `sql-langlab-dev-eu`).
+- **First-time Container Apps Environment creation:** Provisioning `cae-langlab-<env>` for the very first time can take 10–35 minutes in Azure. Subsequent deploys take ~3–4 minutes.
+- **Scale-to-zero & SQL auto-pause:** Dev uses `minReplicas: 0` and SQL Serverless auto-pause (`60m`), so the first request after idle periods may take 15–40 seconds to warm up.

@@ -1,0 +1,76 @@
+<section class="max-w-6xl mx-auto space-y-7 pb-8">
+  <ll-page-header [title]="'vocab.title' | t" [subtitle]="'vocab.subtitle' | t">
+    <span headerIcon class="text-sm font-extrabold">Aa</span>
+
+    <div headerActions class="flex items-center gap-2.5">
+      <ll-button variant="secondary" [loading]="importingStarter()" (clicked)="onImportStarterPack()">
+        ✨ {{ 'vocab.importStarterBtn' | t }}
+      </ll-button>
+      <ll-button (clicked)="activeTab.set('dictionary'); showAddForm.set(!showAddForm())">
+        + {{ 'vocab.addWordBtn' | t }}
+      </ll-button>
+    </div>
+  </ll-page-header>
+
+  @if (actionNotice()) {
+    <ll-alert tone="success" [message]="actionNotice()! | t" />
+  }
+  @if (actionError()) {
+    <ll-alert tone="error" [message]="actionError()! | t" />
+  }
+
+  @if (dictionary(); as dict) {
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ll-stat-card [value]="'' + dict.summary.totalWords" [label]="'vocab.kpiMyWords' | t" tone="primary">
+        <span statIcon class="text-lg">📚</span>
+      </ll-stat-card>
+      <ll-stat-card [value]="'' + dict.summary.dueCount" [label]="'vocab.kpiToReview' | t" tone="warm">
+        <span statIcon class="text-lg">🔄</span>
+      </ll-stat-card>
+      <ll-stat-card [value]="'' + dict.summary.masteredCount" [label]="'vocab.kpiMastered' | t" tone="success">
+        <span statIcon class="text-lg">✓</span>
+      </ll-stat-card>
+      <ll-stat-card [value]="'+' + dict.summary.addedThisWeek" [label]="'vocab.kpiThisWeek' | t" tone="sky">
+        <span statIcon class="text-lg">📅</span>
+      </ll-stat-card>
+    </div>
+  }
+
+  <ll-tabs [items]="tabs()" [activeId]="activeTab()" (activeIdChange)="onTabChange($event)" />
+
+  @switch (activeTab()) {
+    @case ('dictionary') {
+      <ll-vocabulary-dictionary-tab
+        [activeLanguage]="activeLanguage()"
+        [dictionary]="dictionary()"
+        [loading]="dictionaryResource.isLoading()"
+        [(showAddForm)]="showAddForm"
+        [(searchQuery)]="searchQuery"
+        [(levelFilter)]="levelFilter"
+        [(statusFilter)]="statusFilter"
+        [(favoritesOnly)]="favoritesOnly"
+        (changed)="onDictionaryChanged($event)"
+        (errorOccurred)="onError($event)"
+        (importStarterRequested)="onImportStarterPack()"
+      />
+    }
+    @case ('flashcards') {
+      <ll-vocabulary-flashcards-tab
+        [activeLanguage]="activeLanguage()"
+        [dueQueue]="dueQueue()"
+        [loading]="dueQueueResource.isLoading()"
+        (sessionCompleted)="refreshTick.set(refreshTick() + 1)"
+        (switchToDictionary)="onTabChange('dictionary')"
+        (importStarterRequested)="onImportStarterPack()"
+        (errorOccurred)="onError($event)"
+      />
+    }
+    @case ('lists') {
+      <ll-vocabulary-lists-tab
+        [lexemes]="curatedLexemes()"
+        [loading]="curatedLexemesResource.isLoading()"
+        (saveLexeme)="onSaveCuratedLexeme($event)"
+      />
+    }
+  }
+</section>

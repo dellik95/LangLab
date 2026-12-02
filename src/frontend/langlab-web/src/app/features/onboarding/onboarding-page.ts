@@ -1,0 +1,214 @@
+import { NgOptimizedImage } from '@angular/common';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { isApiError } from '../../core/api/api-error.model';
+import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
+import { I18nStore, UiLocale } from '../../core/i18n/i18n.store';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import {
+  OnboardingStepValue,
+  ProfileApiService,
+  UserProfileDto,
+} from '../../core/profile/profile-api.service';
+import { SessionStore } from '../../core/session/session.store';
+import {
+  TargetLanguageSelector,
+  UiAlert,
+  UiButton,
+  UiField,
+  UiSelectionCard,
+  UiStateBox,
+} from '../../shared/ui';
+
+const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
+  NotStarted: 1,
+  Goals: 2,
+  Level: 3,
+  Interests: 4,
+  Plan: 4,
+  Completed: 4,
+};
+
+@Component({
+  selector: 'll-onboarding-page',
+  imports: [
+    NgOptimizedImage,
+    TranslatePipe,
+    UiAlert,
+    UiButton,
+    UiField,
+    UiSelectionCard,
+    UiStateBox,
+    TargetLanguageSelector,
+  ],
+  templateUrl: './onboarding-page.html',
+})
+export class OnboardingPage implements OnInit {
+  private readonly profileApi = inject(ProfileApiService);
+  private readonly sessionStore = inject(SessionStore);
+  private readonly i18n = inject(I18nStore);
+  private readonly router = inject(Router);
+
+  protected readonly stepNumbers = [1, 2, 3, 4] as const;
+  protected readonly cefrLevels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+  protected readonly allowedDailyMinutes = [5, 10, 15, 20, 30] as const;
+
+  protected readonly goalOptions = [
+    { id: 'travel', labelKey: 'onboarding.goalTravel' },
+    { id: 'work', labelKey: 'onboarding.goalWork' },
+    { id: 'study', labelKey: 'onboarding.goalStudy' },
+    { id: 'relocation', labelKey: 'onboarding.goalRelocation' },
+    { id: 'culture', labelKey: 'onboarding.goalCulture' },
+  ] as const;
+
+  protected readonly interestOptions = [
+    { id: 'food', labelKey: 'onboarding.interestFood' },
+    { id: 'cinema', labelKey: 'onboarding.interestCinema' },
+    { id: 'tech', labelKey: 'onboarding.interestTech' },
+    { id: 'travel', labelKey: 'onboarding.interestTravel' },
+    { id: 'daily-life', labelKey: 'onboarding.interestDailyLife' },
+    { id: 'business', labelKey: 'onboarding.interestBusiness' },
+  ] as const;
+
+  protected readonly loading = signal(true);
+  protected readonly saving = signal(false);
+  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly traceId = signal<string | null>(null);
+
+  protected readonly profileVersion = signal(1);
+  protected readonly step = signal(1);
+  protected readonly activeTargetLanguage = signal<string>(DEFAULT_LOCALES.defaultTarget);
+  protected readonly selectedGoals = signal<readonly string[]>([]);
+  protected readonly selectedLevel = signal<string>('A1');
+  protected readonly selectedInterests = signal<readonly string[]>([]);
+  protected readonly dailyMinutes = signal<number>(15);
+  protected readonly uiLocale = signal<UiLocale>(DEFAULT_LOCALES.defaultUi);
+  protected readonly timezone = signal<string>('UTC');
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const profile = await firstValueFrom(this.profileApi.getProfile());
+      this.hydrateFromProfile(profile);
+    } catch {
+      this.timezone.set(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  protected toggleGoal(goalId: string): void {
+    this.selectedGoals.update((list) =>
+      list.includes(goalId) ? list.filter((g) => g !== goalId) : [...list, goalId],
+    );
+  }
+
+  protected toggleInterest(interestId: string): void {
+    this.selectedInterests.update((list) =>
+      list.includes(interestId) ? list.filter((i) => i !== interestId) : [...list, interestId],
+    );
+  }
+
+  protected onLocaleSelect(event: Event): void {
+    const next = (event.target as HTMLSelectElement).value === 'en' ? 'en' : 'uk';
+    this.uiLocale.set(next);
+    this.i18n.setLocale(next);
+  }
+
+  protected onTimezoneInput(event: Event): void {
+    this.timezone.set((event.target as HTMLInputElement).value);
+  }
+
+  protected goBack(): void {
+    this.step.update((s) => Math.max(1, s - 1));
+  }
+
+  protected async skipOnboarding(): Promise<void> {
+    await this.router.navigateByUrl('/courses');
+  }
+
+  protected async saveAndContinue(): Promise<void> {
+    if (this.saving()) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+
+    const currentStep = this.step();
+    const isFinal = currentStep === 4;
+
+    try {
+      const updated = await firstValueFrom(
+        this.profileApi.patchProfile({
+          expectedVersion: this.profileVersion(),
+          activeTargetLanguage: this.activeTargetLanguage(),
+          goals: currentStep === 1 ? this.selectedGoals() : undefined,
+          levelCode: currentStep === 2 ? this.selectedLevel() : undefined,
+          interests: currentStep === 3 ? this.selectedInterests() : undefined,
+          dailyMinutes: isFinal ? this.dailyMinutes() : undefined,
+          uiLocale: isFinal ? this.uiLocale() : undefined,
+          timezone: isFinal ? this.timezone() : undefined,
+          onboardingStep: this.stepEnumFor(currentStep),
+          completeOnboarding: isFinal,
+        }),
+      );
+
+      this.profileVersion.set(updated.version);
+
+      if (isFinal) {
+        const currentUser = this.sessionStore.user();
+        if (currentUser) {
+          this.sessionStore.updateUser({
+            ...currentUser,
+            uiLocale: updated.uiLocale,
+            activeTargetLanguage: updated.activeTargetLanguage,
+            onboardingCompleted: true,
+          });
+        }
+        await this.router.navigateByUrl('/courses');
+      } else {
+        this.step.set(currentStep + 1);
+      }
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
+        this.traceId.set(error.traceId);
+      } else {
+        this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      }
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  private hydrateFromProfile(profile: UserProfileDto): void {
+    this.profileVersion.set(profile.version);
+    this.activeTargetLanguage.set(profile.activeTargetLanguage);
+    this.uiLocale.set(profile.uiLocale === 'en' ? 'en' : 'uk');
+    this.timezone.set(profile.timezone || 'UTC');
+
+    const lp = profile.activeLanguageProfile;
+    this.selectedGoals.set(lp.goals);
+    if (lp.levelCode) {
+      this.selectedLevel.set(lp.levelCode);
+    }
+    this.selectedInterests.set(lp.interests);
+    this.dailyMinutes.set(lp.dailyMinutes);
+    this.step.set(STEP_MAP[lp.onboardingStep] ?? 1);
+  }
+
+  private stepEnumFor(stepNumber: number): OnboardingStepValue {
+    switch (stepNumber) {
+      case 1:
+        return 'Goals';
+      case 2:
+        return 'Level';
+      case 3:
+        return 'Interests';
+      default:
+        return 'Completed';
+    }
+  }
+}

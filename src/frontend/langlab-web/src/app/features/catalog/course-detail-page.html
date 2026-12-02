@@ -1,0 +1,176 @@
+<section class="mx-auto max-w-6xl px-4 py-8 space-y-7">
+  <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
+    <ll-link [to]="session.isAuthenticated() ? '/app/courses' : '/courses'" variant="inline">
+      ← {{ 'catalog.title' | t }}
+    </ll-link>
+    @if (course(); as c) {
+      <span aria-hidden="true">/</span>
+      <span class="font-semibold text-[var(--color-text-primary)] truncate">{{ c.title }}</span>
+    }
+  </nav>
+
+  @if (courseResource.isLoading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (course(); as c) {
+    <!-- Course Hero Banner (Платформа SpanishLangLab_ курс Español A2-5.webp) -->
+    <div class="rounded-3xl border border-[var(--color-border)] bg-gradient-to-r from-[var(--color-surface-card)] via-[var(--color-surface-card)] to-[var(--color-pastel-lavender)] p-6 shadow-xs">
+      <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+        <div class="relative shrink-0 overflow-hidden rounded-2xl w-full md:w-64 h-40 shadow-sm">
+          <img
+            [ngSrc]="c.coverUrl || '/images/course-cover-spain.jpg'"
+            width="360"
+            height="220"
+            priority
+            [alt]="c.title"
+            class="h-full w-full object-cover"
+          />
+          <div class="absolute bottom-2.5 left-2.5">
+            <ll-badge tone="primary">{{ c.levelCode }}</ll-badge>
+          </div>
+        </div>
+
+        <div class="flex-1 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <ll-badge tone="warm">{{ c.levelScale }} {{ c.levelCode }}</ll-badge>
+            <ll-badge tone="neutral">{{ c.targetLanguage.toUpperCase() }}</ll-badge>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+            {{ c.title }}
+          </h1>
+          <p class="text-sm sm:text-base text-[var(--color-text-secondary)] max-w-2xl leading-relaxed">
+            {{ c.summary }}
+          </p>
+          <div class="flex flex-wrap items-center gap-5 pt-1 text-xs font-semibold text-[var(--color-text-secondary)]">
+            <span>{{ 'catalog.modulesCount' | t: { count: c.modules.length } }}</span>
+            <span>{{ 'catalog.lessonsCount' | t: { count: totalLessons() } }}</span>
+            <span class="uppercase text-[var(--color-primary)]">{{ c.instructionLocale }}</span>
+          </div>
+
+          @if (courseProgress(); as prog) {
+            <div class="pt-2 space-y-1.5 max-w-md">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span class="text-[var(--color-text-secondary)]">{{ 'lesson.courseProgressLabel' | t }}</span>
+                <span class="text-[var(--color-primary)]">
+                  {{ prog.completedLessons }} / {{ prog.totalLessons }} ({{ prog.progressPercent }}%)
+                </span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-[var(--color-surface-card)] overflow-hidden border border-[var(--color-border)]">
+                <div
+                  class="h-full rounded-full bg-[var(--color-primary)] transition-all duration-300"
+                  [style.width.%]="prog.progressPercent"
+                ></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-Column Syllabus Explorer -->
+    <div class="grid gap-6 lg:grid-cols-12 items-start">
+      <aside class="lg:col-span-4">
+        <ll-card>
+          <div class="space-y-3">
+            <h2 class="text-base font-bold text-[var(--color-text-primary)]">
+              {{ 'catalog.syllabusTitle' | t }}
+            </h2>
+
+            <ul class="space-y-1.5">
+              @for (mod of c.modules; track mod.id) {
+                <li>
+                  <button
+                    type="button"
+                    (click)="selectedModuleId.set(mod.id)"
+                    class="w-full text-left flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="selectedModule()?.id === mod.id"
+                    [class.text-[var(--color-primary)]]="selectedModule()?.id === mod.id"
+                    [class.hover:bg-[var(--color-surface-subtle)]]="selectedModule()?.id !== mod.id"
+                  >
+                    <span
+                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+                      [class.bg-[var(--color-primary)]]="selectedModule()?.id === mod.id"
+                      [class.text-white]="selectedModule()?.id === mod.id"
+                      [class.bg-[var(--color-surface-subtle)]]="selectedModule()?.id !== mod.id"
+                      [class.text-[var(--color-text-secondary)]]="selectedModule()?.id !== mod.id"
+                    >
+                      {{ mod.position }}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-sm font-semibold truncate">{{ mod.title }}</div>
+                      <div class="text-xs text-[var(--color-text-secondary)]">
+                        {{ 'catalog.lessonsCount' | t: { count: mod.lessons.length } }}
+                      </div>
+                    </div>
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
+        </ll-card>
+      </aside>
+
+      <div class="lg:col-span-8">
+        @if (selectedModule(); as mod) {
+          <ll-card padding="lg">
+            <div class="space-y-5">
+              <div class="border-b border-[var(--color-border)] pb-4">
+                <h3 class="text-xl font-extrabold text-[var(--color-text-primary)]">
+                  {{ mod.position }}. {{ mod.title }}
+                </h3>
+                @if (mod.summary) {
+                  <p class="text-sm text-[var(--color-text-secondary)] mt-1">{{ mod.summary }}</p>
+                }
+              </div>
+
+              <ol class="space-y-3">
+                @for (lesson of mod.lessons; track lesson.id) {
+                  <li class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 flex flex-wrap items-center justify-between gap-4 hover:border-[var(--color-primary)] transition-colors">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <span
+                        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold"
+                        [class.bg-[var(--color-success-soft)]]="isLessonCompleted(lesson.id)"
+                        [class.text-[var(--color-success)]]="isLessonCompleted(lesson.id)"
+                        [class.bg-[var(--color-primary-soft)]]="!isLessonCompleted(lesson.id)"
+                        [class.text-[var(--color-primary)]]="!isLessonCompleted(lesson.id)"
+                      >
+                        {{ isLessonCompleted(lesson.id) ? '✓' : lesson.position }}
+                      </span>
+                      <div class="min-w-0">
+                        <div class="font-bold text-sm text-[var(--color-text-primary)]">
+                          {{ lesson.title }}
+                        </div>
+                        @if (lesson.summary) {
+                          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5">
+                            {{ lesson.summary }}
+                          </div>
+                        }
+                      </div>
+                    </div>
+
+                    @if (session.isAuthenticated()) {
+                      <ll-link [to]="['/app/lessons', lesson.id]" variant="primary" size="sm">
+                        <span>{{ 'catalog.openLesson' | t }}</span>
+                        <span aria-hidden="true">→</span>
+                      </ll-link>
+                    } @else {
+                      <ll-link
+                        to="/auth/login"
+                        [queryParams]="{ returnUrl: '/app/lessons/' + lesson.id }"
+                        variant="secondary"
+                        size="sm"
+                      >
+                        {{ 'catalog.signInToRead' | t }}
+                      </ll-link>
+                    }
+                  </li>
+                }
+              </ol>
+            </div>
+          </ll-card>
+        }
+      </div>
+    </div>
+  } @else {
+    <ll-state-box kind="empty" [title]="'common.noResults' | t" />
+  }
+</section>
