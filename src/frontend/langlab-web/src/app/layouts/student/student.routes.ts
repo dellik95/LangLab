@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
+import { entitlementGuard } from '../../core/guards/auth.guards';
+import { ENTITLEMENT_KEYS } from '../../core/session/session.store';
 import { AiTranslatorPage } from '../../features/ai/ai-translator-page';
 import { AiExerciseGeneratorPage } from '../../features/ai/exercise-generator/ai-exercise-generator-page';
 import { AiTutorPage } from '../../features/ai/tutor/ai-tutor-page';
@@ -58,6 +60,7 @@ export const STUDENT_ROUTES: Routes = [
       },
       {
         path: `${APP_ROUTES.practice}/mistakes`,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.practiceUnlimited)],
         component: MistakesReviewPage,
       },
       {
@@ -70,14 +73,17 @@ export const STUDENT_ROUTES: Routes = [
       },
       {
         path: APP_ROUTES.aiTutor,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTutor)],
         component: AiTutorPage,
       },
       {
         path: APP_ROUTES.aiTranslator,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTranslator)],
         component: AiTranslatorPage,
       },
       {
         path: APP_ROUTES.aiGenerator,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiExerciseGenerator)],
         component: AiExerciseGeneratorPage,
       },
       {

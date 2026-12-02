@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
+import { IDENTITY_ROLES, PLAN_CODES, SessionStore } from '../../core/session/session.store';
 import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
 import { DictionaryResponseDto, DueReviewsQueueDto } from '../../core/vocabulary/vocabulary.models';
 import { VocabularyPage } from './vocabulary-page';
@@ -74,6 +75,22 @@ describe('VocabularyPage', () => {
       providers: [{ provide: VocabularyApiService, useValue: apiStub }],
     });
 
+    const sessionStore = TestBed.inject(SessionStore);
+    sessionStore.setSession({
+      accessToken: 'token-premium',
+      expiresAtUtc: '2026-12-03T00:00:00Z',
+      user: {
+        id: 'u-premium',
+        email: 'premium@langlab.local',
+        displayName: 'Premium Learner',
+        roles: [IDENTITY_ROLES.student],
+        uiLocale: 'uk',
+        activeTargetLanguage: 'es',
+        onboardingCompleted: true,
+        planCode: PLAN_CODES.premium,
+      },
+    });
+
     const fixture = TestBed.createComponent(VocabularyPage);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -94,5 +111,47 @@ describe('VocabularyPage', () => {
     const html = fixture.nativeElement.textContent as string;
     expect(html).toContain('місто');
     expect(html).toContain('7 дн.');
+  });
+
+  it('hides SRS flashcards tab and skips due-reviews API call for Free users', async () => {
+    let dueReviewsCalled = false;
+    const apiStub = {
+      getDictionary: () => of(sampleDict),
+      getDueReviews: () => {
+        dueReviewsCalled = true;
+        return of(sampleQueue);
+      },
+      getCuratedLexemes: () => of([]),
+    };
+
+    TestBed.configureTestingModule({
+      imports: [VocabularyPage],
+      providers: [{ provide: VocabularyApiService, useValue: apiStub }],
+    });
+
+    const sessionStore = TestBed.inject(SessionStore);
+    sessionStore.setSession({
+      accessToken: 'token-free',
+      expiresAtUtc: '2026-12-03T00:00:00Z',
+      user: {
+        id: 'u-free',
+        email: 'free@langlab.local',
+        displayName: 'Free Learner',
+        roles: [IDENTITY_ROLES.student],
+        uiLocale: 'uk',
+        activeTargetLanguage: 'es',
+        onboardingCompleted: true,
+        planCode: PLAN_CODES.free,
+      },
+    });
+
+    const fixture = TestBed.createComponent(VocabularyPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
+    expect(tabs.length).toBe(2);
+    expect(dueReviewsCalled).toBe(false);
   });
 });

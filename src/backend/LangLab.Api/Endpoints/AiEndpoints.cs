@@ -7,6 +7,7 @@ using LangLab.Ai.Domain.Constants;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
@@ -64,6 +65,7 @@ public static class AiEndpoints
 
         app.MapPost(TranslationsRoute, HandleTranslateAsync)
             .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+            .RequireEntitlement(EntitlementKeys.AiTranslator)
             .WithName("CreateAiTranslation")
             .WithTags(ApiTags.Ai)
             .Produces<TranslationResultDto>(StatusCodes.Status200OK)
@@ -72,6 +74,7 @@ public static class AiEndpoints
 
         app.MapPost(TranslateAliasRoute, HandleTranslateAsync)
             .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+            .RequireEntitlement(EntitlementKeys.AiTranslator)
             .WithName("TranslateWithAi")
             .WithTags(ApiTags.Ai)
             .Produces<TranslationResultDto>(StatusCodes.Status200OK)
@@ -93,6 +96,7 @@ public static class AiEndpoints
             return Results.Ok(history);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTranslator)
         .WithName("GetMyTranslations")
         .WithTags(ApiTags.Ai)
         .Produces<IReadOnlyList<TranslationHistoryItemDto>>(StatusCodes.Status200OK);
@@ -113,6 +117,7 @@ public static class AiEndpoints
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTranslator)
         .WithName("DeleteMyTranslation")
         .WithTags(ApiTags.Ai)
         .Produces(StatusCodes.Status204NoContent)
@@ -178,6 +183,7 @@ public static class AiEndpoints
             return Results.Ok(items);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTutor)
         .WithName("ListAiConversations")
         .WithTags(ApiTags.Ai)
         .Produces<IReadOnlyList<AiConversationSummaryDto>>(StatusCodes.Status200OK);
@@ -210,6 +216,7 @@ public static class AiEndpoints
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{ConversationsRoute}/{dto.Id}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTutor)
         .WithName("CreateAiConversation")
         .WithTags(ApiTags.Ai)
         .Produces<AiConversationSummaryDto>(StatusCodes.Status201Created)
@@ -231,6 +238,7 @@ public static class AiEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTutor)
         .WithName("GetAiConversationMessages")
         .WithTags(ApiTags.Ai)
         .Produces<AiConversationDetailDto>(StatusCodes.Status200OK)
@@ -260,6 +268,7 @@ public static class AiEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTutor)
         .WithName("SendAiTutorMessage")
         .WithTags(ApiTags.Ai)
         .Produces<SendTutorMessageResponse>(StatusCodes.Status200OK)
@@ -284,6 +293,7 @@ public static class AiEndpoints
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiTutor)
         .WithName("DeleteAiConversation")
         .WithTags(ApiTags.Ai)
         .Produces(StatusCodes.Status204NoContent)
@@ -306,6 +316,7 @@ public static class AiEndpoints
             return Results.Ok(items);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
         .WithName("ListAiExerciseSets")
         .WithTags(ApiTags.Ai)
         .Produces<IReadOnlyList<ExerciseSetSummaryDto>>(StatusCodes.Status200OK);
@@ -343,6 +354,7 @@ public static class AiEndpoints
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{ExerciseSetsRoute}/{dto.Job.Id}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
         .WithName("GenerateAiExerciseSet")
         .WithTags(ApiTags.Ai)
         .Produces<ExerciseSetDetailDto>(StatusCodes.Status201Created)
@@ -365,6 +377,7 @@ public static class AiEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
         .WithName("GetAiExerciseSet")
         .WithTags(ApiTags.Ai)
         .Produces<ExerciseSetDetailDto>(StatusCodes.Status200OK)
@@ -392,6 +405,7 @@ public static class AiEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
         .WithName("StartAiExerciseSetSession")
         .WithTags(ApiTags.Ai)
         .Produces<StartExerciseSetResponse>(StatusCodes.Status200OK)
@@ -415,6 +429,7 @@ public static class AiEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
         .WithName("SubmitAiExerciseSetForReview")
         .WithTags(ApiTags.Ai)
         .Produces<ExerciseSetDetailDto>(StatusCodes.Status200OK)

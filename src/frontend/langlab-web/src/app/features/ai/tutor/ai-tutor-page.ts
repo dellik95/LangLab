@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -13,13 +14,11 @@ import {
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { ENTITLEMENT_KEYS, SessionStore } from '../../../core/session/session.store';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
 import {
   UiAlert,
-  UiBadge,
-  UiButton,
   UiIcon,
-  UiPageHeader,
   UiSpeakButton,
   UiStateBox,
 } from '../../../shared/ui';
@@ -31,12 +30,10 @@ const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as 
   selector: 'll-ai-tutor-page',
   imports: [
     AiToolsNav,
+    DatePipe,
     TranslatePipe,
     UiAlert,
-    UiBadge,
-    UiButton,
     UiIcon,
-    UiPageHeader,
     UiSpeakButton,
     UiStateBox,
   ],
@@ -47,6 +44,7 @@ export class AiTutorPage implements OnInit {
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly i18n = inject(I18nStore);
   private readonly router = inject(Router);
+  protected readonly sessionStore = inject(SessionStore);
 
   protected readonly modes: readonly TutorMode[] = ['practice', 'grammar', 'conversation', 'correction'];
   protected readonly levels: readonly CefrLevel[] = ['A1', 'A2', 'B1', 'B2'];
@@ -54,6 +52,19 @@ export class AiTutorPage implements OnInit {
 
   protected readonly selectedMode = signal<TutorMode>('practice');
   protected readonly selectedLevel = signal<CefrLevel>('A2');
+  protected readonly settingsMenuOpen = signal(false);
+  protected readonly showDiacritics = signal(false);
+
+  protected readonly canUseGenerator = computed(
+    () =>
+      !this.sessionStore.isAuthenticated() ||
+      this.sessionStore.hasEntitlement(ENTITLEMENT_KEYS.aiExerciseGenerator),
+  );
+
+  protected readonly learnerFirstName = computed(() => {
+    const raw = this.sessionStore.user()?.displayName?.trim() ?? '';
+    return raw ? raw.split(/\s+/)[0] : '';
+  });
 
   protected readonly conversations = signal<readonly AiConversationSummaryDto[]>([]);
   protected readonly activeConversation = signal<AiConversationSummaryDto | null>(null);
@@ -196,6 +207,23 @@ export class AiTutorPage implements OnInit {
 
   protected appendSpecialChar(ch: string): void {
     this.draftText.update((current) => current + ch);
+  }
+
+  protected onToggleSettingsMenu(): void {
+    this.settingsMenuOpen.update((open) => !open);
+  }
+
+  protected onSelectMode(mode: TutorMode): void {
+    this.selectedMode.set(mode);
+    this.settingsMenuOpen.set(false);
+  }
+
+  protected onSelectLevel(level: CefrLevel): void {
+    this.selectedLevel.set(level);
+  }
+
+  protected onToggleDiacritics(): void {
+    this.showDiacritics.update((v) => !v);
   }
 
   protected onDraftInput(event: Event): void {

@@ -12,7 +12,7 @@ import { UiAppShell, UiLink } from '../../shared/ui';
 })
 export class StudentShell {
   private readonly router = inject(Router);
-  private readonly sessionStore = inject(SessionStore);
+  protected readonly sessionStore = inject(SessionStore);
   protected readonly progressStore = inject(StudentProgressStore);
   protected readonly searchQuery = signal('');
 

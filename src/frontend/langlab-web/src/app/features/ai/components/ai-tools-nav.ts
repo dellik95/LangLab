@@ -1,40 +1,74 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { ENTITLEMENT_KEYS, EntitlementKey, SessionStore } from '../../../core/session/session.store';
 import { UiIcon, UiIconName } from '../../../shared/ui';
 
 interface AiNavLink {
   readonly route: string;
   readonly labelKey: string;
   readonly icon: UiIconName;
+  readonly entitlementKey: EntitlementKey;
 }
+
+const ALL_AI_TOOLS: readonly AiNavLink[] = [
+  {
+    route: '/app/ai-tutor',
+    labelKey: 'ai.navTutor',
+    icon: 'message',
+    entitlementKey: ENTITLEMENT_KEYS.aiTutor,
+  },
+  {
+    route: '/app/ai/translator',
+    labelKey: 'ai.navTranslator',
+    icon: 'sparkles',
+    entitlementKey: ENTITLEMENT_KEYS.aiTranslator,
+  },
+  {
+    route: '/app/ai/generator',
+    labelKey: 'ai.navGenerator',
+    icon: 'bolt',
+    entitlementKey: ENTITLEMENT_KEYS.aiExerciseGenerator,
+  },
+];
 
 @Component({
   selector: 'll-ai-tools-nav',
   imports: [RouterLink, RouterLinkActive, TranslatePipe, UiIcon],
   template: `
-    <nav
-      class="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1.5"
-      [attr.aria-label]="'ai.toolsNavLabel' | t"
-    >
-      @for (item of items; track item.route) {
-        <a
-          [routerLink]="item.route"
-          routerLinkActive="bg-[var(--color-primary)] text-white shadow-xs"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
-        >
-          <ll-icon [name]="item.icon" [size]="16" />
-          <span>{{ item.labelKey | t }}</span>
-        </a>
-      }
-    </nav>
+    <aside class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-xs space-y-4">
+      <div class="space-y-1.5">
+        <h2 class="px-2.5 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+          {{ 'ai.toolsNavLabel' | t }}
+        </h2>
+
+        <nav class="flex flex-row lg:flex-col flex-wrap gap-1" [attr.aria-label]="'ai.toolsNavLabel' | t">
+          @for (item of visibleItems(); track item.route) {
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] font-semibold"
+              [routerLinkActiveOptions]="{ exact: true }"
+              class="inline-flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+            >
+              <ll-icon [name]="item.icon" [size]="17" />
+              <span class="truncate">{{ item.labelKey | t }}</span>
+            </a>
+          }
+        </nav>
+      </div>
+
+      <ng-content />
+    </aside>
   `,
 })
 export class AiToolsNav {
-  protected readonly items: readonly AiNavLink[] = [
-    { route: '/app/ai-tutor', labelKey: 'ai.navTutor', icon: 'message' },
-    { route: '/app/ai/translator', labelKey: 'ai.navTranslator', icon: 'sparkles' },
-    { route: '/app/ai/generator', labelKey: 'ai.navGenerator', icon: 'bolt' },
-  ];
+  private readonly sessionStore = inject(SessionStore);
+
+  protected readonly visibleItems = computed<readonly AiNavLink[]>(() => {
+    if (!this.sessionStore.isAuthenticated()) {
+      return ALL_AI_TOOLS;
+    }
+
+    return ALL_AI_TOOLS.filter((item) => this.sessionStore.hasEntitlement(item.entitlementKey));
+  });
 }

@@ -6,6 +6,7 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.Constants;
+using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
@@ -21,7 +22,9 @@ public sealed record AuthenticatedUserDto(
     IReadOnlyList<string> Roles,
     string UiLocale,
     string ActiveTargetLanguage,
-    bool OnboardingCompleted);
+    bool OnboardingCompleted,
+    string PlanCode = PlanCodes.Free,
+    IReadOnlyDictionary<string, bool>? Entitlements = null);
 
 public sealed record AuthTokenPair(
     string AccessToken,
@@ -164,6 +167,10 @@ public sealed class LoginHandler(
         var langProfile = user.LanguageProfiles.FirstOrDefault(lp =>
             string.Equals(lp.TargetLanguage.Value, activeLang, StringComparison.OrdinalIgnoreCase));
 
+        var isAdmin = roles.Any(r => string.Equals(r, IdentityRoles.Administrator, StringComparison.OrdinalIgnoreCase));
+        var normalizedPlan = PlanCodes.Normalize(user.PlanCode);
+        var entitlements = PlanEntitlementMatrix.ResolveEntitlements(normalizedPlan, isAdmin);
+
         return new AuthenticatedUserDto(
             user.Id,
             user.Email,
@@ -171,7 +178,9 @@ public sealed class LoginHandler(
             roles,
             user.Profile?.UiLocale ?? DefaultLocales.Ukrainian,
             activeLang,
-            langProfile?.CompletedAtUtc is not null);
+            langProfile?.CompletedAtUtc is not null,
+            normalizedPlan,
+            entitlements);
     }
 }
 
