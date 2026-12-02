@@ -4,6 +4,7 @@ import * as applicationinsights from "@pulumi/azure-native/applicationinsights";
 import * as authorization from "@pulumi/azure-native/authorization";
 import * as containerregistry from "@pulumi/azure-native/containerregistry";
 import * as keyvault from "@pulumi/azure-native/keyvault";
+import * as managedidentity from "@pulumi/azure-native/managedidentity";
 import * as operationalinsights from "@pulumi/azure-native/operationalinsights";
 import * as redisCache from "@pulumi/azure-native/redis";
 import * as resources from "@pulumi/azure-native/resources";
@@ -21,7 +22,6 @@ const location = azureConfig.get("location") ?? "westeurope";
 const sqlLocation = config.get("sqlLocation") ?? location;
 const containerRegistryServer = config.get("containerRegistryServer") ?? "ghcr.io/dellik95";
 const apiImageTag = config.get("apiImageTag") ?? "latest";
-const webImageTag = config.get("webImageTag") ?? "latest";
 
 // Free-tier / Ultra-low-cost FinOps toggles (Redis & ACR are OFF by default)
 const enableRedis = config.getBoolean("enableRedis") ?? false;
@@ -36,28 +36,32 @@ const blobRetentionDays = config.getNumber("blobRetentionDays") ?? (environment 
 const enableDeletionLocks = config.getBoolean("enableDeletionLocks") ?? (environment === "prod");
 const redisCapacity = config.getNumber("redisCapacity") ?? 0;
 
-// Scale-to-zero Consumption Container Apps defaults (180k vCPU-s & 2M reqs/month FREE)
+// Scale-to-zero Consumption Container App defaults (180k vCPU-s & 2M reqs/month FREE)
+// Unified monolith container serves both ASP.NET Core API and Angular SPA from wwwroot (no Nginx container).
 const minReplicas = config.getNumber("minReplicas") ?? 0;
 const maxReplicas = config.getNumber("maxReplicas") ?? (environment === "prod" ? 3 : 2);
 const apiCpu = config.getNumber("apiCpu") ?? 0.25;
 const apiMemory = config.get("apiMemory") ?? "0.5Gi";
-const webCpu = config.getNumber("webCpu") ?? 0.25;
-const webMemory = config.get("webMemory") ?? "0.5Gi";
 const logDailyQuotaGb = config.getNumber("logDailyQuotaGb") ?? 0.1;
 
-// SLO Alerting defaults (shared across staging & prod)
+// SLO Alerting defaults (shared across dev, staging & prod)
 const alertEmail = config.get("alertEmail") ?? `ops-${environment}@langlab.local`;
 const sloErrorRateThresholdPercent = config.getNumber("sloErrorRateThresholdPercent") ?? 1;
 const sloP95LatencyMs = config.getNumber("sloP95LatencyMs") ?? 1000;
 
 // Runtime secrets MUST be set via `pulumi config set --secret`, never committed to git.
+// Stored in Azure Key Vault and referenced by Container App via User-Assigned Managed Identity.
 const sqlAdminLogin = config.get("sqlAdminLogin") ?? "langlabadmin";
 const sqlServerCustomName = config.get("sqlServerName");
 const sqlAdminPassword = config.requireSecret("sqlAdminPassword");
 const jwtSigningKey = config.requireSecret("jwtSigningKey");
+
+// Azure OpenAI: prefer passwordless DefaultAzureCredential via azureOpenAiResourceId RBAC;
+// optional azureOpenAiApiKey is supported only as a fallback when RBAC resource ID is not provided.
 const azureOpenAiEndpoint = config.get("azureOpenAiEndpoint") ?? "";
 const azureOpenAiDeployment = config.get("azureOpenAiDeployment") ?? "gpt-4.1-nano";
 const azureOpenAiRegion = config.get("azureOpenAiRegion") ?? "swedencentral";
+const azureOpenAiResourceId = config.get("azureOpenAiResourceId");
 const azureOpenAiApiKey = config.getSecret("azureOpenAiApiKey");
 const publicAppBaseUrl = config.get("publicAppBaseUrl");
 
@@ -76,6 +80,14 @@ const clientConfig = authorization.getClientConfigOutput();
 
 const resourceGroup = new resources.ResourceGroup("rg", {
   resourceGroupName: `rg-${namePrefix}`,
+  location,
+  tags: commonTags,
+});
+
+// User-Assigned Managed Identity for the monolith app (enables Key Vault secret refs + DefaultAzureCredential for OpenAI & Storage)
+const appIdentity = new managedidentity.UserAssignedIdentity("app-identity", {
+  resourceGroupName: resourceGroup.name,
+  resourceName: `id-${namePrefix}-app`,
   location,
   tags: commonTags,
 });
@@ -183,7 +195,7 @@ const sqlDatabase = new sql.Database("sqldb", {
   tags: commonTags,
 });
 
-// Optional Azure Cache for Redis (OFF by default on staging & prod; saves ~$16+/mo; API uses IMemoryCache)
+// Optional Azure Cache for Redis (OFF by default; saves ~$16+/mo; API uses IMemoryCache)
 const redis = enableRedis
   ? new redisCache.Redis("redis", {
       resourceGroupName: resourceGroup.name,
@@ -213,6 +225,45 @@ const storageAccount = new storage.StorageAccount("storage", {
   tags: commonTags,
 });
 
+// Data protection, PITR/LTR backups, least-privilege RBAC (Key Vault, Storage, OpenAI, ACR) & prod CanNotDelete locks (#91)
+const dataProtection = new LangLabDataProtection("data-protection", {
+  environment,
+  resourceGroupName: resourceGroup.name,
+  sqlServerName: sqlServer.name,
+  sqlDatabaseName: sqlDatabase.name,
+  sqlServerId: sqlServer.id,
+  sqlBackupRetentionDays,
+  storageAccountName: storageAccount.name,
+  storageAccountId: storageAccount.id,
+  blobRetentionDays,
+  keyVaultId: keyVault.id,
+  apiPrincipalId: appIdentity.principalId,
+  acrId: registry?.id,
+  azureOpenAiResourceId,
+  enableDeletionLocks,
+});
+
+// Store runtime secrets in Azure Key Vault (Container App references them via Managed Identity keyVaultUrl)
+const sqlConnectionString = pulumi.interpolate`Server=tcp:${sqlServer.fullyQualifiedDomainName},1433;Initial Catalog=${sqlDatabase.name};User ID=${sqlAdminLogin};Password=${sqlAdminPassword};Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;`;
+
+const sqlConnectionSecret = new keyvault.Secret("kv-secret-sql-connection", {
+  resourceGroupName: resourceGroup.name,
+  vaultName: keyVault.name,
+  secretName: "sql-connection",
+  properties: {
+    value: sqlConnectionString,
+  },
+});
+
+const jwtSigningKeySecret = new keyvault.Secret("kv-secret-jwt-signing-key", {
+  resourceGroupName: resourceGroup.name,
+  vaultName: keyVault.name,
+  secretName: "jwt-signing-key",
+  properties: {
+    value: jwtSigningKey,
+  },
+});
+
 const sharedKeys = operationalinsights.getSharedKeysOutput({
   resourceGroupName: resourceGroup.name,
   workspaceName: logAnalytics.name,
@@ -232,11 +283,17 @@ const containerEnv = new app.ManagedEnvironment("cae", {
   tags: commonTags,
 });
 
-const sqlConnectionString = pulumi.interpolate`Server=tcp:${sqlServer.fullyQualifiedDomainName},1433;Initial Catalog=${sqlDatabase.name};User ID=${sqlAdminLogin};Password=${sqlAdminPassword};Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;`;
-
 const apiSecrets: inputTypes.app.SecretArgs[] = [
-  { name: "sql-connection", value: sqlConnectionString },
-  { name: "jwt-signing-key", value: jwtSigningKey },
+  {
+    name: "sql-connection",
+    keyVaultUrl: sqlConnectionSecret.properties.secretUriWithVersion,
+    identity: appIdentity.id,
+  },
+  {
+    name: "jwt-signing-key",
+    keyVaultUrl: jwtSigningKeySecret.properties.secretUriWithVersion,
+    identity: appIdentity.id,
+  },
 ];
 
 const aspNetCoreEnvironment =
@@ -247,10 +304,11 @@ const aspNetCoreEnvironment =
       : "Development";
 
 const effectivePublicAppBaseUrl: pulumi.Input<string> =
-  publicAppBaseUrl ?? pulumi.interpolate`https://ca-${namePrefix}-web.${containerEnv.defaultDomain}`;
+  publicAppBaseUrl ?? pulumi.interpolate`https://ca-${namePrefix}-api.${containerEnv.defaultDomain}`;
 
 const apiEnv: inputTypes.app.EnvironmentVarArgs[] = [
   { name: "ASPNETCORE_ENVIRONMENT", value: aspNetCoreEnvironment },
+  { name: "AZURE_CLIENT_ID", value: appIdentity.clientId },
   { name: "OTEL_SERVICE_NAME", value: `langlab-api-${environment}` },
   { name: "ConnectionStrings__DefaultConnection", secretRef: "sql-connection" },
   { name: "Jwt__SigningKey", secretRef: "jwt-signing-key" },
@@ -272,8 +330,21 @@ if (azureOpenAiEndpoint) {
   apiEnv.push({ name: "Ai__AzureOpenAI__Region", value: azureOpenAiRegion });
 }
 
-if (azureOpenAiApiKey) {
-  apiSecrets.push({ name: "azure-openai-key", value: azureOpenAiApiKey });
+// Only wire an API key if passwordless RBAC resource ID is not configured
+if (!azureOpenAiResourceId && azureOpenAiApiKey) {
+  const openAiKeySecret = new keyvault.Secret("kv-secret-azure-openai-key", {
+    resourceGroupName: resourceGroup.name,
+    vaultName: keyVault.name,
+    secretName: "azure-openai-key",
+    properties: {
+      value: azureOpenAiApiKey,
+    },
+  });
+  apiSecrets.push({
+    name: "azure-openai-key",
+    keyVaultUrl: openAiKeySecret.properties.secretUriWithVersion,
+    identity: appIdentity.id,
+  });
   apiEnv.push({ name: "Ai__AzureOpenAI__ApiKey", secretRef: "azure-openai-key" });
 }
 
@@ -284,99 +355,60 @@ if (redis) {
   });
 }
 
-const apiApp = new app.ContainerApp("api", {
-  resourceGroupName: resourceGroup.name,
-  containerAppName: `ca-${namePrefix}-api`,
-  location,
-  managedEnvironmentId: containerEnv.id,
-  identity: { type: app.ManagedServiceIdentityType.SystemAssigned },
-  configuration: {
-    activeRevisionsMode: app.ActiveRevisionsMode.Single,
-    ingress: {
-      external: true,
-      targetPort: 8080,
-      transport: app.IngressTransportMethod.Auto,
+// Single monolith Container App serving both ASP.NET Core API and Angular SPA (wwwroot)
+const apiApp = new app.ContainerApp(
+  "api",
+  {
+    resourceGroupName: resourceGroup.name,
+    containerAppName: `ca-${namePrefix}-api`,
+    location,
+    managedEnvironmentId: containerEnv.id,
+    identity: {
+      type: app.ManagedServiceIdentityType.UserAssigned,
+      userAssignedIdentities: [appIdentity.id],
     },
-    secrets: apiSecrets,
-  },
-  template: {
-    scale: { minReplicas, maxReplicas },
-    containers: [
-      {
-        name: "langlab-api",
-        image: pulumi.interpolate`${effectiveRegistryServer}/langlab-api:${apiImageTag}`,
-        resources: { cpu: apiCpu, memory: apiMemory },
-        env: apiEnv,
-        probes: [
-          {
-            type: app.Type.Liveness,
-            httpGet: { path: "/health/live", port: 8080 },
-            initialDelaySeconds: 10,
-            periodSeconds: 20,
-          },
-          {
-            type: app.Type.Readiness,
-            httpGet: { path: "/health/ready", port: 8080 },
-            initialDelaySeconds: 10,
-            periodSeconds: 15,
-          },
-        ],
+    configuration: {
+      activeRevisionsMode: app.ActiveRevisionsMode.Single,
+      ingress: {
+        external: true,
+        targetPort: 8080,
+        transport: app.IngressTransportMethod.Auto,
       },
-    ],
-  },
-  tags: commonTags,
-});
-
-const apiIngressFqdn = pulumi.unsecret(apiApp.configuration.apply((c) => c?.ingress?.fqdn ?? ""));
-
-const webApp = new app.ContainerApp("web", {
-  resourceGroupName: resourceGroup.name,
-  containerAppName: `ca-${namePrefix}-web`,
-  location,
-  managedEnvironmentId: containerEnv.id,
-  configuration: {
-    activeRevisionsMode: app.ActiveRevisionsMode.Single,
-    ingress: {
-      external: true,
-      targetPort: 80,
-      transport: app.IngressTransportMethod.Auto,
+      secrets: apiSecrets,
     },
+    template: {
+      scale: { minReplicas, maxReplicas },
+      containers: [
+        {
+          name: "langlab-api",
+          image: pulumi.interpolate`${effectiveRegistryServer}/langlab-api:${apiImageTag}`,
+          resources: { cpu: apiCpu, memory: apiMemory },
+          env: apiEnv,
+          probes: [
+            {
+              type: app.Type.Liveness,
+              httpGet: { path: "/health/live", port: 8080 },
+              initialDelaySeconds: 10,
+              periodSeconds: 20,
+            },
+            {
+              type: app.Type.Readiness,
+              httpGet: { path: "/health/ready", port: 8080 },
+              initialDelaySeconds: 10,
+              periodSeconds: 15,
+            },
+          ],
+        },
+      ],
+    },
+    tags: commonTags,
   },
-  template: {
-    scale: { minReplicas, maxReplicas },
-    containers: [
-      {
-        name: "langlab-web",
-        image: pulumi.interpolate`${effectiveRegistryServer}/langlab-web:${webImageTag}`,
-        resources: { cpu: webCpu, memory: webMemory },
-        env: [
-          {
-            name: "API_UPSTREAM_URL",
-            value: pulumi.interpolate`https://${apiIngressFqdn}`,
-          },
-        ],
-      },
-    ],
-  },
-  tags: commonTags,
-});
+  {
+    dependsOn: [dataProtection.kvSecretsUserRole, sqlConnectionSecret, jwtSigningKeySecret],
+  }
+);
 
-// Data protection, PITR/LTR backups, least-privilege RBAC & production CanNotDelete locks (#91)
-const dataProtection = new LangLabDataProtection("data-protection", {
-  environment,
-  resourceGroupName: resourceGroup.name,
-  sqlServerName: sqlServer.name,
-  sqlDatabaseName: sqlDatabase.name,
-  sqlServerId: sqlServer.id,
-  sqlBackupRetentionDays,
-  storageAccountName: storageAccount.name,
-  storageAccountId: storageAccount.id,
-  blobRetentionDays,
-  keyVaultId: keyVault.id,
-  apiPrincipalId: apiApp.identity.apply((id) => id?.principalId ?? ""),
-  acrId: registry?.id,
-  enableDeletionLocks,
-});
+const appIngressFqdn = pulumi.unsecret(apiApp.configuration.apply((c) => c?.ingress?.fqdn ?? ""));
 
 // Shared Azure Monitor SLO alerts & Action Group for dev, staging, and prod (#92)
 const monitoring = enableMonitoring
@@ -405,12 +437,13 @@ export const sqlServerFqdn = sqlServer.fullyQualifiedDomainName;
 export const sqlDatabaseName = sqlDatabase.name;
 export const redisHostName = redis ? redis.hostName : pulumi.output("disabled-using-in-memory-cache");
 export const storageAccountName = storageAccount.name;
+export const appIdentityClientId = appIdentity.clientId;
 export const apiAppName = apiApp.name;
-export const webAppName = webApp.name;
-export const apiFqdn = apiIngressFqdn;
-export const webFqdn = pulumi.unsecret(webApp.configuration.apply((c) => c?.ingress?.fqdn ?? ""));
-export const apiUrl = pulumi.interpolate`https://${apiIngressFqdn}`;
-export const webUrl = pulumi.interpolate`https://${webFqdn}`;
+export const apiFqdn = appIngressFqdn;
+export const webFqdn = appIngressFqdn;
+export const apiUrl = pulumi.interpolate`https://${appIngressFqdn}`;
+export const webUrl = pulumi.interpolate`https://${appIngressFqdn}`;
+export const appUrl = pulumi.interpolate`https://${appIngressFqdn}`;
 export const monitoringActionGroupId = monitoring ? monitoring.actionGroupId : pulumi.output("");
 export const monitoringAlertRuleIds = monitoring ? monitoring.alertRuleIds : pulumi.output<string[]>([]);
 export const protectionLockIds = dataProtection.lockIds;

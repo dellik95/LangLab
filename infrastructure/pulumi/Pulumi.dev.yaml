@@ -5,8 +5,7 @@ config:
   langlab:environment: dev
   langlab:containerRegistryServer: ghcr.io/dellik95
   langlab:apiImageTag: latest
-  langlab:webImageTag: latest
-  # Free-tier / Ultra-low-cost EU Dev defaults (no paid Redis or ACR)
+  # Free-tier / Ultra-low-cost EU Dev defaults (single monolith Container App, no Nginx/Redis/ACR)
   langlab:enableRedis: "false"
   langlab:enableAcr: "false"
   langlab:enableMonitoring: "true"
@@ -21,13 +20,12 @@ config:
   langlab:maxReplicas: "2"
   langlab:apiCpu: "0.25"
   langlab:apiMemory: 0.5Gi
-  langlab:webCpu: "0.25"
-  langlab:webMemory: 0.5Gi
   langlab:logDailyQuotaGb: "0.1"
   langlab:alertEmail: dellik95@gmail.com
   langlab:sloErrorRateThresholdPercent: "1"
   langlab:sloP95LatencyMs: "1000"
-  # Existing EU Azure OpenAI (swedencentral)
+  # Existing EU Azure OpenAI (swedencentral) — passwordless via DefaultAzureCredential + RBAC
   langlab:azureOpenAiEndpoint: https://ai-preparation-resource.cognitiveservices.azure.com/
   langlab:azureOpenAiDeployment: gpt-4.1-nano
   langlab:azureOpenAiRegion: swedencentral
+  langlab:azureOpenAiResourceId: /subscriptions/a3c431b5-a1fb-4b9f-9864-964db428d563/resourceGroups/rg-dellik95-4841/providers/Microsoft.CognitiveServices/accounts/ai-preparation-resource

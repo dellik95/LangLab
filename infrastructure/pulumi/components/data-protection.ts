@@ -16,6 +16,7 @@ export interface DataProtectionArgs {
   keyVaultId: pulumi.Input<string>;
   apiPrincipalId: pulumi.Input<string>;
   acrId?: pulumi.Input<string>;
+  azureOpenAiResourceId?: pulumi.Input<string>;
   enableDeletionLocks: boolean;
 }
 
@@ -23,9 +24,11 @@ export interface DataProtectionArgs {
 const ROLE_KEY_VAULT_SECRETS_USER = "4633458b-17de-408a-b874-0445c86b69e6";
 const ROLE_STORAGE_BLOB_DATA_CONTRIBUTOR = "ba92f5b4-2d11-453d-a403-e96b0029c9fe";
 const ROLE_ACR_PULL = "7f951dda-4ed3-4680-a7ca-43fe172d538d";
+const ROLE_COGNITIVE_SERVICES_OPENAI_USER = "5e0bd9bd-7b93-4f28-af87-19fc36ad61bd";
 
 export class LangLabDataProtection extends pulumi.ComponentResource {
   public readonly lockIds: pulumi.Output<string[]>;
+  public readonly kvSecretsUserRole: authorization.RoleAssignment;
 
   constructor(name: string, args: DataProtectionArgs, opts?: pulumi.ComponentResourceOptions) {
     super("langlab:infra:DataProtection", name, {}, opts);
@@ -86,8 +89,8 @@ export class LangLabDataProtection extends pulumi.ComponentResource {
       childOpts
     );
 
-    // 4. Least-privilege Managed Identity RBAC for API Container App (zero static keys)
-    new authorization.RoleAssignment(
+    // 4. Least-privilege Managed Identity RBAC for App Container App (zero static keys)
+    this.kvSecretsUserRole = new authorization.RoleAssignment(
       `${name}-api-kv-secrets-user`,
       {
         scope: args.keyVaultId,
@@ -117,6 +120,19 @@ export class LangLabDataProtection extends pulumi.ComponentResource {
           principalId: args.apiPrincipalId,
           principalType: authorization.PrincipalType.ServicePrincipal,
           roleDefinitionId: pulumi.interpolate`/subscriptions/${clientConfig.subscriptionId}/providers/Microsoft.Authorization/roleDefinitions/${ROLE_ACR_PULL}`,
+        },
+        childOpts
+      );
+    }
+
+    if (args.azureOpenAiResourceId) {
+      new authorization.RoleAssignment(
+        `${name}-api-openai-user`,
+        {
+          scope: args.azureOpenAiResourceId,
+          principalId: args.apiPrincipalId,
+          principalType: authorization.PrincipalType.ServicePrincipal,
+          roleDefinitionId: pulumi.interpolate`/subscriptions/${clientConfig.subscriptionId}/providers/Microsoft.Authorization/roleDefinitions/${ROLE_COGNITIVE_SERVICES_OPENAI_USER}`,
         },
         childOpts
       );
