@@ -2,6 +2,7 @@ using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
+using LangLab.Api.Speech;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Progress;
@@ -487,10 +488,16 @@ public static class VocabularyEndpoints
         app.MapPost(AdminLexemesRoute, async (
             CreateAdminLexemeRequest request,
             VocabularyHandler handler,
+            SpeechSynthesisService speechService,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             var outcome = await handler.CreateAdminLexemeAsync(request, ct);
+            if (outcome.Value is AdminLexemeDto created)
+            {
+                // Pre-cache TTS audio for newly created lexeme (zero-quota, content-hashed)
+                await speechService.PrewarmTextsAsync([created.Lemma], cancellationToken: ct);
+            }
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/admin/lexemes/{dto.Id}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)

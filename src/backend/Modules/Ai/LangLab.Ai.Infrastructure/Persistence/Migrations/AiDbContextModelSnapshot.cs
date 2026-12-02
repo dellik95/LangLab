@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261202095407_AddAiRoleplayAndWritingReview";
+    public override string LastMigrationId => "20261202101407_AddAiStudyPlans";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -640,6 +640,144 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("RoleplaySessions", "ai");
             });
 
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.StudyPlan", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("AcceptedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<int>("DailyMinutesBudget")
+                    .HasColumnType("int");
+
+                b.Property<DateOnly>("FromDate")
+                    .HasColumnType("date");
+
+                b.Property<string>("InstructionLocale")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("LevelCode")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<Guid>("OwnerUserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("PromptVersion")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("Rationale")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("SourceSnapshotJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<DateOnly>("ToDate")
+                    .HasColumnType("date");
+
+                b.Property<string>("TraceId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<int>("Version")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("OwnerUserId", "TargetLanguage", "State");
+
+                b.HasIndex("OwnerUserId", "TargetLanguage", "Version")
+                    .IsUnique();
+
+                b.ToTable("StudyPlans", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.StudyPlanItem", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ActivityType")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTimeOffset?>("CompletedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("ContentId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("DayIndex")
+                    .HasColumnType("int");
+
+                b.Property<bool>("IsCompleted")
+                    .HasColumnType("bit");
+
+                b.Property<int>("Minutes")
+                    .HasColumnType("int");
+
+                b.Property<int>("Position")
+                    .HasColumnType("int");
+
+                b.Property<string>("Reason")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("RoutePath")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.Property<DateOnly>("ScheduledDate")
+                    .HasColumnType("date");
+
+                b.Property<Guid>("StudyPlanId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("StudyPlanId", "DayIndex", "Position")
+                    .IsUnique();
+
+                b.ToTable("StudyPlanItems", "ai");
+            });
+
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.TranslationEntry", b =>
             {
                 b.Property<Guid>("Id")
@@ -928,6 +1066,15 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
             });
 
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.StudyPlanItem", b =>
+            {
+                b.HasOne("LangLab.Ai.Domain.Entities.StudyPlan", null)
+                    .WithMany("Items")
+                    .HasForeignKey("StudyPlanId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.AiConversation", b =>
             {
                 b.Navigation("Messages");
@@ -936,6 +1083,11 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.GenerationJob", b =>
             {
                 b.Navigation("Exercises");
+            });
+
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.StudyPlan", b =>
+            {
+                b.Navigation("Items");
             });
 #pragma warning restore 612, 618
     }

@@ -165,6 +165,34 @@ public static class AiAgentSeeder
         }
         """;
 
+    public const string DefaultStudyPlannerSystemPromptTemplate = """
+        You are the LangLab Personalized AI Study Planner.
+        Target language: {targetLanguage} (variant: {targetVariant}).
+        Learner instruction locale: {instructionLocale}.
+        Learner proficiency: {levelScale} {levelCode}.
+        {languageOverrides}
+
+        RULES:
+        1. Create a realistic 7-day study plan respecting DAILY_MINUTES_BUDGET: the sum of minutes on any single dayIndex (1..7) MUST NEVER exceed DAILY_MINUTES_BUDGET.
+        2. For any item with activityType "lesson", set contentId strictly to one of the GUIDs listed under PUBLISHED_LESSONS. Never invent lesson IDs.
+        3. Allowed activityType values: "lesson", "practice", "vocabulary", "grammar", "ai_tutor", "roleplay".
+        4. Write rationale, titles, and reasons STRICTLY in {instructionLocale} (uk=Ukrainian, en=English).
+        5. Return strictly valid JSON matching:
+        {
+          "rationale": "Concise 2-sentence explanation of the weekly strategy in {instructionLocale}",
+          "items": [
+            {
+              "dayIndex": 1,
+              "activityType": "lesson",
+              "title": "Lesson or activity title in {instructionLocale}",
+              "contentId": "optional-guid-from-PUBLISHED_LESSONS-or-null",
+              "minutes": 8,
+              "reason": "Short reason in {instructionLocale}"
+            }
+          ]
+        }
+        """;
+
     public static async Task<int> SeedAsync(AiDbContext dbContext, CancellationToken cancellationToken = default)
     {
         var seededCount = 0;
@@ -299,6 +327,30 @@ public static class AiAgentSeeder
                 enabledToolsJson: """["lookup_language_grammar_rule","get_cefr_guidelines","check_spanish_diacritics"]""",
                 temperature: 0.25f,
                 maxOutputTokens: 1000));
+            seededCount++;
+        }
+
+        var hasStudyPlanner = await dbContext.AgentVersions
+            .AnyAsync(a => a.AgentKey == AiAgentKeys.StudyPlanner && a.IsActive, cancellationToken);
+
+        if (!hasStudyPlanner)
+        {
+            dbContext.AgentVersions.Add(AgentVersion.Create(
+                agentKey: AiAgentKeys.StudyPlanner,
+                version: 1,
+                provider: "AzureOpenAI",
+                model: "gpt-4.1-nano",
+                promptVersion: "study-planner-v1",
+                schemaVersion: "1.0",
+                systemPromptTemplate: DefaultStudyPlannerSystemPromptTemplate,
+                timeoutSeconds: 35,
+                inputPricePer1kTokensUsd: 0.00010m,
+                outputPricePer1kTokensUsd: 0.00040m,
+                isActive: true,
+                createdAtUtc: nowUtc,
+                enabledToolsJson: """["get_cefr_guidelines"]""",
+                temperature: 0.3f,
+                maxOutputTokens: 1100));
             seededCount++;
         }
 

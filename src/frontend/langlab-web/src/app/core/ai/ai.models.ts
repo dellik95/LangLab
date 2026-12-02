@@ -364,3 +364,52 @@ export interface WritingReviewDto {
   readonly traceId: string;
   readonly createdAtUtc: string;
 }
+
+// --- AI Study Plan (#43 [A06]) ---
+
+export interface GenerateStudyPlanRequest {
+  readonly targetLanguage?: string;
+  readonly instructionLocale?: string;
+  readonly levelCode?: string;
+  readonly dailyMinutesOverride?: number | null;
+  readonly focusGoal?: string | null;
+}
+
+export interface StudyPlanItemDto {
+  readonly id: string;
+  readonly scheduledDate: string;
+  readonly dayIndex: number;
+  readonly position: number;
+  readonly activityType: string;
+  readonly title: string;
+  readonly contentId: string | null;
+  readonly routePath: string;
+  readonly minutes: number;
+  readonly reason: string;
+  readonly isCompleted: boolean;
+  readonly completedAtUtc: string | null;
+}
+
+export interface StudyPlanDto {
+  readonly id: string;
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly levelCode: string;
+  readonly version: number;
+  readonly dailyMinutesBudget: number;
+  readonly fromDate: string;
+  readonly toDate: string;
+  readonly state: 'Draft' | 'Active' | 'Superseded';
+  readonly rationale: string;
+  readonly promptVersion: string;
+  readonly model: string;
+  readonly traceId: string;
+  readonly createdAtUtc: string;
+  readonly acceptedAtUtc: string | null;
+  readonly items: readonly StudyPlanItemDto[];
+}
+
+export interface StudyPlansOverviewDto {
+  readonly activePlan: StudyPlanDto | null;
+  readonly draftPlan: StudyPlanDto | null;
+}
