@@ -80,7 +80,7 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
     const fixture = TestBed.createComponent(AiToolsNav);
     fixture.detectChanges();
     const links = fixture.nativeElement.querySelectorAll('a');
-    expect(links.length).toBe(5);
+    expect(links.length).toBe(6);
   });
 
   it('grants all entitlements to Administrators regardless of planCode', () => {

@@ -21,6 +21,8 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
     public DbSet<GeneratedExercise> GeneratedExercises => Set<GeneratedExercise>();
     public DbSet<RoleplaySession> RoleplaySessions => Set<RoleplaySession>();
     public DbSet<WritingReview> WritingReviews => Set<WritingReview>();
+    public DbSet<StudyPlan> StudyPlans => Set<StudyPlan>();
+    public DbSet<StudyPlanItem> StudyPlanItems => Set<StudyPlanItem>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
@@ -244,6 +246,41 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength).IsRequired();
 
             entity.HasIndex(x => new { x.OwnerUserId, x.CreatedAtUtc });
+        });
+
+        modelBuilder.Entity<StudyPlan>(entity =>
+        {
+            entity.ToTable("StudyPlans");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.State).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Rationale).IsRequired();
+            entity.Property(x => x.SourceSnapshotJson).IsRequired();
+            entity.Property(x => x.PromptVersion).HasMaxLength(AiLimits.VersionMaxLength).IsRequired();
+            entity.Property(x => x.Model).HasMaxLength(AiLimits.ModelMaxLength).IsRequired();
+            entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength).IsRequired();
+
+            entity.HasMany(x => x.Items)
+                .WithOne()
+                .HasForeignKey(i => i.StudyPlanId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(x => new { x.OwnerUserId, x.TargetLanguage, x.Version }).IsUnique();
+            entity.HasIndex(x => new { x.OwnerUserId, x.TargetLanguage, x.State });
+        });
+
+        modelBuilder.Entity<StudyPlanItem>(entity =>
+        {
+            entity.ToTable("StudyPlanItems");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ActivityType).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.Title).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.RoutePath).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Reason).HasMaxLength(500).IsRequired();
+
+            entity.HasIndex(x => new { x.StudyPlanId, x.DayIndex, x.Position }).IsUnique();
         });
 
         modelBuilder.ConfigureOutboxTables(AiSchema.Name);
