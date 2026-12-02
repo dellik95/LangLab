@@ -54,7 +54,8 @@ public sealed class AdminUserRepository(IdentityDbContext dbContext) : IAdminUse
             u.Status,
             u.Profile?.ActiveTargetLanguage ?? DefaultLocales.Spanish,
             u.CredentialsVersion,
-            u.CreatedAtUtc)).ToArray();
+            u.CreatedAtUtc,
+            u.PlanCode)).ToArray();
 
         return new PagedUsersResponse(items, query.Page, query.PageSize, totalCount, totalPages);
     }

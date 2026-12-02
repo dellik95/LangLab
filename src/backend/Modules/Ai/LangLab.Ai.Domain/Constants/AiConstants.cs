@@ -10,6 +10,7 @@ public static class AiAgentKeys
 {
     public const string Translator = "translator";
     public const string Tutor = "tutor";
+    public const string ExerciseGenerator = "exercise-generator";
 }
 
 public static class AiErrorCodes
@@ -29,6 +30,12 @@ public static class AiErrorCodes
     public const string ProviderUnavailable = "ai.provider_unavailable";
     public const string NonEuRegionRejected = "ai.non_eu_region_rejected";
     public const string TranslationNotFound = "ai.translation_not_found";
+    public const string ConversationNotFound = "ai.conversation_not_found";
+    public const string ConversationForbidden = "ai.conversation_forbidden";
+    public const string ConversationHistoryLimit = "ai.conversation_history_limit";
+    public const string ExerciseSetNotFound = "ai.exercise_set_not_found";
+    public const string ExerciseSetForbidden = "ai.exercise_set_forbidden";
+    public const string ExerciseSetInvalidState = "ai.exercise_set_invalid_state";
     public const string ReportValidationFailed = "ai.report_validation_failed";
 }
 
@@ -47,6 +54,14 @@ public static class AiLimits
     public const int ErrorCodeMaxLength = 64;
     public const int TranslationTextMaxLength = 500;
     public const int TranslationContextMaxLength = 300;
+    public const int TutorMessageMaxLength = 1200;
+    public const int TutorTitleMaxLength = 160;
+    public const int TutorModeMaxLength = 32;
+    public const int TutorMaxMessagesPerConversation = 100;
+    public const int TutorHistoryContextWindow = 10;
+    public const int ExerciseTopicMaxLength = 160;
+    public const int ExerciseMinCount = 1;
+    public const int ExerciseMaxCount = 10;
     public const int ReportReasonMaxLength = 500;
     public const int ReportSnippetMaxLength = 500;
     public const int DefaultMonthlyTokenLimit = 100_000;

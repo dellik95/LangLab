@@ -20,6 +20,7 @@ import {
 import {
   AdminUsersApiService,
   AdminUserSummaryDto,
+  UserPlanValue,
   UserStatusValue,
 } from './admin-users-api.service';
 
@@ -150,6 +151,36 @@ export class AdminUsersPage {
       kind: user.status === 'Blocked' ? 'unblock' : 'block',
       user,
     });
+  }
+
+  protected async onPlanChange(user: AdminUserSummaryDto, event: Event): Promise<void> {
+    const nextPlan = (event.target as HTMLSelectElement).value as UserPlanValue;
+    if (this.saving() || nextPlan === (user.planCode ?? 'free')) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+
+    try {
+      await firstValueFrom(
+        this.api.updateUser(user.id, {
+          planCode: nextPlan,
+          expectedCredentialsVersion: user.credentialsVersion,
+        }),
+      );
+      this.usersResource.reload();
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
+        this.traceId.set(error.traceId);
+      } else {
+        this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      }
+    } finally {
+      this.saving.set(false);
+    }
   }
 
   protected async executePendingAction(): Promise<void> {
