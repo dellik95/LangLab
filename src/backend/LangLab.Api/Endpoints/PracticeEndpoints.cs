@@ -1,6 +1,7 @@
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Exercises;
 using LangLab.Content.Application.Mistakes;
 using LangLab.Content.Application.Progress;
@@ -207,9 +208,11 @@ public static class PracticeEndpoints
             return Results.Ok(queue);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.PracticeUnlimited)
         .WithName("GetMyMistakes")
         .WithTags(ApiTags.Practice)
-        .Produces<MistakesQueueDto>(StatusCodes.Status200OK);
+        .Produces<MistakesQueueDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden);
 
         app.MapPost(StartMistakesSessionRoute, async (
             StartMistakesSessionRequest? request,
@@ -233,9 +236,11 @@ public static class PracticeEndpoints
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/exercise-sessions/{dto.SessionId}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.PracticeUnlimited)
         .WithName("StartMistakesMicroSession")
         .WithTags(ApiTags.Practice)
         .Produces<ExerciseSessionDto>(StatusCodes.Status201Created)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
         .ProducesProblem(StatusCodes.Status404NotFound);
 
         return app;

@@ -5,6 +5,7 @@ import { API_BASE_URL, buildApiUrl } from '../../../core/api/api-config';
 import { API_ROUTES } from '../../../core/constants/app.constants';
 
 export type UserStatusValue = 'Pending' | 'Active' | 'Blocked';
+export type UserPlanValue = 'free' | 'premium' | 'team';
 
 export interface AdminUserSummaryDto {
   readonly id: string;
@@ -15,6 +16,7 @@ export interface AdminUserSummaryDto {
   readonly activeTargetLanguage: string;
   readonly credentialsVersion: number;
   readonly createdAtUtc: string;
+  readonly planCode?: UserPlanValue;
 }
 
 export interface PagedUsersDto {
@@ -36,6 +38,7 @@ export interface UpdateAdminUserDto {
   readonly role?: string;
   readonly status?: UserStatusValue;
   readonly expectedCredentialsVersion: number;
+  readonly planCode?: UserPlanValue;
 }
 
 @Service()

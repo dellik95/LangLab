@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace LangLab.Ai.Contracts;
 
 public sealed record TranslateTextRequest(
@@ -81,3 +83,245 @@ public sealed record AiQuotaSummaryDto(
     string Provider,
     string Region,
     bool EuDataResidencyEnforced);
+
+// --- AI Tutor DTOs (#40 [A03]) ---
+
+public sealed record CreateAiConversationRequest(
+    string? TargetLanguage = null,
+    string? InstructionLocale = null,
+    string? LevelCode = null,
+    string? Mode = null,
+    string? Title = null);
+
+public sealed record AiConversationSummaryDto(
+    Guid Id,
+    string TargetLanguage,
+    string InstructionLocale,
+    string LevelCode,
+    string Mode,
+    string Title,
+    string? LastMessagePreview,
+    int MessageCount,
+    DateTimeOffset CreatedAtUtc,
+    DateTimeOffset UpdatedAtUtc);
+
+public sealed record SendTutorMessageRequest(
+    string Content,
+    string ClientMessageId);
+
+public sealed record TutorCorrectionDto(
+    string Original,
+    string Corrected,
+    string Reason);
+
+public sealed record TutorVocabItemDto(
+    string Term,
+    string Translation,
+    string? Example);
+
+public sealed record AiMessageDto(
+    Guid Id,
+    Guid ConversationId,
+    string Role,
+    int Sequence,
+    string Content,
+    string State,
+    string? ClientMessageId,
+    string? Explanation,
+    IReadOnlyList<TutorCorrectionDto> Corrections,
+    IReadOnlyList<string> Tips,
+    IReadOnlyList<TutorVocabItemDto> UsefulVocabulary,
+    IReadOnlyList<string> FollowUpPrompts,
+    string? PromptVersion,
+    string? Model,
+    string? TraceId,
+    string? ErrorCode,
+    DateTimeOffset CreatedAtUtc);
+
+public sealed record AiConversationDetailDto(
+    AiConversationSummaryDto Conversation,
+    IReadOnlyList<AiMessageDto> Messages);
+
+public sealed record SendTutorMessageResponse(
+    AiConversationSummaryDto Conversation,
+    AiMessageDto UserMessage,
+    AiMessageDto AssistantMessage,
+    bool FromIdempotentCache);
+
+// --- Personal Exercise Generator DTOs (#41 [A04]) ---
+
+public sealed record GenerateExerciseSetRequest(
+    string Topic,
+    string? TargetLanguage = null,
+    string? InstructionLocale = null,
+    string? LevelCode = null,
+    string? ExerciseType = null,
+    int Count = 5,
+    string? RequestId = null);
+
+/// <summary>
+/// Student-safe preview of a generated exercise. NEVER includes AnswerKeyJson or canonical answers!
+/// </summary>
+public sealed record GeneratedExercisePreviewDto(
+    Guid Id,
+    int Position,
+    string ExerciseType,
+    string Difficulty,
+    string AccentPolicy,
+    string Topic,
+    string Prompt,
+    bool HasHint,
+    JsonElement Payload,
+    string AiAuthorAttribution,
+    string ReviewStatus);
+
+public sealed record ExerciseSetSummaryDto(
+    Guid Id,
+    string TargetLanguage,
+    string InstructionLocale,
+    string LevelCode,
+    string Topic,
+    string ExerciseType,
+    int RequestedCount,
+    int ValidatedCount,
+    string Status,
+    Guid? StartedSessionId,
+    string? PromptVersion,
+    string? Model,
+    string? TraceId,
+    DateTimeOffset CreatedAtUtc);
+
+public sealed record ExerciseSetDetailDto(
+    ExerciseSetSummaryDto Job,
+    IReadOnlyList<GeneratedExercisePreviewDto> Exercises);
+
+public sealed record StartExerciseSetRequest(
+    string? StartRequestKey = null);
+
+public sealed record StartExerciseSetResponse(
+    Guid JobId,
+    Guid SessionId,
+    int ItemCount,
+    bool ReusedExistingSession);
+
+// --- AI Roleplay (#88 [AI1]) ---
+
+public sealed record RoleplayMissionDto(
+    string Id,
+    string Label,
+    bool Completed = false);
+
+public sealed record RoleplayScenarioDto(
+    string Id,
+    int Version,
+    string TargetLanguage,
+    string LevelCode,
+    string Title,
+    string Description,
+    string StudentRole,
+    string AgentRole,
+    string Goal,
+    string OpeningLine,
+    IReadOnlyList<RoleplayMissionDto> Missions);
+
+public sealed record StartRoleplayRequest(
+    string ScenarioId,
+    string InstructionLocale = "uk");
+
+public sealed record SendRoleplayMessageRequest(
+    string Content,
+    string ClientMessageId);
+
+public sealed record RoleplaySummaryDto(
+    int OverallScore,
+    bool GoalAchieved,
+    IReadOnlyList<string> StrongPhrases,
+    IReadOnlyList<string> ImprovementTips,
+    string NextStepHint,
+    IReadOnlyList<string> CompletedMissionIds);
+
+public sealed record RoleplaySessionSummaryDto(
+    Guid Id,
+    string ScenarioId,
+    int ScenarioVersion,
+    string ScenarioTitle,
+    Guid ConversationId,
+    string TargetLanguage,
+    string InstructionLocale,
+    string LevelCode,
+    string Status,
+    int CompletedMissionCount,
+    int TotalMissionCount,
+    DateTimeOffset CreatedAtUtc,
+    DateTimeOffset UpdatedAtUtc,
+    DateTimeOffset? FinishedAtUtc);
+
+public sealed record RoleplaySessionDetailDto(
+    Guid Id,
+    RoleplayScenarioDto Scenario,
+    Guid ConversationId,
+    string Status,
+    IReadOnlyList<RoleplayMissionDto> Missions,
+    IReadOnlyList<AiMessageDto> Messages,
+    RoleplaySummaryDto? Summary,
+    DateTimeOffset CreatedAtUtc,
+    DateTimeOffset UpdatedAtUtc,
+    DateTimeOffset? FinishedAtUtc);
+
+public sealed record SendRoleplayMessageResponse(
+    RoleplaySessionDetailDto Session,
+    AiMessageDto UserMessage,
+    AiMessageDto AssistantMessage,
+    bool FromIdempotentCache);
+
+// --- AI Writing Review (#89 [AI2]) ---
+
+public sealed record WritingAnnotationDto(
+    int Start,
+    int Length,
+    string OriginalText,
+    string Category,
+    string Replacement,
+    string Explanation);
+
+public sealed record CreateWritingReviewRequest(
+    string SourceText,
+    string TargetLanguage = "es",
+    string InstructionLocale = "uk",
+    string LevelCode = "A2",
+    string WritingType = "essay",
+    int SourceVersion = 1,
+    string? RequestId = null);
+
+public sealed record WritingReviewSummaryDto(
+    Guid Id,
+    string TargetLanguage,
+    string InstructionLocale,
+    string LevelCode,
+    string WritingType,
+    int SourceVersion,
+    string TextPreview,
+    int OverallScore,
+    int AnnotationCount,
+    DateTimeOffset CreatedAtUtc);
+
+public sealed record WritingReviewDto(
+    Guid Id,
+    string TargetLanguage,
+    string InstructionLocale,
+    string LevelCode,
+    string WritingType,
+    string SourceText,
+    int SourceVersion,
+    string CorrectedText,
+    int OverallScore,
+    int GrammarScore,
+    int VocabularyScore,
+    int CoherenceScore,
+    int StyleScore,
+    string SummaryFeedback,
+    IReadOnlyList<WritingAnnotationDto> Annotations,
+    string PromptVersion,
+    string Model,
+    string TraceId,
+    DateTimeOffset CreatedAtUtc);

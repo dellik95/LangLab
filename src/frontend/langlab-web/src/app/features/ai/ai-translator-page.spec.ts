@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { AiApiService } from '../../core/ai/ai-api.service';
 import { AiQuotaSummaryDto, TranslationResultDto } from '../../core/ai/ai.models';
@@ -62,6 +63,7 @@ describe('AiTranslatorPage', () => {
     TestBed.configureTestingModule({
       imports: [AiTranslatorPage],
       providers: [
+        provideRouter([]),
         { provide: AiApiService, useValue: aiStub },
         { provide: VocabularyApiService, useValue: vocabStub },
       ],
@@ -114,6 +116,7 @@ describe('AiTranslatorPage', () => {
     TestBed.configureTestingModule({
       imports: [AiTranslatorPage],
       providers: [
+        provideRouter([]),
         { provide: AiApiService, useValue: aiStub },
         { provide: VocabularyApiService, useValue: {} },
       ],

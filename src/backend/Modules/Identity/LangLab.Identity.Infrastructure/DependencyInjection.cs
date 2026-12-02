@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.Text;
+using LangLab.BuildingBlocks.Application.Authorization;
 using LangLab.BuildingBlocks.Application.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Application;
@@ -99,6 +100,7 @@ public static class DependencyInjection
         services.AddScoped<IAdminUserRepository, AdminUserRepository>();
         services.AddScoped<IProfileRepository, ProfileRepository>();
         services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();
+        services.AddScoped<IEntitlementChecker, UserEntitlementChecker>();
         services.AddScoped<IIdentityOutboxProcessor, IdentityOutboxProcessor>();
         services.AddScoped<IDataRetentionHandler, IdentityDataRetentionHandler>();
         services.AddScoped<DataRetentionCoordinator>();

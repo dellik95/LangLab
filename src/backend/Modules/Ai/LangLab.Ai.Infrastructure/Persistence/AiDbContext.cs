@@ -15,6 +15,12 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
     public DbSet<AiExecutionLog> AiExecutionLogs => Set<AiExecutionLog>();
     public DbSet<TranslationEntry> TranslationEntries => Set<TranslationEntry>();
     public DbSet<AiSafetyReport> AiSafetyReports => Set<AiSafetyReport>();
+    public DbSet<AiConversation> AiConversations => Set<AiConversation>();
+    public DbSet<AiMessage> AiMessages => Set<AiMessage>();
+    public DbSet<GenerationJob> GenerationJobs => Set<GenerationJob>();
+    public DbSet<GeneratedExercise> GeneratedExercises => Set<GeneratedExercise>();
+    public DbSet<RoleplaySession> RoleplaySessions => Set<RoleplaySession>();
+    public DbSet<WritingReview> WritingReviews => Set<WritingReview>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
@@ -119,6 +125,125 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
 
             entity.HasIndex(x => x.TraceId);
             entity.HasIndex(x => x.CreatedAtUtc);
+        });
+
+        modelBuilder.Entity<AiConversation>(entity =>
+        {
+            entity.ToTable("AiConversations");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.Mode).HasMaxLength(AiLimits.TutorModeMaxLength).IsRequired();
+            entity.Property(x => x.Title).HasMaxLength(AiLimits.TutorTitleMaxLength).IsRequired();
+            entity.Property(x => x.LastMessagePreview).HasMaxLength(200);
+
+            entity.HasMany(x => x.Messages)
+                .WithOne()
+                .HasForeignKey(m => m.ConversationId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.Navigation(x => x.Messages).UsePropertyAccessMode(PropertyAccessMode.Field);
+
+            entity.HasIndex(x => new { x.OwnerId, x.UpdatedAtUtc });
+        });
+
+        modelBuilder.Entity<AiMessage>(entity =>
+        {
+            entity.ToTable("AiMessages");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Role).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.State).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Content).IsRequired();
+            entity.Property(x => x.ClientMessageId).HasMaxLength(AiLimits.RequestIdMaxLength);
+            entity.Property(x => x.PromptVersion).HasMaxLength(AiLimits.VersionMaxLength);
+            entity.Property(x => x.Model).HasMaxLength(AiLimits.ModelMaxLength);
+            entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength);
+            entity.Property(x => x.ErrorCode).HasMaxLength(AiLimits.ErrorCodeMaxLength);
+
+            entity.HasIndex(x => new { x.ConversationId, x.Sequence }).IsUnique();
+            entity.HasIndex(x => new { x.ConversationId, x.ClientMessageId })
+                .IsUnique()
+                .HasFilter("[ClientMessageId] IS NOT NULL");
+        });
+
+        modelBuilder.Entity<GenerationJob>(entity =>
+        {
+            entity.ToTable("GenerationJobs");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.RequestId).HasMaxLength(AiLimits.RequestIdMaxLength).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.Topic).HasMaxLength(AiLimits.ExerciseTopicMaxLength).IsRequired();
+            entity.Property(x => x.ExerciseType).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.PromptVersion).HasMaxLength(AiLimits.VersionMaxLength);
+            entity.Property(x => x.Model).HasMaxLength(AiLimits.ModelMaxLength);
+            entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength);
+            entity.Property(x => x.ErrorCode).HasMaxLength(AiLimits.ErrorCodeMaxLength);
+            entity.Property(x => x.StartRequestKey).HasMaxLength(AiLimits.RequestIdMaxLength);
+
+            entity.HasMany(x => x.Exercises)
+                .WithOne()
+                .HasForeignKey(e => e.JobId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.Navigation(x => x.Exercises).UsePropertyAccessMode(PropertyAccessMode.Field);
+
+            entity.HasIndex(x => new { x.UserId, x.CreatedAtUtc });
+            entity.HasIndex(x => new { x.UserId, x.RequestId }).IsUnique();
+        });
+
+        modelBuilder.Entity<GeneratedExercise>(entity =>
+        {
+            entity.ToTable("GeneratedExercises");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ExerciseType).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.Difficulty).HasMaxLength(24).IsRequired();
+            entity.Property(x => x.AccentPolicy).HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Direction).HasMaxLength(32);
+            entity.Property(x => x.Topic).HasMaxLength(AiLimits.ExerciseTopicMaxLength).IsRequired();
+            entity.Property(x => x.Prompt).IsRequired();
+            entity.Property(x => x.Explanation).IsRequired();
+            entity.Property(x => x.PayloadJson).IsRequired();
+            entity.Property(x => x.AnswerKeyJson).IsRequired();
+            entity.Property(x => x.AiAuthorAttribution).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.ReviewStatus).HasConversion<string>().HasMaxLength(32).IsRequired();
+
+            entity.HasIndex(x => new { x.JobId, x.Position }).IsUnique();
+        });
+
+        modelBuilder.Entity<RoleplaySession>(entity =>
+        {
+            entity.ToTable("RoleplaySessions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ScenarioId).HasMaxLength(AiLimits.ScenarioIdMaxLength).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.CompletedMissionsJson).IsRequired();
+
+            entity.HasIndex(x => new { x.OwnerUserId, x.UpdatedAtUtc });
+            entity.HasIndex(x => x.ConversationId).IsUnique();
+        });
+
+        modelBuilder.Entity<WritingReview>(entity =>
+        {
+            entity.ToTable("WritingReviews");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.WritingType).HasMaxLength(AiLimits.WritingTypeMaxLength).IsRequired();
+            entity.Property(x => x.SourceText).IsRequired();
+            entity.Property(x => x.CorrectedText).IsRequired();
+            entity.Property(x => x.SummaryFeedback).IsRequired();
+            entity.Property(x => x.AnnotationsJson).IsRequired();
+            entity.Property(x => x.PromptVersion).HasMaxLength(AiLimits.VersionMaxLength).IsRequired();
+            entity.Property(x => x.Model).HasMaxLength(AiLimits.ModelMaxLength).IsRequired();
+            entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength).IsRequired();
+
+            entity.HasIndex(x => new { x.OwnerUserId, x.CreatedAtUtc });
         });
 
         modelBuilder.ConfigureOutboxTables(AiSchema.Name);

@@ -69,6 +69,7 @@
     <tr tableHeader>
       <th scope="col" class="px-4 py-3 font-semibold">{{ 'auth.displayNameLabel' | t }}</th>
       <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.roleColumn' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.planColumn' | t }}</th>
       <th scope="col" class="px-4 py-3 font-semibold">{{ 'common.status' | t }}</th>
       <th scope="col" class="px-4 py-3 font-semibold text-right">{{ 'common.actions' | t }}</th>
     </tr>
@@ -89,6 +90,19 @@
             <ll-badge [tone]="user.role === 'Administrator' ? 'primary' : 'neutral'">
               {{ user.role === 'Administrator' ? ('admin.roleAdmin' | t) : ('admin.roleStudent' | t) }}
             </ll-badge>
+          </td>
+          <td class="px-4 py-3">
+            <select
+              [value]="user.planCode ?? 'free'"
+              (change)="onPlanChange(user, $event)"
+              [disabled]="saving()"
+              [attr.aria-label]="('admin.planColumn' | t) + ': ' + user.displayName"
+              class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none cursor-pointer disabled:opacity-60"
+            >
+              <option value="free">Free</option>
+              <option value="premium">Premium</option>
+              <option value="team">Team</option>
+            </select>
           </td>
           <td class="px-4 py-3">
             <ll-badge [tone]="statusTone(user.status)" [dot]="true">

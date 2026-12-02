@@ -1,6 +1,12 @@
 import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
+import { entitlementGuard } from '../../core/guards/auth.guards';
+import { ENTITLEMENT_KEYS } from '../../core/session/session.store';
 import { AiTranslatorPage } from '../../features/ai/ai-translator-page';
+import { AiExerciseGeneratorPage } from '../../features/ai/exercise-generator/ai-exercise-generator-page';
+import { AiRoleplayPage } from '../../features/ai/roleplay/ai-roleplay-page';
+import { AiTutorPage } from '../../features/ai/tutor/ai-tutor-page';
+import { AiWritingPage } from '../../features/ai/writing/ai-writing-page';
 import { CatalogPage } from '../../features/catalog/catalog-page';
 import { CourseDetailPage } from '../../features/catalog/course-detail-page';
 import { StudentDashboardPage } from '../../features/dashboard/student-dashboard-page';
@@ -56,6 +62,7 @@ export const STUDENT_ROUTES: Routes = [
       },
       {
         path: `${APP_ROUTES.practice}/mistakes`,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.practiceUnlimited)],
         component: MistakesReviewPage,
       },
       {
@@ -68,11 +75,28 @@ export const STUDENT_ROUTES: Routes = [
       },
       {
         path: APP_ROUTES.aiTutor,
-        component: AiTranslatorPage,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTutor)],
+        component: AiTutorPage,
       },
       {
         path: APP_ROUTES.aiTranslator,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTranslator)],
         component: AiTranslatorPage,
+      },
+      {
+        path: APP_ROUTES.aiGenerator,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiExerciseGenerator)],
+        component: AiExerciseGeneratorPage,
+      },
+      {
+        path: APP_ROUTES.aiRoleplay,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiRoleplay)],
+        component: AiRoleplayPage,
+      },
+      {
+        path: APP_ROUTES.aiWriting,
+        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiWritingReview)],
+        component: AiWritingPage,
       },
       {
         path: APP_ROUTES.vocabulary,

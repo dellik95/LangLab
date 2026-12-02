@@ -26,7 +26,7 @@ interface ActivityBarView {
   templateUrl: './student-dashboard-page.html',
 })
 export class StudentDashboardPage implements OnInit {
-  private readonly session = inject(SessionStore);
+  protected readonly session = inject(SessionStore);
   protected readonly progressStore = inject(StudentProgressStore);
 
   protected readonly displayName = computed(() => this.session.user()?.displayName ?? 'LangLab');

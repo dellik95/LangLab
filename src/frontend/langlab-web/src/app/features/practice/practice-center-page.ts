@@ -38,7 +38,7 @@ import {
 })
 export class PracticeCenterPage {
   private readonly practiceApi = inject(PracticeApiService);
-  private readonly sessionStore = inject(SessionStore);
+  protected readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);
 
   protected readonly selectedLevel = signal<string | null>(null);
