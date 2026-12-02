@@ -1,6 +1,6 @@
 # LangLab Azure EU Infrastructure (Pulumi — Free-Tier First)
 
-Provisions LangLab `staging` and `prod` cloud resources in **Azure `westeurope`** (EU GDPR data residency), engineered for **Free Tier / Ultra-Low-Cost FinOps**:
+Provisions LangLab `dev`, `staging`, and `prod` cloud resources in **Azure `westeurope`** (EU GDPR data residency), engineered for **Free Tier / Ultra-Low-Cost FinOps**:
 
 | Resource | Tier / Configuration | Estimated Monthly Cost |
 | --- | --- | --- |

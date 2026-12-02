@@ -25,6 +25,7 @@ const webImageTag = config.get("webImageTag") ?? "latest";
 // Free-tier / Ultra-low-cost FinOps toggles (Redis & ACR are OFF by default)
 const enableRedis = config.getBoolean("enableRedis") ?? false;
 const enableAcr = config.getBoolean("enableAcr") ?? false;
+const enableMonitoring = config.getBoolean("enableMonitoring") ?? true;
 const sqlUseFreeOffer = config.getBoolean("sqlUseFreeOffer") ?? true;
 const sqlSkuName = config.get("sqlSkuName") ?? "GP_S_Gen5";
 const sqlAutoPauseDelayMinutes = config.getNumber("sqlAutoPauseDelayMinutes") ?? 60;
@@ -53,7 +54,9 @@ const sqlAdminPassword = config.requireSecret("sqlAdminPassword");
 const jwtSigningKey = config.requireSecret("jwtSigningKey");
 const azureOpenAiEndpoint = config.get("azureOpenAiEndpoint") ?? "";
 const azureOpenAiDeployment = config.get("azureOpenAiDeployment") ?? "gpt-4.1-nano";
+const azureOpenAiRegion = config.get("azureOpenAiRegion") ?? "swedencentral";
 const azureOpenAiApiKey = config.getSecret("azureOpenAiApiKey");
+const publicAppBaseUrl = config.get("publicAppBaseUrl");
 
 const namePrefix = `langlab-${environment}`;
 const compactPrefix = `langlab${environment}`.replace(/[^a-z0-9]/gi, "").toLowerCase();
@@ -233,11 +236,22 @@ const apiSecrets: inputTypes.app.SecretArgs[] = [
   { name: "jwt-signing-key", value: jwtSigningKey },
 ];
 
+const aspNetCoreEnvironment =
+  environment === "prod"
+    ? "Production"
+    : environment === "staging"
+      ? "Staging"
+      : "Development";
+
+const effectivePublicAppBaseUrl: pulumi.Input<string> =
+  publicAppBaseUrl ?? pulumi.interpolate`https://ca-${namePrefix}-web.${containerEnv.defaultDomain}`;
+
 const apiEnv: inputTypes.app.EnvironmentVarArgs[] = [
-  { name: "ASPNETCORE_ENVIRONMENT", value: environment === "prod" ? "Production" : "Staging" },
+  { name: "ASPNETCORE_ENVIRONMENT", value: aspNetCoreEnvironment },
   { name: "OTEL_SERVICE_NAME", value: `langlab-api-${environment}` },
   { name: "ConnectionStrings__DefaultConnection", secretRef: "sql-connection" },
   { name: "Jwt__SigningKey", secretRef: "jwt-signing-key" },
+  { name: "PublicApp__BaseUrl", value: effectivePublicAppBaseUrl },
   { name: "APPLICATIONINSIGHTS_CONNECTION_STRING", value: appInsights.connectionString },
   { name: "KeyVault__Uri", value: keyVault.properties.vaultUri },
   { name: "Storage__AccountName", value: storageAccount.name },
@@ -251,6 +265,7 @@ if (azureOpenAiEndpoint) {
   apiEnv.push({ name: "Ai__Provider", value: "AzureOpenAI" });
   apiEnv.push({ name: "Ai__AzureOpenAI__Endpoint", value: azureOpenAiEndpoint });
   apiEnv.push({ name: "Ai__AzureOpenAI__DeploymentName", value: azureOpenAiDeployment });
+  apiEnv.push({ name: "Ai__AzureOpenAI__Region", value: azureOpenAiRegion });
 }
 
 if (azureOpenAiApiKey) {
@@ -308,6 +323,8 @@ const apiApp = new app.ContainerApp("api", {
   tags: commonTags,
 });
 
+const apiIngressFqdn = apiApp.configuration.apply((c) => c?.ingress?.fqdn ?? "");
+
 const webApp = new app.ContainerApp("web", {
   resourceGroupName: resourceGroup.name,
   containerAppName: `ca-${namePrefix}-web`,
@@ -328,6 +345,12 @@ const webApp = new app.ContainerApp("web", {
         name: "langlab-web",
         image: pulumi.interpolate`${effectiveRegistryServer}/langlab-web:${webImageTag}`,
         resources: { cpu: webCpu, memory: webMemory },
+        env: [
+          {
+            name: "API_UPSTREAM_URL",
+            value: pulumi.interpolate`https://${apiIngressFqdn}`,
+          },
+        ],
       },
     ],
   },
@@ -351,18 +374,20 @@ const dataProtection = new LangLabDataProtection("data-protection", {
   enableDeletionLocks,
 });
 
-// Shared Azure Monitor SLO alerts & Action Group for staging and prod (#92)
-const monitoring = new LangLabMonitoring("monitoring", {
-  environment,
-  location,
-  resourceGroupName: resourceGroup.name,
-  appInsightsId: appInsights.id,
-  logAnalyticsId: logAnalytics.id,
-  alertEmail,
-  sloErrorRateThresholdPercent,
-  sloP95LatencyMs,
-  tags: commonTags,
-});
+// Shared Azure Monitor SLO alerts & Action Group for dev, staging, and prod (#92)
+const monitoring = enableMonitoring
+  ? new LangLabMonitoring("monitoring", {
+      environment,
+      location,
+      resourceGroupName: resourceGroup.name,
+      appInsightsId: appInsights.id,
+      logAnalyticsId: logAnalytics.id,
+      alertEmail,
+      sloErrorRateThresholdPercent,
+      sloP95LatencyMs,
+      tags: commonTags,
+    })
+  : undefined;
 
 // Non-secret outputs only (zero secrets exported in stack state)
 export const resourceGroupName = resourceGroup.name;
@@ -371,11 +396,17 @@ export const acrEnabled = enableAcr;
 export const redisEnabled = enableRedis;
 export const sqlFreeOfferEnabled = sqlUseFreeOffer;
 export const keyVaultUri = keyVault.properties.vaultUri;
+export const sqlServerName = sqlServer.name;
 export const sqlServerFqdn = sqlServer.fullyQualifiedDomainName;
+export const sqlDatabaseName = sqlDatabase.name;
 export const redisHostName = redis ? redis.hostName : pulumi.output("disabled-using-in-memory-cache");
 export const storageAccountName = storageAccount.name;
-export const apiFqdn = apiApp.configuration.apply((c) => c?.ingress?.fqdn ?? "");
+export const apiAppName = apiApp.name;
+export const webAppName = webApp.name;
+export const apiFqdn = apiIngressFqdn;
 export const webFqdn = webApp.configuration.apply((c) => c?.ingress?.fqdn ?? "");
-export const monitoringActionGroupId = monitoring.actionGroupId;
-export const monitoringAlertRuleIds = monitoring.alertRuleIds;
+export const apiUrl = pulumi.interpolate`https://${apiIngressFqdn}`;
+export const webUrl = pulumi.interpolate`https://${webFqdn}`;
+export const monitoringActionGroupId = monitoring ? monitoring.actionGroupId : pulumi.output("");
+export const monitoringAlertRuleIds = monitoring ? monitoring.alertRuleIds : pulumi.output<string[]>([]);
 export const protectionLockIds = dataProtection.lockIds;
