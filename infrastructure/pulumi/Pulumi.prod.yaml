@@ -8,6 +8,7 @@ config:
   # Scale-to-zero Consumption Container Apps + SQL Serverless Free Offer + in-memory cache (Redis opt-in) + ghcr.io (ACR opt-in)
   langlab:enableRedis: "false"
   langlab:enableAcr: "false"
+  langlab:requireEmailVerification: "false"
   langlab:sqlUseFreeOffer: "true"
   langlab:sqlSkuName: GP_S_Gen5
   langlab:sqlAutoPauseDelayMinutes: "60"
