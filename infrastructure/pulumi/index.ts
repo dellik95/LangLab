@@ -18,6 +18,7 @@ const azureConfig = new pulumi.Config("azure-native");
 
 const environment = config.require("environment");
 const location = azureConfig.get("location") ?? "westeurope";
+const sqlLocation = config.get("sqlLocation") ?? location;
 const containerRegistryServer = config.get("containerRegistryServer") ?? "ghcr.io/dellik95";
 const apiImageTag = config.get("apiImageTag") ?? "latest";
 const webImageTag = config.get("webImageTag") ?? "latest";
@@ -139,7 +140,7 @@ const effectiveRegistryServer: pulumi.Input<string> = registry
 const sqlServer = new sql.Server("sql", {
   resourceGroupName: resourceGroup.name,
   serverName: `sql-${namePrefix}`,
-  location,
+  location: sqlLocation,
   administratorLogin: sqlAdminLogin,
   administratorLoginPassword: sqlAdminPassword,
   minimalTlsVersion: "1.2",
@@ -161,7 +162,7 @@ const sqlDatabase = new sql.Database("sqldb", {
   resourceGroupName: resourceGroup.name,
   serverName: sqlServer.name,
   databaseName: "LangLab",
-  location,
+  location: sqlLocation,
   sku: sqlUseFreeOffer
     ? {
         name: "GP_S_Gen5",
