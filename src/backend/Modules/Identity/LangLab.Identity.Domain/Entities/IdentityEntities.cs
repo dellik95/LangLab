@@ -22,6 +22,7 @@ public sealed class User : AuditableAggregateRoot<Guid>
     public string PasswordHash { get; private set; } = string.Empty;
     public DateTimeOffset? EmailConfirmedAtUtc { get; private set; }
     public UserStatus Status { get; private set; } = UserStatus.Pending;
+    public string PlanCode { get; private set; } = PlanCodes.Free;
     public int CredentialsVersion { get; private set; } = 1;
     public int FailedLoginCount { get; private set; }
     public DateTimeOffset? LockoutEndUtc { get; private set; }
@@ -65,6 +66,7 @@ public sealed class User : AuditableAggregateRoot<Guid>
             PasswordHash = passwordHash,
             EmailConfirmedAtUtc = nowUtc,
             Status = UserStatus.Active,
+            PlanCode = PlanCodes.Premium,
             CredentialsVersion = 1,
             Profile = UserProfile.CreateDefault(userId, displayName, DefaultLocales.Ukrainian, DefaultLocales.Spanish)
         };
@@ -85,6 +87,11 @@ public sealed class User : AuditableAggregateRoot<Guid>
         _roleAssignments.RemoveAll(r => r.ScopeType == RoleScopeType.Global);
         _roleAssignments.Add(RoleAssignment.Create(Id, roleId, RoleScopeType.Global, null));
         CredentialsVersion++;
+    }
+
+    public void ChangePlan(string planCode)
+    {
+        PlanCode = PlanCodes.Normalize(planCode);
     }
 
     public void RecordConsent(ConsentDocumentType documentType, string version, DateTimeOffset acceptedAtUtc, string ipHash)

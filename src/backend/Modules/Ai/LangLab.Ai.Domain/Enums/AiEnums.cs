@@ -25,3 +25,33 @@ public enum AiSafetyReportStatus
     Reviewed = 1,
     Resolved = 2
 }
+
+public enum AiMessageRole
+{
+    User = 0,
+    Assistant = 1
+}
+
+public enum AiMessageState
+{
+    Pending = 0,
+    Completed = 1,
+    Failed = 2,
+    Cancelled = 3
+}
+
+public enum GenerationJobStatus
+{
+    Pending = 0,
+    Completed = 1,
+    ValidationFailed = 2,
+    Failed = 3
+}
+
+public enum GeneratedExerciseReviewStatus
+{
+    Private = 0,
+    PendingEditorialReview = 1,
+    Approved = 2,
+    Rejected = 3
+}

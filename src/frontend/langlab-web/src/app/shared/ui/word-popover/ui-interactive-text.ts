@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
+import { SessionStore } from '../../../core/session/session.store';
 import { LexemeLookupDto, WordLookupService } from '../../../core/vocabulary/word-lookup.service';
 import { UiWordPopover } from './ui-word-popover';
 
@@ -15,46 +16,55 @@ const WORD_SPLIT_REGEX = /([\p{L}\p{M}]+(?:['’\-][\p{L}\p{M}]+)*)/gu;
   host: { class: 'inline-block relative' },
   imports: [UiWordPopover],
   template: `
-    <span [attr.lang]="targetLanguage()" class="inline">
-      @for (token of tokens(); track token.id) {
-        @if (token.isWord) {
-          <button
-            type="button"
-            (click)="onTokenClick(token, $event)"
-            [attr.aria-expanded]="activeTokenId() === token.id"
-            [attr.lang]="targetLanguage()"
-            class="inline rounded px-0.5 -mx-0.5 underline decoration-dotted decoration-[var(--color-primary)]/45 underline-offset-4 hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary-on-soft)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] transition-colors cursor-pointer font-inherit text-inherit"
-            [class.bg-[var(--color-primary-soft)]]="activeTokenId() === token.id"
-            [class.text-[var(--color-primary-on-soft)]]="activeTokenId() === token.id"
-          >{{ token.raw }}</button>
-        } @else {
-          <span>{{ token.raw }}</span>
+    @if (canTapTranslate()) {
+      <span [attr.lang]="targetLanguage()" class="inline">
+        @for (token of tokens(); track token.id) {
+          @if (token.isWord) {
+            <button
+              type="button"
+              (click)="onTokenClick(token, $event)"
+              [attr.aria-expanded]="activeTokenId() === token.id"
+              [attr.lang]="targetLanguage()"
+              class="inline rounded px-0.5 -mx-0.5 underline decoration-dotted decoration-[var(--color-primary)]/45 underline-offset-4 hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary-on-soft)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] transition-colors cursor-pointer font-inherit text-inherit"
+              [class.bg-[var(--color-primary-soft)]]="activeTokenId() === token.id"
+              [class.text-[var(--color-primary-on-soft)]]="activeTokenId() === token.id"
+            >{{ token.raw }}</button>
+          } @else {
+            <span>{{ token.raw }}</span>
+          }
         }
-      }
-    </span>
+      </span>
 
-    @if (activeWord(); as term) {
-      <div class="absolute left-0 top-full z-40">
-        <ll-word-popover
-          [term]="term"
-          [targetLanguage]="targetLanguage()"
-          [loading]="loading()"
-          [saving]="saving()"
-          [error]="lookupError()"
-          [result]="lookupResult()"
-          (saveRequested)="onSaveWord($event)"
-          (closed)="closePopover()"
-        />
-      </div>
+      @if (activeWord(); as term) {
+        <div class="absolute left-0 top-full z-40">
+          <ll-word-popover
+            [term]="term"
+            [targetLanguage]="targetLanguage()"
+            [loading]="loading()"
+            [saving]="saving()"
+            [error]="lookupError()"
+            [result]="lookupResult()"
+            (saveRequested)="onSaveWord($event)"
+            (closed)="closePopover()"
+          />
+        </div>
+      }
+    } @else {
+      <span [attr.lang]="targetLanguage()" class="inline">{{ text() }}</span>
     }
   `,
 })
 export class UiInteractiveText {
   private readonly lookupService = inject(WordLookupService);
+  private readonly sessionStore = inject(SessionStore);
 
   readonly text = input.required<string>();
   readonly targetLanguage = input('es');
   readonly lessonId = input<string | null>(null);
+
+  protected readonly canTapTranslate = computed(
+    () => !this.sessionStore.isAuthenticated() || this.sessionStore.hasTapTranslate(),
+  );
 
   protected readonly activeTokenId = signal<number | null>(null);
   protected readonly activeWord = signal<string | null>(null);

@@ -19,6 +19,7 @@ import {
   UiTabItem,
   UiTabs,
 } from '../../shared/ui';
+import { AiToolsNav } from './components/ai-tools-nav';
 import { TranslatorHistoryList } from './components/translator-history-list';
 import { TranslatorInsightsPanel } from './components/translator-insights-panel';
 import { TranslatorWorkspaceCard } from './components/translator-workspace-card';
@@ -26,6 +27,7 @@ import { TranslatorWorkspaceCard } from './components/translator-workspace-card'
 @Component({
   selector: 'll-ai-translator-page',
   imports: [
+    AiToolsNav,
     TranslatePipe,
     TranslatorHistoryList,
     TranslatorInsightsPanel,

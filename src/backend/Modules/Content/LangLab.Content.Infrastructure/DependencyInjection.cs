@@ -9,6 +9,7 @@ using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Constants;
+using LangLab.Content.Infrastructure.Exercises;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Repositories;
@@ -25,6 +26,7 @@ public static class DependencyInjection
     {
         services.AddContentApplication();
         services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
+        services.AddScoped<IPrivatePracticeSessionLauncher, PrivatePracticeSessionLauncher>();
         services.AddScoped<IAdminContentRepository, AdminContentRepository>();
         services.AddScoped<IPublicCatalogRepository, PublicCatalogRepository>();
         services.AddScoped<ILessonPlayerRepository, PublicCatalogRepository>();

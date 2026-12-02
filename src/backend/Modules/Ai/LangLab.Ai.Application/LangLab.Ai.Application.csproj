@@ -6,6 +6,7 @@
     <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
     <ProjectReference Include="..\LangLab.Ai.Contracts\LangLab.Ai.Contracts.csproj" />
     <ProjectReference Include="..\LangLab.Ai.Domain\LangLab.Ai.Domain.csproj" />
+    <ProjectReference Include="..\..\Content\LangLab.Content.Contracts\LangLab.Content.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />

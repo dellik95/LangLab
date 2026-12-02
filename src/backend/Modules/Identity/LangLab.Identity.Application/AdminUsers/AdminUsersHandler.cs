@@ -1,5 +1,6 @@
 using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Identity.Application.Constants;
@@ -24,7 +25,8 @@ public sealed record AdminUserSummaryDto(
     UserStatus Status,
     string ActiveTargetLanguage,
     int CredentialsVersion,
-    DateTimeOffset CreatedAtUtc);
+    DateTimeOffset CreatedAtUtc,
+    string PlanCode = PlanCodes.Free);
 
 public sealed record PagedUsersResponse(
     IReadOnlyList<AdminUserSummaryDto> Items,
@@ -36,7 +38,8 @@ public sealed record PagedUsersResponse(
 public sealed record UpdateAdminUserRequest(
     string? Role,
     UserStatus? Status,
-    int ExpectedCredentialsVersion);
+    int ExpectedCredentialsVersion,
+    string? PlanCode = null);
 
 public interface IAdminUserRepository
 {
@@ -50,7 +53,8 @@ public interface IAdminUserRepository
 
 public sealed class AdminUsersHandler(
     IAdminUserRepository repository,
-    IClock clock)
+    IClock clock,
+    IEntitlementChecker? entitlementChecker = null)
 {
     public Task<PagedUsersResponse> SearchAsync(AdminUsersQuery query, CancellationToken cancellationToken = default)
     {
@@ -140,15 +144,26 @@ public sealed class AdminUsersHandler(
             auditAction = AuditAction.UserUnblocked;
         }
 
+        if (!string.IsNullOrWhiteSpace(request.PlanCode))
+        {
+            if (!PlanCodes.IsValid(request.PlanCode))
+            {
+                return (DomainFailure)ValidationFailure.ForField("planCode", "Unsupported plan code. Allowed: free, premium, team.");
+            }
+
+            user.ChangePlan(request.PlanCode);
+        }
+
         if (auditAction.HasValue)
         {
-            var newSnapshot = JsonSerializer.Serialize(new { role = targetRole, status = user.Status.ToString() });
+            var newSnapshot = JsonSerializer.Serialize(new { role = targetRole, status = user.Status.ToString(), planCode = user.PlanCode });
             await repository.AddAuditEntryAsync(
                 AuditEntry.Create(actorId, user.Id, auditAction.Value, oldSnapshot, newSnapshot, traceId, nowUtc),
                 cancellationToken);
         }
 
         await repository.SaveChangesAsync(cancellationToken);
+        entitlementChecker?.InvalidateCache(user.Id);
 
         return new AdminUserSummaryDto(
             user.Id,
@@ -158,6 +173,7 @@ public sealed class AdminUsersHandler(
             user.Status,
             user.Profile?.ActiveTargetLanguage ?? DefaultLocales.Spanish,
             user.CredentialsVersion,
-            user.CreatedAtUtc);
+            user.CreatedAtUtc,
+            user.PlanCode);
     }
 }

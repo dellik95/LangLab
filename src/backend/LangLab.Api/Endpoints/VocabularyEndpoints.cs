@@ -3,6 +3,7 @@ using LangLab.Ai.Contracts;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary;
 using LangLab.Identity.Contracts;
@@ -258,10 +259,12 @@ public static class VocabularyEndpoints
                 SavedUserWordId: null));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.VocabTapTranslate)
         .WithName("LookupLexeme")
         .WithTags(ApiTags.Vocabulary)
         .Produces<LexemeLookupDto>(StatusCodes.Status200OK)
-        .ProducesProblem(StatusCodes.Status400BadRequest);
+        .ProducesProblem(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status403Forbidden);
 
         // --- Personal Dictionary (#34 [V01]) ---
 
@@ -410,9 +413,11 @@ public static class VocabularyEndpoints
             return Results.Ok(queue);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.SrsFlashcards)
         .WithName("GetDueReviews")
         .WithTags(ApiTags.Vocabulary)
-        .Produces<DueReviewsQueueDto>(StatusCodes.Status200OK);
+        .Produces<DueReviewsQueueDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden);
 
         app.MapPost(RateReviewRoute, async (
             Guid id,
@@ -431,6 +436,7 @@ public static class VocabularyEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.SrsFlashcards)
         .WithName("RateReviewCard")
         .WithTags(ApiTags.Vocabulary)
         .Produces<RateReviewCardResponse>(StatusCodes.Status200OK)
@@ -456,9 +462,11 @@ public static class VocabularyEndpoints
             return Results.Ok(result);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.SrsFlashcards)
         .WithName("CompleteSrsReviewSession")
         .WithTags(ApiTags.Vocabulary)
-        .Produces<CompleteSrsSessionResponse>(StatusCodes.Status200OK);
+        .Produces<CompleteSrsSessionResponse>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden);
 
         // --- Admin Lexeme Management (#113 [L02a]) ---
 
