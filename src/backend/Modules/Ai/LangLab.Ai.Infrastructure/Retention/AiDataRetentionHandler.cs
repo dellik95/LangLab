@@ -31,6 +31,31 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
             deleted += oldTranslations.Count;
         }
 
+        // 1b. Purge AI Tutor conversations & exercise generation jobs older than retention window (#40, #117)
+        var oldConversations = await dbContext.AiConversations
+            .Where(c => c.UpdatedAtUtc < translationCutoff)
+            .OrderBy(c => c.UpdatedAtUtc)
+            .Take(batchSize)
+            .ToListAsync(cancellationToken);
+
+        if (oldConversations.Count > 0)
+        {
+            dbContext.AiConversations.RemoveRange(oldConversations);
+            deleted += oldConversations.Count;
+        }
+
+        var oldJobs = await dbContext.GenerationJobs
+            .Where(j => j.CreatedAtUtc < translationCutoff)
+            .OrderBy(j => j.CreatedAtUtc)
+            .Take(batchSize)
+            .ToListAsync(cancellationToken);
+
+        if (oldJobs.Count > 0)
+        {
+            dbContext.GenerationJobs.RemoveRange(oldJobs);
+            deleted += oldJobs.Count;
+        }
+
         // 2. Purge old idempotency reservations (>30 days)
         var oldReservations = await dbContext.UsageReservations
             .Where(r => r.CreatedAtUtc < reservationCutoff)
@@ -116,6 +141,12 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
 
         var translations = await dbContext.TranslationEntries.Where(t => t.UserId == userId).ToListAsync(cancellationToken);
         if (translations.Count > 0) { dbContext.TranslationEntries.RemoveRange(translations); deleted += translations.Count; }
+
+        var conversations = await dbContext.AiConversations.Where(c => c.OwnerId == userId).ToListAsync(cancellationToken);
+        if (conversations.Count > 0) { dbContext.AiConversations.RemoveRange(conversations); deleted += conversations.Count; }
+
+        var generationJobs = await dbContext.GenerationJobs.Where(j => j.UserId == userId).ToListAsync(cancellationToken);
+        if (generationJobs.Count > 0) { dbContext.GenerationJobs.RemoveRange(generationJobs); deleted += generationJobs.Count; }
 
         var reservations = await dbContext.UsageReservations.Where(r => r.UserId == userId).ToListAsync(cancellationToken);
         if (reservations.Count > 0) { dbContext.UsageReservations.RemoveRange(reservations); deleted += reservations.Count; }

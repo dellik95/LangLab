@@ -1,0 +1,393 @@
+<section class="max-w-7xl mx-auto space-y-5 pb-10">
+  <ll-page-header [title]="'ai.tutorTitle' | t" [subtitle]="'ai.tutorSubtitle' | t">
+    <ll-icon headerIcon name="message" [size]="22" />
+
+    <div headerActions class="flex items-center gap-3">
+      @if (quota(); as q) {
+        <div
+          class="hidden sm:inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)]"
+          [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString()"
+        >
+          <ll-icon name="shield" [size]="14" class="text-[var(--color-primary-on-soft)]" />
+          <span>EU · {{ compactRemainingTokens() }} tok</span>
+        </div>
+      }
+      <ll-button variant="primary" size="sm" (clicked)="onNewConversation()">
+        <ll-icon name="plus" [size]="15" />
+        <span>{{ 'ai.tutorNewChat' | t }}</span>
+      </ll-button>
+    </div>
+  </ll-page-header>
+
+  <ll-ai-tools-nav />
+
+  @if (errorMessage(); as err) {
+    <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
+  }
+
+  @if (infoBanner(); as notice) {
+    <ll-alert tone="success" [message]="notice" />
+  }
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- Left Sidebar: Conversations & Settings -->
+    <aside class="lg:col-span-3 space-y-4">
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+          {{ 'ai.tutorSettings' | t }}
+        </h2>
+
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold text-[var(--color-text-secondary)]">
+            {{ 'ai.tutorModeLabel' | t }}
+          </span>
+          <div class="grid grid-cols-2 gap-1.5">
+            @for (mode of modes; track mode) {
+              <button
+                type="button"
+                (click)="selectedMode.set(mode)"
+                [class]="
+                  selectedMode() === mode
+                    ? 'rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-[var(--color-primary)] text-white cursor-pointer'
+                    : 'rounded-lg px-2.5 py-1.5 text-xs font-medium border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer'
+                "
+              >
+                {{ 'ai.tutorMode_' + mode | t }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold text-[var(--color-text-secondary)]">
+            {{ 'ai.tutorLevelLabel' | t }}
+          </span>
+          <div class="flex flex-wrap gap-1.5">
+            @for (lvl of levels; track lvl) {
+              <button
+                type="button"
+                (click)="selectedLevel.set(lvl)"
+                [class]="
+                  selectedLevel() === lvl
+                    ? 'rounded-lg px-2.5 py-1 text-xs font-bold bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] border border-[var(--color-primary)] cursor-pointer'
+                    : 'rounded-lg px-2.5 py-1 text-xs font-semibold border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer'
+                "
+              >
+                {{ lvl }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+            {{ 'ai.tutorHistory' | t }}
+          </h2>
+          <span class="text-xs text-[var(--color-text-muted)]">{{ conversations().length }}</span>
+        </div>
+
+        @if (loadingList()) {
+          <p class="text-xs text-[var(--color-text-secondary)] py-3">{{ 'common.loading' | t }}</p>
+        } @else if (conversations().length === 0) {
+          <p class="text-xs text-[var(--color-text-secondary)] py-2">
+            {{ 'ai.tutorNoConversations' | t }}
+          </p>
+        } @else {
+          <ul class="space-y-1.5 max-h-[360px] overflow-y-auto pr-1">
+            @for (conv of conversations(); track conv.id) {
+              <li>
+                <div
+                  role="button"
+                  tabindex="0"
+                  (click)="onSelectConversation(conv)"
+                  (keydown.enter)="onSelectConversation(conv)"
+                  [class]="
+                    activeConversation()?.id === conv.id
+                      ? 'group flex items-start justify-between gap-2 rounded-xl border border-[var(--color-primary)] bg-[var(--color-primary-soft)]/50 p-2.5 cursor-pointer'
+                      : 'group flex items-start justify-between gap-2 rounded-xl border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-subtle)] p-2.5 cursor-pointer'
+                  "
+                >
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-semibold text-[var(--color-text-primary)] truncate">
+                      {{ conv.title }}
+                    </p>
+                    <p class="text-[11px] text-[var(--color-text-secondary)] mt-0.5">
+                      {{ conv.levelCode }} · {{ 'ai.tutorMode_' + conv.mode | t }}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    (click)="onDeleteConversation(conv, $event)"
+                    [attr.aria-label]="'ai.tutorDeleteChat' | t"
+                    class="rounded-md p-1 text-[var(--color-text-muted)] hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-card)] cursor-pointer"
+                  >
+                    <ll-icon name="trash" [size]="14" />
+                  </button>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </aside>
+
+    <!-- Center: Chat Stream & Composer -->
+    <div class="lg:col-span-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] flex flex-col min-h-[560px]">
+      @if (activeConversation(); as active) {
+        <div class="flex items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-3">
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-[var(--color-text-primary)] truncate">{{ active.title }}</h2>
+            <p class="text-xs text-[var(--color-text-secondary)]">
+              ES · {{ active.levelCode }} · {{ 'ai.tutorMode_' + active.mode | t }}
+            </p>
+          </div>
+          <ll-badge tone="primary">{{ active.levelCode }}</ll-badge>
+        </div>
+      }
+
+      <!-- Messages area (aria-live="polite" for screen readers per #40 WCAG AA) -->
+      <div
+        class="flex-1 overflow-y-auto p-4 space-y-4 max-h-[480px]"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions text"
+      >
+        @if (loadingMessages()) {
+          <ll-state-box kind="loading" [title]="'common.loading' | t" />
+        } @else if (messages().length === 0) {
+          <div class="py-8 text-center space-y-4">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]">
+              <ll-icon name="sparkles" [size]="24" />
+            </div>
+            <div class="space-y-1 max-w-md mx-auto">
+              <h3 class="text-base font-bold text-[var(--color-text-primary)]">
+                {{ 'ai.tutorWelcomeTitle' | t }}
+              </h3>
+              <p class="text-sm text-[var(--color-text-secondary)]">
+                {{ 'ai.tutorWelcomeBody' | t }}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              @for (chip of starterChips(); track chip.id) {
+                <button
+                  type="button"
+                  (click)="onUseStarterChip(chip.prompt, chip.mode)"
+                  class="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary-on-soft)] transition-colors cursor-pointer"
+                >
+                  {{ chip.label }}
+                </button>
+              }
+              <button
+                type="button"
+                (click)="onGoToGenerator()"
+                class="rounded-full border border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary-on-soft)] hover:bg-[var(--color-primary)] hover:text-white transition-colors cursor-pointer"
+              >
+                {{ 'ai.tutorChipGenerateExercises' | t }}
+              </button>
+            </div>
+          </div>
+        } @else {
+          @for (msg of messages(); track msg.id) {
+            @if (msg.role === 'User') {
+              <div class="flex flex-col items-end gap-1">
+                <div
+                  [class]="
+                    msg.state === 'Failed'
+                      ? 'max-w-[85%] rounded-2xl rounded-br-sm border border-[var(--color-danger)] bg-[var(--color-danger-soft)] px-4 py-2.5 text-sm text-[var(--color-text-primary)]'
+                      : 'max-w-[85%] rounded-2xl rounded-br-sm bg-[var(--color-primary)] px-4 py-2.5 text-sm text-white'
+                  "
+                >
+                  <p class="whitespace-pre-wrap">{{ msg.content }}</p>
+                </div>
+                @if (msg.state === 'Failed') {
+                  <div class="flex items-center gap-2 text-xs text-[var(--color-danger)]">
+                    <span>{{ 'ai.tutorSendFailed' | t }}</span>
+                    <button
+                      type="button"
+                      (click)="onSendMessage(msg)"
+                      class="inline-flex items-center gap-1 font-semibold underline cursor-pointer"
+                    >
+                      <ll-icon name="refresh" [size]="12" />
+                      <span>{{ 'ai.tutorRetry' | t }}</span>
+                    </button>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="flex flex-col items-start gap-2 max-w-[92%]">
+                <div class="w-full rounded-2xl rounded-bl-sm border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-4 space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <p lang="es" class="text-sm font-medium text-[var(--color-text-primary)] whitespace-pre-wrap">
+                      {{ msg.content }}
+                    </p>
+                    <ll-speak-button [text]="msg.content" language="es" />
+                  </div>
+
+                  @if (msg.explanation) {
+                    <div class="rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)] p-3 text-xs text-[var(--color-text-secondary)]">
+                      {{ msg.explanation }}
+                    </div>
+                  }
+
+                  @if (msg.corrections.length > 0) {
+                    <div class="rounded-xl border border-[var(--color-warning)]/40 bg-[var(--color-warning-soft)]/50 p-3 space-y-2">
+                      <p class="text-xs font-bold text-[var(--color-text-primary)]">
+                        {{ 'ai.tutorCorrectionsTitle' | t }}
+                      </p>
+                      @for (c of msg.corrections; track c.original + c.corrected) {
+                        <div class="text-xs space-y-0.5">
+                          <p>
+                            <span lang="es" class="line-through text-[var(--color-danger)]">{{ c.original }}</span>
+                            <span class="mx-1.5">→</span>
+                            <span lang="es" class="font-bold text-[var(--color-success)]">{{ c.corrected }}</span>
+                          </p>
+                          <p class="text-[var(--color-text-secondary)]">{{ c.reason }}</p>
+                        </div>
+                      }
+                    </div>
+                  }
+
+                  @if (msg.traceId) {
+                    <div class="flex items-center justify-between pt-1 text-[11px] text-[var(--color-text-muted)]">
+                      <span>{{ msg.model }} · {{ msg.promptVersion }}</span>
+                      <button
+                        type="button"
+                        (click)="onReportMessage(msg)"
+                        [disabled]="reportedTraceIds().has(msg.traceId)"
+                        class="inline-flex items-center gap-1 hover:text-[var(--color-danger)] disabled:opacity-50 cursor-pointer"
+                      >
+                        <ll-icon name="flag" [size]="12" />
+                        <span>{{ 'ai.reportResponse' | t }}</span>
+                      </button>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          }
+
+          @if (sending()) {
+            <div class="flex items-center gap-2 text-xs text-[var(--color-text-secondary)] px-2">
+              <ll-icon name="sparkles" [size]="14" class="animate-pulse text-[var(--color-primary)]" />
+              <span>{{ 'ai.tutorThinking' | t }}</span>
+            </div>
+          }
+        }
+      </div>
+
+      <!-- Follow-up suggestion chips -->
+      @if (followUpPrompts().length > 0 && !sending()) {
+        <div class="flex flex-wrap gap-1.5 px-4 pb-2">
+          @for (suggestion of followUpPrompts(); track suggestion) {
+            <button
+              type="button"
+              lang="es"
+              (click)="draftText.set(suggestion)"
+              class="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1 text-xs text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
+            >
+              {{ suggestion }}
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Composer -->
+      <div class="border-t border-[var(--color-border)] p-3 space-y-2">
+        <div class="flex flex-wrap items-center gap-1" role="toolbar" [attr.aria-label]="'ai.spanishCharsLabel' | t">
+          @for (ch of spanishChars; track ch) {
+            <button
+              type="button"
+              (click)="appendSpecialChar(ch)"
+              class="h-7 min-w-7 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-2 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer"
+            >
+              {{ ch }}
+            </button>
+          }
+        </div>
+
+        <form (submit)="$event.preventDefault(); onSendMessage()" class="flex items-end gap-2">
+          <label for="tutor-message-input" class="sr-only">{{ 'ai.tutorInputPlaceholder' | t }}</label>
+          <textarea
+            id="tutor-message-input"
+            rows="2"
+            [value]="draftText()"
+            (input)="onDraftInput($event)"
+            (keydown)="onKeyDown($event)"
+            [placeholder]="'ai.tutorInputPlaceholder' | t"
+            class="flex-1 resize-none rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-primary)]"
+          ></textarea>
+          <ll-button
+            type="submit"
+            variant="primary"
+            [loading]="sending()"
+            [disabled]="!draftText().trim() || sending()"
+          >
+            {{ 'ai.tutorSend' | t }}
+          </ll-button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Sidebar: Tips & Useful Vocabulary -->
+    <aside class="lg:col-span-3 space-y-4">
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 space-y-3">
+        <div class="flex items-center gap-2">
+          <ll-icon name="lightbulb" [size]="16" class="text-[var(--color-warning)]" />
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+            {{ 'ai.tutorTipsTitle' | t }}
+          </h2>
+        </div>
+
+        @if (activeTips().length === 0) {
+          <p class="text-xs text-[var(--color-text-secondary)]">{{ 'ai.tutorTipsEmpty' | t }}</p>
+        } @else {
+          <ul class="space-y-2">
+            @for (tip of activeTips(); track tip) {
+              <li class="rounded-xl bg-[var(--color-surface-subtle)] p-2.5 text-xs text-[var(--color-text-primary)]">
+                {{ tip }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 space-y-3">
+        <div class="flex items-center gap-2">
+          <ll-icon name="book-open" [size]="16" class="text-[var(--color-primary-on-soft)]" />
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+            {{ 'ai.tutorVocabTitle' | t }}
+          </h2>
+        </div>
+
+        @if (activeVocabulary().length === 0) {
+          <p class="text-xs text-[var(--color-text-secondary)]">{{ 'ai.tutorVocabEmpty' | t }}</p>
+        } @else {
+          <ul class="space-y-2.5">
+            @for (item of activeVocabulary(); track item.term) {
+              <li class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-2.5 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span lang="es" class="text-xs font-bold text-[var(--color-text-primary)]">{{ item.term }}</span>
+                  <button
+                    type="button"
+                    (click)="onSaveVocabItem(item)"
+                    [disabled]="savedTerms().has(item.term)"
+                    class="rounded-md px-2 py-0.5 text-[11px] font-semibold bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] hover:bg-[var(--color-primary)] hover:text-white disabled:opacity-50 transition-colors cursor-pointer"
+                  >
+                    {{ savedTerms().has(item.term) ? ('ai.savedShort' | t) : ('ai.saveWordShort' | t) }}
+                  </button>
+                </div>
+                <p class="text-xs text-[var(--color-text-secondary)]">{{ item.translation }}</p>
+                @if (item.example) {
+                  <p lang="es" class="text-[11px] italic text-[var(--color-text-muted)]">{{ item.example }}</p>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </aside>
+  </div>
+</section>

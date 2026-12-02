@@ -42,3 +42,19 @@ public union Outcome<TValue>(TValue, DomainFailure)
     where TValue : notnull;
 
 public union CommandOutcome(Success, DomainFailure);
+
+public static class DomainFailureExtensions
+{
+    public static string GetCode(this DomainFailure failure) =>
+        failure.Value switch
+        {
+            ValidationFailure f => f.Code,
+            NotFoundFailure f => f.Code,
+            ConflictFailure f => f.Code,
+            UnauthorizedFailure f => f.Code,
+            ForbiddenFailure f => f.Code,
+            TooManyRequestsFailure f => f.Code,
+            UnexpectedFailure f => f.Code,
+            _ => "unexpected_error"
+        };
+}

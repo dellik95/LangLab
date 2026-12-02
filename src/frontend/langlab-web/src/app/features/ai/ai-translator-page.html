@@ -21,6 +21,8 @@
     </div>
   </ll-page-header>
 
+  <ll-ai-tools-nav />
+
   <ll-tabs [items]="tabs()" [(activeId)]="activeTab" />
 
   @if (errorMessage(); as err) {

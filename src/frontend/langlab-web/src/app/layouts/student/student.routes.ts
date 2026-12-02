@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
 import { AiTranslatorPage } from '../../features/ai/ai-translator-page';
+import { AiExerciseGeneratorPage } from '../../features/ai/exercise-generator/ai-exercise-generator-page';
+import { AiTutorPage } from '../../features/ai/tutor/ai-tutor-page';
 import { CatalogPage } from '../../features/catalog/catalog-page';
 import { CourseDetailPage } from '../../features/catalog/course-detail-page';
 import { StudentDashboardPage } from '../../features/dashboard/student-dashboard-page';
@@ -68,11 +70,15 @@ export const STUDENT_ROUTES: Routes = [
       },
       {
         path: APP_ROUTES.aiTutor,
-        component: AiTranslatorPage,
+        component: AiTutorPage,
       },
       {
         path: APP_ROUTES.aiTranslator,
         component: AiTranslatorPage,
+      },
+      {
+        path: APP_ROUTES.aiGenerator,
+        component: AiExerciseGeneratorPage,
       },
       {
         path: APP_ROUTES.vocabulary,
