@@ -18,10 +18,15 @@ public static class SpanishExerciseBankSeeder
 
     public static async Task<int> SeedAsync(ContentDbContext dbContext, CancellationToken cancellationToken = default)
     {
-        var existingKeys = await dbContext.Exercises
+        var existingByKey = await dbContext.Exercises
             .AsNoTracking()
             .Where(e => e.SourceKey != null)
-            .Select(e => e.SourceKey!)
+            .Select(e => new { e.Id, SourceKey = e.SourceKey! })
+            .ToDictionaryAsync(e => e.SourceKey, e => e.Id, StringComparer.OrdinalIgnoreCase, cancellationToken);
+
+        var linkedExerciseIds = await dbContext.LessonExercises
+            .AsNoTracking()
+            .Select(le => le.ExerciseId)
             .ToHashSetAsync(cancellationToken);
 
         var publishedLessonIdsByLevel = await (
@@ -35,16 +40,28 @@ public static class SpanishExerciseBankSeeder
             orderby c.LevelCode, m.Position, l.Position
             select new { c.LevelCode, l.Id }).ToListAsync(cancellationToken);
 
-        var a1LessonId = publishedLessonIdsByLevel.FirstOrDefault(x => x.LevelCode == "A1")?.Id;
-        var a2LessonId = publishedLessonIdsByLevel.FirstOrDefault(x => x.LevelCode == "A2")?.Id;
+        var a1Lessons = publishedLessonIdsByLevel.Where(x => x.LevelCode == "A1").Select(x => x.Id).ToArray();
+        var a2Lessons = publishedLessonIdsByLevel.Where(x => x.LevelCode == "A2").Select(x => x.Id).ToArray();
 
         var seeds = BuildSeedDefinitions();
         var addedCount = 0;
+        var linkedCount = 0;
 
-        foreach (var seed in seeds)
+        for (var i = 0; i < seeds.Count; i++)
         {
-            if (existingKeys.Contains(seed.SourceKey))
+            var seed = seeds[i];
+            var targetPool = seed.LevelCode == "A2" && a2Lessons.Length > 0 ? a2Lessons : a1Lessons;
+            Guid? targetLessonId = targetPool.Length > 0 ? targetPool[i % targetPool.Length] : null;
+
+            if (existingByKey.TryGetValue(seed.SourceKey, out var existingId))
             {
+                if (targetLessonId.HasValue && !linkedExerciseIds.Contains(existingId))
+                {
+                    dbContext.LessonExercises.Add(LessonExercise.Create(targetLessonId.Value, existingId, i + 1));
+                    linkedExerciseIds.Add(existingId);
+                    linkedCount++;
+                }
+
                 continue;
             }
 
@@ -74,17 +91,17 @@ public static class SpanishExerciseBankSeeder
             if (outcome.Value is Exercise ex)
             {
                 dbContext.Exercises.Add(ex);
-                var targetLessonId = seed.LevelCode == "A2" ? (a2LessonId ?? a1LessonId) : a1LessonId;
                 if (targetLessonId.HasValue)
                 {
-                    dbContext.LessonExercises.Add(LessonExercise.Create(targetLessonId.Value, ex.Id, addedCount + 1));
+                    dbContext.LessonExercises.Add(LessonExercise.Create(targetLessonId.Value, ex.Id, i + 1));
+                    linkedExerciseIds.Add(ex.Id);
                 }
 
                 addedCount++;
             }
         }
 
-        if (addedCount > 0)
+        if (addedCount > 0 || linkedCount > 0)
         {
             await dbContext.SaveChangesAsync(cancellationToken);
         }

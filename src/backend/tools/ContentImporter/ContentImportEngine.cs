@@ -19,6 +19,7 @@ public sealed class ContentImportEngine(
         string targetLanguage,
         bool dryRun,
         bool publishImported = false,
+        string? levelFilter = null,
         CancellationToken cancellationToken = default)
     {
         var warnings = new List<string>();
@@ -43,6 +44,14 @@ public sealed class ContentImportEngine(
         }
 
         var courses = await adapter.ReadAsync(sourcePath, targetLanguage, cancellationToken);
+        if (!string.IsNullOrWhiteSpace(levelFilter) &&
+            !string.Equals(levelFilter.Trim(), "all", StringComparison.OrdinalIgnoreCase))
+        {
+            var expectedLevel = levelFilter.Trim();
+            courses = courses
+                .Where(c => string.Equals(c.LevelCode, expectedLevel, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
         var now = timeProvider.GetUtcNow();
 
         var createdCourses = 0;
