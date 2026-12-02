@@ -3,6 +3,7 @@ using System.Security;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using LangLab.Content.Contracts;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 
@@ -45,10 +46,22 @@ public sealed record SynthesizeSpeechRequest(
     string? Language = null,
     string? Voice = null);
 
+public sealed record SpeechPrewarmResultDto(
+    int TotalTexts,
+    int AlreadyCached,
+    int Synthesized,
+    int Failed);
+
+/// <summary>
+/// Quota-free TTS synthesis service backed by a 2-tier content-addressed audio cache:
+/// L1 HybridCache (RAM) -> L2 SQL DB SpeechAudioAssets (keyed by SHA-256 of voice+text) -> L3 TTS Provider.
+/// Re-synthesizes ONLY when a word/phrase text changes (new hash).
+/// </summary>
 public sealed class SpeechSynthesisService(
     IHttpClientFactory httpClientFactory,
     IOptions<SpeechOptions> options,
     HybridCache cache,
+    ISpeechAudioCacheStore persistentStore,
     ILogger<SpeechSynthesisService> logger)
 {
     public const string HttpClientName = "LangLabSpeechTts";
@@ -113,19 +126,116 @@ public sealed class SpeechSynthesisService(
 
         var available = GetVoices().Voices;
         var voice = ResolveVoice(opts, request.Voice, available);
-        var cacheKey = BuildCacheKey(opts.Provider, voice, cleanedText);
+        var language = string.IsNullOrWhiteSpace(request.Language) ? "es-ES" : request.Language.Trim();
+        var contentHash = ComputeContentHash(voice, cleanedText);
+        var cacheKey = $"langlab:speech:mp3:{contentHash}";
 
         return await cache.GetOrCreateAsync(
             cacheKey,
-            async ct => opts.Provider switch
+            async ct =>
             {
-                SpeechProviderKind.OpenAiCompatible => await SynthesizeOpenAiCompatibleAsync(opts, voice, cleanedText, ct),
-                SpeechProviderKind.AzureSpeech => await SynthesizeAzureAsync(opts, voice, cleanedText, ct),
-                _ => []
+                // L2 persistent DB lookup (survives restarts, zero TTS call if text unchanged)
+                var persisted = await persistentStore.FindByHashAsync(contentHash, ct);
+                if (persisted is not null && persisted.AudioData.Length > 0)
+                {
+                    return persisted.AudioData;
+                }
+
+                // L3 synthesize via TTS provider only when text is new or changed
+                var synthesized = opts.Provider switch
+                {
+                    SpeechProviderKind.OpenAiCompatible => await SynthesizeOpenAiCompatibleAsync(opts, voice, cleanedText, ct),
+                    SpeechProviderKind.AzureSpeech => await SynthesizeAzureAsync(opts, voice, cleanedText, ct),
+                    _ => []
+                };
+
+                if (synthesized.Length > 0)
+                {
+                    await persistentStore.SaveAsync(
+                        new SaveSpeechAudioCommand(
+                            ContentHash: contentHash,
+                            Language: language,
+                            Voice: voice,
+                            NormalizedText: cleanedText,
+                            ContentType: AudioMpegContentType,
+                            AudioData: synthesized,
+                            Provider: opts.Provider.ToString()),
+                        ct);
+                }
+
+                return synthesized;
             },
             AudioCacheOptions,
             tags: [SpeechCacheTag],
             cancellationToken: cancellationToken);
+    }
+
+    /// <summary>
+    /// Pre-generates and stores TTS audio for course/lesson words and examples.
+    /// Skips any text whose content hash already exists in persistent storage (re-synthesizes ONLY changed texts).
+    /// </summary>
+    public async Task<SpeechPrewarmResultDto> PrewarmTextsAsync(
+        IEnumerable<string> rawTexts,
+        string language = "es-ES",
+        string? requestedVoice = null,
+        CancellationToken cancellationToken = default)
+    {
+        var opts = options.Value;
+        var available = GetVoices().Voices;
+        var voice = ResolveVoice(opts, requestedVoice, available);
+
+        var cleanedList = rawTexts
+            .Select(CleanTextForSpeech)
+            .Where(t => !string.IsNullOrWhiteSpace(t))
+            .Select(t => t.Length > SpeechOptions.MaxInputLength ? t[..SpeechOptions.MaxInputLength] : t)
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+
+        if (cleanedList.Length == 0 || !IsConfigured(opts))
+        {
+            return new SpeechPrewarmResultDto(cleanedList.Length, 0, 0, 0);
+        }
+
+        var hashPairs = cleanedList
+            .Select(text => (Text: text, Hash: ComputeContentHash(voice, text)))
+            .ToArray();
+
+        var existingHashes = await persistentStore.GetExistingHashesAsync(
+            hashPairs.Select(p => p.Hash),
+            cancellationToken);
+
+        var alreadyCached = 0;
+        var synthesized = 0;
+        var failed = 0;
+
+        foreach (var (text, hash) in hashPairs)
+        {
+            if (existingHashes.Contains(hash))
+            {
+                alreadyCached++;
+                continue;
+            }
+
+            var bytes = await SynthesizeAsync(new SynthesizeSpeechRequest(text, language, voice), cancellationToken);
+            if (bytes is { Length: > 0 })
+            {
+                synthesized++;
+            }
+            else
+            {
+                failed++;
+            }
+        }
+
+        return new SpeechPrewarmResultDto(cleanedList.Length, alreadyCached, synthesized, failed);
+    }
+
+    public async Task<SpeechPrewarmResultDto> PrewarmCourseAsync(
+        Guid courseId,
+        CancellationToken cancellationToken = default)
+    {
+        var texts = await persistentStore.GetCourseListenableTextsAsync(courseId, cancellationToken);
+        return await PrewarmTextsAsync(texts, "es-ES", null, cancellationToken);
     }
 
     private async Task<byte[]> SynthesizeOpenAiCompatibleAsync(
@@ -245,11 +355,8 @@ public sealed class SpeechSynthesisService(
             .Replace("…", " ", StringComparison.Ordinal)
             .Trim();
 
-    private static string BuildCacheKey(SpeechProviderKind provider, string voice, string text)
-    {
-        var hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes($"{provider}|{voice}|{text}")));
-        return $"langlab:speech:mp3:{hash}";
-    }
+    public static string ComputeContentHash(string voice, string cleanedText) =>
+        Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes($"{voice.Trim().ToLowerInvariant()}|{cleanedText}")));
 
     public static string ContentType => AudioMpegContentType;
 }
