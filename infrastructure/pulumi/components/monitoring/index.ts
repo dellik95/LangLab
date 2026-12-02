@@ -140,7 +140,7 @@ export class LangLabMonitoring extends pulumi.ComponentResource {
         description: `LangLab ${args.environment} /health/ready failed for more than 2 minutes.`,
         enabled: true,
         severity: criticalSeverity,
-        evaluationFrequency: "PT1M",
+        evaluationFrequency: "PT5M",
         windowSize: "PT5M",
         scopes: [args.appInsightsId],
         criteria: {
@@ -156,8 +156,8 @@ export class LangLabMonitoring extends pulumi.ComponentResource {
               operator: "GreaterThanOrEqual",
               threshold: 2,
               failingPeriods: {
-                numberOfEvaluationPeriods: 2,
-                minFailingPeriodsToAlert: 2,
+                numberOfEvaluationPeriods: 1,
+                minFailingPeriodsToAlert: 1,
               },
             },
           ],
