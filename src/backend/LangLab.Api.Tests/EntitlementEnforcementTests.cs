@@ -74,6 +74,8 @@ public sealed class EntitlementEnforcementTests
     [InlineData(EntitlementKeys.AiTutor)]
     [InlineData(EntitlementKeys.AiExerciseGenerator)]
     [InlineData(EntitlementKeys.AiTranslator)]
+    [InlineData(EntitlementKeys.AiRoleplay)]
+    [InlineData(EntitlementKeys.AiWritingReview)]
     [InlineData(EntitlementKeys.SrsFlashcards)]
     [InlineData(EntitlementKeys.PracticeUnlimited)]
     [InlineData(EntitlementKeys.VocabTapTranslate)]

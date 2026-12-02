@@ -8,16 +8,25 @@ import {
   AiQuotaSummaryDto,
   AiReportDto,
   CreateAiConversationRequest,
+  CreateWritingReviewRequest,
   ExerciseSetDetailDto,
   ExerciseSetSummaryDto,
   GenerateExerciseSetRequest,
+  RoleplayScenarioDto,
+  RoleplaySessionDetailDto,
+  RoleplaySessionSummaryDto,
+  SendRoleplayMessageRequest,
+  SendRoleplayMessageResponse,
   SendTutorMessageRequest,
   SendTutorMessageResponse,
   StartExerciseSetResponse,
+  StartRoleplayRequest,
   SubmitAiReportRequest,
   TranslateTextRequest,
   TranslationHistoryItemDto,
   TranslationResultDto,
+  WritingReviewDto,
+  WritingReviewSummaryDto,
 } from './ai.models';
 
 @Injectable({ providedIn: 'root' })
@@ -106,6 +115,55 @@ export class AiApiService {
       `${API_ROUTES.aiExerciseSets}/${encodeURIComponent(jobId)}/submit-review`,
       {},
     );
+  }
+
+  // --- AI Roleplay (#88 [AI1]) ---
+
+  listRoleplayScenarios(language = 'es', locale = 'uk'): Observable<readonly RoleplayScenarioDto[]> {
+    const params = new HttpParams().set('language', language).set('locale', locale);
+    return this.http.get<readonly RoleplayScenarioDto[]>(API_ROUTES.aiRoleplayScenarios, { params });
+  }
+
+  listRoleplaySessions(limit = 20): Observable<readonly RoleplaySessionSummaryDto[]> {
+    const params = new HttpParams().set('limit', String(limit));
+    return this.http.get<readonly RoleplaySessionSummaryDto[]>(API_ROUTES.aiRoleplays, { params });
+  }
+
+  startRoleplaySession(request: StartRoleplayRequest): Observable<RoleplaySessionDetailDto> {
+    return this.http.post<RoleplaySessionDetailDto>(API_ROUTES.aiRoleplays, request);
+  }
+
+  getRoleplaySession(sessionId: string): Observable<RoleplaySessionDetailDto> {
+    return this.http.get<RoleplaySessionDetailDto>(`${API_ROUTES.aiRoleplays}/${encodeURIComponent(sessionId)}`);
+  }
+
+  sendRoleplayMessage(sessionId: string, request: SendRoleplayMessageRequest): Observable<SendRoleplayMessageResponse> {
+    return this.http.post<SendRoleplayMessageResponse>(
+      `${API_ROUTES.aiRoleplays}/${encodeURIComponent(sessionId)}/messages`,
+      request,
+    );
+  }
+
+  finishRoleplaySession(sessionId: string): Observable<RoleplaySessionDetailDto> {
+    return this.http.post<RoleplaySessionDetailDto>(
+      `${API_ROUTES.aiRoleplays}/${encodeURIComponent(sessionId)}/finish`,
+      {},
+    );
+  }
+
+  // --- AI Writing Review (#89 [AI2]) ---
+
+  listWritingReviews(limit = 20): Observable<readonly WritingReviewSummaryDto[]> {
+    const params = new HttpParams().set('limit', String(limit));
+    return this.http.get<readonly WritingReviewSummaryDto[]>(API_ROUTES.aiWritingReviews, { params });
+  }
+
+  createWritingReview(request: CreateWritingReviewRequest): Observable<WritingReviewDto> {
+    return this.http.post<WritingReviewDto>(API_ROUTES.aiWritingReviews, request);
+  }
+
+  getWritingReview(reviewId: string): Observable<WritingReviewDto> {
+    return this.http.get<WritingReviewDto>(`${API_ROUTES.aiWritingReviews}/${encodeURIComponent(reviewId)}`);
   }
 
   // --- Quota & Safety (#38, #115) ---
