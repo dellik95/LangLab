@@ -14,6 +14,7 @@ public static class AiAgentKeys
     public const string Roleplay = "roleplay";
     public const string WritingCoach = "writing-coach";
     public const string StudyPlanner = "study-planner";
+    public const string SpeakingCoach = "speaking-coach";
 }
 
 public static class AiErrorCodes
@@ -48,6 +49,12 @@ public static class AiErrorCodes
     public const string StudyPlanNotFound = "ai.study_plan_not_found";
     public const string StudyPlanForbidden = "ai.study_plan_forbidden";
     public const string StudyPlanInvalidState = "ai.study_plan_invalid_state";
+    public const string SpeechAttemptNotFound = "ai.speech_attempt_not_found";
+    public const string SpeechAttemptForbidden = "ai.speech_attempt_forbidden";
+    public const string SpeechAudioInvalidFormat = "ai.speech_audio_invalid_format";
+    public const string SpeechAudioTooLarge = "ai.speech_audio_too_large";
+    public const string SpeechConsentRequired = "ai.speech_consent_required";
+    public const string SpeechAudioDeleted = "ai.speech_audio_deleted";
     public const string ReportValidationFailed = "ai.report_validation_failed";
 }
 
@@ -78,6 +85,8 @@ public static class AiLimits
     public const int WritingTextMaxLength = 4000;
     public const int WritingTypeMaxLength = 32;
     public const int ScenarioIdMaxLength = 64;
+    public const int SpeechMaxAudioBytes = 5 * 1024 * 1024; // 5 MB
+    public const int SpeechRetentionDays = 30;
     public const int ReportReasonMaxLength = 500;
     public const int ReportSnippetMaxLength = 500;
     public const int DefaultMonthlyTokenLimit = 100_000;

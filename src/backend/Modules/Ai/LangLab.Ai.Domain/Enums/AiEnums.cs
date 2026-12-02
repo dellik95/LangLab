@@ -68,3 +68,9 @@ public enum StudyPlanState
     Active = 1,
     Superseded = 2
 }
+
+public enum SpeechAttemptStatus
+{
+    Completed = 0,
+    AudioDeleted = 1
+}

@@ -23,6 +23,7 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
     public DbSet<WritingReview> WritingReviews => Set<WritingReview>();
     public DbSet<StudyPlan> StudyPlans => Set<StudyPlan>();
     public DbSet<StudyPlanItem> StudyPlanItems => Set<StudyPlanItem>();
+    public DbSet<SpeechAttempt> SpeechAttempts => Set<SpeechAttempt>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
@@ -281,6 +282,28 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.Property(x => x.Reason).HasMaxLength(500).IsRequired();
 
             entity.HasIndex(x => new { x.StudyPlanId, x.DayIndex, x.Position }).IsUnique();
+        });
+
+        modelBuilder.Entity<SpeechAttempt>(entity =>
+        {
+            entity.ToTable("SpeechAttempts");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.PromptId).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.ExpectedText).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.AudioContentType).HasMaxLength(64);
+            entity.Property(x => x.Transcript).HasMaxLength(1000).IsRequired();
+            entity.Property(x => x.SummaryFeedback).IsRequired();
+            entity.Property(x => x.FeedbackJson).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.PromptVersion).HasMaxLength(AiLimits.VersionMaxLength).IsRequired();
+            entity.Property(x => x.Model).HasMaxLength(AiLimits.ModelMaxLength).IsRequired();
+            entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength).IsRequired();
+
+            entity.HasIndex(x => new { x.OwnerUserId, x.CreatedAtUtc });
+            entity.HasIndex(x => new { x.ExpiresAtUtc, x.AudioDeletedAtUtc });
         });
 
         modelBuilder.ConfigureOutboxTables(AiSchema.Name);
