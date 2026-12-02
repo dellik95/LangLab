@@ -1,4 +1,4 @@
-name: CD (Staging & Prod)
+name: CD (Azure via Pulumi)
 
 on:
   push:
@@ -8,16 +8,20 @@ on:
       environment:
         description: "Target deployment environment"
         required: true
-        default: "staging"
+        default: "dev"
         type: choice
         options:
+          - dev
           - staging
           - prod
-      run_pulumi_preview:
-        description: "Run Pulumi preview gate before deployment"
-        required: false
-        default: true
-        type: boolean
+      pulumi_action:
+        description: "Pulumi execution mode"
+        required: true
+        default: "up"
+        type: choice
+        options:
+          - up
+          - preview
 
 permissions:
   id-token: write
@@ -25,60 +29,17 @@ permissions:
   packages: write
 
 concurrency:
-  group: cd-${{ inputs.environment || 'staging' }}
+  group: cd-${{ inputs.environment || 'dev' }}
   cancel-in-progress: false
 
 jobs:
-  pulumi-preview:
-    name: Pulumi Preview Gate (${{ inputs.environment || 'staging' }})
-    if: ${{ (inputs.environment == 'prod') || (inputs.run_pulumi_preview == true) }}
-    runs-on: ubuntu-latest
-    environment: ${{ inputs.environment || 'staging' }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Install Pulumi program dependencies & typecheck
-        working-directory: infrastructure/pulumi
-        run: |
-          npm ci
-          npm run typecheck
-
-      - name: Azure OIDC login
-        if: ${{ secrets.AZURE_CLIENT_ID != '' }}
-        uses: azure/login@v2
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-
-      - name: Run Pulumi Preview (non-destructive drift & cost gate)
-        if: ${{ secrets.PULUMI_ACCESS_TOKEN != '' }}
-        uses: pulumi/actions@v5
-        with:
-          command: preview
-          stack-name: ${{ inputs.environment || 'staging' }}
-          work-dir: infrastructure/pulumi
-        env:
-          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
-          ARM_USE_OIDC: "true"
-          ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-
   deploy:
-    name: Build, Migrate & Deploy (${{ inputs.environment || 'staging' }})
-    needs: [pulumi-preview]
-    if: ${{ always() && (needs.pulumi-preview.result == 'success' || needs.pulumi-preview.result == 'skipped') }}
+    name: Build, Provision (Pulumi) & Deploy (${{ inputs.environment || 'dev' }})
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment || 'staging' }}
+    environment: ${{ inputs.environment || 'dev' }}
     env:
-      TARGET_ENV: ${{ inputs.environment || 'staging' }}
+      TARGET_ENV: ${{ inputs.environment || 'dev' }}
+      PULUMI_ACTION: ${{ inputs.pulumi_action || 'up' }}
       IMAGE_TAG: ${{ github.sha }}
 
     steps:
@@ -105,79 +66,188 @@ jobs:
           fi
 
       - name: Build and push immutable SHA-tagged images
+        if: ${{ env.PULUMI_ACTION == 'up' }}
         run: |
           REG="${{ steps.registry.outputs.server }}"
-          docker build -f src/backend/LangLab.Api/Dockerfile -t "$REG/langlab-api:$IMAGE_TAG" .
-          docker build -f src/frontend/langlab-web/Dockerfile -t "$REG/langlab-web:$IMAGE_TAG" .
-          docker push "$REG/langlab-api:$IMAGE_TAG"
-          docker push "$REG/langlab-web:$IMAGE_TAG"
+          SOURCE_URL="https://github.com/${{ github.repository }}"
+
+          docker build \
+            -f src/backend/LangLab.Api/Dockerfile \
+            --label "org.opencontainers.image.source=${SOURCE_URL}" \
+            -t "${REG}/langlab-api:${IMAGE_TAG}" \
+            -t "${REG}/langlab-api:${TARGET_ENV}" \
+            .
+
+          docker build \
+            -f src/frontend/langlab-web/Dockerfile \
+            --label "org.opencontainers.image.source=${SOURCE_URL}" \
+            -t "${REG}/langlab-web:${IMAGE_TAG}" \
+            -t "${REG}/langlab-web:${TARGET_ENV}" \
+            .
+
+          docker push "${REG}/langlab-api:${IMAGE_TAG}"
+          docker push "${REG}/langlab-api:${TARGET_ENV}"
+          docker push "${REG}/langlab-web:${IMAGE_TAG}"
+          docker push "${REG}/langlab-web:${TARGET_ENV}"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: infrastructure/pulumi/package-lock.json
+
+      - name: Install Pulumi CLI
+        run: |
+          curl -fsSL https://get.pulumi.com | sh
+          echo "$HOME/.pulumi/bin" >> "$GITHUB_PATH"
+
+      - name: Install Pulumi program dependencies & typecheck
+        working-directory: infrastructure/pulumi
+        run: |
+          npm ci
+          npm run typecheck
+
+      - name: Run Pulumi (${{ inputs.pulumi_action || 'up' }}) against Azure Blob state
+        id: pulumi
+        working-directory: infrastructure/pulumi
+        env:
+          PULUMI_CONFIG_PASSPHRASE: ${{ secrets.PULUMI_CONFIG_PASSPHRASE }}
+          PULUMI_SKIP_UPDATE_CHECK: "true"
+          AZURE_STORAGE_ACCOUNT: ${{ vars.PULUMI_STATE_STORAGE_ACCOUNT }}
+          ARM_USE_OIDC: "true"
+          ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          SQL_ADMIN_PASSWORD: ${{ secrets.SQL_ADMIN_PASSWORD }}
+          JWT_SIGNING_KEY: ${{ secrets.JWT_SIGNING_KEY }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+        run: |
+          STATE_CONTAINER="${{ vars.PULUMI_STATE_CONTAINER }}"
+          STATE_ACCOUNT="${{ vars.PULUMI_STATE_STORAGE_ACCOUNT }}"
+          REG="${{ steps.registry.outputs.server }}"
+
+          # Obtain short-lived storage key via OIDC-authenticated Azure CLI (no static key stored in GitHub)
+          STORAGE_KEY=$(az storage account keys list \
+            --resource-group "${{ vars.PULUMI_STATE_RG || 'rg-langlab-pulumi-state' }}" \
+            --account-name "${STATE_ACCOUNT}" \
+            --query "[0].value" -o tsv)
+          echo "::add-mask::${STORAGE_KEY}"
+          export AZURE_STORAGE_KEY="${STORAGE_KEY}"
+
+          pulumi login "azblob://${STATE_CONTAINER}?storage_account=${STATE_ACCOUNT}"
+          pulumi stack select "${TARGET_ENV}" --create
+
+          pulumi config set langlab:containerRegistryServer "${REG}"
+          if [ "${PULUMI_ACTION}" = "up" ]; then
+            pulumi config set langlab:apiImageTag "${IMAGE_TAG}"
+            pulumi config set langlab:webImageTag "${IMAGE_TAG}"
+          fi
+          pulumi config set --secret langlab:sqlAdminPassword "${SQL_ADMIN_PASSWORD}"
+          pulumi config set --secret langlab:jwtSigningKey "${JWT_SIGNING_KEY}"
+          if [ -n "${AZURE_OPENAI_API_KEY}" ]; then
+            pulumi config set --secret langlab:azureOpenAiApiKey "${AZURE_OPENAI_API_KEY}"
+          fi
+
+          if [ "${PULUMI_ACTION}" = "preview" ]; then
+            pulumi preview --diff
+          else
+            pulumi up --yes --skip-preview
+            {
+              echo "resource_group=$(pulumi stack output resourceGroupName)"
+              echo "sql_server_name=$(pulumi stack output sqlServerName)"
+              echo "sql_server_fqdn=$(pulumi stack output sqlServerFqdn)"
+              echo "sql_database_name=$(pulumi stack output sqlDatabaseName)"
+              echo "api_app_name=$(pulumi stack output apiAppName)"
+              echo "web_app_name=$(pulumi stack output webAppName)"
+              echo "api_fqdn=$(pulumi stack output apiFqdn)"
+              echo "web_fqdn=$(pulumi stack output webFqdn)"
+            } >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup .NET 11 SDK for database migrator
+        if: ${{ env.PULUMI_ACTION == 'up' }}
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
           dotnet-quality: preview
 
-      - name: Run EF Core migrations before rollout (blocks deploy on failure)
+      - name: Run EF Core migrations and seed data
+        if: ${{ env.PULUMI_ACTION == 'up' }}
         env:
-          ConnectionStrings__DefaultConnection: ${{ secrets.SQL_CONNECTION_STRING || secrets.STAGING_SQL_CONNECTION_STRING }}
-          BootstrapAdmin__Email: ${{ secrets.BOOTSTRAP_ADMIN_EMAIL || secrets.STAGING_BOOTSTRAP_ADMIN_EMAIL }}
-          BootstrapAdmin__Password: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD || secrets.STAGING_BOOTSTRAP_ADMIN_PASSWORD }}
-          BootstrapAdmin__DisplayName: "LangLab ${{ inputs.environment || 'staging' }} Admin"
-        run: dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release
-
-      - name: Capture previous healthy Container App revisions for rollback
-        id: prev
+          SQL_ADMIN_LOGIN: ${{ vars.SQL_ADMIN_LOGIN || 'langlabadmin' }}
+          SQL_ADMIN_PASSWORD: ${{ secrets.SQL_ADMIN_PASSWORD }}
+          BootstrapAdmin__Email: ${{ secrets.BOOTSTRAP_ADMIN_EMAIL }}
+          BootstrapAdmin__Password: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD }}
+          BootstrapAdmin__DisplayName: "LangLab ${{ inputs.environment || 'dev' }} Admin"
         run: |
-          PREV_API=$(az containerapp revision list \
-            --name "${{ vars.AZURE_API_APP_NAME }}" \
-            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-            --query "[?properties.active].name | [0]" -o tsv)
-          PREV_WEB=$(az containerapp revision list \
-            --name "${{ vars.AZURE_WEB_APP_NAME }}" \
-            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-            --query "[?properties.active].name | [0]" -o tsv)
-          echo "api_revision=$PREV_API" >> "$GITHUB_OUTPUT"
-          echo "web_revision=$PREV_WEB" >> "$GITHUB_OUTPUT"
+          RG="${{ steps.pulumi.outputs.resource_group }}"
+          SQL_SERVER="${{ steps.pulumi.outputs.sql_server_name }}"
+          SQL_FQDN="${{ steps.pulumi.outputs.sql_server_fqdn }}"
+          SQL_DB="${{ steps.pulumi.outputs.sql_database_name }}"
+          RULE_NAME="gh-runner-${{ github.run_id }}"
 
-      - name: Roll out immutable API and Web images to Azure Container Apps
-        run: |
-          REG="${{ steps.registry.outputs.server }}"
-          az containerapp update \
-            --name "${{ vars.AZURE_API_APP_NAME }}" \
-            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-            --image "$REG/langlab-api:$IMAGE_TAG"
-          az containerapp update \
-            --name "${{ vars.AZURE_WEB_APP_NAME }}" \
-            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-            --image "$REG/langlab-web:$IMAGE_TAG"
+          RUNNER_IP=$(curl -fsS https://api.ipify.org)
+          echo "Opening temporary Azure SQL firewall rule ${RULE_NAME} for runner IP..."
+          az sql server firewall-rule create \
+            --resource-group "${RG}" \
+            --server "${SQL_SERVER}" \
+            --name "${RULE_NAME}" \
+            --start-ip-address "${RUNNER_IP}" \
+            --end-ip-address "${RUNNER_IP}" \
+            --output none
 
-      - name: Post-deploy smoke test (/health/live, /health/ready, /api/languages)
-        id: smoke
-        run: |
-          API_URL="https://${{ vars.AZURE_API_FQDN }}"
-          for attempt in 1 2 3 4 5 6; do
-            if curl -fsS "$API_URL/health/live" && curl -fsS "$API_URL/health/ready" && curl -fsS "$API_URL/api/languages" | grep -q '"es"'; then
-              echo "Smoke check passed on attempt $attempt"
+          cleanup() {
+            echo "Removing temporary Azure SQL firewall rule ${RULE_NAME}..."
+            az sql server firewall-rule delete \
+              --resource-group "${RG}" \
+              --server "${SQL_SERVER}" \
+              --name "${RULE_NAME}" \
+              --output none || true
+          }
+          trap cleanup EXIT
+
+          export ConnectionStrings__DefaultConnection="Server=tcp:${SQL_FQDN},1433;Initial Catalog=${SQL_DB};User ID=${SQL_ADMIN_LOGIN};Password=${SQL_ADMIN_PASSWORD};Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;"
+
+          for attempt in 1 2 3; do
+            echo "Running LangLab.Migrator (attempt ${attempt}/3)..."
+            if dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release; then
               exit 0
             fi
-            echo "Smoke check attempt $attempt failed, retrying in 10s..."
-            sleep 10
+            echo "Migrator attempt ${attempt} failed (Azure SQL Serverless may be resuming), retrying in 20s..."
+            sleep 20
           done
-          echo "Smoke check failed after 6 attempts."
+
+          echo "LangLab.Migrator failed after 3 attempts."
           exit 1
 
-      - name: Automatic rollback on smoke failure
-        if: failure() && steps.prev.outputs.api_revision != ''
+      - name: Post-deploy smoke test (API & Web reverse proxy)
+        if: ${{ env.PULUMI_ACTION == 'up' }}
         run: |
-          echo "Rolling back API traffic to previous revision ${{ steps.prev.outputs.api_revision }}"
-          az containerapp ingress traffic set \
-            --name "${{ vars.AZURE_API_APP_NAME }}" \
-            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-            --revision-weight "${{ steps.prev.outputs.api_revision }}=100"
-          if [ -n "${{ steps.prev.outputs.web_revision }}" ]; then
-            az containerapp ingress traffic set \
-              --name "${{ vars.AZURE_WEB_APP_NAME }}" \
-              --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-              --revision-weight "${{ steps.prev.outputs.web_revision }}=100"
-          fi
+          API_URL="https://${{ steps.pulumi.outputs.api_fqdn }}"
+          WEB_URL="https://${{ steps.pulumi.outputs.web_fqdn }}"
+
+          for attempt in 1 2 3 4 5 6 7 8; do
+            echo "Smoke check attempt ${attempt}/8..."
+            if curl -fsS --max-time 20 "${API_URL}/health/live" > /dev/null \
+              && curl -fsS --max-time 20 "${API_URL}/health/ready" > /dev/null \
+              && curl -fsS --max-time 20 "${API_URL}/api/languages" | grep -q '"es"' \
+              && curl -fsS --max-time 20 "${WEB_URL}/" | grep -qi '<html' \
+              && curl -fsS --max-time 20 "${WEB_URL}/api/languages" | grep -q '"es"'; then
+              echo "All API & Web smoke checks passed on attempt ${attempt}!"
+              {
+                echo "## LangLab \`${TARGET_ENV}\` Deployment"
+                echo ""
+                echo "- **Web App:** ${WEB_URL}"
+                echo "- **API:** ${API_URL}"
+                echo "- **Image Tag:** \`${IMAGE_TAG}\`"
+                echo "- **Resource Group:** \`${{ steps.pulumi.outputs.resource_group }}\`"
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Smoke check attempt ${attempt} not ready yet, retrying in 15s..."
+            sleep 15
+          done
+
+          echo "Smoke check failed after 8 attempts."
+          exit 1

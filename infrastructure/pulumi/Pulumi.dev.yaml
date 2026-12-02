@@ -1,0 +1,30 @@
+config:
+  azure-native:location: westeurope
+  langlab:environment: dev
+  langlab:containerRegistryServer: ghcr.io/dellik95
+  langlab:apiImageTag: latest
+  langlab:webImageTag: latest
+  # Free-tier / Ultra-low-cost EU Dev defaults (no paid Redis or ACR)
+  langlab:enableRedis: "false"
+  langlab:enableAcr: "false"
+  langlab:enableMonitoring: "true"
+  langlab:sqlUseFreeOffer: "true"
+  langlab:sqlSkuName: GP_S_Gen5
+  langlab:sqlAutoPauseDelayMinutes: "60"
+  langlab:sqlBackupRetentionDays: "7"
+  langlab:blobRetentionDays: "7"
+  langlab:enableDeletionLocks: "false"
+  langlab:minReplicas: "0"
+  langlab:maxReplicas: "2"
+  langlab:apiCpu: "0.25"
+  langlab:apiMemory: 0.5Gi
+  langlab:webCpu: "0.25"
+  langlab:webMemory: 0.5Gi
+  langlab:logDailyQuotaGb: "0.1"
+  langlab:alertEmail: dellik95@gmail.com
+  langlab:sloErrorRateThresholdPercent: "1"
+  langlab:sloP95LatencyMs: "1000"
+  # Existing EU Azure OpenAI (swedencentral)
+  langlab:azureOpenAiEndpoint: https://ai-preparation-resource.cognitiveservices.azure.com/
+  langlab:azureOpenAiDeployment: gpt-4.1-nano
+  langlab:azureOpenAiRegion: swedencentral
