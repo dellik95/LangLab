@@ -1,0 +1,47 @@
+name: Accessibility (Manual a11y Audit)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a11y-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e-axe-a11y:
+    name: Accessibility (WCAG 2.1 AA axe-core)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/frontend/langlab-web/package-lock.json
+
+      - name: Install Angular app and build
+        working-directory: src/frontend/langlab-web
+        run: npm ci && npm run build
+
+      - name: Install Playwright and Chromium
+        working-directory: tests/e2e
+        run: npm install && npx playwright install --with-deps chromium
+
+      - name: Run WCAG 2.1 AA axe-core audit against served SPA
+        working-directory: tests/e2e
+        env:
+          E2E_BASE_URL: "http://127.0.0.1:4173"
+        run: |
+          npx --yes http-server ../../src/frontend/langlab-web/dist/langlab-web/browser -p 4173 -P http://127.0.0.1:4173? &
+          SERVER_PID=$!
+          sleep 3
+          npm run test:a11y
+          TEST_EXIT=$?
+          kill $SERVER_PID || true
+          exit $TEST_EXIT

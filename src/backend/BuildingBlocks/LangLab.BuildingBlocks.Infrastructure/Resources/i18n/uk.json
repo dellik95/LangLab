@@ -1,0 +1,14 @@
+{
+  "email": {
+    "activation": {
+      "subject": "Підтвердіть електронну пошту в LangLab",
+      "textBody": "Вітаємо, {{displayName}}!\n\nПідтвердіть електронну пошту за посиланням:\n{{link}}\n\nПосилання дійсне {{expiryHours}} год.",
+      "htmlBody": "<p>Вітаємо, {{displayNameHtml}}!</p><p><a href=\"{{link}}\">Підтвердити електронну пошту</a></p><p>Посилання дійсне {{expiryHours}} год.</p>"
+    },
+    "passwordReset": {
+      "subject": "Відновлення пароля LangLab",
+      "textBody": "Вітаємо, {{displayName}}!\n\nВстановіть новий пароль за посиланням:\n{{link}}\n\nПосилання дійсне {{expiryHours}} год.",
+      "htmlBody": "<p>Вітаємо, {{displayNameHtml}}!</p><p><a href=\"{{link}}\">Відновити пароль</a></p><p>Посилання дійсне {{expiryHours}} год.</p>"
+    }
+  }
+}

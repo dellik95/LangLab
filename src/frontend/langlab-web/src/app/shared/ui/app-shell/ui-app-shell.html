@@ -1,0 +1,113 @@
+<div class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
+  >
+    {{ 'common.skipToContent' | t }}
+  </a>
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 h-16 shrink-0">
+    <ll-brand-logo [link]="brandLink()" [subtitle]="brandSubtitle()" (navigated)="closeDrawer()" />
+    <div class="flex items-center gap-2">
+      <ll-theme-switcher />
+      <ll-locale-switcher />
+      <button
+        type="button"
+        [attr.aria-expanded]="drawerOpen()"
+        aria-controls="app-sidebar-nav"
+        (click)="toggleDrawer()"
+        class="rounded-xl border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+      >
+        {{ 'nav.menu' | t }}
+      </button>
+    </div>
+  </header>
+
+  <!-- Unified Collapsible Sidebar (scrolls independently ONLY if its own content overflows viewport) -->
+  <aside
+    id="app-sidebar-nav"
+    class="w-full lg:w-64 lg:h-screen lg:overflow-y-auto shrink-0 border-b lg:border-b-0 lg:border-r border-[var(--color-border)] p-4 flex-col justify-between gap-4"
+    [class.bg-[var(--color-admin-sidebar)]]="sidebarTone() === 'admin'"
+    [class.bg-[var(--color-surface-card)]]="sidebarTone() !== 'admin'"
+    [class.flex]="drawerOpen()"
+    [class.hidden]="!drawerOpen()"
+    [class.lg:flex]="true"
+  >
+    <div class="space-y-5">
+      <div class="hidden lg:flex items-center px-2 pt-1">
+        <ll-brand-logo [link]="brandLink()" [subtitle]="brandSubtitle()" />
+      </div>
+
+      <nav [attr.aria-label]="navAriaLabel()" class="space-y-0.5" (click)="closeDrawer()">
+        <ng-content select="[sidebarNav]" />
+      </nav>
+    </div>
+
+    <div class="space-y-3">
+      <div (click)="closeDrawer()">
+        <ng-content select="[sidebarExtra]" />
+      </div>
+
+      <!-- Single User Profile + Optional Back Link + Logout Footer -->
+      <div class="pt-3 border-t border-[var(--color-border)] space-y-2">
+        @if (sessionStore.user(); as currentUser) {
+          <a
+            routerLink="/app/profile"
+            routerLinkActive="bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+            (click)="closeDrawer()"
+            class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-[var(--color-primary-soft)] transition-colors"
+          >
+            <ll-user-avatar [name]="currentUser.displayName" size="sm" />
+            <div class="min-w-0 flex-1 leading-tight">
+              <p class="text-xs font-bold truncate text-[var(--color-text-primary)]">{{ currentUser.displayName }}</p>
+              <p class="text-[11px] text-[var(--color-text-secondary)] truncate">
+                {{ profileSubtitle() || currentUser.email }}
+              </p>
+            </div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-[var(--color-text-secondary)]" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        }
+
+        @if (backLinkTo(); as backTo) {
+          <ll-link [to]="backTo" variant="secondary" size="sm" [fullWidth]="true" (navigated)="closeDrawer()">
+            ← {{ backLinkLabel() }}
+          </ll-link>
+        }
+
+        @if (sessionStore.isAuthenticated()) {
+          <button
+            type="button"
+            (click)="logout()"
+            class="w-full rounded-xl border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-danger-soft)] hover:text-[var(--color-danger)] hover:border-transparent cursor-pointer transition-colors"
+          >
+            {{ 'nav.logout' | t }}
+          </button>
+        }
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace with Pinned Top Bar & Independently Scrollable Content -->
+  <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-hidden">
+    <header class="hidden lg:flex items-center justify-between h-16 shrink-0 px-8 border-b border-[var(--color-border)] bg-[var(--color-surface-card)]">
+      <div>
+        <ng-content select="[topBarLeft]" />
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <ng-content select="[topBarExtra]" />
+        <ll-theme-switcher />
+        <ll-locale-switcher />
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1 lg:overflow-y-auto">
+      <div class="p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>

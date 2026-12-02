@@ -1,0 +1,154 @@
+<ll-auth-split-layout
+  variant="split"
+  [title]="submitted() ? ((requiresEmailVerification() ? 'auth.registerSuccessTitle' : 'auth.registerActiveTitle') | t) : ('auth.registerTitle' | t)"
+  [subtitle]="submitted() ? null : ('auth.registerSubtitle' | t)"
+>
+  @if (submitted()) {
+    <div class="space-y-5">
+      <ll-alert
+        tone="success"
+        [message]="(requiresEmailVerification() ? 'auth.registerSuccessBody' : 'auth.registerActiveBody') | t : { email: model().email }"
+      />
+
+      @if (resendSuccess()) {
+        <ll-alert tone="info" [message]="'auth.resendSuccess' | t" />
+      }
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          routerLink="/auth/login"
+          class="flex-1 inline-flex items-center justify-center rounded-lg bg-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-primary-hover)] transition-colors"
+        >
+          {{ 'nav.login' | t }}
+        </a>
+        @if (requiresEmailVerification()) {
+          <ll-button
+            variant="secondary"
+            [loading]="resending()"
+            (clicked)="onResend()"
+          >
+            {{ 'auth.resendVerification' | t }}
+          </ll-button>
+        }
+      </div>
+    </div>
+  } @else {
+    <form (submit)="onSubmit($event)" class="space-y-4" novalidate>
+      @if (formError()) {
+        <ll-alert tone="error" [message]="formError()!" [traceId]="traceId()" />
+      }
+
+      <ll-field
+        fieldId="reg-name"
+        [label]="'auth.displayNameLabel' | t"
+        [required]="true"
+        [errorMessage]="displayNameError()"
+      >
+        <input
+          id="reg-name"
+          type="text"
+          autocomplete="name"
+          [formField]="registerForm.displayName"
+          [placeholder]="'auth.displayNamePlaceholder' | t"
+          class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+        />
+      </ll-field>
+
+      <ll-field
+        fieldId="reg-email"
+        [label]="'auth.emailLabel' | t"
+        [required]="true"
+        [errorMessage]="emailError()"
+      >
+        <input
+          id="reg-email"
+          type="email"
+          autocomplete="email"
+          [formField]="registerForm.email"
+          [placeholder]="'auth.emailPlaceholder' | t"
+          class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+        />
+      </ll-field>
+
+      <ll-field
+        fieldId="reg-password"
+        [label]="'auth.passwordLabel' | t"
+        [required]="true"
+        [errorMessage]="passwordError()"
+      >
+        <div class="relative">
+          <input
+            id="reg-password"
+            [type]="showPassword() ? 'text' : 'password'"
+            autocomplete="new-password"
+            [formField]="registerForm.password"
+            class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 pr-24 text-sm"
+          />
+          <button
+            type="button"
+            (click)="togglePasswordVisibility()"
+            class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-medium text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer"
+          >
+            {{ (showPassword() ? 'auth.hidePassword' : 'auth.showPassword') | t }}
+          </button>
+        </div>
+      </ll-field>
+
+      <ll-field
+        fieldId="reg-confirm-password"
+        [label]="'auth.confirmPasswordLabel' | t"
+        [required]="true"
+        [errorMessage]="confirmPasswordError()"
+      >
+        <input
+          id="reg-confirm-password"
+          [type]="showPassword() ? 'text' : 'password'"
+          autocomplete="new-password"
+          [formField]="registerForm.confirmPassword"
+          class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+        />
+      </ll-field>
+
+      <div class="space-y-1">
+        <label class="flex items-start gap-2.5 text-xs text-[var(--color-text-secondary)] cursor-pointer">
+          <input
+            id="reg-consent"
+            type="checkbox"
+            [formField]="registerForm.acceptedConsent"
+            class="mt-0.5 h-4 w-4 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
+          />
+          <span>
+            {{ 'auth.consentPrefix' | t }}
+            <a routerLink="/legal/terms" class="font-semibold text-[var(--color-primary)] hover:underline">
+              {{ 'nav.terms' | t }}
+            </a>
+            {{ 'auth.consentAnd' | t }}
+            <a routerLink="/legal/privacy" class="font-semibold text-[var(--color-primary)] hover:underline">
+              {{ 'nav.privacy' | t }}
+            </a>.
+          </span>
+        </label>
+        <div role="status" aria-live="polite">
+          @if (consentError()) {
+            <p class="text-xs font-medium text-[var(--color-danger)]">{{ consentError() }}</p>
+          }
+        </div>
+      </div>
+
+      <ll-button
+        type="submit"
+        [loading]="submitting()"
+        [fullWidth]="true"
+      >
+        {{ (submitting() ? 'auth.submitting' : 'auth.submitRegister') | t }}
+      </ll-button>
+
+      <p class="text-center text-sm text-[var(--color-text-secondary)]">
+        {{ 'auth.hasAccount' | t }}
+        <a routerLink="/auth/login" class="font-semibold text-[var(--color-primary)] hover:underline">
+          {{ 'nav.login' | t }}
+        </a>
+      </p>
+    </form>
+  }
+</ll-auth-split-layout>

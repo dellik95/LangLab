@@ -1,0 +1,77 @@
+<ll-auth-split-layout
+  [title]="'auth.loginTitle' | t"
+  [subtitle]="'auth.loginSubtitle' | t"
+>
+  <form (submit)="onSubmit($event)" class="space-y-4" novalidate>
+    @if (formError()) {
+      <ll-alert tone="error" [message]="formError()!" [traceId]="traceId()" />
+    }
+
+    <ll-field
+      fieldId="login-email"
+      [label]="'auth.emailLabel' | t"
+      [required]="true"
+      [errorMessage]="emailError()"
+    >
+      <input
+        id="login-email"
+        type="email"
+        autocomplete="email"
+        [formField]="loginForm.email"
+        [placeholder]="'auth.emailPlaceholder' | t"
+        class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+      />
+    </ll-field>
+
+    <ll-field
+      fieldId="login-password"
+      [label]="'auth.passwordLabel' | t"
+      [required]="true"
+      [errorMessage]="passwordError()"
+    >
+      <div class="relative">
+        <input
+          id="login-password"
+          [type]="showPassword() ? 'text' : 'password'"
+          autocomplete="current-password"
+          [formField]="loginForm.password"
+          class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 pr-24 text-sm"
+        />
+        <button
+          type="button"
+          (click)="togglePasswordVisibility()"
+          class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-medium text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer"
+        >
+          {{ (showPassword() ? 'auth.hidePassword' : 'auth.showPassword') | t }}
+        </button>
+      </div>
+    </ll-field>
+
+    <div class="flex items-center justify-between gap-2 text-xs">
+      <label class="inline-flex items-center gap-2 text-[var(--color-text-secondary)] cursor-pointer">
+        <input
+          id="login-remember"
+          type="checkbox"
+          [formField]="loginForm.rememberMe"
+          class="h-4 w-4 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
+        />
+        <span>{{ 'auth.rememberMe' | t }}</span>
+      </label>
+
+      <a routerLink="/auth/forgot-password" class="font-semibold text-[var(--color-primary)] hover:underline">
+        {{ 'auth.forgotPassword' | t }}
+      </a>
+    </div>
+
+    <ll-button type="submit" [loading]="submitting()" [fullWidth]="true">
+      {{ (submitting() ? 'auth.submitting' : 'auth.submitLogin') | t }}
+    </ll-button>
+
+    <p class="text-center text-sm text-[var(--color-text-secondary)]">
+      {{ 'auth.noAccount' | t }}
+      <a routerLink="/auth/register" class="font-semibold text-[var(--color-primary)] hover:underline">
+        {{ 'nav.register' | t }}
+      </a>
+    </p>
+  </form>
+</ll-auth-split-layout>

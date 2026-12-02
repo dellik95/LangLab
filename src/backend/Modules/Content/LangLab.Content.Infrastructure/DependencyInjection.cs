@@ -1,0 +1,61 @@
+using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Content.Application;
+using LangLab.Content.Application.AdminCourses;
+using LangLab.Content.Application.Catalog;
+using LangLab.Content.Application.Exercises;
+using LangLab.Content.Application.Mistakes;
+using LangLab.Content.Application.Progress;
+using LangLab.Content.Application.Vocabulary;
+using LangLab.Content.Contracts;
+using LangLab.Content.Domain.Constants;
+using LangLab.Content.Infrastructure.Languages;
+using LangLab.Content.Infrastructure.Persistence;
+using LangLab.Content.Infrastructure.Repositories;
+using LangLab.Content.Infrastructure.Retention;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LangLab.Content.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddContentModule(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddContentApplication();
+        services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
+        services.AddScoped<IAdminContentRepository, AdminContentRepository>();
+        services.AddScoped<IPublicCatalogRepository, PublicCatalogRepository>();
+        services.AddScoped<ILessonPlayerRepository, PublicCatalogRepository>();
+        services.AddScoped<IStudentProgressRepository, StudentProgressRepository>();
+        services.AddScoped<IExerciseRepository, ExerciseRepository>();
+        services.AddScoped<IMistakeRepository, MistakeRepository>();
+        services.AddScoped<IVocabularyRepository, VocabularyRepository>();
+        services.AddScoped<IDataRetentionHandler, ContentDataRetentionHandler>();
+
+        var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
+
+        services.AddDbContext<ContentDbContext>((sp, options) =>
+        {
+            if (!string.IsNullOrWhiteSpace(connectionString))
+            {
+                options.UseSqlServer(connectionString, sql =>
+                    sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name));
+            }
+            else
+            {
+                options.UseSqlServer(DatabaseConfiguration.DesignTimeConnectionString, sql =>
+                    sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name));
+            }
+
+            options.AddInterceptors(
+                sp.GetRequiredService<AuditingSaveChangesInterceptor>(),
+                sp.GetRequiredService<SoftDeleteSaveChangesInterceptor>(),
+                sp.GetRequiredService<DomainEventsAndOutboxInterceptor>(),
+                sp.GetRequiredService<SlowQueryDbCommandInterceptor>());
+        });
+
+        return services;
+    }
+}

@@ -1,0 +1,946 @@
+<article class="space-y-7">
+  <!-- 1. Illustrated Hero Banner (1-to-1 with Lección de español_ Verbos reflexivos-1.webp) -->
+  <header class="rounded-3xl border border-[var(--color-border)] bg-gradient-to-br from-[var(--color-pastel-lavender)] via-[var(--color-surface-card)] to-[var(--color-surface-card)] p-5 sm:p-7 shadow-xs space-y-5">
+    <div class="flex flex-col md:flex-row md:items-center gap-6">
+      <div class="relative shrink-0 overflow-hidden rounded-2xl w-full md:w-52 h-40 shadow-sm border border-[var(--color-border)]">
+        <img
+          [ngSrc]="heroImage()"
+          width="320"
+          height="220"
+          priority
+          [alt]="title()"
+          class="h-full w-full object-cover"
+        />
+        @if (handbook().location) {
+          <span class="absolute bottom-2.5 left-2.5 rounded-full bg-black/60 backdrop-blur-xs px-2.5 py-0.5 text-[11px] font-semibold text-white">
+            📍 {{ handbook().location }}
+          </span>
+        }
+      </div>
+
+      <div class="flex-1 min-w-0 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          @if (moduleTitle()) {
+            <ll-badge tone="primary">{{ moduleTitle() }}</ll-badge>
+          }
+          <ll-badge tone="neutral">⏱ ~{{ handbook().estimatedMinutes }} {{ 'onboarding.minutesSuffix' | t }}</ll-badge>
+          <ll-badge tone="warm">⭐ +{{ handbook().xpReward }} XP</ll-badge>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)] leading-tight">
+          {{ title() }}
+        </h1>
+
+        @if (summary()) {
+          <p class="text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed">
+            {{ summary() }}
+          </p>
+        }
+      </div>
+
+      <div class="flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0">
+        <ll-progress-ring
+          [percent]="progressPercent()"
+          [size]="82"
+          [strokeWidth]="7"
+          [caption]="completedActivities() + '/' + totalActivities()"
+          [ariaLabel]="'lesson.progressLabel' | t"
+        />
+        @if (savingProgress()) {
+          <span class="text-[11px] font-medium text-[var(--color-text-secondary)]">
+            {{ 'lesson.savingProgress' | t }}
+          </span>
+        } @else if (progressPercent() > 0) {
+          <span class="text-[11px] font-semibold text-[var(--color-success)]">
+            ✓ {{ 'lesson.progressSaved' | t }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- Objectives & Phonetics Toggle -->
+    @if (handbook().objectives.length > 0) {
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[var(--color-border)]">
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-primary)]">
+            🎯 {{ 'lesson.objectivesTitle' | t }}
+          </span>
+          <div class="flex flex-wrap gap-2">
+            @for (obj of handbook().objectives; track $index) {
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-surface-card)] border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-text-primary)]">
+                <span class="text-[var(--color-primary)] font-bold" aria-hidden="true">✓</span>
+                <span>{{ obj }}</span>
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+          <ll-audio-controls />
+          <button
+            type="button"
+            (click)="showPhonetics.set(!showPhonetics())"
+            [attr.aria-pressed]="showPhonetics()"
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer transition-colors"
+          >
+            <span aria-hidden="true">🗣️</span>
+            <span>{{ (showPhonetics() ? 'lesson.hidePhonetics' : 'lesson.showPhonetics') | t }}</span>
+          </button>
+        </div>
+      </div>
+    }
+  </header>
+
+  <!-- 2. Sticky Interactive Lesson Navigation & Live Progress Ribbon -->
+  <nav
+    [attr.aria-label]="'lesson.sectionsMapTitle' | t"
+    class="sticky top-0 z-20 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/95 backdrop-blur px-4 py-3 shadow-xs space-y-2.5"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5">
+        @if (handbook().sections.length > 0) {
+          <button
+            type="button"
+            (click)="scrollToSection('handbook-' + handbook().sections[0].id)"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer transition-colors"
+          >
+            📘 {{ 'lesson.theory' | t }} ({{ handbook().sections.length }})
+          </button>
+        }
+        @if (flashcards().length > 0) {
+          <button
+            type="button"
+            (click)="scrollToSection('handbook-flashcards')"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary)] hover:opacity-90 cursor-pointer"
+          >
+            🃏 {{ 'lesson.flashcardsTitle' | t }}
+          </button>
+        }
+        @if (hasGames()) {
+          <button
+            type="button"
+            (click)="scrollToSection('handbook-games')"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-pastel-sky)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] hover:opacity-90 cursor-pointer"
+          >
+            🎮 {{ 'lesson.gamesSectionTitle' | t }}
+          </button>
+        }
+        @if (hasPractice()) {
+          <button
+            type="button"
+            (click)="scrollToSection('handbook-practice')"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer"
+          >
+            ✏️ {{ 'lesson.practiceSectionTitle' | t }}
+          </button>
+        }
+        @if (handbook().quiz.length > 0) {
+          <button
+            type="button"
+            (click)="scrollToSection('handbook-quiz')"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-accent-warm-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-accent-warm-text)] hover:opacity-90 cursor-pointer"
+          >
+            ✅ {{ 'lesson.quizSectionTitle' | t }}
+          </button>
+        }
+        @if (handbook().mission) {
+          <button
+            type="button"
+            (click)="scrollToSection('handbook-mission')"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-pastel-mint)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] hover:opacity-90 cursor-pointer"
+          >
+            🚀 {{ 'lesson.missionSectionTitle' | t }}
+          </button>
+        }
+      </div>
+
+      <span class="text-xs font-extrabold text-[var(--color-primary)] shrink-0">
+        {{ progressPercent() }}%
+      </span>
+    </div>
+
+    <div class="h-1.5 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
+      <div
+        class="h-full rounded-full transition-all duration-300"
+        [class.bg-[var(--color-success)]]="progressPercent() >= 100"
+        [class.bg-gradient-to-r]="progressPercent() < 100"
+        [class.from-[var(--color-primary-start)]]="progressPercent() < 100"
+        [class.to-[var(--color-primary)]]="progressPercent() < 100"
+        [style.width.%]="progressPercent()"
+      ></div>
+    </div>
+  </nav>
+
+  <!-- 3. Sequential Collapsible Theory, Rules, Alphabet, Tables & Audio Phrase Cards -->
+  @for (sec of handbook().sections; track sec.id; let secIndex = $index) {
+    <section
+      [id]="'handbook-' + sec.id"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5"
+    >
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-start gap-3.5 min-w-0 flex-1">
+          <span
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold"
+            [class.bg-[var(--color-success-soft)]]="isSectionCompleted(sec.id)"
+            [class.text-[var(--color-success)]]="isSectionCompleted(sec.id)"
+            [class.bg-[var(--color-primary-soft)]]="!isSectionCompleted(sec.id)"
+            [class.text-[var(--color-primary)]]="!isSectionCompleted(sec.id)"
+          >
+            {{ isSectionCompleted(sec.id) ? '✓' : secIndex + 1 }}
+          </span>
+          <div class="space-y-1 min-w-0">
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+              {{ sec.title }}
+            </h2>
+            @if (sec.description) {
+              <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                {{ sec.description }}
+              </p>
+            }
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            (click)="toggleSectionCompleted(sec.id)"
+            [attr.aria-pressed]="isSectionCompleted(sec.id)"
+            class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+            [class.border-[var(--color-success)]]="isSectionCompleted(sec.id)"
+            [class.bg-[var(--color-success-soft)]]="isSectionCompleted(sec.id)"
+            [class.text-[var(--color-success)]]="isSectionCompleted(sec.id)"
+            [class.border-[var(--color-border)]]="!isSectionCompleted(sec.id)"
+            [class.bg-[var(--color-surface-canvas)]]="!isSectionCompleted(sec.id)"
+            [class.text-[var(--color-text-secondary)]]="!isSectionCompleted(sec.id)"
+            [class.hover:border-[var(--color-primary)]]="!isSectionCompleted(sec.id)"
+          >
+            <span>{{ (isSectionCompleted(sec.id) ? 'lesson.sectionDone' : 'lesson.markSectionDone') | t }}</span>
+          </button>
+
+          <button
+            type="button"
+            (click)="toggleSectionCollapsed(sec.id)"
+            [attr.aria-expanded]="!isSectionCollapsed(sec.id)"
+            [attr.aria-label]="sec.title"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-xs text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] cursor-pointer transition-transform"
+            [class.rotate-180]="isSectionCollapsed(sec.id)"
+          >
+            ▾
+          </button>
+        </div>
+      </div>
+
+      @if (!isSectionCollapsed(sec.id)) {
+        <div class="space-y-5 pt-4 border-t border-[var(--color-border)]">
+          <!-- Interactive 27-Letter Alphabet Explorer -->
+          @if (sec.letters && sec.letters.length > 0) {
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-2">
+                @for (ltr of sec.letters; track ltr.letter; let ltrIdx = $index) {
+                  <button
+                    type="button"
+                    (click)="selectedLetterIndex.set(ltrIdx)"
+                    class="h-11 min-w-11 px-3 rounded-xl border font-extrabold text-sm transition-all cursor-pointer"
+                    [class.border-[var(--color-primary)]]="selectedLetterIndex() === ltrIdx"
+                    [class.bg-[var(--color-primary)]]="selectedLetterIndex() === ltrIdx"
+                    [class.text-white]="selectedLetterIndex() === ltrIdx"
+                    [class.shadow-xs]="selectedLetterIndex() === ltrIdx"
+                    [class.border-[var(--color-border)]]="selectedLetterIndex() !== ltrIdx"
+                    [class.bg-[var(--color-surface-canvas)]]="selectedLetterIndex() !== ltrIdx"
+                    [class.text-[var(--color-text-primary)]]="selectedLetterIndex() !== ltrIdx"
+                    [class.hover:border-[var(--color-primary)]]="selectedLetterIndex() !== ltrIdx"
+                  >
+                    {{ ltr.letter }}
+                  </button>
+                }
+              </div>
+
+              @if (selectedLetter(); as activeLtr) {
+                <div class="rounded-2xl border border-[var(--color-primary)]/25 bg-[var(--color-pastel-lavender)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex items-center gap-4">
+                    <div class="h-16 w-16 shrink-0 rounded-2xl bg-[var(--color-primary)] text-white flex items-center justify-center text-3xl font-extrabold shadow-xs">
+                      {{ activeLtr.letter }}
+                    </div>
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
+                          {{ activeLtr.name }}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <ll-target-text [targetLanguage]="targetLanguage()" class="text-lg font-extrabold text-[var(--color-text-primary)]">
+                          {{ activeLtr.word }}
+                        </ll-target-text>
+                        <span class="text-sm text-[var(--color-text-secondary)]">— {{ activeLtr.translation }}</span>
+                      </div>
+                      @if (activeLtr.note) {
+                        <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">{{ activeLtr.note }}</p>
+                      }
+                    </div>
+                  </div>
+
+                  @if (speechSupported()) {
+                    <button
+                      type="button"
+                      (click)="speak(activeLtr.word)"
+                      class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)] px-4 py-2 text-xs font-bold text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer shrink-0"
+                    >
+                      <span aria-hidden="true">🔊</span>
+                      <span>{{ 'lesson.listen' | t }}</span>
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Content Blocks -->
+          @for (block of sec.blocks; track $index) {
+            <div class="space-y-4">
+              @if (block.title && block.title !== sec.title) {
+                <h3 class="text-base sm:text-lg font-bold text-[var(--color-text-primary)] flex items-center gap-2">
+                  <span class="inline-block h-2 w-2 rounded-full bg-[var(--color-primary)]" aria-hidden="true"></span>
+                  <span>{{ block.title }}</span>
+                </h3>
+              }
+
+              @if (block.notes.length > 0) {
+                <div class="space-y-2.5">
+                  @for (note of block.notes; track $index; let isFirstNote = $first) {
+                    <div
+                      class="rounded-2xl px-4 py-3.5 text-sm leading-relaxed border"
+                      [class.bg-[var(--color-pastel-lavender)]]="isFirstNote"
+                      [class.border-[var(--color-primary)]/20]="isFirstNote"
+                      [class.bg-[var(--color-accent-warm-soft)]]="!isFirstNote"
+                      [class.border-[#F5A623]/30]="!isFirstNote"
+                    >
+                      <div class="flex items-start gap-2.5">
+                        <span class="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">
+                          {{ isFirstNote ? '📘' : '💡' }}
+                        </span>
+                        <p class="text-[var(--color-text-primary)]">{{ note }}</p>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+
+              @if (block.tables && block.tables.length > 0) {
+                @for (tbl of block.tables; track $index) {
+                  <div class="overflow-x-auto rounded-2xl border border-[var(--color-border)]">
+                    <table class="w-full text-left text-sm border-collapse">
+                      @if (tbl.headers.length > 0) {
+                        <thead class="bg-[var(--color-surface-canvas)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)] border-b border-[var(--color-border)]">
+                          <tr>
+                            @for (head of tbl.headers; track $index) {
+                              <th scope="col" class="px-4 py-3">{{ head }}</th>
+                            }
+                          </tr>
+                        </thead>
+                      }
+                      <tbody class="divide-y divide-[var(--color-border)] bg-[var(--color-surface-card)]">
+                        @for (row of tbl.rows; track $index) {
+                          <tr class="hover:bg-[var(--color-surface-canvas)]/60">
+                            @for (cell of row; track $index; let cIdx = $index) {
+                              <td class="px-4 py-2.5" [class.font-bold]="cIdx === 0" [class.text-[var(--color-primary)]]="cIdx === 0">
+                                {{ cell }}
+                              </td>
+                            }
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+              }
+
+              @if (block.examples && block.examples.length > 0) {
+                <div class="grid gap-2.5 sm:grid-cols-2">
+                  @for (ex of block.examples; track $index) {
+                    <div
+                      class="rounded-2xl border p-3.5 transition-all flex items-start justify-between gap-3"
+                      [class.border-[var(--color-success)]/50]="isWordStudied(ex.target)"
+                      [class.bg-[var(--color-success-soft)]/40]="isWordStudied(ex.target)"
+                      [class.border-[var(--color-border)]]="!isWordStudied(ex.target)"
+                      [class.bg-[var(--color-surface-canvas)]]="!isWordStudied(ex.target)"
+                    >
+                      <div class="space-y-1 min-w-0 flex-1">
+                        <div class="font-bold text-sm sm:text-base text-[var(--color-text-primary)] leading-snug">
+                          <ll-interactive-text
+                            [text]="ex.target"
+                            [targetLanguage]="targetLanguage()"
+                            [lessonId]="lessonId()"
+                          />
+                        </div>
+                        @if (ex.translation) {
+                          <div class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+                            {{ ex.translation }}
+                          </div>
+                        }
+                        @if (showPhonetics() && (ex.phonetics || ex.ipa)) {
+                          <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] font-medium text-[var(--color-primary)]">
+                            @if (ex.phonetics) {
+                              <span>[{{ ex.phonetics }}]</span>
+                            }
+                            @if (ex.ipa) {
+                              <span class="opacity-75">/{{ ex.ipa }}/</span>
+                            }
+                          </div>
+                        }
+                      </div>
+
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        @if (speechSupported()) {
+                          <button
+                            type="button"
+                            (click)="speak(ex.target)"
+                            [attr.aria-label]="('lesson.listen' | t) + ': ' + ex.target"
+                            class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] text-xs hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)] cursor-pointer transition-colors"
+                          >
+                            🔊
+                          </button>
+                        }
+                        <button
+                          type="button"
+                          (click)="toggleWordStudied(ex.target)"
+                          [attr.aria-pressed]="isWordStudied(ex.target)"
+                          [attr.aria-label]="('lesson.markWordDone' | t) + ': ' + ex.target"
+                          class="inline-flex h-8 w-8 items-center justify-center rounded-xl border text-xs font-bold cursor-pointer transition-colors"
+                          [class.border-[var(--color-success)]]="isWordStudied(ex.target)"
+                          [class.bg-[var(--color-success)]]="isWordStudied(ex.target)"
+                          [class.text-white]="isWordStudied(ex.target)"
+                          [class.border-[var(--color-border)]]="!isWordStudied(ex.target)"
+                          [class.bg-[var(--color-surface-card)]]="!isWordStudied(ex.target)"
+                          [class.text-[var(--color-text-secondary)]]="!isWordStudied(ex.target)"
+                        >
+                          ✓
+                        </button>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  <!-- 4. Interactive Flashcards Deck (Картки для запам'ятовування) -->
+  @if (flashcards().length > 0) {
+    <section
+      id="handbook-flashcards"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5"
+    >
+      <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-lg" aria-hidden="true">🃏</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+            {{ 'lesson.flashcardsTitle' | t }}
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+            {{ 'lesson.flashcardsSubtitle' | t }}
+          </p>
+        </div>
+      </div>
+
+      <ll-flashcard-deck
+        [cards]="flashcards()"
+        [targetLanguage]="targetLanguage()"
+        [showPhonetics]="showPhonetics()"
+        [studiedWords]="state().studiedWords"
+        (wordStudied)="markWordStudiedFromDeck($event)"
+        (speakRequested)="speak($event)"
+      />
+    </section>
+  }
+
+  <!-- 5. Interactive Mini-Games: Match the Pairs + Sentence Builder -->
+  @if (hasGames()) {
+    <section
+      id="handbook-games"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-6"
+    >
+      <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-pastel-sky)] text-lg" aria-hidden="true">🎮</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+            {{ 'lesson.gamesSectionTitle' | t }}
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+            {{ 'lesson.gamesSectionSubtitle' | t }}
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        @if (matchPairs().length >= 3) {
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                🔗 {{ 'lesson.matchGameTitle' | t }}
+              </h3>
+              @if (state().matchGameDone) {
+                <ll-badge tone="success" [dot]="true">{{ 'lesson.sectionDone' | t }}</ll-badge>
+              }
+            </div>
+            <ll-word-match-game
+              [pairs]="matchPairs()"
+              [targetLanguage]="targetLanguage()"
+              (completed)="onMatchGameCompleted()"
+              (speakRequested)="speak($event)"
+            />
+          </div>
+        }
+
+        @if (sentenceBuilderItems().length > 0) {
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                🧩 {{ 'lesson.sentenceBuilderTitle' | t }}
+              </h3>
+              @if (state().sentenceGameDone) {
+                <ll-badge tone="success" [dot]="true">{{ 'lesson.sectionDone' | t }}</ll-badge>
+              }
+            </div>
+            <ll-sentence-builder
+              [items]="sentenceBuilderItems()"
+              [targetLanguage]="targetLanguage()"
+              (completed)="onSentenceGameCompleted()"
+              (speakRequested)="speak($event)"
+            />
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- 6. Tabbed Interactive Practice Suite (Reading, Fill-in-the-blanks, Translations) -->
+  @if (hasPractice(); as _) {
+    @if (handbook().practice; as practice) {
+      <section
+        id="handbook-practice"
+        class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-border)] pb-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-lg" aria-hidden="true">✏️</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+                {{ 'lesson.practiceSectionTitle' | t }}
+              </h2>
+              <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+                {{ 'lesson.practiceSectionSubtitle' | t }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Clean Practice Sub-Tabs -->
+          <div class="inline-flex flex-wrap items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-1 gap-1" role="tablist">
+            @if (practice.words.length > 0) {
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="activePracticeTab() === 'reading'"
+                (click)="activePracticeTab.set('reading')"
+                class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+                [class.bg-[var(--color-primary)]]="activePracticeTab() === 'reading'"
+                [class.text-white]="activePracticeTab() === 'reading'"
+                [class.text-[var(--color-text-secondary)]]="activePracticeTab() !== 'reading'"
+              >
+                🔊 {{ 'lesson.tabReading' | t }} ({{ practice.words.length }})
+              </button>
+            }
+            @if (practice.gaps.length > 0) {
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="activePracticeTab() === 'gaps'"
+                (click)="activePracticeTab.set('gaps')"
+                class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+                [class.bg-[var(--color-primary)]]="activePracticeTab() === 'gaps'"
+                [class.text-white]="activePracticeTab() === 'gaps'"
+                [class.text-[var(--color-text-secondary)]]="activePracticeTab() !== 'gaps'"
+              >
+                🧩 {{ 'lesson.tabGaps' | t }} ({{ state().gapSolved.length }}/{{ practice.gaps.length }})
+              </button>
+            }
+            @if (practice.translations.length > 0) {
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="activePracticeTab() === 'translations'"
+                (click)="activePracticeTab.set('translations')"
+                class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+                [class.bg-[var(--color-primary)]]="activePracticeTab() === 'translations'"
+                [class.text-white]="activePracticeTab() === 'translations'"
+                [class.text-[var(--color-text-secondary)]]="activePracticeTab() !== 'translations'"
+              >
+                🌐 {{ 'lesson.tabTranslations' | t }} ({{ state().translationSolved.length }}/{{ practice.translations.length }})
+              </button>
+            }
+          </div>
+        </div>
+
+        @switch (activePracticeTab()) {
+          @case ('reading') {
+            <div class="space-y-3">
+              <p class="text-xs font-semibold text-[var(--color-text-secondary)]">
+                {{ 'lesson.readingWordsTitle' | t }}
+              </p>
+              <div class="flex flex-wrap gap-2">
+                @for (word of practice.words; track $index) {
+                  <button
+                    type="button"
+                    (click)="toggleWordStudied(word, true)"
+                    [attr.aria-pressed]="isWordStudied(word)"
+                    class="inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-all cursor-pointer"
+                    [class.border-[var(--color-success)]]="isWordStudied(word)"
+                    [class.bg-[var(--color-success-soft)]]="isWordStudied(word)"
+                    [class.text-[var(--color-success)]]="isWordStudied(word)"
+                    [class.border-[var(--color-border)]]="!isWordStudied(word)"
+                    [class.bg-[var(--color-surface-canvas)]]="!isWordStudied(word)"
+                    [class.text-[var(--color-text-primary)]]="!isWordStudied(word)"
+                    [class.hover:border-[var(--color-primary)]]="!isWordStudied(word)"
+                  >
+                    <ll-target-text [targetLanguage]="targetLanguage()">{{ word }}</ll-target-text>
+                    <span class="text-xs opacity-75" aria-hidden="true">{{ isWordStudied(word) ? '✓' : '🔊' }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          @case ('gaps') {
+            <div class="grid gap-3 md:grid-cols-2">
+              @for (gap of practice.gaps; track $index; let gIdx = $index) {
+                <div
+                  class="rounded-2xl border p-4 space-y-3"
+                  [class.border-[var(--color-success)]]="isGapSolved(gIdx)"
+                  [class.bg-[var(--color-success-soft)]/30]="isGapSolved(gIdx)"
+                  [class.border-[var(--color-border)]]="!isGapSolved(gIdx)"
+                  [class.bg-[var(--color-surface-canvas)]]="!isGapSolved(gIdx)"
+                >
+                  <p class="text-sm font-semibold text-[var(--color-text-primary)]">
+                    {{ gIdx + 1 }}. <ll-target-text [targetLanguage]="targetLanguage()">{{ gap.prompt }}</ll-target-text>
+                  </p>
+                  <div class="flex items-center gap-2">
+                    <input
+                      type="text"
+                      [value]="gapInputValue(gIdx)"
+                      (input)="onGapInput(gIdx, $event)"
+                      (keydown.enter)="checkGap(gIdx, gap.solution)"
+                      [placeholder]="'lesson.answerPlaceholder' | t"
+                      [attr.aria-label]="gap.prompt"
+                      class="flex-1 min-w-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+                    />
+                    <ll-button size="sm" variant="primary" (clicked)="checkGap(gIdx, gap.solution)">
+                      {{ 'lesson.checkAnswer' | t }}
+                    </ll-button>
+                  </div>
+                  @if (isGapSolved(gIdx)) {
+                    <p class="text-xs font-bold text-[var(--color-success)]">
+                      ✓ ¡Correcto! — {{ gap.solution }}
+                    </p>
+                  } @else if (isGapRevealed(gIdx)) {
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-semibold text-[var(--color-accent-warm-text)]">
+                        {{ 'lesson.tryAgainHint' | t }}
+                      </span>
+                      <button
+                        type="button"
+                        (click)="revealGap(gIdx, gap.solution)"
+                        class="font-bold text-[var(--color-primary)] hover:underline cursor-pointer"
+                      >
+                        {{ 'lesson.showSolution' | t }}
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @case ('translations') {
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
+                  {{ 'lesson.specialCharsLabel' | t }}:
+                </span>
+                <div class="flex flex-wrap items-center gap-1" role="group" [attr.aria-label]="'lesson.specialCharsLabel' | t">
+                  @for (ch of specialChars; track ch) {
+                    <button
+                      type="button"
+                      (click)="insertCharIntoActiveTranslation(ch)"
+                      class="h-7 min-w-7 px-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-xs font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer"
+                    >
+                      {{ ch }}
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                @for (tr of practice.translations; track $index; let tIdx = $index) {
+                  <div
+                    class="rounded-2xl border p-4 space-y-2.5"
+                    [class.border-[var(--color-success)]]="isTranslationSolved(tIdx)"
+                    [class.bg-[var(--color-success-soft)]/30]="isTranslationSolved(tIdx)"
+                    [class.border-[var(--color-border)]]="!isTranslationSolved(tIdx)"
+                    [class.bg-[var(--color-surface-canvas)]]="!isTranslationSolved(tIdx)"
+                  >
+                    <div class="text-sm font-semibold text-[var(--color-text-primary)]">
+                      {{ tIdx + 1 }}. {{ tr.prompt }}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <input
+                        type="text"
+                        [value]="translationInputValue(tIdx)"
+                        (focus)="activeTranslationIndex.set(tIdx)"
+                        (input)="onTranslationInput(tIdx, $event)"
+                        (keydown.enter)="checkTranslation(tIdx, tr.solution)"
+                        [placeholder]="'lesson.translatePlaceholder' | t"
+                        [attr.aria-label]="tr.prompt"
+                        class="flex-1 min-w-48 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+                      />
+                      <ll-button size="sm" variant="primary" (clicked)="checkTranslation(tIdx, tr.solution)">
+                        {{ 'lesson.checkAnswer' | t }}
+                      </ll-button>
+                      <ll-button size="sm" variant="secondary" (clicked)="revealTranslation(tIdx, tr.solution)">
+                        {{ 'lesson.showSolution' | t }}
+                      </ll-button>
+                    </div>
+                    @if (isTranslationSolved(tIdx)) {
+                      <p class="text-xs font-bold text-[var(--color-success)]">
+                        ✓ <ll-target-text [targetLanguage]="targetLanguage()">{{ tr.solution }}</ll-target-text>
+                      </p>
+                    } @else if (isTranslationRevealed(tIdx)) {
+                      <p class="text-xs font-semibold text-[var(--color-accent-warm-text)]">
+                        {{ 'lesson.tryAgainHint' | t }}
+                      </p>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        }
+      </section>
+    }
+  }
+
+  <!-- 7. Interactive Self-Check Quiz -->
+  @if (handbook().quiz.length > 0) {
+    <section
+      id="handbook-quiz"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-6"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] pb-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-warm-soft)] text-lg" aria-hidden="true">✅</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+              {{ 'lesson.quizSectionTitle' | t }}
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+              {{ 'lesson.quizSectionSubtitle' | t }}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <ll-badge [tone]="quizScore().correct === quizScore().total && quizScore().total > 0 ? 'success' : 'primary'">
+            {{ quizScore().correct }} / {{ quizScore().total }}
+          </ll-badge>
+          @if (quizScore().answered > 0) {
+            <ll-button size="sm" variant="secondary" (clicked)="resetQuiz()">
+              {{ 'lesson.retryQuiz' | t }}
+            </ll-button>
+          }
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        @for (q of handbook().quiz; track $index; let qIdx = $index) {
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 sm:p-5 space-y-3">
+            <p class="font-bold text-sm sm:text-base text-[var(--color-text-primary)]">
+              {{ qIdx + 1 }}. {{ q.prompt }}
+            </p>
+
+            <div class="grid gap-2 sm:grid-cols-3">
+              @for (opt of q.options; track $index; let oIdx = $index) {
+                <button
+                  type="button"
+                  (click)="selectQuizOption(qIdx, oIdx)"
+                  [attr.aria-pressed]="quizChoice(qIdx) === oIdx"
+                  class="text-left rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition-all cursor-pointer"
+                  [class.border-[var(--color-success)]]="quizChoice(qIdx) !== undefined && oIdx === q.answer"
+                  [class.bg-[var(--color-success-soft)]]="quizChoice(qIdx) !== undefined && oIdx === q.answer"
+                  [class.text-[var(--color-success)]]="quizChoice(qIdx) !== undefined && oIdx === q.answer"
+                  [class.border-[var(--color-danger)]]="quizChoice(qIdx) === oIdx && oIdx !== q.answer"
+                  [class.bg-[var(--color-danger-soft)]]="quizChoice(qIdx) === oIdx && oIdx !== q.answer"
+                  [class.text-[var(--color-danger)]]="quizChoice(qIdx) === oIdx && oIdx !== q.answer"
+                  [class.border-[var(--color-border)]]="quizChoice(qIdx) === undefined || (oIdx !== q.answer && quizChoice(qIdx) !== oIdx)"
+                  [class.bg-[var(--color-surface-card)]]="quizChoice(qIdx) === undefined || (oIdx !== q.answer && quizChoice(qIdx) !== oIdx)"
+                  [class.text-[var(--color-text-primary)]]="quizChoice(qIdx) === undefined || (oIdx !== q.answer && quizChoice(qIdx) !== oIdx)"
+                  [class.hover:border-[var(--color-primary)]]="quizChoice(qIdx) === undefined"
+                >
+                  {{ opt }}
+                </button>
+              }
+            </div>
+
+            @if (quizChoice(qIdx) !== undefined && q.why) {
+              <div
+                class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium"
+                [class.bg-[var(--color-success-soft)]]="quizChoice(qIdx) === q.answer"
+                [class.text-[var(--color-success)]]="quizChoice(qIdx) === q.answer"
+                [class.bg-[var(--color-accent-warm-soft)]]="quizChoice(qIdx) !== q.answer"
+                [class.text-[var(--color-accent-warm-text)]]="quizChoice(qIdx) !== q.answer"
+              >
+                <strong>{{ quizChoice(qIdx) === q.answer ? '¡Correcto!' : '💡' }}</strong>
+                {{ q.why }}
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- 8. Review Checklists -->
+  @if (handbook().reviewLists.length > 0) {
+    <section class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5">
+      <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">
+        📋 {{ 'lesson.reviewChecklistsTitle' | t }}
+      </h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        @for (list of handbook().reviewLists; track list.title; let lIdx = $index) {
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 space-y-3">
+            <h3 class="text-sm font-bold text-[var(--color-primary)]">{{ list.title }}</h3>
+            <ul class="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+              @for (item of list.items; track $index; let iIdx = $index) {
+                <li>
+                  <label class="flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer">
+                    <input
+                      type="checkbox"
+                      [checked]="isChecklistItemDone(lIdx + ':' + iIdx)"
+                      (change)="toggleChecklistItem(lIdx + ':' + iIdx)"
+                      class="mt-1 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
+                    />
+                    <span [class.line-through]="isChecklistItemDone(lIdx + ':' + iIdx)" [class.opacity-60]="isChecklistItemDone(lIdx + ':' + iIdx)">
+                      <strong class="text-[var(--color-text-primary)]">{{ item.term }}</strong>
+                      @if (item.meaning) {
+                        <span class="text-[var(--color-text-secondary)]"> — {{ item.meaning }}</span>
+                      }
+                    </span>
+                  </label>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- 9. Practical Writing Mission -->
+  @if (handbook().mission; as mission) {
+    <section
+      id="handbook-mission"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5"
+    >
+      <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-pastel-mint)] text-lg" aria-hidden="true">🚀</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+            {{ mission.title || ('lesson.missionSectionTitle' | t) }}
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+            {{ 'lesson.missionSectionSubtitle' | t }}
+          </p>
+        </div>
+      </div>
+
+      @if (mission.prompt) {
+        <p class="text-sm sm:text-base text-[var(--color-text-primary)] leading-relaxed bg-[var(--color-pastel-lavender)] border border-[var(--color-primary)]/20 rounded-2xl p-4">
+          {{ mission.prompt }}
+        </p>
+      }
+
+      @if (mission.criteria.length > 0) {
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+            {{ 'lesson.missionCriteriaTitle' | t }}
+          </h3>
+          <ul class="space-y-2">
+            @for (criterion of mission.criteria; track $index; let cIdx = $index) {
+              <li>
+                <label class="flex items-start gap-2.5 text-sm text-[var(--color-text-primary)] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    [checked]="isMissionCriterionChecked(cIdx)"
+                    (change)="toggleMissionCriterion(cIdx)"
+                    class="mt-1 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
+                  />
+                  <span>{{ criterion }}</span>
+                </label>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      <ll-char-palette-input
+        inputId="lesson-mission-writing"
+        [label]="'lesson.missionWritingLabel' | t"
+        [paletteAriaLabel]="'lesson.specialCharsLabel' | t"
+        [targetLanguage]="targetLanguage()"
+        [value]="state().missionText"
+        (valueChange)="onMissionTextChange($event)"
+      />
+    </section>
+  }
+
+  <!-- 10. Lesson Completion Celebration Banner -->
+  <section class="rounded-3xl border border-[var(--color-primary)]/25 bg-gradient-to-r from-[var(--color-pastel-lavender)] via-[var(--color-surface-card)] to-[var(--color-pastel-warm)] p-6 sm:p-8 shadow-xs">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-5">
+        <ll-progress-ring
+          [percent]="progressPercent()"
+          [size]="92"
+          [strokeWidth]="8"
+          [ariaLabel]="'lesson.progressLabel' | t"
+        />
+        <div class="space-y-1.5">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+            {{ (isCompleted() ? 'lesson.completedBannerTitle' : 'lesson.finishBannerTitle') | t }}
+          </h2>
+          <p class="text-sm text-[var(--color-text-secondary)]">
+            {{ 'lesson.completedStats' | t: { done: completedActivities(), total: totalActivities(), xp: handbook().xpReward } }}
+          </p>
+          @if (handbook().quiz.length > 0 && quizScore().answered > 0) {
+            <p class="text-xs font-bold text-[var(--color-primary)]">
+              {{ 'lesson.quizAccuracy' | t: { correct: quizScore().correct, total: quizScore().total } }}
+            </p>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        @if (!isCompleted()) {
+          <ll-button variant="primary" size="lg" (clicked)="markLessonCompleted()">
+            ✓ {{ 'lesson.completeLessonCta' | t }} (+{{ handbook().xpReward }} XP)
+          </ll-button>
+        } @else {
+          <ll-badge tone="success" [dot]="true">{{ 'lesson.completedBadge' | t }}</ll-badge>
+          @if (nextLessonId(); as nextId) {
+            <ll-link [to]="['/app/lessons', nextId]" variant="primary" size="lg">
+              {{ 'lesson.nextLesson' | t }} →
+            </ll-link>
+          }
+        }
+      </div>
+    </div>
+  </section>
+</article>

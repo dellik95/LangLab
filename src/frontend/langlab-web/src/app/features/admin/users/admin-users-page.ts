@@ -1,0 +1,189 @@
+import { Component, computed, inject, resource, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { isApiError } from '../../../core/api/api-error.model';
+import { I18nStore } from '../../../core/i18n/i18n.store';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { IDENTITY_ROLES } from '../../../core/session/session.store';
+import {
+  BadgeTone,
+  PillOption,
+  UiAlert,
+  UiBadge,
+  UiButton,
+  UiConfirmDialog,
+  UiDataTable,
+  UiPageHeader,
+  UiPillFilter,
+  UiStatCard,
+  UserAvatar,
+} from '../../../shared/ui';
+import {
+  AdminUsersApiService,
+  AdminUserSummaryDto,
+  UserStatusValue,
+} from './admin-users-api.service';
+
+const DEFAULT_PAGE_SIZE = 20;
+
+interface PendingUserAction {
+  readonly kind: 'block' | 'unblock' | 'role';
+  readonly user: AdminUserSummaryDto;
+  readonly targetRole?: string;
+}
+
+@Component({
+  selector: 'll-admin-users-page',
+  imports: [
+    TranslatePipe,
+    UiAlert,
+    UiBadge,
+    UiButton,
+    UiConfirmDialog,
+    UiDataTable,
+    UiPageHeader,
+    UiPillFilter,
+    UiStatCard,
+    UserAvatar,
+  ],
+  templateUrl: './admin-users-page.html',
+})
+export class AdminUsersPage {
+  private readonly api = inject(AdminUsersApiService);
+  private readonly i18n = inject(I18nStore);
+
+  protected readonly searchText = signal('');
+  protected readonly statusFilter = signal('');
+  protected readonly page = signal(1);
+  protected readonly saving = signal(false);
+  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly traceId = signal<string | null>(null);
+  protected readonly pendingAction = signal<PendingUserAction | null>(null);
+
+  protected readonly statusOptions = computed<readonly PillOption[]>(() => [
+    { value: '', label: this.i18n.translate('common.all') },
+    { value: 'Active', label: this.i18n.translate('admin.userActive') },
+    { value: 'Pending', label: this.i18n.translate('admin.userPending') },
+    { value: 'Blocked', label: this.i18n.translate('admin.userBlocked') },
+  ]);
+
+  protected readonly usersResource = resource({
+    params: () => ({
+      search: this.searchText().trim() || null,
+      status: (this.statusFilter() || null) as UserStatusValue | null,
+      page: this.page(),
+      pageSize: DEFAULT_PAGE_SIZE,
+    }),
+    loader: ({ params }) => firstValueFrom(this.api.queryUsers(params)),
+  });
+
+  protected readonly items = computed(() => this.usersResource.value()?.items ?? []);
+  protected readonly totalPages = computed(() => this.usersResource.value()?.totalPages ?? 1);
+  protected readonly totalUsersCount = computed(() => this.usersResource.value()?.totalCount ?? 0);
+  protected readonly activeCount = computed(() => this.items().filter((u) => u.status === 'Active').length);
+  protected readonly pendingCount = computed(() => this.items().filter((u) => u.status === 'Pending').length);
+  protected readonly adminCount = computed(() => this.items().filter((u) => u.role === IDENTITY_ROLES.administrator).length);
+
+  protected readonly confirmMessage = computed(() => {
+    const action = this.pendingAction();
+    if (!action) {
+      return '';
+    }
+    if (action.kind === 'role') {
+      return this.i18n.translate('admin.confirmRoleMessage', {
+        name: action.user.displayName,
+        email: action.user.email,
+        role: action.targetRole ?? '',
+      });
+    }
+    return this.i18n.translate('admin.confirmBlockMessage', {
+      name: action.user.displayName,
+      email: action.user.email,
+    });
+  });
+
+  protected onSearchInput(event: Event): void {
+    this.searchText.set((event.target as HTMLInputElement).value);
+    this.page.set(1);
+  }
+
+  protected onStatusChange(next: string): void {
+    this.statusFilter.set(next);
+    this.page.set(1);
+  }
+
+  protected onPageChange(nextPage: number): void {
+    this.page.set(nextPage);
+  }
+
+  protected statusTone(status: UserStatusValue): BadgeTone {
+    switch (status) {
+      case 'Active':
+        return 'success';
+      case 'Blocked':
+        return 'danger';
+      default:
+        return 'warning';
+    }
+  }
+
+  protected statusLabelKey(status: UserStatusValue): string {
+    switch (status) {
+      case 'Active':
+        return 'admin.userActive';
+      case 'Blocked':
+        return 'admin.userBlocked';
+      default:
+        return 'admin.userPending';
+    }
+  }
+
+  protected promptRoleToggle(user: AdminUserSummaryDto): void {
+    const nextRole =
+      user.role === IDENTITY_ROLES.administrator
+        ? IDENTITY_ROLES.student
+        : IDENTITY_ROLES.administrator;
+    this.pendingAction.set({ kind: 'role', user, targetRole: nextRole });
+  }
+
+  protected promptStatusToggle(user: AdminUserSummaryDto): void {
+    this.pendingAction.set({
+      kind: user.status === 'Blocked' ? 'unblock' : 'block',
+      user,
+    });
+  }
+
+  protected async executePendingAction(): Promise<void> {
+    const action = this.pendingAction();
+    if (!action || this.saving()) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+
+    try {
+      const payload =
+        action.kind === 'role'
+          ? { role: action.targetRole, expectedCredentialsVersion: action.user.credentialsVersion }
+          : {
+              status: (action.kind === 'block' ? 'Blocked' : 'Active') as UserStatusValue,
+              expectedCredentialsVersion: action.user.credentialsVersion,
+            };
+
+      await firstValueFrom(this.api.updateUser(action.user.id, payload));
+      this.pendingAction.set(null);
+      this.usersResource.reload();
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
+        this.traceId.set(error.traceId);
+      } else {
+        this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      }
+      this.pendingAction.set(null);
+    } finally {
+      this.saving.set(false);
+    }
+  }
+}
