@@ -34,6 +34,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<UserWordReviewState> UserWordReviewStates => Set<UserWordReviewState>();
     public DbSet<WordReviewEvent> WordReviewEvents => Set<WordReviewEvent>();
     public DbSet<UserMistake> UserMistakes => Set<UserMistake>();
+    public DbSet<SpeechAudioAsset> SpeechAudioAssets => Set<SpeechAudioAsset>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -468,6 +469,21 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
 
             entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.SourceType, x.SourceId }).IsUnique();
             entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.MasteredAtUtc, x.LastMistakeAtUtc });
+        });
+
+        modelBuilder.Entity<SpeechAudioAsset>(entity =>
+        {
+            entity.ToTable("SpeechAudioAssets");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ContentHash).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.Language).HasMaxLength(16).IsRequired();
+            entity.Property(x => x.Voice).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.NormalizedText).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.ContentType).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.AudioData).IsRequired();
+            entity.Property(x => x.Provider).HasMaxLength(64).IsRequired();
+
+            entity.HasIndex(x => x.ContentHash).IsUnique();
         });
 
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);

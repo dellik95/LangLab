@@ -12,6 +12,7 @@ import {
   ExerciseSetDetailDto,
   ExerciseSetSummaryDto,
   GenerateExerciseSetRequest,
+  GenerateStudyPlanRequest,
   RoleplayScenarioDto,
   RoleplaySessionDetailDto,
   RoleplaySessionSummaryDto,
@@ -21,6 +22,8 @@ import {
   SendTutorMessageResponse,
   StartExerciseSetResponse,
   StartRoleplayRequest,
+  StudyPlanItemDto,
+  StudyPlansOverviewDto,
   SubmitAiReportRequest,
   TranslateTextRequest,
   TranslationHistoryItemDto,
@@ -164,6 +167,31 @@ export class AiApiService {
 
   getWritingReview(reviewId: string): Observable<WritingReviewDto> {
     return this.http.get<WritingReviewDto>(`${API_ROUTES.aiWritingReviews}/${encodeURIComponent(reviewId)}`);
+  }
+
+  // --- AI Study Plan (#43 [A06]) ---
+
+  getCurrentStudyPlan(language = 'es'): Observable<StudyPlansOverviewDto> {
+    const params = new HttpParams().set('language', language);
+    return this.http.get<StudyPlansOverviewDto>(`${API_ROUTES.meStudyPlans}/current`, { params });
+  }
+
+  generateStudyPlan(request: GenerateStudyPlanRequest): Observable<StudyPlansOverviewDto> {
+    return this.http.post<StudyPlansOverviewDto>(`${API_ROUTES.meStudyPlans}/generate`, request);
+  }
+
+  acceptStudyPlan(planId: string): Observable<StudyPlansOverviewDto> {
+    return this.http.post<StudyPlansOverviewDto>(
+      `${API_ROUTES.meStudyPlans}/${encodeURIComponent(planId)}/accept`,
+      {},
+    );
+  }
+
+  toggleStudyPlanItem(itemId: string): Observable<StudyPlanItemDto> {
+    return this.http.post<StudyPlanItemDto>(
+      `${API_ROUTES.meStudyPlans}/items/${encodeURIComponent(itemId)}/toggle`,
+      {},
+    );
   }
 
   // --- Quota & Safety (#38, #115) ---
