@@ -165,3 +165,19 @@ public interface IExerciseGeneratorRepository
     Task AddExercisesAsync(IEnumerable<GeneratedExercise> exercises, CancellationToken cancellationToken = default);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }
+
+public interface IRoleplayRepository
+{
+    Task<IReadOnlyList<RoleplaySession>> GetUserSessionsAsync(Guid ownerId, int limit, CancellationToken cancellationToken = default);
+    Task<RoleplaySession?> FindSessionByIdAsync(Guid sessionId, CancellationToken cancellationToken = default);
+    Task AddSessionAsync(RoleplaySession session, CancellationToken cancellationToken = default);
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+}
+
+public interface IWritingReviewRepository
+{
+    Task<IReadOnlyList<WritingReview>> GetUserReviewsAsync(Guid ownerId, int limit, CancellationToken cancellationToken = default);
+    Task<WritingReview?> FindReviewByIdAsync(Guid reviewId, CancellationToken cancellationToken = default);
+    Task AddReviewAsync(WritingReview review, CancellationToken cancellationToken = default);
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+}

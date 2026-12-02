@@ -1,7 +1,9 @@
 using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Application.Tutor;
+using LangLab.Ai.Application.Writing;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Api.Constants;
@@ -31,6 +33,17 @@ public static class AiEndpoints
     public const string ExerciseSetByIdRoute = "/api/ai/exercise-sets/{id:guid}";
     public const string ExerciseSetStartRoute = "/api/ai/exercise-sets/{id:guid}/start";
     public const string ExerciseSetSubmitReviewRoute = "/api/ai/exercise-sets/{id:guid}/submit-review";
+
+    // AI Roleplay (#88 [AI1])
+    public const string RoleplayScenariosRoute = "/api/ai/roleplays/scenarios";
+    public const string RoleplaysRoute = "/api/ai/roleplays";
+    public const string RoleplayByIdRoute = "/api/ai/roleplays/{id:guid}";
+    public const string RoleplayMessagesRoute = "/api/ai/roleplays/{id:guid}/messages";
+    public const string RoleplayFinishRoute = "/api/ai/roleplays/{id:guid}/finish";
+
+    // AI Writing Review (#89 [AI2])
+    public const string WritingReviewsRoute = "/api/ai/writing-reviews";
+    public const string WritingReviewByIdRoute = "/api/ai/writing-reviews/{id:guid}";
 
     public static IEndpointRouteBuilder MapAiEndpoints(this IEndpointRouteBuilder app)
     {
@@ -434,6 +447,209 @@ public static class AiEndpoints
         .WithTags(ApiTags.Ai)
         .Produces<ExerciseSetDetailDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        // --- AI Roleplay (#88 [AI1]) ---
+
+        app.MapGet(RoleplayScenariosRoute, (
+            string? language,
+            string? locale,
+            AiRoleplayHandler handler) =>
+        {
+            var items = handler.ListScenarios(language, locale);
+            return Results.Ok(items);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiRoleplay)
+        .WithName("ListAiRoleplayScenarios")
+        .WithTags(ApiTags.Ai)
+        .Produces<IReadOnlyList<RoleplayScenarioDto>>(StatusCodes.Status200OK);
+
+        app.MapGet(RoleplaysRoute, async (
+            int? limit,
+            ICurrentUser currentUser,
+            AiRoleplayHandler handler,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var items = await handler.ListSessionsAsync(userId, limit ?? 20, ct);
+            return Results.Ok(items);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiRoleplay)
+        .WithName("ListAiRoleplaySessions")
+        .WithTags(ApiTags.Ai)
+        .Produces<IReadOnlyList<RoleplaySessionSummaryDto>>(StatusCodes.Status200OK);
+
+        app.MapPost(RoleplaysRoute, async (
+            StartRoleplayRequest request,
+            ICurrentUser currentUser,
+            AiRoleplayHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.StartSessionAsync(userId, request, ct);
+            return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/ai/roleplays/{dto.Id}", dto));
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiRoleplay)
+        .WithName("StartAiRoleplaySession")
+        .WithTags(ApiTags.Ai)
+        .Produces<RoleplaySessionDetailDto>(StatusCodes.Status201Created)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        app.MapGet(RoleplayByIdRoute, async (
+            Guid id,
+            ICurrentUser currentUser,
+            AiRoleplayHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.GetSessionAsync(userId, id, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiRoleplay)
+        .WithName("GetAiRoleplaySession")
+        .WithTags(ApiTags.Ai)
+        .Produces<RoleplaySessionDetailDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        app.MapPost(RoleplayMessagesRoute, async (
+            Guid id,
+            SendRoleplayMessageRequest request,
+            ICurrentUser currentUser,
+            AiRoleplayHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
+            var outcome = await handler.SendMessageAsync(userId, id, request, traceId, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiRoleplay)
+        .WithName("SendAiRoleplayMessage")
+        .WithTags(ApiTags.Ai)
+        .Produces<SendRoleplayMessageResponse>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound)
+        .ProducesProblem(StatusCodes.Status409Conflict)
+        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+
+        app.MapPost(RoleplayFinishRoute, async (
+            Guid id,
+            ICurrentUser currentUser,
+            AiRoleplayHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
+            var outcome = await handler.FinishSessionAsync(userId, id, traceId, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiRoleplay)
+        .WithName("FinishAiRoleplaySession")
+        .WithTags(ApiTags.Ai)
+        .Produces<RoleplaySessionDetailDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        // --- AI Writing Review (#89 [AI2]) ---
+
+        app.MapGet(WritingReviewsRoute, async (
+            int? limit,
+            ICurrentUser currentUser,
+            AiWritingReviewHandler handler,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var items = await handler.ListReviewsAsync(userId, limit ?? 20, ct);
+            return Results.Ok(items);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiWritingReview)
+        .WithName("ListAiWritingReviews")
+        .WithTags(ApiTags.Ai)
+        .Produces<IReadOnlyList<WritingReviewSummaryDto>>(StatusCodes.Status200OK);
+
+        app.MapPost(WritingReviewsRoute, async (
+            CreateWritingReviewRequest request,
+            ICurrentUser currentUser,
+            AiWritingReviewHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
+            var outcome = await handler.CreateReviewAsync(userId, request, traceId, ct);
+            return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/ai/writing-reviews/{dto.Id}", dto));
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiWritingReview)
+        .WithName("CreateAiWritingReview")
+        .WithTags(ApiTags.Ai)
+        .Produces<WritingReviewDto>(StatusCodes.Status201Created)
+        .ProducesProblem(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
+        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+
+        app.MapGet(WritingReviewByIdRoute, async (
+            Guid id,
+            ICurrentUser currentUser,
+            AiWritingReviewHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.GetReviewAsync(userId, id, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.AiWritingReview)
+        .WithName("GetAiWritingReview")
+        .WithTags(ApiTags.Ai)
+        .Produces<WritingReviewDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status403Forbidden)
         .ProducesProblem(StatusCodes.Status404NotFound);
 

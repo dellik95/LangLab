@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261202090805_AddAiTutorAndExerciseGenerator";
+    public override string LastMigrationId => "20261202095407_AddAiRoleplayAndWritingReview";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -574,6 +574,72 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("GenerationJobs", "ai");
             });
 
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.RoleplaySession", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("CompletedMissionsJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<Guid>("ConversationId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset?>("FinishedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("InstructionLocale")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("LevelCode")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<Guid>("OwnerUserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ScenarioId")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<int>("ScenarioVersion")
+                    .HasColumnType("int");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("SummaryJson")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ConversationId")
+                    .IsUnique();
+
+                b.HasIndex("OwnerUserId", "UpdatedAtUtc");
+
+                b.ToTable("RoleplaySessions", "ai");
+            });
+
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.TranslationEntry", b =>
             {
                 b.Property<Guid>("Id")
@@ -694,6 +760,94 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("UserId", "AgentKey", "Bucket");
 
                 b.ToTable("UsageReservations", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.WritingReview", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("AnnotationsJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("CoherenceScore")
+                    .HasColumnType("int");
+
+                b.Property<string>("CorrectedText")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<int>("GrammarScore")
+                    .HasColumnType("int");
+
+                b.Property<string>("InstructionLocale")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("LevelCode")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<int>("OverallScore")
+                    .HasColumnType("int");
+
+                b.Property<Guid>("OwnerUserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("PromptVersion")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("SourceText")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("SourceVersion")
+                    .HasColumnType("int");
+
+                b.Property<int>("StyleScore")
+                    .HasColumnType("int");
+
+                b.Property<string>("SummaryFeedback")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("TraceId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<int>("VocabularyScore")
+                    .HasColumnType("int");
+
+                b.Property<string>("WritingType")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("OwnerUserId", "CreatedAtUtc");
+
+                b.ToTable("WritingReviews", "ai");
             });
 
         modelBuilder.Entity("LangLab.BuildingBlocks.Infrastructure.Outbox.OutboxMessage", b =>

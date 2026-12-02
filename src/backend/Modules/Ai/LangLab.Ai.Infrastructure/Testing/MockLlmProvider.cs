@@ -2,9 +2,11 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Application.Tutor;
+using LangLab.Ai.Application.Writing;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 
@@ -161,6 +163,10 @@ public sealed partial class MockLlmProvider : IAiChatProvider
         {
             AiAgentKeys.Tutor => BuildDeterministicTutorReply(sourceText, isUk),
             AiAgentKeys.ExerciseGenerator => BuildDeterministicExerciseSet(request.UserPrompt, sourceText, isUk),
+            AiAgentKeys.Roleplay => request.UserPrompt.Contains("ACTION=FINISH_SUMMARY", StringComparison.OrdinalIgnoreCase)
+                ? BuildDeterministicRoleplaySummary(request.UserPrompt, sourceText, isUk)
+                : BuildDeterministicRoleplayTurn(request.UserPrompt, sourceText, isUk),
+            AiAgentKeys.WritingCoach => BuildDeterministicWritingReview(sourceText, isUk),
             _ => BuildDeterministicTranslation(sourceText, sourceLang, targetLang, isUk)
         };
 
@@ -331,6 +337,219 @@ public sealed partial class MockLlmProvider : IAiChatProvider
         }
 
         return new ExerciseGeneratorAgentOutput(items);
+    }
+
+    private static RoleplayTurnOutput BuildDeterministicRoleplayTurn(string userPrompt, string learnerTurn, bool isUk)
+    {
+        var lower = learnerTurn.ToLowerInvariant();
+        var completed = new List<string>();
+        var isRestaurant = userPrompt.Contains("SCENARIO_ID=restaurant-madrid", StringComparison.OrdinalIgnoreCase);
+        var isHotel = userPrompt.Contains("SCENARIO_ID=hotel-checkin", StringComparison.OrdinalIgnoreCase);
+        var isCafe = userPrompt.Contains("SCENARIO_ID=cafe-smalltalk", StringComparison.OrdinalIgnoreCase);
+
+        if (isRestaurant)
+        {
+            if (lower.Contains("hola") || lower.Contains("buenas") || lower.Contains("agua") || lower.Contains("café") || lower.Contains("vino") || lower.Contains("bebida"))
+                completed.Add("greet");
+            if (lower.Contains("paella") || lower.Contains("tapas") || lower.Contains("tortilla") || lower.Contains("quiero") || lower.Contains("quisiera") || lower.Contains("pedir") || lower.Contains("plato") || lower.Contains("comer"))
+                completed.Add("order");
+            if (lower.Contains("cuenta") || lower.Contains("pagar") || lower.Contains("tarjeta"))
+                completed.Add("bill");
+        }
+        else if (isHotel)
+        {
+            if (lower.Contains("reserva") || lower.Contains("nombre") || lower.Contains("llamo") || lower.Contains("habitación"))
+                completed.Add("confirm");
+            if (lower.Contains("desayuno") || lower.Contains("hora") || lower.Contains("piscina"))
+                completed.Add("breakfast");
+            if (lower.Contains("wifi") || lower.Contains("wi-fi") || lower.Contains("contraseña") || lower.Contains("salida") || lower.Contains("check-out"))
+                completed.Add("wifi");
+        }
+        else if (isCafe)
+        {
+            if (lower.Contains("llamo") || lower.Contains("soy de") || lower.Contains("hola"))
+                completed.Add("intro");
+            if (lower.Contains("gusta") || lower.Contains("tiempo libre") || lower.Contains("música") || lower.Contains("leer") || lower.Contains("viajar"))
+                completed.Add("hobby");
+            if (lower.Contains("?") || lower.Contains("y tú") || lower.Contains("qué te"))
+                completed.Add("question");
+        }
+        else
+        {
+            if (lower.Contains("dolor") || lower.Contains("duele") || lower.Contains("tos") || lower.Contains("fiebre") || lower.Contains("días"))
+                completed.Add("symptoms");
+            if (lower.Contains("alerg") || lower.Contains("temperatura") || lower.Contains("no tengo"))
+                completed.Add("allergies");
+            if (lower.Contains("pastilla") || lower.Contains("medicamento") || lower.Contains("dosis") || lower.Contains("receta") || lower.Contains("cuántas"))
+                completed.Add("prescription");
+        }
+
+        string reply;
+        if (isRestaurant && completed.Contains("bill"))
+        {
+            reply = "¡Por supuesto! Aquí tiene la cuenta: son 24 euros. ¿Prefiere pagar con tarjeta o en efectivo? ¡Muchas gracias por su visita!";
+        }
+        else if (isRestaurant && completed.Contains("order"))
+        {
+            reply = "¡Excelente elección! Nuestra paella está deliciosa hoy. Se la traigo enseguida. ¿Desea algo más o le traigo la cuenta cuando termine?";
+        }
+        else if (isRestaurant)
+        {
+            reply = "¡Muy bien! Enseguida le traigo la bebida. ¿Ya sabe qué plato principal desea pedir?";
+        }
+        else if (isHotel)
+        {
+            reply = "¡Perfecto! Aquí tiene la llave de la habitación 304. El desayuno es de 7:30 a 10:30 y la clave del Wi-Fi es Sol2026. ¿Necesita algo más?";
+        }
+        else if (isCafe)
+        {
+            reply = "¡Qué interesante! A mí también me encanta conocer gente nueva y explorar la ciudad los fines de semana. ¿Qué te gusta hacer en tu tiempo libre?";
+        }
+        else
+        {
+            reply = "Entiendo perfectamente. Voy a recetarle un jarabe cada ocho horas durante cinco días y mucho descanso. ¿Tiene alguna alergia a medicamentos?";
+        }
+
+        var corrections = new List<TutorCorrectionDto>();
+        if (lower.Contains("soy en"))
+        {
+            corrections.Add(new TutorCorrectionDto(
+                "soy en",
+                "estoy en",
+                isUk ? "Для місця розташування вживаємо «estar»." : "Use 'estar' for physical location."));
+        }
+
+        return new RoleplayTurnOutput(
+            Reply: reply,
+            Explanation: isUk
+                ? "Чудова репліка в межах сценарію! Продовжуйте діалог іспанською, щоб закрити всі місії."
+                : "Great in-character turn! Keep the conversation flowing in Spanish to complete all missions.",
+            Corrections: corrections,
+            Tips: isUk
+                ? ["Використовуйте «Quisiera...» або «¿Me podría traer...?» для ввічливого прохання."]
+                : ["Use 'Quisiera...' or '¿Me podría traer...?' for polite requests."],
+            CompletedMissionIds: completed,
+            FollowUpPrompts: isRestaurant
+                ? ["Quisiera una paella de verduras, por favor.", "¿Me podría traer la cuenta, por favor?"]
+                : ["Muchas gracias, todo está muy claro.", "¿A qué hora empieza mañana?"]);
+    }
+
+    private static RoleplayFinishAgentOutput BuildDeterministicRoleplaySummary(string userPrompt, string transcript, bool isUk)
+    {
+        var hasMultipleMissions = userPrompt.Contains("bill", StringComparison.OrdinalIgnoreCase)
+            || userPrompt.Contains("wifi", StringComparison.OrdinalIgnoreCase)
+            || userPrompt.Contains("question", StringComparison.OrdinalIgnoreCase)
+            || userPrompt.Contains("prescription", StringComparison.OrdinalIgnoreCase);
+
+        var score = hasMultipleMissions ? 92 : 78;
+        return new RoleplayFinishAgentOutput(
+            OverallScore: score,
+            GoalAchieved: hasMultipleMissions,
+            StrongPhrases:
+            [
+                "Quisiera pedir el plato del día, por favor.",
+                "¿Me podría traer la cuenta, por favor?"
+            ],
+            ImprovementTips: isUk
+                ? [
+                    "Додавайте ввічливі формули на початку прохання («Disculpe», «Por favor»).",
+                    "Використовуйте повні речення для уточнення деталей замовлення."
+                  ]
+                : [
+                    "Add polite openers like 'Disculpe' and 'Por favor' to sound more natural.",
+                    "Use complete sentences when clarifying details."
+                  ],
+            NextStepHint: isUk
+                ? "Спробуйте сценарій рівня A2 («Заселення в готель»), щоб закріпити запитання про час та умови."
+                : "Try the A2 Hotel Check-in scenario next to practice asking practical travel questions.");
+    }
+
+    private static WritingCoachAgentOutput BuildDeterministicWritingReview(string sourceText, bool isUk)
+    {
+        var annotations = new List<RawWritingAnnotation>();
+        var corrected = sourceText;
+
+        // Specific #89 acceptance case: "Ayer voy" -> highlight "voy", explain preterite "fui"
+        var ayerVoyIdx = sourceText.IndexOf("Ayer voy", StringComparison.OrdinalIgnoreCase);
+        if (ayerVoyIdx >= 0)
+        {
+            var voyStart = ayerVoyIdx + 5;
+            annotations.Add(new RawWritingAnnotation(
+                Start: voyStart,
+                Length: 3,
+                OriginalText: sourceText.Substring(voyStart, 3),
+                Category: "grammar",
+                Replacement: "fui",
+                Explanation: isUk
+                    ? "Слово «Ayer» (учора) вказує на завершену дію в минулому, тому замість теперішнього часу «voy» потрібен Pretérito Indefinido — «fui»."
+                    : "'Ayer' (yesterday) marks a completed past action, so use the preterite 'fui' instead of present tense 'voy'."));
+            corrected = corrected.Replace("Ayer voy", "Ayer fui", StringComparison.OrdinalIgnoreCase);
+        }
+
+        var soyEnIdx = sourceText.IndexOf("soy en", StringComparison.OrdinalIgnoreCase);
+        if (soyEnIdx >= 0)
+        {
+            annotations.Add(new RawWritingAnnotation(
+                Start: soyEnIdx,
+                Length: 6,
+                OriginalText: sourceText.Substring(soyEnIdx, 6),
+                Category: "grammar",
+                Replacement: "estoy en",
+                Explanation: isUk
+                    ? "Для місця перебування в іспанській вживається дієслово «estar» («estoy en»), а не «ser»."
+                    : "Physical location in Spanish requires 'estar' ('estoy en'), not 'ser'."));
+            corrected = corrected.Replace("soy en", "estoy en", StringComparison.OrdinalIgnoreCase);
+        }
+
+        var cafeIdx = sourceText.IndexOf("cafe", StringComparison.OrdinalIgnoreCase);
+        if (cafeIdx >= 0 && !sourceText.Contains("café", StringComparison.OrdinalIgnoreCase))
+        {
+            annotations.Add(new RawWritingAnnotation(
+                Start: cafeIdx,
+                Length: 4,
+                OriginalText: sourceText.Substring(cafeIdx, 4),
+                Category: "spelling",
+                Replacement: "café",
+                Explanation: isUk
+                    ? "Слово «café» закінчується на голосний із наголосом на останньому складі, тому обов’язково ставиться тильда (é)."
+                    : "'café' is stressed on the final vowel, so it requires a written accent mark (é)."));
+            corrected = corrected.Replace("cafe", "café", StringComparison.OrdinalIgnoreCase);
+        }
+
+        var muyBuenoIdx = sourceText.IndexOf("muy bueno", StringComparison.OrdinalIgnoreCase);
+        if (muyBuenoIdx >= 0)
+        {
+            annotations.Add(new RawWritingAnnotation(
+                Start: muyBuenoIdx,
+                Length: 9,
+                OriginalText: sourceText.Substring(muyBuenoIdx, 9),
+                Category: "style",
+                Replacement: "excelente",
+                Explanation: isUk
+                    ? "Для більш виразного стилю можна замінити базове «muy bueno» на «excelente» або «delicioso»."
+                    : "For richer style, consider upgrading basic 'muy bueno' to 'excelente' or 'delicioso'."));
+        }
+
+        var penalty = Math.Min(30, annotations.Count * 8);
+        var overall = Math.Max(65, 94 - penalty);
+        var grammar = Math.Max(60, 95 - annotations.Count(a => a.Category == "grammar") * 12);
+        var spelling = Math.Max(70, 95 - annotations.Count(a => a.Category == "spelling") * 10);
+
+        return new WritingCoachAgentOutput(
+            CorrectedText: corrected,
+            OverallScore: overall,
+            GrammarScore: grammar,
+            VocabularyScore: 86,
+            CoherenceScore: 88,
+            StyleScore: spelling,
+            SummaryFeedback: annotations.Count > 0
+                ? (isUk
+                    ? $"Гарна робота! Текст зрозумілий і логічний. Я знайшов {annotations.Count} фрагмент(и), які варто підправити — натисніть на підсвічені слова, щоб побачити пояснення."
+                    : $"Nice work! Your message is clear and easy to follow. I found {annotations.Count} span(s) to improve — click any highlighted fragment to view the explanation.")
+                : (isUk
+                    ? "Чудовий текст іспанською! Граматика та орфографія виглядають дуже впевнено."
+                    : "Great Spanish writing! Your grammar and spelling look very solid."),
+            Annotations: annotations);
     }
 
     private static TranslationAgentOutput BuildDeterministicTranslation(

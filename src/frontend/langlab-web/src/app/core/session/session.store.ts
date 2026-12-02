@@ -131,8 +131,10 @@ export const SessionStore = signalStore(
         const admin = isAdmin();
         return (
           resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiTutor) ||
+          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiRoleplay) ||
           resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiTranslator) ||
-          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiExerciseGenerator)
+          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiExerciseGenerator) ||
+          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiWritingReview)
         );
       }),
       hasSrsFlashcards: computed(() =>

@@ -20,7 +20,8 @@ export type UiIconName =
   | 'edit'
   | 'refresh'
   | 'x'
-  | 'book-open';
+  | 'book-open'
+  | 'users';
 
 @Component({
   selector: 'll-icon',
@@ -125,6 +126,12 @@ export type UiIconName =
         @case ('book-open') {
           <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
           <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        }
+        @case ('users') {
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         }
       }
     </svg>
