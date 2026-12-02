@@ -1,0 +1,178 @@
+import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { StudentProgressStore } from '../../../core/progress/student-progress.store';
+import { SpeechService } from '../../../core/speech/speech.service';
+import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
+import {
+  CompleteSrsSessionResponse,
+  DueReviewCardDto,
+  DueReviewsQueueDto,
+  SrsRatingValue,
+} from '../../../core/vocabulary/vocabulary.models';
+import {
+  UiBadge,
+  UiButton,
+  UiCard,
+  UiProgressBar,
+  UiSpeakButton,
+  UiStateBox,
+} from '../../../shared/ui';
+
+type CardDisplayMode = 'classic' | 'cloze';
+
+@Component({
+  selector: 'll-vocabulary-flashcards-tab',
+  host: {
+    class: 'block',
+    '(window:keydown)': 'onKeyDown($event)',
+  },
+  imports: [
+    TranslatePipe,
+    UiBadge,
+    UiButton,
+    UiCard,
+    UiProgressBar,
+    UiSpeakButton,
+    UiStateBox,
+  ],
+  templateUrl: './vocabulary-flashcards-tab.html',
+})
+export class VocabularyFlashcardsTab {
+  private readonly vocabApi = inject(VocabularyApiService);
+  private readonly progressStore = inject(StudentProgressStore);
+  private readonly speech = inject(SpeechService);
+
+  readonly activeLanguage = input.required<string>();
+  readonly dueQueue = input<DueReviewsQueueDto | null>(null);
+  readonly loading = input(false);
+
+  readonly sessionCompleted = output<void>();
+  readonly switchToDictionary = output<void>();
+  readonly importStarterRequested = output<void>();
+  readonly errorOccurred = output<string>();
+
+  protected readonly cardMode = signal<CardDisplayMode>('classic');
+  protected readonly cardIndex = signal(0);
+  protected readonly cardFlipped = signal(false);
+  protected readonly ratingBusy = signal(false);
+  protected readonly reviewedInSession = signal(0);
+  protected readonly srsSessionDone = signal<CompleteSrsSessionResponse | null>(null);
+
+  private srsSessionKey = `srs-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  private srsStartedAt = Date.now();
+
+  protected readonly currentCard = computed<DueReviewCardDto | null>(() => {
+    const cards = this.dueQueue()?.cards ?? [];
+    const idx = this.cardIndex();
+    return idx >= 0 && idx < cards.length ? cards[idx] : null;
+  });
+
+  protected readonly srsProgressPercent = computed(() => {
+    const total = this.dueQueue()?.cards.length ?? 0;
+    if (total === 0) return 0;
+    return Math.min(100, Math.round((this.reviewedInSession() / total) * 100));
+  });
+
+  protected readonly speakableCardText = computed(() => {
+    const card = this.currentCard();
+    if (!card) return '';
+    return this.cardMode() === 'cloze' && card.example ? card.example : card.lemma;
+  });
+
+  protected flipCard(): void {
+    this.cardFlipped.update((v) => !v);
+  }
+
+  protected async rateCurrentCard(rating: SrsRatingValue): Promise<void> {
+    const card = this.currentCard();
+    const totalCards = this.dueQueue()?.cards.length ?? 0;
+    if (!card || this.ratingBusy()) return;
+
+    this.ratingBusy.set(true);
+    const reqId = `rev-${card.userWordId}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+    try {
+      await firstValueFrom(this.vocabApi.rateCard(card.userWordId, reqId, rating));
+      this.reviewedInSession.update((n) => n + 1);
+
+      const nextIndex = this.cardIndex() + 1;
+      this.cardFlipped.set(false);
+
+      if (nextIndex >= totalCards) {
+        const durationSec = Math.max(15, Math.round((Date.now() - this.srsStartedAt) / 1000));
+        const completed = await firstValueFrom(
+          this.vocabApi.completeSrsSession(
+            this.srsSessionKey,
+            this.reviewedInSession(),
+            durationSec,
+          ),
+        );
+        this.srsSessionDone.set(completed);
+        this.sessionCompleted.emit();
+        void this.progressStore.loadRewards(this.activeLanguage());
+      } else {
+        this.cardIndex.set(nextIndex);
+      }
+    } catch {
+      this.errorOccurred.emit('common.errorGeneric');
+    } finally {
+      this.ratingBusy.set(false);
+    }
+  }
+
+  protected restartQueue(): void {
+    this.cardIndex.set(0);
+    this.cardFlipped.set(false);
+    this.reviewedInSession.set(0);
+    this.srsSessionDone.set(null);
+    this.srsSessionKey = `srs-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    this.srsStartedAt = Date.now();
+    this.sessionCompleted.emit();
+  }
+
+  protected formatDaysInterval(days: number): string {
+    if (days < 1) {
+      return `${Math.max(1, Math.round(days * 24 * 60))} хв`;
+    }
+    return `${Math.round(days * 10) / 10} дн.`;
+  }
+
+  protected onKeyDown(event: KeyboardEvent): void {
+    if (this.srsSessionDone()) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA') return;
+
+    const card = this.currentCard();
+    if (!card) return;
+
+    if (event.code === 'Space') {
+      event.preventDefault();
+      this.flipCard();
+      return;
+    }
+
+    if (event.key.toLowerCase() === 'r') {
+      event.preventDefault();
+      const text = this.speakableCardText();
+      if (text) {
+        void this.speech.speak(text, 'es-ES');
+      }
+      return;
+    }
+
+    if (this.cardFlipped() && !this.ratingBusy()) {
+      const ratingMap: Record<string, SrsRatingValue> = {
+        '1': 'Again',
+        '2': 'Hard',
+        '3': 'Good',
+        '4': 'Easy',
+      };
+      const rating = ratingMap[event.key];
+      if (rating) {
+        event.preventDefault();
+        void this.rateCurrentCard(rating);
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+<section class="max-w-5xl mx-auto space-y-7 pb-8">
+  @if (errorMessage()) {
+    <ll-alert tone="error" [message]="errorMessage()! | t" />
+  }
+
+  @if (loading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (session(); as s) {
+    <!-- Celebration Banner -->
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#4F46E5] via-[#5B4FE9] to-[#7C3AED] text-white p-7 sm:p-8 shadow-md flex flex-wrap items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+          {{ ('practice.mode_' + s.mode) | t }}
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          <span lang="es">¡Práctica completada!</span> 🏆
+        </h1>
+        <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+          {{ 'practice.resultsSubtitle' | t : { correct: s.correctItems, total: s.totalItems } }}
+        </p>
+      </div>
+
+      <div class="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-lg font-extrabold">
+        <span aria-hidden="true">⚡</span>
+        <span>+{{ s.xpAwarded }} XP</span>
+      </div>
+    </div>
+
+    <!-- Score Ring + Session Summary -->
+    <div class="grid gap-6 md:grid-cols-12">
+      <div class="md:col-span-6">
+        <ll-card padding="lg">
+          <div class="flex items-center gap-6">
+            <ll-progress-ring
+              [percent]="s.scorePercent"
+              [size]="122"
+              [strokeWidth]="11"
+              [caption]="'practice.scoreCaption' | t"
+              [ariaLabel]="'practice.scoreCaption' | t"
+            />
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center gap-2">
+                <span aria-hidden="true">🎯</span>
+                <span class="text-[var(--color-text-secondary)]">{{ 'practice.accuracyLabel' | t }}:</span>
+                <strong class="text-[var(--color-text-primary)]">{{ s.correctItems }} / {{ s.totalItems }}</strong>
+              </div>
+              <div class="flex items-center gap-2">
+                <span aria-hidden="true">⚡</span>
+                <span class="text-[var(--color-text-secondary)]">{{ 'practice.xpEarnedLabel' | t }}:</span>
+                <ll-badge tone="primary">+{{ s.xpAwarded }} XP</ll-badge>
+              </div>
+              <div class="flex items-center gap-2">
+                <span aria-hidden="true">🔄</span>
+                <span class="text-[var(--color-text-secondary)]">{{ 'practice.mistakesLabel' | t }}:</span>
+                <strong class="text-[var(--color-text-primary)]">{{ missedItems().length }}</strong>
+              </div>
+            </div>
+          </div>
+        </ll-card>
+      </div>
+
+      <div class="md:col-span-6">
+        <ll-card padding="lg">
+          <div class="h-full flex flex-col justify-between space-y-4">
+            <div class="space-y-1.5">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                {{ 'practice.nextStepTitle' | t }}
+              </h2>
+              <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                {{ missedItems().length > 0 ? ('practice.retryErrorsDesc' | t) : ('practice.perfectScoreDesc' | t) }}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              @if (missedItems().length > 0) {
+                <ll-button [loading]="retrying()" (clicked)="onRetryErrors()">
+                  🔄 {{ 'practice.retryErrorsCta' | t : { count: missedItems().length } }}
+                </ll-button>
+              }
+              <ll-link to="/app/practice" [variant]="missedItems().length > 0 ? 'secondary' : 'primary'" size="md">
+                {{ 'practice.newPracticeCta' | t }}
+              </ll-link>
+              <ll-link to="/app/progress" variant="inline">
+                <span class="text-xs">{{ 'nav.progress' | t }} →</span>
+              </ll-link>
+            </div>
+          </div>
+        </ll-card>
+      </div>
+    </div>
+
+    <!-- Strengths & Mistakes Breakdown -->
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-3xl border border-[var(--color-success)]/30 bg-[var(--color-success-soft)] p-6 space-y-3">
+        <h2 class="text-base font-extrabold text-[var(--color-success)] flex items-center gap-2">
+          <span aria-hidden="true">✓</span>
+          <span>{{ 'practice.strengthsTitle' | t }} ({{ correctItems().length }})</span>
+        </h2>
+        @if (correctItems().length === 0) {
+          <p class="text-xs text-[var(--color-text-secondary)]">—</p>
+        } @else {
+          <ul class="space-y-2 text-xs sm:text-sm text-[var(--color-text-primary)]">
+            @for (it of correctItems(); track it.sessionItemId) {
+              <li class="flex items-start gap-2">
+                <span class="text-[var(--color-success)] font-bold" aria-hidden="true">✓</span>
+                <span>
+                  <strong>{{ it.prompt.topic || ('practice.mode_' + it.prompt.type.toLowerCase()) | t }}</strong>
+                  @if (it.lastFeedback?.canonicalAnswer; as canon) {
+                    @if (it.prompt.type === 'TrueFalse') {
+                      — <span>{{ canon === 'true' ? ('practice.trueOption' | t) : ('practice.falseOption' | t) }}</span>
+                    } @else {
+                      — <span lang="es">{{ canon }}</span>
+                    }
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="rounded-3xl border border-[#F5A623]/30 bg-[var(--color-accent-warm-soft)] p-6 space-y-3">
+        <h2 class="text-base font-extrabold text-[var(--color-accent-warm-text)] flex items-center gap-2">
+          <span aria-hidden="true">🎯</span>
+          <span>{{ 'practice.areasToImproveTitle' | t }} ({{ missedItems().length }})</span>
+        </h2>
+        @if (missedItems().length === 0) {
+          <p class="text-xs sm:text-sm text-[var(--color-text-primary)]">
+            {{ 'practice.noMistakesMessage' | t }}
+          </p>
+        } @else {
+          <ul class="space-y-3 text-xs sm:text-sm text-[var(--color-text-primary)]">
+            @for (it of missedItems(); track it.sessionItemId) {
+              <li class="rounded-xl bg-[var(--color-surface-card)]/80 p-3 space-y-1">
+                <div class="font-bold">{{ it.prompt.prompt }}</div>
+                @if (it.lastFeedback?.canonicalAnswer; as canon) {
+                  <div class="text-xs text-[var(--color-text-secondary)]">
+                    {{ 'practice.canonicalAnswerLabel' | t }}:
+                    @if (it.prompt.type === 'TrueFalse') {
+                      <strong class="text-[var(--color-text-primary)]">{{ canon === 'true' ? ('practice.trueOption' | t) : ('practice.falseOption' | t) }}</strong>
+                    } @else {
+                      <strong lang="es" class="text-[var(--color-text-primary)]">{{ canon }}</strong>
+                    }
+                  </div>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  }
+</section>

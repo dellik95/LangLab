@@ -1,0 +1,125 @@
+<section class="max-w-5xl mx-auto space-y-7 pb-10">
+  <ll-page-header [title]="'ux.mistakesPageTitle' | t" [subtitle]="'ux.mistakesPageSubtitle' | t">
+    <ll-icon headerIcon name="target" [size]="22" />
+
+    <div headerActions class="flex flex-wrap items-center gap-2.5">
+      <ll-link to="/app/practice" variant="secondary" size="sm">
+        ← {{ 'nav.practice' | t }}
+      </ll-link>
+      @if ((queue()?.activePracticeCount ?? 0) > 0) {
+        <ll-button
+          variant="primary"
+          size="sm"
+          [loading]="starting()"
+          (clicked)="startMicroSession()"
+        >
+          <ll-icon name="bolt" [size]="15" />
+          <span>{{ 'ux.startMicroSessionCta' | t }}</span>
+        </ll-button>
+      }
+    </div>
+  </ll-page-header>
+
+  @if (errorMessage(); as errKey) {
+    <ll-alert tone="error" [message]="errKey | t" />
+  }
+
+  @if (queueResource.isLoading() && !queue()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (queueResource.error() && !queue()) {
+    <ll-state-box kind="error" [title]="'common.errorGeneric' | t" />
+  } @else if (queue(); as data) {
+    <!-- KPI Row with custom SVGs -->
+    <div class="grid gap-4 sm:grid-cols-3">
+      <ll-stat-card
+        [value]="'' + data.activeCount"
+        [label]="'ux.mistakesActiveLabel' | t"
+        tone="warm"
+      >
+        <ll-icon statIcon name="flame" [size]="20" />
+      </ll-stat-card>
+
+      <ll-stat-card
+        [value]="'' + data.activePracticeCount"
+        [label]="'ux.mistakesPracticeLabel' | t"
+        tone="primary"
+      >
+        <ll-icon statIcon name="edit" [size]="20" />
+      </ll-stat-card>
+
+      <ll-stat-card
+        [value]="'' + data.masteredCount"
+        [label]="'ux.mistakesMasteredLabel' | t"
+        tone="success"
+      >
+        <ll-icon statIcon name="check" [size]="20" />
+      </ll-stat-card>
+    </div>
+
+    @if (data.items.length === 0) {
+      <ll-state-box
+        kind="empty"
+        [title]="'ux.mistakesEmptyTitle' | t"
+        [description]="'ux.mistakesEmptyDesc' | t"
+      >
+        <ll-link to="/app/practice" variant="primary" size="md">
+          {{ 'practice.startMixedCta' | t }} →
+        </ll-link>
+      </ll-state-box>
+    } @else {
+      <div class="space-y-4">
+        @for (item of data.items; track item.id) {
+          <ll-card padding="md">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <ll-badge [tone]="item.sourceType === 'PracticeExercise' ? 'primary' : 'neutral'">
+                    {{ item.sourceType === 'PracticeExercise' ? ('nav.practice' | t) : ('vocab.tabFlashcards' | t) }}
+                  </ll-badge>
+                  <ll-badge tone="warm">
+                    ×{{ item.wrongCount }} {{ 'ux.mistakesWrongTimes' | t }}
+                  </ll-badge>
+                  <span class="text-[var(--color-text-secondary)]">
+                    {{ item.lastMistakeAtUtc | date : 'short' }}
+                  </span>
+                </div>
+
+                <p class="text-sm font-extrabold text-[var(--color-text-primary)]">
+                  {{ item.promptPreview }}
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 text-xs">
+                  <span class="inline-flex items-center gap-1 text-[var(--color-success-text)] font-bold">
+                    <ll-icon name="check" [size]="14" />
+                    <span>{{ 'ux.expectedLabel' | t }}: <span [attr.lang]="item.targetLanguage">{{ item.expectedAnswer }}</span></span>
+                  </span>
+                  @if (item.lastSubmittedAnswer) {
+                    <span class="inline-flex items-center gap-1 text-[var(--color-danger)] font-semibold">
+                      <ll-icon name="x" [size]="14" />
+                      <span>{{ 'ux.lastAttemptLabel' | t }}: {{ item.lastSubmittedAnswer }}</span>
+                    </span>
+                  }
+                </div>
+              </div>
+
+              <div class="w-40 shrink-0 space-y-1">
+                <ll-progress-bar
+                  [percent]="(item.consecutiveCorrectCount / item.requiredCorrectCount) * 100"
+                  tone="success"
+                  [label]="'ux.masteryStreakLabel' | t"
+                  [valueText]="item.consecutiveCorrectCount + ' / ' + item.requiredCorrectCount"
+                  [ariaLabel]="'ux.masteryStreakLabel' | t"
+                />
+                @if (item.sourceType === 'SrsCard') {
+                  <ll-link to="/app/vocabulary" variant="inline">
+                    <span class="text-[11px]">{{ 'vocab.tabFlashcards' | t }} →</span>
+                  </ll-link>
+                }
+              </div>
+            </div>
+          </ll-card>
+        }
+      </div>
+    }
+  }
+</section>

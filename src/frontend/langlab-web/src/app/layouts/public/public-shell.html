@@ -1,0 +1,77 @@
+<div class="min-h-screen flex flex-col bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
+  >
+    {{ 'common.skipToContent' | t }}
+  </a>
+
+  <header class="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-surface-card)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 h-18 flex items-center justify-between gap-4">
+      <ll-brand-logo link="/" (navigated)="closeMenu()" />
+
+      <nav [attr.aria-label]="'nav.home' | t" class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <ll-link to="/" variant="nav" [exact]="true">{{ 'nav.home' | t }}</ll-link>
+        <ll-link to="/" fragment="features" variant="nav">{{ 'nav.features' | t }}</ll-link>
+        <ll-link to="/courses" variant="nav">{{ 'nav.courses' | t }}</ll-link>
+        <ll-link to="/pricing" variant="nav">{{ 'nav.pricing' | t }}</ll-link>
+        <ll-link to="/legal/privacy" variant="nav">{{ 'nav.about' | t }}</ll-link>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-2.5 text-sm font-medium">
+        <ll-theme-switcher />
+        <ll-locale-switcher />
+        @if (session.isAuthenticated()) {
+          <ll-link to="/app" variant="primary" size="md">{{ 'nav.dashboard' | t }}</ll-link>
+        } @else {
+          <ll-link to="/auth/login" variant="outline" size="md">{{ 'nav.login' | t }}</ll-link>
+          <ll-link to="/auth/register" variant="primary" size="md">{{ 'nav.register' | t }}</ll-link>
+        }
+      </div>
+
+      <div class="flex md:hidden items-center gap-2">
+        <ll-theme-switcher />
+        <ll-locale-switcher />
+        <button
+          type="button"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-controls="public-mobile-nav"
+          (click)="toggleMenu()"
+          class="rounded-xl border border-[var(--color-border)] px-3 py-1.5 text-sm font-semibold text-[var(--color-text-primary)] cursor-pointer"
+        >
+          {{ 'nav.menu' | t }}
+        </button>
+      </div>
+    </div>
+
+    @if (mobileMenuOpen()) {
+      <nav
+        id="public-mobile-nav"
+        [attr.aria-label]="'nav.menu' | t"
+        class="md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 flex flex-col gap-2 text-sm font-medium"
+      >
+        <ll-link to="/courses" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.courses' | t }}</ll-link>
+        @if (session.isAuthenticated()) {
+          <ll-link to="/app" variant="primary" [fullWidth]="true" (navigated)="closeMenu()">{{ 'nav.dashboard' | t }}</ll-link>
+        } @else {
+          <ll-link to="/auth/login" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.login' | t }}</ll-link>
+          <ll-link to="/auth/register" variant="primary" [fullWidth]="true" (navigated)="closeMenu()">{{ 'nav.register' | t }}</ll-link>
+        }
+      </nav>
+    }
+  </header>
+
+  <main id="main-content" class="flex-1">
+    <router-outlet />
+  </main>
+
+  <footer class="border-t border-[var(--color-border)] bg-[var(--color-surface-card)]">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-text-secondary)]">
+      <p>{{ 'brand.name' | t }} · {{ 'brand.tagline' | t }}</p>
+      <div class="flex items-center gap-4">
+        <ll-link to="/legal/privacy" variant="inline">{{ 'nav.privacy' | t }}</ll-link>
+        <ll-link to="/legal/terms" variant="inline">{{ 'nav.terms' | t }}</ll-link>
+      </div>
+    </div>
+  </footer>
+</div>

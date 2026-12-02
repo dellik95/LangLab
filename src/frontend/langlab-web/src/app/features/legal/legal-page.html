@@ -1,0 +1,35 @@
+<article class="max-w-3xl mx-auto px-4 py-12 space-y-6">
+  @if (documentType() === 'privacy') {
+    <header class="space-y-2">
+      <h1 class="text-3xl font-bold text-[var(--color-text-primary)]">{{ 'legal.privacyTitle' | t }}</h1>
+      <p class="text-xs font-medium text-[var(--color-text-secondary)]">{{ 'legal.privacyUpdated' | t }}</p>
+    </header>
+    <ll-card>
+      <div class="space-y-4 text-sm leading-relaxed text-[var(--color-text-primary)]">
+        <p>{{ 'legal.privacySummary' | t }}</p>
+        <h2 class="text-base font-bold">{{ 'legal.privacyProcessorsTitle' | t }}</h2>
+        <p class="text-[var(--color-text-secondary)]">{{ 'legal.privacyProcessorsBody' | t }}</p>
+        <h2 class="text-base font-bold">{{ 'legal.privacyRetentionTitle' | t }}</h2>
+        <p class="text-[var(--color-text-secondary)]">{{ 'legal.privacyRetentionBody' | t }}</p>
+        <h2 class="text-base font-bold">{{ 'legal.privacyCookiesTitle' | t }}</h2>
+        <p class="text-[var(--color-text-secondary)]">{{ 'legal.privacyCookiesBody' | t }}</p>
+        <h2 class="text-base font-bold">{{ 'legal.privacyContactTitle' | t }}</h2>
+        <p class="text-[var(--color-text-secondary)]">{{ 'legal.privacyContactBody' | t }}</p>
+      </div>
+    </ll-card>
+  } @else {
+    <header class="space-y-2">
+      <h1 class="text-3xl font-bold text-[var(--color-text-primary)]">{{ 'legal.termsTitle' | t }}</h1>
+      <p class="text-xs font-medium text-[var(--color-text-secondary)]">{{ 'legal.termsUpdated' | t }}</p>
+    </header>
+    <ll-card>
+      <div class="space-y-4 text-sm leading-relaxed text-[var(--color-text-primary)]">
+        <p>{{ 'legal.termsSummary' | t }}</p>
+        <h2 class="text-base font-bold">{{ 'legal.termsAccountTitle' | t }}</h2>
+        <p class="text-[var(--color-text-secondary)]">{{ 'legal.termsAccountBody' | t }}</p>
+        <h2 class="text-base font-bold">{{ 'legal.termsContentTitle' | t }}</h2>
+        <p class="text-[var(--color-text-secondary)]">{{ 'legal.termsContentBody' | t }}</p>
+      </div>
+    </ll-card>
+  }
+</article>
