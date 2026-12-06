@@ -8,6 +8,7 @@ import { LessonLexemeItemDto } from '../../core/vocabulary/vocabulary.models';
 import {
   UiAlert,
   UiButton,
+  UiIcon,
   UiPageHeader,
   UiStatCard,
   UiTabItem,
@@ -23,6 +24,7 @@ import { VocabularyListsTab } from './components/vocabulary-lists-tab';
     TranslatePipe,
     UiAlert,
     UiButton,
+    UiIcon,
     UiPageHeader,
     UiStatCard,
     UiTabs,

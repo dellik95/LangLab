@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, effect, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
@@ -11,7 +11,7 @@ import { UiAppShell, UiIcon, UiLink, UiWordContextMenu, WordContextMenuService }
   host: {
     '(contextmenu)': 'onHostContextMenu($event)',
   },
-  imports: [RouterLink, TranslatePipe, UiAppShell, UiIcon, UiLink, UiWordContextMenu],
+  imports: [RouterLink, RouterLinkActive, TranslatePipe, UiAppShell, UiIcon, UiLink, UiWordContextMenu],
   templateUrl: './student-shell.html',
 })
 export class StudentShell {
