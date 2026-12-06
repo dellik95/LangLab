@@ -71,7 +71,8 @@
     "aiGenerator": "Exercise Generator",
     "community": "Leaderboards",
     "teams": "Teams",
-    "adminSystemOps": "System & Ops"
+    "adminSystemOps": "System & Ops",
+    "offline": "Offline Mode"
   },
   "landing": {
     "badge": "Launching with Spanish (ES) · UK / EN Interface",
@@ -1466,6 +1467,22 @@
     "featureFlagsTitle": "Platform Feature Flags",
     "systemSettingsTitle": "Versioned System Settings",
     "mediaSizeKpi": "Media Storage",
-    "auditEntriesKpi": "Audit Entries"
+    "auditEntriesKpi": "Audit Entries",
+    "offlineTitle": "Offline Courses & Sync (PWA)",
+    "offlineSubtitle": "Download published courses into user-scoped IndexedDB, study without internet, and sync progress idempotently.",
+    "statusOnline": "Online",
+    "statusOffline": "Offline",
+    "syncNowBtn": "Sync Now",
+    "downloadedCoursesKpi": "Downloaded Courses",
+    "cachedLessonsKpi": "Cached Lessons",
+    "pendingQueueKpi": "Queued Actions",
+    "lastSyncReportTitle": "Latest Sync Report",
+    "replayIdempotencyBtn": "Replay Batch (Duplicate check)",
+    "downloadedPackagesTitle": "Downloaded Course Packages (IndexedDB)",
+    "markOfflineDoneBtn": "Complete Offline",
+    "noOfflinePackagesHint": "No downloaded courses yet. Pick a course below to save it for offline study.",
+    "availableForOfflineTitle": "Available Courses for Download",
+    "downloadOfflineBtn": "Download Offline",
+    "redownloadBtn": "Refresh Package"
   }
 }

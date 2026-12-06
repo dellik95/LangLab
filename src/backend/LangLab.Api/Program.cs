@@ -145,6 +145,7 @@ app.MapTeamEndpoints();
 app.MapLeaderboardEndpoints();
 app.MapMfaAndExternalAuthEndpoints();
 app.MapAdminSystemOpsEndpoints();
+app.MapOfflineEndpoints();
 app.MapBillingEndpoints();
 app.MapNotificationEndpoints();
 app.MapPublicDemoEndpoints();
