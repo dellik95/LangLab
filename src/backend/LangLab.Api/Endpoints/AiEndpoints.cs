@@ -1,4 +1,5 @@
 using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Placement;
 using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Speaking;
@@ -58,6 +59,10 @@ public static class AiEndpoints
     public const string SpeechAttemptsRoute = "/api/ai/speech-attempts";
     public const string SpeechAttemptByIdRoute = "/api/ai/speech-attempts/{id:guid}";
     public const string SpeechAttemptAudioRoute = "/api/ai/speech-attempts/{id:guid}/audio";
+
+    // Onboarding AI Placement Test
+    public const string PlacementTestRoute = "/api/ai/placement-test";
+    public const string PlacementEvaluateRoute = "/api/ai/placement-test/evaluate";
 
     public static IEndpointRouteBuilder MapAiEndpoints(this IEndpointRouteBuilder app)
     {
@@ -902,6 +907,48 @@ public static class AiEndpoints
         .Produces<SpeechAttemptDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status403Forbidden)
         .ProducesProblem(StatusCodes.Status404NotFound);
+
+        // --- Onboarding AI Placement Test (available to every authenticated learner) ---
+
+        app.MapGet(PlacementTestRoute, (
+            string? targetLanguage,
+            string? instructionLocale,
+            ICurrentUser currentUser,
+            AiPlacementHandler handler) =>
+        {
+            if (currentUser.UserId is null)
+            {
+                return Results.Unauthorized();
+            }
+
+            return Results.Ok(handler.GetTest(targetLanguage, instructionLocale));
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .WithName("GetAiPlacementTest")
+        .WithTags(ApiTags.Ai)
+        .Produces<PlacementTestDto>(StatusCodes.Status200OK);
+
+        app.MapPost(PlacementEvaluateRoute, async (
+            EvaluatePlacementRequest request,
+            ICurrentUser currentUser,
+            AiPlacementHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
+            var outcome = await handler.EvaluateAsync(userId, request, traceId, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .WithName("EvaluateAiPlacementTest")
+        .WithTags(ApiTags.Ai)
+        .Produces<PlacementEvaluationResultDto>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status400BadRequest);
 
         return app;
     }

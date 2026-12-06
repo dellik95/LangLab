@@ -22,58 +22,185 @@
     }
   </div>
 
-  <div class="grid gap-3 sm:grid-cols-2">
-    <!-- Left Column: Spanish -->
-    <div class="space-y-2">
-      @for (item of pairs(); track item.id) {
-        <button
-          type="button"
-          [disabled]="matchedIds().has(item.id)"
-          (click)="selectLeft(item)"
-          class="w-full text-left rounded-xl border px-3.5 py-2.5 text-sm font-bold transition-all flex items-center justify-between gap-2 cursor-pointer disabled:cursor-default"
-          [class.border-[var(--color-success)]]="matchedIds().has(item.id)"
-          [class.bg-[var(--color-success-soft)]]="matchedIds().has(item.id)"
-          [class.text-[var(--color-success)]]="matchedIds().has(item.id)"
-          [class.border-[var(--color-danger)]]="wrongPair()?.left === item.id"
-          [class.bg-[var(--color-danger-soft)]]="wrongPair()?.left === item.id"
-          [class.border-[var(--color-primary)]]="selectedLeftId() === item.id && wrongPair()?.left !== item.id"
-          [class.bg-[var(--color-primary-soft)]]="selectedLeftId() === item.id && wrongPair()?.left !== item.id"
-          [class.text-[var(--color-primary)]]="selectedLeftId() === item.id && wrongPair()?.left !== item.id"
-          [class.border-[var(--color-border)]]="!matchedIds().has(item.id) && selectedLeftId() !== item.id && wrongPair()?.left !== item.id"
-          [class.bg-[var(--color-surface-card)]]="!matchedIds().has(item.id) && selectedLeftId() !== item.id && wrongPair()?.left !== item.id"
-          [class.text-[var(--color-text-primary)]]="!matchedIds().has(item.id) && selectedLeftId() !== item.id && wrongPair()?.left !== item.id"
-          [class.hover:border-[var(--color-primary)]]="!matchedIds().has(item.id)"
+  <!-- Interactive Arrow Matching Board -->
+  <div
+    #boardEl
+    class="relative select-none"
+    [class.cursor-crosshair]="draggingLeftId() !== null"
+  >
+    <!-- SVG Curved Arrow Overlay -->
+    <svg
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
+    >
+      <defs>
+        <marker
+          id="ll-match-arrow-matched"
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
         >
-          <ll-target-text [targetLanguage]="targetLanguage()" class="truncate">{{ item.target }}</ll-target-text>
-          <span class="shrink-0 text-xs" aria-hidden="true">{{ matchedIds().has(item.id) ? '✓' : '🔊' }}</span>
-        </button>
-      }
-    </div>
+          <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--color-success)" />
+        </marker>
+        <marker
+          id="ll-match-arrow-draft"
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--color-primary)" />
+        </marker>
+        <marker
+          id="ll-match-arrow-wrong"
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--color-danger)" />
+        </marker>
+      </defs>
 
-    <!-- Right Column: Ukrainian (shuffled) -->
-    <div class="space-y-2">
-      @for (item of rightItems(); track item.id) {
-        <button
-          type="button"
-          [disabled]="matchedIds().has(item.id)"
-          (click)="selectRight(item)"
-          class="w-full text-left rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-all flex items-center justify-between gap-2 cursor-pointer disabled:cursor-default"
-          [class.border-[var(--color-success)]]="matchedIds().has(item.id)"
-          [class.bg-[var(--color-success-soft)]]="matchedIds().has(item.id)"
-          [class.text-[var(--color-success)]]="matchedIds().has(item.id)"
-          [class.border-[var(--color-danger)]]="wrongPair()?.right === item.id"
-          [class.bg-[var(--color-danger-soft)]]="wrongPair()?.right === item.id"
-          [class.border-[var(--color-border)]]="!matchedIds().has(item.id) && wrongPair()?.right !== item.id"
-          [class.bg-[var(--color-surface-card)]]="!matchedIds().has(item.id) && wrongPair()?.right !== item.id"
-          [class.text-[var(--color-text-primary)]]="!matchedIds().has(item.id) && wrongPair()?.right !== item.id"
-          [class.hover:border-[var(--color-primary)]]="!matchedIds().has(item.id)"
-        >
-          <span class="truncate">{{ item.translation }}</span>
-          @if (matchedIds().has(item.id)) {
-            <span class="shrink-0 text-xs font-bold" aria-hidden="true">✓</span>
-          }
-        </button>
+      @for (arrow of arrows(); track arrow.key) {
+        <path
+          [attr.d]="arrow.path"
+          fill="none"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          [attr.stroke]="
+            arrow.kind === 'matched'
+              ? 'var(--color-success)'
+              : arrow.kind === 'wrong'
+                ? 'var(--color-danger)'
+                : 'var(--color-primary)'
+          "
+          [attr.stroke-dasharray]="arrow.kind === 'matched' ? null : '6 4'"
+          [attr.marker-end]="
+            arrow.kind === 'matched'
+              ? 'url(#ll-match-arrow-matched)'
+              : arrow.kind === 'wrong'
+                ? 'url(#ll-match-arrow-wrong)'
+                : 'url(#ll-match-arrow-draft)'
+          "
+        />
       }
+    </svg>
+
+    <div class="grid grid-cols-[1fr_3.5rem_1fr] sm:grid-cols-[1fr_5rem_1fr] items-stretch">
+      <!-- Left Column: Target Language (Spanish) -->
+      <div class="space-y-2.5 z-20">
+        @for (item of pairs(); track item.id) {
+          <div
+            class="relative flex items-center"
+            (pointerdown)="onLeftPointerDown(item, $event)"
+          >
+            <div
+              class="w-full rounded-xl border px-3 py-2.5 pr-5 text-sm font-bold transition-all flex items-center justify-between gap-2"
+              [class.border-[var(--color-success)]]="matchedIds().has(item.id)"
+              [class.bg-[var(--color-success-soft)]]="matchedIds().has(item.id)"
+              [class.text-[var(--color-success)]]="matchedIds().has(item.id)"
+              [class.border-[var(--color-danger)]]="wrongPair()?.left === item.id"
+              [class.bg-[var(--color-danger-soft)]]="wrongPair()?.left === item.id"
+              [class.border-[var(--color-primary)]]="selectedLeftId() === item.id && wrongPair()?.left !== item.id"
+              [class.bg-[var(--color-primary-soft)]]="selectedLeftId() === item.id && wrongPair()?.left !== item.id"
+              [class.text-[var(--color-primary)]]="selectedLeftId() === item.id && wrongPair()?.left !== item.id"
+              [class.border-[var(--color-border)]]="!matchedIds().has(item.id) && selectedLeftId() !== item.id && wrongPair()?.left !== item.id"
+              [class.bg-[var(--color-surface-card)]]="!matchedIds().has(item.id) && selectedLeftId() !== item.id && wrongPair()?.left !== item.id"
+              [class.text-[var(--color-text-primary)]]="!matchedIds().has(item.id) && selectedLeftId() !== item.id && wrongPair()?.left !== item.id"
+              [class.hover:border-[var(--color-primary)]]="!matchedIds().has(item.id)"
+            >
+              <button
+                type="button"
+                [disabled]="matchedIds().has(item.id)"
+                (click)="selectLeft(item)"
+                [attr.aria-pressed]="selectedLeftId() === item.id"
+                class="flex-1 min-w-0 text-left cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] rounded"
+              >
+                <ll-target-text [targetLanguage]="targetLanguage()" class="block truncate">{{ item.target }}</ll-target-text>
+              </button>
+
+              <button
+                type="button"
+                data-speak-btn="true"
+                (click)="onSpeakItem($event, item.target)"
+                [attr.aria-label]="('lesson.listen' | t) + ': ' + item.target"
+                class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-canvas)] text-xs cursor-pointer transition-colors"
+              >
+                🔊
+              </button>
+            </div>
+
+            <!-- Right-edge connector port dot -->
+            <span
+              [attr.data-left-port]="item.id"
+              aria-hidden="true"
+              class="absolute -right-1.5 h-3 w-3 rounded-full border-2 transition-transform"
+              [class.bg-[var(--color-success)]]="matchedIds().has(item.id)"
+              [class.border-[var(--color-success)]]="matchedIds().has(item.id)"
+              [class.bg-[var(--color-primary)]]="selectedLeftId() === item.id && !matchedIds().has(item.id)"
+              [class.border-[var(--color-primary)]]="selectedLeftId() === item.id && !matchedIds().has(item.id)"
+              [class.scale-125]="selectedLeftId() === item.id"
+              [class.bg-[var(--color-surface-card)]]="!matchedIds().has(item.id) && selectedLeftId() !== item.id"
+              [class.border-[var(--color-border)]]="!matchedIds().has(item.id) && selectedLeftId() !== item.id"
+            ></span>
+          </div>
+        }
+      </div>
+
+      <!-- Center Arrow Corridor -->
+      <div aria-hidden="true"></div>
+
+      <!-- Right Column: Translation (shuffled) -->
+      <div class="space-y-2.5 z-20">
+        @for (item of rightItems(); track item.id) {
+          <div class="relative flex items-center" [attr.data-right-id]="item.id">
+            <!-- Left-edge connector port dot -->
+            <span
+              [attr.data-right-port]="item.id"
+              aria-hidden="true"
+              class="absolute -left-1.5 h-3 w-3 rounded-full border-2 transition-transform"
+              [class.bg-[var(--color-success)]]="matchedIds().has(item.id)"
+              [class.border-[var(--color-success)]]="matchedIds().has(item.id)"
+              [class.bg-[var(--color-primary)]]="hoveredRightId() === item.id && !matchedIds().has(item.id)"
+              [class.border-[var(--color-primary)]]="hoveredRightId() === item.id && !matchedIds().has(item.id)"
+              [class.scale-125]="hoveredRightId() === item.id"
+              [class.bg-[var(--color-surface-card)]]="!matchedIds().has(item.id) && hoveredRightId() !== item.id"
+              [class.border-[var(--color-border)]]="!matchedIds().has(item.id) && hoveredRightId() !== item.id"
+            ></span>
+
+            <button
+              type="button"
+              [disabled]="matchedIds().has(item.id)"
+              (click)="selectRight(item)"
+              class="w-full text-left rounded-xl border pl-5 pr-3.5 py-2.5 text-sm font-medium transition-all flex items-center justify-between gap-2 cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
+              [class.border-[var(--color-success)]]="matchedIds().has(item.id)"
+              [class.bg-[var(--color-success-soft)]]="matchedIds().has(item.id)"
+              [class.text-[var(--color-success)]]="matchedIds().has(item.id)"
+              [class.border-[var(--color-danger)]]="wrongPair()?.right === item.id"
+              [class.bg-[var(--color-danger-soft)]]="wrongPair()?.right === item.id"
+              [class.border-[var(--color-primary)]]="hoveredRightId() === item.id && !matchedIds().has(item.id)"
+              [class.bg-[var(--color-primary-soft)]]="hoveredRightId() === item.id && !matchedIds().has(item.id)"
+              [class.border-[var(--color-border)]]="!matchedIds().has(item.id) && wrongPair()?.right !== item.id && hoveredRightId() !== item.id"
+              [class.bg-[var(--color-surface-card)]]="!matchedIds().has(item.id) && wrongPair()?.right !== item.id && hoveredRightId() !== item.id"
+              [class.text-[var(--color-text-primary)]]="!matchedIds().has(item.id) && wrongPair()?.right !== item.id && hoveredRightId() !== item.id"
+              [class.hover:border-[var(--color-primary)]]="!matchedIds().has(item.id)"
+            >
+              <span class="truncate">{{ item.translation }}</span>
+              @if (matchedIds().has(item.id)) {
+                <span class="shrink-0 text-xs font-bold" aria-hidden="true">✓</span>
+              }
+            </button>
+          </div>
+        }
+      </div>
     </div>
   </div>
 </div>
