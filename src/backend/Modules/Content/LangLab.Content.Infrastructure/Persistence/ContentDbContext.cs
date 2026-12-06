@@ -6,7 +6,9 @@ using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
+using LangLab.Content.Domain.Leaderboards;
 using LangLab.Content.Domain.Taxonomy;
+using LangLab.Content.Domain.Teams;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
@@ -57,6 +59,12 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<ContentTagLink> ContentTagLinks => Set<ContentTagLink>();
     public DbSet<ContentCategoryLink> ContentCategoryLinks => Set<ContentCategoryLink>();
     public DbSet<LocalizedText> LocalizedTexts => Set<LocalizedText>();
+    public DbSet<Team> Teams => Set<Team>();
+    public DbSet<TeamMember> TeamMembers => Set<TeamMember>();
+    public DbSet<TeamInvitation> TeamInvitations => Set<TeamInvitation>();
+    public DbSet<TeamCourseAssignment> TeamCourseAssignments => Set<TeamCourseAssignment>();
+    public DbSet<LeaderboardOptIn> LeaderboardOptIns => Set<LeaderboardOptIn>();
+    public DbSet<GroupChallenge> GroupChallenges => Set<GroupChallenge>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -798,6 +806,62 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.Locale).HasMaxLength(16).IsRequired();
             entity.Property(x => x.Value).HasMaxLength(2000).IsRequired();
             entity.HasIndex(x => new { x.EntityType, x.EntityId, x.Field, x.Locale }).IsUnique();
+        });
+
+        modelBuilder.Entity<Team>(entity =>
+        {
+            entity.ToTable("Teams");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Name).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(16).IsRequired();
+            entity.Property(x => x.RowVersion).IsRowVersion();
+            entity.HasIndex(x => x.OwnerUserId);
+        });
+
+        modelBuilder.Entity<TeamMember>(entity =>
+        {
+            entity.ToTable("TeamMembers");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.DisplayName).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.Email).HasMaxLength(256).IsRequired();
+            entity.Property(x => x.Role).HasMaxLength(24).IsRequired();
+            entity.HasIndex(x => new { x.TeamId, x.UserId }).IsUnique().HasFilter("[RemovedAtUtc] IS NULL");
+            entity.HasIndex(x => x.UserId);
+        });
+
+        modelBuilder.Entity<TeamInvitation>(entity =>
+        {
+            entity.ToTable("TeamInvitations");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Email).HasMaxLength(256).IsRequired();
+            entity.Property(x => x.TokenHash).HasMaxLength(128).IsRequired();
+            entity.HasIndex(x => x.TokenHash).IsUnique();
+            entity.HasIndex(x => x.TeamId);
+        });
+
+        modelBuilder.Entity<TeamCourseAssignment>(entity =>
+        {
+            entity.ToTable("TeamCourseAssignments");
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => new { x.TeamId, x.CourseId }).IsUnique();
+        });
+
+        modelBuilder.Entity<LeaderboardOptIn>(entity =>
+        {
+            entity.ToTable("LeaderboardOptIns");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(16).IsRequired();
+            entity.Property(x => x.PublicAlias).HasMaxLength(60).IsRequired();
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage }).IsUnique();
+        });
+
+        modelBuilder.Entity<GroupChallenge>(entity =>
+        {
+            entity.ToTable("GroupChallenges");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Title).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.Metric).HasMaxLength(24).IsRequired();
+            entity.HasIndex(x => x.TeamId);
         });
 
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);

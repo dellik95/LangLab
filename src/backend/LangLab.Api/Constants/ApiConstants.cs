@@ -35,6 +35,8 @@ public static class ApiTags
     public const string Billing = "Billing";
     public const string Notifications = "Notifications";
     public const string PublicDemo = "PublicDemo";
+    public const string Teams = "Teams";
+    public const string Community = "Community";
 }
 
 public static class HealthStatusValues
