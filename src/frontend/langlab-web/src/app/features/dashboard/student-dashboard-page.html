@@ -342,7 +342,15 @@
             class="group rounded-2xl ll-surface-card ll-surface-interactive p-5 space-y-3.5"
           >
             <div class="flex items-center justify-between gap-3">
-              <ll-badge tone="primary">CEFR {{ course.levelCode }}</ll-badge>
+              <div class="flex items-center gap-1.5">
+                <ll-badge tone="primary">CEFR {{ course.levelCode }}</ll-badge>
+                @if (offlineStorage.downloadedCourseIds().has(course.courseId)) {
+                  <ll-badge tone="success">
+                    <ll-icon name="cloud-check" [size]="11" />
+                    <span>{{ 'm4.offlineBadge' | t }}</span>
+                  </ll-badge>
+                }
+              </div>
               <span class="text-xs font-bold tabular-nums text-[var(--color-text-secondary)]">
                 {{ course.completedLessons }} / {{ course.totalLessons }} {{ 'progress.lessonsShort' | t }}
               </span>

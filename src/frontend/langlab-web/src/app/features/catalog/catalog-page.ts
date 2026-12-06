@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { OfflineStorageService } from '../../core/offline/offline-storage.service';
 import { CourseProgressItemDto } from '../../core/progress/progress.models';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
@@ -13,6 +14,7 @@ import {
   CourseCardData,
   PillOption,
   TargetLanguageSelector,
+  UiAlert,
   UiBadge,
   UiButton,
   UiCourseCard,
@@ -80,6 +82,7 @@ const UPCOMING_COURSES: readonly UpcomingCoursePreview[] = [
     NgOptimizedImage,
     TargetLanguageSelector,
     TranslatePipe,
+    UiAlert,
     UiBadge,
     UiButton,
     UiCourseCard,
@@ -96,6 +99,7 @@ export class CatalogPage {
   private readonly i18n = inject(I18nStore);
   protected readonly session = inject(SessionStore);
   private readonly progressStore = inject(StudentProgressStore);
+  protected readonly offlineStorage = inject(OfflineStorageService);
 
   private readonly queryParamMap = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
@@ -108,6 +112,8 @@ export class CatalogPage {
   protected readonly selectedLanguage = signal(this.route.snapshot.queryParamMap.get('language') ?? '');
   protected readonly page = signal(Math.max(1, Number(this.route.snapshot.queryParamMap.get('page')) || 1));
   protected readonly viewMode = signal<'grid' | 'list'>('grid');
+  protected readonly offlineOnly = signal(false);
+  protected readonly loadedFromOfflineCache = signal(false);
   protected readonly upcomingCourses = UPCOMING_COURSES;
 
   constructor() {
@@ -182,11 +188,76 @@ export class CatalogPage {
       levelCode: this.selectedLevel().trim() || null,
       page: this.page(),
       pageSize: CATALOG_PAGE_SIZE,
+      isOnline: this.offlineStorage.isOnline(),
     }),
-    loader: ({ params }) => firstValueFrom(this.api.queryCourses(params)),
+    loader: async ({ params }) => {
+      const loadOfflineFallback = async () => {
+        const userId = this.session.user()?.id;
+        if (!userId || !this.session.hasOfflineAccess()) {
+          return null;
+        }
+        const pkgs = await this.offlineStorage.listPackagesForUser(userId);
+        let cards = this.offlineStorage.buildCatalogCardsFromPackages(pkgs);
+        if (params.search) {
+          const needle = params.search.toLowerCase();
+          cards = cards.filter(
+            (c) =>
+              c.title.toLowerCase().includes(needle) ||
+              c.summary.toLowerCase().includes(needle),
+          );
+        }
+        if (params.levelCode) {
+          cards = cards.filter((c) => c.levelCode.toUpperCase() === params.levelCode!.toUpperCase());
+        }
+        if (params.targetLanguage) {
+          cards = cards.filter(
+            (c) => c.targetLanguage.toLowerCase() === params.targetLanguage!.toLowerCase(),
+          );
+        }
+        this.loadedFromOfflineCache.set(true);
+        return {
+          items: cards,
+          page: 1,
+          pageSize: CATALOG_PAGE_SIZE,
+          totalCount: cards.length,
+          totalPages: 1,
+        };
+      };
+
+      if (!params.isOnline) {
+        const fallback = await loadOfflineFallback();
+        if (fallback) return fallback;
+      }
+
+      try {
+        const res = await firstValueFrom(
+          this.api.queryCourses({
+            search: params.search,
+            targetLanguage: params.targetLanguage,
+            instructionLocale: params.instructionLocale,
+            levelCode: params.levelCode,
+            page: params.page,
+            pageSize: params.pageSize,
+          }),
+        );
+        this.loadedFromOfflineCache.set(false);
+        return res;
+      } catch (err) {
+        const fallback = await loadOfflineFallback();
+        if (fallback) return fallback;
+        throw err;
+      }
+    },
   });
 
-  protected readonly items = computed(() => this.coursesResource.value()?.items ?? []);
+  protected readonly items = computed(() => {
+    const all = this.coursesResource.value()?.items ?? [];
+    if (this.offlineOnly() && !this.loadedFromOfflineCache()) {
+      const downloaded = this.offlineStorage.downloadedCourseIds();
+      return all.filter((c) => downloaded.has(c.id));
+    }
+    return all;
+  });
   protected readonly totalModules = computed(() =>
     this.items().reduce((acc, c) => acc + c.moduleCount, 0),
   );
@@ -198,7 +269,8 @@ export class CatalogPage {
     () =>
       this.searchText().trim().length > 0 ||
       this.selectedLevel().length > 0 ||
-      this.selectedLanguage().length > 0,
+      this.selectedLanguage().length > 0 ||
+      this.offlineOnly(),
   );
 
   protected onSearchInput(event: Event): void {
@@ -223,8 +295,14 @@ export class CatalogPage {
     this.searchText.set('');
     this.selectedLevel.set('');
     this.selectedLanguage.set('');
+    this.offlineOnly.set(false);
     this.page.set(1);
     this.syncQueryParams();
+  }
+
+  protected toggleOfflineOnly(): void {
+    this.offlineOnly.update((v) => !v);
+    this.page.set(1);
   }
 
   protected goToPage(nextPage: number): void {

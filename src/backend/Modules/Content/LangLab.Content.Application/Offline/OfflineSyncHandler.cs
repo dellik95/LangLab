@@ -30,7 +30,11 @@ public sealed record OfflineCourseManifestDto(
     int ManifestVersion,
     string ChecksumSha256,
     DateTimeOffset GeneratedAtUtc,
-    IReadOnlyList<OfflineLessonPackageDto> Lessons);
+    IReadOnlyList<OfflineLessonPackageDto> Lessons,
+    string Summary = "",
+    string? CoverUrl = null,
+    string InstructionLocale = "uk",
+    string LevelScale = "CEFR");
 
 public sealed record OfflineSyncActionItem(
     string ClientEventId,
@@ -40,7 +44,9 @@ public sealed record OfflineSyncActionItem(
     bool IsCompleted,
     int ActiveDurationSec,
     int ExpectedRevisionNumber,
-    DateTimeOffset OccurredAtUtc);
+    DateTimeOffset OccurredAtUtc,
+    string? StateJson = null,
+    string? LastSectionId = null);
 
 public sealed record OfflineSyncBatchRequest(
     IReadOnlyList<OfflineSyncActionItem> Actions);
@@ -64,7 +70,11 @@ public sealed record OfflineCourseSourceData(
     string TargetLanguage,
     string LevelCode,
     bool IsPublished,
-    IReadOnlyList<OfflineLessonPackageDto> PublishedLessons);
+    IReadOnlyList<OfflineLessonPackageDto> PublishedLessons,
+    string Summary = "",
+    string? CoverUrl = null,
+    string InstructionLocale = "uk",
+    string LevelScale = "CEFR");
 
 public sealed record OfflineLessonCheckInfo(
     Guid LessonId,
@@ -78,7 +88,7 @@ public interface IOfflineSyncRepository
     Task<OfflineCourseSourceData?> LoadCourseForManifestAsync(Guid courseId, CancellationToken ct);
     Task<OfflineSyncEvent?> FindSyncEventAsync(Guid userId, string clientEventId, CancellationToken ct);
     Task<OfflineLessonCheckInfo?> GetLessonCheckInfoAsync(Guid lessonId, CancellationToken ct);
-    Task ApplyLessonProgressAsync(Guid userId, Guid lessonId, int progressPercent, bool isCompleted, int activeDurationSec, DateTimeOffset nowUtc, CancellationToken ct);
+    Task ApplyLessonProgressAsync(Guid userId, Guid lessonId, int progressPercent, bool isCompleted, int activeDurationSec, DateTimeOffset nowUtc, string? stateJson, string? lastSectionId, CancellationToken ct);
     Task AddSyncEventAsync(OfflineSyncEvent syncEvent, CancellationToken ct);
     Task SaveChangesAsync(CancellationToken ct);
 }
@@ -126,7 +136,11 @@ public sealed class OfflineSyncHandler(IOfflineSyncRepository repository, IClock
             manifestVersion,
             checksum,
             now,
-            source.PublishedLessons);
+            source.PublishedLessons,
+            source.Summary,
+            source.CoverUrl,
+            source.InstructionLocale,
+            source.LevelScale);
     }
 
     public async Task<Outcome<OfflineSyncBatchResponse>> SyncActionsAsync(
@@ -208,7 +222,16 @@ public sealed class OfflineSyncHandler(IOfflineSyncRepository repository, IClock
 
             var clampedPct = Math.Clamp(action.ProgressPercent, 0, 100);
             var clampedSec = Math.Clamp(action.ActiveDurationSec, 0, 7200);
-            await repository.ApplyLessonProgressAsync(userId, action.LessonId, clampedPct, action.IsCompleted || clampedPct >= 100, clampedSec, now, ct);
+            await repository.ApplyLessonProgressAsync(
+                userId,
+                action.LessonId,
+                clampedPct,
+                action.IsCompleted || clampedPct >= 100,
+                clampedSec,
+                now,
+                action.StateJson,
+                action.LastSectionId,
+                ct);
 
             var appliedEvent = OfflineSyncEvent.Create(userId, eventId, action.LessonId, action.Kind, "Applied", null, now);
             await repository.AddSyncEventAsync(appliedEvent, ct);

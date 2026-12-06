@@ -28,6 +28,7 @@ public static class OfflineEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
+        .RequireEntitlement(EntitlementKeys.MobileOffline)
         .WithTags(ApiTags.Catalog);
 
         app.MapPost(SyncRoute, async (
@@ -44,6 +45,7 @@ public static class OfflineEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
+        .RequireEntitlement(EntitlementKeys.MobileOffline)
         .WithTags(ApiTags.Catalog);
 
         return app;
