@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206161706_AddWave11TeamsAndLeaderboards";
+    public override string LastMigrationId => "20261206193148_AddWave13OfflineSyncEvents";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2336,6 +2336,50 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("LeaderboardOptIns", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Offline.OfflineSyncEvent", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ClientEventId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Kind")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<Guid>("LessonId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("ProcessedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Reason")
+                    .HasMaxLength(400)
+                    .HasColumnType("nvarchar(400)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ProcessedAtUtc");
+
+                b.HasIndex("UserId", "ClientEventId")
+                    .IsUnique();
+
+                b.ToTable("OfflineSyncEvents", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.ContentCategory", b =>

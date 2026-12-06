@@ -2,11 +2,13 @@ import { inject, Service } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, finalize, firstValueFrom, Observable, of, shareReplay, tap, throwError } from 'rxjs';
 import { AuthApiService } from '../auth/auth-api.service';
+import { OfflineStorageService } from '../offline/offline-storage.service';
 import { AuthSessionDto, SessionStore } from './session.store';
 
 @Service()
 export class SessionCoordinator {
   private readonly authApi = inject(AuthApiService);
+  private readonly offlineStorage = inject(OfflineStorageService);
   private readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);
 
@@ -47,6 +49,7 @@ export class SessionCoordinator {
     try {
       await firstValueFrom(this.authApi.logout().pipe(catchError(() => of(undefined))));
     } finally {
+      await this.offlineStorage.clearAllPrivateData();
       this.sessionStore.clearSession();
       await this.router.navigateByUrl('/auth/login');
     }
