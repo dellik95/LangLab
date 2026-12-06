@@ -70,7 +70,8 @@
     "aiStudyPlan": "План навчання",
     "aiGenerator": "Генератор вправ",
     "community": "Рейтинг і ліги",
-    "teams": "Команди"
+    "teams": "Команди",
+    "adminSystemOps": "Система та Ops"
   },
   "landing": {
     "badge": "Старт з іспанської (ES) · Інтерфейс UK / EN",
@@ -1442,6 +1443,29 @@
     "participantsKpi": "Учасників (opt-in)",
     "weeklyTab": "Тиждень",
     "monthlyTab": "Місяць",
-    "leaderboardEmptyHint": "Ще немає учасників, які увімкнули участь у рейтингу за цей період."
+    "leaderboardEmptyHint": "Ще немає учасників, які увімкнули участь у рейтингу за цей період.",
+    "mfaTitle": "Двофакторна автентифікація (TOTP MFA)",
+    "mfaSubtitle": "Захистіть акаунт 6-значним кодом з додатка-автентифікатора (RFC 6238) та 10 одноразовими резервними кодами.",
+    "mfaEnabledBadge": "2FA активна",
+    "mfaDisabledBadge": "2FA вимкнена",
+    "currentPasswordLabel": "Підтвердіть поточний пароль",
+    "mfaBeginEnrollBtn": "Налаштувати 2FA",
+    "mfaSecretStepLabel": "Секретний ключ (Base32) та URI для автентифікатора",
+    "totpCodeLabel": "6-значний код або резервний код",
+    "mfaConfirmBtn": "Підтвердити код",
+    "mfaRecoveryRemaining": "Залишилося одноразових резервних кодів",
+    "mfaDisableBtn": "Вимкнути 2FA",
+    "mfaRecoveryCodesTitle": "Збережіть одноразові резервні коди (показуються лише один раз)",
+    "mfaLoginPrompt": "Для цього акаунту увімкнено 2FA. Введіть 6-значний TOTP-код або один з резервних кодів.",
+    "oidcAccountsTitle": "Підключені зовнішні акаунти (OIDC)",
+    "oidcAccountsSubtitle": "Прив’яжіть Google або Microsoft з криптографічною перевіркою state і nonce.",
+    "systemOpsTitle": "Операційна консоль системи",
+    "systemOpsSubtitle": "Живий моніторинг залежностей, ідемпотентний повтор фонових завдань, фіче-флаги, секрети й аудит.",
+    "systemJobsTitle": "Фонові завдання та черги",
+    "retryJobBtn": "Повторити",
+    "featureFlagsTitle": "Фіче-флаги платформи",
+    "systemSettingsTitle": "Системні налаштування (з версіонуванням)",
+    "mediaSizeKpi": "Медіа-сховище",
+    "auditEntriesKpi": "Записів аудиту"
   }
 }

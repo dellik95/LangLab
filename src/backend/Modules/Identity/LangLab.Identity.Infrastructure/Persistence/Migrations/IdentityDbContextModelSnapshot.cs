@@ -16,7 +16,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206145216_AddWave9RemindersAndPushSubscriptions";
+    public override string LastMigrationId => "20261206162723_AddWave12MfaExternalLoginAndSystemOps";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -170,6 +170,209 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("OwnerId", "CreatedAtUtc");
 
                 b.ToTable("DataRequests", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.ExternalLogin", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Email")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.Property<string>("Issuer")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTimeOffset>("LinkedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Subject")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.HasIndex("Issuer", "Subject")
+                    .IsUnique();
+
+                b.ToTable("ExternalLogins", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.FeatureFlag", b =>
+            {
+                b.Property<string>("Key")
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(400)
+                    .HasColumnType("nvarchar(400)");
+
+                b.Property<bool>("Enabled")
+                    .HasColumnType("bit");
+
+                b.Property<string>("Scope")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("TargetLanguage")
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("UpdatedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Version")
+                    .HasColumnType("int");
+
+                b.HasKey("Key");
+
+                b.ToTable("FeatureFlags", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.MfaCredential", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("EnabledAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<bool>("IsEnabled")
+                    .HasColumnType("bit");
+
+                b.Property<string>("SecretBase32")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId")
+                    .IsUnique();
+
+                b.ToTable("MfaCredentials", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.MfaLoginChallenge", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ChallengeTokenHash")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<DateTimeOffset?>("ConsumedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("ExpiresAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<bool>("RememberMe")
+                    .HasColumnType("bit");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ChallengeTokenHash")
+                    .IsUnique();
+
+                b.ToTable("MfaLoginChallenges", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.MfaRecoveryCode", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("CodeHash")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<DateTimeOffset?>("UsedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "CodeHash");
+
+                b.ToTable("MfaRecoveryCodes", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.OidcAuthState", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("ConsumedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("ExpiresAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("FlowKind")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<Guid?>("InitiatingUserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Nonce")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Provider")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("State")
+                    .IsUnique();
+
+                b.ToTable("OidcAuthStates", "identity");
             });
 
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.PushSubscription", b =>
@@ -553,6 +756,92 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("UserId", "Purpose", "ConsumedAtUtc");
 
                 b.ToTable("SecurityTokens", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.SystemJobRun", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Attempt")
+                    .HasColumnType("int");
+
+                b.Property<string>("BusinessKey")
+                    .IsRequired()
+                    .HasMaxLength(160)
+                    .HasColumnType("nvarchar(160)");
+
+                b.Property<DateTimeOffset?>("CompletedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("ErrorMessage")
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.Property<string>("JobType")
+                    .IsRequired()
+                    .HasMaxLength(96)
+                    .HasColumnType("nvarchar(96)");
+
+                b.Property<string>("Queue")
+                    .IsRequired()
+                    .HasMaxLength(48)
+                    .HasColumnType("nvarchar(48)");
+
+                b.Property<DateTimeOffset>("StartedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("TraceId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("BusinessKey");
+
+                b.HasIndex("StartedAtUtc");
+
+                b.ToTable("SystemJobRuns", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.SystemSetting", b =>
+            {
+                b.Property<string>("Key")
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Category")
+                    .IsRequired()
+                    .HasMaxLength(48)
+                    .HasColumnType("nvarchar(48)");
+
+                b.Property<bool>("IsSecret")
+                    .HasColumnType("bit");
+
+                b.Property<string>("TypedValue")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("UpdatedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Version")
+                    .HasColumnType("int");
+
+                b.HasKey("Key");
+
+                b.ToTable("SystemSettings", "identity");
             });
 
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.User", b =>

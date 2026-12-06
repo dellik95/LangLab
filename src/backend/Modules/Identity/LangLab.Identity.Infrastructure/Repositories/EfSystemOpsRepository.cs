@@ -1,0 +1,44 @@
+using LangLab.Identity.Application.SystemOps;
+using LangLab.Identity.Domain.Entities;
+using LangLab.Identity.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace LangLab.Identity.Infrastructure.Repositories;
+
+public sealed class EfSystemOpsRepository(IdentityDbContext db) : ISystemOpsRepository
+{
+    public async Task<IReadOnlyList<SystemSetting>> ListSettingsAsync(CancellationToken ct) =>
+        await db.SystemSettings.OrderBy(s => s.Category).ThenBy(s => s.Key).ToListAsync(ct);
+
+    public Task<SystemSetting?> FindSettingAsync(string key, CancellationToken ct) =>
+        db.SystemSettings.FirstOrDefaultAsync(s => s.Key == key, ct);
+
+    public Task AddSettingAsync(SystemSetting setting, CancellationToken ct) =>
+        db.SystemSettings.AddAsync(setting, ct).AsTask();
+
+    public async Task<IReadOnlyList<FeatureFlag>> ListFeatureFlagsAsync(CancellationToken ct) =>
+        await db.FeatureFlags.OrderBy(f => f.Key).ToListAsync(ct);
+
+    public Task<FeatureFlag?> FindFeatureFlagAsync(string key, CancellationToken ct) =>
+        db.FeatureFlags.FirstOrDefaultAsync(f => f.Key == key, ct);
+
+    public Task AddFeatureFlagAsync(FeatureFlag flag, CancellationToken ct) =>
+        db.FeatureFlags.AddAsync(flag, ct).AsTask();
+
+    public async Task<IReadOnlyList<SystemJobRun>> ListJobRunsAsync(int limit, CancellationToken ct) =>
+        await db.SystemJobRuns.OrderByDescending(j => j.StartedAtUtc).Take(limit).ToListAsync(ct);
+
+    public Task<SystemJobRun?> FindJobRunAsync(Guid id, CancellationToken ct) =>
+        db.SystemJobRuns.FirstOrDefaultAsync(j => j.Id == id, ct);
+
+    public Task<bool> HasSucceededJobForBusinessKeyAsync(string businessKey, CancellationToken ct) =>
+        db.SystemJobRuns.AsNoTracking().AnyAsync(j => j.BusinessKey == businessKey && j.Status == "Succeeded", ct);
+
+    public Task AddJobRunAsync(SystemJobRun run, CancellationToken ct) =>
+        db.SystemJobRuns.AddAsync(run, ct).AsTask();
+
+    public Task AddAuditEntryAsync(AuditEntry entry, CancellationToken ct) =>
+        db.AuditEntries.AddAsync(entry, ct).AsTask();
+
+    public Task SaveChangesAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
+}

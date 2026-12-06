@@ -4,7 +4,9 @@ using LangLab.Identity.Application.PasswordRecovery;
 using LangLab.Identity.Application.Profile;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Reminders;
+using LangLab.Identity.Application.Security;
 using LangLab.Identity.Application.Sessions;
+using LangLab.Identity.Application.SystemOps;
 using LangLab.Identity.Application.Verification;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -28,6 +30,9 @@ public static class DependencyInjection
         services.AddScoped<AdminUsersHandler>();
         services.AddScoped<ProfileHandler>();
         services.AddScoped<RemindersHandler>();
+        services.AddScoped<MfaAndExternalLoginHandler>();
+        services.AddScoped<IMfaChallengeIssuer>(sp => sp.GetRequiredService<MfaAndExternalLoginHandler>());
+        services.AddScoped<SystemOpsHandler>();
         return services;
     }
 }
