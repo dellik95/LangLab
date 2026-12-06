@@ -120,33 +120,33 @@
     </ll-card>
   }
 
-  <!-- 2-Column Middle Row: Dimensional Continue Learning Hero (8 cols) + Tactile 7-Day Activity Chart (4 cols) -->
+  <!-- 2-Column Middle Row: Sunlit Terracotta Continue Learning Hero (8 cols) + Tactile 7-Day Activity Chart (4 cols) -->
   <div class="grid gap-5 lg:grid-cols-12 items-stretch">
-    <div class="lg:col-span-8 min-w-0 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#3730A3] via-[#5548E8] to-[#7C3AED] text-white ring-1 ring-inset ring-white/18 shadow-[0_18px_42px_-14px_rgba(79,70,229,0.52)] grid sm:grid-cols-12 items-stretch">
-      <!-- Ambient Decorative Glow Orbs -->
+    <div class="lg:col-span-8 min-w-0 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#B53720] via-[#CE4F24] to-[#E27B29] text-white ring-1 ring-inset ring-white/22 shadow-[0_18px_42px_-14px_rgba(181,55,32,0.46)] grid sm:grid-cols-12 items-stretch">
+      <!-- Ambient Golden Sunlight Glow Orbs -->
       <span
         aria-hidden="true"
-        class="pointer-events-none absolute -top-20 -left-16 h-56 w-56 rounded-full bg-[#38BDF8]/22 blur-3xl"
+        class="pointer-events-none absolute -top-20 -left-16 h-56 w-56 rounded-full bg-amber-200/26 blur-3xl"
       ></span>
       <span
         aria-hidden="true"
-        class="pointer-events-none absolute -bottom-24 left-1/3 h-60 w-60 rounded-full bg-[#F59E0B]/24 blur-3xl"
+        class="pointer-events-none absolute -bottom-24 left-1/3 h-60 w-60 rounded-full bg-yellow-300/22 blur-3xl"
       ></span>
 
       @if (progressStore.continueLearning(); as rec) {
         <div class="relative z-10 sm:col-span-7 p-5 sm:p-7 flex flex-col justify-center space-y-4">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/16 backdrop-blur-xs ring-1 ring-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/18 backdrop-blur-xs ring-1 ring-white/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
               <ll-icon name="play" [size]="11" />
               <span>{{ 'dashboard.continueLearning' | t }}</span>
             </span>
-            <span class="inline-block rounded-full bg-amber-400/25 text-amber-100 ring-1 ring-amber-300/35 px-2.5 py-1 text-[11px] font-extrabold">
+            <span class="inline-block rounded-full bg-amber-200/25 text-amber-50 ring-1 ring-amber-100/40 px-2.5 py-1 text-[11px] font-extrabold">
               {{ rec.courseLevelCode }}
             </span>
           </div>
 
           <div class="space-y-1.5">
-            <p class="text-xs font-semibold text-indigo-100/90">
+            <p class="text-xs font-semibold text-amber-100/95">
               {{ rec.courseTitle }} · {{ rec.moduleTitle }}
             </p>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
@@ -155,14 +155,14 @@
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs text-indigo-100">
+            <div class="flex items-center justify-between text-xs text-amber-50/95">
               <span>{{ 'lesson.courseProgressLabel' | t }}</span>
               <span class="font-extrabold tabular-nums text-white">
                 {{ rec.courseCompletedLessons }} / {{ rec.courseTotalLessons }} ({{ rec.courseProgressPercent }}%)
               </span>
             </div>
             <div
-              class="h-2.5 w-full rounded-full bg-black/22 ring-1 ring-inset ring-white/15 overflow-hidden"
+              class="h-2.5 w-full rounded-full bg-black/20 ring-1 ring-inset ring-white/20 overflow-hidden"
               role="progressbar"
               [attr.aria-valuenow]="rec.courseProgressPercent"
               aria-valuemin="0"
@@ -170,7 +170,7 @@
               [attr.aria-label]="'lesson.courseProgressLabel' | t"
             >
               <div
-                class="h-full rounded-full bg-gradient-to-r from-[#FDE68A] via-white to-white shadow-[0_0_12px_rgba(255,255,255,0.65)] transition-all duration-300"
+                class="h-full rounded-full bg-gradient-to-r from-[#FEF08A] via-white to-white shadow-[0_0_12px_rgba(255,255,255,0.7)] transition-all duration-300"
                 [style.width.%]="rec.courseProgressPercent"
               ></div>
             </div>
@@ -188,7 +188,7 @@
             </ll-link>
             <a
               [routerLink]="['/app/courses', rec.courseSlug]"
-              class="text-xs font-bold text-indigo-100 hover:text-white underline-offset-4 hover:underline transition-colors"
+              class="text-xs font-bold text-amber-50 hover:text-white underline-offset-4 hover:underline transition-colors"
             >
               {{ 'catalog.syllabusTitle' | t }}
             </a>
@@ -196,7 +196,7 @@
         </div>
       } @else {
         <div class="relative z-10 sm:col-span-7 p-5 sm:p-7 flex flex-col justify-center space-y-4">
-          <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/16 backdrop-blur-xs ring-1 ring-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+          <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/18 backdrop-blur-xs ring-1 ring-white/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
             <ll-icon name="compass" [size]="12" />
             <span>{{ 'dashboard.continueLearning' | t }}</span>
           </span>
@@ -204,7 +204,7 @@
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
               {{ 'catalog.title' | t }}
             </h2>
-            <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+            <p class="text-xs sm:text-sm text-amber-50/95 leading-relaxed">
               {{ 'landing.feature1Desc' | t }}
             </p>
           </div>
@@ -217,18 +217,17 @@
         </div>
       }
 
-      <div class="hidden sm:block sm:col-span-5 relative min-h-56 overflow-hidden">
-        <img
-          ngSrc="/images/onboarding-arch.jpg"
-          fill
-          priority
-          alt="Andalusian courtyard illustration"
-          class="object-cover rounded-l-[2.5rem]"
-        />
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#5E47EA]/60 to-transparent"
-        ></div>
+      <!-- Clean Inset Framed Andalusian Courtyard Artwork (zero dark corner seam!) -->
+      <div class="hidden sm:flex sm:col-span-5 relative z-10 p-3 sm:p-3.5 items-stretch">
+        <div class="relative w-full min-h-56 overflow-hidden rounded-2xl ring-1 ring-white/35 shadow-[0_12px_28px_-8px_rgba(67,20,7,0.45)]">
+          <img
+            ngSrc="/images/onboarding-arch.jpg"
+            fill
+            priority
+            alt="Andalusian courtyard illustration"
+            class="object-cover"
+          />
+        </div>
       </div>
     </div>
 
@@ -267,7 +266,7 @@
                   [class.bg-gradient-to-t]="bar.isToday || bar.goalMet"
                   [class.from-[var(--color-primary)]]="bar.isToday || bar.goalMet"
                   [class.to-[var(--color-primary-end)]]="bar.isToday || bar.goalMet"
-                  [class.shadow-[0_4px_12px_-2px_rgba(85,72,232,0.45)]]="bar.isToday"
+                  [class.shadow-[0_4px_12px_-2px_rgba(200,75,36,0.42)]]="bar.isToday"
                   [class.bg-[var(--color-primary-soft)]]="!bar.isToday && !bar.goalMet && bar.hasActivity"
                   [class.bg-[var(--color-surface-subtle)]]="!bar.hasActivity"
                 ></div>
