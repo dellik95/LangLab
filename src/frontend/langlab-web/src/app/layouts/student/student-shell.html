@@ -1,100 +1,101 @@
-<ll-app-shell brandLink="/app" [navAriaLabel]="'nav.dashboard' | t">
+<ll-app-shell brandLink="/app" [navAriaLabel]="'nav.dashboard' | t" [hasMobileBottomNav]="true">
+  <!-- Grouped, Cleanly Scannable Sidebar Navigation -->
   <ng-container sidebarNav>
-    <ll-link to="/app" variant="sidebar" [exact]="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        <polyline points="9 22 9 12 15 12 15 22" />
-      </svg>
-      <span>{{ 'nav.dashboard' | t }}</span>
-    </ll-link>
-
-    <ll-link to="/app/learning-path" variant="sidebar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
-        <line x1="8" y1="2" x2="8" y2="18" />
-        <line x1="16" y1="6" x2="16" y2="22" />
-      </svg>
-      <span>{{ 'nav.learningPath' | t }}</span>
-    </ll-link>
-
-    <ll-link to="/app/courses" variant="sidebar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-      </svg>
-      <span>{{ 'nav.courses' | t }}</span>
-    </ll-link>
-
-    <ll-link to="/app/practice" variant="sidebar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" />
-        <circle cx="12" cy="12" r="6" />
-        <circle cx="12" cy="12" r="2" />
-      </svg>
-      <span>{{ 'nav.practice' | t }}</span>
-    </ll-link>
-
-    @if (sessionStore.hasAnyAiEntitlement()) {
-      <ll-link to="/app/ai-tutor" variant="sidebar">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
-        </svg>
-        <span>{{ 'nav.aiTutor' | t }}</span>
+    <!-- Group 1: Learning -->
+    <div class="space-y-1">
+      <p class="px-3 pb-1 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[var(--color-text-secondary)]/75">
+        {{ 'nav.sectionLearning' | t }}
+      </p>
+      <ll-link to="/app" variant="sidebar" [exact]="true">
+        <ll-icon name="home" [size]="18" />
+        <span>{{ 'nav.dashboard' | t }}</span>
       </ll-link>
-    }
 
-    <ll-link to="/app/vocabulary" variant="sidebar">
-      <span class="inline-flex w-[18px] justify-center text-xs font-extrabold" aria-hidden="true">Aa</span>
-      <span>{{ 'nav.vocabulary' | t }}</span>
-    </ll-link>
+      <ll-link to="/app/learning-path" variant="sidebar">
+        <ll-icon name="map" [size]="18" />
+        <span>{{ 'nav.learningPath' | t }}</span>
+      </ll-link>
 
-    <ll-link to="/app/grammar" variant="sidebar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-      </svg>
-      <span>{{ 'nav.grammar' | t }}</span>
-    </ll-link>
+      <ll-link to="/app/courses" variant="sidebar">
+        <ll-icon name="book" [size]="18" />
+        <span>{{ 'nav.courses' | t }}</span>
+      </ll-link>
 
-    <ll-link to="/app/progress" variant="sidebar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <line x1="18" y1="20" x2="18" y2="10" />
-        <line x1="12" y1="20" x2="12" y2="4" />
-        <line x1="6" y1="20" x2="6" y2="14" />
-      </svg>
-      <span>{{ 'nav.progress' | t }}</span>
-    </ll-link>
+      <ll-link to="/app/practice" variant="sidebar">
+        <ll-icon name="target" [size]="18" />
+        <span>{{ 'nav.practice' | t }}</span>
+      </ll-link>
+    </div>
 
-    <ll-link to="/app/achievements" variant="sidebar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-        <path d="M4 22h16" />
-        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-      </svg>
-      <span>{{ 'nav.achievements' | t }}</span>
-    </ll-link>
+    <!-- Group 2: Tools & AI -->
+    <div class="space-y-1">
+      <p class="px-3 pb-1 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[var(--color-text-secondary)]/75">
+        {{ 'nav.sectionTools' | t }}
+      </p>
+      @if (sessionStore.hasAnyAiEntitlement()) {
+        <ll-link to="/app/ai-tutor" variant="sidebar">
+          <ll-icon name="sparkles" [size]="18" />
+          <span>{{ 'nav.aiTutor' | t }}</span>
+        </ll-link>
+      }
 
-    <ll-link to="/app/community" variant="sidebar">
-      <ll-icon name="trending-up" [size]="18" />
-      <span>{{ 'nav.community' | t }}</span>
-    </ll-link>
+      <ll-link to="/app/vocabulary" variant="sidebar">
+        <ll-icon name="book-open" [size]="18" />
+        <span>{{ 'nav.vocabulary' | t }}</span>
+      </ll-link>
 
-    <ll-link to="/app/teams" variant="sidebar">
-      <ll-icon name="users" [size]="18" />
-      <span>{{ 'nav.teams' | t }}</span>
-    </ll-link>
+      <ll-link to="/app/grammar" variant="sidebar">
+        <ll-icon name="layers" [size]="18" />
+        <span>{{ 'nav.grammar' | t }}</span>
+      </ll-link>
+    </div>
+
+    <!-- Group 3: Progress & Community -->
+    <div class="space-y-1">
+      <p class="px-3 pb-1 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[var(--color-text-secondary)]/75">
+        {{ 'nav.sectionCommunity' | t }}
+      </p>
+      <ll-link to="/app/progress" variant="sidebar">
+        <ll-icon name="bar-chart" [size]="18" />
+        <span>{{ 'nav.progress' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/app/achievements" variant="sidebar">
+        <ll-icon name="trophy" [size]="18" />
+        <span>{{ 'nav.achievements' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/app/community" variant="sidebar">
+        <ll-icon name="trending-up" [size]="18" />
+        <span>{{ 'nav.community' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/app/teams" variant="sidebar">
+        <ll-icon name="users" [size]="18" />
+        <span>{{ 'nav.teams' | t }}</span>
+      </ll-link>
+    </div>
   </ng-container>
 
+  <!-- Elevated Go-Premium Spotlight Card -->
   <ng-container sidebarExtra>
     @if (!sessionStore.isPremiumOrHigher()) {
       <a
         routerLink="/pricing"
-        class="block rounded-2xl border border-[#F5A623]/30 bg-[var(--color-accent-warm-soft)] p-3.5 hover:opacity-95 transition-opacity space-y-1"
+        class="group block relative overflow-hidden rounded-2xl border border-[#F59E0B]/35 bg-gradient-to-br from-[var(--color-accent-warm-soft)] via-[var(--color-pastel-warm)] to-[var(--color-surface-card)] p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all space-y-1.5"
       >
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-[var(--color-accent-warm-text)]">👑 {{ 'dashboard.goPremiumTitle' | t }}</span>
-          <span aria-hidden="true" class="text-xs font-bold text-[var(--color-accent-warm-text)]">›</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--color-accent-warm-text)]">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#F59E0B]/20 text-[var(--color-accent-warm-text)]">
+              <ll-icon name="crown" [size]="13" />
+            </span>
+            <span>{{ 'dashboard.goPremiumTitle' | t }}</span>
+          </span>
+          <ll-icon
+            name="chevron-right"
+            [size]="14"
+            class="text-[var(--color-accent-warm-text)] group-hover:translate-x-0.5 transition-transform"
+          />
         </div>
         <p class="text-[11px] text-[var(--color-text-secondary)] leading-snug">
           {{ 'dashboard.goPremiumDesc' | t }}
@@ -103,74 +104,141 @@
     }
   </ng-container>
 
+  <!-- Desktop Responsive Search Input -->
   <form
     topBarLeft
     (submit)="onSearchSubmit($event)"
     role="search"
-    class="relative flex items-center w-80"
+    class="relative flex items-center w-full max-w-sm"
   >
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      aria-hidden="true"
+    <ll-icon
+      name="search"
+      [size]="15"
       class="pointer-events-none absolute left-3.5 text-[var(--color-text-secondary)]"
-    >
-      <circle cx="11" cy="11" r="8" />
-      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-    </svg>
+    />
     <input
       type="search"
       [value]="searchQuery()"
       (input)="onSearchInput($event)"
       [placeholder]="'catalog.searchPlaceholder' | t"
       [attr.aria-label]="'common.search' | t"
-      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] pl-10 pr-8 py-2 text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:border-[var(--color-primary)] focus:outline-none transition-colors"
+      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] pl-10 pr-8 py-2 text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] shadow-xs focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/18 focus:outline-none transition-all"
     />
     @if (searchQuery().length > 0) {
       <button
         type="button"
         (click)="clearSearch()"
         [attr.aria-label]="'common.close' | t"
-        class="absolute right-2.5 inline-flex h-5 w-5 items-center justify-center rounded-full text-xs text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] cursor-pointer"
+        class="absolute right-2.5 inline-flex h-5 w-5 items-center justify-center rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] cursor-pointer"
       >
-        ×
+        <ll-icon name="x" [size]="12" />
       </button>
     }
   </form>
 
+  <!-- Desktop Live Streak & XP Pills (Zero Emojis) -->
   <ng-container topBarExtra>
     <a
       routerLink="/app/progress"
-      class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-warm-soft)] px-3 py-1 text-xs font-bold text-[var(--color-accent-warm-text)] hover:opacity-90 transition-opacity"
+      class="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/28 bg-[var(--color-accent-warm-soft)] px-3 py-1.5 text-xs font-extrabold tabular-nums text-[var(--color-accent-warm-text)] shadow-xs hover:brightness-95 active:scale-95 transition-all"
       [attr.aria-label]="('dashboard.streakLabel' | t) + ': ' + progressStore.currentStreak() + ' ' + ('progress.daysUnit' | t)"
     >
-      <span aria-hidden="true">🔥</span>
+      <ll-icon name="flame" [size]="14" class="text-[#EA580C] dark:text-[#FBBF24]" />
       <span>{{ progressStore.currentStreak() }} {{ 'progress.daysUnit' | t }}</span>
     </a>
+
     @if (progressStore.streakFreezes() > 0) {
       <a
         routerLink="/app/progress"
-        class="hidden sm:inline-flex items-center gap-1 rounded-full bg-[var(--color-pastel-sky)] px-2.5 py-1 text-xs font-bold text-[var(--color-text-primary)] hover:opacity-90 transition-opacity"
+        class="hidden xl:inline-flex items-center gap-1 rounded-full border border-[var(--color-sky)]/25 bg-[var(--color-sky-soft)] px-2.5 py-1.5 text-xs font-extrabold tabular-nums text-[var(--color-sky)] shadow-xs hover:brightness-95 active:scale-95 transition-all"
         [title]="'progress.freezesTitle' | t"
         [attr.aria-label]="('progress.freezesTitle' | t) + ': ' + progressStore.streakFreezes()"
       >
-        <span aria-hidden="true">❄️</span>
+        <ll-icon name="snowflake" [size]="13" />
         <span>{{ progressStore.streakFreezes() }}</span>
       </a>
     }
+
     <a
       routerLink="/app/progress"
-      class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-bold text-[var(--color-primary-on-soft)] hover:opacity-90 transition-opacity"
+      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)]/22 bg-[var(--color-primary-soft)] px-3 py-1.5 text-xs font-extrabold tabular-nums text-[var(--color-primary-on-soft)] shadow-xs hover:brightness-95 active:scale-95 transition-all"
       [attr.aria-label]="('dashboard.xpLabel' | t) + ': ' + progressStore.formattedXp() + ' XP'"
     >
-      <span aria-hidden="true">⚡</span>
+      <ll-icon name="bolt" [size]="14" />
       <span>{{ progressStore.formattedXp() }} XP</span>
     </a>
   </ng-container>
+
+  <!-- Mobile Compact Streak & XP Pill in Top Bar (< lg) -->
+  <ng-container mobileTopBarExtra>
+    <a
+      routerLink="/app/progress"
+      class="inline-flex items-center gap-1 rounded-full border border-[#F59E0B]/28 bg-[var(--color-accent-warm-soft)] px-2.5 py-1 text-[11px] font-extrabold tabular-nums text-[var(--color-accent-warm-text)]"
+      [attr.aria-label]="('dashboard.streakLabel' | t) + ': ' + progressStore.currentStreak()"
+    >
+      <ll-icon name="flame" [size]="13" />
+      <span>{{ progressStore.currentStreak() }}</span>
+    </a>
+  </ng-container>
+
+  <!-- 5-Tab Thumb-Friendly Mobile Bottom Navigation Bar (< lg) -->
+  <div mobileBottomNav class="grid grid-cols-5 px-1.5 py-1">
+    <a
+      routerLink="/app"
+      routerLinkActive="text-[var(--color-primary-on-soft)] [&_.tab-pill]:bg-[var(--color-primary-soft)] font-extrabold"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex flex-col items-center justify-center gap-0.5 min-h-[52px] rounded-xl text-[10.5px] font-semibold text-[var(--color-text-secondary)] transition-colors"
+    >
+      <span class="tab-pill inline-flex h-7 w-11 items-center justify-center rounded-full transition-colors">
+        <ll-icon name="home" [size]="19" />
+      </span>
+      <span class="truncate max-w-full">{{ 'nav.shortHome' | t }}</span>
+    </a>
+
+    <a
+      routerLink="/app/learning-path"
+      routerLinkActive="text-[var(--color-primary-on-soft)] [&_.tab-pill]:bg-[var(--color-primary-soft)] font-extrabold"
+      class="flex flex-col items-center justify-center gap-0.5 min-h-[52px] rounded-xl text-[10.5px] font-semibold text-[var(--color-text-secondary)] transition-colors"
+    >
+      <span class="tab-pill inline-flex h-7 w-11 items-center justify-center rounded-full transition-colors">
+        <ll-icon name="map" [size]="19" />
+      </span>
+      <span class="truncate max-w-full">{{ 'nav.shortPath' | t }}</span>
+    </a>
+
+    <a
+      [routerLink]="sessionStore.hasAnyAiEntitlement() ? '/app/ai-tutor' : '/app/practice'"
+      routerLinkActive="text-[var(--color-primary-on-soft)] [&_.tab-pill]:bg-[var(--color-primary-soft)] font-extrabold"
+      class="flex flex-col items-center justify-center gap-0.5 min-h-[52px] rounded-xl text-[10.5px] font-semibold text-[var(--color-text-secondary)] transition-colors"
+    >
+      <span class="tab-pill inline-flex h-7 w-11 items-center justify-center rounded-full transition-colors">
+        <ll-icon [name]="sessionStore.hasAnyAiEntitlement() ? 'sparkles' : 'target'" [size]="19" />
+      </span>
+      <span class="truncate max-w-full">{{ (sessionStore.hasAnyAiEntitlement() ? 'nav.shortAi' : 'nav.practice') | t }}</span>
+    </a>
+
+    <a
+      routerLink="/app/vocabulary"
+      routerLinkActive="text-[var(--color-primary-on-soft)] [&_.tab-pill]:bg-[var(--color-primary-soft)] font-extrabold"
+      class="flex flex-col items-center justify-center gap-0.5 min-h-[52px] rounded-xl text-[10.5px] font-semibold text-[var(--color-text-secondary)] transition-colors"
+    >
+      <span class="tab-pill inline-flex h-7 w-11 items-center justify-center rounded-full transition-colors">
+        <ll-icon name="book-open" [size]="19" />
+      </span>
+      <span class="truncate max-w-full">{{ 'nav.shortVocab' | t }}</span>
+    </a>
+
+    <a
+      routerLink="/app/profile"
+      routerLinkActive="text-[var(--color-primary-on-soft)] [&_.tab-pill]:bg-[var(--color-primary-soft)] font-extrabold"
+      class="flex flex-col items-center justify-center gap-0.5 min-h-[52px] rounded-xl text-[10.5px] font-semibold text-[var(--color-text-secondary)] transition-colors"
+    >
+      <span class="tab-pill inline-flex h-7 w-11 items-center justify-center rounded-full transition-colors">
+        <ll-icon name="user" [size]="19" />
+      </span>
+      <span class="truncate max-w-full">{{ 'nav.shortProfile' | t }}</span>
+    </a>
+  </div>
 </ll-app-shell>
 
 <ll-word-context-menu />

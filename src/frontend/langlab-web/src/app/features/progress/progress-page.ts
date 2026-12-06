@@ -11,6 +11,8 @@ import { SessionStore } from '../../core/session/session.store';
 import {
   UiBadge,
   UiCard,
+  UiIcon,
+  UiIconName,
   UiLink,
   UiPageHeader,
   UiProgressBar,
@@ -46,6 +48,7 @@ const CHART_PAD_BOTTOM = 28;
     TranslatePipe,
     UiBadge,
     UiCard,
+    UiIcon,
     UiLink,
     UiPageHeader,
     UiProgressBar,
@@ -64,9 +67,9 @@ export class ProgressPage {
   protected readonly periodDays = signal<7 | 30>(7);
   protected readonly activeTab = signal<string>('overview');
   protected readonly progressTabs = computed<readonly UiTabItem[]>(() => [
-    { id: 'overview', icon: '📊', label: this.i18n.translate('progress.tabOverview') },
-    { id: 'skills', icon: '🎯', label: this.i18n.translate('progress.tabSkills') },
-    { id: 'courses', icon: '📚', label: this.i18n.translate('progress.tabCourses') },
+    { id: 'overview', iconName: 'bar-chart', label: this.i18n.translate('progress.tabOverview') },
+    { id: 'skills', iconName: 'target', label: this.i18n.translate('progress.tabSkills') },
+    { id: 'courses', iconName: 'book', label: this.i18n.translate('progress.tabCourses') },
   ]);
   protected readonly chartWidth = CHART_WIDTH;
   protected readonly chartHeight = CHART_HEIGHT;
@@ -175,20 +178,20 @@ export class ProgressPage {
     }
   }
 
-  protected skillIcon(skillKey: string): string {
+  protected skillIcon(skillKey: string): UiIconName {
     switch (skillKey) {
       case 'reading':
-        return '📖';
+        return 'book-open';
       case 'writing':
-        return '✍️';
+        return 'edit';
       case 'grammar':
-        return '📘';
+        return 'layers';
       case 'vocabulary':
-        return '🗂️';
+        return 'book';
       case 'listening':
-        return '🎧';
+        return 'activity';
       default:
-        return '🎯';
+        return 'target';
     }
   }
 
