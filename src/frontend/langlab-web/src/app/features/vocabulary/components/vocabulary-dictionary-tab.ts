@@ -50,7 +50,6 @@ export class VocabularyDictionaryTab {
   protected readonly newTranslation = signal('');
   protected readonly newExample = signal('');
   protected readonly newTopic = signal('');
-  protected readonly newLevel = signal('A1');
   protected readonly newPos = signal('noun');
 
   protected readonly editingWordId = signal<string | null>(null);
@@ -78,7 +77,6 @@ export class VocabularyDictionaryTab {
           translation,
           example: this.newExample().trim(),
           topic: this.newTopic().trim() || 'Особисте',
-          levelCode: this.newLevel(),
           partOfSpeech: this.newPos(),
           sourceType: 'Manual',
         }),

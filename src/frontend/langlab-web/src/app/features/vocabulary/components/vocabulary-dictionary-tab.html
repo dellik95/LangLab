@@ -35,7 +35,7 @@
         (valueChange)="newExample.set($event)"
       />
 
-      <div class="grid gap-4 sm:grid-cols-3">
+      <div class="grid gap-4 sm:grid-cols-2">
         <ll-field fieldId="vocab-topic" [label]="'admin.exerciseTopic' | t">
           <input
             id="vocab-topic"
@@ -44,20 +44,6 @@
             (input)="newTopic.set($any($event.target).value)"
             class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
           />
-        </ll-field>
-
-        <ll-field fieldId="vocab-level" [label]="'admin.courseLevel' | t">
-          <select
-            id="vocab-level"
-            [value]="newLevel()"
-            (change)="newLevel.set($any($event.target).value)"
-            class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-          >
-            <option value="A1">A1</option>
-            <option value="A2">A2</option>
-            <option value="B1">B1</option>
-            <option value="B2">B2</option>
-          </select>
         </ll-field>
 
         <ll-field fieldId="vocab-pos" [label]="'vocab.posLabel' | t">

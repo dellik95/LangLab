@@ -7,6 +7,7 @@ import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
 import { CharPaletteInput } from '../char-palette-input/char-palette-input';
 import { FlashcardItem, UiFlashcardDeck } from '../flashcard-deck/ui-flashcard-deck';
+import { UiHint } from '../hint/ui-hint';
 import { UiLink } from '../link/ui-link';
 import { UiProgressRing } from '../progress-ring/ui-progress-ring';
 import { SentenceBuilderItem, UiSentenceBuilder } from '../sentence-builder/ui-sentence-builder';
@@ -43,6 +44,7 @@ type PracticeTab = 'reading' | 'gaps' | 'translations';
     UiBadge,
     UiButton,
     UiFlashcardDeck,
+    UiHint,
     UiInteractiveText,
     UiLink,
     UiProgressRing,
@@ -71,7 +73,6 @@ export class UiLessonHandbook {
   protected readonly state = signal<LessonProgressState>({ ...EMPTY_PROGRESS_STATE });
   protected readonly isCompleted = signal(false);
   protected readonly showPhonetics = signal(true);
-  protected readonly objectivesOpen = signal(false);
   protected readonly settingsOpen = signal(false);
   protected readonly selectedLetterIndex = signal(0);
   protected readonly collapsedSections = signal<ReadonlySet<string>>(new Set());
@@ -289,13 +290,16 @@ export class UiLessonHandbook {
   }
 
   protected toggleSectionCompleted(sectionId: string): void {
-    this.updateState((prev) => {
-      const exists = prev.completedSections.includes(sectionId);
-      const completedSections = exists
-        ? prev.completedSections.filter((id) => id !== sectionId)
-        : [...prev.completedSections, sectionId];
-      return { ...prev, completedSections };
-    });
+    this.updateState(
+      (prev) => {
+        const exists = prev.completedSections.includes(sectionId);
+        const completedSections = exists
+          ? prev.completedSections.filter((id) => id !== sectionId)
+          : [...prev.completedSections, sectionId];
+        return { ...prev, completedSections };
+      },
+      `handbook-${sectionId}`,
+    );
   }
 
   protected isWordStudied(word: string): boolean {
@@ -304,31 +308,45 @@ export class UiLessonHandbook {
 
   protected markWordStudiedFromDeck(word: string): void {
     if (this.isWordStudied(word)) return;
-    this.updateState((prev) => ({
-      ...prev,
-      studiedWords: [...prev.studiedWords, word],
-    }));
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        studiedWords: [...prev.studiedWords, word],
+      }),
+      'handbook-flashcards',
+    );
   }
 
-  protected toggleWordStudied(word: string, speak = false): void {
+  protected toggleWordStudied(word: string, speak = false, anchorId?: string): void {
     if (speak) {
       this.speak(word);
     }
-    this.updateState((prev) => {
-      const exists = prev.studiedWords.includes(word);
-      const studiedWords = exists
-        ? prev.studiedWords.filter((w) => w !== word)
-        : [...prev.studiedWords, word];
-      return { ...prev, studiedWords };
-    });
+    this.updateState(
+      (prev) => {
+        const exists = prev.studiedWords.includes(word);
+        const studiedWords = exists
+          ? prev.studiedWords.filter((w) => w !== word)
+          : [...prev.studiedWords, word];
+        return { ...prev, studiedWords };
+      },
+      anchorId,
+    );
   }
 
   protected onMatchGameCompleted(): void {
-    this.updateState((prev) => ({ ...prev, matchGameDone: true }));
+    this.updateState((prev) => ({ ...prev, matchGameDone: true }), 'handbook-games');
   }
 
   protected onSentenceGameCompleted(): void {
-    this.updateState((prev) => ({ ...prev, sentenceGameDone: true }));
+    this.updateState((prev) => ({ ...prev, sentenceGameDone: true }), 'handbook-games');
+  }
+
+  protected readonly activeSpeakingText = computed(() =>
+    this.speech.isSpeaking() ? this.speech.speakingText() : null,
+  );
+
+  protected isSpeaking(text: string): boolean {
+    return this.speech.isSpeakingText(text);
   }
 
   protected speak(text: string): void {
@@ -347,10 +365,13 @@ export class UiLessonHandbook {
 
   protected onGapInput(index: number, event: Event): void {
     const val = (event.target as HTMLInputElement).value;
-    this.updateState((prev) => ({
-      ...prev,
-      gapInputs: { ...prev.gapInputs, [String(index)]: val },
-    }));
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        gapInputs: { ...prev.gapInputs, [String(index)]: val },
+      }),
+      'handbook-practice',
+    );
   }
 
   protected isGapSolved(index: number): boolean {
@@ -365,10 +386,13 @@ export class UiLessonHandbook {
     const current = normalizeAnswer(this.gapInputValue(index));
     const expected = normalizeAnswer(solution);
     if (current.length > 0 && current === expected) {
-      this.updateState((prev) => ({
-        ...prev,
-        gapSolved: prev.gapSolved.includes(index) ? prev.gapSolved : [...prev.gapSolved, index],
-      }));
+      this.updateState(
+        (prev) => ({
+          ...prev,
+          gapSolved: prev.gapSolved.includes(index) ? prev.gapSolved : [...prev.gapSolved, index],
+        }),
+        'handbook-practice',
+      );
     } else {
       this.revealedGaps.update((set) => new Set([...set, index]));
     }
@@ -376,11 +400,14 @@ export class UiLessonHandbook {
 
   protected revealGap(index: number, solution: string): void {
     this.revealedGaps.update((set) => new Set([...set, index]));
-    this.updateState((prev) => ({
-      ...prev,
-      gapInputs: { ...prev.gapInputs, [String(index)]: solution },
-      gapSolved: prev.gapSolved.includes(index) ? prev.gapSolved : [...prev.gapSolved, index],
-    }));
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        gapInputs: { ...prev.gapInputs, [String(index)]: solution },
+        gapSolved: prev.gapSolved.includes(index) ? prev.gapSolved : [...prev.gapSolved, index],
+      }),
+      'handbook-practice',
+    );
   }
 
   // Translation exercises
@@ -390,19 +417,25 @@ export class UiLessonHandbook {
 
   protected onTranslationInput(index: number, event: Event): void {
     const val = (event.target as HTMLInputElement).value;
-    this.updateState((prev) => ({
-      ...prev,
-      translationInputs: { ...prev.translationInputs, [String(index)]: val },
-    }));
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        translationInputs: { ...prev.translationInputs, [String(index)]: val },
+      }),
+      'handbook-practice',
+    );
   }
 
   protected insertCharIntoActiveTranslation(ch: string): void {
     const idx = this.activeTranslationIndex() ?? 0;
     const current = this.translationInputValue(idx);
-    this.updateState((prev) => ({
-      ...prev,
-      translationInputs: { ...prev.translationInputs, [String(idx)]: `${current}${ch}` },
-    }));
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        translationInputs: { ...prev.translationInputs, [String(idx)]: `${current}${ch}` },
+      }),
+      'handbook-practice',
+    );
   }
 
   protected isTranslationSolved(index: number): boolean {
@@ -417,12 +450,15 @@ export class UiLessonHandbook {
     const current = normalizeAnswer(this.translationInputValue(index));
     const expected = normalizeAnswer(solution);
     if (current.length > 0 && current === expected) {
-      this.updateState((prev) => ({
-        ...prev,
-        translationSolved: prev.translationSolved.includes(index)
-          ? prev.translationSolved
-          : [...prev.translationSolved, index],
-      }));
+      this.updateState(
+        (prev) => ({
+          ...prev,
+          translationSolved: prev.translationSolved.includes(index)
+            ? prev.translationSolved
+            : [...prev.translationSolved, index],
+        }),
+        'handbook-practice',
+      );
     } else {
       this.revealedTranslations.update((set) => new Set([...set, index]));
     }
@@ -430,13 +466,16 @@ export class UiLessonHandbook {
 
   protected revealTranslation(index: number, solution: string): void {
     this.revealedTranslations.update((set) => new Set([...set, index]));
-    this.updateState((prev) => ({
-      ...prev,
-      translationInputs: { ...prev.translationInputs, [String(index)]: solution },
-      translationSolved: prev.translationSolved.includes(index)
-        ? prev.translationSolved
-        : [...prev.translationSolved, index],
-    }));
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        translationInputs: { ...prev.translationInputs, [String(index)]: solution },
+        translationSolved: prev.translationSolved.includes(index)
+          ? prev.translationSolved
+          : [...prev.translationSolved, index],
+      }),
+      'handbook-practice',
+    );
   }
 
   // Self-check Quiz
@@ -445,17 +484,23 @@ export class UiLessonHandbook {
   }
 
   protected selectQuizOption(questionIndex: number, optionIndex: number): void {
-    this.updateState((prev) => ({
-      ...prev,
-      quizAnswers: { ...prev.quizAnswers, [String(questionIndex)]: optionIndex },
-    }));
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        quizAnswers: { ...prev.quizAnswers, [String(questionIndex)]: optionIndex },
+      }),
+      'handbook-quiz',
+    );
   }
 
   protected resetQuiz(): void {
-    this.updateState((prev) => ({
-      ...prev,
-      quizAnswers: {},
-    }));
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        quizAnswers: {},
+      }),
+      'handbook-quiz',
+    );
   }
 
   // Review checklist
@@ -464,13 +509,16 @@ export class UiLessonHandbook {
   }
 
   protected toggleChecklistItem(key: string): void {
-    this.updateState((prev) => {
-      const exists = prev.checklistDone.includes(key);
-      const checklistDone = exists
-        ? prev.checklistDone.filter((k) => k !== key)
-        : [...prev.checklistDone, key];
-      return { ...prev, checklistDone };
-    });
+    this.updateState(
+      (prev) => {
+        const exists = prev.checklistDone.includes(key);
+        const checklistDone = exists
+          ? prev.checklistDone.filter((k) => k !== key)
+          : [...prev.checklistDone, key];
+        return { ...prev, checklistDone };
+      },
+      'handbook-review',
+    );
   }
 
   // Practical Mission
@@ -479,17 +527,20 @@ export class UiLessonHandbook {
   }
 
   protected toggleMissionCriterion(index: number): void {
-    this.updateState((prev) => {
-      const exists = prev.missionCriteria.includes(index);
-      const missionCriteria = exists
-        ? prev.missionCriteria.filter((i) => i !== index)
-        : [...prev.missionCriteria, index];
-      return { ...prev, missionCriteria };
-    });
+    this.updateState(
+      (prev) => {
+        const exists = prev.missionCriteria.includes(index);
+        const missionCriteria = exists
+          ? prev.missionCriteria.filter((i) => i !== index)
+          : [...prev.missionCriteria, index];
+        return { ...prev, missionCriteria };
+      },
+      'handbook-mission',
+    );
   }
 
   protected onMissionTextChange(text: string): void {
-    this.updateState((prev) => ({ ...prev, missionText: text }));
+    this.updateState((prev) => ({ ...prev, missionText: text }), 'handbook-mission');
   }
 
   protected markLessonCompleted(): void {
@@ -502,17 +553,25 @@ export class UiLessonHandbook {
     this.emitProgress(true);
   }
 
-  private updateState(updater: (prev: LessonProgressState) => LessonProgressState): void {
-    this.state.update(updater);
+  private updateState(
+    updater: (prev: LessonProgressState) => LessonProgressState,
+    anchorId?: string,
+  ): void {
+    this.state.update((prev) => {
+      const next = updater(prev);
+      return anchorId ? { ...next, lastAnchorId: anchorId } : next;
+    });
     this.emitProgress(this.isCompleted());
   }
 
   private emitProgress(completed: boolean): void {
     const percent = completed ? 100 : this.progressPercent();
+    const currentState = this.state();
     this.progressChange.emit({
       progressPercent: percent,
       isCompleted: completed || percent >= 100,
-      stateJson: JSON.stringify(this.state()),
+      stateJson: JSON.stringify(currentState),
+      lastSectionId: currentState.lastAnchorId ?? null,
     });
   }
 }

@@ -21,6 +21,7 @@ export class UiFlashcardDeck {
   readonly targetLanguage = input<string>('es');
   readonly showPhonetics = input(true);
   readonly studiedWords = input<readonly string[]>([]);
+  readonly speakingText = input<string | null>(null);
 
   readonly wordStudied = output<string>();
   readonly speakRequested = output<string>();
@@ -46,6 +47,12 @@ export class UiFlashcardDeck {
   protected readonly isCurrentStudied = computed(() => {
     const card = this.currentCard();
     return card ? this.studiedWords().includes(card.target) : false;
+  });
+
+  protected readonly isCurrentSpeaking = computed(() => {
+    const card = this.currentCard();
+    const active = this.speakingText();
+    return Boolean(card && active && card.target.replace(/\s+/g, ' ').trim() === active);
   });
 
   protected flip(): void {
