@@ -1,5 +1,5 @@
+import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, computed, inject, resource, signal } from '@angular/core';
-import { form, FormField, readonly, required } from '@angular/forms/signals';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
@@ -13,14 +13,23 @@ import {
   UiCard,
   UiConfirmDialog,
   UiField,
+  UiIcon,
+  UiInput,
+  UiSelect,
+  UiSelectOption,
   UiStateBox,
+  UiTabItem,
+  UiTabs,
+  UiTextarea,
 } from '../../../shared/ui';
+import { AdminCmsApiService } from '../admin-cms-api.service';
 import {
   AdminCoursesApiService,
   AdminLessonDetailDto,
   AdminModuleDetailDto,
   PublicationStatusValue,
 } from './admin-courses-api.service';
+import { LessonBlockEditorComponent } from './lesson-block-editor/lesson-block-editor';
 
 interface ModuleFormModel {
   title: string;
@@ -41,7 +50,10 @@ interface LessonFormModel {
 @Component({
   selector: 'll-admin-course-editor-page',
   imports: [
-    FormField,
+    CdkDrag,
+    CdkDragHandle,
+    CdkDropList,
+    LessonBlockEditorComponent,
     RouterLink,
     TranslatePipe,
     UiAlert,
@@ -50,15 +62,23 @@ interface LessonFormModel {
     UiCard,
     UiConfirmDialog,
     UiField,
+    UiIcon,
+    UiInput,
+    UiSelect,
     UiStateBox,
+    UiTabs,
+    UiTextarea,
   ],
   templateUrl: './admin-course-editor-page.html',
 })
 export class AdminCourseEditorPage {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(AdminCoursesApiService);
+  private readonly cmsApi = inject(AdminCmsApiService);
   private readonly i18n = inject(I18nStore);
 
+  protected readonly activeTab = signal<string>('structure');
+  protected readonly blockEditorLesson = signal<{ id: string; moduleTitle: string } | null>(null);
   protected readonly courseId = signal(this.route.snapshot.paramMap.get('id') ?? '');
   protected readonly showModuleForm = signal(false);
   protected readonly editingModule = signal<AdminModuleDetailDto | null>(null);
@@ -79,10 +99,6 @@ export class AdminCourseEditorPage {
     status: 'Draft',
   });
 
-  protected readonly moduleForm = form(this.moduleModel, (schema) => {
-    required(schema.title);
-  });
-
   protected readonly lessonModel = signal<LessonFormModel>({
     slug: '',
     title: '',
@@ -93,11 +109,33 @@ export class AdminCourseEditorPage {
     status: 'Draft',
   });
 
-  protected readonly lessonForm = form(this.lessonModel, (schema) => {
-    required(schema.slug);
-    required(schema.title);
-    readonly(schema.slug, () => this.editingLesson() !== null);
-  });
+  protected readonly editorTabs = computed<readonly UiTabItem[]>(() => [
+    { id: 'structure', label: this.i18n.translate('admin.cmsStructureTab'), iconName: 'layers' },
+    { id: 'blocks', label: this.i18n.translate('admin.cmsBlockEditorTab'), iconName: 'code' },
+  ]);
+
+  protected readonly pubStatusOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'Draft', label: this.i18n.translate('admin.statusDraft') },
+    { value: 'Published', label: this.i18n.translate('admin.statusPublished') },
+    { value: 'Archived', label: this.i18n.translate('admin.statusArchived') },
+  ]);
+
+  protected updateModuleField<K extends keyof ModuleFormModel>(field: K, value: ModuleFormModel[K]): void {
+    this.moduleModel.update((prev) => ({ ...prev, [field]: value }));
+  }
+
+  protected updateLessonField<K extends keyof LessonFormModel>(field: K, value: LessonFormModel[K]): void {
+    this.lessonModel.update((prev) => ({ ...prev, [field]: value }));
+  }
+
+  protected openLessonBlockEditor(mod: AdminModuleDetailDto, lesson: AdminLessonDetailDto): void {
+    this.blockEditorLesson.set({ id: lesson.id, moduleTitle: mod.title });
+    this.activeTab.set('blocks');
+  }
+
+  protected onBlockEditorSaved(): void {
+    this.courseResource.reload();
+  }
 
   protected readonly courseResource = resource({
     params: () => this.courseId(),
@@ -302,6 +340,51 @@ export class AdminCourseEditorPage {
           list.map((m) => m.id),
         ),
       );
+      this.courseResource.reload();
+    } catch (error: unknown) {
+      this.handleError(error);
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  protected async onModuleDrop(event: CdkDragDrop<readonly AdminModuleDetailDto[]>): Promise<void> {
+    if (event.previousIndex === event.currentIndex || this.saving()) return;
+    const list = [...this.modules()];
+    moveItemInArray(list, event.previousIndex, event.currentIndex);
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    try {
+      await firstValueFrom(this.api.reorderModules(this.courseId(), list.map((m) => m.id)));
+      this.courseResource.reload();
+    } catch (error: unknown) {
+      this.handleError(error);
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  protected async moveLessonInModule(mod: AdminModuleDetailDto, index: number, delta: -1 | 1): Promise<void> {
+    const list = [...mod.lessons];
+    const target = index + delta;
+    if (target < 0 || target >= list.length || this.saving()) return;
+    const [moved] = list.splice(index, 1);
+    list.splice(target, 0, moved);
+    await this.persistLessonOrder(mod.id, list.map((l) => l.id));
+  }
+
+  protected async onLessonDrop(mod: AdminModuleDetailDto, event: CdkDragDrop<readonly AdminLessonDetailDto[]>): Promise<void> {
+    if (event.previousIndex === event.currentIndex || this.saving()) return;
+    const list = [...mod.lessons];
+    moveItemInArray(list, event.previousIndex, event.currentIndex);
+    await this.persistLessonOrder(mod.id, list.map((l) => l.id));
+  }
+
+  private async persistLessonOrder(moduleId: string, orderedIds: readonly string[]): Promise<void> {
+    this.saving.set(true);
+    this.errorMessage.set(null);
+    try {
+      await firstValueFrom(this.cmsApi.reorderLessons(moduleId, orderedIds));
       this.courseResource.reload();
     } catch (error: unknown) {
       this.handleError(error);

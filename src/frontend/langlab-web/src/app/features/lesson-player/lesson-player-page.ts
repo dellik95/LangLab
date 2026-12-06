@@ -15,14 +15,22 @@ import {
   LessonReader,
   parseHandbookJson,
   parseProgressState,
+  UiAlert,
   UiBadge,
+  UiButton,
   UiCard,
+  UiField,
+  UiIcon,
   UiInteractiveText,
   UiLessonHandbook,
   UiLink,
+  UiSelect,
+  UiSelectOption,
   UiSpeakButton,
   UiStateBox,
+  UiTextarea,
 } from '../../shared/ui';
+import { AdminCmsApiService } from '../admin/admin-cms-api.service';
 import { CatalogApiService } from '../catalog/catalog-api.service';
 
 const PROGRESS_DEBOUNCE_MS = 350;
@@ -36,13 +44,19 @@ const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
     LessonReader,
     RouterLink,
     TranslatePipe,
+    UiAlert,
     UiBadge,
+    UiButton,
     UiCard,
+    UiField,
+    UiIcon,
     UiInteractiveText,
     UiLessonHandbook,
     UiLink,
+    UiSelect,
     UiSpeakButton,
     UiStateBox,
+    UiTextarea,
   ],
   templateUrl: './lesson-player-page.html',
 })
@@ -53,7 +67,36 @@ export class LessonPlayerPage {
   private readonly progressStore = inject(StudentProgressStore);
   private readonly sessionStore = inject(SessionStore);
   private readonly vocabApi = inject(VocabularyApiService);
+  private readonly cmsApi = inject(AdminCmsApiService);
   private readonly document = inject(DOCUMENT);
+
+  protected readonly showIssueForm = signal(false);
+  protected readonly issueCategory = signal('Typo');
+  protected readonly issueDescription = signal('');
+  protected readonly submittingIssue = signal(false);
+  protected readonly issueSubmittedNotice = signal<string | null>(null);
+  protected readonly issueCategoryOptions: readonly UiSelectOption[] = [
+    { value: 'Typo', label: 'Помилка / Описка (Typo)' },
+    { value: 'Translation', label: 'Неточний переклад (Translation)' },
+    { value: 'Audio', label: 'Проблема з озвучкою (Audio)' },
+    { value: 'Exercise', label: 'Помилка у вправі (Exercise)' },
+  ];
+
+  protected async submitLessonIssue(): Promise<void> {
+    const id = this.lessonId();
+    const desc = this.issueDescription().trim();
+    if (!id || desc.length < 5 || this.submittingIssue()) return;
+    this.submittingIssue.set(true);
+    this.issueSubmittedNotice.set(null);
+    try {
+      await firstValueFrom(this.cmsApi.reportStudentLessonIssue(id, this.issueCategory(), desc));
+      this.issueDescription.set('');
+      this.showIssueForm.set(false);
+      this.issueSubmittedNotice.set('Дякуємо! Повідомлення передано редакційній команді.');
+    } finally {
+      this.submittingIssue.set(false);
+    }
+  }
   private readonly destroyRef = inject(DestroyRef);
 
   private saveTimer: ReturnType<typeof setTimeout> | null = null;

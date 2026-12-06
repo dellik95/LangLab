@@ -3,6 +3,7 @@ using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
+using LangLab.Content.Application.Cms;
 using LangLab.Content.Application.Exercises;
 using LangLab.Content.Application.Gamification;
 using LangLab.Content.Application.Grammar;
@@ -13,6 +14,7 @@ using LangLab.Content.Application.Vocabulary;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Catalog;
+using LangLab.Content.Infrastructure.Cms;
 using LangLab.Content.Infrastructure.Exercises;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
@@ -44,6 +46,8 @@ public static class DependencyInjection
         services.AddScoped<IGrammarRepository, GrammarRepository>();
         services.AddScoped<IGamificationRepository, GamificationRepository>();
         services.AddScoped<IPlacementRepository, PlacementRepository>();
+        services.AddScoped<ICmsRepository, CmsRepository>();
+        services.AddSingleton<IMediaStorageService, LocalMediaStorageService>();
         services.AddScoped<IDataRetentionHandler, ContentDataRetentionHandler>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
