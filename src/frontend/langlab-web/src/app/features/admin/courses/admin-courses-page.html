@@ -1,38 +1,25 @@
 <section class="space-y-6">
   <ll-page-header [title]="'admin.coursesTitle' | t">
-    <svg headerIcon width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </svg>
+    <ll-icon headerIcon name="book-open" [size]="22" />
     <ll-button headerActions variant="primary" (clicked)="openCreateForm()">
-      + {{ 'admin.newCourse' | t }}
+      <ll-icon name="plus" [size]="16" />
+      {{ 'admin.newCourse' | t }}
     </ll-button>
   </ll-page-header>
 
-  <!-- 4 Course KPI Cards (Panel de gestión de cursos LangLearn-1.webp) -->
+  <!-- 4 Course KPI Cards -->
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <ll-stat-card [value]="totalCoursesCount()" [label]="'nav.adminCourses' | t" tone="primary">
-      <svg statIcon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-      </svg>
+      <ll-icon statIcon name="book-open" [size]="18" />
     </ll-stat-card>
     <ll-stat-card [value]="publishedCount()" [label]="'admin.statusPublished' | t" tone="success">
-      <svg statIcon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="20 6 9 17 4 12" />
-      </svg>
+      <ll-icon statIcon name="check" [size]="18" />
     </ll-stat-card>
     <ll-stat-card [value]="draftCount()" [label]="'admin.statusDraft' | t" tone="warm">
-      <svg statIcon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-      </svg>
+      <ll-icon statIcon name="edit" [size]="18" />
     </ll-stat-card>
     <ll-stat-card [value]="archivedCount()" [label]="'admin.statusArchived' | t" tone="sky">
-      <svg statIcon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="21 8 21 21 3 21 3 8" />
-        <rect x="1" y="3" width="22" height="5" />
-      </svg>
+      <ll-icon statIcon name="archive" [size]="18" />
     </ll-stat-card>
   </div>
 
@@ -54,69 +41,58 @@
 
         <div class="grid gap-4 md:grid-cols-2">
           <ll-field [label]="'admin.courseTitle' | t" fieldId="course-title" [required]="true">
-            <input
-              id="course-title"
-              type="text"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-              [formField]="courseForm.title"
+            <ll-input
+              inputId="course-title"
+              [value]="formModel().title"
+              (valueChange)="updateField('title', $event)"
             />
           </ll-field>
 
           <ll-field [label]="'admin.courseSlug' | t" fieldId="course-slug" [required]="true">
-            <input
-              id="course-slug"
-              type="text"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm read-only:opacity-60"
-              [formField]="courseForm.slug"
+            <ll-input
+              inputId="course-slug"
+              [readonly]="editingCourse() !== null"
+              [value]="formModel().slug"
+              (valueChange)="updateField('slug', $event)"
             />
           </ll-field>
 
           <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="course-lang" [required]="true">
-            <select
-              id="course-lang"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm disabled:opacity-60"
-              [formField]="courseForm.targetLanguage"
-            >
-              @for (lang of languageStore.languages(); track lang.code) {
-                <option [value]="lang.code">{{ lang.nativeName }} ({{ lang.code }})</option>
-              }
-              @if (languageStore.languages().length === 0) {
-                <option value="es">Español (es)</option>
-              }
-            </select>
+            <ll-select
+              inputId="course-lang"
+              [disabled]="editingCourse() !== null"
+              [options]="languageSelectOptions()"
+              [value]="formModel().targetLanguage"
+              (valueChange)="updateField('targetLanguage', $event)"
+            />
           </ll-field>
 
           <ll-field [label]="'admin.courseLevel' | t" fieldId="course-level" [required]="true">
-            <select
-              id="course-level"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-              [formField]="courseForm.levelCode"
-            >
-              @for (level of cefrLevels; track level) {
-                <option [value]="level">CEFR {{ level }}</option>
-              }
-            </select>
+            <ll-select
+              inputId="course-level"
+              [options]="levelSelectOptions"
+              [value]="formModel().levelCode"
+              (valueChange)="updateField('levelCode', $event)"
+            />
           </ll-field>
 
           <ll-field [label]="'admin.courseInstructionLocale' | t" fieldId="course-instruction">
-            <select
-              id="course-instruction"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-              [formField]="courseForm.instructionLocale"
-            >
-              <option value="uk">Українська (uk)</option>
-              <option value="en">English (en)</option>
-            </select>
+            <ll-select
+              inputId="course-instruction"
+              [options]="instructionLocaleOptions"
+              [value]="formModel().instructionLocale"
+              (valueChange)="updateField('instructionLocale', $event)"
+            />
           </ll-field>
         </div>
 
         <ll-field [label]="'admin.courseSummary' | t" fieldId="course-summary">
-          <textarea
-            id="course-summary"
-            rows="3"
-            class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            [formField]="courseForm.summary"
-          ></textarea>
+          <ll-textarea
+            inputId="course-summary"
+            [rows]="3"
+            [value]="formModel().summary"
+            (valueChange)="updateField('summary', $event)"
+          />
         </ll-field>
 
         <div class="flex justify-end gap-2">
@@ -132,14 +108,17 @@
   }
 
   <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
-    <input
-      type="search"
-      class="w-full md:max-w-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-sm"
-      [value]="searchText()"
-      [placeholder]="'catalog.searchPlaceholder' | t"
-      [attr.aria-label]="'common.search' | t"
-      (input)="onSearchInput($event)"
-    />
+    <div class="w-full md:max-w-sm">
+      <ll-input
+        type="search"
+        icon="search"
+        [clearable]="true"
+        [value]="searchText()"
+        [placeholder]="'catalog.searchPlaceholder' | t"
+        [ariaLabel]="'common.search' | t"
+        (valueChange)="onSearchChange($event)"
+      />
+    </div>
 
     <ll-pill-filter
       [options]="statusOptions()"

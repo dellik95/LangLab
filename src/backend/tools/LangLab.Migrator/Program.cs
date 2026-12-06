@@ -1,5 +1,7 @@
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Billing.Domain.Constants;
+using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Infrastructure.Runtime;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Persistence;
@@ -89,6 +91,12 @@ try
         {
             Console.WriteLine($"Seeded {seededLexemes} Spanish lexemes into the vocabulary bank.");
         }
+
+        var seededWave5 = await Wave5ContentSeeder.SeedAsync(contentDb);
+        if (seededWave5 > 0)
+        {
+            Console.WriteLine($"Seeded {seededWave5} Wave 5 grammar topics, achievements, challenges, and reward rules.");
+        }
     }
 
     Console.WriteLine("Applying AI module migrations...");
@@ -105,6 +113,17 @@ try
         {
             Console.WriteLine($"Seeded {seededAgents} AI agent configuration(s).");
         }
+    }
+
+    Console.WriteLine("Applying Billing module migrations...");
+    var billingOptions = new DbContextOptionsBuilder<BillingDbContext>()
+        .UseSqlServer(connectionString, sql =>
+            sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name))
+        .Options;
+
+    await using (var billingDb = new BillingDbContext(billingOptions))
+    {
+        await billingDb.Database.MigrateAsync();
     }
 
     Console.WriteLine("All module migrations applied successfully.");

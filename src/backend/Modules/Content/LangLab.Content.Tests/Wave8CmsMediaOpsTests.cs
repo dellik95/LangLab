@@ -1,0 +1,281 @@
+using System.Text.Json;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.Cms;
+using LangLab.Content.Application.Languages;
+using LangLab.Content.Contracts;
+using LangLab.Content.Domain.Constants;
+using LangLab.Content.Domain.Entities;
+using LangLab.Content.Domain.Enums;
+using Xunit;
+
+namespace LangLab.Content.Tests;
+
+public sealed class Wave8CmsMediaOpsTests
+{
+    private sealed class TestClock(DateTimeOffset now) : IClock
+    {
+        public DateTimeOffset UtcNow { get; set; } = now;
+    }
+
+    private sealed class FakeLanguageRegistry : ILanguageRegistryReader
+    {
+        private static readonly LanguageProfileDto[] Profiles =
+        [
+            new("es", "es-ES", "Español", new Dictionary<string, string> { ["uk"] = "Іспанська", ["en"] = "Spanish" }, true, "CEFR", "Ltr", "#F5A623", ["ñ"], "es-ES-ElviraNeural", "es-ES", "es-default"),
+            new("de", "de-DE", "Deutsch", new Dictionary<string, string> { ["uk"] = "Німецька", ["en"] = "German" }, true, "CEFR", "Ltr", "#2B7FFF", ["ä"], "de-DE-KatjaNeural", "de-DE", "de-default")
+        ];
+
+        public Task<IReadOnlyList<LanguageProfileDto>> GetActiveLanguagesAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<LanguageProfileDto>>(Profiles);
+
+        public Task<LanguageProfileDto?> FindActiveByCodeAsync(string code, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Profiles.FirstOrDefault(p => string.Equals(p.Code, code, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    private sealed class InMemoryMediaStorage : IMediaStorageService
+    {
+        private readonly Dictionary<string, byte[]> _store = new(StringComparer.Ordinal);
+
+        public async Task<string> SaveAsync(string storageKey, Stream content, string contentType, CancellationToken cancellationToken = default)
+        {
+            using var ms = new MemoryStream();
+            await content.CopyToAsync(ms, cancellationToken);
+            _store[storageKey] = ms.ToArray();
+            return storageKey;
+        }
+
+        public Task<Stream?> OpenReadAsync(string storageKey, CancellationToken cancellationToken = default) =>
+            Task.FromResult<Stream?>(_store.TryGetValue(storageKey, out var bytes) ? new MemoryStream(bytes) : null);
+
+        public Task DeleteAsync(string storageKey, CancellationToken cancellationToken = default)
+        {
+            _store.Remove(storageKey);
+            return Task.CompletedTask;
+        }
+    }
+
+    private sealed class FakeCmsRepository : ICmsRepository
+    {
+        public List<Course> Courses { get; } = [];
+        public List<CourseModule> Modules { get; } = [];
+        public List<Lesson> Lessons { get; } = [];
+        public List<LessonRevision> Revisions { get; } = [];
+        public List<MediaAsset> MediaAssets { get; } = [];
+        public List<ContentImportJob> ImportJobs { get; } = [];
+        public List<ContentIssueReport> IssueReports { get; } = [];
+
+        public Task<(Lesson Lesson, CourseModule Module, Course Course)?> FindLessonWithContextAsync(Guid lessonId, CancellationToken cancellationToken = default)
+        {
+            var lesson = Lessons.FirstOrDefault(l => l.Id == lessonId);
+            if (lesson is null) return Task.FromResult<(Lesson, CourseModule, Course)?>(null);
+            var mod = Modules.FirstOrDefault(m => m.Id == lesson.ModuleId);
+            if (mod is null) return Task.FromResult<(Lesson, CourseModule, Course)?>(null);
+            var course = Courses.FirstOrDefault(c => c.Id == mod.CourseId);
+            return Task.FromResult(course is null ? ((Lesson, CourseModule, Course)?)null : (lesson, mod, course));
+        }
+
+        public Task<(CourseModule Module, Course Course)?> FindModuleWithCourseAsync(Guid moduleId, CancellationToken cancellationToken = default)
+        {
+            var mod = Modules.FirstOrDefault(m => m.Id == moduleId);
+            if (mod is null) return Task.FromResult<(CourseModule, Course)?>(null);
+            var course = Courses.FirstOrDefault(c => c.Id == mod.CourseId);
+            return Task.FromResult(course is null ? ((CourseModule, Course)?)null : (mod, course));
+        }
+
+        public Task<IReadOnlyList<Lesson>> GetModuleLessonsOrderedAsync(Guid moduleId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<Lesson>>(Lessons.Where(l => l.ModuleId == moduleId).OrderBy(l => l.Position).ToList());
+
+        public Task<int> GetNextRevisionNumberAsync(Guid lessonId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Revisions.Where(r => r.LessonId == lessonId).Select(r => r.RevisionNumber).DefaultIfEmpty(0).Max() + 1);
+
+        public Task AddRevisionAsync(LessonRevision revision, CancellationToken cancellationToken = default) { Revisions.Add(revision); return Task.CompletedTask; }
+        public Task<IReadOnlyList<LessonRevision>> GetLessonRevisionsAsync(Guid lessonId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<LessonRevision>>(Revisions.Where(r => r.LessonId == lessonId).OrderByDescending(r => r.RevisionNumber).ToList());
+        public Task<LessonRevision?> FindRevisionByIdAsync(Guid lessonId, Guid revisionId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Revisions.FirstOrDefault(r => r.LessonId == lessonId && r.Id == revisionId));
+
+        public Task AddMediaAssetAsync(MediaAsset asset, CancellationToken cancellationToken = default) { MediaAssets.Add(asset); return Task.CompletedTask; }
+        public Task<MediaAsset?> FindMediaAssetByIdAsync(Guid assetId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(MediaAssets.FirstOrDefault(a => a.Id == assetId));
+        public Task<IReadOnlyList<MediaAsset>> FindMediaAssetsByIdsAsync(IReadOnlyCollection<Guid> assetIds, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<MediaAsset>>(MediaAssets.Where(a => assetIds.Contains(a.Id)).ToList());
+        public Task<(IReadOnlyList<MediaAsset> Items, int TotalCount)> QueryMediaAssetsAsync(string? search, MediaAssetKind? kind, string? language, int page, int pageSize, CancellationToken cancellationToken = default) =>
+            Task.FromResult<(IReadOnlyList<MediaAsset>, int)>((MediaAssets, MediaAssets.Count));
+        public Task RemoveMediaAssetAsync(MediaAsset asset, CancellationToken cancellationToken = default) { MediaAssets.Remove(asset); return Task.CompletedTask; }
+
+        public Task<Course?> FindCourseTreeByIdAsync(Guid courseId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Courses.FirstOrDefault(c => c.Id == courseId));
+        public Task<Course?> FindCourseTreeBySlugAsync(string slug, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Courses.FirstOrDefault(c => c.Slug == slug));
+        public Task AddCourseAsync(Course course, CancellationToken cancellationToken = default) { Courses.Add(course); return Task.CompletedTask; }
+        public Task AddModuleAsync(CourseModule module, CancellationToken cancellationToken = default) { Modules.Add(module); return Task.CompletedTask; }
+        public Task AddLessonAsync(Lesson lesson, CancellationToken cancellationToken = default) { Lessons.Add(lesson); return Task.CompletedTask; }
+        public Task AddImportJobAsync(ContentImportJob job, CancellationToken cancellationToken = default) { ImportJobs.Add(job); return Task.CompletedTask; }
+        public Task<IReadOnlyList<ContentImportJob>> GetRecentImportJobsAsync(int limit, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<ContentImportJob>>(ImportJobs.Take(limit).ToList());
+
+        public Task AddIssueReportAsync(ContentIssueReport report, CancellationToken cancellationToken = default) { IssueReports.Add(report); return Task.CompletedTask; }
+        public Task<ContentIssueReport?> FindIssueReportByIdAsync(Guid issueId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(IssueReports.FirstOrDefault(r => r.Id == issueId));
+        public Task<(IReadOnlyList<(ContentIssueReport Report, string LessonTitle, string CourseTitle)> Items, int TotalCount)> QueryIssueReportsAsync(ContentIssueStatus? status, string? targetLanguage, int page, int pageSize, CancellationToken cancellationToken = default)
+        {
+            var list = IssueReports.Select(r => (r, Lessons.FirstOrDefault(l => l.Id == r.LessonId)?.Title ?? "", Courses.FirstOrDefault()?.Title ?? "")).ToList();
+            return Task.FromResult<(IReadOnlyList<(ContentIssueReport, string, string)>, int)>((list, list.Count));
+        }
+
+        public Task<ContentHealthSummaryDto> ComputeContentHealthAsync(string? targetLanguage, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ContentHealthSummaryDto(
+                targetLanguage, Courses.Count, Lessons.Count,
+                Lessons.Count(l => l.Status == PublicationStatus.Draft),
+                Lessons.Count(l => l.ReviewStatus == LessonReviewStatus.InReview),
+                Lessons.Count(l => l.ReviewStatus == LessonReviewStatus.Approved),
+                Lessons.Count(l => l.Status == PublicationStatus.Published),
+                Lessons.Count(l => !string.IsNullOrWhiteSpace(l.ContentJson)),
+                0,
+                IssueReports.Count(r => r.Status == ContentIssueStatus.Open),
+                0,
+                []));
+
+        public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+    }
+
+    [Fact]
+    public async Task LessonCms_SavesBlocksCreatesRevisionsRestoresAndCompletesReviewWorkflow()
+    {
+        var repo = new FakeCmsRepository();
+        var course = (Course)Course.Create((Slug)Slug.Create("es-cms-test").Value!, LanguageCode.FromTrusted("es"), "uk", (Level)Level.Create("CEFR", "A1").Value!, "Spanish A1", "Intro").Value!;
+        var mod = (CourseModule)CourseModule.Create(course.Id, "Module 1", "Summary", 1).Value!;
+        var lesson = (Lesson)Lesson.Create(mod.Id, (Slug)Slug.Create("l1").Value!, "Lesson 1", "Summary", "Theory", "Examples", 1).Value!;
+        repo.Courses.Add(course);
+        repo.Modules.Add(mod);
+        repo.Lessons.Add(lesson);
+
+        var clock = new TestClock(new DateTimeOffset(2026, 12, 6, 15, 0, 0, TimeSpan.Zero));
+        var handler = new LessonCmsHandler(repo, clock);
+        var editorId = Guid.NewGuid();
+        var reviewerId = Guid.NewGuid();
+        var publisherId = Guid.NewGuid();
+
+        var handbookV1 = """{"schema":"langlab.handbook.v1","sections":[{"id":"s1","title":"Greetings","blocks":[{"type":"theory","text":"Hola!"}]}]}""";
+        var save1 = await handler.SaveBlocksAsync(lesson.Id, new SaveLessonBlocksRequest("Lesson 1 v1", null, null, null, handbookV1, "Initial handbook"), editorId);
+        var dto1 = Assert.IsType<LessonCmsDetailDto>(save1.Value);
+        Assert.Equal("Lesson 1 v1", dto1.Title);
+
+        var handbookV2 = """{"schema":"langlab.handbook.v1","sections":[{"id":"s1","title":"Greetings Updated","blocks":[{"type":"theory","text":"¡Buenos días!"}]}]}""";
+        await handler.SaveBlocksAsync(lesson.Id, new SaveLessonBlocksRequest("Lesson 1 v2", null, null, null, handbookV2, "Updated"), editorId);
+
+        var revsOutcome = await handler.GetRevisionsAsync(lesson.Id);
+        var revs = Assert.IsAssignableFrom<IReadOnlyList<LessonRevisionDto>>(revsOutcome.Value);
+        Assert.Equal(2, revs.Count);
+
+        var rev1 = revs.Single(r => r.RevisionNumber == 1);
+        var restored = Assert.IsType<LessonCmsDetailDto>((await handler.RestoreRevisionAsync(lesson.Id, rev1.Id, editorId)).Value);
+        Assert.Equal("Lesson 1 v1", restored.Title);
+
+        var inReview = Assert.IsType<LessonCmsDetailDto>((await handler.SubmitForReviewAsync(lesson.Id, editorId)).Value);
+        Assert.Equal(LessonReviewStatus.InReview, inReview.ReviewStatus);
+
+        var approved = Assert.IsType<LessonCmsDetailDto>((await handler.ApproveReviewAsync(lesson.Id, new ReviewDecisionRequest("Looks great!"), reviewerId)).Value);
+        Assert.Equal(LessonReviewStatus.Approved, approved.ReviewStatus);
+
+        var published = Assert.IsType<LessonCmsDetailDto>((await handler.PublishLessonAsync(lesson.Id, publisherId)).Value);
+        Assert.Equal(PublicationStatus.Published, published.Status);
+        Assert.NotNull(published.PublishedRevisionId);
+    }
+
+    [Fact]
+    public async Task MoveLesson_BlocksCrossLanguageMoveWithConflict()
+    {
+        var repo = new FakeCmsRepository();
+        var esCourse = (Course)Course.Create((Slug)Slug.Create("es-c").Value!, LanguageCode.FromTrusted("es"), "uk", (Level)Level.Create("CEFR", "A1").Value!, "ES", "").Value!;
+        var deCourse = (Course)Course.Create((Slug)Slug.Create("de-c").Value!, LanguageCode.FromTrusted("de"), "uk", (Level)Level.Create("CEFR", "A1").Value!, "DE", "").Value!;
+        var esMod = (CourseModule)CourseModule.Create(esCourse.Id, "ES M1", "", 1).Value!;
+        var deMod = (CourseModule)CourseModule.Create(deCourse.Id, "DE M1", "", 1).Value!;
+        var esLesson = (Lesson)Lesson.Create(esMod.Id, (Slug)Slug.Create("es-l1").Value!, "ES L1", "", "", "", 1).Value!;
+        repo.Courses.AddRange([esCourse, deCourse]);
+        repo.Modules.AddRange([esMod, deMod]);
+        repo.Lessons.Add(esLesson);
+
+        var handler = new LessonCmsHandler(repo, new TestClock(DateTimeOffset.UtcNow));
+        var outcome = await handler.MoveLessonAsync(esLesson.Id, new MoveLessonRequest(deMod.Id));
+        var failure = Assert.IsType<DomainFailure>(outcome.Value);
+        var conflict = Assert.IsType<ConflictFailure>(failure.Value);
+        Assert.Equal(ContentErrorCodes.LessonCrossLanguageMoveForbidden, conflict.Code);
+    }
+
+    [Fact]
+    public async Task MediaLibrary_AcceptsValidPngAndRejectsSvgScript()
+    {
+        var repo = new FakeCmsRepository();
+        var handler = new MediaLibraryHandler(repo, new InMemoryMediaStorage(), new TestClock(DateTimeOffset.UtcNow));
+
+        var svgBytes = System.Text.Encoding.UTF8.GetBytes("<svg onload='alert(1)'></svg>");
+        var svgOutcome = await handler.UploadAsync(svgBytes, "evil.svg", "image/svg+xml", "bad", "es", null, null, Guid.NewGuid());
+        Assert.IsType<DomainFailure>(svgOutcome.Value);
+
+        var pngBytes = new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D };
+        var pngOutcome = await handler.UploadAsync(pngBytes, "cover.png", "image/png", "Spanish flag", "es", null, null, Guid.NewGuid());
+        var asset = Assert.IsType<MediaAssetDto>(pngOutcome.Value);
+        Assert.Equal("image/png", asset.MimeType);
+        Assert.Equal("Clean", asset.ScanStatus);
+        Assert.StartsWith("/api/media/", asset.PublicUrl);
+    }
+
+    [Fact]
+    public async Task ImportExportAndIssueReports_WorkEndToEnd()
+    {
+        var repo = new FakeCmsRepository();
+        var clock = new TestClock(DateTimeOffset.UtcNow);
+        var langValidator = new TargetLanguageValidator(new FakeLanguageRegistry());
+        var importExport = new ContentImportExportHandler(repo, langValidator, clock);
+        var issues = new ContentIssuesHandler(repo, clock);
+        var adminId = Guid.NewGuid();
+
+        var pkg = new CoursePackageDto(
+            Schema: "langlab.course-package.v1",
+            ExportedAtUtc: clock.UtcNow,
+            Slug: "es-imported-course",
+            TargetLanguage: "es",
+            InstructionLocale: "uk",
+            LevelScale: "CEFR",
+            LevelCode: "A1",
+            Title: "Imported Spanish Course",
+            Summary: "Clean summary",
+            CoverUrl: null,
+            Status: "Draft",
+            Modules:
+            [
+                new CoursePackageModuleDto("Module 1", "Mod summary", 1, "Draft",
+                [
+                    new CoursePackageLessonDto("hello-world", "Hola Mundo", "Lesson summary", "Theory", "Examples", null, 1, "Draft", true)
+                ])
+            ]);
+        var json = JsonSerializer.Serialize(pkg);
+
+        var dryRun = Assert.IsType<ContentImportResultDto>((await importExport.ImportCoursePackageAsync(new ImportCoursePackageRequest(json, DryRun: true), adminId)).Value);
+        Assert.True(dryRun.DryRun);
+        Assert.Equal(1, dryRun.ModulesToCreate);
+        Assert.Equal(1, dryRun.LessonsToCreate);
+        Assert.Empty(repo.Courses);
+
+        var commit = Assert.IsType<ContentImportResultDto>((await importExport.ImportCoursePackageAsync(new ImportCoursePackageRequest(json, DryRun: false), adminId)).Value);
+        Assert.Equal("Completed", commit.Status);
+        Assert.Single(repo.Courses);
+        var lesson = Assert.Single(repo.Lessons);
+        Assert.True(lesson.IsDemoPreview);
+
+        var reported = Assert.IsType<ContentIssueReportDto>((await issues.ReportLessonIssueAsync(lesson.Id, new ReportContentIssueRequest("Typo", "Missing accent on está"), Guid.NewGuid())).Value);
+        Assert.Equal("Open", reported.Status);
+
+        var resolved = Assert.IsType<ContentIssueReportDto>((await issues.UpdateIssueStatusAsync(reported.Id, new UpdateContentIssueStatusRequest("Resolved", "Fixed accent."), adminId)).Value);
+        Assert.Equal("Resolved", resolved.Status);
+
+        var health = await issues.GetHealthSummaryAsync("es");
+        Assert.Equal(1, health.TotalCourses);
+        Assert.Equal(1, health.TotalLessons);
+        Assert.Equal(0, health.OpenIssueReports);
+    }
+}

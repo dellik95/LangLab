@@ -24,7 +24,8 @@ public sealed record AuthenticatedUserDto(
     string ActiveTargetLanguage,
     bool OnboardingCompleted,
     string PlanCode = PlanCodes.Free,
-    IReadOnlyDictionary<string, bool>? Entitlements = null);
+    IReadOnlyDictionary<string, bool>? Entitlements = null,
+    IReadOnlyList<ScopedRoleAssignmentDto>? ScopedRoles = null);
 
 public sealed record AuthTokenPair(
     string AccessToken,
@@ -42,7 +43,7 @@ public sealed record IssuedAccessToken(string Token, DateTimeOffset ExpiresAtUtc
 
 public interface IJwtTokenService
 {
-    IssuedAccessToken IssueAccessToken(User user, IReadOnlyList<string> roles);
+    IssuedAccessToken IssueAccessToken(User user, IReadOnlyList<string> roles, Guid? sessionFamilyId = null);
 }
 
 public interface ISessionRepository
@@ -50,6 +51,7 @@ public interface ISessionRepository
     Task<User?> FindUserWithAuthDataByEmailAsync(string normalizedEmail, CancellationToken cancellationToken = default);
     Task<User?> FindUserWithAuthDataByIdAsync(Guid userId, CancellationToken cancellationToken = default);
     Task<RefreshSession?> FindRefreshSessionByTokenHashAsync(string tokenHash, CancellationToken cancellationToken = default);
+    Task<RefreshSession?> FindSessionByIdAsync(Guid sessionId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<RefreshSession>> FindSessionsByFamilyIdAsync(Guid familyId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<RefreshSession>> FindActiveSessionsByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
     Task AddRefreshSessionAsync(RefreshSession session, CancellationToken cancellationToken = default);
@@ -82,7 +84,8 @@ public sealed class LoginHandler(
     public async Task<Outcome<AuthTokenPair>> HandleAsync(
         LoginRequest request,
         string deviceInfo,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        string? rawIp = null)
     {
         var validationFailure = await validator.ValidateToFailureAsync(request, cancellationToken);
         if (validationFailure is not null)
@@ -128,7 +131,8 @@ public sealed class LoginHandler(
         user.ResetFailedLogins();
 
         var roles = ExtractRoles(user);
-        var accessToken = jwtTokenService.IssueAccessToken(user, roles);
+        var familyId = Guid.CreateVersion7();
+        var accessToken = jwtTokenService.IssueAccessToken(user, roles, familyId);
         var rawRefreshToken = cryptoTokenService.GenerateOpaqueToken();
         var refreshHash = cryptoTokenService.ComputeSha256Hex(rawRefreshToken);
         var refreshDays = request.RememberMe
@@ -138,10 +142,12 @@ public sealed class LoginHandler(
 
         var session = RefreshSession.Create(
             user.Id,
-            Guid.CreateVersion7(),
+            familyId,
             refreshHash,
             refreshExpiresAtUtc,
-            string.IsNullOrWhiteSpace(deviceInfo) ? "unknown" : deviceInfo);
+            string.IsNullOrWhiteSpace(deviceInfo) ? "unknown" : deviceInfo,
+            nowUtc,
+            rawIp);
 
         await repository.AddRefreshSessionAsync(session, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
@@ -171,6 +177,17 @@ public sealed class LoginHandler(
         var normalizedPlan = PlanCodes.Normalize(user.PlanCode);
         var entitlements = PlanEntitlementMatrix.ResolveEntitlements(normalizedPlan, isAdmin);
 
+        var scopedRoles = user.RoleAssignments
+            .Where(ra => ra.Role is not null)
+            .Select(ra => new ScopedRoleAssignmentDto(
+                ra.Id,
+                ra.Role!.Code,
+                ra.Role.Name,
+                ra.ScopeType.ToString(),
+                ra.ScopeId,
+                ra.CreatedAtUtc))
+            .ToArray();
+
         return new AuthenticatedUserDto(
             user.Id,
             user.Email,
@@ -180,7 +197,8 @@ public sealed class LoginHandler(
             activeLang,
             langProfile?.CompletedAtUtc is not null,
             normalizedPlan,
-            entitlements);
+            entitlements,
+            scopedRoles);
     }
 }
 

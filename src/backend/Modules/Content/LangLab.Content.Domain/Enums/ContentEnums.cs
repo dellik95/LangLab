@@ -43,7 +43,21 @@ public enum ExerciseType
     TrueFalse = 2,
     WordOrder = 3,
     Matching = 4,
-    Translation = 5
+    Translation = 5,
+    Conjugation = 6,
+    Dictation = 7,
+    ReadingComprehension = 8,
+    ErrorCorrection = 9,
+    FreeWriting = 10,
+    RoleplayPrompt = 11,
+    SpokenResponse = 12
+}
+
+public enum PlacementAttemptStatus
+{
+    InProgress = 0,
+    Completed = 1,
+    Abandoned = 2
 }
 
 public enum ExerciseDifficulty
@@ -95,4 +109,41 @@ public enum SrsRating
     Hard = 2,
     Good = 3,
     Easy = 4
+}
+
+public enum LessonReviewStatus
+{
+    Draft = 0,
+    InReview = 1,
+    Approved = 2,
+    Rejected = 3
+}
+
+public enum MediaAssetKind
+{
+    Image = 0,
+    Audio = 1,
+    Document = 2
+}
+
+public enum MediaScanStatus
+{
+    Pending = 0,
+    Clean = 1,
+    Rejected = 2
+}
+
+public enum ContentImportJobStatus
+{
+    Preview = 0,
+    Completed = 1,
+    Failed = 2
+}
+
+public enum ContentIssueStatus
+{
+    Open = 0,
+    InProgress = 1,
+    Resolved = 2,
+    Dismissed = 3
 }

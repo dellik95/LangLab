@@ -3,6 +3,7 @@ using LangLab.Identity.Application.AdminUsers;
 using LangLab.Identity.Application.PasswordRecovery;
 using LangLab.Identity.Application.Profile;
 using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Reminders;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Application.Verification;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,10 +22,12 @@ public static class DependencyInjection
         services.AddScoped<RefreshSessionHandler>();
         services.AddScoped<LogoutHandler>();
         services.AddScoped<GetCurrentUserHandler>();
+        services.AddScoped<UserSessionsHandler>();
         services.AddScoped<ForgotPasswordHandler>();
         services.AddScoped<ResetPasswordHandler>();
         services.AddScoped<AdminUsersHandler>();
         services.AddScoped<ProfileHandler>();
+        services.AddScoped<RemindersHandler>();
         return services;
     }
 }

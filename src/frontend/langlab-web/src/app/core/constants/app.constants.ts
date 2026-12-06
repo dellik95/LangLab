@@ -42,6 +42,7 @@ export const API_ROUTES = {
   authForgotPassword: '/api/auth/forgot-password',
   authResetPassword: '/api/auth/reset-password',
   me: '/api/me',
+  meSessions: '/api/me/sessions',
   meProfile: '/api/me/profile',
   meDataRequests: '/api/me/data-requests',
   meDashboard: '/api/me/dashboard',
@@ -69,6 +70,12 @@ export const API_ROUTES = {
   lessons: '/api/lessons',
   speechVoices: '/api/speech/voices',
   speechSynthesize: '/api/speech/synthesize',
+  audioLexemes: '/api/audio/lexemes',
+  grammar: '/api/grammar',
+  meAchievements: '/api/me/achievements',
+  meChallengesToday: '/api/me/challenges/today',
+  mePlacement: '/api/me/placement',
+  aiHub: '/hubs/ai',
   aiTranslations: '/api/ai/translations',
   meTranslations: '/api/me/translations',
   aiConversations: '/api/ai/conversations',
@@ -82,6 +89,9 @@ export const API_ROUTES = {
   aiQuota: '/api/ai/quota',
   aiReports: '/api/ai/reports',
   adminUsers: '/api/admin/users',
+  adminRoles: '/api/admin/roles',
+  adminAuditLogs: '/api/admin/audit-logs',
+  adminAnalyticsOverview: '/api/admin/analytics/overview',
 } as const;
 
 export const HTTP_HEADERS = {

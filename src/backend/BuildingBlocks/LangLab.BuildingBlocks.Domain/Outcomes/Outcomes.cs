@@ -57,4 +57,17 @@ public static class DomainFailureExtensions
             UnexpectedFailure f => f.Code,
             _ => "unexpected_error"
         };
+
+    public static string GetMessage(this DomainFailure failure) =>
+        failure.Value switch
+        {
+            ValidationFailure f => f.Message,
+            NotFoundFailure f => f.Message,
+            ConflictFailure f => f.Message,
+            UnauthorizedFailure f => f.Message,
+            ForbiddenFailure f => f.Message,
+            TooManyRequestsFailure f => f.Message,
+            UnexpectedFailure f => f.Message,
+            _ => "Unexpected error."
+        };
 }

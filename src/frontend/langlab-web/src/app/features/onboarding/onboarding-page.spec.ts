@@ -4,6 +4,10 @@ import { of } from 'rxjs';
 import { AiApiService } from '../../core/ai/ai-api.service';
 import { PlacementEvaluationResultDto, PlacementTestDto } from '../../core/ai/ai.models';
 import { I18nStore } from '../../core/i18n/i18n.store';
+import {
+  PlacementAttemptDto,
+  Wave5LearningApiService,
+} from '../../core/learning/wave5-learning-api.service';
 import { ProfileApiService, UserProfileDto } from '../../core/profile/profile-api.service';
 import { SessionStore } from '../../core/session/session.store';
 import { OnboardingPage } from './onboarding-page';
@@ -83,6 +87,56 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
       getPlacementTest: vi.fn(() => of(samplePlacementTest)),
       evaluatePlacementTest: vi.fn(() => of(samplePlacementResult)),
     };
+    const startedAttempt: PlacementAttemptDto = {
+      attemptId: 'att-1',
+      targetLanguage: 'es',
+      instructionLocale: 'uk',
+      status: 'InProgress',
+      currentBand: 'A2',
+      answeredCount: 0,
+      totalPlannedQuestions: 2,
+      nextQuestion: {
+        id: 'es-a2-1',
+        levelBand: 'A2',
+        skill: 'grammar',
+        prompt: 'Ayer nosotros ___ a Madrid.',
+        context: null,
+        options: ['vamos', 'fuimos', 'íbamos', 'iremos'],
+      },
+      readyToFinish: false,
+      recommendedLevel: null,
+      scorePercent: 0,
+      correctCount: 0,
+      summary: null,
+      strengths: [],
+      focusAreas: [],
+      breakdown: [],
+      startedAtUtc: '2026-12-06T10:00:00Z',
+      completedAtUtc: null,
+    };
+    const finishedAttempt: PlacementAttemptDto = {
+      ...startedAttempt,
+      status: 'Completed',
+      answeredCount: 2,
+      nextQuestion: null,
+      readyToFinish: false,
+      recommendedLevel: 'B1',
+      scorePercent: 75,
+      correctCount: 2,
+      summary: 'Рекомендований рівень — CEFR B1.',
+      strengths: ['A2 mastery'],
+      focusAreas: ['B1 verbs'],
+      breakdown: [{ levelCode: 'A2', correct: 2, total: 2 }],
+      completedAtUtc: '2026-12-06T10:02:00Z',
+    };
+    const learningApiMock = {
+      getLatestPlacement: vi.fn(() => of(null)),
+      startOrResumePlacement: vi.fn(() => of(startedAttempt)),
+      submitPlacementAnswer: vi.fn(() =>
+        of({ ...startedAttempt, answeredCount: 1, currentBand: 'B1', readyToFinish: true, nextQuestion: null }),
+      ),
+      finishPlacement: vi.fn(() => of(finishedAttempt)),
+    };
 
     TestBed.configureTestingModule({
       imports: [OnboardingPage],
@@ -90,6 +144,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
         provideRouter([]),
         { provide: ProfileApiService, useValue: profileApiMock },
         { provide: AiApiService, useValue: aiApiMock },
+        { provide: Wave5LearningApiService, useValue: learningApiMock },
       ],
     });
 
@@ -99,7 +154,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
     const navigateSpy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
     const sessionStore = TestBed.inject(SessionStore);
     const fixture = TestBed.createComponent(OnboardingPage);
-    return { fixture, profileApiMock, aiApiMock, navigateSpy, sessionStore };
+    return { fixture, profileApiMock, aiApiMock, learningApiMock, navigateSpy, sessionStore };
   }
 
   it('renders horizontal connector lines between stepper circles', async () => {
@@ -112,12 +167,13 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
     expect(connectors.length).toBe(6);
   });
 
-  it('runs AI placement test on step 2 and applies recommended CEFR level', async () => {
-    const { fixture, aiApiMock } = setup();
+  it('runs persistent adaptive placement test on step 2 and applies recommended CEFR level', async () => {
+    const { fixture, learningApiMock } = setup();
     const cmp = fixture.componentInstance as unknown as {
       ngOnInit: () => Promise<void>;
       startPlacementTest: () => Promise<void>;
       selectPlacementOption: (id: string, idx: number) => void;
+      nextPlacementQuestion: () => Promise<void>;
       submitPlacementTest: () => Promise<void>;
       selectedLevel: () => string;
       placementResult: () => PlacementEvaluationResultDto | null;
@@ -125,13 +181,14 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
 
     await cmp.ngOnInit();
     await cmp.startPlacementTest();
-    expect(aiApiMock.getPlacementTest).toHaveBeenCalledWith('es', 'uk');
+    expect(learningApiMock.startOrResumePlacement).toHaveBeenCalledTimes(1);
 
-    cmp.selectPlacementOption('es-p1-a1', 1);
-    cmp.selectPlacementOption('es-p3-a2', 1);
+    cmp.selectPlacementOption('es-a2-1', 1);
+    await cmp.nextPlacementQuestion();
+    expect(learningApiMock.submitPlacementAnswer).toHaveBeenCalledWith('att-1', 'es-a2-1', 1);
+
     await cmp.submitPlacementTest();
-
-    expect(aiApiMock.evaluatePlacementTest).toHaveBeenCalledTimes(1);
+    expect(learningApiMock.finishPlacement).toHaveBeenCalledTimes(1);
     expect(cmp.placementResult()?.recommendedLevel).toBe('B1');
     expect(cmp.selectedLevel()).toBe('B1');
   });

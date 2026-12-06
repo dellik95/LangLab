@@ -33,6 +33,12 @@ public sealed record GradeItemFeedbackDto(
     string Submitted,
     string Expected);
 
+public sealed record GradeRubricCriterionDto(
+    string Name,
+    double Score,
+    double MaxScore,
+    string Comment);
+
 public sealed record GradeResultDto(
     bool IsCorrect,
     double Score,
@@ -42,7 +48,12 @@ public sealed record GradeResultDto(
     string CanonicalAnswer,
     IReadOnlyList<string> AcceptableAnswers,
     string Explanation,
-    IReadOnlyList<GradeItemFeedbackDto> ItemFeedback);
+    IReadOnlyList<GradeItemFeedbackDto> ItemFeedback,
+    string GradeStatus = "Graded",
+    string? RubricSummary = null,
+    IReadOnlyList<string>? Suggestions = null,
+    IReadOnlyList<GradeRubricCriterionDto>? RubricFeedback = null,
+    string? Transcript = null);
 
 // --- Practice Session DTOs (#24 [L05]) ---
 
@@ -71,7 +82,29 @@ public sealed record ExerciseSessionItemDto(
     double Score,
     bool UsedHint,
     bool AccentWarning,
-    GradeResultDto? LastFeedback);
+    GradeResultDto? LastFeedback,
+    bool IsSkipped = false,
+    string GradeStatus = "Graded",
+    string? DraftAnswerJson = null,
+    string? AudioUrl = null,
+    bool HasTranscript = false);
+
+public sealed record SkipSessionItemRequest(
+    Guid SessionItemId,
+    string? Reason = null);
+
+public sealed record SkipSessionItemResponse(
+    Guid SessionId,
+    Guid SessionItemId,
+    int AnsweredItems,
+    int TotalItems,
+    int NextItemIndex,
+    bool AllItemsAnswered);
+
+public sealed record DictationTranscriptDto(
+    Guid SessionItemId,
+    string Transcript,
+    string TargetLanguage);
 
 public sealed record ExerciseSessionDto(
     Guid SessionId,

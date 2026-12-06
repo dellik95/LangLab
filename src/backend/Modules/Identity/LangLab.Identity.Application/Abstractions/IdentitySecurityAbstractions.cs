@@ -16,7 +16,8 @@ public sealed record TransactionalEmailMessage(
     string ToEmail,
     string Subject,
     string HtmlBody,
-    string TextBody);
+    string TextBody,
+    IReadOnlyDictionary<string, string>? CustomHeaders = null);
 
 public interface IEmailSender
 {

@@ -83,6 +83,22 @@ public static class ContentErrorCodes
     public const string UserWordNotFound = "content.vocabulary.word_not_found";
     public const string UserWordForbidden = "content.vocabulary.word_forbidden";
     public const string MistakesNoActiveItems = "content.mistakes.no_active_items";
+    public const string GrammarTopicNotFound = "content.grammar.topic_not_found";
+    public const string GrammarTopicDuplicateSlug = "content.grammar.duplicate_slug";
+    public const string PlacementAttemptNotFound = "content.placement.not_found";
+    public const string PlacementAttemptForbidden = "content.placement.forbidden";
+    public const string PlacementAlreadyCompleted = "content.placement.already_completed";
+    public const string AchievementNotFound = "content.gamification.achievement_not_found";
+    public const string AudioAssetNotFound = "content.speech.audio_not_found";
+    public const string LessonCrossLanguageMoveForbidden = "content.lesson.cross_language_move_forbidden";
+    public const string LessonRevisionNotFound = "content.lesson.revision_not_found";
+    public const string LessonInvalidBlocks = "content.lesson.invalid_blocks";
+    public const string LessonReviewWorkflowInvalid = "content.lesson.review_workflow_invalid";
+    public const string MediaAssetNotFound = "content.media.not_found";
+    public const string MediaInvalidFile = "content.media.invalid_file";
+    public const string MediaVirusScanFailed = "content.media.scan_failed";
+    public const string ContentImportInvalid = "content.import.invalid_package";
+    public const string ContentIssueNotFound = "content.issue.not_found";
 }
 
 public static class MistakeLimits

@@ -6,14 +6,17 @@ import {
   AdminExerciseDto,
   CompleteSessionResponse,
   CreateAdminExerciseRequest,
+  DictationTranscriptDto,
   ExerciseSessionDto,
   ExerciseTypeValue,
   GradeResultDto,
   PagedAdminExercisesResponse,
   PracticeOverviewDto,
+  SkipSessionItemResponse,
   StartExerciseSessionRequest,
   SubmitSessionAnswerRequest,
   SubmitSessionAnswerResponse,
+  UpdateAdminExerciseRequest,
 } from './practice.models';
 
 @Injectable({ providedIn: 'root' })
@@ -45,6 +48,37 @@ export class PracticeApiService {
     return this.http.post<SubmitSessionAnswerResponse>(
       `${API_ROUTES.exerciseSessions}/${encodeURIComponent(sessionId)}/answers`,
       request,
+    );
+  }
+
+  skipItem(
+    sessionId: string,
+    sessionItemId: string,
+    reason?: string,
+  ): Observable<SkipSessionItemResponse> {
+    return this.http.post<SkipSessionItemResponse>(
+      `${API_ROUTES.exerciseSessions}/${encodeURIComponent(sessionId)}/skip`,
+      { sessionItemId, reason },
+    );
+  }
+
+  getDictationAudio(sessionId: string, sessionItemId: string, voice?: string): Observable<Blob> {
+    let params = new HttpParams();
+    if (voice) {
+      params = params.set('voice', voice);
+    }
+    return this.http.get(
+      `${API_ROUTES.exerciseSessions}/${encodeURIComponent(sessionId)}/items/${encodeURIComponent(sessionItemId)}/audio`,
+      { params, responseType: 'blob' },
+    );
+  }
+
+  getDictationTranscript(
+    sessionId: string,
+    sessionItemId: string,
+  ): Observable<DictationTranscriptDto> {
+    return this.http.get<DictationTranscriptDto>(
+      `${API_ROUTES.exerciseSessions}/${encodeURIComponent(sessionId)}/items/${encodeURIComponent(sessionItemId)}/transcript`,
     );
   }
 
@@ -92,5 +126,15 @@ export class PracticeApiService {
 
   createAdminExercise(request: CreateAdminExerciseRequest): Observable<AdminExerciseDto> {
     return this.http.post<AdminExerciseDto>(API_ROUTES.adminExercises, request);
+  }
+
+  updateAdminExercise(
+    id: string,
+    request: UpdateAdminExerciseRequest,
+  ): Observable<AdminExerciseDto> {
+    return this.http.put<AdminExerciseDto>(
+      `${API_ROUTES.adminExercises}/${encodeURIComponent(id)}`,
+      request,
+    );
   }
 }
