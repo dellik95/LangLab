@@ -1,5 +1,5 @@
 <section class="max-w-6xl mx-auto space-y-6 pb-10">
-  <!-- Header (matches grammar-es.png) -->
+  <!-- Header -->
   <header class="space-y-1">
     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
       {{ 'grammar.title' | t }}
@@ -9,14 +9,17 @@
     </p>
   </header>
 
-  <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 items-start">
-    <!-- Left Vertical Topics List (matches grammar-es.png) -->
-    <aside class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-xs space-y-2">
+  <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-6 items-start">
+    <!-- Left Vertical Topics List -->
+    <aside class="min-w-0 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-xs space-y-2.5 lg:sticky lg:top-6">
       <h2 class="px-2.5 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
         {{ 'grammar.topicsHeading' | t }}
       </h2>
 
-      <nav class="flex flex-row lg:flex-col flex-wrap gap-1" [attr.aria-label]="'grammar.topicsHeading' | t">
+      <nav
+        class="flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0"
+        [attr.aria-label]="'grammar.topicsHeading' | t"
+      >
         @for (topic of topics; track topic.id) {
           <button
             type="button"
@@ -24,53 +27,66 @@
             [attr.aria-current]="activeTopic().id === topic.id ? 'page' : null"
             [class]="
               activeTopic().id === topic.id
-                ? 'flex items-center justify-between gap-2 rounded-xl bg-[var(--color-primary-soft)] px-3 py-2.5 text-left text-sm font-semibold text-[var(--color-primary-on-soft)] cursor-pointer'
-                : 'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] cursor-pointer'
+                ? 'w-auto lg:w-full min-w-0 shrink-0 lg:shrink flex items-center justify-between gap-2.5 rounded-xl bg-[var(--color-primary-soft)] px-3 py-2.5 text-left text-sm font-semibold text-[var(--color-primary-on-soft)] transition-colors cursor-pointer'
+                : 'w-auto lg:w-full min-w-0 shrink-0 lg:shrink flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer'
             "
           >
-            <span class="truncate">{{ isEnglish() ? topic.titleEn : topic.titleUk }}</span>
-            <span class="text-[11px] font-bold opacity-75 shrink-0">{{ topic.level }}</span>
+            <span class="truncate min-w-0">{{ isEnglish() ? topic.titleEn : topic.titleUk }}</span>
+            <span
+              class="rounded-md px-1.5 py-0.5 text-[11px] font-bold shrink-0"
+              [class.bg-[var(--color-primary)]/15]="activeTopic().id === topic.id"
+              [class.bg-[var(--color-surface-subtle)]]="activeTopic().id !== topic.id"
+            >
+              {{ topic.level }}
+            </span>
           </button>
         }
       </nav>
     </aside>
 
-    <!-- Main Grammar Topic Card (matches grammar-es.png) -->
+    <!-- Main Grammar Topic Card -->
     @if (activeTopic(); as topic) {
-      <article class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-6 sm:p-7 shadow-xs space-y-6">
+      <article class="min-w-0 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-xs space-y-6">
         <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="space-y-1.5">
-            <div class="flex items-center gap-2.5">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+          <div class="min-w-0 flex-1 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug">
                 {{ isEnglish() ? topic.titleEn : topic.titleUk }}
               </h2>
-              <ll-badge tone="primary">CEFR {{ topic.level }}</ll-badge>
+              <ll-badge tone="primary" class="shrink-0 whitespace-nowrap">CEFR {{ topic.level }}</ll-badge>
             </div>
             <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
               {{ isEnglish() ? topic.subtitleEn : topic.subtitleUk }}
             </p>
           </div>
+
+          <ll-hint
+            [text]="isEnglish() ? topic.tipEn : topic.tipUk"
+            [label]="'lesson.hintLabel' | t"
+            align="end"
+            class="shrink-0"
+          />
         </div>
 
-        <!-- Warm Amber Formula Box (exact match to grammar-es.png) -->
-        <div class="rounded-2xl border border-[#F5A623]/30 bg-[var(--color-accent-warm-soft)] px-5 py-3.5">
-          <p lang="es" class="text-sm sm:text-base font-extrabold text-[var(--color-accent-warm-text)]">
+        <!-- Warm Amber Formula Box -->
+        <div class="rounded-2xl border border-[#F5A623]/30 bg-[var(--color-accent-warm-soft)] px-4 sm:px-5 py-3.5 overflow-hidden">
+          <p lang="es" class="text-sm sm:text-base font-extrabold text-[var(--color-accent-warm-text)] break-words leading-relaxed">
             {{ topic.formulaEs }}
           </p>
         </div>
 
         <!-- Examples & Patterns Table with 1-Click TTS -->
-        <div class="overflow-x-auto rounded-2xl border border-[var(--color-border)]">
+        <div class="w-full overflow-x-auto rounded-2xl border border-[var(--color-border)]">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-xs uppercase tracking-wider text-[var(--color-text-secondary)]">
-                <th scope="col" class="px-4 py-3 font-bold">
+                <th scope="col" class="px-4 py-3 font-bold w-[22%] min-w-[110px]">
                   {{ isEnglish() ? topic.col1HeaderEn : topic.col1HeaderUk }}
                 </th>
-                <th scope="col" class="px-4 py-3 font-bold">
+                <th scope="col" class="px-4 py-3 font-bold w-[26%] min-w-[130px]">
                   {{ isEnglish() ? topic.col2HeaderEn : topic.col2HeaderUk }}
                 </th>
-                <th scope="col" class="px-4 py-3 font-bold">
+                <th scope="col" class="px-4 py-3 font-bold min-w-[220px]">
                   {{ 'grammar.exampleCol' | t }}
                 </th>
               </tr>
@@ -78,35 +94,29 @@
             <tbody class="divide-y divide-[var(--color-border)]">
               @for (row of topic.rows; track row.exampleEs) {
                 <tr class="hover:bg-[var(--color-surface-subtle)]/40 transition-colors">
-                  <td class="px-4 py-3.5 font-semibold text-[var(--color-text-primary)] whitespace-nowrap">
+                  <td class="px-4 py-3.5 align-top font-semibold text-[var(--color-text-primary)]">
                     {{ row.col1 }}
                   </td>
-                  <td class="px-4 py-3.5 font-bold text-[var(--color-primary-on-soft)] whitespace-nowrap">
+                  <td class="px-4 py-3.5 align-top font-bold text-[var(--color-primary-on-soft)]">
                     {{ row.col2 }}
                   </td>
-                  <td class="px-4 py-3.5">
+                  <td class="px-4 py-3.5 align-top">
                     <div class="flex items-start justify-between gap-3">
-                      <div class="space-y-0.5">
-                        <p lang="es" class="font-semibold text-[var(--color-text-primary)]">
+                      <div class="min-w-0 flex-1 space-y-0.5">
+                        <p lang="es" class="font-semibold text-[var(--color-text-primary)] leading-snug">
                           {{ row.exampleEs }}
                         </p>
-                        <p class="text-xs text-[var(--color-text-secondary)]">
+                        <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
                           {{ isEnglish() ? row.translationEn : row.translationUk }}
                         </p>
                       </div>
-                      <ll-speak-button [text]="row.exampleEs" language="es" />
+                      <ll-speak-button [text]="row.exampleEs" language="es" class="shrink-0" />
                     </div>
                   </td>
                 </tr>
               }
             </tbody>
           </table>
-        </div>
-
-        <!-- Practical Tip Callout -->
-        <div class="flex items-start gap-3 rounded-2xl bg-[var(--color-surface-subtle)] p-4 text-xs sm:text-sm text-[var(--color-text-primary)]">
-          <ll-icon name="lightbulb" [size]="18" class="text-[var(--color-warning)] shrink-0 mt-0.5" />
-          <p class="leading-relaxed">{{ isEnglish() ? topic.tipEn : topic.tipUk }}</p>
         </div>
 
         <!-- Action Footer -->

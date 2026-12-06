@@ -57,15 +57,29 @@ export class LessonPlayerPage {
   private readonly destroyRef = inject(DestroyRef);
 
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
+  private positionSyncTimer: ReturnType<typeof setTimeout> | null = null;
   private activityTimer: ReturnType<typeof setInterval> | null = null;
+  private sectionObserver: IntersectionObserver | null = null;
+  private resumeTimer: ReturnType<typeof setTimeout> | null = null;
   private lastInteractionAt = Date.now();
   private bufferedActiveSec = 0;
   private activeLessonIdForTracking = '';
+  private lastTrackedSectionId: string | null = null;
+  private lastSentSectionId: string | null = null;
+  private lastResumedLessonId = '';
+  private suppressObserverUntil = 0;
+  private userHasScrolled = false;
 
   protected readonly lessonId = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('id') ?? '')),
     { initialValue: this.route.snapshot.paramMap.get('id') ?? '' },
   );
+
+  private readonly routeFragment = toSignal(this.route.fragment, {
+    initialValue: this.route.snapshot.fragment,
+  });
+
+  protected readonly resumedFromAnchor = signal<string | null>(null);
 
   protected readonly lessonResource = resource({
     params: () => this.lessonId(),
@@ -93,6 +107,7 @@ export class LessonPlayerPage {
   private readonly livePercentOverride = signal<{ lessonId: string; percent: number } | null>(null);
   private readonly liveStateOverride = signal<{ lessonId: string; state: LessonProgressState } | null>(null);
   protected readonly activeOutlineId = signal<string | null>(null);
+  protected readonly mobileOutlineOpen = signal(false);
 
   protected readonly liveLessonPercent = computed(() => {
     const currentId = this.lessonId();
@@ -162,11 +177,44 @@ export class LessonPlayerPage {
         this.flushActiveDuration(this.activeLessonIdForTracking);
       }
       this.activeLessonIdForTracking = nextLessonId;
+      this.lastTrackedSectionId = null;
+      this.lastSentSectionId = null;
+      this.userHasScrolled = false;
+      this.resumedFromAnchor.set(null);
       this.lastInteractionAt = Date.now();
+    });
+
+    // Auto-resume started lessons to the last visited / first incomplete section once rendered
+    effect(() => {
+      const currentLesson = this.lesson();
+      const hb = this.handbook();
+      const fragment = this.routeFragment();
+      if (!currentLesson || currentLesson.id !== this.lessonId()) {
+        return;
+      }
+
+      this.scheduleSectionObserver(currentLesson.id);
+
+      if (this.lastResumedLessonId === currentLesson.id) {
+        return;
+      }
+      this.lastResumedLessonId = currentLesson.id;
+
+      const targetAnchor = this.resolveResumeAnchor(currentLesson, hb, fragment);
+      if (targetAnchor) {
+        this.scheduleResumeScroll(targetAnchor, !fragment);
+      }
     });
 
     const onUserActivity = () => {
       this.lastInteractionAt = Date.now();
+    };
+
+    const onUserScroll = () => {
+      this.lastInteractionAt = Date.now();
+      if (Date.now() >= this.suppressObserverUntil) {
+        this.userHasScrolled = true;
+      }
     };
 
     const onVisibilityChange = () => {
@@ -178,9 +226,11 @@ export class LessonPlayerPage {
     };
 
     const win = this.document.defaultView;
+    const scrollContainer = this.document.getElementById('main-content');
     win?.addEventListener('pointerdown', onUserActivity, { passive: true });
     win?.addEventListener('keydown', onUserActivity, { passive: true });
-    win?.addEventListener('scroll', onUserActivity, { passive: true });
+    win?.addEventListener('scroll', onUserScroll, { passive: true });
+    scrollContainer?.addEventListener('scroll', onUserScroll, { passive: true });
     this.document.addEventListener('visibilitychange', onVisibilityChange);
 
     this.activityTimer = setInterval(() => {
@@ -200,12 +250,20 @@ export class LessonPlayerPage {
       if (this.saveTimer !== null) {
         clearTimeout(this.saveTimer);
       }
+      if (this.positionSyncTimer !== null) {
+        clearTimeout(this.positionSyncTimer);
+      }
+      if (this.resumeTimer !== null) {
+        clearTimeout(this.resumeTimer);
+      }
       if (this.activityTimer !== null) {
         clearInterval(this.activityTimer);
       }
+      this.sectionObserver?.disconnect();
       win?.removeEventListener('pointerdown', onUserActivity);
       win?.removeEventListener('keydown', onUserActivity);
-      win?.removeEventListener('scroll', onUserActivity);
+      win?.removeEventListener('scroll', onUserScroll);
+      scrollContainer?.removeEventListener('scroll', onUserScroll);
       this.document.removeEventListener('visibilitychange', onVisibilityChange);
       this.flushActiveDuration(this.activeLessonIdForTracking);
     });
@@ -216,9 +274,38 @@ export class LessonPlayerPage {
   }
 
   protected scrollToAnchor(elementId: string): void {
+    const wasMobileOpen = this.mobileOutlineOpen();
+    this.suppressObserverUntil = Date.now() + 900;
     this.activeOutlineId.set(elementId);
-    const el = this.document.getElementById(elementId);
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.mobileOutlineOpen.set(false);
+    this.recordCurrentAnchor(elementId);
+    this.schedulePositionSync();
+
+    const doScroll = () => {
+      const el = this.document.getElementById(elementId);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    if (wasMobileOpen) {
+      setTimeout(doScroll, 40);
+    } else {
+      doScroll();
+    }
+  }
+
+  protected scrollToTop(): void {
+    this.resumedFromAnchor.set(null);
+    this.suppressObserverUntil = Date.now() + 700;
+    const main = this.document.getElementById('main-content');
+    if (main && main.scrollHeight > main.clientHeight) {
+      main.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      this.document.defaultView?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  protected dismissResumedBanner(): void {
+    this.resumedFromAnchor.set(null);
   }
 
   protected async saveLexemeToDictionary(lex: LessonLexemeItemDto): Promise<void> {
@@ -244,13 +331,20 @@ export class LessonPlayerPage {
     if (!currentLessonId) return;
 
     this.lastInteractionAt = Date.now();
+    const parsedState = parseProgressState(event.stateJson);
+    const sectionAnchor = event.lastSectionId ?? parsedState.lastAnchorId ?? this.lastTrackedSectionId;
+    if (sectionAnchor) {
+      this.activeOutlineId.set(sectionAnchor);
+      this.recordCurrentAnchor(sectionAnchor);
+    }
+
     this.livePercentOverride.set({
       lessonId: currentLessonId,
       percent: event.isCompleted ? 100 : event.progressPercent,
     });
     this.liveStateOverride.set({
       lessonId: currentLessonId,
-      state: parseProgressState(event.stateJson),
+      state: parsedState,
     });
 
     if (event.isCompleted) {
@@ -269,9 +363,13 @@ export class LessonPlayerPage {
           progressPercent: event.progressPercent,
           isCompleted: event.isCompleted,
           stateJson: event.stateJson,
+          lastSectionId: sectionAnchor ?? null,
         }),
       )
         .then(() => {
+          if (sectionAnchor) {
+            this.lastSentSectionId = sectionAnchor;
+          }
           if (event.isCompleted) {
             void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
           }
@@ -293,16 +391,22 @@ export class LessonPlayerPage {
 
   private flushActiveDuration(lessonId: string): void {
     const seconds = this.bufferedActiveSec;
-    if (!lessonId || seconds <= 0) {
+    const sectionId = this.lastTrackedSectionId;
+    const sectionChanged = Boolean(sectionId && sectionId !== this.lastSentSectionId);
+    if (!lessonId || (seconds <= 0 && !sectionChanged)) {
       return;
     }
 
     this.bufferedActiveSec = 0;
+    if (sectionId) {
+      this.lastSentSectionId = sectionId;
+    }
     const eventId = `pos-${lessonId}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
     void firstValueFrom(
       this.progressApi.recordLessonPosition(lessonId, {
         activeDurationSec: seconds,
+        lastSectionId: sectionId,
         eventId,
       }),
     )
@@ -314,5 +418,186 @@ export class LessonPlayerPage {
       .catch(() => {
         // Non-blocking background heartbeat
       });
+  }
+
+  private recordCurrentAnchor(anchorId: string): void {
+    const currentLessonId = this.lessonId();
+    if (!currentLessonId || !anchorId) return;
+    this.lastTrackedSectionId = anchorId;
+    try {
+      this.document.defaultView?.localStorage?.setItem(
+        `langlab:lesson-pos:${currentLessonId}`,
+        anchorId,
+      );
+    } catch {
+      // Ignore storage quota or private-mode restrictions
+    }
+  }
+
+  private readLocalAnchor(lessonId: string): string | null {
+    try {
+      const value = this.document.defaultView?.localStorage?.getItem(
+        `langlab:lesson-pos:${lessonId}`,
+      );
+      return value && value.trim().length > 0 ? value.trim() : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private resolveResumeAnchor(
+    lesson: { id: string; progress: { progressPercent: number; isCompleted: boolean; stateJson: string; lastSectionId?: string | null } | null },
+    hb: ReturnType<typeof parseHandbookJson>,
+    fragment: string | null,
+  ): string | null {
+    if (fragment && fragment.trim().length > 0) {
+      return fragment.trim();
+    }
+
+    const progress = lesson.progress;
+    const parsedState = parseProgressState(progress?.stateJson);
+    const localAnchor = this.readLocalAnchor(lesson.id);
+
+    const hasStarted =
+      Boolean(progress && (progress.progressPercent > 0 || progress.lastSectionId)) ||
+      parsedState.completedSections.length > 0 ||
+      parsedState.studiedWords.length > 0 ||
+      Object.keys(parsedState.quizAnswers).length > 0 ||
+      parsedState.gapSolved.length > 0 ||
+      parsedState.translationSolved.length > 0 ||
+      parsedState.checklistDone.length > 0 ||
+      Boolean(parsedState.lastAnchorId) ||
+      Boolean(localAnchor);
+
+    if (!hasStarted || progress?.isCompleted) {
+      return null;
+    }
+
+    const savedAnchor = this.normalizeAnchorId(
+      progress?.lastSectionId ?? parsedState.lastAnchorId ?? localAnchor,
+      hb,
+    );
+    if (savedAnchor) {
+      return savedAnchor;
+    }
+
+    // Fallback: resume at the first incomplete section/activity in the handbook
+    if (hb) {
+      const completedSet = new Set(parsedState.completedSections);
+      const firstIncompleteSection = hb.sections.find((s) => !completedSet.has(s.id));
+      if (firstIncompleteSection) {
+        return `handbook-${firstIncompleteSection.id}`;
+      }
+      if (this.handbookHasGames() && !(parsedState.matchGameDone && parsedState.sentenceGameDone)) {
+        return 'handbook-games';
+      }
+      if (this.handbookHasPractice()) {
+        const gapsTotal = hb.practice?.gaps.length ?? 0;
+        const trTotal = hb.practice?.translations.length ?? 0;
+        if (parsedState.gapSolved.length < gapsTotal || parsedState.translationSolved.length < trTotal) {
+          return 'handbook-practice';
+        }
+      }
+      if (hb.quiz.length > 0 && Object.keys(parsedState.quizAnswers).length < hb.quiz.length) {
+        return 'handbook-quiz';
+      }
+      if (hb.reviewLists.length > 0) {
+        return 'handbook-review';
+      }
+      if (hb.mission) {
+        return 'handbook-mission';
+      }
+    }
+
+    return null;
+  }
+
+  private normalizeAnchorId(
+    raw: string | null | undefined,
+    hb: ReturnType<typeof parseHandbookJson>,
+  ): string | null {
+    if (!raw || raw.trim().length === 0) {
+      return null;
+    }
+    const trimmed = raw.trim();
+    if (trimmed.startsWith('handbook-')) {
+      return trimmed;
+    }
+    if (hb?.sections.some((s) => s.id === trimmed)) {
+      return `handbook-${trimmed}`;
+    }
+    return trimmed;
+  }
+
+  private schedulePositionSync(): void {
+    if (this.positionSyncTimer !== null) {
+      clearTimeout(this.positionSyncTimer);
+    }
+    this.positionSyncTimer = setTimeout(() => {
+      this.positionSyncTimer = null;
+      this.flushActiveDuration(this.activeLessonIdForTracking);
+    }, 450);
+  }
+
+  private scheduleResumeScroll(anchorId: string, showBanner: boolean): void {
+    if (this.resumeTimer !== null) {
+      clearTimeout(this.resumeTimer);
+    }
+    this.suppressObserverUntil = Date.now() + 1200;
+    this.resumeTimer = setTimeout(() => {
+      const el = this.document.getElementById(anchorId);
+      if (!el) return;
+      this.activeOutlineId.set(anchorId);
+      this.lastTrackedSectionId = anchorId;
+      this.lastSentSectionId = anchorId;
+      el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (showBanner) {
+        this.resumedFromAnchor.set(anchorId);
+      }
+    }, 100);
+  }
+
+  private scheduleSectionObserver(lessonId: string): void {
+    this.sectionObserver?.disconnect();
+    this.sectionObserver = null;
+
+    const win = this.document.defaultView;
+    if (!win || typeof win.IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    setTimeout(() => {
+      if (this.lessonId() !== lessonId) return;
+      const targets = Array.from(this.document.querySelectorAll<HTMLElement>('[id^="handbook-"]'));
+      if (targets.length === 0) return;
+
+      const rootEl = this.document.getElementById('main-content');
+      const useMainRoot = Boolean(rootEl && rootEl.scrollHeight > rootEl.clientHeight);
+
+      this.sectionObserver = new win.IntersectionObserver(
+        (entries) => {
+          if (!this.userHasScrolled || Date.now() < this.suppressObserverUntil) {
+            return;
+          }
+          const visible = entries
+            .filter((e) => e.isIntersecting && e.target.id)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length > 0) {
+            const topId = visible[0].target.id;
+            this.activeOutlineId.set(topId);
+            this.recordCurrentAnchor(topId);
+          }
+        },
+        {
+          root: useMainRoot ? rootEl : null,
+          rootMargin: '-12% 0px -65% 0px',
+          threshold: 0,
+        },
+      );
+
+      for (const el of targets) {
+        this.sectionObserver.observe(el);
+      }
+    }, 150);
   }
 }

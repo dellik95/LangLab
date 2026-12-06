@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { SessionStore } from '../../../core/session/session.store';
 import { LexemeLookupDto, WordLookupService } from '../../../core/vocabulary/word-lookup.service';
+import { WordContextMenuService } from '../word-context-menu/word-context-menu.service';
 import { UiWordPopover } from './ui-word-popover';
 
 interface TextToken {
@@ -23,6 +24,8 @@ const WORD_SPLIT_REGEX = /([\p{L}\p{M}]+(?:['’\-][\p{L}\p{M}]+)*)/gu;
             <button
               type="button"
               (click)="onTokenClick(token, $event)"
+              (contextmenu)="onTokenContextMenu(token, $event)"
+              [attr.data-word]="token.raw"
               [attr.aria-expanded]="activeTokenId() === token.id"
               [attr.lang]="targetLanguage()"
               class="inline rounded px-0.5 -mx-0.5 underline decoration-dotted decoration-[var(--color-primary)]/45 underline-offset-4 hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary-on-soft)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] transition-colors cursor-pointer font-inherit text-inherit"
@@ -57,6 +60,7 @@ const WORD_SPLIT_REGEX = /([\p{L}\p{M}]+(?:['’\-][\p{L}\p{M}]+)*)/gu;
 export class UiInteractiveText {
   private readonly lookupService = inject(WordLookupService);
   private readonly sessionStore = inject(SessionStore);
+  private readonly contextMenu = inject(WordContextMenuService);
 
   readonly text = input.required<string>();
   readonly targetLanguage = input('es');
@@ -122,6 +126,20 @@ export class UiInteractiveText {
         this.loading.set(false);
       }
     }
+  }
+
+  protected onTokenContextMenu(token: TextToken, event: MouseEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.closePopover();
+    this.contextMenu.open({
+      word: token.raw,
+      targetLanguage: this.targetLanguage(),
+      contextSentence: this.text(),
+      lessonId: this.lessonId(),
+      x: event.clientX,
+      y: event.clientY,
+    });
   }
 
   protected async onSaveWord(dto: LexemeLookupDto): Promise<void> {

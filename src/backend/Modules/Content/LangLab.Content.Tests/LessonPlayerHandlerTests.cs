@@ -52,15 +52,17 @@ public sealed class LessonPlayerHandlerTests
         var saveOutcome = await handler.SaveProgressAsync(
             userId,
             lesson1.Id,
-            new SaveLessonProgressRequest(100, true, """{"completedSections":["sec-1"]}"""));
+            new SaveLessonProgressRequest(100, true, """{"completedSections":["sec-1"]}""", "handbook-sec-1"));
         var saved = Assert.IsType<LessonProgressDto>(saveOutcome.Value);
         Assert.True(saved.IsCompleted);
         Assert.Equal(100, saved.ProgressPercent);
+        Assert.Equal("handbook-sec-1", saved.LastSectionId);
 
         var loadedOutcome = await handler.GetPublishedLessonAsync(lesson1.Id, userId);
         var loaded = Assert.IsType<PublishedLessonDto>(loadedOutcome.Value);
         Assert.NotNull(loaded.Progress);
         Assert.True(loaded.Progress!.IsCompleted);
+        Assert.Equal("handbook-sec-1", loaded.Progress!.LastSectionId);
         Assert.Contains(lesson1.Id, loaded.CompletedLessonIds);
 
         var courseProgressOutcome = await handler.GetCourseProgressAsync(userId, course.Slug);
@@ -129,15 +131,16 @@ public sealed class LessonPlayerHandlerTests
             bool isCompleted,
             string stateJson,
             DateTimeOffset nowUtc,
+            string? lastSectionId = null,
             CancellationToken cancellationToken = default)
         {
             if (_progress.TryGetValue((userId, lessonId), out var existing))
             {
-                existing.Update(progressPercent, isCompleted, stateJson, nowUtc);
+                existing.Update(progressPercent, isCompleted, stateJson, nowUtc, lastSectionId);
                 return Task.FromResult(existing);
             }
 
-            var created = LessonProgress.Create(userId, lessonId, progressPercent, isCompleted, stateJson, nowUtc);
+            var created = LessonProgress.Create(userId, lessonId, progressPercent, isCompleted, stateJson, nowUtc, lastSectionId);
             _progress[(userId, lessonId)] = created;
             return Task.FromResult(created);
         }

@@ -49,8 +49,29 @@ export class CourseDetailPage {
     return this.completedIds().has(lessonId);
   }
 
+  protected readonly resumeTarget = computed<{ moduleId: string; lessonId: string; isStarted: boolean } | null>(() => {
+    const modules = this.course()?.modules ?? [];
+    const completed = this.completedIds();
+    const prog = this.courseProgress();
+    const isStarted = Boolean(prog && (prog.completedLessons > 0 || prog.progressPercent > 0));
+
+    for (const mod of modules) {
+      const nextLesson = mod.lessons.find((l) => !completed.has(l.id));
+      if (nextLesson) {
+        return { moduleId: mod.id, lessonId: nextLesson.id, isStarted };
+      }
+    }
+
+    const lastMod = modules[modules.length - 1];
+    const lastLesson = lastMod?.lessons[lastMod.lessons.length - 1];
+    if (lastMod && lastLesson) {
+      return { moduleId: lastMod.id, lessonId: lastLesson.id, isStarted };
+    }
+    return null;
+  });
+
   protected readonly selectedModuleId = linkedSignal<string | null>(
-    () => this.course()?.modules[0]?.id ?? null,
+    () => this.resumeTarget()?.moduleId ?? this.course()?.modules[0]?.id ?? null,
   );
 
   protected readonly selectedModule = computed(() => {

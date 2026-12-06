@@ -27,9 +27,13 @@ export interface CourseCardData {
 export class UiCourseCard {
   readonly course = input.required<CourseCardData>();
   readonly linkTo = input.required<string | readonly unknown[]>();
+  readonly ctaLinkTo = input<string | readonly unknown[] | null>(null);
+  readonly ctaLabel = input<string | null>(null);
   readonly mode = input<'grid' | 'list'>('grid');
   readonly guestPreview = input(false);
   readonly priority = input(false);
+
+  protected readonly resolvedCtaLink = computed(() => this.ctaLinkTo() ?? this.linkTo());
 
   protected readonly estimatedHours = computed(() =>
     Math.max(1, Math.round((this.course().lessonCount * 20) / 60)),
