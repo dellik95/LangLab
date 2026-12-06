@@ -94,12 +94,14 @@ export interface LessonProgressState {
   readonly missionText: string;
   readonly matchGameDone?: boolean;
   readonly sentenceGameDone?: boolean;
+  readonly lastAnchorId?: string | null;
 }
 
 export interface LessonProgressChangeEvent {
   readonly progressPercent: number;
   readonly isCompleted: boolean;
   readonly stateJson: string;
+  readonly lastSectionId?: string | null;
 }
 
 export const EMPTY_PROGRESS_STATE: LessonProgressState = {
@@ -115,6 +117,7 @@ export const EMPTY_PROGRESS_STATE: LessonProgressState = {
   missionText: '',
   matchGameDone: false,
   sentenceGameDone: false,
+  lastAnchorId: null,
 };
 
 export function parseHandbookJson(raw: string | null | undefined): HandbookDocument | null {
@@ -162,6 +165,9 @@ export function parseProgressState(raw: string | null | undefined): LessonProgre
       missionText: typeof parsed.missionText === 'string' ? parsed.missionText : '',
       matchGameDone: Boolean(parsed.matchGameDone),
       sentenceGameDone: Boolean(parsed.sentenceGameDone),
+      lastAnchorId: typeof parsed.lastAnchorId === 'string' && parsed.lastAnchorId.trim().length > 0
+        ? parsed.lastAnchorId.trim()
+        : null,
     };
   } catch {
     return { ...EMPTY_PROGRESS_STATE };

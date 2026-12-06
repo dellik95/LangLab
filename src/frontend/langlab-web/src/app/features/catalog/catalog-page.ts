@@ -5,6 +5,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { CourseProgressItemDto } from '../../core/progress/progress.models';
+import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
 import {
   BadgeTone,
@@ -91,6 +93,7 @@ export class CatalogPage {
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nStore);
   protected readonly session = inject(SessionStore);
+  private readonly progressStore = inject(StudentProgressStore);
 
   private readonly queryParamMap = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
@@ -114,17 +117,54 @@ export class CatalogPage {
         this.page.set(1);
       }
     });
+    // Load active courses progress so started courses can resume directly where the learner left off
+    effect(() => {
+      const user = this.session.user();
+      if (user && !this.isPublicPreview && this.progressStore.activeCourses().length === 0) {
+        void this.progressStore.loadDashboard(user.activeTargetLanguage);
+      }
+    });
   }
 
   protected readonly guestPreviewMode = computed(
     () => this.isPublicPreview && !this.session.isAuthenticated(),
   );
 
+  private readonly activeCourseProgressBySlug = computed(() => {
+    const map = new Map<string, CourseProgressItemDto>();
+    for (const item of this.progressStore.activeCourses()) {
+      map.set(item.slug, item);
+    }
+    return map;
+  });
+
   protected courseLink(course: CourseCardData): string | readonly unknown[] {
     if (this.guestPreviewMode()) {
       return '/auth/register';
     }
     return ['/app/courses', course.slug];
+  }
+
+  protected courseCtaLink(course: CourseCardData): string | readonly unknown[] {
+    if (this.guestPreviewMode()) {
+      return '/auth/register';
+    }
+    const active = this.activeCourseProgressBySlug().get(course.slug);
+    if (active && active.nextLessonId && (active.progressPercent > 0 || active.lastActivityAtUtc)) {
+      return ['/app/lessons', active.nextLessonId];
+    }
+    return ['/app/courses', course.slug];
+  }
+
+  protected courseCtaLabel(course: CourseCardData): string | null {
+    if (this.guestPreviewMode()) {
+      return null;
+    }
+    const active = this.activeCourseProgressBySlug().get(course.slug);
+    if (active && active.nextLessonId && (active.progressPercent > 0 || active.lastActivityAtUtc)) {
+      return this.i18n.translate('catalog.continueCourse');
+    }
+    return null;
   }
 
   protected readonly levelOptions = computed<readonly PillOption[]>(() => [
