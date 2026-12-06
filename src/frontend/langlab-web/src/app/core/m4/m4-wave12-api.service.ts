@@ -92,6 +92,17 @@ export interface SystemJobRunDto {
   readonly completedAtUtc: string | null;
 }
 
+export interface SystemAuditEntryDto {
+  readonly id: string;
+  readonly actorId: string | null;
+  readonly targetId: string | null;
+  readonly action: string;
+  readonly oldValueJson: string | null;
+  readonly newValueJson: string | null;
+  readonly traceId: string;
+  readonly createdAtUtc: string;
+}
+
 export interface RetryJobResultDto {
   readonly jobId: string;
   readonly businessKey: string;
@@ -186,6 +197,12 @@ export class M4Wave12ApiService {
 
   listFeatureFlags(): Observable<readonly FeatureFlagDto[]> {
     return this.http.get<readonly FeatureFlagDto[]>(this.url('/api/admin/system/feature-flags'));
+  }
+
+  listSystemAudit(traceId = '', limit = 50): Observable<readonly SystemAuditEntryDto[]> {
+    const qs = new URLSearchParams({ limit: String(limit) });
+    if (traceId.trim()) qs.set('traceId', traceId.trim());
+    return this.http.get<readonly SystemAuditEntryDto[]>(this.url(`/api/admin/system/audit?${qs.toString()}`));
   }
 
   updateFeatureFlag(key: string, enabled: boolean, expectedVersion: number): Observable<FeatureFlagDto> {

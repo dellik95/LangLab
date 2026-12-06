@@ -93,6 +93,7 @@ export class PricingPage implements OnInit {
   protected readonly withdrawalWaiverAccepted = signal(false);
   protected readonly checkingOut = signal(false);
   protected readonly checkoutError = signal<string | null>(null);
+  protected readonly paymentsEnabled = signal(true);
 
   protected readonly requestedFeature = computed(
     () => this.route.snapshot.queryParamMap.get('feature'),
@@ -229,9 +230,15 @@ export class PricingPage implements OnInit {
 
   async ngOnInit(): Promise<void> {
     try {
-      const plans = await firstValueFrom(this.billingApi.getPlans());
+      const [plans, status] = await Promise.all([
+        firstValueFrom(this.billingApi.getPlans()),
+        firstValueFrom(this.billingApi.getBillingStatus()).catch(() => null),
+      ]);
       if (plans.length > 0) {
         this.livePlans.set(plans);
+      }
+      if (status) {
+        this.paymentsEnabled.set(status.paymentsEnabled);
       }
     } catch {
       // Fallback to default static display prices
@@ -260,7 +267,7 @@ export class PricingPage implements OnInit {
 
   protected async submitCheckout(): Promise<void> {
     const plan = this.checkoutPlan();
-    if (!plan || !this.withdrawalWaiverAccepted() || this.checkingOut()) {
+    if (!plan || !this.withdrawalWaiverAccepted() || this.checkingOut() || !this.paymentsEnabled()) {
       return;
     }
 
@@ -277,21 +284,10 @@ export class PricingPage implements OnInit {
         }),
       );
 
-      if (res.isDevMode) {
-        let targetPath = res.checkoutUrl;
-        try {
-          const parsed = new URL(res.checkoutUrl);
-          targetPath = parsed.pathname + parsed.search;
-        } catch {
-          // Already relative
-        }
-        await this.router.navigateByUrl(targetPath);
-      } else {
-        window.location.href = res.checkoutUrl;
-      }
+      window.location.href = res.checkoutUrl;
     } catch (err: unknown) {
-      const httpErr = err as { error?: { detail?: string }; message?: string };
-      this.checkoutError.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Checkout failed.');
+      const httpErr = err as { detail?: string; error?: { detail?: string }; message?: string };
+      this.checkoutError.set(httpErr?.detail ?? httpErr?.error?.detail ?? httpErr?.message ?? 'Checkout failed.');
     } finally {
       this.checkingOut.set(false);
     }

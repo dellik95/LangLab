@@ -7,12 +7,13 @@ import { AuthApiService, LEGAL_DOCUMENT_VERSIONS } from '../../../core/auth/auth
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField } from '../../../shared/ui';
+import { GoogleSignInButton } from '../components/google-signin-button';
 
 const PASSWORD_MIN_LENGTH = 10;
 
 @Component({
   selector: 'll-register-page',
-  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, UiCheckbox, UiField, UiButton, UiAlert],
+  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, GoogleSignInButton, UiCheckbox, UiField, UiButton, UiAlert],
   templateUrl: './register-page.html',
 })
 export class RegisterPage {

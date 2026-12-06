@@ -16,8 +16,12 @@ public static class MfaAndExternalAuthEndpoints
     public const string MfaVerifyLoginRoute = "/api/auth/mfa/verify";
     public const string ExternalLoginsRoute = "/api/me/security/external-logins";
     public const string ExternalLoginByIdRoute = "/api/me/security/external-logins/{id:guid}";
+    public const string OidcProvidersRoute = "/api/auth/oidc/providers";
+    public const string GoogleAuthorizeRoute = "/api/auth/oidc/google/authorize";
+    public const string GoogleCallbackRoute = "/api/auth/oidc/google/callback";
     public const string OidcStartRoute = "/api/auth/oidc/{provider}/start";
     public const string OidcCallbackRoute = "/api/auth/oidc/{provider}/callback";
+    private const string ReturnUrlCookieName = "langlab_oidc_return";
 
     public static IEndpointRouteBuilder MapMfaAndExternalAuthEndpoints(this IEndpointRouteBuilder app)
     {
@@ -101,6 +105,142 @@ public static class MfaAndExternalAuthEndpoints
             return Results.Ok(await handler.ListExternalLoginsAsync(userId, ct));
         })
         .RequireAuthorization()
+        .WithTags(ApiTags.Auth);
+
+        app.MapGet(OidcProvidersRoute, async (
+            IGoogleOidcClient googleClient,
+            MfaAndExternalLoginHandler handler,
+            CancellationToken ct) =>
+        {
+            var status = await handler.GetProvidersStatusAsync(googleClient.IsConfigured, ct);
+            return Results.Ok(status);
+        })
+        .AllowAnonymous()
+        .WithTags(ApiTags.Auth);
+
+        app.MapGet(GoogleAuthorizeRoute, async (
+            string? flow,
+            string? returnUrl,
+            ICurrentUser currentUser,
+            IGoogleOidcClient googleClient,
+            MfaAndExternalLoginHandler handler,
+            IConfiguration configuration,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var baseUrl = (configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200").TrimEnd('/');
+            var isLink = string.Equals(flow, "link", StringComparison.OrdinalIgnoreCase);
+
+            if (!googleClient.IsConfigured)
+            {
+                var fallback = isLink
+                    ? $"{baseUrl}/app/profile?tab=security&oidc_error=google_not_configured"
+                    : $"{baseUrl}/auth/login?oidc_error=google_not_configured";
+                return Results.Redirect(fallback);
+            }
+
+            Guid? initiatingUserId = isLink ? currentUser.UserId : null;
+            if (isLink && !initiatingUserId.HasValue)
+            {
+                return Results.Redirect($"{baseUrl}/auth/login?returnUrl=%2Fapp%2Fprofile");
+            }
+
+            var startOutcome = await handler.StartExternalOidcAsync("google", initiatingUserId, ct);
+            if (startOutcome.Value is not OidcStartResponse started)
+            {
+                return Results.Redirect($"{baseUrl}/auth/login?oidc_error=provider_disabled");
+            }
+
+            if (!string.IsNullOrWhiteSpace(returnUrl) && returnUrl.StartsWith('/') && !returnUrl.StartsWith("//"))
+            {
+                httpContext.Response.Cookies.Append(ReturnUrlCookieName, returnUrl, new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = httpContext.Request.IsHttps,
+                    SameSite = SameSiteMode.Lax,
+                    Path = "/api/auth/oidc",
+                    Expires = DateTimeOffset.UtcNow.AddMinutes(10)
+                });
+            }
+
+            var callbackUrl = $"{baseUrl}{GoogleCallbackRoute}";
+            var authUrl = googleClient.BuildAuthorizationUrl(started.State, started.Nonce, callbackUrl);
+            return Results.Redirect(authUrl);
+        })
+        .AllowAnonymous()
+        .WithTags(ApiTags.Auth);
+
+        app.MapGet(GoogleCallbackRoute, async (
+            string? code,
+            string? state,
+            string? error,
+            IGoogleOidcClient googleClient,
+            MfaAndExternalLoginHandler handler,
+            IConfiguration configuration,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var baseUrl = (configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200").TrimEnd('/');
+            var returnUrl = httpContext.Request.Cookies[ReturnUrlCookieName];
+            httpContext.Response.Cookies.Delete(ReturnUrlCookieName, new CookieOptions { Path = "/api/auth/oidc" });
+
+            if (!string.IsNullOrWhiteSpace(error) || string.IsNullOrWhiteSpace(code) || string.IsNullOrWhiteSpace(state))
+            {
+                return Results.Redirect($"{baseUrl}/auth/login?oidc_error=cancelled");
+            }
+
+            var storedState = await handler.FindOidcStateAsync(state.Trim(), ct);
+            if (storedState is null || !string.Equals(storedState.Provider, "google", StringComparison.OrdinalIgnoreCase))
+            {
+                return Results.Redirect($"{baseUrl}/auth/login?oidc_error=state_invalid");
+            }
+
+            var callbackUrl = $"{baseUrl}{GoogleCallbackRoute}";
+            var verified = await googleClient.ExchangeCodeAndValidateAsync(code.Trim(), storedState.Nonce, callbackUrl, ct);
+            if (verified is null)
+            {
+                return Results.Redirect($"{baseUrl}/auth/login?oidc_error=token_invalid");
+            }
+
+            if (storedState.FlowKind == "link" && storedState.InitiatingUserId.HasValue)
+            {
+                var linkOutcome = await handler.CompleteExternalLinkCallbackAsync(
+                    "google",
+                    storedState.InitiatingUserId.Value,
+                    new OidcCallbackRequest(state, storedState.Nonce, verified.Subject, verified.Email),
+                    httpContext.TraceIdentifier,
+                    ct);
+                return linkOutcome.Value is ExternalLoginDto
+                    ? Results.Redirect($"{baseUrl}/app/profile?tab=security&oidc_linked=google")
+                    : Results.Redirect($"{baseUrl}/app/profile?tab=security&oidc_error=already_linked");
+            }
+
+            var deviceInfo = httpContext.Request.Headers.UserAgent.ToString();
+            var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
+            var loginOutcome = await handler.CompleteExternalLoginAsync(
+                "google",
+                state,
+                verified,
+                deviceInfo,
+                rawIp,
+                httpContext.TraceIdentifier,
+                ct);
+
+            if (loginOutcome.Value is not AuthTokenPair pair)
+            {
+                return Results.Redirect($"{baseUrl}/auth/login?oidc_error=login_failed");
+            }
+
+            if (pair.MfaRequired && !string.IsNullOrWhiteSpace(pair.MfaChallengeToken))
+            {
+                return Results.Redirect($"{baseUrl}/auth/login?mfa_token={Uri.EscapeDataString(pair.MfaChallengeToken)}");
+            }
+
+            AuthEndpoints.AppendRefreshCookie(httpContext, pair.RawRefreshToken, pair.RefreshTokenExpiresAtUtc);
+            var qs = string.IsNullOrWhiteSpace(returnUrl) ? string.Empty : $"?returnUrl={Uri.EscapeDataString(returnUrl)}";
+            return Results.Redirect($"{baseUrl}/auth/oidc-callback{qs}");
+        })
+        .AllowAnonymous()
         .WithTags(ApiTags.Auth);
 
         app.MapPost(OidcStartRoute, async (

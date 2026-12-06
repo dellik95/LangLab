@@ -132,4 +132,30 @@ public sealed class Wave9BillingTests
         Assert.False(gateway.VerifyWebhookSignature(payload + " ", $"t={ts},v1={sig}"));
         Assert.False(gateway.VerifyWebhookSignature(payload, "t=123,v1=deadbeef"));
     }
+
+    [Fact]
+    public async Task DisabledPaymentGateway_BlocksCheckoutAndDevUpgradeByDefault()
+    {
+        var opts = new DbContextOptionsBuilder<BillingDbContext>()
+            .UseInMemoryDatabase($"billing-disabled-{Guid.NewGuid():N}")
+            .Options;
+        await using var db = new BillingDbContext(opts);
+        var planSync = new FakePlanSync();
+        var handler = new BillingHandler(new EfBillingRepository(db), new DisabledPaymentGateway(), planSync, new FixedClock(DateTimeOffset.UtcNow));
+        var userId = Guid.CreateVersion7();
+
+        var status = handler.GetBillingStatus();
+        Assert.False(status.PaymentsEnabled);
+        Assert.False(status.IsDevMode);
+
+        var checkoutOutcome = await handler.CreateCheckoutSessionAsync(
+            userId, "u@x.com", "User",
+            new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: true),
+            "127.0.0.0", "http://localhost:4200");
+        Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(checkoutOutcome.Value).Value);
+
+        var devCompleteOutcome = await handler.CompleteDevCheckoutAsync(userId, "cs_dev_fake");
+        Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(devCompleteOutcome.Value).Value);
+        Assert.Empty(planSync.Plans);
+    }
 }
