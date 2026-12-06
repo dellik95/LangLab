@@ -1,0 +1,502 @@
+{
+  "number": 3,
+  "place": "Salamanca, España",
+  "image": "cities/salamanca.webp",
+  "title": "Професії, числа й дата народження",
+  "intro": "Розкажи, ким працюєш, порахуй людей у групі й продиктуй дату народження для анкети.",
+  "blocks": [
+    {
+      "title": "Ким ти працюєш?",
+      "notes": [
+        "Після ser професію звичайно називають без артикля. Закінчення багатьох професій змінюється за родом, а слова на -ista часто мають одну форму. Рід тоді видно з контексту або артикля."
+      ],
+      "examples": [
+        [
+          "Soy médico.",
+          "Я лікар.",
+          "сой ме́діко",
+          "soj ˈmediko"
+        ],
+        [
+          "Soy médica.",
+          "Я лікарка.",
+          "сой ме́діка",
+          "soj ˈmedika"
+        ],
+        [
+          "Es profesor.",
+          "Він викладач.",
+          "ес професо́р",
+          "es pɾofeˈsoɾ"
+        ],
+        [
+          "Es profesora.",
+          "Вона викладачка.",
+          "ес професо́ра",
+          "es pɾofeˈsoɾa"
+        ],
+        [
+          "el periodista",
+          "журналіст",
+          "ел перйоді́ста",
+          "el peɾjoˈdista"
+        ],
+        [
+          "la periodista",
+          "журналістка",
+          "ла перйоді́ста",
+          "la peɾjoˈdista"
+        ],
+        [
+          "Trabajo en una escuela.",
+          "Я працюю в школі.",
+          "траба́хо ен у́на ескуе́ла",
+          "tɾaˈbaxo en ˈuna esˈkwela"
+        ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Діапазон",
+            "Числа іспанською",
+            "Правило написання"
+          ],
+          "rows": [
+            [
+              "0–10",
+              "cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez",
+              "Запам’ятай як базу"
+            ],
+            [
+              "11–15",
+              "once, doce, trece, catorce, quince",
+              "Унікальні форми"
+            ],
+            [
+              "16–19",
+              "dieciséis, diecisiete, dieciocho, diecinueve",
+              "Разом: dieci- + цифра"
+            ],
+            [
+              "20–29",
+              "veinte, veintiuno, veintidós, veintitrés ... veintinueve",
+              "Разом: veinti- + цифра"
+            ],
+            [
+              "30–100",
+              "treinta (30), cuarenta (40), cincuenta (50), sesenta (60), setenta (70), ochenta (80), noventa (90), cien (100)",
+              "З одиницями через «y»: treinta y dos"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Професія без артикля та числа 16–29 разом!",
+        "body": "Коли називаєш свою професію після ser, артикль НЕ потрібен: «Soy ingeniero» (не «Soy un ingeniero»). А числа 16–29 пишуться одним словом (dieciséis, veintiuno), тоді як із 31 — через «y» (treinta y uno)."
+      }
+    },
+    {
+      "title": "Одна людина й кілька людей",
+      "notes": [
+        "Після голосної зазвичай додаємо -s, після приголосного — -es. Перед -es кінцева z переходить у c. Артикль також стає множинним. Перед чоловічим іменником uno скорочується до un."
+      ],
+      "examples": [
+        [
+          "el médico, los médicos",
+          "лікар, лікарі",
+          "ел ме́діко лос ме́дікос",
+          "el ˈmediko los ˈmedikos"
+        ],
+        [
+          "la actriz, las actrices",
+          "акторка, акторки",
+          "ла актрі́с лас актрі́сес",
+          "la akˈtɾiθ las akˈtɾiθes"
+        ],
+        [
+          "el profesor, los profesores",
+          "викладач, викладачі",
+          "ел професо́р лос професо́рес",
+          "el pɾofeˈsoɾ los pɾofeˈsoɾes"
+        ],
+        [
+          "una artista, dos artistas",
+          "одна артистка, дві артистки",
+          "у́на арті́ста дос арті́стас",
+          "ˈuna aɾˈtista dos aɾˈtistas"
+        ],
+        [
+          "un actor, tres actores",
+          "один актор, троє акторів",
+          "ун акто́р трес акто́рес",
+          "un akˈtoɾ tɾes akˈtoɾes"
+        ]
+      ]
+    },
+    {
+      "title": "Числа від нуля до тридцяти одного",
+      "notes": [
+        "Продиктуй довільний номер по одній цифрі. Для дат називай ціле число. Від 16 до 29 складені числівники пишуться одним словом, а після treinta десятки та одиниці з’єднує y."
+      ],
+      "examples": [
+        [
+          "cero, uno, dos, tres, cuatro",
+          "0, 1, 2, 3, 4",
+          "се́ро у́но дос трес куа́тро",
+          "ˈθeɾo ˈuno dos tɾes ˈkwatɾo"
+        ],
+        [
+          "cinco, seis, siete, ocho, nueve",
+          "5, 6, 7, 8, 9",
+          "сі́нко сейс сйе́те о́чо нуе́бе",
+          "ˈθinko sejs ˈsjete ˈotʃo ˈnwebe"
+        ],
+        [
+          "diez, once, doce, trece, catorce, quince",
+          "10, 11, 12, 13, 14, 15",
+          "дйес о́нсе до́се тре́се като́рсе кі́нсе",
+          "djeθ ˈonθe ˈdoθe ˈtɾeθe kaˈtoɾθe ˈkinθe"
+        ],
+        [
+          "dieciséis, diecisiete, dieciocho, diecinueve",
+          "16, 17, 18, 19",
+          "дйесісе́йс дйесісйе́те дйесйо́чо дйесінуе́бе",
+          "djeθiˈsejs djeθiˈsjete djeˈθjotʃo djeθiˈnwebe"
+        ],
+        [
+          "veinte, veintiuno, veintidós, veintitrés",
+          "20, 21, 22, 23",
+          "бе́йнте бейнтйу́но бейнтідо́с бейнтітре́с",
+          "ˈbejnte bejnˈtjuno bejntiˈdos bejntiˈtɾes"
+        ],
+        [
+          "veinticuatro, veinticinco, veintiséis",
+          "24, 25, 26",
+          "бейнтікуа́тро бейнтісі́нко бейнтісе́йс",
+          "bejntiˈkwatɾo bejntiˈθinko bejntiˈsejs"
+        ],
+        [
+          "veintisiete, veintiocho, veintinueve",
+          "27, 28, 29",
+          "бейнтісйе́те бейнтйо́чо бейнтінуе́бе",
+          "bejntiˈsjete bejnˈtjotʃo bejntiˈnwebe"
+        ],
+        [
+          "treinta, treinta y uno",
+          "30, 31",
+          "тре́йнта тре́йнта і у́но",
+          "ˈtɾejnta ˈtɾejnta i ˈuno"
+        ]
+      ]
+    },
+    {
+      "title": "Місяці й роки",
+      "notes": [
+        "У даті день і місяць з’єднує de. Перед роком повторюємо de. Назви місяців пишемо з малої літери. Для «я народився / народилася» запам’ятай готову форму nací."
+      ],
+      "examples": [
+        [
+          "enero, febrero, marzo",
+          "січень, лютий, березень",
+          "ене́ро фебре́ро ма́рсо",
+          "eˈneɾo feˈbɾeɾo ˈmaɾθo"
+        ],
+        [
+          "abril, mayo, junio",
+          "квітень, травень, червень",
+          "абрі́л ма́йо ху́нйо",
+          "aˈbɾil ˈmaʝo ˈxunjo"
+        ],
+        [
+          "julio, agosto, septiembre",
+          "липень, серпень, вересень",
+          "ху́лйо аґо́сто септйе́мбре",
+          "ˈxuljo aˈɡosto sepˈtjembɾe"
+        ],
+        [
+          "octubre, noviembre, diciembre",
+          "жовтень, листопад, грудень",
+          "окту́бре нобйе́мбре дісйе́мбре",
+          "okˈtubɾe noˈbjembɾe diˈθjembɾe"
+        ],
+        [
+          "mil novecientos noventa y ocho",
+          "1998",
+          "міл нобесйе́нтос нобе́нта і о́чо",
+          "mil nobeˈθjentos noˈbenta i ˈotʃo"
+        ],
+        [
+          "dos mil tres",
+          "2003",
+          "дос міл трес",
+          "dos mil tɾes"
+        ],
+        [
+          "Nací el cinco de mayo de dos mil tres.",
+          "Я народився / народилася 5 травня 2003 року.",
+          "насі́ ел сі́нко де ма́йо де дос міл трес",
+          "naˈθi el ˈθinko de ˈmaʝo de dos mil tɾes"
+        ]
+      ]
+    },
+    {
+      "title": "Діалог під час реєстрації",
+      "notes": [
+        "Працівниця заповнює анкету. Прочитай запитання, підстав власну чи вигадану професію та дату. Для регулярного святкування дня народження досить дня і місяця."
+      ],
+      "examples": [
+        [
+          "¿A qué te dedicas?",
+          "Ким ти працюєш?",
+          "а ке те деді́кас",
+          "a ke te deˈdikas"
+        ],
+        [
+          "Soy periodista.",
+          "Я журналіст / журналістка.",
+          "сой перйоді́ста",
+          "soj peɾjoˈdista"
+        ],
+        [
+          "¿Cuál es tu fecha de nacimiento?",
+          "Яка твоя дата народження?",
+          "куал ес ту фе́ча де насімйе́нто",
+          "kwal es tu ˈfetʃa de naθiˈmjento"
+        ],
+        [
+          "Nací el diez de junio de dos mil dos.",
+          "Я народився / народилася 10 червня 2002 року.",
+          "насі́ ел дйес де ху́нйо де дос міл дос",
+          "naˈθi el djeθ de ˈxunjo de dos mil dos"
+        ],
+        [
+          "¿Cuándo es tu cumpleaños?",
+          "Коли твій день народження?",
+          "куа́ндо ес ту кумплеа́ньос",
+          "ˈkwando es tu kumpleˈaɲos"
+        ],
+        [
+          "Mi cumpleaños es el diez de junio.",
+          "Мій день народження 10 червня.",
+          "мі кумплеа́ньос ес ел дйес де ху́нйо",
+          "mi kumpleˈaɲos es el djeθ de ˈxunjo"
+        ]
+      ],
+      "kind": "dialogue",
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¿A qué te dedicas?",
+          "translation": "Ким ти працюєш?",
+          "note": "а ке те деді́кас"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Soy periodista.",
+          "translation": "Я журналіст / журналістка.",
+          "note": "сой перйоді́ста"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Cuál es tu fecha de nacimiento?",
+          "translation": "Яка твоя дата народження?",
+          "note": "куал ес ту фе́ча де насімйе́нто"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Nací el diez de junio de dos mil dos.",
+          "translation": "Я народився / народилася 10 червня 2002 року.",
+          "note": "насі́ ел дйес де ху́нйо де дос міл дос"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Cuándo es tu cumpleaños?",
+          "translation": "Коли твій день народження?",
+          "note": "куа́ндо ес ту кумплеа́ньос"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Mi cumpleaños es el diez de junio.",
+          "translation": "Мій день народження 10 червня.",
+          "note": "мі кумплеа́ньос ес ел дйес де ху́нйо"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як сказати «я лікарка»?",
+      "options": [
+        "Soy médico.",
+        "Estoy médica.",
+        "Soy médica."
+      ],
+      "answer": 2,
+      "why": "Для професії використовуємо ser, а для лікарки — жіночу форму médica."
+    },
+    {
+      "prompt": "Утвори множину від actriz.",
+      "options": [
+        "actrizes",
+        "actrices",
+        "actrizs"
+      ],
+      "answer": 1,
+      "why": "Перед закінченням -es літера z змінюється на c."
+    },
+    {
+      "prompt": "Яке число означає diecinueve?",
+      "options": [
+        "19",
+        "9",
+        "29"
+      ],
+      "answer": 0,
+      "why": "Diecinueve належить до ряду від 16 до 19."
+    },
+    {
+      "prompt": "Як записати 31?",
+      "options": [
+        "treinta uno",
+        "treintiuno",
+        "treinta y uno"
+      ],
+      "answer": 2,
+      "why": "Після treinta десятки й одиниці з’єднуються за допомогою y."
+    },
+    {
+      "prompt": "Який запис означає 12 липня?",
+      "options": [
+        "el doce de junio",
+        "el doce de julio",
+        "el dos de junio"
+      ],
+      "answer": 1,
+      "why": "Doce означає 12, а julio — липень."
+    },
+    {
+      "prompt": "Як сказати «Я програміст» іспанською?",
+      "options": [
+        "Soy un programador.",
+        "Soy programador.",
+        "Estoy programador.",
+        "Tengo programador."
+      ],
+      "answer": 1,
+      "why": "Перед назвою професії без прикметника артикль опускається."
+    }
+  ],
+  "mission": {
+    "title": "Реєстрація двох учасників",
+    "prompt": "Склади анкету для вигаданого колеги. Напиши дату його народження словами й професію. Додай ще одного колегу та представ обох однією фразою.",
+    "criteria": [
+      "У даті день, місяць і рік з’єднані прийменником de.",
+      "У фразі про двох людей форма дієслова й число іменника узгоджені."
+    ]
+  },
+  "estimatedMinutes": 20,
+  "reviewLists": [
+    {
+      "title": "Головні фрази уроку",
+      "items": [
+        {
+          "term": "Soy médico.",
+          "meaning": "Я лікар."
+        },
+        {
+          "term": "Soy médica.",
+          "meaning": "Я лікарка."
+        },
+        {
+          "term": "Es profesor.",
+          "meaning": "Він викладач."
+        },
+        {
+          "term": "Es profesora.",
+          "meaning": "Вона викладачка."
+        },
+        {
+          "term": "el periodista",
+          "meaning": "журналіст"
+        },
+        {
+          "term": "la periodista",
+          "meaning": "журналістка"
+        },
+        {
+          "term": "Trabajo en una escuela.",
+          "meaning": "Я працюю в школі."
+        },
+        {
+          "term": "el médico, los médicos",
+          "meaning": "лікар, лікарі"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "Soy médico.",
+      "Soy médica.",
+      "Es profesor.",
+      "Es profesora.",
+      "el periodista",
+      "la periodista",
+      "Trabajo en una escuela.",
+      "el médico, los médicos",
+      "la actriz, las actrices",
+      "el profesor, los profesores",
+      "una artista, dos artistas",
+      "un actor, tres actores"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mi madre ___ médica en un hospital. (ser, ella)",
+        "solution": "es"
+      },
+      {
+        "prompt": "En la clase hay ___ estudiantes. (двадцять два — одним словом)",
+        "solution": "veintidós"
+      },
+      {
+        "prompt": "Mi cumpleaños es el quince ___ mayo. (прийменник дати)",
+        "solution": "de"
+      },
+      {
+        "prompt": "Dos actrices y dos ___ famosos. (множина від actor)",
+        "solution": "actores"
+      },
+      {
+        "prompt": "Yo ___ veinticinco años. (вік — tener)",
+        "solution": "tengo"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я лікар.",
+        "solution": "Soy médico."
+      },
+      {
+        "prompt": "Я лікарка.",
+        "solution": "Soy médica."
+      },
+      {
+        "prompt": "Він викладач.",
+        "solution": "Es profesor."
+      },
+      {
+        "prompt": "Вона викладачка.",
+        "solution": "Es profesora."
+      },
+      {
+        "prompt": "журналіст",
+        "solution": "el periodista"
+      },
+      {
+        "prompt": "журналістка",
+        "solution": "la periodista"
+      }
+    ]
+  }
+}

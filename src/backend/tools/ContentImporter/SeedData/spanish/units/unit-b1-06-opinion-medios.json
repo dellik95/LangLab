@@ -1,0 +1,290 @@
+{
+  "place": "San Sebastián, España",
+  "estimatedMinutes": 22,
+  "xpReward": 75,
+  "objectives": [
+    "Чітко структурувати аргументи за допомогою конекторів B1 (por un lado, sin embargo, a pesar de, en conclusión)",
+    "Ввічливо погоджуватися й не погоджуватися в дискусії",
+    "Обговорювати сучасні теми: технології, подорожі, медіа та екологію"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Конектори B1: як звучати переконливо й логічно",
+      "notes": [
+        "Рівень B1 вирізняється вмінням будувати зв’язний монолог і бачити тему з кількох сторін. Замість повторювати «y... pero... y...», використовуй конектори аргументації.",
+        "Пам’ятай важливу граматичну пару: «Creo que + Indicativo» (я вважаю, що...), але «No creo que + Subjuntivo» (я не вважаю, що...)."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Чарівна пара дискусії",
+        "body": "«Estoy de acuerdo contigo en parte, sin embargo...» (Я частково згоден із тобою, проте...) — ця фраза миттєво переводить суперечку в інтелігентну європейську дискусію!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Функція",
+            "Іспанські конектори",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Висловити думку",
+              "En mi opinión / Desde mi punto de vista",
+              "На мою думку / З моєї точки зору"
+            ],
+            [
+              "Дві сторони",
+              "Por un lado... por otro lado...",
+              "З одного боку... з іншого боку..."
+            ],
+            [
+              "Додати аргумент",
+              "Además / Asimismo / Por lo tanto",
+              "Крім того / Також / Отже"
+            ],
+            [
+              "Контраст",
+              "Sin embargo / No obstante / Aunque",
+              "Проте / Тим не менш / Хоча"
+            ],
+            [
+              "Поступка",
+              "A pesar de (que)",
+              "Попри (те, що)"
+            ],
+            [
+              "Підсумок",
+              "En conclusión / En resumen",
+              "У підсумку / Підсумовуючи"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Desde mi punto de vista, la inteligencia artificial ahorra mucho tiempo.",
+          "З моєї точки зору, штучний інтелект економить багато часу.",
+          "де́сде мі пу́нто де бі́ста ла інтеліхе́нсйа артіфісйа́л ао́рра му́чо тйе́мпо",
+          "ˈdezðe mi ˈpunto ðe ˈβista la inteliˈxenθja aɾtifiˈθjal aˈora ˈmutʃo ˈtjempo"
+        ],
+        [
+          "Por un lado es cómodo; por otro lado exige disciplina.",
+          "З одного боку, це зручно; з іншого боку, вимагає дисципліни.",
+          "пор ун ла́до ес ко́модо пор о́тро ла́до ексі́хе дісплі́на",
+          "poɾ un ˈlaðo es ˈkomoðo poɾ ˈotɾo ˈlaðo ekˈsixe ðisθiˈplina"
+        ],
+        [
+          "Sin embargo, no creo que sustituya el contacto humano.",
+          "Проте я не думаю, що це замінить живе спілкування.",
+          "сін емба́рґо но кре́о ке сустіту́йа ел конта́кто ума́но",
+          "sin emˈbaɾɣo no ˈkɾeo ke sustiˈtuʝa el konˈtakto uˈmano"
+        ],
+        [
+          "A pesar de la lluvia, el festival fue un éxito.",
+          "Попри дощ, фестиваль мав величезний успіх.",
+          "а песа́р де ла лью́вйа ел фестіва́л фуе ун е́ксіто",
+          "a peˈsaɾ ðe la ˈʎuβja el festiˈβal fwe un ˈeksito"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: дискусія про цифрові медіа та подорожі",
+      "notes": [
+        "Зверни увагу, як співрозмовники балансують аргументи «за» і «проти»."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "En mi opinión, hoy en día viajamos más rápido pero disfrutamos menos de cada lugar.",
+          "translation": "На мою думку, сьогодні ми подорожуємо швидше, але менше насолоджуємося кожним місцем.",
+          "note": "En mi opinión = висловлення думки"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Tienes razón en parte. Por un lado, las redes sociales nos inspiran; por otro lado, todos sacan la misma foto.",
+          "translation": "Ти частково маєш рацію. З одного боку, соцмережі надихають нас; з іншого — усі роблять те саме фото.",
+          "note": "por un lado... por otro lado..."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Exacto. Sin embargo, a pesar de las críticas, Internet facilita muchísimo aprender idiomas y conocer cultura local.",
+          "translation": "Точно. Проте, попри критику, інтернет неймовірно полегшує вивчення мов і знайомство з місцевою культурою.",
+          "note": "sin embargo + a pesar de"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Totalmente de acuerdo. En resumen, todo depende de cómo usemos la tecnología.",
+          "translation": "Цілком згоден. Підсумовуючи, усе залежить від того, як ми використовуємо технології.",
+          "note": "En resumen = підсумок"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "en mi opinión",
+      "desde mi punto de vista",
+      "por un lado",
+      "por otro lado",
+      "sin embargo",
+      "a pesar de",
+      "además",
+      "en resumen",
+      "estoy de acuerdo",
+      "tienes razón"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ mi punto de vista, leer prensa en español ayuda muchísimo.",
+        "solution": "Desde"
+      },
+      {
+        "prompt": "El curso es intenso; sin ___, es muy divertido. (проте)",
+        "solution": "embargo"
+      },
+      {
+        "prompt": "Por un lado es barato; por otro ___, está lejos del centro.",
+        "solution": "lado"
+      },
+      {
+        "prompt": "A ___ del tráfico, llegamos a tiempo al cine. (попри)",
+        "solution": "pesar"
+      },
+      {
+        "prompt": "Estoy totalmente de ___ contigo. (згоден)",
+        "solution": "acuerdo"
+      },
+      {
+        "prompt": "En ___, aprender un idioma abre muchas puertas. (підсумовуючи)",
+        "solution": "resumen"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "На мою думку, це чудова ідея.",
+        "solution": "En mi opinión, es una gran idea."
+      },
+      {
+        "prompt": "Я повністю з тобою згоден.",
+        "solution": "Estoy totalmente de acuerdo contigo."
+      },
+      {
+        "prompt": "Попри дощ, ми пішли гуляти.",
+        "solution": "A pesar de la lluvia, salimos a pasear."
+      },
+      {
+        "prompt": "З одного боку це складно, проте дуже цікаво.",
+        "solution": "Por un lado es difícil; sin embargo, es muy interesante."
+      },
+      {
+        "prompt": "Підсумовуючи, практика щодня працює найкраще.",
+        "solution": "En resumen, practicar cada día funciona mejor."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Арсенал аргументації B1",
+      "items": [
+        {
+          "term": "En mi opinión / Desde mi punto de vista",
+          "meaning": "На мою думку / З моєї точки зору"
+        },
+        {
+          "term": "Por un lado... por otro lado...",
+          "meaning": "З одного боку... з іншого боку..."
+        },
+        {
+          "term": "Sin embargo / A pesar de",
+          "meaning": "Проте / Попри"
+        },
+        {
+          "term": "Estoy de acuerdo / Tienes razón",
+          "meaning": "Я згоден / Ти маєш рацію"
+        },
+        {
+          "term": "En conclusión / En resumen",
+          "meaning": "У підсумку / Підсумовуючи"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який конектор вводить контраст («проте / однак»)?",
+      "options": [
+        "Además",
+        "Sin embargo",
+        "En resumen",
+        "Por ejemplo"
+      ],
+      "answer": 1,
+      "why": "Sin embargo протиставляє дві думки."
+    },
+    {
+      "prompt": "Доповни: «A ___ de las dificultades, seguimos adelante»:",
+      "options": [
+        "lado",
+        "pesar",
+        "embargo",
+        "opinión"
+      ],
+      "answer": 1,
+      "why": "Сталий вираз поступки — a pesar de («попри»)."
+    },
+    {
+      "prompt": "Як ввічливо сказати «Я частково з тобою згоден»?",
+      "options": [
+        "Estoy de acuerdo contigo en parte.",
+        "Soy acuerdo contigo.",
+        "Tengo acuerdo.",
+        "Voy de acuerdo."
+      ],
+      "answer": 0,
+      "why": "Згода завжди передається конструкцією estar de acuerdo."
+    },
+    {
+      "prompt": "Яка фраза підсумовує аргументацію?",
+      "options": [
+        "Por un lado",
+        "En conclusión",
+        "Sin embargo",
+        "Además"
+      ],
+      "answer": 1,
+      "why": "En conclusión або En resumen вводять фінальний висновок."
+    },
+    {
+      "prompt": "Доповни пару: «Por un lado... ___ ...»:",
+      "options": [
+        "por otro lado",
+        "a pesar de",
+        "en mi opinión",
+        "porque"
+      ],
+      "answer": 0,
+      "why": "Симетрична пара для зважування аргументів: por un lado... por otro lado..."
+    },
+    {
+      "prompt": "Обери правильну форму після «No creo que...» (ser):",
+      "options": [
+        "es fácil",
+        "sea fácil",
+        "era fácil",
+        "será fácil"
+      ],
+      "answer": 1,
+      "why": "Заперечення думки (no creo que) вимагає Subjuntivo: sea."
+    }
+  ],
+  "mission": {
+    "title": "Коротке есе: плюси й мінуси віддаленої роботи",
+    "prompt": "Напиши структуровану думку (6–7 речень) про віддалену роботу або вивчення мов онлайн: почни з «En mi opinión», наведи аргументи «por un lado / por otro lado», додай контраст «sin embargo» і заверши висновком «en resumen».",
+    "criteria": [
+      "Використано щонайменше 4 конектори аргументації з уроку.",
+      "Речення зв’язні й містять чіткий фінальний висновок."
+    ]
+  }
+}

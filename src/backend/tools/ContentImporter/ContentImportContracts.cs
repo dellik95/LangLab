@@ -9,15 +9,21 @@ public static class ImportConstants
 
     public const string DefaultStarterCourseSlug = "spanish-starter-a1";
     public const string DefaultStarterCourseTitle = "Іспанська з нуля (A1)";
-    public const string DefaultStarterCourseSummary = "Повний стартовий курс іспанської мови (4 модулі · 16 інтерактивних уроків): алфавіт, читання, знайомство, місто, їжа, ресторани та повторення A1.";
+    public const string DefaultStarterCourseSummary = "Повний курс іспанської з нуля (5 модулів · 20 інтерактивних уроків): алфавіт, читання, ключові дієслова, питання, родина, дім, місто, гастрономія, шопінг, здоров’я, плани, культура Іспанії та фінальний чеклист A1.";
     public const string DefaultStarterLevelCode = "A1";
     public const string DefaultStarterCoverUrl = "/images/course-cover-spain.jpg";
 
     public const string DefaultEverydayCourseSlug = "spanish-everyday-a2";
     public const string DefaultEverydayCourseTitle = "Іспанська для життя та подорожей (A2)";
-    public const string DefaultEverydayCourseSummary = "Поглиблений курс розмовної іспанської (5 модулів · 19 інтерактивних уроків): минулий час, герундій, неправильні та зворотні дієслова, наказовий спосіб і жива мова Іспанії.";
+    public const string DefaultEverydayCourseSummary = "Поглиблений курс розмовної іспанської (5 модулів · 19 інтерактивних уроків): минулий час, герундій, неправильні та зворотні дієслова, наказовий спосіб, покупки на ринку і жива мова Іспанії.";
     public const string DefaultEverydayLevelCode = "A2";
-    public const string DefaultEverydayCoverUrl = "/images/hero-spain.jpg";
+    public const string DefaultEverydayCoverUrl = "/images/onboarding-arch.jpg";
+
+    public const string DefaultFluencyCourseSlug = "spanish-fluency-b1";
+    public const string DefaultFluencyCourseTitle = "Впевнена іспанська для життя й роботи (B1)";
+    public const string DefaultFluencyCourseSummary = "Курс середнього рівня (3 модулі · 6 інтерактивних уроків): розповіді про минуле (Indefinido vs Imperfecto), por vs para, умовний спосіб Subjuntivo, майбутній і умовний часи, співбесіда та аргументація.";
+    public const string DefaultFluencyLevelCode = "B1";
+    public const string DefaultFluencyCoverUrl = "/images/auth-tower.jpg";
     public const string HandbookSchemaVersion = "langlab.handbook.v1";
     public const int DefaultLessonXpReward = 50;
 }
@@ -30,7 +36,8 @@ public sealed record ImportedLessonInput(
     string TheoryText,
     string ExamplesText,
     int Position,
-    string? ContentJson = null);
+    string? ContentJson = null,
+    bool IsDemoPreview = false);
 
 public sealed record ImportedModuleInput(
     string SourceKey,
