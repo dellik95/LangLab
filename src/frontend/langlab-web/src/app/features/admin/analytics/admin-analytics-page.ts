@@ -74,6 +74,8 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
                 <div class="text-2xl font-extrabold text-[var(--color-text-primary)]">
                   @if (kpi.key === 'aiCostUsd') {
                     \${{ kpi.value | number : '1.2-4' }}
+                  } @else if (kpi.key === 'billingRevenueEur') {
+                    €{{ kpi.value | number : '1.2-2' }}
                   } @else if (kpi.key === 'avgPracticeScore') {
                     {{ kpi.value }}%
                   } @else {

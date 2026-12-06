@@ -38,6 +38,9 @@ public static class DependencyInjection
         services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
         services.Configure<PublicAppOptions>(configuration.GetSection(PublicAppOptions.SectionName));
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+        services.Configure<GoogleOidcOptions>(configuration.GetSection(GoogleOidcOptions.SectionName));
+        services.AddHttpClient("GoogleOidc");
+        services.AddScoped<IGoogleOidcClient, GoogleOidcClient>();
         services.Configure<DataRetentionPolicyOptions>(configuration.GetSection(DataRetentionPolicyOptions.SectionName));
         var registrationPolicy = configuration.GetSection(RegistrationPolicy.SectionName).Get<RegistrationPolicy>()
             ?? new RegistrationPolicy();

@@ -189,7 +189,12 @@
     "resetTitle": "Новий пароль",
     "resetSubmit": "Зберегти новий пароль",
     "resetSuccess": "Пароль успішно змінено. Увійдіть із новим паролем.",
-    "invalidCredentials": "Невірний email або пароль, або акаунт ще не активовано."
+    "invalidCredentials": "Невірний email або пароль, або акаунт ще не активовано.",
+    "orContinueWith": "або продовжіть через",
+    "signInWithGoogle": "Увійти через Google",
+    "signUpWithGoogle": "Зареєструватися через Google",
+    "googleNotConfigured": "Вхід через Google ще не налаштований на цьому сервері. Додайте Oidc__Google__ClientId та Oidc__Google__ClientSecret у конфігурацію.",
+    "googleSignInFailed": "Не вдалося виконати вхід через Google. Спробуйте ще раз."
   },
   "onboarding": {
     "title": "Налаштуйте ваш навчальний план",
@@ -553,7 +558,9 @@
     "instructionLocale": "Мова пояснень",
     "levelCode": "Рівень CEFR",
     "slug": "URL-слаг (slug)",
-    "summary": "Короткий опис"
+    "summary": "Короткий опис",
+    "kpi_paidSubscriptions": "Активні підписки",
+    "kpi_billingRevenueEur": "Дохід білінгу (EUR)"
   },
   "dashboard": {
     "streakLabel": "Поточна серія",
@@ -1267,7 +1274,8 @@
     "resumeSubBtn": "Відновити підписку",
     "invoicesTitle": "Історія рахунків та Credit Notes",
     "invoiceKind": "Тип",
-    "noInvoicesYet": "Рахунків ще немає."
+    "noInvoicesYet": "Рахунків ще немає.",
+    "paymentsDisabledNotice": "Онлайн-оплата та підвищення тарифу тимчасово вимкнені на цьому середовищі. Підключіть реальні ключі Stripe, щоб активувати оплату підписок."
   },
   "reminders": {
     "title": "Нагадування про навчання",
@@ -1483,6 +1491,8 @@
     "noOfflinePackagesHint": "Ще немає завантажених курсів. Оберіть курс нижче, щоб зберегти його для офлайн-навчання.",
     "availableForOfflineTitle": "Доступні курси для завантаження",
     "downloadOfflineBtn": "Завантажити офлайн",
-    "redownloadBtn": "Оновити пакет"
+    "redownloadBtn": "Оновити пакет",
+    "auditLogTitle": "Незмінний журнал аудиту та пошук за TraceId",
+    "auditTracePlaceholder": "Пошук за traceId (інцидент / запит)..."
   }
 }

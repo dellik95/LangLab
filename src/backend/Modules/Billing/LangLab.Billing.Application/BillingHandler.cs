@@ -19,6 +19,9 @@ public sealed class BillingHandler(
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
+    public BillingStatusDto GetBillingStatus() =>
+        new(paymentGateway.ProviderName, paymentGateway.IsEnabled, paymentGateway.IsDevMode);
+
     public async Task<IReadOnlyList<BillingPlanDto>> GetPlansAsync(CancellationToken cancellationToken = default)
     {
         var plans = await repository.GetActivePlansAsync(cancellationToken);
@@ -34,6 +37,13 @@ public sealed class BillingHandler(
         string publicBaseUrl,
         CancellationToken cancellationToken = default)
     {
+        if (!paymentGateway.IsEnabled)
+        {
+            return (DomainFailure)new ForbiddenFailure(
+                "BILLING_PAYMENTS_DISABLED",
+                "Online payments are disabled on this environment. Configure Stripe credentials to accept subscriptions.");
+        }
+
         // Mandatory EU Consumer Rights Directive Art. 16(m) waiver (#120 [BILL-EU])
         if (!request.WithdrawalWaiverAccepted)
         {
@@ -143,6 +153,13 @@ public sealed class BillingHandler(
         string sessionId,
         CancellationToken cancellationToken = default)
     {
+        if (!paymentGateway.IsDevMode)
+        {
+            return (DomainFailure)new ForbiddenFailure(
+                "DEV_PAYMENTS_DISABLED",
+                "Dev checkout completion is disabled on this environment.");
+        }
+
         if (string.IsNullOrWhiteSpace(sessionId))
         {
             return (DomainFailure)ValidationFailure.ForField("sessionId", "Checkout session ID is required.", BillingErrorCodes.InvalidCheckoutSession);
