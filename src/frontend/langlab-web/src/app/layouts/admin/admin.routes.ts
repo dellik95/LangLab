@@ -17,6 +17,7 @@ import { AdminExercisesPage } from '../../features/admin/exercises/admin-exercis
 import { AdminMediaLibraryPage } from '../../features/admin/media/admin-media-library-page';
 import { AdminRolesPage } from '../../features/admin/roles/admin-roles-page';
 import { AdminSettingsPage } from '../../features/admin/settings/admin-settings-page';
+import { AdminSystemOpsPage } from '../../features/admin/system-ops/admin-system-ops-page';
 import { AdminUserDetailPage } from '../../features/admin/users/admin-user-detail-page';
 import { AdminUsersPage } from '../../features/admin/users/admin-users-page';
 import { UiBadge, UiCard, UiIcon, UiStatCard } from '../../shared/ui';
@@ -277,6 +278,10 @@ export const ADMIN_ROUTES: Routes = [
       {
         path: 'settings',
         component: AdminSettingsPage,
+      },
+      {
+        path: 'system',
+        component: AdminSystemOpsPage,
       },
     ],
   },

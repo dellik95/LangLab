@@ -62,7 +62,14 @@ public enum AuditAction
     UserSessionsRevoked = 11,
     UserPlanChanged = 12,
     ScopedRoleGranted = 13,
-    ScopedRoleRevoked = 14
+    ScopedRoleRevoked = 14,
+    MfaEnabled = 15,
+    MfaDisabled = 16,
+    ExternalLoginLinked = 17,
+    ExternalLoginUnlinked = 18,
+    SystemSettingChanged = 19,
+    FeatureFlagChanged = 20,
+    SystemJobRetried = 21
 }
 
 public enum DataRequestType

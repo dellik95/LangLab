@@ -65,7 +65,7 @@ public sealed class AiStudyPlanHandler(
         CancellationToken cancellationToken = default)
     {
         var targetLang = NormalizeLanguage(request.TargetLanguage ?? defaultTargetLanguage);
-        if (!string.Equals(targetLang, "es", StringComparison.OrdinalIgnoreCase))
+        if (string.IsNullOrWhiteSpace(targetLang) || targetLang.Length is < 2 or > 10)
         {
             return (DomainFailure)ValidationFailure.ForField(
                 "targetLanguage",

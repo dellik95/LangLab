@@ -74,6 +74,21 @@
       </svg>
       <span>{{ 'nav.achievements' | t }}</span>
     </ll-link>
+
+    <ll-link to="/app/community" variant="sidebar">
+      <ll-icon name="trending-up" [size]="18" />
+      <span>{{ 'nav.community' | t }}</span>
+    </ll-link>
+
+    <ll-link to="/app/teams" variant="sidebar">
+      <ll-icon name="users" [size]="18" />
+      <span>{{ 'nav.teams' | t }}</span>
+    </ll-link>
+
+    <ll-link to="/app/offline" variant="sidebar">
+      <ll-icon name="download" [size]="18" />
+      <span>{{ 'nav.offline' | t }}</span>
+    </ll-link>
   </ng-container>
 
   <ng-container sidebarExtra>

@@ -3,6 +3,7 @@ import { Component, computed, effect, inject, resource, signal } from '@angular/
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
+import { M4Wave10ApiService } from '../../../core/m4/m4-wave10-api.service';
 import {
   UiAlert,
   UiBadge,
@@ -720,12 +721,49 @@ import {
           </ll-card>
         </div>
       }
+      <!-- TAB 5: RAG KNOWLEDGE INDEX (#56 [X07]) -->
+      @if (activeTab() === 'knowledge') {
+        <div class="space-y-4">
+          @if (knowledgeStats(); as ks) {
+            <div class="grid gap-4 sm:grid-cols-3">
+              <ll-stat-card [value]="ks.totalActiveChunks" [label]="'m4.ragActiveChunksKpi' | t" tone="primary">
+                <ll-icon statIcon name="layers" [size]="20" />
+              </ll-stat-card>
+              <ll-stat-card [value]="ks.distinctLessons" [label]="'m4.ragIndexedLessonsKpi' | t" tone="success">
+                <ll-icon statIcon name="book-open" [size]="20" />
+              </ll-stat-card>
+              <ll-stat-card [value]="ks.totalInactiveChunks" [label]="'m4.ragArchivedChunksKpi' | t" tone="warm">
+                <ll-icon statIcon name="folder" [size]="20" />
+              </ll-stat-card>
+            </div>
+          }
+
+          <ll-card>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1">
+                <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                  <ll-icon name="sparkles" [size]="18" class="text-[var(--color-primary)]" />
+                  {{ 'm4.ragAdminTitle' | t }}
+                </h2>
+                <p class="text-xs text-[var(--color-text-secondary)]">
+                  {{ 'm4.ragAdminSubtitle' | t }}
+                </p>
+              </div>
+              <ll-button variant="primary" [loading]="busy()" (clicked)="reindexKnowledge()">
+                <ll-icon name="refresh" [size]="15" />
+                {{ 'm4.ragReindexBtn' | t }}
+              </ll-button>
+            </div>
+          </ll-card>
+        </div>
+      }
     </section>
   `,
 })
 export class AdminAiPage {
   private readonly api = inject(AdminAiApiService);
   private readonly languages = inject(LanguageRegistryStore);
+  private readonly ragApi = inject(M4Wave10ApiService);
 
   protected readonly activeTab = signal<string>('agents');
   protected readonly selectedAgentKey = signal<string>('translator');
@@ -764,6 +802,7 @@ export class AdminAiPage {
   protected readonly tabs = computed<readonly UiTabItem[]>(() => [
     { id: 'agents', label: 'Агенти та версії', iconName: 'cpu' },
     { id: 'playground', label: 'Промпти та Playground', iconName: 'sliders' },
+    { id: 'knowledge', label: 'База знань RAG', iconName: 'book-open' },
     { id: 'logs', label: 'Логи та витрати', iconName: 'bar-chart' },
     { id: 'reports', label: 'Звіти безпеки', iconName: 'shield' },
   ]);
@@ -805,6 +844,30 @@ export class AdminAiPage {
   private readonly agentsResource = resource({
     loader: () => firstValueFrom(this.api.listAgents()),
   });
+
+  private readonly knowledgeStatsResource = resource({
+    loader: () => firstValueFrom(this.ragApi.getKnowledgeStats()),
+  });
+
+  protected readonly knowledgeStats = computed(() => this.knowledgeStatsResource.value() ?? null);
+
+  protected async reindexKnowledge(): Promise<void> {
+    this.busy.set(true);
+    this.feedbackMessage.set(null);
+    try {
+      const res = await firstValueFrom(this.ragApi.reindexKnowledge());
+      this.knowledgeStatsResource.reload();
+      this.feedbackTone.set('success');
+      this.feedbackMessage.set(
+        `RAG індекс оновлено: уроків ${res.indexedLessons}, чанків ${res.indexedChunks}, архівовано ${res.archivedLessons}.`,
+      );
+    } catch {
+      this.feedbackTone.set('error');
+      this.feedbackMessage.set('Помилка переіндексації бази знань.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
 
   private readonly agentDetailResource = resource({
     params: () => this.selectedAgentKey(),

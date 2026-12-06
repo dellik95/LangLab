@@ -4,14 +4,14 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
-import { UiAppShell, UiLink, UiWordContextMenu, WordContextMenuService } from '../../shared/ui';
+import { UiAppShell, UiIcon, UiLink, UiWordContextMenu, WordContextMenuService } from '../../shared/ui';
 
 @Component({
   selector: 'll-student-shell',
   host: {
     '(contextmenu)': 'onHostContextMenu($event)',
   },
-  imports: [RouterLink, TranslatePipe, UiAppShell, UiLink, UiWordContextMenu],
+  imports: [RouterLink, TranslatePipe, UiAppShell, UiIcon, UiLink, UiWordContextMenu],
   templateUrl: './student-shell.html',
 })
 export class StudentShell {

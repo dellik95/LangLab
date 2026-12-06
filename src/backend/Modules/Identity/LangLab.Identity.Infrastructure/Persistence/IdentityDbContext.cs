@@ -25,6 +25,14 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     public DbSet<ReminderPreference> ReminderPreferences => Set<ReminderPreference>();
     public DbSet<PushSubscription> PushSubscriptions => Set<PushSubscription>();
     public DbSet<ReminderDelivery> ReminderDeliveries => Set<ReminderDelivery>();
+    public DbSet<ExternalLogin> ExternalLogins => Set<ExternalLogin>();
+    public DbSet<MfaCredential> MfaCredentials => Set<MfaCredential>();
+    public DbSet<MfaRecoveryCode> MfaRecoveryCodes => Set<MfaRecoveryCode>();
+    public DbSet<OidcAuthState> OidcAuthStates => Set<OidcAuthState>();
+    public DbSet<MfaLoginChallenge> MfaLoginChallenges => Set<MfaLoginChallenge>();
+    public DbSet<SystemSetting> SystemSettings => Set<SystemSetting>();
+    public DbSet<FeatureFlag> FeatureFlags => Set<FeatureFlag>();
+    public DbSet<SystemJobRun> SystemJobRuns => Set<SystemJobRun>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
@@ -228,6 +236,85 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             entity.Property(x => x.LocalDate).HasMaxLength(16).IsRequired();
             entity.Property(x => x.Channel).HasMaxLength(16).IsRequired();
             entity.HasIndex(x => new { x.UserId, x.ReminderType, x.TargetLanguage, x.LocalDate }).IsUnique();
+        });
+
+        modelBuilder.Entity<ExternalLogin>(entity =>
+        {
+            entity.ToTable("ExternalLogins");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Issuer).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.Subject).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Email).HasMaxLength(256).IsRequired();
+            entity.HasIndex(x => new { x.Issuer, x.Subject }).IsUnique();
+            entity.HasIndex(x => x.UserId);
+        });
+
+        modelBuilder.Entity<MfaCredential>(entity =>
+        {
+            entity.ToTable("MfaCredentials");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.SecretBase32).HasMaxLength(128).IsRequired();
+            entity.HasIndex(x => x.UserId).IsUnique();
+        });
+
+        modelBuilder.Entity<MfaRecoveryCode>(entity =>
+        {
+            entity.ToTable("MfaRecoveryCodes");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.CodeHash).HasMaxLength(128).IsRequired();
+            entity.HasIndex(x => new { x.UserId, x.CodeHash });
+        });
+
+        modelBuilder.Entity<OidcAuthState>(entity =>
+        {
+            entity.ToTable("OidcAuthStates");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.State).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.Nonce).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.Provider).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.FlowKind).HasMaxLength(16).IsRequired();
+            entity.HasIndex(x => x.State).IsUnique();
+        });
+
+        modelBuilder.Entity<MfaLoginChallenge>(entity =>
+        {
+            entity.ToTable("MfaLoginChallenges");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ChallengeTokenHash).HasMaxLength(128).IsRequired();
+            entity.HasIndex(x => x.ChallengeTokenHash).IsUnique();
+        });
+
+        modelBuilder.Entity<SystemSetting>(entity =>
+        {
+            entity.ToTable("SystemSettings");
+            entity.HasKey(x => x.Key);
+            entity.Property(x => x.Key).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.Category).HasMaxLength(48).IsRequired();
+            entity.Property(x => x.TypedValue).HasMaxLength(2000).IsRequired();
+        });
+
+        modelBuilder.Entity<FeatureFlag>(entity =>
+        {
+            entity.ToTable("FeatureFlags");
+            entity.HasKey(x => x.Key);
+            entity.Property(x => x.Key).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.Scope).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(16);
+            entity.Property(x => x.Description).HasMaxLength(400).IsRequired();
+        });
+
+        modelBuilder.Entity<SystemJobRun>(entity =>
+        {
+            entity.ToTable("SystemJobRuns");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.JobType).HasMaxLength(96).IsRequired();
+            entity.Property(x => x.BusinessKey).HasMaxLength(160).IsRequired();
+            entity.Property(x => x.Queue).HasMaxLength(48).IsRequired();
+            entity.Property(x => x.Status).HasMaxLength(24).IsRequired();
+            entity.Property(x => x.ErrorMessage).HasMaxLength(1000);
+            entity.Property(x => x.TraceId).HasMaxLength(128).IsRequired();
+            entity.HasIndex(x => x.BusinessKey);
+            entity.HasIndex(x => x.StartedAtUtc);
         });
 
         modelBuilder.ConfigureOutboxTables(IdentitySchema.Name);

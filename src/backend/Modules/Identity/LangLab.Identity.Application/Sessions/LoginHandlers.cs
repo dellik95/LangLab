@@ -6,6 +6,7 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.Constants;
+using LangLab.Identity.Application.Security;
 using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;
@@ -32,12 +33,16 @@ public sealed record AuthTokenPair(
     DateTimeOffset AccessTokenExpiresAtUtc,
     string RawRefreshToken,
     DateTimeOffset RefreshTokenExpiresAtUtc,
-    AuthenticatedUserDto User);
+    AuthenticatedUserDto User,
+    bool MfaRequired = false,
+    string? MfaChallengeToken = null);
 
 public sealed record AuthSessionResponse(
     string AccessToken,
     DateTimeOffset ExpiresAtUtc,
-    AuthenticatedUserDto User);
+    AuthenticatedUserDto User,
+    bool MfaRequired = false,
+    string? MfaChallengeToken = null);
 
 public sealed record IssuedAccessToken(string Token, DateTimeOffset ExpiresAtUtc);
 
@@ -77,7 +82,8 @@ public sealed class LoginHandler(
     IPasswordHasherService passwordHasher,
     ICryptoTokenService cryptoTokenService,
     IJwtTokenService jwtTokenService,
-    IClock clock)
+    IClock clock,
+    IMfaChallengeIssuer? mfaChallengeIssuer = null)
 {
     private const string NeutralLoginError = "Invalid email or password, or account is not active.";
 
@@ -131,6 +137,22 @@ public sealed class LoginHandler(
         user.ResetFailedLogins();
 
         var roles = ExtractRoles(user);
+        if (mfaChallengeIssuer is not null)
+        {
+            var mfaToken = await mfaChallengeIssuer.TryCreateChallengeIfMfaEnabledAsync(user.Id, request.RememberMe, cancellationToken);
+            if (!string.IsNullOrEmpty(mfaToken))
+            {
+                await repository.SaveChangesAsync(cancellationToken);
+                return new AuthTokenPair(
+                    string.Empty,
+                    nowUtc,
+                    string.Empty,
+                    nowUtc,
+                    BuildUserDto(user, roles),
+                    MfaRequired: true,
+                    MfaChallengeToken: mfaToken);
+            }
+        }
         var familyId = Guid.CreateVersion7();
         var accessToken = jwtTokenService.IssueAccessToken(user, roles, familyId);
         var rawRefreshToken = cryptoTokenService.GenerateOpaqueToken();

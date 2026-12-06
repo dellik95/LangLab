@@ -1,5 +1,6 @@
 using LangLab.Ai.Application;
 using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Infrastructure.AgentFramework;
 using LangLab.Ai.Infrastructure.Options;
@@ -43,6 +44,7 @@ public static class DependencyInjection
         services.AddScoped<IWritingReviewRepository, EfWritingReviewRepository>();
         services.AddScoped<IStudyPlanRepository, EfStudyPlanRepository>();
         services.AddScoped<ISpeechAttemptRepository, EfSpeechAttemptRepository>();
+        services.AddScoped<IKnowledgeRepository, EfKnowledgeRepository>();
         services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
         services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
 
