@@ -16,7 +16,7 @@ export interface UiTabItem {
   imports: [UiBadge, UiIcon],
   template: `
     <div
-      class="flex flex-wrap items-center gap-6 border-b border-[var(--color-border)] text-sm font-bold"
+      class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1 border-b border-[var(--color-border)] text-xs sm:text-sm font-bold"
       role="tablist"
       [attr.aria-label]="ariaLabel()"
     >
@@ -26,7 +26,7 @@ export interface UiTabItem {
           role="tab"
           [attr.aria-selected]="activeId() === tab.id"
           (click)="activeId.set(tab.id)"
-          class="pb-3 -mb-px border-b-2 transition-colors flex items-center gap-2 cursor-pointer"
+          class="pb-2.5 pt-1 -mb-px border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           [class.border-[var(--color-primary)]]="activeId() === tab.id"
           [class.text-[var(--color-primary-on-soft)]]="activeId() === tab.id"
           [class.border-transparent]="activeId() !== tab.id"

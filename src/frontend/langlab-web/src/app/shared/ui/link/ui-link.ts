@@ -16,23 +16,23 @@ export type LinkSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Readonly<Record<LinkVariant, string>> = {
   primary:
-    'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white font-semibold shadow-xs hover:opacity-95 transition-opacity',
+    'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] via-[var(--color-primary)] to-[var(--color-primary-end)] text-white font-bold [box-shadow:var(--shadow-primary-glow)] hover:brightness-105 active:scale-[0.98] transition-all duration-150',
   secondary:
-    'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-text-primary)] font-semibold hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)] transition-colors',
+    'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-text-primary)] font-semibold [box-shadow:var(--shadow-xs),var(--surface-sheen)] hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary-soft)]/60 hover:text-[var(--color-primary-on-soft)] active:scale-[0.98] transition-all duration-150',
   outline:
-    'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-primary)]/40 bg-[var(--color-surface-card)] text-[var(--color-primary-on-soft)] font-semibold hover:bg-[var(--color-primary-soft)] transition-colors',
+    'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-primary)]/40 bg-[var(--color-surface-card)] text-[var(--color-primary-on-soft)] font-semibold hover:bg-[var(--color-primary-soft)] active:scale-[0.98] transition-all duration-150',
   soft:
-    'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-primary)]/35 bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] font-bold hover:opacity-90 transition-opacity',
+    'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-primary)]/25 bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] font-bold hover:brightness-95 active:scale-[0.98] transition-all duration-150',
   white:
-    'inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#493FD4] font-bold shadow-sm hover:bg-indigo-50 transition-colors',
+    'inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#4338CA] font-extrabold shadow-[0_8px_20px_-4px_rgba(15,23,42,0.28)] hover:bg-indigo-50 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-150',
   'ghost-white':
-    'inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/10 text-white font-semibold hover:bg-white/20 transition-colors',
+    'inline-flex items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/12 text-white font-semibold backdrop-blur-xs hover:bg-white/22 active:scale-[0.98] transition-all duration-150',
   nav:
     'text-[var(--color-text-secondary)] hover:text-[var(--color-primary-on-soft)] transition-colors',
   sidebar:
-    'flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary-on-soft)] transition-colors',
+    'group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium text-[var(--color-text-secondary)] border border-transparent hover:bg-[var(--color-primary-soft)]/65 hover:text-[var(--color-primary-on-soft)] transition-all duration-150',
   inline:
-    'inline-flex items-center gap-1.5 text-[var(--color-primary-on-soft)] font-semibold hover:underline underline-offset-2 transition-colors',
+    'inline-flex items-center gap-1.5 text-[var(--color-primary-on-soft)] font-bold hover:underline underline-offset-4 transition-colors',
 };
 
 const ACTIVE_CLASSES: Readonly<Record<LinkVariant, string>> = {
@@ -43,14 +43,15 @@ const ACTIVE_CLASSES: Readonly<Record<LinkVariant, string>> = {
   white: '',
   'ghost-white': '',
   nav: 'text-[var(--color-primary-on-soft)] font-semibold border-b-2 border-[var(--color-primary)] py-1',
-  sidebar: 'bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] font-semibold',
+  sidebar:
+    '!bg-[var(--color-primary-soft)] !text-[var(--color-primary-on-soft)] !font-bold !border-[var(--color-primary)]/20 shadow-[0_2px_10px_-3px_rgba(85,72,232,0.22)]',
   inline: '',
 };
 
 const SIZE_CLASSES: Readonly<Record<LinkSize, string>> = {
-  sm: 'px-3 py-1.5 text-xs',
-  md: 'px-4 py-2 text-sm',
-  lg: 'px-5 py-2.5 text-base',
+  sm: 'px-3.5 py-2 text-xs',
+  md: 'px-4 py-2.5 text-sm',
+  lg: 'px-5 py-3 text-base',
 };
 
 @Component({

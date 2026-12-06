@@ -1,13 +1,15 @@
 <section class="max-w-6xl mx-auto space-y-7 pb-8">
   <ll-page-header [title]="'vocab.title' | t" [subtitle]="'vocab.subtitle' | t">
-    <span headerIcon class="text-sm font-extrabold">Aa</span>
+    <ll-icon headerIcon name="book-open" [size]="22" />
 
-    <div headerActions class="flex items-center gap-2.5">
-      <ll-button variant="secondary" [loading]="importingStarter()" (clicked)="onImportStarterPack()">
-        ✨ {{ 'vocab.importStarterBtn' | t }}
+    <div headerActions class="flex flex-wrap items-center gap-2.5">
+      <ll-button variant="secondary" size="sm" [loading]="importingStarter()" (clicked)="onImportStarterPack()">
+        <ll-icon name="sparkles" [size]="15" />
+        <span>{{ 'vocab.importStarterBtn' | t }}</span>
       </ll-button>
-      <ll-button (clicked)="activeTab.set('dictionary'); showAddForm.set(!showAddForm())">
-        + {{ 'vocab.addWordBtn' | t }}
+      <ll-button size="sm" (clicked)="activeTab.set('dictionary'); showAddForm.set(!showAddForm())">
+        <ll-icon name="plus" [size]="15" />
+        <span>{{ 'vocab.addWordBtn' | t }}</span>
       </ll-button>
     </div>
   </ll-page-header>
@@ -20,18 +22,18 @@
   }
 
   @if (dictionary(); as dict) {
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       <ll-stat-card [value]="'' + dict.summary.totalWords" [label]="'vocab.kpiMyWords' | t" tone="primary">
-        <span statIcon class="text-lg">📚</span>
+        <ll-icon statIcon name="book-open" [size]="20" />
       </ll-stat-card>
       <ll-stat-card [value]="'' + dict.summary.dueCount" [label]="'vocab.kpiToReview' | t" tone="warm">
-        <span statIcon class="text-lg">🔄</span>
+        <ll-icon statIcon name="refresh" [size]="20" />
       </ll-stat-card>
       <ll-stat-card [value]="'' + dict.summary.masteredCount" [label]="'vocab.kpiMastered' | t" tone="success">
-        <span statIcon class="text-lg">✓</span>
+        <ll-icon statIcon name="check-circle" [size]="20" />
       </ll-stat-card>
       <ll-stat-card [value]="'+' + dict.summary.addedThisWeek" [label]="'vocab.kpiThisWeek' | t" tone="sky">
-        <span statIcon class="text-lg">📅</span>
+        <ll-icon statIcon name="calendar" [size]="20" />
       </ll-stat-card>
     </div>
   }
