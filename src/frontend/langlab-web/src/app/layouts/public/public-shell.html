@@ -14,6 +14,7 @@
         <ll-link to="/" variant="nav" [exact]="true">{{ 'nav.home' | t }}</ll-link>
         <ll-link to="/" fragment="features" variant="nav">{{ 'nav.features' | t }}</ll-link>
         <ll-link to="/courses" variant="nav">{{ 'nav.courses' | t }}</ll-link>
+        <ll-link to="/learn/spanish" variant="nav">{{ 'nav.tryDemo' | t }}</ll-link>
         <ll-link to="/pricing" variant="nav">{{ 'nav.pricing' | t }}</ll-link>
         <ll-link to="/legal/privacy" variant="nav">{{ 'nav.about' | t }}</ll-link>
       </nav>
@@ -33,12 +34,14 @@
         <ll-theme-switcher />
         <ll-locale-switcher />
         <button
+          #menuToggleBtn
           type="button"
           [attr.aria-expanded]="mobileMenuOpen()"
           aria-controls="public-mobile-nav"
           (click)="toggleMenu()"
-          class="rounded-xl border border-[var(--color-border)] px-3 py-1.5 text-sm font-semibold text-[var(--color-text-primary)] cursor-pointer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] px-3 py-1.5 text-sm font-semibold text-[var(--color-text-primary)] cursor-pointer"
         >
+          <ll-icon [name]="mobileMenuOpen() ? 'x' : 'sliders'" [size]="15" />
           {{ 'nav.menu' | t }}
         </button>
       </div>
@@ -50,7 +53,10 @@
         [attr.aria-label]="'nav.menu' | t"
         class="md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 flex flex-col gap-2 text-sm font-medium"
       >
+        <ll-link to="/" fragment="features" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.features' | t }}</ll-link>
         <ll-link to="/courses" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.courses' | t }}</ll-link>
+        <ll-link to="/learn/spanish" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.tryDemo' | t }}</ll-link>
+        <ll-link to="/pricing" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.pricing' | t }}</ll-link>
         @if (session.isAuthenticated()) {
           <ll-link to="/app" variant="primary" [fullWidth]="true" (navigated)="closeMenu()">{{ 'nav.dashboard' | t }}</ll-link>
         } @else {
@@ -69,6 +75,8 @@
     <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-text-secondary)]">
       <p>{{ 'brand.name' | t }} · {{ 'brand.tagline' | t }}</p>
       <div class="flex items-center gap-4">
+        <ll-link to="/learn/spanish" variant="inline">{{ 'nav.tryDemo' | t }}</ll-link>
+        <ll-link to="/pricing" variant="inline">{{ 'nav.pricing' | t }}</ll-link>
         <ll-link to="/legal/privacy" variant="inline">{{ 'nav.privacy' | t }}</ll-link>
         <ll-link to="/legal/terms" variant="inline">{{ 'nav.terms' | t }}</ll-link>
       </div>

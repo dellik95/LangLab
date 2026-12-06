@@ -63,7 +63,8 @@
     "adminContentOps": "Content & QA",
     "adminAnalytics": "Analytics",
     "adminAi": "AI Agents",
-    "adminSettings": "System Settings"
+    "adminSettings": "System Settings",
+    "tryDemo": "Try Demo"
   },
   "landing": {
     "badge": "Launching with Spanish (ES) · UK / EN Interface",
@@ -237,7 +238,9 @@
     "activeLanguage": "Active learning language",
     "level": "Current level",
     "dailyMinutes": "Daily goal (minutes)",
-    "saved": "Changes saved."
+    "saved": "Changes saved.",
+    "tabBilling": "Billing & Invoices",
+    "tabNotifications": "Reminders"
   },
   "catalog": {
     "title": "Course Catalog",
@@ -530,7 +533,14 @@
     "cmsRecentImportsTitle": "Recent Import Jobs",
     "cmsExportTitle": "Export Course Package (JSON)",
     "cmsExportJsonBtn": "Export JSON",
-    "cmsLoadInImportBtn": "Open in Import Wizard"
+    "cmsLoadInImportBtn": "Open in Import Wizard",
+    "settingsSubtitle": "Manage plans, active subscriptions, EU VAT invoices, and credit note refunds.",
+    "billingProviderKpi": "Payment Provider",
+    "billingActiveSubsKpi": "Active Subscriptions",
+    "billingRevenueKpi": "Paid Revenue",
+    "billingPlansTitle": "Billing Plans Catalog",
+    "billingRecentInvoicesTitle": "Recent Invoices & Credit Notes",
+    "billingRefundBtn": "Refund"
   },
   "dashboard": {
     "streakLabel": "Current streak",
@@ -1122,7 +1132,7 @@
     "teamBullet2": "Team management, seats, and roles",
     "teamBullet3": "Group analytics & progress reports",
     "contactUsCta": "Contact us",
-    "vatNote": "All EU prices include VAT. Online Stripe billing is scheduled for a future milestone — administrators can toggle plans directly in Admin Users for testing.",
+    "vatNote": "EU VAT is calculated automatically by country (or 0% B2B Reverse Charge with a valid EU VAT ID). Compliant PDF invoices are issued immediately.",
     "featureLockedBanner": "This feature is included in the Premium plan. Compare plans below.",
     "checkoutComingSoon": "Online Stripe checkout is currently in the backlog. To test Premium features now, an administrator can switch your account plan to Premium in Admin Users.",
     "teamContactNotice": "To set up a Team plan for your school or organization, contact us at teams@langlab.eu.",
@@ -1218,5 +1228,55 @@
     "noActiveSessions": "No active sessions found.",
     "sessionRevoked": "Session revoked.",
     "allOtherRevoked": "All other sessions have been signed out."
+  },
+  "billing": {
+    "checkoutHeading": "Subscription Checkout",
+    "checkoutSubheading": "EU VAT calculation and instant digital access confirmation.",
+    "countryLabel": "Billing Country",
+    "vatOptionalLabel": "EU VAT ID (optional, B2B)",
+    "subtotalLabel": "Subtotal",
+    "totalDueLabel": "Total due",
+    "withdrawalWaiverText": "I request immediate access to the digital LangLab subscription and acknowledge that under EU Consumer Rights Directive 2011/83/EU Art. 16(m) I waive my 14-day right of withdrawal once digital performance begins.",
+    "proceedToPayBtn": "Proceed to payment",
+    "processingCheckout": "Confirming payment and activating your plan...",
+    "checkoutSuccessTitle": "Payment successful! Plan activated",
+    "checkoutSuccessDesc": "All features of your new plan are active immediately and your EU VAT PDF invoice is ready in your profile.",
+    "viewInvoicesBtn": "View subscription & PDF invoices",
+    "checkoutCanceledTitle": "Checkout canceled",
+    "checkoutCanceledDesc": "No charge was made. You can choose a plan again whenever you are ready.",
+    "subscriptionTitle": "My Subscription",
+    "periodUntil": "renews until",
+    "cancelingAtEnd": "cancels at period end",
+    "freePlanNote": "You are currently on the Free plan. Upgrade to Premium for full AI tools and SRS flashcards.",
+    "changePlanBtn": "Change plan",
+    "cancelSubBtn": "Cancel renewal",
+    "resumeSubBtn": "Resume subscription",
+    "invoicesTitle": "Invoices & Credit Notes",
+    "invoiceKind": "Kind",
+    "noInvoicesYet": "No invoices issued yet."
+  },
+  "reminders": {
+    "title": "Study Reminders",
+    "subtitle": "Receive gentle streak-risk and SRS due reminders with RFC 8058 one-click unsubscribe.",
+    "sendTestBtn": "Send test email",
+    "emailOptIn": "Receive email study reminders",
+    "streakRiskToggle": "Warn me when my study streak is at risk",
+    "srsDueToggle": "Notify me when SRS flashcards are due",
+    "preferredTime": "Preferred reminder time",
+    "timezone": "Timezone",
+    "unsubscribedTitle": "You have unsubscribed from study reminders",
+    "unsubscribedDesc": "Email study reminders have been turned off for your account. You can re-enable them anytime in Profile settings."
+  },
+  "demo": {
+    "lessonsReady": "lessons ready",
+    "heroTitle": "Learn {{language}} online — CEFR A1 to C2",
+    "heroSubtitle": "Try a real interactive mini-lesson and contextual AI translator with no sign-up required. Structured CEFR courses, audio pronunciation, and smart practice.",
+    "saveProgressCta": "Save your progress for free",
+    "guestTranslatorTitle": "Try the AI Translator right now",
+    "guestTranslatorPlaceholder": "Type a short phrase for contextual translation...",
+    "translateBtn": "Translate",
+    "guestTranslatorEmpty": "Pick a sample phrase or enter your own to see a contextual translation and explanation.",
+    "miniLessonHeading": "Interactive Demo Mini-Lesson",
+    "unlockFullCourse": "Unlock the full course"
   }
 }

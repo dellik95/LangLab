@@ -16,7 +16,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206105219_AddWave6ScopedRolesAndSessionMetadata";
+    public override string LastMigrationId => "20261206145216_AddWave9RemindersAndPushSubscriptions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -172,6 +172,44 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("DataRequests", "identity");
             });
 
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.PushSubscription", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Auth")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Endpoint")
+                    .IsRequired()
+                    .HasMaxLength(1024)
+                    .HasColumnType("nvarchar(1024)");
+
+                b.Property<string>("P256dh")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.Property<string>("UserAgent")
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("PushSubscriptions", "identity");
+            });
+
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.RefreshSession", b =>
             {
                 b.Property<Guid>("Id")
@@ -245,6 +283,111 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("UserId", "RevokedAtUtc");
 
                 b.ToTable("RefreshSessions", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.ReminderDelivery", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Channel")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("LocalDate")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("ReminderType")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTimeOffset>("SentAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "ReminderType", "TargetLanguage", "LocalDate")
+                    .IsUnique();
+
+                b.ToTable("ReminderDeliveries", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.ReminderPreference", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("DaysOfWeekCsv")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<bool>("EmailEnabled")
+                    .HasColumnType("bit");
+
+                b.Property<string>("PreferredLocalTime")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<bool>("PushEnabled")
+                    .HasColumnType("bit");
+
+                b.Property<string>("QuietHoursEnd")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<string>("QuietHoursStart")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<bool>("SrsDueEnabled")
+                    .HasColumnType("bit");
+
+                b.Property<bool>("StreakRiskEnabled")
+                    .HasColumnType("bit");
+
+                b.Property<string>("Timezone")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("UnsubscribeToken")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UnsubscribeToken")
+                    .IsUnique();
+
+                b.HasIndex("UserId")
+                    .IsUnique();
+
+                b.ToTable("ReminderPreferences", "identity");
             });
 
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.Role", b =>

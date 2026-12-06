@@ -22,6 +22,9 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     public DbSet<UserConsent> UserConsents => Set<UserConsent>();
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
     public DbSet<DataRequest> DataRequests => Set<DataRequest>();
+    public DbSet<ReminderPreference> ReminderPreferences => Set<ReminderPreference>();
+    public DbSet<PushSubscription> PushSubscriptions => Set<PushSubscription>();
+    public DbSet<ReminderDelivery> ReminderDeliveries => Set<ReminderDelivery>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
@@ -189,6 +192,42 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             entity.Property(x => x.DownloadToken).HasMaxLength(128);
             entity.HasIndex(x => new { x.OwnerId, x.CreatedAtUtc });
             entity.HasIndex(x => x.ExpiresAtUtc);
+        });
+
+        modelBuilder.Entity<ReminderPreference>(entity =>
+        {
+            entity.ToTable("ReminderPreferences");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.PreferredLocalTime).HasMaxLength(8).IsRequired();
+            entity.Property(x => x.Timezone).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.DaysOfWeekCsv).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.QuietHoursStart).HasMaxLength(8).IsRequired();
+            entity.Property(x => x.QuietHoursEnd).HasMaxLength(8).IsRequired();
+            entity.Property(x => x.UnsubscribeToken).HasMaxLength(128).IsRequired();
+            entity.HasIndex(x => x.UserId).IsUnique();
+            entity.HasIndex(x => x.UnsubscribeToken).IsUnique();
+        });
+
+        modelBuilder.Entity<PushSubscription>(entity =>
+        {
+            entity.ToTable("PushSubscriptions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Endpoint).HasMaxLength(1024).IsRequired();
+            entity.Property(x => x.P256dh).HasMaxLength(256).IsRequired();
+            entity.Property(x => x.Auth).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.UserAgent).HasMaxLength(256);
+            entity.HasIndex(x => x.UserId);
+        });
+
+        modelBuilder.Entity<ReminderDelivery>(entity =>
+        {
+            entity.ToTable("ReminderDeliveries");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ReminderType).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(16).IsRequired();
+            entity.Property(x => x.LocalDate).HasMaxLength(16).IsRequired();
+            entity.Property(x => x.Channel).HasMaxLength(16).IsRequired();
+            entity.HasIndex(x => new { x.UserId, x.ReminderType, x.TargetLanguage, x.LocalDate }).IsUnique();
         });
 
         modelBuilder.ConfigureOutboxTables(IdentitySchema.Name);
