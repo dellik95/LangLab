@@ -1,4 +1,5 @@
 using LangLab.Content.Application.Cms;
+using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Languages;
@@ -332,6 +333,35 @@ public sealed class CmsRepository(
             OpenIssueReports: openIssues,
             MediaAssetsMissingAltOrTranscript: mediaMissingA11y,
             AttentionItems: attentionItems.Take(25).ToArray());
+    }
+
+    public async Task<IReadOnlyList<CustomBlockTemplate>> GetCustomBlockTemplatesAsync(
+        string? targetLanguage,
+        CancellationToken cancellationToken = default)
+    {
+        var q = dbContext.CustomBlockTemplates.AsNoTracking().AsQueryable();
+        if (!string.IsNullOrWhiteSpace(targetLanguage))
+        {
+            var lang = targetLanguage.Trim().ToLowerInvariant();
+            q = q.Where(t => t.TargetLanguage == null || t.TargetLanguage == lang);
+        }
+
+        return await q.OrderByDescending(t => t.UpdatedAtUtc).ToListAsync(cancellationToken);
+    }
+
+    public Task<CustomBlockTemplate?> FindCustomBlockTemplateByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+        dbContext.CustomBlockTemplates.FirstOrDefaultAsync(t => t.Id == id, cancellationToken);
+
+    public Task AddCustomBlockTemplateAsync(CustomBlockTemplate template, CancellationToken cancellationToken = default)
+    {
+        dbContext.CustomBlockTemplates.Add(template);
+        return Task.CompletedTask;
+    }
+
+    public Task RemoveCustomBlockTemplateAsync(CustomBlockTemplate template, CancellationToken cancellationToken = default)
+    {
+        dbContext.CustomBlockTemplates.Remove(template);
+        return Task.CompletedTask;
     }
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>

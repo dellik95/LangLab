@@ -136,19 +136,18 @@
               </div>
 
               <!-- Step 2: Explicit GDPR Consent Checkbox (#90, #117) -->
-              <label class="flex items-start gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 cursor-pointer">
-                <input
-                  id="speaking-consent-checkbox"
-                  type="checkbox"
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4">
+                <ll-checkbox
+                  inputId="speaking-consent-checkbox"
                   [checked]="consentGranted()"
-                  (change)="onConsentChange($event)"
-                  class="mt-1 h-4 w-4 rounded border-[var(--color-border)] accent-[var(--color-primary)] cursor-pointer"
-                />
-                <span class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
-                  <strong class="text-[var(--color-text-primary)]">{{ 'ai.speakingConsentTitle' | t }}:</strong>
-                  {{ 'ai.speakingConsentBody' | t }}
-                </span>
-              </label>
+                  (checkedChange)="consentGranted.set($event)"
+                >
+                  <span class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                    <strong class="text-[var(--color-text-primary)]">{{ 'ai.speakingConsentTitle' | t }}:</strong>
+                    {{ 'ai.speakingConsentBody' | t }}
+                  </span>
+                </ll-checkbox>
+              </div>
 
               <!-- Mic Permission Denied Banner -> Clear Text Fallback Instructions (#90 criterion #1) -->
               @if (micDenied()) {
