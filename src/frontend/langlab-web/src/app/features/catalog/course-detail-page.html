@@ -62,6 +62,15 @@
               </div>
             </div>
           }
+
+          @if (session.isAuthenticated() && resumeTarget(); as target) {
+            <div class="pt-2">
+              <ll-link [to]="['/app/lessons', target.lessonId]" variant="primary" size="md">
+                <span aria-hidden="true">▶</span>
+                <span>{{ (target.isStarted ? 'catalog.continueCourse' : 'catalog.startCourse') | t }}</span>
+              </ll-link>
+            </div>
+          }
         </div>
       </div>
     </div>

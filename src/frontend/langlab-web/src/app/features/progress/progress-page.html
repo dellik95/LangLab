@@ -326,7 +326,12 @@
                     {{ goal.lessonTitle }}
                   </p>
                 </div>
-                <ll-link [to]="['/app/lessons', goal.lessonId]" variant="primary" size="sm">
+                <ll-link
+                  [to]="['/app/lessons', goal.lessonId]"
+                  [fragment]="goal.lastSectionId ?? undefined"
+                  variant="primary"
+                  size="sm"
+                >
                   <span>{{ 'dashboard.continueCta' | t }}</span>
                   <span aria-hidden="true">→</span>
                 </ll-link>

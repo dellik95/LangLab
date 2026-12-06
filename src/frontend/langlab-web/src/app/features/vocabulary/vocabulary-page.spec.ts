@@ -154,4 +154,63 @@ describe('VocabularyPage', () => {
     expect(tabs.length).toBe(2);
     expect(dueReviewsCalled).toBe(false);
   });
+
+  it('omits CEFR level selector in the add-word form and saves without levelCode', async () => {
+    let savedPayload: unknown = null;
+    const apiStub = {
+      getDictionary: () => of(sampleDict),
+      getDueReviews: () => of(sampleQueue),
+      getCuratedLexemes: () => of([]),
+      saveWord: (payload: unknown) => {
+        savedPayload = payload;
+        return of(sampleDict.items[0]);
+      },
+    };
+
+    TestBed.configureTestingModule({
+      imports: [VocabularyPage],
+      providers: [{ provide: VocabularyApiService, useValue: apiStub }],
+    });
+
+    const fixture = TestBed.createComponent(VocabularyPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    // Open Add Word form
+    const buttons = Array.from(
+      fixture.nativeElement.querySelectorAll('ll-button button'),
+    ) as HTMLButtonElement[];
+    const addBtn = buttons.find((b) => (b.textContent ?? '').includes('+'));
+    expect(addBtn).toBeTruthy();
+    addBtn!.click();
+    fixture.detectChanges();
+
+    // Level select must not be present in the add-word form
+    expect(fixture.nativeElement.querySelector('#vocab-level')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#vocab-lemma')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('#vocab-translation')).not.toBeNull();
+
+    const lemmaInput = fixture.nativeElement.querySelector('#vocab-lemma') as HTMLInputElement;
+    lemmaInput.value = 'el libro';
+    lemmaInput.dispatchEvent(new Event('input'));
+
+    const trInput = fixture.nativeElement.querySelector('#vocab-translation') as HTMLInputElement;
+    trInput.value = 'книга';
+    trInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    form.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+
+    expect(savedPayload).toEqual(
+      expect.objectContaining({
+        lemma: 'el libro',
+        translation: 'книга',
+        sourceType: 'Manual',
+      }),
+    );
+    expect((savedPayload as Record<string, unknown>)['levelCode']).toBeUndefined();
+  });
 });
