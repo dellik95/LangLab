@@ -23,7 +23,7 @@ public static class AdminModuleEndpoints
             var outcome = await handler.CreateAsync(courseId, request, ct);
             return outcome.ToHttpResult(httpContext, created => Results.Created($"/api/admin/modules/{created.Id}", created));
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("CreateAdminModule")
         .WithTags(ApiTags.AdminCourses)
         .Produces<AdminModuleDetailDto>(StatusCodes.Status201Created)
@@ -40,7 +40,7 @@ public static class AdminModuleEndpoints
             var outcome = await handler.UpdateAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("UpdateAdminModule")
         .WithTags(ApiTags.AdminCourses)
         .Produces<AdminModuleDetailDto>(StatusCodes.Status200OK)
@@ -58,7 +58,7 @@ public static class AdminModuleEndpoints
             var outcome = await handler.ReorderAsync(courseId, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("ReorderAdminModules")
         .WithTags(ApiTags.AdminCourses)
         .Produces<IReadOnlyList<AdminModuleDetailDto>>(StatusCodes.Status200OK)
@@ -74,7 +74,7 @@ public static class AdminModuleEndpoints
             var outcome = await handler.DeleteAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("DeleteAdminModule")
         .WithTags(ApiTags.AdminCourses)
         .Produces(StatusCodes.Status204NoContent)

@@ -1,16 +1,11 @@
 <section class="max-w-5xl mx-auto space-y-8 pb-6">
   <ll-page-header [title]="'profile.title' | t" [subtitle]="'nav.dashboard' | t">
-    <svg headerIcon width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-      <circle cx="12" cy="7" r="4" />
-    </svg>
+    <ll-icon headerIcon name="users" [size]="22" />
 
     <!-- Admin Console entry is ONLY visible inside the Admin user's own Profile -->
-    @if (sessionStore.isAdmin()) {
+    @if (sessionStore.isStaff()) {
       <ll-link headerActions to="/admin" variant="soft" size="sm">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
+        <ll-icon name="shield" [size]="15" />
         <span>{{ 'nav.adminConsole' | t }} →</span>
       </ll-link>
     }
@@ -19,7 +14,7 @@
   @if (loading()) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else {
-    <!-- Top Identity & 4 Pastel KPIs Card (1-to-1 with Perfil de estudiante de español en panel moderno-5.webp) -->
+    <!-- Top Identity & 4 Pastel KPIs Card -->
     <ll-card padding="lg">
       <div class="space-y-7">
         <div class="flex flex-wrap items-center justify-between gap-5 pb-6 border-b border-[var(--color-border)]">
@@ -33,45 +28,59 @@
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <ll-badge tone="primary">CEFR {{ model().levelCode }}</ll-badge>
                 <ll-badge tone="warm">
-                  ⏱ {{ model().dailyMinutes }} {{ 'onboarding.minutesSuffix' | t }}
+                  <span class="inline-flex items-center gap-1">
+                    <ll-icon name="clock" [size]="12" />
+                    {{ model().dailyMinutes }} {{ 'onboarding.minutesSuffix' | t }}
+                  </span>
                 </ll-badge>
-                <ll-badge tone="neutral">🕒 {{ model().timezone }}</ll-badge>
+                <ll-badge tone="neutral">
+                  <span class="inline-flex items-center gap-1">
+                    <ll-icon name="globe" [size]="12" />
+                    {{ model().timezone }}
+                  </span>
+                </ll-badge>
               </div>
             </div>
           </div>
 
           <ll-link to="/app/onboarding" variant="secondary" size="sm">
-            🎯 {{ 'onboarding.title' | t }}
+            <ll-icon name="target" [size]="15" />
+            <span>{{ 'onboarding.title' | t }}</span>
           </ll-link>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <ll-stat-card [value]="'' + progressStore.completedLessonsCount()" [label]="'dashboard.lessonsDoneLabel' | t" tone="primary">
-            <span statIcon>🎯</span>
+            <ll-icon statIcon name="target" [size]="20" />
           </ll-stat-card>
           <ll-stat-card [value]="progressStore.currentStreak() + ' ' + ('progress.daysUnit' | t)" [label]="'dashboard.streakLabel' | t" tone="warm">
-            <span statIcon>🔥</span>
+            <ll-icon statIcon name="flame" [size]="20" />
           </ll-stat-card>
           <ll-stat-card [value]="progressStore.formattedXp() + ' XP'" [label]="'dashboard.xpLabel' | t" tone="sky">
-            <span statIcon>⚡</span>
+            <ll-icon statIcon name="bolt" [size]="20" />
           </ll-stat-card>
           <ll-stat-card [value]="progressStore.totalStudyMinutes() + ' ' + ('progress.minShort' | t)" [label]="'progress.studyTimeLabel' | t" tone="rose">
-            <span statIcon>⏱</span>
+            <ll-icon statIcon name="clock" [size]="20" />
           </ll-stat-card>
         </div>
       </div>
     </ll-card>
 
-    <!-- Account & Learning Settings Form + Side Goals Card -->
+    <!-- Account, Learning, Billing, Notifications, Security & Privacy Tabs -->
     <div class="grid gap-7 lg:grid-cols-12 items-start">
       <div class="lg:col-span-8">
         <ll-card padding="lg">
           <div class="space-y-7">
-            <!-- Interactive Section Tabs -->
             <ll-tabs [items]="profileTabs()" [(activeId)]="activeTab" />
 
-            @if (activeTab() === 'privacy') {
+            @if (activeTab() === 'billing') {
+              <ll-profile-billing-tab />
+            } @else if (activeTab() === 'notifications') {
+              <ll-profile-notifications-tab />
+            } @else if (activeTab() === 'privacy') {
               <ll-profile-privacy-tab />
+            } @else if (activeTab() === 'security') {
+              <ll-profile-security-tab />
             } @else {
               <form (submit)="onSave($event)" class="space-y-7" novalidate>
                 @if (savedNotice()) {
@@ -82,105 +91,92 @@
                 }
 
                 @if (activeTab() === 'account') {
-              <div class="space-y-6">
-                <div class="grid gap-5 sm:grid-cols-2">
-                  <ll-field fieldId="prof-email" [label]="'auth.emailLabel' | t">
-                    <input
-                      id="prof-email"
-                      type="email"
-                      [value]="email()"
-                      readonly
-                      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-4 py-2.5 text-sm text-[var(--color-text-secondary)]"
-                    />
-                  </ll-field>
+                  <div class="space-y-6">
+                    <div class="grid gap-5 sm:grid-cols-2">
+                      <ll-field fieldId="prof-email" [label]="'auth.emailLabel' | t">
+                        <ll-input
+                          inputId="prof-email"
+                          type="email"
+                          [value]="email()"
+                          [readonly]="true"
+                          icon="mail"
+                        />
+                      </ll-field>
 
-                  <ll-field fieldId="prof-name" [label]="'profile.displayName' | t" [required]="true">
-                    <input
-                      id="prof-name"
-                      type="text"
-                      [formField]="profileForm.displayName"
-                      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm"
-                    />
-                  </ll-field>
-                </div>
+                      <ll-field fieldId="prof-name" [label]="'profile.displayName' | t" [required]="true">
+                        <ll-input
+                          inputId="prof-name"
+                          type="text"
+                          [value]="model().displayName"
+                          (valueChange)="updateDisplayName($event)"
+                        />
+                      </ll-field>
+                    </div>
 
-                <div class="grid gap-5 sm:grid-cols-2">
-                  <ll-field fieldId="prof-locale" [label]="'profile.uiLocale' | t">
-                    <select
-                      id="prof-locale"
-                      [formField]="profileForm.uiLocale"
-                      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm cursor-pointer"
-                    >
-                      <option value="uk">Українська (UK)</option>
-                      <option value="en">English (EN)</option>
-                    </select>
-                  </ll-field>
+                    <div class="grid gap-5 sm:grid-cols-2">
+                      <ll-field fieldId="prof-locale" [label]="'profile.uiLocale' | t">
+                        <ll-select
+                          inputId="prof-locale"
+                          [options]="localeOptions"
+                          [value]="model().uiLocale"
+                          (valueChange)="updateUiLocale($event)"
+                        />
+                      </ll-field>
 
-                  <ll-field fieldId="prof-theme" [label]="'profile.theme' | t">
-                    <select
-                      id="prof-theme"
-                      [formField]="profileForm.theme"
-                      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm cursor-pointer"
-                    >
-                      <option value="System">{{ 'profile.themeSystem' | t }}</option>
-                      <option value="Light">{{ 'profile.themeLight' | t }}</option>
-                      <option value="Dark">{{ 'profile.themeDark' | t }}</option>
-                    </select>
-                  </ll-field>
-                </div>
+                      <ll-field fieldId="prof-theme" [label]="'profile.theme' | t">
+                        <ll-select
+                          inputId="prof-theme"
+                          [options]="themeOptions()"
+                          [value]="model().theme"
+                          (valueChange)="updateTheme($event)"
+                        />
+                      </ll-field>
+                    </div>
 
-                <ll-field fieldId="prof-tz" [label]="'profile.timezone' | t">
-                  <select
-                    id="prof-tz"
-                    [formField]="profileForm.timezone"
-                    class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm cursor-pointer"
-                  >
-                    @for (tz of timezoneOptions(); track tz.value) {
-                      <option [value]="tz.value">{{ tz.label }}</option>
-                    }
-                  </select>
-                </ll-field>
-              </div>
-            } @else {
-              <div class="space-y-6">
-                <div class="grid gap-5 sm:grid-cols-2">
-                  <ll-field fieldId="prof-level" [label]="'profile.level' | t">
-                    <select
-                      id="prof-level"
-                      [formField]="profileForm.levelCode"
-                      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm cursor-pointer"
-                    >
-                      @for (lvl of cefrLevels; track lvl) {
-                        <option [value]="lvl">CEFR {{ lvl }}</option>
-                      }
-                    </select>
-                  </ll-field>
+                    <ll-field fieldId="prof-tz" [label]="'profile.timezone' | t">
+                      <ll-select
+                        inputId="prof-tz"
+                        [options]="timezoneOptions()"
+                        [value]="model().timezone"
+                        (valueChange)="updateTimezone($event)"
+                        icon="globe"
+                      />
+                    </ll-field>
+                  </div>
+                } @else {
+                  <div class="space-y-6">
+                    <div class="grid gap-5 sm:grid-cols-2">
+                      <ll-field fieldId="prof-level" [label]="'profile.level' | t">
+                        <ll-select
+                          inputId="prof-level"
+                          [options]="cefrOptions"
+                          [value]="model().levelCode"
+                          (valueChange)="updateLevelCode($event)"
+                        />
+                      </ll-field>
 
-                  <ll-field fieldId="prof-minutes" [label]="'profile.dailyMinutes' | t">
-                    <select
-                      id="prof-minutes"
-                      [value]="model().dailyMinutes"
-                      (change)="onDailyMinutesChange($event)"
-                      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm cursor-pointer"
-                    >
-                      @for (mins of allowedDailyMinutes; track mins) {
-                        <option [value]="mins">{{ mins }} {{ 'onboarding.minutesSuffix' | t }}</option>
-                      }
-                    </select>
-                  </ll-field>
-                </div>
+                      <ll-field fieldId="prof-minutes" [label]="'profile.dailyMinutes' | t">
+                        <ll-select
+                          inputId="prof-minutes"
+                          [options]="dailyMinutesOptions()"
+                          [value]="'' + model().dailyMinutes"
+                          (valueChange)="updateDailyMinutes($event)"
+                          icon="clock"
+                        />
+                      </ll-field>
+                    </div>
 
-                <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-4 text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                  {{ 'landing.feature2Desc' | t }}
-                </div>
-              </div>
-            }
+                    <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-4 text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                      {{ 'landing.feature2Desc' | t }}
+                    </div>
+                  </div>
+                }
 
                 <div class="flex items-center justify-end gap-3 pt-5 border-t border-[var(--color-border)]">
                   <ll-button variant="secondary" [disabled]="!isDirty() || saving()" (clicked)="onCancel()">
                     {{ 'common.cancel' | t }}
                   </ll-button>
-                  <ll-button type="submit" [disabled]="!isDirty()" [loading]="saving()">
+                  <ll-button type="submit" [disabled]="!isDirty() || isFormInvalid()" [loading]="saving()">
                     {{ 'common.save' | t }}
                   </ll-button>
                 </div>
@@ -194,7 +190,7 @@
         <ll-card padding="lg">
           <div class="space-y-4">
             <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-              <span aria-hidden="true">🎯</span>
+              <ll-icon name="target" [size]="18" class="text-[var(--color-primary)]" />
               <span>{{ 'placeholder.goalsHeading' | t }}</span>
             </h2>
             <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
@@ -202,11 +198,15 @@
             </p>
             <ul class="space-y-2.5 pt-1 text-xs sm:text-sm text-[var(--color-text-primary)]">
               <li class="flex items-center gap-2.5">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary)] text-white text-[11px] font-bold" aria-hidden="true">✓</span>
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary)] text-white" aria-hidden="true">
+                  <ll-icon name="check" [size]="12" />
+                </span>
                 <span>CEFR {{ model().levelCode }}</span>
               </li>
               <li class="flex items-center gap-2.5">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] text-[11px] font-bold" aria-hidden="true">⏱</span>
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]" aria-hidden="true">
+                  <ll-icon name="clock" [size]="12" />
+                </span>
                 <span>{{ model().dailyMinutes }} {{ 'onboarding.minutesSuffix' | t }}</span>
               </li>
             </ul>

@@ -38,6 +38,12 @@
               <option value="FillInBlank">{{ 'practice.mode_fillinblank' | t }}</option>
               <option value="TrueFalse">{{ 'practice.mode_truefalse' | t }}</option>
               <option value="Translation">{{ 'practice.mode_translation' | t }}</option>
+              <option value="Conjugation">{{ 'practice.mode_conjugation' | t }}</option>
+              <option value="Dictation">{{ 'practice.mode_dictation' | t }}</option>
+              <option value="ErrorCorrection">{{ 'practice.mode_errorcorrection' | t }}</option>
+              <option value="FreeWriting">{{ 'practice.mode_freewriting' | t }}</option>
+              <option value="RoleplayPrompt">{{ 'practice.mode_roleplayprompt' | t }}</option>
+              <option value="SpokenResponse">{{ 'practice.mode_spokenresponse' | t }}</option>
             </select>
           </ll-field>
 
@@ -196,7 +202,7 @@
       [attr.aria-label]="'admin.exerciseType' | t"
       class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
     >
-      <option value="">{{ 'catalog.allLevels' | t }}</option>
+      <option value="">{{ 'admin.allExerciseTypes' | t }}</option>
       @for (t of exerciseTypes; track t) {
         <option [value]="t">{{ ('practice.mode_' + t.toLowerCase()) | t }}</option>
       }

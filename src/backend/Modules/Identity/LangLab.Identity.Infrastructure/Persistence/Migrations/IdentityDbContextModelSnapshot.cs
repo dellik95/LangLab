@@ -16,7 +16,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261202092607_AddUserPlanCode";
+    public override string LastMigrationId => "20261206145216_AddWave9RemindersAndPushSubscriptions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -172,6 +172,44 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("DataRequests", "identity");
             });
 
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.PushSubscription", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Auth")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Endpoint")
+                    .IsRequired()
+                    .HasMaxLength(1024)
+                    .HasColumnType("nvarchar(1024)");
+
+                b.Property<string>("P256dh")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.Property<string>("UserAgent")
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("PushSubscriptions", "identity");
+            });
+
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.RefreshSession", b =>
             {
                 b.Property<Guid>("Id")
@@ -189,11 +227,25 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(256)
                     .HasColumnType("nvarchar(256)");
 
+                b.Property<string>("DeviceSummary")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(160)
+                    .HasColumnType("nvarchar(160)")
+                    .HasDefaultValue("Web browser");
+
                 b.Property<DateTimeOffset>("ExpiresAtUtc")
                     .HasColumnType("datetimeoffset");
 
                 b.Property<Guid>("FamilyId")
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("LastActiveAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("MaskedIp")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
 
                 b.Property<Guid?>("ReplacedBySessionId")
                     .HasColumnType("uniqueidentifier");
@@ -233,6 +285,111 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("RefreshSessions", "identity");
             });
 
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.ReminderDelivery", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Channel")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("LocalDate")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("ReminderType")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTimeOffset>("SentAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "ReminderType", "TargetLanguage", "LocalDate")
+                    .IsUnique();
+
+                b.ToTable("ReminderDeliveries", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.Identity.Domain.Entities.ReminderPreference", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("DaysOfWeekCsv")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<bool>("EmailEnabled")
+                    .HasColumnType("bit");
+
+                b.Property<string>("PreferredLocalTime")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<bool>("PushEnabled")
+                    .HasColumnType("bit");
+
+                b.Property<string>("QuietHoursEnd")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<string>("QuietHoursStart")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<bool>("SrsDueEnabled")
+                    .HasColumnType("bit");
+
+                b.Property<bool>("StreakRiskEnabled")
+                    .HasColumnType("bit");
+
+                b.Property<string>("Timezone")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("UnsubscribeToken")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UnsubscribeToken")
+                    .IsUnique();
+
+                b.HasIndex("UserId")
+                    .IsUnique();
+
+                b.ToTable("ReminderPreferences", "identity");
+            });
+
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.Role", b =>
             {
                 b.Property<Guid>("Id")
@@ -268,6 +425,30 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("01960000-0000-7000-8000-000000000002"),
                         Code = "Administrator",
                         Name = "Administrator"
+                    },
+                    new
+                    {
+                        Id = new Guid("01960000-0000-7000-8000-000000000003"),
+                        Code = "Editor",
+                        Name = "Content Editor"
+                    },
+                    new
+                    {
+                        Id = new Guid("01960000-0000-7000-8000-000000000004"),
+                        Code = "Reviewer",
+                        Name = "Content Reviewer"
+                    },
+                    new
+                    {
+                        Id = new Guid("01960000-0000-7000-8000-000000000005"),
+                        Code = "Publisher",
+                        Name = "Content Publisher"
+                    },
+                    new
+                    {
+                        Id = new Guid("01960000-0000-7000-8000-000000000006"),
+                        Code = "Support",
+                        Name = "Customer Support"
                     });
             });
 

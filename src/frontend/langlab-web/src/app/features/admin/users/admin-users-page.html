@@ -1,34 +1,21 @@
 <section class="space-y-6">
   <ll-page-header [title]="'admin.usersTitle' | t">
-    <svg headerIcon width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-    </svg>
+    <ll-icon headerIcon name="users" [size]="22" />
   </ll-page-header>
 
-  <!-- 4 User KPI Cards (Gestión de usuarios en SpanishLangLab-4.webp) -->
+  <!-- 4 User KPI Cards -->
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <ll-stat-card [value]="totalUsersCount()" [label]="'nav.adminUsers' | t" tone="primary">
-      <svg statIcon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-      </svg>
+      <ll-icon statIcon name="users" [size]="18" />
     </ll-stat-card>
     <ll-stat-card [value]="activeCount()" [label]="'admin.userActive' | t" tone="success">
-      <svg statIcon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="20 6 9 17 4 12" />
-      </svg>
+      <ll-icon statIcon name="check" [size]="18" />
     </ll-stat-card>
     <ll-stat-card [value]="pendingCount()" [label]="'admin.userPending' | t" tone="warm">
-      <svg statIcon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </svg>
+      <ll-icon statIcon name="clock" [size]="18" />
     </ll-stat-card>
     <ll-stat-card [value]="adminCount()" [label]="'admin.roleAdmin' | t" tone="rose">
-      <svg statIcon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </svg>
+      <ll-icon statIcon name="shield" [size]="18" />
     </ll-stat-card>
   </div>
 
@@ -37,14 +24,17 @@
   }
 
   <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
-    <input
-      type="search"
-      [value]="searchText()"
-      (input)="onSearchInput($event)"
-      [placeholder]="'admin.usersSearchPlaceholder' | t"
-      [attr.aria-label]="'admin.usersSearchPlaceholder' | t"
-      class="w-full md:max-w-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-sm"
-    />
+    <div class="w-full md:max-w-sm">
+      <ll-input
+        type="search"
+        icon="search"
+        [clearable]="true"
+        [value]="searchText()"
+        (valueChange)="onSearchChange($event)"
+        [placeholder]="'admin.usersSearchPlaceholder' | t"
+        [ariaLabel]="'admin.usersSearchPlaceholder' | t"
+      />
+    </div>
 
     <ll-pill-filter
       [ariaLabel]="'common.status' | t"
@@ -92,24 +82,29 @@
             </ll-badge>
           </td>
           <td class="px-4 py-3">
-            <select
-              [value]="user.planCode ?? 'free'"
-              (change)="onPlanChange(user, $event)"
-              [disabled]="saving()"
-              [attr.aria-label]="('admin.planColumn' | t) + ': ' + user.displayName"
-              class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none cursor-pointer disabled:opacity-60"
-            >
-              <option value="free">Free</option>
-              <option value="premium">Premium</option>
-              <option value="team">Team</option>
-            </select>
+            <div class="w-32">
+              <ll-select
+                size="sm"
+                [options]="planOptions"
+                [value]="user.planCode ?? 'free'"
+                (valueChange)="onPlanValueChange(user, $event)"
+                [disabled]="saving()"
+                [ariaLabel]="('admin.planColumn' | t) + ': ' + user.displayName"
+              />
+            </div>
           </td>
           <td class="px-4 py-3">
             <ll-badge [tone]="statusTone(user.status)" [dot]="true">
               {{ statusLabelKey(user.status) | t }}
             </ll-badge>
           </td>
-          <td class="px-4 py-3 text-right space-x-2">
+          <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+            <a
+              [routerLink]="['/admin/users', user.id]"
+              class="inline-flex items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
+            >
+              {{ 'admin.userDetailBtn' | t }} →
+            </a>
             <ll-button variant="secondary" size="sm" (clicked)="promptRoleToggle(user)">
               {{ 'admin.changeRole' | t }}
             </ll-button>

@@ -14,12 +14,23 @@ public sealed record SaveSpeechAudioCommand(
     byte[] AudioData,
     string Provider);
 
+public sealed record LexemeAudioSourceDto(
+    Guid LexemeId,
+    string Text,
+    string TargetLanguage);
+
+public sealed record CourseAudioPrewarmSourceDto(
+    string TargetLanguage,
+    IReadOnlyList<string> Texts);
+
 public interface ISpeechAudioCacheStore
 {
     Task<CachedSpeechAudioDto?> FindByHashAsync(string contentHash, CancellationToken cancellationToken = default);
     Task<IReadOnlySet<string>> GetExistingHashesAsync(IEnumerable<string> contentHashes, CancellationToken cancellationToken = default);
     Task SaveAsync(SaveSpeechAudioCommand command, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<string>> GetCourseListenableTextsAsync(Guid courseId, CancellationToken cancellationToken = default);
+    Task<CourseAudioPrewarmSourceDto?> GetCoursePrewarmSourceAsync(Guid courseId, CancellationToken cancellationToken = default);
+    Task<LexemeAudioSourceDto?> GetLexemeAudioSourceAsync(Guid lexemeId, CancellationToken cancellationToken = default);
 }
 
 public sealed record PublishedLessonRefDto(

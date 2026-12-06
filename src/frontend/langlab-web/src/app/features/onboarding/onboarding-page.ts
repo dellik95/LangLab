@@ -13,6 +13,10 @@ import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
 import { I18nStore, UiLocale } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import {
+  PlacementAttemptDto,
+  Wave5LearningApiService,
+} from '../../core/learning/wave5-learning-api.service';
+import {
   OnboardingStepValue,
   ProfileApiService,
   UserProfileDto,
@@ -55,6 +59,7 @@ const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
 export class OnboardingPage implements OnInit {
   private readonly profileApi = inject(ProfileApiService);
   private readonly aiApi = inject(AiApiService);
+  private readonly learningApi = inject(Wave5LearningApiService);
   private readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
   private readonly router = inject(Router);
@@ -95,10 +100,12 @@ export class OnboardingPage implements OnInit {
   protected readonly uiLocale = signal<UiLocale>(DEFAULT_LOCALES.defaultUi);
   protected readonly timezone = signal<string>('UTC');
 
-  // --- AI Placement Test state (Step 2) ---
+  // --- Persistent Adaptive Placement Test state (Step 2, #37) ---
   protected readonly placementOpen = signal(false);
   protected readonly placementLoading = signal(false);
   protected readonly placementEvaluating = signal(false);
+  protected readonly adaptiveAttempt = signal<PlacementAttemptDto | null>(null);
+  protected readonly selectedAdaptiveOption = signal<number | null>(null);
   protected readonly placementTest = signal<PlacementTestDto | null>(null);
   protected readonly placementIndex = signal(0);
   protected readonly placementAnswers = signal<Readonly<Record<string, number>>>({});
@@ -106,6 +113,10 @@ export class OnboardingPage implements OnInit {
   protected readonly placementResult = signal<PlacementEvaluationResultDto | null>(null);
 
   protected readonly currentPlacementQuestion = computed(() => {
+    const adaptive = this.adaptiveAttempt();
+    if (adaptive) {
+      return adaptive.nextQuestion;
+    }
     const test = this.placementTest();
     if (!test || test.questions.length === 0) {
       return null;
@@ -113,19 +124,26 @@ export class OnboardingPage implements OnInit {
     return test.questions[this.placementIndex()] ?? null;
   });
 
-  protected readonly placementTotal = computed(() => this.placementTest()?.questions.length ?? 0);
+  protected readonly placementTotal = computed(
+    () => this.adaptiveAttempt()?.totalPlannedQuestions ?? this.placementTest()?.questions.length ?? 0,
+  );
 
   protected readonly placementAnsweredCount = computed(
-    () => Object.keys(this.placementAnswers()).length,
+    () => this.adaptiveAttempt()?.answeredCount ?? Object.keys(this.placementAnswers()).length,
   );
 
   protected readonly placementProgressPercent = computed(() => {
     const total = this.placementTotal();
     if (total === 0) return 0;
-    return Math.round(((this.placementIndex() + 1) / total) * 100);
+    const answered = this.placementAnsweredCount();
+    return Math.min(100, Math.round((Math.min(answered + 1, total) / total) * 100));
   });
 
   protected readonly isLastPlacementQuestion = computed(() => {
+    const adaptive = this.adaptiveAttempt();
+    if (adaptive) {
+      return adaptive.readyToFinish;
+    }
     const total = this.placementTotal();
     return total > 0 && this.placementIndex() >= total - 1;
   });
@@ -134,6 +152,16 @@ export class OnboardingPage implements OnInit {
     try {
       const profile = await firstValueFrom(this.profileApi.getProfile());
       this.hydrateFromProfile(profile);
+      try {
+        const latest = await firstValueFrom(
+          this.learningApi.getLatestPlacement(this.activeTargetLanguage()),
+        );
+        if (latest && latest.status === 'Completed' && latest.recommendedLevel) {
+          this.applyCompletedAdaptiveResult(latest);
+        }
+      } catch {
+        // Optional latest placement restore
+      }
     } catch {
       this.timezone.set(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
     } finally {
@@ -163,7 +191,7 @@ export class OnboardingPage implements OnInit {
     this.timezone.set((event.target as HTMLInputElement).value);
   }
 
-  protected async startPlacementTest(): Promise<void> {
+  protected async startPlacementTest(forceRestart = false): Promise<void> {
     if (this.placementLoading()) {
       return;
     }
@@ -172,16 +200,21 @@ export class OnboardingPage implements OnInit {
     this.traceId.set(null);
     this.placementResult.set(null);
     this.placementAnswers.set({});
+    this.selectedAdaptiveOption.set(null);
     this.placementSelfNote.set('');
     this.placementIndex.set(0);
     this.placementOpen.set(true);
     this.placementLoading.set(true);
 
     try {
-      const test = await firstValueFrom(
-        this.aiApi.getPlacementTest(this.activeTargetLanguage(), this.i18n.locale()),
+      const attempt = await firstValueFrom(
+        this.learningApi.startOrResumePlacement({
+          targetLanguage: this.activeTargetLanguage(),
+          instructionLocale: this.i18n.locale(),
+          forceRestart,
+        }),
       );
-      this.placementTest.set(test);
+      this.adaptiveAttempt.set(attempt);
     } catch (error: unknown) {
       this.placementOpen.set(false);
       if (isApiError(error)) {
@@ -200,6 +233,10 @@ export class OnboardingPage implements OnInit {
   }
 
   protected selectPlacementOption(questionId: string, optionIndex: number): void {
+    if (this.adaptiveAttempt()) {
+      this.selectedAdaptiveOption.set(optionIndex);
+      return;
+    }
     this.placementAnswers.update((current) => ({
       ...current,
       [questionId]: optionIndex,
@@ -207,6 +244,9 @@ export class OnboardingPage implements OnInit {
   }
 
   protected isPlacementOptionSelected(questionId: string, optionIndex: number): boolean {
+    if (this.adaptiveAttempt()) {
+      return this.selectedAdaptiveOption() === optionIndex;
+    }
     return this.placementAnswers()[questionId] === optionIndex;
   }
 
@@ -214,7 +254,32 @@ export class OnboardingPage implements OnInit {
     this.placementIndex.update((i) => Math.max(0, i - 1));
   }
 
-  protected nextPlacementQuestion(): void {
+  protected async nextPlacementQuestion(): Promise<void> {
+    const adaptive = this.adaptiveAttempt();
+    const currentQ = adaptive?.nextQuestion;
+    const selectedOpt = this.selectedAdaptiveOption();
+    if (adaptive && currentQ && selectedOpt !== null && !this.placementEvaluating()) {
+      this.placementEvaluating.set(true);
+      this.errorMessage.set(null);
+      try {
+        const updated = await firstValueFrom(
+          this.learningApi.submitPlacementAnswer(adaptive.attemptId, currentQ.id, selectedOpt),
+        );
+        this.adaptiveAttempt.set(updated);
+        this.selectedAdaptiveOption.set(null);
+      } catch (error: unknown) {
+        if (isApiError(error)) {
+          this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
+          this.traceId.set(error.traceId);
+        } else {
+          this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+        }
+      } finally {
+        this.placementEvaluating.set(false);
+      }
+      return;
+    }
+
     const maxIndex = Math.max(0, this.placementTotal() - 1);
     this.placementIndex.update((i) => Math.min(maxIndex, i + 1));
   }
@@ -225,6 +290,34 @@ export class OnboardingPage implements OnInit {
 
   protected async submitPlacementTest(): Promise<void> {
     if (this.placementEvaluating()) {
+      return;
+    }
+
+    const adaptive = this.adaptiveAttempt();
+    if (adaptive) {
+      this.placementEvaluating.set(true);
+      this.errorMessage.set(null);
+      this.traceId.set(null);
+      try {
+        const finished = await firstValueFrom(
+          this.learningApi.finishPlacement(
+            adaptive.attemptId,
+            this.placementSelfNote().trim() || undefined,
+          ),
+        );
+        this.adaptiveAttempt.set(finished);
+        this.applyCompletedAdaptiveResult(finished);
+        this.placementOpen.set(false);
+      } catch (error: unknown) {
+        if (isApiError(error)) {
+          this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
+          this.traceId.set(error.traceId);
+        } else {
+          this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+        }
+      } finally {
+        this.placementEvaluating.set(false);
+      }
       return;
     }
 
@@ -263,6 +356,24 @@ export class OnboardingPage implements OnInit {
     } finally {
       this.placementEvaluating.set(false);
     }
+  }
+
+  private applyCompletedAdaptiveResult(finished: PlacementAttemptDto): void {
+    const level = finished.recommendedLevel ?? 'A1';
+    this.placementResult.set({
+      recommendedLevel: level,
+      scorePercent: finished.scorePercent,
+      correctCount: finished.correctCount,
+      totalQuestions: finished.answeredCount || finished.totalPlannedQuestions,
+      summary: finished.summary ?? '',
+      strengths: finished.strengths,
+      focusAreas: finished.focusAreas,
+      breakdown: finished.breakdown,
+      model: 'adaptive-cefr',
+      traceId: finished.attemptId,
+      usedAiEvaluation: false,
+    });
+    this.selectedLevel.set(level);
   }
 
   protected goBack(): void {

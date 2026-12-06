@@ -10,6 +10,7 @@ namespace LangLab.Ai.Infrastructure.Persistence;
 public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbContext(options)
 {
     public DbSet<AgentVersion> AgentVersions => Set<AgentVersion>();
+    public DbSet<AgentEvalRun> AgentEvalRuns => Set<AgentEvalRun>();
     public DbSet<AiQuota> AiQuotas => Set<AiQuota>();
     public DbSet<UsageReservation> UsageReservations => Set<UsageReservation>();
     public DbSet<AiExecutionLog> AiExecutionLogs => Set<AiExecutionLog>();
@@ -42,11 +43,44 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.Property(x => x.SchemaVersion).HasMaxLength(AiLimits.VersionMaxLength).IsRequired();
             entity.Property(x => x.SystemPromptTemplate).IsRequired();
             entity.Property(x => x.EnabledToolsJson).IsRequired();
+            entity.Property(x => x.LanguageOverridesJson).IsRequired().HasDefaultValue("{}");
+            entity.Property(x => x.IsEnabled).HasDefaultValue(true);
+            entity.Property(x => x.Status)
+                .HasConversion<string>()
+                .HasMaxLength(24)
+                .HasDefaultValue(LangLab.Ai.Domain.Enums.AgentVersionStatus.Published)
+                .HasSentinel((LangLab.Ai.Domain.Enums.AgentVersionStatus)(-1))
+                .IsRequired();
+            entity.Property(x => x.Notes).HasMaxLength(1000);
+            entity.Property(x => x.EvalStatus)
+                .HasConversion<string>()
+                .HasMaxLength(24)
+                .HasDefaultValue(LangLab.Ai.Domain.Enums.AgentEvalStatus.Passed)
+                .HasSentinel((LangLab.Ai.Domain.Enums.AgentEvalStatus)(-1))
+                .IsRequired();
             entity.Property(x => x.InputPricePer1kTokensUsd).HasPrecision(10, 6);
             entity.Property(x => x.OutputPricePer1kTokensUsd).HasPrecision(10, 6);
 
             entity.HasIndex(x => new { x.AgentKey, x.Version }).IsUnique();
             entity.HasIndex(x => new { x.AgentKey, x.IsActive });
+            entity.HasIndex(x => new { x.AgentKey, x.Status });
+        });
+
+        modelBuilder.Entity<AgentEvalRun>(entity =>
+        {
+            entity.ToTable("AgentEvalRuns");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.AgentKey).HasMaxLength(AiLimits.AgentKeyMaxLength).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.DetailsJson).IsRequired();
+
+            entity.HasOne<AgentVersion>()
+                .WithMany()
+                .HasForeignKey(x => x.AgentVersionId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(x => new { x.AgentVersionId, x.ExecutedAtUtc });
+            entity.HasIndex(x => new { x.AgentKey, x.ExecutedAtUtc });
         });
 
         modelBuilder.Entity<AiQuota>(entity =>
@@ -95,6 +129,7 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength).IsRequired();
 
             entity.HasIndex(x => new { x.UserId, x.CreatedAtUtc });
+            entity.HasIndex(x => new { x.CreatedAtUtc, x.AgentKey, x.TargetLanguage });
             entity.HasIndex(x => x.TraceId);
         });
 
@@ -125,6 +160,7 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.Property(x => x.Reason).HasMaxLength(AiLimits.ReportReasonMaxLength).IsRequired();
             entity.Property(x => x.Snippet).HasMaxLength(AiLimits.ReportSnippetMaxLength);
             entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.ResolutionNote).HasMaxLength(1000);
 
             entity.HasIndex(x => x.TraceId);
             entity.HasIndex(x => x.CreatedAtUtc);

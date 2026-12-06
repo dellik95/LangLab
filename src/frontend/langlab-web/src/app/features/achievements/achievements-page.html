@@ -1,5 +1,5 @@
 <section class="max-w-6xl mx-auto space-y-6 pb-10">
-  <!-- Header (matches achievements-en.png) -->
+  <!-- Header -->
   <header class="space-y-1">
     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
       {{ 'achievements.title' | t }}
@@ -9,109 +9,171 @@
     </p>
   </header>
 
-  <!-- 3 KPI Summary Cards (Unlocked / In progress / Rare matching achievements-en.png) -->
-  <div class="grid gap-4 sm:grid-cols-3">
-    <div class="flex items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 shadow-xs">
-      <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-2xl" aria-hidden="true">🏆</span>
-      <div>
-        <div class="text-2xl font-extrabold text-[var(--color-text-primary)]">{{ unlockedCount() }}</div>
-        <div class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ 'achievements.kpiUnlocked' | t }}</div>
+  @if (loading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else {
+    <!-- KPI & Level Progress Summary -->
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div class="flex items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 shadow-xs">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-2xl" aria-hidden="true">🏆</span>
+        <div>
+          <div class="text-2xl font-extrabold text-[var(--color-text-primary)]">{{ unlockedCount() }}</div>
+          <div class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ 'achievements.kpiUnlocked' | t }}</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 shadow-xs">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-2xl" aria-hidden="true">🔓</span>
+        <div>
+          <div class="text-2xl font-extrabold text-[var(--color-text-primary)]">{{ inProgressCount() }}</div>
+          <div class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ 'achievements.kpiInProgress' | t }}</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 shadow-xs space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span class="text-[var(--color-text-primary)]">
+            ⚡ {{ 'achievements.levelLabel' | t }} {{ overview()?.levelNumber ?? 1 }}
+          </span>
+          <span class="text-[var(--color-primary-on-soft)]">
+            {{ overview()?.totalXp ?? 0 }} XP
+          </span>
+        </div>
+        <div class="h-2 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
+          <div class="h-full rounded-full bg-[var(--color-primary)] transition-all" [style.width.%]="levelProgressPercent()"></div>
+        </div>
+        <div class="text-[11px] font-semibold text-[var(--color-text-secondary)]">
+          {{ overview()?.levelXpProgress ?? 0 }} / {{ overview()?.levelXpTarget ?? 150 }} XP
+        </div>
       </div>
     </div>
 
-    <div class="flex items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 shadow-xs">
-      <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-2xl" aria-hidden="true">🔓</span>
-      <div>
-        <div class="text-2xl font-extrabold text-[var(--color-text-primary)]">{{ inProgressCount() }}</div>
-        <div class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ 'achievements.kpiInProgress' | t }}</div>
-      </div>
-    </div>
+    <!-- Today's Daily Challenges (#33) -->
+    @if (challenges().length > 0) {
+      <section class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-[var(--color-text-primary)]">
+            🎯 {{ 'achievements.dailyChallengesTitle' | t }}
+          </h2>
+          <ll-badge tone="primary">
+            {{ todayChallenges()?.completedCount ?? 0 }} / {{ todayChallenges()?.totalCount ?? 0 }}
+          </ll-badge>
+        </div>
 
-    <div class="flex items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 shadow-xs">
-      <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-2xl" aria-hidden="true">⭐</span>
-      <div>
-        <div class="text-2xl font-extrabold text-[var(--color-text-primary)]">{{ rareUnlockedCount() }}</div>
-        <div class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ 'achievements.kpiRare' | t }}</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Category Filter Pills (matches achievements-en.png) -->
-  <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'achievements.filterLabel' | t">
-    @for (cat of categories; track cat.id) {
-      <button
-        type="button"
-        (click)="selectedCategory.set(cat.id)"
-        [attr.aria-pressed]="selectedCategory() === cat.id"
-        [class]="
-          selectedCategory() === cat.id
-            ? 'rounded-full bg-[var(--color-primary)] px-4 py-1.5 text-xs sm:text-sm font-bold text-white shadow-xs transition-colors cursor-pointer'
-            : 'rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-1.5 text-xs sm:text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer'
-        "
-      >
-        {{ cat.labelKey | t }}
-      </button>
+        <div class="grid gap-3.5 md:grid-cols-3">
+          @for (ch of challenges(); track ch.id) {
+            <article
+              class="rounded-2xl border p-4 space-y-2.5"
+              [class.border-[var(--color-success)]]="ch.isCompleted"
+              [class.bg-[var(--color-success-soft)]/30]="ch.isCompleted"
+              [class.border-[var(--color-border)]]="!ch.isCompleted"
+              [class.bg-[var(--color-surface-canvas)]]="!ch.isCompleted"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-[var(--color-text-primary)]">
+                  {{ isEnglish() ? ch.titleEn : ch.titleUk }}
+                </h3>
+                <ll-badge [tone]="ch.isCompleted ? 'success' : 'warning'">+{{ ch.xpReward }} XP</ll-badge>
+              </div>
+              <p class="text-xs text-[var(--color-text-secondary)]">
+                {{ isEnglish() ? ch.descriptionEn : ch.descriptionUk }}
+              </p>
+              <div class="space-y-1">
+                <div class="h-2 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
+                  <div
+                    class="h-full rounded-full transition-all"
+                    [class.bg-[var(--color-success)]]="ch.isCompleted"
+                    [class.bg-[var(--color-primary)]]="!ch.isCompleted"
+                    [style.width.%]="ch.progressPercent"
+                  ></div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-[var(--color-text-secondary)]">{{ ch.progressValue }} / {{ ch.targetValue }}</span>
+                  <span [class.text-[var(--color-success)]]="ch.isCompleted" [class.text-[var(--color-text-muted)]]="!ch.isCompleted">
+                    {{ ch.isCompleted ? ('achievements.unlockedLabel' | t) : ch.progressPercent + '%' }}
+                  </span>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
     }
-  </div>
 
-  <!-- 3-Column Badge Grid (matches achievements-en.png) -->
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    @for (item of filteredAchievements(); track item.id) {
-      <article
-        [class]="
-          item.unlocked
-            ? 'rounded-3xl border-2 border-[var(--color-primary)]/35 bg-[var(--color-surface-card)] p-6 shadow-xs flex flex-col items-center text-center space-y-3'
-            : 'rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/85 p-6 flex flex-col items-center text-center space-y-3 opacity-85'
-        "
-      >
-        <span
-          class="inline-flex h-14 w-14 items-center justify-center rounded-2xl text-2xl font-extrabold shadow-xs"
-          [class]="item.iconBgClass"
-          aria-hidden="true"
+    <!-- Category Filter Pills -->
+    <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'achievements.filterLabel' | t">
+      @for (cat of categories; track cat.id) {
+        <button
+          type="button"
+          (click)="selectedCategory.set(cat.id)"
+          [attr.aria-pressed]="selectedCategory() === cat.id"
+          [class]="
+            selectedCategory() === cat.id
+              ? 'rounded-full bg-[var(--color-primary)] px-4 py-1.5 text-xs sm:text-sm font-bold text-white shadow-xs transition-colors cursor-pointer'
+              : 'rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-1.5 text-xs sm:text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer'
+          "
         >
-          {{ item.icon }}
-        </span>
+          {{ cat.labelKey | t }}
+        </button>
+      }
+    </div>
 
-        <div class="space-y-1">
-          <div class="flex items-center justify-center gap-1.5">
-            <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-              {{ item.titleKey | t }}
-            </h2>
-            @if (item.rare) {
-              <ll-badge tone="warning">{{ 'achievements.rareTag' | t }}</ll-badge>
-            }
-          </div>
-          <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
-            {{ item.descKey | t }}
-          </p>
-        </div>
-
-        <div class="w-full pt-1 space-y-1.5">
-          <div
-            class="h-2 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden"
-            role="progressbar"
-            [attr.aria-valuenow]="item.percent"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            [attr.aria-label]="item.titleKey | t"
+    <!-- 3-Column Persistent Badge Grid -->
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (item of filteredAchievements(); track item.id) {
+        <article
+          [class]="
+            item.isUnlocked
+              ? 'rounded-3xl border-2 border-[var(--color-primary)]/35 bg-[var(--color-surface-card)] p-6 shadow-xs flex flex-col items-center text-center space-y-3'
+              : 'rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/85 p-6 flex flex-col items-center text-center space-y-3 opacity-85'
+          "
+        >
+          <span
+            class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-2xl font-extrabold shadow-xs"
+            aria-hidden="true"
           >
-            <div
-              class="h-full rounded-full transition-all duration-300"
-              [class]="item.unlocked ? 'bg-[var(--color-success)]' : 'bg-[var(--color-primary)]'"
-              [style.width.%]="item.percent"
-            ></div>
+            {{ item.icon }}
+          </span>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-center gap-1.5">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                {{ isEnglish() ? item.titleEn : item.titleUk }}
+              </h2>
+              <ll-badge tone="warning">+{{ item.xpReward }} XP</ll-badge>
+            </div>
+            <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+              {{ isEnglish() ? item.descriptionEn : item.descriptionUk }}
+            </p>
           </div>
 
-          <div class="flex items-center justify-between text-[11px] font-bold">
-            <span class="text-[var(--color-text-secondary)]">{{ item.current }} / {{ item.target }}</span>
-            @if (item.unlocked) {
-              <span class="text-[var(--color-success)]">✓ {{ 'achievements.unlockedLabel' | t }}</span>
-            } @else {
-              <span class="text-[var(--color-text-muted)]">{{ item.percent }}%</span>
-            }
+          <div class="w-full pt-1 space-y-1.5">
+            <div
+              class="h-2 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden"
+              role="progressbar"
+              [attr.aria-valuenow]="item.progressPercent"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-label]="isEnglish() ? item.titleEn : item.titleUk"
+            >
+              <div
+                class="h-full rounded-full transition-all duration-300"
+                [class]="item.isUnlocked ? 'bg-[var(--color-success)]' : 'bg-[var(--color-primary)]'"
+                [style.width.%]="item.progressPercent"
+              ></div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-[var(--color-text-secondary)]">{{ item.progressValue }} / {{ item.targetValue }}</span>
+              @if (item.isUnlocked) {
+                <span class="text-[var(--color-success)]">✓ {{ 'achievements.unlockedLabel' | t }}</span>
+              } @else {
+                <span class="text-[var(--color-text-muted)]">{{ item.progressPercent }}%</span>
+              }
+            </div>
           </div>
-        </div>
-      </article>
-    }
-  </div>
+        </article>
+      }
+    </div>
+  }
 </section>

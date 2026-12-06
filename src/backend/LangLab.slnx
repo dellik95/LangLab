@@ -26,6 +26,13 @@
     <Project Path="Modules/Ai/LangLab.Ai.Infrastructure/LangLab.Ai.Infrastructure.csproj" />
     <Project Path="Modules/Ai/LangLab.Ai.Tests/LangLab.Ai.Tests.csproj" />
   </Folder>
+  <Folder Name="/Modules/Billing/">
+    <Project Path="Modules/Billing/LangLab.Billing.Contracts/LangLab.Billing.Contracts.csproj" />
+    <Project Path="Modules/Billing/LangLab.Billing.Domain/LangLab.Billing.Domain.csproj" />
+    <Project Path="Modules/Billing/LangLab.Billing.Application/LangLab.Billing.Application.csproj" />
+    <Project Path="Modules/Billing/LangLab.Billing.Infrastructure/LangLab.Billing.Infrastructure.csproj" />
+    <Project Path="Modules/Billing/LangLab.Billing.Tests/LangLab.Billing.Tests.csproj" />
+  </Folder>
   <Folder Name="/Tests/">
     <Project Path="LangLab.Api.Tests/LangLab.Api.Tests.csproj" />
     <Project Path="../../tests/architecture/LangLab.ArchitectureTests/LangLab.ArchitectureTests.csproj" />

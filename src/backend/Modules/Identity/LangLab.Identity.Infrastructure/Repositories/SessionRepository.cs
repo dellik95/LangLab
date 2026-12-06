@@ -26,6 +26,9 @@ public sealed class SessionRepository(IdentityDbContext dbContext) : ISessionRep
     public Task<RefreshSession?> FindRefreshSessionByTokenHashAsync(string tokenHash, CancellationToken cancellationToken = default) =>
         dbContext.RefreshSessions.SingleOrDefaultAsync(s => s.TokenHash == tokenHash, cancellationToken);
 
+    public Task<RefreshSession?> FindSessionByIdAsync(Guid sessionId, CancellationToken cancellationToken = default) =>
+        dbContext.RefreshSessions.SingleOrDefaultAsync(s => s.Id == sessionId, cancellationToken);
+
     public async Task<IReadOnlyList<RefreshSession>> FindSessionsByFamilyIdAsync(Guid familyId, CancellationToken cancellationToken = default) =>
         await dbContext.RefreshSessions
             .Where(s => s.FamilyId == familyId)

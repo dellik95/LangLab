@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import * as signalR from '@microsoft/signalr';
 import { firstValueFrom } from 'rxjs';
 import { AiApiService } from '../../../core/ai/ai-api.service';
 import {
@@ -8,10 +9,12 @@ import {
   AiMessageDto,
   AiQuotaSummaryDto,
   CefrLevel,
+  SendTutorMessageResponse,
   TutorMode,
   TutorVocabItemDto,
 } from '../../../core/ai/ai.models';
 import { isApiError } from '../../../core/api/api-error.model';
+import { API_ROUTES } from '../../../core/constants/app.constants';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../../core/session/session.store';
@@ -39,12 +42,15 @@ const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as 
   ],
   templateUrl: './ai-tutor-page.html',
 })
-export class AiTutorPage implements OnInit {
+export class AiTutorPage implements OnInit, OnDestroy {
   private readonly aiApi = inject(AiApiService);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly i18n = inject(I18nStore);
   private readonly router = inject(Router);
   protected readonly sessionStore = inject(SessionStore);
+
+  private hubConnection: signalR.HubConnection | null = null;
+  private activeStreamSub: signalR.ISubscription<unknown> | null = null;
 
   protected readonly modes: readonly TutorMode[] = ['practice', 'grammar', 'conversation', 'correction'];
   protected readonly levels: readonly CefrLevel[] = ['A1', 'A2', 'B1', 'B2'];
@@ -74,6 +80,7 @@ export class AiTutorPage implements OnInit {
   protected readonly loadingList = signal(false);
   protected readonly loadingMessages = signal(false);
   protected readonly sending = signal(false);
+  protected readonly streamingText = signal('');
   protected readonly draftText = signal('');
 
   protected readonly errorMessage = signal<string | null>(null);
@@ -135,6 +142,22 @@ export class AiTutorPage implements OnInit {
 
   ngOnInit(): void {
     void this.loadInitialData();
+  }
+
+  ngOnDestroy(): void {
+    this.stopGeneration();
+    void this.hubConnection?.stop();
+  }
+
+  protected stopGeneration(): void {
+    if (this.activeStreamSub) {
+      this.activeStreamSub.dispose();
+      this.activeStreamSub = null;
+    }
+    if (this.sending()) {
+      this.sending.set(false);
+      this.streamingText.set('');
+    }
   }
 
   protected async onNewConversation(): Promise<void> {
@@ -274,10 +297,15 @@ export class AiTutorPage implements OnInit {
         this.draftText.set('');
       }
 
-      const response = await firstValueFrom(
-        this.aiApi.sendTutorMessage(conv.id, { content, clientMessageId }),
-      );
+      this.streamingText.set('');
+      const streamedResponse = await this.tryStreamViaSignalR(conv.id, content, clientMessageId);
+      const response =
+        streamedResponse ??
+        (await firstValueFrom(
+          this.aiApi.sendTutorMessage(conv.id, { content, clientMessageId }),
+        ));
 
+      this.streamingText.set('');
       this.activeConversation.set(response.conversation);
       this.conversations.update((items) => [
         response.conversation,
@@ -295,6 +323,9 @@ export class AiTutorPage implements OnInit {
 
       void this.loadQuota();
     } catch (err: unknown) {
+      if (err === 'STREAM_CANCELLED') {
+        return;
+      }
       this.applyError(err);
       // Reload conversation to display server-persisted Failed message with Retry button (#40)
       const current = this.activeConversation();
@@ -307,8 +338,85 @@ export class AiTutorPage implements OnInit {
         }
       }
     } finally {
+      this.activeStreamSub = null;
+      this.streamingText.set('');
       this.sending.set(false);
     }
+  }
+
+  private async ensureHubConnected(): Promise<signalR.HubConnection | null> {
+    const token = this.sessionStore.accessToken();
+    if (!token || typeof window === 'undefined') {
+      return null;
+    }
+
+    if (this.hubConnection && this.hubConnection.state === signalR.HubConnectionState.Connected) {
+      return this.hubConnection;
+    }
+
+    try {
+      const conn = new signalR.HubConnectionBuilder()
+        .withUrl(API_ROUTES.aiHub, {
+          accessTokenFactory: () => this.sessionStore.accessToken() ?? '',
+        })
+        .withAutomaticReconnect()
+        .configureLogging(signalR.LogLevel.Warning)
+        .build();
+
+      await conn.start();
+      this.hubConnection = conn;
+      return conn;
+    } catch {
+      return null;
+    }
+  }
+
+  private async tryStreamViaSignalR(
+    conversationId: string,
+    content: string,
+    clientMessageId: string,
+  ): Promise<SendTutorMessageResponse | null> {
+    const conn = await this.ensureHubConnected();
+    if (!conn) {
+      return null;
+    }
+
+    interface HubChunk {
+      type: 'delta' | 'completed' | 'error';
+      delta?: string;
+      response?: SendTutorMessageResponse;
+      errorMessage?: string;
+    }
+
+    return await new Promise<SendTutorMessageResponse | null>((resolve, reject) => {
+      let completedResponse: SendTutorMessageResponse | null = null;
+      const stream = conn.stream<HubChunk>('StreamReply', conversationId, content, clientMessageId);
+
+      this.activeStreamSub = stream.subscribe({
+        next: (chunk) => {
+          if (chunk.type === 'delta' && chunk.delta) {
+            this.streamingText.update((prev) => prev + chunk.delta);
+          } else if (chunk.type === 'completed' && chunk.response) {
+            completedResponse = chunk.response;
+          } else if (chunk.type === 'error') {
+            reject(new Error(chunk.errorMessage || 'AI stream error'));
+          }
+        },
+        complete: () => {
+          this.activeStreamSub = null;
+          if (completedResponse) {
+            resolve(completedResponse);
+          } else {
+            reject('STREAM_CANCELLED');
+          }
+        },
+        error: () => {
+          this.activeStreamSub = null;
+          // Fall back seamlessly to REST endpoint on transport drop
+          resolve(null);
+        },
+      });
+    });
   }
 
   protected async onSaveVocabItem(item: TutorVocabItemDto): Promise<void> {

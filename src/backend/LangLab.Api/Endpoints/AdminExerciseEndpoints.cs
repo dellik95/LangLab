@@ -30,7 +30,7 @@ public static class AdminExerciseEndpoints
                 ct);
             return Results.Ok(result);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("SearchAdminExercises")
         .WithTags(ApiTags.AdminExercises)
         .Produces<PagedAdminExercisesResponse>(StatusCodes.Status200OK);
@@ -44,7 +44,7 @@ public static class AdminExerciseEndpoints
             var outcome = await handler.GetByIdAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("GetAdminExerciseById")
         .WithTags(ApiTags.AdminExercises)
         .Produces<AdminExerciseDto>(StatusCodes.Status200OK)
@@ -59,7 +59,7 @@ public static class AdminExerciseEndpoints
             var outcome = await handler.CreateAsync(request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/admin/exercises/{dto.Id}", dto));
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("CreateAdminExercise")
         .WithTags(ApiTags.AdminExercises)
         .Produces<AdminExerciseDto>(StatusCodes.Status201Created)
@@ -75,7 +75,7 @@ public static class AdminExerciseEndpoints
             var outcome = await handler.UpdateAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("UpdateAdminExercise")
         .WithTags(ApiTags.AdminExercises)
         .Produces<AdminExerciseDto>(StatusCodes.Status200OK)
@@ -93,7 +93,7 @@ public static class AdminExerciseEndpoints
             var outcome = await handler.ReplaceLessonExercisesAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("ReplaceLessonExercises")
         .WithTags(ApiTags.AdminExercises)
         .Produces(StatusCodes.Status204NoContent)

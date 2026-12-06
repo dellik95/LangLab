@@ -62,6 +62,7 @@ public sealed class SpeechSynthesisService(
     IOptions<SpeechOptions> options,
     HybridCache cache,
     ISpeechAudioCacheStore persistentStore,
+    ILanguageRegistryReader languageRegistry,
     ILogger<SpeechSynthesisService> logger)
 {
     public const string HttpClientName = "LangLabSpeechTts";
@@ -88,20 +89,69 @@ public sealed class SpeechSynthesisService(
         new(SpeechOptions.SecondaryAzureSpanishVoice, "Español · Álvaro (Neural)", "es-ES")
     ];
 
-    public SpeechVoicesResponseDto GetVoices()
+    public async Task<SpeechVoicesResponseDto> GetVoicesAsync(
+        string? language = null,
+        CancellationToken cancellationToken = default)
     {
         var opts = options.Value;
         var enabled = IsConfigured(opts);
-        var voices = opts.Provider switch
-        {
-            SpeechProviderKind.OpenAiCompatible => PiperSpanishVoices,
-            SpeechProviderKind.AzureSpeech => AzureSpanishVoices,
-            _ => []
-        };
+        var activeLanguages = await languageRegistry.GetActiveLanguagesAsync(cancellationToken);
 
-        var defaultVoice = ResolveVoice(opts, opts.DefaultSpanishVoice, voices);
+        var normalizedLang = NormalizeLangCode(language);
+        var voices = new List<SpeechVoiceOptionDto>();
+
+        if (opts.Provider == SpeechProviderKind.OpenAiCompatible)
+        {
+            if (string.IsNullOrWhiteSpace(normalizedLang) || normalizedLang == "es")
+            {
+                voices.AddRange(PiperSpanishVoices);
+            }
+        }
+        else if (opts.Provider == SpeechProviderKind.AzureSpeech)
+        {
+            if (string.IsNullOrWhiteSpace(normalizedLang) || normalizedLang == "es")
+            {
+                voices.AddRange(AzureSpanishVoices);
+            }
+        }
+
+        // Dynamically expose registered voices for all active languages (#119 [TTS])
+        foreach (var langProfile in activeLanguages)
+        {
+            if (!string.IsNullOrWhiteSpace(normalizedLang) &&
+                !string.Equals(langProfile.Code, normalizedLang, StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(langProfile.DefaultVariant, language?.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrWhiteSpace(langProfile.TtsVoice) &&
+                !voices.Any(v => string.Equals(v.Id, langProfile.TtsVoice, StringComparison.OrdinalIgnoreCase)))
+            {
+                voices.Add(new SpeechVoiceOptionDto(
+                    langProfile.TtsVoice,
+                    $"{langProfile.NativeName} · {langProfile.TtsVoice}",
+                    langProfile.DefaultVariant));
+            }
+        }
+
+        var preferredVoice = opts.DefaultSpanishVoice;
+        if (!string.IsNullOrWhiteSpace(normalizedLang))
+        {
+            var matchedLang = activeLanguages.FirstOrDefault(l =>
+                string.Equals(l.Code, normalizedLang, StringComparison.OrdinalIgnoreCase));
+            if (matchedLang is not null && !string.IsNullOrWhiteSpace(matchedLang.TtsVoice) && opts.Provider == SpeechProviderKind.AzureSpeech)
+            {
+                preferredVoice = matchedLang.TtsVoice;
+            }
+        }
+
+        var defaultVoice = ResolveVoice(opts, preferredVoice, voices);
         return new SpeechVoicesResponseDto(enabled, opts.Provider.ToString(), defaultVoice, voices);
     }
+
+    public SpeechVoicesResponseDto GetVoices() =>
+        GetVoicesAsync().GetAwaiter().GetResult();
 
     public async Task<byte[]?> SynthesizeAsync(
         SynthesizeSpeechRequest request,
@@ -124,10 +174,14 @@ public sealed class SpeechSynthesisService(
             cleanedText = cleanedText[..SpeechOptions.MaxInputLength];
         }
 
-        var available = GetVoices().Voices;
-        var voice = ResolveVoice(opts, request.Voice, available);
-        var language = string.IsNullOrWhiteSpace(request.Language) ? "es-ES" : request.Language.Trim();
-        var contentHash = ComputeContentHash(voice, cleanedText);
+        var langCode = NormalizeLangCode(request.Language) ?? "es";
+        var langProfile = await languageRegistry.FindActiveByCodeAsync(langCode, cancellationToken);
+        var localeTag = langProfile?.DefaultVariant
+            ?? (string.IsNullOrWhiteSpace(request.Language) ? "es-ES" : request.Language.Trim());
+
+        var voicesResponse = await GetVoicesAsync(langCode, cancellationToken);
+        var voice = ResolveVoice(opts, request.Voice, voicesResponse.Voices);
+        var contentHash = ComputeContentHash(localeTag, voice, cleanedText);
         var cacheKey = $"langlab:speech:mp3:{contentHash}";
 
         return await cache.GetOrCreateAsync(
@@ -145,7 +199,7 @@ public sealed class SpeechSynthesisService(
                 var synthesized = opts.Provider switch
                 {
                     SpeechProviderKind.OpenAiCompatible => await SynthesizeOpenAiCompatibleAsync(opts, voice, cleanedText, ct),
-                    SpeechProviderKind.AzureSpeech => await SynthesizeAzureAsync(opts, voice, cleanedText, ct),
+                    SpeechProviderKind.AzureSpeech => await SynthesizeAzureAsync(opts, localeTag, voice, cleanedText, ct),
                     _ => []
                 };
 
@@ -154,7 +208,7 @@ public sealed class SpeechSynthesisService(
                     await persistentStore.SaveAsync(
                         new SaveSpeechAudioCommand(
                             ContentHash: contentHash,
-                            Language: language,
+                            Language: localeTag,
                             Voice: voice,
                             NormalizedText: cleanedText,
                             ContentType: AudioMpegContentType,
@@ -171,7 +225,7 @@ public sealed class SpeechSynthesisService(
     }
 
     /// <summary>
-    /// Pre-generates and stores TTS audio for course/lesson words and examples.
+    /// Pre-generates and stores TTS audio for course/lesson words, examples, and dictations.
     /// Skips any text whose content hash already exists in persistent storage (re-synthesizes ONLY changed texts).
     /// </summary>
     public async Task<SpeechPrewarmResultDto> PrewarmTextsAsync(
@@ -181,8 +235,11 @@ public sealed class SpeechSynthesisService(
         CancellationToken cancellationToken = default)
     {
         var opts = options.Value;
-        var available = GetVoices().Voices;
-        var voice = ResolveVoice(opts, requestedVoice, available);
+        var langCode = NormalizeLangCode(language) ?? "es";
+        var langProfile = await languageRegistry.FindActiveByCodeAsync(langCode, cancellationToken);
+        var localeTag = langProfile?.DefaultVariant ?? language;
+        var voicesResponse = await GetVoicesAsync(langCode, cancellationToken);
+        var voice = ResolveVoice(opts, requestedVoice, voicesResponse.Voices);
 
         var cleanedList = rawTexts
             .Select(CleanTextForSpeech)
@@ -197,7 +254,7 @@ public sealed class SpeechSynthesisService(
         }
 
         var hashPairs = cleanedList
-            .Select(text => (Text: text, Hash: ComputeContentHash(voice, text)))
+            .Select(text => (Text: text, Hash: ComputeContentHash(localeTag, voice, text)))
             .ToArray();
 
         var existingHashes = await persistentStore.GetExistingHashesAsync(
@@ -216,7 +273,7 @@ public sealed class SpeechSynthesisService(
                 continue;
             }
 
-            var bytes = await SynthesizeAsync(new SynthesizeSpeechRequest(text, language, voice), cancellationToken);
+            var bytes = await SynthesizeAsync(new SynthesizeSpeechRequest(text, localeTag, voice), cancellationToken);
             if (bytes is { Length: > 0 })
             {
                 synthesized++;
@@ -234,8 +291,30 @@ public sealed class SpeechSynthesisService(
         Guid courseId,
         CancellationToken cancellationToken = default)
     {
-        var texts = await persistentStore.GetCourseListenableTextsAsync(courseId, cancellationToken);
-        return await PrewarmTextsAsync(texts, "es-ES", null, cancellationToken);
+        var source = await persistentStore.GetCoursePrewarmSourceAsync(courseId, cancellationToken);
+        if (source is null)
+        {
+            return new SpeechPrewarmResultDto(0, 0, 0, 0);
+        }
+
+        return await PrewarmTextsAsync(source.Texts, source.TargetLanguage, null, cancellationToken);
+    }
+
+    public async Task<(byte[]? Audio, bool NotFound)> SynthesizeLexemeAsync(
+        Guid lexemeId,
+        string? requestedVoice = null,
+        CancellationToken cancellationToken = default)
+    {
+        var source = await persistentStore.GetLexemeAudioSourceAsync(lexemeId, cancellationToken);
+        if (source is null)
+        {
+            return (null, NotFound: true);
+        }
+
+        var bytes = await SynthesizeAsync(
+            new SynthesizeSpeechRequest(source.Text, source.TargetLanguage, requestedVoice),
+            cancellationToken);
+        return (bytes, NotFound: false);
     }
 
     private async Task<byte[]> SynthesizeOpenAiCompatibleAsync(
@@ -284,6 +363,7 @@ public sealed class SpeechSynthesisService(
 
     private async Task<byte[]> SynthesizeAzureAsync(
         SpeechOptions opts,
+        string xmlLang,
         string voice,
         string text,
         CancellationToken cancellationToken)
@@ -296,7 +376,8 @@ public sealed class SpeechSynthesisService(
         message.Headers.UserAgent.ParseAdd("LangLab-TTS/1.0");
 
         var escapedText = SecurityElement.Escape(text) ?? text;
-        var ssml = $"""<speak version='1.0' xml:lang='es-ES'><voice xml:lang='es-ES' name='{voice}'>{escapedText}</voice></speak>""";
+        var safeLang = string.IsNullOrWhiteSpace(xmlLang) ? "es-ES" : xmlLang.Trim();
+        var ssml = $"""<speak version='1.0' xml:lang='{safeLang}'><voice xml:lang='{safeLang}' name='{voice}'>{escapedText}</voice></speak>""";
         message.Content = new StringContent(ssml, Encoding.UTF8, "application/ssml+xml");
 
         try
@@ -355,8 +436,19 @@ public sealed class SpeechSynthesisService(
             .Replace("…", " ", StringComparison.Ordinal)
             .Trim();
 
+    private static string? NormalizeLangCode(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return null;
+        var trimmed = raw.Trim().ToLowerInvariant();
+        var dash = trimmed.IndexOf('-');
+        return dash > 0 ? trimmed[..dash] : trimmed;
+    }
+
+    public static string ComputeContentHash(string language, string voice, string cleanedText) =>
+        Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes($"{language.Trim().ToLowerInvariant()}|{voice.Trim().ToLowerInvariant()}|{cleanedText}")));
+
     public static string ComputeContentHash(string voice, string cleanedText) =>
-        Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes($"{voice.Trim().ToLowerInvariant()}|{cleanedText}")));
+        ComputeContentHash("es-es", voice, cleanedText);
 
     public static string ContentType => AudioMpegContentType;
 }
