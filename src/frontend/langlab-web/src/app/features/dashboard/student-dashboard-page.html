@@ -48,6 +48,52 @@
     <ll-dashboard-mistakes-card [targetLanguage]="activeLanguage()" />
   }
 
+  <!-- Accepted Active AI Study Plan Today's Tasks (#43 [A06]) -->
+  @if (todayStudyPlanItems().length > 0) {
+    <ll-card>
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <ll-icon name="clock" [size]="18" class="text-[var(--color-primary)]" />
+            <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+              {{ 'm4.todayStudyPlanTitle' | t }}
+            </h2>
+            @if (activeStudyPlan(); as sp) {
+              <ll-badge tone="primary">{{ sp.dailyMinutesBudget }} {{ 'progress.minShort' | t }}</ll-badge>
+            }
+          </div>
+          <ll-link to="/app/ai-plan" variant="inline">
+            <span class="text-xs">{{ 'nav.aiStudyPlan' | t }} →</span>
+          </ll-link>
+        </div>
+
+        <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          @for (item of todayStudyPlanItems(); track item.id) {
+            <div class="flex items-start justify-between gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3">
+              <div class="min-w-0 flex-1 space-y-1">
+                <ll-checkbox
+                  size="sm"
+                  [checked]="item.isCompleted"
+                  [disabled]="togglingPlanItemId() === item.id"
+                  [label]="item.title"
+                  (checkedChange)="togglePlanItem(item)"
+                />
+                <div class="flex items-center gap-2 pl-7 text-[11px] text-[var(--color-text-secondary)]">
+                  <span>{{ item.minutes }} {{ 'progress.minShort' | t }}</span>
+                  @if (item.routePath) {
+                    <a [routerLink]="item.routePath" class="font-bold text-[var(--color-primary)] hover:underline">
+                      {{ 'dashboard.continueCta' | t }}
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </ll-card>
+  }
+
   <!-- 2-Column Middle Row: Continue Learning Hero (8 cols) + Live 7-Day Activity Chart (4 cols) -->
   <div class="grid gap-5 lg:grid-cols-12 items-stretch">
     <div class="lg:col-span-8 relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#4F46E5] via-[#5B4FE9] to-[#7C3AED] text-white shadow-md grid sm:grid-cols-12 items-stretch">
