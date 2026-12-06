@@ -6,6 +6,7 @@ import {
   UiAlert,
   UiButton,
   UiCard,
+  UiCheckbox,
   UiField,
   UiIcon,
   UiInput,
@@ -15,7 +16,7 @@ import {
 
 @Component({
   selector: 'll-profile-notifications-tab',
-  imports: [TranslatePipe, UiAlert, UiButton, UiCard, UiField, UiIcon, UiInput, UiSelect],
+  imports: [TranslatePipe, UiAlert, UiButton, UiCard, UiCheckbox, UiField, UiIcon, UiInput, UiSelect],
   template: `
     <div class="space-y-5">
       @if (feedback(); as fb) {
@@ -48,35 +49,32 @@ import {
           </p>
 
           <div class="space-y-2.5">
-            <label class="flex items-center justify-between gap-3 rounded-xl border border-[var(--color-border)] p-3 cursor-pointer">
-              <span class="text-sm font-semibold text-[var(--color-text-primary)]">{{ 'reminders.emailOptIn' | t }}</span>
-              <input
-                type="checkbox"
-                [checked]="emailEnabled()"
-                (change)="emailEnabled.set($any($event.target).checked)"
-                class="h-4 w-4 accent-[var(--color-primary)]"
+            <div class="rounded-xl border border-[var(--color-border)] p-3">
+              <ll-checkbox
+                variant="switch"
+                layout="between"
+                [(checked)]="emailEnabled"
+                [label]="'reminders.emailOptIn' | t"
               />
-            </label>
+            </div>
 
-            <label class="flex items-center justify-between gap-3 rounded-xl border border-[var(--color-border)] p-3 cursor-pointer">
-              <span class="text-sm font-semibold text-[var(--color-text-primary)]">{{ 'reminders.streakRiskToggle' | t }}</span>
-              <input
-                type="checkbox"
-                [checked]="streakRiskEnabled()"
-                (change)="streakRiskEnabled.set($any($event.target).checked)"
-                class="h-4 w-4 accent-[var(--color-primary)]"
+            <div class="rounded-xl border border-[var(--color-border)] p-3">
+              <ll-checkbox
+                variant="switch"
+                layout="between"
+                [(checked)]="streakRiskEnabled"
+                [label]="'reminders.streakRiskToggle' | t"
               />
-            </label>
+            </div>
 
-            <label class="flex items-center justify-between gap-3 rounded-xl border border-[var(--color-border)] p-3 cursor-pointer">
-              <span class="text-sm font-semibold text-[var(--color-text-primary)]">{{ 'reminders.srsDueToggle' | t }}</span>
-              <input
-                type="checkbox"
-                [checked]="srsDueEnabled()"
-                (change)="srsDueEnabled.set($any($event.target).checked)"
-                class="h-4 w-4 accent-[var(--color-primary)]"
+            <div class="rounded-xl border border-[var(--color-border)] p-3">
+              <ll-checkbox
+                variant="switch"
+                layout="between"
+                [(checked)]="srsDueEnabled"
+                [label]="'reminders.srsDueToggle' | t"
               />
-            </label>
+            </div>
           </div>
 
           <div class="grid gap-3 sm:grid-cols-2">
