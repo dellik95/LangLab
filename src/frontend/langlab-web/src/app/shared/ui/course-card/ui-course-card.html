@@ -4,7 +4,7 @@
   >
     <div class="relative h-48 w-full overflow-hidden bg-[var(--color-primary-soft)]">
       <img
-        [ngSrc]="course().coverUrl || '/images/course-cover-spain.jpg'"
+        [ngSrc]="(course().coverUrl || '/images/course-cover-spain.jpg') | themeImg"
         width="440"
         height="260"
         [priority]="priority()"
@@ -85,7 +85,7 @@
     <article class="flex flex-col sm:flex-row sm:items-center gap-5 p-1.5 sm:p-2">
       <div class="relative shrink-0 overflow-hidden rounded-2xl w-full sm:w-52 h-36 bg-[var(--color-primary-soft)]">
         <img
-          [ngSrc]="course().coverUrl || '/images/course-cover-spain.jpg'"
+          [ngSrc]="(course().coverUrl || '/images/course-cover-spain.jpg') | themeImg"
           width="320"
           height="200"
           [priority]="priority()"

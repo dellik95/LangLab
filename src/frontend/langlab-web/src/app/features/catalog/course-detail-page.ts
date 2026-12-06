@@ -6,12 +6,13 @@ import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
+import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiLink, UiStateBox } from '../../shared/ui';
 import { CatalogApiService } from './catalog-api.service';
 
 @Component({
   selector: 'll-course-detail-page',
-  imports: [NgOptimizedImage, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiLink, UiStateBox],
+  imports: [NgOptimizedImage, ThemeImagePipe, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiLink, UiStateBox],
   templateUrl: './course-detail-page.html',
 })
 export class CourseDetailPage {

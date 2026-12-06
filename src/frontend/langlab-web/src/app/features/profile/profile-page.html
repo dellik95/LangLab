@@ -220,7 +220,7 @@
 
         <div class="hidden lg:block overflow-hidden rounded-3xl border border-[var(--color-border)] shadow-xs">
           <img
-            ngSrc="/images/course-cover-spain.jpg"
+            [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
             width="480"
             height="320"
             priority

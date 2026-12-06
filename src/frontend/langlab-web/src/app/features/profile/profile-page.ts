@@ -12,6 +12,7 @@ import {
 } from '../../core/profile/profile-api.service';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
+import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import { ThemeService } from '../../core/theme/theme.service';
 import {
   UiAlert,
@@ -79,6 +80,7 @@ const VALID_TABS = new Set(['account', 'learning', 'billing', 'notifications', '
     ProfileNotificationsTab,
     ProfilePrivacyTab,
     ProfileSecurityTab,
+    ThemeImagePipe,
     TranslatePipe,
     UiAlert,
     UiBadge,

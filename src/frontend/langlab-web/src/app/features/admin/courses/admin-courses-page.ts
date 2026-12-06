@@ -7,6 +7,7 @@ import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
+import { ThemeImagePipe } from '../../../core/theme/theme-image.pipe';
 import {
   BadgeTone,
   PillOption,
@@ -50,6 +51,7 @@ interface CourseFormModel {
   imports: [
     NgOptimizedImage,
     RouterLink,
+    ThemeImagePipe,
     TranslatePipe,
     UiAlert,
     UiBadge,

@@ -22,6 +22,7 @@ import {
   UserProfileDto,
 } from '../../core/profile/profile-api.service';
 import { SessionStore } from '../../core/session/session.store';
+import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import {
   TargetLanguageSelector,
   UiAlert,
@@ -45,6 +46,7 @@ const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
   selector: 'll-onboarding-page',
   imports: [
     NgOptimizedImage,
+    ThemeImagePipe,
     TranslatePipe,
     UiAlert,
     UiBadge,
