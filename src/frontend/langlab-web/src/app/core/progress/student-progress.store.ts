@@ -1,6 +1,8 @@
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { firstValueFrom } from 'rxjs';
+import { OfflineStorageService } from '../offline/offline-storage.service';
+import { SessionStore } from '../session/session.store';
 import { ProgressApiService } from './progress-api.service';
 import {
   DashboardDto,
@@ -54,56 +56,116 @@ export const StudentProgressStore = signalStore(
     activeCourses: computed(() => dashboard()?.activeCourses ?? []),
     recentActivity: computed(() => dashboard()?.recentActivity ?? []),
   })),
-  withMethods((store, api = inject(ProgressApiService)) => ({
-    async loadRewards(language?: string): Promise<void> {
-      patchState(store, { loadingRewards: true, error: null });
-      try {
-        const rewards = await firstValueFrom(api.getRewardsSummary(language));
-        patchState(store, { rewards, loadingRewards: false });
-      } catch {
-        patchState(store, { loadingRewards: false });
-      }
-    },
+  withMethods(
+    (
+      store,
+      api = inject(ProgressApiService),
+      offlineStorage = inject(OfflineStorageService),
+      sessionStore = inject(SessionStore),
+    ) => ({
+      async loadRewards(language?: string): Promise<void> {
+        const userId = sessionStore.user()?.id;
+        if (!offlineStorage.isOnline() && userId && sessionStore.hasOfflineAccess()) {
+          const cached = await offlineStorage.readDashboardSnapshot(userId);
+          if (cached) {
+            patchState(store, {
+              dashboard: store.dashboard() ?? cached,
+              rewards: cached.rewards,
+              loadingRewards: false,
+            });
+          }
+          return;
+        }
 
-    async loadDashboard(language?: string): Promise<void> {
-      patchState(store, { loadingDashboard: true, error: null });
-      try {
-        const dashboard = await firstValueFrom(api.getDashboard(language));
+        patchState(store, { loadingRewards: true, error: null });
+        try {
+          const rewards = await firstValueFrom(api.getRewardsSummary(language));
+          patchState(store, { rewards, loadingRewards: false });
+        } catch {
+          if (userId && sessionStore.hasOfflineAccess()) {
+            const cached = await offlineStorage.readDashboardSnapshot(userId);
+            if (cached) {
+              patchState(store, {
+                dashboard: store.dashboard() ?? cached,
+                rewards: cached.rewards,
+                loadingRewards: false,
+              });
+              return;
+            }
+          }
+          patchState(store, { loadingRewards: false });
+        }
+      },
+
+      async loadDashboard(language?: string): Promise<void> {
+        const userId = sessionStore.user()?.id;
+        if (!offlineStorage.isOnline() && userId && sessionStore.hasOfflineAccess()) {
+          const cached = await offlineStorage.readDashboardSnapshot(userId);
+          if (cached) {
+            patchState(store, {
+              dashboard: cached,
+              rewards: cached.rewards,
+              loadingDashboard: false,
+              error: null,
+            });
+            return;
+          }
+        }
+
+        patchState(store, { loadingDashboard: true, error: null });
+        try {
+          const dashboard = await firstValueFrom(api.getDashboard(language));
+          patchState(store, {
+            dashboard,
+            rewards: dashboard.rewards,
+            loadingDashboard: false,
+          });
+          if (userId && sessionStore.hasOfflineAccess()) {
+            void offlineStorage.saveDashboardSnapshot(userId, dashboard);
+          }
+        } catch {
+          if (userId && sessionStore.hasOfflineAccess()) {
+            const cached = await offlineStorage.readDashboardSnapshot(userId);
+            if (cached) {
+              patchState(store, {
+                dashboard: cached,
+                rewards: cached.rewards,
+                loadingDashboard: false,
+                error: null,
+              });
+              return;
+            }
+          }
+          patchState(store, {
+            loadingDashboard: false,
+            error: 'common.errorGeneric',
+          });
+        }
+      },
+
+      applyCompletionResult(result: LessonCompletionResultDto): void {
+        const current = store.rewards();
+        if (!current) {
+          return;
+        }
+
         patchState(store, {
-          dashboard,
-          rewards: dashboard.rewards,
-          loadingDashboard: false,
+          rewards: {
+            ...current,
+            totalXp: result.totalXp,
+            currentStreak: result.currentStreak,
+            longestStreak: result.longestStreak,
+            streakFreezes: result.streakFreezes,
+            completedLessonsCount: result.newlyCompleted
+              ? current.completedLessonsCount + 1
+              : current.completedLessonsCount,
+          },
         });
-      } catch {
-        patchState(store, {
-          loadingDashboard: false,
-          error: 'common.errorGeneric',
-        });
-      }
-    },
+      },
 
-    applyCompletionResult(result: LessonCompletionResultDto): void {
-      const current = store.rewards();
-      if (!current) {
-        return;
-      }
-
-      patchState(store, {
-        rewards: {
-          ...current,
-          totalXp: result.totalXp,
-          currentStreak: result.currentStreak,
-          longestStreak: result.longestStreak,
-          streakFreezes: result.streakFreezes,
-          completedLessonsCount: result.newlyCompleted
-            ? current.completedLessonsCount + 1
-            : current.completedLessonsCount,
-        },
-      });
-    },
-
-    reset(): void {
-      patchState(store, INITIAL_STATE);
-    },
-  })),
+      reset(): void {
+        patchState(store, INITIAL_STATE);
+      },
+    }),
+  ),
 );

@@ -103,6 +103,7 @@ interface SessionState {
   readonly accessToken: string | null;
   readonly user: AuthenticatedUserDto | null;
   readonly initialized: boolean;
+  readonly isOfflineSession: boolean;
 }
 
 export function sanitizeLocalReturnUrl(raw: string | null | undefined, fallback: string): string {
@@ -128,8 +129,9 @@ export const SessionStore = signalStore(
     accessToken: null,
     user: null,
     initialized: false,
+    isOfflineSession: false,
   }),
-  withComputed(({ accessToken, user }) => {
+  withComputed(({ accessToken, user, isOfflineSession }) => {
     const isAdmin = computed(() =>
       Boolean(user()?.roles.some((r) => r.toLowerCase() === IDENTITY_ROLES.administrator.toLowerCase())),
     );
@@ -152,7 +154,7 @@ export const SessionStore = signalStore(
     });
 
     return {
-      isAuthenticated: computed(() => Boolean(accessToken() && user())),
+      isAuthenticated: computed(() => Boolean(user() && (accessToken() || isOfflineSession()))),
       isAdmin,
       isStaff,
       canEditContent,
@@ -163,6 +165,9 @@ export const SessionStore = signalStore(
       planCode,
       isPremiumOrHigher: computed(
         () => isAdmin() || planCode() === PLAN_CODES.premium || planCode() === PLAN_CODES.team,
+      ),
+      hasOfflineAccess: computed(() =>
+        resolveEntitlement(user(), isAdmin(), ENTITLEMENT_KEYS.mobileOffline),
       ),
       hasAnyAiEntitlement: computed(() => {
         const currentUser = user();
@@ -196,6 +201,15 @@ export const SessionStore = signalStore(
         accessToken: session.accessToken,
         user: session.user,
         initialized: true,
+        isOfflineSession: false,
+      });
+    },
+    setOfflineSession(user: AuthenticatedUserDto): void {
+      patchState(store, {
+        accessToken: null,
+        user,
+        initialized: true,
+        isOfflineSession: true,
       });
     },
     updateUser(user: AuthenticatedUserDto): void {
@@ -206,6 +220,7 @@ export const SessionStore = signalStore(
         accessToken: null,
         user: null,
         initialized: true,
+        isOfflineSession: false,
       });
     },
     markInitialized(): void {
