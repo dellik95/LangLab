@@ -7,17 +7,28 @@ import { UiThemeValue } from '../profile/profile-api.service';
 export class ThemeService {
   private readonly documentRef = inject(DOCUMENT);
   private readonly themeSignal = signal<UiThemeValue>(this.readInitialTheme());
+  private readonly systemPrefersDark = signal<boolean>(this.readSystemPrefersDark());
 
   readonly theme = this.themeSignal.asReadonly();
   readonly resolvedTheme = computed<'light' | 'dark'>(() => {
     const current = this.themeSignal();
     if (current === 'System') {
-      return this.prefersDark() ? 'dark' : 'light';
+      return this.systemPrefersDark() ? 'dark' : 'light';
     }
     return current === 'Dark' ? 'dark' : 'light';
   });
 
+  readonly isDark = computed(() => this.resolvedTheme() === 'dark');
+
   constructor() {
+    if (typeof globalThis.matchMedia === 'function') {
+      const mql = globalThis.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = (event: MediaQueryListEvent) => this.systemPrefersDark.set(event.matches);
+      if (typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', onChange);
+      }
+    }
+
     effect(() => {
       const resolved = this.resolvedTheme();
       this.documentRef.documentElement.setAttribute('data-theme', resolved);
@@ -48,7 +59,7 @@ export class ThemeService {
     return raw === 'Dark' || raw === 'Light' ? raw : 'System';
   }
 
-  private prefersDark(): boolean {
+  private readSystemPrefersDark(): boolean {
     return (
       typeof globalThis.matchMedia === 'function' &&
       globalThis.matchMedia('(prefers-color-scheme: dark)').matches

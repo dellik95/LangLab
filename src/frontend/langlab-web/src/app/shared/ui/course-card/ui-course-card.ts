@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { ThemeImagePipe } from '../../../core/theme/theme-image.pipe';
 import { BadgeTone, UiBadge } from '../badge/ui-badge';
 import { UiCard } from '../card/ui-card';
 import { UiIcon } from '../icon/ui-icon';
@@ -22,7 +23,7 @@ export interface CourseCardData {
 
 @Component({
   selector: 'll-course-card',
-  imports: [NgOptimizedImage, RouterLink, TranslatePipe, UiBadge, UiCard, UiIcon, UiLink],
+  imports: [NgOptimizedImage, RouterLink, ThemeImagePipe, TranslatePipe, UiBadge, UiCard, UiIcon, UiLink],
   templateUrl: './ui-course-card.html',
 })
 export class UiCourseCard {
