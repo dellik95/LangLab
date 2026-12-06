@@ -139,6 +139,8 @@ app.MapAdminExerciseEndpoints();
 app.MapAdminMediaEndpoints();
 app.MapAdminContentOpsEndpoints();
 app.MapAdminCourseStudioEndpoints();
+app.MapAdminTaxonomyEndpoints();
+app.MapAiRagWorkflowEndpoints();
 app.MapBillingEndpoints();
 app.MapNotificationEndpoints();
 app.MapPublicDemoEndpoints();

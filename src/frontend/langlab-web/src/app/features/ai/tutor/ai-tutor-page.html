@@ -63,7 +63,8 @@
       </div>
     </ll-ai-tools-nav>
 
-    <!-- Main Crisp Chat Card (matches ai-tutor-uk.png & ai-tutor-en.png) -->
+    <!-- Main Crisp Chat Card + RAG 2-Step Workflow Panel -->
+    <div class="space-y-5">
     <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-xs flex flex-col min-h-[640px] relative">
       <!-- Card Header -->
       <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)]/70 px-6 py-5">
@@ -468,6 +469,9 @@
           }
         </form>
       </div>
+    </div>
+
+    <ll-ai-rag-workflow-panel />
     </div>
   </div>
 </section>

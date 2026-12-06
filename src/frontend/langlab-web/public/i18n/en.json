@@ -29,7 +29,8 @@
     "errorConflict": "This record was modified by another user. Reload and try again.",
     "errorRateLimited": "Too many attempts. Wait {{seconds}}s and try again.",
     "skipToContent": "Skip to main content",
-    "languageSwitcherLabel": "Interface language"
+    "languageSwitcherLabel": "Interface language",
+    "add": "Add"
   },
   "nav": {
     "home": "Home",
@@ -65,7 +66,9 @@
     "adminAi": "AI Agents",
     "adminSettings": "System Settings",
     "tryDemo": "Try Demo",
-    "adminAiCourseStudio": "AI Course Studio"
+    "adminAiCourseStudio": "AI Course Studio",
+    "aiStudyPlan": "Study Plan",
+    "aiGenerator": "Exercise Generator"
   },
   "landing": {
     "badge": "Launching with Spanish (ES) · UK / EN Interface",
@@ -720,7 +723,8 @@
     "modeDesc_errorcorrection": "Spot and fix the grammatical mistake in the sentence.",
     "modeDesc_freewriting": "Write an open response and receive AI rubric feedback.",
     "modeDesc_roleplayprompt": "Respond naturally to a realistic dialogue prompt with AI feedback.",
-    "modeDesc_spokenresponse": "Practice spoken delivery with voice or text and AI feedback."
+    "modeDesc_spokenresponse": "Practice spoken delivery with voice or text and AI feedback.",
+    "exercisesUnit": "exercises"
   },
   "path": {
     "title": "My Learning Path",
@@ -1377,5 +1381,27 @@
     "addLineBtn": "Add Line",
     "practiceSectionTitle": "Interactive Practice",
     "readingWordsLabel": "Reading practice words (comma-separated)"
+  },
+  "m4": {
+    "categoriesTitle": "Course Categories",
+    "categoryNamePlaceholder": "New category (e.g. Travel)",
+    "tagsTitle": "Content Tags",
+    "tagNamePlaceholder": "New tag (e.g. Dialogues)",
+    "courseTaxonomyTitle": "Course Category & Tag Assignment",
+    "localizationTitle": "Content Localization & Fallback",
+    "localizationSubtitle": "Edit localized course and lesson copy per instruction locale (uk, en, pl, de). Empty fields automatically fall back to the base language.",
+    "ragWorkflowTitle": "Deep Explanation + Practice (RAG)",
+    "ragWorkflowSubtitle": "Two-step AI agent retrieves published lessons, cites sources in the explanation, and generates a tailored mini practice set.",
+    "ragWorkflowPlaceholder": "Enter a topic or question (e.g. ser vs estar)",
+    "ragRunWorkflowBtn": "Explain & Practice",
+    "ragCitedSources": "Cited LangLab Lesson Sources",
+    "ragStep2Ready": "Step 2 complete: generated personal practice set",
+    "ragActiveChunksKpi": "Active RAG Chunks",
+    "ragIndexedLessonsKpi": "Indexed Lessons",
+    "ragArchivedChunksKpi": "Archived Chunks",
+    "ragAdminTitle": "AI Knowledge Index (RAG)",
+    "ragAdminSubtitle": "Synchronizes published lessons into the retrieval index and deactivates archived revisions.",
+    "ragReindexBtn": "Reindex Lessons",
+    "todayStudyPlanTitle": "Your Study Plan for Today"
   }
 }

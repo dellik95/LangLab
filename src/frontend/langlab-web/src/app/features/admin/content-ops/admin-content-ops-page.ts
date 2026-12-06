@@ -20,10 +20,12 @@ import {
 } from '../../../shared/ui';
 import { AdminCmsApiService, ContentImportResultDto, ContentIssueReportDto } from '../admin-cms-api.service';
 import { AdminCoursesApiService } from '../courses/admin-courses-api.service';
+import { AdminTaxonomyTabComponent } from './admin-taxonomy-tab';
 
 @Component({
   selector: 'll-admin-content-ops-page',
   imports: [
+    AdminTaxonomyTabComponent,
     DatePipe,
     RouterLink,
     TranslatePipe,
@@ -283,6 +285,10 @@ import { AdminCoursesApiService } from '../courses/admin-courses-api.service';
           </div>
         </ll-card>
       }
+      <!-- TAB 4: CONTENT TAXONOMY & LOCALIZATION (#85 [H02]) -->
+      @if (activeTab() === 'taxonomy') {
+        <ll-admin-taxonomy-tab />
+      }
     </section>
   `,
 })
@@ -302,6 +308,7 @@ export class AdminContentOpsPage {
 
   protected readonly tabs: readonly UiTabItem[] = [
     { id: 'qa', label: 'QA та скарги', iconName: 'flag' },
+    { id: 'taxonomy', label: 'Таксономія і переклади', iconName: 'folder' },
     { id: 'import', label: 'Імпорт курсів', iconName: 'upload' },
     { id: 'export', label: 'Експорт JSON', iconName: 'download' },
   ];

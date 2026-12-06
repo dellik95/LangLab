@@ -25,6 +25,7 @@ import {
   UiSpeakButton,
   UiStateBox,
 } from '../../../shared/ui';
+import { AiRagWorkflowPanelComponent } from '../components/ai-rag-workflow-panel';
 import { AiToolsNav } from '../components/ai-tools-nav';
 
 const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as const;
@@ -32,6 +33,7 @@ const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as 
 @Component({
   selector: 'll-ai-tutor-page',
   imports: [
+    AiRagWorkflowPanelComponent,
     AiToolsNav,
     DatePipe,
     TranslatePipe,

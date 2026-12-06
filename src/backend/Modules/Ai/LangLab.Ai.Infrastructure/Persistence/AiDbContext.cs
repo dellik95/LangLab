@@ -25,6 +25,8 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
     public DbSet<StudyPlan> StudyPlans => Set<StudyPlan>();
     public DbSet<StudyPlanItem> StudyPlanItems => Set<StudyPlanItem>();
     public DbSet<SpeechAttempt> SpeechAttempts => Set<SpeechAttempt>();
+    public DbSet<KnowledgeChunk> KnowledgeChunks => Set<KnowledgeChunk>();
+    public DbSet<AgentWorkflowRun> AgentWorkflowRuns => Set<AgentWorkflowRun>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
@@ -340,6 +342,40 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
 
             entity.HasIndex(x => new { x.OwnerUserId, x.CreatedAtUtc });
             entity.HasIndex(x => new { x.ExpiresAtUtc, x.AudioDeletedAtUtc });
+        });
+
+        modelBuilder.Entity<KnowledgeChunk>(entity =>
+        {
+            entity.ToTable("KnowledgeChunks");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.Visibility).HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Title).HasMaxLength(300).IsRequired();
+            entity.Property(x => x.ContentText).IsRequired();
+            entity.Property(x => x.TextHash).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.EmbeddingModel).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.TokensJson).IsRequired();
+
+            entity.HasIndex(x => new { x.TargetLanguage, x.IsActive, x.Visibility });
+            entity.HasIndex(x => new { x.LessonId, x.IsActive });
+            entity.HasIndex(x => x.TextHash);
+        });
+
+        modelBuilder.Entity<AgentWorkflowRun>(entity =>
+        {
+            entity.ToTable("AgentWorkflowRuns");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.RequestId).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.WorkflowKind).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.Status).HasMaxLength(24).IsRequired();
+            entity.Property(x => x.StepsJson).IsRequired();
+            entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength).IsRequired();
+
+            entity.HasIndex(x => new { x.UserId, x.CreatedAtUtc });
+            entity.HasIndex(x => x.TraceId);
         });
 
         modelBuilder.ConfigureOutboxTables(AiSchema.Name);
