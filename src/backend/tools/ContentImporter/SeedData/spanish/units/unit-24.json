@@ -1,0 +1,412 @@
+{
+  "number": 24,
+  "place": "Cáceres, España",
+  "image": "cities/caceres.webp",
+  "title": "Haber, estar чи ser?",
+  "intro": "Розрізняй наявність, розташування й опис, а також поясни, де відбувається подія.",
+  "blocks": [
+    {
+      "title": "Hay — що є в певному місці",
+      "notes": [
+        "Hay називає наявність або вводить предмет уперше. Форма однакова з іменником в однині й множині. Після hay природні un, una, числа, неозначена кількість або іменник без артикля."
+      ],
+      "examples": [
+        [
+          "Hay una biblioteca en mi calle.",
+          "На моїй вулиці є бібліотека.",
+          "ай у́на біблйоте́ка ен мі ка́йе",
+          "aj ˈuna bibljoˈteka en mi ˈkaʝe"
+        ],
+        [
+          "Hay tres sillas en la sala.",
+          "У залі є три стільці.",
+          "ай трес сі́йас ен ла са́ла",
+          "aj tɾes ˈsiʝas en la ˈsala"
+        ],
+        [
+          "¿Hay agua?",
+          "Є вода?",
+          "ай а́ґуа",
+          "aj ˈaɡwa"
+        ],
+        [
+          "No hay entradas.",
+          "Квитків немає.",
+          "но ай ентра́дас",
+          "no aj enˈtɾadas"
+        ],
+        [
+          "¿Qué hay en la caja?",
+          "Що в коробці?",
+          "ке ай ен ла ка́ха",
+          "ke aj en la ˈkaxa"
+        ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Функція",
+            "Артикль / Маркер",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "HAY (haber)",
+              "Наявність нового об’єкта",
+              "un, una, dos, muchos (без el/la)",
+              "Hay dos plazas cerca del hotel."
+            ],
+            [
+              "ESTAR",
+              "Де лежить/стоїть + стан",
+              "el, la, mi, este + прикметник стану",
+              "El hotel está cerca y estamos contentos."
+            ],
+            [
+              "SER",
+              "Опис, професія + місце ПОДІЇ",
+              "сутність / ідентичність / evento",
+              "La fiesta es en el jardín y es genial."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Три кити іспанської: HAY vs ESTAR vs SER (місце події!)",
+        "body": "Увага на тонкість рівня A2: фізичне розташування будівлі — ESTAR («El teatro está en el centro»), але місце проведення ПОДІЇ (концерт, вечірка, зустріч) — завжди SER («El concierto es en el teatro»)!"
+      }
+    },
+    {
+      "title": "Estar — де предмет і в якому він стані",
+      "notes": [
+        "Коли об’єкт уже відомий, для його розташування вживай estar і узгоджуй форму з підметом. Стан також часто передає estar + прикметник. Постійне місце розташування міста теж вимагає estar."
+      ],
+      "examples": [
+        [
+          "La biblioteca está en mi calle.",
+          "Бібліотека розташована на моїй вулиці.",
+          "ла біблйоте́ка еста́ ен мі ка́йе",
+          "la bibljoˈteka esˈta en mi ˈkaʝe"
+        ],
+        [
+          "Las sillas están junto a la puerta.",
+          "Стільці стоять біля дверей.",
+          "лас сі́йас еста́н ху́нто а ла пуе́рта",
+          "las ˈsiʝas esˈtan ˈxunto a la ˈpweɾta"
+        ],
+        [
+          "Madrid está en España.",
+          "Мадрид розташований в Іспанії.",
+          "мадрі́д еста́ ен еспа́ня",
+          "maˈdɾid esˈta en esˈpaɲa"
+        ],
+        [
+          "La ventana está abierta.",
+          "Вікно відчинене.",
+          "ла бента́на еста́ абйе́рта",
+          "la benˈtana esˈta aˈbjeɾta"
+        ],
+        [
+          "Estamos cansados.",
+          "Ми втомлені.",
+          "еста́мос канса́дос",
+          "esˈtamos kanˈsados"
+        ]
+      ]
+    },
+    {
+      "title": "Ser — що це, яке воно і де подія",
+      "notes": [
+        "Ser уживають для ідентифікації, походження, професії, складу, характеристики. Час і місце проведення події теж часто вводить ser. Думай про функцію вислову. Пара es aburrido та está aburrido показує, як змінюється значення."
+      ],
+      "examples": [
+        [
+          "Es una biblioteca pública.",
+          "Це публічна бібліотека.",
+          "ес у́на біблйоте́ка пу́бліка",
+          "es ˈuna bibljoˈteka ˈpublika"
+        ],
+        [
+          "La mesa es de madera.",
+          "Стіл дерев’яний.",
+          "ла ме́са ес де маде́ра",
+          "la ˈmesa es de maˈdeɾa"
+        ],
+        [
+          "El concierto es en la plaza.",
+          "Концерт відбудеться на площі.",
+          "ел консйе́рто ес ен ла пла́са",
+          "el konˈθjeɾto es en la ˈplaθa"
+        ],
+        [
+          "La cita es a las cuatro.",
+          "Зустріч о четвертій.",
+          "ла сі́та ес а лас куа́тро",
+          "la ˈθita es a las ˈkwatɾo"
+        ],
+        [
+          "El libro es aburrido.",
+          "Книжка нудна.",
+          "ел лі́бро ес абуррі́до",
+          "el ˈlibɾo es abuˈrido"
+        ],
+        [
+          "El niño está aburrido.",
+          "Хлопчику нудно.",
+          "ел ні́ньо еста́ абуррі́до",
+          "el ˈniɲo esˈta abuˈrido"
+        ]
+      ]
+    },
+    {
+      "title": "Одна ситуація — три запитання",
+      "notes": [
+        "Уяви районну святкову програму. Запитай спочатку про наявність заходу, потім про місце його проведення й про розташування самої площі. Поміняй concierto на exposición."
+      ],
+      "examples": [
+        [
+          "¿Hay un concierto hoy?",
+          "Сьогодні є концерт?",
+          "ай ун консйе́рто ой",
+          "aj un konˈθjeɾto oj"
+        ],
+        [
+          "Sí, el concierto es en la plaza.",
+          "Так, концерт відбудеться на площі.",
+          "сі ел консйе́рто ес ен ла пла́са",
+          "si el konˈθjeɾto es en la ˈplaθa"
+        ],
+        [
+          "¿Dónde está la plaza?",
+          "Де розташована площа?",
+          "до́нде еста́ ла пла́са",
+          "ˈdonde esˈta la ˈplaθa"
+        ],
+        [
+          "Está detrás del mercado.",
+          "Вона за ринком.",
+          "еста́ детра́с дел мерка́до",
+          "esˈta deˈtɾas del meɾˈkado"
+        ],
+        [
+          "¿Hay una exposición mañana?",
+          "Завтра є виставка?",
+          "ай у́на експосісйо́н маня́на",
+          "aj ˈuna eksposiˈθjon maˈɲana"
+        ],
+        [
+          "Sí, es en el museo.",
+          "Так, вона відбудеться в музеї.",
+          "сі ес ен ел мусе́о",
+          "si es en el muˈseo"
+        ]
+      ],
+      "kind": "dialogue",
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Hay un concierto hoy?",
+          "translation": "Сьогодні є концерт?",
+          "note": "ай ун консйе́рто ой"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Sí, el concierto es en la plaza.",
+          "translation": "Так, концерт відбудеться на площі.",
+          "note": "сі ел консйе́рто ес ен ла пла́са"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Dónde está la plaza?",
+          "translation": "Де розташована площа?",
+          "note": "до́нде еста́ ла пла́са"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Está detrás del mercado.",
+          "translation": "Вона за ринком.",
+          "note": "еста́ детра́с дел мерка́до"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Hay una exposición mañana?",
+          "translation": "Завтра є виставка?",
+          "note": "ай у́на експосісйо́н маня́на"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Sí, es en el museo.",
+          "translation": "Так, вона відбудеться в музеї.",
+          "note": "сі ес ен ел мусе́о"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Запитай про наявність місць.",
+      "options": [
+        "¿Hay sitios libres?",
+        "¿Son sitios libres?",
+        "¿Están los sitios en casa?"
+      ],
+      "answer": 0,
+      "why": "Hay вводить вільні місця як нову інформацію."
+    },
+    {
+      "prompt": "Доповни «Las entradas … en mi bolso».",
+      "options": [
+        "hay",
+        "están",
+        "son"
+      ],
+      "answer": 1,
+      "why": "Відомі квитки перебувають у певному місці, тому están."
+    },
+    {
+      "prompt": "Як спитати про місце проведення концерту?",
+      "options": [
+        "¿Qué hay en el concierto?",
+        "¿Cómo es el concierto?",
+        "¿Dónde es el concierto?"
+      ],
+      "answer": 2,
+      "why": "Для місця проведення події типове ser."
+    },
+    {
+      "prompt": "Яка фраза описує теперішню втому?",
+      "options": [
+        "Estamos cansados.",
+        "Somos médicos.",
+        "Hay cansancio en el texto."
+      ],
+      "answer": 0,
+      "why": "Estar + cansados передає стан людей."
+    },
+    {
+      "prompt": "Як сказати, що на столі дві книжки?",
+      "options": [
+        "Han dos libros en la mesa.",
+        "Hay dos libros en la mesa.",
+        "Está dos libros en la mesa."
+      ],
+      "answer": 1,
+      "why": "Для екзистенційного haber в presente вживай hay і з множиною."
+    }
+  ],
+  "mission": {
+    "title": "Пояснення про район",
+    "prompt": "Уведи в розмову нову будівлю, поясни, де вона стоїть, і скажи, що це за місце. Потім розкажи, де відбудеться подія.",
+    "criteria": [
+      "Для нового об’єкта використано hay, а для його розташування — estar.",
+      "Назву або характеристику об’єкта й місце проведення події перевірено окремо."
+    ]
+  },
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "reviewLists": [
+    {
+      "title": "Ключові фрази й форми уроку",
+      "items": [
+        {
+          "term": "Hay una biblioteca en mi calle.",
+          "meaning": "На моїй вулиці є бібліотека."
+        },
+        {
+          "term": "Hay tres sillas en la sala.",
+          "meaning": "У залі є три стільці."
+        },
+        {
+          "term": "¿Hay agua?",
+          "meaning": "Є вода?"
+        },
+        {
+          "term": "No hay entradas.",
+          "meaning": "Квитків немає."
+        },
+        {
+          "term": "¿Qué hay en la caja?",
+          "meaning": "Що в коробці?"
+        },
+        {
+          "term": "La biblioteca está en mi calle.",
+          "meaning": "Бібліотека розташована на моїй вулиці."
+        },
+        {
+          "term": "Las sillas están junto a la puerta.",
+          "meaning": "Стільці стоять біля дверей."
+        },
+        {
+          "term": "Madrid está en España.",
+          "meaning": "Мадрид розташований в Іспанії."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "Hay una biblioteca en mi calle.",
+      "Hay tres sillas en la sala.",
+      "¿Hay agua?",
+      "No hay entradas.",
+      "¿Qué hay en la caja?",
+      "La biblioteca está en mi calle.",
+      "Las sillas están junto a la puerta.",
+      "Madrid está en España.",
+      "La ventana está abierta.",
+      "Estamos cansados.",
+      "Es una biblioteca pública.",
+      "La mesa es de madera."
+    ],
+    "gaps": [
+      {
+        "prompt": "¿___ sitios libres en la terraza? (наявність)",
+        "solution": "Hay"
+      },
+      {
+        "prompt": "Mis entradas ___ dentro de la mochila. (розташування)",
+        "solution": "están"
+      },
+      {
+        "prompt": "¿Dónde ___ la fiesta de cumpleaños esta noche? (місце події — ser)",
+        "solution": "es"
+      },
+      {
+        "prompt": "Hoy nosotros ___ muy cansados después del viaje. (стан — estar)",
+        "solution": "estamos"
+      },
+      {
+        "prompt": "Cáceres ___ una ciudad histórica preciosa. (сутність — ser)",
+        "solution": "es"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "На моїй вулиці є бібліотека.",
+        "solution": "Hay una biblioteca en mi calle."
+      },
+      {
+        "prompt": "У залі є три стільці.",
+        "solution": "Hay tres sillas en la sala."
+      },
+      {
+        "prompt": "Є вода?",
+        "solution": "¿Hay agua?"
+      },
+      {
+        "prompt": "Квитків немає.",
+        "solution": "No hay entradas."
+      },
+      {
+        "prompt": "Що в коробці?",
+        "solution": "¿Qué hay en la caja?"
+      },
+      {
+        "prompt": "Бібліотека розташована на моїй вулиці.",
+        "solution": "La biblioteca está en mi calle."
+      }
+    ]
+  }
+}

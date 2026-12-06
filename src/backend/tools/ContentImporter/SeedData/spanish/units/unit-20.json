@@ -1,0 +1,395 @@
+{
+  "number": 20,
+  "place": "León, España",
+  "image": "cities/leon.webp",
+  "title": "Хто що робить? Підмет і присудок",
+  "intro": "Умій знайти виконавця дії, узгодити з ним дієслово й прочитати речення з незвичним порядком слів.",
+  "blocks": [
+    {
+      "title": "Знайди особову форму",
+      "notes": [
+        "Почни з дієслова, яке виражає особу й число. Постав питання «хто або що перебуває в цьому стані чи виконує дію?». Це допоможе знайти підмет. Присудок може містити кілька слів, як у va a estudiar."
+      ],
+      "examples": [
+        [
+          "Ana trabaja.",
+          "Ана працює.",
+          "а́на траба́ха",
+          "ˈana tɾaˈbaxa"
+        ],
+        [
+          "Los vecinos descansan.",
+          "Сусіди відпочивають.",
+          "лос бесі́нос деска́нсан",
+          "los beˈθinos desˈkansan"
+        ],
+        [
+          "Mi hermano va a estudiar.",
+          "Мій брат збирається вчитися.",
+          "мі ерма́но ба а естудйа́р",
+          "mi eɾˈmano ba a estuˈdjaɾ"
+        ],
+        [
+          "La puerta está abierta.",
+          "Двері відчинені.",
+          "ла пуе́рта еста́ абйе́рта",
+          "la ˈpweɾta esˈta aˈbjeɾta"
+        ],
+        [
+          "Mis amigas son médicas.",
+          "Мої подруги — лікарки.",
+          "міс амі́ґас сон ме́дікас",
+          "mis aˈmiɡas son ˈmedikas"
+        ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип речення",
+            "Приклад",
+            "Як визначити підмет"
+          ],
+          "rows": [
+            [
+              "Опущений підмет",
+              "Llegamos a las ocho.",
+              "Закінчення -amos → nosotros"
+            ],
+            [
+              "Інверсія (підмет у кінці)",
+              "Mañana llegan mis amigos.",
+              "Множина llegan узгоджується з mis amigos"
+            ],
+            [
+              "Ввічливе usted / ustedes",
+              "Usted prepara / Ustedes preparan.",
+              "Граматично 3-тя особа однини / множини"
+            ],
+            [
+              "Безособові речення",
+              "Hay tres sillas. / Llueve mucho.",
+              "Немає підмета; hay незмінне!"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Вільний порядок слів — шукай узгодження з дієсловом!",
+        "body": "В іспанській підмет часто стоїть ПІСЛЯ дієслова («Hoy llegan mis padres», «Me encantan estos libros»). Завжди дивись на закінчення дієслова, щоб точно знати, хто виконує дію."
+      }
+    },
+    {
+      "title": "Особа та число",
+      "notes": [
+        "Замінюй підмет займенником, щоб підібрати закінчення. Група, до якої входить мовець, потребує форми nosotros. Usted та ustedes граматично поєднуються з третьою особою, хоча звертаємося до співрозмовника."
+      ],
+      "examples": [
+        [
+          "Yo preparo la cena.",
+          "Я готую вечерю.",
+          "йо препа́ро ла се́на",
+          "ʝo pɾeˈpaɾo la ˈθena"
+        ],
+        [
+          "Tú preparas la cena.",
+          "Ти готуєш вечерю.",
+          "ту препа́рас ла се́на",
+          "tu pɾeˈpaɾas la ˈθena"
+        ],
+        [
+          "Usted prepara la cena.",
+          "Ви готуєте вечерю. (до однієї людини)",
+          "усте́д препа́ра ла се́на",
+          "usˈted pɾeˈpaɾa la ˈθena"
+        ],
+        [
+          "Ana y yo preparamos la cena.",
+          "Ана і я готуємо вечерю.",
+          "а́на і йо препара́мос ла се́на",
+          "ˈana i ʝo pɾepaˈɾamos la ˈθena"
+        ],
+        [
+          "Los niños preparan la cena.",
+          "Діти готують вечерю.",
+          "лос ні́ньос препа́ран ла се́на",
+          "los ˈniɲos pɾeˈpaɾan la ˈθena"
+        ]
+      ]
+    },
+    {
+      "title": "Невидимий підмет і порядок слів",
+      "notes": [
+        "Особу часто можна відновити із закінчення, тож займенник пропускають. Підмет також може стояти після дієслова. В іспанській для безособових явищ або hay підмета немає. У зміненому порядку шукай узгодження, а не перше слово."
+      ],
+      "examples": [
+        [
+          "Llegamos tarde.",
+          "Ми запізнюємося.",
+          "йеґа́мос та́рде",
+          "ʝeˈɡamos ˈtaɾde"
+        ],
+        [
+          "Hoy llegan mis padres.",
+          "Сьогодні приїжджають мої батьки.",
+          "ой йе́ґан міс па́дрес",
+          "oj ˈʝeɡan mis ˈpadɾes"
+        ],
+        [
+          "Entran dos alumnas.",
+          "Заходять дві учениці.",
+          "е́нтран дос алу́мнас",
+          "ˈentɾan dos aˈlumnas"
+        ],
+        [
+          "Llueve mucho.",
+          "Іде сильний дощ.",
+          "йуе́бе му́чо",
+          "ˈʝwebe ˈmutʃo"
+        ],
+        [
+          "Hay dos sillas.",
+          "Є два стільці.",
+          "ай дос сі́йас",
+          "aj dos ˈsiʝas"
+        ]
+      ]
+    },
+    {
+      "title": "Перебудуй повідомлення",
+      "notes": [
+        "Прочитай «La profesora ayuda al alumno». Допомагає викладачка, отримує допомогу учень. Поміняй ролі та узгодь дієслово. Особовий додаток часто вводить a, а перед el виходить al."
+      ],
+      "examples": [
+        [
+          "La profesora ayuda al alumno.",
+          "Викладачка допомагає учневі.",
+          "ла професо́ра айу́да ал алу́мно",
+          "la pɾofeˈsoɾa aˈʝuda al aˈlumno"
+        ],
+        [
+          "El alumno ayuda a la profesora.",
+          "Учень допомагає викладачці.",
+          "ел алу́мно айу́да а ла професо́ра",
+          "el aˈlumno aˈʝuda a la pɾofeˈsoɾa"
+        ],
+        [
+          "Los alumnos ayudan a la profesora.",
+          "Учні допомагають викладачці.",
+          "лос алу́мнос айу́дан а ла професо́ра",
+          "los aˈlumnos aˈʝudan a la pɾofeˈsoɾa"
+        ],
+        [
+          "¿Quién ayuda a la profesora?",
+          "Хто допомагає викладачці?",
+          "кйен айу́да а ла професо́ра",
+          "kjen aˈʝuda a la pɾofeˈsoɾa"
+        ],
+        [
+          "La ayudan los alumnos.",
+          "Їй допомагають учні.",
+          "ла айу́дан лос алу́мнос",
+          "la aˈʝudan los aˈlumnos"
+        ]
+      ],
+      "kind": "dialogue",
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "La profesora ayuda al alumno.",
+          "translation": "Викладачка допомагає учневі.",
+          "note": "ла професо́ра айу́да ал алу́мно"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "El alumno ayuda a la profesora.",
+          "translation": "Учень допомагає викладачці.",
+          "note": "ел алу́мно айу́да а ла професо́ра"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Los alumnos ayudan a la profesora.",
+          "translation": "Учні допомагають викладачці.",
+          "note": "лос алу́мнос айу́дан а ла професо́ра"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Quién ayuda a la profesora?",
+          "translation": "Хто допомагає викладачці?",
+          "note": "кйен айу́да а ла професо́ра"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "La ayudan los alumnos.",
+          "translation": "Їй допомагають учні.",
+          "note": "ла айу́дан лос алу́мнос"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Знайди підмет у «Hoy llegan mis padres».",
+      "options": [
+        "hoy",
+        "llegan",
+        "mis padres"
+      ],
+      "answer": 2,
+      "why": "Батьки виконують дію й узгоджуються з llegan у множині."
+    },
+    {
+      "prompt": "Доповни «Luis y yo … en casa».",
+      "options": [
+        "comemos",
+        "comen",
+        "como"
+      ],
+      "answer": 0,
+      "why": "Мовець разом із Луїсом утворюють nosotros."
+    },
+    {
+      "prompt": "Чому у «Llegamos tarde» можна опустити nosotros?",
+      "options": [
+        "Tarde є підметом.",
+        "Закінчення показує першу особу множини.",
+        "Дієслово безособове."
+      ],
+      "answer": 1,
+      "why": "Форма llegamos дозволяє відновити особу."
+    },
+    {
+      "prompt": "З якою формою поєднати usted?",
+      "options": [
+        "preparas",
+        "preparáis",
+        "prepara"
+      ],
+      "answer": 2,
+      "why": "Ввічливе usted граматично вимагає третьої особи однини."
+    },
+    {
+      "prompt": "Яке речення безособове?",
+      "options": [
+        "Hay dos sillas.",
+        "Mis padres llegan.",
+        "La puerta está abierta."
+      ],
+      "answer": 0,
+      "why": "Екзистенційне hay залишається в однині й не має підмета."
+    }
+  ],
+  "mission": {
+    "title": "Хто що робить?",
+    "prompt": "Напиши речення про одну людину й про групу. Підкресли особову форму дієслова, визнач підмет і перепиши один приклад із пропущеним займенником.",
+    "criteria": [
+      "Зміна числа підмета відображена у формі присудка.",
+      "Після пропуску займенника читач може відновити особу за формою чи контекстом."
+    ]
+  },
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "reviewLists": [
+    {
+      "title": "Ключові фрази й форми уроку",
+      "items": [
+        {
+          "term": "Ana trabaja.",
+          "meaning": "Ана працює."
+        },
+        {
+          "term": "Los vecinos descansan.",
+          "meaning": "Сусіди відпочивають."
+        },
+        {
+          "term": "Mi hermano va a estudiar.",
+          "meaning": "Мій брат збирається вчитися."
+        },
+        {
+          "term": "La puerta está abierta.",
+          "meaning": "Двері відчинені."
+        },
+        {
+          "term": "Mis amigas son médicas.",
+          "meaning": "Мої подруги — лікарки."
+        },
+        {
+          "term": "Yo preparo la cena.",
+          "meaning": "Я готую вечерю."
+        },
+        {
+          "term": "Tú preparas la cena.",
+          "meaning": "Ти готуєш вечерю."
+        },
+        {
+          "term": "Usted prepara la cena.",
+          "meaning": "Ви готуєте вечерю. (до однієї людини)"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "Ana trabaja.",
+      "Los vecinos descansan.",
+      "Mi hermano va a estudiar.",
+      "La puerta está abierta.",
+      "Mis amigas son médicas.",
+      "Yo preparo la cena.",
+      "Tú preparas la cena.",
+      "Usted prepara la cena.",
+      "Ana y yo preparamos la cena.",
+      "Los niños preparan la cena.",
+      "Llegamos tarde.",
+      "Hoy llegan mis padres."
+    ],
+    "gaps": [
+      {
+        "prompt": "Mi hermano y yo ___ español juntos. (estudiar — nosotros)",
+        "solution": "estudiamos"
+      },
+      {
+        "prompt": "Hoy ___ mis padres desde Valencia. (приїжджають — llegar, множина)",
+        "solution": "llegan"
+      },
+      {
+        "prompt": "En esta sala ___ veinte sillas libres. (безособове «є»)",
+        "solution": "hay"
+      },
+      {
+        "prompt": "¿Usted ___ café o té? (preferir — 3-тя ос. одн.)",
+        "solution": "prefiere"
+      },
+      {
+        "prompt": "En verano ___ mucho sol en Andalucía. (безособова погода)",
+        "solution": "hace"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ана працює.",
+        "solution": "Ana trabaja."
+      },
+      {
+        "prompt": "Сусіди відпочивають.",
+        "solution": "Los vecinos descansan."
+      },
+      {
+        "prompt": "Мій брат збирається вчитися.",
+        "solution": "Mi hermano va a estudiar."
+      },
+      {
+        "prompt": "Двері відчинені.",
+        "solution": "La puerta está abierta."
+      },
+      {
+        "prompt": "Мої подруги — лікарки.",
+        "solution": "Mis amigas son médicas."
+      },
+      {
+        "prompt": "Я готую вечерю.",
+        "solution": "Yo preparo la cena."
+      }
+    ]
+  }
+}

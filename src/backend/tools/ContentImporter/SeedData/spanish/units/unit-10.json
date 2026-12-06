@@ -1,0 +1,490 @@
+{
+  "number": 10,
+  "place": "Toledo, España",
+  "image": "cities/toledo.webp",
+  "title": "Моє місто. Як знайти дорогу",
+  "intro": "Зорієнтуйся на карті міста й поясни маршрут від площі до вокзалу. Навчися обирати звертання до перехожого.",
+  "blocks": [
+    {
+      "title": "Місця й орієнтири",
+      "notes": [
+        "Назви місце, куди йдеш, із відповідним артиклем. Для руху до чоловічого іменника a + el дає al, а до жіночого залишається a la."
+      ],
+      "examples": [
+        [
+          "la plaza",
+          "площа",
+          "ла пла́са",
+          "la ˈplaθa"
+        ],
+        [
+          "el ayuntamiento",
+          "міська рада, ратуша",
+          "ел айунтамйе́нто",
+          "el aʝuntaˈmjento"
+        ],
+        [
+          "la estación",
+          "вокзал, станція",
+          "ла естасйо́н",
+          "la estaˈθjon"
+        ],
+        [
+          "el puente",
+          "міст",
+          "ел пуе́нте",
+          "el ˈpwente"
+        ],
+        [
+          "el cruce",
+          "перехрестя",
+          "ел кру́се",
+          "el ˈkɾuθe"
+        ],
+        [
+          "el semáforo",
+          "світлофор",
+          "ел сема́форо",
+          "el seˈmafoɾo"
+        ],
+        [
+          "Voy al mercado.",
+          "Я йду на ринок.",
+          "бой ал мерка́до",
+          "boj al meɾˈkado"
+        ],
+        [
+          "Voy a la estación.",
+          "Я йду на вокзал.",
+          "бой а ла естасйо́н",
+          "boj a la estaˈθjon"
+        ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Напрямок / Дія",
+            "На «tú» (другу)",
+            "На «usted» (незнайомцю)",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "йти прямо",
+              "Sigue todo recto",
+              "Siga todo recto",
+              "Іди / Ідіть прямо"
+            ],
+            [
+              "повернути праворуч",
+              "Gira a la derecha",
+              "Gire a la derecha",
+              "Поверни / Поверніть направо"
+            ],
+            [
+              "повернути ліворуч",
+              "Gira a la izquierda",
+              "Gire a la izquierda",
+              "Поверни / Поверніть наліво"
+            ],
+            [
+              "перейти вулицю",
+              "Cruza la plaza",
+              "Cruce la plaza",
+              "Перейди / Перейдіть площу"
+            ],
+            [
+              "взяти вулицю",
+              "Toma la segunda calle",
+              "Tome la segunda calle",
+              "Зверни на другу вулицю"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Як ввічливо запитати дорогу в перехожого",
+        "body": "Починай із «Perdone» (Вибачте — на usted) або «Perdona» (на tú). Найкорисніші слова маршруту: todo recto (прямо), a la derecha (праворуч), a la izquierda (ліворуч), gira/gire (поверни/поверніть), cruza/cruce (перейди/перейдіть)."
+      }
+    },
+    {
+      "title": "Читаємо карту",
+      "notes": [
+        "Для положення всередині району вживай en el norte de. Коли один об’єкт розташований північніше іншого, використовуй al norte de. Так само говоримо про решту сторін світу."
+      ],
+      "examples": [
+        [
+          "el norte, el sur",
+          "північ, південь",
+          "ел но́рте ел сур",
+          "el ˈnoɾte el suɾ"
+        ],
+        [
+          "el este, el oeste",
+          "схід, захід",
+          "ел е́сте ел ое́сте",
+          "el ˈeste el oˈeste"
+        ],
+        [
+          "El parque está en el norte de la ciudad.",
+          "Парк у північній частині міста.",
+          "ел па́рке еста́ ен ел но́рте де ла сйуда́д",
+          "el ˈpaɾke esˈta en el ˈnoɾte de la θjuˈdad"
+        ],
+        [
+          "El museo está al sur del parque.",
+          "Музей на південь від парку.",
+          "ел мусе́о еста́ ал сур дел па́рке",
+          "el muˈseo esˈta al suɾ del ˈpaɾke"
+        ],
+        [
+          "La plaza está al este del río.",
+          "Площа на схід від річки.",
+          "ла пла́са еста́ ал е́сте дел рі́о",
+          "la ˈplaθa esˈta al ˈeste del ˈrio"
+        ],
+        [
+          "El barrio está al oeste del centro.",
+          "Район на захід від центру.",
+          "ел ба́ррйо еста́ ал ое́сте дел се́нтро",
+          "el ˈbarjo esˈta al oˈeste del ˈθentɾo"
+        ]
+      ]
+    },
+    {
+      "title": "Вказівки в русі",
+      "notes": [
+        "Для знайомої людини обирай наказові форми tú. При ввічливому звертанні до однієї людини потрібні форми usted. У кожній парі спершу наведено дружню вказівку, а потім ввічливу."
+      ],
+      "examples": [
+        [
+          "sigue recto, siga recto",
+          "іди прямо, ідіть прямо",
+          "сі́ґе ре́кто сі́ґа ре́кто",
+          "ˈsiɡe ˈrekto ˈsiɡa ˈrekto"
+        ],
+        [
+          "gira a la derecha, gire a la derecha",
+          "поверни праворуч, поверніть праворуч",
+          "хі́ра а ла дере́ча хі́ре а ла дере́ча",
+          "ˈxiɾa a la deˈɾetʃa ˈxiɾe a la deˈɾetʃa"
+        ],
+        [
+          "gira a la izquierda, gire a la izquierda",
+          "поверни ліворуч, поверніть ліворуч",
+          "хі́ра а ла іскйе́рда хі́ре а ла іскйе́рда",
+          "ˈxiɾa a la iθˈkjeɾda ˈxiɾe a la iθˈkjeɾda"
+        ],
+        [
+          "cruza la calle, cruce la calle",
+          "перейди вулицю, перейдіть вулицю",
+          "кру́са ла ка́йе кру́се ла ка́йе",
+          "ˈkɾuθa la ˈkaʝe ˈkɾuθe la ˈkaʝe"
+        ],
+        [
+          "hasta el semáforo",
+          "до світлофора",
+          "а́ста ел сема́форо",
+          "ˈasta el seˈmafoɾo"
+        ],
+        [
+          "en la segunda calle",
+          "на другій вулиці",
+          "ен ла сеґу́нда ка́йе",
+          "en la seˈɡunda ˈkaʝe"
+        ]
+      ]
+    },
+    {
+      "title": "Діалог на площі",
+      "notes": [
+        "Мандрівниця шукає вокзал і звертається до незнайомої людини ввічливо. Намалюй маршрут зі слів співрозмовника й познач орієнтир."
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cómo llego a la estación?",
+          "Перепрошую, як мені дістатися вокзалу?",
+          "пердо́не ко́мо йе́ґо а ла естасйо́н",
+          "peɾˈdone ˈkomo ˈʝeɡo a la estaˈθjon"
+        ],
+        [
+          "Siga recto hasta el puente.",
+          "Ідіть прямо до мосту.",
+          "сі́ґа ре́кто а́ста ел пуе́нте",
+          "ˈsiɡa ˈrekto ˈasta el ˈpwente"
+        ],
+        [
+          "¿Cruzo el puente?",
+          "Мені перейти міст?",
+          "кру́со ел пуе́нте",
+          "ˈkɾuθo el ˈpwente"
+        ],
+        [
+          "Sí. Después, gire a la izquierda.",
+          "Так. Потім поверніть ліворуч.",
+          "сі деспуе́с хі́ре а ла іскйе́рда",
+          "si desˈpwes ˈxiɾe a la iθˈkjeɾda"
+        ],
+        [
+          "La estación está enfrente del banco.",
+          "Вокзал навпроти банку.",
+          "ла естасйо́н еста́ енфре́нте дел ба́нко",
+          "la estaˈθjon esˈta enˈfɾente del ˈbanko"
+        ],
+        [
+          "Muchas gracias por su ayuda.",
+          "Дуже дякую вам за допомогу.",
+          "му́час ґра́сйас пор су айу́да",
+          "ˈmutʃas ˈɡɾaθjas poɾ su aˈʝuda"
+        ]
+      ],
+      "kind": "dialogue",
+      "dialogue": [
+        {
+          "speaker": "Turista",
+          "target": "Perdone, ¿cómo llego a la estación?",
+          "translation": "Перепрошую, як мені дістатися вокзалу?",
+          "note": "пердо́не ко́мо йе́ґо а ла естасйо́н"
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Siga recto hasta el puente.",
+          "translation": "Ідіть прямо до мосту.",
+          "note": "сі́ґа ре́кто а́ста ел пуе́нте"
+        },
+        {
+          "speaker": "Turista",
+          "target": "¿Cruzo el puente?",
+          "translation": "Мені перейти міст?",
+          "note": "кру́со ел пуе́нте"
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Sí. Después, gire a la izquierda.",
+          "translation": "Так. Потім поверніть ліворуч.",
+          "note": "сі деспуе́с хі́ре а ла іскйе́рда"
+        },
+        {
+          "speaker": "Turista",
+          "target": "La estación está enfrente del banco.",
+          "translation": "Вокзал навпроти банку.",
+          "note": "ла естасйо́н еста́ енфре́нте дел ба́нко"
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Muchas gracias por su ayuda.",
+          "translation": "Дуже дякую вам за допомогу.",
+          "note": "му́час ґра́сйас пор су айу́да"
+        }
+      ]
+    },
+    {
+      "title": "Проведи друга до музею",
+      "notes": [
+        "Дай другові три вказівки від площі. Зміни лівий поворот на правий, а міст заміни світлофором. Перекажи маршрут від початку."
+      ],
+      "examples": [
+        [
+          "Sal de la plaza.",
+          "Вийди з площі.",
+          "сал де ла пла́са",
+          "sal de la ˈplaθa"
+        ],
+        [
+          "Sigue recto hasta el puente.",
+          "Іди прямо до мосту.",
+          "сі́ґе ре́кто а́ста ел пуе́нте",
+          "ˈsiɡe ˈrekto ˈasta el ˈpwente"
+        ],
+        [
+          "Gira a la izquierda.",
+          "Поверни ліворуч.",
+          "хі́ра а ла іскйе́рда",
+          "ˈxiɾa a la iθˈkjeɾda"
+        ],
+        [
+          "El museo está a la derecha.",
+          "Музей праворуч.",
+          "ел мусе́о еста́ а ла дере́ча",
+          "el muˈseo esˈta a la deˈɾetʃa"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Що означає al oeste del río?",
+      "options": [
+        "на схід від річки",
+        "на північ від річки",
+        "на захід від річки"
+      ],
+      "answer": 2,
+      "why": "Oeste — захід, este — схід."
+    },
+    {
+      "prompt": "Яка вказівка просить повернути ліворуч?",
+      "options": [
+        "Cruce la calle.",
+        "Gire a la izquierda.",
+        "Siga recto."
+      ],
+      "answer": 1,
+      "why": "Izquierda означає лівий бік."
+    },
+    {
+      "prompt": "Як ввічливо сказати незнайомій людині «ідіть прямо»?",
+      "options": [
+        "Siga recto.",
+        "Sigue recto.",
+        "Sigues recto."
+      ],
+      "answer": 0,
+      "why": "Для usted наказова форма дієслова seguir — siga."
+    },
+    {
+      "prompt": "Доповни «Voy ___ mercado».",
+      "options": [
+        "a la",
+        "a el",
+        "al"
+      ],
+      "answer": 2,
+      "why": "Прийменник a та чоловічий артикль el дають al."
+    },
+    {
+      "prompt": "Де шукати вокзал, якщо він enfrente del banco?",
+      "options": [
+        "Усередині банку",
+        "Навпроти банку",
+        "Позаду банку"
+      ],
+      "answer": 1,
+      "why": "Enfrente de означає «навпроти»."
+    },
+    {
+      "prompt": "Що означає «a la izquierda»?",
+      "options": [
+        "прямо",
+        "праворуч",
+        "ліворуч",
+        "позаду"
+      ],
+      "answer": 2,
+      "why": "Izquierda = ліворуч, derecha = праворуч."
+    }
+  ],
+  "mission": {
+    "title": "Маршрут для гостя",
+    "prompt": "Накресли чотири вулиці та познач вокзал, аптеку й площу. Поясни шлях від вокзалу до аптеки, а потім положення площі відносно вокзалу.",
+    "criteria": [
+      "Інструкція містить послідовність кроків та орієнтир для повороту.",
+      "Принаймні одна підказка використовує сторону світу."
+    ]
+  },
+  "estimatedMinutes": 20,
+  "reviewLists": [
+    {
+      "title": "Головні фрази уроку",
+      "items": [
+        {
+          "term": "la plaza",
+          "meaning": "площа"
+        },
+        {
+          "term": "el ayuntamiento",
+          "meaning": "міська рада, ратуша"
+        },
+        {
+          "term": "la estación",
+          "meaning": "вокзал, станція"
+        },
+        {
+          "term": "el puente",
+          "meaning": "міст"
+        },
+        {
+          "term": "el cruce",
+          "meaning": "перехрестя"
+        },
+        {
+          "term": "el semáforo",
+          "meaning": "світлофор"
+        },
+        {
+          "term": "Voy al mercado.",
+          "meaning": "Я йду на ринок."
+        },
+        {
+          "term": "Voy a la estación.",
+          "meaning": "Я йду на вокзал."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "la plaza",
+      "el ayuntamiento",
+      "la estación",
+      "el puente",
+      "el cruce",
+      "el semáforo",
+      "Voy al mercado.",
+      "Voy a la estación.",
+      "el norte, el sur",
+      "el este, el oeste",
+      "El parque está en el norte de la ciudad.",
+      "El museo está al sur del parque."
+    ],
+    "gaps": [
+      {
+        "prompt": "___, ¿dónde está la catedral de Toledo? (Вибачте — usted)",
+        "solution": "Perdone"
+      },
+      {
+        "prompt": "Siga todo ___ hasta el semáforo. (прямо)",
+        "solution": "recto"
+      },
+      {
+        "prompt": "Luego gire a la ___. (праворуч)",
+        "solution": "derecha"
+      },
+      {
+        "prompt": "La farmacia está ___ del banco. (навпроти — enfrente)",
+        "solution": "enfrente"
+      },
+      {
+        "prompt": "El museo está a cinco minutos ___ pie. (пішки)",
+        "solution": "a"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "площа",
+        "solution": "la plaza"
+      },
+      {
+        "prompt": "міська рада, ратуша",
+        "solution": "el ayuntamiento"
+      },
+      {
+        "prompt": "вокзал, станція",
+        "solution": "la estación"
+      },
+      {
+        "prompt": "міст",
+        "solution": "el puente"
+      },
+      {
+        "prompt": "перехрестя",
+        "solution": "el cruce"
+      },
+      {
+        "prompt": "світлофор",
+        "solution": "el semáforo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "place": "Madrid, España",
+  "estimatedMinutes": 25,
+  "xpReward": 75,
+  "objectives": [
+    "Зрозуміти, коли вмикається Subjuntivo за системою WEIRDO",
+    "Утворювати Presente de Subjuntivo від форми yo зі зміною тематичної голосної",
+    "Вживати найпоширеніші тригери (espero que, quiero que, ojalá, es importante que, te recomiendo que)"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Формула Subjuntivo: міняємо голосні місцями!",
+      "notes": [
+        "Indicativo описує факти й упевненість («Sé que hablas español»). Subjuntivo вмикається там, де є бажання, порада, емоція, сумнів або надія іншої людини щодо когось («Espero que hables español cada día»).",
+        "Механіка проста: візьми форму YO у Presente (hablo, como, tengo), відкинь -o і поміняй голосну: для -AR додай -e (hable), а для -ER/-IR додай -a (coma, tenga)!"
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Правило WEIRDO — коли потрібен Subjuntivo?",
+        "body": "W — Wishes (quiero que, espero que) · E — Emotions (me alegro de que) · I — Impersonal (es importante que) · R — Recommendations (te recomiendo que) · D — Doubt (no creo que) · O — Ojalá (хоч би!)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "Форма yo (Presente)",
+            "Subjuntivo (yo / tú / él / nosotros / ellos)"
+          ],
+          "rows": [
+            [
+              "hablar (-ar → -e)",
+              "hablo",
+              "hable, hables, hable, hablemos, hablen"
+            ],
+            [
+              "comer (-er → -a)",
+              "como",
+              "coma, comas, coma, comamos, coman"
+            ],
+            [
+              "vivir (-ir → -a)",
+              "vivo",
+              "viva, vivas, viva, vivamos, vivan"
+            ],
+            [
+              "tener (неправ. yo)",
+              "tengo",
+              "tenga, tengas, tenga, tengamos, tengan"
+            ],
+            [
+              "hacer (неправ. yo)",
+              "hago",
+              "haga, hagas, haga, hagamos, hagan"
+            ],
+            [
+              "ser / ir / estar",
+              "винятки DISHES",
+              "sea / vaya / esté (tú: seas, vayas, estés)"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Espero que tengas un excelente fin de semana.",
+          "Сподіваюся, ти матимеш чудові вихідні.",
+          "еспе́ро ке те́нґас ун екселе́нте фін де сема́на",
+          "esˈpeɾo ke ˈteŋɡas un eksθeˈlente fin de seˈmana"
+        ],
+        [
+          "Te recomiendo que pruebes el cocido madrileño.",
+          "Раджу тобі скуштувати мадридське косідо.",
+          "те рекомйе́ндо ке пруе́бес ел косі́до мадріле́ньо",
+          "te rekoˈmjendo ke ˈpɾweβes el koˈθiðo maðɾiˈleɲo"
+        ],
+        [
+          "Es importante que practiques todos los días.",
+          "Важливо, щоб ти практикувався щодня.",
+          "ес імпорта́нте ке практі́кес то́дос лос ді́ас",
+          "es impoɾˈtante ke pɾakˈtikes ˈtoðos los ˈðias"
+        ],
+        [
+          "¡Ojalá haga buen tiempo mañana!",
+          "Хоч би завтра була гарна погода!",
+          "охала́ а́ґа буе́н тйе́мпо манья́на",
+          "oxaˈla ˈaɣa βwen ˈtjempo maˈɲana"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: поради перед поїздкою до Мадрида",
+      "notes": [
+        "Подивись, як природно Subjuntivo звучить у дружніх порадах і побажаннях."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nadia",
+          "target": "Mañana viajo a Madrid por primera vez. ¿Qué me recomiendas?",
+          "translation": "Завтра я вперше їду до Мадрида. Що ти мені порадиш?",
+          "note": "просте запитання в Indicativo"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Te recomiendo que vayas al Parque del Retiro por la mañana y que visites el Museo del Prado.",
+          "translation": "Раджу тобі піти в парк Ретіро вранці й відвідати музей Прадо.",
+          "note": "recomiendo que + vayas / visites (Subjuntivo)"
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Qué bien! Espero que no haga demasiado calor.",
+          "translation": "Як чудово! Сподіваюся, не буде занадто спекотно.",
+          "note": "espero que + haga (hacer)"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "No creo que llueva, pero es mejor que lleves una chaqueta ligera para la noche.",
+          "translation": "Не думаю, що піде дощ, але краще візьми легку куртку на вечір.",
+          "note": "no creo que + llueva; es mejor que + lleves"
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Gracias! ¡Ojalá nos veamos pronto en Madrid!",
+          "translation": "Дякую! Хоч би ми скоро побачились у Мадриді!",
+          "note": "ojalá + veamos"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "espero que",
+      "quiero que",
+      "ojalá",
+      "es importante que",
+      "te recomiendo que",
+      "no creo que",
+      "tengas",
+      "vayas",
+      "haga",
+      "sea",
+      "estés",
+      "practiques"
+    ],
+    "gaps": [
+      {
+        "prompt": "Espero que tú ___ un buen viaje. (tener — Subjuntivo)",
+        "solution": "tengas"
+      },
+      {
+        "prompt": "Es importante que nosotros ___ español cada día. (hablar — Subjuntivo)",
+        "solution": "hablemos"
+      },
+      {
+        "prompt": "Te recomiendo que ___ a la Plaza Mayor. (ir — Subjuntivo, tú)",
+        "solution": "vayas"
+      },
+      {
+        "prompt": "¡Ojalá ___ sol este domingo! (hacer — Subjuntivo)",
+        "solution": "haga"
+      },
+      {
+        "prompt": "Me alegro mucho de que ___ aquí. (estar — Subjuntivo, tú)",
+        "solution": "estés"
+      },
+      {
+        "prompt": "No creo que esta tarea ___ difícil. (ser — Subjuntivo)",
+        "solution": "sea"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сподіваюся, у тебе гарний день.",
+        "solution": "Espero que tengas un buen día."
+      },
+      {
+        "prompt": "Раджу тобі слухати іспанські подкасти.",
+        "solution": "Te recomiendo que escuches pódcasts en español."
+      },
+      {
+        "prompt": "Важливо, щоб ти відпочив.",
+        "solution": "Es importante que descanses."
+      },
+      {
+        "prompt": "Хоч би завтра не було дощу!",
+        "solution": "¡Ojalá no llueva mañana!"
+      },
+      {
+        "prompt": "Я хочу, щоб ти приїхав у гості.",
+        "solution": "Quiero que vengas de visita."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ключові тригери Subjuntivo",
+      "items": [
+        {
+          "term": "Espero que + Subj.",
+          "meaning": "Сподіваюся, що..."
+        },
+        {
+          "term": "Te recomiendo que + Subj.",
+          "meaning": "Раджу тобі, щоб..."
+        },
+        {
+          "term": "Es importante / necesario que + Subj.",
+          "meaning": "Важливо / необхідно, щоб..."
+        },
+        {
+          "term": "No creo que + Subj.",
+          "meaning": "Не думаю, що... (сумнів)"
+        },
+        {
+          "term": "¡Ojalá + Subj.!",
+          "meaning": "Хоч би...! / Дай Боже...!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Доповни: «Espero que tú ___ pronto» (venir):",
+      "options": [
+        "vienes",
+        "vengas",
+        "viniste",
+        "vendrás"
+      ],
+      "answer": 1,
+      "why": "Після espero que потрібен Subjuntivo: yo vengo → tú vengas."
+    },
+    {
+      "prompt": "Яка форма Subjuntivo правильна після «Te recomiendo que...» (comer, tú)?",
+      "options": [
+        "comes",
+        "comas",
+        "comías",
+        "comiste"
+      ],
+      "answer": 1,
+      "why": "Дієслова на -er змінюють голосну на -a: comas."
+    },
+    {
+      "prompt": "Коли Subjuntivo НЕ потрібен?",
+      "options": [
+        "Espero que vengas.",
+        "Creo que viene mañana.",
+        "No creo que venga mañana.",
+        "Ojalá venga mañana."
+      ],
+      "answer": 1,
+      "why": "Стверджувальне «Creo que» виражає впевненість → Indicativo (viene)."
+    },
+    {
+      "prompt": "Яка форма Subjuntivo від ir для tú?",
+      "options": [
+        "vas",
+        "vayas",
+        "ves",
+        "fuiste"
+      ],
+      "answer": 1,
+      "why": "Ir входить до 6 винятків DISHES: vaya, vayas, vaya, vayamos, vayáis, vayan."
+    },
+    {
+      "prompt": "Доповни: «Es necesario que ellos ___ la verdad» (saber):",
+      "options": [
+        "saben",
+        "sepan",
+        "sabían",
+        "supieron"
+      ],
+      "answer": 1,
+      "why": "Saber у Subjuntivo має особливу основу sep-: sepan."
+    },
+    {
+      "prompt": "Що означає слово «Ojalá» (від арабського in sha'Allah)?",
+      "options": [
+        "Ніколи",
+        "Хоч би / Сподіваюся",
+        "Обов’язково",
+        "На жаль"
+      ],
+      "answer": 1,
+      "why": "Ojalá завжди вживається з Subjuntivo і передає сильне побажання."
+    }
+  ],
+  "mission": {
+    "title": "Лист із порадами другу в Іспанії",
+    "prompt": "Напиши другу 5 порад і побажань перед його поїздкою до твого улюбленого міста в Іспанії, використавши різні тригери Subjuntivo (te recomiendo que, es importante que, espero que, ojalá).",
+    "criteria": [
+      "Вжито щонайменше 4 правильні форми Presente de Subjuntivo.",
+      "Використано щонайменше 3 різні тригери WEIRDO."
+    ]
+  }
+}
