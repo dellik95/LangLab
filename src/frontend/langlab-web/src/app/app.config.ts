@@ -27,10 +27,13 @@ export const appConfig: ApplicationConfig = {
         problemDetailsErrorInterceptor,
       ]),
     ),
-    provideAppInitializer(() =>
-      inject(SessionCoordinator)
+    provideAppInitializer(() => {
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
+        void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+      }
+      return inject(SessionCoordinator)
         .tryRestoreSession()
-        .then(() => undefined),
-    ),
+        .then(() => undefined);
+    }),
   ],
 };

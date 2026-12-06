@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206151636_AddCustomBlockTemplates";
+    public override string LastMigrationId => "20261206193148_AddWave13OfflineSyncEvents";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2262,6 +2262,435 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("UserId", "TargetLanguage", "LocalDate");
 
                 b.ToTable("XpTransactions", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Leaderboards.GroupChallenge", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("CreatedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("FromUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Metric")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<int>("TargetValue")
+                    .HasColumnType("int");
+
+                b.Property<Guid>("TeamId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<DateTimeOffset>("ToUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TeamId");
+
+                b.ToTable("GroupChallenges", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Leaderboards.LeaderboardOptIn", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<bool>("IsOptedIn")
+                    .HasColumnType("bit");
+
+                b.Property<string>("PublicAlias")
+                    .IsRequired()
+                    .HasMaxLength(60)
+                    .HasColumnType("nvarchar(60)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "TargetLanguage")
+                    .IsUnique();
+
+                b.ToTable("LeaderboardOptIns", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Offline.OfflineSyncEvent", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ClientEventId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Kind")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<Guid>("LessonId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("ProcessedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Reason")
+                    .HasMaxLength(400)
+                    .HasColumnType("nvarchar(400)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ProcessedAtUtc");
+
+                b.HasIndex("UserId", "ClientEventId")
+                    .IsUnique();
+
+                b.ToTable("OfflineSyncEvents", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.ContentCategory", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(400)
+                    .HasColumnType("nvarchar(400)");
+
+                b.Property<int>("DisplayOrder")
+                    .HasColumnType("int");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(80)
+                    .HasColumnType("nvarchar(80)");
+
+                b.Property<string>("Slug")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Slug")
+                    .IsUnique();
+
+                b.ToTable("ContentCategories", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.ContentCategoryLink", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("CategoryId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("CourseId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CourseId")
+                    .IsUnique();
+
+                b.ToTable("ContentCategoryLinks", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.ContentTag", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(60)
+                    .HasColumnType("nvarchar(60)");
+
+                b.Property<string>("Slug")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Slug")
+                    .IsUnique();
+
+                b.ToTable("ContentTags", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.ContentTagLink", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("EntityId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("EntityType")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<Guid>("TagId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("EntityType", "EntityId", "TagId")
+                    .IsUnique();
+
+                b.ToTable("ContentTagLinks", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.LocalizedText", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("EntityId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("EntityType")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("Field")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("Locale")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Value")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("EntityType", "EntityId", "Field", "Locale")
+                    .IsUnique();
+
+                b.ToTable("LocalizedTexts", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Teams.Team", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<Guid>("OwnerUserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
+                b.Property<int>("SeatLimit")
+                    .HasColumnType("int");
+
+                b.Property<Guid?>("SubscriptionId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("OwnerUserId");
+
+                b.ToTable("Teams", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Teams.TeamCourseAssignment", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("AssignedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("CourseId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset?>("DueAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("TeamId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TeamId", "CourseId")
+                    .IsUnique();
+
+                b.ToTable("TeamCourseAssignments", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Teams.TeamInvitation", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("AcceptedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("CreatedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Email")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.Property<DateTimeOffset>("ExpiresAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset?>("RevokedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("TeamId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("TokenHash")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TeamId");
+
+                b.HasIndex("TokenHash")
+                    .IsUnique();
+
+                b.ToTable("TeamInvitations", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Teams.TeamMember", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("DisplayName")
+                    .IsRequired()
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<string>("Email")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.Property<DateTimeOffset>("JoinedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset?>("RemovedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Role")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<Guid>("TeamId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.HasIndex("TeamId", "UserId")
+                    .IsUnique()
+                    .HasFilter("[RemovedAtUtc] IS NULL");
+
+                b.ToTable("TeamMembers", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.Course", b =>

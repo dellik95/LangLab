@@ -2,6 +2,23 @@
   [title]="'auth.loginTitle' | t"
   [subtitle]="'auth.loginSubtitle' | t"
 >
+  @if (mfaChallengeToken()) {
+    <form (submit)="onVerifyMfa($event)" class="space-y-4" novalidate>
+      @if (formError()) {
+        <ll-alert tone="error" [message]="formError()!" [traceId]="traceId()" />
+      }
+      <div class="rounded-xl border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)]/30 p-3.5 text-xs flex items-center gap-2">
+        <ll-icon name="shield" [size]="16" class="text-[var(--color-primary)]" />
+        <span>{{ 'm4.mfaLoginPrompt' | t }}</span>
+      </div>
+      <ll-field fieldId="login-mfa-code" [label]="'m4.totpCodeLabel' | t" [required]="true">
+        <ll-input inputId="login-mfa-code" [(value)]="mfaCode" placeholder="123456 / ABCD-EF12" />
+      </ll-field>
+      <ll-button type="submit" [loading]="submitting()" [fullWidth]="true">
+        {{ 'm4.mfaConfirmBtn' | t }}
+      </ll-button>
+    </form>
+  } @else {
   <form (submit)="onSubmit($event)" class="space-y-4" novalidate>
     @if (formError()) {
       <ll-alert tone="error" [message]="formError()!" [traceId]="traceId()" />
@@ -72,4 +89,5 @@
       </a>
     </p>
   </form>
+  }
 </ll-auth-split-layout>

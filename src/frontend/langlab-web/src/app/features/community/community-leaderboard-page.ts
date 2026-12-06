@@ -1,0 +1,235 @@
+import { Component, computed, effect, inject, resource, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { M4Wave11ApiService } from '../../core/m4/m4-wave11-api.service';
+import { SessionStore } from '../../core/session/session.store';
+import {
+  UiAlert,
+  UiBadge,
+  UiButton,
+  UiCard,
+  UiCheckbox,
+  UiField,
+  UiIcon,
+  UiInput,
+  UiPageHeader,
+  UiSelect,
+  UiSelectOption,
+  UiStatCard,
+} from '../../shared/ui';
+
+@Component({
+  selector: 'll-community-leaderboard-page',
+  imports: [
+    TranslatePipe,
+    UiAlert,
+    UiBadge,
+    UiButton,
+    UiCard,
+    UiCheckbox,
+    UiField,
+    UiIcon,
+    UiInput,
+    UiPageHeader,
+    UiSelect,
+    UiStatCard,
+  ],
+  template: `
+    <section class="space-y-6">
+      <ll-page-header
+        [title]="'m4.communityTitle' | t"
+        [subtitle]="'m4.communitySubtitle' | t"
+      >
+        <ll-icon headerIcon name="trending-up" [size]="22" />
+      </ll-page-header>
+
+      @if (feedback(); as fb) {
+        <ll-alert [tone]="feedbackTone()" [message]="fb" />
+      }
+
+      <!-- Privacy Opt-In Card (Default OFF #53 [X04]) -->
+      <ll-card>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="shield" [size]="17" class="text-[var(--color-primary)]" />
+                {{ 'm4.leaderboardPrivacyTitle' | t }}
+              </h2>
+              <p class="text-xs text-[var(--color-text-secondary)]">
+                {{ 'm4.leaderboardPrivacyDesc' | t }}
+              </p>
+            </div>
+            <ll-badge [tone]="optedIn() ? 'success' : 'neutral'" [dot]="true">
+              {{ (optedIn() ? 'm4.optedInBadge' : 'm4.optedOutBadge') | t }}
+            </ll-badge>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-12 items-end">
+            <div class="sm:col-span-5">
+              <ll-checkbox
+                variant="switch"
+                [(checked)]="optedIn"
+                [label]="'m4.optInSwitchLabel' | t"
+              />
+            </div>
+            <div class="sm:col-span-4">
+              <ll-field [label]="'m4.publicAliasLabel' | t" fieldId="lb-alias">
+                <ll-input inputId="lb-alias" size="sm" [(value)]="publicAlias" [placeholder]="'m4.publicAliasPlaceholder' | t" />
+              </ll-field>
+            </div>
+            <div class="sm:col-span-3">
+              <ll-button variant="primary" size="sm" [loading]="busy()" (clicked)="savePreference()">
+                <ll-icon name="check" [size]="14" />
+                {{ 'common.save' | t }}
+              </ll-button>
+            </div>
+          </div>
+        </div>
+      </ll-card>
+
+      <!-- Period & Scope Controls + League KPI -->
+      @if (board(); as b) {
+        <div class="grid gap-4 sm:grid-cols-3">
+          <ll-stat-card [value]="b.currentUserLeague" [label]="'m4.currentLeagueKpi' | t" tone="primary">
+            <ll-icon statIcon name="flame" [size]="20" />
+          </ll-stat-card>
+          <ll-stat-card [value]="b.currentUserRank ? '#' + b.currentUserRank : '—'" [label]="'m4.currentRankKpi' | t" tone="warm">
+            <ll-icon statIcon name="trending-up" [size]="20" />
+          </ll-stat-card>
+          <ll-stat-card [value]="b.entries.length" [label]="'m4.participantsKpi' | t" tone="success">
+            <ll-icon statIcon name="users" [size]="20" />
+          </ll-stat-card>
+        </div>
+
+        <ll-card>
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <ll-button size="sm" [variant]="period() === 'weekly' ? 'primary' : 'secondary'" (clicked)="period.set('weekly')">
+                  {{ 'm4.weeklyTab' | t }}
+                </ll-button>
+                <ll-button size="sm" [variant]="period() === 'monthly' ? 'primary' : 'secondary'" (clicked)="period.set('monthly')">
+                  {{ 'm4.monthlyTab' | t }}
+                </ll-button>
+              </div>
+              <div class="w-48">
+                <ll-select size="sm" [options]="scopeOptions()" [(value)]="scopeSelection" />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              @for (row of b.entries; track row.userId) {
+                <div
+                  class="flex items-center justify-between gap-3 rounded-xl border p-3 text-sm"
+                  [class]="row.isCurrentUser ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)]/30' : 'border-[var(--color-border)]'"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-subtle)] text-xs font-extrabold">
+                      {{ row.rank }}
+                    </span>
+                    <div class="min-w-0">
+                      <div class="font-bold text-[var(--color-text-primary)] truncate">
+                        {{ row.publicAlias }}
+                        @if (row.isCurrentUser) {
+                          <ll-badge tone="primary">You</ll-badge>
+                        }
+                      </div>
+                      <div class="text-[11px] text-[var(--color-text-secondary)]">{{ row.league }}</div>
+                    </div>
+                  </div>
+                  <ll-badge tone="primary">{{ row.periodXp }} XP</ll-badge>
+                </div>
+              } @empty {
+                <p class="py-8 text-center text-sm text-[var(--color-text-muted)]">
+                  {{ 'm4.leaderboardEmptyHint' | t }}
+                </p>
+              }
+            </div>
+          </div>
+        </ll-card>
+      }
+    </section>
+  `,
+})
+export class CommunityLeaderboardPage {
+  private readonly api = inject(M4Wave11ApiService);
+  private readonly session = inject(SessionStore);
+
+  protected readonly lang = computed(() => this.session.user()?.activeTargetLanguage ?? 'es');
+  protected readonly optedIn = signal(false);
+  protected readonly publicAlias = signal('');
+  protected readonly period = signal<'weekly' | 'monthly'>('weekly');
+  protected readonly scopeSelection = signal('global');
+  protected readonly busy = signal(false);
+  protected readonly feedback = signal<string | null>(null);
+  protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
+
+  private readonly prefResource = resource({
+    params: () => this.lang(),
+    loader: ({ params }) => firstValueFrom(this.api.getLeaderboardPreference(params)),
+  });
+
+  private readonly teamsResource = resource({
+    loader: () => firstValueFrom(this.api.listMyTeams()),
+  });
+
+  protected readonly scopeOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'global', label: 'Global (Opt-In)' },
+    ...(this.teamsResource.value() ?? []).map((t) => ({
+      value: `team:${t.id}`,
+      label: `Team: ${t.name}`,
+    })),
+  ]);
+
+  private readonly boardResource = resource({
+    params: () => ({
+      period: this.period(),
+      scopeRaw: this.scopeSelection(),
+      lang: this.lang(),
+    }),
+    loader: ({ params }) => {
+      const isTeam = params.scopeRaw.startsWith('team:');
+      const scope: 'global' | 'team' = isTeam ? 'team' : 'global';
+      const teamId = isTeam ? params.scopeRaw.slice(5) : null;
+      return firstValueFrom(this.api.getLeaderboard(params.period, scope, params.lang, teamId));
+    },
+  });
+
+  protected readonly board = computed(() => this.boardResource.value() ?? null);
+
+  constructor() {
+    effect(() => {
+      const pref = this.prefResource.value();
+      if (pref) {
+        this.optedIn.set(pref.isOptedIn);
+        this.publicAlias.set(pref.publicAlias);
+      }
+    });
+  }
+
+  protected async savePreference(): Promise<void> {
+    this.busy.set(true);
+    this.feedback.set(null);
+    try {
+      const updated = await firstValueFrom(
+        this.api.updateLeaderboardPreference(this.lang(), this.optedIn(), this.publicAlias().trim()),
+      );
+      this.optedIn.set(updated.isOptedIn);
+      this.publicAlias.set(updated.publicAlias);
+      this.boardResource.reload();
+      this.feedbackTone.set('success');
+      this.feedback.set(
+        updated.isOptedIn
+          ? `Участь у рейтингу увімкнено під псевдонімом «${updated.publicAlias}».`
+          : 'Вас приховано з публічних таблиць рейтингу.',
+      );
+    } catch (err: unknown) {
+      const httpErr = err as { error?: { detail?: string }; message?: string };
+      this.feedbackTone.set('error');
+      this.feedback.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Failed to save preference.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}

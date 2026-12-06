@@ -9,6 +9,10 @@ using LangLab.Content.Application.Languages;
 using LangLab.Content.Application.Mistakes;
 using LangLab.Content.Application.Placement;
 using LangLab.Content.Application.Progress;
+using LangLab.Content.Application.Leaderboards;
+using LangLab.Content.Application.Offline;
+using LangLab.Content.Application.Taxonomy;
+using LangLab.Content.Application.Teams;
 using LangLab.Content.Application.Vocabulary;
 using LangLab.Content.Domain.Normalization;
 using Microsoft.Extensions.DependencyInjection;
@@ -43,6 +47,10 @@ public static class DependencyInjection
         services.AddScoped<ContentImportExportHandler>();
         services.AddScoped<ContentIssuesHandler>();
         services.AddScoped<CourseStudioHandler>();
+        services.AddScoped<TaxonomyLocalizationHandler>();
+        services.AddScoped<TeamsHandler>();
+        services.AddScoped<LeaderboardsHandler>();
+        services.AddScoped<OfflineSyncHandler>();
         return services;
     }
 }
