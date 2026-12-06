@@ -18,11 +18,51 @@ export interface HandbookAlphabetLetter {
   readonly note: string;
 }
 
-export interface HandbookBlock {
+export type HandbookBlockKind =
+  | 'theory'
+  | 'vocabulary'
+  | 'grammar-table'
+  | 'dialogue'
+  | 'callout'
+  | 'media'
+  | 'pronunciation'
+  | 'alphabet'
+  | 'custom';
+
+export type HandbookCalloutTone = 'tip' | 'culture' | 'warning' | 'grammar';
+
+export interface HandbookDialogueLine {
+  readonly speaker: string;
+  readonly target: string;
+  readonly translation: string;
+  readonly note?: string | null;
+}
+
+export interface HandbookCallout {
+  readonly tone: HandbookCalloutTone;
   readonly title: string;
+  readonly body: string;
+}
+
+export interface HandbookMedia {
+  readonly mediaKind: 'image' | 'audio' | 'video';
+  readonly url: string;
+  readonly caption?: string | null;
+  readonly altText?: string | null;
+}
+
+export interface HandbookBlock {
+  readonly id?: string;
+  readonly kind?: HandbookBlockKind;
+  readonly title: string;
+  readonly accent?: 'primary' | 'warm' | 'sky' | 'success' | 'rose' | null;
+  readonly icon?: string | null;
   readonly notes: readonly string[];
   readonly tables?: readonly HandbookTable[] | null;
   readonly examples?: readonly HandbookExample[] | null;
+  readonly dialogue?: readonly HandbookDialogueLine[] | null;
+  readonly callout?: HandbookCallout | null;
+  readonly media?: HandbookMedia | null;
 }
 
 export interface HandbookSection {

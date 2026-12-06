@@ -42,6 +42,7 @@ public static class DependencyInjection
         services.AddScoped<MediaLibraryHandler>();
         services.AddScoped<ContentImportExportHandler>();
         services.AddScoped<ContentIssuesHandler>();
+        services.AddScoped<CourseStudioHandler>();
         return services;
     }
 }

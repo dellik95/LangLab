@@ -1,10 +1,19 @@
 <section class="space-y-6">
   <ll-page-header [title]="'admin.coursesTitle' | t">
     <ll-icon headerIcon name="book-open" [size]="22" />
-    <ll-button headerActions variant="primary" (clicked)="openCreateForm()">
-      <ll-icon name="plus" [size]="16" />
-      {{ 'admin.newCourse' | t }}
-    </ll-button>
+    <div headerActions class="flex flex-wrap items-center gap-2">
+      <a
+        routerLink="/admin/courses/ai-studio"
+        class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)]/60 px-3.5 py-2 text-xs sm:text-sm font-bold text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] transition-colors"
+      >
+        <ll-icon name="sparkles" [size]="15" />
+        {{ 'studio.createWithAiBtn' | t }}
+      </a>
+      <ll-button variant="primary" (clicked)="openCreateForm()">
+        <ll-icon name="plus" [size]="16" />
+        {{ 'admin.newCourse' | t }}
+      </ll-button>
+    </div>
   </ll-page-header>
 
   <!-- 4 Course KPI Cards -->

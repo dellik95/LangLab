@@ -1,7 +1,7 @@
 import { Component, computed, input, OnDestroy, output, signal } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ExerciseTypeValue } from '../../../core/practice/practice.models';
-import { UiBadge, UiSpeakButton } from '../../../shared/ui';
+import { UiBadge, UiCheckbox, UiSpeakButton } from '../../../shared/ui';
 
 export interface OpenAiAnswerDraft {
   readonly text: string;
@@ -13,7 +13,7 @@ export interface OpenAiAnswerDraft {
 @Component({
   selector: 'll-practice-open-ai-renderer',
   host: { class: 'block space-y-4' },
-  imports: [TranslatePipe, UiBadge, UiSpeakButton],
+  imports: [TranslatePipe, UiBadge, UiCheckbox, UiSpeakButton],
   template: `
     <!-- Context Card -->
     @if (exerciseType() === 'RoleplayPrompt' && npcLine()) {
@@ -47,16 +47,13 @@ export interface OpenAiAnswerDraft {
     <!-- Spoken Response Recorder + Explicit GDPR Consent -->
     @if (exerciseType() === 'SpokenResponse') {
       <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/60 p-4 space-y-3">
-        <label class="flex items-start gap-2.5 text-xs text-[var(--color-text-primary)] cursor-pointer">
-          <input
-            type="checkbox"
-            [disabled]="disabled()"
-            [checked]="draft().consentGranted"
-            (change)="onConsentChange($any($event.target).checked)"
-            class="mt-0.5 h-4 w-4 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
-          />
-          <span>{{ 'practice.spokenVoiceConsent' | t }}</span>
-        </label>
+        <ll-checkbox
+          size="sm"
+          [disabled]="disabled()"
+          [checked]="draft().consentGranted"
+          (checkedChange)="onConsentChange($event)"
+          [label]="'practice.spokenVoiceConsent' | t"
+        />
 
         <div class="flex flex-wrap items-center gap-3">
           @if (!recording()) {

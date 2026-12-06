@@ -9,6 +9,8 @@ export { BrandLogo } from './brand-logo/brand-logo';
 export { UiButton } from './button/ui-button';
 export type { ButtonSize, ButtonVariant } from './button/ui-button';
 export { UiCard } from './card/ui-card';
+export { UiCheckbox } from './checkbox/ui-checkbox';
+export type { CheckboxSize, CheckboxTone, CheckboxVariant } from './checkbox/ui-checkbox';
 export { CharPaletteInput } from './char-palette-input/char-palette-input';
 export { ComingSoonPage } from './coming-soon/coming-soon-page';
 export type { ComingSoonRouteData, PreviewFeatureItem } from './coming-soon/coming-soon-page';
@@ -32,7 +34,27 @@ export type { FlashcardItem } from './flashcard-deck/ui-flashcard-deck';
 export { LessonReader } from './lesson-reader/lesson-reader';
 export { UiLessonHandbook } from './lesson-handbook/ui-lesson-handbook';
 export { parseHandbookJson, parseProgressState } from './lesson-handbook/handbook.models';
-export type { HandbookDocument, LessonProgressChangeEvent, LessonProgressState } from './lesson-handbook/handbook.models';
+export type {
+  HandbookAlphabetLetter,
+  HandbookBlock,
+  HandbookBlockKind,
+  HandbookCallout,
+  HandbookCalloutTone,
+  HandbookChecklistItem,
+  HandbookDialogueLine,
+  HandbookDocument,
+  HandbookExample,
+  HandbookMedia,
+  HandbookMission,
+  HandbookPractice,
+  HandbookPromptExercise,
+  HandbookQuizQuestion,
+  HandbookReviewList,
+  HandbookSection,
+  HandbookTable,
+  LessonProgressChangeEvent,
+  LessonProgressState,
+} from './lesson-handbook/handbook.models';
 export { UiLink } from './link/ui-link';
 export type { LinkSize, LinkVariant } from './link/ui-link';
 export { LocaleSwitcher } from './locale-switcher/locale-switcher';
