@@ -16,6 +16,7 @@ using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Catalog;
 using LangLab.Content.Infrastructure.Cms;
 using LangLab.Content.Infrastructure.Exercises;
+using LangLab.Content.Infrastructure.Ingestion;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Repositories;
@@ -48,6 +49,11 @@ public static class DependencyInjection
         services.AddScoped<IPlacementRepository, PlacementRepository>();
         services.AddScoped<ICmsRepository, CmsRepository>();
         services.AddSingleton<IMediaStorageService, LocalMediaStorageService>();
+        services.AddSingleton<ISourceDocumentExtractor, PptxDocumentExtractor>();
+        services.AddSingleton<ISourceDocumentExtractor, DocxDocumentExtractor>();
+        services.AddSingleton<ISourceDocumentExtractor, PdfDocumentExtractor>();
+        services.AddSingleton<ISourceDocumentExtractor, PlainTextDocumentExtractor>();
+        services.AddSingleton<ISourceDocumentExtractorRegistry, SourceDocumentExtractorRegistry>();
         services.AddScoped<IDataRetentionHandler, ContentDataRetentionHandler>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);

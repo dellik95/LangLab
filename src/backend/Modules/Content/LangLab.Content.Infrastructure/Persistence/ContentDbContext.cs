@@ -2,6 +2,7 @@ using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
@@ -49,6 +50,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
     public DbSet<ContentImportJob> ContentImportJobs => Set<ContentImportJob>();
     public DbSet<ContentIssueReport> ContentIssueReports => Set<ContentIssueReport>();
+    public DbSet<CustomBlockTemplate> CustomBlockTemplates => Set<CustomBlockTemplate>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -730,6 +732,21 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
 
             entity.HasIndex(x => new { x.Status, x.CreatedAtUtc });
             entity.HasIndex(x => x.LessonId);
+        });
+
+        modelBuilder.Entity<CustomBlockTemplate>(entity =>
+        {
+            entity.ToTable("CustomBlockTemplates");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Name).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.Description).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.Category).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.IconName).HasMaxLength(48).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(ContentLimits.LanguageCodeMaxLength);
+            entity.Property(x => x.BlockJson).IsRequired();
+
+            entity.HasIndex(x => new { x.TargetLanguage, x.Category });
+            entity.HasIndex(x => x.CreatedAtUtc);
         });
 
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);

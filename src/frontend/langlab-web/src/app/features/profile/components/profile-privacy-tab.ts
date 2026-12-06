@@ -7,12 +7,12 @@ import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { DataRequestDto, PrivacyApiService } from '../../../core/profile/privacy-api.service';
 import { SessionStore } from '../../../core/session/session.store';
-import { UiAlert, UiBadge, UiButton, UiIcon, UiLink } from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink } from '../../../shared/ui';
 
 @Component({
   selector: 'll-profile-privacy-tab',
   host: { class: 'block' },
-  imports: [DatePipe, TranslatePipe, UiAlert, UiBadge, UiButton, UiIcon, UiLink],
+  imports: [DatePipe, TranslatePipe, UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink],
   template: `
     <div class="space-y-6">
       @if (notice(); as msg) {
@@ -119,28 +119,23 @@ import { UiAlert, UiBadge, UiButton, UiIcon, UiLink } from '../../../shared/ui';
           </button>
         } @else {
           <div class="space-y-3 pt-2 border-t border-[var(--color-danger)]/20">
-            <label class="flex items-start gap-2.5 text-xs text-[var(--color-text-primary)] cursor-pointer">
-              <input
-                type="checkbox"
-                [checked]="acknowledgeConsequences()"
-                (change)="onAcknowledgeChange($event)"
-                class="mt-0.5 rounded border-[var(--color-border)] accent-[var(--color-danger)]"
-              />
-              <span>{{ 'privacy.deleteAcknowledge' | t }}</span>
-            </label>
+            <ll-checkbox
+              tone="danger"
+              size="sm"
+              [(checked)]="acknowledgeConsequences"
+              [label]="'privacy.deleteAcknowledge' | t"
+            />
 
-            <div class="space-y-1">
+            <div class="space-y-1 max-w-sm">
               <label for="privacy-delete-password" class="block text-xs font-bold text-[var(--color-text-primary)]">
                 {{ 'privacy.confirmPasswordLabel' | t }}
               </label>
-              <input
-                id="privacy-delete-password"
+              <ll-input
+                inputId="privacy-delete-password"
                 type="password"
                 autocomplete="current-password"
-                [value]="confirmPassword()"
-                (input)="onPasswordInput($event)"
+                [(value)]="confirmPassword"
                 [placeholder]="'privacy.confirmPasswordPlaceholder' | t"
-                class="w-full max-w-sm rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-sm text-[var(--color-text-primary)] focus:border-[var(--color-danger)] focus:outline-none"
               />
             </div>
 
