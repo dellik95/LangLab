@@ -9,6 +9,7 @@ import { OfflineStorageService } from '../../core/offline/offline-storage.servic
 import { WeeklyActivityDayDto } from '../../core/progress/progress.models';
 import { formatXpCount, StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
+import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import { UiBadge, UiCard, UiCheckbox, UiIcon, UiLink, UiStatCard } from '../../shared/ui';
 import { DashboardMistakesCard } from './components/dashboard-mistakes-card';
 
@@ -26,7 +27,7 @@ interface ActivityBarView {
 
 @Component({
   selector: 'll-student-dashboard-page',
-  imports: [DashboardMistakesCard, NgOptimizedImage, RouterLink, TranslatePipe, UiBadge, UiCard, UiCheckbox, UiIcon, UiLink, UiStatCard],
+  imports: [DashboardMistakesCard, NgOptimizedImage, RouterLink, ThemeImagePipe, TranslatePipe, UiBadge, UiCard, UiCheckbox, UiIcon, UiLink, UiStatCard],
   templateUrl: './student-dashboard-page.html',
 })
 export class StudentDashboardPage implements OnInit {

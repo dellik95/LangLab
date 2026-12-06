@@ -9,6 +9,7 @@ import { OfflineStorageService } from '../../core/offline/offline-storage.servic
 import { CourseProgressItemDto } from '../../core/progress/progress.models';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
+import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import {
   BadgeTone,
   CourseCardData,
@@ -81,6 +82,7 @@ const UPCOMING_COURSES: readonly UpcomingCoursePreview[] = [
   imports: [
     NgOptimizedImage,
     TargetLanguageSelector,
+    ThemeImagePipe,
     TranslatePipe,
     UiAlert,
     UiBadge,
