@@ -1,4 +1,6 @@
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Billing.Domain.Enums;
+using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Persistence;
@@ -65,7 +67,8 @@ public sealed record AdminAnalyticsOverviewDto(
 public sealed class AdminAnalyticsService(
     IdentityDbContext identityDb,
     ContentDbContext contentDb,
-    AiDbContext aiDb)
+    AiDbContext aiDb,
+    BillingDbContext billingDb)
 {
     public const int CohortSuppressionThreshold = 5;
 
@@ -273,6 +276,21 @@ public sealed class AdminAnalyticsService(
         .Take(6)
         .ToArray();
 
+        // 6. Billing Revenue & Paid Subscriptions (#7 / #44)
+        var activePaidSubscriptions = await billingDb.Subscriptions
+            .AsNoTracking()
+            .CountAsync(s => s.Status == SubscriptionStatus.Active, cancellationToken);
+
+        var periodRevenueCents = await billingDb.Invoices
+            .AsNoTracking()
+            .Where(i => i.IssuedAtUtc >= currentStartOffset)
+            .SumAsync(i => (long?)i.TotalCents, cancellationToken) ?? 0;
+
+        var prevRevenueCents = await billingDb.Invoices
+            .AsNoTracking()
+            .Where(i => i.IssuedAtUtc >= prevStartOffset && i.IssuedAtUtc < currentStartOffset)
+            .SumAsync(i => (long?)i.TotalCents, cancellationToken) ?? 0;
+
         var kpis = new AnalyticsKpiDto[]
         {
             new("totalUsers", totalUsers, Math.Max(0, totalUsers - newUsersCurrent), ComputeDelta(newUsersCurrent, newUsersPrev)),
@@ -282,7 +300,9 @@ public sealed class AdminAnalyticsService(
             new("completedPractice", currentSessions.Count, prevPracticeCount, ComputeDelta(currentSessions.Count, prevPracticeCount)),
             new("aiRequests", currentAiLogs.Count, prevAiCount, ComputeDelta(currentAiLogs.Count, prevAiCount)),
             new("aiCostUsd", (double)totalAiCost, 0, null),
-            new("avgPracticeScore", avgPracticeScore, 0, null)
+            new("avgPracticeScore", avgPracticeScore, 0, null),
+            new("paidSubscriptions", activePaidSubscriptions, 0, null),
+            new("billingRevenueEur", Math.Round(periodRevenueCents / 100.0, 2), Math.Round(prevRevenueCents / 100.0, 2), ComputeDelta(periodRevenueCents, prevRevenueCents))
         };
 
         return new AdminAnalyticsOverviewDto(

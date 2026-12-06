@@ -18,6 +18,7 @@ describe('RegisterPage (#63, #109)', () => {
     const fixture = TestBed.createComponent(RegisterPage);
     const httpTesting = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
+    httpTesting.expectOne('/api/auth/oidc/providers').flush({ google: { provider: 'google', enabledByFlag: true, configured: false, ready: false } });
 
     const el: HTMLElement = fixture.nativeElement;
     setInput(el, '#reg-name', 'Olena');
@@ -44,6 +45,7 @@ describe('RegisterPage (#63, #109)', () => {
     const fixture = TestBed.createComponent(RegisterPage);
     const httpTesting = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
+    httpTesting.expectOne('/api/auth/oidc/providers').flush({ google: { provider: 'google', enabledByFlag: true, configured: false, ready: false } });
 
     const el: HTMLElement = fixture.nativeElement;
     setInput(el, '#reg-name', 'Olena');
