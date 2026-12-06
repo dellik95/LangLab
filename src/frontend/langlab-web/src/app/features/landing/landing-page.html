@@ -59,7 +59,7 @@
       <div class="lg:col-span-6 relative py-4 sm:px-4">
         <div class="relative rounded-[2.25rem] bg-gradient-to-br from-[var(--color-pastel-lavender)] via-[var(--color-primary-soft)] to-[var(--color-pastel-warm)] p-3 shadow-lg border border-[var(--color-border)]">
           <img
-            ngSrc="/images/hero-spain.jpg"
+            [ngSrc]="'/images/hero-spain.jpg' | themeImg"
             width="640"
             height="480"
             priority
@@ -340,7 +340,7 @@
             <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]">
               <div class="relative h-36">
                 <img
-                  ngSrc="/images/course-cover-spain.jpg"
+                  [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
                   width="360"
                   height="180"
                   alt="Spanish A1 course preview"
@@ -357,7 +357,7 @@
             <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]">
               <div class="relative h-36">
                 <img
-                  ngSrc="/images/auth-tower.jpg"
+                  [ngSrc]="'/images/auth-tower.jpg' | themeImg"
                   width="360"
                   height="180"
                   alt="Spanish A2 course preview"
@@ -390,7 +390,7 @@
             </div>
             <div class="md:col-span-5 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]">
               <img
-                ngSrc="/images/onboarding-arch.jpg"
+                [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
                 width="360"
                 height="240"
                 alt="Andalusian archway preview"
@@ -551,7 +551,7 @@
       <div class="hidden lg:block lg:col-span-4">
         <div class="overflow-hidden rounded-2xl border border-white/20 shadow-md">
           <img
-            ngSrc="/images/course-cover-spain.jpg"
+            [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
             width="360"
             height="240"
             alt="Sunlit Spanish street"

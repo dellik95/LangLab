@@ -221,7 +221,7 @@
       <div class="hidden sm:flex sm:col-span-5 relative z-10 p-3 sm:p-3.5 items-stretch">
         <div class="relative w-full min-h-56 overflow-hidden rounded-2xl ring-1 ring-white/35 shadow-[0_12px_28px_-8px_rgba(67,20,7,0.45)]">
           <img
-            ngSrc="/images/onboarding-arch.jpg"
+            [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
             fill
             priority
             alt="Andalusian courtyard illustration"
