@@ -5,12 +5,15 @@
   [class.px-4]="isPublicPreview"
   [class.py-10]="isPublicPreview"
 >
-  <!-- 1. Illustrated Catalog Hero Banner (1-to-1 with Catálogo de cursos de español-6.webp) -->
-  <header class="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-gradient-to-r from-[var(--color-surface-card)] via-[var(--color-pastel-lavender)] to-[var(--color-pastel-warm)] p-6 sm:p-8 shadow-xs">
+  <!-- 1. Illustrated Catalog Hero Banner -->
+  <header class="relative overflow-hidden rounded-3xl ll-surface-card bg-gradient-to-br from-[var(--color-surface-card)] via-[var(--color-pastel-lavender)] to-[var(--color-pastel-warm)] p-6 sm:p-8">
     <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-7 space-y-4">
         <div class="flex flex-wrap items-center gap-2">
-          <ll-badge tone="primary">🇪🇸 Español · CEFR A1–C2</ll-badge>
+          <ll-badge tone="primary">
+            <ll-icon name="globe" [size]="12" />
+            <span>Español · CEFR A1–C2</span>
+          </ll-badge>
           @if (items().length > 0) {
             <ll-badge tone="warm">
               {{ 'catalog.modulesCount' | t: { count: totalModules() } }} · {{ 'catalog.lessonsCount' | t: { count: totalLessons() } }}
@@ -42,25 +45,17 @@
   </header>
 
   <!-- 2. Elevated Filter Toolbar Card -->
-  <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 sm:p-5 shadow-2xs space-y-4">
+  <div class="rounded-2xl ll-surface-card p-4 sm:p-5 space-y-4">
     <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between">
       <div class="relative flex-1 md:max-w-md">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
+        <ll-icon
+          name="search"
+          [size]="16"
           class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)]"
-        >
-          <circle cx="11" cy="11" r="8" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
+        />
         <input
           type="search"
-          class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] pl-10 pr-4 py-2.5 text-sm"
+          class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] pl-10 pr-4 py-2.5 text-sm focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/18 focus:outline-none transition-all"
           [value]="searchText()"
           [placeholder]="'catalog.searchPlaceholder' | t"
           [attr.aria-label]="'common.search' | t"
@@ -87,12 +82,7 @@
             [class.text-[var(--color-primary-on-soft)]]="viewMode() === 'grid'"
             [class.text-[var(--color-text-secondary)]]="viewMode() !== 'grid'"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" />
-              <rect x="14" y="3" width="7" height="7" />
-              <rect x="14" y="14" width="7" height="7" />
-              <rect x="3" y="14" width="7" height="7" />
-            </svg>
+            <ll-icon name="layout-grid" [size]="16" />
           </button>
           <button
             type="button"
@@ -104,14 +94,7 @@
             [class.text-[var(--color-primary-on-soft)]]="viewMode() === 'list'"
             [class.text-[var(--color-text-secondary)]]="viewMode() !== 'list'"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <line x1="8" y1="6" x2="21" y2="6" />
-              <line x1="8" y1="12" x2="21" y2="12" />
-              <line x1="8" y1="18" x2="21" y2="18" />
-              <line x1="3" y1="6" x2="3.01" y2="6" />
-              <line x1="3" y1="12" x2="3.01" y2="12" />
-              <line x1="3" y1="18" x2="3.01" y2="18" />
-            </svg>
+            <ll-icon name="list" [size]="16" />
           </button>
         </div>
       </div>

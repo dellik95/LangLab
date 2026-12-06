@@ -5,18 +5,19 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Readonly<Record<ButtonVariant, string>> = {
   primary:
-    'bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] text-white hover:from-[var(--color-primary)] hover:to-[var(--color-primary-hover)] shadow-sm',
+    'bg-gradient-to-r from-[var(--color-primary-start)] via-[var(--color-primary)] to-[var(--color-primary-end)] text-white hover:brightness-105 [box-shadow:var(--shadow-primary-glow)] active:scale-[0.98]',
   secondary:
-    'bg-[var(--color-surface-card)] text-[var(--color-text-primary)] border border-[var(--color-border)] hover:bg-[var(--color-primary-soft)]',
+    'bg-[var(--color-surface-card)] text-[var(--color-text-primary)] border border-[var(--color-border)] [box-shadow:var(--shadow-xs),var(--surface-sheen)] hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary-soft)]/55 active:scale-[0.98]',
   ghost:
-    'bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-primary-soft)]',
-  danger: 'bg-[var(--color-danger)] text-white hover:opacity-90 shadow-sm',
+    'bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-primary-soft)] active:scale-[0.98]',
+  danger:
+    'bg-[var(--color-danger)] text-white hover:brightness-105 shadow-sm active:scale-[0.98]',
 };
 
 const SIZE_CLASSES: Readonly<Record<ButtonSize, string>> = {
-  sm: 'px-3 py-1.5 text-xs',
-  md: 'px-4 py-2 text-sm',
-  lg: 'px-5 py-2.5 text-base',
+  sm: 'px-3.5 py-2 text-xs',
+  md: 'px-4 py-2.5 text-sm',
+  lg: 'px-5 py-3 text-base',
 };
 
 @Component({
@@ -50,7 +51,7 @@ export class UiButton {
 
   protected readonly buttonClasses = computed(() => {
     const base =
-      'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+      'inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100';
     const width = this.fullWidth() ? 'w-full' : '';
     return `${base} ${VARIANT_CLASSES[this.variant()]} ${SIZE_CLASSES[this.size()]} ${width}`.trim();
   });
