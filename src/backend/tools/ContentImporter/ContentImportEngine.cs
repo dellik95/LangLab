@@ -155,6 +155,7 @@ public sealed class ContentImportEngine(
             var existingCourse = await repository.FindCourseByIdAsync(existingMap.TargetId);
             if (existingCourse is not null)
             {
+                SyncCourseMetadataIfChanged(existingCourse, input, existingMap, dryRun, now);
                 return (existingCourse, false);
             }
         }
@@ -162,6 +163,7 @@ public sealed class ContentImportEngine(
         var bySlug = await repository.FindCourseBySlugAsync(input.Slug);
         if (bySlug is not null)
         {
+            SyncCourseMetadataIfChanged(bySlug, input, null, dryRun, now);
             return (bySlug, false);
         }
 
@@ -217,6 +219,26 @@ public sealed class ContentImportEngine(
             var existing = await repository.FindModuleByIdAsync(existingMap.TargetId);
             if (existing is not null)
             {
+                if (!dryRun)
+                {
+                    var targetStatus = publishImported ? PublicationStatus.Published : existing.Status;
+                    var changed = !string.Equals(existing.Title, input.Title.Trim(), StringComparison.Ordinal) ||
+                                  !string.Equals(existing.Summary, input.Summary.Trim(), StringComparison.Ordinal) ||
+                                  existing.Status != targetStatus;
+                    if (changed)
+                    {
+                        existing.Update(input.Title, input.Summary, targetStatus, existing.Version);
+                    }
+                    if (existing.Position != input.Position)
+                    {
+                        existing.SetPosition(input.Position);
+                    }
+                    var modHash = ComputeHash($"{input.Title}|{input.Summary}|{input.Position}");
+                    if (!string.Equals(existingMap.SourceHash, modHash, StringComparison.Ordinal))
+                    {
+                        existingMap.RecordReimport(modHash, now);
+                    }
+                }
                 return (existing, false);
             }
         }
@@ -258,7 +280,7 @@ public sealed class ContentImportEngine(
         List<string> errors,
         CancellationToken cancellationToken)
     {
-        var sourceHash = ComputeHash($"{input.Title}|{input.Summary}|{input.TheoryText}|{input.ExamplesText}|{input.ContentJson ?? string.Empty}|{input.Position}");
+        var sourceHash = ComputeHash($"{moduleId:N}|{input.Title}|{input.Summary}|{input.TheoryText}|{input.ExamplesText}|{input.ContentJson ?? string.Empty}|{input.Position}|{input.IsDemoPreview}");
         var existingMap = await repository.FindImportMapAsync(input.SourceKey, cancellationToken);
 
         if (existingMap is not null)
@@ -279,6 +301,11 @@ public sealed class ContentImportEngine(
 
                 if (!dryRun)
                 {
+                    if (existingLesson.ModuleId != moduleId)
+                    {
+                        existingLesson.MoveToModule(moduleId, input.Position);
+                    }
+
                     existingLesson.UpdateFromImport(
                         input.Title,
                         input.Summary,
@@ -286,6 +313,25 @@ public sealed class ContentImportEngine(
                         input.ExamplesText,
                         input.Position,
                         input.ContentJson);
+
+                    if (existingLesson.IsDemoPreview != input.IsDemoPreview)
+                    {
+                        existingLesson.SetDemoPreview(input.IsDemoPreview);
+                    }
+
+                    if (publishImported && existingLesson.Status != PublicationStatus.Published)
+                    {
+                        existingLesson.Update(
+                            existingLesson.Title,
+                            existingLesson.Summary,
+                            existingLesson.TheoryText,
+                            existingLesson.ExamplesText,
+                            existingLesson.Position,
+                            PublicationStatus.Published,
+                            existingLesson.Version,
+                            markManuallyEdited: false);
+                    }
+
                     existingMap.RecordReimport(sourceHash, now);
                 }
 
@@ -319,6 +365,10 @@ public sealed class ContentImportEngine(
         }
 
         var lesson = (Lesson)lessonOutcome.Value!;
+        if (input.IsDemoPreview)
+        {
+            lesson.SetDemoPreview(true);
+        }
         if (publishImported)
         {
             lesson.Update(
@@ -341,6 +391,36 @@ public sealed class ContentImportEngine(
         }
 
         return LessonSyncAction.Created;
+    }
+
+    private static void SyncCourseMetadataIfChanged(
+        Course existingCourse,
+        ImportedCourseInput input,
+        ImportMap? existingMap,
+        bool dryRun,
+        DateTimeOffset now)
+    {
+        if (dryRun)
+        {
+            return;
+        }
+
+        var normalizedCover = string.IsNullOrWhiteSpace(input.CoverUrl) ? null : input.CoverUrl.Trim();
+        var changed = !string.Equals(existingCourse.Title, input.Title.Trim(), StringComparison.Ordinal) ||
+                      !string.Equals(existingCourse.Summary, input.Summary.Trim(), StringComparison.Ordinal) ||
+                      !string.Equals(existingCourse.CoverUrl, normalizedCover, StringComparison.Ordinal);
+
+        if (changed && Level.Create(input.LevelScale, input.LevelCode).Value is Level level)
+        {
+            existingCourse.UpdateMetadata(
+                input.Title,
+                input.Summary,
+                level,
+                input.InstructionLocale,
+                normalizedCover,
+                existingCourse.Version);
+            existingMap?.RecordReimport(ComputeHash($"{input.Slug}|{input.Title}|{input.Summary}|{normalizedCover}"), now);
+        }
     }
 
     private static string ComputeHash(string payload)

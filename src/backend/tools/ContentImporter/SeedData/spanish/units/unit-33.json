@@ -1,0 +1,365 @@
+{
+  "number": 33,
+  "place": "Jerez de la Frontera, España",
+  "image": "cities/jerez.webp",
+  "title": "Особливі події та привітання",
+  "intro": "Запроси друга на святкування, уточни подробиці, відмовся ввічливо й добери побажання до події.",
+  "blocks": [
+    {
+      "title": "Подія та відповідне побажання",
+      "notes": [
+        "Для дня народження підходять felicidades або feliz cumpleaños. Enhorabuena кажуть з нагоди досягнення чи радісної новини. На звістку про втрату відповідають словами співчуття."
+      ],
+      "examples": [
+        [
+          "¡Feliz cumpleaños!",
+          "З днем народження!",
+          "фелі́с кумплеа́ньос",
+          "feˈliθ kumpleˈaɲos"
+        ],
+        [
+          "¡Enhorabuena por el premio!",
+          "Вітаю з нагородою!",
+          "енорабуе́на пор ел пре́мйо",
+          "enoɾaˈbwena poɾ el ˈpɾemjo"
+        ],
+        [
+          "¡Feliz aniversario!",
+          "З річницею!",
+          "фелі́с аніберса́рйо",
+          "feˈliθ anibeɾˈsaɾjo"
+        ],
+        [
+          "Lo siento mucho.",
+          "Дуже співчуваю.",
+          "ло сйе́нто му́чо",
+          "lo ˈsjento ˈmutʃo"
+        ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Подія",
+            "Найкраще привітання",
+            "Відповідь на запрошення"
+          ],
+          "rows": [
+            [
+              "День народження",
+              "¡Feliz cumpleaños! / ¡Que cumplas muchos más!",
+              "¡Claro que voy! Cuenta conmigo."
+            ],
+            [
+              "Успіх / премія / нова робота",
+              "¡Enhorabuena por el logro!",
+              "¿Llevo algo de beber o postre?"
+            ],
+            [
+              "Весілля / свята",
+              "¡Muchas felicidades! / ¡Felices fiestas!",
+              "Gracias por invitarme, pero no puedo."
+            ],
+            [
+              "Подорож / іспит",
+              "¡Buen viaje! / ¡Mucha suerte!",
+              "¡Qué pena! Lo celebramos otro día."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Привітання в Іспанії: Enhorabuena vs Felicidades",
+        "body": "«¡Felicidades!» підходить для дня народження й свят, а «¡Enhorabuena!» — ідеальне слово, коли хочеш привітати з досягненням (нова робота, іспит, весілля, народження дитини)!"
+      }
+    },
+    {
+      "title": "Як запросити та відповісти",
+      "notes": [
+        "Te apetece + інфінітив пропонує дію в дружній формі. Після invitar для особи та для події вживають a. Для ввічливої відмови подякуй і, за бажанням, коротко поясни причину."
+      ],
+      "examples": [
+        [
+          "¿Te apetece venir?",
+          "Хочеш прийти?",
+          "те апете́се бені́р",
+          "te apeˈteθe beˈniɾ"
+        ],
+        [
+          "Te invito a mi fiesta.",
+          "Запрошую тебе на своє свято.",
+          "те імбі́то а мі фйе́ста",
+          "te imˈbito a mi ˈfjesta"
+        ],
+        [
+          "¡Claro que sí!",
+          "Звісно, так!",
+          "кла́ро ке сі",
+          "ˈklaɾo ke si"
+        ],
+        [
+          "Gracias, pero no puedo.",
+          "Дякую, але я не можу.",
+          "ґра́сйас пе́ро но пуе́до",
+          "ˈɡɾaθjas ˈpeɾo no ˈpwedo"
+        ]
+      ]
+    },
+    {
+      "title": "Організація зустрічі",
+      "notes": [
+        "Для запланованої події місце часто називають через ser: la fiesta es en casa. Для місця предмета вживай estar. Llevar — принести щось туди, куди йдеш; traer — принести сюди."
+      ],
+      "examples": [
+        [
+          "La fiesta es en mi casa.",
+          "Свято буде в мене вдома.",
+          "ла фйе́ста ес ен мі ка́са",
+          "la ˈfjesta es en mi ˈkasa"
+        ],
+        [
+          "¿A qué hora empieza?",
+          "О котрій починається?",
+          "а ке о́ра емпйе́са",
+          "a ke ˈoɾa emˈpjeθa"
+        ],
+        [
+          "¿Llevo algo?",
+          "Мені щось принести?",
+          "йе́бо а́лґо",
+          "ˈʝebo ˈalɡo"
+        ],
+        [
+          "Las bebidas están en la nevera.",
+          "Напої в холодильнику.",
+          "лас бебі́дас еста́н ен ла небе́ра",
+          "las beˈbidas esˈtan en la neˈbeɾa"
+        ]
+      ],
+      "kind": "dialogue",
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "La fiesta es en mi casa.",
+          "translation": "Свято буде в мене вдома.",
+          "note": "ла фйе́ста ес ен мі ка́са"
+        },
+        {
+          "speaker": "Viktor",
+          "target": "¿A qué hora empieza?",
+          "translation": "О котрій починається?",
+          "note": "а ке о́ра емпйе́са"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Llevo algo?",
+          "translation": "Мені щось принести?",
+          "note": "йе́бо а́лґо"
+        },
+        {
+          "speaker": "Viktor",
+          "target": "Las bebidas están en la nevera.",
+          "translation": "Напої в холодильнику.",
+          "note": "лас бебі́дас еста́н ен ла небе́ра"
+        }
+      ]
+    },
+    {
+      "title": "Практика: вечірка в суботу",
+      "notes": [
+        "Зіграй послідовно господаря і гостя. Назви день, погодься, запитай про подарунок і подякуй. Повтори розмову, цього разу ввічливо відмовившись."
+      ],
+      "examples": [
+        [
+          "El sábado celebro mi cumpleaños.",
+          "У суботу я святкую день народження.",
+          "ел са́бадо селе́бро мі кумплеа́ньос",
+          "el ˈsabado θeˈlebɾo mi kumpleˈaɲos"
+        ],
+        [
+          "¡Qué bien! Cuenta conmigo.",
+          "Чудово! Розраховуй на мене.",
+          "ке бйен куе́нта конмі́ґо",
+          "ke bjen ˈkwenta konˈmiɡo"
+        ],
+        [
+          "¿Te llevo una tarta?",
+          "Принести тобі торт?",
+          "те йе́бо у́на та́рта",
+          "te ˈʝebo ˈuna ˈtaɾta"
+        ],
+        [
+          "¡Muchas gracias por venir!",
+          "Дуже дякую, що прийшов або прийшла!",
+          "му́час ґра́сйас пор бені́р",
+          "ˈmutʃas ˈɡɾaθjas poɾ beˈniɾ"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Подруга отримала премію. Як її привітати?",
+      "options": [
+        "Lo siento mucho.",
+        "Enhorabuena por el premio.",
+        "Buen provecho."
+      ],
+      "answer": 1,
+      "why": "Enhorabuena доречне для досягнення."
+    },
+    {
+      "prompt": "Як чемно відмовитися від запрошення?",
+      "options": [
+        "Gracias, pero no puedo.",
+        "Cuenta conmigo.",
+        "Claro que sí."
+      ],
+      "answer": 0,
+      "why": "Подяка пом’якшує відмову."
+    },
+    {
+      "prompt": "Доповни «La fiesta ___ en el patio».",
+      "options": [
+        "hay",
+        "están",
+        "es"
+      ],
+      "answer": 2,
+      "why": "Місце проведення події позначає ser."
+    },
+    {
+      "prompt": "Що означає Cuenta conmigo після запрошення?",
+      "options": [
+        "Порахуй гостей.",
+        "Розраховуй на мене.",
+        "Сплати рахунок."
+      ],
+      "answer": 1,
+      "why": "Це спосіб підтвердити участь або підтримку."
+    },
+    {
+      "prompt": "Що спитати, щоб запропонувати принести щось на свято?",
+      "options": [
+        "¿Llevo algo?",
+        "¿Hay alguno?",
+        "¿Es algo?"
+      ],
+      "answer": 0,
+      "why": "Llevar доречне, коли гість щось приносить на місце події."
+    }
+  ],
+  "mission": {
+    "title": "Запрошення і привітання",
+    "prompt": "Напиши коротке запрошення на свято. Дай дві відповіді як гість: згоду та ввічливу відмову. На завершення привітай господаря з подією.",
+    "criteria": [
+      "Із запрошення зрозуміло, яка подія, коли й де вона відбудеться.",
+      "Привітання пасує саме до цієї події."
+    ]
+  },
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "reviewLists": [
+    {
+      "title": "Ключові фрази й форми уроку",
+      "items": [
+        {
+          "term": "¡Feliz cumpleaños!",
+          "meaning": "З днем народження!"
+        },
+        {
+          "term": "¡Enhorabuena por el premio!",
+          "meaning": "Вітаю з нагородою!"
+        },
+        {
+          "term": "¡Feliz aniversario!",
+          "meaning": "З річницею!"
+        },
+        {
+          "term": "Lo siento mucho.",
+          "meaning": "Дуже співчуваю."
+        },
+        {
+          "term": "¿Te apetece venir?",
+          "meaning": "Хочеш прийти?"
+        },
+        {
+          "term": "Te invito a mi fiesta.",
+          "meaning": "Запрошую тебе на своє свято."
+        },
+        {
+          "term": "¡Claro que sí!",
+          "meaning": "Звісно, так!"
+        },
+        {
+          "term": "Gracias, pero no puedo.",
+          "meaning": "Дякую, але я не можу."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "¡Feliz cumpleaños!",
+      "¡Enhorabuena por el premio!",
+      "¡Feliz aniversario!",
+      "Lo siento mucho.",
+      "¿Te apetece venir?",
+      "Te invito a mi fiesta.",
+      "¡Claro que sí!",
+      "Gracias, pero no puedo.",
+      "La fiesta es en mi casa.",
+      "¿A qué hora empieza?",
+      "¿Llevo algo?",
+      "Las bebidas están en la nevera."
+    ],
+    "gaps": [
+      {
+        "prompt": "¡___ por tu nuevo trabajo en Jerez! (Вітаю з досягненням)",
+        "solution": "Enhorabuena"
+      },
+      {
+        "prompt": "La fiesta de aniversario ___ en el patio del hotel. (місце події — ser)",
+        "solution": "es"
+      },
+      {
+        "prompt": "¡Claro! ___ conmigo para el sábado. (Розраховуй на мене)",
+        "solution": "Cuenta"
+      },
+      {
+        "prompt": "¿___ algo para cenar o alguna bebida? (Принести — llevar, yo)",
+        "solution": "Llevo"
+      },
+      {
+        "prompt": "Muchas gracias, ___ este domingo no puedo ir. (ввічлива відмова)",
+        "solution": "pero"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "З днем народження!",
+        "solution": "¡Feliz cumpleaños!"
+      },
+      {
+        "prompt": "Вітаю з нагородою!",
+        "solution": "¡Enhorabuena por el premio!"
+      },
+      {
+        "prompt": "З річницею!",
+        "solution": "¡Feliz aniversario!"
+      },
+      {
+        "prompt": "Дуже співчуваю.",
+        "solution": "Lo siento mucho."
+      },
+      {
+        "prompt": "Хочеш прийти?",
+        "solution": "¿Te apetece venir?"
+      },
+      {
+        "prompt": "Запрошую тебе на своє свято.",
+        "solution": "Te invito a mi fiesta."
+      }
+    ]
+  }
+}
