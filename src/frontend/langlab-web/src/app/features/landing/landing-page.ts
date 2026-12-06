@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import { TargetText, UiBadge, UiFeatureCard, UiLink } from '../../shared/ui';
 
 type ShowcaseTab = 'lesson' | 'catalog' | 'dashboard';
@@ -22,7 +23,7 @@ const CEFR_ROADMAP: readonly CefrRoadmapItem[] = [
 
 @Component({
   selector: 'll-landing-page',
-  imports: [NgOptimizedImage, RouterLink, TargetText, TranslatePipe, UiBadge, UiFeatureCard, UiLink],
+  imports: [NgOptimizedImage, RouterLink, TargetText, ThemeImagePipe, TranslatePipe, UiBadge, UiFeatureCard, UiLink],
   templateUrl: './landing-page.html',
 })
 export class LandingPage {
