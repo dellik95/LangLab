@@ -30,6 +30,6 @@ export class UiBadge {
 
   protected readonly badgeClasses = computed(
     () =>
-      `inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${TONE_CLASSES[this.tone()]}`,
+      `inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${TONE_CLASSES[this.tone()]}`,
   );
 }
