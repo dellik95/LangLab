@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using LangLab.Ai.Infrastructure;
+using LangLab.Api.Analytics;
 using LangLab.Api.Constants;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
@@ -43,6 +44,7 @@ builder.Services.AddLangLabRateLimiting(builder.Configuration);
 builder.Services.AddLangLabSpeech(builder.Configuration);
 builder.Services.AddLangLabTelemetry(builder.Configuration);
 builder.Services.AddScoped<PrivacyDataRequestService>();
+builder.Services.AddScoped<AdminAnalyticsService>();
 
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseReadinessHealthCheck>(
@@ -120,9 +122,11 @@ app.MapAiEndpoints();
 app.MapHub<AiTutorHub>(AiTutorHub.HubRoute);
 app.MapSpeechEndpoints();
 app.MapAuthEndpoints();
+app.MapSessionEndpoints();
 app.MapProfileEndpoints();
 app.MapPrivacyEndpoints();
 app.MapAdminUserEndpoints();
+app.MapAdminAnalyticsEndpoints();
 app.MapAdminCourseEndpoints();
 app.MapAdminModuleEndpoints();
 app.MapAdminLessonEndpoints();

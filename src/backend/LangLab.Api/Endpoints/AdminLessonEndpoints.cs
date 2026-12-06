@@ -23,7 +23,7 @@ public static class AdminLessonEndpoints
             var outcome = await handler.CreateAsync(moduleId, request, ct);
             return outcome.ToHttpResult(httpContext, created => Results.Created($"/api/admin/lessons/{created.Id}", created));
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("CreateAdminLesson")
         .WithTags(ApiTags.AdminCourses)
         .Produces<AdminLessonDetailDto>(StatusCodes.Status201Created)
@@ -41,7 +41,7 @@ public static class AdminLessonEndpoints
             var outcome = await handler.UpdateAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("UpdateAdminLesson")
         .WithTags(ApiTags.AdminCourses)
         .Produces<AdminLessonDetailDto>(StatusCodes.Status200OK)
@@ -58,7 +58,7 @@ public static class AdminLessonEndpoints
             var outcome = await handler.DeleteAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("DeleteAdminLesson")
         .WithTags(ApiTags.AdminCourses)
         .Produces(StatusCodes.Status204NoContent)
@@ -73,7 +73,7 @@ public static class AdminLessonEndpoints
             var outcome = await handler.GetPreviewAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("PreviewAdminLesson")
         .WithTags(ApiTags.AdminCourses)
         .Produces<AdminLessonPreviewDto>(StatusCodes.Status200OK)

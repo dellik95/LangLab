@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { SessionStore } from '../../core/session/session.store';
 import { UiAppShell, UiLink } from '../../shared/ui';
 
 @Component({
@@ -7,4 +8,6 @@ import { UiAppShell, UiLink } from '../../shared/ui';
   imports: [TranslatePipe, UiAppShell, UiLink],
   templateUrl: './admin-shell.html',
 })
-export class AdminShell {}
+export class AdminShell {
+  protected readonly sessionStore = inject(SessionStore);
+}
