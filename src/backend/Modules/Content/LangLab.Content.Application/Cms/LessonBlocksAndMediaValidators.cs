@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Domain.Enums;
 
 namespace LangLab.Content.Application.Cms;
@@ -156,6 +157,26 @@ public static partial class LessonBlocksValidator
                     || string.IsNullOrWhiteSpace(titleEl.GetString()))
                 {
                     return "Every handbook section must have a non-empty 'title'.";
+                }
+
+                if (sec.TryGetProperty("blocks", out var blocksEl) && blocksEl.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var blk in blocksEl.EnumerateArray())
+                    {
+                        if (blk.ValueKind != JsonValueKind.Object)
+                        {
+                            return "Each block inside a section must be a JSON object.";
+                        }
+
+                        if (blk.TryGetProperty("kind", out var kindEl) && kindEl.ValueKind == JsonValueKind.String)
+                        {
+                            var kind = kindEl.GetString();
+                            if (!string.IsNullOrWhiteSpace(kind) && !LessonBlockKinds.Allowed.Contains(kind))
+                            {
+                                return $"Unsupported block kind '{kind}'.";
+                            }
+                        }
+                    }
                 }
             }
         }

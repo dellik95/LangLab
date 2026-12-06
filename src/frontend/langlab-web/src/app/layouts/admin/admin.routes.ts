@@ -8,6 +8,7 @@ import { AdminAnalyticsApiService } from '../../features/admin/analytics/admin-a
 import { AdminAnalyticsPage } from '../../features/admin/analytics/admin-analytics-page';
 import { AdminAiPage } from '../../features/admin/ai/admin-ai-page';
 import { AdminContentOpsPage } from '../../features/admin/content-ops/admin-content-ops-page';
+import { AdminAiCourseStudioPage } from '../../features/admin/courses/admin-ai-course-studio-page';
 import { AdminCourseEditorPage } from '../../features/admin/courses/admin-course-editor-page';
 import { AdminCoursesApiService } from '../../features/admin/courses/admin-courses-api.service';
 import { AdminCoursesPage } from '../../features/admin/courses/admin-courses-page';
@@ -228,6 +229,10 @@ export const ADMIN_ROUTES: Routes = [
       {
         path: APP_ROUTES.courses,
         component: AdminCoursesPage,
+      },
+      {
+        path: `${APP_ROUTES.courses}/ai-studio`,
+        component: AdminAiCourseStudioPage,
       },
       {
         path: `${APP_ROUTES.courses}/:id`,

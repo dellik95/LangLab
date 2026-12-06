@@ -48,15 +48,13 @@
     </ll-field>
 
     <div class="flex items-center justify-between gap-2 text-xs">
-      <label class="inline-flex items-center gap-2 text-[var(--color-text-secondary)] cursor-pointer">
-        <input
-          id="login-remember"
-          type="checkbox"
-          [formField]="loginForm.rememberMe"
-          class="h-4 w-4 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
-        />
-        <span>{{ 'auth.rememberMe' | t }}</span>
-      </label>
+      <ll-checkbox
+        inputId="login-remember"
+        size="sm"
+        [checked]="model().rememberMe"
+        (checkedChange)="setRememberMe($event)"
+        [label]="'auth.rememberMe' | t"
+      />
 
       <a routerLink="/auth/forgot-password" class="font-semibold text-[var(--color-primary)] hover:underline">
         {{ 'auth.forgotPassword' | t }}

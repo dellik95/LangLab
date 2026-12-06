@@ -8,11 +8,11 @@ import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { I18nStore, UiLocale } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { sanitizeLocalReturnUrl, SessionStore } from '../../../core/session/session.store';
-import { AuthSplitLayout, UiAlert, UiButton, UiField } from '../../../shared/ui';
+import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField } from '../../../shared/ui';
 
 @Component({
   selector: 'll-login-page',
-  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, UiField, UiButton, UiAlert],
+  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, UiCheckbox, UiField, UiButton, UiAlert],
   templateUrl: './login-page.html',
 })
 export class LoginPage {
@@ -51,6 +51,10 @@ export class LoginPage {
 
   protected togglePasswordVisibility(): void {
     this.showPassword.update((v) => !v);
+  }
+
+  protected setRememberMe(checked: boolean): void {
+    this.model.update((m) => ({ ...m, rememberMe: checked }));
   }
 
   protected async onSubmit(event: Event): Promise<void> {

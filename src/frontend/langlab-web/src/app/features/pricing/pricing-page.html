@@ -122,18 +122,16 @@
           }
 
           <!-- EU Consumer Rights Directive Art. 16(m) 14-day Withdrawal Waiver (UNCHECKED by default) -->
-          <label class="flex items-start gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 cursor-pointer">
-            <input
-              id="eu-withdrawal-waiver"
-              type="checkbox"
-              [checked]="withdrawalWaiverAccepted()"
-              (change)="withdrawalWaiverAccepted.set($any($event.target).checked)"
-              class="mt-0.5 h-4 w-4 accent-[var(--color-primary)] shrink-0"
-            />
-            <span class="text-xs text-[var(--color-text-primary)] leading-relaxed">
-              {{ 'billing.withdrawalWaiverText' | t }}
-            </span>
-          </label>
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4">
+            <ll-checkbox
+              inputId="eu-withdrawal-waiver"
+              [(checked)]="withdrawalWaiverAccepted"
+            >
+              <span class="text-xs text-[var(--color-text-primary)] leading-relaxed">
+                {{ 'billing.withdrawalWaiverText' | t }}
+              </span>
+            </ll-checkbox>
+          </div>
 
           <div class="flex items-center justify-end gap-3 pt-2">
             <ll-button variant="secondary" (clicked)="closeCheckout()">

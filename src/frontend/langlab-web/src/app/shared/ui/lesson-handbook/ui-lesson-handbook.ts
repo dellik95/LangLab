@@ -5,9 +5,11 @@ import { SpeechService } from '../../../core/speech/speech.service';
 import { UiAudioControls } from '../audio-controls/ui-audio-controls';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
+import { UiCheckbox } from '../checkbox/ui-checkbox';
 import { CharPaletteInput } from '../char-palette-input/char-palette-input';
 import { FlashcardItem, UiFlashcardDeck } from '../flashcard-deck/ui-flashcard-deck';
 import { UiHint } from '../hint/ui-hint';
+import { UiIcon, UiIconName } from '../icon/ui-icon';
 import { UiLink } from '../link/ui-link';
 import { UiProgressRing } from '../progress-ring/ui-progress-ring';
 import { SentenceBuilderItem, UiSentenceBuilder } from '../sentence-builder/ui-sentence-builder';
@@ -43,8 +45,10 @@ type PracticeTab = 'reading' | 'gaps' | 'translations';
     UiAudioControls,
     UiBadge,
     UiButton,
+    UiCheckbox,
     UiFlashcardDeck,
     UiHint,
+    UiIcon,
     UiInteractiveText,
     UiLink,
     UiProgressRing,
@@ -134,6 +138,37 @@ export class UiLessonHandbook {
     const idx = Math.min(this.selectedLetterIndex(), letters.length - 1);
     return letters[idx] ?? null;
   });
+
+  protected calloutIcon(tone: string): UiIconName {
+    switch (tone) {
+      case 'culture':
+        return 'globe';
+      case 'warning':
+        return 'alert-triangle';
+      case 'grammar':
+        return 'book-open';
+      default:
+        return 'lightbulb';
+    }
+  }
+
+  protected calloutClasses(tone: string): string {
+    switch (tone) {
+      case 'culture':
+        return 'border-[var(--color-info)]/30 bg-[var(--color-pastel-sky,var(--color-primary-soft))]/55 text-[var(--color-text-primary)]';
+      case 'warning':
+        return 'border-[var(--color-warning)]/40 bg-[var(--color-warning-soft)]/50 text-[var(--color-text-primary)]';
+      case 'grammar':
+        return 'border-[var(--color-primary)]/30 bg-[var(--color-pastel-lavender)] text-[var(--color-text-primary)]';
+      default:
+        return 'border-[var(--color-success)]/35 bg-[var(--color-success-soft)]/45 text-[var(--color-text-primary)]';
+    }
+  }
+
+  protected speakerInitials(speaker: string): string {
+    const clean = (speaker || '?').trim();
+    return clean.slice(0, 2).toUpperCase();
+  }
 
   // Extract up to 14 unique flashcards from lesson examples, review phrase lists, or alphabet
   protected readonly flashcards = computed<readonly FlashcardItem[]>(() => {
