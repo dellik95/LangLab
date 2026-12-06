@@ -95,6 +95,8 @@ export interface AuthSessionDto {
   readonly accessToken: string;
   readonly expiresAtUtc: string;
   readonly user: AuthenticatedUserDto;
+  readonly mfaRequired?: boolean;
+  readonly mfaChallengeToken?: string | null;
 }
 
 interface SessionState {

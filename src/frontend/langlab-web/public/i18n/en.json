@@ -70,7 +70,8 @@
     "aiStudyPlan": "Study Plan",
     "aiGenerator": "Exercise Generator",
     "community": "Leaderboards",
-    "teams": "Teams"
+    "teams": "Teams",
+    "adminSystemOps": "System & Ops"
   },
   "landing": {
     "badge": "Launching with Spanish (ES) · UK / EN Interface",
@@ -1442,6 +1443,29 @@
     "participantsKpi": "Opt-in Learners",
     "weeklyTab": "Weekly",
     "monthlyTab": "Monthly",
-    "leaderboardEmptyHint": "No opted-in participants recorded for this period yet."
+    "leaderboardEmptyHint": "No opted-in participants recorded for this period yet.",
+    "mfaTitle": "Two-Factor Authentication (TOTP MFA)",
+    "mfaSubtitle": "Protect your account with a 6-digit RFC 6238 authenticator code and 10 single-use recovery codes.",
+    "mfaEnabledBadge": "2FA Enabled",
+    "mfaDisabledBadge": "2FA Disabled",
+    "currentPasswordLabel": "Confirm current password",
+    "mfaBeginEnrollBtn": "Set up 2FA",
+    "mfaSecretStepLabel": "Authenticator secret key (Base32) & otpauth URI",
+    "totpCodeLabel": "6-digit TOTP or recovery code",
+    "mfaConfirmBtn": "Verify code",
+    "mfaRecoveryRemaining": "Remaining single-use recovery codes",
+    "mfaDisableBtn": "Disable 2FA",
+    "mfaRecoveryCodesTitle": "Save your single-use recovery codes (shown once)",
+    "mfaLoginPrompt": "2FA is enabled on this account. Enter your 6-digit authenticator code or a single-use recovery code.",
+    "oidcAccountsTitle": "Connected External Accounts (OIDC)",
+    "oidcAccountsSubtitle": "Link Google or Microsoft with strict cryptographic state and nonce verification.",
+    "systemOpsTitle": "System Operations Console",
+    "systemOpsSubtitle": "Live dependency health probes, idempotent background job retries, feature flags, secrets, and audit trail.",
+    "systemJobsTitle": "Background Jobs & Queues",
+    "retryJobBtn": "Retry",
+    "featureFlagsTitle": "Platform Feature Flags",
+    "systemSettingsTitle": "Versioned System Settings",
+    "mediaSizeKpi": "Media Storage",
+    "auditEntriesKpi": "Audit Entries"
   }
 }

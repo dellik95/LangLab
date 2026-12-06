@@ -143,6 +143,8 @@ app.MapAdminTaxonomyEndpoints();
 app.MapAiRagWorkflowEndpoints();
 app.MapTeamEndpoints();
 app.MapLeaderboardEndpoints();
+app.MapMfaAndExternalAuthEndpoints();
+app.MapAdminSystemOpsEndpoints();
 app.MapBillingEndpoints();
 app.MapNotificationEndpoints();
 app.MapPublicDemoEndpoints();
