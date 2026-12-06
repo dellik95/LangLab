@@ -24,6 +24,9 @@ import { PracticeSessionPage } from '../../features/practice/practice-session-pa
 import { ProfilePage } from '../../features/profile/profile-page';
 import { ProgressPage } from '../../features/progress/progress-page';
 import { VocabularyPage } from '../../features/vocabulary/vocabulary-page';
+import { TeamsPage } from '../../features/teams/teams-page';
+import { CommunityLeaderboardPage } from '../../features/community/community-leaderboard-page';
+import { OfflineCoursesPage } from '../../features/offline/offline-courses-page';
 import { StudentShell } from './student-shell';
 
 export const STUDENT_ROUTES: Routes = [
@@ -126,6 +129,18 @@ export const STUDENT_ROUTES: Routes = [
       {
         path: 'achievements',
         component: AchievementsPage,
+      },
+      {
+        path: 'teams',
+        component: TeamsPage,
+      },
+      {
+        path: 'community',
+        component: CommunityLeaderboardPage,
+      },
+      {
+        path: 'offline',
+        component: OfflineCoursesPage,
       },
     ],
   },

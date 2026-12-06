@@ -1,0 +1,327 @@
+import { DatePipe } from '@angular/common';
+import { Component, computed, inject, resource, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import {
+  FeatureFlagDto,
+  M4Wave12ApiService,
+  SystemJobRunDto,
+  SystemSettingDto,
+} from '../../../core/m4/m4-wave12-api.service';
+import {
+  UiAlert,
+  UiBadge,
+  UiButton,
+  UiCard,
+  UiCheckbox,
+  UiIcon,
+  UiInput,
+  UiPageHeader,
+  UiStatCard,
+  UiTabItem,
+  UiTabs,
+} from '../../../shared/ui';
+
+@Component({
+  selector: 'll-admin-system-ops-page',
+  imports: [
+    DatePipe,
+    TranslatePipe,
+    UiAlert,
+    UiBadge,
+    UiButton,
+    UiCard,
+    UiCheckbox,
+    UiIcon,
+    UiInput,
+    UiPageHeader,
+    UiStatCard,
+    UiTabs,
+  ],
+  template: `
+    <section class="space-y-6">
+      <ll-page-header
+        [title]="'m4.systemOpsTitle' | t"
+        [subtitle]="'m4.systemOpsSubtitle' | t"
+      >
+        <ll-icon headerIcon name="activity" [size]="22" />
+        <ll-button headerActions variant="secondary" size="sm" (clicked)="reloadAll()">
+          <ll-icon name="refresh" [size]="14" />
+          {{ 'common.refresh' | t }}
+        </ll-button>
+      </ll-page-header>
+
+      @if (feedback(); as fb) {
+        <ll-alert [tone]="feedbackTone()" [message]="fb" />
+      }
+
+      <ll-tabs [items]="tabs" [(activeId)]="activeTab" />
+
+      <!-- TAB 1: DEPENDENCY HEALTH -->
+      @if (activeTab() === 'health') {
+        @if (health(); as h) {
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            @for (dep of h.dependencies; track dep.name) {
+              <ll-card>
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-extrabold text-sm text-[var(--color-text-primary)]">{{ dep.name }}</span>
+                    <ll-badge
+                      [tone]="dep.status === 'Healthy' ? 'success' : dep.status === 'Degraded' ? 'warning' : 'danger'"
+                      [dot]="true"
+                    >
+                      {{ dep.status }}
+                    </ll-badge>
+                  </div>
+                  <p class="text-xs text-[var(--color-text-secondary)]">{{ dep.detail }}</p>
+                  <div class="text-[11px] font-mono text-[var(--color-text-muted)]">
+                    {{ dep.latencyMs }} ms
+                  </div>
+                </div>
+              </ll-card>
+            }
+          </div>
+        }
+      }
+
+      <!-- TAB 2: BACKGROUND JOBS -->
+      @if (activeTab() === 'jobs') {
+        <ll-card>
+          <div class="space-y-3">
+            <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+              <ll-icon name="cpu" [size]="17" class="text-[var(--color-primary)]" />
+              {{ 'm4.systemJobsTitle' | t }}
+            </h2>
+            <div class="space-y-2">
+              @for (job of jobs(); track job.id) {
+                <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-border)] p-3 text-xs">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-extrabold text-[var(--color-text-primary)]">{{ job.jobType }}</span>
+                      <ll-badge [tone]="job.status === 'Succeeded' ? 'success' : job.status === 'Failed' ? 'danger' : 'warning'" [dot]="true">
+                        {{ job.status }}
+                      </ll-badge>
+                      <ll-badge tone="neutral">attempt #{{ job.attempt }}</ll-badge>
+                    </div>
+                    <div class="font-mono text-[11px] text-[var(--color-text-secondary)]">
+                      key: {{ job.businessKey }} · trace: {{ job.traceId }}
+                    </div>
+                    @if (job.errorMessage) {
+                      <div class="text-[var(--color-danger)]">{{ job.errorMessage }}</div>
+                    }
+                  </div>
+                  <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="retryJob(job)">
+                    <ll-icon name="rotate-ccw" [size]="13" />
+                    {{ 'm4.retryJobBtn' | t }}
+                  </ll-button>
+                </div>
+              }
+            </div>
+          </div>
+        </ll-card>
+      }
+
+      <!-- TAB 3: FEATURE FLAGS & SETTINGS -->
+      @if (activeTab() === 'config') {
+        <div class="grid gap-5 lg:grid-cols-2">
+          <ll-card>
+            <div class="space-y-4">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="sliders" [size]="17" class="text-[var(--color-primary)]" />
+                {{ 'm4.featureFlagsTitle' | t }}
+              </h2>
+              <div class="space-y-3">
+                @for (flag of flags(); track flag.key) {
+                  <div class="rounded-xl border border-[var(--color-border)] p-3.5 space-y-2">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="font-mono text-xs font-bold text-[var(--color-text-primary)]">{{ flag.key }}</div>
+                        <p class="text-xs text-[var(--color-text-secondary)] mt-0.5">{{ flag.description }}</p>
+                      </div>
+                      <ll-badge tone="neutral">v{{ flag.version }}</ll-badge>
+                    </div>
+                    <ll-checkbox
+                      variant="switch"
+                      size="sm"
+                      [checked]="flag.enabled"
+                      [disabled]="busy()"
+                      [label]="flag.enabled ? 'Enabled' : 'Disabled'"
+                      (checkedChange)="toggleFlag(flag, $event)"
+                    />
+                  </div>
+                }
+              </div>
+            </div>
+          </ll-card>
+
+          <ll-card>
+            <div class="space-y-4">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="settings" [size]="17" class="text-[var(--color-primary)]" />
+                {{ 'm4.systemSettingsTitle' | t }}
+              </h2>
+              <div class="space-y-3">
+                @for (setting of settings(); track setting.key) {
+                  <div class="rounded-xl border border-[var(--color-border)] p-3.5 space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono font-bold text-[var(--color-text-primary)]">{{ setting.key }}</span>
+                      <div class="flex items-center gap-1.5">
+                        @if (setting.isSecret) {
+                          <ll-badge tone="warning">SECRET</ll-badge>
+                        }
+                        <ll-badge tone="neutral">v{{ setting.version }}</ll-badge>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1">
+                        <ll-input
+                          size="sm"
+                          [value]="settingDraftValue(setting)"
+                          (valueChange)="setDraftValue(setting.key, $event)"
+                        />
+                      </div>
+                      <ll-button size="sm" variant="primary" [disabled]="busy()" (clicked)="saveSetting(setting)">
+                        {{ 'common.save' | t }}
+                      </ll-button>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </ll-card>
+        </div>
+      }
+
+      <!-- TAB 4: STORAGE & TELEMETRY -->
+      @if (activeTab() === 'storage') {
+        @if (storage(); as s) {
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ll-stat-card [value]="formatBytes(s.mediaBytes)" [label]="'m4.mediaSizeKpi' | t" tone="primary">
+              <ll-icon statIcon name="folder" [size]="20" />
+            </ll-stat-card>
+            <ll-stat-card [value]="s.usersCount" [label]="'nav.adminUsers' | t" tone="sky">
+              <ll-icon statIcon name="users" [size]="20" />
+            </ll-stat-card>
+            <ll-stat-card [value]="s.knowledgeChunksCount" [label]="'m4.ragActiveChunksKpi' | t" tone="success">
+              <ll-icon statIcon name="layers" [size]="20" />
+            </ll-stat-card>
+            <ll-stat-card [value]="s.auditEntriesCount" [label]="'m4.auditEntriesKpi' | t" tone="warm">
+              <ll-icon statIcon name="shield" [size]="20" />
+            </ll-stat-card>
+          </div>
+          <p class="text-xs text-[var(--color-text-muted)]">
+            Media files: {{ s.mediaFilesCount }} · Courses: {{ s.coursesCount }} · Lessons: {{ s.lessonsCount }} · Checked: {{ health()?.checkedAtUtc | date: 'medium' }}
+          </p>
+        }
+      }
+    </section>
+  `,
+})
+export class AdminSystemOpsPage {
+  private readonly api = inject(M4Wave12ApiService);
+
+  protected readonly activeTab = signal('health');
+  protected readonly busy = signal(false);
+  protected readonly feedback = signal<string | null>(null);
+  protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
+  private readonly drafts = signal<Record<string, string>>({});
+
+  protected readonly tabs: readonly UiTabItem[] = [
+    { id: 'health', label: 'Залежності', iconName: 'activity' },
+    { id: 'jobs', label: 'Фонові завдання', iconName: 'cpu' },
+    { id: 'config', label: 'Фіче-флаги і налаштування', iconName: 'sliders' },
+    { id: 'storage', label: 'Сховище', iconName: 'folder' },
+  ];
+
+  private readonly healthResource = resource({ loader: () => firstValueFrom(this.api.getSystemHealth()) });
+  private readonly storageResource = resource({ loader: () => firstValueFrom(this.api.getSystemStorage()) });
+  private readonly jobsResource = resource({ loader: () => firstValueFrom(this.api.listSystemJobs(30)) });
+  private readonly flagsResource = resource({ loader: () => firstValueFrom(this.api.listFeatureFlags()) });
+  private readonly settingsResource = resource({ loader: () => firstValueFrom(this.api.listSystemSettings()) });
+
+  protected readonly health = computed(() => this.healthResource.value() ?? null);
+  protected readonly storage = computed(() => this.storageResource.value() ?? null);
+  protected readonly jobs = computed(() => this.jobsResource.value() ?? []);
+  protected readonly flags = computed(() => this.flagsResource.value() ?? []);
+  protected readonly settings = computed(() => this.settingsResource.value() ?? []);
+
+  protected reloadAll(): void {
+    this.healthResource.reload();
+    this.storageResource.reload();
+    this.jobsResource.reload();
+    this.flagsResource.reload();
+    this.settingsResource.reload();
+  }
+
+  protected settingDraftValue(s: SystemSettingDto): string {
+    return this.drafts()[s.key] ?? s.displayValue;
+  }
+
+  protected setDraftValue(key: string, val: string): void {
+    this.drafts.update((d) => ({ ...d, [key]: val }));
+  }
+
+  protected async toggleFlag(flag: FeatureFlagDto, enabled: boolean): Promise<void> {
+    this.busy.set(true);
+    this.feedback.set(null);
+    try {
+      const updated = await firstValueFrom(this.api.updateFeatureFlag(flag.key, enabled, flag.version));
+      this.flagsResource.reload();
+      this.storageResource.reload();
+      this.feedbackTone.set('success');
+      this.feedback.set(`Фіче-флаг ${updated.key} оновлено (v${updated.version}, запис аудиту створено).`);
+    } catch (err: unknown) {
+      this.showError(err);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async saveSetting(setting: SystemSettingDto): Promise<void> {
+    this.busy.set(true);
+    this.feedback.set(null);
+    try {
+      const val = this.settingDraftValue(setting);
+      const updated = await firstValueFrom(this.api.updateSystemSetting(setting.key, val, setting.version));
+      this.settingsResource.reload();
+      this.storageResource.reload();
+      this.feedbackTone.set('success');
+      this.feedback.set(`Налаштування ${updated.key} збережено (v${updated.version}, аудит зафіксовано).`);
+    } catch (err: unknown) {
+      this.showError(err);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async retryJob(job: SystemJobRunDto): Promise<void> {
+    this.busy.set(true);
+    this.feedback.set(null);
+    try {
+      const res = await firstValueFrom(this.api.retrySystemJob(job.id));
+      this.jobsResource.reload();
+      this.feedbackTone.set('success');
+      this.feedback.set(
+        res.wasIdempotentNoOp
+          ? `Завдання ${res.businessKey} уже виконано успішно (ідемпотентний no-op).`
+          : `Завдання ${res.businessKey} повторно виконано (спроба #${res.attempt}).`,
+      );
+    } catch (err: unknown) {
+      this.showError(err);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected formatBytes(bytes: number): string {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  private showError(err: unknown): void {
+    const httpErr = err as { error?: { detail?: string }; message?: string };
+    this.feedbackTone.set('error');
+    this.feedback.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Operation failed.');
+  }
+}
