@@ -1,8 +1,11 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { firstValueFrom, catchError, of } from 'rxjs';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { OfflineStorageService } from '../../core/offline/offline-storage.service';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
+import { SessionCoordinator } from '../../core/session/session-coordinator.service';
 import { SessionStore } from '../../core/session/session.store';
 import { UiAppShell, UiIcon, UiLink, UiWordContextMenu, WordContextMenuService } from '../../shared/ui';
 
@@ -18,8 +21,10 @@ export class StudentShell {
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly wordContextMenu = inject(WordContextMenuService);
+  private readonly sessionCoordinator = inject(SessionCoordinator);
   protected readonly sessionStore = inject(SessionStore);
   protected readonly progressStore = inject(StudentProgressStore);
+  protected readonly offlineStorage = inject(OfflineStorageService);
   protected readonly searchQuery = signal('');
 
   constructor() {
@@ -27,10 +32,57 @@ export class StudentShell {
       const user = this.sessionStore.user();
       if (user) {
         void this.progressStore.loadRewards(user.activeTargetLanguage);
+        if (this.sessionStore.hasOfflineAccess()) {
+          void this.offlineStorage.hydrateIndex(user.id);
+        }
       } else {
         this.progressStore.reset();
       }
     });
+
+    // Auto-reconnect & flush queued offline actions when network returns for Pro+ subscribers
+    effect(() => {
+      const online = this.offlineStorage.isOnline();
+      const user = this.sessionStore.user();
+      if (!online || !user || !this.sessionStore.hasOfflineAccess()) {
+        return;
+      }
+
+      const wasOfflineSession = this.sessionStore.isOfflineSession();
+      const pending = this.offlineStorage.pendingSyncCount();
+      if (wasOfflineSession || pending > 0) {
+        void this.reconnectAndSync(user.id, user.activeTargetLanguage, wasOfflineSession);
+      }
+    });
+  }
+
+  protected async triggerManualSync(): Promise<void> {
+    const user = this.sessionStore.user();
+    if (!user || !this.sessionStore.hasOfflineAccess() || !this.offlineStorage.isOnline()) {
+      return;
+    }
+    await this.reconnectAndSync(user.id, user.activeTargetLanguage, this.sessionStore.isOfflineSession());
+  }
+
+  private async reconnectAndSync(
+    userId: string,
+    targetLanguage: string,
+    needsAuthRefresh: boolean,
+  ): Promise<void> {
+    if (needsAuthRefresh) {
+      await firstValueFrom(this.sessionCoordinator.refreshSingleFlight().pipe(catchError(() => of(null))));
+    }
+
+    if (!this.sessionStore.isAuthenticated() || this.sessionStore.isOfflineSession()) {
+      return;
+    }
+
+    const report = await this.offlineStorage.syncPendingActions(userId);
+    if (report && report.appliedCount > 0) {
+      void this.progressStore.loadDashboard(targetLanguage);
+    } else if (needsAuthRefresh) {
+      void this.progressStore.loadRewards(targetLanguage);
+    }
   }
 
   protected onHostContextMenu(event: MouseEvent): void {
@@ -39,12 +91,10 @@ export class StudentShell {
       return;
     }
 
-    // Preserve native browser context menu for editable controls
     if (target.closest('input, textarea, select, [contenteditable="true"]')) {
       return;
     }
 
-    // Match any element tagged with a target language (e.g., lang="es", ll-target-text, ll-interactive-text)
     const activeLang = (this.sessionStore.user()?.activeTargetLanguage ?? 'es').toLowerCase();
     const langHost = target.closest<HTMLElement>('[lang]');
     const langCode = langHost?.getAttribute('lang')?.trim().toLowerCase() ?? '';

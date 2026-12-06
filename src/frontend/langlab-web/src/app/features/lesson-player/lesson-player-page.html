@@ -13,6 +13,12 @@
         </a>
         <span aria-hidden="true">/</span>
         <span class="font-semibold text-[var(--color-text-primary)]">{{ item.title }}</span>
+        @if (loadedFromOfflineCache() || !offlineStorage.isOnline()) {
+          <ll-badge tone="success">
+            <ll-icon name="cloud-check" [size]="11" />
+            <span>{{ 'm4.offlineBadge' | t }}</span>
+          </ll-badge>
+        }
       </div>
 
       @if (resumedFromAnchor()) {
