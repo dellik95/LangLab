@@ -49,7 +49,11 @@ public sealed record AdminLessonDetailDto(
     string ExamplesText,
     int Position,
     PublicationStatus Status,
-    int Version);
+    int Version,
+    string? ContentJson = null,
+    LessonReviewStatus ReviewStatus = LessonReviewStatus.Draft,
+    string? ReviewComment = null,
+    bool IsDemoPreview = false);
 
 public sealed record AdminModuleDetailDto(
     Guid Id,
@@ -328,7 +332,11 @@ public sealed class AdminCoursesHandler(
                             l.ExamplesText,
                             l.Position,
                             l.Status,
-                            l.Version))
+                            l.Version,
+                            l.ContentJson,
+                            l.ReviewStatus,
+                            l.ReviewComment,
+                            l.IsDemoPreview))
                         .ToArray()))
                 .ToArray());
 

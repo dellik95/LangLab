@@ -7,7 +7,11 @@
       </ll-link>
       @if (session(); as s) {
         <ll-badge tone="primary">
-          {{ ('practice.mode_' + s.mode) | t }}
+          @if (s.mode.startsWith('grammar:')) {
+            {{ 'practice.mode_grammar' | t }} · {{ s.mode.slice(8) }}
+          } @else {
+            {{ ('practice.mode_' + s.mode) | t }}
+          }
         </ll-badge>
       }
     </div>
@@ -106,7 +110,7 @@
                           <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-current text-xs font-extrabold">
                             {{ idx + 1 }}
                           </span>
-                          <span lang="es">{{ opt }}</span>
+                          <span [attr.lang]="item.prompt.targetLanguage">{{ opt }}</span>
                         </span>
                       </button>
                     }
@@ -152,7 +156,7 @@
                 }
 
                 @case ('FillInBlank') {
-                  <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-5 text-base sm:text-lg font-extrabold text-[var(--color-text-primary)]" lang="es">
+                  <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-5 text-base sm:text-lg font-extrabold text-[var(--color-text-primary)]" [attr.lang]="item.prompt.targetLanguage">
                     {{ fillSentence() }}
                   </div>
 
@@ -227,7 +231,7 @@
                               type="button"
                               [disabled]="currentFeedback() !== null"
                               (click)="removeWordToken(idx)"
-                              lang="es"
+                              [attr.lang]="item.prompt.targetLanguage"
                               class="cursor-pointer"
                             >{{ token }}</button>
                             <button
@@ -249,7 +253,7 @@
                           type="button"
                           [disabled]="currentFeedback() !== null"
                           (click)="pickWordToken(idx)"
-                          lang="es"
+                          [attr.lang]="item.prompt.targetLanguage"
                           class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer transition-colors disabled:opacity-50"
                         >
                           {{ token }}
@@ -287,7 +291,7 @@
                           [class.bg-[var(--color-success-soft)]]="!!matchedPairs()[left]"
                           [class.border-[var(--color-border)]]="selectedLeftItem() !== left && !matchedPairs()[left]"
                         >
-                          <span lang="es">{{ left }}</span>
+                          <span [attr.lang]="item.prompt.targetLanguage">{{ left }}</span>
                           @if (matchedPairs()[left]; as pairedRight) {
                             <span class="text-xs text-[var(--color-text-secondary)]">→ {{ pairedRight }} ✕</span>
                           }
@@ -313,12 +317,148 @@
                     </div>
                   </div>
                 }
+
+                @case ('Conjugation') {
+                  <div class="space-y-4">
+                    <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] px-4 py-3">
+                      <span class="text-base font-extrabold text-[var(--color-text-primary)]" [attr.lang]="item.prompt.targetLanguage">
+                        {{ conjugationVerb() }}
+                      </span>
+                      @if (conjugationTense()) {
+                        <ll-badge tone="primary">{{ conjugationTense() }}</ll-badge>
+                      }
+                    </div>
+                    <div class="grid gap-3 sm:grid-cols-2">
+                      @for (pronoun of conjugationPronouns(); track pronoun; let idx = $index) {
+                        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3 space-y-1.5">
+                          <label [for]="'conj-' + idx" class="block text-xs font-extrabold text-[var(--color-primary-on-soft)]" [attr.lang]="item.prompt.targetLanguage">
+                            {{ pronoun }}
+                          </label>
+                          <input
+                            [id]="'conj-' + idx"
+                            type="text"
+                            [disabled]="currentFeedback() !== null"
+                            [attr.lang]="item.prompt.targetLanguage"
+                            [value]="conjugationAnswers()[idx] ?? ''"
+                            (input)="onConjugationChange(idx, $any($event.target).value)"
+                            [placeholder]="'practice.conjugationPlaceholder' | t"
+                            class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-2 text-sm font-semibold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none"
+                          />
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+
+                @case ('Dictation') {
+                  <ll-practice-dictation-renderer
+                    [sessionId]="s.sessionId"
+                    [sessionItemId]="item.sessionItemId"
+                    [targetLanguage]="item.prompt.targetLanguage"
+                    [disabled]="currentFeedback() !== null"
+                    [value]="dictationText()"
+                    (valueChange)="dictationText.set($event)"
+                  />
+                }
+
+                @case ('ReadingComprehension') {
+                  <div class="space-y-5">
+                    <article
+                      class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-5 text-sm sm:text-base font-medium leading-relaxed text-[var(--color-text-primary)]"
+                      [attr.lang]="item.prompt.targetLanguage"
+                    >
+                      {{ readingPassage() }}
+                    </article>
+
+                    <div class="space-y-4">
+                      @for (q of readingQuestions(); track q.question; let qIdx = $index) {
+                        <fieldset class="space-y-2 rounded-2xl border border-[var(--color-border)] p-4">
+                          <legend class="px-1 text-sm font-extrabold text-[var(--color-text-primary)]">
+                            {{ qIdx + 1 }}. {{ q.question }}
+                          </legend>
+                          <div class="grid gap-2 sm:grid-cols-2">
+                            @for (opt of q.options; track opt; let oIdx = $index) {
+                              <button
+                                type="button"
+                                [disabled]="currentFeedback() !== null"
+                                [attr.aria-pressed]="readingAnswers()[qIdx] === oIdx"
+                                (click)="onReadingAnswer(qIdx, oIdx)"
+                                class="w-full text-left rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer disabled:cursor-default"
+                                [class.border-[var(--color-primary)]]="readingAnswers()[qIdx] === oIdx"
+                                [class.bg-[var(--color-primary-soft)]]="readingAnswers()[qIdx] === oIdx"
+                                [class.text-[var(--color-primary-on-soft)]]="readingAnswers()[qIdx] === oIdx"
+                                [class.border-[var(--color-border)]]="readingAnswers()[qIdx] !== oIdx"
+                              >
+                                {{ opt }}
+                              </button>
+                            }
+                          </div>
+                        </fieldset>
+                      }
+                    </div>
+                  </div>
+                }
+
+                @case ('ErrorCorrection') {
+                  <div class="space-y-4">
+                    <div
+                      class="rounded-2xl border border-[var(--color-danger)]/30 bg-[var(--color-danger-soft)]/50 p-5 text-base sm:text-lg font-extrabold text-[var(--color-text-primary)]"
+                      [attr.lang]="item.prompt.targetLanguage"
+                    >
+                      {{ incorrectSentence() }}
+                    </div>
+                    <ll-char-palette-input
+                      inputId="error-correction-input"
+                      [label]="'practice.errorCorrectionLabel' | t"
+                      [placeholder]="'practice.errorCorrectionPlaceholder' | t"
+                      [targetLanguage]="item.prompt.targetLanguage"
+                      [value]="errorCorrectionText()"
+                      (valueChange)="errorCorrectionText.set($event)"
+                    />
+                  </div>
+                }
+
+                @case ('FreeWriting') {
+                  <ll-practice-open-ai-renderer
+                    exerciseType="FreeWriting"
+                    [payload]="item.prompt.payload"
+                    [targetLanguage]="item.prompt.targetLanguage"
+                    [disabled]="currentFeedback() !== null && currentFeedback()?.gradeStatus !== 'ProviderUnavailable'"
+                    [draft]="openAiDraft()"
+                    (draftChange)="openAiDraft.set($event)"
+                  />
+                }
+
+                @case ('RoleplayPrompt') {
+                  <ll-practice-open-ai-renderer
+                    exerciseType="RoleplayPrompt"
+                    [payload]="item.prompt.payload"
+                    [targetLanguage]="item.prompt.targetLanguage"
+                    [disabled]="currentFeedback() !== null && currentFeedback()?.gradeStatus !== 'ProviderUnavailable'"
+                    [draft]="openAiDraft()"
+                    (draftChange)="openAiDraft.set($event)"
+                  />
+                }
+
+                @case ('SpokenResponse') {
+                  <ll-practice-open-ai-renderer
+                    exerciseType="SpokenResponse"
+                    [payload]="item.prompt.payload"
+                    [targetLanguage]="item.prompt.targetLanguage"
+                    [disabled]="currentFeedback() !== null && currentFeedback()?.gradeStatus !== 'ProviderUnavailable'"
+                    [draft]="openAiDraft()"
+                    (draftChange)="openAiDraft.set($event)"
+                  />
+                }
               }
 
               <!-- Graded Feedback Banner -->
               <ll-practice-feedback-banner
                 [feedback]="currentFeedback()"
                 [exerciseType]="item.prompt.type"
+                [targetLanguage]="item.prompt.targetLanguage"
+                (retryRequested)="onRetryAiGrading()"
+                (skipRequested)="onSkipCurrentItem()"
               />
 
               <!-- Footer Action Buttons -->

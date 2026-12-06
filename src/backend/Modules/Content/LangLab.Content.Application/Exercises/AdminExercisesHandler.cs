@@ -264,6 +264,42 @@ public sealed class AdminExercisesHandler(IExerciseRepository repository)
                         return ValidationFailure.ForField("answerKeyJson", "Matching answer key requires 'pairs' with at least 2 pairs.");
                     }
                     break;
+
+                case ExerciseType.Conjugation:
+                    if (!root.TryGetProperty("rows", out var rowsProp) || rowsProp.ValueKind != JsonValueKind.Array || rowsProp.GetArrayLength() == 0)
+                    {
+                        return ValidationFailure.ForField("answerKeyJson", "Conjugation answer key requires a non-empty 'rows' array.");
+                    }
+                    break;
+
+                case ExerciseType.Dictation:
+                    var hasDictAnswers = root.TryGetProperty("acceptedAnswers", out var dictAns) && dictAns.ValueKind == JsonValueKind.Array && dictAns.GetArrayLength() > 0;
+                    var hasAudioText = root.TryGetProperty("audioText", out var audioProp) && audioProp.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(audioProp.GetString());
+                    if (!hasDictAnswers && !hasAudioText)
+                    {
+                        return ValidationFailure.ForField("answerKeyJson", "Dictation answer key requires 'acceptedAnswers' or 'audioText'.");
+                    }
+                    break;
+
+                case ExerciseType.ReadingComprehension:
+                    if (!root.TryGetProperty("questions", out var qProp) || qProp.ValueKind != JsonValueKind.Array || qProp.GetArrayLength() == 0)
+                    {
+                        return ValidationFailure.ForField("answerKeyJson", "Reading comprehension answer key requires a non-empty 'questions' array.");
+                    }
+                    break;
+
+                case ExerciseType.ErrorCorrection:
+                    if (!root.TryGetProperty("acceptedAnswers", out var errAns) || errAns.ValueKind != JsonValueKind.Array || errAns.GetArrayLength() == 0)
+                    {
+                        return ValidationFailure.ForField("answerKeyJson", "Error correction answer key requires a non-empty 'acceptedAnswers' array.");
+                    }
+                    break;
+
+                case ExerciseType.FreeWriting:
+                case ExerciseType.RoleplayPrompt:
+                case ExerciseType.SpokenResponse:
+                    // Open-ended AI-graded exercises only require a valid JSON rubric/key object.
+                    break;
             }
         }
         catch (JsonException)

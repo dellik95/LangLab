@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261202103356_AddAiSpeechAttempts";
+    public override string LastMigrationId => "20261206140459_AddWave7AiOpsVersioningEvalAndLogIndexes";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,6 +27,59 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.AgentEvalRun", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("AgentKey")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<Guid>("AgentVersionId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("DetailsJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTimeOffset>("ExecutedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("ExecutedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<double>("PassRate")
+                    .HasColumnType("float");
+
+                b.Property<bool>("Passed")
+                    .HasColumnType("bit");
+
+                b.Property<int>("PassedCases")
+                    .HasColumnType("int");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<double>("Threshold")
+                    .HasColumnType("float");
+
+                b.Property<int>("TotalCases")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("AgentKey", "ExecutedAtUtc");
+
+                b.HasIndex("AgentVersionId", "ExecutedAtUtc");
+
+                b.ToTable("AgentEvalRuns", "ai");
+            });
 
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.AgentVersion", b =>
             {
@@ -46,12 +99,39 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<double?>("EvalPassRate")
+                    .HasColumnType("float");
+
+                b.Property<DateTimeOffset?>("EvalPassedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("EvalStatus")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)")
+                    .HasDefaultValue("Passed");
+
+                b.Property<string>("EvalSummaryJson")
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<decimal>("InputPricePer1kTokensUsd")
                     .HasPrecision(10, 6)
                     .HasColumnType("decimal(10,6)");
 
                 b.Property<bool>("IsActive")
                     .HasColumnType("bit");
+
+                b.Property<bool>("IsEnabled")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(true);
+
+                b.Property<string>("LanguageOverridesJson")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("nvarchar(max)")
+                    .HasDefaultValue("{}");
 
                 b.Property<int>("MaxOutputTokens")
                     .HasColumnType("int");
@@ -60,6 +140,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Notes")
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
 
                 b.Property<decimal>("OutputPricePer1kTokensUsd")
                     .HasPrecision(10, 6)
@@ -75,10 +159,23 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(64)
                     .HasColumnType("nvarchar(64)");
 
+                b.Property<DateTimeOffset?>("PublishedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("PublishedBy")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("SchemaVersion")
                     .IsRequired()
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)")
+                    .HasDefaultValue("Published");
 
                 b.Property<string>("SystemPromptTemplate")
                     .IsRequired()
@@ -96,6 +193,8 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("AgentKey", "IsActive");
+
+                b.HasIndex("AgentKey", "Status");
 
                 b.HasIndex("AgentKey", "Version")
                     .IsUnique();
@@ -250,6 +349,8 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("UserId", "CreatedAtUtc");
 
+                b.HasIndex("CreatedAtUtc", "AgentKey", "TargetLanguage");
+
                 b.ToTable("AiExecutionLogs", "ai");
             });
 
@@ -388,6 +489,16 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(500)
                     .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("ResolutionNote")
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.Property<DateTimeOffset?>("ReviewedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("ReviewedBy")
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("Snippet")
                     .HasMaxLength(500)
@@ -1153,6 +1264,15 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("MessageId", "HandlerName");
 
                 b.ToTable("ProcessedMessages", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.AgentEvalRun", b =>
+            {
+                b.HasOne("LangLab.Ai.Domain.Entities.AgentVersion", null)
+                    .WithMany()
+                    .HasForeignKey("AgentVersionId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.AiMessage", b =>

@@ -9,9 +9,12 @@ namespace LangLab.Api.Middleware;
 public static class RateLimitPolicies
 {
     public const string PublicAuth = "public-auth";
+    public const string PublicDemo = "public-demo";
     public const string SectionName = "RateLimiting";
     public const int DefaultAuthPermitLimit = 20;
     public const int DefaultAuthWindowSeconds = 60;
+    public const int DefaultDemoPermitLimit = 10;
+    public const int DefaultDemoWindowSeconds = 600;
     public const int DefaultSegmentsPerWindow = 4;
 }
 
@@ -43,6 +46,21 @@ public static class RateLimitingExtensions
                     {
                         PermitLimit = opts.AuthPermitLimit,
                         Window = TimeSpan.FromSeconds(opts.AuthWindowSeconds),
+                        SegmentsPerWindow = RateLimitPolicies.DefaultSegmentsPerWindow,
+                        QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
+                        QueueLimit = 0
+                    });
+            });
+
+            limiter.AddPolicy(RateLimitPolicies.PublicDemo, httpContext =>
+            {
+                var ipKey = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+                return RateLimitPartition.GetSlidingWindowLimiter(
+                    $"demo:{ipKey}",
+                    _ => new SlidingWindowRateLimiterOptions
+                    {
+                        PermitLimit = RateLimitPolicies.DefaultDemoPermitLimit,
+                        Window = TimeSpan.FromSeconds(RateLimitPolicies.DefaultDemoWindowSeconds),
                         SegmentsPerWindow = RateLimitPolicies.DefaultSegmentsPerWindow,
                         QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
                         QueueLimit = 0

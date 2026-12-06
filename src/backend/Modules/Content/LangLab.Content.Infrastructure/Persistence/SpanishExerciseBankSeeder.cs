@@ -318,8 +318,169 @@ public static class SpanishExerciseBankSeeder
             "¿Dónde está la estación de tren?",
             "«Estación de tren» — залізничний вокзал.",
             "«Де знаходиться залізничний вокзал?» або «Де вокзал?».",
-            ["Де знаходиться залізничний вокзал?", "Де залізничний вокзал?", "Де знаходиться вокзал?", "Де вокзал?"])
+            ["Де знаходиться залізничний вокзал?", "Де залізничний вокзал?", "Де знаходиться вокзал?", "Де вокзал?"]),
+
+        // --- Wave 5: Conjugation (#25) ---
+        Conj("es-a1-conj-hablar-1", "A1", ExerciseDifficulty.Easy, AccentPolicy.Lenient, "Відмінювання дієслів",
+            "Провідміняйте дієслово «hablar» (говорити) у теперішньому часі (Presente):",
+            "hablar", "Presente de Indicativo",
+            "Для правильних дієслів на -ar закінчення: -o, -as, -a, -amos, -an.",
+            "hablo, hablas, habla, hablamos, hablan.",
+            [("yo", ["hablo"]), ("tú", ["hablas"]), ("él / ella", ["habla"]), ("nosotros", ["hablamos"]), ("ellos", ["hablan"])]),
+
+        Conj("es-a2-conj-tener-1", "A2", ExerciseDifficulty.Medium, AccentPolicy.Lenient, "Відмінювання дієслів",
+            "Провідміняйте дієслово «tener» (мати) у теперішньому часі (Presente):",
+            "tener", "Presente de Indicativo",
+            "У першій особі «tengo», далі чергування e → ie (tienes, tiene, tienen).",
+            "tengo, tienes, tiene, tenemos, tienen.",
+            [("yo", ["tengo"]), ("tú", ["tienes"]), ("él / ella", ["tiene"]), ("nosotros", ["tenemos"]), ("ellos", ["tienen"])]),
+
+        // --- Wave 5: Dictation (#25, #119) ---
+        Dict("es-a1-dict-1", "A1", ExerciseDifficulty.Easy, AccentPolicy.Lenient, "Аудіювання · Диктант",
+            "Прослухайте фразу іспанською та запишіть те, що почули:",
+            "Buenos días, quiero un café con leche, por favor.",
+            "Зверніть увагу на «Buenos días» і «café».",
+            "Повна фраза: «Buenos días, quiero un café con leche, por favor.»",
+            ["Buenos días, quiero un café con leche, por favor.", "Buenos dias quiero un cafe con leche por favor"]),
+
+        Dict("es-a2-dict-2", "A2", ExerciseDifficulty.Medium, AccentPolicy.Lenient, "Аудіювання · Диктант",
+            "Прослухайте запитання та запишіть його точно іспанською:",
+            "¿A qué hora sale el próximo tren para Valencia?",
+            "«Próximo tren» — наступний поїзд, «sale» — вирушає.",
+            "Повна фраза: «¿A qué hora sale el próximo tren para Valencia?»",
+            ["¿A qué hora sale el próximo tren para Valencia?", "A que hora sale el proximo tren para Valencia"]),
+
+        // --- Wave 5: Reading Comprehension (#25) ---
+        Read("es-a1-read-1", "A1", ExerciseDifficulty.Easy, "Розуміння тексту",
+            "Прочитайте короткий текст і дайте відповідь на запитання:",
+            "Me llamo Lucía y vivo en Sevilla. De lunes a viernes trabajo en una librería pequeña en el centro. Por las tardes me gusta caminar por el parque con mi perro Toby y leer novelas históricas.",
+            "Зверніть увагу на місце роботи Лусії та її вечірні звички.",
+            "Лусія працює у книгарні (librería) в центрі Севільї та любить гуляти з собакою і читати історичні романи.",
+            [
+                ("Де працює Лусія?", ["У ресторані", "У книгарні", "У лікарні", "В університеті"], 1),
+                ("Що Лусія любить робити ввечері?", ["Дивитися телевізор", "Гуляти з собакою та читати", "Грати у футбол", "Готувати паелью"], 1)
+            ]),
+
+        Read("es-a2-read-2", "A2", ExerciseDifficulty.Medium, "Розуміння тексту",
+            "Прочитайте оголошення та оберіть правильні відповіді:",
+            "El sábado organizamos una excursión en bicicleta desde la plaza Mayor hasta el río. Salimos a las 9:30 y regresamos a las 14:00. Es necesario traer agua y casco. La inscripción es gratuita.",
+            "Зверніть увагу на час виїзду, необхідне спорядження та ціну участі.",
+            "Екскурсія відбудеться в суботу о 9:30, потрібно взяти воду й шолом, участь безкоштовна.",
+            [
+                ("О котрій годині починається екскурсія?", ["О 8:30", "О 9:30", "О 14:00", "О 10:00"], 1),
+                ("Скільки коштує участь?", ["10 євро", "5 євро", "Безкоштовно", "20 євро"], 2)
+            ]),
+
+        // --- Wave 5: Error Correction (#25) ---
+        Err("es-a1-err-1", "A1", ExerciseDifficulty.Easy, AccentPolicy.Lenient, "Виправлення помилок",
+            "Знайдіть і виправте граматичну помилку в реченні:",
+            "Yo estoy estudiante de medicina.",
+            "Для професії в іспанській мові використовується «ser», а не «estar».",
+            "Правильний варіант: «Yo soy estudiante de medicina.» (професія завжди із ser).",
+            "estoy", "soy",
+            ["Yo soy estudiante de medicina.", "Soy estudiante de medicina."]),
+
+        Err("es-a2-err-2", "A2", ExerciseDifficulty.Medium, AccentPolicy.Lenient, "Виправлення помилок",
+            "Виправте помилку в узгодженні дієслова «gustar»:",
+            "A mí me gusta mucho los viajes en tren.",
+            "«Los viajes» — множина, тому потрібна форма «gustan».",
+            "Правильний варіант: «A mí me gustan mucho los viajes en tren.»",
+            "gusta", "gustan",
+            ["A mí me gustan mucho los viajes en tren.", "Me gustan mucho los viajes en tren."]),
+
+        // --- Wave 5: AI-Graded Open Exercises (#121 [L06b]) ---
+        FreeWrite("es-a1-fw-1", "A1", ExerciseDifficulty.Medium, "Вільне письмо (AI)",
+            "Напишіть 3–4 речення іспанською про свій типовий ранок.",
+            "Розкажіть, о котрій годині ви прокидаєтесь, що їсте на сніданок і як починаєте день.",
+            "Використовуйте дієслова «levantarse», «desayunar», «beber», «trabajar/estudiar».",
+            "AI оцінює граматику, словниковий запас, зв'язність та природність стилю.",
+            minWords: 12,
+            sampleAnswer: "Me levanto a las siete. Desayuno tostadas con café y después estudio español durante media hora."),
+
+        RolePrompt("es-a1-rp-1", "A1", ExerciseDifficulty.Medium, "Міні-рольова ситуація (AI)",
+            "Ви в іспанській кав'ярні. Привітайтеся з офіціантом, замовте напій та десерт і ввічливо запитайте рахунок.",
+            "Офіціант каже: «¡Hola! Buenos días. ¿Qué desea tomar hoy?»",
+            "Корисні фрази: «Quisiera...», «Para mí...», «La cuenta, por favor».",
+            "AI перевіряє доречність репліки в контексті ситуації, ввічливість і граматику.",
+            npcLine: "¡Hola! Buenos días. ¿Qué desea tomar hoy?",
+            sampleAnswer: "Buenos días. Quisiera un café con leche y un cruasán, por favor. ¿Me trae la cuenta cuando pueda?"),
+
+        Spoken("es-a1-sp-1", "A1", ExerciseDifficulty.Easy, "Усна відповідь (AI)",
+            "Вимовте фразу іспанською чітко та природно (або скористайтеся текстовим режимом):",
+            "Hola, me llamo Alex y estoy aprendiendo español.",
+            "Зверніть увагу на німу літеру «h» у «Hola» та чітке «ñ» у «español».",
+            "AI оцінює точність вимови, плавність та ритм мовлення.")
     ];
+
+    private static SeedDef Conj(
+        string key, string level, ExerciseDifficulty diff, AccentPolicy policy, string topic, string prompt,
+        string verb, string tense, string hint, string explanation, (string Pronoun, string[] Accepted)[] rows) =>
+        new(
+            key, level, ExerciseType.Conjugation, diff, policy, null,
+            topic, prompt, hint, explanation,
+            JsonSerializer.Serialize(new { verb, tense, pronouns = rows.Select(r => r.Pronoun).ToArray() }, JsonOpts),
+            JsonSerializer.Serialize(new { rows = rows.Select(r => new { pronoun = r.Pronoun, acceptedAnswers = r.Accepted }).ToArray() }, JsonOpts));
+
+    private static SeedDef Dict(
+        string key, string level, ExerciseDifficulty diff, AccentPolicy policy, string topic, string prompt,
+        string audioText, string hint, string explanation, string[] acceptedAnswers) =>
+        new(
+            key, level, ExerciseType.Dictation, diff, policy, null,
+            topic, prompt, hint, explanation,
+            JsonSerializer.Serialize(new { hasAudio = true, supportsSlowPlayback = true }, JsonOpts),
+            JsonSerializer.Serialize(new { audioText, acceptedAnswers }, JsonOpts));
+
+    private static SeedDef Read(
+        string key, string level, ExerciseDifficulty diff, string topic, string prompt,
+        string passage, string hint, string explanation, (string Question, string[] Options, int CorrectIndex)[] questions) =>
+        new(
+            key, level, ExerciseType.ReadingComprehension, diff, AccentPolicy.Lenient, null,
+            topic, prompt, hint, explanation,
+            JsonSerializer.Serialize(new
+            {
+                passage,
+                questions = questions.Select(q => new { question = q.Question, options = q.Options }).ToArray()
+            }, JsonOpts),
+            JsonSerializer.Serialize(new
+            {
+                questions = questions.Select(q => new { correctIndex = q.CorrectIndex, correctText = q.Options[q.CorrectIndex] }).ToArray()
+            }, JsonOpts));
+
+    private static SeedDef Err(
+        string key, string level, ExerciseDifficulty diff, AccentPolicy policy, string topic, string prompt,
+        string incorrectSentence, string hint, string explanation, string errorSpan, string correctedFragment, string[] acceptedAnswers) =>
+        new(
+            key, level, ExerciseType.ErrorCorrection, diff, policy, null,
+            topic, prompt, hint, explanation,
+            JsonSerializer.Serialize(new { incorrectSentence, errorSpan }, JsonOpts),
+            JsonSerializer.Serialize(new { acceptedAnswers, errorSpan, correctedFragment }, JsonOpts));
+
+    private static SeedDef FreeWrite(
+        string key, string level, ExerciseDifficulty diff, string topic, string prompt,
+        string taskDetails, string hint, string explanation, int minWords, string sampleAnswer) =>
+        new(
+            key, level, ExerciseType.FreeWriting, diff, AccentPolicy.Lenient, null,
+            topic, prompt, hint, explanation,
+            JsonSerializer.Serialize(new { taskDetails, minWords, isAiGraded = true }, JsonOpts),
+            JsonSerializer.Serialize(new { sampleAnswer, minWords }, JsonOpts));
+
+    private static SeedDef RolePrompt(
+        string key, string level, ExerciseDifficulty diff, string topic, string prompt,
+        string scenarioContext, string hint, string explanation, string npcLine, string sampleAnswer) =>
+        new(
+            key, level, ExerciseType.RoleplayPrompt, diff, AccentPolicy.Lenient, null,
+            topic, prompt, hint, explanation,
+            JsonSerializer.Serialize(new { scenarioContext, npcLine, isAiGraded = true }, JsonOpts),
+            JsonSerializer.Serialize(new { sampleAnswer, npcLine }, JsonOpts));
+
+    private static SeedDef Spoken(
+        string key, string level, ExerciseDifficulty diff, string topic, string prompt,
+        string targetPhrase, string hint, string explanation) =>
+        new(
+            key, level, ExerciseType.SpokenResponse, diff, AccentPolicy.Lenient, null,
+            topic, prompt, hint, explanation,
+            JsonSerializer.Serialize(new { targetPhrase, requiresConsent = true, supportsTextFallback = true, isAiGraded = true }, JsonOpts),
+            JsonSerializer.Serialize(new { expectedText = targetPhrase }, JsonOpts));
 
     private static SeedDef Mc(
         string key, string level, ExerciseDifficulty diff, string topic, string prompt,

@@ -1,4 +1,5 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -12,8 +13,12 @@ import {
   UiButton,
   UiConfirmDialog,
   UiDataTable,
+  UiIcon,
+  UiInput,
   UiPageHeader,
   UiPillFilter,
+  UiSelect,
+  UiSelectOption,
   UiStatCard,
   UserAvatar,
 } from '../../../shared/ui';
@@ -35,14 +40,18 @@ interface PendingUserAction {
 @Component({
   selector: 'll-admin-users-page',
   imports: [
+    RouterLink,
     TranslatePipe,
     UiAlert,
     UiBadge,
     UiButton,
     UiConfirmDialog,
     UiDataTable,
+    UiIcon,
+    UiInput,
     UiPageHeader,
     UiPillFilter,
+    UiSelect,
     UiStatCard,
     UserAvatar,
   ],
@@ -102,8 +111,14 @@ export class AdminUsersPage {
     });
   });
 
-  protected onSearchInput(event: Event): void {
-    this.searchText.set((event.target as HTMLInputElement).value);
+  protected readonly planOptions: readonly UiSelectOption[] = [
+    { value: 'free', label: 'Free' },
+    { value: 'premium', label: 'Premium' },
+    { value: 'team', label: 'Team' },
+  ];
+
+  protected onSearchChange(next: string): void {
+    this.searchText.set(next);
     this.page.set(1);
   }
 
@@ -153,8 +168,8 @@ export class AdminUsersPage {
     });
   }
 
-  protected async onPlanChange(user: AdminUserSummaryDto, event: Event): Promise<void> {
-    const nextPlan = (event.target as HTMLSelectElement).value as UserPlanValue;
+  protected async onPlanValueChange(user: AdminUserSummaryDto, next: string): Promise<void> {
+    const nextPlan = next as UserPlanValue;
     if (this.saving() || nextPlan === (user.planCode ?? 'free')) {
       return;
     }

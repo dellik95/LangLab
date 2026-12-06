@@ -365,10 +365,21 @@
           }
 
           @if (sending()) {
-            <div class="flex items-center gap-2.5 pl-13 text-xs text-[var(--color-text-secondary)]">
-              <ll-icon name="sparkles" [size]="14" class="animate-pulse text-[var(--color-primary)]" />
-              <span>{{ 'ai.tutorThinking' | t }}</span>
-            </div>
+            @if (streamingText()) {
+              <div class="flex items-start gap-3">
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white" aria-hidden="true">
+                  <ll-icon name="sparkles" [size]="16" />
+                </span>
+                <div class="max-w-[82%] rounded-2xl rounded-tl-md bg-[var(--color-surface-subtle)] px-4 py-3 text-sm text-[var(--color-text-primary)] whitespace-pre-wrap leading-relaxed">
+                  {{ streamingText() }}<span class="inline-block w-1.5 h-4 ml-0.5 bg-[var(--color-primary)] animate-pulse align-middle"></span>
+                </div>
+              </div>
+            } @else {
+              <div class="flex items-center gap-2.5 pl-13 text-xs text-[var(--color-text-secondary)]">
+                <ll-icon name="sparkles" [size]="14" class="animate-pulse text-[var(--color-primary)]" />
+                <span>{{ 'ai.tutorThinking' | t }}</span>
+              </div>
+            }
           }
         }
       </div>
@@ -432,17 +443,29 @@
             class="flex-1 resize-none rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-primary)] transition-colors"
           ></textarea>
 
-          <button
-            type="submit"
-            [disabled]="!draftText().trim() || sending()"
-            [attr.aria-label]="'ai.tutorSend' | t"
-            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-xs hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity cursor-pointer"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="22" y1="2" x2="11" y2="13" />
-              <polygon points="22 2 15 22 11 13 2 9 22 2" />
-            </svg>
-          </button>
+          @if (sending()) {
+            <button
+              type="button"
+              (click)="stopGeneration()"
+              [attr.aria-label]="'ai.stopGeneration' | t"
+              class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--color-danger)] px-3.5 text-xs font-bold text-white shadow-xs hover:opacity-95 cursor-pointer"
+            >
+              <span aria-hidden="true">⏹</span>
+              <span>{{ 'ai.stopGeneration' | t }}</span>
+            </button>
+          } @else {
+            <button
+              type="submit"
+              [disabled]="!draftText().trim()"
+              [attr.aria-label]="'ai.tutorSend' | t"
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-xs hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity cursor-pointer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          }
         </form>
       </div>
     </div>

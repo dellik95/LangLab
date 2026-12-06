@@ -1,10 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { UiAppShell, UiLink } from '../../shared/ui';
+import { SessionStore } from '../../core/session/session.store';
+import { UiAppShell, UiIcon, UiLink } from '../../shared/ui';
 
 @Component({
   selector: 'll-admin-shell',
-  imports: [TranslatePipe, UiAppShell, UiLink],
+  imports: [TranslatePipe, UiAppShell, UiIcon, UiLink],
   templateUrl: './admin-shell.html',
 })
-export class AdminShell {}
+export class AdminShell {
+  protected readonly sessionStore = inject(SessionStore);
+}

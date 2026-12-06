@@ -36,7 +36,7 @@ public static class AdminCourseEndpoints
                 ct);
             return Results.Ok(result);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("GetAdminCourses")
         .WithTags(ApiTags.AdminCourses)
         .Produces<PagedCoursesResponse>(StatusCodes.Status200OK);
@@ -49,7 +49,7 @@ public static class AdminCourseEndpoints
             var result = await handler.SearchAsync(query, ct);
             return Results.Ok(result);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("QueryAdminCourses")
         .WithTags(ApiTags.AdminCourses)
         .Produces<PagedCoursesResponse>(StatusCodes.Status200OK);
@@ -63,7 +63,7 @@ public static class AdminCourseEndpoints
             var outcome = await handler.GetByIdAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("GetAdminCourseById")
         .WithTags(ApiTags.AdminCourses)
         .Produces<AdminCourseDetailDto>(StatusCodes.Status200OK)
@@ -78,7 +78,7 @@ public static class AdminCourseEndpoints
             var outcome = await handler.CreateAsync(request, ct);
             return outcome.ToHttpResult(httpContext, created => Results.Created($"{AdminCoursesRoute}/{created.Id}", created));
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("CreateAdminCourse")
         .WithTags(ApiTags.AdminCourses)
         .Produces<AdminCourseDetailDto>(StatusCodes.Status201Created)
@@ -95,7 +95,7 @@ public static class AdminCourseEndpoints
             var outcome = await handler.UpdateAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("UpdateAdminCourse")
         .WithTags(ApiTags.AdminCourses)
         .Produces<AdminCourseDetailDto>(StatusCodes.Status200OK)
@@ -112,7 +112,7 @@ public static class AdminCourseEndpoints
             var outcome = await handler.ChangeStatusAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
-        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("ChangeAdminCourseStatus")
         .WithTags(ApiTags.AdminCourses)
         .Produces<AdminCourseDetailDto>(StatusCodes.Status200OK)

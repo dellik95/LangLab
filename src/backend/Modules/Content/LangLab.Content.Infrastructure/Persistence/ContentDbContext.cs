@@ -35,6 +35,20 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<WordReviewEvent> WordReviewEvents => Set<WordReviewEvent>();
     public DbSet<UserMistake> UserMistakes => Set<UserMistake>();
     public DbSet<SpeechAudioAsset> SpeechAudioAssets => Set<SpeechAudioAsset>();
+    public DbSet<GrammarTopic> GrammarTopics => Set<GrammarTopic>();
+    public DbSet<GrammarExample> GrammarExamples => Set<GrammarExample>();
+    public DbSet<GrammarExerciseLink> GrammarExerciseLinks => Set<GrammarExerciseLink>();
+    public DbSet<AchievementDefinition> AchievementDefinitions => Set<AchievementDefinition>();
+    public DbSet<UserAchievement> UserAchievements => Set<UserAchievement>();
+    public DbSet<DailyChallenge> DailyChallenges => Set<DailyChallenge>();
+    public DbSet<UserDailyChallenge> UserDailyChallenges => Set<UserDailyChallenge>();
+    public DbSet<RewardRuleVersion> RewardRuleVersions => Set<RewardRuleVersion>();
+    public DbSet<PlacementAttempt> PlacementAttempts => Set<PlacementAttempt>();
+    public DbSet<PlacementAnswer> PlacementAnswers => Set<PlacementAnswer>();
+    public DbSet<LessonRevision> LessonRevisions => Set<LessonRevision>();
+    public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
+    public DbSet<ContentImportJob> ContentImportJobs => Set<ContentImportJob>();
+    public DbSet<ContentIssueReport> ContentIssueReports => Set<ContentIssueReport>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -138,6 +152,13 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.ExamplesText).IsRequired();
             entity.Property(x => x.ContentJson);
             entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(x => x.ReviewStatus)
+                .HasConversion<string>()
+                .HasMaxLength(24)
+                .HasDefaultValue(LessonReviewStatus.Draft)
+                .HasSentinel((LessonReviewStatus)(-1))
+                .IsRequired();
+            entity.Property(x => x.ReviewComment).HasMaxLength(1000);
             entity.Property(x => x.SourceKey).HasMaxLength(ContentLimits.SourceKeyMaxLength);
             entity.Property(x => x.RowVersion).IsRowVersion();
 
@@ -314,6 +335,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.HasKey(x => x.Id);
             entity.Property(x => x.ExerciseType).HasConversion<string>().HasMaxLength(32).IsRequired();
             entity.Property(x => x.AccentPolicy).HasConversion<string>().HasMaxLength(16).IsRequired();
+            entity.Property(x => x.GradeStatus).HasMaxLength(32).HasDefaultValue("Graded").IsRequired();
             entity.Property(x => x.PromptSnapshotJson).IsRequired();
             entity.Property(x => x.AnswerKeySnapshotJson).IsRequired();
             entity.HasIndex(x => new { x.SessionId, x.Position }).IsUnique();
@@ -484,6 +506,230 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.Provider).HasMaxLength(64).IsRequired();
 
             entity.HasIndex(x => x.ContentHash).IsUnique();
+        });
+
+        modelBuilder.Entity<GrammarTopic>(entity =>
+        {
+            entity.ToTable("GrammarTopics");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.Property(x => x.Slug).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.TitleUk).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.TitleEn).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Category).HasMaxLength(48).IsRequired();
+            entity.Property(x => x.LevelCode).HasMaxLength(ValidationLimits.LevelCodeMaxLength).IsRequired();
+            entity.Property(x => x.SummaryUk).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.SummaryEn).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.ExplanationUk).IsRequired();
+            entity.Property(x => x.ExplanationEn).IsRequired();
+            entity.Property(x => x.Formula).HasMaxLength(400);
+            entity.Property(x => x.RulesJson).IsRequired();
+            entity.Property(x => x.CommonMistakesJson).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
+
+            entity.HasIndex(x => new { x.TargetLanguage, x.Slug }).IsUnique();
+            entity.HasIndex(x => new { x.TargetLanguage, x.Status, x.LevelCode, x.Category });
+
+            entity.HasMany(x => x.Examples)
+                .WithOne()
+                .HasForeignKey(e => e.GrammarTopicId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasMany(x => x.ExerciseLinks)
+                .WithOne()
+                .HasForeignKey(l => l.GrammarTopicId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<GrammarExample>(entity =>
+        {
+            entity.ToTable("GrammarExamples");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetText).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.TranslationUk).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.TranslationEn).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.NoteUk).HasMaxLength(300);
+            entity.Property(x => x.NoteEn).HasMaxLength(300);
+            entity.HasIndex(x => new { x.GrammarTopicId, x.Position });
+        });
+
+        modelBuilder.Entity<GrammarExerciseLink>(entity =>
+        {
+            entity.ToTable("GrammarExerciseLinks");
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => new { x.GrammarTopicId, x.ExerciseId }).IsUnique();
+            entity.HasOne<Exercise>()
+                .WithMany()
+                .HasForeignKey(x => x.ExerciseId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<AchievementDefinition>(entity =>
+        {
+            entity.ToTable("AchievementDefinitions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Code).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.Category).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.Icon).HasMaxLength(16).IsRequired();
+            entity.Property(x => x.TitleUk).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.TitleEn).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.DescriptionUk).HasMaxLength(300).IsRequired();
+            entity.Property(x => x.DescriptionEn).HasMaxLength(300).IsRequired();
+            entity.Property(x => x.MetricKey).HasMaxLength(64).IsRequired();
+            entity.HasIndex(x => x.Code).IsUnique();
+        });
+
+        modelBuilder.Entity<UserAchievement>(entity =>
+        {
+            entity.ToTable("UserAchievements");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.AchievementId }).IsUnique();
+            entity.HasOne<AchievementDefinition>()
+                .WithMany()
+                .HasForeignKey(x => x.AchievementId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<DailyChallenge>(entity =>
+        {
+            entity.ToTable("DailyChallenges");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Code).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.TitleUk).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.TitleEn).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.DescriptionUk).HasMaxLength(300).IsRequired();
+            entity.Property(x => x.DescriptionEn).HasMaxLength(300).IsRequired();
+            entity.Property(x => x.MetricKey).HasMaxLength(64).IsRequired();
+            entity.HasIndex(x => x.Code).IsUnique();
+        });
+
+        modelBuilder.Entity<UserDailyChallenge>(entity =>
+        {
+            entity.ToTable("UserDailyChallenges");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.ChallengeId, x.LocalDate }).IsUnique();
+            entity.HasOne<DailyChallenge>()
+                .WithMany()
+                .HasForeignKey(x => x.ChallengeId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<RewardRuleVersion>(entity =>
+        {
+            entity.ToTable("RewardRuleVersions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Notes).HasMaxLength(500).IsRequired();
+            entity.HasIndex(x => x.Version).IsUnique();
+        });
+
+        modelBuilder.Entity<PlacementAttempt>(entity =>
+        {
+            entity.ToTable("PlacementAttempts");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage)
+                .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
+                .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
+                .IsRequired();
+            entity.Property(x => x.InstructionLocale).HasMaxLength(16).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.CurrentBand).HasMaxLength(8).IsRequired();
+            entity.Property(x => x.RecommendedLevel).HasMaxLength(8);
+            entity.Property(x => x.Summary).HasMaxLength(1000);
+            entity.Property(x => x.StrengthsJson).IsRequired();
+            entity.Property(x => x.FocusAreasJson).IsRequired();
+            entity.Property(x => x.BreakdownJson).IsRequired();
+
+            entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.Status, x.StartedAtUtc });
+
+            entity.HasMany(x => x.Answers)
+                .WithOne()
+                .HasForeignKey(a => a.AttemptId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<PlacementAnswer>(entity =>
+        {
+            entity.ToTable("PlacementAnswers");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.QuestionId).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.LevelBand).HasMaxLength(8).IsRequired();
+            entity.Property(x => x.Skill).HasMaxLength(32).IsRequired();
+            entity.HasIndex(x => new { x.AttemptId, x.QuestionId }).IsUnique();
+        });
+
+        modelBuilder.Entity<LessonRevision>(entity =>
+        {
+            entity.ToTable("LessonRevisions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(ContentLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.Title).HasMaxLength(ValidationLimits.TitleMaxLength).IsRequired();
+            entity.Property(x => x.Summary).HasMaxLength(ValidationLimits.SummaryMaxLength).IsRequired();
+            entity.Property(x => x.TheoryText).IsRequired();
+            entity.Property(x => x.ExamplesText).IsRequired();
+            entity.Property(x => x.ChangeSummary).HasMaxLength(500);
+
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(x => x.LessonId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(x => new { x.LessonId, x.RevisionNumber }).IsUnique();
+        });
+
+        modelBuilder.Entity<MediaAsset>(entity =>
+        {
+            entity.ToTable("MediaAssets");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.StorageKey).HasMaxLength(512).IsRequired();
+            entity.Property(x => x.PublicUrl).HasMaxLength(512).IsRequired();
+            entity.Property(x => x.FileName).HasMaxLength(256).IsRequired();
+            entity.Property(x => x.MimeType).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.Sha256).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.Kind).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.AltText).HasMaxLength(500);
+            entity.Property(x => x.Language).HasMaxLength(ContentLimits.LanguageCodeMaxLength);
+            entity.Property(x => x.ScanStatus).HasConversion<string>().HasMaxLength(24).IsRequired();
+
+            entity.HasIndex(x => x.Sha256);
+            entity.HasIndex(x => new { x.Kind, x.CreatedAtUtc });
+        });
+
+        modelBuilder.Entity<ContentImportJob>(entity =>
+        {
+            entity.ToTable("ContentImportJobs");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Kind).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.AdapterName).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(ContentLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.SummaryReportJson).IsRequired();
+
+            entity.HasIndex(x => x.CreatedAtUtc);
+        });
+
+        modelBuilder.Entity<ContentIssueReport>(entity =>
+        {
+            entity.ToTable("ContentIssueReports");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(ContentLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.Category).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.Description).HasMaxLength(2000).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.ResolutionNote).HasMaxLength(1000);
+
+            entity.HasIndex(x => new { x.Status, x.CreatedAtUtc });
+            entity.HasIndex(x => x.LessonId);
         });
 
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);

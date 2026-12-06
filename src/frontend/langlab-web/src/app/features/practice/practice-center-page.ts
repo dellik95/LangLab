@@ -100,6 +100,20 @@ export class PracticeCenterPage {
         return '🔗';
       case 'translation':
         return '🌐';
+      case 'conjugation':
+        return '📐';
+      case 'dictation':
+        return '🎧';
+      case 'readingcomprehension':
+        return '📖';
+      case 'errorcorrection':
+        return '🔍';
+      case 'freewriting':
+        return '📝';
+      case 'roleplayprompt':
+        return '🎭';
+      case 'spokenresponse':
+        return '🎙️';
       default:
         return '🎯';
     }
@@ -108,14 +122,20 @@ export class PracticeCenterPage {
   protected modeBgClass(modeKey: string): string {
     switch (modeKey) {
       case 'multiplechoice':
+      case 'freewriting':
         return 'bg-[var(--color-primary-soft)]';
       case 'fillinblank':
+      case 'conjugation':
         return 'bg-[var(--color-accent-warm-soft)]';
       case 'truefalse':
+      case 'dictation':
         return 'bg-[var(--color-pastel-sky)]';
       case 'wordorder':
+      case 'readingcomprehension':
+      case 'roleplayprompt':
         return 'bg-[var(--color-pastel-lavender)]';
       case 'matching':
+      case 'spokenresponse':
         return 'bg-[var(--color-success-soft)]';
       default:
         return 'bg-[var(--color-rose-soft)]';

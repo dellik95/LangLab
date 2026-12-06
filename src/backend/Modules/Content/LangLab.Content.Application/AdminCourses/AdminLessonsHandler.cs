@@ -37,7 +37,8 @@ public sealed record AdminLessonPreviewDto(
     string TheoryText,
     string ExamplesText,
     PublicationStatus Status,
-    int Version);
+    int Version,
+    string? ContentJson = null);
 
 public sealed class AdminLessonsHandler(IAdminContentRepository repository)
 {
@@ -165,5 +166,9 @@ public sealed class AdminLessonsHandler(IAdminContentRepository repository)
             lesson.ExamplesText,
             lesson.Position,
             lesson.Status,
-            lesson.Version);
+            lesson.Version,
+            lesson.ContentJson,
+            lesson.ReviewStatus,
+            lesson.ReviewComment,
+            lesson.IsDemoPreview);
 }

@@ -19,12 +19,22 @@ public static class ApiTags
     public const string Practice = "Practice";
     public const string LearningPath = "LearningPath";
     public const string Vocabulary = "Vocabulary";
+    public const string Grammar = "Grammar";
+    public const string Gamification = "Gamification";
+    public const string Placement = "Placement";
     public const string Ai = "Ai";
     public const string Speech = "Speech";
     public const string AdminCourses = "AdminCourses";
     public const string AdminExercises = "AdminExercises";
     public const string AdminLexemes = "AdminLexemes";
     public const string AdminUsers = "AdminUsers";
+    public const string AdminAnalytics = "AdminAnalytics";
+    public const string AdminAi = "AdminAi";
+    public const string AdminMedia = "AdminMedia";
+    public const string AdminContentOps = "AdminContentOps";
+    public const string Billing = "Billing";
+    public const string Notifications = "Notifications";
+    public const string PublicDemo = "PublicDemo";
 }
 
 public static class HealthStatusValues

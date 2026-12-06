@@ -4,7 +4,28 @@ import { patchState, signalStore, withComputed, withMethods, withState } from '@
 export const IDENTITY_ROLES = {
   student: 'Student',
   administrator: 'Administrator',
+  editor: 'Editor',
+  reviewer: 'Reviewer',
+  publisher: 'Publisher',
+  support: 'Support',
 } as const;
+
+export const STAFF_ROLES: readonly string[] = [
+  IDENTITY_ROLES.administrator,
+  IDENTITY_ROLES.editor,
+  IDENTITY_ROLES.reviewer,
+  IDENTITY_ROLES.publisher,
+  IDENTITY_ROLES.support,
+];
+
+export interface ScopedRoleAssignmentDto {
+  readonly id: string;
+  readonly roleCode: string;
+  readonly roleName: string;
+  readonly scopeType: string;
+  readonly scopeId: string | null;
+  readonly grantedAtUtc: string;
+}
 
 export const PLAN_CODES = {
   free: 'free',
@@ -42,6 +63,7 @@ export interface AuthenticatedUserDto {
   readonly onboardingCompleted: boolean;
   readonly planCode?: string;
   readonly entitlements?: Readonly<Record<string, boolean>>;
+  readonly scopedRoles?: readonly ScopedRoleAssignmentDto[];
 }
 
 function resolveEntitlement(
@@ -109,6 +131,17 @@ export const SessionStore = signalStore(
     const isAdmin = computed(() =>
       Boolean(user()?.roles.some((r) => r.toLowerCase() === IDENTITY_ROLES.administrator.toLowerCase())),
     );
+    const hasAnyRole = (allowed: readonly string[]) =>
+      Boolean(
+        user()?.roles.some((r) => allowed.some((a) => a.toLowerCase() === r.toLowerCase())),
+      );
+    const isStaff = computed(() => hasAnyRole(STAFF_ROLES));
+    const canEditContent = computed(() =>
+      hasAnyRole([IDENTITY_ROLES.administrator, IDENTITY_ROLES.editor, IDENTITY_ROLES.publisher]),
+    );
+    const canViewSupport = computed(() =>
+      hasAnyRole([IDENTITY_ROLES.administrator, IDENTITY_ROLES.support]),
+    );
     const planCode = computed<PlanCode>(() => {
       const raw = (user()?.planCode ?? PLAN_CODES.free).toLowerCase();
       if (raw === PLAN_CODES.premium) return PLAN_CODES.premium;
@@ -119,6 +152,9 @@ export const SessionStore = signalStore(
     return {
       isAuthenticated: computed(() => Boolean(accessToken() && user())),
       isAdmin,
+      isStaff,
+      canEditContent,
+      canViewSupport,
       isStudent: computed(() =>
         Boolean(user()?.roles.some((r) => r.toLowerCase() === IDENTITY_ROLES.student.toLowerCase())),
       ),

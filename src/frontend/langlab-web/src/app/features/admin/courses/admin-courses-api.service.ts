@@ -34,6 +34,10 @@ export interface AdminLessonDetailDto {
   readonly position: number;
   readonly status: PublicationStatusValue;
   readonly version: number;
+  readonly contentJson?: string | null;
+  readonly reviewStatus?: 'Draft' | 'InReview' | 'Approved' | 'Rejected';
+  readonly reviewComment?: string | null;
+  readonly isDemoPreview?: boolean;
 }
 
 export interface AdminModuleDetailDto {
@@ -155,6 +159,7 @@ export interface AdminLessonPreviewDto {
   readonly examplesText: string;
   readonly status: PublicationStatusValue;
   readonly version: number;
+  readonly contentJson?: string | null;
 }
 
 @Service()

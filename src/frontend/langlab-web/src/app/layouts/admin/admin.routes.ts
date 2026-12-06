@@ -4,28 +4,32 @@ import { firstValueFrom } from 'rxjs';
 import { APP_ROUTES } from '../../core/constants/app.constants';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../core/languages/language-registry.store';
+import { AdminAnalyticsApiService } from '../../features/admin/analytics/admin-analytics-api.service';
+import { AdminAnalyticsPage } from '../../features/admin/analytics/admin-analytics-page';
+import { AdminAiPage } from '../../features/admin/ai/admin-ai-page';
+import { AdminContentOpsPage } from '../../features/admin/content-ops/admin-content-ops-page';
 import { AdminCourseEditorPage } from '../../features/admin/courses/admin-course-editor-page';
 import { AdminCoursesApiService } from '../../features/admin/courses/admin-courses-api.service';
 import { AdminCoursesPage } from '../../features/admin/courses/admin-courses-page';
 import { AdminLessonPreviewPage } from '../../features/admin/courses/admin-lesson-preview-page';
 import { AdminExercisesPage } from '../../features/admin/exercises/admin-exercises-page';
-import { AdminUsersApiService } from '../../features/admin/users/admin-users-api.service';
+import { AdminMediaLibraryPage } from '../../features/admin/media/admin-media-library-page';
+import { AdminRolesPage } from '../../features/admin/roles/admin-roles-page';
+import { AdminSettingsPage } from '../../features/admin/settings/admin-settings-page';
+import { AdminUserDetailPage } from '../../features/admin/users/admin-user-detail-page';
 import { AdminUsersPage } from '../../features/admin/users/admin-users-page';
-import { ComingSoonPage, ComingSoonRouteData, UiCard, UiStatCard } from '../../shared/ui';
+import { UiBadge, UiCard, UiIcon, UiStatCard } from '../../shared/ui';
 import { AdminShell } from './admin-shell';
 
 @Component({
   selector: 'll-admin-overview-page',
-  imports: [RouterLink, TranslatePipe, UiCard, UiStatCard],
+  imports: [RouterLink, TranslatePipe, UiBadge, UiCard, UiIcon, UiStatCard],
   template: `
     <section class="space-y-6">
       <header class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3.5">
           <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-              <polyline points="9 22 9 12 15 12 15 22" />
-            </svg>
+            <ll-icon name="home" [size]="22" />
           </span>
           <div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
@@ -36,119 +40,101 @@ import { AdminShell } from './admin-shell';
             </p>
           </div>
         </div>
-        <a
-          routerLink="/admin/courses"
-          class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-95"
-        >
-          + {{ 'admin.newCourse' | t }}
-        </a>
+        <div class="flex items-center gap-2.5">
+          <a
+            routerLink="/admin/analytics"
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)]"
+          >
+            <ll-icon name="trending-up" [size]="16" />
+            {{ 'nav.adminAnalytics' | t }}
+          </a>
+          <a
+            routerLink="/admin/courses"
+            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-95"
+          >
+            <ll-icon name="plus" [size]="16" />
+            {{ 'admin.newCourse' | t }}
+          </a>
+        </div>
       </header>
 
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <ll-stat-card [value]="totalUsers()" [label]="'nav.adminUsers' | t" tone="primary">
-          <svg statIcon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-          </svg>
+          <ll-icon statIcon name="users" [size]="20" />
         </ll-stat-card>
 
         <ll-stat-card [value]="totalCourses()" [label]="'nav.adminCourses' | t" tone="sky">
-          <svg statIcon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-          </svg>
+          <ll-icon statIcon name="book-open" [size]="20" />
         </ll-stat-card>
 
         <ll-stat-card [value]="publishedCourses()" [label]="'admin.statusPublished' | t" tone="success">
-          <svg statIcon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
+          <ll-icon statIcon name="check" [size]="20" />
         </ll-stat-card>
 
-        <ll-stat-card [value]="languages.languages().length || 1" [label]="'admin.courseTargetLanguage' | t" tone="warm">
-          <svg statIcon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="2" y1="12" x2="22" y2="12" />
-          </svg>
+        <ll-stat-card [value]="completedPractice()" [label]="'admin.kpi_completedPractice' | t" tone="warm">
+          <ll-icon statIcon name="clock" [size]="20" />
         </ll-stat-card>
       </div>
 
-      <!-- Visual Analytics Row (Area Growth Chart + CEFR Donut Chart) -->
-      <div class="grid gap-5 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <ll-card>
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-                  {{ 'admin.userGrowthTitle' | t }}
-                </h2>
-                <span class="text-xs font-semibold text-[var(--color-success)]">+12.8%</span>
+      <!-- Real Live Analytics Row (#44) -->
+      @if (analytics(); as data) {
+        <div class="grid gap-5 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <ll-card>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                    {{ 'admin.dailyActivityTitle' | t }} (14d)
+                  </h2>
+                  <a routerLink="/admin/analytics" class="text-xs font-bold text-[var(--color-primary)] hover:underline">
+                    {{ 'nav.adminAnalytics' | t }} →
+                  </a>
+                </div>
+
+                <div class="flex items-end gap-1.5 h-36 pt-2" role="img" [attr.aria-label]="'admin.dailyActivityTitle' | t">
+                  @for (pt of recentSeries(); track pt.date) {
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                      <div
+                        class="w-full max-w-5 rounded-t-md bg-[var(--color-primary)]"
+                        [style.height.%]="barHeight(pt.activeLearners + pt.registrations + pt.completedPractice)"
+                      ></div>
+                      <span class="text-[10px] text-[var(--color-text-muted)]">{{ pt.date.slice(8) }}</span>
+                    </div>
+                  }
+                </div>
               </div>
+            </ll-card>
+          </div>
 
-              <svg viewBox="0 0 420 140" class="w-full h-36" role="img" [attr.aria-label]="'admin.userGrowthTitle' | t">
-                <defs>
-                  <linearGradient id="ll-growth-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#5B4FE9" stop-opacity="0.3" />
-                    <stop offset="100%" stop-color="#5B4FE9" stop-opacity="0.02" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M0 112 L60 95 L120 102 L180 76 L240 82 L300 54 L360 40 L420 20 L420 140 L0 140 Z"
-                  fill="url(#ll-growth-fill)"
-                />
-                <path
-                  d="M0 112 L60 95 L120 102 L180 76 L240 82 L300 54 L360 40 L420 20"
-                  fill="none"
-                  stroke="#5B4FE9"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </div>
-          </ll-card>
-        </div>
+          <div class="lg:col-span-5">
+            <ll-card>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                    {{ 'admin.levelDistTitle' | t }}
+                  </h2>
+                  <ll-badge tone="neutral">n &lt; {{ data.suppressionThreshold }}</ll-badge>
+                </div>
 
-        <div class="lg:col-span-5">
-          <ll-card>
-            <div class="space-y-4">
-              <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-                {{ 'admin.levelDistTitle' | t }}
-              </h2>
-
-              <div class="flex items-center gap-6">
-                <svg viewBox="0 0 36 36" class="h-32 w-32 shrink-0 -rotate-90" aria-hidden="true">
-                  <circle cx="18" cy="18" r="14" fill="none" stroke="#5B4FE9" stroke-width="5" stroke-dasharray="28 88" />
-                  <circle cx="18" cy="18" r="14" fill="none" stroke="#22C55E" stroke-width="5" stroke-dasharray="22 88" stroke-dashoffset="-28" />
-                  <circle cx="18" cy="18" r="14" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="20 88" stroke-dashoffset="-50" />
-                  <circle cx="18" cy="18" r="14" fill="none" stroke="#38BDF8" stroke-width="5" stroke-dasharray="18 88" stroke-dashoffset="-70" />
-                </svg>
-
-                <ul class="space-y-2 text-xs font-semibold flex-1">
-                  <li class="flex items-center justify-between">
-                    <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#5B4FE9]"></span>A1</span>
-                    <span class="text-[var(--color-text-secondary)]">32%</span>
-                  </li>
-                  <li class="flex items-center justify-between">
-                    <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#22C55E]"></span>A2</span>
-                    <span class="text-[var(--color-text-secondary)]">25%</span>
-                  </li>
-                  <li class="flex items-center justify-between">
-                    <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#F59E0B]"></span>B1</span>
-                    <span class="text-[var(--color-text-secondary)]">23%</span>
-                  </li>
-                  <li class="flex items-center justify-between">
-                    <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#38BDF8]"></span>B2–C2</span>
-                    <span class="text-[var(--color-text-secondary)]">20%</span>
-                  </li>
+                <ul class="space-y-2 text-xs font-semibold">
+                  @for (cohort of data.cefrDistribution; track cohort.levelCode) {
+                    <li class="flex items-center justify-between">
+                      <span>CEFR {{ cohort.levelCode }}</span>
+                      @if (cohort.suppressed) {
+                        <span class="text-[var(--color-text-muted)] italic">&lt; {{ data.suppressionThreshold }}</span>
+                      } @else {
+                        <span class="text-[var(--color-text-secondary)]">{{ cohort.count ?? 0 }} ({{ cohort.sharePercent ?? 0 }}%)</span>
+                      }
+                    </li>
+                  }
                 </ul>
               </div>
-            </div>
-          </ll-card>
+            </ll-card>
+          </div>
         </div>
-      </div>
+      }
 
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="grid gap-4 md:grid-cols-3">
         <ll-card>
           <div class="space-y-3">
             <h2 class="text-base font-bold text-[var(--color-text-primary)]">{{ 'admin.coursesTitle' | t }}</h2>
@@ -168,18 +154,27 @@ import { AdminShell } from './admin-shell';
             </a>
           </div>
         </ll-card>
+
+        <ll-card>
+          <div class="space-y-3">
+            <h2 class="text-base font-bold text-[var(--color-text-primary)]">{{ 'nav.adminRoles' | t }}</h2>
+            <p class="text-sm text-[var(--color-text-secondary)]">{{ 'admin.rolesSubtitle' | t }}</p>
+            <a routerLink="/admin/roles" class="inline-flex text-sm font-semibold text-[var(--color-primary)] hover:underline">
+              {{ 'nav.adminRoles' | t }} →
+            </a>
+          </div>
+        </ll-card>
       </div>
     </section>
   `,
 })
 class AdminOverviewPage {
-  private readonly usersApi = inject(AdminUsersApiService);
+  private readonly analyticsApi = inject(AdminAnalyticsApiService);
   private readonly coursesApi = inject(AdminCoursesApiService);
   protected readonly languages = inject(LanguageRegistryStore);
 
-  private readonly usersStats = resource({
-    loader: () =>
-      firstValueFrom(this.usersApi.queryUsers({ search: null, status: null, page: 1, pageSize: 1 })),
+  private readonly analyticsStats = resource({
+    loader: () => firstValueFrom(this.analyticsApi.getOverview('30d', 'all')),
   });
 
   private readonly coursesStats = resource({
@@ -196,11 +191,29 @@ class AdminOverviewPage {
       ),
   });
 
-  protected readonly totalUsers = computed(() => this.usersStats.value()?.totalCount ?? 0);
+  protected readonly analytics = computed(() => this.analyticsStats.value() ?? null);
+  protected readonly totalUsers = computed(
+    () => this.analytics()?.kpis.find((k) => k.key === 'totalUsers')?.value ?? 0,
+  );
+  protected readonly completedPractice = computed(
+    () => this.analytics()?.kpis.find((k) => k.key === 'completedPractice')?.value ?? 0,
+  );
   protected readonly totalCourses = computed(() => this.coursesStats.value()?.totalCount ?? 0);
   protected readonly publishedCourses = computed(
     () => (this.coursesStats.value()?.items ?? []).filter((c) => c.status === 'Published').length,
   );
+  protected readonly recentSeries = computed(() => {
+    const all = this.analytics()?.dailySeries ?? [];
+    return all.length > 14 ? all.slice(all.length - 14) : all;
+  });
+
+  protected barHeight(value: number): number {
+    const maxVal = Math.max(
+      1,
+      ...this.recentSeries().map((p) => p.activeLearners + p.registrations + p.completedPractice),
+    );
+    return Math.max(6, Math.round((value / maxVal) * 100));
+  }
 }
 
 export const ADMIN_ROUTES: Routes = [
@@ -229,52 +242,36 @@ export const ADMIN_ROUTES: Routes = [
         component: AdminExercisesPage,
       },
       {
+        path: 'media',
+        component: AdminMediaLibraryPage,
+      },
+      {
+        path: 'content-ops',
+        component: AdminContentOpsPage,
+      },
+      {
         path: APP_ROUTES.users,
         component: AdminUsersPage,
       },
       {
+        path: `${APP_ROUTES.users}/:id`,
+        component: AdminUserDetailPage,
+      },
+      {
         path: 'roles',
-        component: ComingSoonPage,
-        data: {
-          titleKey: 'nav.adminRoles',
-          subtitleKey: 'placeholder.adminRolesDesc',
-          icon: '🛡️',
-          ctaRoute: '/admin/users',
-          ctaLabelKey: 'nav.adminUsers',
-        } satisfies ComingSoonRouteData,
+        component: AdminRolesPage,
       },
       {
         path: 'ai',
-        component: ComingSoonPage,
-        data: {
-          titleKey: 'nav.adminAi',
-          subtitleKey: 'placeholder.adminAiDesc',
-          icon: '🤖',
-          ctaRoute: '/admin/courses',
-          ctaLabelKey: 'nav.adminCourses',
-        } satisfies ComingSoonRouteData,
+        component: AdminAiPage,
       },
       {
         path: 'analytics',
-        component: ComingSoonPage,
-        data: {
-          titleKey: 'nav.adminAnalytics',
-          subtitleKey: 'placeholder.adminAnalyticsDesc',
-          icon: '📈',
-          ctaRoute: '/admin',
-          ctaLabelKey: 'nav.adminOverview',
-        } satisfies ComingSoonRouteData,
+        component: AdminAnalyticsPage,
       },
       {
         path: 'settings',
-        component: ComingSoonPage,
-        data: {
-          titleKey: 'nav.adminSettings',
-          subtitleKey: 'placeholder.adminSettingsDesc',
-          icon: '⚙️',
-          ctaRoute: '/admin',
-          ctaLabelKey: 'nav.adminOverview',
-        } satisfies ComingSoonRouteData,
+        component: AdminSettingsPage,
       },
     ],
   },

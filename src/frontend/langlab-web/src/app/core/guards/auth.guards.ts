@@ -36,7 +36,7 @@ export const adminGuard: CanActivateFn = async (_route, state) => {
     });
   }
 
-  if (!sessionStore.isAdmin()) {
+  if (!sessionStore.isStaff()) {
     return router.createUrlTree(['/app']);
   }
 

@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\Ai\LangLab.Ai.Contracts\LangLab.Ai.Contracts.csproj" />
     <ProjectReference Include="..\LangLab.Content.Contracts\LangLab.Content.Contracts.csproj" />
     <ProjectReference Include="..\LangLab.Content.Domain\LangLab.Content.Domain.csproj" />
   </ItemGroup>

@@ -1,12 +1,16 @@
 using System.Text.Json.Serialization;
 using LangLab.Ai.Infrastructure;
+using LangLab.Api.Analytics;
 using LangLab.Api.Constants;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
+using LangLab.Api.Hubs;
 using LangLab.Api.Middleware;
+using LangLab.Api.Notifications;
 using LangLab.Api.Privacy;
 using LangLab.Api.Speech;
 using LangLab.Api.Telemetry;
+using LangLab.Billing.Infrastructure;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure;
 using LangLab.Content.Infrastructure;
@@ -33,14 +37,18 @@ builder.Services.AddBuildingBlocksInfrastructure();
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddContentModule(builder.Configuration);
 builder.Services.AddAiModule(builder.Configuration);
+builder.Services.AddBillingModule(builder.Configuration);
+builder.Services.AddHostedService<ReminderDispatchHostedService>();
 
 builder.Services.AddOpenApi();
+builder.Services.AddSignalR();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddLangLabRateLimiting(builder.Configuration);
 builder.Services.AddLangLabSpeech(builder.Configuration);
 builder.Services.AddLangLabTelemetry(builder.Configuration);
 builder.Services.AddScoped<PrivacyDataRequestService>();
+builder.Services.AddScoped<AdminAnalyticsService>();
 
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseReadinessHealthCheck>(
@@ -111,16 +119,28 @@ app.MapCatalogEndpoints();
 app.MapProgressEndpoints();
 app.MapPracticeEndpoints();
 app.MapVocabularyEndpoints();
+app.MapGrammarEndpoints();
+app.MapGamificationEndpoints();
+app.MapPlacementEndpoints();
 app.MapAiEndpoints();
+app.MapHub<AiTutorHub>(AiTutorHub.HubRoute);
 app.MapSpeechEndpoints();
 app.MapAuthEndpoints();
+app.MapSessionEndpoints();
 app.MapProfileEndpoints();
 app.MapPrivacyEndpoints();
 app.MapAdminUserEndpoints();
+app.MapAdminAnalyticsEndpoints();
+app.MapAdminAiEndpoints();
 app.MapAdminCourseEndpoints();
 app.MapAdminModuleEndpoints();
 app.MapAdminLessonEndpoints();
 app.MapAdminExerciseEndpoints();
+app.MapAdminMediaEndpoints();
+app.MapAdminContentOpsEndpoints();
+app.MapBillingEndpoints();
+app.MapNotificationEndpoints();
+app.MapPublicDemoEndpoints();
 
 if (hasSpaAssets)
 {
