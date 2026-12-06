@@ -68,6 +68,13 @@ export class AdminExercisesPage {
     'WordOrder',
     'Matching',
     'Translation',
+    'Conjugation',
+    'Dictation',
+    'ReadingComprehension',
+    'ErrorCorrection',
+    'FreeWriting',
+    'RoleplayPrompt',
+    'SpokenResponse',
   ];
 
   protected readonly exercisesResource = resource({
@@ -128,6 +135,59 @@ export class AdminExercisesPage {
     } else if (type === 'TrueFalse') {
       payloadJson = JSON.stringify({ statement: this.newSentence().trim() || prompt });
       answerKeyJson = JSON.stringify({ correct: this.newCorrectIndex() === 0 });
+    } else if (type === 'FreeWriting' || type === 'RoleplayPrompt' || type === 'SpokenResponse') {
+      const sample = this.newAcceptedAnswer().trim();
+      const contextText = this.newSentence().trim() || prompt;
+      if (type === 'FreeWriting') {
+        payloadJson = JSON.stringify({ taskDetails: contextText, minWords: 12, isAiGraded: true });
+        answerKeyJson = JSON.stringify({ sampleAnswer: sample || contextText, minWords: 12 });
+      } else if (type === 'RoleplayPrompt') {
+        payloadJson = JSON.stringify({ scenarioContext: contextText, npcLine: contextText, isAiGraded: true });
+        answerKeyJson = JSON.stringify({ sampleAnswer: sample || contextText, npcLine: contextText });
+      } else {
+        payloadJson = JSON.stringify({ targetPhrase: contextText, requiresConsent: true, supportsTextFallback: true, isAiGraded: true });
+        answerKeyJson = JSON.stringify({ expectedText: sample || contextText });
+      }
+    } else if (type === 'Conjugation') {
+      const rowsRaw = this.newAcceptedAnswer()
+        .split('|')
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+      if (rowsRaw.length === 0) {
+        this.createError.set('admin.exerciseAnswerRequired');
+        return;
+      }
+      const rows = rowsRaw.map((entry, idx) => {
+        const parts = entry.split('=').map((p) => p.trim());
+        return {
+          pronoun: parts.length >= 2 ? parts[0] : `#${idx + 1}`,
+          acceptedAnswers: [parts.length >= 2 ? parts[1] : parts[0]],
+        };
+      });
+      payloadJson = JSON.stringify({ verb: this.newSentence().trim() || prompt, tense: 'Presente', pronouns: rows.map((r) => r.pronoun) });
+      answerKeyJson = JSON.stringify({ rows });
+    } else if (type === 'Dictation') {
+      const accepted = this.newAcceptedAnswer()
+        .split('|')
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+      if (accepted.length === 0) {
+        this.createError.set('admin.exerciseAnswerRequired');
+        return;
+      }
+      payloadJson = JSON.stringify({ hasAudio: true, supportsSlowPlayback: true });
+      answerKeyJson = JSON.stringify({ audioText: accepted[0], acceptedAnswers: accepted });
+    } else if (type === 'ErrorCorrection') {
+      const accepted = this.newAcceptedAnswer()
+        .split('|')
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+      if (accepted.length === 0) {
+        this.createError.set('admin.exerciseAnswerRequired');
+        return;
+      }
+      payloadJson = JSON.stringify({ incorrectSentence: this.newSentence().trim() || prompt });
+      answerKeyJson = JSON.stringify({ acceptedAnswers: accepted });
     } else {
       const accepted = this.newAcceptedAnswer()
         .split('|')

@@ -9,136 +9,277 @@
     </p>
   </header>
 
-  <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-6 items-start">
-    <!-- Left Vertical Topics List -->
-    <aside class="min-w-0 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-xs space-y-2.5 lg:sticky lg:top-6">
-      <h2 class="px-2.5 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
-        {{ 'grammar.topicsHeading' | t }}
-      </h2>
+  @if (errorMessage(); as err) {
+    <ll-alert tone="error" [message]="err | t" />
+  }
 
-      <nav
-        class="flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0"
-        [attr.aria-label]="'grammar.topicsHeading' | t"
-      >
-        @for (topic of topics; track topic.id) {
+  @if (loading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (useApiMode()) {
+    <!-- Filters Bar -->
+    <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 shadow-xs">
+      <input
+        type="search"
+        [value]="searchQuery()"
+        (input)="searchQuery.set($any($event.target).value)"
+        [placeholder]="'grammar.searchPlaceholder' | t"
+        [attr.aria-label]="'common.search' | t"
+        class="w-full sm:w-64 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3.5 py-2 text-sm text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none"
+      />
+
+      <div class="flex flex-wrap items-center gap-1.5" role="group" [attr.aria-label]="'catalog.levelLabel' | t">
+        @for (lvl of levels; track lvl) {
           <button
             type="button"
-            (click)="selectTopic(topic.id)"
-            [attr.aria-current]="activeTopic().id === topic.id ? 'page' : null"
+            (click)="selectedLevel.set(lvl)"
+            [attr.aria-pressed]="selectedLevel() === lvl"
             [class]="
-              activeTopic().id === topic.id
-                ? 'w-auto lg:w-full min-w-0 shrink-0 lg:shrink flex items-center justify-between gap-2.5 rounded-xl bg-[var(--color-primary-soft)] px-3 py-2.5 text-left text-sm font-semibold text-[var(--color-primary-on-soft)] transition-colors cursor-pointer'
-                : 'w-auto lg:w-full min-w-0 shrink-0 lg:shrink flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer'
+              selectedLevel() === lvl
+                ? 'rounded-lg bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-white cursor-pointer'
+                : 'rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer'
             "
           >
-            <span class="truncate min-w-0">{{ isEnglish() ? topic.titleEn : topic.titleUk }}</span>
-            <span
-              class="rounded-md px-1.5 py-0.5 text-[11px] font-bold shrink-0"
-              [class.bg-[var(--color-primary)]/15]="activeTopic().id === topic.id"
-              [class.bg-[var(--color-surface-subtle)]]="activeTopic().id !== topic.id"
-            >
-              {{ topic.level }}
-            </span>
+            {{ lvl === 'ALL' ? ('common.all' | t) : lvl }}
           </button>
         }
-      </nav>
-    </aside>
+      </div>
 
-    <!-- Main Grammar Topic Card -->
-    @if (activeTopic(); as topic) {
-      <article class="min-w-0 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-xs space-y-6">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="min-w-0 flex-1 space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug">
-                {{ isEnglish() ? topic.titleEn : topic.titleUk }}
-              </h2>
-              <ll-badge tone="primary" class="shrink-0 whitespace-nowrap">CEFR {{ topic.level }}</ll-badge>
-            </div>
-            <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-              {{ isEnglish() ? topic.subtitleEn : topic.subtitleUk }}
+      <select
+        [value]="selectedCategory()"
+        (change)="selectedCategory.set($any($event.target).value)"
+        [attr.aria-label]="'grammar.categoryFilterLabel' | t"
+        class="ml-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)]"
+      >
+        @for (cat of categories; track cat) {
+          <option [value]="cat">
+            {{ cat === 'ALL' ? ('grammar.allCategories' | t) : ('grammar.cat_' + cat | t) }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1fr)] gap-6 items-start">
+      <!-- Left Vertical Topics List -->
+      <aside class="min-w-0 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-xs space-y-2.5 lg:sticky lg:top-6">
+        <h2 class="px-2.5 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+          {{ 'grammar.topicsHeading' | t }} ({{ filteredDbTopics().length }})
+        </h2>
+
+        <nav
+          class="flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0"
+          [attr.aria-label]="'grammar.topicsHeading' | t"
+        >
+          @for (topic of filteredDbTopics(); track topic.id) {
+            <button
+              type="button"
+              (click)="selectDbTopic(topic.slug)"
+              [attr.aria-current]="selectedSlug() === topic.slug ? 'page' : null"
+              [class]="
+                selectedSlug() === topic.slug
+                  ? 'w-auto lg:w-full min-w-0 shrink-0 lg:shrink flex items-center justify-between gap-2.5 rounded-xl bg-[var(--color-primary-soft)] px-3 py-2.5 text-left text-sm font-semibold text-[var(--color-primary-on-soft)] transition-colors cursor-pointer'
+                  : 'w-auto lg:w-full min-w-0 shrink-0 lg:shrink flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer'
+              "
+            >
+              <span class="truncate min-w-0">{{ isEnglish() ? topic.titleEn : topic.titleUk }}</span>
+              <span class="rounded-md bg-[var(--color-surface-subtle)] px-1.5 py-0.5 text-[11px] font-bold shrink-0">
+                {{ topic.levelCode }}
+              </span>
+            </button>
+          } @empty {
+            <p class="px-2.5 py-3 text-xs text-[var(--color-text-secondary)]">
+              {{ 'grammar.noTopicsMatch' | t }}
             </p>
+          }
+        </nav>
+      </aside>
+
+      <!-- Main DB Grammar Topic Card -->
+      @if (loadingDetail()) {
+        <ll-state-box kind="loading" [title]="'common.loading' | t" />
+      } @else if (activeDbTopic(); as topic) {
+        <article class="min-w-0 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-xs space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug">
+                  {{ isEnglish() ? topic.titleEn : topic.titleUk }}
+                </h2>
+                <ll-badge tone="primary" class="shrink-0 whitespace-nowrap">CEFR {{ topic.levelCode }}</ll-badge>
+                <ll-badge tone="neutral" class="shrink-0 whitespace-nowrap">{{ 'grammar.cat_' + topic.category | t }}</ll-badge>
+              </div>
+              <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                {{ isEnglish() ? topic.summaryEn : topic.summaryUk }}
+              </p>
+            </div>
           </div>
 
-          <ll-hint
-            [text]="isEnglish() ? topic.tipEn : topic.tipUk"
-            [label]="'lesson.hintLabel' | t"
-            align="end"
-            class="shrink-0"
-          />
-        </div>
-
-        <!-- Warm Amber Formula Box -->
-        <div class="rounded-2xl border border-[#F5A623]/30 bg-[var(--color-accent-warm-soft)] px-4 sm:px-5 py-3.5 overflow-hidden">
-          <p lang="es" class="text-sm sm:text-base font-extrabold text-[var(--color-accent-warm-text)] break-words leading-relaxed">
-            {{ topic.formulaEs }}
+          <p class="text-sm text-[var(--color-text-primary)] leading-relaxed">
+            {{ isEnglish() ? topic.explanationEn : topic.explanationUk }}
           </p>
-        </div>
 
-        <!-- Examples & Patterns Table with 1-Click TTS -->
-        <div class="w-full overflow-x-auto rounded-2xl border border-[var(--color-border)]">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-xs uppercase tracking-wider text-[var(--color-text-secondary)]">
-                <th scope="col" class="px-4 py-3 font-bold w-[22%] min-w-[110px]">
-                  {{ isEnglish() ? topic.col1HeaderEn : topic.col1HeaderUk }}
-                </th>
-                <th scope="col" class="px-4 py-3 font-bold w-[26%] min-w-[130px]">
-                  {{ isEnglish() ? topic.col2HeaderEn : topic.col2HeaderUk }}
-                </th>
-                <th scope="col" class="px-4 py-3 font-bold min-w-[220px]">
-                  {{ 'grammar.exampleCol' | t }}
-                </th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--color-border)]">
-              @for (row of topic.rows; track row.exampleEs) {
-                <tr class="hover:bg-[var(--color-surface-subtle)]/40 transition-colors">
-                  <td class="px-4 py-3.5 align-top font-semibold text-[var(--color-text-primary)]">
-                    {{ row.col1 }}
-                  </td>
-                  <td class="px-4 py-3.5 align-top font-bold text-[var(--color-primary-on-soft)]">
-                    {{ row.col2 }}
-                  </td>
-                  <td class="px-4 py-3.5 align-top">
-                    <div class="flex items-start justify-between gap-3">
-                      <div class="min-w-0 flex-1 space-y-0.5">
-                        <p lang="es" class="font-semibold text-[var(--color-text-primary)] leading-snug">
-                          {{ row.exampleEs }}
-                        </p>
-                        <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
-                          {{ isEnglish() ? row.translationEn : row.translationUk }}
-                        </p>
-                      </div>
-                      <ll-speak-button [text]="row.exampleEs" language="es" class="shrink-0" />
-                    </div>
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Action Footer -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a
-            routerLink="/app/practice"
-            class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:opacity-95 transition-opacity"
-          >
-            <span>🎯 {{ 'grammar.practiceCta' | t }}</span>
-          </a>
-
-          @if (canAskTutor()) {
-            <a
-              routerLink="/app/ai-tutor"
-              class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
-            >
-              <ll-icon name="sparkles" [size]="15" class="text-[var(--color-primary-on-soft)]" />
-              <span>{{ 'grammar.askTutorCta' | t }}</span>
-            </a>
+          @if (topic.formula) {
+            <div class="rounded-2xl border border-[#F5A623]/30 bg-[var(--color-accent-warm-soft)] px-4 sm:px-5 py-3.5 overflow-hidden">
+              <p [attr.lang]="topic.targetLanguage" class="text-sm sm:text-base font-extrabold text-[var(--color-accent-warm-text)] break-words leading-relaxed">
+                {{ topic.formula }}
+              </p>
+            </div>
           }
-        </div>
-      </article>
-    }
-  </div>
+
+          <!-- Rules Table -->
+          @if (topic.rules.length > 0) {
+            <div class="w-full overflow-x-auto rounded-2xl border border-[var(--color-border)]">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-xs uppercase tracking-wider text-[var(--color-text-secondary)]">
+                    <th scope="col" class="px-4 py-3 font-bold w-[28%]">{{ 'grammar.ruleCol' | t }}</th>
+                    <th scope="col" class="px-4 py-3 font-bold w-[34%]">{{ 'grammar.patternCol' | t }}</th>
+                    <th scope="col" class="px-4 py-3 font-bold">{{ 'grammar.exampleCol' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--color-border)]">
+                  @for (rule of topic.rules; track rule.labelEn) {
+                    <tr class="hover:bg-[var(--color-surface-subtle)]/40 transition-colors">
+                      <td class="px-4 py-3.5 align-top font-semibold text-[var(--color-text-primary)]">
+                        {{ isEnglish() ? rule.labelEn : rule.labelUk }}
+                      </td>
+                      <td class="px-4 py-3.5 align-top font-bold text-[var(--color-primary-on-soft)]">
+                        {{ isEnglish() ? rule.valueEn : rule.valueUk }}
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        @if (rule.example) {
+                          <div class="flex items-start justify-between gap-2">
+                            <span [attr.lang]="topic.targetLanguage" class="font-semibold text-[var(--color-text-primary)]">
+                              {{ rule.example }}
+                            </span>
+                            <ll-speak-button [text]="rule.example" [lang]="topic.targetLanguage" class="shrink-0" />
+                          </div>
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+
+          <!-- Spoken Examples -->
+          @if (topic.examples.length > 0) {
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                {{ 'grammar.examplesHeading' | t }}
+              </h3>
+              <div class="grid gap-2.5 sm:grid-cols-2">
+                @for (ex of topic.examples; track ex.id) {
+                  <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 flex items-start justify-between gap-3">
+                    <div class="min-w-0 space-y-1">
+                      <p [attr.lang]="topic.targetLanguage" class="text-sm font-bold text-[var(--color-text-primary)]">
+                        {{ ex.targetText }}
+                      </p>
+                      <p class="text-xs text-[var(--color-text-secondary)]">
+                        {{ isEnglish() ? ex.translationEn : ex.translationUk }}
+                      </p>
+                      @if (ex.noteUk || ex.noteEn) {
+                        <p class="text-[11px] font-semibold text-[var(--color-primary-on-soft)]">
+                          {{ isEnglish() ? ex.noteEn : ex.noteUk }}
+                        </p>
+                      }
+                    </div>
+                    <ll-speak-button [text]="ex.targetText" [lang]="topic.targetLanguage" class="shrink-0" />
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Common Mistakes -->
+          @if (topic.commonMistakes.length > 0) {
+            <div class="space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                {{ 'grammar.commonMistakesHeading' | t }}
+              </h3>
+              <div class="space-y-2">
+                @for (m of topic.commonMistakes; track m.wrong) {
+                  <div class="rounded-2xl border border-[var(--color-danger)]/25 bg-[var(--color-danger-soft)]/35 p-3.5 text-xs sm:text-sm space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span [attr.lang]="topic.targetLanguage" class="line-through text-[var(--color-danger)] font-semibold">{{ m.wrong }}</span>
+                      <span aria-hidden="true">→</span>
+                      <span [attr.lang]="topic.targetLanguage" class="font-extrabold text-[var(--color-success)]">{{ m.right }}</span>
+                    </div>
+                    <p class="text-xs text-[var(--color-text-secondary)]">
+                      {{ isEnglish() ? m.noteEn : m.noteUk }}
+                    </p>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Action Footer -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <ll-button [loading]="startingPractice()" (clicked)="onStartTopicPractice(topic.slug)">
+              🎯 {{ 'grammar.practiceTopicCta' | t }}
+            </ll-button>
+
+            @if (canAskTutor()) {
+              <a
+                routerLink="/app/ai-tutor"
+                class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
+              >
+                <ll-icon name="sparkles" [size]="15" class="text-[var(--color-primary-on-soft)]" />
+                <span>{{ 'grammar.askTutorCta' | t }}</span>
+              </a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <!-- Fallback view when offline / isolated unit tests -->
+    <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-6 items-start">
+      <aside class="min-w-0 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-xs space-y-2.5 lg:sticky lg:top-6">
+        <h2 class="px-2.5 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+          {{ 'grammar.topicsHeading' | t }}
+        </h2>
+        <nav class="flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0">
+          @for (topic of fallbackTopics; track topic.id) {
+            <button
+              type="button"
+              (click)="selectFallbackTopic(topic.id)"
+              [attr.aria-current]="activeFallbackTopic().id === topic.id ? 'page' : null"
+              class="w-auto lg:w-full min-w-0 shrink-0 lg:shrink flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold cursor-pointer"
+              [class.bg-[var(--color-primary-soft)]]="activeFallbackTopic().id === topic.id"
+              [class.text-[var(--color-primary-on-soft)]]="activeFallbackTopic().id === topic.id"
+            >
+              <span class="truncate min-w-0">{{ isEnglish() ? topic.titleEn : topic.titleUk }}</span>
+              <span class="rounded-md px-1.5 py-0.5 text-[11px] font-bold shrink-0">{{ topic.level }}</span>
+            </button>
+          }
+        </nav>
+      </aside>
+
+      @if (activeFallbackTopic(); as topic) {
+        <article class="min-w-0 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-xs space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug">
+                  {{ isEnglish() ? topic.titleEn : topic.titleUk }}
+                </h2>
+                <ll-badge tone="primary" class="shrink-0 whitespace-nowrap">CEFR {{ topic.level }}</ll-badge>
+              </div>
+              <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                {{ isEnglish() ? topic.subtitleEn : topic.subtitleUk }}
+              </p>
+            </div>
+            <ll-hint [text]="isEnglish() ? topic.tipEn : topic.tipUk" [label]="'lesson.hintLabel' | t" align="end" class="shrink-0" />
+          </div>
+          <div class="rounded-2xl border border-[#F5A623]/30 bg-[var(--color-accent-warm-soft)] px-4 sm:px-5 py-3.5 overflow-hidden">
+            <p lang="es" class="text-sm sm:text-base font-extrabold text-[var(--color-accent-warm-text)] break-words leading-relaxed">
+              {{ topic.formulaEs }}
+            </p>
+          </div>
+        </article>
+      }
+    </div>
+  }
 </section>

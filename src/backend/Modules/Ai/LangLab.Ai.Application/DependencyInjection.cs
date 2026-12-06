@@ -1,5 +1,6 @@
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Exercises;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Placement;
 using LangLab.Ai.Application.Prompts;
@@ -10,6 +11,7 @@ using LangLab.Ai.Application.StudyPlanner;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Application.Writing;
+using LangLab.Ai.Contracts;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LangLab.Ai.Application;
@@ -30,6 +32,7 @@ public static class DependencyInjection
         services.AddScoped<AiSpeakingHandler>();
         services.AddScoped<AiPlacementHandler>();
         services.AddScoped<AiSafetyReportHandler>();
+        services.AddScoped<IAiExerciseGrader, AiExerciseGrader>();
         return services;
     }
 }

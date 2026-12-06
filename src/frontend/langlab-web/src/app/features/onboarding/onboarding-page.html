@@ -211,7 +211,12 @@
                         }
 
                         @if (!isLastPlacementQuestion()) {
-                          <ll-button size="sm" (clicked)="nextPlacementQuestion()">
+                          <ll-button
+                            size="sm"
+                            [loading]="placementEvaluating()"
+                            [disabled]="adaptiveAttempt() !== null && selectedAdaptiveOption() === null"
+                            (clicked)="nextPlacementQuestion()"
+                          >
                             {{ 'onboarding.placementNextQuestion' | t }} →
                           </ll-button>
                         } @else {
@@ -224,6 +229,31 @@
                             {{ (placementEvaluating() ? 'onboarding.placementEvaluating' : 'onboarding.placementSubmitCta') | t }} ✨
                           </ll-button>
                         }
+                      </div>
+                    </div>
+                  } @else if (adaptiveAttempt()?.readyToFinish) {
+                    <div class="space-y-4">
+                      <div class="space-y-1.5">
+                        <label for="placement-self-note-final" class="block text-xs font-semibold text-[var(--color-text-secondary)]">
+                          {{ 'onboarding.placementSelfNoteLabel' | t }}
+                        </label>
+                        <textarea
+                          id="placement-self-note-final"
+                          rows="2"
+                          [value]="placementSelfNote()"
+                          (input)="onPlacementSelfNoteInput($event)"
+                          [placeholder]="'onboarding.placementSelfNotePlaceholder' | t"
+                          class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]"
+                        ></textarea>
+                      </div>
+                      <div class="flex justify-end">
+                        <ll-button
+                          size="sm"
+                          [loading]="placementEvaluating()"
+                          (clicked)="submitPlacementTest()"
+                        >
+                          {{ (placementEvaluating() ? 'onboarding.placementEvaluating' : 'onboarding.placementSubmitCta') | t }} ✨
+                        </ll-button>
                       </div>
                     </div>
                   }
@@ -240,7 +270,7 @@
                           {{ 'onboarding.placementResultScore' | t : { correct: result.correctCount, total: result.totalQuestions, percent: result.scorePercent } }}
                         </ll-badge>
                       </div>
-                      <ll-button variant="secondary" size="sm" (clicked)="startPlacementTest()">
+                      <ll-button variant="secondary" size="sm" (clicked)="startPlacementTest(true)">
                         {{ 'onboarding.placementRetakeCta' | t }}
                       </ll-button>
                     </div>
