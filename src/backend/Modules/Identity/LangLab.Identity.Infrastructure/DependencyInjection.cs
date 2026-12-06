@@ -59,6 +59,18 @@ public static class DependencyInjection
 
                 options.Events = new JwtBearerEvents
                 {
+                    OnMessageReceived = context =>
+                    {
+                        var accessToken = context.Request.Query["access_token"];
+                        var path = context.HttpContext.Request.Path;
+                        if (!string.IsNullOrWhiteSpace(accessToken) &&
+                            path.StartsWithSegments("/hubs", StringComparison.OrdinalIgnoreCase))
+                        {
+                            context.Token = accessToken;
+                        }
+
+                        return Task.CompletedTask;
+                    },
                     OnTokenValidated = async context =>
                     {
                         var sub = context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -87,7 +99,12 @@ public static class DependencyInjection
         services.AddAuthorizationBuilder()
             .AddPolicy(AuthorizationPolicies.AuthenticatedUser, policy => policy.RequireAuthenticatedUser())
             .AddPolicy(AuthorizationPolicies.StudentOrAdmin, policy => policy.RequireRole(IdentityRoles.Student, IdentityRoles.Administrator))
-            .AddPolicy(AuthorizationPolicies.AdminOnly, policy => policy.RequireRole(IdentityRoles.Administrator));
+            .AddPolicy(AuthorizationPolicies.AdminOnly, policy => policy.RequireRole(IdentityRoles.Administrator))
+            .AddPolicy(AuthorizationPolicies.AdminConsoleAccess, policy => policy.RequireRole(IdentityRoles.AllStaffRoles))
+            .AddPolicy(AuthorizationPolicies.ContentEdit, policy => policy.RequireRole(IdentityRoles.Administrator, IdentityRoles.Editor, IdentityRoles.Publisher))
+            .AddPolicy(AuthorizationPolicies.ContentReview, policy => policy.RequireRole(IdentityRoles.Administrator, IdentityRoles.Reviewer, IdentityRoles.Publisher))
+            .AddPolicy(AuthorizationPolicies.ContentPublish, policy => policy.RequireRole(IdentityRoles.Administrator, IdentityRoles.Publisher))
+            .AddPolicy(AuthorizationPolicies.SupportRead, policy => policy.RequireRole(IdentityRoles.Administrator, IdentityRoles.Support));
 
         services.AddSingleton<IPasswordHasherService, AspNetPasswordHasherService>();
         services.AddSingleton<ICryptoTokenService, CryptoTokenService>();
@@ -100,6 +117,7 @@ public static class DependencyInjection
         services.AddScoped<IAdminUserRepository, AdminUserRepository>();
         services.AddScoped<IProfileRepository, ProfileRepository>();
         services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();
+        services.AddScoped<IScopedAuthorizationService, ScopedAuthorizationService>();
         services.AddScoped<IEntitlementChecker, UserEntitlementChecker>();
         services.AddScoped<IIdentityOutboxProcessor, IdentityOutboxProcessor>();
         services.AddScoped<IDataRetentionHandler, IdentityDataRetentionHandler>();

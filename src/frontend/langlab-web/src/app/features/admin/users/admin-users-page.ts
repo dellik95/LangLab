@@ -1,4 +1,5 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -35,6 +36,7 @@ interface PendingUserAction {
 @Component({
   selector: 'll-admin-users-page',
   imports: [
+    RouterLink,
     TranslatePipe,
     UiAlert,
     UiBadge,

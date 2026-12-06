@@ -28,6 +28,7 @@ public static class ApiTags
     public const string AdminExercises = "AdminExercises";
     public const string AdminLexemes = "AdminLexemes";
     public const string AdminUsers = "AdminUsers";
+    public const string AdminAnalytics = "AdminAnalytics";
 }
 
 public static class HealthStatusValues
