@@ -1,29 +1,18 @@
-<!-- 1. Hero Section (1-to-1 with SpanishLangLab_ вивчай іспанську легко-1.webp) -->
-<section class="relative overflow-hidden bg-gradient-to-b from-[var(--color-surface-card)] via-[var(--color-surface-card)] to-[var(--color-surface-canvas)] border-b border-[var(--color-border)]">
+<!-- 1. Sunlit / Starry Mediterranean Hero Section -->
+<section class="relative overflow-hidden ll-cabinet-canvas border-b border-[var(--color-border)]">
   <div class="max-w-6xl mx-auto px-4 py-12 sm:py-16 lg:py-20">
-    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+    <div class="grid gap-10 lg:gap-12 lg:grid-cols-12 lg:items-center">
       <!-- Left Hero Copy -->
       <div class="lg:col-span-6 space-y-6">
         <span
-          class="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary-soft)] px-4 py-1.5 text-xs font-semibold text-[var(--color-primary-on-soft)]"
+          class="inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/20 bg-[var(--color-primary-soft)] px-3.5 py-1.5 text-xs font-bold text-[var(--color-primary-on-soft)] shadow-xs"
         >
-          <span aria-hidden="true">👑</span>
+          <ll-icon name="sparkles" [size]="13" />
           <span>{{ 'landing.badge' | t }}</span>
         </span>
 
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-[var(--color-text-primary)]">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-[var(--color-text-primary)]">
           {{ 'landing.heroTitle' | t }}
-          <span class="relative inline-block text-[var(--color-primary-on-soft)]">
-            LangLab
-            <svg
-              class="absolute -bottom-1.5 left-0 w-full h-2.5 text-[var(--color-accent-warm)]"
-              viewBox="0 0 120 12"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path d="M2 9C34 2 86 2 118 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-            </svg>
-          </span>
         </h1>
 
         <p class="text-base sm:text-lg text-[var(--color-text-secondary)] max-w-xl leading-relaxed">
@@ -32,49 +21,49 @@
 
         <div class="flex flex-wrap items-center gap-3.5 pt-1">
           <ll-link to="/auth/register" variant="primary" size="lg">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="6 4 20 12 6 20 6 4" />
-            </svg>
+            <ll-icon name="play" [size]="14" />
             <span>{{ 'landing.primaryCta' | t }}</span>
           </ll-link>
           <ll-link to="/courses" variant="secondary" size="lg">
-            {{ 'landing.secondaryCta' | t }}
+            <span>{{ 'landing.secondaryCta' | t }}</span>
+            <ll-icon name="arrow-right" [size]="15" />
           </ll-link>
         </div>
 
         <!-- Social Proof Avatars -->
         <div class="flex items-center gap-3 pt-2">
           <div class="flex -space-x-2.5" aria-hidden="true">
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--color-surface-card)] bg-gradient-to-br from-[#6C5CE7] to-[#EC4899] text-[11px] font-bold text-white">OK</span>
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--color-surface-card)] bg-gradient-to-br from-[#F59E0B] to-[#EF4444] text-[11px] font-bold text-white">DM</span>
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--color-surface-card)] bg-gradient-to-br from-[#10B981] to-[#3B82F6] text-[11px] font-bold text-white">AS</span>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--color-surface-card)] bg-gradient-to-br from-[#D95B2B] to-[#F59E0B] text-[11px] font-bold text-white shadow-xs">OK</span>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--color-surface-card)] bg-gradient-to-br from-[#EA580C] to-[#BE185D] text-[11px] font-bold text-white shadow-xs">DM</span>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--color-surface-card)] bg-gradient-to-br from-[#0D9488] to-[#0284C7] text-[11px] font-bold text-white shadow-xs">AS</span>
           </div>
-          <p class="text-xs font-medium text-[var(--color-text-secondary)]">
+          <p class="text-xs font-semibold text-[var(--color-text-secondary)]">
             {{ 'landing.heroProof' | t }}
           </p>
         </div>
       </div>
 
-      <!-- Right Hero Illustration + 3 Floating Product Cards -->
-      <div class="lg:col-span-6 relative py-4 sm:px-4">
-        <div class="relative rounded-[2.25rem] bg-gradient-to-br from-[var(--color-pastel-lavender)] via-[var(--color-primary-soft)] to-[var(--color-pastel-warm)] p-3 shadow-lg border border-[var(--color-border)]">
-          <img
-            [ngSrc]="'/images/hero-spain.jpg' | themeImg"
-            width="640"
-            height="480"
-            priority
-            alt="LangLab sunlit Barcelona learning illustration"
-            class="w-full h-80 sm:h-96 rounded-[1.75rem] object-cover"
-          />
+      <!-- Right Hero Full-Bleed Day/Night Spanish Street Panorama + Floating Tactile Cards -->
+      <div class="lg:col-span-6 relative py-4 sm:px-3">
+        <div class="relative rounded-[2.25rem] ll-surface-card p-2.5 sm:p-3 [box-shadow:var(--shadow-elevated),var(--surface-sheen)]">
+          <div class="relative overflow-hidden rounded-[1.75rem] h-72 sm:h-[400px]">
+            <img
+              [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
+              fill
+              priority
+              alt="Mediterranean Spanish street learning illustration"
+              class="object-cover transition-opacity duration-500"
+            />
+          </div>
 
           <!-- Floating Card 1: Progress Ring (Top Right) -->
-          <div class="hidden sm:flex items-center gap-3 absolute -top-4 -right-3 rounded-2xl bg-[var(--color-surface-card)]/95 p-3.5 border border-[var(--color-border)] shadow-lg backdrop-blur-xs">
+          <div class="hidden sm:flex items-center gap-3 absolute -top-4 -right-3 rounded-2xl ll-frosted-bar p-3.5 border border-[var(--color-border)] shadow-lg">
             <div class="relative h-12 w-12 shrink-0 flex items-center justify-center">
               <svg viewBox="0 0 36 36" class="h-12 w-12 -rotate-90" aria-hidden="true">
                 <circle cx="18" cy="18" r="15" fill="none" stroke="var(--color-border)" stroke-width="3.5" />
-                <circle cx="18" cy="18" r="15" fill="none" stroke="#22C55E" stroke-width="3.5" stroke-dasharray="68 94.2" stroke-linecap="round" />
+                <circle cx="18" cy="18" r="15" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-dasharray="68 94.2" stroke-linecap="round" />
               </svg>
-              <span class="absolute text-xs font-extrabold text-[var(--color-text-primary)]">72%</span>
+              <span class="absolute text-xs font-extrabold tabular-nums text-[var(--color-text-primary)]">72%</span>
             </div>
             <div class="leading-tight pr-1">
               <div class="text-xs font-extrabold text-[var(--color-text-primary)]">{{ 'landing.floatingProgressTitle' | t }}</div>
@@ -83,15 +72,13 @@
           </div>
 
           <!-- Floating Card 2: Active Lesson Card (Bottom Left) -->
-          <div class="hidden sm:block absolute bottom-6 -left-5 max-w-[230px] rounded-2xl bg-[var(--color-surface-card)]/95 p-3.5 border border-[var(--color-border)] shadow-lg backdrop-blur-xs space-y-2">
+          <div class="hidden sm:block absolute bottom-6 -left-5 max-w-[232px] rounded-2xl ll-frosted-bar p-3.5 border border-[var(--color-border)] shadow-lg space-y-2">
             <div class="flex items-center gap-2.5">
-              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="6 4 20 12 6 20 6 4" />
-                </svg>
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-primary-start)] to-[var(--color-primary)] text-white shadow-xs" aria-hidden="true">
+                <ll-icon name="play" [size]="13" />
               </span>
               <div class="min-w-0 leading-tight">
-                <div class="text-[11px] font-semibold text-[var(--color-primary)]">{{ 'landing.floatingLessonLabel' | t }}</div>
+                <div class="text-[11px] font-bold text-[var(--color-primary-on-soft)]">{{ 'landing.floatingLessonLabel' | t }}</div>
                 <div class="text-xs font-extrabold text-[var(--color-text-primary)] truncate">
                   <ll-target-text targetLanguage="es">{{ 'landing.floatingLessonTitle' | t }}</ll-target-text>
                 </div>
@@ -99,15 +86,17 @@
             </div>
             <div class="text-[11px] text-[var(--color-text-secondary)]">{{ 'landing.floatingLessonTags' | t }}</div>
             <div class="h-1.5 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
-              <div class="h-full w-3/5 rounded-full bg-[#22C55E]"></div>
+              <div class="h-full w-3/5 rounded-full bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-accent-warm)]"></div>
             </div>
           </div>
 
           <!-- Floating Card 3: AI Tutor Greeting (Bottom Right) -->
-          <div class="hidden sm:flex items-center gap-2.5 absolute -bottom-4 -right-3 max-w-[235px] rounded-2xl bg-[var(--color-surface-card)]/95 p-3 border border-[var(--color-border)] shadow-lg backdrop-blur-xs">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-lg" aria-hidden="true">🤖</span>
+          <div class="hidden sm:flex items-center gap-2.5 absolute -bottom-4 -right-3 max-w-[240px] rounded-2xl ll-frosted-bar p-3 border border-[var(--color-border)] shadow-lg">
+            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-accent-warm-soft)] to-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] ring-1 ring-inset ring-[var(--color-primary)]/20" aria-hidden="true">
+              <ll-icon name="sparkles" [size]="18" />
+            </span>
             <div class="leading-snug">
-              <div class="text-xs font-extrabold text-[var(--color-text-primary)]">AI Tutor ✨</div>
+              <div class="text-xs font-extrabold text-[var(--color-text-primary)]">AI Tutor</div>
               <div class="text-[11px] text-[var(--color-text-secondary)]">
                 <ll-target-text targetLanguage="es">{{ 'landing.floatingAiGreeting' | t }}</ll-target-text>
               </div>
@@ -178,26 +167,34 @@
       </h2>
 
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-5 space-y-2.5">
-          <span class="text-2xl" aria-hidden="true">📖</span>
+        <div class="rounded-2xl ll-surface-card p-5 space-y-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] ring-1 ring-inset ring-[var(--color-primary)]/18" aria-hidden="true">
+            <ll-icon name="book-open" [size]="20" />
+          </span>
           <h3 class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ 'landing.feature1Title' | t }}</h3>
           <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">{{ 'landing.feature1Desc' | t }}</p>
         </div>
 
-        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-warm)] p-5 space-y-2.5">
-          <span class="text-2xl" aria-hidden="true">🤖</span>
+        <div class="rounded-2xl ll-surface-card p-5 space-y-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)] ring-1 ring-inset ring-[var(--color-accent-warm)]/25" aria-hidden="true">
+            <ll-icon name="sparkles" [size]="20" />
+          </span>
           <h3 class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ 'nav.aiTutor' | t }}</h3>
           <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">{{ 'placeholder.aiTutorDesc' | t }}</p>
         </div>
 
-        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-mint)] p-5 space-y-2.5">
-          <span class="text-2xl" aria-hidden="true">🎯</span>
+        <div class="rounded-2xl ll-surface-card p-5 space-y-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-success-soft)] text-[var(--color-success)] ring-1 ring-inset ring-[var(--color-success)]/20" aria-hidden="true">
+            <ll-icon name="target" [size]="20" />
+          </span>
           <h3 class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ 'landing.feature2Title' | t }}</h3>
           <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">{{ 'landing.feature2Desc' | t }}</p>
         </div>
 
-        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-sky)] p-5 space-y-2.5">
-          <span class="text-2xl" aria-hidden="true">🏆</span>
+        <div class="rounded-2xl ll-surface-card p-5 space-y-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-sky-soft)] text-[var(--color-sky)] ring-1 ring-inset ring-[var(--color-sky)]/20" aria-hidden="true">
+            <ll-icon name="trophy" [size]="20" />
+          </span>
           <h3 class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ 'nav.achievements' | t }}</h3>
           <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">{{ 'placeholder.achievementsDesc' | t }}</p>
         </div>
@@ -375,15 +372,15 @@
 
         @case ('dashboard') {
           <div class="grid gap-5 md:grid-cols-12 items-center">
-            <div class="md:col-span-7 rounded-2xl bg-gradient-to-r from-[#5B4FE9] via-[#6C5CE7] to-[#7C3AED] p-6 text-white space-y-3">
-              <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
+            <div class="md:col-span-7 rounded-2xl bg-gradient-to-br from-[#B53720] via-[#CE4F24] to-[#E27B29] p-6 text-white space-y-3 shadow-md">
+              <span class="inline-block rounded-full bg-white/18 px-3 py-1 text-xs font-semibold">
                 {{ 'landing.showcaseDashboardPlan' | t }}
               </span>
               <h3 class="text-2xl font-extrabold">{{ 'landing.showcaseDashboardGreeting' | t }}</h3>
-              <p class="text-sm text-indigo-100">{{ 'landing.feature2Desc' | t }}</p>
+              <p class="text-sm text-amber-50/95">{{ 'landing.feature2Desc' | t }}</p>
               <a
                 routerLink="/auth/register"
-                class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-[#493FD4]"
+                class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#9E3415] shadow-xs hover:bg-amber-50 transition-colors"
               >
                 {{ 'landing.primaryCta' | t }} →
               </a>
@@ -452,9 +449,7 @@
       </ll-feature-card>
 
       <ll-feature-card [title]="'landing.feature6Title' | t" [description]="'landing.feature6Desc' | t" accent="success">
-        <svg featureIcon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
+        <ll-icon featureIcon name="cloud-check" [size]="20" />
       </ll-feature-card>
     </div>
   </div>
@@ -523,24 +518,26 @@
   </div>
 </section>
 
-<!-- 6. Final Promotional CTA Banner -->
+<!-- 6. Final Promotional CTA Banner (Warm Spanish Terracotta-Sunset) -->
 <section class="max-w-6xl mx-auto px-4 py-16 sm:py-20">
-  <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#312E81] via-[#4F46E5] to-[#5B4FE9] p-8 sm:p-12 text-white shadow-lg">
-    <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+  <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#9E2A1B] via-[#C84B24] to-[#E27B29] p-8 sm:p-12 text-white ring-1 ring-inset ring-white/20 shadow-[0_20px_48px_-14px_rgba(181,55,32,0.5)]">
+    <span aria-hidden="true" class="pointer-events-none absolute -top-24 -left-16 h-64 w-64 rounded-full bg-amber-200/25 blur-3xl"></span>
+    <div class="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-8 space-y-4">
-        <span class="inline-block rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-white">
-          {{ 'landing.ctaBannerEyebrow' | t }}
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/18 backdrop-blur-xs ring-1 ring-white/25 px-3.5 py-1 text-xs font-bold text-white">
+          <ll-icon name="sparkles" [size]="12" />
+          <span>{{ 'landing.ctaBannerEyebrow' | t }}</span>
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
           {{ 'landing.ctaBannerTitle' | t }}
         </h2>
-        <p class="text-base text-indigo-100 max-w-2xl leading-relaxed">
+        <p class="text-base text-amber-50/95 max-w-2xl leading-relaxed">
           {{ 'landing.ctaBannerSubtitle' | t }}
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
           <ll-link to="/auth/register" variant="white" size="lg">
             <span>{{ 'landing.primaryCta' | t }}</span>
-            <span aria-hidden="true">→</span>
+            <ll-icon name="arrow-right" [size]="16" />
           </ll-link>
           <ll-link to="/courses" variant="ghost-white" size="lg">
             {{ 'landing.secondaryCta' | t }}
@@ -549,13 +546,13 @@
       </div>
 
       <div class="hidden lg:block lg:col-span-4">
-        <div class="overflow-hidden rounded-2xl border border-white/20 shadow-md">
+        <div class="overflow-hidden rounded-2xl ring-2 ring-white/30 shadow-xl">
           <img
-            [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
+            [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
             width="360"
-            height="240"
-            alt="Sunlit Spanish street"
-            class="w-full h-52 object-cover"
+            height="280"
+            alt="Andalusian courtyard archway"
+            class="w-full h-56 object-cover"
           />
         </div>
       </div>
