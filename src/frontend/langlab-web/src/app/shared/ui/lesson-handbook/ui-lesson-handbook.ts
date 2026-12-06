@@ -2,6 +2,8 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SpeechService } from '../../../core/speech/speech.service';
+import { resolveThemeImageUrl } from '../../../core/theme/theme-image.pipe';
+import { ThemeService } from '../../../core/theme/theme.service';
 import { UiAudioControls } from '../audio-controls/ui-audio-controls';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
@@ -58,6 +60,7 @@ type PracticeTab = 'reading' | 'gaps' | 'translations';
   templateUrl: './ui-lesson-handbook.html',
 })
 export class UiLessonHandbook {
+  private readonly themeService = inject(ThemeService);
   readonly lessonId = input.required<string>();
   readonly title = input.required<string>();
   readonly summary = input<string>('');
@@ -120,7 +123,7 @@ export class UiLessonHandbook {
     for (let i = 0; i < id.length; i++) {
       hash = (hash * 31 + id.charCodeAt(i)) % HERO_IMAGES.length;
     }
-    return HERO_IMAGES[Math.abs(hash) % HERO_IMAGES.length];
+    return resolveThemeImageUrl(HERO_IMAGES[Math.abs(hash) % HERO_IMAGES.length], this.themeService.isDark());
   });
 
   protected readonly alphabetLetters = computed<readonly HandbookAlphabetLetter[]>(() => {
