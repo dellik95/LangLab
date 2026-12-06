@@ -71,6 +71,8 @@ export class UiLessonHandbook {
   protected readonly state = signal<LessonProgressState>({ ...EMPTY_PROGRESS_STATE });
   protected readonly isCompleted = signal(false);
   protected readonly showPhonetics = signal(true);
+  protected readonly objectivesOpen = signal(false);
+  protected readonly settingsOpen = signal(false);
   protected readonly selectedLetterIndex = signal(0);
   protected readonly collapsedSections = signal<ReadonlySet<string>>(new Set());
   protected readonly activePracticeTab = signal<PracticeTab>('reading');
