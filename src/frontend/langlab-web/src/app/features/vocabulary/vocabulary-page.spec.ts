@@ -181,7 +181,12 @@ describe('VocabularyPage', () => {
     const buttons = Array.from(
       fixture.nativeElement.querySelectorAll('ll-button button'),
     ) as HTMLButtonElement[];
-    const addBtn = buttons.find((b) => (b.textContent ?? '').includes('+'));
+    const addBtn = buttons.find(
+      (b) =>
+        (b.textContent ?? '').includes('vocab.addWordBtn') ||
+        (b.textContent ?? '').includes('Додати слово') ||
+        b.querySelector('ll-icon') !== null && (b.textContent ?? '').trim().length > 0 && !b.className.includes('bg-[var(--color-surface-card)]'),
+    );
     expect(addBtn).toBeTruthy();
     addBtn!.click();
     fixture.detectChanges();

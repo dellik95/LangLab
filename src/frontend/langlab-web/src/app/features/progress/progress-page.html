@@ -1,10 +1,6 @@
 <section class="max-w-6xl mx-auto space-y-7 pb-8">
   <ll-page-header [title]="'progress.title' | t" [subtitle]="'progress.subtitle' | t">
-    <svg headerIcon width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <line x1="18" y1="20" x2="18" y2="10" />
-      <line x1="12" y1="20" x2="12" y2="4" />
-      <line x1="6" y1="20" x2="6" y2="14" />
-    </svg>
+    <ll-icon headerIcon name="bar-chart" [size]="22" />
 
     <div headerActions class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1 gap-1" role="group" [attr.aria-label]="'progress.periodLabel' | t">
       <button
@@ -37,14 +33,14 @@
   } @else if (overviewResource.error() && !overview()) {
     <ll-state-box kind="error" [title]="'common.errorGeneric' | t" />
   } @else if (overview(); as data) {
-    <!-- 4 Pastel KPI Cards -->
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- 4 Tactile KPI Cards -->
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       <ll-stat-card
         [value]="'' + data.rewards.completedLessonsCount"
         [label]="'dashboard.lessonsDoneLabel' | t"
         tone="primary"
       >
-        <span statIcon class="text-lg">✓</span>
+        <ll-icon statIcon name="check-circle" [size]="20" />
       </ll-stat-card>
 
       <ll-stat-card
@@ -52,7 +48,7 @@
         [label]="'dashboard.streakLabel' | t"
         tone="warm"
       >
-        <span statIcon class="text-lg">🔥</span>
+        <ll-icon statIcon name="flame" [size]="20" />
       </ll-stat-card>
 
       <ll-stat-card
@@ -60,7 +56,7 @@
         [label]="'dashboard.xpLabel' | t"
         tone="sky"
       >
-        <span statIcon class="text-lg">⚡</span>
+        <ll-icon statIcon name="bolt" [size]="20" />
       </ll-stat-card>
 
       <ll-stat-card
@@ -68,7 +64,7 @@
         [label]="'progress.studyTimeInPeriodLabel' | t"
         tone="success"
       >
-        <span statIcon class="text-lg">⏱</span>
+        <ll-icon statIcon name="clock" [size]="20" />
       </ll-stat-card>
     </div>
 
@@ -78,7 +74,7 @@
     @if (activeTab() === 'overview') {
       <!-- Row 1: Overall Progress Ring + Streak Freeze Card (5 cols) & Learning Dynamics SVG Chart (7 cols) -->
       <div class="grid gap-6 lg:grid-cols-12 items-stretch">
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5 min-w-0">
           <ll-card padding="lg">
             <div class="space-y-6">
               <div class="flex items-center justify-between gap-4">
@@ -106,7 +102,7 @@
                   <ll-progress-bar
                     [percent]="dailyGoalPercent()"
                     tone="success"
-                    [label]="'⏱ ' + ('progress.dailyGoalLabel' | t)"
+                    [label]="'progress.dailyGoalLabel' | t"
                     [valueText]="data.rewards.todayStudyMinutes + ' / ' + data.rewards.dailyGoalMinutes + ' ' + ('progress.minShort' | t)"
                     [ariaLabel]="'progress.dailyGoalLabel' | t"
                   />
@@ -115,7 +111,7 @@
                     <ll-progress-bar
                       [percent]="freezeProgressPercent()"
                       tone="sky"
-                      [label]="'❄️ ' + ('progress.freezesTitle' | t)"
+                      [label]="'progress.freezesTitle' | t"
                       [valueText]="data.rewards.streakFreezes + ' / ' + data.rewards.maxStreakFreezes"
                       [ariaLabel]="'progress.freezesTitle' | t"
                     />
@@ -127,16 +123,18 @@
               </div>
 
               <div class="grid grid-cols-2 gap-3 pt-4 border-t border-[var(--color-border)] text-xs">
-                <div class="rounded-xl bg-[var(--color-surface-canvas)] p-3">
+                <div class="rounded-xl border border-[var(--color-border)]/70 bg-[var(--color-surface-canvas)] p-3">
                   <div class="text-[var(--color-text-secondary)]">{{ 'progress.longestStreakLabel' | t }}</div>
-                  <div class="text-base font-extrabold text-[var(--color-text-primary)] mt-0.5">
-                    🏆 {{ data.rewards.longestStreak }} {{ 'progress.daysUnit' | t }}
+                  <div class="text-base font-extrabold tabular-nums text-[var(--color-text-primary)] mt-1 flex items-center gap-1.5">
+                    <ll-icon name="trophy" [size]="15" class="text-[var(--color-accent-warm)]" />
+                    <span>{{ data.rewards.longestStreak }} {{ 'progress.daysUnit' | t }}</span>
                   </div>
                 </div>
-                <div class="rounded-xl bg-[var(--color-surface-canvas)] p-3">
+                <div class="rounded-xl border border-[var(--color-border)]/70 bg-[var(--color-surface-canvas)] p-3">
                   <div class="text-[var(--color-text-secondary)]">{{ 'progress.periodXpLabel' | t }}</div>
-                  <div class="text-base font-extrabold text-[var(--color-text-primary)] mt-0.5">
-                    ⚡ +{{ formattedPeriodXp() }} XP
+                  <div class="text-base font-extrabold tabular-nums text-[var(--color-text-primary)] mt-1 flex items-center gap-1.5">
+                    <ll-icon name="bolt" [size]="15" class="text-[var(--color-primary-on-soft)]" />
+                    <span>+{{ formattedPeriodXp() }} XP</span>
                   </div>
                 </div>
               </div>
@@ -144,7 +142,7 @@
           </ll-card>
         </div>
 
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7 min-w-0">
           <ll-card padding="lg">
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -264,7 +262,7 @@
 
       <!-- Row 2: Skills Summary (7 cols) + Recent Activity & Next Goal (5 cols) -->
       <div class="grid gap-6 lg:grid-cols-12 items-start">
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7 min-w-0">
           <ll-card padding="lg">
             <div class="space-y-5">
               <div class="flex items-center justify-between gap-2">
@@ -285,7 +283,7 @@
                   <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-xs font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-                        <span aria-hidden="true">{{ skillIcon(skill.skillKey) }}</span>
+                        <ll-icon [name]="skillIcon(skill.skillKey)" [size]="15" class="text-[var(--color-primary-on-soft)]" />
                         <span>{{ ('progress.skill_' + skill.skillKey) | t }}</span>
                       </span>
                       <span class="text-xs font-extrabold text-[var(--color-text-primary)]">
@@ -307,14 +305,15 @@
           </ll-card>
         </div>
 
-        <div class="lg:col-span-5 space-y-6">
+        <div class="lg:col-span-5 min-w-0 space-y-6">
           <!-- Next Goal Card -->
           @if (data.nextGoal; as goal) {
             <ll-card padding="lg">
               <div class="space-y-4">
                 <div class="flex items-center justify-between gap-2">
-                  <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-                    🚀 {{ 'progress.nextGoalTitle' | t }}
+                  <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                    <ll-icon name="rocket" [size]="17" class="text-[var(--color-primary-on-soft)]" />
+                    <span>{{ 'progress.nextGoalTitle' | t }}</span>
                   </h2>
                   <ll-badge tone="primary">{{ goal.courseLevelCode }}</ll-badge>
                 </div>
@@ -342,8 +341,9 @@
           <!-- Recent Activity Feed -->
           <ll-card padding="lg">
             <div class="space-y-4">
-              <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-                🕒 {{ 'progress.recentActivityTitle' | t }}
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="clock" [size]="17" class="text-[var(--color-primary-on-soft)]" />
+                <span>{{ 'progress.recentActivityTitle' | t }}</span>
               </h2>
 
               @if (data.recentActivity.length === 0) {
@@ -387,8 +387,8 @@
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-surface-canvas)] text-lg" aria-hidden="true">
-                    {{ skillIcon(skill.skillKey) }}
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]" aria-hidden="true">
+                    <ll-icon [name]="skillIcon(skill.skillKey)" [size]="19" />
                   </span>
                   <h2 class="text-sm font-extrabold text-[var(--color-text-primary)]">
                     {{ ('progress.skill_' + skill.skillKey) | t }}
