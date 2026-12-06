@@ -3,12 +3,12 @@ import { RouterLink } from '@angular/router';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
-import { UiBadge, UiIcon, UiSpeakButton } from '../../shared/ui';
+import { UiBadge, UiHint, UiIcon, UiSpeakButton } from '../../shared/ui';
 import { GrammarTopic, SPANISH_GRAMMAR_TOPICS } from './grammar-topics.data';
 
 @Component({
   selector: 'll-grammar-page',
-  imports: [RouterLink, TranslatePipe, UiBadge, UiIcon, UiSpeakButton],
+  imports: [RouterLink, TranslatePipe, UiBadge, UiHint, UiIcon, UiSpeakButton],
   templateUrl: './grammar-page.html',
 })
 export class GrammarPage {

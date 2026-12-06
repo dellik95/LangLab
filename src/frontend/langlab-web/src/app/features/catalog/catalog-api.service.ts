@@ -71,12 +71,15 @@ export interface LessonProgressDto {
   readonly stateJson: string;
   readonly updatedAtUtc: string;
   readonly completedAtUtc: string | null;
+  readonly lastSectionId?: string | null;
+  readonly activeDurationSec?: number;
 }
 
 export interface SaveLessonProgressPayload {
   readonly progressPercent: number;
   readonly isCompleted: boolean;
   readonly stateJson: string;
+  readonly lastSectionId?: string | null;
 }
 
 export interface CourseProgressSummaryDto {

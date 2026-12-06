@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { LexemeLookupDto, WordLookupService } from '../../../core/vocabulary/word-lookup.service';
+import { WordContextMenuService } from '../word-context-menu/word-context-menu.service';
 import { UiInteractiveText } from './ui-interactive-text';
 
 describe('UiInteractiveText (#122 Tap-to-Translate & Save)', () => {
@@ -75,5 +76,50 @@ describe('UiInteractiveText (#122 Tap-to-Translate & Save)', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it('opens word context menu on right-click with exact token and sentence context', () => {
+    const lookupStub = {
+      lookup: async () => sampleLookup,
+      saveToDictionary: async (dto: LexemeLookupDto) => ({ ...dto, savedUserWordId: 'uw-99' }),
+    };
+
+    TestBed.configureTestingModule({
+      imports: [UiInteractiveText],
+      providers: [{ provide: WordLookupService, useValue: lookupStub }],
+    });
+
+    const menuService = TestBed.inject(WordContextMenuService);
+    menuService.close();
+
+    const fixture = TestBed.createComponent(UiInteractiveText);
+    fixture.componentRef.setInput('text', 'Madrid es una ciudad increíble.');
+    fixture.componentRef.setInput('targetLanguage', 'es');
+    fixture.componentRef.setInput('lessonId', 'lesson-42');
+    fixture.detectChanges();
+
+    const wordButtons = Array.from(
+      fixture.nativeElement.querySelectorAll('button[lang="es"]'),
+    ) as HTMLButtonElement[];
+    const ciudadBtn = wordButtons.find((b) => b.textContent?.trim() === 'ciudad');
+    expect(ciudadBtn).toBeTruthy();
+
+    const ctxEvent = new MouseEvent('contextmenu', {
+      bubbles: true,
+      cancelable: true,
+      clientX: 140,
+      clientY: 220,
+    });
+    ciudadBtn!.dispatchEvent(ctxEvent);
+
+    expect(ctxEvent.defaultPrevented).toBe(true);
+    expect(menuService.state()).toEqual({
+      word: 'ciudad',
+      targetLanguage: 'es',
+      contextSentence: 'Madrid es una ciudad increíble.',
+      lessonId: 'lesson-42',
+      x: 140,
+      y: 220,
+    });
   });
 });

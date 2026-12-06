@@ -92,3 +92,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* 3D Flashcard Flip Animation */
+.ll-flip-scene {
+  perspective: 1100px;
+}
+
+.ll-flip-card {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ll-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.ll-flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ll-flip-face-back {
+  transform: rotateY(180deg);
+}
