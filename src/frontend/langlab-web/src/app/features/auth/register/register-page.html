@@ -110,14 +110,14 @@
       </ll-field>
 
       <div class="space-y-1">
-        <label class="flex items-start gap-2.5 text-xs text-[var(--color-text-secondary)] cursor-pointer">
-          <input
-            id="reg-consent"
-            type="checkbox"
-            [formField]="registerForm.acceptedConsent"
-            class="mt-0.5 h-4 w-4 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
-          />
-          <span>
+        <ll-checkbox
+          inputId="reg-consent"
+          size="sm"
+          [checked]="model().acceptedConsent"
+          (checkedChange)="setAcceptedConsent($event)"
+          [invalid]="!!consentError()"
+        >
+          <span class="text-xs text-[var(--color-text-secondary)]">
             {{ 'auth.consentPrefix' | t }}
             <a routerLink="/legal/terms" class="font-semibold text-[var(--color-primary)] hover:underline">
               {{ 'nav.terms' | t }}
@@ -127,7 +127,7 @@
               {{ 'nav.privacy' | t }}
             </a>.
           </span>
-        </label>
+        </ll-checkbox>
         <div role="status" aria-live="polite">
           @if (consentError()) {
             <p class="text-xs font-medium text-[var(--color-danger)]">{{ consentError() }}</p>

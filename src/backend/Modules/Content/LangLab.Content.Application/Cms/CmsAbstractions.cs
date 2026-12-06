@@ -1,7 +1,26 @@
+using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 
 namespace LangLab.Content.Application.Cms;
+
+public interface ISourceDocumentExtractor
+{
+    IReadOnlyCollection<string> SupportedExtensions { get; }
+    Task<SourceDocumentExtraction> ExtractAsync(
+        Stream content,
+        string fileName,
+        CancellationToken cancellationToken = default);
+}
+
+public interface ISourceDocumentExtractorRegistry
+{
+    bool CanHandle(string fileName);
+    Task<SourceDocumentExtraction> ExtractAsync(
+        byte[] bytes,
+        string fileName,
+        CancellationToken cancellationToken = default);
+}
 
 public interface IMediaStorageService
 {
@@ -49,6 +68,11 @@ public interface ICmsRepository
         int pageSize,
         CancellationToken cancellationToken = default);
     Task<ContentHealthSummaryDto> ComputeContentHealthAsync(string? targetLanguage, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<CustomBlockTemplate>> GetCustomBlockTemplatesAsync(string? targetLanguage, CancellationToken cancellationToken = default);
+    Task<CustomBlockTemplate?> FindCustomBlockTemplateByIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task AddCustomBlockTemplateAsync(CustomBlockTemplate template, CancellationToken cancellationToken = default);
+    Task RemoveCustomBlockTemplateAsync(CustomBlockTemplate template, CancellationToken cancellationToken = default);
 
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
     Task InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default);

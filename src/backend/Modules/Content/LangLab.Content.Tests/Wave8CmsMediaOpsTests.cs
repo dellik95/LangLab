@@ -5,6 +5,7 @@ using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Cms;
 using LangLab.Content.Application.Languages;
 using LangLab.Content.Contracts;
+using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
@@ -137,6 +138,14 @@ public sealed class Wave8CmsMediaOpsTests
                 IssueReports.Count(r => r.Status == ContentIssueStatus.Open),
                 0,
                 []));
+
+        public List<CustomBlockTemplate> Templates { get; } = [];
+        public Task<IReadOnlyList<CustomBlockTemplate>> GetCustomBlockTemplatesAsync(string? targetLanguage, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<CustomBlockTemplate>>(Templates);
+        public Task<CustomBlockTemplate?> FindCustomBlockTemplateByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Templates.FirstOrDefault(t => t.Id == id));
+        public Task AddCustomBlockTemplateAsync(CustomBlockTemplate template, CancellationToken cancellationToken = default) { Templates.Add(template); return Task.CompletedTask; }
+        public Task RemoveCustomBlockTemplateAsync(CustomBlockTemplate template, CancellationToken cancellationToken = default) { Templates.Remove(template); return Task.CompletedTask; }
 
         public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
         public Task InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
