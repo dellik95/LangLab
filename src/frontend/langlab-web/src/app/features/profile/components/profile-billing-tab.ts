@@ -27,16 +27,30 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
               <ll-badge tone="primary">{{ session.planCode().toUpperCase() }}</ll-badge>
             </div>
             @if (subscription(); as sub) {
+              @if (sub.status === 'Active' || sub.status === 'Trialing') {
+                <p class="text-xs text-[var(--color-text-secondary)]">
+                  {{ sub.status }} · {{ sub.billingCycle }} · {{ 'billing.periodUntil' | t }}
+                  <strong>{{ sub.currentPeriodEndUtc | date: 'mediumDate' }}</strong>
+                  @if (sub.cancelAtPeriodEnd) {
+                    · <span class="text-[var(--color-warning)] font-semibold">{{ 'billing.cancelingAtEnd' | t }}</span>
+                  }
+                </p>
+              } @else if (session.planCode() === 'free') {
+                <p class="text-xs text-[var(--color-text-secondary)]">
+                  {{ 'billing.freePlanNote' | t }}
+                </p>
+              } @else {
+                <p class="text-xs text-[var(--color-text-secondary)]">
+                  {{ 'billing.activeManagedPlanNote' | t }}
+                </p>
+              }
+            } @else if (session.planCode() === 'free') {
               <p class="text-xs text-[var(--color-text-secondary)]">
-                {{ sub.status }} · {{ sub.billingCycle }} · {{ 'billing.periodUntil' | t }}
-                <strong>{{ sub.currentPeriodEndUtc | date: 'mediumDate' }}</strong>
-                @if (sub.cancelAtPeriodEnd) {
-                  · <span class="text-[var(--color-warning)] font-semibold">{{ 'billing.cancelingAtEnd' | t }}</span>
-                }
+                {{ 'billing.freePlanNote' | t }}
               </p>
             } @else {
               <p class="text-xs text-[var(--color-text-secondary)]">
-                {{ 'billing.freePlanNote' | t }}
+                {{ 'billing.activeManagedPlanNote' | t }}
               </p>
             }
           </div>
@@ -54,7 +68,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
                 <ll-button size="sm" variant="danger" [loading]="busy()" (clicked)="cancelSubscription()">
                   {{ 'billing.cancelSubBtn' | t }}
                 </ll-button>
-              } @else if (sub.cancelAtPeriodEnd) {
+              } @else if (sub.status === 'Active' && sub.cancelAtPeriodEnd) {
                 <ll-button size="sm" variant="secondary" [loading]="busy()" (clicked)="resumeSubscription()">
                   {{ 'billing.resumeSubBtn' | t }}
                 </ll-button>
