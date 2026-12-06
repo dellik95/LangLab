@@ -95,6 +95,61 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal("Власна теорія адміна", repo.Lessons[0].TheoryText);
     }
 
+    [Fact]
+    public async Task RunAsync_CanonicalSpanishSeedDataset_ImportsCompleteA1A2B1CurriculumIdempotently()
+    {
+        var seedPath = FindCanonicalSpanishSeedDir();
+        Assert.True(Directory.Exists(seedPath), $"Expected canonical Spanish seed directory at '{seedPath}'.");
+
+        var repo = new InMemoryImportRepository();
+        var engine = new ContentImportEngine(
+            repo,
+            new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])),
+            TimeProvider.System);
+        var adapter = new SpanishLessonsAdapter();
+
+        var report = await engine.RunAsync(adapter, seedPath, DefaultLocales.Spanish, dryRun: false, publishImported: true);
+
+        Assert.Empty(report.Errors);
+        Assert.Equal(3, report.CreatedCourses);
+        Assert.Equal(13, report.CreatedModules);
+        Assert.Equal(45, report.CreatedLessons);
+
+        var a1 = Assert.Single(repo.Courses, c => c.Slug == ImportConstants.DefaultStarterCourseSlug);
+        Assert.Equal("A1", a1.LevelCode);
+        Assert.Equal(PublicationStatus.Published, a1.Status);
+        var a1Modules = repo.Modules.Where(m => m.CourseId == a1.Id).ToList();
+        Assert.Equal(5, a1Modules.Count);
+        var a1Lessons = repo.Lessons.Where(l => a1Modules.Any(m => m.Id == l.ModuleId)).ToList();
+        Assert.Equal(20, a1Lessons.Count);
+        Assert.Contains(a1Lessons, l => l.IsDemoPreview);
+
+        // Second run must be 100% idempotent
+        var rerun = await engine.RunAsync(adapter, seedPath, DefaultLocales.Spanish, dryRun: false, publishImported: true);
+        Assert.Empty(rerun.Errors);
+        Assert.Equal(0, rerun.CreatedCourses);
+        Assert.Equal(0, rerun.CreatedModules);
+        Assert.Equal(0, rerun.CreatedLessons);
+        Assert.Equal(0, rerun.UpdatedLessons);
+        Assert.Equal(45, rerun.SkippedLessons);
+    }
+
+    private static string FindCanonicalSpanishSeedDir()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var candidate = Path.Combine(dir.FullName, "src", "backend", "tools", "ContentImporter", "SeedData", "spanish");
+            if (Directory.Exists(candidate))
+            {
+                return candidate;
+            }
+            dir = dir.Parent;
+        }
+
+        return Path.Combine(AppContext.BaseDirectory, "SeedData", "spanish");
+    }
+
     private void WriteSampleDataset(string spanishExample)
     {
         Directory.CreateDirectory(Path.Combine(_tempDir, "units"));

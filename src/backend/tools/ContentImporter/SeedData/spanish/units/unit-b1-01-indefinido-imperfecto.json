@@ -1,0 +1,294 @@
+{
+  "place": "Sevilla, España",
+  "estimatedMinutes": 24,
+  "xpReward": 70,
+  "objectives": [
+    "Розрізняти завершені події (Indefinido) і тло чи звички (Imperfecto)",
+    "Будувати контрастні речення «коли я робив X, раптом сталося Y»",
+    "Впевнено вживати ключові неправильні форми минулого часу (fui, estuve, tuve, era, iba)",
+    "Розповідати захопливі історії з подорожей"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Кінокамера минулого: тло (Imperfecto) vs дія (Indefinido)",
+      "notes": [
+        "Уяви фільм: Pretérito Imperfecto малює декорації — погоду, настрій, вік, час, фонові процеси та повторювані звички в минулому («кожного літа ми їздили...»).",
+        "Pretérito Indefinido — це сюжетні події, які просувають історію вперед («раптом почався дощ, ми зайшли в кафе і познайомились із музикантом»)."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золота формула сторітелінгу",
+        "body": "«Mientras caminábamos por Triana (тло — Imperfecto), empezó a sonar una guitarra (подія — Indefinido).» Коли одна тривала дія переривається іншою — тло в Imperfecto, подія в Indefinido!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Аспект",
+            "Pretérito Imperfecto (тло / звичка)",
+            "Pretérito Indefinido (подія / факт)"
+          ],
+          "rows": [
+            [
+              "Закінчення -AR",
+              "-aba, -abas, -aba, -ábamos, -abais, -aban",
+              "-é, -aste, -ó, -amos, -asteis, -aron"
+            ],
+            [
+              "Закінчення -ER / -IR",
+              "-ía, -ías, -ía, -íamos, -íais, -ían",
+              "-í, -iste, -ió, -imos, -isteis, -ieron"
+            ],
+            [
+              "Неправильні гіганти",
+              "лише 3: ser (era), ir (iba), ver (veía)",
+              "ir/ser (fui), tener (tuve), hacer (hice), estar (estuve)"
+            ],
+            [
+              "Маркери часу",
+              "siempre, antes, de niño, mientras, todos los veranos",
+              "ayer, anoche, el año pasado, de repente, en 2024"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Cuando era niño, veraneaba en el sur.",
+          "Коли я був дитиною, я проводив літо на півдні.",
+          "куа́ндо е́ра ні́ньо беранеа́ба ен ел сур",
+          "ˈkwando ˈeɾa ˈniɲo βeɾaneˈaβa en el suɾ"
+        ],
+        [
+          "Hacía mucho sol cuando llegamos a Sevilla.",
+          "Світило яскраве сонце, коли ми прибули до Севільї.",
+          "асі́а му́чо сол куа́ндо льєґа́мос а севі́лья",
+          "aˈθia ˈmutʃo sol ˈkwando ʎeˈɣamos a seˈβiʎa"
+        ],
+        [
+          "Anoche cenamos en un patio precioso.",
+          "Учора ввечері ми вечеряли у чудовому дворику.",
+          "ано́че сена́мос ен ун па́тйо пресйо́со",
+          "aˈnotʃe θeˈnamos en um ˈpatjo pɾeˈθjoso"
+        ],
+        [
+          "Mientras esperaba el tren, vi a un antiguo amigo.",
+          "Поки я чекав на потяг, я побачив давнього друга.",
+          "мйе́нтрас еспера́ба ел трен бі а ун анті́ґуо амі́ґо",
+          "ˈmjentɾas espeˈɾaβa el tɾen bi a un anˈtiɣwo aˈmiɣo"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: незабутній вечір у Севільї",
+      "notes": [
+        "Зверни увагу, як природно переплітаються Imperfecto (атмосфера) та Indefinido (конкретні події)."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Квартал Тріана в Севільї",
+        "body": "Triana — історичний квартал кераміки та фламенко на березі річки Гвадалквівір. Саме тут часто влаштовують імпровізовані вечори живої гітари."
+      },
+      "dialogue": [
+        {
+          "speaker": "Elena",
+          "target": "¿Qué tal fue tu viaje por Andalucía el mes pasado?",
+          "translation": "Як минула твоя поїздка Андалусією минулого місяця?",
+          "note": "fue = Indefinido від ser"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Fue increíble! Una noche paseábamos por Triana y hacía una brisa perfecta.",
+          "translation": "Було неймовірно! Одного вечора ми гуляли Тріаною, і дув ідеальний легкий вітерець.",
+          "note": "paseábamos / hacía = тло (Imperfecto)"
+        },
+        {
+          "speaker": "Elena",
+          "target": "¿Y qué pasó después?",
+          "translation": "І що сталося далі?",
+          "note": "pasó = конкретна подія"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "De repente oímos música en vivo, entramos en un patio pequeño y vimos un espectáculo de flamenco.",
+          "translation": "Раптом ми почули живу музику, зайшли в маленький дворик і побачили виступ фламенко.",
+          "note": "ланцюжок подій в Indefinido"
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Qué suerte tuvisteis! Yo antes iba mucho a Sevilla cuando estudiaba allí.",
+          "translation": "Як вам пощастило! Я раніше часто їздила в Севілью, коли там навчалася.",
+          "note": "iba / estudiaba = звичка в минулому"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "era",
+      "iba",
+      "veía",
+      "fui",
+      "estuve",
+      "tuve",
+      "hice",
+      "mientras",
+      "de repente",
+      "anoche",
+      "antes",
+      "cuando era niño"
+    ],
+    "gaps": [
+      {
+        "prompt": "Cuando ___ pequeña, vivía cerca del mar. (ser — Imperfecto)",
+        "solution": "era"
+      },
+      {
+        "prompt": "Ayer ___ una película española muy buena. (ver — Indefinido, yo)",
+        "solution": "vi"
+      },
+      {
+        "prompt": "Mientras ___ por el parque, empezó a llover. (caminar — Imperfecto, yo)",
+        "solution": "caminaba"
+      },
+      {
+        "prompt": "El verano pasado ___ a Granada con mis amigos. (ir — Indefinido, nosotros)",
+        "solution": "fuimos"
+      },
+      {
+        "prompt": "Antes ___ español solo los lunes. (estudiar — Imperfecto, yo)",
+        "solution": "estudiaba"
+      },
+      {
+        "prompt": "De repente ___ mi teléfono en la mesa. (sonar — Indefinido)",
+        "solution": "sonó"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Учора я говорив із моєю подругою.",
+        "solution": "Ayer hablé con mi amiga."
+      },
+      {
+        "prompt": "Коли я був дитиною, я багато читав.",
+        "solution": "Cuando era niño, leía mucho."
+      },
+      {
+        "prompt": "Ішов дощ, коли ми вийшли з дому.",
+        "solution": "Llovía cuando salimos de casa."
+      },
+      {
+        "prompt": "Минулого року ми поїхали до Севільї.",
+        "solution": "El año pasado fuimos a Sevilla."
+      },
+      {
+        "prompt": "Раптом хтось подзвонив у двері.",
+        "solution": "De repente alguien llamó a la puerta."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Орієнтири Indefinido vs Imperfecto",
+      "items": [
+        {
+          "term": "mientras + Imperfecto",
+          "meaning": "поки тривала фонова дія"
+        },
+        {
+          "term": "de repente + Indefinido",
+          "meaning": "раптом сталася конкретна подія"
+        },
+        {
+          "term": "era / iba / veía",
+          "meaning": "єдині 3 неправильні дієслова в Imperfecto"
+        },
+        {
+          "term": "fui / tuve / hice / estuve",
+          "meaning": "ключові неправильні основи в Indefinido"
+        },
+        {
+          "term": "antes / siempre / cada verano",
+          "meaning": "маркери звички в Imperfecto"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильну пару для «Поки я готував, подзвонила мама»:",
+      "options": [
+        "Mientras cociné, llamaba mi madre.",
+        "Mientras cocinaba, llamó mi madre.",
+        "Mientras cocino, llamó mi madre.",
+        "Mientras cocinaba, llamaba mi madre."
+      ],
+      "answer": 1,
+      "why": "Тривале тло — cocinaba (Imperfecto), раптова подія — llamó (Indefinido)."
+    },
+    {
+      "prompt": "Скільки неправильних дієслів існує в Pretérito Imperfecto?",
+      "options": [
+        "Жодного",
+        "Лише три: ser, ir, ver",
+        "Десять",
+        "Усі дієслова на -ir"
+      ],
+      "answer": 1,
+      "why": "У всій іспанській мові Imperfecto має лише 3 винятки: era, iba, veía."
+    },
+    {
+      "prompt": "Яка форма правильна для «Учора я зробив усі вправи»?",
+      "options": [
+        "Ayer hacía todos los ejercicios.",
+        "Ayer hice todos los ejercicios.",
+        "Ayer hago todos los ejercicios.",
+        "Ayer he hecho todos los ejercicios ayer."
+      ],
+      "answer": 1,
+      "why": "Чіткий завершений маркер ayer вимагає Indefinido (hice)."
+    },
+    {
+      "prompt": "Який час вживаємо для опису погоди й віку в минулому?",
+      "options": [
+        "Pretérito Imperfecto",
+        "Pretérito Indefinido",
+        "Futuro Simple",
+        "Imperativo"
+      ],
+      "answer": 0,
+      "why": "Опис погоди, часу доби й віку в минулому (Hacía sol, tenía diez años) — завжди Imperfecto."
+    },
+    {
+      "prompt": "Доповни: «El domingo pasado nosotros ___ en un museo» (estar):",
+      "options": [
+        "estábamos",
+        "estuvimos",
+        "estamos",
+        "estaremos"
+      ],
+      "answer": 1,
+      "why": "Завершений факт минулої неділі → Indefinido: estuvimos."
+    },
+    {
+      "prompt": "У чому різниця між «hablo» і «habló»?",
+      "options": [
+        "Жодної",
+        "hablo = я говорю (Presente); habló = він/вона сказав (Indefinido)",
+        "hablo = минулий; habló = майбутній",
+        "habló = ми говорили"
+      ],
+      "answer": 1,
+      "why": "Графічний наголос на останньому складі кардинально змінює особу й час!"
+    }
+  ],
+  "mission": {
+    "title": "Спогад із найкращої подорожі",
+    "prompt": "Напиши коротку історію (6–7 речень) про пам’ятний день із подорожі: опиши погоду й атмосферу (Imperfecto), а потім 3–4 події, які сталися того дня (Indefinido).",
+    "criteria": [
+      "Вжито щонайменше 3 дієслова в Imperfecto та 3 в Indefinido.",
+      "Додано маркер контрасту (mientras / cuando / de repente)."
+    ]
+  }
+}
