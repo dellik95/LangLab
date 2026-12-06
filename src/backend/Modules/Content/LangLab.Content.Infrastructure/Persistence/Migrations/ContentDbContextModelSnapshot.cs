@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206103041_AddWave5ExtendedExercisesGrammarAchievementsPlacement";
+    public override string LastMigrationId => "20261206142913_AddWave8CmsRevisionsMediaAndContentOps";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -154,10 +154,116 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AchievementDefinitions", "content");
             });
 
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.ContentImportJob", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("AdapterName")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<bool>("DryRun")
+                    .HasColumnType("bit");
+
+                b.Property<string>("ErrorLogJson")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<Guid?>("ExecutedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Kind")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("SummaryReportJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CreatedAtUtc");
+
+                b.ToTable("ContentImportJobs", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.ContentIssueReport", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Category")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<Guid>("LessonId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("ReportedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ResolutionNote")
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.Property<DateTimeOffset?>("ResolvedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("ResolvedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("LessonId");
+
+                b.HasIndex("Status", "CreatedAtUtc");
+
+                b.ToTable("ContentIssueReports", "content");
+            });
+
         modelBuilder.Entity("LangLab.Content.Domain.Entities.Course", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid?>("CoverAssetId")
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("CoverUrl")
@@ -1052,11 +1158,34 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<bool>("IsDemoPreview")
+                    .HasColumnType("bit");
+
                 b.Property<Guid>("ModuleId")
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<int>("Position")
                     .HasColumnType("int");
+
+                b.Property<Guid?>("PublishedRevisionId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ReviewComment")
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.Property<string>("ReviewStatus")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)")
+                    .HasDefaultValue("Draft");
+
+                b.Property<DateTimeOffset?>("ReviewedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("ReviewedBy")
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<byte[]>("RowVersion")
                     .IsConcurrencyToken()
@@ -1080,6 +1209,9 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTimeOffset?>("SubmittedForReviewAtUtc")
+                    .HasColumnType("datetimeoffset");
 
                 b.Property<string>("Summary")
                     .IsRequired()
@@ -1227,6 +1359,65 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("LessonProgresses", "content");
             });
 
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LessonRevision", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ChangeSummary")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("ContentJson")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ExamplesText")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<bool>("IsPublishedSnapshot")
+                    .HasColumnType("bit");
+
+                b.Property<Guid>("LessonId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("RevisionNumber")
+                    .HasColumnType("int");
+
+                b.Property<string>("Summary")
+                    .IsRequired()
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("TheoryText")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("LessonId", "RevisionNumber")
+                    .IsUnique();
+
+                b.ToTable("LessonRevisions", "content");
+            });
+
         modelBuilder.Entity("LangLab.Content.Domain.Entities.Lexeme", b =>
             {
                 b.Property<Guid>("Id")
@@ -1321,6 +1512,79 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("LexemeTranslations", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.MediaAsset", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("AltText")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("FileName")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.Property<string>("Kind")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("Language")
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("MimeType")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("PublicUrl")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("nvarchar(512)");
+
+                b.Property<string>("ScanStatus")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("Sha256")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<long>("SizeBytes")
+                    .HasColumnType("bigint");
+
+                b.Property<string>("StorageKey")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("nvarchar(512)");
+
+                b.Property<string>("SubtitlesVtt")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("TranscriptText")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<Guid?>("UploadedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Sha256");
+
+                b.HasIndex("Kind", "CreatedAtUtc");
+
+                b.ToTable("MediaAssets", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.PlacementAnswer", b =>
@@ -2074,6 +2338,15 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.LessonProgress", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.Lesson", null)
+                    .WithMany()
+                    .HasForeignKey("LessonId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.LessonRevision", b =>
             {
                 b.HasOne("LangLab.Content.Domain.Entities.Lesson", null)
                     .WithMany()

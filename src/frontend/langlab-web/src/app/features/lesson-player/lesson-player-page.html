@@ -142,12 +142,65 @@
             </ll-link>
           }
 
-          @if (item.nextLessonId; as nextId) {
-            <ll-link [to]="['/app/lessons', nextId]" variant="primary" size="md">
-              {{ 'lesson.nextLesson' | t }} →
-            </ll-link>
-          }
+          <div class="flex flex-wrap items-center gap-2">
+            <ll-button variant="ghost" size="sm" (clicked)="showIssueForm.set(!showIssueForm())">
+              <ll-icon name="flag" [size]="14" />
+              {{ 'lesson.reportIssueBtn' | t }}
+            </ll-button>
+
+            @if (item.nextLessonId; as nextId) {
+              <ll-link [to]="['/app/lessons', nextId]" variant="primary" size="md">
+                {{ 'lesson.nextLesson' | t }} →
+              </ll-link>
+            }
+          </div>
         </nav>
+
+        @if (issueSubmittedNotice(); as notice) {
+          <ll-alert tone="success" [message]="notice" />
+        }
+
+        @if (showIssueForm()) {
+          <ll-card>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                  <ll-icon name="flag" [size]="15" class="text-[var(--color-primary)]" />
+                  {{ 'lesson.reportIssueTitle' | t }}
+                </h3>
+                <ll-button variant="ghost" size="sm" (clicked)="showIssueForm.set(false)">
+                  <ll-icon name="x" [size]="14" />
+                </ll-button>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-3">
+                <ll-field [label]="'lesson.reportCategoryLabel' | t" fieldId="issue-cat">
+                  <ll-select inputId="issue-cat" [options]="issueCategoryOptions" [(value)]="issueCategory" />
+                </ll-field>
+                <div class="sm:col-span-2">
+                  <ll-field [label]="'lesson.reportDescLabel' | t" fieldId="issue-desc">
+                    <ll-textarea
+                      inputId="issue-desc"
+                      [rows]="2"
+                      [(value)]="issueDescription"
+                      [placeholder]="'lesson.reportDescPlaceholder' | t"
+                    />
+                  </ll-field>
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <ll-button
+                  variant="primary"
+                  size="sm"
+                  [loading]="submittingIssue()"
+                  [disabled]="issueDescription().trim().length < 5"
+                  (clicked)="submitLessonIssue()"
+                >
+                  {{ 'lesson.reportSubmitBtn' | t }}
+                </ll-button>
+              </div>
+            </div>
+          </ll-card>
+        }
       </div>
 
       <aside

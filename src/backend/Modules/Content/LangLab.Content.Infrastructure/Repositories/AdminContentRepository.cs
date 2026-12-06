@@ -214,7 +214,8 @@ public sealed class AdminContentRepository(
                         lesson.TheoryText,
                         lesson.ExamplesText,
                         lesson.Status,
-                        lesson.Version);
+                        lesson.Version,
+                        lesson.ContentJson);
 
         return await query.SingleOrDefaultAsync(cancellationToken);
     }

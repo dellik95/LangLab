@@ -3,15 +3,16 @@
     <div class="space-y-1">
       <a
         routerLink="/admin/courses"
-        class="text-sm text-[var(--color-primary)] hover:underline"
+        class="inline-flex items-center gap-1 text-sm text-[var(--color-primary)] hover:underline"
       >
-        ← {{ 'admin.coursesTitle' | t }}
+        <ll-icon name="chevron-left" [size]="15" />
+        {{ 'admin.coursesTitle' | t }}
       </a>
       @if (course(); as c) {
         <div class="flex flex-wrap items-center gap-3">
           <h1 class="text-2xl font-bold text-[var(--color-text-primary)]">{{ c.title }}</h1>
           <ll-badge tone="primary">{{ c.levelCode }}</ll-badge>
-          <ll-badge [tone]="statusTone(c.status)">{{ statusLabelKey(c.status) | t }}</ll-badge>
+          <ll-badge [tone]="statusTone(c.status)" [dot]="true">{{ statusLabelKey(c.status) | t }}</ll-badge>
         </div>
         <p class="text-sm text-[var(--color-text-secondary)]">/{{ c.slug }} · {{ c.summary }}</p>
       }
@@ -21,6 +22,7 @@
       @if (course(); as c) {
         @if (c.status !== 'Published') {
           <ll-button variant="primary" (clicked)="pendingCourseStatus.set('Published')">
+            <ll-icon name="rocket" [size]="15" />
             {{ 'admin.publish' | t }}
           </ll-button>
         }
@@ -31,264 +33,355 @@
         }
         @if (c.status !== 'Archived') {
           <ll-button variant="danger" (clicked)="pendingCourseStatus.set('Archived')">
+            <ll-icon name="archive" [size]="15" />
             {{ 'admin.archive' | t }}
           </ll-button>
         }
       }
       <ll-button variant="primary" (clicked)="openCreateModule()">
+        <ll-icon name="plus" [size]="15" />
         {{ 'admin.addModule' | t }}
       </ll-button>
     </div>
   </div>
 
+  <ll-tabs [items]="editorTabs()" [(activeId)]="activeTab" />
+
   @if (errorMessage(); as message) {
     <ll-alert tone="error" [message]="message" [traceId]="traceId()" />
   }
 
-  @if (showModuleForm()) {
-    <ll-card>
-      <form class="space-y-4" (submit)="saveModule($event)" novalidate>
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg font-semibold">
-            {{ (editingModule() ? 'common.edit' : 'admin.addModule') | t }}
-          </h2>
-          <ll-button variant="ghost" size="sm" (clicked)="closeModuleForm()">
-            {{ 'common.close' | t }}
+  @if (activeTab() === 'blocks') {
+    @if (blockEditorLesson(); as target) {
+      <ll-lesson-block-editor
+        [lessonId]="target.id"
+        [targetLanguage]="course()?.targetLanguage ?? 'es'"
+        [moduleTitle]="target.moduleTitle"
+        (saved)="onBlockEditorSaved()"
+      />
+    } @else {
+      <ll-card>
+        <div class="py-10 text-center space-y-3 text-sm text-[var(--color-text-secondary)]">
+          <ll-icon name="code" [size]="28" class="mx-auto text-[var(--color-text-muted)]" />
+          <p>{{ 'admin.cmsSelectLessonHint' | t }}</p>
+          <ll-button variant="secondary" size="sm" (clicked)="activeTab.set('structure')">
+            {{ 'admin.cmsStructureTab' | t }}
           </ll-button>
         </div>
-
-        <div class="grid gap-4 md:grid-cols-2">
-          <ll-field [label]="'admin.moduleTitle' | t" fieldId="module-title" [required]="true">
-            <input
-              id="module-title"
-              type="text"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-              [formField]="moduleForm.title"
-            />
-          </ll-field>
-
-          @if (editingModule() !== null) {
-            <ll-field [label]="'common.status' | t" fieldId="module-status">
-              <select
-                id="module-status"
-                class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-                [formField]="moduleForm.status"
-              >
-                <option value="Draft">{{ 'admin.statusDraft' | t }}</option>
-                <option value="Published">{{ 'admin.statusPublished' | t }}</option>
-                <option value="Archived">{{ 'admin.statusArchived' | t }}</option>
-              </select>
-            </ll-field>
-          }
-        </div>
-
-        <ll-field [label]="'admin.courseSummary' | t" fieldId="module-summary">
-          <textarea
-            id="module-summary"
-            rows="2"
-            class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            [formField]="moduleForm.summary"
-          ></textarea>
-        </ll-field>
-
-        <div class="flex justify-end gap-2">
-          <ll-button variant="secondary" (clicked)="closeModuleForm()">
-            {{ 'common.cancel' | t }}
-          </ll-button>
-          <ll-button type="submit" variant="primary" [loading]="saving()">
-            {{ 'common.save' | t }}
-          </ll-button>
-        </div>
-      </form>
-    </ll-card>
+      </ll-card>
+    }
   }
 
-  @if (activeLessonModuleId() !== null) {
-    <ll-card>
-      <form class="space-y-4" (submit)="saveLesson($event)" novalidate>
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg font-semibold">
-            {{ (editingLesson() ? 'common.edit' : 'admin.addLesson') | t }}
-          </h2>
-          <ll-button variant="ghost" size="sm" (clicked)="closeLessonForm()">
-            {{ 'common.close' | t }}
-          </ll-button>
-        </div>
+  @if (activeTab() === 'structure') {
+    @if (showModuleForm()) {
+      <ll-card>
+        <form class="space-y-4" (submit)="saveModule($event)" novalidate>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold">
+              {{ (editingModule() ? 'common.edit' : 'admin.addModule') | t }}
+            </h2>
+            <ll-button variant="ghost" size="sm" (clicked)="closeModuleForm()">
+              <ll-icon name="x" [size]="15" />
+              {{ 'common.close' | t }}
+            </ll-button>
+          </div>
 
-        <div class="grid gap-4 md:grid-cols-2">
-          <ll-field [label]="'admin.lessonTitle' | t" fieldId="lesson-title" [required]="true">
-            <input
-              id="lesson-title"
-              type="text"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-              [formField]="lessonForm.title"
-            />
-          </ll-field>
-
-          <ll-field [label]="'admin.lessonSlug' | t" fieldId="lesson-slug" [required]="true">
-            <input
-              id="lesson-slug"
-              type="text"
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm read-only:opacity-60"
-              [formField]="lessonForm.slug"
-            />
-          </ll-field>
-
-          @if (editingLesson() !== null) {
-            <ll-field [label]="'common.status' | t" fieldId="lesson-status">
-              <select
-                id="lesson-status"
-                class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-                [formField]="lessonForm.status"
-              >
-                <option value="Draft">{{ 'admin.statusDraft' | t }}</option>
-                <option value="Published">{{ 'admin.statusPublished' | t }}</option>
-                <option value="Archived">{{ 'admin.statusArchived' | t }}</option>
-              </select>
+          <div class="grid gap-4 md:grid-cols-2">
+            <ll-field [label]="'admin.moduleTitle' | t" fieldId="module-title" [required]="true">
+              <ll-input
+                inputId="module-title"
+                [value]="moduleModel().title"
+                (valueChange)="updateModuleField('title', $event)"
+              />
             </ll-field>
-          }
-        </div>
 
-        <ll-field [label]="'admin.lessonSummary' | t" fieldId="lesson-summary">
-          <textarea
-            id="lesson-summary"
-            rows="2"
-            class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            [formField]="lessonForm.summary"
-          ></textarea>
-        </ll-field>
-
-        <ll-field [label]="'admin.lessonTheory' | t" fieldId="lesson-theory">
-          <textarea
-            id="lesson-theory"
-            rows="5"
-            class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            [formField]="lessonForm.theoryText"
-          ></textarea>
-        </ll-field>
-
-        <ll-field [label]="'admin.lessonExamples' | t" fieldId="lesson-examples">
-          <textarea
-            id="lesson-examples"
-            rows="4"
-            class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            [formField]="lessonForm.examplesText"
-          ></textarea>
-        </ll-field>
-
-        <div class="flex justify-end gap-2">
-          <ll-button variant="secondary" (clicked)="closeLessonForm()">
-            {{ 'common.cancel' | t }}
-          </ll-button>
-          <ll-button type="submit" variant="primary" [loading]="saving()">
-            {{ 'common.save' | t }}
-          </ll-button>
-        </div>
-      </form>
-    </ll-card>
-  }
-
-  @if (courseResource.isLoading()) {
-    <ll-state-box kind="loading" [title]="'common.loading' | t" />
-  } @else if (modules().length === 0) {
-    <ll-state-box kind="empty" [title]="'common.noResults' | t" />
-  } @else {
-    <div class="space-y-4">
-      <h2 class="text-lg font-semibold">{{ 'admin.modulesTitle' | t }}</h2>
-      @for (mod of modules(); track mod.id; let idx = $index) {
-        <ll-card>
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
-                    #{{ mod.position }}
-                  </span>
-                  <h3 class="text-base font-semibold">{{ mod.title }}</h3>
-                  <ll-badge [tone]="statusTone(mod.status)">
-                    {{ statusLabelKey(mod.status) | t }}
-                  </ll-badge>
-                </div>
-                @if (mod.summary) {
-                  <p class="text-sm text-[var(--color-text-secondary)]">{{ mod.summary }}</p>
-                }
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                <ll-button variant="primary" size="sm" (clicked)="openCreateLesson(mod)">
-                  + {{ 'admin.addLesson' | t }}
-                </ll-button>
-                <ll-button
-                  variant="secondary"
-                  size="sm"
-                  [disabled]="idx === 0 || saving()"
-                  (clicked)="moveModule(idx, -1)"
-                >
-                  ↑ {{ 'admin.moveUp' | t }}
-                </ll-button>
-                <ll-button
-                  variant="secondary"
-                  size="sm"
-                  [disabled]="idx === modules().length - 1 || saving()"
-                  (clicked)="moveModule(idx, 1)"
-                >
-                  ↓ {{ 'admin.moveDown' | t }}
-                </ll-button>
-                <ll-button variant="secondary" size="sm" (clicked)="openEditModule(mod)">
-                  {{ 'common.edit' | t }}
-                </ll-button>
-                <ll-button variant="danger" size="sm" (clicked)="moduleToDelete.set(mod)">
-                  {{ 'common.delete' | t }}
-                </ll-button>
-              </div>
-            </div>
-
-            @if (mod.lessons.length > 0) {
-              <div class="border-t border-[var(--color-border)] pt-3 space-y-2">
-                <h4 class="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
-                  {{ 'admin.lessonsTitle' | t }} ({{ mod.lessons.length }})
-                </h4>
-                <ul class="divide-y divide-[var(--color-border)]">
-                  @for (lesson of mod.lessons; track lesson.id) {
-                    <li class="py-2.5 flex flex-wrap items-center justify-between gap-3">
-                      <div class="space-y-0.5">
-                        <div class="flex items-center gap-2">
-                          <span class="text-xs text-[var(--color-text-secondary)]">
-                            {{ lesson.position }}.
-                          </span>
-                          <span class="font-medium text-sm">{{ lesson.title }}</span>
-                          <ll-badge [tone]="statusTone(lesson.status)">
-                            {{ statusLabelKey(lesson.status) | t }}
-                          </ll-badge>
-                        </div>
-                        <div class="text-xs text-[var(--color-text-secondary)]">
-                          /{{ lesson.slug }}
-                        </div>
-                      </div>
-
-                      <div class="flex items-center gap-2">
-                        <a
-                          [routerLink]="['/admin/lessons', lesson.id, 'preview']"
-                          class="rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--color-surface-canvas)]"
-                        >
-                          {{ 'admin.previewLesson' | t }}
-                        </a>
-                        <ll-button variant="secondary" size="sm" (clicked)="openEditLesson(lesson)">
-                          {{ 'common.edit' | t }}
-                        </ll-button>
-                        <ll-button variant="danger" size="sm" (clicked)="lessonToDelete.set(lesson)">
-                          {{ 'common.delete' | t }}
-                        </ll-button>
-                      </div>
-                    </li>
-                  }
-                </ul>
-              </div>
+            @if (editingModule() !== null) {
+              <ll-field [label]="'common.status' | t" fieldId="module-status">
+                <ll-select
+                  inputId="module-status"
+                  [options]="pubStatusOptions()"
+                  [value]="moduleModel().status"
+                  (valueChange)="updateModuleField('status', $any($event))"
+                />
+              </ll-field>
             }
           </div>
-        </ll-card>
-      }
-    </div>
+
+          <ll-field [label]="'admin.courseSummary' | t" fieldId="module-summary">
+            <ll-textarea
+              inputId="module-summary"
+              [rows]="2"
+              [value]="moduleModel().summary"
+              (valueChange)="updateModuleField('summary', $event)"
+            />
+          </ll-field>
+
+          <div class="flex justify-end gap-2">
+            <ll-button variant="secondary" (clicked)="closeModuleForm()">
+              {{ 'common.cancel' | t }}
+            </ll-button>
+            <ll-button type="submit" variant="primary" [loading]="saving()">
+              {{ 'common.save' | t }}
+            </ll-button>
+          </div>
+        </form>
+      </ll-card>
+    }
+
+    @if (activeLessonModuleId() !== null) {
+      <ll-card>
+        <form class="space-y-4" (submit)="saveLesson($event)" novalidate>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold">
+              {{ (editingLesson() ? 'common.edit' : 'admin.addLesson') | t }}
+            </h2>
+            <ll-button variant="ghost" size="sm" (clicked)="closeLessonForm()">
+              <ll-icon name="x" [size]="15" />
+              {{ 'common.close' | t }}
+            </ll-button>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-2">
+            <ll-field [label]="'admin.lessonTitle' | t" fieldId="lesson-title" [required]="true">
+              <ll-input
+                inputId="lesson-title"
+                [value]="lessonModel().title"
+                (valueChange)="updateLessonField('title', $event)"
+              />
+            </ll-field>
+
+            <ll-field [label]="'admin.lessonSlug' | t" fieldId="lesson-slug" [required]="true">
+              <ll-input
+                inputId="lesson-slug"
+                [readonly]="editingLesson() !== null"
+                [value]="lessonModel().slug"
+                (valueChange)="updateLessonField('slug', $event)"
+              />
+            </ll-field>
+
+            @if (editingLesson() !== null) {
+              <ll-field [label]="'common.status' | t" fieldId="lesson-status">
+                <ll-select
+                  inputId="lesson-status"
+                  [options]="pubStatusOptions()"
+                  [value]="lessonModel().status"
+                  (valueChange)="updateLessonField('status', $any($event))"
+                />
+              </ll-field>
+            }
+          </div>
+
+          <ll-field [label]="'admin.lessonSummary' | t" fieldId="lesson-summary">
+            <ll-textarea
+              inputId="lesson-summary"
+              [rows]="2"
+              [value]="lessonModel().summary"
+              (valueChange)="updateLessonField('summary', $event)"
+            />
+          </ll-field>
+
+          <ll-field [label]="'admin.lessonTheory' | t" fieldId="lesson-theory">
+            <ll-textarea
+              inputId="lesson-theory"
+              [rows]="5"
+              [value]="lessonModel().theoryText"
+              (valueChange)="updateLessonField('theoryText', $event)"
+            />
+          </ll-field>
+
+          <ll-field [label]="'admin.lessonExamples' | t" fieldId="lesson-examples">
+            <ll-textarea
+              inputId="lesson-examples"
+              [rows]="4"
+              [value]="lessonModel().examplesText"
+              (valueChange)="updateLessonField('examplesText', $event)"
+            />
+          </ll-field>
+
+          <div class="flex justify-end gap-2">
+            <ll-button variant="secondary" (clicked)="closeLessonForm()">
+              {{ 'common.cancel' | t }}
+            </ll-button>
+            <ll-button type="submit" variant="primary" [loading]="saving()">
+              {{ 'common.save' | t }}
+            </ll-button>
+          </div>
+        </form>
+      </ll-card>
+    }
+
+    @if (courseResource.isLoading()) {
+      <ll-state-box kind="loading" [title]="'common.loading' | t" />
+    } @else if (modules().length === 0) {
+      <ll-state-box kind="empty" [title]="'common.noResults' | t" />
+    } @else {
+      <div
+        class="space-y-4"
+        cdkDropList
+        [cdkDropListData]="modules()"
+        (cdkDropListDropped)="onModuleDrop($event)"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-semibold">{{ 'admin.modulesTitle' | t }}</h2>
+          <span class="text-xs text-[var(--color-text-muted)]">
+            {{ 'admin.cmsDragHint' | t }}
+          </span>
+        </div>
+
+        @for (mod of modules(); track mod.id; let idx = $index) {
+          <div cdkDrag class="block">
+            <ll-card>
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div class="flex items-start gap-2.5">
+                    <button
+                      type="button"
+                      cdkDragHandle
+                      class="mt-0.5 cursor-grab active:cursor-grabbing text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] p-1 rounded-lg"
+                      [attr.aria-label]="'admin.cmsDragHandle' | t"
+                    >
+                      <ll-icon name="grip-vertical" [size]="16" />
+                    </button>
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
+                          #{{ mod.position }}
+                        </span>
+                        <h3 class="text-base font-semibold">{{ mod.title }}</h3>
+                        <ll-badge [tone]="statusTone(mod.status)" [dot]="true">
+                          {{ statusLabelKey(mod.status) | t }}
+                        </ll-badge>
+                      </div>
+                      @if (mod.summary) {
+                        <p class="text-sm text-[var(--color-text-secondary)]">{{ mod.summary }}</p>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <ll-button variant="primary" size="sm" (clicked)="openCreateLesson(mod)">
+                      <ll-icon name="plus" [size]="14" />
+                      {{ 'admin.addLesson' | t }}
+                    </ll-button>
+                    <ll-button
+                      variant="secondary"
+                      size="sm"
+                      [disabled]="idx === 0 || saving()"
+                      (clicked)="moveModule(idx, -1)"
+                      [attr.aria-label]="'admin.moveUp' | t"
+                    >
+                      <ll-icon name="arrow-up" [size]="14" />
+                    </ll-button>
+                    <ll-button
+                      variant="secondary"
+                      size="sm"
+                      [disabled]="idx === modules().length - 1 || saving()"
+                      (clicked)="moveModule(idx, 1)"
+                      [attr.aria-label]="'admin.moveDown' | t"
+                    >
+                      <ll-icon name="arrow-down" [size]="14" />
+                    </ll-button>
+                    <ll-button variant="secondary" size="sm" (clicked)="openEditModule(mod)">
+                      <ll-icon name="edit" [size]="14" />
+                      {{ 'common.edit' | t }}
+                    </ll-button>
+                    <ll-button variant="danger" size="sm" (clicked)="moduleToDelete.set(mod)">
+                      <ll-icon name="trash" [size]="14" />
+                    </ll-button>
+                  </div>
+                </div>
+
+                @if (mod.lessons.length > 0) {
+                  <div class="border-t border-[var(--color-border)] pt-3 space-y-2">
+                    <h4 class="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
+                      {{ 'admin.lessonsTitle' | t }} ({{ mod.lessons.length }})
+                    </h4>
+                    <ul
+                      class="divide-y divide-[var(--color-border)]"
+                      cdkDropList
+                      [cdkDropListData]="mod.lessons"
+                      (cdkDropListDropped)="onLessonDrop(mod, $event)"
+                    >
+                      @for (lesson of mod.lessons; track lesson.id; let lIdx = $index) {
+                        <li cdkDrag class="py-2.5 flex flex-wrap items-center justify-between gap-3 bg-[var(--color-surface-card)]">
+                          <div class="flex items-center gap-2.5">
+                            <button
+                              type="button"
+                              cdkDragHandle
+                              class="cursor-grab active:cursor-grabbing text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] p-0.5 rounded"
+                              [attr.aria-label]="'admin.cmsDragHandle' | t"
+                            >
+                              <ll-icon name="grip-vertical" [size]="14" />
+                            </button>
+                            <div class="space-y-0.5">
+                              <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs text-[var(--color-text-secondary)]">
+                                  {{ lesson.position }}.
+                                </span>
+                                <span class="font-medium text-sm">{{ lesson.title }}</span>
+                                <ll-badge [tone]="statusTone(lesson.status)" [dot]="true">
+                                  {{ statusLabelKey(lesson.status) | t }}
+                                </ll-badge>
+                                @if (lesson.reviewStatus && lesson.reviewStatus !== 'Draft') {
+                                  <ll-badge [tone]="lesson.reviewStatus === 'Approved' ? 'success' : lesson.reviewStatus === 'Rejected' ? 'danger' : 'primary'">
+                                    {{ lesson.reviewStatus }}
+                                  </ll-badge>
+                                }
+                              </div>
+                              <div class="text-xs text-[var(--color-text-secondary)]">
+                                /{{ lesson.slug }}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <ll-button
+                              variant="ghost"
+                              size="sm"
+                              [disabled]="lIdx === 0 || saving()"
+                              (clicked)="moveLessonInModule(mod, lIdx, -1)"
+                              [attr.aria-label]="'admin.moveUp' | t"
+                            >
+                              <ll-icon name="arrow-up" [size]="13" />
+                            </ll-button>
+                            <ll-button
+                              variant="ghost"
+                              size="sm"
+                              [disabled]="lIdx === mod.lessons.length - 1 || saving()"
+                              (clicked)="moveLessonInModule(mod, lIdx, 1)"
+                              [attr.aria-label]="'admin.moveDown' | t"
+                            >
+                              <ll-icon name="arrow-down" [size]="13" />
+                            </ll-button>
+                            <ll-button variant="primary" size="sm" (clicked)="openLessonBlockEditor(mod, lesson)">
+                              <ll-icon name="code" [size]="13" />
+                              {{ 'admin.cmsBlocksBtn' | t }}
+                            </ll-button>
+                            <a
+                              [routerLink]="['/admin/lessons', lesson.id, 'preview']"
+                              class="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--color-primary)] transition-colors"
+                            >
+                              <ll-icon name="eye" [size]="13" />
+                              {{ 'admin.previewLesson' | t }}
+                            </a>
+                            <ll-button variant="secondary" size="sm" (clicked)="openEditLesson(lesson)">
+                              <ll-icon name="edit" [size]="13" />
+                            </ll-button>
+                            <ll-button variant="danger" size="sm" (clicked)="lessonToDelete.set(lesson)">
+                              <ll-icon name="trash" [size]="13" />
+                            </ll-button>
+                          </div>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            </ll-card>
+          </div>
+        }
+      </div>
+    }
   }
 
   <ll-confirm-dialog

@@ -132,6 +132,8 @@ app.MapAdminCourseEndpoints();
 app.MapAdminModuleEndpoints();
 app.MapAdminLessonEndpoints();
 app.MapAdminExerciseEndpoints();
+app.MapAdminMediaEndpoints();
+app.MapAdminContentOpsEndpoints();
 
 if (hasSpaAssets)
 {

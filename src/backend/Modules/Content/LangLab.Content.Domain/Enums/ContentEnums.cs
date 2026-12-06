@@ -110,3 +110,40 @@ public enum SrsRating
     Good = 3,
     Easy = 4
 }
+
+public enum LessonReviewStatus
+{
+    Draft = 0,
+    InReview = 1,
+    Approved = 2,
+    Rejected = 3
+}
+
+public enum MediaAssetKind
+{
+    Image = 0,
+    Audio = 1,
+    Document = 2
+}
+
+public enum MediaScanStatus
+{
+    Pending = 0,
+    Clean = 1,
+    Rejected = 2
+}
+
+public enum ContentImportJobStatus
+{
+    Preview = 0,
+    Completed = 1,
+    Failed = 2
+}
+
+public enum ContentIssueStatus
+{
+    Open = 0,
+    InProgress = 1,
+    Resolved = 2,
+    Dismissed = 3
+}

@@ -30,6 +30,16 @@
         <ll-icon name="target" [size]="18" />
         <span>{{ 'nav.adminExercises' | t }}</span>
       </ll-link>
+
+      <ll-link to="/admin/media" variant="sidebar">
+        <ll-icon name="image" [size]="18" />
+        <span>{{ 'nav.adminMedia' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/admin/content-ops" variant="sidebar">
+        <ll-icon name="folder" [size]="18" />
+        <span>{{ 'nav.adminContentOps' | t }}</span>
+      </ll-link>
     }
 
     @if (sessionStore.isAdmin()) {
