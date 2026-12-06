@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'langlab-shell-v2';
+const SHELL_CACHE = 'langlab-shell-v3';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -7,8 +7,13 @@ const SHELL_ASSETS = [
   '/i18n/uk.json',
   '/i18n/en.json',
   '/images/course-cover-spain.jpg',
+  '/images/course-cover-spain-night.jpg',
   '/images/onboarding-arch.jpg',
+  '/images/onboarding-arch-night.jpg',
   '/images/hero-spain.jpg',
+  '/images/hero-spain-night.jpg',
+  '/images/auth-tower.jpg',
+  '/images/auth-tower-night.jpg',
 ];
 
 self.addEventListener('install', (event) => {
