@@ -10,6 +10,7 @@ using LangLab.Content.Application.Mistakes;
 using LangLab.Content.Application.Placement;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Leaderboards;
+using LangLab.Content.Application.Offline;
 using LangLab.Content.Application.Taxonomy;
 using LangLab.Content.Application.Teams;
 using LangLab.Content.Application.Vocabulary;
@@ -49,6 +50,7 @@ public static class DependencyInjection
         services.AddScoped<TaxonomyLocalizationHandler>();
         services.AddScoped<TeamsHandler>();
         services.AddScoped<LeaderboardsHandler>();
+        services.AddScoped<OfflineSyncHandler>();
         return services;
     }
 }

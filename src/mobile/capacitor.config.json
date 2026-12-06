@@ -1,0 +1,16 @@
+{
+  "appId": "eu.langlab.app",
+  "appName": "LangLab",
+  "webDir": "../frontend/langlab-web/dist/langlab-web/browser",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#4f46e5"
+    }
+  }
+}

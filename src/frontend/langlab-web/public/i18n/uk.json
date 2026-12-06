@@ -71,7 +71,8 @@
     "aiGenerator": "Генератор вправ",
     "community": "Рейтинг і ліги",
     "teams": "Команди",
-    "adminSystemOps": "Система та Ops"
+    "adminSystemOps": "Система та Ops",
+    "offline": "Офлайн-курси"
   },
   "landing": {
     "badge": "Старт з іспанської (ES) · Інтерфейс UK / EN",
@@ -1466,6 +1467,22 @@
     "featureFlagsTitle": "Фіче-флаги платформи",
     "systemSettingsTitle": "Системні налаштування (з версіонуванням)",
     "mediaSizeKpi": "Медіа-сховище",
-    "auditEntriesKpi": "Записів аудиту"
+    "auditEntriesKpi": "Записів аудиту",
+    "offlineTitle": "Офлайн-курси та синхронізація (PWA)",
+    "offlineSubtitle": "Завантажуйте опубліковані курси у приватне сховище IndexedDB, проходьте уроки без інтернету та ідемпотентно синхронізуйте прогрес.",
+    "statusOnline": "Онлайн",
+    "statusOffline": "Офлайн",
+    "syncNowBtn": "Синхронізувати",
+    "downloadedCoursesKpi": "Завантажених курсів",
+    "cachedLessonsKpi": "Уроків у кеші",
+    "pendingQueueKpi": "У черзі синхронізації",
+    "lastSyncReportTitle": "Останній звіт синхронізації",
+    "replayIdempotencyBtn": "Повторити пакет (перевірка Duplicate)",
+    "downloadedPackagesTitle": "Завантажені пакети курсів (IndexedDB)",
+    "markOfflineDoneBtn": "Зарахувати офлайн",
+    "noOfflinePackagesHint": "Ще немає завантажених курсів. Оберіть курс нижче, щоб зберегти його для офлайн-навчання.",
+    "availableForOfflineTitle": "Доступні курси для завантаження",
+    "downloadOfflineBtn": "Завантажити офлайн",
+    "redownloadBtn": "Оновити пакет"
   }
 }
