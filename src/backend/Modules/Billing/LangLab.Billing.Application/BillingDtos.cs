@@ -1,5 +1,10 @@
 namespace LangLab.Billing.Application;
 
+public sealed record BillingStatusDto(
+    string Provider,
+    bool PaymentsEnabled,
+    bool IsDevMode);
+
 public sealed record BillingPlanDto(
     Guid Id,
     string Code,
