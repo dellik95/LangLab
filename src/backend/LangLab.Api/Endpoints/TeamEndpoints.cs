@@ -1,6 +1,7 @@
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Teams;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -56,6 +57,7 @@ public static class TeamEndpoints
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{TeamsRoute}/{dto.Id}", dto));
         })
         .RequireAuthorization()
+        .RequireEntitlement(EntitlementKeys.TeamManage)
         .WithTags(ApiTags.Teams);
 
         app.MapPost(TeamInvitesRoute, async (
@@ -71,6 +73,7 @@ public static class TeamEndpoints
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{TeamsRoute}/{id}/invites/{dto.InvitationId}", dto));
         })
         .RequireAuthorization()
+        .RequireEntitlement(EntitlementKeys.TeamManage)
         .WithTags(ApiTags.Teams);
 
         app.MapPost(AcceptInviteRoute, async (
@@ -115,6 +118,7 @@ public static class TeamEndpoints
             return outcome.ToHttpResult(httpContext, _ => Results.NoContent());
         })
         .RequireAuthorization()
+        .RequireEntitlement(EntitlementKeys.TeamManage)
         .WithTags(ApiTags.Teams);
 
         app.MapPost(AssignCourseRoute, async (
@@ -130,6 +134,7 @@ public static class TeamEndpoints
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{TeamsRoute}/{id}/assignments/{dto.Id}", dto));
         })
         .RequireAuthorization()
+        .RequireEntitlement(EntitlementKeys.TeamManage)
         .WithTags(ApiTags.Teams);
 
         app.MapGet(TeamProgressRoute, async (
