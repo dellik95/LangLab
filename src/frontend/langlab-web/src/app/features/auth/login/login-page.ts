@@ -8,7 +8,8 @@ import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { I18nStore, UiLocale } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { M4Wave12ApiService } from '../../../core/m4/m4-wave12-api.service';
-import { AuthSessionDto, sanitizeLocalReturnUrl, SessionStore } from '../../../core/session/session.store';
+import { AuthSessionDto, sanitizeLocalReturnUrl } from '../../../core/session/session.store';
+import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
 import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField, UiIcon, UiInput } from '../../../shared/ui';
 import { GoogleSignInButton } from '../components/google-signin-button';
 
@@ -20,7 +21,7 @@ import { GoogleSignInButton } from '../components/google-signin-button';
 export class LoginPage implements OnInit {
   private readonly authApi = inject(AuthApiService);
   private readonly mfaApi = inject(M4Wave12ApiService);
-  private readonly sessionStore = inject(SessionStore);
+  private readonly sessionCoordinator = inject(SessionCoordinator);
   private readonly i18n = inject(I18nStore);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -154,7 +155,7 @@ export class LoginPage implements OnInit {
   }
 
   private async completeLoginSession(session: AuthSessionDto): Promise<void> {
-    this.sessionStore.setSession(session);
+    this.sessionCoordinator.establishOnlineSession(session);
     const userLocale: UiLocale =
       session.user.uiLocale === DEFAULT_LOCALES.en ? DEFAULT_LOCALES.en : DEFAULT_LOCALES.uk;
     this.i18n.setLocale(userLocale);

@@ -18,6 +18,14 @@
       <div class="absolute top-3.5 left-3.5 rounded-full bg-slate-950/60 px-2.5 py-0.5 text-[11px] font-bold uppercase text-white backdrop-blur-sm ring-1 ring-white/15">
         {{ course().targetLanguage }} · {{ course().instructionLocale }}
       </div>
+      @if (isOfflineAvailable()) {
+        <div class="absolute bottom-3 left-3.5">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/92 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-sm backdrop-blur-xs ring-1 ring-white/25">
+            <ll-icon name="cloud-check" [size]="12" />
+            <span>{{ 'm4.offlineBadge' | t }}</span>
+          </span>
+        </div>
+      }
     </div>
 
     <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
@@ -84,8 +92,14 @@
           [alt]="course().title"
           class="h-full w-full object-cover"
         />
-        <div class="absolute top-2.5 left-2.5">
+        <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
           <ll-badge [tone]="levelTone()">{{ course().levelCode }}</ll-badge>
+          @if (isOfflineAvailable()) {
+            <ll-badge tone="success">
+              <ll-icon name="cloud-check" [size]="11" />
+              <span>{{ 'm4.offlineBadge' | t }}</span>
+            </ll-badge>
+          }
         </div>
       </div>
 

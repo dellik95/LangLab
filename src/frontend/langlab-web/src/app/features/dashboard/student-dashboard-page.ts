@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { AiApiService } from '../../core/ai/ai-api.service';
 import { StudyPlanDto, StudyPlanItemDto } from '../../core/ai/ai.models';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { OfflineStorageService } from '../../core/offline/offline-storage.service';
 import { WeeklyActivityDayDto } from '../../core/progress/progress.models';
 import { formatXpCount, StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
@@ -31,6 +32,7 @@ interface ActivityBarView {
 export class StudentDashboardPage implements OnInit {
   protected readonly session = inject(SessionStore);
   protected readonly progressStore = inject(StudentProgressStore);
+  protected readonly offlineStorage = inject(OfflineStorageService);
   private readonly aiApi = inject(AiApiService);
 
   protected readonly activeStudyPlan = signal<StudyPlanDto | null>(null);
