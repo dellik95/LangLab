@@ -1,218 +1,92 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { StudentProgressStore } from '../../core/progress/student-progress.store';
+import {
+  AchievementsOverviewDto,
+  DailyChallengeDto,
+  TodayChallengesDto,
+  UserAchievementDto,
+  Wave5LearningApiService,
+} from '../../core/learning/wave5-learning-api.service';
 import { SessionStore } from '../../core/session/session.store';
-import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
-import { UiBadge } from '../../shared/ui';
+import { UiBadge, UiStateBox } from '../../shared/ui';
 
-type AchievementCategory = 'all' | 'learning' | 'streaks' | 'courses' | 'special';
-
-export interface AchievementItem {
-  readonly id: string;
-  readonly category: Exclude<AchievementCategory, 'all'>;
-  readonly icon: string;
-  readonly iconBgClass: string;
-  readonly titleKey: string;
-  readonly descKey: string;
-  readonly current: number;
-  readonly target: number;
-  readonly rare: boolean;
-  readonly unlocked: boolean;
-  readonly percent: number;
-}
+type AchievementFilter = 'all' | 'progress' | 'consistency' | 'mastery' | 'vocabulary' | 'practice';
 
 @Component({
   selector: 'll-achievements-page',
-  imports: [TranslatePipe, UiBadge],
+  imports: [TranslatePipe, UiBadge, UiStateBox],
   templateUrl: './achievements-page.html',
 })
 export class AchievementsPage implements OnInit {
   private readonly sessionStore = inject(SessionStore);
-  private readonly vocabApi = inject(VocabularyApiService);
-  protected readonly progressStore = inject(StudentProgressStore);
+  private readonly i18n = inject(I18nStore);
+  private readonly learningApi = inject(Wave5LearningApiService, { optional: true });
 
-  protected readonly selectedCategory = signal<AchievementCategory>('all');
-  protected readonly totalWords = signal(0);
-  protected readonly masteredWords = signal(0);
+  protected readonly loading = signal(false);
+  protected readonly selectedCategory = signal<AchievementFilter>('all');
+  protected readonly overview = signal<AchievementsOverviewDto | null>(null);
+  protected readonly todayChallenges = signal<TodayChallengesDto | null>(null);
 
-  protected readonly categories: readonly { readonly id: AchievementCategory; readonly labelKey: string }[] = [
+  protected readonly isEnglish = computed(() => this.i18n.locale() === 'en');
+
+  protected readonly categories: readonly { readonly id: AchievementFilter; readonly labelKey: string }[] = [
     { id: 'all', labelKey: 'common.all' },
-    { id: 'learning', labelKey: 'achievements.catLearning' },
-    { id: 'streaks', labelKey: 'achievements.catStreaks' },
-    { id: 'courses', labelKey: 'achievements.catCourses' },
-    { id: 'special', labelKey: 'achievements.catSpecial' },
+    { id: 'progress', labelKey: 'achievements.catLearning' },
+    { id: 'consistency', labelKey: 'achievements.catStreaks' },
+    { id: 'mastery', labelKey: 'achievements.catCourses' },
+    { id: 'vocabulary', labelKey: 'nav.vocabulary' },
+    { id: 'practice', labelKey: 'nav.practice' },
   ];
 
-  protected readonly allAchievements = computed<readonly AchievementItem[]>(() => {
-    const lessons = this.progressStore.completedLessonsCount();
-    const bestStreak = Math.max(this.progressStore.currentStreak(), this.progressStore.longestStreak());
-    const xp = this.progressStore.totalXp();
-    const words = this.totalWords();
-    const mastered = this.masteredWords();
-    const completedCourses = this.progressStore
-      .activeCourses()
-      .filter((c) => c.progressPercent >= 100).length;
+  protected readonly achievements = computed<readonly UserAchievementDto[]>(
+    () => this.overview()?.achievements ?? [],
+  );
 
-    const specs: {
-      id: string;
-      category: Exclude<AchievementCategory, 'all'>;
-      icon: string;
-      iconBgClass: string;
-      titleKey: string;
-      descKey: string;
-      current: number;
-      target: number;
-      rare: boolean;
-    }[] = [
-      {
-        id: 'first-lesson',
-        category: 'learning',
-        icon: '✓',
-        iconBgClass: 'bg-[var(--color-success-soft)] text-[var(--color-success)]',
-        titleKey: 'achievements.firstLessonTitle',
-        descKey: 'achievements.firstLessonDesc',
-        current: lessons,
-        target: 1,
-        rare: false,
-      },
-      {
-        id: 'streak-7',
-        category: 'streaks',
-        icon: '🔥',
-        iconBgClass: 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]',
-        titleKey: 'achievements.streak7Title',
-        descKey: 'achievements.streak7Desc',
-        current: bestStreak,
-        target: 7,
-        rare: false,
-      },
-      {
-        id: 'lessons-10',
-        category: 'courses',
-        icon: '🛡️',
-        iconBgClass: 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]',
-        titleKey: 'achievements.lessons10Title',
-        descKey: 'achievements.lessons10Desc',
-        current: lessons,
-        target: 10,
-        rare: false,
-      },
-      {
-        id: 'vocab-50',
-        category: 'learning',
-        icon: '🏅',
-        iconBgClass: 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]',
-        titleKey: 'achievements.vocabProTitle',
-        descKey: 'achievements.vocabProDesc',
-        current: words,
-        target: 50,
-        rare: false,
-      },
-      {
-        id: 'xp-500',
-        category: 'learning',
-        icon: '⚡',
-        iconBgClass: 'bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]',
-        titleKey: 'achievements.xp500Title',
-        descKey: 'achievements.xp500Desc',
-        current: xp,
-        target: 500,
-        rare: false,
-      },
-      {
-        id: 'mastered-25',
-        category: 'special',
-        icon: '⭐',
-        iconBgClass: 'bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]',
-        titleKey: 'achievements.mastered25Title',
-        descKey: 'achievements.mastered25Desc',
-        current: mastered,
-        target: 25,
-        rare: true,
-      },
-      {
-        id: 'course-finisher',
-        category: 'courses',
-        icon: '🎓',
-        iconBgClass: 'bg-[var(--color-pastel-sky)] text-[var(--color-text-primary)]',
-        titleKey: 'achievements.courseFinisherTitle',
-        descKey: 'achievements.courseFinisherDesc',
-        current: completedCourses,
-        target: 1,
-        rare: true,
-      },
-      {
-        id: 'streak-30',
-        category: 'streaks',
-        icon: '👑',
-        iconBgClass: 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]',
-        titleKey: 'achievements.streak30Title',
-        descKey: 'achievements.streak30Desc',
-        current: bestStreak,
-        target: 30,
-        rare: true,
-      },
-      {
-        id: 'xp-2000',
-        category: 'special',
-        icon: '💎',
-        iconBgClass: 'bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]',
-        titleKey: 'achievements.xp2000Title',
-        descKey: 'achievements.xp2000Desc',
-        current: xp,
-        target: 2000,
-        rare: true,
-      },
-    ];
-
-    return specs.map((s) => {
-      const clamped = Math.min(s.current, s.target);
-      const unlocked = s.current >= s.target;
-      const percent = Math.min(100, Math.round((clamped / s.target) * 100));
-      return { ...s, current: clamped, unlocked, percent };
-    });
-  });
-
-  protected readonly filteredAchievements = computed(() => {
+  protected readonly filteredAchievements = computed<readonly UserAchievementDto[]>(() => {
     const cat = this.selectedCategory();
-    const all = this.allAchievements();
+    const all = this.achievements();
     return cat === 'all' ? all : all.filter((a) => a.category === cat);
   });
 
-  protected readonly unlockedCount = computed(
-    () => this.allAchievements().filter((a) => a.unlocked).length,
+  protected readonly challenges = computed<readonly DailyChallengeDto[]>(
+    () => this.todayChallenges()?.challenges ?? [],
   );
 
-  protected readonly inProgressCount = computed(
-    () => this.allAchievements().filter((a) => !a.unlocked).length,
-  );
+  protected readonly unlockedCount = computed(() => this.overview()?.unlockedCount ?? 0);
+  protected readonly inProgressCount = computed(() => {
+    const ov = this.overview();
+    return ov ? Math.max(0, ov.totalCount - ov.unlockedCount) : 0;
+  });
 
-  protected readonly rareUnlockedCount = computed(
-    () => this.allAchievements().filter((a) => a.rare && a.unlocked).length,
-  );
+  protected readonly levelProgressPercent = computed(() => {
+    const ov = this.overview();
+    if (!ov || ov.levelXpTarget <= 0) return 0;
+    return Math.min(100, Math.round((ov.levelXpProgress / ov.levelXpTarget) * 100));
+  });
 
   ngOnInit(): void {
-    const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
-    void this.progressStore.loadDashboard(lang);
-    void this.loadVocabularyCounts(lang);
+    if (this.learningApi) {
+      void this.loadGamification();
+    }
   }
 
-  private async loadVocabularyCounts(lang: string): Promise<void> {
+  private async loadGamification(): Promise<void> {
+    if (!this.learningApi) return;
+    this.loading.set(true);
     try {
-      const dict = await firstValueFrom(
-        this.vocabApi.getDictionary({
-          language: lang,
-          q: null,
-          level: null,
-          status: null,
-          favoritesOnly: false,
-        }),
-      );
-      this.totalWords.set(dict.summary.totalWords);
-      this.masteredWords.set(dict.summary.masteredCount);
+      const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
+      const [ach, chal] = await Promise.all([
+        firstValueFrom(this.learningApi.getAchievements(lang)),
+        firstValueFrom(this.learningApi.getTodayChallenges(lang)),
+      ]);
+      this.overview.set(ach);
+      this.todayChallenges.set(chal);
     } catch {
-      // Optional enrichment when dictionary is empty or offline
+      // Non-blocking fallback
+    } finally {
+      this.loading.set(false);
     }
   }
 }

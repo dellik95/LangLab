@@ -396,7 +396,8 @@
     "exerciseExplanation": "Explanation after grading",
     "exercisePromptRequired": "Exercise prompt is required.",
     "exerciseOptionsRequired": "Provide at least 2 answer options.",
-    "exerciseAnswerRequired": "Provide at least one accepted answer."
+    "exerciseAnswerRequired": "Provide at least one accepted answer.",
+    "allExerciseTypes": "All exercise types"
   },
   "dashboard": {
     "streakLabel": "Current streak",
@@ -530,7 +531,47 @@
     "newPracticeCta": "New practice",
     "strengthsTitle": "Your strengths",
     "areasToImproveTitle": "Areas to improve",
-    "noMistakesMessage": "Zero mistakes in this session — outstanding work!"
+    "noMistakesMessage": "Zero mistakes in this session — outstanding work!",
+    "mode_conjugation": "Verb Conjugation",
+    "mode_dictation": "Audio Dictation",
+    "mode_readingcomprehension": "Reading Comprehension",
+    "mode_errorcorrection": "Error Correction",
+    "mode_freewriting": "Free Writing (AI)",
+    "mode_roleplayprompt": "Roleplay Prompt (AI)",
+    "mode_spokenresponse": "Spoken Response (AI)",
+    "conjugationPlaceholder": "Enter verb form...",
+    "dictationPlayNormal": "Listen",
+    "dictationPlaySlow": "Slow",
+    "showTranscriptWcag": "Show transcript",
+    "hideTranscript": "Hide transcript",
+    "dictationAudioUnavailable": "Audio is temporarily unavailable — use the transcript below.",
+    "dictationInputLabel": "Type what you hear",
+    "dictationPlaceholder": "Type the sentence in the target language...",
+    "errorCorrectionLabel": "Enter the corrected sentence or word",
+    "errorCorrectionPlaceholder": "Type the corrected version...",
+    "roleplayPartnerLabel": "Roleplay partner",
+    "spokenPhraseLabel": "Phrase to pronounce",
+    "spokenVoiceConsent": "I consent to temporary voice recording processing for pronunciation grading (GDPR).",
+    "startRecordingBtn": "Record voice",
+    "stopRecordingBtn": "Stop recording",
+    "audioRecordedReady": "Recording ready",
+    "micUnavailableFallback": "Microphone unavailable — enter your answer in text below.",
+    "spokenTextFallbackLabel": "Or type your spoken response as text",
+    "openAiAnswerLabel": "Your answer",
+    "openAiAnswerPlaceholder": "Write your response in the target language...",
+    "wordsLabel": "words",
+    "aiUnavailableTitle": "AI grading temporarily unavailable",
+    "retryGradingBtn": "Retry grading",
+    "skipItemBtn": "Skip item",
+    "transcriptLabel": "Transcript",
+    "mode_grammar": "Grammar",
+    "modeDesc_conjugation": "Practice verb forms across persons and tenses.",
+    "modeDesc_dictation": "Listen carefully and transcribe the spoken phrase.",
+    "modeDesc_readingcomprehension": "Read short passages and answer comprehension questions.",
+    "modeDesc_errorcorrection": "Spot and fix the grammatical mistake in the sentence.",
+    "modeDesc_freewriting": "Write an open response and receive AI rubric feedback.",
+    "modeDesc_roleplayprompt": "Respond naturally to a realistic dialogue prompt with AI feedback.",
+    "modeDesc_spokenresponse": "Practice spoken delivery with voice or text and AI feedback."
   },
   "path": {
     "title": "My Learning Path",
@@ -820,7 +861,8 @@
     "speakingAudioStoredNote": "Audio is private to your account (auto-deleted after 30 days).",
     "speakingDeleteAudioBtn": "Delete audio recording",
     "speakingAudioDeletedNotice": "Audio recording deleted — playback link is no longer accessible.",
-    "speakingAudioRemovedLabel": "Audio deleted (text transcript & score retained)."
+    "speakingAudioRemovedLabel": "Audio deleted (text transcript & score retained).",
+    "stopGeneration": "Stop"
   },
   "ux": {
     "wordPopoverTitle": "Quick word translation",
@@ -981,7 +1023,22 @@
     "topicsHeading": "Topics",
     "exampleCol": "Example",
     "practiceCta": "Practice this topic",
-    "askTutorCta": "Ask AI Tutor"
+    "askTutorCta": "Ask AI Tutor",
+    "searchPlaceholder": "Search grammar topics...",
+    "categoryFilterLabel": "Grammar category",
+    "allCategories": "All categories",
+    "cat_verbs": "Verbs",
+    "cat_tenses": "Tenses & Moods",
+    "cat_articles": "Articles & Gender",
+    "cat_pronouns": "Pronouns",
+    "cat_prepositions": "Prepositions",
+    "cat_general": "General",
+    "noTopicsMatch": "No grammar topics match your filters.",
+    "ruleCol": "Rule",
+    "patternCol": "Pattern / Forms",
+    "examplesHeading": "Usage examples",
+    "commonMistakesHeading": "Common mistakes",
+    "practiceTopicCta": "Practice this topic"
   },
   "achievements": {
     "title": "Achievements",
@@ -1013,6 +1070,8 @@
     "streak30Title": "Unstoppable 30-Day Streak",
     "streak30Desc": "Maintain your daily study streak for a full month.",
     "xp2000Title": "2000 XP Legend",
-    "xp2000Desc": "Reach 2,000 experience points in Spanish."
+    "xp2000Desc": "Reach 2,000 experience points in Spanish.",
+    "levelLabel": "Level",
+    "dailyChallengesTitle": "Today's Daily Challenges"
   }
 }

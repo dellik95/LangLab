@@ -4,7 +4,14 @@ export type ExerciseTypeValue =
   | 'TrueFalse'
   | 'WordOrder'
   | 'Matching'
-  | 'Translation';
+  | 'Translation'
+  | 'Conjugation'
+  | 'Dictation'
+  | 'ReadingComprehension'
+  | 'ErrorCorrection'
+  | 'FreeWriting'
+  | 'RoleplayPrompt'
+  | 'SpokenResponse';
 
 export type ExerciseDifficultyValue = 'Easy' | 'Medium' | 'Hard';
 export type AccentPolicyValue = 'Lenient' | 'Strict';
@@ -36,6 +43,13 @@ export interface GradeItemFeedbackDto {
   readonly expected: string;
 }
 
+export interface GradeRubricCriterionDto {
+  readonly name: string;
+  readonly score: number;
+  readonly maxScore: number;
+  readonly comment: string;
+}
+
 export interface GradeResultDto {
   readonly isCorrect: boolean;
   readonly score: number;
@@ -46,6 +60,11 @@ export interface GradeResultDto {
   readonly acceptableAnswers: readonly string[];
   readonly explanation: string;
   readonly itemFeedback: readonly GradeItemFeedbackDto[];
+  readonly gradeStatus?: string;
+  readonly rubricSummary?: string | null;
+  readonly suggestions?: readonly string[] | null;
+  readonly rubricFeedback?: readonly GradeRubricCriterionDto[] | null;
+  readonly transcript?: string | null;
 }
 
 export interface ExerciseSessionItemDto {
@@ -60,6 +79,26 @@ export interface ExerciseSessionItemDto {
   readonly usedHint: boolean;
   readonly accentWarning: boolean;
   readonly lastFeedback: GradeResultDto | null;
+  readonly isSkipped?: boolean;
+  readonly gradeStatus?: string;
+  readonly draftAnswerJson?: string | null;
+  readonly audioUrl?: string | null;
+  readonly hasTranscript?: boolean;
+}
+
+export interface SkipSessionItemResponse {
+  readonly sessionId: string;
+  readonly sessionItemId: string;
+  readonly answeredItems: number;
+  readonly totalItems: number;
+  readonly nextItemIndex: number;
+  readonly allItemsAnswered: boolean;
+}
+
+export interface DictationTranscriptDto {
+  readonly sessionItemId: string;
+  readonly transcript: string;
+  readonly targetLanguage: string;
 }
 
 export interface ExerciseSessionDto {
@@ -192,6 +231,23 @@ export interface PagedAdminExercisesResponse {
 export interface CreateAdminExerciseRequest {
   readonly targetLanguage: string;
   readonly instructionLocale: string;
+  readonly levelCode: string;
+  readonly type: ExerciseTypeValue;
+  readonly difficulty: ExerciseDifficultyValue;
+  readonly accentPolicy: AccentPolicyValue;
+  readonly topic: string;
+  readonly prompt: string;
+  readonly hint: string | null;
+  readonly explanation: string;
+  readonly payloadJson: string;
+  readonly answerKeyJson: string;
+  readonly status: 'Draft' | 'Published' | 'Archived';
+  readonly direction?: TranslationDirectionValue | null;
+  readonly options?: readonly string[] | null;
+}
+
+export interface UpdateAdminExerciseRequest {
+  readonly expectedVersion: number;
   readonly levelCode: string;
   readonly type: ExerciseTypeValue;
   readonly difficulty: ExerciseDifficultyValue;
