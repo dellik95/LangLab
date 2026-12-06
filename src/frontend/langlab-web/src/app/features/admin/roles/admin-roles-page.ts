@@ -9,7 +9,12 @@ import {
   UiBadge,
   UiButton,
   UiCard,
+  UiField,
+  UiIcon,
+  UiInput,
   UiPageHeader,
+  UiSelect,
+  UiSelectOption,
   UiStateBox,
 } from '../../../shared/ui';
 import {
@@ -28,15 +33,17 @@ import {
     UiBadge,
     UiButton,
     UiCard,
+    UiField,
+    UiIcon,
+    UiInput,
     UiPageHeader,
+    UiSelect,
     UiStateBox,
   ],
   template: `
     <section class="space-y-6 pb-8">
       <ll-page-header [title]="'nav.adminRoles' | t" [subtitle]="'admin.rolesSubtitle' | t">
-        <svg headerIcon width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
+        <ll-icon headerIcon name="shield" [size]="22" />
       </ll-page-header>
 
       @if (error(); as err) {
@@ -86,62 +93,31 @@ import {
       <!-- Grant Scoped Role Form -->
       <ll-card padding="lg">
         <form (submit)="onGrant($event)" class="space-y-4" novalidate>
-          <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-            + {{ 'admin.grantScopedRoleTitle' | t }}
+          <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+            <ll-icon name="plus" [size]="16" class="text-[var(--color-primary)]" />
+            {{ 'admin.grantScopedRoleTitle' | t }}
           </h2>
           <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <label class="space-y-1 text-xs font-bold text-[var(--color-text-secondary)]">
-              <span>{{ 'nav.adminUsers' | t }}</span>
-              <select
-                [value]="selectedUserId()"
-                (change)="selectedUserId.set($any($event.target).value)"
-                class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]"
-              >
-                @for (u of users(); track u.id) {
-                  <option [value]="u.id">{{ u.displayName }} ({{ u.email }})</option>
-                }
-              </select>
-            </label>
+            <ll-field [label]="'nav.adminUsers' | t" fieldId="role-user">
+              <ll-select inputId="role-user" [options]="userSelectOptions()" [(value)]="selectedUserId" />
+            </ll-field>
 
-            <label class="space-y-1 text-xs font-bold text-[var(--color-text-secondary)]">
-              <span>{{ 'admin.roleColumn' | t }}</span>
-              <select
-                [value]="selectedRoleCode()"
-                (change)="selectedRoleCode.set($any($event.target).value)"
-                class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]"
-              >
-                <option value="Editor">Editor</option>
-                <option value="Reviewer">Reviewer</option>
-                <option value="Publisher">Publisher</option>
-                <option value="Support">Support</option>
-                <option value="Administrator">Administrator</option>
-              </select>
-            </label>
+            <ll-field [label]="'admin.roleColumn' | t" fieldId="role-code">
+              <ll-select inputId="role-code" [options]="roleSelectOptions" [(value)]="selectedRoleCode" />
+            </ll-field>
 
-            <label class="space-y-1 text-xs font-bold text-[var(--color-text-secondary)]">
-              <span>{{ 'admin.scopeTypeLabel' | t }}</span>
-              <select
-                [value]="selectedScopeType()"
-                (change)="selectedScopeType.set($any($event.target).value)"
-                class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]"
-              >
-                <option value="Global">Global</option>
-                <option value="Language">Language</option>
-                <option value="Course">Course</option>
-              </select>
-            </label>
+            <ll-field [label]="'admin.scopeTypeLabel' | t" fieldId="role-scope">
+              <ll-select inputId="role-scope" [options]="scopeTypeOptions" [value]="selectedScopeType()" (valueChange)="onScopeTypeChange($event)" />
+            </ll-field>
 
-            <label class="space-y-1 text-xs font-bold text-[var(--color-text-secondary)]">
-              <span>{{ 'admin.scopeIdLabel' | t }}</span>
-              <input
-                type="text"
+            <ll-field [label]="'admin.scopeIdLabel' | t" fieldId="role-scope-id">
+              <ll-input
+                inputId="role-scope-id"
                 [disabled]="selectedScopeType() === 'Global'"
-                [value]="scopeIdInput()"
-                (input)="scopeIdInput.set($any($event.target).value)"
+                [(value)]="scopeIdInput"
                 placeholder="es / course-id"
-                class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm text-[var(--color-text-primary)] disabled:opacity-50"
               />
-            </label>
+            </ll-field>
           </div>
 
           <div class="flex justify-end">
@@ -159,19 +135,15 @@ import {
             <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
               {{ 'admin.activeRoleAssignmentsTitle' | t }} ({{ filteredAssignments().length }})
             </h2>
-            <select
-              [value]="filterRole()"
-              (change)="filterRole.set($any($event.target).value)"
-              [attr.aria-label]="'admin.roleColumn' | t"
-              class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold"
-            >
-              <option value="">{{ 'common.all' | t }}</option>
-              <option value="Administrator">Administrator</option>
-              <option value="Editor">Editor</option>
-              <option value="Reviewer">Reviewer</option>
-              <option value="Publisher">Publisher</option>
-              <option value="Support">Support</option>
-            </select>
+            <div class="w-48">
+              <ll-select
+                size="sm"
+                icon="filter"
+                [options]="roleFilterOptions"
+                [(value)]="filterRole"
+                [ariaLabel]="'admin.roleColumn' | t"
+              />
+            </div>
           </div>
 
           @if (loading()) {
@@ -256,6 +228,33 @@ export class AdminRolesPage implements OnInit {
     const role = this.filterRole();
     return role ? all.filter((a) => a.roleCode === role) : all;
   });
+
+  protected readonly userSelectOptions = computed<readonly UiSelectOption[]>(() =>
+    this.users().map((u) => ({ value: u.id, label: u.displayName, description: u.email })),
+  );
+
+  protected readonly roleSelectOptions: readonly UiSelectOption[] = [
+    { value: 'Editor', label: 'Editor' },
+    { value: 'Reviewer', label: 'Reviewer' },
+    { value: 'Publisher', label: 'Publisher' },
+    { value: 'Support', label: 'Support' },
+    { value: 'Administrator', label: 'Administrator' },
+  ];
+
+  protected readonly roleFilterOptions: readonly UiSelectOption[] = [
+    { value: '', label: 'All roles' },
+    ...this.roleSelectOptions,
+  ];
+
+  protected readonly scopeTypeOptions: readonly UiSelectOption[] = [
+    { value: 'Global', label: 'Global' },
+    { value: 'Language', label: 'Language' },
+    { value: 'Course', label: 'Course' },
+  ];
+
+  protected onScopeTypeChange(val: string): void {
+    this.selectedScopeType.set(val as 'Global' | 'Language' | 'Course');
+  }
 
   async ngOnInit(): Promise<void> {
     await this.reload();

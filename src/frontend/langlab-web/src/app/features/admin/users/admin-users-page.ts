@@ -13,8 +13,12 @@ import {
   UiButton,
   UiConfirmDialog,
   UiDataTable,
+  UiIcon,
+  UiInput,
   UiPageHeader,
   UiPillFilter,
+  UiSelect,
+  UiSelectOption,
   UiStatCard,
   UserAvatar,
 } from '../../../shared/ui';
@@ -43,8 +47,11 @@ interface PendingUserAction {
     UiButton,
     UiConfirmDialog,
     UiDataTable,
+    UiIcon,
+    UiInput,
     UiPageHeader,
     UiPillFilter,
+    UiSelect,
     UiStatCard,
     UserAvatar,
   ],
@@ -104,8 +111,14 @@ export class AdminUsersPage {
     });
   });
 
-  protected onSearchInput(event: Event): void {
-    this.searchText.set((event.target as HTMLInputElement).value);
+  protected readonly planOptions: readonly UiSelectOption[] = [
+    { value: 'free', label: 'Free' },
+    { value: 'premium', label: 'Premium' },
+    { value: 'team', label: 'Team' },
+  ];
+
+  protected onSearchChange(next: string): void {
+    this.searchText.set(next);
     this.page.set(1);
   }
 
@@ -155,8 +168,8 @@ export class AdminUsersPage {
     });
   }
 
-  protected async onPlanChange(user: AdminUserSummaryDto, event: Event): Promise<void> {
-    const nextPlan = (event.target as HTMLSelectElement).value as UserPlanValue;
+  protected async onPlanValueChange(user: AdminUserSummaryDto, next: string): Promise<void> {
+    const nextPlan = next as UserPlanValue;
     if (this.saving() || nextPlan === (user.planCode ?? 'free')) {
       return;
     }

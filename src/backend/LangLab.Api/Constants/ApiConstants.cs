@@ -29,6 +29,7 @@ public static class ApiTags
     public const string AdminLexemes = "AdminLexemes";
     public const string AdminUsers = "AdminUsers";
     public const string AdminAnalytics = "AdminAnalytics";
+    public const string AdminAi = "AdminAi";
 }
 
 public static class HealthStatusValues

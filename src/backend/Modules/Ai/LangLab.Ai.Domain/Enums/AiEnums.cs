@@ -23,7 +23,22 @@ public enum AiSafetyReportStatus
 {
     Open = 0,
     Reviewed = 1,
-    Resolved = 2
+    Resolved = 2,
+    Dismissed = 3
+}
+
+public enum AgentVersionStatus
+{
+    Draft = 0,
+    Published = 1,
+    Archived = 2
+}
+
+public enum AgentEvalStatus
+{
+    NotRun = 0,
+    Passed = 1,
+    Failed = 2
 }
 
 public enum AiMessageRole
