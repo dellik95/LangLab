@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
@@ -52,7 +53,10 @@ public sealed partial class PromptTemplateRenderer
     [GeneratedRegex(@"\{[A-Za-z0-9_]+\}", RegexOptions.CultureInvariant)]
     private static partial Regex PlaceholderRegex();
 
-    public Outcome<RenderedPrompt> Render(string template, PromptRenderParameters parameters)
+    public Outcome<RenderedPrompt> Render(
+        string template,
+        PromptRenderParameters parameters,
+        string? languageOverridesJson = null)
     {
         if (string.IsNullOrWhiteSpace(template))
         {
@@ -87,6 +91,23 @@ public sealed partial class PromptTemplateRenderer
         var overrideText = LanguagePromptOverrides.GetOverride(normalized.TargetLanguage);
         var overrideKey = LanguagePromptOverrides.GetOverrideKey(normalized.TargetLanguage);
 
+        if (TryParseLanguageOverrides(languageOverridesJson, out var customOverrides, out var parseError))
+        {
+            if (customOverrides.TryGetValue(normalized.TargetLanguage, out var customRule)
+                && !string.IsNullOrWhiteSpace(customRule))
+            {
+                overrideText = $"{overrideText}\n{customRule.Trim()}";
+                overrideKey = $"{normalized.TargetLanguage}-custom";
+            }
+        }
+        else if (!string.IsNullOrWhiteSpace(parseError))
+        {
+            return new DomainFailure(ValidationFailure.ForField(
+                "languageOverridesJson",
+                parseError,
+                AiErrorCodes.InvalidLanguageOverrides));
+        }
+
         var rendered = template
             .Replace("{targetLanguage}", normalized.TargetLanguage, StringComparison.Ordinal)
             .Replace("{targetVariant}", normalized.TargetVariant, StringComparison.Ordinal)
@@ -110,5 +131,47 @@ public sealed partial class PromptTemplateRenderer
         }
 
         return new RenderedPrompt(rendered, normalized, overrideKey);
+    }
+
+    public static bool TryParseLanguageOverrides(
+        string? json,
+        out Dictionary<string, string> overrides,
+        out string? error)
+    {
+        overrides = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        error = null;
+
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return true;
+        }
+
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object)
+            {
+                error = "Language overrides JSON must be an object mapping language codes to instructions.";
+                return false;
+            }
+
+            foreach (var prop in doc.RootElement.EnumerateObject())
+            {
+                if (prop.Value.ValueKind != JsonValueKind.String)
+                {
+                    error = $"Language override for '{prop.Name}' must be a string.";
+                    return false;
+                }
+
+                overrides[prop.Name.Trim().ToLowerInvariant()] = prop.Value.GetString() ?? string.Empty;
+            }
+
+            return true;
+        }
+        catch (JsonException ex)
+        {
+            error = $"Invalid languageOverridesJson: {ex.Message}";
+            return false;
+        }
     }
 }

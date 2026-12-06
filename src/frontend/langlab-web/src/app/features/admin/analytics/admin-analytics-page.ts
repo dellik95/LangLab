@@ -7,22 +7,21 @@ import {
   UiAlert,
   UiBadge,
   UiCard,
+  UiIcon,
   UiPageHeader,
+  UiSelect,
+  UiSelectOption,
   UiStateBox,
 } from '../../../shared/ui';
 import { AdminAnalyticsApiService } from './admin-analytics-api.service';
 
 @Component({
   selector: 'll-admin-analytics-page',
-  imports: [DecimalPipe, TranslatePipe, UiAlert, UiBadge, UiCard, UiPageHeader, UiStateBox],
+  imports: [DecimalPipe, TranslatePipe, UiAlert, UiBadge, UiCard, UiIcon, UiPageHeader, UiSelect, UiStateBox],
   template: `
     <section class="space-y-6 pb-10">
       <ll-page-header [title]="'nav.adminAnalytics' | t" [subtitle]="'admin.analyticsSubtitle' | t">
-        <svg headerIcon width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="20" x2="18" y2="10" />
-          <line x1="12" y1="20" x2="12" y2="4" />
-          <line x1="6" y1="20" x2="6" y2="14" />
-        </svg>
+        <ll-icon headerIcon name="bar-chart" [size]="22" />
 
         <div headerActions class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1" role="group" aria-label="Period">
@@ -42,17 +41,15 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
             }
           </div>
 
-          <select
-            [value]="targetLanguage()"
-            (change)="targetLanguage.set($any($event.target).value)"
-            [attr.aria-label]="'admin.courseTargetLanguage' | t"
-            class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-bold"
-          >
-            <option value="all">{{ 'common.all' | t }}</option>
-            @for (lang of languages.languages(); track lang.code) {
-              <option [value]="lang.code">{{ lang.nativeName }} ({{ lang.code }})</option>
-            }
-          </select>
+          <div class="w-44">
+            <ll-select
+              size="sm"
+              icon="globe"
+              [options]="languageSelectOptions()"
+              [(value)]="targetLanguage"
+              [ariaLabel]="'admin.courseTargetLanguage' | t"
+            />
+          </div>
         </div>
       </ll-page-header>
 
@@ -277,6 +274,11 @@ export class AdminAnalyticsPage {
   });
 
   protected readonly analytics = computed(() => this.analyticsResource.value() ?? null);
+
+  protected readonly languageSelectOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'all', label: 'All languages' },
+    ...this.languages.languages().map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` })),
+  ]);
 
   protected readonly recentSeries = computed(() => {
     const all = this.analytics()?.dailySeries ?? [];

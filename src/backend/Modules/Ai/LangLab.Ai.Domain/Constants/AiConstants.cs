@@ -57,6 +57,13 @@ public static class AiErrorCodes
     public const string SpeechConsentRequired = "ai.speech_consent_required";
     public const string SpeechAudioDeleted = "ai.speech_audio_deleted";
     public const string ReportValidationFailed = "ai.report_validation_failed";
+    public const string AgentDisabled = "ai.agent_disabled";
+    public const string AgentVersionNotFound = "ai.agent_version_not_found";
+    public const string AgentVersionNotDraft = "ai.agent_version_not_draft";
+    public const string EvalGateRequired = "ai.eval_gate_required";
+    public const string RollbackUnavailable = "ai.rollback_unavailable";
+    public const string SafetyReportNotFound = "ai.safety_report_not_found";
+    public const string InvalidLanguageOverrides = "ai.invalid_language_overrides";
 }
 
 public static class AiLimits
