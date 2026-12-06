@@ -1,5 +1,5 @@
 <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
-  <!-- Hero Header (matches pricing-en.png) -->
+  <!-- Hero Header -->
   <header class="text-center max-w-2xl mx-auto space-y-4">
     <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
       {{ 'pricing.title' | t }}
@@ -57,16 +57,104 @@
     </div>
   }
 
-  @if (upgradeRequestedPlan(); as plan) {
-    <div class="max-w-3xl mx-auto">
-      <ll-alert
-        tone="info"
-        [message]="plan === 'team' ? ('pricing.teamContactNotice' | t) : ('pricing.checkoutComingSoon' | t)"
-      />
+  <!-- EU Checkout & 14-Day Withdrawal Waiver Panel (#100, #120) -->
+  @if (checkoutPlan(); as plan) {
+    <div class="max-w-2xl mx-auto" id="eu-checkout-panel">
+      <ll-card padding="lg">
+        <div class="space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <h2 class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="credit-card" [size]="20" class="text-[var(--color-primary)]" />
+                {{ 'billing.checkoutHeading' | t }} · {{ plan.toUpperCase() }}
+              </h2>
+              <p class="text-xs text-[var(--color-text-secondary)]">
+                {{ 'billing.checkoutSubheading' | t }}
+              </p>
+            </div>
+            <ll-button size="sm" variant="ghost" (clicked)="closeCheckout()">
+              <ll-icon name="x" [size]="16" />
+            </ll-button>
+          </div>
+
+          @if (checkoutError(); as err) {
+            <ll-alert tone="error" [message]="err" />
+          }
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <ll-field [label]="'billing.countryLabel' | t" fieldId="checkout-country">
+              <ll-select
+                inputId="checkout-country"
+                [options]="countryOptions"
+                [(value)]="countryCode"
+              />
+            </ll-field>
+
+            <ll-field [label]="'billing.vatOptionalLabel' | t" fieldId="checkout-vat">
+              <ll-input
+                inputId="checkout-vat"
+                [(value)]="vatNumber"
+                placeholder="DE123456789"
+              />
+            </ll-field>
+          </div>
+
+          @if (checkoutPreview(); as preview) {
+            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 space-y-2 text-xs sm:text-sm">
+              <div class="flex items-center justify-between text-[var(--color-text-secondary)]">
+                <span>{{ 'billing.subtotalLabel' | t }} ({{ billingCycle() }})</span>
+                <span class="font-mono">€{{ preview.subtotalCents / 100 | number: '1.2-2' }}</span>
+              </div>
+              <div class="flex items-center justify-between text-[var(--color-text-secondary)]">
+                <span class="flex items-center gap-2">
+                  VAT ({{ preview.vatRate }}%)
+                  @if (preview.reverseCharge) {
+                    <ll-badge tone="sky">B2B Reverse Charge</ll-badge>
+                  }
+                </span>
+                <span class="font-mono">€{{ preview.vatCents / 100 | number: '1.2-2' }}</span>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-[var(--color-border)] font-extrabold text-[var(--color-text-primary)]">
+                <span>{{ 'billing.totalDueLabel' | t }}</span>
+                <span class="font-mono text-base">€{{ preview.totalCents / 100 | number: '1.2-2' }}</span>
+              </div>
+            </div>
+          }
+
+          <!-- EU Consumer Rights Directive Art. 16(m) 14-day Withdrawal Waiver (UNCHECKED by default) -->
+          <label class="flex items-start gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 cursor-pointer">
+            <input
+              id="eu-withdrawal-waiver"
+              type="checkbox"
+              [checked]="withdrawalWaiverAccepted()"
+              (change)="withdrawalWaiverAccepted.set($any($event.target).checked)"
+              class="mt-0.5 h-4 w-4 accent-[var(--color-primary)] shrink-0"
+            />
+            <span class="text-xs text-[var(--color-text-primary)] leading-relaxed">
+              {{ 'billing.withdrawalWaiverText' | t }}
+            </span>
+          </label>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <ll-button variant="secondary" (clicked)="closeCheckout()">
+              {{ 'common.cancel' | t }}
+            </ll-button>
+            <ll-button
+              variant="primary"
+              [disabled]="!withdrawalWaiverAccepted()"
+              [loading]="checkingOut()"
+              (clicked)="submitCheckout()"
+            >
+              <ll-icon name="lock" [size]="15" />
+              {{ 'billing.proceedToPayBtn' | t }}
+            </ll-button>
+          </div>
+        </div>
+      </ll-card>
     </div>
   }
 
-  <!-- 3 Plan Cards (matches pricing-en.png) -->
+  <!-- 3 Plan Cards -->
   <div class="grid gap-6 lg:grid-cols-3 items-stretch">
     <!-- Free Plan -->
     <article class="flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-7 shadow-xs space-y-6">
@@ -128,15 +216,15 @@
       }
     </article>
 
-    <!-- Premium Plan (Most Popular — soft warm highlight matching pricing-en.png) -->
+    <!-- Premium Plan -->
     <article class="relative flex flex-col justify-between rounded-3xl border-2 border-[var(--color-primary)]/40 bg-gradient-to-b from-[var(--color-accent-warm-soft)]/55 via-[var(--color-surface-card)] to-[var(--color-surface-card)] p-7 shadow-md space-y-6">
       <div class="space-y-5">
         <div class="flex items-center justify-between gap-2">
           <span
-            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)] text-xl"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]"
             aria-hidden="true"
           >
-            👑
+            <ll-icon name="sparkles" [size]="20" />
           </span>
           <span class="rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-bold text-white shadow-xs">
             {{ isPremiumCurrent() ? ('pricing.currentPlan' | t) : ('pricing.mostPopular' | t) }}
@@ -188,7 +276,7 @@
         </ul>
       </div>
 
-      @if (isPremiumCurrent() || sessionStore.isAdmin()) {
+      @if (isPremiumCurrent()) {
         <a
           routerLink="/app/ai-tutor"
           class="inline-flex w-full items-center justify-center rounded-xl bg-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white shadow-xs hover:opacity-95 transition-opacity"

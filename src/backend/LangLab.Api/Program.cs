@@ -6,9 +6,11 @@ using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
 using LangLab.Api.Hubs;
 using LangLab.Api.Middleware;
+using LangLab.Api.Notifications;
 using LangLab.Api.Privacy;
 using LangLab.Api.Speech;
 using LangLab.Api.Telemetry;
+using LangLab.Billing.Infrastructure;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure;
 using LangLab.Content.Infrastructure;
@@ -35,6 +37,8 @@ builder.Services.AddBuildingBlocksInfrastructure();
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddContentModule(builder.Configuration);
 builder.Services.AddAiModule(builder.Configuration);
+builder.Services.AddBillingModule(builder.Configuration);
+builder.Services.AddHostedService<ReminderDispatchHostedService>();
 
 builder.Services.AddOpenApi();
 builder.Services.AddSignalR();
@@ -134,6 +138,9 @@ app.MapAdminLessonEndpoints();
 app.MapAdminExerciseEndpoints();
 app.MapAdminMediaEndpoints();
 app.MapAdminContentOpsEndpoints();
+app.MapBillingEndpoints();
+app.MapNotificationEndpoints();
+app.MapPublicDemoEndpoints();
 
 if (hasSpaAssets)
 {
