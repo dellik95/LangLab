@@ -36,6 +36,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IAiRepository, EfAiRepository>();
+        services.AddScoped<IAdminAiRepository, EfAdminAiRepository>();
         services.AddScoped<IAiTutorRepository, EfAiTutorRepository>();
         services.AddScoped<IExerciseGeneratorRepository, EfExerciseGeneratorRepository>();
         services.AddScoped<IRoleplayRepository, EfRoleplayRepository>();

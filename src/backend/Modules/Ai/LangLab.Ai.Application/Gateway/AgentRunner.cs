@@ -97,6 +97,15 @@ public sealed class AgentRunner(
                 $"AI agent '{request.AgentKey}' is not configured."));
         }
 
+        if (!agent.IsEnabled)
+        {
+            return new DomainFailure(new ConflictFailure(
+                AiErrorCodes.AgentDisabled,
+                request.PromptParameters.InstructionLocale == "uk"
+                    ? $"AI-агент '{agent.AgentKey}' тимчасово вимкнений адміністратором."
+                    : $"AI agent '{agent.AgentKey}' is currently disabled by an administrator."));
+        }
+
         var runtimeOverride = options.GetAgentOverride(agent.AgentKey);
         var effectiveTemplate = !string.IsNullOrWhiteSpace(runtimeOverride?.SystemPromptTemplate)
             ? runtimeOverride.SystemPromptTemplate
@@ -109,7 +118,7 @@ public sealed class AgentRunner(
         var effectiveMaxOutputTokens = runtimeOverride?.MaxOutputTokens ?? Math.Min(request.MaxOutputTokens, agent.MaxOutputTokens);
 
         // 3. Render parameterized prompt (#114) BEFORE any provider call
-        var promptOutcome = promptRenderer.Render(effectiveTemplate, request.PromptParameters);
+        var promptOutcome = promptRenderer.Render(effectiveTemplate, request.PromptParameters, agent.LanguageOverridesJson);
         if (promptOutcome.Value is DomainFailure promptFailure)
         {
             return promptFailure;
