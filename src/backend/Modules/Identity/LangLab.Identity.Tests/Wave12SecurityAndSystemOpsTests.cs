@@ -47,6 +47,8 @@ public sealed class Wave12SecurityAndSystemOpsTests
         public HashSet<string> EnabledFlags { get; } = ["oidc.google.enabled"];
 
         public Task<User?> FindUserAsync(Guid userId, CancellationToken ct) => Task.FromResult(Users.FirstOrDefault(u => u.Id == userId));
+        public Task<User?> FindUserByNormalizedEmailAsync(string normalizedEmail, CancellationToken ct) => Task.FromResult(Users.FirstOrDefault(u => u.NormalizedEmail == normalizedEmail));
+        public Task AddVerifiedExternalUserAsync(User user, Guid studentRoleId, CancellationToken ct) { Users.Add(user); return Task.CompletedTask; }
         public Task<MfaCredential?> FindMfaCredentialAsync(Guid userId, CancellationToken ct) => Task.FromResult(Creds.FirstOrDefault(c => c.UserId == userId));
         public Task AddMfaCredentialAsync(MfaCredential credential, CancellationToken ct) { Creds.Add(credential); return Task.CompletedTask; }
         public Task<IReadOnlyList<MfaRecoveryCode>> ListRecoveryCodesAsync(Guid userId, CancellationToken ct) => Task.FromResult<IReadOnlyList<MfaRecoveryCode>>(Codes.Where(c => c.UserId == userId).ToList());
@@ -158,6 +160,32 @@ public sealed class Wave12SecurityAndSystemOpsTests
         var dup = await handler.CompleteExternalLinkCallbackAsync("google", user.Id, new OidcCallbackRequest(start2.State, start2.Nonce, "sub-1", "g@x.com"), "tr-5");
         var dupFail = Assert.IsType<DomainFailure>(dup.Value);
         Assert.IsType<ConflictFailure>(dupFail.Value);
+
+        // Google Login for a brand-new user auto-provisions verified Student & issues tokens
+        var loginStart = (OidcStartResponse)(await handler.StartExternalOidcAsync("google", initiatingUserId: null)).Value!;
+        var googleLogin = await handler.CompleteExternalLoginAsync(
+            "google",
+            loginStart.State,
+            new VerifiedExternalIdentity("google", "sub-new-user", "newgoogle@langlab.local", "Olena Google", true),
+            "Chrome",
+            "127.0.0.1",
+            "tr-6");
+        var loginPair = Assert.IsType<AuthTokenPair>(googleLogin.Value);
+        Assert.False(loginPair.MfaRequired);
+        Assert.Equal("newgoogle@langlab.local", loginPair.User.Email);
+
+        // Google Login for a user with MFA enabled MUST require MFA challenge (never bypass!)
+        var mfaLoginStart = (OidcStartResponse)(await handler.StartExternalOidcAsync("google", initiatingUserId: null)).Value!;
+        var mfaGoogleLogin = await handler.CompleteExternalLoginAsync(
+            "google",
+            mfaLoginStart.State,
+            new VerifiedExternalIdentity("google", "sub-1", "sec@langlab.local", "Sec User", true),
+            "Chrome",
+            "127.0.0.1",
+            "tr-7");
+        var mfaPair = Assert.IsType<AuthTokenPair>(mfaGoogleLogin.Value);
+        Assert.True(mfaPair.MfaRequired);
+        Assert.False(string.IsNullOrWhiteSpace(mfaPair.MfaChallengeToken));
     }
 
     [Fact]

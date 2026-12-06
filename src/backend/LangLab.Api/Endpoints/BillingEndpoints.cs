@@ -10,6 +10,7 @@ namespace LangLab.Api.Endpoints;
 public static class BillingEndpoints
 {
     public const string PlansRoute = "/api/billing/plans";
+    public const string StatusRoute = "/api/billing/status";
     public const string CheckoutRoute = "/api/billing/checkout";
     public const string CompleteDevCheckoutRoute = "/api/billing/checkout/dev-complete";
     public const string PortalRoute = "/api/billing/portal";
@@ -24,6 +25,11 @@ public static class BillingEndpoints
 
     public static IEndpointRouteBuilder MapBillingEndpoints(this IEndpointRouteBuilder app)
     {
+        app.MapGet(StatusRoute, (BillingHandler handler) => Results.Ok(handler.GetBillingStatus()))
+        .AllowAnonymous()
+        .WithName("GetBillingStatus")
+        .WithTags(ApiTags.Billing);
+
         app.MapGet(PlansRoute, async (BillingHandler handler, CancellationToken ct) =>
         {
             var plans = await handler.GetPlansAsync(ct);

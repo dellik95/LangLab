@@ -10,8 +10,29 @@ namespace LangLab.Billing.Infrastructure.Gateways;
 public sealed class BillingOptions
 {
     public const string SectionName = "Billing";
-    public string Provider { get; init; } = "Dev";
+    public string Provider { get; init; } = "Stripe";
+    public bool AllowDevPayments { get; init; } = false;
     public StripeGatewayOptions Stripe { get; init; } = new();
+}
+
+public sealed class DisabledPaymentGateway : IPaymentGateway
+{
+    public string ProviderName => "stripe_unconfigured";
+    public bool IsDevMode => false;
+    public bool IsEnabled => false;
+
+    public Task<PaymentGatewayCheckoutResult> CreateCheckoutSessionAsync(
+        PaymentGatewayCheckoutRequest request,
+        CancellationToken cancellationToken = default) =>
+        throw new InvalidOperationException("Online payments are disabled because Stripe is not configured.");
+
+    public Task<string> CreateCustomerPortalUrlAsync(
+        string externalCustomerId,
+        string returnUrl,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult(returnUrl);
+
+    public bool VerifyWebhookSignature(string rawPayload, string? signatureHeader) => false;
 }
 
 public sealed class StripeGatewayOptions

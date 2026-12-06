@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { email as emailValidator, form, FormField, required } from '@angular/forms/signals';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -10,13 +10,14 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { M4Wave12ApiService } from '../../../core/m4/m4-wave12-api.service';
 import { AuthSessionDto, sanitizeLocalReturnUrl, SessionStore } from '../../../core/session/session.store';
 import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField, UiIcon, UiInput } from '../../../shared/ui';
+import { GoogleSignInButton } from '../components/google-signin-button';
 
 @Component({
   selector: 'll-login-page',
-  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, UiCheckbox, UiField, UiButton, UiAlert, UiIcon, UiInput],
+  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, GoogleSignInButton, UiCheckbox, UiField, UiButton, UiAlert, UiIcon, UiInput],
   templateUrl: './login-page.html',
 })
-export class LoginPage {
+export class LoginPage implements OnInit {
   private readonly authApi = inject(AuthApiService);
   private readonly mfaApi = inject(M4Wave12ApiService);
   private readonly sessionStore = inject(SessionStore);
@@ -30,6 +31,21 @@ export class LoginPage {
   protected readonly traceId = signal<string | null>(null);
   protected readonly mfaChallengeToken = signal<string | null>(null);
   protected readonly mfaCode = signal('');
+  protected readonly returnUrl = computed(() => this.route.snapshot.queryParamMap.get('returnUrl'));
+
+  ngOnInit(): void {
+    const mfaToken = this.route.snapshot.queryParamMap.get('mfa_token');
+    if (mfaToken) {
+      this.mfaChallengeToken.set(mfaToken);
+    }
+
+    const oidcError = this.route.snapshot.queryParamMap.get('oidc_error');
+    if (oidcError === 'google_not_configured') {
+      this.formError.set(this.i18n.translate('auth.googleNotConfigured'));
+    } else if (oidcError) {
+      this.formError.set(this.i18n.translate('auth.googleSignInFailed'));
+    }
+  }
 
   protected readonly model = signal({
     email: '',

@@ -143,6 +143,8 @@
         {{ (submitting() ? 'auth.submitting' : 'auth.submitRegister') | t }}
       </ll-button>
 
+      <ll-google-signin-button mode="register" />
+
       <p class="text-center text-sm text-[var(--color-text-secondary)]">
         {{ 'auth.hasAccount' | t }}
         <a routerLink="/auth/login" class="font-semibold text-[var(--color-primary)] hover:underline">

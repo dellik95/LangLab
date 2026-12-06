@@ -26,6 +26,7 @@ public interface IPaymentGateway
 {
     string ProviderName { get; }
     bool IsDevMode { get; }
+    bool IsEnabled => true;
 
     Task<PaymentGatewayCheckoutResult> CreateCheckoutSessionAsync(
         PaymentGatewayCheckoutRequest request,

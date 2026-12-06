@@ -3,6 +3,12 @@ import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
 
+export interface BillingStatusDto {
+  readonly provider: string;
+  readonly paymentsEnabled: boolean;
+  readonly isDevMode: boolean;
+}
+
 export interface BillingPlanDto {
   readonly id: string;
   readonly code: string;
@@ -139,6 +145,10 @@ export class BillingApiService {
 
   private url(path: string): string {
     return buildApiUrl(this.apiBaseUrl, path);
+  }
+
+  getBillingStatus(): Observable<BillingStatusDto> {
+    return this.http.get<BillingStatusDto>(this.url('/api/billing/status'));
   }
 
   getPlans(): Observable<readonly BillingPlanDto[]> {

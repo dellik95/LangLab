@@ -42,9 +42,13 @@ public static class DependencyInjection
         {
             services.AddScoped<IPaymentGateway, StripePaymentGateway>();
         }
-        else
+        else if (configured.AllowDevPayments)
         {
             services.AddSingleton<IPaymentGateway, DevPaymentGateway>();
+        }
+        else
+        {
+            services.AddSingleton<IPaymentGateway, DisabledPaymentGateway>();
         }
 
         return services;

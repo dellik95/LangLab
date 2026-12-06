@@ -189,7 +189,12 @@
     "resetTitle": "Set a new password",
     "resetSubmit": "Save new password",
     "resetSuccess": "Your password has been updated. Sign in with your new password.",
-    "invalidCredentials": "Invalid email or password, or your account has not been activated yet."
+    "invalidCredentials": "Invalid email or password, or your account has not been activated yet.",
+    "orContinueWith": "or continue with",
+    "signInWithGoogle": "Continue with Google",
+    "signUpWithGoogle": "Sign up with Google",
+    "googleNotConfigured": "Google sign-in is not configured on this server yet. Set Oidc__Google__ClientId and Oidc__Google__ClientSecret in configuration.",
+    "googleSignInFailed": "Google sign-in failed or was cancelled. Please try again."
   },
   "onboarding": {
     "title": "Personalize your study plan",
@@ -553,7 +558,9 @@
     "instructionLocale": "Instruction Locale",
     "levelCode": "CEFR Level",
     "slug": "URL Slug",
-    "summary": "Summary"
+    "summary": "Summary",
+    "kpi_paidSubscriptions": "Active Subscriptions",
+    "kpi_billingRevenueEur": "Billing Revenue (EUR)"
   },
   "dashboard": {
     "streakLabel": "Current streak",
@@ -1267,7 +1274,8 @@
     "resumeSubBtn": "Resume subscription",
     "invoicesTitle": "Invoices & Credit Notes",
     "invoiceKind": "Kind",
-    "noInvoicesYet": "No invoices issued yet."
+    "noInvoicesYet": "No invoices issued yet.",
+    "paymentsDisabledNotice": "Online payments and plan upgrades are disabled on this environment until real Stripe credentials are configured."
   },
   "reminders": {
     "title": "Study Reminders",
@@ -1483,6 +1491,8 @@
     "noOfflinePackagesHint": "No downloaded courses yet. Pick a course below to save it for offline study.",
     "availableForOfflineTitle": "Available Courses for Download",
     "downloadOfflineBtn": "Download Offline",
-    "redownloadBtn": "Refresh Package"
+    "redownloadBtn": "Refresh Package",
+    "auditLogTitle": "Immutable Audit Log & TraceId Lookup",
+    "auditTracePlaceholder": "Filter by traceId (incident / request)..."
   }
 }
