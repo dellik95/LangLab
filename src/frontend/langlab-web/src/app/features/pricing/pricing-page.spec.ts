@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { PricingPage } from './pricing-page';
@@ -6,7 +8,7 @@ describe('PricingPage (#50)', () => {
   it('renders Free, Premium, Team plans and toggles monthly/annual pricing with aria-pressed', () => {
     TestBed.configureTestingModule({
       imports: [PricingPage],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
 
     const fixture = TestBed.createComponent(PricingPage);

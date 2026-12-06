@@ -54,6 +54,14 @@ public sealed class MailKitEmailSender(IOptions<SmtpOptions> options) : IEmailSe
         mime.To.Add(MailboxAddress.Parse(message.ToEmail));
         mime.Subject = message.Subject;
 
+        if (message.CustomHeaders is not null)
+        {
+            foreach (var (key, value) in message.CustomHeaders)
+            {
+                mime.Headers.Add(key, value);
+            }
+        }
+
         var bodyBuilder = new BodyBuilder
         {
             HtmlBody = message.HtmlBody,
