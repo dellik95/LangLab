@@ -1,4 +1,4 @@
-<div class="min-h-screen flex flex-col bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
+<div class="min-h-screen flex flex-col ll-cabinet-canvas text-[var(--color-text-primary)]">
   <a
     href="#main-content"
     class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
@@ -6,7 +6,7 @@
     {{ 'common.skipToContent' | t }}
   </a>
 
-  <header class="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-surface-card)]/95 backdrop-blur">
+  <header class="sticky top-0 z-30 border-b border-[var(--color-border)] ll-frosted-bar shadow-[0_2px_12px_-4px_rgba(92,46,16,0.08)]">
     <div class="max-w-6xl mx-auto px-4 h-18 flex items-center justify-between gap-4">
       <ll-brand-logo link="/" (navigated)="closeMenu()" />
 
@@ -41,7 +41,7 @@
           (click)="toggleMenu()"
           class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] px-3 py-1.5 text-sm font-semibold text-[var(--color-text-primary)] cursor-pointer"
         >
-          <ll-icon [name]="mobileMenuOpen() ? 'x' : 'sliders'" [size]="15" />
+          <ll-icon [name]="mobileMenuOpen() ? 'x' : 'menu'" [size]="16" />
           {{ 'nav.menu' | t }}
         </button>
       </div>
