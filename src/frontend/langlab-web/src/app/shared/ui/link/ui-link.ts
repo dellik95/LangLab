@@ -24,7 +24,7 @@ const VARIANT_CLASSES: Readonly<Record<LinkVariant, string>> = {
   soft:
     'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-primary)]/25 bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] font-bold hover:brightness-95 active:scale-[0.98] transition-all duration-150',
   white:
-    'inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#4338CA] font-extrabold shadow-[0_8px_20px_-4px_rgba(15,23,42,0.28)] hover:bg-indigo-50 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-150',
+    'inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#9E3415] font-extrabold shadow-[0_8px_20px_-4px_rgba(67,20,7,0.28)] hover:bg-amber-50 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-150',
   'ghost-white':
     'inline-flex items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/12 text-white font-semibold backdrop-blur-xs hover:bg-white/22 active:scale-[0.98] transition-all duration-150',
   nav:
@@ -44,7 +44,7 @@ const ACTIVE_CLASSES: Readonly<Record<LinkVariant, string>> = {
   'ghost-white': '',
   nav: 'text-[var(--color-primary-on-soft)] font-semibold border-b-2 border-[var(--color-primary)] py-1',
   sidebar:
-    '!bg-[var(--color-primary-soft)] !text-[var(--color-primary-on-soft)] !font-bold !border-[var(--color-primary)]/20 shadow-[0_2px_10px_-3px_rgba(85,72,232,0.22)]',
+    '!bg-[var(--color-primary-soft)] !text-[var(--color-primary-on-soft)] !font-bold !border-[var(--color-primary)]/20 shadow-[0_2px_10px_-3px_rgba(200,75,36,0.2)]',
   inline: '',
 };
 

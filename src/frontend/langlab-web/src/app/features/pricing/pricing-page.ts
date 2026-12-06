@@ -220,6 +220,13 @@ export class PricingPage implements OnInit {
       freeIncluded: true,
     },
     {
+      featureKey: 'pricing.cmpOffline',
+      freeKey: 'pricing.cmpNotIncluded',
+      premiumKey: 'pricing.cmpOfflinePaid',
+      teamKey: 'pricing.cmpOfflinePaid',
+      freeIncluded: false,
+    },
+    {
       featureKey: 'pricing.cmpTeam',
       freeKey: 'pricing.cmpNotIncluded',
       premiumKey: 'pricing.cmpNotIncluded',
@@ -250,6 +257,9 @@ export class PricingPage implements OnInit {
   }
 
   protected onRequestPaidPlan(plan: 'premium' | 'team'): void {
+    if (!this.paymentsEnabled()) {
+      return;
+    }
     if (!this.sessionStore.isAuthenticated()) {
       void this.router.navigate(['/auth/login'], { queryParams: { returnUrl: '/pricing' } });
       return;
