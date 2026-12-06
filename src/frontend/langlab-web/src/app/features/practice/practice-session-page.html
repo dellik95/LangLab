@@ -315,14 +315,6 @@
                 }
               }
 
-              <!-- Hint Card -->
-              @if (hintRevealed() && item.prompt.hint) {
-                <div class="rounded-2xl border border-[#F5A623]/40 bg-[var(--color-accent-warm-soft)] p-4 text-xs sm:text-sm text-[var(--color-accent-warm-text)] space-y-1">
-                  <div class="font-extrabold">💡 {{ 'practice.hintHeading' | t }}</div>
-                  <p>{{ item.prompt.hint }}</p>
-                </div>
-              }
-
               <!-- Graded Feedback Banner -->
               <ll-practice-feedback-banner
                 [feedback]="currentFeedback()"
@@ -332,10 +324,14 @@
               <!-- Footer Action Buttons -->
               <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--color-border)]">
                 <div>
-                  @if (item.prompt.hasHint && !hintRevealed() && currentFeedback() === null) {
-                    <ll-button variant="secondary" (clicked)="revealHint()">
-                      💡 {{ 'practice.showHintBtn' | t }}
-                    </ll-button>
+                  @if (item.prompt.hasHint && item.prompt.hint && currentFeedback() === null) {
+                    <ll-hint
+                      [text]="item.prompt.hint"
+                      [label]="'practice.showHintBtn' | t"
+                      [heading]="'practice.hintHeading' | t"
+                      position="top"
+                      (opened)="revealHint()"
+                    />
                   }
                 </div>
 

@@ -46,12 +46,18 @@ export interface ArrowConnector {
 export class UiWordMatchGame {
   readonly pairs = input.required<readonly WordPairItem[]>();
   readonly targetLanguage = input<string>('es');
+  readonly speakingText = input<string | null>(null);
 
   readonly completed = output<void>();
   readonly speakRequested = output<string>();
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly boardRef = viewChild<ElementRef<HTMLDivElement>>('boardEl');
+
+  protected isItemSpeaking(text: string): boolean {
+    const active = this.speakingText();
+    return Boolean(active && text.replace(/\s+/g, ' ').trim() === active);
+  }
 
   protected readonly roundSeed = signal(1);
   protected readonly selectedLeftId = signal<number | null>(null);

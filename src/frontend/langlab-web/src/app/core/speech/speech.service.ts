@@ -31,6 +31,7 @@ export class SpeechService {
   private readonly audioCache = new Map<string, string>();
   private activeAudio: HTMLAudioElement | null = null;
   private voicesLoadedFromServer = false;
+  private playGeneration = 0;
 
   readonly neuralEnabled = signal(false);
   readonly serverVoices = signal<readonly SpeechVoiceOption[]>([]);
@@ -113,6 +114,7 @@ export class SpeechService {
   }
 
   stop(): void {
+    this.playGeneration++;
     if (this.activeAudio) {
       this.activeAudio.pause();
       this.activeAudio.currentTime = 0;
@@ -127,6 +129,13 @@ export class SpeechService {
     }
     this.isSpeaking.set(false);
     this.speakingText.set(null);
+  }
+
+  isSpeakingText(rawText: string | null | undefined): boolean {
+    if (!rawText || !this.isSpeaking()) {
+      return false;
+    }
+    return this.speakingText() === this.cleanText(rawText);
   }
 
   async speak(rawText: string, language = 'es'): Promise<void> {
@@ -157,6 +166,7 @@ export class SpeechService {
   private async playNeuralAudio(text: string, language: string): Promise<boolean> {
     const voice = this.selectedVoiceId() || this.serverVoices()[0]?.id || '';
     const cacheKey = `${voice}|${text}`;
+    const generation = ++this.playGeneration;
 
     try {
       this.isSpeaking.set(true);
@@ -171,6 +181,9 @@ export class SpeechService {
             { responseType: 'blob' },
           ),
         );
+        if (this.playGeneration !== generation) {
+          return true;
+        }
         if (!blob || blob.size === 0) {
           this.isSpeaking.set(false);
           this.speakingText.set(null);
@@ -187,6 +200,10 @@ export class SpeechService {
 
         blobUrl = URL.createObjectURL(blob);
         this.audioCache.set(cacheKey, blobUrl);
+      }
+
+      if (this.playGeneration !== generation) {
+        return true;
       }
 
       const audio = new Audio(blobUrl);

@@ -131,10 +131,17 @@
                 type="button"
                 data-speak-btn="true"
                 (click)="onSpeakItem($event, item.target)"
-                [attr.aria-label]="('lesson.listen' | t) + ': ' + item.target"
-                class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-canvas)] text-xs cursor-pointer transition-colors"
+                [attr.aria-pressed]="isItemSpeaking(item.target)"
+                [attr.aria-label]="isItemSpeaking(item.target) ? ('lesson.stopAudio' | t) : (('lesson.listen' | t) + ': ' + item.target)"
+                class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-xs cursor-pointer transition-colors"
+                [class.border-[var(--color-danger)]/50]="isItemSpeaking(item.target)"
+                [class.bg-[var(--color-danger-soft)]]="isItemSpeaking(item.target)"
+                [class.text-[var(--color-danger)]]="isItemSpeaking(item.target)"
+                [class.border-transparent]="!isItemSpeaking(item.target)"
+                [class.hover:border-[var(--color-border)]]="!isItemSpeaking(item.target)"
+                [class.hover:bg-[var(--color-surface-canvas)]]="!isItemSpeaking(item.target)"
               >
-                🔊
+                {{ isItemSpeaking(item.target) ? '⏹' : '🔊' }}
               </button>
             </div>
 
