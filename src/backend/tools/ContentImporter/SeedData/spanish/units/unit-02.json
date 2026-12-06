@@ -1,0 +1,474 @@
+{
+  "number": 2,
+  "place": "Madrid, España",
+  "image": "cities/madrid.webp",
+  "title": "Звідки ти? Країни й національності",
+  "intro": "Представся на першому занятті, назви країну та національність. Навчися знаходити наголошений склад і добирати артикль.",
+  "blocks": [
+    {
+      "title": "Країна та походження",
+      "notes": [
+        "Країну пишемо з великої літери. Щоб назвати походження, вживай форму дієслова ser і прийменник de. У більшості назв країн артикль у такій конструкції пропускають."
+      ],
+      "examples": [
+        [
+          "Soy de Ucrania.",
+          "Я з України.",
+          "сой де укра́нйа",
+          "soj de uˈkɾanja"
+        ],
+        [
+          "Eres de España.",
+          "Ти з Іспанії.",
+          "е́рес де еспа́ня",
+          "ˈeɾes de esˈpaɲa"
+        ],
+        [
+          "Es de México.",
+          "Він або вона з Мексики.",
+          "ес де ме́хіко",
+          "es de ˈmexiko"
+        ],
+        [
+          "Somos de Francia.",
+          "Ми з Франції.",
+          "со́мос де фра́нсйа",
+          "ˈsomos de ˈfɾanθja"
+        ],
+        [
+          "Son de Portugal.",
+          "Вони з Португалії.",
+          "сон де портуґа́л",
+          "son de poɾtuˈɡal"
+        ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "SER + de (походження)",
+            "Чоловічий рід",
+            "Жіночий рід"
+          ],
+          "rows": [
+            [
+              "yo",
+              "soy de Ucrania",
+              "ucraniano",
+              "ucraniana"
+            ],
+            [
+              "tú",
+              "eres de España",
+              "español",
+              "española"
+            ],
+            [
+              "él / ella",
+              "es de Francia",
+              "francés",
+              "francesa"
+            ],
+            [
+              "nosotros / -as",
+              "somos de Polonia",
+              "polaco",
+              "polaca"
+            ],
+            [
+              "ellos / ellas",
+              "son de México",
+              "mexicano",
+              "mexicana"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чому іспанці кажуть «de Ucrania», але «español» з малої літери?",
+        "body": "В іспанській назви країн (Ucrania, España, México) пишуться з великої літери, а національності й мови (ucraniano, española, español) — завжди з МАЛОЇ!"
+      }
+    },
+    {
+      "title": "Національність і рід",
+      "notes": [
+        "Назву національності пишемо з малої літери. У багатьох прикметників кінцеве -o змінюється на -a. Після кінцевого приголосного часто додаємо -a. Форму після ser у простій відповіді вживай без артикля.",
+        "Іменник зручно запам’ятовувати разом з артиклем. Закінчення -o та -a дають підказку щодо роду, але мають винятки."
+      ],
+      "examples": [
+        [
+          "Soy ucraniano.",
+          "Я українець.",
+          "сой укранйа́но",
+          "soj ukɾaˈnjano"
+        ],
+        [
+          "Soy ucraniana.",
+          "Я українка.",
+          "сой укранйа́на",
+          "soj ukɾaˈnjana"
+        ],
+        [
+          "Es español.",
+          "Він іспанець.",
+          "ес еспаньо́л",
+          "es espaˈɲol"
+        ],
+        [
+          "Es española.",
+          "Вона іспанка.",
+          "ес еспаньо́ла",
+          "es espaˈɲola"
+        ],
+        [
+          "el país",
+          "країна",
+          "ел паі́с",
+          "el paˈis"
+        ],
+        [
+          "la ciudad",
+          "місто",
+          "ла сйуда́д",
+          "la θjuˈdad"
+        ],
+        [
+          "el mapa",
+          "мапа",
+          "ел ма́па",
+          "el ˈmapa"
+        ],
+        [
+          "la mano",
+          "рука",
+          "ла ма́но",
+          "la ˈmano"
+        ]
+      ]
+    },
+    {
+      "title": "Як знайти наголос",
+      "notes": [
+        "Якщо слово закінчується на голосну, -n або -s, звичайно наголошуємо передостанній склад. Після іншого кінцевого приголосного зазвичай наголошуємо останній. Письмовий знак наголосу вказує склад безпосередньо.",
+        "Зістав «француз» і «француженка». Наголос лишається на тому самому голосному, проте додатковий склад змінює потребу у знаку наголосу."
+      ],
+      "examples": [
+        [
+          "casa",
+          "дім, наголос на першому складі",
+          "ка́са",
+          "ˈkasa"
+        ],
+        [
+          "ciudad",
+          "місто, наголос на останньому складі",
+          "сйуда́д",
+          "θjuˈdad"
+        ],
+        [
+          "francés",
+          "француз",
+          "франсе́с",
+          "fɾanˈθes"
+        ],
+        [
+          "francesa",
+          "француженка",
+          "франсе́са",
+          "fɾanˈθesa"
+        ],
+        [
+          "México",
+          "Мексика, наголос на першому складі",
+          "ме́хіко",
+          "ˈmexiko"
+        ],
+        [
+          "país",
+          "країна, дві окремі голосні у двох складах",
+          "паі́с",
+          "paˈis"
+        ]
+      ]
+    },
+    {
+      "title": "Діалог у мовній школі",
+      "notes": [
+        "Прочитай розмову за двох людей. Потім закрий відповіді й заміни Францію та Україну іншими країнами."
+      ],
+      "examples": [
+        [
+          "¿De dónde eres?",
+          "Звідки ти?",
+          "де до́нде е́рес",
+          "de ˈdonde ˈeɾes"
+        ],
+        [
+          "Soy de Ucrania. ¿Y tú?",
+          "Я з України. А ти?",
+          "сой де укра́нйа і ту",
+          "soj de uˈkɾanja i tu"
+        ],
+        [
+          "Soy de Francia.",
+          "Я з Франції.",
+          "сой де фра́нсйа",
+          "soj de ˈfɾanθja"
+        ],
+        [
+          "¿Eres francesa?",
+          "Ти француженка?",
+          "е́рес франсе́са",
+          "ˈeɾes fɾanˈθesa"
+        ],
+        [
+          "Sí, soy francesa.",
+          "Так, я француженка.",
+          "сі сой франсе́са",
+          "si soj fɾanˈθesa"
+        ]
+      ],
+      "kind": "dialogue",
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¿De dónde eres?",
+          "translation": "Звідки ти?",
+          "note": "де до́нде е́рес"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Soy de Ucrania. ¿Y tú?",
+          "translation": "Я з України. А ти?",
+          "note": "сой де укра́нйа і ту"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Soy de Francia.",
+          "translation": "Я з Франції.",
+          "note": "сой де фра́нсйа"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "¿Eres francesa?",
+          "translation": "Ти француженка?",
+          "note": "е́рес франсе́са"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Sí, soy francesa.",
+          "translation": "Так, я француженка.",
+          "note": "сі сой франсе́са"
+        }
+      ]
+    },
+    {
+      "title": "Твоя черга",
+      "notes": [
+        "Представ двох людей. Спершу назви країну, далі національність. Прочитай вголос обидва варіанти й звір наголос."
+      ],
+      "examples": [
+        [
+          "Ana es de España.",
+          "Ана з Іспанії.",
+          "а́на ес де еспа́ня",
+          "ˈana es de esˈpaɲa"
+        ],
+        [
+          "Ana es española.",
+          "Ана іспанка.",
+          "а́на ес еспаньо́ла",
+          "ˈana es espaˈɲola"
+        ],
+        [
+          "Luis es de Portugal.",
+          "Луїс із Португалії.",
+          "луіс ес де портуґа́л",
+          "lwis es de poɾtuˈɡal"
+        ],
+        [
+          "Luis es portugués.",
+          "Луїс португалець.",
+          "луіс ес портуґе́с",
+          "lwis es poɾtuˈɡes"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Доповни «Soy ___ Ucrania».",
+      "options": [
+        "en",
+        "a",
+        "de"
+      ],
+      "answer": 2,
+      "why": "Походження виражаємо через ser de."
+    },
+    {
+      "prompt": "Як дівчина скаже, що вона іспанка?",
+      "options": [
+        "Soy España.",
+        "Soy española.",
+        "Soy español."
+      ],
+      "answer": 1,
+      "why": "Прикметник узгоджується з людиною та має жіночу форму."
+    },
+    {
+      "prompt": "Який артикль має mapa?",
+      "options": [
+        "el",
+        "la",
+        "las"
+      ],
+      "answer": 0,
+      "why": "Mapa належить до чоловічого роду."
+    },
+    {
+      "prompt": "Де наголос у ciudad?",
+      "options": [
+        "На першому складі",
+        "На обох складах",
+        "На останньому складі"
+      ],
+      "answer": 2,
+      "why": "Слово закінчується на d, тому наголошуємо останній склад."
+    },
+    {
+      "prompt": "Як пишеться назва національності всередині речення?",
+      "options": [
+        "francésa",
+        "francesa",
+        "Francesa"
+      ],
+      "answer": 1,
+      "why": "Назви національностей пишемо з малої літери. У francesa наголос передбачуваний."
+    },
+    {
+      "prompt": "Який артикль потрібен перед словом «mano» (рука)?",
+      "options": [
+        "el mano",
+        "la mano",
+        "los mano",
+        "un mano"
+      ],
+      "answer": 1,
+      "why": "La mano — відомий виняток жіночого роду попри закінчення -o."
+    }
+  ],
+  "mission": {
+    "title": "Анкети для мовного обміну",
+    "prompt": "Уяви двох учасників мовного обміну з різних країн. Запиши для кожного країну, національність і одне речення-знайомство. Прочитай обидві анкети.",
+    "criteria": [
+      "Назва країни починається з великої літери, а національність — з малої.",
+      "Форма прикметника відповідає людині. У кожному багатоскладовому слові можеш показати наголошений склад."
+    ]
+  },
+  "estimatedMinutes": 20,
+  "reviewLists": [
+    {
+      "title": "Головні фрази уроку",
+      "items": [
+        {
+          "term": "Soy de Ucrania.",
+          "meaning": "Я з України."
+        },
+        {
+          "term": "Eres de España.",
+          "meaning": "Ти з Іспанії."
+        },
+        {
+          "term": "Es de México.",
+          "meaning": "Він або вона з Мексики."
+        },
+        {
+          "term": "Somos de Francia.",
+          "meaning": "Ми з Франції."
+        },
+        {
+          "term": "Son de Portugal.",
+          "meaning": "Вони з Португалії."
+        },
+        {
+          "term": "Soy ucraniano.",
+          "meaning": "Я українець."
+        },
+        {
+          "term": "Soy ucraniana.",
+          "meaning": "Я українка."
+        },
+        {
+          "term": "Es español.",
+          "meaning": "Він іспанець."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "Soy de Ucrania.",
+      "Eres de España.",
+      "Es de México.",
+      "Somos de Francia.",
+      "Son de Portugal.",
+      "Soy ucraniano.",
+      "Soy ucraniana.",
+      "Es español.",
+      "Es española.",
+      "el país",
+      "la ciudad",
+      "el mapa"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hola, ___ de Ucrania y vivo en Madrid. (ser, yo)",
+        "solution": "soy"
+      },
+      {
+        "prompt": "¿De ___ eres tú? (Звідки)",
+        "solution": "dónde"
+      },
+      {
+        "prompt": "Mi amiga es ___ de nacimiento. (іспанка — ж.р.)",
+        "solution": "española"
+      },
+      {
+        "prompt": "___ mapa de España está en la pared. (артикль для mapa — ч.р.!)",
+        "solution": "El"
+      },
+      {
+        "prompt": "Nosotros ___ estudiantes de español. (ser, nosotros)",
+        "solution": "somos"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я з України.",
+        "solution": "Soy de Ucrania."
+      },
+      {
+        "prompt": "Ти з Іспанії.",
+        "solution": "Eres de España."
+      },
+      {
+        "prompt": "Він або вона з Мексики.",
+        "solution": "Es de México."
+      },
+      {
+        "prompt": "Ми з Франції.",
+        "solution": "Somos de Francia."
+      },
+      {
+        "prompt": "Вони з Португалії.",
+        "solution": "Son de Portugal."
+      },
+      {
+        "prompt": "Я українець.",
+        "solution": "Soy ucraniano."
+      }
+    ]
+  }
+}
