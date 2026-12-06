@@ -30,6 +30,8 @@ public static class ApiTags
     public const string AdminUsers = "AdminUsers";
     public const string AdminAnalytics = "AdminAnalytics";
     public const string AdminAi = "AdminAi";
+    public const string AdminMedia = "AdminMedia";
+    public const string AdminContentOps = "AdminContentOps";
 }
 
 public static class HealthStatusValues

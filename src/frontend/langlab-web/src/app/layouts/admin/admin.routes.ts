@@ -7,11 +7,13 @@ import { LanguageRegistryStore } from '../../core/languages/language-registry.st
 import { AdminAnalyticsApiService } from '../../features/admin/analytics/admin-analytics-api.service';
 import { AdminAnalyticsPage } from '../../features/admin/analytics/admin-analytics-page';
 import { AdminAiPage } from '../../features/admin/ai/admin-ai-page';
+import { AdminContentOpsPage } from '../../features/admin/content-ops/admin-content-ops-page';
 import { AdminCourseEditorPage } from '../../features/admin/courses/admin-course-editor-page';
 import { AdminCoursesApiService } from '../../features/admin/courses/admin-courses-api.service';
 import { AdminCoursesPage } from '../../features/admin/courses/admin-courses-page';
 import { AdminLessonPreviewPage } from '../../features/admin/courses/admin-lesson-preview-page';
 import { AdminExercisesPage } from '../../features/admin/exercises/admin-exercises-page';
+import { AdminMediaLibraryPage } from '../../features/admin/media/admin-media-library-page';
 import { AdminRolesPage } from '../../features/admin/roles/admin-roles-page';
 import { AdminUserDetailPage } from '../../features/admin/users/admin-user-detail-page';
 import { AdminUsersPage } from '../../features/admin/users/admin-users-page';
@@ -237,6 +239,14 @@ export const ADMIN_ROUTES: Routes = [
       {
         path: APP_ROUTES.exercises,
         component: AdminExercisesPage,
+      },
+      {
+        path: 'media',
+        component: AdminMediaLibraryPage,
+      },
+      {
+        path: 'content-ops',
+        component: AdminContentOpsPage,
       },
       {
         path: APP_ROUTES.users,

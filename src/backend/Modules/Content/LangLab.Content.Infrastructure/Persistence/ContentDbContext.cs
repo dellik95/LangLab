@@ -45,6 +45,10 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<RewardRuleVersion> RewardRuleVersions => Set<RewardRuleVersion>();
     public DbSet<PlacementAttempt> PlacementAttempts => Set<PlacementAttempt>();
     public DbSet<PlacementAnswer> PlacementAnswers => Set<PlacementAnswer>();
+    public DbSet<LessonRevision> LessonRevisions => Set<LessonRevision>();
+    public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
+    public DbSet<ContentImportJob> ContentImportJobs => Set<ContentImportJob>();
+    public DbSet<ContentIssueReport> ContentIssueReports => Set<ContentIssueReport>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
@@ -148,6 +152,13 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.ExamplesText).IsRequired();
             entity.Property(x => x.ContentJson);
             entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(x => x.ReviewStatus)
+                .HasConversion<string>()
+                .HasMaxLength(24)
+                .HasDefaultValue(LessonReviewStatus.Draft)
+                .HasSentinel((LessonReviewStatus)(-1))
+                .IsRequired();
+            entity.Property(x => x.ReviewComment).HasMaxLength(1000);
             entity.Property(x => x.SourceKey).HasMaxLength(ContentLimits.SourceKeyMaxLength);
             entity.Property(x => x.RowVersion).IsRowVersion();
 
@@ -655,6 +666,70 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.LevelBand).HasMaxLength(8).IsRequired();
             entity.Property(x => x.Skill).HasMaxLength(32).IsRequired();
             entity.HasIndex(x => new { x.AttemptId, x.QuestionId }).IsUnique();
+        });
+
+        modelBuilder.Entity<LessonRevision>(entity =>
+        {
+            entity.ToTable("LessonRevisions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(ContentLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.Title).HasMaxLength(ValidationLimits.TitleMaxLength).IsRequired();
+            entity.Property(x => x.Summary).HasMaxLength(ValidationLimits.SummaryMaxLength).IsRequired();
+            entity.Property(x => x.TheoryText).IsRequired();
+            entity.Property(x => x.ExamplesText).IsRequired();
+            entity.Property(x => x.ChangeSummary).HasMaxLength(500);
+
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(x => x.LessonId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(x => new { x.LessonId, x.RevisionNumber }).IsUnique();
+        });
+
+        modelBuilder.Entity<MediaAsset>(entity =>
+        {
+            entity.ToTable("MediaAssets");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.StorageKey).HasMaxLength(512).IsRequired();
+            entity.Property(x => x.PublicUrl).HasMaxLength(512).IsRequired();
+            entity.Property(x => x.FileName).HasMaxLength(256).IsRequired();
+            entity.Property(x => x.MimeType).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.Sha256).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.Kind).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.AltText).HasMaxLength(500);
+            entity.Property(x => x.Language).HasMaxLength(ContentLimits.LanguageCodeMaxLength);
+            entity.Property(x => x.ScanStatus).HasConversion<string>().HasMaxLength(24).IsRequired();
+
+            entity.HasIndex(x => x.Sha256);
+            entity.HasIndex(x => new { x.Kind, x.CreatedAtUtc });
+        });
+
+        modelBuilder.Entity<ContentImportJob>(entity =>
+        {
+            entity.ToTable("ContentImportJobs");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Kind).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.AdapterName).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.TargetLanguage).HasMaxLength(ContentLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.SummaryReportJson).IsRequired();
+
+            entity.HasIndex(x => x.CreatedAtUtc);
+        });
+
+        modelBuilder.Entity<ContentIssueReport>(entity =>
+        {
+            entity.ToTable("ContentIssueReports");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TargetLanguage).HasMaxLength(ContentLimits.LanguageCodeMaxLength).IsRequired();
+            entity.Property(x => x.Category).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.Description).HasMaxLength(2000).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.ResolutionNote).HasMaxLength(1000);
+
+            entity.HasIndex(x => new { x.Status, x.CreatedAtUtc });
+            entity.HasIndex(x => x.LessonId);
         });
 
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);

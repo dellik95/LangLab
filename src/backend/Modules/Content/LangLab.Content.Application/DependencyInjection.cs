@@ -1,6 +1,7 @@
 using FluentValidation;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
+using LangLab.Content.Application.Cms;
 using LangLab.Content.Application.Exercises;
 using LangLab.Content.Application.Gamification;
 using LangLab.Content.Application.Grammar;
@@ -37,6 +38,10 @@ public static class DependencyInjection
         services.AddScoped<GrammarHandler>();
         services.AddScoped<GamificationHandler>();
         services.AddScoped<PlacementPersistenceHandler>();
+        services.AddScoped<LessonCmsHandler>();
+        services.AddScoped<MediaLibraryHandler>();
+        services.AddScoped<ContentImportExportHandler>();
+        services.AddScoped<ContentIssuesHandler>();
         return services;
     }
 }
