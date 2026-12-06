@@ -107,7 +107,8 @@ public static class AuthEndpoints
             CancellationToken ct) =>
         {
             var deviceInfo = httpContext.Request.Headers.UserAgent.ToString();
-            var outcome = await handler.HandleAsync(request, deviceInfo, ct);
+            var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
+            var outcome = await handler.HandleAsync(request, deviceInfo, ct, rawIp);
             return outcome.ToHttpResult(httpContext, pair =>
             {
                 AppendRefreshCookie(httpContext, pair.RawRefreshToken, pair.RefreshTokenExpiresAtUtc);
@@ -129,17 +130,20 @@ public static class AuthEndpoints
         {
             var rawToken = httpContext.Request.Cookies[JwtOptions.RefreshCookieName];
             var deviceInfo = httpContext.Request.Headers.UserAgent.ToString();
-            var outcome = await handler.HandleAsync(rawToken, deviceInfo, ct);
+            var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
+            var outcome = await handler.HandleAsync(rawToken, deviceInfo, ct, rawIp);
             return outcome.ToHttpResult(httpContext, pair =>
             {
                 AppendRefreshCookie(httpContext, pair.RawRefreshToken, pair.RefreshTokenExpiresAtUtc);
                 return Results.Ok(new AuthSessionResponse(pair.AccessToken, pair.AccessTokenExpiresAtUtc, pair.User));
             });
         })
+        .AddEndpointFilter<OriginCsrfEndpointFilter>()
         .WithName("RefreshSession")
         .WithTags(ApiTags.Auth)
         .Produces<AuthSessionResponse>(StatusCodes.Status200OK)
-        .ProducesProblem(StatusCodes.Status401Unauthorized);
+        .ProducesProblem(StatusCodes.Status401Unauthorized)
+        .ProducesProblem(StatusCodes.Status403Forbidden);
 
         app.MapPost(LogoutRoute, async (
             LogoutHandler handler,
@@ -151,9 +155,11 @@ public static class AuthEndpoints
             ClearRefreshCookie(httpContext);
             return Results.NoContent();
         })
+        .AddEndpointFilter<OriginCsrfEndpointFilter>()
         .WithName("Logout")
         .WithTags(ApiTags.Auth)
-        .Produces(StatusCodes.Status204NoContent);
+        .Produces(StatusCodes.Status204NoContent)
+        .ProducesProblem(StatusCodes.Status403Forbidden);
 
         app.MapPost(ForgotPasswordRoute, async (
             ForgotPasswordRequest request,

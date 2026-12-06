@@ -28,6 +28,7 @@ import {
   UserAvatar,
 } from '../../shared/ui';
 import { ProfilePrivacyTab } from './components/profile-privacy-tab';
+import { ProfileSecurityTab } from './components/profile-security-tab';
 
 interface ProfileFormModel {
   readonly displayName: string;
@@ -73,6 +74,7 @@ const COMMON_TIMEZONES: readonly TimezoneOption[] = [
     FormField,
     NgOptimizedImage,
     ProfilePrivacyTab,
+    ProfileSecurityTab,
     TranslatePipe,
     UiAlert,
     UiBadge,
@@ -101,6 +103,7 @@ export class ProfilePage implements OnInit {
   protected readonly profileTabs = computed<readonly UiTabItem[]>(() => [
     { id: 'account', iconName: 'edit', label: this.i18n.translate('placeholder.tabAccount') },
     { id: 'learning', iconName: 'book-open', label: this.i18n.translate('placeholder.tabLearning') },
+    { id: 'security', iconName: 'shield', label: this.i18n.translate('security.tabSecurity') },
     { id: 'privacy', iconName: 'shield', label: this.i18n.translate('privacy.tabPrivacy') },
   ]);
   protected readonly timezoneOptions = computed<readonly TimezoneOption[]>(() => {

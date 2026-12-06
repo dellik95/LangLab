@@ -16,7 +16,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261202092607_AddUserPlanCode";
+    public override string LastMigrationId => "20261206105219_AddWave6ScopedRolesAndSessionMetadata";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -189,11 +189,25 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(256)
                     .HasColumnType("nvarchar(256)");
 
+                b.Property<string>("DeviceSummary")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(160)
+                    .HasColumnType("nvarchar(160)")
+                    .HasDefaultValue("Web browser");
+
                 b.Property<DateTimeOffset>("ExpiresAtUtc")
                     .HasColumnType("datetimeoffset");
 
                 b.Property<Guid>("FamilyId")
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("LastActiveAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("MaskedIp")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
 
                 b.Property<Guid?>("ReplacedBySessionId")
                     .HasColumnType("uniqueidentifier");
@@ -268,6 +282,30 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("01960000-0000-7000-8000-000000000002"),
                         Code = "Administrator",
                         Name = "Administrator"
+                    },
+                    new
+                    {
+                        Id = new Guid("01960000-0000-7000-8000-000000000003"),
+                        Code = "Editor",
+                        Name = "Content Editor"
+                    },
+                    new
+                    {
+                        Id = new Guid("01960000-0000-7000-8000-000000000004"),
+                        Code = "Reviewer",
+                        Name = "Content Reviewer"
+                    },
+                    new
+                    {
+                        Id = new Guid("01960000-0000-7000-8000-000000000005"),
+                        Code = "Publisher",
+                        Name = "Content Publisher"
+                    },
+                    new
+                    {
+                        Id = new Guid("01960000-0000-7000-8000-000000000006"),
+                        Code = "Support",
+                        Name = "Customer Support"
                     });
             });
 

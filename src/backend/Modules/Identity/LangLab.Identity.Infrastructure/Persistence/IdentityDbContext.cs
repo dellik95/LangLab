@@ -82,7 +82,11 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
 
             entity.HasData(
                 Role.Create(IdentityRoleIds.Student, IdentityRoles.Student, IdentityRoleNames.StudentDisplayName),
-                Role.Create(IdentityRoleIds.Administrator, IdentityRoles.Administrator, IdentityRoleNames.AdministratorDisplayName));
+                Role.Create(IdentityRoleIds.Administrator, IdentityRoles.Administrator, IdentityRoleNames.AdministratorDisplayName),
+                Role.Create(IdentityRoleIds.Editor, IdentityRoles.Editor, IdentityRoleNames.EditorDisplayName),
+                Role.Create(IdentityRoleIds.Reviewer, IdentityRoles.Reviewer, IdentityRoleNames.ReviewerDisplayName),
+                Role.Create(IdentityRoleIds.Publisher, IdentityRoles.Publisher, IdentityRoleNames.PublisherDisplayName),
+                Role.Create(IdentityRoleIds.Support, IdentityRoles.Support, IdentityRoleNames.SupportDisplayName));
         });
 
         modelBuilder.Entity<RoleAssignment>(entity =>
@@ -107,6 +111,8 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             entity.HasKey(x => x.Id);
             entity.Property(x => x.TokenHash).HasMaxLength(IdentityLimits.TokenHashMaxLength).IsRequired();
             entity.Property(x => x.DeviceInfo).HasMaxLength(IdentityLimits.DeviceInfoMaxLength).IsRequired();
+            entity.Property(x => x.DeviceSummary).HasMaxLength(160).HasDefaultValue("Web browser").IsRequired();
+            entity.Property(x => x.MaskedIp).HasMaxLength(64);
             entity.Property(x => x.RowVersion).IsRowVersion();
             entity.HasIndex(x => x.TokenHash).IsUnique();
             entity.HasIndex(x => new { x.UserId, x.RevokedAtUtc });

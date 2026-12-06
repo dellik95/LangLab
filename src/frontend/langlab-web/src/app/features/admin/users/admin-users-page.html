@@ -109,7 +109,13 @@
               {{ statusLabelKey(user.status) | t }}
             </ll-badge>
           </td>
-          <td class="px-4 py-3 text-right space-x-2">
+          <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+            <a
+              [routerLink]="['/admin/users', user.id]"
+              class="inline-flex items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
+            >
+              {{ 'admin.userDetailBtn' | t }} →
+            </a>
             <ll-button variant="secondary" size="sm" (clicked)="promptRoleToggle(user)">
               {{ 'admin.changeRole' | t }}
             </ll-button>
