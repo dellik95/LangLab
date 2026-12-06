@@ -45,7 +45,8 @@
 
         <!-- Unified Lesson Lexemes Vocabulary Strip (#21 + #113 + #34) -->
         @if (lessonLexemes().length > 0) {
-          <ll-card padding="lg">
+          <div id="handbook-vocabulary" class="scroll-mt-24">
+            <ll-card padding="lg">
             <div class="space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
@@ -98,6 +99,7 @@
               </div>
             </div>
           </ll-card>
+          </div>
         }
 
         <nav
@@ -122,60 +124,172 @@
         </nav>
       </div>
 
-      <aside class="xl:sticky xl:top-6 space-y-4" [attr.aria-label]="'catalog.syllabusTitle' | t">
+      <aside class="xl:sticky xl:top-6 space-y-4" [attr.aria-label]="'lesson.sectionsMapTitle' | t">
         <ll-card>
           <div class="space-y-4">
+            <!-- Live Lesson Progress -->
             <div class="space-y-2 pb-3 border-b border-[var(--color-border)]">
               <div class="flex items-center justify-between text-xs font-bold">
                 <span class="uppercase tracking-wide text-[var(--color-text-secondary)]">
-                  {{ 'lesson.courseProgressLabel' | t }}
+                  {{ 'lesson.sectionsMapTitle' | t }}
                 </span>
-                <span class="text-[var(--color-primary)]">{{ courseProgressPercent() }}%</span>
+                <span class="text-[var(--color-primary)]">{{ liveLessonPercent() }}%</span>
               </div>
               <div class="h-2 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
                 <div
-                  class="h-full rounded-full bg-[var(--color-primary)] transition-all duration-300"
-                  [style.width.%]="courseProgressPercent()"
+                  class="h-full rounded-full transition-all duration-300"
+                  [class.bg-[var(--color-success)]]="liveLessonPercent() >= 100"
+                  [class.bg-[var(--color-primary)]]="liveLessonPercent() < 100"
+                  [style.width.%]="liveLessonPercent()"
                 ></div>
-              </div>
-              <div class="text-[11px] text-[var(--color-text-secondary)]">
-                {{ completedLessonIds().size }} / {{ totalSyllabusLessons() }}
               </div>
             </div>
 
-            <div class="space-y-4 max-h-[62vh] overflow-y-auto pr-1">
-              @for (mod of item.syllabus; track mod.id) {
-                <div class="space-y-1.5">
-                  <h3 class="text-xs font-bold text-[var(--color-text-primary)]">
-                    {{ mod.position }}. {{ mod.title }}
-                  </h3>
-                  <ul class="space-y-1">
-                    @for (navLesson of mod.lessons; track navLesson.id) {
-                      <li>
-                        <a
-                          [routerLink]="['/app/lessons', navLesson.id]"
-                          class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors"
-                          [class.bg-[var(--color-primary)]]="navLesson.id === item.id"
-                          [class.text-white]="navLesson.id === item.id"
-                          [class.font-semibold]="navLesson.id === item.id"
-                          [class.hover:bg-[var(--color-surface-canvas)]]="navLesson.id !== item.id"
-                          [attr.aria-current]="navLesson.id === item.id ? 'page' : null"
-                        >
-                          <span class="truncate">{{ navLesson.position }}. {{ navLesson.title }}</span>
-                          @if (isLessonCompleted(navLesson.id)) {
-                            <span
-                              class="shrink-0 text-[11px] font-bold"
-                              [class.text-white]="navLesson.id === item.id"
-                              [class.text-[var(--color-success)]]="navLesson.id !== item.id"
-                              aria-label="Completed"
-                            >✓</span>
-                          }
-                        </a>
-                      </li>
+            <!-- In-Lesson Quick Navigation -->
+            @if (handbook(); as hb) {
+              <nav [attr.aria-label]="'lesson.sectionsMapTitle' | t" class="space-y-1 max-h-[60vh] overflow-y-auto pr-1">
+                @for (sec of hb.sections; track sec.id; let secIdx = $index) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-' + sec.id)"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-' + sec.id"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-' + sec.id"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-' + sec.id"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-' + sec.id"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-' + sec.id"
+                  >
+                    <span class="truncate">{{ secIdx + 1 }}. {{ sec.title }}</span>
+                    @if (completedSectionIds().has(sec.id)) {
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
                     }
-                  </ul>
-                </div>
-              }
+                  </button>
+                }
+
+                @if (handbookHasFlashcards()) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-flashcards')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-flashcards'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-flashcards'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-flashcards'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-flashcards'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-flashcards'"
+                  >
+                    <span class="truncate">🃏 {{ 'lesson.flashcardsTitle' | t }}</span>
+                  </button>
+                }
+
+                @if (handbookHasGames()) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-games')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-games'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-games'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-games'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-games'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-games'"
+                  >
+                    <span class="truncate">🎮 {{ 'lesson.gamesSectionTitle' | t }}</span>
+                    @if (liveLessonState().matchGameDone && liveLessonState().sentenceGameDone) {
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                    }
+                  </button>
+                }
+
+                @if (handbookHasPractice()) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-practice')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-practice'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-practice'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-practice'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-practice'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-practice'"
+                  >
+                    <span class="truncate">✏️ {{ 'lesson.practiceSectionTitle' | t }}</span>
+                  </button>
+                }
+
+                @if (hb.quiz.length > 0) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-quiz')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-quiz'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-quiz'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-quiz'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-quiz'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-quiz'"
+                  >
+                    <span class="truncate">✅ {{ 'lesson.quizSectionTitle' | t }}</span>
+                    <span class="shrink-0 text-[11px] font-semibold text-[var(--color-text-secondary)]">
+                      {{ handbookQuizAnsweredCount() }}/{{ hb.quiz.length }}
+                    </span>
+                  </button>
+                }
+
+                @if (hb.reviewLists.length > 0) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-review')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-review'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-review'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-review'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-review'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-review'"
+                  >
+                    <span class="truncate">📋 {{ 'lesson.reviewChecklistsTitle' | t }}</span>
+                  </button>
+                }
+
+                @if (hb.mission) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-mission')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-mission'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-mission'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-mission'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-mission'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-mission'"
+                  >
+                    <span class="truncate">🚀 {{ 'lesson.missionSectionTitle' | t }}</span>
+                  </button>
+                }
+
+                @if (lessonLexemes().length > 0) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-vocabulary')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-vocabulary'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-vocabulary'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-vocabulary'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-vocabulary'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-vocabulary'"
+                  >
+                    <span class="truncate">📖 {{ 'vocab.lessonVocabTitle' | t }} ({{ lessonLexemes().length }})</span>
+                  </button>
+                }
+              </nav>
+            }
+
+            <!-- Compact Course Link Footer -->
+            <div class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between gap-2 text-xs">
+              <a
+                [routerLink]="['/app/courses', item.courseSlug]"
+                class="font-semibold text-[var(--color-primary)] hover:underline truncate"
+              >
+                ← {{ 'lesson.backToCourse' | t }}
+              </a>
+              <span class="shrink-0 text-[11px] text-[var(--color-text-secondary)]">
+                {{ completedLessonIds().size }}/{{ totalSyllabusLessons() }}
+              </span>
             </div>
           </div>
         </ll-card>

@@ -1,7 +1,13 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { AiApiService } from '../../core/ai/ai-api.service';
+import {
+  PlacementAnswerSubmission,
+  PlacementEvaluationResultDto,
+  PlacementTestDto,
+} from '../../core/ai/ai.models';
 import { isApiError } from '../../core/api/api-error.model';
 import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
 import { I18nStore, UiLocale } from '../../core/i18n/i18n.store';
@@ -15,6 +21,7 @@ import { SessionStore } from '../../core/session/session.store';
 import {
   TargetLanguageSelector,
   UiAlert,
+  UiBadge,
   UiButton,
   UiField,
   UiSelectionCard,
@@ -36,6 +43,7 @@ const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
     NgOptimizedImage,
     TranslatePipe,
     UiAlert,
+    UiBadge,
     UiButton,
     UiField,
     UiSelectionCard,
@@ -46,6 +54,7 @@ const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
 })
 export class OnboardingPage implements OnInit {
   private readonly profileApi = inject(ProfileApiService);
+  private readonly aiApi = inject(AiApiService);
   private readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
   private readonly router = inject(Router);
@@ -86,6 +95,41 @@ export class OnboardingPage implements OnInit {
   protected readonly uiLocale = signal<UiLocale>(DEFAULT_LOCALES.defaultUi);
   protected readonly timezone = signal<string>('UTC');
 
+  // --- AI Placement Test state (Step 2) ---
+  protected readonly placementOpen = signal(false);
+  protected readonly placementLoading = signal(false);
+  protected readonly placementEvaluating = signal(false);
+  protected readonly placementTest = signal<PlacementTestDto | null>(null);
+  protected readonly placementIndex = signal(0);
+  protected readonly placementAnswers = signal<Readonly<Record<string, number>>>({});
+  protected readonly placementSelfNote = signal('');
+  protected readonly placementResult = signal<PlacementEvaluationResultDto | null>(null);
+
+  protected readonly currentPlacementQuestion = computed(() => {
+    const test = this.placementTest();
+    if (!test || test.questions.length === 0) {
+      return null;
+    }
+    return test.questions[this.placementIndex()] ?? null;
+  });
+
+  protected readonly placementTotal = computed(() => this.placementTest()?.questions.length ?? 0);
+
+  protected readonly placementAnsweredCount = computed(
+    () => Object.keys(this.placementAnswers()).length,
+  );
+
+  protected readonly placementProgressPercent = computed(() => {
+    const total = this.placementTotal();
+    if (total === 0) return 0;
+    return Math.round(((this.placementIndex() + 1) / total) * 100);
+  });
+
+  protected readonly isLastPlacementQuestion = computed(() => {
+    const total = this.placementTotal();
+    return total > 0 && this.placementIndex() >= total - 1;
+  });
+
   async ngOnInit(): Promise<void> {
     try {
       const profile = await firstValueFrom(this.profileApi.getProfile());
@@ -119,12 +163,115 @@ export class OnboardingPage implements OnInit {
     this.timezone.set((event.target as HTMLInputElement).value);
   }
 
+  protected async startPlacementTest(): Promise<void> {
+    if (this.placementLoading()) {
+      return;
+    }
+
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+    this.placementResult.set(null);
+    this.placementAnswers.set({});
+    this.placementSelfNote.set('');
+    this.placementIndex.set(0);
+    this.placementOpen.set(true);
+    this.placementLoading.set(true);
+
+    try {
+      const test = await firstValueFrom(
+        this.aiApi.getPlacementTest(this.activeTargetLanguage(), this.i18n.locale()),
+      );
+      this.placementTest.set(test);
+    } catch (error: unknown) {
+      this.placementOpen.set(false);
+      if (isApiError(error)) {
+        this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
+        this.traceId.set(error.traceId);
+      } else {
+        this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      }
+    } finally {
+      this.placementLoading.set(false);
+    }
+  }
+
+  protected closePlacementTest(): void {
+    this.placementOpen.set(false);
+  }
+
+  protected selectPlacementOption(questionId: string, optionIndex: number): void {
+    this.placementAnswers.update((current) => ({
+      ...current,
+      [questionId]: optionIndex,
+    }));
+  }
+
+  protected isPlacementOptionSelected(questionId: string, optionIndex: number): boolean {
+    return this.placementAnswers()[questionId] === optionIndex;
+  }
+
+  protected prevPlacementQuestion(): void {
+    this.placementIndex.update((i) => Math.max(0, i - 1));
+  }
+
+  protected nextPlacementQuestion(): void {
+    const maxIndex = Math.max(0, this.placementTotal() - 1);
+    this.placementIndex.update((i) => Math.min(maxIndex, i + 1));
+  }
+
+  protected onPlacementSelfNoteInput(event: Event): void {
+    this.placementSelfNote.set((event.target as HTMLTextAreaElement).value);
+  }
+
+  protected async submitPlacementTest(): Promise<void> {
+    if (this.placementEvaluating()) {
+      return;
+    }
+
+    const answerEntries = Object.entries(this.placementAnswers());
+    if (answerEntries.length === 0) {
+      return;
+    }
+
+    this.placementEvaluating.set(true);
+    this.errorMessage.set(null);
+    this.traceId.set(null);
+
+    const answers: PlacementAnswerSubmission[] = answerEntries.map(
+      ([questionId, selectedOptionIndex]) => ({ questionId, selectedOptionIndex }),
+    );
+
+    try {
+      const result = await firstValueFrom(
+        this.aiApi.evaluatePlacementTest({
+          targetLanguage: this.activeTargetLanguage(),
+          instructionLocale: this.i18n.locale(),
+          answers,
+          selfNote: this.placementSelfNote().trim() || undefined,
+        }),
+      );
+      this.placementResult.set(result);
+      this.selectedLevel.set(result.recommendedLevel);
+      this.placementOpen.set(false);
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
+        this.traceId.set(error.traceId);
+      } else {
+        this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      }
+    } finally {
+      this.placementEvaluating.set(false);
+    }
+  }
+
   protected goBack(): void {
+    this.placementOpen.set(false);
     this.step.update((s) => Math.max(1, s - 1));
   }
 
   protected async skipOnboarding(): Promise<void> {
-    await this.router.navigateByUrl('/courses');
+    await this.router.navigateByUrl('/app');
   }
 
   protected async saveAndContinue(): Promise<void> {
@@ -167,8 +314,9 @@ export class OnboardingPage implements OnInit {
             onboardingCompleted: true,
           });
         }
-        await this.router.navigateByUrl('/courses');
+        await this.router.navigateByUrl('/app');
       } else {
+        this.placementOpen.set(false);
         this.step.set(currentStep + 1);
       }
     } catch (error: unknown) {
