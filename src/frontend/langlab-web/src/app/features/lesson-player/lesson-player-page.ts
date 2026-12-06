@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom, map } from 'rxjs';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { OfflineStorageService } from '../../core/offline/offline-storage.service';
 import { ProgressApiService } from '../../core/progress/progress-api.service';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
@@ -66,6 +67,7 @@ export class LessonPlayerPage {
   private readonly progressApi = inject(ProgressApiService);
   private readonly progressStore = inject(StudentProgressStore);
   private readonly sessionStore = inject(SessionStore);
+  protected readonly offlineStorage = inject(OfflineStorageService);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly cmsApi = inject(AdminCmsApiService);
   private readonly document = inject(DOCUMENT);
@@ -123,17 +125,53 @@ export class LessonPlayerPage {
   });
 
   protected readonly resumedFromAnchor = signal<string | null>(null);
+  protected readonly loadedFromOfflineCache = signal(false);
 
   protected readonly lessonResource = resource({
-    params: () => this.lessonId(),
-    loader: ({ params }) => firstValueFrom(this.api.getLesson(params)),
+    params: () => ({ id: this.lessonId(), isOnline: this.offlineStorage.isOnline() }),
+    loader: async ({ params }) => {
+      const loadOffline = async () => {
+        const userId = this.sessionStore.user()?.id;
+        if (!userId || !this.sessionStore.hasOfflineAccess()) return null;
+        const cached = await this.offlineStorage.findLessonAsPublishedDto(userId, params.id);
+        if (cached) {
+          this.loadedFromOfflineCache.set(true);
+        }
+        return cached;
+      };
+
+      if (!params.isOnline) {
+        const cached = await loadOffline();
+        if (cached) return cached;
+      }
+
+      try {
+        const live = await firstValueFrom(this.api.getLesson(params.id));
+        this.loadedFromOfflineCache.set(false);
+        return live;
+      } catch (err) {
+        const cached = await loadOffline();
+        if (cached) return cached;
+        throw err;
+      }
+    },
   });
 
   protected readonly vocabRefreshTick = signal(0);
   protected readonly lessonVocabResource = resource({
-    params: () => ({ id: this.lessonId(), tick: this.vocabRefreshTick() }),
-    loader: ({ params }) =>
-      params.id ? firstValueFrom(this.vocabApi.getLessonVocabulary(params.id)) : Promise.resolve([]),
+    params: () => ({
+      id: this.lessonId(),
+      tick: this.vocabRefreshTick(),
+      isOnline: this.offlineStorage.isOnline(),
+    }),
+    loader: async ({ params }) => {
+      if (!params.id || !params.isOnline) return [];
+      try {
+        return await firstValueFrom(this.vocabApi.getLessonVocabulary(params.id));
+      } catch {
+        return [];
+      }
+    },
   });
 
   protected readonly lessonLexemes = computed<readonly LessonLexemeItemDto[]>(
@@ -400,15 +438,28 @@ export class LessonPlayerPage {
     }
 
     const persist = () => {
+      const payload = {
+        progressPercent: event.progressPercent,
+        isCompleted: event.isCompleted,
+        stateJson: event.stateJson,
+        lastSectionId: sectionAnchor ?? null,
+      };
+      const userId = this.sessionStore.user()?.id;
+
+      const persistOffline = async () => {
+        if (!userId || !this.sessionStore.hasOfflineAccess()) return;
+        const activeSec = this.bufferedActiveSec;
+        this.bufferedActiveSec = 0;
+        await this.offlineStorage.saveLocalLessonProgress(userId, currentLessonId, payload, activeSec);
+      };
+
       this.savingProgress.set(true);
-      void firstValueFrom(
-        this.api.saveLessonProgress(currentLessonId, {
-          progressPercent: event.progressPercent,
-          isCompleted: event.isCompleted,
-          stateJson: event.stateJson,
-          lastSectionId: sectionAnchor ?? null,
-        }),
-      )
+      if (!this.offlineStorage.isOnline() || this.sessionStore.isOfflineSession()) {
+        void persistOffline().finally(() => this.savingProgress.set(false));
+        return;
+      }
+
+      void firstValueFrom(this.api.saveLessonProgress(currentLessonId, payload))
         .then(() => {
           if (sectionAnchor) {
             this.lastSentSectionId = sectionAnchor;
@@ -417,9 +468,7 @@ export class LessonPlayerPage {
             void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
           }
         })
-        .catch(() => {
-          // Keep local interactive state usable even on transient network hiccups
-        })
+        .catch(() => persistOffline())
         .finally(() => {
           this.savingProgress.set(false);
         });
@@ -437,6 +486,10 @@ export class LessonPlayerPage {
     const sectionId = this.lastTrackedSectionId;
     const sectionChanged = Boolean(sectionId && sectionId !== this.lastSentSectionId);
     if (!lessonId || (seconds <= 0 && !sectionChanged)) {
+      return;
+    }
+
+    if (!this.offlineStorage.isOnline() || this.sessionStore.isOfflineSession()) {
       return;
     }
 

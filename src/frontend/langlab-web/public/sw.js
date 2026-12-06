@@ -1,9 +1,21 @@
-const SHELL_CACHE = 'langlab-shell-v1';
-const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/favicon.ico'];
+const SHELL_CACHE = 'langlab-shell-v2';
+const SHELL_ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/favicon.ico',
+  '/i18n/uk.json',
+  '/i18n/en.json',
+  '/images/course-cover-spain.jpg',
+  '/images/onboarding-arch.jpg',
+  '/images/hero-spain.jpg',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)).catch(() => undefined),
+    caches.open(SHELL_CACHE).then((cache) =>
+      Promise.allSettled(SHELL_ASSETS.map((url) => cache.add(url))),
+    ),
   );
   self.skipWaiting();
 });
@@ -22,27 +34,37 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Never cache authenticated API or hub requests in SW cache (private data lives in user-scoped IndexedDB)
+
+  // Never cache authenticated API or SignalR hub traffic in CacheStorage;
+  // private offline data lives exclusively in user-scoped IndexedDB (wiped on logout/downgrade).
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/hubs/')) {
+    return;
+  }
+
+  // Only handle same-origin app shell, lazy chunks, i18n JSON, and local images
+  if (url.origin !== self.location.origin) {
     return;
   }
 
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok && url.origin === self.location.origin) {
+        if (res.ok && res.type === 'basic') {
           const clone = res.clone();
           caches.open(SHELL_CACHE).then((cache) => cache.put(req, clone)).catch(() => undefined);
         }
         return res;
       })
       .catch(async () => {
-        const cached = await caches.match(req);
+        const cached = await caches.match(req, { ignoreSearch: req.mode === 'navigate' });
         if (cached) return cached;
+
         if (req.mode === 'navigate') {
-          const fallback = await caches.match('/index.html');
-          if (fallback) return fallback;
+          const indexFallback =
+            (await caches.match('/index.html')) || (await caches.match('/'));
+          if (indexFallback) return indexFallback;
         }
+
         return new Response('Offline', { status: 503, statusText: 'Offline' });
       }),
   );

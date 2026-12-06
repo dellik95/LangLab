@@ -19,6 +19,8 @@ public sealed class Wave13OfflineSyncTests
         public Dictionary<Guid, OfflineLessonCheckInfo> Lessons { get; } = [];
         public List<OfflineSyncEvent> Events { get; } = [];
         public int AppliedMutationCount { get; private set; }
+        public string? LastStateJson { get; private set; }
+        public string? LastSectionId { get; private set; }
 
         public Task<OfflineCourseSourceData?> LoadCourseForManifestAsync(Guid courseId, CancellationToken ct) =>
             Task.FromResult(Courses.GetValueOrDefault(courseId));
@@ -29,9 +31,11 @@ public sealed class Wave13OfflineSyncTests
         public Task<OfflineLessonCheckInfo?> GetLessonCheckInfoAsync(Guid lessonId, CancellationToken ct) =>
             Task.FromResult(Lessons.GetValueOrDefault(lessonId));
 
-        public Task ApplyLessonProgressAsync(Guid userId, Guid lessonId, int progressPercent, bool isCompleted, int activeDurationSec, DateTimeOffset nowUtc, CancellationToken ct)
+        public Task ApplyLessonProgressAsync(Guid userId, Guid lessonId, int progressPercent, bool isCompleted, int activeDurationSec, DateTimeOffset nowUtc, string? stateJson, string? lastSectionId, CancellationToken ct)
         {
             AppliedMutationCount++;
+            LastStateJson = stateJson;
+            LastSectionId = lastSectionId;
             return Task.CompletedTask;
         }
 
@@ -57,20 +61,26 @@ public sealed class Wave13OfflineSyncTests
             "es",
             "A1",
             true,
-            [new OfflineLessonPackageDto(lessonA1, Guid.CreateVersion7(), "M1", 1, 1, "l1", "L1", "S1", "T1", "E1", null, 2)]);
+            [new OfflineLessonPackageDto(lessonA1, Guid.CreateVersion7(), "M1", 1, 1, "l1", "L1", "S1", "T1", "E1", null, 2)],
+            Summary: "Starter Spanish summary",
+            CoverUrl: "/images/course-cover-spain.jpg",
+            InstructionLocale: "uk",
+            LevelScale: "CEFR");
 
         repo.Lessons[lessonA1] = new OfflineLessonCheckInfo(lessonA1, courseA1, "A1", true, CurrentRevisionNumber: 2);
         repo.Lessons[lessonB2] = new OfflineLessonCheckInfo(lessonB2, Guid.CreateVersion7(), "B2", true, CurrentRevisionNumber: 1);
 
-        // 1. Manifest checksum is deterministic SHA-256
+        // 1. Manifest checksum is deterministic SHA-256 and preserves course metadata
         var manifest = (OfflineCourseManifestDto)(await handler.GetCourseManifestAsync(userId, courseA1, hasAllLevelsEntitlement: false)).Value!;
         Assert.Equal(64, manifest.ChecksumSha256.Length);
+        Assert.Equal("Starter Spanish summary", manifest.Summary);
+        Assert.Equal("/images/course-cover-spain.jpg", manifest.CoverUrl);
         Assert.Single(manifest.Lessons);
 
-        // 2. First sync applies valid A1 lesson, rejects stale revision, and rejects revoked B2 access
+        // 2. First sync applies valid A1 lesson (with stateJson/lastSectionId), rejects stale revision, and rejects revoked B2 access
         var batch = new OfflineSyncBatchRequest(
         [
-            new OfflineSyncActionItem("evt-001", lessonA1, "lesson_progress", 100, true, 120, ExpectedRevisionNumber: 2, now),
+            new OfflineSyncActionItem("evt-001", lessonA1, "lesson_progress", 100, true, 120, ExpectedRevisionNumber: 2, now, StateJson: "{\"completedSections\":[\"s1\"]}", LastSectionId: "handbook-s1"),
             new OfflineSyncActionItem("evt-stale", lessonA1, "lesson_progress", 100, true, 60, ExpectedRevisionNumber: 1, now),
             new OfflineSyncActionItem("evt-revoked", lessonB2, "lesson_progress", 50, false, 45, ExpectedRevisionNumber: 1, now),
         ]);
@@ -82,6 +92,8 @@ public sealed class Wave13OfflineSyncTests
         Assert.Equal("StaleRevision", res1.Results[1].Status);
         Assert.Equal("RevokedAccess", res1.Results[2].Status);
         Assert.Equal(1, repo.AppliedMutationCount);
+        Assert.Equal("{\"completedSections\":[\"s1\"]}", repo.LastStateJson);
+        Assert.Equal("handbook-s1", repo.LastSectionId);
 
         // 3. Replaying evt-001 returns Duplicate without mutating progress again
         var res2 = (OfflineSyncBatchResponse)(await handler.SyncActionsAsync(
