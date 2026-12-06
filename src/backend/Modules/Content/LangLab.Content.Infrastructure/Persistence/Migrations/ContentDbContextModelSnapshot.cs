@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206142913_AddWave8CmsRevisionsMediaAndContentOps";
+    public override string LastMigrationId => "20261206151636_AddCustomBlockTemplates";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -86,6 +86,58 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("MessageId", "HandlerName");
 
                 b.ToTable("ProcessedMessages", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Authoring.CustomBlockTemplate", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("BlockJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Category")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("IconName")
+                    .IsRequired()
+                    .HasMaxLength(48)
+                    .HasColumnType("nvarchar(48)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<string>("TargetLanguage")
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CreatedAtUtc");
+
+                b.HasIndex("TargetLanguage", "Category");
+
+                b.ToTable("CustomBlockTemplates", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.AchievementDefinition", b =>

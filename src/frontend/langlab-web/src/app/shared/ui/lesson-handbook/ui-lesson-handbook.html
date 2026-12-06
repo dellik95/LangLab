@@ -290,9 +290,130 @@
               @if (block.notes.length > 0) {
                 <div class="rounded-2xl px-4 py-3.5 text-sm leading-relaxed border bg-[var(--color-pastel-lavender)] border-[var(--color-primary)]/20">
                   <div class="flex items-start gap-2.5">
-                    <span class="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">📘</span>
+                    <ll-icon name="book-open" [size]="17" class="text-[var(--color-primary)] mt-0.5 shrink-0" />
                     <p class="text-[var(--color-text-primary)]">{{ block.notes[0] }}</p>
                   </div>
+                </div>
+              }
+
+              <!-- Callout / Tip / Culture / Warning Box -->
+              @if (block.callout; as callout) {
+                <div class="rounded-2xl border p-4 flex items-start gap-3" [class]="calloutClasses(callout.tone)">
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-surface-card)]/90 text-[var(--color-primary)] shadow-2xs">
+                    <ll-icon [name]="calloutIcon(callout.tone)" [size]="18" />
+                  </span>
+                  <div class="space-y-1 min-w-0 flex-1">
+                    @if (callout.title) {
+                      <div class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ callout.title }}</div>
+                    }
+                    <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">{{ callout.body }}</p>
+                  </div>
+                </div>
+              }
+
+              <!-- Media Block (Image / Audio / Video) -->
+              @if (block.media; as media) {
+                @if (media.url) {
+                  <figure class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] overflow-hidden">
+                    @if (media.mediaKind === 'image') {
+                      <img
+                        [src]="media.url"
+                        [alt]="media.altText || media.caption || block.title"
+                        class="w-full max-h-80 object-cover"
+                      />
+                    } @else if (media.mediaKind === 'audio') {
+                      <div class="p-4 flex items-center gap-3">
+                        <ll-icon name="play" [size]="18" class="text-[var(--color-primary)] shrink-0" />
+                        <audio controls [src]="media.url" class="w-full h-10"></audio>
+                      </div>
+                    } @else {
+                      <div class="p-4 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 text-sm font-semibold text-[var(--color-text-primary)]">
+                          <ll-icon name="play" [size]="18" class="text-[var(--color-primary)]" />
+                          <span>{{ media.caption || block.title }}</span>
+                        </div>
+                        <a
+                          [href]="media.url"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-white"
+                        >
+                          <ll-icon name="external-link" [size]="13" />
+                          Open
+                        </a>
+                      </div>
+                    }
+                    @if (media.caption) {
+                      <figcaption class="px-4 py-2.5 text-xs text-[var(--color-text-secondary)] border-t border-[var(--color-border)]">
+                        {{ media.caption }}
+                      </figcaption>
+                    }
+                  </figure>
+                }
+              }
+
+              <!-- Interactive Dialogue / Roleplay Script -->
+              @if (block.dialogue && block.dialogue.length > 0) {
+                <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 space-y-3">
+                  @for (line of block.dialogue; track $index; let dIdx = $index) {
+                    <div
+                      class="flex items-start gap-3"
+                      [class]="dIdx % 2 === 1 ? 'flex-row-reverse text-right' : ''"
+                    >
+                      <span
+                        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-extrabold"
+                        [class]="
+                          dIdx % 2 === 1
+                            ? 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]'
+                            : 'bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                        "
+                        [attr.title]="line.speaker"
+                      >
+                        {{ speakerInitials(line.speaker) }}
+                      </span>
+
+                      <div
+                        class="max-w-[82%] rounded-2xl border px-4 py-3 space-y-1 shadow-2xs"
+                        [class]="
+                          dIdx % 2 === 1
+                            ? 'border-[var(--color-border)] bg-[var(--color-surface-card)]'
+                            : 'border-[var(--color-primary)]/20 bg-[var(--color-pastel-lavender)]'
+                        "
+                      >
+                        <div
+                          class="flex items-center gap-2 text-[11px] font-bold text-[var(--color-text-secondary)]"
+                          [class]="dIdx % 2 === 1 ? 'justify-end' : 'justify-between'"
+                        >
+                          <span>{{ line.speaker }}</span>
+                          @if (speechSupported()) {
+                            <button
+                              type="button"
+                              (click)="speak(line.target)"
+                              [attr.aria-pressed]="isSpeaking(line.target)"
+                              [attr.aria-label]="('lesson.listen' | t) + ': ' + line.target"
+                              class="inline-flex h-6 w-6 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer"
+                            >
+                              <ll-icon [name]="isSpeaking(line.target) ? 'x' : 'play'" [size]="11" />
+                            </button>
+                          }
+                        </div>
+
+                        <div class="text-sm sm:text-base font-bold text-[var(--color-text-primary)]">
+                          <ll-interactive-text
+                            [text]="line.target"
+                            [targetLanguage]="targetLanguage()"
+                            [lessonId]="lessonId()"
+                          />
+                        </div>
+                        @if (line.translation) {
+                          <p class="text-xs text-[var(--color-text-secondary)]">{{ line.translation }}</p>
+                        }
+                        @if (line.note) {
+                          <p class="text-[11px] italic text-[var(--color-primary)] pt-0.5">{{ line.note }}</p>
+                        }
+                      </div>
+                    </div>
+                  }
                 </div>
               }
 
@@ -813,30 +934,29 @@
   <!-- 8. Review Checklists -->
   @if (handbook().reviewLists.length > 0) {
     <section id="handbook-review" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5">
-      <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">
-        📋 {{ 'lesson.reviewChecklistsTitle' | t }}
+      <h2 class="text-xl font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+        <ll-icon name="file-text" [size]="20" class="text-[var(--color-primary)]" />
+        <span>{{ 'lesson.reviewChecklistsTitle' | t }}</span>
       </h2>
       <div class="grid gap-5 md:grid-cols-2">
         @for (list of handbook().reviewLists; track list.title; let lIdx = $index) {
           <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 space-y-3">
             <h3 class="text-sm font-bold text-[var(--color-primary)]">{{ list.title }}</h3>
-            <ul class="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+            <ul class="space-y-2 max-h-72 overflow-y-auto pr-1">
               @for (item of list.items; track $index; let iIdx = $index) {
                 <li>
-                  <label class="flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer">
-                    <input
-                      type="checkbox"
-                      [checked]="isChecklistItemDone(lIdx + ':' + iIdx)"
-                      (change)="toggleChecklistItem(lIdx + ':' + iIdx)"
-                      class="mt-1 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
-                    />
-                    <span [class.line-through]="isChecklistItemDone(lIdx + ':' + iIdx)" [class.opacity-60]="isChecklistItemDone(lIdx + ':' + iIdx)">
+                  <ll-checkbox
+                    size="sm"
+                    [checked]="isChecklistItemDone(lIdx + ':' + iIdx)"
+                    (checkedChange)="toggleChecklistItem(lIdx + ':' + iIdx)"
+                  >
+                    <span class="text-xs sm:text-sm" [class.line-through]="isChecklistItemDone(lIdx + ':' + iIdx)" [class.opacity-60]="isChecklistItemDone(lIdx + ':' + iIdx)">
                       <strong class="text-[var(--color-text-primary)]" [attr.lang]="targetLanguage()">{{ item.term }}</strong>
                       @if (item.meaning) {
                         <span class="text-[var(--color-text-secondary)]"> — {{ item.meaning }}</span>
                       }
                     </span>
-                  </label>
+                  </ll-checkbox>
                 </li>
               }
             </ul>
@@ -853,7 +973,9 @@
       class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5"
     >
       <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-pastel-mint)] text-lg" aria-hidden="true">🚀</span>
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-pastel-mint)] text-[var(--color-success)]" aria-hidden="true">
+          <ll-icon name="rocket" [size]="20" />
+        </span>
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
             {{ mission.title || ('lesson.missionSectionTitle' | t) }}
@@ -875,18 +997,15 @@
           <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
             {{ 'lesson.missionCriteriaTitle' | t }}
           </h3>
-          <ul class="space-y-2">
+          <ul class="space-y-2.5">
             @for (criterion of mission.criteria; track $index; let cIdx = $index) {
               <li>
-                <label class="flex items-start gap-2.5 text-sm text-[var(--color-text-primary)] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    [checked]="isMissionCriterionChecked(cIdx)"
-                    (change)="toggleMissionCriterion(cIdx)"
-                    class="mt-1 rounded border-[var(--color-border)] accent-[var(--color-primary)]"
-                  />
-                  <span>{{ criterion }}</span>
-                </label>
+                <ll-checkbox
+                  size="sm"
+                  [checked]="isMissionCriterionChecked(cIdx)"
+                  (checkedChange)="toggleMissionCriterion(cIdx)"
+                  [label]="criterion"
+                />
               </li>
             }
           </ul>

@@ -21,9 +21,14 @@
     }
 
     @if (sessionStore.canEditContent()) {
-      <ll-link to="/admin/courses" variant="sidebar">
+      <ll-link to="/admin/courses" variant="sidebar" [exact]="true">
         <ll-icon name="book-open" [size]="18" />
         <span>{{ 'nav.adminCourses' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/admin/courses/ai-studio" variant="sidebar">
+        <ll-icon name="sparkles" [size]="18" />
+        <span>{{ 'nav.adminAiCourseStudio' | t }}</span>
       </ll-link>
 
       <ll-link to="/admin/exercises" variant="sidebar">
