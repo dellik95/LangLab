@@ -29,7 +29,8 @@
     "errorConflict": "Запис уже змінено іншим користувачем. Оновіть сторінку та повторіть дію.",
     "errorRateLimited": "Забагато спроб. Зачекайте {{seconds}} с і спробуйте знову.",
     "skipToContent": "Перейти до основного вмісту",
-    "languageSwitcherLabel": "Мова інтерфейсу"
+    "languageSwitcherLabel": "Мова інтерфейсу",
+    "add": "Додати"
   },
   "nav": {
     "home": "Головна",
@@ -65,7 +66,9 @@
     "adminAi": "AI-агенти",
     "adminSettings": "Налаштування системи",
     "tryDemo": "Демо-урок",
-    "adminAiCourseStudio": "AI Студія курсів"
+    "adminAiCourseStudio": "AI Студія курсів",
+    "aiStudyPlan": "План навчання",
+    "aiGenerator": "Генератор вправ"
   },
   "landing": {
     "badge": "Старт з іспанської (ES) · Інтерфейс UK / EN",
@@ -720,7 +723,8 @@
     "modeDesc_errorcorrection": "Знайдіть і виправте граматичну помилку в реченні.",
     "modeDesc_freewriting": "Напишіть власну відповідь і отримайте оцінку AI за рубрикою.",
     "modeDesc_roleplayprompt": "Відповідайте у живій життєвій ситуації з оцінкою AI.",
-    "modeDesc_spokenresponse": "Практикуйте вимову голосом або текстом з оцінкою AI."
+    "modeDesc_spokenresponse": "Практикуйте вимову голосом або текстом з оцінкою AI.",
+    "exercisesUnit": "вправ"
   },
   "path": {
     "title": "Мій шлях навчання",
@@ -1377,5 +1381,27 @@
     "addLineBtn": "Додати репліку",
     "practiceSectionTitle": "Інтерактивна практика",
     "readingWordsLabel": "Слова для тренування читання (через кому)"
+  },
+  "m4": {
+    "categoriesTitle": "Категорії курсів",
+    "categoryNamePlaceholder": "Нова категорія (напр. Подорожі)",
+    "tagsTitle": "Теги контенту",
+    "tagNamePlaceholder": "Новий тег (напр. Діалоги)",
+    "courseTaxonomyTitle": "Прив’язка категорій і тегів до курсів",
+    "localizationTitle": "Локалізація контенту та fallback",
+    "localizationSubtitle": "Редагуйте переклади курсів і уроків для різних локалей інструкцій (uk, en, pl, de). Порожні поля автоматично наслідують базову мову.",
+    "ragWorkflowTitle": "Глибоке пояснення + Практика (RAG)",
+    "ragWorkflowSubtitle": "Двокроковий AI-агент знаходить релевантні опубліковані уроки, дає пояснення з посиланнями на джерела та генерує персональний міні-набір вправ.",
+    "ragWorkflowPlaceholder": "Введіть тему або питання (напр. різниця між ser і estar)",
+    "ragRunWorkflowBtn": "Пояснити і потренувати",
+    "ragCitedSources": "Джерела з уроків LangLab",
+    "ragStep2Ready": "Крок 2 завершено: створено персональний набір вправ",
+    "ragActiveChunksKpi": "Активні фрагменти (RAG)",
+    "ragIndexedLessonsKpi": "Індексовані уроки",
+    "ragArchivedChunksKpi": "Архівні фрагменти",
+    "ragAdminTitle": "Індекс бази знань AI (RAG)",
+    "ragAdminSubtitle": "Синхронізує опубліковані уроки у пошуковий індекс RAG і деактивує архівні ревізії.",
+    "ragReindexBtn": "Переіндексувати уроки",
+    "todayStudyPlanTitle": "Ваш план навчання на сьогодні"
   }
 }

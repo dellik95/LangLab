@@ -1,11 +1,14 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { AiApiService } from '../../core/ai/ai-api.service';
+import { StudyPlanDto, StudyPlanItemDto } from '../../core/ai/ai.models';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { WeeklyActivityDayDto } from '../../core/progress/progress.models';
 import { formatXpCount, StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
-import { UiBadge, UiCard, UiLink, UiStatCard } from '../../shared/ui';
+import { UiBadge, UiCard, UiCheckbox, UiIcon, UiLink, UiStatCard } from '../../shared/ui';
 import { DashboardMistakesCard } from './components/dashboard-mistakes-card';
 
 interface ActivityBarView {
@@ -22,12 +25,24 @@ interface ActivityBarView {
 
 @Component({
   selector: 'll-student-dashboard-page',
-  imports: [DashboardMistakesCard, NgOptimizedImage, RouterLink, TranslatePipe, UiBadge, UiCard, UiLink, UiStatCard],
+  imports: [DashboardMistakesCard, NgOptimizedImage, RouterLink, TranslatePipe, UiBadge, UiCard, UiCheckbox, UiIcon, UiLink, UiStatCard],
   templateUrl: './student-dashboard-page.html',
 })
 export class StudentDashboardPage implements OnInit {
   protected readonly session = inject(SessionStore);
   protected readonly progressStore = inject(StudentProgressStore);
+  private readonly aiApi = inject(AiApiService);
+
+  protected readonly activeStudyPlan = signal<StudyPlanDto | null>(null);
+  protected readonly togglingPlanItemId = signal<string | null>(null);
+
+  protected readonly todayStudyPlanItems = computed<readonly StudyPlanItemDto[]>(() => {
+    const plan = this.activeStudyPlan();
+    if (!plan || plan.items.length === 0) return [];
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const todayMatches = plan.items.filter((i) => i.scheduledDate.startsWith(todayIso));
+    return todayMatches.length > 0 ? todayMatches : plan.items.filter((i) => !i.isCompleted).slice(0, 3);
+  });
 
   protected readonly displayName = computed(() => this.session.user()?.displayName ?? 'LangLab');
   protected readonly activeLanguage = computed(() => this.session.user()?.activeTargetLanguage ?? 'es');
@@ -72,5 +87,33 @@ export class StudentDashboardPage implements OnInit {
 
   ngOnInit(): void {
     void this.progressStore.loadDashboard(this.activeLanguage());
+    void this.loadActiveStudyPlan();
+  }
+
+  private async loadActiveStudyPlan(): Promise<void> {
+    if (!this.session.isAuthenticated()) return;
+    try {
+      const overview = await firstValueFrom(this.aiApi.getCurrentStudyPlan(this.activeLanguage()));
+      this.activeStudyPlan.set(overview.activePlan ?? null);
+    } catch {
+      this.activeStudyPlan.set(null);
+    }
+  }
+
+  protected async togglePlanItem(item: StudyPlanItemDto): Promise<void> {
+    this.togglingPlanItemId.set(item.id);
+    try {
+      const updated = await firstValueFrom(this.aiApi.toggleStudyPlanItem(item.id));
+      this.activeStudyPlan.update((plan) =>
+        plan
+          ? {
+              ...plan,
+              items: plan.items.map((i) => (i.id === updated.id ? updated : i)),
+            }
+          : null,
+      );
+    } finally {
+      this.togglingPlanItemId.set(null);
+    }
   }
 }

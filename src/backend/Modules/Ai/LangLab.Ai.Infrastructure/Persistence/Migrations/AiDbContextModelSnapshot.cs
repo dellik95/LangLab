@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206140459_AddWave7AiOpsVersioningEvalAndLogIndexes";
+    public override string LastMigrationId => "20261206155837_AddWave10RagAndWorkflowRuns";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -200,6 +200,68 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("AgentVersions", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.AgentWorkflowRun", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("BudgetLimitTokens")
+                    .HasColumnType("int");
+
+                b.Property<DateTimeOffset?>("CompletedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("ParentRunId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("RequestId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<string>("StepsJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<int>("TotalTokens")
+                    .HasColumnType("int");
+
+                b.Property<string>("TraceId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("WorkflowKind")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TraceId");
+
+                b.HasIndex("UserId", "CreatedAtUtc");
+
+                b.ToTable("AgentWorkflowRuns", "ai");
             });
 
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.AiConversation", b =>
@@ -683,6 +745,81 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("GenerationJobs", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.KnowledgeChunk", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ContentText")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<Guid>("CourseId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("EmbeddingModel")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<DateTimeOffset>("IndexedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("InstructionLocale")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("bit");
+
+                b.Property<Guid>("LessonId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("LevelCode")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<Guid?>("RevisionId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("TextHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(300)
+                    .HasColumnType("nvarchar(300)");
+
+                b.Property<string>("TokensJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Visibility")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TextHash");
+
+                b.HasIndex("LessonId", "IsActive");
+
+                b.HasIndex("TargetLanguage", "IsActive", "Visibility");
+
+                b.ToTable("KnowledgeChunks", "ai");
             });
 
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.RoleplaySession", b =>
