@@ -51,6 +51,12 @@
     </div>
   </header>
 
+  @if (!paymentsEnabled()) {
+    <div class="max-w-3xl mx-auto">
+      <ll-alert tone="info" [message]="'billing.paymentsDisabledNotice' | t" />
+    </div>
+  }
+
   @if (requestedFeature()) {
     <div class="max-w-3xl mx-auto">
       <ll-alert tone="info" [message]="'pricing.featureLockedBanner' | t" />
@@ -133,13 +139,17 @@
             </ll-checkbox>
           </div>
 
+          @if (!paymentsEnabled()) {
+            <ll-alert tone="warning" [message]="'billing.paymentsDisabledNotice' | t" />
+          }
+
           <div class="flex items-center justify-end gap-3 pt-2">
             <ll-button variant="secondary" (clicked)="closeCheckout()">
               {{ 'common.cancel' | t }}
             </ll-button>
             <ll-button
               variant="primary"
-              [disabled]="!withdrawalWaiverAccepted()"
+              [disabled]="!withdrawalWaiverAccepted() || !paymentsEnabled()"
               [loading]="checkingOut()"
               (clicked)="submitCheckout()"
             >

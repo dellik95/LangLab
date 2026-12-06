@@ -32,6 +32,16 @@ public sealed record SystemStorageSnapshotDto(
     int KnowledgeChunksCount,
     int AuditEntriesCount);
 
+public sealed record SystemAuditEntryDto(
+    Guid Id,
+    Guid? ActorId,
+    Guid? TargetId,
+    string Action,
+    string? OldValueJson,
+    string? NewValueJson,
+    string TraceId,
+    DateTimeOffset CreatedAtUtc);
+
 public static class AdminSystemOpsEndpoints
 {
     public const string HealthRoute = "/api/admin/system/health";
@@ -42,6 +52,7 @@ public static class AdminSystemOpsEndpoints
     public const string SettingByKeyRoute = "/api/admin/system/settings/{key}";
     public const string FeatureFlagsRoute = "/api/admin/system/feature-flags";
     public const string FeatureFlagByKeyRoute = "/api/admin/system/feature-flags/{key}";
+    public const string AuditRoute = "/api/admin/system/audit";
 
     public static IEndpointRouteBuilder MapAdminSystemOpsEndpoints(this IEndpointRouteBuilder app)
     {
@@ -189,6 +200,46 @@ public static class AdminSystemOpsEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .WithTags(ApiTags.AdminAnalytics);
+
+        app.MapGet(AuditRoute, async (
+            string? traceId,
+            string? action,
+            int? limit,
+            IdentityDbContext identityDb,
+            CancellationToken ct) =>
+        {
+            var query = identityDb.AuditEntries.AsNoTracking().AsQueryable();
+            if (!string.IsNullOrWhiteSpace(traceId))
+            {
+                var trimmedTrace = traceId.Trim();
+                query = query.Where(a => a.TraceId.Contains(trimmedTrace));
+            }
+
+            var take = Math.Clamp(limit ?? 50, 1, 200);
+            var rows = await query
+                .OrderByDescending(a => a.CreatedAtUtc)
+                .Take(take)
+                .Select(a => new SystemAuditEntryDto(
+                    a.Id,
+                    a.ActorId,
+                    a.TargetId,
+                    a.Action.ToString(),
+                    a.OldValueJson,
+                    a.NewValueJson,
+                    a.TraceId,
+                    a.CreatedAtUtc))
+                .ToListAsync(ct);
+
+            if (!string.IsNullOrWhiteSpace(action))
+            {
+                var trimmedAction = action.Trim();
+                rows = rows.Where(r => r.Action.Contains(trimmedAction, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+
+            return Results.Ok(rows);
+        })
+        .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
         return app;
