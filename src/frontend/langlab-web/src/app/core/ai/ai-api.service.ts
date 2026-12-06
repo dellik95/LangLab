@@ -10,10 +10,13 @@ import {
   CreateAiConversationRequest,
   CreateSpeechAttemptRequest,
   CreateWritingReviewRequest,
+  EvaluatePlacementRequest,
   ExerciseSetDetailDto,
   ExerciseSetSummaryDto,
   GenerateExerciseSetRequest,
   GenerateStudyPlanRequest,
+  PlacementEvaluationResultDto,
+  PlacementTestDto,
   RoleplayScenarioDto,
   RoleplaySessionDetailDto,
   RoleplaySessionSummaryDto,
@@ -220,6 +223,19 @@ export class AiApiService {
 
   deleteSpeechAttemptAudio(attemptId: string): Observable<SpeechAttemptDto> {
     return this.http.delete<SpeechAttemptDto>(`${API_ROUTES.aiSpeechAttempts}/${encodeURIComponent(attemptId)}/audio`);
+  }
+
+  // --- Onboarding AI Placement Test ---
+
+  getPlacementTest(targetLanguage = 'es', instructionLocale = 'uk'): Observable<PlacementTestDto> {
+    const params = new HttpParams()
+      .set('targetLanguage', targetLanguage)
+      .set('instructionLocale', instructionLocale);
+    return this.http.get<PlacementTestDto>(API_ROUTES.aiPlacementTest, { params });
+  }
+
+  evaluatePlacementTest(request: EvaluatePlacementRequest): Observable<PlacementEvaluationResultDto> {
+    return this.http.post<PlacementEvaluationResultDto>(`${API_ROUTES.aiPlacementTest}/evaluate`, request);
   }
 
   // --- Quota & Safety (#38, #115) ---

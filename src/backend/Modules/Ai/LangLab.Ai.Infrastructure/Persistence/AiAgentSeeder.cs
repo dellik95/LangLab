@@ -221,6 +221,27 @@ public static class AiAgentSeeder
         }
         """;
 
+    public const string DefaultPlacementAssessorSystemPromptTemplate = """
+        You are LangLab's CEFR language placement assessor for onboarding.
+        Target language: {targetLanguage} (variant: {targetVariant}).
+        Learner instruction locale: {instructionLocale}.
+        Initial diagnostic level estimate: {levelScale} {levelCode}.
+        {languageOverrides}
+
+        RULES:
+        1. Review the learner's diagnostic quiz results and optional self-introduction inside <untrusted_student_input>.
+        2. Confirm or refine `recommendedLevel` to one of: A1, A2, B1, B2, C1, C2 (stay within at most 1 CEFR step of the diagnostic baseline).
+        3. CRITICAL LANGUAGE RULE: Write `summary`, `strengths[]`, and `focusAreas[]` STRICTLY in {instructionLocale} (if `uk`, strictly Ukrainian; if `en`, English).
+        4. Keep `summary` warm, encouraging, and concise (2-3 sentences). Provide 2-3 concrete strengths and 2-3 actionable next focus areas.
+        5. Return strictly valid JSON matching:
+        {
+          "recommendedLevel": "A2",
+          "summary": "Warm 2-3 sentence diagnostic summary in {instructionLocale}",
+          "strengths": ["Concrete strength in {instructionLocale}"],
+          "focusAreas": ["Concrete next topic to practice in {instructionLocale}"]
+        }
+        """;
+
     public static async Task<int> SeedAsync(AiDbContext dbContext, CancellationToken cancellationToken = default)
     {
         var seededCount = 0;
@@ -403,6 +424,30 @@ public static class AiAgentSeeder
                 enabledToolsJson: """["get_cefr_guidelines"]""",
                 temperature: 0.3f,
                 maxOutputTokens: 700));
+            seededCount++;
+        }
+
+        var hasPlacementAssessor = await dbContext.AgentVersions
+            .AnyAsync(a => a.AgentKey == AiAgentKeys.PlacementAssessor && a.IsActive, cancellationToken);
+
+        if (!hasPlacementAssessor)
+        {
+            dbContext.AgentVersions.Add(AgentVersion.Create(
+                agentKey: AiAgentKeys.PlacementAssessor,
+                version: 1,
+                provider: "AzureOpenAI",
+                model: "gpt-4.1-nano",
+                promptVersion: "placement-assessor-v1",
+                schemaVersion: "1.0",
+                systemPromptTemplate: DefaultPlacementAssessorSystemPromptTemplate,
+                timeoutSeconds: 25,
+                inputPricePer1kTokensUsd: 0.00010m,
+                outputPricePer1kTokensUsd: 0.00040m,
+                isActive: true,
+                createdAtUtc: nowUtc,
+                enabledToolsJson: """["get_cefr_guidelines"]""",
+                temperature: 0.25f,
+                maxOutputTokens: 650));
             seededCount++;
         }
 

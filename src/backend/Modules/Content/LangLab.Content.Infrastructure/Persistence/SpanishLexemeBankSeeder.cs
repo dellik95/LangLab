@@ -22,12 +22,16 @@ public static class SpanishLexemeBankSeeder
         var existingKeys = await dbContext.Lexemes
             .AsNoTracking()
             .Where(l => l.TargetLanguage == lang)
-            .Select(l => new { l.NormalizedLemma, l.PartOfSpeech })
+            .Select(l => new { l.Id, l.NormalizedLemma, l.PartOfSpeech })
             .ToListAsync(cancellationToken);
 
-        var existingSet = existingKeys
-            .Select(k => $"{k.NormalizedLemma}|{k.PartOfSpeech}")
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var existingByKey = existingKeys
+            .ToDictionary(k => $"{k.NormalizedLemma}|{k.PartOfSpeech}", k => k.Id, StringComparer.OrdinalIgnoreCase);
+
+        var linkedLexemeIds = await dbContext.LessonLexemes
+            .AsNoTracking()
+            .Select(ll => ll.LexemeId)
+            .ToHashSetAsync(cancellationToken);
 
         var lessonsByLevel = await (
             from l in dbContext.Lessons.AsNoTracking()
@@ -45,14 +49,25 @@ public static class SpanishLexemeBankSeeder
 
         var defs = GetSeedLexemes();
         var added = 0;
+        var linked = 0;
 
         for (var i = 0; i < defs.Length; i++)
         {
             var d = defs[i];
             var norm = normalizer.Normalize(d.Lemma);
             var key = $"{norm}|{d.PartOfSpeech}";
-            if (existingSet.Contains(key))
+            var pool = d.LevelCode == "A2" && a2Lessons.Length > 0 ? a2Lessons : a1Lessons;
+
+            if (existingByKey.TryGetValue(key, out var existingLexemeId))
             {
+                if (pool.Length > 0 && !linkedLexemeIds.Contains(existingLexemeId))
+                {
+                    var targetLessonId = pool[i % Math.Min(pool.Length, 4)];
+                    dbContext.LessonLexemes.Add(LessonLexeme.Create(targetLessonId, existingLexemeId, i + 1, d.Example));
+                    linkedLexemeIds.Add(existingLexemeId);
+                    linked++;
+                }
+
                 continue;
             }
 
@@ -65,18 +80,18 @@ public static class SpanishLexemeBankSeeder
             lexeme.UpsertTranslation(DefaultLocales.English, d.En, d.Notes);
             dbContext.Lexemes.Add(lexeme);
 
-            var pool = d.LevelCode == "A2" && a2Lessons.Length > 0 ? a2Lessons : a1Lessons;
             if (pool.Length > 0)
             {
                 var targetLessonId = pool[i % Math.Min(pool.Length, 4)];
                 dbContext.LessonLexemes.Add(LessonLexeme.Create(targetLessonId, lexeme.Id, i + 1, d.Example));
+                linkedLexemeIds.Add(lexeme.Id);
             }
 
-            existingSet.Add(key);
+            existingByKey[key] = lexeme.Id;
             added++;
         }
 
-        if (added > 0)
+        if (added > 0 || linked > 0)
         {
             await dbContext.SaveChangesAsync(cancellationToken);
         }

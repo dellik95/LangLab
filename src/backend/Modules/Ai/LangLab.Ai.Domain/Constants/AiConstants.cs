@@ -15,6 +15,7 @@ public static class AiAgentKeys
     public const string WritingCoach = "writing-coach";
     public const string StudyPlanner = "study-planner";
     public const string SpeakingCoach = "speaking-coach";
+    public const string PlacementAssessor = "placement-assessor";
 }
 
 public static class AiErrorCodes
