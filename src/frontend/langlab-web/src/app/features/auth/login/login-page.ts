@@ -7,16 +7,18 @@ import { AuthApiService } from '../../../core/auth/auth-api.service';
 import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { I18nStore, UiLocale } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { sanitizeLocalReturnUrl, SessionStore } from '../../../core/session/session.store';
-import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField } from '../../../shared/ui';
+import { M4Wave12ApiService } from '../../../core/m4/m4-wave12-api.service';
+import { AuthSessionDto, sanitizeLocalReturnUrl, SessionStore } from '../../../core/session/session.store';
+import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField, UiIcon, UiInput } from '../../../shared/ui';
 
 @Component({
   selector: 'll-login-page',
-  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, UiCheckbox, UiField, UiButton, UiAlert],
+  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, UiCheckbox, UiField, UiButton, UiAlert, UiIcon, UiInput],
   templateUrl: './login-page.html',
 })
 export class LoginPage {
   private readonly authApi = inject(AuthApiService);
+  private readonly mfaApi = inject(M4Wave12ApiService);
   private readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
   private readonly route = inject(ActivatedRoute);
@@ -26,6 +28,8 @@ export class LoginPage {
   protected readonly submitting = signal(false);
   protected readonly formError = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
+  protected readonly mfaChallengeToken = signal<string | null>(null);
+  protected readonly mfaCode = signal('');
 
   protected readonly model = signal({
     email: '',
@@ -83,16 +87,12 @@ export class LoginPage {
         }),
       );
 
-      this.sessionStore.setSession(session);
-      const userLocale: UiLocale =
-        session.user.uiLocale === DEFAULT_LOCALES.en ? DEFAULT_LOCALES.en : DEFAULT_LOCALES.uk;
-      this.i18n.setLocale(userLocale);
+      if (session.mfaRequired && session.mfaChallengeToken) {
+        this.mfaChallengeToken.set(session.mfaChallengeToken);
+        return;
+      }
 
-      const rawReturnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-      const defaultDest = session.user.onboardingCompleted ? '/app' : '/app/onboarding';
-      const destination = sanitizeLocalReturnUrl(rawReturnUrl, defaultDest);
-
-      await this.router.navigateByUrl(destination);
+      await this.completeLoginSession(session);
     } catch (error: unknown) {
       if (isApiError(error)) {
         this.traceId.set(error.traceId);
@@ -113,5 +113,40 @@ export class LoginPage {
     } finally {
       this.submitting.set(false);
     }
+  }
+
+  protected async onVerifyMfa(event: Event): Promise<void> {
+    event.preventDefault();
+    const token = this.mfaChallengeToken();
+    if (!token || !this.mfaCode().trim() || this.submitting()) return;
+
+    this.submitting.set(true);
+    this.formError.set(null);
+    try {
+      const session = await firstValueFrom(this.mfaApi.verifyMfaLogin(token, this.mfaCode().trim()));
+      await this.completeLoginSession(session);
+    } catch (error: unknown) {
+      if (isApiError(error)) {
+        this.traceId.set(error.traceId);
+        this.formError.set(error.detail || this.i18n.translate('auth.invalidCredentials'));
+      } else {
+        this.formError.set(this.i18n.translate('common.errorGeneric'));
+      }
+    } finally {
+      this.submitting.set(false);
+    }
+  }
+
+  private async completeLoginSession(session: AuthSessionDto): Promise<void> {
+    this.sessionStore.setSession(session);
+    const userLocale: UiLocale =
+      session.user.uiLocale === DEFAULT_LOCALES.en ? DEFAULT_LOCALES.en : DEFAULT_LOCALES.uk;
+    this.i18n.setLocale(userLocale);
+
+    const rawReturnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    const defaultDest = session.user.onboardingCompleted ? '/app' : '/app/onboarding';
+    const destination = sanitizeLocalReturnUrl(rawReturnUrl, defaultDest);
+
+    await this.router.navigateByUrl(destination);
   }
 }

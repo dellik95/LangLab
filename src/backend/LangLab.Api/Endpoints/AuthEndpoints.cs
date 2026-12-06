@@ -111,6 +111,11 @@ public static class AuthEndpoints
             var outcome = await handler.HandleAsync(request, deviceInfo, ct, rawIp);
             return outcome.ToHttpResult(httpContext, pair =>
             {
+                if (pair.MfaRequired)
+                {
+                    return Results.Ok(new AuthSessionResponse(string.Empty, pair.AccessTokenExpiresAtUtc, pair.User, MfaRequired: true, MfaChallengeToken: pair.MfaChallengeToken));
+                }
+
                 AppendRefreshCookie(httpContext, pair.RawRefreshToken, pair.RefreshTokenExpiresAtUtc);
                 return Results.Ok(new AuthSessionResponse(pair.AccessToken, pair.AccessTokenExpiresAtUtc, pair.User));
             });
@@ -134,6 +139,11 @@ public static class AuthEndpoints
             var outcome = await handler.HandleAsync(rawToken, deviceInfo, ct, rawIp);
             return outcome.ToHttpResult(httpContext, pair =>
             {
+                if (pair.MfaRequired)
+                {
+                    return Results.Ok(new AuthSessionResponse(string.Empty, pair.AccessTokenExpiresAtUtc, pair.User, MfaRequired: true, MfaChallengeToken: pair.MfaChallengeToken));
+                }
+
                 AppendRefreshCookie(httpContext, pair.RawRefreshToken, pair.RefreshTokenExpiresAtUtc);
                 return Results.Ok(new AuthSessionResponse(pair.AccessToken, pair.AccessTokenExpiresAtUtc, pair.User));
             });
