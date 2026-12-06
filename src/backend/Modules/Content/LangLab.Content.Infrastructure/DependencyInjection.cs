@@ -4,7 +4,10 @@ using LangLab.Content.Application;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
 using LangLab.Content.Application.Exercises;
+using LangLab.Content.Application.Gamification;
+using LangLab.Content.Application.Grammar;
 using LangLab.Content.Application.Mistakes;
+using LangLab.Content.Application.Placement;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary;
 using LangLab.Content.Contracts;
@@ -38,6 +41,9 @@ public static class DependencyInjection
         services.AddScoped<IExerciseRepository, ExerciseRepository>();
         services.AddScoped<IMistakeRepository, MistakeRepository>();
         services.AddScoped<IVocabularyRepository, VocabularyRepository>();
+        services.AddScoped<IGrammarRepository, GrammarRepository>();
+        services.AddScoped<IGamificationRepository, GamificationRepository>();
+        services.AddScoped<IPlacementRepository, PlacementRepository>();
         services.AddScoped<IDataRetentionHandler, ContentDataRetentionHandler>();
 
         var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);

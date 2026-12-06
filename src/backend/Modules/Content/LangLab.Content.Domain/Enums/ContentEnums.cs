@@ -43,7 +43,21 @@ public enum ExerciseType
     TrueFalse = 2,
     WordOrder = 3,
     Matching = 4,
-    Translation = 5
+    Translation = 5,
+    Conjugation = 6,
+    Dictation = 7,
+    ReadingComprehension = 8,
+    ErrorCorrection = 9,
+    FreeWriting = 10,
+    RoleplayPrompt = 11,
+    SpokenResponse = 12
+}
+
+public enum PlacementAttemptStatus
+{
+    InProgress = 0,
+    Completed = 1,
+    Abandoned = 2
 }
 
 public enum ExerciseDifficulty

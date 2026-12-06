@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LangLab.Ai.Contracts;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
@@ -15,7 +16,8 @@ public sealed class PracticeSessionHandler(
     ExerciseGradingService gradingService,
     StudentProgressHandler progressHandler,
     TimeProvider? timeProvider = null,
-    IMistakeRepository? mistakeRepository = null)
+    IMistakeRepository? mistakeRepository = null,
+    IAiExerciseGrader? aiExerciseGrader = null)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
@@ -393,25 +395,107 @@ public sealed class PracticeSessionHandler(
         }
 
         var promptSnapshot = JsonSerializer.Deserialize<StoredPromptSnapshot>(item.PromptSnapshotJson, JsonOptions);
-        var gradeOutcome = gradingService.Grade(
-            item.ExerciseType,
-            session.TargetLanguage.Value,
-            item.AccentPolicy,
-            promptSnapshot?.Direction,
-            item.AnswerKeySnapshotJson,
-            promptSnapshot?.Explanation ?? string.Empty,
-            request.Answer,
-            request.UsedHint);
+        var nowUtc = _timeProvider.GetUtcNow();
+        var submittedJson = request.Answer.GetRawText();
 
-        if (gradeOutcome.Value is DomainFailure failure)
+        GradeResultDto grade;
+        if (IsAiGradedType(item.ExerciseType))
         {
-            return failure;
+            if (aiExerciseGrader is null)
+            {
+                grade = new GradeResultDto(
+                    IsCorrect: false,
+                    Score: 0.0,
+                    MaxScore: 1.0,
+                    AccentWarning: false,
+                    UsedHint: request.UsedHint,
+                    CanonicalAnswer: string.Empty,
+                    AcceptableAnswers: [],
+                    Explanation: "AI grading service is not configured. Your draft has been saved.",
+                    ItemFeedback: [],
+                    GradeStatus: "ProviderUnavailable");
+            }
+            else
+            {
+                var aiRes = await aiExerciseGrader.GradeAsync(
+                    new AiExerciseGradeRequest(
+                        UserId: userId,
+                        ExerciseType: item.ExerciseType.ToString(),
+                        TargetLanguage: session.TargetLanguage.Value,
+                        InstructionLocale: promptSnapshot?.InstructionLocale ?? DefaultLocales.Ukrainian,
+                        LevelCode: promptSnapshot?.LevelCode ?? "A1",
+                        Prompt: promptSnapshot?.Prompt ?? string.Empty,
+                        PayloadJson: promptSnapshot?.Payload.GetRawText() ?? "{}",
+                        AnswerKeyJson: item.AnswerKeySnapshotJson,
+                        SubmittedAnswerJson: submittedJson,
+                        UsedHint: request.UsedHint,
+                        TraceId: trimmedReqId),
+                    cancellationToken);
+
+                var adjustedScore = request.UsedHint && aiRes.Score > 0 && aiRes.GradeStatus == "Graded"
+                    ? Math.Round(aiRes.Score * ExerciseLimits.HintScoreMultiplier, 2, MidpointRounding.AwayFromZero)
+                    : aiRes.Score;
+
+                grade = new GradeResultDto(
+                    IsCorrect: aiRes.IsCorrect,
+                    Score: adjustedScore,
+                    MaxScore: aiRes.MaxScore,
+                    AccentWarning: false,
+                    UsedHint: request.UsedHint,
+                    CanonicalAnswer: aiRes.CanonicalAnswer,
+                    AcceptableAnswers: string.IsNullOrWhiteSpace(aiRes.CanonicalAnswer) ? [] : [aiRes.CanonicalAnswer],
+                    Explanation: aiRes.Explanation,
+                    ItemFeedback: [],
+                    GradeStatus: aiRes.GradeStatus,
+                    RubricSummary: aiRes.RubricSummary,
+                    Suggestions: aiRes.Suggestions,
+                    RubricFeedback: aiRes.RubricFeedback
+                        .Select(r => new GradeRubricCriterionDto(r.Name, r.Score, r.MaxScore, r.Comment))
+                        .ToArray(),
+                    Transcript: aiRes.Transcript);
+            }
+
+            if (string.Equals(grade.GradeStatus, "ProviderUnavailable", StringComparison.OrdinalIgnoreCase))
+            {
+                var unavailableFeedbackJson = JsonSerializer.Serialize(grade, JsonOptions);
+                item.RecordProviderUnavailable(submittedJson, unavailableFeedbackJson);
+                session.Touch(nowUtc);
+                await repository.SaveChangesAsync(cancellationToken);
+
+                var currentItems = session.Items.OrderBy(i => i.Position).ToArray();
+                var answeredNow = currentItems.Count(i => i.IsAnswered);
+                return new SubmitSessionAnswerResponse(
+                    session.Id,
+                    item.Id,
+                    grade,
+                    answeredNow,
+                    session.TotalItems,
+                    FindNextUnansweredIndex(currentItems),
+                    answeredNow >= session.TotalItems,
+                    DuplicateRequest: false);
+            }
+        }
+        else
+        {
+            var gradeOutcome = gradingService.Grade(
+                item.ExerciseType,
+                session.TargetLanguage.Value,
+                item.AccentPolicy,
+                promptSnapshot?.Direction,
+                item.AnswerKeySnapshotJson,
+                promptSnapshot?.Explanation ?? string.Empty,
+                request.Answer,
+                request.UsedHint);
+
+            if (gradeOutcome.Value is DomainFailure failure)
+            {
+                return failure;
+            }
+
+            grade = (GradeResultDto)gradeOutcome.Value;
         }
 
-        var grade = (GradeResultDto)gradeOutcome.Value;
-        var nowUtc = _timeProvider.GetUtcNow();
         var feedbackJson = JsonSerializer.Serialize(grade, JsonOptions);
-        var submittedJson = request.Answer.GetRawText();
 
         var attempt = ExerciseAttempt.Create(
             session.Id,
@@ -488,6 +572,84 @@ public sealed class PracticeSessionHandler(
             nextIndex,
             answeredCount >= session.TotalItems,
             DuplicateRequest: false);
+    }
+
+    public async Task<Outcome<SkipSessionItemResponse>> SkipItemAsync(
+        Guid userId,
+        Guid sessionId,
+        SkipSessionItemRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var session = await repository.FindSessionByIdWithDetailsAsync(sessionId, cancellationToken);
+        if (session is null)
+        {
+            return (DomainFailure)new NotFoundFailure(ContentErrorCodes.SessionNotFound, "Practice session not found.");
+        }
+
+        if (session.UserId != userId)
+        {
+            return (DomainFailure)new ForbiddenFailure(ContentErrorCodes.SessionForbidden, "You do not have access to this practice session.");
+        }
+
+        if (session.Status != ExerciseSessionStatus.InProgress)
+        {
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.SessionAlreadyCompleted, "This practice session is no longer active.");
+        }
+
+        var item = session.Items.SingleOrDefault(i => i.Id == request.SessionItemId);
+        if (item is null)
+        {
+            return (DomainFailure)new NotFoundFailure(ContentErrorCodes.ExerciseNotFound, "Session item not found.");
+        }
+
+        var nowUtc = _timeProvider.GetUtcNow();
+        item.MarkSkipped();
+        session.Touch(nowUtc);
+        await repository.SaveChangesAsync(cancellationToken);
+
+        var ordered = session.Items.OrderBy(i => i.Position).ToArray();
+        var answered = ordered.Count(i => i.IsAnswered);
+        var nextIndex = FindNextUnansweredIndex(ordered);
+
+        return new SkipSessionItemResponse(
+            session.Id,
+            item.Id,
+            answered,
+            session.TotalItems,
+            nextIndex,
+            answered >= session.TotalItems);
+    }
+
+    public async Task<Outcome<DictationTranscriptDto>> GetDictationAudioSourceAsync(
+        Guid userId,
+        Guid sessionId,
+        Guid itemId,
+        CancellationToken cancellationToken = default)
+    {
+        var session = await repository.FindSessionByIdWithDetailsAsync(sessionId, cancellationToken);
+        if (session is null)
+        {
+            return (DomainFailure)new NotFoundFailure(ContentErrorCodes.SessionNotFound, "Practice session not found.");
+        }
+
+        if (session.UserId != userId)
+        {
+            return (DomainFailure)new ForbiddenFailure(ContentErrorCodes.SessionForbidden, "You do not have access to this practice session.");
+        }
+
+        var item = session.Items.SingleOrDefault(i => i.Id == itemId);
+        if (item is null)
+        {
+            return (DomainFailure)new NotFoundFailure(ContentErrorCodes.ExerciseNotFound, "Session item not found.");
+        }
+
+        var audioText = ExtractDictationText(item.AnswerKeySnapshotJson);
+        if (string.IsNullOrWhiteSpace(audioText))
+        {
+            return (DomainFailure)new NotFoundFailure(ContentErrorCodes.AudioAssetNotFound, "No audio text available for this exercise item.");
+        }
+
+        return new DictationTranscriptDto(item.Id, audioText, session.TargetLanguage.Value);
     }
 
     public async Task<Outcome<CompleteSessionResponse>> CompleteSessionAsync(
@@ -667,6 +829,10 @@ public sealed class PracticeSessionHandler(
         var itemDtos = ordered.Select(item =>
         {
             var snap = JsonSerializer.Deserialize<StoredPromptSnapshot>(item.PromptSnapshotJson, JsonOptions)!;
+            var safePayload = snap.Type == ExerciseType.Dictation
+                ? SanitizeDictationPayload(snap.Payload)
+                : snap.Payload;
+
             var publicPrompt = new PublicExercisePromptDto(
                 snap.ExerciseId,
                 snap.Version,
@@ -681,12 +847,13 @@ public sealed class PracticeSessionHandler(
                 snap.Prompt,
                 !string.IsNullOrWhiteSpace(snap.Hint),
                 snap.Hint,
-                snap.Payload);
+                safePayload);
 
             var feedback = string.IsNullOrWhiteSpace(item.LastFeedbackJson)
                 ? null
                 : JsonSerializer.Deserialize<GradeResultDto>(item.LastFeedbackJson, JsonOptions);
 
+            var isDictation = item.ExerciseType == ExerciseType.Dictation;
             return new ExerciseSessionItemDto(
                 item.Id,
                 item.ExerciseId,
@@ -698,7 +865,12 @@ public sealed class PracticeSessionHandler(
                 item.Score,
                 item.UsedHint,
                 item.AccentWarning,
-                feedback);
+                feedback,
+                item.IsSkipped,
+                item.GradeStatus,
+                item.DraftAnswerJson,
+                AudioUrl: isDictation ? $"/api/exercise-sessions/{session.Id}/items/{item.Id}/audio" : null,
+                HasTranscript: isDictation);
         }).ToArray();
 
         var answered = itemDtos.Count(i => i.IsAnswered);
@@ -755,6 +927,61 @@ public sealed class PracticeSessionHandler(
 
     private static string NormalizeLanguage(string? language) =>
         string.IsNullOrWhiteSpace(language) ? DefaultLocales.Spanish : language.Trim().ToLowerInvariant();
+
+    private static bool IsAiGradedType(ExerciseType type) =>
+        type is ExerciseType.FreeWriting or ExerciseType.RoleplayPrompt or ExerciseType.SpokenResponse;
+
+    private static string? ExtractDictationText(string answerKeyJson)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(string.IsNullOrWhiteSpace(answerKeyJson) ? "{}" : answerKeyJson);
+            var root = doc.RootElement;
+            if (root.TryGetProperty("audioText", out var at) && at.ValueKind == JsonValueKind.String)
+            {
+                var val = at.GetString()?.Trim();
+                if (!string.IsNullOrWhiteSpace(val)) return val;
+            }
+
+            if (root.TryGetProperty("acceptedAnswers", out var arr) && arr.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var el in arr.EnumerateArray())
+                {
+                    if (el.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(el.GetString()))
+                    {
+                        return el.GetString()!.Trim();
+                    }
+                }
+            }
+        }
+        catch (JsonException) { }
+
+        return null;
+    }
+
+    private static JsonElement SanitizeDictationPayload(JsonElement payload)
+    {
+        if (payload.ValueKind != JsonValueKind.Object)
+        {
+            return payload;
+        }
+
+        var filtered = new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase);
+        foreach (var prop in payload.EnumerateObject())
+        {
+            if (prop.Name.Equals("audioText", StringComparison.OrdinalIgnoreCase) ||
+                prop.Name.Equals("transcript", StringComparison.OrdinalIgnoreCase) ||
+                prop.Name.Equals("answer", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            filtered[prop.Name] = prop.Value.Clone();
+        }
+
+        using var doc = JsonDocument.Parse(JsonSerializer.Serialize(filtered, JsonOptions));
+        return doc.RootElement.Clone();
+    }
 
     private static string? ExtractSubmittedPreview(JsonElement answer) =>
         answer.ValueKind switch

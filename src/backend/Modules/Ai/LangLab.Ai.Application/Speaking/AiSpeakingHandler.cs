@@ -7,6 +7,7 @@ using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.Content.Contracts;
 
 namespace LangLab.Ai.Application.Speaking;
 
@@ -25,7 +26,8 @@ public sealed record SpeechAudioPayload(
 public sealed class AiSpeakingHandler(
     IAgentRunner agentRunner,
     ISpeechAttemptRepository repository,
-    IClock clock)
+    IClock clock,
+    ILanguageRegistryReader? languageRegistry = null)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -172,13 +174,20 @@ public sealed class AiSpeakingHandler(
         }
 
         var targetLang = string.IsNullOrWhiteSpace(request.TargetLanguage) ? "es" : request.TargetLanguage.Trim().ToLowerInvariant();
-        if (!string.Equals(targetLang, "es", StringComparison.OrdinalIgnoreCase))
+        var langProfile = languageRegistry is not null
+            ? await languageRegistry.FindActiveByCodeAsync(targetLang, cancellationToken)
+            : null;
+
+        if (langProfile is null && !string.Equals(targetLang, "es", StringComparison.OrdinalIgnoreCase))
         {
             return (DomainFailure)ValidationFailure.ForField(
                 "targetLanguage",
                 $"Unsupported target language '{targetLang}'.",
                 AiErrorCodes.InvalidLanguagePair);
         }
+
+        var targetVariant = langProfile?.SttLocale ?? langProfile?.DefaultVariant ?? "es-ES";
+        var levelScale = langProfile?.LevelScale ?? "CEFR";
 
         var locale = string.Equals(request.InstructionLocale?.Trim(), "en", StringComparison.OrdinalIgnoreCase) ? "en" : "uk";
         var levelCode = (request.LevelCode ?? "A1").Trim().ToUpperInvariant();
@@ -200,9 +209,9 @@ public sealed class AiSpeakingHandler(
 
         var promptParams = new PromptRenderParameters(
             TargetLanguage: targetLang,
-            TargetVariant: "es-ES",
+            TargetVariant: targetVariant,
             InstructionLocale: locale,
-            LevelScale: "CEFR",
+            LevelScale: levelScale,
             LevelCode: levelCode);
 
         var runOutcome = await agentRunner.RunStructuredAsync<SpeakingCoachAgentOutput>(
