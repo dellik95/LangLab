@@ -10,6 +10,15 @@ public sealed class EfMfaSecurityRepository(IdentityDbContext db) : IMfaSecurity
     public Task<User?> FindUserAsync(Guid userId, CancellationToken ct) =>
         db.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);
 
+    public Task<User?> FindUserByNormalizedEmailAsync(string normalizedEmail, CancellationToken ct) =>
+        db.Users.FirstOrDefaultAsync(u => u.NormalizedEmail == normalizedEmail, ct);
+
+    public async Task AddVerifiedExternalUserAsync(User user, Guid studentRoleId, CancellationToken ct)
+    {
+        await db.Users.AddAsync(user, ct);
+        await db.RoleAssignments.AddAsync(RoleAssignment.Create(user.Id, studentRoleId, Domain.Enums.RoleScopeType.Global, null), ct);
+    }
+
     public Task<MfaCredential?> FindMfaCredentialAsync(Guid userId, CancellationToken ct) =>
         db.MfaCredentials.FirstOrDefaultAsync(m => m.UserId == userId, ct);
 

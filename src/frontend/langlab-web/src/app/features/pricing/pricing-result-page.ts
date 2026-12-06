@@ -86,8 +86,15 @@ export class PricingResultPage implements OnInit {
     const isDev = this.route.snapshot.queryParamMap.get('dev') === '1';
 
     try {
-      if (sessionId && isDev) {
-        await firstValueFrom(this.billingApi.completeDevCheckout(sessionId));
+      if (isDev) {
+        this.errorMessage.set('Dev checkout completion is disabled.');
+        this.status.set('error');
+        return;
+      }
+      if (!sessionId) {
+        this.errorMessage.set('Missing Stripe checkout session reference.');
+        this.status.set('error');
+        return;
       }
       if (this.sessionStore.isAuthenticated()) {
         try {

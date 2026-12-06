@@ -214,6 +214,57 @@ import {
           </p>
         }
       }
+      <!-- TAB 5: IMMUTABLE AUDIT LOG & INCIDENT TRACE LOOKUP (#7) -->
+      @if (activeTab() === 'audit') {
+        <ll-card>
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="shield" [size]="17" class="text-[var(--color-primary)]" />
+                {{ 'm4.auditLogTitle' | t }}
+              </h2>
+              <div class="w-full sm:w-72">
+                <ll-input
+                  size="sm"
+                  icon="search"
+                  [(value)]="auditTraceFilter"
+                  [placeholder]="'m4.auditTracePlaceholder' | t"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              @for (entry of auditEntries(); track entry.id) {
+                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 text-xs space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <ll-badge tone="primary">{{ entry.action }}</ll-badge>
+                      <span class="font-mono text-[11px] text-[var(--color-text-secondary)]">trace: {{ entry.traceId }}</span>
+                    </div>
+                    <span class="text-[11px] text-[var(--color-text-muted)]">{{ entry.createdAtUtc | date: 'short' }}</span>
+                  </div>
+                  @if (entry.oldValueJson || entry.newValueJson) {
+                    <div class="grid gap-2 sm:grid-cols-2 font-mono text-[11px]">
+                      @if (entry.oldValueJson) {
+                        <div class="rounded-lg bg-[var(--color-surface-card)] border border-[var(--color-border)] p-2 break-all">
+                          <span class="font-bold text-[var(--color-text-muted)]">OLD: </span>{{ entry.oldValueJson }}
+                        </div>
+                      }
+                      @if (entry.newValueJson) {
+                        <div class="rounded-lg bg-[var(--color-surface-card)] border border-[var(--color-border)] p-2 break-all">
+                          <span class="font-bold text-[var(--color-primary)]">NEW: </span>{{ entry.newValueJson }}
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              } @empty {
+                <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">{{ 'common.noResults' | t }}</p>
+              }
+            </div>
+          </div>
+        </ll-card>
+      }
     </section>
   `,
 })
@@ -221,6 +272,7 @@ export class AdminSystemOpsPage {
   private readonly api = inject(M4Wave12ApiService);
 
   protected readonly activeTab = signal('health');
+  protected readonly auditTraceFilter = signal('');
   protected readonly busy = signal(false);
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
@@ -230,6 +282,7 @@ export class AdminSystemOpsPage {
     { id: 'health', label: 'Залежності', iconName: 'activity' },
     { id: 'jobs', label: 'Фонові завдання', iconName: 'cpu' },
     { id: 'config', label: 'Фіче-флаги і налаштування', iconName: 'sliders' },
+    { id: 'audit', label: 'Аудит і TraceId', iconName: 'shield' },
     { id: 'storage', label: 'Сховище', iconName: 'folder' },
   ];
 
@@ -238,12 +291,17 @@ export class AdminSystemOpsPage {
   private readonly jobsResource = resource({ loader: () => firstValueFrom(this.api.listSystemJobs(30)) });
   private readonly flagsResource = resource({ loader: () => firstValueFrom(this.api.listFeatureFlags()) });
   private readonly settingsResource = resource({ loader: () => firstValueFrom(this.api.listSystemSettings()) });
+  private readonly auditResource = resource({
+    params: () => this.auditTraceFilter(),
+    loader: ({ params }) => firstValueFrom(this.api.listSystemAudit(params, 50)),
+  });
 
   protected readonly health = computed(() => this.healthResource.value() ?? null);
   protected readonly storage = computed(() => this.storageResource.value() ?? null);
   protected readonly jobs = computed(() => this.jobsResource.value() ?? []);
   protected readonly flags = computed(() => this.flagsResource.value() ?? []);
   protected readonly settings = computed(() => this.settingsResource.value() ?? []);
+  protected readonly auditEntries = computed(() => this.auditResource.value() ?? []);
 
   protected reloadAll(): void {
     this.healthResource.reload();
@@ -251,6 +309,7 @@ export class AdminSystemOpsPage {
     this.jobsResource.reload();
     this.flagsResource.reload();
     this.settingsResource.reload();
+    this.auditResource.reload();
   }
 
   protected settingDraftValue(s: SystemSettingDto): string {
