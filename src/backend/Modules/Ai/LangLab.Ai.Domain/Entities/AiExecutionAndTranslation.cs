@@ -128,6 +128,9 @@ public sealed class AiSafetyReport : Entity<Guid>
     public string Reason { get; private set; } = string.Empty;
     public string? Snippet { get; private set; }
     public AiSafetyReportStatus Status { get; private set; }
+    public string? ResolutionNote { get; private set; }
+    public Guid? ReviewedBy { get; private set; }
+    public DateTimeOffset? ReviewedAtUtc { get; private set; }
     public DateTimeOffset CreatedAtUtc { get; private set; }
 
     private AiSafetyReport() { }
@@ -151,5 +154,17 @@ public sealed class AiSafetyReport : Entity<Guid>
             Status = AiSafetyReportStatus.Open,
             CreatedAtUtc = createdAtUtc
         };
+    }
+
+    public void UpdateStatus(
+        AiSafetyReportStatus status,
+        string? resolutionNote,
+        Guid? reviewedBy,
+        DateTimeOffset reviewedAtUtc)
+    {
+        Status = status;
+        ResolutionNote = string.IsNullOrWhiteSpace(resolutionNote) ? null : resolutionNote.Trim();
+        ReviewedBy = reviewedBy;
+        ReviewedAtUtc = reviewedAtUtc;
     }
 }

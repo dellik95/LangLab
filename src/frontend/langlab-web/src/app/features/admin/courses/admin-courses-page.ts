@@ -1,6 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
-import { disabled, form, FormField, readonly, required } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
@@ -18,9 +17,14 @@ import {
   UiConfirmDialog,
   UiDataTable,
   UiField,
+  UiIcon,
+  UiInput,
   UiPageHeader,
   UiPillFilter,
+  UiSelect,
+  UiSelectOption,
   UiStatCard,
+  UiTextarea,
 } from '../../../shared/ui';
 import {
   AdminCoursesApiService,
@@ -44,7 +48,6 @@ interface CourseFormModel {
 @Component({
   selector: 'll-admin-courses-page',
   imports: [
-    FormField,
     NgOptimizedImage,
     RouterLink,
     TranslatePipe,
@@ -55,9 +58,13 @@ interface CourseFormModel {
     UiConfirmDialog,
     UiDataTable,
     UiField,
+    UiIcon,
+    UiInput,
     UiPageHeader,
     UiPillFilter,
+    UiSelect,
     UiStatCard,
+    UiTextarea,
   ],
   templateUrl: './admin-courses-page.html',
 })
@@ -89,21 +96,30 @@ export class AdminCoursesPage {
     summary: '',
   });
 
-  protected readonly courseForm = form(this.formModel, (schema) => {
-    required(schema.slug);
-    required(schema.title);
-    required(schema.targetLanguage);
-    required(schema.levelCode);
-    readonly(schema.slug, () => this.editingCourse() !== null);
-    disabled(schema.targetLanguage, () => this.editingCourse() !== null);
-  });
-
   protected readonly statusOptions = computed<readonly PillOption[]>(() => [
     { value: '', label: this.i18n.translate('common.all') },
     { value: 'Draft', label: this.i18n.translate('admin.statusDraft') },
     { value: 'Published', label: this.i18n.translate('admin.statusPublished') },
     { value: 'Archived', label: this.i18n.translate('admin.statusArchived') },
   ]);
+
+  protected readonly languageSelectOptions = computed<readonly UiSelectOption[]>(() => {
+    const langs = this.languageStore.languages();
+    if (langs.length === 0) {
+      return [{ value: 'es', label: 'Español (es)' }];
+    }
+    return langs.map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` }));
+  });
+
+  protected readonly levelSelectOptions: readonly UiSelectOption[] = CEFR_LEVELS.map((level) => ({
+    value: level,
+    label: `CEFR ${level}`,
+  }));
+
+  protected readonly instructionLocaleOptions: readonly UiSelectOption[] = [
+    { value: 'uk', label: 'Українська (uk)' },
+    { value: 'en', label: 'English (en)' },
+  ];
 
   protected readonly coursesResource = resource({
     params: () => ({
@@ -124,9 +140,13 @@ export class AdminCoursesPage {
   protected readonly draftCount = computed(() => this.items().filter((c) => c.status === 'Draft').length);
   protected readonly archivedCount = computed(() => this.items().filter((c) => c.status === 'Archived').length);
 
-  protected onSearchInput(event: Event): void {
-    this.searchText.set((event.target as HTMLInputElement).value);
+  protected onSearchChange(next: string): void {
+    this.searchText.set(next);
     this.page.set(1);
+  }
+
+  protected updateField<K extends keyof CourseFormModel>(field: K, value: CourseFormModel[K]): void {
+    this.formModel.update((prev) => ({ ...prev, [field]: value }));
   }
 
   protected onStatusChange(next: string): void {

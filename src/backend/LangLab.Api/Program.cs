@@ -127,6 +127,7 @@ app.MapProfileEndpoints();
 app.MapPrivacyEndpoints();
 app.MapAdminUserEndpoints();
 app.MapAdminAnalyticsEndpoints();
+app.MapAdminAiEndpoints();
 app.MapAdminCourseEndpoints();
 app.MapAdminModuleEndpoints();
 app.MapAdminLessonEndpoints();
