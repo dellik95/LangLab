@@ -1,6 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { form, FormField, required } from '@angular/forms/signals';
+import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApiErrorKind, isApiError } from '../../core/api/api-error.model';
 import { I18nStore, UiLocale } from '../../core/i18n/i18n.store';
@@ -19,14 +19,20 @@ import {
   UiButton,
   UiCard,
   UiField,
+  UiIcon,
+  UiInput,
   UiLink,
   UiPageHeader,
+  UiSelect,
+  UiSelectOption,
   UiStatCard,
   UiStateBox,
   UiTabItem,
   UiTabs,
   UserAvatar,
 } from '../../shared/ui';
+import { ProfileBillingTab } from './components/profile-billing-tab';
+import { ProfileNotificationsTab } from './components/profile-notifications-tab';
 import { ProfilePrivacyTab } from './components/profile-privacy-tab';
 import { ProfileSecurityTab } from './components/profile-security-tab';
 
@@ -39,12 +45,7 @@ interface ProfileFormModel {
   readonly dailyMinutes: number;
 }
 
-interface TimezoneOption {
-  readonly value: string;
-  readonly label: string;
-}
-
-const COMMON_TIMEZONES: readonly TimezoneOption[] = [
+const COMMON_TIMEZONES: readonly UiSelectOption[] = [
   { value: 'Europe/Kyiv', label: '(UTC+02:00) Europe/Kyiv' },
   { value: 'Europe/Madrid', label: '(UTC+01:00) Europe/Madrid' },
   { value: 'Europe/Warsaw', label: '(UTC+01:00) Europe/Warsaw' },
@@ -68,11 +69,14 @@ const COMMON_TIMEZONES: readonly TimezoneOption[] = [
   { value: 'Asia/Tokyo', label: '(UTC+09:00) Asia/Tokyo' },
 ];
 
+const VALID_TABS = new Set(['account', 'learning', 'billing', 'notifications', 'security', 'privacy']);
+
 @Component({
   selector: 'll-profile-page',
   imports: [
-    FormField,
     NgOptimizedImage,
+    ProfileBillingTab,
+    ProfileNotificationsTab,
     ProfilePrivacyTab,
     ProfileSecurityTab,
     TranslatePipe,
@@ -81,8 +85,11 @@ const COMMON_TIMEZONES: readonly TimezoneOption[] = [
     UiButton,
     UiCard,
     UiField,
+    UiIcon,
+    UiInput,
     UiLink,
     UiPageHeader,
+    UiSelect,
     UiStatCard,
     UiStateBox,
     UiTabs,
@@ -91,22 +98,43 @@ const COMMON_TIMEZONES: readonly TimezoneOption[] = [
   templateUrl: './profile-page.html',
 })
 export class ProfilePage implements OnInit {
+  private readonly route = inject(ActivatedRoute);
   private readonly profileApi = inject(ProfileApiService);
   protected readonly sessionStore = inject(SessionStore);
   protected readonly progressStore = inject(StudentProgressStore);
   private readonly i18n = inject(I18nStore);
   private readonly themeService = inject(ThemeService);
 
-  protected readonly cefrLevels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
-  protected readonly allowedDailyMinutes = [5, 10, 15, 20, 30] as const;
+  protected readonly cefrOptions: readonly UiSelectOption[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(
+    (lvl) => ({ value: lvl, label: `CEFR ${lvl}` }),
+  );
+  protected readonly localeOptions: readonly UiSelectOption[] = [
+    { value: 'uk', label: 'Українська (UK)' },
+    { value: 'en', label: 'English (EN)' },
+  ];
+  protected readonly themeOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'System', label: this.i18n.translate('profile.themeSystem') },
+    { value: 'Light', label: this.i18n.translate('profile.themeLight') },
+    { value: 'Dark', label: this.i18n.translate('profile.themeDark') },
+  ]);
+  protected readonly dailyMinutesOptions = computed<readonly UiSelectOption[]>(() =>
+    [5, 10, 15, 20, 30].map((mins) => ({
+      value: String(mins),
+      label: `${mins} ${this.i18n.translate('onboarding.minutesSuffix')}`,
+    })),
+  );
+
   protected readonly activeTab = signal<string>('account');
   protected readonly profileTabs = computed<readonly UiTabItem[]>(() => [
     { id: 'account', iconName: 'edit', label: this.i18n.translate('placeholder.tabAccount') },
     { id: 'learning', iconName: 'book-open', label: this.i18n.translate('placeholder.tabLearning') },
+    { id: 'billing', iconName: 'credit-card', label: this.i18n.translate('profile.tabBilling') },
+    { id: 'notifications', iconName: 'bell', label: this.i18n.translate('profile.tabNotifications') },
     { id: 'security', iconName: 'shield', label: this.i18n.translate('security.tabSecurity') },
-    { id: 'privacy', iconName: 'shield', label: this.i18n.translate('privacy.tabPrivacy') },
+    { id: 'privacy', iconName: 'lock', label: this.i18n.translate('privacy.tabPrivacy') },
   ]);
-  protected readonly timezoneOptions = computed<readonly TimezoneOption[]>(() => {
+
+  protected readonly timezoneOptions = computed<readonly UiSelectOption[]>(() => {
     const currentTz = this.model().timezone?.trim();
     if (!currentTz || COMMON_TIMEZONES.some((t) => t.value === currentTz)) {
       return COMMON_TIMEZONES;
@@ -132,15 +160,18 @@ export class ProfilePage implements OnInit {
   });
 
   protected readonly model = signal<ProfileFormModel>({ ...this.snapshot() });
-  protected readonly profileForm = form(this.model, (path) => {
-    required(path.displayName);
-  });
 
   protected readonly isDirty = computed(
     () => JSON.stringify(this.model()) !== JSON.stringify(this.snapshot()),
   );
+  protected readonly isFormInvalid = computed(() => !this.model().displayName.trim());
 
   async ngOnInit(): Promise<void> {
+    const requestedTab = this.route.snapshot.queryParamMap.get('tab');
+    if (requestedTab && VALID_TABS.has(requestedTab)) {
+      this.activeTab.set(requestedTab);
+    }
+
     void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
     try {
       const profile = await firstValueFrom(this.profileApi.getProfile());
@@ -155,8 +186,30 @@ export class ProfilePage implements OnInit {
     }
   }
 
-  protected onDailyMinutesChange(event: Event): void {
-    const minutes = Number.parseInt((event.target as HTMLSelectElement).value, 10);
+  protected updateDisplayName(val: string): void {
+    this.model.update((m) => ({ ...m, displayName: val }));
+  }
+
+  protected updateUiLocale(val: string): void {
+    const locale: UiLocale = val === 'en' ? 'en' : 'uk';
+    this.model.update((m) => ({ ...m, uiLocale: locale }));
+  }
+
+  protected updateTheme(val: string): void {
+    const theme: UiThemeValue = val === 'Light' || val === 'Dark' ? val : 'System';
+    this.model.update((m) => ({ ...m, theme }));
+  }
+
+  protected updateTimezone(val: string): void {
+    this.model.update((m) => ({ ...m, timezone: val }));
+  }
+
+  protected updateLevelCode(val: string): void {
+    this.model.update((m) => ({ ...m, levelCode: val }));
+  }
+
+  protected updateDailyMinutes(val: string): void {
+    const minutes = Number.parseInt(val, 10);
     if (Number.isFinite(minutes)) {
       this.model.update((m) => ({ ...m, dailyMinutes: minutes }));
     }
@@ -170,7 +223,7 @@ export class ProfilePage implements OnInit {
 
   protected async onSave(event: Event): Promise<void> {
     event.preventDefault();
-    if (!this.isDirty() || this.saving() || this.profileForm().invalid()) {
+    if (!this.isDirty() || this.saving() || this.isFormInvalid()) {
       return;
     }
 

@@ -8,8 +8,11 @@ import { VerifyEmailPage } from '../../features/auth/verify-email/verify-email-p
 import { CatalogPage } from '../../features/catalog/catalog-page';
 import { CourseDetailPage } from '../../features/catalog/course-detail-page';
 import { LandingPage } from '../../features/landing/landing-page';
+import { LanguageLandingPage } from '../../features/landing/language-landing-page';
 import { LegalPage } from '../../features/legal/legal-page';
 import { PricingPage } from '../../features/pricing/pricing-page';
+import { PricingResultPage } from '../../features/pricing/pricing-result-page';
+import { UnsubscribePage } from '../../features/public/unsubscribe-page';
 import { PublicShell } from './public-shell';
 
 export const PUBLIC_ROUTES: Routes = [
@@ -31,8 +34,26 @@ export const PUBLIC_ROUTES: Routes = [
         component: CourseDetailPage,
       },
       {
+        path: 'learn/:languageSlug',
+        component: LanguageLandingPage,
+      },
+      {
         path: 'pricing',
         component: PricingPage,
+      },
+      {
+        path: 'pricing/success',
+        component: PricingResultPage,
+        data: { mode: 'success' },
+      },
+      {
+        path: 'pricing/cancel',
+        component: PricingResultPage,
+        data: { mode: 'cancel' },
+      },
+      {
+        path: 'unsubscribe',
+        component: UnsubscribePage,
       },
       {
         path: `${APP_ROUTES.auth}/${APP_ROUTES.login}`,

@@ -63,7 +63,8 @@
     "adminContentOps": "Контент і QA",
     "adminAnalytics": "Аналітика",
     "adminAi": "AI-агенти",
-    "adminSettings": "Налаштування системи"
+    "adminSettings": "Налаштування системи",
+    "tryDemo": "Демо-урок"
   },
   "landing": {
     "badge": "Старт з іспанської (ES) · Інтерфейс UK / EN",
@@ -237,7 +238,9 @@
     "activeLanguage": "Активна мова навчання",
     "level": "Поточний рівень",
     "dailyMinutes": "Денна ціль (хвилин)",
-    "saved": "Зміни збережено."
+    "saved": "Зміни збережено.",
+    "tabBilling": "Підписка та рахунки",
+    "tabNotifications": "Нагадування"
   },
   "catalog": {
     "title": "Каталог курсів",
@@ -530,7 +533,14 @@
     "cmsRecentImportsTitle": "Останні імпорти",
     "cmsExportTitle": "Експорт курсу у JSON-пакет",
     "cmsExportJsonBtn": "Експортувати JSON",
-    "cmsLoadInImportBtn": "Відкрити в імпорті"
+    "cmsLoadInImportBtn": "Відкрити в імпорті",
+    "settingsSubtitle": "Керування тарифами, підписками, ПДВ-рахунками та поверненнями (Credit Notes).",
+    "billingProviderKpi": "Платіжний шлюз",
+    "billingActiveSubsKpi": "Активні підписки",
+    "billingRevenueKpi": "Оплачена виручка",
+    "billingPlansTitle": "Каталог тарифних планів",
+    "billingRecentInvoicesTitle": "Останні рахунки та Credit Notes",
+    "billingRefundBtn": "Повернути кошти"
   },
   "dashboard": {
     "streakLabel": "Поточна серія",
@@ -1122,7 +1132,7 @@
     "teamBullet2": "Керування командою, ліцензіями та ролями",
     "teamBullet3": "Командна аналітика та звіти прогресу",
     "contactUsCta": "Зв’язатися з нами",
-    "vatNote": "Усі ціни для резидентів ЄС вказано включно з ПДВ. Онлайн-оплата (Stripe) наразі у підготовці — підключення тестового тарифу доступне через адміністратора.",
+    "vatNote": "Усі ціни розраховуються з урахуванням ПДВ країни ЄС (або B2B Reverse Charge 0% за наявності валідного VAT ID). PDF-рахунок формується автоматично.",
     "featureLockedBanner": "Ця функція входить у тариф Premium. Порівняйте можливості планів нижче.",
     "checkoutComingSoon": "Онлайн-оплата Stripe наразі перебуває в беклозі. Для тестування Premium-функцій адміністратор може активувати тариф Premium у розділі «Користувачі».",
     "teamContactNotice": "Щоб підключити командний тариф Team для школи чи компанії, напишіть нам на teams@langlab.eu.",
@@ -1218,5 +1228,55 @@
     "noActiveSessions": "Активних сесій не знайдено.",
     "sessionRevoked": "Сесію завершено.",
     "allOtherRevoked": "Усі інші сесії завершено."
+  },
+  "billing": {
+    "checkoutHeading": "Оформлення підписки",
+    "checkoutSubheading": "Розрахунок ПДВ ЄС та підтвердження миттєвого доступу до цифрового контенту.",
+    "countryLabel": "Країна платника",
+    "vatOptionalLabel": "EU VAT ID (необов’язково, для B2B)",
+    "subtotalLabel": "Базова вартість",
+    "totalDueLabel": "До сплати",
+    "withdrawalWaiverText": "Я прошу надати миттєвий доступ до цифрової підписки LangLab та підтверджую, що відповідно до Директиви ЄС 2011/83/EU (ст. 16(m)) я відмовляюся від 14-денного права на відмову після початку надання цифрового сервісу.",
+    "proceedToPayBtn": "Перейти до оплати",
+    "processingCheckout": "Підтверджуємо оплату та активуємо тариф...",
+    "checkoutSuccessTitle": "Оплата успішна! Тариф активовано",
+    "checkoutSuccessDesc": "Усі можливості обраного тарифу вже доступні у вашому акаунті, а PDF-рахунок сформовано в профілі.",
+    "viewInvoicesBtn": "Переглянути підписку та PDF-рахунки",
+    "checkoutCanceledTitle": "Оформлення скасовано",
+    "checkoutCanceledDesc": "Списання не відбулося. Ви можете повернутися до вибору тарифу в будь-який момент.",
+    "subscriptionTitle": "Моя підписка",
+    "periodUntil": "діє до",
+    "cancelingAtEnd": "буде скасовано наприкінці періоду",
+    "freePlanNote": "Ви користуєтеся безкоштовним тарифом Free. Оновіться до Premium для повного доступу до AI та SRS.",
+    "changePlanBtn": "Змінити тариф",
+    "cancelSubBtn": "Скасувати поновлення",
+    "resumeSubBtn": "Відновити підписку",
+    "invoicesTitle": "Історія рахунків та Credit Notes",
+    "invoiceKind": "Тип",
+    "noInvoicesYet": "Рахунків ще немає."
+  },
+  "reminders": {
+    "title": "Нагадування про навчання",
+    "subtitle": "Отримуйте м’які нагадування про серію занять і повторення SRS з одноразовою відпискою RFC 8058.",
+    "sendTestBtn": "Надіслати тестовий лист",
+    "emailOptIn": "Отримувати email-нагадування про навчання",
+    "streakRiskToggle": "Попереджати про ризик втрати серії (Streak)",
+    "srsDueToggle": "Нагадувати про картки SRS до повторення",
+    "preferredTime": "Бажаний час нагадування",
+    "timezone": "Часовий пояс",
+    "unsubscribedTitle": "Ви відписалися від нагадувань",
+    "unsubscribedDesc": "Email-нагадування про навчання вимкнено для вашого акаунту. Ви можете знову увімкнути їх у профілі в будь-який час."
+  },
+  "demo": {
+    "lessonsReady": "уроків готово",
+    "heroTitle": "Вивчайте {{language}} онлайн — від A1 до C2",
+    "heroSubtitle": "Спробуйте інтерактивний міні-урок та контекстний AI-перекладач без реєстрації. Структуровані курси CEFR, вимова та розумна практика.",
+    "saveProgressCta": "Зберегти прогрес безкоштовно",
+    "guestTranslatorTitle": "Спробуйте AI-перекладач прямо зараз",
+    "guestTranslatorPlaceholder": "Введіть коротку фразу для контекстного перекладу...",
+    "translateBtn": "Перекласти",
+    "guestTranslatorEmpty": "Оберіть готову фразу або введіть власну, щоб побачити переклад і пояснення.",
+    "miniLessonHeading": "Інтерактивний демо-урок",
+    "unlockFullCourse": "Відкрити повний курс"
   }
 }

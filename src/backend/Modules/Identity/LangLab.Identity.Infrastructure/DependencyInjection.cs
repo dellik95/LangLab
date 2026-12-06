@@ -9,6 +9,7 @@ using LangLab.Identity.Application.AdminUsers;
 using LangLab.Identity.Application.PasswordRecovery;
 using LangLab.Identity.Application.Profile;
 using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Reminders;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Application.Verification;
 using LangLab.Identity.Contracts;
@@ -116,6 +117,8 @@ public static class DependencyInjection
         services.AddScoped<IPasswordRecoveryRepository, PasswordRecoveryRepository>();
         services.AddScoped<IAdminUserRepository, AdminUserRepository>();
         services.AddScoped<IProfileRepository, ProfileRepository>();
+        services.AddScoped<IRemindersRepository, RemindersRepository>();
+        services.AddScoped<IUserBillingPlanSync, UserBillingPlanSyncService>();
         services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();
         services.AddScoped<IScopedAuthorizationService, ScopedAuthorizationService>();
         services.AddScoped<IEntitlementChecker, UserEntitlementChecker>();

@@ -15,9 +15,10 @@ import { AdminLessonPreviewPage } from '../../features/admin/courses/admin-lesso
 import { AdminExercisesPage } from '../../features/admin/exercises/admin-exercises-page';
 import { AdminMediaLibraryPage } from '../../features/admin/media/admin-media-library-page';
 import { AdminRolesPage } from '../../features/admin/roles/admin-roles-page';
+import { AdminSettingsPage } from '../../features/admin/settings/admin-settings-page';
 import { AdminUserDetailPage } from '../../features/admin/users/admin-user-detail-page';
 import { AdminUsersPage } from '../../features/admin/users/admin-users-page';
-import { ComingSoonPage, ComingSoonRouteData, UiBadge, UiCard, UiIcon, UiStatCard } from '../../shared/ui';
+import { UiBadge, UiCard, UiIcon, UiStatCard } from '../../shared/ui';
 import { AdminShell } from './admin-shell';
 
 @Component({
@@ -270,14 +271,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'settings',
-        component: ComingSoonPage,
-        data: {
-          titleKey: 'nav.adminSettings',
-          subtitleKey: 'placeholder.adminSettingsDesc',
-          icon: '⚙️',
-          ctaRoute: '/admin',
-          ctaLabelKey: 'nav.adminOverview',
-        } satisfies ComingSoonRouteData,
+        component: AdminSettingsPage,
       },
     ],
   },
