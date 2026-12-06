@@ -1,0 +1,307 @@
+{
+  "place": "Bilbao, España",
+  "estimatedMinutes": 22,
+  "xpReward": 75,
+  "objectives": [
+    "Упевнено розповідати про свій досвід роботи, освіту й сильні сторони на співбесіді",
+    "Опанувати професійну лексику (puesto, entrevista, teletrabajo, experiencia, equipo)",
+    "Писати коректний діловий електронний лист іспанською (Estimado/a... Atentamente)"
+  ],
+  "blocks": [
+    {
+      "kind": "vocabulary",
+      "title": "Словник кар’єри та ділового листування",
+      "notes": [
+        "В Іспанії ділове спілкування стає дедалі сучаснішим, але в першому листі до рекрутера чи керівника заведено використовувати «Estimado/a...» та «Un cordial saludo».",
+        "Корисна фраза для досвіду: «Llevo tres años trabajando como...» (Я вже три роки працюю як...)."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Реалії ринку праці в Іспанії",
+        "body": "В Іспанії популярні гібридний формат (trabajo híbrido) і віддалена робота (teletrabajo), а співбесіди часто проходять у доброзичливій атмосфері, де особливо цінують командність (trabajo en equipo) та комунікабельність."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Іспанський вираз",
+            "Переклад",
+            "Де вживати"
+          ],
+          "rows": [
+            [
+              "el puesto / la vacante",
+              "посада / вакансія",
+              "Співбесіда, супровідний лист"
+            ],
+            [
+              "el currículum (CV) / la carta de presentación",
+              "резюме / мотиваційний лист",
+              "Подача заявки"
+            ],
+            [
+              "la jornada completa / parcial",
+              "повний / неповний робочий день",
+              "Обговорення умов"
+            ],
+            [
+              "el teletrabajo / trabajo en equipo",
+              "віддалена робота / командна робота",
+              "Переваги й навички"
+            ],
+            [
+              "Estimado/a señor/a...",
+              "Шановний(-а) пане / пані...",
+              "Початок офіційного листа"
+            ],
+            [
+              "Adjunto mi currículum.",
+              "Додаю своє резюме.",
+              "Відправка документів"
+            ],
+            [
+              "Un cordial saludo / Atentamente",
+              "З повагою / Щиро вітаю",
+              "Завершення ділового листа"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Llevo cuatro años trabajando en desarrollo de software.",
+          "Я вже чотири роки працюю в розробці ПЗ.",
+          "льє́бо куа́тро а́ньос трабаха́ндо ен десарро́льйо де со́фтвере",
+          "ˈʎeβo ˈkwatɾo ˈaɲos tɾaβaˈxando en desaˈroʎo ðe ˈsoftweɾ"
+        ],
+        [
+          "Me considero una persona organizada y proactiva.",
+          "Я вважаю себе організованою та проактивною людиною.",
+          "ме консіде́ро у́на персо́на орґаніса́да і проакті́ва",
+          "me konsiˈðeɾo ˈuna peɾˈsona oɾɣaniˈθaða i pɾoakˈtiβa"
+        ],
+        [
+          "Adjunto mi currículum para el puesto de diseñadora.",
+          "Додаю своє резюме на посаду дизайнерки.",
+          "адху́нто мі куррі́кулум па́ра ел пуе́сто де дісеньядо́ра",
+          "aðˈxunto mi kuˈrikulum ˈpaɾa el ˈpwesto ðe ðiseɲaˈðoɾa"
+        ],
+        [
+          "Quedo a su disposición para una entrevista.",
+          "Залишаюся у вашому розпорядженні для співбесіди.",
+          "ке́до а су діспосісйо́н па́ра у́на ентреві́ста",
+          "ˈkeðo a su ðisposiˈθjon ˈpaɾa ˈuna entɾeˈβista"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: співбесіда в технологічній компанії Більбао",
+      "notes": [
+        "Зверни увагу на впевнені, структуровані відповіді кандидата."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Entrevistadora",
+          "target": "Buenos días. Cuéntame un poco sobre tu experiencia profesional.",
+          "translation": "Доброго дня. Розкажи мені трохи про свій професійний досвід.",
+          "note": "Cuéntame = розкажи мені"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Llevo cinco años trabajando en proyectos internacionales y gestionando equipos pequeños.",
+          "translation": "Я вже п’ять років працюю в міжнародних проєктах і керую невеликими командами.",
+          "note": "llevar + час + герундій"
+        },
+        {
+          "speaker": "Entrevistadora",
+          "target": "¿Por qué te interesa este puesto en nuestra empresa?",
+          "translation": "Чому тебе цікавить ця посада в нашій компанії?",
+          "note": "типове питання на співбесіді"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Porque admiro vuestros productos y me gustaría aportar mi experiencia técnica en un entorno innovador.",
+          "translation": "Бо я захоплююся вашими продуктами й хотів би застосувати свій технічний досвід в інноваційному середовищі.",
+          "note": "me gustaría + aportar"
+        },
+        {
+          "speaker": "Entrevistadora",
+          "target": "¿Qué modalidad prefieres: presencial o teletrabajo?",
+          "translation": "Який формат ти надаєш перевагу: офісний чи віддалений?",
+          "note": "modalidad = формат роботи"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Me adapto muy bien al formato híbrido. Valoro tanto la concentración como el trabajo en equipo.",
+          "translation": "Я чудово адаптуюся до гібридного формату. Ціную як концентрацію, так і командну роботу.",
+          "note": "adaptarse a = адаптуватися до"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "el puesto",
+      "la entrevista",
+      "el currículum",
+      "el teletrabajo",
+      "la jornada completa",
+      "trabajo en equipo",
+      "adjunto",
+      "estimado",
+      "un cordial saludo",
+      "experiencia"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ tres años trabajando en marketing digital. (тривалість — llevar)",
+        "solution": "Llevo"
+      },
+      {
+        "prompt": "___ mi currículum en formato PDF. (Додаю файл)",
+        "solution": "Adjunto"
+      },
+      {
+        "prompt": "Estoy interesado en el ___ de analista de datos. (посада)",
+        "solution": "puesto"
+      },
+      {
+        "prompt": "Quedo a su ___ para ampliar la información. (розпорядження)",
+        "solution": "disposición"
+      },
+      {
+        "prompt": "Prefiero el ___ dos días a la semana. (віддалена робота)",
+        "solution": "teletrabajo"
+      },
+      {
+        "prompt": "Un ___ saludo, Ana. (ввічливе прощання в листі)",
+        "solution": "cordial"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Додаю своє резюме на цю посаду.",
+        "solution": "Adjunto mi currículum para este puesto."
+      },
+      {
+        "prompt": "Я вже три роки працюю програмістом.",
+        "solution": "Llevo tres años trabajando como programador."
+      },
+      {
+        "prompt": "Мені подобається працювати в команді.",
+        "solution": "Me gusta trabajar en equipo."
+      },
+      {
+        "prompt": "Залишаюся у вашому розпорядженні для співбесіди.",
+        "solution": "Quedo a su disposición para una entrevista."
+      },
+      {
+        "prompt": "Коли відбудеться наступний етап співбесіди?",
+        "solution": "¿Cuándo es la siguiente fase de la entrevista?"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули для співбесіди й ділового листа",
+      "items": [
+        {
+          "term": "Llevo X años trabajando en...",
+          "meaning": "Я вже X років працюю у сфері..."
+        },
+        {
+          "term": "Me considero una persona...",
+          "meaning": "Я вважаю себе людиною..."
+        },
+        {
+          "term": "Estimado/a... / Un cordial saludo",
+          "meaning": "Шановний(-а)... / З повагою"
+        },
+        {
+          "term": "Adjunto mi currículum",
+          "meaning": "Додаю своє резюме"
+        },
+        {
+          "term": "Quedo a su disposición",
+          "meaning": "Залишаюся у вашому розпорядженні"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як сказати в діловому листі «Я прикріплюю / додаю своє резюме»?",
+      "options": [
+        "Pongo mi currículum.",
+        "Adjunto mi currículum.",
+        "Tengo mi currículum.",
+        "Hago mi currículum."
+      ],
+      "answer": 1,
+      "why": "Adjuntar (adjunto) — стандартне дієслово для прикріплення файлів у листах."
+    },
+    {
+      "prompt": "Що означає «jornada completa»?",
+      "options": [
+        "Нічна зміна",
+        "Повний робочий день",
+        "Відпустка",
+        "Співбесіда"
+      ],
+      "answer": 1,
+      "why": "Jornada completa = повна зайнятість, jornada parcial = часткова."
+    },
+    {
+      "prompt": "Яке вітання найкраще підходить для першого офіційного листа?",
+      "options": [
+        "¡Qué pasa!",
+        "Estimado equipo de selección:",
+        "¡Hola guapos!",
+        "¡Vale!"
+      ],
+      "answer": 1,
+      "why": "Estimado/a — коректне ділове звертання іспанською."
+    },
+    {
+      "prompt": "Доповни: «___ dos años trabajando en esta empresa»:",
+      "options": [
+        "Hago",
+        "Llevo",
+        "Soy",
+        "Voy"
+      ],
+      "answer": 1,
+      "why": "Llevar + проміжок часу + герундій описує досвід, що триває дотепер."
+    },
+    {
+      "prompt": "Що таке «carta de presentación»?",
+      "options": [
+        "Візитівка",
+        "Мотиваційний / супровідний лист",
+        "Трудовий договір",
+        "Зарплатна відомість"
+      ],
+      "answer": 1,
+      "why": "Carta de presentación супроводжує резюме під час подачі на вакансію."
+    },
+    {
+      "prompt": "Яке прощання доречне в офіційному email?",
+      "options": [
+        "Un cordial saludo,",
+        "Hasta luego tío,",
+        "Besitos,",
+        "Chao,"
+      ],
+      "answer": 0,
+      "why": "Un cordial saludo або Atentamente — стандарт ділової переписки."
+    }
+  ],
+  "mission": {
+    "title": "Короткий супровідний лист (Email)",
+    "prompt": "Напиши короткий діловий лист (5–6 речень) на вакансію своєї мрії в іспанській компанії: привітайся офіційно, назви посаду, опиши свій досвід (llevo... trabajando), прикріпи резюме (adjunto) і ввічливо попрощайся.",
+    "criteria": [
+      "Дотримано структуру офіційного листа (Estimado/a ... Un cordial saludo).",
+      "Вжито щонайменше 3 професійні терміни з таблиці."
+    ]
+  }
+}
