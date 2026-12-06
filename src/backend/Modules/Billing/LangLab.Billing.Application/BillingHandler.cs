@@ -287,7 +287,7 @@ public sealed class BillingHandler(
     public async Task<Outcome<SubscriptionDto>> CancelMySubscriptionAsync(Guid userId, CancellationToken cancellationToken = default)
     {
         var sub = await repository.FindLatestSubscriptionForUserAsync(userId, cancellationToken);
-        if (sub is null)
+        if (sub is null || sub.Status != SubscriptionStatus.Active)
         {
             return (DomainFailure)new NotFoundFailure(BillingErrorCodes.SubscriptionNotFound, "No active subscription found.");
         }
@@ -300,9 +300,9 @@ public sealed class BillingHandler(
     public async Task<Outcome<SubscriptionDto>> ResumeMySubscriptionAsync(Guid userId, CancellationToken cancellationToken = default)
     {
         var sub = await repository.FindLatestSubscriptionForUserAsync(userId, cancellationToken);
-        if (sub is null)
+        if (sub is null || sub.Status != SubscriptionStatus.Active || !sub.CancelAtPeriodEnd)
         {
-            return (DomainFailure)new NotFoundFailure(BillingErrorCodes.SubscriptionNotFound, "No subscription found.");
+            return (DomainFailure)new ConflictFailure("SUBSCRIPTION_NOT_RESUMABLE", "Only an active subscription scheduled for cancellation can be resumed.");
         }
 
         sub.Resume(clock.UtcNow);
