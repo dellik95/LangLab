@@ -172,6 +172,8 @@
           <ll-course-card
             [course]="course"
             [linkTo]="courseLink(course)"
+            [ctaLinkTo]="courseCtaLink(course)"
+            [ctaLabel]="courseCtaLabel(course)"
             [mode]="viewMode()"
             [guestPreview]="guestPreviewMode()"
             [priority]="$first"

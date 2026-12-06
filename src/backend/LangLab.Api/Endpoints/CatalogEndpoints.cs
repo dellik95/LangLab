@@ -136,7 +136,7 @@ public static class CatalogEndpoints
                 await progressHandler.CompleteLessonAsync(
                     userId,
                     id,
-                    new CompleteLessonRequest(StateJson: request.StateJson),
+                    new CompleteLessonRequest(LastSectionId: request.LastSectionId, StateJson: request.StateJson),
                     prefs,
                     ct);
             }

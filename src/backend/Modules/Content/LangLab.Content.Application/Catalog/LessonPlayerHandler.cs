@@ -18,7 +18,8 @@ public sealed record LessonProgressDto(
 public sealed record SaveLessonProgressRequest(
     int ProgressPercent,
     bool IsCompleted,
-    string StateJson);
+    string StateJson,
+    string? LastSectionId = null);
 
 public sealed record CourseProgressSummaryDto(
     Guid CourseId,
@@ -61,6 +62,7 @@ public interface ILessonPlayerRepository
         bool isCompleted,
         string stateJson,
         DateTimeOffset nowUtc,
+        string? lastSectionId = null,
         CancellationToken cancellationToken = default);
 }
 
@@ -192,6 +194,7 @@ public sealed class LessonPlayerHandler(
             request.IsCompleted,
             request.StateJson,
             _timeProvider.GetUtcNow(),
+            request.LastSectionId,
             cancellationToken);
 
         return ToDto(saved);
