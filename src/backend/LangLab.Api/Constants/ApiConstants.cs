@@ -19,6 +19,9 @@ public static class ApiTags
     public const string Practice = "Practice";
     public const string LearningPath = "LearningPath";
     public const string Vocabulary = "Vocabulary";
+    public const string Grammar = "Grammar";
+    public const string Gamification = "Gamification";
+    public const string Placement = "Placement";
     public const string Ai = "Ai";
     public const string Speech = "Speech";
     public const string AdminCourses = "AdminCourses";

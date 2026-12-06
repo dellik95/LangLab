@@ -38,7 +38,11 @@ public sealed class ExerciseGradingService(LanguageNormalizerRegistry normalizer
             ExerciseType.Translation => GradeTranslation(keyRoot, submittedAnswer, targetLanguage, accentPolicy, direction, explanation, usedHint),
             ExerciseType.WordOrder => GradeWordOrder(keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
             ExerciseType.Matching => GradeMatching(keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
-            _ => (DomainFailure)ValidationFailure.ForField("type", $"Unsupported exercise type '{type}'.")
+            ExerciseType.Conjugation => GradeConjugation(keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
+            ExerciseType.Dictation => GradeDictation(keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
+            ExerciseType.ReadingComprehension => GradeReadingComprehension(keyRoot, submittedAnswer, explanation, usedHint),
+            ExerciseType.ErrorCorrection => GradeErrorCorrection(keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
+            _ => (DomainFailure)ValidationFailure.ForField("type", $"Unsupported deterministic exercise type '{type}'.")
         };
     }
 
@@ -372,6 +376,287 @@ public sealed class ExerciseGradingService(LanguageNormalizerRegistry normalizer
             expectedPairs.Select(p => $"{p.Left} = {p.Right}").ToArray(),
             explanation,
             feedback);
+    }
+
+    private Outcome<GradeResultDto> GradeConjugation(
+        JsonElement keyRoot,
+        JsonElement submitted,
+        string targetLanguage,
+        AccentPolicy accentPolicy,
+        string explanation,
+        bool usedHint)
+    {
+        if (!keyRoot.TryGetProperty("rows", out var rowsProp) || rowsProp.ValueKind != JsonValueKind.Array || rowsProp.GetArrayLength() == 0)
+        {
+            return (DomainFailure)ValidationFailure.ForField("answerKey", "Conjugation exercise has no expected rows.");
+        }
+
+        var expectedRows = new List<(string Pronoun, List<string> Accepted)>();
+        foreach (var row in rowsProp.EnumerateArray())
+        {
+            var pronoun = row.TryGetProperty("pronoun", out var p) && p.ValueKind == JsonValueKind.String
+                ? p.GetString()!.Trim()
+                : string.Empty;
+            var accepted = ReadFlatAcceptedAnswers(row);
+            if (accepted.Count == 0 && row.TryGetProperty("expected", out var exp) && exp.ValueKind == JsonValueKind.String)
+            {
+                var expStr = exp.GetString()!.Trim();
+                if (expStr.Length > 0) accepted.Add(expStr);
+            }
+
+            if (accepted.Count > 0)
+            {
+                expectedRows.Add((pronoun, accepted));
+            }
+        }
+
+        if (expectedRows.Count == 0)
+        {
+            return (DomainFailure)ValidationFailure.ForField("answerKey", "Conjugation rows must define acceptedAnswers.");
+        }
+
+        var submittedValues = ReadSubmittedStringList(submitted, "answers", null);
+        if (submittedValues is null && submitted.ValueKind == JsonValueKind.Object &&
+            submitted.TryGetProperty("rows", out var subRows) && subRows.ValueKind == JsonValueKind.Array)
+        {
+            submittedValues = [];
+            foreach (var sr in subRows.EnumerateArray())
+            {
+                if (sr.ValueKind == JsonValueKind.Object && sr.TryGetProperty("answer", out var ans) && ans.ValueKind == JsonValueKind.String)
+                {
+                    submittedValues.Add(ans.GetString() ?? string.Empty);
+                }
+                else if (sr.ValueKind == JsonValueKind.String)
+                {
+                    submittedValues.Add(sr.GetString() ?? string.Empty);
+                }
+            }
+        }
+
+        if (submittedValues is null)
+        {
+            return (DomainFailure)ValidationFailure.ForField("answer", "Conjugation answer must include an 'answers' array.");
+        }
+
+        var normalizer = normalizerRegistry.Resolve(targetLanguage);
+        var feedback = new List<GradeItemFeedbackDto>(expectedRows.Count);
+        var correctCount = 0;
+        var anyAccentWarning = false;
+
+        for (var i = 0; i < expectedRows.Count; i++)
+        {
+            var (pronoun, alternatives) = expectedRows[i];
+            var sub = i < submittedValues.Count ? submittedValues[i] : string.Empty;
+            var match = MatchAgainstAlternatives(normalizer, sub, alternatives, accentPolicy);
+            if (match.IsMatch)
+            {
+                correctCount++;
+                if (match.AccentWarning) anyAccentWarning = true;
+            }
+
+            var expectedLabel = string.IsNullOrWhiteSpace(pronoun) ? alternatives[0] : $"{pronoun}: {alternatives[0]}";
+            feedback.Add(new GradeItemFeedbackDto(i, match.IsMatch, match.AccentWarning, sub.Trim(), expectedLabel));
+        }
+
+        var isCorrect = correctCount == expectedRows.Count;
+        var rawScore = RoundPartialScore(correctCount, expectedRows.Count);
+        var finalScore = ApplyHintPenalty(rawScore, usedHint);
+        var canonical = string.Join("; ", expectedRows.Select(r => string.IsNullOrWhiteSpace(r.Pronoun) ? r.Accepted[0] : $"{r.Pronoun} → {r.Accepted[0]}"));
+
+        return new GradeResultDto(
+            isCorrect,
+            finalScore,
+            1.0,
+            anyAccentWarning,
+            usedHint,
+            canonical,
+            expectedRows.Select(r => r.Accepted[0]).ToArray(),
+            explanation,
+            feedback);
+    }
+
+    private Outcome<GradeResultDto> GradeDictation(
+        JsonElement keyRoot,
+        JsonElement submitted,
+        string targetLanguage,
+        AccentPolicy accentPolicy,
+        string explanation,
+        bool usedHint)
+    {
+        var accepted = ReadFlatAcceptedAnswers(keyRoot);
+        var audioText = keyRoot.TryGetProperty("audioText", out var at) && at.ValueKind == JsonValueKind.String
+            ? at.GetString()!.Trim()
+            : null;
+        if (accepted.Count == 0 && !string.IsNullOrWhiteSpace(audioText))
+        {
+            accepted.Add(audioText);
+        }
+
+        if (accepted.Count == 0)
+        {
+            return (DomainFailure)ValidationFailure.ForField("answerKey", "Dictation exercise has no acceptedAnswers.");
+        }
+
+        var submittedList = ReadSubmittedStringList(submitted, "answers", "text");
+        if (submittedList is null || submittedList.Count == 0)
+        {
+            return (DomainFailure)ValidationFailure.ForField("answer", "Dictation answer must provide 'text'.");
+        }
+
+        var subText = submittedList[0];
+        var normalizer = normalizerRegistry.Resolve(targetLanguage);
+        var match = MatchAgainstAlternatives(normalizer, subText, accepted, accentPolicy);
+        if (!match.IsMatch && accentPolicy == AccentPolicy.Lenient)
+        {
+            var strippedSub = subText.Replace(",", " ", StringComparison.Ordinal).Replace(";", " ", StringComparison.Ordinal);
+            var strippedAccepted = accepted
+                .Select(a => a.Replace(",", " ", StringComparison.Ordinal).Replace(";", " ", StringComparison.Ordinal))
+                .ToArray();
+            match = MatchAgainstAlternatives(normalizer, strippedSub, strippedAccepted, accentPolicy);
+        }
+
+        var finalScore = ApplyHintPenalty(match.IsMatch ? 1.0 : 0.0, usedHint);
+        var canonical = audioText ?? accepted[0];
+
+        return new GradeResultDto(
+            match.IsMatch,
+            finalScore,
+            1.0,
+            match.AccentWarning,
+            usedHint,
+            canonical,
+            accepted,
+            explanation,
+            [new GradeItemFeedbackDto(0, match.IsMatch, match.AccentWarning, subText.Trim(), canonical)],
+            Transcript: canonical);
+    }
+
+    private Outcome<GradeResultDto> GradeReadingComprehension(
+        JsonElement keyRoot,
+        JsonElement submitted,
+        string explanation,
+        bool usedHint)
+    {
+        if (!keyRoot.TryGetProperty("questions", out var qProp) || qProp.ValueKind != JsonValueKind.Array || qProp.GetArrayLength() == 0)
+        {
+            return (DomainFailure)ValidationFailure.ForField("answerKey", "Reading comprehension exercise has no questions.");
+        }
+
+        var expectedQuestions = new List<(int CorrectIndex, string CorrectText)>();
+        foreach (var q in qProp.EnumerateArray())
+        {
+            var idx = q.TryGetProperty("correctIndex", out var ci) && ci.TryGetInt32(out var ciVal) ? ciVal : -1;
+            var txt = q.TryGetProperty("correctText", out var ct) && ct.ValueKind == JsonValueKind.String ? ct.GetString() ?? string.Empty : idx.ToString();
+            expectedQuestions.Add((idx, txt));
+        }
+
+        var submittedIndices = new List<int>();
+        if (submitted.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var el in submitted.EnumerateArray())
+            {
+                submittedIndices.Add(el.ValueKind == JsonValueKind.Number && el.TryGetInt32(out var n) ? n : -1);
+            }
+        }
+        else if (submitted.ValueKind == JsonValueKind.Object &&
+                 submitted.TryGetProperty("answers", out var arr) && arr.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var el in arr.EnumerateArray())
+            {
+                submittedIndices.Add(el.ValueKind == JsonValueKind.Number && el.TryGetInt32(out var n) ? n : -1);
+            }
+        }
+        else
+        {
+            return (DomainFailure)ValidationFailure.ForField("answer", "Reading comprehension answer must provide an 'answers' array of selected indices.");
+        }
+
+        var feedback = new List<GradeItemFeedbackDto>(expectedQuestions.Count);
+        var correctCount = 0;
+
+        for (var i = 0; i < expectedQuestions.Count; i++)
+        {
+            var (expectedIdx, expectedText) = expectedQuestions[i];
+            var subIdx = i < submittedIndices.Count ? submittedIndices[i] : -1;
+            var isMatch = subIdx == expectedIdx;
+            if (isMatch) correctCount++;
+
+            feedback.Add(new GradeItemFeedbackDto(i, isMatch, false, subIdx >= 0 ? subIdx.ToString() : "-", expectedText));
+        }
+
+        var isCorrect = correctCount == expectedQuestions.Count;
+        var rawScore = RoundPartialScore(correctCount, expectedQuestions.Count);
+        var finalScore = ApplyHintPenalty(rawScore, usedHint);
+        var canonical = string.Join(" | ", expectedQuestions.Select((q, i) => $"{i + 1}. {q.CorrectText}"));
+
+        return new GradeResultDto(
+            isCorrect,
+            finalScore,
+            1.0,
+            AccentWarning: false,
+            usedHint,
+            canonical,
+            expectedQuestions.Select(q => q.CorrectText).ToArray(),
+            explanation,
+            feedback);
+    }
+
+    private Outcome<GradeResultDto> GradeErrorCorrection(
+        JsonElement keyRoot,
+        JsonElement submitted,
+        string targetLanguage,
+        AccentPolicy accentPolicy,
+        string explanation,
+        bool usedHint)
+    {
+        var accepted = ReadFlatAcceptedAnswers(keyRoot);
+        if (keyRoot.TryGetProperty("correctedFragment", out var frag) && frag.ValueKind == JsonValueKind.String)
+        {
+            var fragVal = frag.GetString()!.Trim();
+            if (fragVal.Length > 0 && !accepted.Contains(fragVal, StringComparer.OrdinalIgnoreCase))
+            {
+                accepted.Add(fragVal);
+            }
+        }
+
+        if (accepted.Count == 0)
+        {
+            return (DomainFailure)ValidationFailure.ForField("answerKey", "Error correction exercise has no acceptedAnswers.");
+        }
+
+        string? subText = null;
+        if (submitted.ValueKind == JsonValueKind.String)
+        {
+            subText = submitted.GetString();
+        }
+        else if (submitted.ValueKind == JsonValueKind.Object)
+        {
+            if (submitted.TryGetProperty("correctedText", out var ct) && ct.ValueKind == JsonValueKind.String)
+                subText = ct.GetString();
+            else if (submitted.TryGetProperty("text", out var t) && t.ValueKind == JsonValueKind.String)
+                subText = t.GetString();
+        }
+
+        if (string.IsNullOrWhiteSpace(subText))
+        {
+            return (DomainFailure)ValidationFailure.ForField("answer", "Error correction answer must provide 'text' or 'correctedText'.");
+        }
+
+        var normalizer = normalizerRegistry.Resolve(targetLanguage);
+        var match = MatchAgainstAlternatives(normalizer, subText, accepted, accentPolicy);
+        var finalScore = ApplyHintPenalty(match.IsMatch ? 1.0 : 0.0, usedHint);
+        var canonical = accepted[0];
+
+        return new GradeResultDto(
+            match.IsMatch,
+            finalScore,
+            1.0,
+            match.AccentWarning,
+            usedHint,
+            canonical,
+            accepted,
+            explanation,
+            [new GradeItemFeedbackDto(0, match.IsMatch, match.AccentWarning, subText.Trim(), canonical)]);
     }
 
     private static TextComparisonResult MatchAgainstAlternatives(

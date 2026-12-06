@@ -2,8 +2,11 @@ using FluentValidation;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
 using LangLab.Content.Application.Exercises;
+using LangLab.Content.Application.Gamification;
+using LangLab.Content.Application.Grammar;
 using LangLab.Content.Application.Languages;
 using LangLab.Content.Application.Mistakes;
+using LangLab.Content.Application.Placement;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary;
 using LangLab.Content.Domain.Normalization;
@@ -31,6 +34,9 @@ public static class DependencyInjection
         services.AddScoped<SmartMistakesHandler>();
         services.AddScoped<LearningPathHandler>();
         services.AddScoped<VocabularyHandler>();
+        services.AddScoped<GrammarHandler>();
+        services.AddScoped<GamificationHandler>();
+        services.AddScoped<PlacementPersistenceHandler>();
         return services;
     }
 }

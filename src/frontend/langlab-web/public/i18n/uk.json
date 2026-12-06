@@ -396,7 +396,8 @@
     "exerciseExplanation": "Пояснення після перевірки",
     "exercisePromptRequired": "Вкажіть формулювання завдання.",
     "exerciseOptionsRequired": "Додайте щонайменше 2 варіанти відповіді.",
-    "exerciseAnswerRequired": "Вкажіть щонайменше одну правильну відповідь."
+    "exerciseAnswerRequired": "Вкажіть щонайменше одну правильну відповідь.",
+    "allExerciseTypes": "Усі типи вправ"
   },
   "dashboard": {
     "streakLabel": "Поточна серія",
@@ -530,7 +531,47 @@
     "newPracticeCta": "Нова практика",
     "strengthsTitle": "Ваші сильні сторони",
     "areasToImproveTitle": "Варто повторити",
-    "noMistakesMessage": "Жодної помилки в цій сесії — чудова робота!"
+    "noMistakesMessage": "Жодної помилки в цій сесії — чудова робота!",
+    "mode_conjugation": "Відмінювання дієслів",
+    "mode_dictation": "Диктант (Аудіо)",
+    "mode_readingcomprehension": "Розуміння тексту",
+    "mode_errorcorrection": "Виправлення помилок",
+    "mode_freewriting": "Вільне письмо (AI)",
+    "mode_roleplayprompt": "Рольова ситуація (AI)",
+    "mode_spokenresponse": "Усна відповідь (AI)",
+    "conjugationPlaceholder": "Введіть форму дієслова...",
+    "dictationPlayNormal": "Прослухати",
+    "dictationPlaySlow": "Повільно",
+    "showTranscriptWcag": "Показати транскрипт",
+    "hideTranscript": "Сховати транскрипт",
+    "dictationAudioUnavailable": "Аудіо тимчасово недоступне — скористайтеся транскриптом нижче.",
+    "dictationInputLabel": "Запишіть почуту фразу",
+    "dictationPlaceholder": "Введіть речення цільовою мовою...",
+    "errorCorrectionLabel": "Запишіть виправлене речення або слово",
+    "errorCorrectionPlaceholder": "Введіть правильний варіант...",
+    "roleplayPartnerLabel": "Співрозмовник",
+    "spokenPhraseLabel": "Фраза для вимови",
+    "spokenVoiceConsent": "Я даю згоду на тимчасову обробку мого голосового запису для оцінки вимови (GDPR).",
+    "startRecordingBtn": "Записати голос",
+    "stopRecordingBtn": "Зупинити запис",
+    "audioRecordedReady": "Запис готовий до перевірки",
+    "micUnavailableFallback": "Мікрофон недоступний — введіть відповідь текстом нижче.",
+    "spokenTextFallbackLabel": "Або введіть вимовлену фразу текстом",
+    "openAiAnswerLabel": "Ваша відповідь",
+    "openAiAnswerPlaceholder": "Напишіть відповідь цільовою мовою...",
+    "wordsLabel": "слів",
+    "aiUnavailableTitle": "AI-перевірка тимчасово недоступна",
+    "retryGradingBtn": "Спробувати ще раз",
+    "skipItemBtn": "Пропустити завдання",
+    "transcriptLabel": "Транскрипт",
+    "mode_grammar": "Граматика",
+    "modeDesc_conjugation": "Відпрацьовуйте форми дієслів за особами та часами.",
+    "modeDesc_dictation": "Прослухайте носія та запишіть почуту фразу.",
+    "modeDesc_readingcomprehension": "Читайте короткі тексти та відповідайте на запитання.",
+    "modeDesc_errorcorrection": "Знайдіть і виправте граматичну помилку в реченні.",
+    "modeDesc_freewriting": "Напишіть власну відповідь і отримайте оцінку AI за рубрикою.",
+    "modeDesc_roleplayprompt": "Відповідайте у живій життєвій ситуації з оцінкою AI.",
+    "modeDesc_spokenresponse": "Практикуйте вимову голосом або текстом з оцінкою AI."
   },
   "path": {
     "title": "Мій шлях навчання",
@@ -820,7 +861,8 @@
     "speakingAudioStoredNote": "Аудіо зберігається лише для вас (до 30 днів).",
     "speakingDeleteAudioBtn": "Видалити аудіозапис",
     "speakingAudioDeletedNotice": "Аудіозапис видалено — посилання більше недоступне.",
-    "speakingAudioRemovedLabel": "Аудіозапис видалено (збережено лише текстовий відгук)."
+    "speakingAudioRemovedLabel": "Аудіозапис видалено (збережено лише текстовий відгук).",
+    "stopGeneration": "Зупинити"
   },
   "ux": {
     "wordPopoverTitle": "Швидкий переклад слова",
@@ -981,7 +1023,22 @@
     "topicsHeading": "Теми",
     "exampleCol": "Приклад",
     "practiceCta": "Закріпити в практиці",
-    "askTutorCta": "Запитати AI-викладача"
+    "askTutorCta": "Запитати AI-викладача",
+    "searchPlaceholder": "Пошук теми граматики...",
+    "categoryFilterLabel": "Категорія граматики",
+    "allCategories": "Усі категорії",
+    "cat_verbs": "Дієслова",
+    "cat_tenses": "Часи та способи",
+    "cat_articles": "Артиклі та рід",
+    "cat_pronouns": "Займенники",
+    "cat_prepositions": "Прийменники",
+    "cat_general": "Загальне",
+    "noTopicsMatch": "За вашим фільтром тем не знайдено.",
+    "ruleCol": "Правило",
+    "patternCol": "Формула / Форми",
+    "examplesHeading": "Приклади вживання",
+    "commonMistakesHeading": "Типові помилки",
+    "practiceTopicCta": "Практикувати цю тему"
   },
   "achievements": {
     "title": "Досягнення",
@@ -1013,6 +1070,8 @@
     "streak30Title": "Незламна серія 30 днів",
     "streak30Desc": "Підтримуйте щоденну серію протягом місяця.",
     "xp2000Title": "Легенда 2000 XP",
-    "xp2000Desc": "Наберіть 2000 балів досвіду в іспанській."
+    "xp2000Desc": "Наберіть 2000 балів досвіду в іспанській.",
+    "levelLabel": "Рівень",
+    "dailyChallengesTitle": "Щоденні челенджі"
   }
 }

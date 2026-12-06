@@ -40,6 +40,7 @@ export class SpeechService {
   readonly rate = signal<SpeechSpeed>(this.readStoredRate());
   readonly isSpeaking = signal(false);
   readonly speakingText = signal<string | null>(null);
+  readonly audioUnavailable = signal(false);
 
   readonly voices = computed<readonly SpeechVoiceOption[]>(() => {
     if (this.neuralEnabled() && this.serverVoices().length > 0) {
@@ -62,19 +63,18 @@ export class SpeechService {
     this.initBrowserVoices();
   }
 
-  async ensureInitialized(): Promise<void> {
-    if (this.voicesLoadedFromServer) {
+  async ensureInitialized(language?: string): Promise<void> {
+    if (this.voicesLoadedFromServer && !language) {
       return;
     }
     this.voicesLoadedFromServer = true;
     try {
-      const response = await firstValueFrom(
-        this.http.get<SpeechVoicesApiResponse>(
-          buildApiUrl(this.apiBaseUrl, API_ROUTES.speechVoices),
-        ),
-      );
+      const base = buildApiUrl(this.apiBaseUrl, API_ROUTES.speechVoices);
+      const url = language ? `${base}?language=${encodeURIComponent(language)}` : base;
+      const response = await firstValueFrom(this.http.get<SpeechVoicesApiResponse>(url));
       this.neuralEnabled.set(response.enabled && response.voices.length > 0);
       this.serverVoices.set(response.voices);
+      this.audioUnavailable.set(false);
 
       if (response.enabled && response.voices.length > 0) {
         const stored = this.selectedVoiceId();
@@ -156,11 +156,17 @@ export class SpeechService {
     if (this.neuralEnabled()) {
       const played = await this.playNeuralAudio(cleaned, language);
       if (played) {
+        this.audioUnavailable.set(false);
         return;
       }
     }
 
-    this.playBrowserSpeech(cleaned, language);
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      this.audioUnavailable.set(false);
+      this.playBrowserSpeech(cleaned, language);
+    } else {
+      this.audioUnavailable.set(true);
+    }
   }
 
   private async playNeuralAudio(text: string, language: string): Promise<boolean> {
