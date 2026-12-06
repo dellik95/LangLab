@@ -1,6 +1,7 @@
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Gateway;
+using LangLab.Ai.Application.Placement;
 using LangLab.Ai.Application.Prompts;
 using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Safety;
@@ -27,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<AiWritingReviewHandler>();
         services.AddScoped<AiStudyPlanHandler>();
         services.AddScoped<AiSpeakingHandler>();
+        services.AddScoped<AiPlacementHandler>();
         services.AddScoped<AiSafetyReportHandler>();
         return services;
     }

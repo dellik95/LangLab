@@ -58,120 +58,72 @@
       </div>
     </div>
 
-    <!-- Objectives & Phonetics Toggle -->
-    @if (handbook().objectives.length > 0) {
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[var(--color-border)]">
-        <div class="space-y-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-primary)]">
-            🎯 {{ 'lesson.objectivesTitle' | t }}
-          </span>
-          <div class="flex flex-wrap gap-2">
-            @for (obj of handbook().objectives; track $index) {
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-surface-card)] border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-text-primary)]">
-                <span class="text-[var(--color-primary)] font-bold" aria-hidden="true">✓</span>
-                <span>{{ obj }}</span>
-              </span>
-            }
-          </div>
-        </div>
+    <!-- Compact Collapsible Lesson Objectives & Settings Strip -->
+    <div class="pt-3.5 border-t border-[var(--color-border)] space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          @if (handbook().objectives.length > 0) {
+            <button
+              type="button"
+              (click)="objectivesOpen.set(!objectivesOpen())"
+              [attr.aria-expanded]="objectivesOpen()"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer transition-colors"
+            >
+              <span aria-hidden="true">🎯</span>
+              <span>{{ 'lesson.objectivesTitle' | t }} ({{ handbook().objectives.length }})</span>
+              <span class="text-[10px] opacity-70 transition-transform" [class.rotate-180]="objectivesOpen()" aria-hidden="true">▾</span>
+            </button>
+          }
 
-        <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
-          <ll-audio-controls />
           <button
             type="button"
-            (click)="showPhonetics.set(!showPhonetics())"
-            [attr.aria-pressed]="showPhonetics()"
-            class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer transition-colors"
+            (click)="settingsOpen.set(!settingsOpen())"
+            [attr.aria-expanded]="settingsOpen()"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-text-primary)] cursor-pointer transition-colors"
           >
-            <span aria-hidden="true">🗣️</span>
-            <span>{{ (showPhonetics() ? 'lesson.hidePhonetics' : 'lesson.showPhonetics') | t }}</span>
+            <span aria-hidden="true">⚙️</span>
+            <span>{{ 'lesson.lessonSettingsToggle' | t }}</span>
+            <span class="text-[10px] opacity-70 transition-transform" [class.rotate-180]="settingsOpen()" aria-hidden="true">▾</span>
           </button>
         </div>
+
+        <button
+          type="button"
+          (click)="showPhonetics.set(!showPhonetics())"
+          [attr.aria-pressed]="showPhonetics()"
+          class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors"
+          [class.border-[var(--color-primary)]]="showPhonetics()"
+          [class.bg-[var(--color-primary-soft)]]="showPhonetics()"
+          [class.text-[var(--color-primary)]]="showPhonetics()"
+          [class.border-[var(--color-border)]]="!showPhonetics()"
+          [class.bg-[var(--color-surface-card)]]="!showPhonetics()"
+          [class.text-[var(--color-text-secondary)]]="!showPhonetics()"
+        >
+          <span aria-hidden="true">🗣️</span>
+          <span>{{ (showPhonetics() ? 'lesson.hidePhonetics' : 'lesson.showPhonetics') | t }}</span>
+        </button>
       </div>
-    }
+
+      @if (objectivesOpen() && handbook().objectives.length > 0) {
+        <ul class="grid gap-1.5 sm:grid-cols-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/90 p-3.5 text-xs text-[var(--color-text-primary)]">
+          @for (obj of handbook().objectives; track $index) {
+            <li class="flex items-start gap-2">
+              <span class="text-[var(--color-primary)] font-bold shrink-0" aria-hidden="true">✓</span>
+              <span>{{ obj }}</span>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (settingsOpen()) {
+        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/90 p-3.5 flex flex-wrap items-center gap-3">
+          <ll-audio-controls />
+        </div>
+      }
+    </div>
   </header>
 
-  <!-- 2. Sticky Interactive Lesson Navigation & Live Progress Ribbon -->
-  <nav
-    [attr.aria-label]="'lesson.sectionsMapTitle' | t"
-    class="sticky top-0 z-20 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/95 backdrop-blur px-4 py-3 shadow-xs space-y-2.5"
-  >
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-1.5">
-        @if (handbook().sections.length > 0) {
-          <button
-            type="button"
-            (click)="scrollToSection('handbook-' + handbook().sections[0].id)"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer transition-colors"
-          >
-            📘 {{ 'lesson.theory' | t }} ({{ handbook().sections.length }})
-          </button>
-        }
-        @if (flashcards().length > 0) {
-          <button
-            type="button"
-            (click)="scrollToSection('handbook-flashcards')"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary)] hover:opacity-90 cursor-pointer"
-          >
-            🃏 {{ 'lesson.flashcardsTitle' | t }}
-          </button>
-        }
-        @if (hasGames()) {
-          <button
-            type="button"
-            (click)="scrollToSection('handbook-games')"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-pastel-sky)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] hover:opacity-90 cursor-pointer"
-          >
-            🎮 {{ 'lesson.gamesSectionTitle' | t }}
-          </button>
-        }
-        @if (hasPractice()) {
-          <button
-            type="button"
-            (click)="scrollToSection('handbook-practice')"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer"
-          >
-            ✏️ {{ 'lesson.practiceSectionTitle' | t }}
-          </button>
-        }
-        @if (handbook().quiz.length > 0) {
-          <button
-            type="button"
-            (click)="scrollToSection('handbook-quiz')"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-accent-warm-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-accent-warm-text)] hover:opacity-90 cursor-pointer"
-          >
-            ✅ {{ 'lesson.quizSectionTitle' | t }}
-          </button>
-        }
-        @if (handbook().mission) {
-          <button
-            type="button"
-            (click)="scrollToSection('handbook-mission')"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-pastel-mint)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] hover:opacity-90 cursor-pointer"
-          >
-            🚀 {{ 'lesson.missionSectionTitle' | t }}
-          </button>
-        }
-      </div>
-
-      <span class="text-xs font-extrabold text-[var(--color-primary)] shrink-0">
-        {{ progressPercent() }}%
-      </span>
-    </div>
-
-    <div class="h-1.5 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
-      <div
-        class="h-full rounded-full transition-all duration-300"
-        [class.bg-[var(--color-success)]]="progressPercent() >= 100"
-        [class.bg-gradient-to-r]="progressPercent() < 100"
-        [class.from-[var(--color-primary-start)]]="progressPercent() < 100"
-        [class.to-[var(--color-primary)]]="progressPercent() < 100"
-        [style.width.%]="progressPercent()"
-      ></div>
-    </div>
-  </nav>
-
-  <!-- 3. Sequential Collapsible Theory, Rules, Alphabet, Tables & Audio Phrase Cards -->
+  <!-- 2. Sequential Collapsible Theory, Rules, Alphabet, Tables & Audio Phrase Cards -->
   @for (sec of handbook().sections; track sec.id; let secIndex = $index) {
     <section
       [id]="'handbook-' + sec.id"
@@ -590,22 +542,37 @@
               </p>
               <div class="flex flex-wrap gap-2">
                 @for (word of practice.words; track $index) {
-                  <button
-                    type="button"
-                    (click)="toggleWordStudied(word, true)"
-                    [attr.aria-pressed]="isWordStudied(word)"
-                    class="inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-all cursor-pointer"
+                  <div
+                    class="inline-flex items-center rounded-xl border text-sm font-semibold transition-all overflow-hidden"
                     [class.border-[var(--color-success)]]="isWordStudied(word)"
                     [class.bg-[var(--color-success-soft)]]="isWordStudied(word)"
                     [class.text-[var(--color-success)]]="isWordStudied(word)"
                     [class.border-[var(--color-border)]]="!isWordStudied(word)"
                     [class.bg-[var(--color-surface-canvas)]]="!isWordStudied(word)"
                     [class.text-[var(--color-text-primary)]]="!isWordStudied(word)"
-                    [class.hover:border-[var(--color-primary)]]="!isWordStudied(word)"
                   >
-                    <ll-target-text [targetLanguage]="targetLanguage()">{{ word }}</ll-target-text>
-                    <span class="text-xs opacity-75" aria-hidden="true">{{ isWordStudied(word) ? '✓' : '🔊' }}</span>
-                  </button>
+                    <button
+                      type="button"
+                      (click)="toggleWordStudied(word, false)"
+                      [attr.aria-pressed]="isWordStudied(word)"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 cursor-pointer hover:text-[var(--color-primary)] transition-colors"
+                    >
+                      <ll-target-text [targetLanguage]="targetLanguage()">{{ word }}</ll-target-text>
+                      @if (isWordStudied(word)) {
+                        <span class="text-xs font-bold" aria-hidden="true">✓</span>
+                      }
+                    </button>
+                    @if (speechSupported()) {
+                      <button
+                        type="button"
+                        (click)="speak(word)"
+                        [attr.aria-label]="('lesson.listen' | t) + ': ' + word"
+                        class="px-2.5 py-2 border-l border-[var(--color-border)]/70 text-xs hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)] cursor-pointer transition-colors"
+                      >
+                        🔊
+                      </button>
+                    }
+                  </div>
                 }
               </div>
             </div>
@@ -810,7 +777,7 @@
 
   <!-- 8. Review Checklists -->
   @if (handbook().reviewLists.length > 0) {
-    <section class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5">
+    <section id="handbook-review" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5">
       <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">
         📋 {{ 'lesson.reviewChecklistsTitle' | t }}
       </h2>

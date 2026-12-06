@@ -481,3 +481,51 @@ export interface SpeechAttemptDto {
   readonly model: string;
   readonly traceId: string;
 }
+
+// --- Onboarding AI Placement Test ---
+
+export interface PlacementQuestionDto {
+  readonly id: string;
+  readonly levelBand: string;
+  readonly skill: string;
+  readonly prompt: string;
+  readonly options: readonly string[];
+}
+
+export interface PlacementTestDto {
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly questions: readonly PlacementQuestionDto[];
+}
+
+export interface PlacementAnswerSubmission {
+  readonly questionId: string;
+  readonly selectedOptionIndex: number;
+}
+
+export interface EvaluatePlacementRequest {
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly answers: readonly PlacementAnswerSubmission[];
+  readonly selfNote?: string;
+}
+
+export interface PlacementLevelBreakdownDto {
+  readonly levelCode: string;
+  readonly correct: number;
+  readonly total: number;
+}
+
+export interface PlacementEvaluationResultDto {
+  readonly recommendedLevel: string;
+  readonly scorePercent: number;
+  readonly correctCount: number;
+  readonly totalQuestions: number;
+  readonly summary: string;
+  readonly strengths: readonly string[];
+  readonly focusAreas: readonly string[];
+  readonly breakdown: readonly PlacementLevelBreakdownDto[];
+  readonly model: string;
+  readonly traceId: string;
+  readonly usedAiEvaluation: boolean;
+}

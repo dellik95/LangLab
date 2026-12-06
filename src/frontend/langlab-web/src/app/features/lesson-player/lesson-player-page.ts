@@ -11,8 +11,10 @@ import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.servi
 import { LessonLexemeItemDto } from '../../core/vocabulary/vocabulary.models';
 import {
   LessonProgressChangeEvent,
+  LessonProgressState,
   LessonReader,
   parseHandbookJson,
+  parseProgressState,
   UiBadge,
   UiCard,
   UiInteractiveText,
@@ -87,6 +89,59 @@ export class LessonPlayerPage {
   protected readonly savingProgress = signal(false);
   protected readonly localCompletedIds = signal<ReadonlySet<string>>(new Set());
 
+  // Live lesson progress state synced immediately with UiLessonHandbook for the right outline menu
+  private readonly livePercentOverride = signal<{ lessonId: string; percent: number } | null>(null);
+  private readonly liveStateOverride = signal<{ lessonId: string; state: LessonProgressState } | null>(null);
+  protected readonly activeOutlineId = signal<string | null>(null);
+
+  protected readonly liveLessonPercent = computed(() => {
+    const currentId = this.lessonId();
+    const override = this.livePercentOverride();
+    if (override && override.lessonId === currentId) {
+      return override.percent;
+    }
+    const progress = this.lesson()?.progress;
+    if (progress?.isCompleted) return 100;
+    return progress?.progressPercent ?? 0;
+  });
+
+  protected readonly liveLessonState = computed<LessonProgressState>(() => {
+    const currentId = this.lessonId();
+    const override = this.liveStateOverride();
+    if (override && override.lessonId === currentId) {
+      return override.state;
+    }
+    return parseProgressState(this.lesson()?.progress?.stateJson);
+  });
+
+  protected readonly completedSectionIds = computed(
+    () => new Set(this.liveLessonState().completedSections),
+  );
+
+  protected readonly handbookHasFlashcards = computed(() => {
+    const hb = this.handbook();
+    if (!hb) return false;
+    return (
+      hb.sections.some(
+        (s) =>
+          (s.letters && s.letters.length > 0) ||
+          s.blocks.some((b) => b.examples && b.examples.length > 0),
+      ) || hb.reviewLists.some((r) => r.items.length > 0)
+    );
+  });
+
+  protected readonly handbookHasGames = computed(() => this.handbookHasFlashcards());
+
+  protected readonly handbookHasPractice = computed(() => {
+    const p = this.handbook()?.practice;
+    return Boolean(p && (p.words.length > 0 || p.gaps.length > 0 || p.translations.length > 0));
+  });
+
+  protected readonly handbookQuizAnsweredCount = computed(() => {
+    const answers = this.liveLessonState().quizAnswers;
+    return Object.keys(answers).length;
+  });
+
   protected readonly completedLessonIds = computed(() => {
     const serverIds = this.lesson()?.completedLessonIds ?? [];
     const merged = new Set<string>(serverIds);
@@ -99,12 +154,6 @@ export class LessonPlayerPage {
   protected readonly totalSyllabusLessons = computed(() =>
     (this.lesson()?.syllabus ?? []).reduce((sum, m) => sum + m.lessons.length, 0),
   );
-
-  protected readonly courseProgressPercent = computed(() => {
-    const total = this.totalSyllabusLessons();
-    if (total === 0) return 0;
-    return Math.min(100, Math.round((this.completedLessonIds().size / total) * 100));
-  });
 
   constructor() {
     effect(() => {
@@ -166,6 +215,12 @@ export class LessonPlayerPage {
     return this.completedLessonIds().has(id);
   }
 
+  protected scrollToAnchor(elementId: string): void {
+    this.activeOutlineId.set(elementId);
+    const el = this.document.getElementById(elementId);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   protected async saveLexemeToDictionary(lex: LessonLexemeItemDto): Promise<void> {
     if (lex.savedUserWordId || this.savingLexemeId()) return;
     this.savingLexemeId.set(lex.lexemeId);
@@ -189,6 +244,14 @@ export class LessonPlayerPage {
     if (!currentLessonId) return;
 
     this.lastInteractionAt = Date.now();
+    this.livePercentOverride.set({
+      lessonId: currentLessonId,
+      percent: event.isCompleted ? 100 : event.progressPercent,
+    });
+    this.liveStateOverride.set({
+      lessonId: currentLessonId,
+      state: parseProgressState(event.stateJson),
+    });
 
     if (event.isCompleted) {
       this.localCompletedIds.update((set) => new Set([...set, currentLessonId]));
