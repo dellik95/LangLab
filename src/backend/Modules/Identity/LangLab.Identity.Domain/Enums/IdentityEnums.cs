@@ -57,7 +57,12 @@ public enum AuditAction
     PasswordResetRequested = 6,
     PasswordResetCompleted = 7,
     DataExportRequested = 8,
-    AccountDeleted = 9
+    AccountDeleted = 9,
+    UserPiiViewed = 10,
+    UserSessionsRevoked = 11,
+    UserPlanChanged = 12,
+    ScopedRoleGranted = 13,
+    ScopedRoleRevoked = 14
 }
 
 public enum DataRequestType

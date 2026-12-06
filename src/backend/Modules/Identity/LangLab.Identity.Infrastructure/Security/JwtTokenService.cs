@@ -14,6 +14,8 @@ public sealed class JwtOptions
 {
     public const string SectionName = "Jwt";
     public const string CredentialsVersionClaim = "cred_ver";
+    public const string SessionFamilyClaim = "sid";
+    public const string ScopedRoleClaim = "role_scope";
     public const string RefreshCookieName = "langlab_refresh_token";
     public const string DefaultDevSigningKey = "LangLab_Local_Development_Signing_Key_Must_Be_At_Least_32_Bytes_Long!";
 
@@ -26,7 +28,7 @@ public sealed class JwtOptions
 
 public sealed class JwtTokenService(IOptions<JwtOptions> options, IClock clock) : IJwtTokenService
 {
-    public IssuedAccessToken IssueAccessToken(User user, IReadOnlyList<string> roles)
+    public IssuedAccessToken IssueAccessToken(User user, IReadOnlyList<string> roles, Guid? sessionFamilyId = null)
     {
         var cfg = options.Value;
         var nowUtc = clock.UtcNow;
@@ -42,9 +44,20 @@ public sealed class JwtTokenService(IOptions<JwtOptions> options, IClock clock) 
             new(JwtOptions.CredentialsVersionClaim, user.CredentialsVersion.ToString())
         };
 
+        if (sessionFamilyId.HasValue)
+        {
+            claims.Add(new Claim(JwtOptions.SessionFamilyClaim, sessionFamilyId.Value.ToString()));
+        }
+
         foreach (var role in roles)
         {
             claims.Add(new Claim(ClaimTypes.Role, role));
+        }
+
+        foreach (var ra in user.RoleAssignments.Where(r => r.Role is not null))
+        {
+            var scopeValue = $"{ra.Role!.Code}:{ra.ScopeType}:{ra.ScopeId ?? "*"}";
+            claims.Add(new Claim(JwtOptions.ScopedRoleClaim, scopeValue));
         }
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(cfg.SigningKey));

@@ -16,7 +16,8 @@ public sealed class RefreshSessionHandler(
     public async Task<Outcome<AuthTokenPair>> HandleAsync(
         string? rawRefreshToken,
         string deviceInfo,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        string? rawIp = null)
     {
         if (string.IsNullOrWhiteSpace(rawRefreshToken))
         {
@@ -87,14 +88,16 @@ public sealed class RefreshSessionHandler(
             existing.FamilyId,
             newTokenHash,
             newExpiresAtUtc,
-            string.IsNullOrWhiteSpace(deviceInfo) ? existing.DeviceInfo : deviceInfo);
+            string.IsNullOrWhiteSpace(deviceInfo) ? existing.DeviceInfo : deviceInfo,
+            nowUtc,
+            rawIp);
 
         existing.Revoke(nowUtc, replacement.Id);
         await repository.AddRefreshSessionAsync(replacement, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
 
         var roles = LoginHandler.ExtractRoles(user);
-        var accessToken = jwtTokenService.IssueAccessToken(user, roles);
+        var accessToken = jwtTokenService.IssueAccessToken(user, roles, existing.FamilyId);
 
         return new AuthTokenPair(
             accessToken.Token,

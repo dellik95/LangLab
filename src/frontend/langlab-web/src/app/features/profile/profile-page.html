@@ -6,7 +6,7 @@
     </svg>
 
     <!-- Admin Console entry is ONLY visible inside the Admin user's own Profile -->
-    @if (sessionStore.isAdmin()) {
+    @if (sessionStore.isStaff()) {
       <ll-link headerActions to="/admin" variant="soft" size="sm">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -72,6 +72,8 @@
 
             @if (activeTab() === 'privacy') {
               <ll-profile-privacy-tab />
+            } @else if (activeTab() === 'security') {
+              <ll-profile-security-tab />
             } @else {
               <form (submit)="onSave($event)" class="space-y-7" novalidate>
                 @if (savedNotice()) {
