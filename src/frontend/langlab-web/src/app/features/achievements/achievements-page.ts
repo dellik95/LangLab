@@ -10,13 +10,13 @@ import {
   Wave5LearningApiService,
 } from '../../core/learning/wave5-learning-api.service';
 import { SessionStore } from '../../core/session/session.store';
-import { UiBadge, UiStateBox } from '../../shared/ui';
+import { UiBadge, UiIcon, UiPageHeader, UiStateBox } from '../../shared/ui';
 
 type AchievementFilter = 'all' | 'progress' | 'consistency' | 'mastery' | 'vocabulary' | 'practice';
 
 @Component({
   selector: 'll-achievements-page',
-  imports: [TranslatePipe, UiBadge, UiStateBox],
+  imports: [TranslatePipe, UiBadge, UiIcon, UiPageHeader, UiStateBox],
   templateUrl: './achievements-page.html',
 })
 export class AchievementsPage implements OnInit {

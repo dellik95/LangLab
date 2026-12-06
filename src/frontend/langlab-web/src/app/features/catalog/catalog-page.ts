@@ -16,6 +16,7 @@ import {
   UiBadge,
   UiButton,
   UiCourseCard,
+  UiIcon,
   UiPillFilter,
   UiStateBox,
 } from '../../shared/ui';
@@ -82,6 +83,7 @@ const UPCOMING_COURSES: readonly UpcomingCoursePreview[] = [
     UiBadge,
     UiButton,
     UiCourseCard,
+    UiIcon,
     UiPillFilter,
     UiStateBox,
   ],

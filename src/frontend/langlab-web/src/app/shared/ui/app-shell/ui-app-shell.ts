@@ -4,6 +4,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
 import { SessionStore } from '../../../core/session/session.store';
 import { BrandLogo } from '../brand-logo/brand-logo';
+import { UiIcon } from '../icon/ui-icon';
 import { UiLink } from '../link/ui-link';
 import { LocaleSwitcher } from '../locale-switcher/locale-switcher';
 import { ThemeSwitcher } from '../theme-switcher/theme-switcher';
@@ -19,6 +20,7 @@ import { UserAvatar } from '../user-avatar/user-avatar';
     RouterOutlet,
     ThemeSwitcher,
     TranslatePipe,
+    UiIcon,
     UiLink,
     UserAvatar,
   ],
@@ -38,6 +40,7 @@ export class UiAppShell {
   readonly profileSubtitle = input<string | null>(null);
   readonly backLinkTo = input<string | null>(null);
   readonly backLinkLabel = input<string | null>(null);
+  readonly hasMobileBottomNav = input(false);
 
   protected readonly drawerOpen = signal(false);
 
@@ -50,6 +53,7 @@ export class UiAppShell {
   }
 
   protected logout(): void {
+    this.closeDrawer();
     void this.sessionCoordinator.logout();
   }
 }
