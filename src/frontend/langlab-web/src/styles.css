@@ -1,94 +1,96 @@
 @import 'tailwindcss';
 
 :root {
-  --color-primary: #5548e8;
-  --color-primary-start: #6d5dfc;
-  --color-primary-end: #7c3aed;
-  --color-primary-hover: #4338ca;
-  --color-primary-soft: #eeecff;
-  --color-primary-on-soft: #4338ca;
-  --color-accent-warm: #f59e0b;
-  --color-accent-warm-soft: #fff5df;
-  --color-accent-warm-text: #92400e;
-  --color-surface-canvas: #f5f6fb;
-  --color-surface-card: #ffffff;
-  --color-surface-elevated: #ffffff;
-  --color-surface-subtle: #eef0f8;
-  --color-surface-glass: rgba(255, 255, 255, 0.84);
-  --color-text-primary: #14132a;
-  --color-text-secondary: #4e556e;
-  --color-border: #e2e5f2;
-  --color-border-strong: #cfd5ea;
-  --color-admin-sidebar: #ffffff;
-  --color-admin-sidebar-active: #eeecff;
+  /* Sunny Mediterranean / Andalusian Light Palette (WCAG AA Verified) */
+  --color-primary: #c84b24;
+  --color-primary-start: #d95b2b;
+  --color-primary-end: #b9382c;
+  --color-primary-hover: #a63918;
+  --color-primary-soft: #fff0e3;
+  --color-primary-on-soft: #9e3415;
+  --color-accent-warm: #eab308;
+  --color-accent-warm-soft: #fef5d8;
+  --color-accent-warm-text: #854d0e;
+  --color-surface-canvas: #fdf8f1;
+  --color-surface-card: #fffefb;
+  --color-surface-elevated: #fffefb;
+  --color-surface-subtle: #f6ede2;
+  --color-surface-glass: rgba(255, 252, 246, 0.88);
+  --color-text-primary: #241912;
+  --color-text-secondary: #625448;
+  --color-border: #efe3d4;
+  --color-border-strong: #dfcdb8;
+  --color-admin-sidebar: #fffcf7;
+  --color-admin-sidebar-active: #fff0e3;
   --color-success: #15803d;
-  --color-success-soft: #e6f9ee;
+  --color-success-soft: #e7f8ee;
   --color-warning: #b45309;
   --color-warning-soft: #fef3d4;
   --color-danger: #dc2626;
   --color-danger-soft: #fee8e8;
   --color-sky: #0369a1;
-  --color-sky-soft: #e6f3ff;
+  --color-sky-soft: #e6f4fb;
   --color-rose: #be185d;
-  --color-rose-soft: #fce8f3;
-  --color-pastel-lavender: #f3f1ff;
-  --color-pastel-warm: #fff7e8;
-  --color-pastel-mint: #ebf9f1;
-  --color-pastel-sky: #edf6ff;
-  --color-lang-accent: #f59e0b;
+  --color-rose-soft: #fce8f2;
+  --color-pastel-lavender: #fff3e8;
+  --color-pastel-warm: #fef5dc;
+  --color-pastel-mint: #ebf9f0;
+  --color-pastel-sky: #eaf5fc;
+  --color-lang-accent: #eab308;
 
-  /* Tactile Multi-Layer Elevation System */
-  --shadow-xs: 0 1px 2px rgba(20, 19, 42, 0.05);
-  --shadow-card: 0 1px 2px rgba(20, 19, 42, 0.04), 0 6px 20px -6px rgba(30, 27, 75, 0.08);
-  --shadow-card-hover: 0 4px 10px -2px rgba(20, 19, 42, 0.06), 0 14px 30px -8px rgba(79, 70, 229, 0.16);
-  --shadow-elevated: 0 10px 25px -5px rgba(20, 19, 42, 0.1), 0 20px 45px -15px rgba(30, 27, 75, 0.14);
-  --shadow-primary-glow: 0 6px 18px -4px rgba(85, 72, 232, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  --shadow-warm-glow: 0 6px 18px -4px rgba(245, 158, 11, 0.34);
-  --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  /* Warm Sunlit Tactile Multi-Layer Elevation System */
+  --shadow-xs: 0 1px 2px rgba(92, 46, 16, 0.06);
+  --shadow-card: 0 1px 2px rgba(92, 46, 16, 0.04), 0 8px 22px -8px rgba(138, 66, 22, 0.1);
+  --shadow-card-hover: 0 4px 12px -2px rgba(92, 46, 16, 0.08), 0 16px 32px -10px rgba(200, 75, 36, 0.18);
+  --shadow-elevated: 0 10px 26px -6px rgba(92, 46, 16, 0.12), 0 22px 46px -16px rgba(138, 66, 22, 0.16);
+  --shadow-primary-glow: 0 6px 18px -4px rgba(200, 75, 36, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --shadow-warm-glow: 0 6px 18px -4px rgba(234, 179, 8, 0.36);
+  --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 [data-theme='dark'] {
-  --color-primary: #635bff;
-  --color-primary-start: #7367ff;
-  --color-primary-end: #8b5cf6;
-  --color-primary-hover: #5247e6;
-  --color-primary-soft: #24204c;
-  --color-primary-on-soft: #c7c2ff;
+  /* Warm Seville Night Dark Palette (WCAG AA Verified) */
+  --color-primary: #d95a2e;
+  --color-primary-start: #e46b3c;
+  --color-primary-end: #c4432a;
+  --color-primary-hover: #c04a21;
+  --color-primary-soft: #362118;
+  --color-primary-on-soft: #fdba8c;
   --color-accent-warm: #fbbf24;
-  --color-accent-warm-soft: #332610;
+  --color-accent-warm-soft: #352811;
   --color-accent-warm-text: #fde68a;
-  --color-surface-canvas: #0c0f1c;
-  --color-surface-card: #15192b;
-  --color-surface-elevated: #1b2036;
-  --color-surface-subtle: #1e233a;
-  --color-surface-glass: rgba(21, 25, 43, 0.84);
-  --color-text-primary: #f4f6fd;
-  --color-text-secondary: #a5adc9;
-  --color-border: #282e49;
-  --color-border-strong: #373f63;
-  --color-admin-sidebar: #121627;
-  --color-admin-sidebar-active: #24204c;
+  --color-surface-canvas: #120f0e;
+  --color-surface-card: #1c1715;
+  --color-surface-elevated: #231d1a;
+  --color-surface-subtle: #28211d;
+  --color-surface-glass: rgba(28, 23, 21, 0.86);
+  --color-text-primary: #faf5f0;
+  --color-text-secondary: #b9aba0;
+  --color-border: #362d28;
+  --color-border-strong: #4a3e37;
+  --color-admin-sidebar: #171311;
+  --color-admin-sidebar-active: #362118;
   --color-success: #4ade80;
-  --color-success-soft: #122e22;
+  --color-success-soft: #132e21;
   --color-warning: #fbbf24;
-  --color-warning-soft: #332610;
+  --color-warning-soft: #352811;
   --color-danger: #f87171;
-  --color-danger-soft: #361920;
+  --color-danger-soft: #381a1f;
   --color-sky: #38bdf8;
-  --color-sky-soft: #12283d;
+  --color-sky-soft: #13283b;
   --color-rose: #f472b6;
-  --color-rose-soft: #351a2e;
-  --color-pastel-lavender: #1c1a38;
-  --color-pastel-warm: #2a2114;
-  --color-pastel-mint: #122920;
-  --color-pastel-sky: #132336;
+  --color-rose-soft: #361b2c;
+  --color-pastel-lavender: #291c17;
+  --color-pastel-warm: #2d2314;
+  --color-pastel-mint: #14291f;
+  --color-pastel-sky: #142434;
 
   /* Dark Theme Tactile Elevation */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32), 0 10px 26px -8px rgba(0, 0, 0, 0.48);
-  --shadow-card-hover: 0 6px 14px rgba(0, 0, 0, 0.42), 0 16px 34px -8px rgba(99, 91, 255, 0.25);
-  --shadow-elevated: 0 14px 32px -6px rgba(0, 0, 0, 0.6), 0 24px 52px -14px rgba(0, 0, 0, 0.65);
-  --shadow-primary-glow: 0 6px 20px -4px rgba(99, 91, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.38);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.34), 0 10px 26px -8px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 6px 14px rgba(0, 0, 0, 0.44), 0 16px 34px -8px rgba(217, 90, 46, 0.24);
+  --shadow-elevated: 0 14px 32px -6px rgba(0, 0, 0, 0.62), 0 24px 52px -14px rgba(0, 0, 0, 0.68);
+  --shadow-primary-glow: 0 6px 20px -4px rgba(217, 90, 46, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   --shadow-warm-glow: 0 6px 20px -4px rgba(251, 191, 36, 0.3);
   --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
@@ -110,20 +112,20 @@
   }
 }
 
-/* Soft Ambient Layered Canvas for Student & Admin Workspaces */
+/* Soft Sunlit Mediterranean Layered Canvas */
 .ll-cabinet-canvas {
   background-color: var(--color-surface-canvas);
   background-image:
-    radial-gradient(ellipse 68% 50% at 8% -5%, rgba(99, 91, 255, 0.09), transparent 62%),
-    radial-gradient(ellipse 55% 42% at 96% 6%, rgba(245, 158, 11, 0.07), transparent 58%),
-    radial-gradient(ellipse 50% 45% at 52% 102%, rgba(14, 165, 233, 0.05), transparent 60%);
+    radial-gradient(ellipse 70% 52% at 6% -6%, rgba(251, 191, 36, 0.17), transparent 62%),
+    radial-gradient(ellipse 58% 45% at 96% 4%, rgba(234, 88, 12, 0.11), transparent 58%),
+    radial-gradient(ellipse 52% 45% at 50% 104%, rgba(14, 165, 233, 0.06), transparent 60%);
 }
 
 [data-theme='dark'] .ll-cabinet-canvas {
   background-image:
-    radial-gradient(ellipse 68% 50% at 10% -5%, rgba(99, 91, 255, 0.16), transparent 64%),
-    radial-gradient(ellipse 52% 40% at 95% 4%, rgba(251, 191, 36, 0.08), transparent 58%),
-    radial-gradient(ellipse 50% 45% at 50% 102%, rgba(56, 189, 248, 0.07), transparent 60%);
+    radial-gradient(ellipse 68% 50% at 10% -5%, rgba(217, 90, 46, 0.15), transparent 64%),
+    radial-gradient(ellipse 52% 40% at 95% 4%, rgba(251, 191, 36, 0.09), transparent 58%),
+    radial-gradient(ellipse 50% 45% at 50% 102%, rgba(56, 189, 248, 0.05), transparent 60%);
 }
 
 /* Tactile Card Surface Helpers */

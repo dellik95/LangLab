@@ -17,7 +17,7 @@ let nextLogoGradId = 0;
         [class.w-9]="size() === 'md'"
         [class.h-11]="size() === 'lg'"
         [class.w-11]="size() === 'lg'"
-        style="box-shadow: 0 6px 16px -4px rgba(85, 72, 232, 0.48), 0 2px 4px rgba(20, 19, 42, 0.14);"
+        style="box-shadow: 0 6px 16px -4px rgba(200, 75, 36, 0.45), 0 2px 4px rgba(67, 20, 7, 0.16);"
       >
         <svg
           [attr.width]="iconPx()"
@@ -28,25 +28,25 @@ let nextLogoGradId = 0;
           class="block h-full w-full"
         >
           <defs>
-            <!-- Deep Indigo-Iris-Violet Squircle Backdrop -->
-            <linearGradient [attr.id]="bgGradId" x1="3" y1="2" x2="41" y2="43" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#4338CA" />
-              <stop offset="52%" stop-color="#635BFF" />
-              <stop offset="100%" stop-color="#8B5CF6" />
+            <!-- Sunny Spanish Terracotta-to-Saffron Squircle Backdrop -->
+            <linearGradient [attr.id]="bgGradId" x1="2" y1="2" x2="42" y2="43" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B9382C" />
+              <stop offset="52%" stop-color="#D95B2B" />
+              <stop offset="100%" stop-color="#F59E0B" />
             </linearGradient>
 
-            <!-- Soft Specular Glass Bloom Top-Left -->
+            <!-- Soft Specular Sunlight Bloom Top-Left -->
             <radialGradient [attr.id]="glowGradId" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12 9) rotate(48) scale(26)">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
-              <stop offset="55%" stop-color="#A5B4FC" stop-opacity="0.08" />
+              <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.38" />
+              <stop offset="55%" stop-color="#FDE68A" stop-opacity="0.1" />
               <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
             </radialGradient>
 
-            <!-- Warm Golden-Amber to Coral Elixir Gradient -->
+            <!-- Warm Golden-Honey Elixir Gradient -->
             <linearGradient [attr.id]="elixirGradId" x1="13" y1="24" x2="31" y2="35" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FDE68A" />
-              <stop offset="52%" stop-color="#F59E0B" />
-              <stop offset="100%" stop-color="#F97316" />
+              <stop offset="0%" stop-color="#FEF9C3" />
+              <stop offset="55%" stop-color="#FDE047" />
+              <stop offset="100%" stop-color="#F59E0B" />
             </linearGradient>
 
             <!-- Crisp Spark Accent -->
