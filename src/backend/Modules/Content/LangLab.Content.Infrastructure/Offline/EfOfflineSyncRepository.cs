@@ -54,7 +54,11 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
             course.TargetLanguage.Value,
             course.LevelCode,
             course.Status == PublicationStatus.Published,
-            lessons);
+            lessons,
+            course.Summary,
+            course.CoverUrl,
+            course.InstructionLocale,
+            course.LevelScale);
     }
 
     public Task<OfflineSyncEvent?> FindSyncEventAsync(Guid userId, string clientEventId, CancellationToken ct) =>
@@ -92,8 +96,13 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
         bool isCompleted,
         int activeDurationSec,
         DateTimeOffset nowUtc,
+        string? stateJson,
+        string? lastSectionId,
         CancellationToken ct)
     {
+        var normalizedState = string.IsNullOrWhiteSpace(stateJson) ? null : stateJson.Trim();
+        var normalizedSection = string.IsNullOrWhiteSpace(lastSectionId) ? null : lastSectionId.Trim();
+
         var existing = await db.LessonProgresses.FirstOrDefaultAsync(p => p.UserId == userId && p.LessonId == lessonId, ct);
         if (existing is null)
         {
@@ -102,9 +111,9 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
                 lessonId,
                 progressPercent,
                 isCompleted,
-                stateJson: "{\"source\":\"offline-sync\"}",
+                stateJson: normalizedState ?? "{\"source\":\"offline-sync\"}",
                 nowUtc: nowUtc,
-                lastSectionId: null,
+                lastSectionId: normalizedSection,
                 activeDurationSec: activeDurationSec);
             await db.LessonProgresses.AddAsync(created, ct);
         }
@@ -113,9 +122,9 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
             existing.Update(
                 progressPercent,
                 isCompleted,
-                existing.StateJson,
+                normalizedState ?? existing.StateJson,
                 nowUtc,
-                existing.LastSectionId,
+                normalizedSection ?? existing.LastSectionId,
                 activeDurationSec);
         }
     }

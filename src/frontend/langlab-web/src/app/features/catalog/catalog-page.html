@@ -116,6 +116,11 @@
     </div>
   </div>
 
+  <!-- Offline Mode Banner when browsing cached courses -->
+  @if (loadedFromOfflineCache()) {
+    <ll-alert tone="info" [message]="'m4.offlineModeCatalogBanner' | t" />
+  }
+
   <!-- 3. Available Published Courses -->
   @if (coursesResource.isLoading()) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
@@ -136,13 +141,33 @@
     />
   } @else {
     <div class="space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-[var(--color-text-primary)]">
-          ✨ {{ 'catalog.availableNow' | t }}
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+          <ll-icon name="sparkles" [size]="18" class="text-[var(--color-primary-on-soft)]" />
+          <span>{{ 'catalog.availableNow' | t }}</span>
         </h2>
-        <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
-          {{ items().length }} {{ 'catalog.coursesUnit' | t }}
-        </span>
+        <div class="flex items-center gap-2.5">
+          @if (session.hasOfflineAccess() && offlineStorage.downloadedCourseIds().size > 0 && !loadedFromOfflineCache()) {
+            <button
+              type="button"
+              (click)="toggleOfflineOnly()"
+              [attr.aria-pressed]="offlineOnly()"
+              class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-all cursor-pointer"
+              [class.border-[var(--color-success)]]="offlineOnly()"
+              [class.bg-[var(--color-success-soft)]]="offlineOnly()"
+              [class.text-[var(--color-success)]]="offlineOnly()"
+              [class.border-[var(--color-border)]]="!offlineOnly()"
+              [class.bg-[var(--color-surface-card)]]="!offlineOnly()"
+              [class.text-[var(--color-text-secondary)]]="!offlineOnly()"
+            >
+              <ll-icon name="cloud-check" [size]="13" />
+              <span>{{ 'm4.offlineFilterOnly' | t }} ({{ offlineStorage.downloadedCourseIds().size }})</span>
+            </button>
+          }
+          <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
+            {{ items().length }} {{ 'catalog.coursesUnit' | t }}
+          </span>
+        </div>
       </div>
 
       <div
@@ -159,6 +184,7 @@
             [ctaLabel]="courseCtaLabel(course)"
             [mode]="viewMode()"
             [guestPreview]="guestPreviewMode()"
+            [isOfflineAvailable]="offlineStorage.downloadedCourseIds().has(course.id)"
             [priority]="$first"
           />
         }
@@ -195,8 +221,9 @@
     <section class="space-y-4 pt-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg font-extrabold text-[var(--color-text-primary)]">
-            🗺️ {{ 'catalog.upcomingTitle' | t }}
+          <h2 class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+            <ll-icon name="map" [size]="18" class="text-[var(--color-primary-on-soft)]" />
+            <span>{{ 'catalog.upcomingTitle' | t }}</span>
           </h2>
           <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
             {{ 'catalog.upcomingSubtitle' | t }}

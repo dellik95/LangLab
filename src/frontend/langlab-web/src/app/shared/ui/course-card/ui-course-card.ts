@@ -33,6 +33,7 @@ export class UiCourseCard {
   readonly mode = input<'grid' | 'list'>('grid');
   readonly guestPreview = input(false);
   readonly priority = input(false);
+  readonly isOfflineAvailable = input(false);
 
   protected readonly resolvedCtaLink = computed(() => this.ctaLinkTo() ?? this.linkTo());
 

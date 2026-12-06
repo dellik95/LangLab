@@ -136,8 +136,28 @@
     }
   </form>
 
-  <!-- Desktop Live Streak & XP Pills (Zero Emojis) -->
+  <!-- Desktop Live Offline/Sync Status + Streak & XP Pills (Zero Emojis) -->
   <ng-container topBarExtra>
+    @if (!offlineStorage.isOnline()) {
+      <span
+        role="status"
+        class="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/35 bg-[var(--color-accent-warm-soft)] px-3 py-1.5 text-xs font-extrabold text-[var(--color-accent-warm-text)] shadow-xs"
+      >
+        <ll-icon name="wifi-off" [size]="13" />
+        <span>{{ 'm4.statusOffline' | t }}</span>
+      </span>
+    } @else if (sessionStore.hasOfflineAccess() && offlineStorage.pendingSyncCount() > 0) {
+      <button
+        type="button"
+        [disabled]="offlineStorage.syncing()"
+        (click)="triggerManualSync()"
+        class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)] px-3 py-1.5 text-xs font-extrabold text-[var(--color-primary-on-soft)] shadow-xs hover:brightness-95 active:scale-95 transition-all cursor-pointer disabled:opacity-60"
+      >
+        <ll-icon name="refresh" [size]="13" [class.animate-spin]="offlineStorage.syncing()" />
+        <span>{{ 'm4.syncNowBtn' | t }} ({{ offlineStorage.pendingSyncCount() }})</span>
+      </button>
+    }
+
     <a
       routerLink="/app/progress"
       class="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/28 bg-[var(--color-accent-warm-soft)] px-3 py-1.5 text-xs font-extrabold tabular-nums text-[var(--color-accent-warm-text)] shadow-xs hover:brightness-95 active:scale-95 transition-all"
@@ -169,8 +189,17 @@
     </a>
   </ng-container>
 
-  <!-- Mobile Compact Streak & XP Pill in Top Bar (< lg) -->
+  <!-- Mobile Compact Offline + Streak Pill in Top Bar (< lg) -->
   <ng-container mobileTopBarExtra>
+    @if (!offlineStorage.isOnline()) {
+      <span
+        role="status"
+        class="inline-flex items-center gap-1 rounded-full border border-[#F59E0B]/35 bg-[var(--color-accent-warm-soft)] px-2 py-1 text-[11px] font-extrabold text-[var(--color-accent-warm-text)]"
+      >
+        <ll-icon name="wifi-off" [size]="12" />
+        <span class="hidden sm:inline">{{ 'm4.statusOffline' | t }}</span>
+      </span>
+    }
     <a
       routerLink="/app/progress"
       class="inline-flex items-center gap-1 rounded-full border border-[#F59E0B]/28 bg-[var(--color-accent-warm-soft)] px-2.5 py-1 text-[11px] font-extrabold tabular-nums text-[var(--color-accent-warm-text)]"
