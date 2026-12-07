@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206193148_AddWave13OfflineSyncEvents";
+    public override string LastMigrationId => "20261207075756_AddCourseProgram";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -342,6 +342,10 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("Program")
+                    .HasMaxLength(80)
+                    .HasColumnType("nvarchar(80)");
 
                 b.Property<byte[]>("RowVersion")
                     .IsConcurrencyToken()

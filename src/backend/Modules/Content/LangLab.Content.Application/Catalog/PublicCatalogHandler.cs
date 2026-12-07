@@ -10,7 +10,8 @@ public sealed record CatalogCoursesQuery(
     string? InstructionLocale = null,
     string? LevelCode = null,
     int Page = ContentPaginationDefaults.DefaultPage,
-    int PageSize = ContentPaginationDefaults.DefaultPageSize);
+    int PageSize = ContentPaginationDefaults.DefaultPageSize,
+    string? Program = null);
 
 public sealed record PublicCourseCardDto(
     Guid Id,
@@ -23,7 +24,8 @@ public sealed record PublicCourseCardDto(
     string Summary,
     string? CoverUrl,
     int ModuleCount,
-    int LessonCount);
+    int LessonCount,
+    string? Program = null);
 
 public sealed record PagedPublicCatalogResponse(
     IReadOnlyList<PublicCourseCardDto> Items,
@@ -56,7 +58,8 @@ public sealed record PublicCourseDetailDto(
     string Title,
     string Summary,
     string? CoverUrl,
-    IReadOnlyList<PublicSyllabusModuleDto> Modules);
+    IReadOnlyList<PublicSyllabusModuleDto> Modules,
+    string? Program = null);
 
 public interface IPublicCatalogRepository
 {
@@ -81,7 +84,8 @@ public sealed class PublicCatalogHandler(IPublicCatalogRepository repository)
             string.IsNullOrWhiteSpace(query.InstructionLocale) ? null : query.InstructionLocale.Trim().ToLowerInvariant(),
             string.IsNullOrWhiteSpace(query.LevelCode) ? null : query.LevelCode.Trim().ToUpperInvariant(),
             Math.Max(ContentPaginationDefaults.DefaultPage, query.Page),
-            Math.Clamp(query.PageSize, 1, ContentPaginationDefaults.MaxPageSize));
+            Math.Clamp(query.PageSize, 1, ContentPaginationDefaults.MaxPageSize),
+            string.IsNullOrWhiteSpace(query.Program) ? null : query.Program.Trim());
 
         return repository.SearchPublishedAsync(sanitized, cancellationToken);
     }

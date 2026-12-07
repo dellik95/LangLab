@@ -116,14 +116,14 @@ let nextLogoGradId = 0;
               class="bg-clip-text text-transparent bg-gradient-to-r"
               [class.from-[var(--color-primary-on-soft)]]="theme() === 'light'"
               [class.to-[var(--color-primary-end)]]="theme() === 'light'"
-              [class.from-[#C7D2FE]]="theme() === 'dark'"
+              [class.from-[#FFF7ED]]="theme() === 'dark'"
               [class.to-[#FDE68A]]="theme() === 'dark'"
             >Lab</span>
           </span>
           @if (subtitle()) {
             <span
               class="text-[11px] font-semibold tracking-wide"
-              [class.text-indigo-200]="theme() === 'dark'"
+              [class.text-amber-200]="theme() === 'dark'"
               [class.text-[var(--color-text-secondary)]]="theme() === 'light'"
             >
               {{ subtitle() }}

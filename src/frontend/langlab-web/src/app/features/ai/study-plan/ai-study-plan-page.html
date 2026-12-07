@@ -163,7 +163,7 @@
                   <ll-badge [tone]="plan.state === 'Active' ? 'success' : 'warning'">
                     {{ plan.state === 'Active' ? ('ai.planStateActive' | t) : ('ai.planStateDraft' | t) }}
                   </ll-badge>
-                  <ll-badge tone="primary">CEFR {{ plan.levelCode }} · v{{ plan.version }}</ll-badge>
+                  <ll-badge tone="primary">{{ plan.levelCode }} · v{{ plan.version }}</ll-badge>
                   <ll-badge tone="neutral">≤ {{ plan.dailyMinutesBudget }} {{ 'progress.minShort' | t }}/{{ 'ai.planPerDay' | t }}</ll-badge>
                 </div>
                 <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed pt-1">
