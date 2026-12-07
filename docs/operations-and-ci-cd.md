@@ -1,5 +1,7 @@
 # CI/CD, інфраструктура Azure (Pulumi) та експлуатація
 
+**Мова / Language:** **Українська** | [English](en/operations-and-ci-cd.md)
+
 У цьому документі описано, як **LangLab** збирається, тестується, пакується в Docker-контейнер і розгортається в Azure (регіон ЄС `westeurope`) з мінімальними витратами (FinOps free-first).
 
 ---
