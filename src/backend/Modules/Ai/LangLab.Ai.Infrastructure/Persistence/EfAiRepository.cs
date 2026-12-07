@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
@@ -8,7 +7,16 @@ namespace LangLab.Ai.Infrastructure.Persistence;
 
 public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
 {
-    private static readonly ConcurrentDictionary<string, SemaphoreSlim> QuotaLocks = new(StringComparer.Ordinal);
+    // Bounded striped semaphore pool prevents unbounded memory growth while serializing per-(user, agent, bucket) quota mutations.
+    private static readonly SemaphoreSlim[] QuotaLockPool = Enumerable.Range(0, 256)
+        .Select(static _ => new SemaphoreSlim(1, 1))
+        .ToArray();
+
+    private static SemaphoreSlim AcquireLockStripe(string lockKey)
+    {
+        var hash = StringComparer.Ordinal.GetHashCode(lockKey);
+        return QuotaLockPool[(hash & int.MaxValue) % QuotaLockPool.Length];
+    }
 
     public async Task<AgentVersion?> GetActiveAgentVersionAsync(
         string agentKey,
@@ -74,7 +82,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
     {
         var normalizedKey = agentKey.Trim().ToLowerInvariant();
         var lockKey = $"{userId:N}:{normalizedKey}:{periodKey}";
-        var gate = QuotaLocks.GetOrAdd(lockKey, static _ => new SemaphoreSlim(1, 1));
+        var gate = AcquireLockStripe(lockKey);
 
         await gate.WaitAsync(cancellationToken);
         try
@@ -159,6 +167,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
                 catch (DbUpdateException)
                 {
                     dbContext.Entry(reservation).State = EntityState.Detached;
+                    await dbContext.Entry(quota).ReloadAsync(cancellationToken);
                     var replay = await dbContext.UsageReservations
                         .AsNoTracking()
                         .FirstOrDefaultAsync(r => r.UserId == userId && r.RequestId == requestId, cancellationToken);
@@ -193,7 +202,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
         }
 
         var lockKey = $"{reservation.UserId:N}:{reservation.AgentKey}:{reservation.Bucket}";
-        var gate = QuotaLocks.GetOrAdd(lockKey, static _ => new SemaphoreSlim(1, 1));
+        var gate = AcquireLockStripe(lockKey);
         await gate.WaitAsync(cancellationToken);
         try
         {
@@ -224,7 +233,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
         }
 
         var lockKey = $"{reservation.UserId:N}:{reservation.AgentKey}:{reservation.Bucket}";
-        var gate = QuotaLocks.GetOrAdd(lockKey, static _ => new SemaphoreSlim(1, 1));
+        var gate = AcquireLockStripe(lockKey);
         await gate.WaitAsync(cancellationToken);
         try
         {

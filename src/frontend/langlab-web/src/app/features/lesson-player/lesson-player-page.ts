@@ -328,6 +328,7 @@ export class LessonPlayerPage {
     }, ACTIVE_TICK_MS);
 
     this.destroyRef.onDestroy(() => {
+      this.isDestroyed = true;
       if (this.saveTimer !== null) {
         clearTimeout(this.saveTimer);
       }
@@ -336,6 +337,9 @@ export class LessonPlayerPage {
       }
       if (this.resumeTimer !== null) {
         clearTimeout(this.resumeTimer);
+      }
+      if (this.sectionObserverTimer !== null) {
+        clearTimeout(this.sectionObserverTimer);
       }
       if (this.activityTimer !== null) {
         clearInterval(this.activityTimer);
@@ -653,7 +657,14 @@ export class LessonPlayerPage {
     }, 100);
   }
 
+  private sectionObserverTimer: ReturnType<typeof setTimeout> | null = null;
+  private isDestroyed = false;
+
   private scheduleSectionObserver(lessonId: string): void {
+    if (this.sectionObserverTimer !== null) {
+      clearTimeout(this.sectionObserverTimer);
+      this.sectionObserverTimer = null;
+    }
     this.sectionObserver?.disconnect();
     this.sectionObserver = null;
 
@@ -662,8 +673,9 @@ export class LessonPlayerPage {
       return;
     }
 
-    setTimeout(() => {
-      if (this.lessonId() !== lessonId) return;
+    this.sectionObserverTimer = setTimeout(() => {
+      this.sectionObserverTimer = null;
+      if (this.isDestroyed || this.lessonId() !== lessonId) return;
       const targets = Array.from(this.document.querySelectorAll<HTMLElement>('[id^="handbook-"]'));
       if (targets.length === 0) return;
 

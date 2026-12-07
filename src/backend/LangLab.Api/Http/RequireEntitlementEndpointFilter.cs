@@ -1,8 +1,7 @@
-using LangLab.Api.Http;
+using LangLab.Api.Constants;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Application.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
-using Microsoft.AspNetCore.Mvc;
 
 namespace LangLab.Api.Http;
 
@@ -25,23 +24,21 @@ public sealed class RequireEntitlementEndpointFilter(string entitlementKey) : IE
         }
 
         var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-        var problem = new ProblemDetails
-        {
-            Status = StatusCodes.Status403Forbidden,
-            Title = "Plan upgrade required",
-            Detail = $"This feature requires the {result.RequiredPlan} plan.",
-            Type = "https://langlab.eu/errors/entitlement-required",
-            Instance = httpContext.Request.Path
-        };
-        problem.Extensions["code"] = EntitlementKeys.EntitlementRequiredErrorCode;
+        var problem = ApiOutcomeMapper.BuildProblemDetails(
+            StatusCodes.Status403Forbidden,
+            "https://langlab.eu/errors/entitlement-required",
+            "Plan upgrade required",
+            $"This feature requires the {result.RequiredPlan} plan.",
+            EntitlementKeys.EntitlementRequiredErrorCode,
+            traceId);
+        problem.Instance = httpContext.Request.Path;
         problem.Extensions["requiredEntitlement"] = result.RequiredEntitlement;
         problem.Extensions["requiredPlan"] = result.RequiredPlan;
         problem.Extensions["currentPlan"] = result.CurrentPlanCode;
-        problem.Extensions["traceId"] = traceId;
 
         return Results.Json(
             problem,
-            contentType: "application/problem+json",
+            contentType: ProblemDetailsConstants.ContentType,
             statusCode: StatusCodes.Status403Forbidden);
     }
 }

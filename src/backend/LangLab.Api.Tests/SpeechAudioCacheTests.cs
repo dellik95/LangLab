@@ -1,5 +1,6 @@
 using System.Net;
 using LangLab.Api.Speech;
+using LangLab.Content.Contracts;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Speech;
 using Microsoft.EntityFrameworkCore;
@@ -33,6 +34,30 @@ public sealed class SpeechAudioCacheTests
         public HttpClient CreateClient(string name) => client;
     }
 
+    private sealed class StubLanguageRegistryReader : ILanguageRegistryReader
+    {
+        private static readonly LanguageProfileDto Spanish = new(
+            Code: "es",
+            DefaultVariant: "es-ES",
+            NativeName: "Español",
+            DisplayNames: new Dictionary<string, string> { ["uk"] = "Іспанська", ["en"] = "Spanish" },
+            IsEnabled: true,
+            LevelScale: "CEFR",
+            WritingDirection: "ltr",
+            AccentColor: "#C84B24",
+            SpecialChars: ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"],
+            TtsVoice: SpeechOptions.DefaultPiperSpanishVoice,
+            SttLocale: "es-ES",
+            NormalizationProfile: "es");
+
+        public Task<IReadOnlyList<LanguageProfileDto>> GetActiveLanguagesAsync(CancellationToken cancellationToken = default)
+            => Task.FromResult<IReadOnlyList<LanguageProfileDto>>([Spanish]);
+
+        public Task<LanguageProfileDto?> FindActiveByCodeAsync(string code, CancellationToken cancellationToken = default)
+            => Task.FromResult<LanguageProfileDto?>(
+                string.Equals(code, "es", StringComparison.OrdinalIgnoreCase) ? Spanish : null);
+    }
+
     private static HybridCache CreateFreshHybridCache()
     {
         var services = new ServiceCollection();
@@ -59,12 +84,15 @@ public sealed class SpeechAudioCacheTests
             DefaultSpanishVoice = SpeechOptions.DefaultPiperSpanishVoice
         });
 
+        var languageRegistry = new StubLanguageRegistryReader();
+
         // 1. First request synthesizes via TTS provider and persists to DB
         var svc1 = new SpeechSynthesisService(
             clientFactory,
             speechOptions,
             CreateFreshHybridCache(),
             store,
+            languageRegistry,
             NullLogger<SpeechSynthesisService>.Instance);
 
         var bytes1 = await svc1.SynthesizeAsync(new SynthesizeSpeechRequest("Buenos días", "es-ES"));
@@ -78,6 +106,7 @@ public sealed class SpeechAudioCacheTests
             speechOptions,
             CreateFreshHybridCache(),
             store,
+            languageRegistry,
             NullLogger<SpeechSynthesisService>.Instance);
 
         var bytes2 = await svcAfterRestart.SynthesizeAsync(new SynthesizeSpeechRequest("Buenos días", "es-ES"));

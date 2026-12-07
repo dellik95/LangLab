@@ -2,7 +2,9 @@ using System.Data;
 using LangLab.Billing.Application;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
+using LangLab.Billing.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace LangLab.Billing.Infrastructure.Persistence;
 
@@ -67,6 +69,7 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
             }
 
             await using var cmd = conn.CreateCommand();
+            cmd.Transaction = dbContext.Database.CurrentTransaction?.GetDbTransaction();
             cmd.CommandText = $"SELECT NEXT VALUE FOR [{BillingSchema.Name}].[{BillingSchema.InvoiceNumberSequence}]";
             var scalar = await cmd.ExecuteScalarAsync(cancellationToken);
             nextVal = Convert.ToInt64(scalar);
@@ -119,6 +122,18 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
             .OrderByDescending(i => i.IssuedAtUtc)
             .Take(limit)
             .ToListAsync(cancellationToken);
+
+    public Task<int> CountActiveSubscriptionsAsync(CancellationToken cancellationToken = default) =>
+        dbContext.Subscriptions
+            .AsNoTracking()
+            .CountAsync(s => s.Status == SubscriptionStatus.Active, cancellationToken);
+
+    public async Task<long> SumPaidRevenueCentsAsync(CancellationToken cancellationToken = default) =>
+        await dbContext.Invoices
+            .AsNoTracking()
+            .Where(i => i.Kind == InvoiceKind.Invoice && i.Status == InvoiceStatus.Paid)
+            .Select(i => (long)i.TotalCents)
+            .SumAsync(cancellationToken);
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
         dbContext.SaveChangesAsync(cancellationToken);
