@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { extractApiError } from '../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { AuthApiService } from '../../core/auth/auth-api.service';
 import { BillingApiService } from '../../core/billing/billing-api.service';
@@ -106,8 +107,7 @@ export class PricingResultPage implements OnInit {
       }
       this.status.set('success');
     } catch (err: unknown) {
-      const httpErr = err as { error?: { detail?: string }; message?: string };
-      this.errorMessage.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Could not confirm checkout.');
+      this.errorMessage.set(extractApiError(err, 'Could not confirm checkout.'));
       this.status.set('error');
     }
   }

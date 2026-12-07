@@ -22,86 +22,107 @@ public sealed class PublicCatalogRepository(
         CatalogCoursesQuery query,
         CancellationToken cancellationToken = default)
     {
-        var cacheKey = $"langlab:content:catalog:list:{query.Search ?? ""}:{query.TargetLanguage ?? ""}:{query.InstructionLocale ?? ""}:{query.LevelCode ?? ""}:{query.Program ?? ""}:{query.Page}:{query.PageSize}";
+        // Avoid unbounded RAM cache explosion from arbitrary anonymous free-text search terms.
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            return await ExecuteSearchPublishedAsync(query, cancellationToken);
+        }
+
+        var cacheKey = $"langlab:content:catalog:list:{query.TargetLanguage ?? ""}:{query.InstructionLocale ?? ""}:{query.LevelCode ?? ""}:{query.Program ?? ""}:{query.Page}:{query.PageSize}";
 
         return await cache.GetOrCreateAsync(
             cacheKey,
-            async ct =>
-            {
-                var q = dbContext.Courses
-                    .AsNoTracking()
-                    .Where(c => c.Status == PublicationStatus.Published)
-                    .Include(c => c.Modules.Where(m => m.Status == PublicationStatus.Published))
-                        .ThenInclude(m => m.Lessons.Where(l => l.Status == PublicationStatus.Published))
-                    .AsQueryable();
-
-                if (!string.IsNullOrWhiteSpace(query.Search))
-                {
-                    var term = query.Search.ToUpperInvariant();
-                    q = q.Where(c =>
-                        c.Title.ToUpper().Contains(term) ||
-                        c.Summary.ToUpper().Contains(term) ||
-                        c.Slug.ToUpper().Contains(term) ||
-                        (c.Program != null && c.Program.ToUpper().Contains(term)));
-                }
-
-                if (!string.IsNullOrWhiteSpace(query.TargetLanguage))
-                {
-                    var lang = LanguageCode.FromTrusted(query.TargetLanguage);
-                    q = q.Where(c => c.TargetLanguage == lang);
-                }
-
-                if (!string.IsNullOrWhiteSpace(query.InstructionLocale))
-                {
-                    q = q.Where(c => c.InstructionLocale == query.InstructionLocale);
-                }
-
-                if (!string.IsNullOrWhiteSpace(query.LevelCode))
-                {
-                    q = q.Where(c => c.LevelCode == query.LevelCode);
-                }
-
-                if (!string.IsNullOrWhiteSpace(query.Program))
-                {
-                    var prog = query.Program.ToUpperInvariant();
-                    q = q.Where(c => c.Program != null && c.Program.ToUpper() == prog);
-                }
-
-                var totalCount = await q.CountAsync(ct);
-                var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)query.PageSize));
-                var skip = (query.Page - 1) * query.PageSize;
-
-                var courses = await q
-                    .OrderBy(c => c.LevelCode)
-                    .ThenBy(c => c.Title)
-                    .Skip(skip)
-                    .Take(query.PageSize)
-                    .ToListAsync(ct);
-
-                var items = courses.Select(c =>
-                {
-                    var publishedModules = c.Modules.Where(m => m.Status == PublicationStatus.Published).ToList();
-                    var publishedLessonsCount = publishedModules.Sum(m => m.Lessons.Count(l => l.Status == PublicationStatus.Published));
-                    return new PublicCourseCardDto(
-                        c.Id,
-                        c.Slug,
-                        c.TargetLanguage.Value,
-                        c.InstructionLocale,
-                        c.LevelScale,
-                        c.LevelCode,
-                        c.Title,
-                        c.Summary,
-                        c.CoverUrl,
-                        publishedModules.Count,
-                        publishedLessonsCount,
-                        c.Program);
-                }).ToArray();
-
-                return new PagedPublicCatalogResponse(items, query.Page, query.PageSize, totalCount, totalPages);
-            },
+            async ct => await ExecuteSearchPublishedAsync(query, ct),
             CatalogCacheOptions,
             tags: [ContentCacheKeys.CatalogTag],
             cancellationToken: cancellationToken);
+    }
+
+    private async Task<PagedPublicCatalogResponse> ExecuteSearchPublishedAsync(
+        CatalogCoursesQuery query,
+        CancellationToken ct)
+    {
+        var q = dbContext.Courses
+            .AsNoTracking()
+            .Where(c => c.Status == PublicationStatus.Published);
+
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var term = query.Search.ToUpperInvariant();
+            q = q.Where(c =>
+                c.Title.ToUpper().Contains(term) ||
+                c.Summary.ToUpper().Contains(term) ||
+                c.Slug.ToUpper().Contains(term) ||
+                (c.Program != null && c.Program.ToUpper().Contains(term)));
+        }
+
+        if (!string.IsNullOrWhiteSpace(query.TargetLanguage))
+        {
+            var lang = LanguageCode.FromTrusted(query.TargetLanguage);
+            q = q.Where(c => c.TargetLanguage == lang);
+        }
+
+        if (!string.IsNullOrWhiteSpace(query.InstructionLocale))
+        {
+            q = q.Where(c => c.InstructionLocale == query.InstructionLocale);
+        }
+
+        if (!string.IsNullOrWhiteSpace(query.LevelCode))
+        {
+            q = q.Where(c => c.LevelCode == query.LevelCode);
+        }
+
+        if (!string.IsNullOrWhiteSpace(query.Program))
+        {
+            var prog = query.Program.ToUpperInvariant();
+            q = q.Where(c => c.Program != null && c.Program.ToUpper() == prog);
+        }
+
+        var totalCount = await q.CountAsync(ct);
+        var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)query.PageSize));
+        var skip = (query.Page - 1) * query.PageSize;
+
+        // SQL projection avoids pulling large lesson TheoryText/ContentJson blobs into memory.
+        var rows = await q
+            .OrderBy(c => c.LevelCode)
+            .ThenBy(c => c.Title)
+            .Skip(skip)
+            .Take(query.PageSize)
+            .Select(c => new
+            {
+                c.Id,
+                c.Slug,
+                c.TargetLanguage,
+                c.InstructionLocale,
+                c.LevelScale,
+                c.LevelCode,
+                c.Title,
+                c.Summary,
+                c.CoverUrl,
+                c.Program,
+                ModulesCount = c.Modules.Count(m => m.Status == PublicationStatus.Published),
+                LessonsCount = c.Modules
+                    .Where(m => m.Status == PublicationStatus.Published)
+                    .SelectMany(m => m.Lessons)
+                    .Count(l => l.Status == PublicationStatus.Published)
+            })
+            .ToListAsync(ct);
+
+        var items = rows.Select(c => new PublicCourseCardDto(
+            c.Id,
+            c.Slug,
+            c.TargetLanguage.Value,
+            c.InstructionLocale,
+            c.LevelScale,
+            c.LevelCode,
+            c.Title,
+            c.Summary,
+            c.CoverUrl,
+            c.ModulesCount,
+            c.LessonsCount,
+            c.Program)).ToArray();
+
+        return new PagedPublicCatalogResponse(items, query.Page, query.PageSize, totalCount, totalPages);
     }
 
     public async Task<PublicCourseDetailDto?> FindPublishedBySlugAsync(

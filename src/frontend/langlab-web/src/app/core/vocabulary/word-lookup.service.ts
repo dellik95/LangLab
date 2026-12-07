@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { API_ROUTES } from '../constants/app.constants';
 import { I18nStore } from '../i18n/i18n.store';
@@ -20,7 +20,7 @@ export interface LexemeLookupDto {
   readonly savedUserWordId: string | null;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class WordLookupService {
   private readonly http = inject(HttpClient);
   private readonly i18n = inject(I18nStore);

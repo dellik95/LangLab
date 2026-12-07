@@ -60,7 +60,9 @@ public sealed class LocalMediaStorageService : IMediaStorageService
     private string ResolveSafePath(string storageKey)
     {
         var normalized = storageKey.Replace('\\', '/').TrimStart('/');
-        var fullRoot = Path.GetFullPath(_rootPath);
+        var fullRoot = Path.GetFullPath(_rootPath)
+            .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+            + Path.DirectorySeparatorChar;
         var combined = Path.GetFullPath(Path.Combine(fullRoot, normalized));
         if (!combined.StartsWith(fullRoot, StringComparison.OrdinalIgnoreCase))
         {

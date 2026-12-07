@@ -2,30 +2,6 @@ import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
 import { entitlementGuard } from '../../core/guards/auth.guards';
 import { ENTITLEMENT_KEYS } from '../../core/session/session.store';
-import { AchievementsPage } from '../../features/achievements/achievements-page';
-import { AiTranslatorPage } from '../../features/ai/ai-translator-page';
-import { AiExerciseGeneratorPage } from '../../features/ai/exercise-generator/ai-exercise-generator-page';
-import { AiRoleplayPage } from '../../features/ai/roleplay/ai-roleplay-page';
-import { AiSpeakingPage } from '../../features/ai/speaking/ai-speaking-page';
-import { AiStudyPlanPage } from '../../features/ai/study-plan/ai-study-plan-page';
-import { AiTutorPage } from '../../features/ai/tutor/ai-tutor-page';
-import { AiWritingPage } from '../../features/ai/writing/ai-writing-page';
-import { CatalogPage } from '../../features/catalog/catalog-page';
-import { CourseDetailPage } from '../../features/catalog/course-detail-page';
-import { StudentDashboardPage } from '../../features/dashboard/student-dashboard-page';
-import { GrammarPage } from '../../features/grammar/grammar-page';
-import { LearningPathPage } from '../../features/learning-path/learning-path-page';
-import { LessonPlayerPage } from '../../features/lesson-player/lesson-player-page';
-import { OnboardingPage } from '../../features/onboarding/onboarding-page';
-import { MistakesReviewPage } from '../../features/practice/mistakes/mistakes-review-page';
-import { PracticeCenterPage } from '../../features/practice/practice-center-page';
-import { PracticeResultsPage } from '../../features/practice/practice-results-page';
-import { PracticeSessionPage } from '../../features/practice/practice-session-page';
-import { ProfilePage } from '../../features/profile/profile-page';
-import { ProgressPage } from '../../features/progress/progress-page';
-import { VocabularyPage } from '../../features/vocabulary/vocabulary-page';
-import { TeamsPage } from '../../features/teams/teams-page';
-import { CommunityLeaderboardPage } from '../../features/community/community-leaderboard-page';
 import { StudentShell } from './student-shell';
 
 export const STUDENT_ROUTES: Routes = [
@@ -35,107 +11,143 @@ export const STUDENT_ROUTES: Routes = [
     children: [
       {
         path: APP_ROUTES.root,
-        component: StudentDashboardPage,
+        loadComponent: () =>
+          import('../../features/dashboard/student-dashboard-page').then(
+            (m) => m.StudentDashboardPage,
+          ),
       },
       {
         path: APP_ROUTES.courses,
-        component: CatalogPage,
+        loadComponent: () =>
+          import('../../features/catalog/catalog-page').then((m) => m.CatalogPage),
       },
       {
         path: `${APP_ROUTES.courses}/:slug`,
-        component: CourseDetailPage,
+        loadComponent: () =>
+          import('../../features/catalog/course-detail-page').then((m) => m.CourseDetailPage),
       },
       {
         path: APP_ROUTES.onboarding,
-        component: OnboardingPage,
+        loadComponent: () =>
+          import('../../features/onboarding/onboarding-page').then((m) => m.OnboardingPage),
       },
       {
         path: APP_ROUTES.profile,
-        component: ProfilePage,
+        loadComponent: () =>
+          import('../../features/profile/profile-page').then((m) => m.ProfilePage),
       },
       {
         path: 'lessons/:id',
-        component: LessonPlayerPage,
+        loadComponent: () =>
+          import('../../features/lesson-player/lesson-player-page').then((m) => m.LessonPlayerPage),
       },
       {
         path: APP_ROUTES.learningPath,
-        component: LearningPathPage,
+        loadComponent: () =>
+          import('../../features/learning-path/learning-path-page').then((m) => m.LearningPathPage),
       },
       {
         path: APP_ROUTES.practice,
-        component: PracticeCenterPage,
+        loadComponent: () =>
+          import('../../features/practice/practice-center-page').then((m) => m.PracticeCenterPage),
       },
       {
         path: `${APP_ROUTES.practice}/mistakes`,
         canActivate: [entitlementGuard(ENTITLEMENT_KEYS.practiceUnlimited)],
-        component: MistakesReviewPage,
+        loadComponent: () =>
+          import('../../features/practice/mistakes/mistakes-review-page').then(
+            (m) => m.MistakesReviewPage,
+          ),
       },
       {
         path: `${APP_ROUTES.practice}/session/:id`,
-        component: PracticeSessionPage,
+        loadComponent: () =>
+          import('../../features/practice/practice-session-page').then(
+            (m) => m.PracticeSessionPage,
+          ),
       },
       {
         path: `${APP_ROUTES.practice}/results/:id`,
-        component: PracticeResultsPage,
+        loadComponent: () =>
+          import('../../features/practice/practice-results-page').then(
+            (m) => m.PracticeResultsPage,
+          ),
       },
       {
         path: APP_ROUTES.aiTutor,
         canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTutor)],
-        component: AiTutorPage,
+        loadComponent: () =>
+          import('../../features/ai/tutor/ai-tutor-page').then((m) => m.AiTutorPage),
       },
       {
         path: APP_ROUTES.aiTranslator,
         canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTranslator)],
-        component: AiTranslatorPage,
+        loadComponent: () =>
+          import('../../features/ai/ai-translator-page').then((m) => m.AiTranslatorPage),
       },
       {
         path: APP_ROUTES.aiGenerator,
         canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiExerciseGenerator)],
-        component: AiExerciseGeneratorPage,
+        loadComponent: () =>
+          import('../../features/ai/exercise-generator/ai-exercise-generator-page').then(
+            (m) => m.AiExerciseGeneratorPage,
+          ),
       },
       {
         path: APP_ROUTES.aiRoleplay,
         canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiRoleplay)],
-        component: AiRoleplayPage,
+        loadComponent: () =>
+          import('../../features/ai/roleplay/ai-roleplay-page').then((m) => m.AiRoleplayPage),
       },
       {
         path: APP_ROUTES.aiWriting,
         canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiWritingReview)],
-        component: AiWritingPage,
+        loadComponent: () =>
+          import('../../features/ai/writing/ai-writing-page').then((m) => m.AiWritingPage),
       },
       {
         path: APP_ROUTES.aiStudyPlan,
         canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTutor)],
-        component: AiStudyPlanPage,
+        loadComponent: () =>
+          import('../../features/ai/study-plan/ai-study-plan-page').then((m) => m.AiStudyPlanPage),
       },
       {
         path: APP_ROUTES.aiSpeaking,
         canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiPronunciation)],
-        component: AiSpeakingPage,
+        loadComponent: () =>
+          import('../../features/ai/speaking/ai-speaking-page').then((m) => m.AiSpeakingPage),
       },
       {
         path: APP_ROUTES.vocabulary,
-        component: VocabularyPage,
+        loadComponent: () =>
+          import('../../features/vocabulary/vocabulary-page').then((m) => m.VocabularyPage),
       },
       {
         path: 'grammar',
-        component: GrammarPage,
+        loadComponent: () =>
+          import('../../features/grammar/grammar-page').then((m) => m.GrammarPage),
       },
       {
         path: APP_ROUTES.progress,
-        component: ProgressPage,
+        loadComponent: () =>
+          import('../../features/progress/progress-page').then((m) => m.ProgressPage),
       },
       {
         path: 'achievements',
-        component: AchievementsPage,
+        loadComponent: () =>
+          import('../../features/achievements/achievements-page').then((m) => m.AchievementsPage),
       },
       {
         path: 'teams',
-        component: TeamsPage,
+        loadComponent: () =>
+          import('../../features/teams/teams-page').then((m) => m.TeamsPage),
       },
       {
         path: 'community',
-        component: CommunityLeaderboardPage,
+        loadComponent: () =>
+          import('../../features/community/community-leaderboard-page').then(
+            (m) => m.CommunityLeaderboardPage,
+          ),
       },
       {
         path: 'offline',

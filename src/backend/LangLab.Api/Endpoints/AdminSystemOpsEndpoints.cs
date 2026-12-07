@@ -114,10 +114,13 @@ public static class AdminSystemOpsEndpoints
             IdentityDbContext identityDb,
             ContentDbContext contentDb,
             AiDbContext aiDb,
-            IWebHostEnvironment env,
+            IConfiguration configuration,
             CancellationToken ct) =>
         {
-            var mediaDir = Path.Combine(env.ContentRootPath, "App_Data", "media");
+            var configuredMedia = configuration["Media:LocalStoragePath"];
+            var mediaDir = string.IsNullOrWhiteSpace(configuredMedia)
+                ? Path.Combine(AppContext.BaseDirectory, "App_Data", "media")
+                : configuredMedia;
             long mediaBytes = 0;
             var mediaFiles = 0;
             if (Directory.Exists(mediaDir))
@@ -156,7 +159,7 @@ public static class AdminSystemOpsEndpoints
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.RetryJobAsync(id, actorId, httpContext.TraceIdentifier, ct);
+            var outcome = await handler.RetryJobAsync(id, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -176,7 +179,7 @@ public static class AdminSystemOpsEndpoints
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.UpdateSettingAsync(key, request, actorId, httpContext.TraceIdentifier, ct);
+            var outcome = await handler.UpdateSettingAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -196,7 +199,7 @@ public static class AdminSystemOpsEndpoints
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.UpdateFeatureFlagAsync(key, request, actorId, httpContext.TraceIdentifier, ct);
+            var outcome = await handler.UpdateFeatureFlagAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -216,6 +219,20 @@ public static class AdminSystemOpsEndpoints
                 query = query.Where(a => a.TraceId.Contains(trimmedTrace));
             }
 
+            if (!string.IsNullOrWhiteSpace(action))
+            {
+                var trimmedAction = action.Trim();
+                var matchingActions = Enum.GetValues<LangLab.Identity.Domain.Enums.AuditAction>()
+                    .Where(v => v.ToString().Contains(trimmedAction, StringComparison.OrdinalIgnoreCase))
+                    .ToArray();
+                if (matchingActions.Length == 0)
+                {
+                    return Results.Ok(Array.Empty<SystemAuditEntryDto>());
+                }
+
+                query = query.Where(a => matchingActions.Contains(a.Action));
+            }
+
             var take = Math.Clamp(limit ?? 50, 1, 200);
             var rows = await query
                 .OrderByDescending(a => a.CreatedAtUtc)
@@ -230,12 +247,6 @@ public static class AdminSystemOpsEndpoints
                     a.TraceId,
                     a.CreatedAtUtc))
                 .ToListAsync(ct);
-
-            if (!string.IsNullOrWhiteSpace(action))
-            {
-                var trimmedAction = action.Trim();
-                rows = rows.Where(r => r.Action.Contains(trimmedAction, StringComparison.OrdinalIgnoreCase)).ToList();
-            }
 
             return Results.Ok(rows);
         })

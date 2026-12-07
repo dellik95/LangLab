@@ -53,6 +53,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
 
   private hubConnection: signalR.HubConnection | null = null;
   private activeStreamSub: signalR.ISubscription<unknown> | null = null;
+  private activeStreamReject: ((reason?: unknown) => void) | null = null;
 
   protected readonly modes: readonly TutorMode[] = ['practice', 'grammar', 'conversation', 'correction'];
   protected readonly levels: readonly CefrLevel[] = ['A1', 'A2', 'B1', 'B2'];
@@ -156,6 +157,11 @@ export class AiTutorPage implements OnInit, OnDestroy {
       this.activeStreamSub.dispose();
       this.activeStreamSub = null;
     }
+    if (this.activeStreamReject) {
+      const rejectFn = this.activeStreamReject;
+      this.activeStreamReject = null;
+      rejectFn('STREAM_CANCELLED');
+    }
     if (this.sending()) {
       this.sending.set(false);
       this.streamingText.set('');
@@ -169,7 +175,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
     try {
       const created = await firstValueFrom(
         this.aiApi.createConversation({
-          targetLanguage: 'es',
+          targetLanguage: this.sessionStore.user()?.activeTargetLanguage ?? 'es',
           instructionLocale: this.i18n.locale(),
           levelCode: this.selectedLevel(),
           mode: this.selectedMode(),
@@ -285,7 +291,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
       if (!conv) {
         conv = await firstValueFrom(
           this.aiApi.createConversation({
-            targetLanguage: 'es',
+            targetLanguage: this.sessionStore.user()?.activeTargetLanguage ?? 'es',
             instructionLocale: this.i18n.locale(),
             levelCode: this.selectedLevel(),
             mode: this.selectedMode(),
@@ -392,6 +398,22 @@ export class AiTutorPage implements OnInit, OnDestroy {
 
     return await new Promise<SendTutorMessageResponse | null>((resolve, reject) => {
       let completedResponse: SendTutorMessageResponse | null = null;
+      let settled = false;
+      const finishResolve = (val: SendTutorMessageResponse | null) => {
+        if (settled) return;
+        settled = true;
+        this.activeStreamReject = null;
+        this.activeStreamSub = null;
+        resolve(val);
+      };
+      const finishReject = (err: unknown) => {
+        if (settled) return;
+        settled = true;
+        this.activeStreamReject = null;
+        this.activeStreamSub = null;
+        reject(err);
+      };
+      this.activeStreamReject = finishReject;
       const stream = conn.stream<HubChunk>('StreamReply', conversationId, content, clientMessageId);
 
       this.activeStreamSub = stream.subscribe({
@@ -401,21 +423,19 @@ export class AiTutorPage implements OnInit, OnDestroy {
           } else if (chunk.type === 'completed' && chunk.response) {
             completedResponse = chunk.response;
           } else if (chunk.type === 'error') {
-            reject(new Error(chunk.errorMessage || 'AI stream error'));
+            finishReject(new Error(chunk.errorMessage || 'AI stream error'));
           }
         },
         complete: () => {
-          this.activeStreamSub = null;
           if (completedResponse) {
-            resolve(completedResponse);
+            finishResolve(completedResponse);
           } else {
-            reject('STREAM_CANCELLED');
+            finishReject('STREAM_CANCELLED');
           }
         },
         error: () => {
-          this.activeStreamSub = null;
           // Fall back seamlessly to REST endpoint on transport drop
-          resolve(null);
+          finishResolve(null);
         },
       });
     });
@@ -429,7 +449,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
     try {
       await firstValueFrom(
         this.vocabApi.saveWord({
-          targetLanguage: 'es',
+          targetLanguage: this.sessionStore.user()?.activeTargetLanguage ?? 'es',
           lemma: item.term,
           translation: item.translation,
           example: item.example ?? null,

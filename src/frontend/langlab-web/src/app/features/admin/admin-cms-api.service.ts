@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { PublicationStatusValue } from './courses/admin-courses-api.service';
 
@@ -159,7 +159,7 @@ export interface ContentHealthSummaryDto {
   readonly attentionItems: readonly ContentHealthIssueItemDto[];
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AdminCmsApiService {
   private readonly http = inject(HttpClient);
 

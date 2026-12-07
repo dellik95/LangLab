@@ -1,4 +1,3 @@
-using FluentValidation;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
 using LangLab.Content.Application.Cms;
@@ -23,7 +22,6 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddContentApplication(this IServiceCollection services)
     {
-        services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
         services.AddSingleton<ITextNormalizer, SpanishTextNormalizer>();
         services.AddSingleton<LanguageNormalizerRegistry>();
         services.AddSingleton<ExerciseGradingService>();

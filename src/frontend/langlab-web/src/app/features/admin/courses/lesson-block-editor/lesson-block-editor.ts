@@ -1,5 +1,6 @@
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, CdkDropListGroup, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { DatePipe } from '@angular/common';
+import { extractApiError } from '../../../../core/api/api-error.model';
 import { Component, computed, effect, inject, input, output, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../../core/i18n/i18n.store';
@@ -947,8 +948,7 @@ export class LessonBlockEditorComponent {
   }
 
   private handleError(err: unknown): void {
-    const httpErr = err as { error?: { detail?: string; title?: string }; message?: string };
     this.feedbackTone.set('error');
-    this.feedback.set(httpErr?.error?.detail ?? httpErr?.error?.title ?? httpErr?.message ?? 'Помилка виконання операції.');
+    this.feedback.set(extractApiError(err, 'Помилка виконання операції.'));
   }
 }
