@@ -43,6 +43,7 @@ export interface OfflineCourseManifestDto {
   readonly coverUrl?: string | null;
   readonly instructionLocale?: string;
   readonly levelScale?: string;
+  readonly program?: string | null;
 }
 
 export interface LocalOfflineLessonProgress {
@@ -111,6 +112,7 @@ const STORE_ACTIONS = 'pendingActions';
 const STORE_CABINET_CACHE = 'cabinetCache';
 const SESSION_SNAPSHOT_KEY = 'offline-session';
 const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+const AUTO_REFRESH_TTL_MS = 15 * 60 * 1000;
 
 function hasUserOfflineEntitlement(user: AuthenticatedUserDto): boolean {
   const isAdmin = user.roles.some(
@@ -131,9 +133,12 @@ export class OfflineStorageService {
 
   readonly isOnline = signal<boolean>(typeof navigator !== 'undefined' ? navigator.onLine : true);
   readonly downloadedCourseIds = signal<ReadonlySet<string>>(new Set());
+  readonly syncingCourseIds = signal<ReadonlySet<string>>(new Set());
   readonly pendingSyncCount = signal<number>(0);
   readonly syncing = signal<boolean>(false);
   readonly lastSyncError = signal<string | null>(null);
+
+  private readonly inFlightDownloads = new Map<string, Promise<StoredOfflinePackage | null>>();
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -258,6 +263,93 @@ export class OfflineStorageService {
     return entry;
   }
 
+  /**
+   * Automatically caches or silently refreshes a single course for Pro+ subscribers.
+   * Respects a freshness TTL and deduplicates concurrent requests so no manual download/update buttons are needed.
+   */
+  async ensureCourseAutoCached(
+    userId: string,
+    courseId: string,
+    completedLessonIds?: readonly string[],
+    forceRefresh = false,
+  ): Promise<StoredOfflinePackage | null> {
+    const existing = await this.getPackageByCourseId(userId, courseId);
+    if (!this.isOnline()) {
+      return existing;
+    }
+
+    const isFresh =
+      existing !== null &&
+      !forceRefresh &&
+      Date.now() - Date.parse(existing.downloadedAtUtc) < AUTO_REFRESH_TTL_MS;
+
+    if (isFresh && existing) {
+      this.downloadedCourseIds.update((prev) =>
+        prev.has(courseId) ? prev : new Set([...prev, courseId]),
+      );
+      return existing;
+    }
+
+    const key = `${userId}:${courseId}`;
+    const inflight = this.inFlightDownloads.get(key);
+    if (inflight) {
+      return inflight;
+    }
+
+    const promise = (async (): Promise<StoredOfflinePackage | null> => {
+      this.syncingCourseIds.update((prev) => new Set([...prev, courseId]));
+      try {
+        return await this.downloadAndStoreCourse(userId, courseId, completedLessonIds);
+      } catch {
+        // Silent background fallback: keep existing cached package if available
+        return existing;
+      } finally {
+        this.inFlightDownloads.delete(key);
+        this.syncingCourseIds.update((prev) => {
+          const next = new Set(prev);
+          next.delete(courseId);
+          return next;
+        });
+      }
+    })();
+
+    this.inFlightDownloads.set(key, promise);
+    return promise;
+  }
+
+  /**
+   * Automatically synchronizes offline packages for Pro+ subscribers against the live catalog:
+   * - Prunes cached courses that are no longer published/present in the catalog.
+   * - Silently caches new courses and refreshes stale packages in the background.
+   */
+  async autoSyncCatalogCourses(
+    userId: string,
+    publishedCourses: readonly PublicCourseCardDto[],
+  ): Promise<void> {
+    if (!this.isOnline()) {
+      return;
+    }
+
+    const validIds = new Set(publishedCourses.map((c) => c.id));
+    try {
+      const stored = await this.listPackagesForUser(userId);
+      for (const pkg of stored) {
+        if (!validIds.has(pkg.courseId)) {
+          await this.deletePackage(userId, pkg.courseId);
+        }
+      }
+    } catch {
+      // Ignore pruning failures when IndexedDB is restricted
+    }
+
+    for (const course of publishedCourses) {
+      if (!this.isOnline()) {
+        break;
+      }
+      await this.ensureCourseAutoCached(userId, course.id);
+    }
+  }
+
   async getPackageByCourseId(userId: string, courseId: string): Promise<StoredOfflinePackage | null> {
     const db = await this.openDb();
     if (!db) return null;
@@ -327,6 +419,7 @@ export class OfflineStorageService {
         instructionLocale: pkg.manifest.instructionLocale ?? 'uk',
         levelScale: pkg.manifest.levelScale ?? 'CEFR',
         levelCode: pkg.manifest.levelCode,
+        program: pkg.manifest.program ?? null,
         title: pkg.manifest.courseTitle,
         summary: pkg.manifest.summary ?? '',
         coverUrl: pkg.manifest.coverUrl ?? null,
@@ -345,6 +438,7 @@ export class OfflineStorageService {
       instructionLocale: pkg.manifest.instructionLocale ?? 'uk',
       levelScale: pkg.manifest.levelScale ?? 'CEFR',
       levelCode: pkg.manifest.levelCode,
+      program: pkg.manifest.program ?? null,
       title: pkg.manifest.courseTitle,
       summary: pkg.manifest.summary ?? '',
       coverUrl: pkg.manifest.coverUrl ?? null,

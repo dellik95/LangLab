@@ -12,7 +12,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <ll-badge tone="primary">
             <ll-icon name="globe" [size]="12" />
-            <span>Español · CEFR A1–C2</span>
+            <span>{{ 'catalog.heroBadge' | t }}</span>
           </ll-badge>
           @if (items().length > 0) {
             <ll-badge tone="warm">
@@ -32,11 +32,11 @@
       <div class="hidden lg:block lg:col-span-5">
         <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] shadow-sm h-40">
           <img
-            [ngSrc]="'/images/hero-spain.jpg' | themeImg"
+            [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
             width="460"
             height="220"
             priority
-            alt="Spanish architecture skyline"
+            alt="Sunny Spanish courtyard archway"
             class="h-full w-full object-cover"
           />
         </div>
@@ -100,18 +100,35 @@
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--color-border)]">
-      <ll-pill-filter
-        [options]="levelOptions()"
-        [selected]="selectedLevel()"
-        [ariaLabel]="'admin.courseLevel' | t"
-        (selectedChange)="onLevelChange($event)"
-      />
+    <div class="space-y-3 pt-3 border-t border-[var(--color-border)]">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <ll-pill-filter
+          [options]="levelOptions()"
+          [selected]="selectedLevel()"
+          [ariaLabel]="'admin.courseLevel' | t"
+          (selectedChange)="onLevelChange($event)"
+        />
 
-      @if (hasActiveFilters()) {
-        <ll-button variant="ghost" size="sm" (clicked)="clearFilters()">
-          {{ 'common.clearFilters' | t }}
-        </ll-button>
+        @if (hasActiveFilters()) {
+          <ll-button variant="ghost" size="sm" (clicked)="clearFilters()">
+            {{ 'common.clearFilters' | t }}
+          </ll-button>
+        }
+      </div>
+
+      @if (programOptions().length > 0) {
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--color-border)]/60">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-text-secondary)]">
+            <ll-icon name="compass" [size]="13" class="text-[var(--color-primary-on-soft)]" />
+            <span>{{ 'catalog.programFilterLabel' | t }}:</span>
+          </span>
+          <ll-pill-filter
+            [options]="programOptions()"
+            [selected]="selectedProgram()"
+            [ariaLabel]="'catalog.programFilterLabel' | t"
+            (selectedChange)="onProgramChange($event)"
+          />
+        </div>
       }
     </div>
   </div>
@@ -182,6 +199,7 @@
             [linkTo]="courseLink(course)"
             [ctaLinkTo]="courseCtaLink(course)"
             [ctaLabel]="courseCtaLabel(course)"
+            [progressPercent]="courseProgressPercent(course)"
             [mode]="viewMode()"
             [guestPreview]="guestPreviewMode()"
             [isOfflineAvailable]="offlineStorage.downloadedCourseIds().has(course.id)"
@@ -216,8 +234,8 @@
     </nav>
   }
 
-  <!-- 4. Upcoming CEFR Roadmap Courses (shown when browsing full catalog) -->
-  @if (!hasActiveFilters()) {
+  <!-- 4. Upcoming Roadmap Courses (shown when browsing full catalog) -->
+  @if (!hasActiveFilters() && upcomingCourses().length > 0) {
     <section class="space-y-4 pt-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -232,16 +250,16 @@
         <ll-badge tone="warm">{{ 'placeholder.comingSoonBadge' | t }}</ll-badge>
       </div>
 
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        @for (up of upcomingCourses; track up.levelCode) {
-          <article class="overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/90 flex flex-col">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @for (up of upcomingCourses(); track up.levelCode) {
+          <article class="overflow-hidden rounded-3xl ll-surface-card flex flex-col">
             <div class="relative h-32 w-full overflow-hidden">
               <img
                 [ngSrc]="up.coverUrl | themeImg"
                 width="320"
                 height="160"
                 [alt]="up.titleKey | t"
-                class="h-full w-full object-cover opacity-80"
+                class="h-full w-full object-cover opacity-85"
               />
               <div class="absolute top-3 left-3">
                 <ll-badge [tone]="up.tone">{{ up.levelCode }}</ll-badge>
@@ -259,10 +277,16 @@
                   {{ up.descKey | t }}
                 </p>
               </div>
-              <div class="flex items-center gap-2 pt-2 border-t border-[var(--color-border)] text-[11px] font-semibold text-[var(--color-text-secondary)]">
-                <span>📖 {{ 'catalog.lessonsCount' | t: { count: up.lessons } }}</span>
-                <span>·</span>
-                <span>⏱ ~{{ up.hours }} {{ 'catalog.hoursSuffix' | t }}</span>
+              <div class="flex items-center gap-2.5 pt-2 border-t border-[var(--color-border)] text-[11px] font-semibold text-[var(--color-text-secondary)]">
+                <span class="inline-flex items-center gap-1">
+                  <ll-icon name="book-open" [size]="12" class="text-[var(--color-sky)]" />
+                  <span>{{ 'catalog.lessonsCount' | t: { count: up.lessons } }}</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="inline-flex items-center gap-1">
+                  <ll-icon name="clock" [size]="12" class="text-[var(--color-accent-warm-text)]" />
+                  <span>~{{ up.hours }} {{ 'catalog.hoursSuffix' | t }}</span>
+                </span>
               </div>
             </div>
           </article>

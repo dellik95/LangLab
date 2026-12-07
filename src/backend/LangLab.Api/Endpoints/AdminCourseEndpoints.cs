@@ -19,6 +19,7 @@ public static class AdminCourseEndpoints
             string? q,
             string? language,
             string? level,
+            string? program,
             PublicationStatus? status,
             int? page,
             int? pageSize,
@@ -32,7 +33,8 @@ public static class AdminCourseEndpoints
                     level,
                     status,
                     page ?? ContentPaginationDefaults.DefaultPage,
-                    pageSize ?? ContentPaginationDefaults.DefaultPageSize),
+                    pageSize ?? ContentPaginationDefaults.DefaultPageSize,
+                    program),
                 ct);
             return Results.Ok(result);
         })

@@ -22,7 +22,7 @@ public sealed class PublicCatalogRepository(
         CatalogCoursesQuery query,
         CancellationToken cancellationToken = default)
     {
-        var cacheKey = $"langlab:content:catalog:list:{query.Search ?? ""}:{query.TargetLanguage ?? ""}:{query.InstructionLocale ?? ""}:{query.LevelCode ?? ""}:{query.Page}:{query.PageSize}";
+        var cacheKey = $"langlab:content:catalog:list:{query.Search ?? ""}:{query.TargetLanguage ?? ""}:{query.InstructionLocale ?? ""}:{query.LevelCode ?? ""}:{query.Program ?? ""}:{query.Page}:{query.PageSize}";
 
         return await cache.GetOrCreateAsync(
             cacheKey,
@@ -41,7 +41,8 @@ public sealed class PublicCatalogRepository(
                     q = q.Where(c =>
                         c.Title.ToUpper().Contains(term) ||
                         c.Summary.ToUpper().Contains(term) ||
-                        c.Slug.ToUpper().Contains(term));
+                        c.Slug.ToUpper().Contains(term) ||
+                        (c.Program != null && c.Program.ToUpper().Contains(term)));
                 }
 
                 if (!string.IsNullOrWhiteSpace(query.TargetLanguage))
@@ -58,6 +59,12 @@ public sealed class PublicCatalogRepository(
                 if (!string.IsNullOrWhiteSpace(query.LevelCode))
                 {
                     q = q.Where(c => c.LevelCode == query.LevelCode);
+                }
+
+                if (!string.IsNullOrWhiteSpace(query.Program))
+                {
+                    var prog = query.Program.ToUpperInvariant();
+                    q = q.Where(c => c.Program != null && c.Program.ToUpper() == prog);
                 }
 
                 var totalCount = await q.CountAsync(ct);
@@ -86,7 +93,8 @@ public sealed class PublicCatalogRepository(
                         c.Summary,
                         c.CoverUrl,
                         publishedModules.Count,
-                        publishedLessonsCount);
+                        publishedLessonsCount,
+                        c.Program);
                 }).ToArray();
 
                 return new PagedPublicCatalogResponse(items, query.Page, query.PageSize, totalCount, totalPages);
@@ -149,7 +157,8 @@ public sealed class PublicCatalogRepository(
                     course.Title,
                     course.Summary,
                     course.CoverUrl,
-                    modules);
+                    modules,
+                    course.Program);
             },
             CatalogCacheOptions,
             tags: [ContentCacheKeys.CatalogTag],

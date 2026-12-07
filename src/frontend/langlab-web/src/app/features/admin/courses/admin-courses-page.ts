@@ -34,14 +34,24 @@ import {
 } from './admin-courses-api.service';
 
 const DEFAULT_PAGE_SIZE = 20;
-const CEFR_SCALE = 'CEFR';
-const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+const DEFAULT_LEVEL_SCALE = 'CEFR';
+const COURSE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+
+const PROGRAM_PRESETS = [
+  'Повна базова програма',
+  'Життя та подорожі',
+  'Кар’єра та вільне спілкування',
+  'Розмовний інтенсив',
+  'Іспанська для бізнесу',
+  'Експрес-курс',
+] as const;
 
 interface CourseFormModel {
   slug: string;
   targetLanguage: string;
   instructionLocale: string;
   levelCode: string;
+  program: string;
   title: string;
   summary: string;
 }
@@ -75,8 +85,10 @@ export class AdminCoursesPage {
   private readonly i18n = inject(I18nStore);
   protected readonly languageStore = inject(LanguageRegistryStore);
 
-  protected readonly cefrLevels = CEFR_LEVELS;
+  protected readonly courseLevels = COURSE_LEVELS;
+  protected readonly programPresets = PROGRAM_PRESETS;
   protected readonly searchText = signal('');
+  protected readonly levelFilter = signal('');
   protected readonly statusFilter = signal('');
   protected readonly page = signal(1);
   protected readonly showCreateForm = signal(false);
@@ -94,6 +106,7 @@ export class AdminCoursesPage {
     targetLanguage: DEFAULT_LOCALES.defaultTarget,
     instructionLocale: DEFAULT_LOCALES.uk,
     levelCode: 'A1',
+    program: '',
     title: '',
     summary: '',
   });
@@ -113,10 +126,15 @@ export class AdminCoursesPage {
     return langs.map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` }));
   });
 
-  protected readonly levelSelectOptions: readonly UiSelectOption[] = CEFR_LEVELS.map((level) => ({
+  protected readonly levelSelectOptions: readonly UiSelectOption[] = COURSE_LEVELS.map((level) => ({
     value: level,
-    label: `CEFR ${level}`,
+    label: level,
   }));
+
+  protected readonly levelFilterOptions = computed<readonly PillOption[]>(() => [
+    { value: '', label: this.i18n.translate('catalog.allLevels') },
+    ...COURSE_LEVELS.map((level) => ({ value: level, label: level })),
+  ]);
 
   protected readonly instructionLocaleOptions: readonly UiSelectOption[] = [
     { value: 'uk', label: 'Українська (uk)' },
@@ -127,7 +145,7 @@ export class AdminCoursesPage {
     params: () => ({
       search: this.searchText().trim() || null,
       targetLanguage: null,
-      levelCode: null,
+      levelCode: this.levelFilter() || null,
       status: (this.statusFilter() || null) as PublicationStatusValue | null,
       page: this.page(),
       pageSize: DEFAULT_PAGE_SIZE,
@@ -156,6 +174,11 @@ export class AdminCoursesPage {
     this.page.set(1);
   }
 
+  protected onLevelFilterChange(next: string): void {
+    this.levelFilter.set(next);
+    this.page.set(1);
+  }
+
   protected onPageChange(nextPage: number): void {
     this.page.set(nextPage);
   }
@@ -169,6 +192,7 @@ export class AdminCoursesPage {
       targetLanguage: DEFAULT_LOCALES.defaultTarget,
       instructionLocale: this.i18n.locale(),
       levelCode: 'A1',
+      program: '',
       title: '',
       summary: '',
     });
@@ -184,6 +208,7 @@ export class AdminCoursesPage {
       targetLanguage: course.targetLanguage,
       instructionLocale: course.instructionLocale,
       levelCode: course.levelCode,
+      program: course.program ?? '',
       title: course.title,
       summary: course.summary,
     });
@@ -278,8 +303,9 @@ export class AdminCoursesPage {
           this.api.updateCourse(editing.id, {
             title: value.title.trim(),
             summary: value.summary.trim(),
-            levelScale: CEFR_SCALE,
+            levelScale: editing.levelScale || DEFAULT_LEVEL_SCALE,
             levelCode: value.levelCode,
+            program: value.program.trim() || null,
             instructionLocale: value.instructionLocale,
             coverUrl: editing.coverUrl,
             expectedVersion: editing.version,
@@ -291,8 +317,9 @@ export class AdminCoursesPage {
             slug: value.slug.trim().toLowerCase(),
             targetLanguage: value.targetLanguage,
             instructionLocale: value.instructionLocale,
-            levelScale: CEFR_SCALE,
+            levelScale: DEFAULT_LEVEL_SCALE,
             levelCode: value.levelCode,
+            program: value.program.trim() || null,
             title: value.title.trim(),
             summary: value.summary.trim(),
           }),

@@ -342,7 +342,7 @@
           >
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-1.5">
-                <ll-badge tone="primary">CEFR {{ course.levelCode }}</ll-badge>
+                <ll-badge tone="primary">{{ course.levelCode }}</ll-badge>
                 @if (offlineStorage.downloadedCourseIds().has(course.courseId)) {
                   <ll-badge tone="success">
                     <ll-icon name="cloud-check" [size]="11" />

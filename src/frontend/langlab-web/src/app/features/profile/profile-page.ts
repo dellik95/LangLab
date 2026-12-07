@@ -108,7 +108,7 @@ export class ProfilePage implements OnInit {
   private readonly themeService = inject(ThemeService);
 
   protected readonly cefrOptions: readonly UiSelectOption[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(
-    (lvl) => ({ value: lvl, label: `CEFR ${lvl}` }),
+    (lvl) => ({ value: lvl, label: lvl }),
   );
   protected readonly localeOptions: readonly UiSelectOption[] = [
     { value: 'uk', label: 'Українська (UK)' },

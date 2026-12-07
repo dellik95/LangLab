@@ -13,6 +13,7 @@ export interface AdminCourseSummaryDto {
   readonly instructionLocale: string;
   readonly levelScale: string;
   readonly levelCode: string;
+  readonly program?: string | null;
   readonly title: string;
   readonly summary: string;
   readonly coverUrl: string | null;
@@ -58,6 +59,7 @@ export interface AdminCourseDetailDto {
   readonly instructionLocale: string;
   readonly levelScale: string;
   readonly levelCode: string;
+  readonly program?: string | null;
   readonly title: string;
   readonly summary: string;
   readonly coverUrl: string | null;
@@ -78,6 +80,7 @@ export interface AdminCoursesQueryDto {
   readonly search: string | null;
   readonly targetLanguage: string | null;
   readonly levelCode: string | null;
+  readonly program?: string | null;
   readonly status: PublicationStatusValue | null;
   readonly page: number;
   readonly pageSize: number;
@@ -89,6 +92,7 @@ export interface CreateCourseDto {
   readonly instructionLocale: string;
   readonly levelScale: string;
   readonly levelCode: string;
+  readonly program?: string | null;
   readonly title: string;
   readonly summary: string;
   readonly coverUrl?: string | null;
@@ -99,6 +103,7 @@ export interface UpdateCourseDto {
   readonly summary: string;
   readonly levelScale: string;
   readonly levelCode: string;
+  readonly program?: string | null;
   readonly instructionLocale: string;
   readonly coverUrl?: string | null;
   readonly expectedVersion: number;

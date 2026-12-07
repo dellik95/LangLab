@@ -203,7 +203,7 @@ import {
                     <div class="rounded-xl border border-[var(--color-border)] p-3 text-xs flex items-center justify-between gap-2">
                       <div>
                         <div class="font-bold text-[var(--color-text-primary)]">{{ a.courseTitle }}</div>
-                        <div class="text-[var(--color-text-secondary)]">CEFR {{ a.levelCode }}</div>
+                        <div class="text-[var(--color-text-secondary)]">{{ a.levelCode }}</div>
                       </div>
                       <ll-badge tone="success">{{ a.assignedMembersCompleted }} / {{ a.totalActiveMembers }}</ll-badge>
                     </div>
