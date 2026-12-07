@@ -120,6 +120,9 @@ sequenceDiagram
   - **Seville Night Dark:** warm obsidian `#120F0E`, card surface `#1C1715`, illuminated terracotta `#D95A2E`, amber `#FBBF24`.
   - **Time-of-day Artwork (`ThemeImagePipe`):** automatically swaps watercolor illustrations between Day (`*.jpg`) and Night (`*-night.jpg`) variants when switching themes.
 
+![Light Theme — Sunny Andalusian Light](../screenshots/landing-light.png)
+![Dark Theme — Seville Night Dark](../screenshots/landing-dark.png)
+
 ---
 
 ## 5. PWA & Automatic Offline Mode (`OfflineStorageService`)
