@@ -163,9 +163,9 @@ public static class VocabularyEndpoints
             }
 
             var cleanedTerm = (term ?? string.Empty).Trim();
-            if (string.IsNullOrWhiteSpace(cleanedTerm) || cleanedTerm.Length > 120)
+            if (string.IsNullOrWhiteSpace(cleanedTerm) || cleanedTerm.Length > 160)
             {
-                return Results.BadRequest(new { error = "A valid term (1-120 chars) is required." });
+                return Results.BadRequest(new { error = "A valid term (1-160 chars) is required." });
             }
 
             var userContext = await contextReader.GetAsync(userId, language, ct);
@@ -225,13 +225,17 @@ public static class VocabularyEndpoints
             if (aiOutcome.Value is TranslationResultDto aiResult)
             {
                 var firstBreakdown = aiResult.GrammarBreakdown.FirstOrDefault();
-                var savedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, cleanedTerm, ct);
+                var isMultiWordPhrase = cleanedTerm.Contains(' ', StringComparison.Ordinal);
+                var resolvedLemma = isMultiWordPhrase
+                    ? cleanedTerm
+                    : (!string.IsNullOrWhiteSpace(firstBreakdown?.Term) ? firstBreakdown.Term : cleanedTerm);
+                var savedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, resolvedLemma, ct);
                 var dto = new LexemeLookupDto(
                     Term: cleanedTerm,
-                    Lemma: !string.IsNullOrWhiteSpace(firstBreakdown?.Term) ? firstBreakdown.Term : cleanedTerm,
+                    Lemma: resolvedLemma,
                     TargetLanguage: targetLang,
                     Translation: aiResult.Translation,
-                    PartOfSpeech: "word",
+                    PartOfSpeech: isMultiWordPhrase ? "phrase" : "word",
                     LevelCode: aiResult.LevelCode,
                     PronunciationIpa: null,
                     GrammarNote: firstBreakdown?.GrammarNote ?? aiResult.Explanation,
@@ -245,19 +249,20 @@ public static class VocabularyEndpoints
             }
 
             // Graceful fallback when AI quota is exhausted
+            var fallbackSavedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, cleanedTerm, ct);
             return Results.Ok(new LexemeLookupDto(
                 Term: cleanedTerm,
                 Lemma: cleanedTerm,
                 TargetLanguage: targetLang,
                 Translation: cleanedTerm,
-                PartOfSpeech: "word",
+                PartOfSpeech: cleanedTerm.Contains(' ', StringComparison.Ordinal) ? "phrase" : "word",
                 LevelCode: "A1",
                 PronunciationIpa: null,
                 GrammarNote: null,
                 ContextExample: !string.IsNullOrWhiteSpace(context) ? context.Trim() : cleanedTerm,
                 Source: "Fallback",
                 LexemeId: null,
-                SavedUserWordId: null));
+                SavedUserWordId: fallbackSavedId));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .RequireEntitlement(EntitlementKeys.VocabTapTranslate)
