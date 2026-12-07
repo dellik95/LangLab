@@ -127,6 +127,9 @@ sequenceDiagram
 - **Темна тема (Seville Night Dark):** глибокий теплий антрацит `#120F0E`, картки `#1C1715`, підсвічена теракота `#D95A2E`, бурштинові акценти `#FBBF24`.
 - **Динамічні ілюстрації за часом доби (`ThemeImagePipe`):** зображення (`/images/auth-tower.jpg`, `/images/hero-spain.jpg`, `/images/onboarding-arch.jpg`, `/images/course-cover-spain.jpg`) автоматично перемикаються на нічні версії (`*-night.jpg`) при активації темної теми.
 
+![Світла тема — Sunny Andalusian Light](screenshots/landing-light.png)
+![Темна тема — Seville Night Dark](screenshots/landing-dark.png)
+
 ---
 
 ## 5. PWA та автоматичний офлайн-режим (`OfflineStorageService`)
