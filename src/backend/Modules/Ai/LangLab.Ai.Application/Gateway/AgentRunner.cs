@@ -302,7 +302,7 @@ public sealed class AgentRunner(
             RecordMetric(agent.AgentKey, agent.Model, provider.ProviderName, "cancelled", stopwatch.Elapsed.TotalMilliseconds, 0);
             throw;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             await repository.ReleaseReservationAsync(reservation.Id, ReservationState.Failed, clock.UtcNow, CancellationToken.None);
             await LogExecutionAsync(
@@ -310,7 +310,9 @@ public sealed class AgentRunner(
                 (int)stopwatch.ElapsedMilliseconds, AiExecutionStatus.ProviderError,
                 AiErrorCodes.ProviderUnavailable, traceId, clock.UtcNow, CancellationToken.None);
             RecordMetric(agent.AgentKey, agent.Model, provider.ProviderName, "provider_error", stopwatch.Elapsed.TotalMilliseconds, 0);
-            logger.LogError("AI gateway provider error: agent={AgentKey} model={Model} durationMs={DurationMs} traceId={TraceId}",
+            logger.LogError(
+                ex,
+                "AI gateway provider error: agent={AgentKey} model={Model} durationMs={DurationMs} traceId={TraceId}",
                 agent.AgentKey, agent.Model, (int)stopwatch.ElapsedMilliseconds, traceId);
             return new DomainFailure(new UnexpectedFailure(
                 AiErrorCodes.ProviderUnavailable,

@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
+import { extractApiError } from '../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { CatalogApiService } from '../catalog/catalog-api.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -442,8 +443,7 @@ export class TeamsPage {
   }
 
   private showError(err: unknown): void {
-    const httpErr = err as { error?: { detail?: string }; message?: string };
     this.feedbackTone.set('error');
-    this.feedback.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Operation failed.');
+    this.feedback.set(extractApiError(err, 'Operation failed.'));
   }
 }

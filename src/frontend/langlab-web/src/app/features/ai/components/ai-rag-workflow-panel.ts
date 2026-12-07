@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -135,8 +136,7 @@ export class AiRagWorkflowPanelComponent {
       );
       this.result.set(res);
     } catch (err: unknown) {
-      const httpErr = err as { error?: { detail?: string }; message?: string };
-      this.error.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Workflow error');
+      this.error.set(extractApiError(err, 'Workflow error'));
     } finally {
       this.running.set(false);
     }

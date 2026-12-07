@@ -1,5 +1,6 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, effect, inject, resource, signal } from '@angular/core';
+import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
@@ -940,10 +941,13 @@ export class AdminAiPage {
     ...this.languageOptions(),
   ]);
 
+  private lastPopulatedAgentKey: string | null = null;
+
   constructor() {
     effect(() => {
       const detail = this.agentDetail();
-      if (detail && !this.draftTemplate()) {
+      if (detail && detail.agentKey !== this.lastPopulatedAgentKey) {
+        this.lastPopulatedAgentKey = detail.agentKey;
         const active = detail.versions.find((v) => v.isActive) ?? detail.versions[0];
         if (active) {
           this.populateDraftFields(active, active.status === 'Draft' ? active.id : null);
@@ -957,6 +961,7 @@ export class AdminAiPage {
   }
 
   protected selectAgent(agentKey: string): void {
+    this.lastPopulatedAgentKey = null;
     this.selectedAgentKey.set(agentKey);
     this.latestEvalRun.set(null);
     this.draftTemplate.set('');
@@ -1169,10 +1174,7 @@ export class AdminAiPage {
   }
 
   private showError(err: unknown): void {
-    const httpErr = err as { error?: { detail?: string; title?: string }; message?: string };
     this.feedbackTone.set('error');
-    this.feedbackMessage.set(
-      httpErr?.error?.detail ?? httpErr?.error?.title ?? httpErr?.message ?? 'Operation failed.',
-    );
+    this.feedbackMessage.set(extractApiError(err, 'Operation failed.'));
   }
 }
