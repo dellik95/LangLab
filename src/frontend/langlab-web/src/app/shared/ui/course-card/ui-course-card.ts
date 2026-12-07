@@ -1,6 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, input } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ThemeImagePipe } from '../../../core/theme/theme-image.pipe';
 import { BadgeTone, UiBadge } from '../badge/ui-badge';
@@ -14,6 +14,7 @@ export interface CourseCardData {
   readonly title: string;
   readonly summary: string;
   readonly levelCode: string;
+  readonly program?: string | null;
   readonly targetLanguage: string;
   readonly instructionLocale: string;
   readonly coverUrl: string | null;
@@ -27,10 +28,13 @@ export interface CourseCardData {
   templateUrl: './ui-course-card.html',
 })
 export class UiCourseCard {
+  private readonly router = inject(Router);
+
   readonly course = input.required<CourseCardData>();
   readonly linkTo = input.required<string | readonly unknown[]>();
   readonly ctaLinkTo = input<string | readonly unknown[] | null>(null);
   readonly ctaLabel = input<string | null>(null);
+  readonly progressPercent = input<number | null>(null);
   readonly mode = input<'grid' | 'list'>('grid');
   readonly guestPreview = input(false);
   readonly priority = input(false);
@@ -56,4 +60,17 @@ export class UiCourseCard {
         return 'primary';
     }
   });
+
+  protected onCardClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button')) {
+      return;
+    }
+    const dest = this.linkTo();
+    if (typeof dest === 'string') {
+      void this.router.navigateByUrl(dest);
+    } else {
+      void this.router.navigate([...dest]);
+    }
+  }
 }

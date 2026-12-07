@@ -24,6 +24,7 @@ public static class CatalogEndpoints
             string? language,
             string? instructionLocale,
             string? level,
+            string? program,
             int? page,
             int? pageSize,
             PublicCatalogHandler handler,
@@ -36,7 +37,8 @@ public static class CatalogEndpoints
                     instructionLocale,
                     level,
                     page ?? ContentPaginationDefaults.DefaultPage,
-                    pageSize ?? ContentPaginationDefaults.DefaultPageSize),
+                    pageSize ?? ContentPaginationDefaults.DefaultPageSize,
+                    program),
                 ct);
             return Results.Ok(response);
         })

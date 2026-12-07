@@ -9,6 +9,7 @@ export interface CatalogCoursesQueryDto {
   readonly targetLanguage: string | null;
   readonly instructionLocale: string | null;
   readonly levelCode: string | null;
+  readonly program?: string | null;
   readonly page: number;
   readonly pageSize: number;
 }
@@ -20,6 +21,7 @@ export interface PublicCourseCardDto {
   readonly instructionLocale: string;
   readonly levelScale: string;
   readonly levelCode: string;
+  readonly program?: string | null;
   readonly title: string;
   readonly summary: string;
   readonly coverUrl: string | null;
@@ -58,6 +60,7 @@ export interface PublicCourseDetailDto {
   readonly instructionLocale: string;
   readonly levelScale: string;
   readonly levelCode: string;
+  readonly program?: string | null;
   readonly title: string;
   readonly summary: string;
   readonly coverUrl: string | null;

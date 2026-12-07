@@ -7,7 +7,7 @@
     </svg>
 
     <div headerActions class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1 gap-1" role="group" [attr.aria-label]="'admin.courseLevel' | t">
-      @for (lvl of [null, 'A1', 'A2']; track lvl ?? 'all') {
+      @for (lvl of [null, 'A1', 'A2', 'B1']; track lvl ?? 'all') {
         <button
           type="button"
           (click)="selectedLevel.set(lvl)"
@@ -34,20 +34,20 @@
   } @else if (overview(); as data) {
     <!-- Top Row: Hero Banner (8 cols) + Weekly Practice Progress Ring (4 cols) -->
     <div class="grid gap-6 lg:grid-cols-12 items-stretch">
-      <div class="lg:col-span-8 relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#4F46E5] via-[#5B4FE9] to-[#7C3AED] text-white p-7 shadow-md flex flex-col justify-between gap-5">
+      <div class="lg:col-span-8 min-w-0 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#B53720] via-[#CE4F24] to-[#E27B29] text-white p-7 ring-1 ring-inset ring-white/20 shadow-[0_18px_42px_-14px_rgba(181,55,32,0.44)] flex flex-col justify-between gap-5">
         <div class="space-y-2.5 max-w-xl">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+            <span class="inline-block rounded-full bg-white/18 backdrop-blur-xs px-3 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-white/25">
               <span lang="es">¡Practiquemos español!</span>
             </span>
-            <span class="inline-block rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold">
+            <span class="inline-block rounded-full bg-white/18 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold ring-1 ring-white/20">
               {{ data.totalExercisesAvailable }} {{ 'practice.exercisesCountUnit' | t }}
             </span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
             {{ 'practice.heroHeading' | t }}
           </h2>
-          <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+          <p class="text-xs sm:text-sm text-amber-50/90 leading-relaxed">
             {{ 'practice.heroDesc' | t }}
           </p>
         </div>
@@ -58,13 +58,15 @@
             [loading]="starting()"
             (clicked)="startPractice(null, 'mixed')"
           >
-            <span>🎯 {{ 'practice.startMixedCta' | t }}</span>
-            <span aria-hidden="true">→</span>
+            <ll-icon name="target" [size]="15" />
+            <span>{{ 'practice.startMixedCta' | t }}</span>
+            <ll-icon name="arrow-right" [size]="14" />
           </ll-button>
 
           @if (data.activeSessionId) {
             <ll-link [to]="['/app/practice/session', data.activeSessionId]" variant="white" size="md">
-              <span>▶ {{ 'practice.resumeSessionCta' | t : { done: data.activeSessionAnswered, total: data.activeSessionTotal } }}</span>
+              <ll-icon name="play" [size]="14" />
+              <span>{{ 'practice.resumeSessionCta' | t : { done: data.activeSessionAnswered, total: data.activeSessionTotal } }}</span>
             </ll-link>
           }
 
@@ -123,14 +125,14 @@
               type="button"
               [disabled]="starting() || mode.availableCount === 0"
               (click)="startPractice(mode.exerciseType, mode.modeKey)"
-              class="group text-left rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 hover:border-[var(--color-primary)] hover:shadow-sm transition-all flex items-start gap-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              class="group text-left rounded-2xl ll-surface-card ll-surface-interactive p-5 flex items-start gap-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <span
-                class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl"
+                class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
                 [class]="modeBgClass(mode.modeKey)"
                 aria-hidden="true"
               >
-                {{ modeIcon(mode.modeKey) }}
+                <ll-icon [name]="modeIconName(mode.modeKey)" [size]="22" />
               </span>
 
               <div class="min-w-0 flex-1 space-y-1.5">
@@ -176,8 +178,9 @@
                     class="flex items-center justify-between gap-3 group"
                   >
                     <div class="min-w-0 space-y-0.5">
-                      <div class="text-xs font-extrabold text-[var(--color-text-primary)] group-hover:text-[var(--color-primary-on-soft)] truncate">
-                        {{ modeIcon(s.mode) }} {{ ('practice.mode_' + s.mode) | t }}
+                      <div class="flex items-center gap-1.5 text-xs font-extrabold text-[var(--color-text-primary)] group-hover:text-[var(--color-primary-on-soft)]">
+                        <ll-icon [name]="modeIconName(s.mode)" [size]="14" class="text-[var(--color-primary-on-soft)] shrink-0" />
+                        <span class="truncate">{{ formatSessionMode(s.mode) }}</span>
                       </div>
                       <div class="text-[11px] text-[var(--color-text-secondary)]">
                         {{ s.startedAtUtc | date : 'short' }}

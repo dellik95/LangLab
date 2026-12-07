@@ -19,7 +19,7 @@ import { UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton } from '../../../share
               </span>
               <span>{{ 'ai.explanationTitle' | t }}</span>
             </h2>
-            <ll-badge tone="primary">CEFR {{ res.levelCode }}</ll-badge>
+            <ll-badge tone="primary">{{ res.levelCode }}</ll-badge>
           </div>
 
           <p class="text-sm text-[var(--color-text-primary)] leading-relaxed">

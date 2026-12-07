@@ -267,7 +267,7 @@ interface AudienceCardOption {
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
                   <ll-badge tone="success">{{ 'studio.previewReadyBadge' | t }}</ll-badge>
-                  <ll-badge tone="primary">CEFR {{ blueprint()!.levelCode }}</ll-badge>
+                  <ll-badge tone="primary">{{ blueprint()!.levelCode }}</ll-badge>
                   <ll-badge tone="neutral">{{ blueprint()!.providerName }} · {{ blueprint()!.modelName }}</ll-badge>
                 </div>
                 <p class="text-xs text-[var(--color-text-secondary)]">
@@ -427,7 +427,7 @@ export class AdminAiCourseStudioPage {
 
   protected readonly levelOptions: readonly UiSelectOption[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((l) => ({
     value: l,
-    label: `CEFR ${l}`,
+    label: l,
   }));
 
   protected readonly styleOptions: readonly UiSelectOption[] = [
