@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Service, signal } from '@angular/core';
+import { DestroyRef, inject, Service, signal } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
 import { DashboardDto } from '../progress/progress.models';
@@ -138,12 +138,19 @@ export class OfflineStorageService {
   readonly syncing = signal<boolean>(false);
   readonly lastSyncError = signal<string | null>(null);
 
+  private readonly destroyRef = inject(DestroyRef);
   private readonly inFlightDownloads = new Map<string, Promise<StoredOfflinePackage | null>>();
 
   constructor() {
     if (typeof window !== 'undefined') {
-      window.addEventListener('online', () => this.isOnline.set(true));
-      window.addEventListener('offline', () => this.isOnline.set(false));
+      const onOnline = () => this.isOnline.set(true);
+      const onOffline = () => this.isOnline.set(false);
+      window.addEventListener('online', onOnline);
+      window.addEventListener('offline', onOffline);
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('online', onOnline);
+        window.removeEventListener('offline', onOffline);
+      });
     }
   }
 

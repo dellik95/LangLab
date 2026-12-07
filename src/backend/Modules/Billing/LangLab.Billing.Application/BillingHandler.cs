@@ -95,12 +95,10 @@ public sealed class BillingHandler(
         }
 
         var baseUrl = publicBaseUrl.TrimEnd('/');
-        var successUrl = string.IsNullOrWhiteSpace(request.SuccessUrl)
-            ? $"{baseUrl}/pricing/success?session_id={{CHECKOUT_SESSION_ID}}"
-            : request.SuccessUrl;
-        var cancelUrl = string.IsNullOrWhiteSpace(request.CancelUrl)
-            ? $"{baseUrl}/pricing/cancel"
-            : request.CancelUrl;
+        var defaultSuccessUrl = $"{baseUrl}/pricing/success?session_id={{CHECKOUT_SESSION_ID}}";
+        var defaultCancelUrl = $"{baseUrl}/pricing/cancel";
+        var successUrl = ResolveSafeRedirectUrl(request.SuccessUrl, baseUrl, defaultSuccessUrl);
+        var cancelUrl = ResolveSafeRedirectUrl(request.CancelUrl, baseUrl, defaultCancelUrl);
 
         var gatewayResult = await paymentGateway.CreateCheckoutSessionAsync(
             new PaymentGatewayCheckoutRequest(
@@ -367,14 +365,36 @@ public sealed class BillingHandler(
         var plans = await repository.GetActivePlansAsync(cancellationToken);
         var subs = await repository.GetRecentSubscriptionsAsync(30, cancellationToken);
         var invoices = await repository.GetRecentInvoicesAsync(30, cancellationToken);
+        var totalActiveSubs = await repository.CountActiveSubscriptionsAsync(cancellationToken);
+        var totalPaidRevenueCents = await repository.SumPaidRevenueCentsAsync(cancellationToken);
 
         return new AdminBillingOverviewDto(
             Plans: plans.Select(MapPlan).ToArray(),
             RecentSubscriptions: subs.Select(MapSubscription).ToArray(),
             RecentInvoices: invoices.Select(MapInvoice).ToArray(),
-            TotalActiveSubscriptions: subs.Count(s => s.Status == SubscriptionStatus.Active),
-            TotalPaidRevenueCents: invoices.Where(i => i.Kind == InvoiceKind.Invoice && i.Status == InvoiceStatus.Paid).Sum(i => (long)i.TotalCents),
+            TotalActiveSubscriptions: totalActiveSubs,
+            TotalPaidRevenueCents: totalPaidRevenueCents,
             PaymentProvider: paymentGateway.ProviderName);
+    }
+
+    private static string ResolveSafeRedirectUrl(string? candidate, string allowedBaseUrl, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(candidate))
+        {
+            return fallback;
+        }
+
+        if (!Uri.TryCreate(candidate.Trim(), UriKind.Absolute, out var candidateUri)
+            || !Uri.TryCreate(allowedBaseUrl, UriKind.Absolute, out var allowedUri))
+        {
+            return fallback;
+        }
+
+        return string.Equals(candidateUri.Scheme, allowedUri.Scheme, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(candidateUri.Host, allowedUri.Host, StringComparison.OrdinalIgnoreCase)
+            && candidateUri.Port == allowedUri.Port
+            ? candidateUri.ToString()
+            : fallback;
     }
 
     private async Task ActivateSubscriptionAndIssueInvoiceAsync(

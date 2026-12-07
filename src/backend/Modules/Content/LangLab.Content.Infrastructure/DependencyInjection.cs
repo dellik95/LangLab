@@ -68,27 +68,11 @@ public static class DependencyInjection
         services.AddSingleton<ISourceDocumentExtractorRegistry, SourceDocumentExtractorRegistry>();
         services.AddScoped<IDataRetentionHandler, ContentDataRetentionHandler>();
 
-        var connectionString = configuration.GetConnectionString(DatabaseConfiguration.DefaultConnectionName);
-
+        var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);
         services.AddDbContext<ContentDbContext>((sp, options) =>
-        {
-            if (!string.IsNullOrWhiteSpace(connectionString))
-            {
-                options.UseSqlServer(connectionString, sql =>
-                    sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name));
-            }
-            else
-            {
-                options.UseSqlServer(DatabaseConfiguration.DesignTimeConnectionString, sql =>
-                    sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name));
-            }
-
-            options.AddInterceptors(
-                sp.GetRequiredService<AuditingSaveChangesInterceptor>(),
-                sp.GetRequiredService<SoftDeleteSaveChangesInterceptor>(),
-                sp.GetRequiredService<DomainEventsAndOutboxInterceptor>(),
-                sp.GetRequiredService<SlowQueryDbCommandInterceptor>());
-        });
+            options.UseSqlServer(connectionString, sql =>
+                sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name))
+            .AddLangLabInterceptors(sp));
 
         return services;
     }

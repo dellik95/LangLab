@@ -125,11 +125,14 @@ public sealed class Wave9BillingTests
         var gateway = new StripePaymentGateway(null!, opts);
 
         var payload = """{"id":"evt_123","type":"checkout.session.completed"}""";
-        var ts = "1733500000";
-        var sig = Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes($"{ts}.{payload}"))).ToLowerInvariant();
+        var freshTs = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
+        var freshSig = Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes($"{freshTs}.{payload}"))).ToLowerInvariant();
+        var staleTs = "1733500000";
+        var staleSig = Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes($"{staleTs}.{payload}"))).ToLowerInvariant();
 
-        Assert.True(gateway.VerifyWebhookSignature(payload, $"t={ts},v1={sig}"));
-        Assert.False(gateway.VerifyWebhookSignature(payload + " ", $"t={ts},v1={sig}"));
+        Assert.True(gateway.VerifyWebhookSignature(payload, $"t={freshTs},v1={freshSig}"));
+        Assert.False(gateway.VerifyWebhookSignature(payload + " ", $"t={freshTs},v1={freshSig}"));
+        Assert.False(gateway.VerifyWebhookSignature(payload, $"t={staleTs},v1={staleSig}")); // rejects replay > 5 min old
         Assert.False(gateway.VerifyWebhookSignature(payload, "t=123,v1=deadbeef"));
     }
 
