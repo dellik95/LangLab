@@ -1,4 +1,5 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { SessionStore } from '../../../core/session/session.store';
 import { LexemeLookupDto, WordLookupService } from '../../../core/vocabulary/word-lookup.service';
 import { WordContextMenuService } from '../word-context-menu/word-context-menu.service';
@@ -10,36 +11,55 @@ interface TextToken {
   readonly isWord: boolean;
 }
 
+interface PopoverAnchor {
+  readonly left: number;
+  readonly top: number;
+}
+
 const WORD_SPLIT_REGEX = /([\p{L}\p{M}]+(?:['’\-][\p{L}\p{M}]+)*)/gu;
+const POPOVER_WIDTH_PX = 312;
+const POPOVER_ESTIMATED_HEIGHT_PX = 235;
+const VIEWPORT_PADDING_PX = 12;
 
 @Component({
   selector: 'll-interactive-text',
-  host: { class: 'inline-block relative' },
+  host: {
+    class: 'inline-block relative select-text',
+    '(window:scroll)': 'onWindowScroll()',
+    '(window:resize)': 'onWindowScroll()',
+  },
   imports: [UiWordPopover],
   template: `
     @if (canTapTranslate()) {
-      <span [attr.lang]="targetLanguage()" class="inline">
+      <span [attr.lang]="targetLanguage()" class="inline select-text">
         @for (token of tokens(); track token.id) {
           @if (token.isWord) {
-            <button
-              type="button"
+            <span
+              role="button"
+              tabindex="0"
               (click)="onTokenClick(token, $event)"
+              (keydown.enter)="onTokenClick(token, $event)"
+              (keydown.space)="$event.preventDefault(); onTokenClick(token, $event)"
               (contextmenu)="onTokenContextMenu(token, $event)"
               [attr.data-word]="token.raw"
               [attr.aria-expanded]="activeTokenId() === token.id"
               [attr.lang]="targetLanguage()"
-              class="inline rounded px-0.5 -mx-0.5 underline decoration-dotted decoration-[var(--color-primary)]/45 underline-offset-4 hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary-on-soft)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] transition-colors cursor-pointer font-inherit text-inherit"
+              class="inline select-text rounded-md px-0.5 -mx-0.5 underline decoration-dotted decoration-[var(--color-primary)]/45 underline-offset-4 hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary-on-soft)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/45 transition-colors cursor-pointer font-inherit text-inherit"
               [class.bg-[var(--color-primary-soft)]]="activeTokenId() === token.id"
               [class.text-[var(--color-primary-on-soft)]]="activeTokenId() === token.id"
-            >{{ token.raw }}</button>
+            >{{ token.raw }}</span>
           } @else {
-            <span>{{ token.raw }}</span>
+            <span class="select-text">{{ token.raw }}</span>
           }
         }
       </span>
 
       @if (activeWord(); as term) {
-        <div class="absolute left-0 top-full z-40">
+        <div
+          class="fixed z-[60]"
+          [style.left.px]="popoverPosition().left"
+          [style.top.px]="popoverPosition().top"
+        >
           <ll-word-popover
             [term]="term"
             [targetLanguage]="targetLanguage()"
@@ -53,11 +73,12 @@ const WORD_SPLIT_REGEX = /([\p{L}\p{M}]+(?:['’\-][\p{L}\p{M}]+)*)/gu;
         </div>
       }
     } @else {
-      <span [attr.lang]="targetLanguage()" class="inline">{{ text() }}</span>
+      <span [attr.lang]="targetLanguage()" class="inline select-text">{{ text() }}</span>
     }
   `,
 })
 export class UiInteractiveText {
+  private readonly document = inject(DOCUMENT);
   private readonly lookupService = inject(WordLookupService);
   private readonly sessionStore = inject(SessionStore);
   private readonly contextMenu = inject(WordContextMenuService);
@@ -72,11 +93,23 @@ export class UiInteractiveText {
 
   protected readonly activeTokenId = signal<number | null>(null);
   protected readonly activeWord = signal<string | null>(null);
+  protected readonly popoverPosition = signal<PopoverAnchor>({ left: VIEWPORT_PADDING_PX, top: VIEWPORT_PADDING_PX });
   protected readonly loading = signal(false);
   protected readonly saving = signal(false);
   protected readonly lookupError = signal(false);
   protected readonly lookupResult = signal<LexemeLookupDto | null>(null);
-  private lastTriggerEl: HTMLButtonElement | null = null;
+  private lastTriggerEl: HTMLElement | null = null;
+
+  constructor() {
+    effect(() => {
+      if (this.contextMenu.state() !== null && this.activeWord() !== null) {
+        this.activeTokenId.set(null);
+        this.activeWord.set(null);
+        this.lookupResult.set(null);
+        this.lastTriggerEl = null;
+      }
+    });
+  }
 
   protected readonly tokens = computed<readonly TextToken[]>(() => {
     const rawText = this.text() ?? '';
@@ -91,9 +124,18 @@ export class UiInteractiveText {
       }));
   });
 
-  protected async onTokenClick(token: TextToken, event: MouseEvent): Promise<void> {
+  protected async onTokenClick(token: TextToken, event: Event): Promise<void> {
+    // If the user just dragged to select a phrase/sentence, let the selection menu handle it instead of opening single-word popover
+    if (event instanceof MouseEvent) {
+      const selected = this.document.defaultView?.getSelection()?.toString().trim() ?? '';
+      if (selected.length > 0) {
+        return;
+      }
+    }
+
     event.stopPropagation();
-    const trigger = event.currentTarget as HTMLButtonElement | null;
+    this.contextMenu.close();
+    const trigger = event.currentTarget as HTMLElement | null;
 
     if (this.activeTokenId() === token.id) {
       this.closePopover();
@@ -101,6 +143,7 @@ export class UiInteractiveText {
     }
 
     this.lastTriggerEl = trigger;
+    this.popoverPosition.set(this.computePopoverPosition(trigger));
     this.activeTokenId.set(token.id);
     this.activeWord.set(token.raw);
     this.loading.set(true);
@@ -132,8 +175,11 @@ export class UiInteractiveText {
     event.preventDefault();
     event.stopPropagation();
     this.closePopover();
+    const selected = this.document.defaultView?.getSelection()?.toString().trim() ?? '';
+    const wordOrPhrase =
+      selected.length > 0 && selected.length <= 160 ? selected : token.raw;
     this.contextMenu.open({
-      word: token.raw,
+      word: wordOrPhrase,
       targetLanguage: this.targetLanguage(),
       contextSentence: this.text(),
       lessonId: this.lessonId(),
@@ -155,6 +201,15 @@ export class UiInteractiveText {
     }
   }
 
+  protected onWindowScroll(): void {
+    if (this.activeWord() !== null) {
+      this.activeTokenId.set(null);
+      this.activeWord.set(null);
+      this.lookupResult.set(null);
+      this.lastTriggerEl = null;
+    }
+  }
+
   protected closePopover(): void {
     const trigger = this.lastTriggerEl;
     this.activeTokenId.set(null);
@@ -164,5 +219,30 @@ export class UiInteractiveText {
     if (trigger) {
       queueMicrotask(() => trigger.focus());
     }
+  }
+
+  private computePopoverPosition(trigger: HTMLElement | null): PopoverAnchor {
+    const win = this.document.defaultView;
+    const vw = win?.innerWidth ?? 1280;
+    const vh = win?.innerHeight ?? 800;
+    const rect = trigger?.getBoundingClientRect();
+    if (!rect) {
+      return { left: VIEWPORT_PADDING_PX, top: VIEWPORT_PADDING_PX };
+    }
+
+    const width = Math.min(POPOVER_WIDTH_PX, vw - VIEWPORT_PADDING_PX * 2);
+    const left = Math.max(
+      VIEWPORT_PADDING_PX,
+      Math.min(rect.left, vw - width - VIEWPORT_PADDING_PX),
+    );
+
+    const belowTop = rect.bottom + 8;
+    const fitsBelow = belowTop + POPOVER_ESTIMATED_HEIGHT_PX <= vh - VIEWPORT_PADDING_PX;
+    const aboveTop = Math.max(VIEWPORT_PADDING_PX, rect.top - POPOVER_ESTIMATED_HEIGHT_PX - 8);
+    const top = fitsBelow
+      ? belowTop
+      : Math.max(VIEWPORT_PADDING_PX, Math.min(aboveTop, vh - POPOVER_ESTIMATED_HEIGHT_PX - VIEWPORT_PADDING_PX));
+
+    return { left, top };
   }
 }

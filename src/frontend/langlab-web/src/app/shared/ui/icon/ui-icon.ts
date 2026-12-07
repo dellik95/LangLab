@@ -78,7 +78,9 @@ export type UiIconName =
   | 'compass'
   | 'award'
   | 'wifi-off'
-  | 'cloud-check';
+  | 'cloud-check'
+  | 'volume'
+  | 'square';
 
 @Component({
   selector: 'll-icon',
@@ -461,6 +463,14 @@ export type UiIconName =
         @case ('cloud-check') {
           <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
           <polyline points="9.5 13.5 11.5 15.5 15.5 11.5" />
+        }
+        @case ('volume') {
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        }
+        @case ('square') {
+          <rect x="6" y="6" width="12" height="12" rx="2" />
         }
       }
     </svg>

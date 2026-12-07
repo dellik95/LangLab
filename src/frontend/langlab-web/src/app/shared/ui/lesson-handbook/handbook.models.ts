@@ -1,6 +1,7 @@
 export interface HandbookTable {
   readonly headers: readonly string[];
   readonly rows: readonly (readonly string[])[];
+  readonly readingColumns?: readonly number[] | null;
 }
 
 export interface HandbookExample {
