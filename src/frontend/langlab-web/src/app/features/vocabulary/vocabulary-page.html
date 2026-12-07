@@ -7,7 +7,7 @@
         <ll-icon name="sparkles" [size]="15" />
         <span>{{ 'vocab.importStarterBtn' | t }}</span>
       </ll-button>
-      <ll-button size="sm" (clicked)="activeTab.set('dictionary'); showAddForm.set(!showAddForm())">
+      <ll-button size="sm" (clicked)="showAddForm.set(true)">
         <ll-icon name="plus" [size]="15" />
         <span>{{ 'vocab.addWordBtn' | t }}</span>
       </ll-button>
@@ -46,7 +46,6 @@
         [activeLanguage]="activeLanguage()"
         [dictionary]="dictionary()"
         [loading]="dictionaryResource.isLoading()"
-        [(showAddForm)]="showAddForm"
         [(searchQuery)]="searchQuery"
         [(levelFilter)]="levelFilter"
         [(statusFilter)]="statusFilter"
@@ -77,4 +76,10 @@
       />
     }
   }
+
+  <ll-vocabulary-add-word-modal
+    [(open)]="showAddForm"
+    [activeLanguage]="activeLanguage()"
+    (saved)="onDictionaryChanged('vocab.wordAdded')"
+  />
 </section>
