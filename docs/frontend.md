@@ -1,5 +1,7 @@
 # Технічний довідник фронтенду (Angular 22.3 + Tailwind CSS v4)
 
+**Мова / Language:** **Українська** | [English](en/frontend.md)
+
 Фронтенд **LangLab** знаходиться у [`src/frontend/langlab-web/`](../src/frontend/langlab-web/) і побудований на **Angular 22.3**, **TypeScript 6 (strict)**, **Tailwind CSS v4**, **`@ngrx/signals`**, **`@microsoft/signalr`** та **Vitest 5**.
 
 ---

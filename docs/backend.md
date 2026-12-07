@@ -1,5 +1,7 @@
 # Технічний довідник бекенду (.NET 11 / C# 15)
 
+**Мова / Language:** **Українська** | [English](en/backend.md)
+
 Бекенд **LangLab** реалізовано на **.NET 11 (C# 15)** як модульний моноліт у рішенні [`src/backend/LangLab.slnx`](../src/backend/LangLab.slnx) (28 проєктів: `BuildingBlocks`, 4 доменні модулі, `LangLab.Api`, 2 CLI-інструменти та 6 тестових проєктів).
 
 ---
