@@ -51,8 +51,13 @@ npm test -- --watch=false
 
 ## Documentation
 
-- [Documentation Index](docs/README.md)
-- [Architecture Overview](docs/architecture/README.md)
+- [Documentation Index (Українська)](docs/README.md) · [Documentation Index (English)](docs/en/README.md)
+- [Getting Started (UK)](docs/getting-started.md) · [Getting Started (EN)](docs/en/getting-started.md)
+- [Architecture Overview (UK)](docs/architecture/README.md) · [Architecture Overview (EN)](docs/en/architecture.md)
+- [Backend Reference (UK)](docs/backend.md) · [Backend Reference (EN)](docs/en/backend.md)
+- [Frontend Reference (UK)](docs/frontend.md) · [Frontend Reference (EN)](docs/en/frontend.md)
+- [Platform Features & Screenshots (UK)](docs/features-overview.md) · [(EN)](docs/en/features-overview.md)
+- [Security, Auth & GDPR (UK)](docs/security-and-auth.md) · [(EN)](docs/en/security-and-auth.md)
+- [CI/CD & Azure Operations (UK)](docs/operations-and-ci-cd.md) · [(EN)](docs/en/operations-and-ci-cd.md)
 - [Multi-language Architecture Conventions (ADR R1–R8)](docs/architecture/multi-language-conventions.md)
-- [Design System & Visual Tokens](docs/design/design-system.md)
 - [Contributing & Definition of Done](CONTRIBUTING.md)
