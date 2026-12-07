@@ -94,6 +94,39 @@ public sealed class VocabularyAndLearningPathTests
         Assert.Equal(XpRulesV1.SrsSessionCompletedXp, srsDone.XpAwarded);
     }
 
+    [Fact]
+    public async Task SaveWordAsync_AllowsEmptyTopicPartOfSpeechAndExample()
+    {
+        var userId = Guid.CreateVersion7();
+        var now = new DateTimeOffset(2026, 6, 1, 12, 0, 0, TimeSpan.Zero);
+        var clock = new FixedTimeProvider(now);
+        var repo = new InMemoryVocabularyRepo([]);
+        var handler = new VocabularyHandler(
+            repo,
+            LanguageNormalizerRegistry.CreateDefault(),
+            new StudentProgressHandler(new StubProgressRepo(), clock),
+            clock);
+
+        var outcome = await handler.SaveWordAsync(
+            userId,
+            new SaveUserWordRequest(
+                TargetLanguage: "es",
+                Lemma: "¿Cómo está usted?",
+                Translation: "Як ви себе почуваєте? (ввічливо)",
+                Example: null,
+                Topic: null,
+                PartOfSpeech: null),
+            "es",
+            "uk");
+
+        var saved = Assert.IsType<UserWordDto>(outcome.Value);
+        Assert.Equal("¿Cómo está usted?", saved.Lemma);
+        Assert.Equal("Як ви себе почуваєте? (ввічливо)", saved.Translation);
+        Assert.Equal(string.Empty, saved.Topic);
+        Assert.Equal(string.Empty, saved.PartOfSpeech);
+        Assert.Equal(string.Empty, saved.Example);
+    }
+
     private static Course CreatePublishedCourse()
     {
         var slug = Assert.IsType<Slug>(Slug.Create("spanish-starter-a1").Value);
