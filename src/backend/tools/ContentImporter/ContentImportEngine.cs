@@ -182,7 +182,8 @@ public sealed class ContentImportEngine(
             (Level)levelOutcome.Value!,
             input.Title,
             input.Summary,
-            input.CoverUrl);
+            input.CoverUrl,
+            input.Program);
 
         if (courseOutcome.Value is DomainFailure failure)
         {
@@ -406,9 +407,11 @@ public sealed class ContentImportEngine(
         }
 
         var normalizedCover = string.IsNullOrWhiteSpace(input.CoverUrl) ? null : input.CoverUrl.Trim();
+        var normalizedProgram = string.IsNullOrWhiteSpace(input.Program) ? null : input.Program.Trim();
         var changed = !string.Equals(existingCourse.Title, input.Title.Trim(), StringComparison.Ordinal) ||
                       !string.Equals(existingCourse.Summary, input.Summary.Trim(), StringComparison.Ordinal) ||
-                      !string.Equals(existingCourse.CoverUrl, normalizedCover, StringComparison.Ordinal);
+                      !string.Equals(existingCourse.CoverUrl, normalizedCover, StringComparison.Ordinal) ||
+                      !string.Equals(existingCourse.Program, normalizedProgram, StringComparison.Ordinal);
 
         if (changed && Level.Create(input.LevelScale, input.LevelCode).Value is Level level)
         {
@@ -418,8 +421,9 @@ public sealed class ContentImportEngine(
                 level,
                 input.InstructionLocale,
                 normalizedCover,
-                existingCourse.Version);
-            existingMap?.RecordReimport(ComputeHash($"{input.Slug}|{input.Title}|{input.Summary}|{normalizedCover}"), now);
+                existingCourse.Version,
+                normalizedProgram);
+            existingMap?.RecordReimport(ComputeHash($"{input.Slug}|{input.Title}|{input.Summary}|{normalizedCover}|{normalizedProgram}"), now);
         }
     }
 

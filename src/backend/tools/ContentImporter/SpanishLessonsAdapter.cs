@@ -202,7 +202,8 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                     Truncate(NormalizeNfc(cDef.Title), ValidationLimits.TitleMaxLength),
                     Truncate(NormalizeNfc(cDef.Summary), ValidationLimits.SummaryMaxLength),
                     modules,
-                    cDef.CoverUrl));
+                    cDef.CoverUrl,
+                    string.IsNullOrWhiteSpace(cDef.Program) ? null : NormalizeNfc(cDef.Program)));
             }
         }
 
@@ -1133,6 +1134,9 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
 
         [JsonPropertyName("coverUrl")]
         public string? CoverUrl { get; init; }
+
+        [JsonPropertyName("program")]
+        public string? Program { get; init; }
 
         [JsonPropertyName("modules")]
         public List<ManifestModuleEntry>? Modules { get; init; }

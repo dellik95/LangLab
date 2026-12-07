@@ -99,7 +99,7 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
     expect(pricingLink).toBeTruthy();
   });
 
-  it('allows Pro/Premium users to save course offline and displays Offline badge', async () => {
+  it('automatically caches course offline for Pro/Premium users without manual update/remove buttons', async () => {
     const mockPkg: StoredOfflinePackage = {
       storageKey: 'u-pro:course-a1-id',
       userId: 'u-pro',
@@ -111,6 +111,7 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
         courseTitle: SAMPLE_COURSE.title,
         targetLanguage: 'es',
         levelCode: 'A1',
+        program: 'Повна базова програма',
         manifestVersion: 1,
         checksumSha256: 'abc123',
         generatedAtUtc: new Date().toISOString(),
@@ -149,7 +150,7 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
         {
           provide: CatalogApiService,
           useValue: {
-            getCourseBySlug: () => of(SAMPLE_COURSE),
+            getCourseBySlug: () => of({ ...SAMPLE_COURSE, program: 'Повна базова програма' }),
             getCourseProgress: () =>
               of({
                 courseId: SAMPLE_COURSE.id,
@@ -168,7 +169,7 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
     const offline = TestBed.inject(OfflineStorageService);
     const i18n = TestBed.inject(I18nStore);
     vi.spyOn(i18n, 'translate').mockImplementation((k) => k);
-    vi.spyOn(offline, 'downloadAndStoreCourse').mockImplementation(async () => {
+    const autoCacheSpy = vi.spyOn(offline, 'ensureCourseAutoCached').mockImplementation(async () => {
       offline.downloadedCourseIds.set(new Set([SAMPLE_COURSE.id]));
       return mockPkg;
     });
@@ -195,18 +196,14 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const saveBtn = Array.from(
-      (fixture.nativeElement as HTMLElement).querySelectorAll('ll-button button'),
-    ).find((b) => (b.textContent ?? '').includes('m4.offlineSaveCourseBtn')) as HTMLButtonElement | undefined;
-    expect(saveBtn).toBeTruthy();
-
-    saveBtn!.click();
-    await fixture.whenStable();
-    fixture.detectChanges();
+    expect(autoCacheSpy).toHaveBeenCalledWith('u-pro', SAMPLE_COURSE.id, []);
 
     const updatedText = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(updatedText).toContain('m4.offlineBadge');
-    expect(updatedText).toContain('m4.offlineRemoveCourseBtn');
+    expect(updatedText).toContain('Повна базова програма');
+    expect(updatedText).not.toContain('m4.offlineSaveCourseBtn');
+    expect(updatedText).not.toContain('m4.offlineUpdateCourseBtn');
+    expect(updatedText).not.toContain('m4.offlineRemoveCourseBtn');
   });
 
   it('builds complete PublishedLessonDto & CourseDetailDto from stored offline package', () => {

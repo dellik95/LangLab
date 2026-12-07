@@ -21,7 +21,8 @@ public sealed record AdminCoursesQuery(
     string? LevelCode = null,
     PublicationStatus? Status = null,
     int Page = ContentPaginationDefaults.DefaultPage,
-    int PageSize = ContentPaginationDefaults.DefaultPageSize);
+    int PageSize = ContentPaginationDefaults.DefaultPageSize,
+    string? Program = null);
 
 public sealed record AdminCourseSummaryDto(
     Guid Id,
@@ -37,7 +38,8 @@ public sealed record AdminCourseSummaryDto(
     int Version,
     int ModuleCount,
     int LessonCount,
-    DateTimeOffset CreatedAtUtc);
+    DateTimeOffset CreatedAtUtc,
+    string? Program = null);
 
 public sealed record AdminLessonDetailDto(
     Guid Id,
@@ -77,7 +79,8 @@ public sealed record AdminCourseDetailDto(
     string? CoverUrl,
     PublicationStatus Status,
     int Version,
-    IReadOnlyList<AdminModuleDetailDto> Modules);
+    IReadOnlyList<AdminModuleDetailDto> Modules,
+    string? Program = null);
 
 public sealed record PagedCoursesResponse(
     IReadOnlyList<AdminCourseSummaryDto> Items,
@@ -94,7 +97,8 @@ public sealed record CreateCourseRequest(
     string LevelCode,
     string Title,
     string Summary,
-    string? CoverUrl = null);
+    string? CoverUrl = null,
+    string? Program = null);
 
 public sealed record UpdateCourseRequest(
     string Title,
@@ -103,7 +107,8 @@ public sealed record UpdateCourseRequest(
     string LevelCode,
     string InstructionLocale,
     string? CoverUrl,
-    int ExpectedVersion);
+    int ExpectedVersion,
+    string? Program = null);
 
 public sealed record ChangeCourseStatusRequest(PublicationStatus TargetStatus, int ExpectedVersion);
 
@@ -143,7 +148,8 @@ public sealed class AdminCoursesHandler(
             string.IsNullOrWhiteSpace(query.LevelCode) ? null : query.LevelCode.Trim().ToUpperInvariant(),
             query.Status,
             Math.Max(ContentPaginationDefaults.DefaultPage, query.Page),
-            Math.Clamp(query.PageSize, 1, ContentPaginationDefaults.MaxPageSize));
+            Math.Clamp(query.PageSize, 1, ContentPaginationDefaults.MaxPageSize),
+            string.IsNullOrWhiteSpace(query.Program) ? null : query.Program.Trim());
 
         return repository.SearchCoursesAsync(sanitized, cancellationToken);
     }
@@ -207,7 +213,8 @@ public sealed class AdminCoursesHandler(
             level,
             request.Title,
             request.Summary,
-            request.CoverUrl);
+            request.CoverUrl,
+            request.Program);
 
         if (courseOutcome.Value is DomainFailure createFailure)
         {
@@ -253,7 +260,8 @@ public sealed class AdminCoursesHandler(
             (Level)levelOutcome.Value!,
             instructionLocale,
             request.CoverUrl,
-            request.ExpectedVersion);
+            request.ExpectedVersion,
+            request.Program);
 
         if (updateOutcome.Value is DomainFailure failure)
         {
@@ -338,7 +346,8 @@ public sealed class AdminCoursesHandler(
                             l.ReviewComment,
                             l.IsDemoPreview))
                         .ToArray()))
-                .ToArray());
+                .ToArray(),
+            course.Program);
 
     private static string? NormalizeInstructionLocale(string? value)
     {

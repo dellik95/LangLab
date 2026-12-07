@@ -58,7 +58,8 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
             course.Summary,
             course.CoverUrl,
             course.InstructionLocale,
-            course.LevelScale);
+            course.LevelScale,
+            course.Program);
     }
 
     public Task<OfflineSyncEvent?> FindSyncEventAsync(Guid userId, string clientEventId, CancellationToken ct) =>

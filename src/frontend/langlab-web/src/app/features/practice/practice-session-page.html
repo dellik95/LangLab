@@ -67,7 +67,7 @@
               <!-- Topic, Level & TTS -->
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
-                  <ll-badge tone="primary">CEFR {{ item.prompt.levelCode }}</ll-badge>
+                  <ll-badge tone="primary">{{ item.prompt.levelCode }}</ll-badge>
                   @if (item.prompt.topic) {
                     <ll-badge tone="neutral">{{ item.prompt.topic }}</ll-badge>
                   }
