@@ -102,14 +102,10 @@ flowchart BT
 
 ---
 
-## 4. Детальні документи та ADR
+## 4. Детальні документи
 
 - [Технічний довідник бекенду](../backend.md) — модулі, БД-схеми, ендпоінти, кешування, TTS, фонові воркери.
 - [Технічний довідник фронтенду](../frontend.md) — Angular 22, shells, lazy routing, інтерсептори, дизайн-система, PWA/Offline.
 - [Безпека, автентифікація, права доступу та GDPR](../security-and-auth.md) — JWT, MFA, OIDC, RBAC, Entitlements, Stripe.
-- [Опис доменних і реляційних моделей даних](domain-models.md) — ER-діаграма та таблиці.
-- [ADR-001 · Технологічний стек](adr-001-tech-stack.md)
-- [ADR-002 · Модульний моноліт і структура проєктів](adr-002-modular-monolith.md)
-- [ADR-003 · Взаємодія між модулями та SignalR](adr-003-inter-module-communication.md)
-- [ADR-004 · Мультимовні конвенції (R1–R8)](multi-language-conventions.md)
-- [ADR-005 · Кешування та інтерсептори (EF Core & Angular)](adr-005-caching-and-interceptors.md)
+- [CI/CD, інфраструктура Azure та експлуатація](../operations-and-ci-cd.md) — GitHub Actions, Docker, Pulumi, OpenTelemetry.
+- [ADR-004 · Мультимовні конвенції (R1–R8)](multi-language-conventions.md) — `targetLanguage`, `uiLocale`, `instructionLocale`, реєстр мов, нормалізація та AI-промпти.
