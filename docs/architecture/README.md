@@ -1,5 +1,7 @@
 # Архітектура LangLab
 
+**Мова / Language:** **Українська** | [English](../en/architecture.md)
+
 **LangLab** побудовано як **модульний моноліт** на **.NET 11 (C# 15)** та **Angular 22.3 (Tailwind CSS v4 + `@ngrx/signals`)**, який пакується в єдиний Docker-контейнер (ASP.NET Core API + Angular SPA із `wwwroot`) і розгортається в Azure (регіон `westeurope`) через Pulumi.
 
 Така архітектура поєднує простоту розробки, мінімальну операційну вартість (FinOps free-first, scale-to-zero) та сувору ізоляцію бізнес-доменів, автоматично контрольовану тестами `NetArchTest`.
