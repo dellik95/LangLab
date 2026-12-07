@@ -1,8 +1,8 @@
-# Platform Feature Map
+# Platform Feature Map & Live Screenshots
 
 **Language / Мова:** [Українська](../features-overview.md) | **English**
 
-This document maps all capabilities of **LangLab**, showing how user flows connect across modules and linking to detailed feature specifications.
+This document maps all capabilities of **LangLab**, visualizes the end-to-end learner journey, and showcases real screenshots captured directly from the live application (`1440×900`).
 
 ---
 
@@ -27,25 +27,49 @@ flowchart LR
 
 ---
 
-## 2. Public Portal & Billing
+## 2. Public Portal, Day/Night Themes & Auth
 
-| Feature | Routes | Summary | Spec |
-|---|---|---|---|
-| **Landing Page** | `/` | Warm Spanish showcase with Day/Night watercolor artwork and quick-start onboarding | [landing-and-demo.md](../features/public/landing-and-demo.md) |
-| **Language Demo** | `/learn/:languageSlug` | Interactive demo lesson without sign-up + rate-limited guest contextual translator | [landing-and-demo.md](../features/public/landing-and-demo.md) |
-| **Public Catalog** | `/courses`, `/courses/:slug` | Filterable catalog by level and **Program** (`Course.Program`), with open demo preview lessons | [catalog-and-enrollment.md](../features/learning/catalog-and-enrollment.md) |
-| **Pricing & Billing** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Premium (Pro)`, `Team` (monthly/annual), EU VAT calculation, PDF invoices, Stripe / Dev checkout, Customer Portal | [pricing-and-subscriptions.md](../features/public/pricing-and-subscriptions.md) |
+| Feature | Routes | Summary |
+|---|---|---|
+| **Landing Page** | `/` | Warm Spanish showcase with Day/Night watercolor artwork (sunlit day in Light theme, starry night in Dark theme) |
+| **Language Demo** | `/learn/:languageSlug` | Interactive demo lesson without sign-up + rate-limited guest contextual translator |
+| **Public Catalog** | `/courses`, `/courses/:slug` | Filterable catalog by level and **Program** (`Course.Program`), with open demo preview lessons |
+| **Authentication** | `/auth/login`, `/auth/register` | Full-bleed Day/Night split layout, Email+Password, Google OIDC, MFA (TOTP) |
+| **Pricing & Billing** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Premium (Pro)`, `Team` (monthly/annual), EU VAT calculation, PDF invoices, Stripe / Dev checkout |
+
+### Public Landing (Light & Dark Themes)
+![LangLab Landing — Light Theme](../screenshots/landing-light.png)
+![LangLab Landing — Dark Theme](../screenshots/landing-dark.png)
+
+### Sign In Page
+![LangLab Sign In](../screenshots/login-light.png)
 
 ---
 
-## 3. Core Learning Loop (`Content` Module)
+## 3. Student Cabinet & Core Learning Loop (`Content` Module)
 
-- **Courses & Programs (`Course.Program`):** Multiple distinct programs can coexist at the same proficiency level (e.g., *"Full Foundation"*, *"Life & Travel"*, *"Career & Fluency"*) without over-emphasizing CEFR labels. Card clicks open `courses/{slug}`; CTA buttons jump straight into the next lesson (*Continue*) once started.
-- **Interactive Handbook Lessons (`UiLessonHandbook`):** JSON v2 lessons composed of Theory, Conjugation Tables, Voiced Dialogues, Example Cards, Callouts, Alphabet/Phonetics, Quizzes, Gap-Fill Exercises, Checklists, Media, and Missions.
-- **Tap-to-Translate (`UiInteractiveText` + `UiWordContextMenu`):** Click any Spanish word for contextual translation, lemma, example, neural TTS playback, and 1-click saving to personal vocabulary.
-- **Practice Center (13 Modes + Mistakes Review):** Multiple choice, fill-in-blank (with diacritic palette), true/false, word order, matching, translation, verb conjugation, audio dictation, reading comprehension, error correction, free writing, roleplay prompt, and spoken response — graded server-side with Spanish text normalization.
-- **FSRS-5 Vocabulary & Grammar:** Personal `Lexeme` dictionary with FSRS-5 spaced-repetition flashcards (`Again / Hard / Good / Easy`), word-match game, grammar reference library with instant topic drills (`grammar:<slug>`), and onboarding placement test.
-- **Motivation & Community:** Dashboard with today's AI study plan tasks (`/app/ai/study-plan`), XP, language streaks, Streak Freeze, achievements, weekly leaderboards (`/app/community`), and team workspaces (`/app/teams`).
+### 3.1. Student Dashboard (`/app`)
+Resume current course, today's AI study plan tasks (`/app/ai/study-plan`), XP, language streaks, weekly activity chart, and quick links.
+
+![LangLab Student Dashboard](../screenshots/dashboard-light.png)
+
+### 3.2. Course Catalog with Programs & Automatic Offline (`/app/courses`)
+- **Multiple Programs per Level (`Course.Program`):** Coexisting tracks at the same level (e.g., *"Повна базова програма"*, *"Життя та подорожі"*, *"Кар’єра та вільне спілкування"*) without over-emphasizing CEFR labels.
+- **Navigation:** Card click opens `courses/{slug}`; CTA button jumps directly into the active/next lesson (*Continue*) once started.
+- **Automatic Offline Mode (PWA):** For Pro/Team subscribers, published courses cache and refresh automatically in `IndexedDB` in the background, showing only the clean `Offline` badge.
+
+![LangLab Course Catalog](../screenshots/catalog-light.png)
+![LangLab Course Detail with Modules & Offline Badge](../screenshots/course-detail-light.png)
+
+### 3.3. Interactive Handbook Lessons & Tap-to-Translate (`/app/lessons/:id`)
+JSON v2 lessons (Theory, Conjugation Tables, Voiced Dialogues, Callouts, Flashcards, Quizzes, Gap-Fill, Checklists, Missions) + click any Spanish word for instant translation, neural TTS playback, and 1-click save to personal FSRS-5 vocabulary.
+
+![LangLab Interactive Lesson Player](../screenshots/lesson-player-light.png)
+
+### 3.4. Practice Center (13 Modes + Mistakes Review, `/app/practice`)
+Multiple choice, fill-in-blank (with diacritic palette `á é í ó ú ü ñ ¿ ¡`), true/false, word order, matching, translation, verb conjugation, audio dictation (TTS), reading comprehension, error correction, free writing, roleplay prompt, and spoken response — plus FSRS-5 Vocabulary (`/app/vocabulary`), Grammar Library (`/app/grammar`), Achievements (`/app/achievements`), Community Leagues (`/app/community`), and Teams (`/app/teams`).
+
+![LangLab Practice Center](../screenshots/practice-center-light.png)
 
 ---
 
@@ -53,14 +77,16 @@ flowchart LR
 
 | Workspace | Route | Entitlement | Capabilities |
 |---|---|---|---|
-| **AI Tutor** | `/app/ai-tutor` | `ai.tutor` | Conversational tutor (practice, grammar, conversation, correction) with SignalR streaming (`/hubs/ai-tutor`) + REST fallback, tips & vocab extraction |
-| **Contextual Translator** | `/app/ai/translator` | `ai.translator` | Context-aware translation with grammar breakdown, examples, alternatives, and searchable history |
+| **AI Tutor** | `/app/ai-tutor` | `ai.tutor` | 4 modes (practice, grammar, conversation, correction), SignalR streaming (`/hubs/ai-tutor`) + REST fallback, tips & vocab extraction |
+| **Contextual Translator** | `/app/ai/translator` | `ai.translator` | Context-aware translation with grammar breakdown, examples, alternatives & searchable history |
 | **Exercise Generator** | `/app/ai/generator` | `ai.exercise_generator` | Generates custom exercise sets by topic/level and launches private practice sessions |
-| **AI Roleplay** | `/app/ai/roleplay` | `ai.roleplay` | Scenario missions (restaurant, airport, doctor, job interview) with turn-by-turn feedback and final scoring |
-| **Writing Review** | `/app/ai/writing` | `ai.writing_review` | Exact span error highlighting, grammar explanations, improved rewrite, and scoring |
-| **AI Study Plan** | `/app/ai/study-plan` | `ai.tutor` | Weekly schedule tailored to daily minutes budget; accepted tasks surface on the Student Dashboard |
-| **Speaking Coach** | `/app/ai/speaking` | `ai.pronunciation` | `MediaRecorder` audio capture (with graceful text fallback when mic is denied), pronunciation feedback & GDPR audio deletion |
-| **RAG Knowledge & Workflows** | `/api/ai/knowledge/*` | Authenticated | Course knowledge chunk search and explain-and-practice workflows |
+| **AI Roleplay** | `/app/ai/roleplay` | `ai.roleplay` | Scenario missions (restaurant, airport, doctor, job interview) with turn-by-turn feedback & scoring |
+| **Writing Review** | `/app/ai/writing` | `ai.writing_review` | Exact span error highlighting, grammar explanations, improved rewrite & scoring |
+| **AI Study Plan** | `/app/ai/study-plan` | `ai.tutor` | Weekly schedule tailored to daily minutes budget; accepted tasks appear on the Student Dashboard |
+| **Speaking Coach** | `/app/ai/speaking` | `ai.pronunciation` | `MediaRecorder` audio capture (with text fallback), pronunciation feedback & GDPR audio deletion |
+| **RAG Knowledge** | `/api/ai/knowledge/*` | Authenticated | Course knowledge chunk search and explain-and-practice workflows |
+
+![LangLab AI Tutor](../screenshots/ai-tutor-light.png)
 
 ---
 
@@ -87,3 +113,6 @@ flowchart TB
     Admin --> Analytics
     Admin --> SysOps
 ```
+
+![LangLab Admin Overview](../screenshots/admin-overview-light.png)
+![LangLab Admin Courses & Programs](../screenshots/admin-courses-light.png)
