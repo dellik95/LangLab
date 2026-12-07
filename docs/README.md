@@ -1,5 +1,7 @@
 # Документація LangLab
 
+**Мова / Language:** **Українська** | [English](en/README.md)
+
 **LangLab** — мультимовна AI-платформа для вивчення мов (фокус MVP — іспанська `es`, мови інтерфейсу `uk` та `en`), побудована як модульний моноліт на **.NET 11 (C# 15)** + **Angular 22.3 (Tailwind CSS v4, `@ngrx/signals`)** із розгортанням у Azure (`westeurope`) через **Pulumi**.
 
 ---
