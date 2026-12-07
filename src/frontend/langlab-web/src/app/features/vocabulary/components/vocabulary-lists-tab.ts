@@ -1,12 +1,12 @@
 import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LessonLexemeItemDto } from '../../../core/vocabulary/vocabulary.models';
-import { UiBadge, UiButton, UiCard, UiSpeakButton, UiStateBox } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiInteractiveText, UiSpeakButton, UiStateBox } from '../../../shared/ui';
 
 @Component({
   selector: 'll-vocabulary-lists-tab',
   host: { class: 'block' },
-  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiSpeakButton, UiStateBox],
+  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiInteractiveText, UiSpeakButton, UiStateBox],
   template: `
     @if (loading() && lexemes().length === 0) {
       <ll-state-box kind="loading" [title]="'common.loading' | t" />
@@ -18,8 +18,12 @@ import { UiBadge, UiButton, UiCard, UiSpeakButton, UiStateBox } from '../../../s
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
-                    <ll-badge tone="primary">{{ lex.levelCode }}</ll-badge>
-                    <ll-badge tone="neutral">{{ lex.partOfSpeech }}</ll-badge>
+                    @if (lex.levelCode) {
+                      <ll-badge tone="primary">{{ lex.levelCode }}</ll-badge>
+                    }
+                    @if (lex.partOfSpeech) {
+                      <ll-badge tone="neutral">{{ lex.partOfSpeech }}</ll-badge>
+                    }
                   </div>
                   <ll-speak-button [text]="lex.lemma" size="sm" [ariaLabel]="'lesson.listen' | t" />
                 </div>
@@ -40,8 +44,8 @@ import { UiBadge, UiButton, UiCard, UiSpeakButton, UiStateBox } from '../../../s
                 </p>
 
                 @if (lex.contextExample) {
-                  <p class="text-xs text-[var(--color-text-secondary)] italic" lang="es">
-                    «{{ lex.contextExample }}»
+                  <p class="text-xs text-[var(--color-text-secondary)] italic">
+                    «<ll-interactive-text [text]="lex.contextExample" targetLanguage="es" />»
                   </p>
                 }
               </div>

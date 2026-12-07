@@ -1,8 +1,11 @@
-import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
 import { TargetText } from '../target-text/target-text';
+
+const DRAG_THRESHOLD_PX = 5;
 
 export interface FlashcardItem {
   readonly target: string;
@@ -17,6 +20,7 @@ export interface FlashcardItem {
   templateUrl: './ui-flashcard-deck.html',
 })
 export class UiFlashcardDeck {
+  private readonly document = inject(DOCUMENT);
   readonly cards = input.required<readonly FlashcardItem[]>();
   readonly targetLanguage = input<string>('es');
   readonly showPhonetics = input(true);
@@ -32,6 +36,7 @@ export class UiFlashcardDeck {
   });
 
   protected readonly flipped = signal(false);
+  private pointerDownPos: { x: number; y: number } | null = null;
 
   protected readonly currentCard = computed<FlashcardItem | null>(() => {
     const list = this.cards();
@@ -57,6 +62,35 @@ export class UiFlashcardDeck {
 
   protected flip(): void {
     this.flipped.update((v) => !v);
+  }
+
+  protected onCardPointerDown(event: PointerEvent): void {
+    if (event.button !== 0) return;
+    this.pointerDownPos = { x: event.clientX, y: event.clientY };
+  }
+
+  protected onCardClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('button, a, input, textarea, [data-no-flip], [role="menuitem"], [role="dialog"]')) {
+      this.pointerDownPos = null;
+      return;
+    }
+
+    if (this.pointerDownPos) {
+      const dx = Math.abs(event.clientX - this.pointerDownPos.x);
+      const dy = Math.abs(event.clientY - this.pointerDownPos.y);
+      this.pointerDownPos = null;
+      if (dx > DRAG_THRESHOLD_PX || dy > DRAG_THRESHOLD_PX) {
+        return;
+      }
+    }
+
+    const selectedText = this.document.defaultView?.getSelection()?.toString().trim() ?? '';
+    if (selectedText.length > 0) {
+      return;
+    }
+
+    this.flip();
   }
 
   protected prev(): void {

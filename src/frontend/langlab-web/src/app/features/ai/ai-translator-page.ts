@@ -1,4 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AiApiService } from '../../core/ai/ai-api.service';
 import {
@@ -43,6 +44,7 @@ export class AiTranslatorPage implements OnInit {
   private readonly aiApi = inject(AiApiService);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly i18n = inject(I18nStore);
+  private readonly route = inject(ActivatedRoute, { optional: true });
 
   protected readonly activeTab = signal<string>('translator');
   protected readonly sourceLanguage = signal<TranslationLangCode>('uk');
@@ -106,9 +108,25 @@ export class AiTranslatorPage implements OnInit {
   );
 
   ngOnInit(): void {
-    const uiLang = this.i18n.locale() === 'en' ? 'en' : 'uk';
-    this.sourceLanguage.set(uiLang);
-    this.targetLanguage.set('es');
+    const uiLang: TranslationLangCode = this.i18n.locale() === 'en' ? 'en' : 'uk';
+    const params = this.route?.snapshot.queryParamMap;
+    const prefillText = params?.get('text')?.trim() ?? '';
+    const fromParam = params?.get('from')?.trim().toLowerCase() ?? '';
+    const toParam = params?.get('to')?.trim().toLowerCase() ?? '';
+
+    const isValidLang = (v: string): v is TranslationLangCode =>
+      v === 'es' || v === 'uk' || v === 'en';
+
+    if (prefillText) {
+      this.sourceLanguage.set(isValidLang(fromParam) ? fromParam : 'es');
+      this.targetLanguage.set(isValidLang(toParam) ? toParam : uiLang);
+      this.sourceText.set(prefillText);
+      void this.onTranslate();
+    } else {
+      this.sourceLanguage.set(uiLang);
+      this.targetLanguage.set('es');
+    }
+
     void this.loadQuota();
     void this.loadHistory();
   }
