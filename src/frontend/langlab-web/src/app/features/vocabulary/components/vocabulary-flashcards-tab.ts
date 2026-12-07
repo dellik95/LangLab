@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -14,12 +15,14 @@ import {
   UiBadge,
   UiButton,
   UiCard,
+  UiIcon,
   UiProgressBar,
   UiSpeakButton,
   UiStateBox,
 } from '../../../shared/ui';
 
 type CardDisplayMode = 'classic' | 'cloze';
+const DRAG_THRESHOLD_PX = 5;
 
 @Component({
   selector: 'll-vocabulary-flashcards-tab',
@@ -32,6 +35,7 @@ type CardDisplayMode = 'classic' | 'cloze';
     UiBadge,
     UiButton,
     UiCard,
+    UiIcon,
     UiProgressBar,
     UiSpeakButton,
     UiStateBox,
@@ -39,6 +43,7 @@ type CardDisplayMode = 'classic' | 'cloze';
   templateUrl: './vocabulary-flashcards-tab.html',
 })
 export class VocabularyFlashcardsTab {
+  private readonly document = inject(DOCUMENT);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly progressStore = inject(StudentProgressStore);
   private readonly speech = inject(SpeechService);
@@ -61,6 +66,7 @@ export class VocabularyFlashcardsTab {
 
   private srsSessionKey = `srs-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
   private srsStartedAt = Date.now();
+  private pointerDownPos: { x: number; y: number } | null = null;
 
   protected readonly currentCard = computed<DueReviewCardDto | null>(() => {
     const cards = this.dueQueue()?.cards ?? [];
@@ -82,6 +88,48 @@ export class VocabularyFlashcardsTab {
 
   protected flipCard(): void {
     this.cardFlipped.update((v) => !v);
+  }
+
+  protected onCardPointerDown(event: PointerEvent): void {
+    if (event.button !== 0) return;
+    this.pointerDownPos = { x: event.clientX, y: event.clientY };
+  }
+
+  protected onCardClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement | null;
+    if (
+      target?.closest(
+        'button, a, input, textarea, select, ll-speak-button, [data-no-flip], [role="menuitem"], [role="dialog"]',
+      )
+    ) {
+      this.pointerDownPos = null;
+      return;
+    }
+
+    if (this.pointerDownPos) {
+      const dx = Math.abs(event.clientX - this.pointerDownPos.x);
+      const dy = Math.abs(event.clientY - this.pointerDownPos.y);
+      this.pointerDownPos = null;
+      if (dx > DRAG_THRESHOLD_PX || dy > DRAG_THRESHOLD_PX) {
+        return;
+      }
+    }
+
+    const selectedText = this.document.defaultView?.getSelection()?.toString().trim() ?? '';
+    if (selectedText.length > 0) {
+      return;
+    }
+
+    this.flipCard();
+  }
+
+  protected onCardEnter(event: Event): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('button, a, input, textarea, select')) {
+      return;
+    }
+    event.preventDefault();
+    this.flipCard();
   }
 
   protected async rateCurrentCard(rating: SrsRatingValue): Promise<void> {

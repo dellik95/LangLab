@@ -1,8 +1,10 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, effect, ElementRef, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { SessionStore } from '../../../core/session/session.store';
+import { ENTITLEMENT_KEYS, SessionStore } from '../../../core/session/session.store';
 import { SpeechService } from '../../../core/speech/speech.service';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
 import { LexemeLookupDto, WordLookupService } from '../../../core/vocabulary/word-lookup.service';
@@ -10,8 +12,8 @@ import { UiBadge } from '../badge/ui-badge';
 import { UiIcon } from '../icon/ui-icon';
 import { WordContextMenuService } from './word-context-menu.service';
 
-const MENU_WIDTH_PX = 280;
-const MENU_HEIGHT_PX = 270;
+const MENU_WIDTH_PX = 292;
+const MENU_HEIGHT_PX = 316;
 const VIEWPORT_PADDING_PX = 12;
 
 @Component({
@@ -30,7 +32,7 @@ const VIEWPORT_PADDING_PX = 12;
         [style.left.px]="position().left"
         [style.top.px]="position().top"
         (contextmenu)="$event.preventDefault()"
-        class="fixed z-[60] w-[280px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-2 shadow-2xl text-left space-y-1.5"
+        class="fixed z-[60] w-[292px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-2 shadow-2xl text-left space-y-1.5"
       >
         <!-- Word Header + Live Translation Preview -->
         <div class="rounded-xl bg-[var(--color-surface-canvas)] px-3 py-2.5 space-y-1">
@@ -60,9 +62,15 @@ const VIEWPORT_PADDING_PX = 12;
               <span>{{ 'ux.lookingUpWord' | t }}</span>
             </div>
           } @else if (lookupResult(); as res) {
-            <p class="text-xs font-semibold text-[var(--color-primary-on-soft)]">
-              {{ res.translation }}
-            </p>
+            @if (hasRealTranslation()) {
+              <p class="text-xs font-semibold text-[var(--color-primary-on-soft)]">
+                {{ res.translation }}
+              </p>
+            } @else {
+              <p class="text-[11px] text-[var(--color-text-secondary)]">
+                {{ 'ux.enterTranslationPlaceholder' | t }}
+              </p>
+            }
             <div class="flex flex-wrap items-center gap-1 pt-0.5">
               @if (res.pronunciationIpa) {
                 <span class="text-[11px] font-mono text-[var(--color-text-secondary)] mr-1">
@@ -137,15 +145,32 @@ const VIEWPORT_PADDING_PX = 12;
         }
 
         <div class="border-t border-[var(--color-border)] pt-1 space-y-0.5">
+          @if (canOpenTranslator()) {
+            <button
+              type="button"
+              role="menuitem"
+              (click)="onOpenInTranslator()"
+              class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
+            >
+              <ll-icon name="globe" [size]="14" class="text-[var(--color-primary)]" />
+              <span>{{ 'ux.openInTranslatorMenu' | t }}</span>
+            </button>
+          }
+
           @if (speechSupported()) {
             <button
               type="button"
               role="menuitem"
               (click)="onSpeak()"
-              class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
+              [attr.aria-pressed]="isSpeakingCurrent()"
+              class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors cursor-pointer"
+              [class.bg-[var(--color-danger-soft)]]="isSpeakingCurrent()"
+              [class.text-[var(--color-danger)]]="isSpeakingCurrent()"
+              [class.text-[var(--color-text-primary)]]="!isSpeakingCurrent()"
+              [class.hover:bg-[var(--color-surface-subtle)]]="!isSpeakingCurrent()"
             >
-              <span aria-hidden="true">🔊</span>
-              <span>{{ 'lesson.listen' | t }}</span>
+              <ll-icon [name]="isSpeakingCurrent() ? 'square' : 'volume'" [size]="14" />
+              <span>{{ (isSpeakingCurrent() ? 'lesson.stopAudio' : 'lesson.listen') | t }}</span>
             </button>
           }
 
@@ -169,11 +194,16 @@ export class UiWordContextMenu {
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly sessionStore = inject(SessionStore);
   private readonly speech = inject(SpeechService);
+  private readonly router = inject(Router);
+  private readonly i18n = inject(I18nStore);
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly document = inject(DOCUMENT);
 
   protected readonly menu = this.menuService.state;
   protected readonly speechSupported = this.speech.supported;
+  protected readonly canOpenTranslator = computed(() =>
+    this.sessionStore.hasEntitlement(ENTITLEMENT_KEYS.aiTranslator),
+  );
 
   protected readonly lookingUp = signal(false);
   protected readonly saving = signal(false);
@@ -188,6 +218,22 @@ export class UiWordContextMenu {
     () => this.savedLocally() || Boolean(this.lookupResult()?.savedUserWordId),
   );
 
+  protected readonly hasRealTranslation = computed(() => {
+    const res = this.lookupResult();
+    if (!res || !res.translation.trim()) return false;
+    if (res.source === 'Fallback' && res.translation.trim().toLowerCase() === res.lemma.trim().toLowerCase()) {
+      return false;
+    }
+    return true;
+  });
+
+  protected readonly isSpeakingCurrent = computed(() => {
+    const current = this.menu();
+    if (!current) return false;
+    const text = this.lookupResult()?.lemma || current.word;
+    return this.speech.isSpeakingText(text);
+  });
+
   protected readonly position = computed(() => {
     const m = this.menu();
     if (!m) return { left: 0, top: 0 };
@@ -198,10 +244,10 @@ export class UiWordContextMenu {
       VIEWPORT_PADDING_PX,
       Math.min(m.x, vw - MENU_WIDTH_PX - VIEWPORT_PADDING_PX),
     );
-    const top = Math.max(
-      VIEWPORT_PADDING_PX,
-      Math.min(m.y, vh - MENU_HEIGHT_PX - VIEWPORT_PADDING_PX),
-    );
+    const fitsBelow = m.y + MENU_HEIGHT_PX <= vh - VIEWPORT_PADDING_PX;
+    const top = fitsBelow
+      ? Math.max(VIEWPORT_PADDING_PX, m.y)
+      : Math.max(VIEWPORT_PADDING_PX, Math.min(m.y - MENU_HEIGHT_PX - 12, vh - MENU_HEIGHT_PX - VIEWPORT_PADDING_PX));
     return { left, top };
   });
 
@@ -249,7 +295,7 @@ export class UiWordContextMenu {
     if (!current || this.saving() || this.isAlreadySaved()) return;
 
     const lookup = this.lookupResult();
-    if (!lookup) {
+    if (!lookup || !this.hasRealTranslation()) {
       this.manualMode.set(true);
       return;
     }
@@ -273,6 +319,9 @@ export class UiWordContextMenu {
     const translation = this.manualTranslation().trim();
     if (!current || !translation || this.saving()) return;
 
+    const contextDiffers =
+      current.contextSentence.trim().toLowerCase() !== current.word.trim().toLowerCase();
+
     this.saving.set(true);
     this.saveError.set(false);
     try {
@@ -281,9 +330,9 @@ export class UiWordContextMenu {
           targetLanguage: current.targetLanguage,
           lemma: current.word,
           translation,
-          example: current.contextSentence.slice(0, 220),
-          topic: current.lessonId ? 'Lesson' : 'Особисте',
-          partOfSpeech: 'phrase',
+          example: contextDiffers ? current.contextSentence.slice(0, 220) : '',
+          topic: '',
+          partOfSpeech: '',
           sourceType: current.lessonId ? 'Lesson' : 'Manual',
           sourceId: current.lessonId,
         }),
@@ -297,11 +346,23 @@ export class UiWordContextMenu {
     }
   }
 
+  protected onOpenInTranslator(): void {
+    const current = this.menu();
+    if (!current) return;
+    const text = current.word.trim();
+    const uiLang = this.i18n.locale() === 'en' ? 'en' : 'uk';
+    const from = current.targetLanguage.split('-')[0] || 'es';
+    const to = from === uiLang ? 'es' : uiLang;
+    this.close();
+    void this.router.navigate(['/app/ai-translator'], {
+      queryParams: { text, from, to },
+    });
+  }
+
   protected onSpeak(): void {
     const current = this.menu();
     if (!current) return;
     void this.speech.speak(this.lookupResult()?.lemma || current.word, current.targetLanguage);
-    this.close();
   }
 
   private copyCloseTimer: ReturnType<typeof setTimeout> | null = null;

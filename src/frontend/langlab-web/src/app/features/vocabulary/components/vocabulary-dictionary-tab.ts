@@ -1,14 +1,17 @@
-import { Component, inject, input, model, output, signal } from '@angular/core';
+import { Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
 import { DictionaryResponseDto, UserWordDto } from '../../../core/vocabulary/vocabulary.models';
 import {
-  CharPaletteInput,
   UiBadge,
   UiButton,
   UiCard,
-  UiField,
+  UiIcon,
+  UiInteractiveText,
+  UiSelect,
+  UiSelectOption,
   UiSpeakButton,
   UiStateBox,
 } from '../../../shared/ui';
@@ -17,12 +20,13 @@ import {
   selector: 'll-vocabulary-dictionary-tab',
   host: { class: 'block space-y-5' },
   imports: [
-    CharPaletteInput,
     TranslatePipe,
     UiBadge,
     UiButton,
     UiCard,
-    UiField,
+    UiIcon,
+    UiInteractiveText,
+    UiSelect,
     UiSpeakButton,
     UiStateBox,
   ],
@@ -30,12 +34,12 @@ import {
 })
 export class VocabularyDictionaryTab {
   private readonly vocabApi = inject(VocabularyApiService);
+  private readonly i18n = inject(I18nStore);
 
   readonly activeLanguage = input.required<string>();
   readonly dictionary = input<DictionaryResponseDto | null>(null);
   readonly loading = input(false);
 
-  readonly showAddForm = model(false);
   readonly searchQuery = model('');
   readonly levelFilter = model<string | null>(null);
   readonly statusFilter = model<string | null>(null);
@@ -45,52 +49,31 @@ export class VocabularyDictionaryTab {
   readonly errorOccurred = output<string>();
   readonly importStarterRequested = output<void>();
 
-  protected readonly addingWord = signal(false);
-  protected readonly newLemma = signal('');
-  protected readonly newTranslation = signal('');
-  protected readonly newExample = signal('');
-  protected readonly newTopic = signal('');
-  protected readonly newPos = signal('noun');
-
   protected readonly editingWordId = signal<string | null>(null);
   protected readonly editTranslation = signal('');
   protected readonly editExample = signal('');
   protected readonly savingEdit = signal(false);
 
-  protected async onAddWord(event: Event): Promise<void> {
-    event.preventDefault();
-    if (this.addingWord()) return;
+  protected readonly levelOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: '', label: this.i18n.translate('catalog.allLevels') },
+    { value: 'A1', label: 'A1' },
+    { value: 'A2', label: 'A2' },
+    { value: 'B1', label: 'B1' },
+  ]);
 
-    const lemma = this.newLemma().trim();
-    const translation = this.newTranslation().trim();
-    if (!lemma || !translation) {
-      this.errorOccurred.emit('vocab.validationRequired');
-      return;
-    }
+  protected readonly statusOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: '', label: this.i18n.translate('vocab.statusAll') },
+    { value: 'due', label: this.i18n.translate('vocab.statusDue') },
+    { value: 'learning', label: this.i18n.translate('vocab.statusLearning') },
+    { value: 'mastered', label: this.i18n.translate('vocab.statusMastered') },
+  ]);
 
-    this.addingWord.set(true);
-    try {
-      await firstValueFrom(
-        this.vocabApi.saveWord({
-          targetLanguage: this.activeLanguage(),
-          lemma,
-          translation,
-          example: this.newExample().trim(),
-          topic: this.newTopic().trim() || 'Особисте',
-          partOfSpeech: this.newPos(),
-          sourceType: 'Manual',
-        }),
-      );
-      this.newLemma.set('');
-      this.newTranslation.set('');
-      this.newExample.set('');
-      this.showAddForm.set(false);
-      this.changed.emit('vocab.wordAdded');
-    } catch {
-      this.errorOccurred.emit('common.errorGeneric');
-    } finally {
-      this.addingWord.set(false);
-    }
+  protected onLevelChange(val: string): void {
+    this.levelFilter.set(val || null);
+  }
+
+  protected onStatusChange(val: string): void {
+    this.statusFilter.set(val || null);
   }
 
   protected async toggleFavorite(word: UserWordDto): Promise<void> {

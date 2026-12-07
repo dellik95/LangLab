@@ -14,15 +14,16 @@
       </span>
     </div>
 
-    <!-- Interactive 3D Flip Card Surface -->
+    <!-- Interactive 3D Flip Card Surface (selectable text preserved) -->
     <div
       role="button"
       tabindex="0"
       [attr.aria-pressed]="flipped()"
-      (click)="flip()"
+      (pointerdown)="onCardPointerDown($event)"
+      (click)="onCardClick($event)"
       (keydown.enter)="flip()"
       (keydown.space)="$event.preventDefault(); flip()"
-      class="ll-flip-scene cursor-pointer select-none rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+      class="ll-flip-scene cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
     >
       <div class="ll-flip-card" [class.is-flipped]="flipped()">
         <!-- Front Face (Target Language) -->
@@ -52,7 +53,7 @@
             {{ isCurrentSpeaking() ? '⏹' : '🔊' }}
           </button>
 
-          <div class="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight max-w-xl">
+          <div class="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight max-w-xl select-text cursor-text">
             <ll-target-text [targetLanguage]="targetLanguage()">{{ card.target }}</ll-target-text>
           </div>
           @if (showPhonetics() && (card.phonetics || card.ipa)) {
@@ -97,10 +98,10 @@
             {{ isCurrentSpeaking() ? '⏹' : '🔊' }}
           </button>
 
-          <div class="text-xs font-bold text-[var(--color-primary)]">
+          <div class="text-xs font-bold text-[var(--color-primary)] select-text cursor-text">
             <ll-target-text [targetLanguage]="targetLanguage()">{{ card.target }}</ll-target-text>
           </div>
-          <div class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] max-w-xl">
+          <div class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] max-w-xl select-text cursor-text">
             {{ card.translation }}
           </div>
           @if (showPhonetics() && (card.phonetics || card.ipa)) {

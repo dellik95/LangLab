@@ -13,6 +13,7 @@ import { UiAppShell, UiIcon, UiLink, UiWordContextMenu, WordContextMenuService }
   selector: 'll-student-shell',
   host: {
     '(contextmenu)': 'onHostContextMenu($event)',
+    '(mouseup)': 'onHostMouseUp($event)',
   },
   imports: [RouterLink, RouterLinkActive, TranslatePipe, UiAppShell, UiIcon, UiLink, UiWordContextMenu],
   templateUrl: './student-shell.html',
@@ -85,31 +86,74 @@ export class StudentShell {
     }
   }
 
+  protected onHostMouseUp(event: MouseEvent): void {
+    if (event.button !== 0 || !this.sessionStore.isAuthenticated()) {
+      return;
+    }
+
+    const target = event.target as HTMLElement | null;
+    if (
+      !target ||
+      target.closest(
+        'input, textarea, select, [contenteditable="true"], ll-word-context-menu, ll-word-popover, [role="dialog"], nav, header',
+      )
+    ) {
+      return;
+    }
+
+    const activeLang = (this.sessionStore.user()?.activeTargetLanguage ?? 'es').toLowerCase();
+    // Defer one tick so the browser finalizes the selection range after mouse release
+    setTimeout(() => {
+      const extracted = this.wordContextMenu.extractSelectionFromDocument(this.document, activeLang);
+      if (!extracted) {
+        return;
+      }
+
+      const lessonMatch = this.router.url.match(/\/app\/lessons\/([^/?#]+)/);
+      this.wordContextMenu.open({
+        word: extracted.text,
+        targetLanguage: activeLang,
+        contextSentence: extracted.contextSentence,
+        lessonId: lessonMatch?.[1] ?? null,
+        x: extracted.x,
+        y: extracted.y,
+      });
+    }, 10);
+  }
+
   protected onHostContextMenu(event: MouseEvent): void {
     const target = event.target as HTMLElement | null;
     if (!target || !this.sessionStore.isAuthenticated()) {
       return;
     }
 
-    if (target.closest('input, textarea, select, [contenteditable="true"]')) {
+    if (
+      target.closest(
+        'input, textarea, select, [contenteditable="true"], ll-word-context-menu, ll-word-popover, [role="dialog"], nav, header',
+      )
+    ) {
       return;
     }
 
     const activeLang = (this.sessionStore.user()?.activeTargetLanguage ?? 'es').toLowerCase();
     const langHost = target.closest<HTMLElement>('[lang]');
     const langCode = langHost?.getAttribute('lang')?.trim().toLowerCase() ?? '';
-    if (!langHost || !langCode || (langCode !== activeLang && !langCode.startsWith(`${activeLang}-`))) {
-      return;
-    }
+    const insideTargetLang =
+      Boolean(langHost) && (langCode === activeLang || langCode.startsWith(`${activeLang}-`));
 
     const word = this.wordContextMenu.extractWordFromEvent(event, this.document);
     if (!word) {
       return;
     }
 
+    if (!insideTargetLang && !this.wordContextMenu.isTargetLanguageText(word, activeLang)) {
+      return;
+    }
+
     event.preventDefault();
     const lessonMatch = this.router.url.match(/\/app\/lessons\/([^/?#]+)/);
-    const contextSentence = (langHost.textContent ?? word).replace(/\s+/g, ' ').trim().slice(0, 240);
+    const contextHost = langHost ?? target.closest<HTMLElement>('p, td, li, div') ?? target;
+    const contextSentence = (contextHost.textContent ?? word).replace(/\s+/g, ' ').trim().slice(0, 240);
 
     this.wordContextMenu.open({
       word,
