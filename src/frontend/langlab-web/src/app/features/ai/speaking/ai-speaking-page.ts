@@ -84,6 +84,18 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.mediaRecorder) {
+      this.mediaRecorder.ondataavailable = null;
+      this.mediaRecorder.onstop = null;
+      if (this.mediaRecorder.state !== 'inactive') {
+        try {
+          this.mediaRecorder.stop();
+        } catch {
+          // ignore MediaRecorder stop errors during teardown
+        }
+      }
+      this.mediaRecorder = null;
+    }
     this.stopMediaTracks();
     this.clearDraftAudio();
   }

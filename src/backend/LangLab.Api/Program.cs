@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text.Json.Serialization;
 using LangLab.Ai.Infrastructure;
 using LangLab.Api.Analytics;
@@ -15,16 +16,33 @@ using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure;
 using LangLab.Content.Infrastructure;
 using LangLab.Identity.Infrastructure;
+using LangLab.Identity.Infrastructure.Security;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var jwtSigningKey = builder.Configuration[$"{JwtOptions.SectionName}:SigningKey"];
+if (!builder.Environment.IsDevelopment()
+    && !builder.Environment.IsEnvironment("Testing")
+    && (string.IsNullOrWhiteSpace(jwtSigningKey)
+        || string.Equals(jwtSigningKey, JwtOptions.DefaultDevSigningKey, StringComparison.Ordinal)
+        || jwtSigningKey.Length < 32))
+{
+    throw new InvalidOperationException(
+        "Jwt:SigningKey must be configured with a strong secret (>= 32 characters) outside Development/Testing environments.");
+}
+
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
-    options.KnownIPNetworks.Clear();
-    options.KnownProxies.Clear();
+    options.ForwardLimit = 1;
+    // Trust private RFC 1918 & CGNAT proxy ranges (Azure Container Apps Envoy ingress / local Docker)
+    // instead of trusting arbitrary public X-Forwarded-For headers from the open internet.
+    options.KnownIPNetworks.Add(new System.Net.IPNetwork(IPAddress.Parse("10.0.0.0"), 8));
+    options.KnownIPNetworks.Add(new System.Net.IPNetwork(IPAddress.Parse("172.16.0.0"), 12));
+    options.KnownIPNetworks.Add(new System.Net.IPNetwork(IPAddress.Parse("192.168.0.0"), 16));
+    options.KnownIPNetworks.Add(new System.Net.IPNetwork(IPAddress.Parse("100.64.0.0"), 10));
 });
 
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -33,7 +51,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 });
 
 builder.Services.AddMemoryCache();
-builder.Services.AddBuildingBlocksInfrastructure();
+builder.Services.AddBuildingBlocksInfrastructure(configureOpenTelemetry: false);
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddContentModule(builder.Configuration);
 builder.Services.AddAiModule(builder.Configuration);
@@ -83,7 +101,12 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapOpenApi();
+if (app.Environment.IsDevelopment()
+    || app.Environment.IsEnvironment("Testing")
+    || builder.Configuration.GetValue<bool>("OpenApi:Enabled"))
+{
+    app.MapOpenApi();
+}
 
 app.MapGet(ApiRoutes.HealthLive, (IClock clock) => Results.Ok(new HealthResponse(
     HealthStatusValues.Healthy,

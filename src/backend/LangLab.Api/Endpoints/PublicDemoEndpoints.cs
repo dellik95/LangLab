@@ -58,60 +58,73 @@ public static class PublicDemoEndpoints
             var normalized = NormalizeLanguageSlugOrCode(code);
             var language = await contentDb.Languages
                 .AsNoTracking()
-                .FirstOrDefaultAsync(l => l.IsEnabled, ct);
-
-            var allLanguages = await contentDb.Languages.AsNoTracking().Where(l => l.IsEnabled).ToListAsync(ct);
-            language = allLanguages.FirstOrDefault(l =>
-                string.Equals(l.Code.Value, normalized, StringComparison.OrdinalIgnoreCase));
+                .Where(l => l.IsEnabled)
+                .ToListAsync(ct)
+                .ContinueWith(
+                    t => t.Result.FirstOrDefault(l =>
+                        string.Equals(l.Code.Value, normalized, StringComparison.OrdinalIgnoreCase)),
+                    ct);
 
             if (language is null)
             {
                 return Results.NotFound(new { detail = $"Language '{code}' is not available." });
             }
 
-            var courses = await contentDb.Courses
+            var langCode = language.Code;
+            var langCourses = await contentDb.Courses
                 .AsNoTracking()
-                .Include(c => c.Modules)
-                    .ThenInclude(m => m.Lessons)
-                .Where(c => c.Status == PublicationStatus.Published)
+                .Where(c => c.Status == PublicationStatus.Published && c.TargetLanguage == langCode)
+                .OrderBy(c => c.LevelCode)
+                .Select(c => new
+                {
+                    c.Id,
+                    c.Slug,
+                    c.Title,
+                    c.LevelCode,
+                    c.Summary,
+                    PublishedLessonsCount = c.Modules
+                        .Where(m => m.Status == PublicationStatus.Published)
+                        .SelectMany(m => m.Lessons)
+                        .Count(l => l.Status == PublicationStatus.Published)
+                })
                 .ToListAsync(ct);
 
-            var langCourses = courses
-                .Where(c => string.Equals(c.TargetLanguage.Value, language.Code.Value, StringComparison.OrdinalIgnoreCase))
-                .OrderBy(c => c.LevelCode)
-                .ToList();
+            var baseLessonsQuery =
+                from c in contentDb.Courses.AsNoTracking()
+                where c.Status == PublicationStatus.Published && c.TargetLanguage == langCode
+                from m in c.Modules
+                where m.Status == PublicationStatus.Published
+                from l in m.Lessons
+                where l.Status == PublicationStatus.Published
+                orderby c.LevelCode, m.Position, l.Position
+                select new
+                {
+                    l.Id,
+                    CourseTitle = c.Title,
+                    c.LevelCode,
+                    l.Title,
+                    l.Summary,
+                    l.TheoryText,
+                    l.ExamplesText,
+                    l.ContentJson,
+                    l.IsDemoPreview
+                };
 
-            var publishedLessons = langCourses
-                .SelectMany(c => c.Modules
-                    .Where(m => m.Status == PublicationStatus.Published)
-                    .OrderBy(m => m.Position)
-                    .SelectMany(m => m.Lessons
-                        .Where(l => l.Status == PublicationStatus.Published)
-                        .OrderBy(l => l.Position)
-                        .Select(l => (Course: c, Lesson: l))))
-                .ToList();
+            var picked = await baseLessonsQuery.FirstOrDefaultAsync(x => x.IsDemoPreview, ct)
+                ?? await baseLessonsQuery.FirstOrDefaultAsync(x => x.ContentJson != null && x.ContentJson != "", ct)
+                ?? await baseLessonsQuery.FirstOrDefaultAsync(ct);
 
-            var demoPick = publishedLessons.FirstOrDefault(x => x.Lesson.IsDemoPreview)
-                is { Lesson: not null } explicitDemo
-                    ? explicitDemo
-                    : publishedLessons.FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.Lesson.ContentJson));
-
-            if (demoPick.Lesson is null && publishedLessons.Count > 0)
-            {
-                demoPick = publishedLessons[0];
-            }
-
-            var demoLesson = demoPick.Lesson is null
+            var demoLesson = picked is null
                 ? null
                 : new PublicDemoLessonDto(
-                    demoPick.Lesson.Id,
-                    demoPick.Course.Title,
-                    demoPick.Course.LevelCode,
-                    demoPick.Lesson.Title,
-                    demoPick.Lesson.Summary,
-                    demoPick.Lesson.TheoryText,
-                    demoPick.Lesson.ExamplesText,
-                    demoPick.Lesson.ContentJson);
+                    picked.Id,
+                    picked.CourseTitle,
+                    picked.LevelCode,
+                    picked.Title,
+                    picked.Summary,
+                    picked.TheoryText,
+                    picked.ExamplesText,
+                    picked.ContentJson);
 
             return Results.Ok(new PublicLanguageDemoResponse(
                 Code: language.Code.Value,
@@ -120,7 +133,7 @@ public static class PublicDemoEndpoints
                 DefaultVariant: language.DefaultVariant,
                 AccentColor: language.AccentColor,
                 PublishedCoursesCount: langCourses.Count,
-                PublishedLessonsCount: publishedLessons.Count,
+                PublishedLessonsCount: langCourses.Sum(c => c.PublishedLessonsCount),
                 DemoLesson: demoLesson));
         })
         .AllowAnonymous()

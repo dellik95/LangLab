@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -639,8 +640,7 @@ export class AdminAiCourseStudioPage {
   }
 
   private showError(err: unknown): void {
-    const httpErr = err as { error?: { detail?: string; title?: string }; message?: string };
     this.feedbackTone.set('error');
-    this.feedback.set(httpErr?.error?.detail ?? httpErr?.error?.title ?? httpErr?.message ?? 'Помилка виконання запиту.');
+    this.feedback.set(extractApiError(err, 'Помилка виконання запиту.'));
   }
 }

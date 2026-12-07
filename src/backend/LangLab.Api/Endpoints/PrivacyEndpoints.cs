@@ -62,7 +62,7 @@ public static class PrivacyEndpoints
 
             if (input.Type == DataRequestType.Delete)
             {
-                httpContext.Response.Cookies.Delete("langlab_refresh");
+                AuthEndpoints.ClearRefreshCookie(httpContext);
             }
 
             return statusCode == StatusCodes.Status201Created

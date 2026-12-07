@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, resource, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { extractApiError } from '../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { BillingApiService, PublicDemoTranslateResponse } from '../../core/billing/billing-api.service';
 import { I18nStore } from '../../core/i18n/i18n.store';
@@ -243,8 +244,7 @@ export class LanguageLandingPage {
       );
       this.translation.set(res);
     } catch (err: unknown) {
-      const httpErr = err as { error?: { detail?: string }; message?: string };
-      this.translateError.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Rate limit or translation error.');
+      this.translateError.set(extractApiError(err, 'Rate limit or translation error.'));
     } finally {
       this.translating.set(false);
     }

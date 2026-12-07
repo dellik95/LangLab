@@ -27,14 +27,11 @@ public static class DependencyInjection
         services.Configure<AiGatewayOptions>(configuration.GetSection(AiGatewayOptions.SectionName));
         services.AddSingleton<IAiGatewayOptions>(sp => sp.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
 
-        var connectionString = configuration.GetConnectionString("DefaultConnection")
-            ?? DatabaseConfiguration.DesignTimeConnectionString;
-
+        var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);
         services.AddDbContext<AiDbContext>((sp, options) =>
-        {
             options.UseSqlServer(connectionString, sql =>
-                sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name));
-        });
+                sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name))
+            .AddLangLabInterceptors(sp));
 
         services.AddScoped<IAiRepository, EfAiRepository>();
         services.AddScoped<IAdminAiRepository, EfAdminAiRepository>();
