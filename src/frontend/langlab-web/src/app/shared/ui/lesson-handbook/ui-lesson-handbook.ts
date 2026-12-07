@@ -16,12 +16,14 @@ import { UiLink } from '../link/ui-link';
 import { UiProgressRing } from '../progress-ring/ui-progress-ring';
 import { SentenceBuilderItem, UiSentenceBuilder } from '../sentence-builder/ui-sentence-builder';
 import { TargetText } from '../target-text/target-text';
+import { WordContextMenuService } from '../word-context-menu/word-context-menu.service';
 import { UiWordMatchGame, WordPairItem } from '../word-match-game/ui-word-match-game';
 import { UiInteractiveText } from '../word-popover/ui-interactive-text';
 import {
   EMPTY_PROGRESS_STATE,
   HandbookAlphabetLetter,
   HandbookDocument,
+  HandbookTable,
   LessonProgressChangeEvent,
   LessonProgressState,
   normalizeAnswer,
@@ -75,6 +77,7 @@ export class UiLessonHandbook {
   readonly progressChange = output<LessonProgressChangeEvent>();
 
   private readonly speech = inject(SpeechService);
+  private readonly wordContextMenu = inject(WordContextMenuService);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly state = signal<LessonProgressState>({ ...EMPTY_PROGRESS_STATE });
@@ -389,6 +392,19 @@ export class UiLessonHandbook {
 
   protected speak(text: string): void {
     void this.speech.speak(text, this.targetLanguage());
+  }
+
+  protected isTargetLanguageText(text: string): boolean {
+    return this.wordContextMenu.isTargetLanguageText(text, this.targetLanguage());
+  }
+
+  protected isTargetLanguageCell(cell: string, table: HandbookTable, colIndex: number): boolean {
+    const trimmed = (cell ?? '').trim();
+    if (!trimmed) return false;
+    if (Array.isArray(table.readingColumns) && table.readingColumns.length > 0) {
+      return table.readingColumns.includes(colIndex);
+    }
+    return this.wordContextMenu.isTargetLanguageText(trimmed, this.targetLanguage());
   }
 
   protected scrollToSection(elementId: string): void {

@@ -227,3 +227,13 @@
 .ll-flip-face-back {
   transform: rotateY(180deg);
 }
+
+.ll-flip-card:not(.is-flipped) .ll-flip-face-back {
+  pointer-events: none;
+  user-select: none;
+}
+
+.ll-flip-card.is-flipped .ll-flip-face:not(.ll-flip-face-back) {
+  pointer-events: none;
+  user-select: none;
+}

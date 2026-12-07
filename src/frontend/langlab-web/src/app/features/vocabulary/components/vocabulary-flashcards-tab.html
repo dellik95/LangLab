@@ -71,22 +71,36 @@
         </div>
       </div>
 
-      <!-- Centered 3D Flip SRS Flashcard -->
-      <div class="ll-flip-scene">
+      <!-- Centered 3D Flip SRS Flashcard (click card surface to flip; text stays selectable) -->
+      <div
+        role="button"
+        tabindex="0"
+        [attr.aria-pressed]="cardFlipped()"
+        [attr.aria-label]="(cardFlipped() ? 'vocab.hideAnswerBtn' : 'vocab.showAnswerBtn') | t"
+        (pointerdown)="onCardPointerDown($event)"
+        (click)="onCardClick($event)"
+        (keydown.enter)="onCardEnter($event)"
+        class="ll-flip-scene cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+      >
         <div class="ll-flip-card" [class.is-flipped]="cardFlipped()">
           <!-- Front Face -->
           <div
-            class="ll-flip-face rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-6 sm:p-7 shadow-xs min-h-72 flex flex-col justify-between space-y-6"
+            class="ll-flip-face rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-6 sm:p-7 shadow-xs hover:border-[var(--color-primary)]/50 hover:shadow-md transition-all min-h-72 flex flex-col justify-between space-y-6"
           >
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <ll-badge tone="primary">{{ card.levelCode }}</ll-badge>
-                <ll-badge tone="neutral">{{ card.partOfSpeech }}</ll-badge>
+              <div class="flex flex-wrap items-center gap-2">
+                @if (card.levelCode) {
+                  <ll-badge tone="primary">{{ card.levelCode }}</ll-badge>
+                }
+                @if (card.partOfSpeech) {
+                  <ll-badge tone="neutral">{{ card.partOfSpeech }}</ll-badge>
+                }
               </div>
 
               <ll-speak-button
                 variant="pill"
                 [text]="speakableCardText()"
+                [lang]="card.targetLanguage || activeLanguage()"
                 [label]="('lesson.listen' | t) + ' (R)'"
                 [ariaLabel]="'lesson.listen' | t"
               />
@@ -97,84 +111,85 @@
                 <p class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
                   {{ 'vocab.clozePromptHint' | t }}
                 </p>
-                <p class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug" lang="es">
+                <p
+                  class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug select-text cursor-text inline-block"
+                  [attr.lang]="card.targetLanguage || activeLanguage()"
+                >
                   {{ card.clozeSentence }}
                 </p>
-                <p class="text-xs text-[var(--color-text-secondary)]">
+                <p class="text-xs text-[var(--color-text-secondary)] select-text">
                   ({{ card.translation }})
                 </p>
               } @else {
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-[var(--color-text-primary)] tracking-tight" lang="es">
+                <h2
+                  class="text-3xl sm:text-4xl font-extrabold text-[var(--color-text-primary)] tracking-tight select-text cursor-text inline-block"
+                  [attr.lang]="card.targetLanguage || activeLanguage()"
+                >
                   {{ card.lemma }}
                 </h2>
                 @if (card.pronunciationIpa) {
-                  <p class="text-sm font-mono text-[var(--color-text-secondary)]">
+                  <p class="text-sm font-mono text-[var(--color-text-secondary)] select-text">
                     {{ card.pronunciationIpa }}
                   </p>
                 }
               }
             </div>
 
-            <div class="text-center">
-              <button
-                type="button"
-                (click)="flipCard()"
-                [attr.aria-pressed]="cardFlipped()"
-                class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-primary-soft)] px-5 py-2.5 text-sm font-bold text-[var(--color-primary-on-soft)] hover:opacity-90 cursor-pointer"
-              >
-                👁️ {{ 'vocab.showAnswerBtn' | t }}
-              </button>
+            <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--color-text-secondary)]">
+              <ll-icon name="refresh" [size]="13" />
+              <span>{{ 'vocab.tapCardToFlip' | t }}</span>
             </div>
           </div>
 
           <!-- Back Face -->
           <div
-            class="ll-flip-face ll-flip-face-back rounded-3xl border border-[var(--color-primary)]/40 bg-[var(--color-surface-card)] p-6 sm:p-7 shadow-xs min-h-72 flex flex-col justify-between space-y-5"
+            class="ll-flip-face ll-flip-face-back rounded-3xl border border-[var(--color-primary)]/40 bg-[var(--color-surface-card)] p-6 sm:p-7 shadow-xs hover:shadow-md transition-shadow min-h-72 flex flex-col justify-between space-y-5"
           >
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <ll-badge tone="primary">{{ card.levelCode }}</ll-badge>
-                <ll-badge tone="neutral">{{ card.partOfSpeech }}</ll-badge>
+              <div class="flex flex-wrap items-center gap-2">
+                @if (card.levelCode) {
+                  <ll-badge tone="primary">{{ card.levelCode }}</ll-badge>
+                }
+                @if (card.partOfSpeech) {
+                  <ll-badge tone="neutral">{{ card.partOfSpeech }}</ll-badge>
+                }
               </div>
 
-              <div class="flex items-center gap-2">
-                <ll-speak-button
-                  variant="pill"
-                  [text]="speakableCardText()"
-                  [label]="('lesson.listen' | t) + ' (R)'"
-                  [ariaLabel]="'lesson.listen' | t"
-                />
-                <button
-                  type="button"
-                  (click)="flipCard()"
-                  [attr.aria-pressed]="cardFlipped()"
-                  class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs font-bold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
-                >
-                  ↻ {{ 'vocab.hideAnswerBtn' | t }}
-                </button>
-              </div>
+              <ll-speak-button
+                variant="pill"
+                [text]="speakableCardText()"
+                [lang]="card.targetLanguage || activeLanguage()"
+                [label]="('lesson.listen' | t) + ' (R)'"
+                [ariaLabel]="'lesson.listen' | t"
+              />
             </div>
 
             <div aria-live="polite" class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-5 text-center space-y-2">
-              <div class="text-base font-extrabold text-[var(--color-primary-on-soft)]" lang="es">
+              <div
+                class="text-base font-extrabold text-[var(--color-primary-on-soft)] select-text cursor-text inline-block"
+                [attr.lang]="card.targetLanguage || activeLanguage()"
+              >
                 {{ card.lemma }}
               </div>
-              <div class="text-2xl font-extrabold text-[var(--color-text-primary)]">
+              <div class="text-2xl font-extrabold text-[var(--color-text-primary)] select-text cursor-text">
                 {{ card.translation }}
               </div>
               @if (card.example) {
-                <p class="text-sm text-[var(--color-text-secondary)] italic" lang="es">
+                <p
+                  class="text-sm text-[var(--color-text-secondary)] italic select-text cursor-text inline-block"
+                  [attr.lang]="card.targetLanguage || activeLanguage()"
+                >
                   «{{ card.example }}»
                 </p>
               }
             </div>
 
             @if (cardFlipped()) {
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" data-no-flip>
                 <button
                   type="button"
                   [disabled]="ratingBusy()"
-                  (click)="rateCurrentCard('Again')"
+                  (click)="$event.stopPropagation(); rateCurrentCard('Again')"
                   class="rounded-2xl border border-[var(--color-danger)]/40 bg-[var(--color-danger-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
                 >
                   <div class="text-sm font-extrabold text-[var(--color-danger)]">1 · {{ 'vocab.rateAgain' | t }}</div>
@@ -186,7 +201,7 @@
                 <button
                   type="button"
                   [disabled]="ratingBusy()"
-                  (click)="rateCurrentCard('Hard')"
+                  (click)="$event.stopPropagation(); rateCurrentCard('Hard')"
                   class="rounded-2xl border border-[#F5A623]/40 bg-[var(--color-accent-warm-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
                 >
                   <div class="text-sm font-extrabold text-[var(--color-accent-warm-text)]">2 · {{ 'vocab.rateHard' | t }}</div>
@@ -198,7 +213,7 @@
                 <button
                   type="button"
                   [disabled]="ratingBusy()"
-                  (click)="rateCurrentCard('Good')"
+                  (click)="$event.stopPropagation(); rateCurrentCard('Good')"
                   class="rounded-2xl border border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
                 >
                   <div class="text-sm font-extrabold text-[var(--color-primary-on-soft)]">3 · {{ 'vocab.rateGood' | t }}</div>
@@ -210,7 +225,7 @@
                 <button
                   type="button"
                   [disabled]="ratingBusy()"
-                  (click)="rateCurrentCard('Easy')"
+                  (click)="$event.stopPropagation(); rateCurrentCard('Easy')"
                   class="rounded-2xl border border-[var(--color-success)]/40 bg-[var(--color-success-soft)] p-3 text-center hover:opacity-90 cursor-pointer disabled:opacity-50"
                 >
                   <div class="text-sm font-extrabold text-[var(--color-success)]">4 · {{ 'vocab.rateEasy' | t }}</div>

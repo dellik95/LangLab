@@ -14,6 +14,7 @@ import {
   UiTabItem,
   UiTabs,
 } from '../../shared/ui';
+import { VocabularyAddWordModal } from './components/vocabulary-add-word-modal';
 import { VocabularyDictionaryTab } from './components/vocabulary-dictionary-tab';
 import { VocabularyFlashcardsTab } from './components/vocabulary-flashcards-tab';
 import { VocabularyListsTab } from './components/vocabulary-lists-tab';
@@ -28,6 +29,7 @@ import { VocabularyListsTab } from './components/vocabulary-lists-tab';
     UiPageHeader,
     UiStatCard,
     UiTabs,
+    VocabularyAddWordModal,
     VocabularyDictionaryTab,
     VocabularyFlashcardsTab,
     VocabularyListsTab,
