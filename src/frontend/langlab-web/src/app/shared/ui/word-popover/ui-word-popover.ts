@@ -1,5 +1,8 @@
-import { Component, ElementRef, inject, input, output } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, output } from '@angular/core';
+import { Router } from '@angular/router';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { ENTITLEMENT_KEYS, SessionStore } from '../../../core/session/session.store';
 import { LexemeLookupDto } from '../../../core/vocabulary/word-lookup.service';
 import { UiBadge } from '../badge/ui-badge';
 import { UiIcon } from '../icon/ui-icon';
@@ -17,21 +20,15 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
     <div
       role="dialog"
       [attr.aria-label]="('ux.wordPopoverTitle' | t) + ': ' + term()"
-      class="z-40 mt-2 w-72 sm:w-80 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-xl text-left space-y-3"
+      class="w-[min(312px,calc(100vw-24px))] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-2xl text-left space-y-3"
     >
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0 space-y-0.5">
           <div class="flex items-center gap-2">
-            @if (result(); as res) {
-              <ll-speak-button [text]="res.lemma" size="xs" />
-              <span class="text-sm font-extrabold text-[var(--color-text-primary)] truncate" [attr.lang]="res.targetLanguage">
-                {{ res.lemma }}
-              </span>
-            } @else {
-              <span class="text-sm font-extrabold text-[var(--color-text-primary)]" [attr.lang]="targetLanguage()">
-                {{ term() }}
-              </span>
-            }
+            <ll-speak-button [text]="result()?.lemma || term()" [lang]="targetLanguage()" size="xs" />
+            <span class="text-sm font-extrabold text-[var(--color-text-primary)] truncate" [attr.lang]="result()?.targetLanguage || targetLanguage()">
+              {{ result()?.lemma || term() }}
+            </span>
           </div>
           @if (result()?.pronunciationIpa; as ipa) {
             <div class="text-[11px] text-[var(--color-text-secondary)] pl-8">{{ ipa }}</div>
@@ -58,24 +55,28 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
       } @else if (result(); as res) {
         <div class="space-y-2">
           <div class="flex flex-wrap items-center gap-1.5">
-            <ll-badge tone="primary">{{ res.levelCode }}</ll-badge>
-            <ll-badge tone="neutral">{{ res.partOfSpeech }}</ll-badge>
+            @if (res.levelCode) {
+              <ll-badge tone="primary">{{ res.levelCode }}</ll-badge>
+            }
+            @if (res.partOfSpeech) {
+              <ll-badge tone="neutral">{{ res.partOfSpeech }}</ll-badge>
+            }
             @if (res.source === 'AiLive' || res.source === 'AiCached') {
               <ll-badge tone="warm">AI</ll-badge>
             }
           </div>
 
-          <p class="text-sm font-bold text-[var(--color-text-primary)]">
+          <p class="text-sm font-bold text-[var(--color-text-primary)] break-words leading-snug">
             {{ res.translation }}
           </p>
 
           @if (res.grammarNote) {
-            <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+            <p class="text-xs text-[var(--color-text-secondary)] break-words leading-relaxed">
               {{ res.grammarNote }}
             </p>
           }
 
-          <div class="pt-2 border-t border-[var(--color-border)] flex items-center justify-between gap-2">
+          <div class="pt-2.5 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               [disabled]="saving() || !!res.savedUserWordId"
@@ -91,6 +92,17 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
                 {{ res.savedUserWordId ? ('vocab.savedInDictBadge' | t) : ('vocab.saveToDictBtn' | t) }}
               </span>
             </button>
+
+            @if (canOpenTranslator()) {
+              <button
+                type="button"
+                (click)="onOpenInTranslator()"
+                class="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer"
+              >
+                <ll-icon name="globe" [size]="12" />
+                <span>{{ 'ux.openInTranslatorMenu' | t }}</span>
+              </button>
+            }
           </div>
         </div>
       }
@@ -99,6 +111,9 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
 })
 export class UiWordPopover {
   private readonly hostRef = inject(ElementRef<HTMLElement>);
+  private readonly router = inject(Router, { optional: true });
+  private readonly sessionStore = inject(SessionStore);
+  private readonly i18n = inject(I18nStore);
 
   readonly term = input.required<string>();
   readonly targetLanguage = input('es');
@@ -109,6 +124,22 @@ export class UiWordPopover {
 
   readonly saveRequested = output<LexemeLookupDto>();
   readonly closed = output<void>();
+
+  protected readonly canOpenTranslator = computed(
+    () => Boolean(this.router) && this.sessionStore.hasEntitlement(ENTITLEMENT_KEYS.aiTranslator),
+  );
+
+  protected onOpenInTranslator(): void {
+    if (!this.router) return;
+    const text = (this.result()?.lemma || this.term()).trim();
+    const uiLang = this.i18n.locale() === 'en' ? 'en' : 'uk';
+    const from = this.targetLanguage().split('-')[0] || 'es';
+    const to = from === uiLang ? 'es' : uiLang;
+    this.closed.emit();
+    void this.router.navigate(['/app/ai-translator'], {
+      queryParams: { text, from, to },
+    });
+  }
 
   protected onEscape(): void {
     this.closed.emit();
