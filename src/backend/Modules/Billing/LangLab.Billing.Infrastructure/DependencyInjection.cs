@@ -21,14 +21,11 @@ public static class DependencyInjection
         services.Configure<BillingOptions>(configuration.GetSection(BillingOptions.SectionName));
         services.AddHttpClient("StripeApi");
 
-        var connectionString = configuration.GetConnectionString("DefaultConnection")
-            ?? DatabaseConfiguration.DesignTimeConnectionString;
-
-        services.AddDbContext<BillingDbContext>(options =>
-        {
+        var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);
+        services.AddDbContext<BillingDbContext>((sp, options) =>
             options.UseSqlServer(connectionString, sql =>
-                sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name));
-        });
+                sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name))
+            .AddLangLabInterceptors(sp));
 
         services.AddScoped<IBillingRepository, EfBillingRepository>();
         services.AddScoped<IDataRetentionHandler, BillingDataRetentionHandler>();

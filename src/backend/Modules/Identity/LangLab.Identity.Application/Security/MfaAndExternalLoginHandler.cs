@@ -146,6 +146,13 @@ public sealed class MfaAndExternalLoginHandler(
         var secret = TotpHelper.GenerateSecretBase32();
         var now = clock.UtcNow;
         var existing = await repository.FindMfaCredentialAsync(userId, ct);
+        if (existing is { IsEnabled: true })
+        {
+            return (DomainFailure)new ConflictFailure(
+                "MFA_ALREADY_ENABLED",
+                "Two-factor authentication is already enabled. Disable it before re-enrolling.");
+        }
+
         if (existing is null)
         {
             await repository.AddMfaCredentialAsync(MfaCredential.CreatePending(userId, secret, now), ct);
@@ -537,9 +544,6 @@ public sealed class MfaAndExternalLoginHandler(
         return true;
     }
 
-    public static string HashSha256(string input)
-    {
-        var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(input));
-        return Convert.ToHexString(bytes).ToLowerInvariant();
-    }
+    public static string HashSha256(string input) =>
+        LangLab.BuildingBlocks.Domain.Helpers.HashingHelpers.Sha256Hex(input);
 }

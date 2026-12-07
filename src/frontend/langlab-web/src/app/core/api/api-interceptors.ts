@@ -5,7 +5,8 @@ import { catchError, switchMap, throwError } from 'rxjs';
 import { API_ROUTES, DEFAULT_LOCALES, HTTP_HEADERS, HTTP_METHODS, HttpStatus, STORAGE_KEYS } from '../constants/app.constants';
 import { SessionCoordinator } from '../session/session-coordinator.service';
 import { SessionStore } from '../session/session.store';
-import { normalizeHttpError } from './api-error.model';
+import { API_BASE_URL, buildApiUrl } from './api-config';
+import { isApiError, normalizeHttpError } from './api-error.model';
 
 const AUTH_SKIP_REFRESH_PATHS: readonly string[] = [
   API_ROUTES.authLogin,
@@ -16,6 +17,7 @@ const AUTH_SKIP_REFRESH_PATHS: readonly string[] = [
 
 export function localeAndAuthInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
   const sessionStore = inject(SessionStore);
+  const apiBaseUrl = inject(API_BASE_URL);
   const locale = readStoredLocale();
   const headers: Record<string, string> = {
     [HTTP_HEADERS.acceptLanguage]: locale,
@@ -26,7 +28,16 @@ export function localeAndAuthInterceptor(req: HttpRequest<unknown>, next: HttpHa
     headers[HTTP_HEADERS.authorization] = `Bearer ${token}`;
   }
 
-  return next(req.clone({ setHeaders: headers }));
+  const shouldPrefixBase =
+    apiBaseUrl.length > 0 &&
+    (req.url.startsWith('/api/') || req.url.startsWith('/health/'));
+
+  return next(
+    req.clone({
+      url: shouldPrefixBase ? buildApiUrl(apiBaseUrl, req.url) : req.url,
+      setHeaders: headers,
+    }),
+  );
 }
 
 export function idempotencyKeyInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
@@ -49,7 +60,13 @@ export function refreshTokenInterceptor(req: HttpRequest<unknown>, next: HttpHan
 
   return next(req).pipe(
     catchError((error: unknown) => {
-      if (isSkipped || !(error instanceof HttpErrorResponse) || error.status !== HttpStatus.Unauthorized) {
+      const status =
+        error instanceof HttpErrorResponse
+          ? error.status
+          : isApiError(error)
+            ? error.status
+            : null;
+      if (isSkipped || status !== HttpStatus.Unauthorized) {
         return throwError(() => error);
       }
 

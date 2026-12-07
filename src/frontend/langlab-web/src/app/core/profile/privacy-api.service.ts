@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_ROUTES } from '../constants/app.constants';
 
@@ -14,7 +14,7 @@ export interface DataRequestDto {
   readonly isExpired: boolean;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class PrivacyApiService {
   private readonly http = inject(HttpClient);
 

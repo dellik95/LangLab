@@ -150,6 +150,7 @@ public sealed class IdentityDataRetentionHandler(IdentityDbContext dbContext) : 
         var anonymized = 0;
 
         var user = await dbContext.Users
+            .AsSplitQuery()
             .Include(u => u.Profile)
             .Include(u => u.RefreshSessions)
             .Include(u => u.SecurityTokens)
@@ -178,6 +179,31 @@ public sealed class IdentityDataRetentionHandler(IdentityDbContext dbContext) : 
             deleted += user.LanguageProfiles.Count;
             dbContext.UserLanguageProfiles.RemoveRange(user.LanguageProfiles);
         }
+
+        // Delete associated external auth, MFA, and notification PII records
+        var externalLogins = await dbContext.ExternalLogins.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        if (externalLogins.Count > 0) { deleted += externalLogins.Count; dbContext.ExternalLogins.RemoveRange(externalLogins); }
+
+        var mfaCreds = await dbContext.MfaCredentials.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        if (mfaCreds.Count > 0) { deleted += mfaCreds.Count; dbContext.MfaCredentials.RemoveRange(mfaCreds); }
+
+        var mfaRecovery = await dbContext.MfaRecoveryCodes.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        if (mfaRecovery.Count > 0) { deleted += mfaRecovery.Count; dbContext.MfaRecoveryCodes.RemoveRange(mfaRecovery); }
+
+        var mfaChallenges = await dbContext.MfaLoginChallenges.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        if (mfaChallenges.Count > 0) { deleted += mfaChallenges.Count; dbContext.MfaLoginChallenges.RemoveRange(mfaChallenges); }
+
+        var oidcStates = await dbContext.OidcAuthStates.Where(x => x.InitiatingUserId == userId).ToListAsync(cancellationToken);
+        if (oidcStates.Count > 0) { deleted += oidcStates.Count; dbContext.OidcAuthStates.RemoveRange(oidcStates); }
+
+        var reminderPrefs = await dbContext.ReminderPreferences.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        if (reminderPrefs.Count > 0) { deleted += reminderPrefs.Count; dbContext.ReminderPreferences.RemoveRange(reminderPrefs); }
+
+        var pushSubs = await dbContext.PushSubscriptions.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        if (pushSubs.Count > 0) { deleted += pushSubs.Count; dbContext.PushSubscriptions.RemoveRange(pushSubs); }
+
+        var reminderDeliveries = await dbContext.ReminderDeliveries.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        if (reminderDeliveries.Count > 0) { deleted += reminderDeliveries.Count; dbContext.ReminderDeliveries.RemoveRange(reminderDeliveries); }
 
         // Scrub any previous export archives owned by this user
         var exports = await dbContext.DataRequests

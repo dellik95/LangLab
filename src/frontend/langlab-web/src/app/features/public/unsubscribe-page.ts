@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { extractApiError } from '../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { BillingApiService } from '../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -60,8 +61,7 @@ export class UnsubscribePage implements OnInit {
       await firstValueFrom(this.api.unsubscribeOneClick(token));
       this.unsubscribed.set(true);
     } catch (err: unknown) {
-      const httpErr = err as { error?: { detail?: string }; message?: string };
-      this.error.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Invalid or expired token.');
+      this.error.set(extractApiError(err, 'Invalid or expired token.'));
     } finally {
       this.loading.set(false);
     }

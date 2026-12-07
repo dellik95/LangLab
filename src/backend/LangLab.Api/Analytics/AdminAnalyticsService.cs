@@ -1,6 +1,7 @@
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Persistence;
@@ -68,7 +69,8 @@ public sealed class AdminAnalyticsService(
     IdentityDbContext identityDb,
     ContentDbContext contentDb,
     AiDbContext aiDb,
-    BillingDbContext billingDb)
+    BillingDbContext billingDb,
+    IClock clock)
 {
     public const int CohortSuppressionThreshold = 5;
 
@@ -84,12 +86,18 @@ public sealed class AdminAnalyticsService(
             _ => 30
         };
         var normalizedPeriod = $"{days}d";
-        var langFilter = string.IsNullOrWhiteSpace(targetLanguage) || targetLanguage.Equals("all", StringComparison.OrdinalIgnoreCase)
-            ? null
-            : targetLanguage.Trim().ToLowerInvariant();
-        LanguageCode? langCodeFilter = langFilter is null ? null : LanguageCode.FromTrusted(langFilter);
+        LanguageCode? langCodeFilter = null;
+        if (!string.IsNullOrWhiteSpace(targetLanguage) && !targetLanguage.Equals("all", StringComparison.OrdinalIgnoreCase))
+        {
+            var parsed = LanguageCode.Create(targetLanguage);
+            if (parsed.Value is LanguageCode validLang)
+            {
+                langCodeFilter = validLang;
+            }
+        }
+        var langFilter = langCodeFilter?.Value;
 
-        var nowUtc = DateTimeOffset.UtcNow;
+        var nowUtc = clock.UtcNow;
         var currentStart = nowUtc.Date.AddDays(-(days - 1));
         var currentStartOffset = new DateTimeOffset(currentStart, TimeSpan.Zero);
         var prevStartOffset = currentStartOffset.AddDays(-days);
@@ -218,11 +226,9 @@ public sealed class AdminAnalyticsService(
             })
             .ToArray();
 
-        // 6. Top Courses
+        // 6. Top Courses (lightweight projection without pulling lesson text/JSON blobs; sorted after enrollment counts)
         var coursesQuery = contentDb.Courses
             .AsNoTracking()
-            .Include(c => c.Modules)
-                .ThenInclude(m => m.Lessons)
             .Where(c => c.Status == PublicationStatus.Published);
 
         if (langCodeFilter.HasValue)
@@ -230,16 +236,34 @@ public sealed class AdminAnalyticsService(
             coursesQuery = coursesQuery.Where(c => c.TargetLanguage == langCodeFilter.Value);
         }
 
-        var courses = await coursesQuery.Take(10).ToListAsync(cancellationToken);
-        var courseIds = courses.Select(c => c.Id).ToArray();
-        var enrollmentCounts = await contentDb.CourseEnrollments
-            .AsNoTracking()
-            .Where(e => courseIds.Contains(e.CourseId))
-            .GroupBy(e => e.CourseId)
-            .Select(g => new { CourseId = g.Key, Count = g.Count() })
-            .ToDictionaryAsync(x => x.CourseId, x => x.Count, cancellationToken);
+        var courses = await coursesQuery
+            .Select(c => new
+            {
+                c.Id,
+                c.Slug,
+                c.Title,
+                c.TargetLanguage,
+                c.LevelCode,
+                PublishedLessonIds = c.Modules
+                    .Where(m => m.Status == PublicationStatus.Published)
+                    .SelectMany(m => m.Lessons)
+                    .Where(l => l.Status == PublicationStatus.Published)
+                    .Select(l => l.Id)
+                    .ToArray()
+            })
+            .ToListAsync(cancellationToken);
 
-        var allLessonIds = courses.SelectMany(c => c.Modules.SelectMany(m => m.Lessons.Select(l => l.Id))).ToArray();
+        var courseIds = courses.Select(c => c.Id).ToArray();
+        var enrollmentCounts = courseIds.Length == 0
+            ? new Dictionary<Guid, int>()
+            : await contentDb.CourseEnrollments
+                .AsNoTracking()
+                .Where(e => courseIds.Contains(e.CourseId))
+                .GroupBy(e => e.CourseId)
+                .Select(g => new { CourseId = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(x => x.CourseId, x => x.Count, cancellationToken);
+
+        var allLessonIds = courses.SelectMany(c => c.PublishedLessonIds).ToArray();
         var lessonCompletions = allLessonIds.Length == 0
             ? new Dictionary<Guid, int>()
             : await contentDb.LessonProgresses
@@ -251,13 +275,9 @@ public sealed class AdminAnalyticsService(
 
         var topCourses = courses.Select(c =>
         {
-            var publishedLessons = c.Modules
-                .Where(m => m.Status == PublicationStatus.Published)
-                .SelectMany(m => m.Lessons.Where(l => l.Status == PublicationStatus.Published))
-                .ToArray();
             var enrollments = enrollmentCounts.GetValueOrDefault(c.Id, 0);
-            var completedTotal = publishedLessons.Sum(l => lessonCompletions.GetValueOrDefault(l.Id, 0));
-            var denom = Math.Max(1, enrollments * Math.Max(1, publishedLessons.Length));
+            var completedTotal = c.PublishedLessonIds.Sum(id => lessonCompletions.GetValueOrDefault(id, 0));
+            var denom = Math.Max(1, enrollments * Math.Max(1, c.PublishedLessonIds.Length));
             var rate = enrollments == 0 ? 0 : Math.Min(100, (int)Math.Round(completedTotal * 100.0 / denom));
 
             return new TopCourseAnalyticsDto(
@@ -268,7 +288,7 @@ public sealed class AdminAnalyticsService(
                 c.LevelCode,
                 enrollments,
                 completedTotal,
-                publishedLessons.Length,
+                c.PublishedLessonIds.Length,
                 rate);
         })
         .OrderByDescending(c => c.Enrollments)

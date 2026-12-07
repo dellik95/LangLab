@@ -12,8 +12,6 @@ export { UiCard } from './card/ui-card';
 export { UiCheckbox } from './checkbox/ui-checkbox';
 export type { CheckboxSize, CheckboxTone, CheckboxVariant } from './checkbox/ui-checkbox';
 export { CharPaletteInput } from './char-palette-input/char-palette-input';
-export { ComingSoonPage } from './coming-soon/coming-soon-page';
-export type { ComingSoonRouteData, PreviewFeatureItem } from './coming-soon/coming-soon-page';
 export { UiConfirmDialog } from './confirm-dialog/ui-confirm-dialog';
 export { UiCourseCard } from './course-card/ui-course-card';
 export type { CourseCardData } from './course-card/ui-course-card';

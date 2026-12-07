@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
@@ -194,8 +195,12 @@ public sealed class PrivacyDataRequestService(
             return new DataRequestDownloadResult(StatusCodes.Status410Gone, ErrorMessage: "Export link has expired.");
         }
 
-        if (!string.IsNullOrWhiteSpace(token)
-            && !string.Equals(req.DownloadToken, token.Trim(), StringComparison.Ordinal))
+        var providedToken = token?.Trim();
+        if (string.IsNullOrWhiteSpace(req.DownloadToken)
+            || string.IsNullOrWhiteSpace(providedToken)
+            || !CryptographicOperations.FixedTimeEquals(
+                Encoding.UTF8.GetBytes(req.DownloadToken),
+                Encoding.UTF8.GetBytes(providedToken)))
         {
             return new DataRequestDownloadResult(StatusCodes.Status403Forbidden, ErrorMessage: "Invalid export token.");
         }

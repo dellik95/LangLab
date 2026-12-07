@@ -194,6 +194,7 @@ public sealed class VocabularyRepository(ContentDbContext dbContext) : IVocabula
         LanguageCode targetLanguage,
         CancellationToken cancellationToken = default) =>
         await dbContext.UserWords
+            .AsNoTracking()
             .Include(w => w.ReviewState)
             .Where(w => w.UserId == userId && w.TargetLanguage == targetLanguage)
             .OrderByDescending(w => w.CreatedAtUtc)

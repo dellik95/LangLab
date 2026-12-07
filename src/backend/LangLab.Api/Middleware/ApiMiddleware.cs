@@ -34,6 +34,14 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
                         : char.ToLowerInvariant(e.PropertyName[0]) + e.PropertyName[1..])
                     .ToDictionary(g => g.Key, g => g.Select(e => e.ErrorMessage).Distinct().ToArray())),
 
+            BadHttpRequestException => (
+                StatusCodes.Status400BadRequest,
+                ProblemDetailsConstants.ValidationType,
+                ProblemDetailsConstants.ValidationTitle,
+                "The request payload is malformed or invalid.",
+                ErrorCodes.ValidationFailed,
+                null),
+
             DbUpdateConcurrencyException => (
                 StatusCodes.Status409Conflict,
                 ProblemDetailsConstants.ConflictType,
@@ -51,13 +59,14 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
                 null)
         };
 
+        var safePath = PrivacyLogSanitizer.Sanitize(httpContext.Request.Path.Value);
         if (statusCode >= StatusCodes.Status500InternalServerError)
         {
             logger.LogError(
                 exception,
                 "Unhandled exception on {Method} {Path} status={StatusCode} traceId={TraceId}",
                 httpContext.Request.Method,
-                httpContext.Request.Path.Value,
+                safePath,
                 statusCode,
                 traceId);
         }
@@ -66,7 +75,7 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
             logger.LogWarning(
                 "Request failed on {Method} {Path} status={StatusCode} code={Code} traceId={TraceId}",
                 httpContext.Request.Method,
-                httpContext.Request.Path.Value,
+                safePath,
                 statusCode,
                 code,
                 traceId);

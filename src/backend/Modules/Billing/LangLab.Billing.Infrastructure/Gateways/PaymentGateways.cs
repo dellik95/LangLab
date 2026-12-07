@@ -170,6 +170,13 @@ public sealed class StripePaymentGateway(
             return false;
         }
 
+        // Enforce Stripe 5-minute replay tolerance window
+        if (!long.TryParse(timestamp, out var tsSeconds)
+            || Math.Abs(DateTimeOffset.UtcNow.ToUnixTimeSeconds() - tsSeconds) > 300)
+        {
+            return false;
+        }
+
         var signedPayload = $"{timestamp}.{rawPayload}";
         var keyBytes = Encoding.UTF8.GetBytes(_stripe.WebhookSecret);
         var computed = Convert.ToHexString(HMACSHA256.HashData(keyBytes, Encoding.UTF8.GetBytes(signedPayload))).ToLowerInvariant();

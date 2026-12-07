@@ -304,16 +304,30 @@ export class UiWordContextMenu {
     this.close();
   }
 
+  private copyCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
   protected onCopy(): void {
     const current = this.menu();
     if (!current) return;
     const text = this.lookupResult()?.lemma || current.word;
     void this.document.defaultView?.navigator?.clipboard?.writeText(text);
     this.copied.set(true);
-    setTimeout(() => this.close(), 450);
+    if (this.copyCloseTimer !== null) {
+      clearTimeout(this.copyCloseTimer);
+    }
+    this.copyCloseTimer = setTimeout(() => {
+      this.copyCloseTimer = null;
+      if (this.menu() === current) {
+        this.close();
+      }
+    }, 450);
   }
 
   protected close(): void {
+    if (this.copyCloseTimer !== null) {
+      clearTimeout(this.copyCloseTimer);
+      this.copyCloseTimer = null;
+    }
     this.menuService.close();
   }
 
