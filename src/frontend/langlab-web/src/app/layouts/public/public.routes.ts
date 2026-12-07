@@ -1,19 +1,5 @@
 import { Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
-import { ForgotPasswordPage } from '../../features/auth/forgot-password/forgot-password-page';
-import { LoginPage } from '../../features/auth/login/login-page';
-import { OidcCallbackPage } from '../../features/auth/oidc-callback/oidc-callback-page';
-import { RegisterPage } from '../../features/auth/register/register-page';
-import { ResetPasswordPage } from '../../features/auth/reset-password/reset-password-page';
-import { VerifyEmailPage } from '../../features/auth/verify-email/verify-email-page';
-import { CatalogPage } from '../../features/catalog/catalog-page';
-import { CourseDetailPage } from '../../features/catalog/course-detail-page';
-import { LandingPage } from '../../features/landing/landing-page';
-import { LanguageLandingPage } from '../../features/landing/language-landing-page';
-import { LegalPage } from '../../features/legal/legal-page';
-import { PricingPage } from '../../features/pricing/pricing-page';
-import { PricingResultPage } from '../../features/pricing/pricing-result-page';
-import { UnsubscribePage } from '../../features/public/unsubscribe-page';
 import { PublicShell } from './public-shell';
 
 export const PUBLIC_ROUTES: Routes = [
@@ -23,71 +9,95 @@ export const PUBLIC_ROUTES: Routes = [
     children: [
       {
         path: APP_ROUTES.root,
-        component: LandingPage,
+        loadComponent: () =>
+          import('../../features/landing/landing-page').then((m) => m.LandingPage),
       },
       {
         path: APP_ROUTES.courses,
-        component: CatalogPage,
+        loadComponent: () =>
+          import('../../features/catalog/catalog-page').then((m) => m.CatalogPage),
         data: { publicPreview: true },
       },
       {
         path: `${APP_ROUTES.courses}/:slug`,
-        component: CourseDetailPage,
+        loadComponent: () =>
+          import('../../features/catalog/course-detail-page').then((m) => m.CourseDetailPage),
       },
       {
         path: 'learn/:languageSlug',
-        component: LanguageLandingPage,
+        loadComponent: () =>
+          import('../../features/landing/language-landing-page').then((m) => m.LanguageLandingPage),
       },
       {
         path: 'pricing',
-        component: PricingPage,
+        loadComponent: () =>
+          import('../../features/pricing/pricing-page').then((m) => m.PricingPage),
       },
       {
         path: 'pricing/success',
-        component: PricingResultPage,
+        loadComponent: () =>
+          import('../../features/pricing/pricing-result-page').then((m) => m.PricingResultPage),
         data: { mode: 'success' },
       },
       {
         path: 'pricing/cancel',
-        component: PricingResultPage,
+        loadComponent: () =>
+          import('../../features/pricing/pricing-result-page').then((m) => m.PricingResultPage),
         data: { mode: 'cancel' },
       },
       {
         path: 'unsubscribe',
-        component: UnsubscribePage,
+        loadComponent: () =>
+          import('../../features/public/unsubscribe-page').then((m) => m.UnsubscribePage),
       },
       {
         path: `${APP_ROUTES.auth}/${APP_ROUTES.login}`,
-        component: LoginPage,
+        loadComponent: () =>
+          import('../../features/auth/login/login-page').then((m) => m.LoginPage),
       },
       {
         path: `${APP_ROUTES.auth}/oidc-callback`,
-        component: OidcCallbackPage,
+        loadComponent: () =>
+          import('../../features/auth/oidc-callback/oidc-callback-page').then(
+            (m) => m.OidcCallbackPage,
+          ),
       },
       {
         path: `${APP_ROUTES.auth}/${APP_ROUTES.register}`,
-        component: RegisterPage,
+        loadComponent: () =>
+          import('../../features/auth/register/register-page').then((m) => m.RegisterPage),
       },
       {
         path: `${APP_ROUTES.auth}/${APP_ROUTES.verifyEmail}`,
-        component: VerifyEmailPage,
+        loadComponent: () =>
+          import('../../features/auth/verify-email/verify-email-page').then(
+            (m) => m.VerifyEmailPage,
+          ),
       },
       {
         path: `${APP_ROUTES.auth}/${APP_ROUTES.forgotPassword}`,
-        component: ForgotPasswordPage,
+        loadComponent: () =>
+          import('../../features/auth/forgot-password/forgot-password-page').then(
+            (m) => m.ForgotPasswordPage,
+          ),
       },
       {
         path: `${APP_ROUTES.auth}/${APP_ROUTES.resetPassword}`,
-        component: ResetPasswordPage,
+        loadComponent: () =>
+          import('../../features/auth/reset-password/reset-password-page').then(
+            (m) => m.ResetPasswordPage,
+          ),
       },
       {
         path: `${APP_ROUTES.legal}/${APP_ROUTES.privacy}`,
-        component: LegalPage,
+        loadComponent: () =>
+          import('../../features/legal/legal-page').then((m) => m.LegalPage),
         data: { documentType: 'privacy' },
       },
       {
         path: `${APP_ROUTES.legal}/${APP_ROUTES.terms}`,
-        component: LegalPage,
+        loadComponent: () =>
+          import('../../features/legal/legal-page').then((m) => m.LegalPage),
         data: { documentType: 'terms' },
       },
     ],

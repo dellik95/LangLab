@@ -9,6 +9,7 @@ public sealed class SessionRepository(IdentityDbContext dbContext) : ISessionRep
 {
     public Task<User?> FindUserWithAuthDataByEmailAsync(string normalizedEmail, CancellationToken cancellationToken = default) =>
         dbContext.Users
+            .AsSplitQuery()
             .Include(u => u.Profile)
             .Include(u => u.LanguageProfiles)
             .Include(u => u.RoleAssignments)
@@ -17,6 +18,7 @@ public sealed class SessionRepository(IdentityDbContext dbContext) : ISessionRep
 
     public Task<User?> FindUserWithAuthDataByIdAsync(Guid userId, CancellationToken cancellationToken = default) =>
         dbContext.Users
+            .AsSplitQuery()
             .Include(u => u.Profile)
             .Include(u => u.LanguageProfiles)
             .Include(u => u.RoleAssignments)

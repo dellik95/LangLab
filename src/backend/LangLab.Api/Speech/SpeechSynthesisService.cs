@@ -1,8 +1,8 @@
 using System.Net.Http.Headers;
 using System.Security;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using LangLab.BuildingBlocks.Domain.Helpers;
 using LangLab.Content.Contracts;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
@@ -97,7 +97,9 @@ public sealed class SpeechSynthesisService(
         var enabled = IsConfigured(opts);
         var activeLanguages = await languageRegistry.GetActiveLanguagesAsync(cancellationToken);
 
-        var normalizedLang = NormalizeLangCode(language);
+        var normalizedLang = string.IsNullOrWhiteSpace(language)
+            ? null
+            : LanguageNormalization.Normalize(language);
         var voices = new List<SpeechVoiceOptionDto>();
 
         if (opts.Provider == SpeechProviderKind.OpenAiCompatible)
@@ -150,9 +152,6 @@ public sealed class SpeechSynthesisService(
         return new SpeechVoicesResponseDto(enabled, opts.Provider.ToString(), defaultVoice, voices);
     }
 
-    public SpeechVoicesResponseDto GetVoices() =>
-        GetVoicesAsync().GetAwaiter().GetResult();
-
     public async Task<byte[]?> SynthesizeAsync(
         SynthesizeSpeechRequest request,
         CancellationToken cancellationToken = default)
@@ -174,7 +173,7 @@ public sealed class SpeechSynthesisService(
             cleanedText = cleanedText[..SpeechOptions.MaxInputLength];
         }
 
-        var langCode = NormalizeLangCode(request.Language) ?? "es";
+        var langCode = LanguageNormalization.Normalize(request.Language);
         var langProfile = await languageRegistry.FindActiveByCodeAsync(langCode, cancellationToken);
         var localeTag = langProfile?.DefaultVariant
             ?? (string.IsNullOrWhiteSpace(request.Language) ? "es-ES" : request.Language.Trim());
@@ -184,7 +183,7 @@ public sealed class SpeechSynthesisService(
         var contentHash = ComputeContentHash(localeTag, voice, cleanedText);
         var cacheKey = $"langlab:speech:mp3:{contentHash}";
 
-        return await cache.GetOrCreateAsync(
+        var result = await cache.GetOrCreateAsync(
             cacheKey,
             async ct =>
             {
@@ -222,6 +221,14 @@ public sealed class SpeechSynthesisService(
             AudioCacheOptions,
             tags: [SpeechCacheTag],
             cancellationToken: cancellationToken);
+
+        // Never leave empty audio cached in L1 after a transient TTS provider failure.
+        if (result.Length == 0)
+        {
+            await cache.RemoveAsync(cacheKey, cancellationToken);
+        }
+
+        return result;
     }
 
     /// <summary>
@@ -235,7 +242,7 @@ public sealed class SpeechSynthesisService(
         CancellationToken cancellationToken = default)
     {
         var opts = options.Value;
-        var langCode = NormalizeLangCode(language) ?? "es";
+        var langCode = LanguageNormalization.Normalize(language);
         var langProfile = await languageRegistry.FindActiveByCodeAsync(langCode, cancellationToken);
         var localeTag = langProfile?.DefaultVariant ?? language;
         var voicesResponse = await GetVoicesAsync(langCode, cancellationToken);
@@ -376,8 +383,10 @@ public sealed class SpeechSynthesisService(
         message.Headers.UserAgent.ParseAdd("LangLab-TTS/1.0");
 
         var escapedText = SecurityElement.Escape(text) ?? text;
-        var safeLang = string.IsNullOrWhiteSpace(xmlLang) ? "es-ES" : xmlLang.Trim();
-        var ssml = $"""<speak version='1.0' xml:lang='{safeLang}'><voice xml:lang='{safeLang}' name='{voice}'>{escapedText}</voice></speak>""";
+        var rawLang = string.IsNullOrWhiteSpace(xmlLang) ? "es-ES" : xmlLang.Trim();
+        var safeLang = SecurityElement.Escape(rawLang) ?? "es-ES";
+        var safeVoice = SecurityElement.Escape(voice) ?? voice;
+        var ssml = $"""<speak version='1.0' xml:lang='{safeLang}'><voice xml:lang='{safeLang}' name='{safeVoice}'>{escapedText}</voice></speak>""";
         message.Content = new StringContent(ssml, Encoding.UTF8, "application/ssml+xml");
 
         try
@@ -436,16 +445,8 @@ public sealed class SpeechSynthesisService(
             .Replace("…", " ", StringComparison.Ordinal)
             .Trim();
 
-    private static string? NormalizeLangCode(string? raw)
-    {
-        if (string.IsNullOrWhiteSpace(raw)) return null;
-        var trimmed = raw.Trim().ToLowerInvariant();
-        var dash = trimmed.IndexOf('-');
-        return dash > 0 ? trimmed[..dash] : trimmed;
-    }
-
     public static string ComputeContentHash(string language, string voice, string cleanedText) =>
-        Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes($"{language.Trim().ToLowerInvariant()}|{voice.Trim().ToLowerInvariant()}|{cleanedText}")));
+        HashingHelpers.Sha256Hex($"{language.Trim().ToLowerInvariant()}|{voice.Trim().ToLowerInvariant()}|{cleanedText}");
 
     public static string ComputeContentHash(string voice, string cleanedText) =>
         ComputeContentHash("es-es", voice, cleanedText);

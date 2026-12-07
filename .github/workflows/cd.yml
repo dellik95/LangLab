@@ -29,7 +29,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: cd-azure-deploy
+  group: cd-azure-deploy-${{ inputs.environment || 'dev' }}
   cancel-in-progress: false
 
 jobs:
@@ -44,7 +44,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Azure OIDC login
         uses: azure/login@v2
@@ -81,10 +81,10 @@ jobs:
           docker push "${REG}/langlab-api:${IMAGE_TAG}"
           docker push "${REG}/langlab-api:${TARGET_ENV}"
 
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
           cache-dependency-path: infrastructure/pulumi/package-lock.json
 
@@ -126,18 +126,17 @@ jobs:
           export AZURE_STORAGE_KEY="${STORAGE_KEY}"
 
           pulumi login "azblob://${STATE_CONTAINER}?storage_account=${STATE_ACCOUNT}"
-          pulumi stack select "${TARGET_ENV}" --create
-
-          pulumi config set langlab:containerRegistryServer "${REG}"
-          if [ "${PULUMI_ACTION}" = "up" ]; then
-            pulumi config set langlab:apiImageTag "${IMAGE_TAG}"
-          fi
-          pulumi config set --secret langlab:sqlAdminPassword "${SQL_ADMIN_PASSWORD}"
-          pulumi config set --secret langlab:jwtSigningKey "${JWT_SIGNING_KEY}"
 
           if [ "${PULUMI_ACTION}" = "preview" ]; then
+            pulumi stack select "${TARGET_ENV}"
             pulumi preview --diff
           else
+            pulumi stack select "${TARGET_ENV}" --create
+            pulumi config set langlab:containerRegistryServer "${REG}"
+            pulumi config set langlab:apiImageTag "${IMAGE_TAG}"
+            pulumi config set --secret langlab:sqlAdminPassword "${SQL_ADMIN_PASSWORD}"
+            pulumi config set --secret langlab:jwtSigningKey "${JWT_SIGNING_KEY}"
+
             pulumi up --yes --skip-preview
             {
               echo "resource_group=$(pulumi stack output resourceGroupName)"
@@ -151,10 +150,9 @@ jobs:
 
       - name: Setup .NET 11 SDK for database migrator
         if: ${{ env.PULUMI_ACTION == 'up' }}
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
-          dotnet-quality: preview
 
       - name: Run EF Core migrations and seed data
         if: ${{ env.PULUMI_ACTION == 'up' }}

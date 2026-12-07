@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
+import { extractApiError } from '../../../core/api/api-error.model';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -384,9 +385,8 @@ export class AdminContentOpsPage {
           : `Імпорт курсу «${res.courseSlug}» успішно виконано.`,
       );
     } catch (err: unknown) {
-      const httpErr = err as { error?: { detail?: string }; message?: string };
       this.feedbackTone.set('error');
-      this.feedback.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Import failed.');
+      this.feedback.set(extractApiError(err, 'Import failed.'));
     } finally {
       this.busy.set(false);
     }

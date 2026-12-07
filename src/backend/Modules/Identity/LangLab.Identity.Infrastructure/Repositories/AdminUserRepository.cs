@@ -15,6 +15,7 @@ public sealed class AdminUserRepository(IdentityDbContext dbContext) : IAdminUse
     {
         var baseQuery = dbContext.Users
             .AsNoTracking()
+            .AsSplitQuery()
             .Include(u => u.Profile)
             .Include(u => u.RoleAssignments)
                 .ThenInclude(ra => ra.Role)
@@ -62,6 +63,7 @@ public sealed class AdminUserRepository(IdentityDbContext dbContext) : IAdminUse
 
     public Task<User?> FindUserWithRolesAsync(Guid userId, CancellationToken cancellationToken = default) =>
         dbContext.Users
+            .AsSplitQuery()
             .Include(u => u.Profile)
             .Include(u => u.RoleAssignments)
                 .ThenInclude(ra => ra.Role)
@@ -69,6 +71,7 @@ public sealed class AdminUserRepository(IdentityDbContext dbContext) : IAdminUse
 
     public Task<User?> FindUserFullDetailAsync(Guid userId, CancellationToken cancellationToken = default) =>
         dbContext.Users
+            .AsSplitQuery()
             .Include(u => u.Profile)
             .Include(u => u.LanguageProfiles)
             .Include(u => u.RefreshSessions)

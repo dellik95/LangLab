@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 
 export interface AdminAiAgentSummaryDto {
@@ -222,7 +222,7 @@ export interface AdminAiSafetyReportsPageDto {
   readonly pageSize: number;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AdminAiApiService {
   private readonly http = inject(HttpClient);
 

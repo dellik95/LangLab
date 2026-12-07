@@ -14,7 +14,8 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddBuildingBlocksInfrastructure(
         this IServiceCollection services,
-        string serviceName = InfrastructureDefaults.ServiceName)
+        string serviceName = InfrastructureDefaults.ServiceName,
+        bool configureOpenTelemetry = true)
     {
         services.AddHttpContextAccessor();
         services.AddSingleton<IClock, SystemClock>();
@@ -28,14 +29,17 @@ public static class DependencyInjection
 
         services.AddHybridCache();
 
-        services.AddOpenTelemetry()
-            .ConfigureResource(resource => resource.AddService(serviceName))
-            .WithTracing(tracing => tracing
-                .AddAspNetCoreInstrumentation()
-                .AddHttpClientInstrumentation())
-            .WithMetrics(metrics => metrics
-                .AddAspNetCoreInstrumentation()
-                .AddHttpClientInstrumentation());
+        if (configureOpenTelemetry)
+        {
+            services.AddOpenTelemetry()
+                .ConfigureResource(resource => resource.AddService(serviceName))
+                .WithTracing(tracing => tracing
+                    .AddAspNetCoreInstrumentation()
+                    .AddHttpClientInstrumentation())
+                .WithMetrics(metrics => metrics
+                    .AddAspNetCoreInstrumentation()
+                    .AddHttpClientInstrumentation());
+        }
 
         return services;
     }

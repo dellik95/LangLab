@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { extractApiError } from '../../core/api/api-error.model';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { M4Wave11ApiService } from '../../core/m4/m4-wave11-api.service';
 import { SessionStore } from '../../core/session/session.store';
@@ -225,9 +226,8 @@ export class CommunityLeaderboardPage {
           : 'Вас приховано з публічних таблиць рейтингу.',
       );
     } catch (err: unknown) {
-      const httpErr = err as { error?: { detail?: string }; message?: string };
       this.feedbackTone.set('error');
-      this.feedback.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Failed to save preference.');
+      this.feedback.set(extractApiError(err, 'Failed to save preference.'));
     } finally {
       this.busy.set(false);
     }

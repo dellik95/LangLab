@@ -21,10 +21,10 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(
       withInterceptors([
+        problemDetailsErrorInterceptor,
         localeAndAuthInterceptor,
         idempotencyKeyInterceptor,
         refreshTokenInterceptor,
-        problemDetailsErrorInterceptor,
       ]),
     ),
     provideAppInitializer(() => {

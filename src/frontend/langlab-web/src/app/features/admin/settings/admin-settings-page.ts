@@ -1,5 +1,6 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
+import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { BillingApiService, InvoiceDto } from '../../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -171,9 +172,8 @@ export class AdminSettingsPage {
       this.feedback.set(`Оформлено повернення за ${inv.invoiceNumber}. Створено Credit Note ${creditNote.invoiceNumber}.`);
       this.overviewResource.reload();
     } catch (err: unknown) {
-      const httpErr = err as { error?: { detail?: string }; message?: string };
       this.feedbackTone.set('error');
-      this.feedback.set(httpErr?.error?.detail ?? httpErr?.message ?? 'Refund failed.');
+      this.feedback.set(extractApiError(err, 'Refund failed.'));
     } finally {
       this.refundingId.set(null);
     }

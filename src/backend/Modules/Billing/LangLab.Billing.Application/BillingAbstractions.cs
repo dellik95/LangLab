@@ -65,6 +65,8 @@ public interface IBillingRepository
 
     Task<IReadOnlyList<Subscription>> GetRecentSubscriptionsAsync(int limit, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<Invoice>> GetRecentInvoicesAsync(int limit, CancellationToken cancellationToken = default);
+    Task<int> CountActiveSubscriptionsAsync(CancellationToken cancellationToken = default);
+    Task<long> SumPaidRevenueCentsAsync(CancellationToken cancellationToken = default);
 
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }

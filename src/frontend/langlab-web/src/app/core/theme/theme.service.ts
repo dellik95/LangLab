@@ -1,11 +1,12 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, effect, inject, Service, signal } from '@angular/core';
+import { computed, DestroyRef, effect, inject, Service, signal } from '@angular/core';
 import { STORAGE_KEYS } from '../constants/app.constants';
 import { UiThemeValue } from '../profile/profile-api.service';
 
 @Service()
 export class ThemeService {
   private readonly documentRef = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly themeSignal = signal<UiThemeValue>(this.readInitialTheme());
   private readonly systemPrefersDark = signal<boolean>(this.readSystemPrefersDark());
 
@@ -26,6 +27,7 @@ export class ThemeService {
       const onChange = (event: MediaQueryListEvent) => this.systemPrefersDark.set(event.matches);
       if (typeof mql.addEventListener === 'function') {
         mql.addEventListener('change', onChange);
+        this.destroyRef.onDestroy(() => mql.removeEventListener('change', onChange));
       }
     }
 

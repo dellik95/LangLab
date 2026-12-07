@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_ROUTES } from '../constants/app.constants';
 import {
@@ -12,7 +12,7 @@ import {
   StudentProgressOverviewDto,
 } from './progress.models';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ProgressApiService {
   private readonly http = inject(HttpClient);
 

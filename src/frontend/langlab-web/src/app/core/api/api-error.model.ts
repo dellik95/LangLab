@@ -38,6 +38,27 @@ export function isApiError(error: unknown): error is ApiError {
   return typeof error === 'object' && error !== null && 'kind' in error && 'fieldErrors' in error;
 }
 
+/**
+ * Extracts a user-facing error message from an interceptor-normalized ApiError,
+ * a raw HttpErrorResponse, or a standard Error, falling back to `fallback`.
+ */
+export function extractApiError(error: unknown, fallback: string): string {
+  if (isApiError(error)) {
+    return error.detail || error.title || fallback;
+  }
+
+  if (error instanceof HttpErrorResponse) {
+    const problem = parseProblemDetails(error.error);
+    return problem?.detail || problem?.title || error.message || fallback;
+  }
+
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+
+  return fallback;
+}
+
 export function normalizeHttpError(error: unknown): ApiError {
   if (isApiError(error)) {
     return error;
