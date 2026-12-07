@@ -9,13 +9,6 @@
     }
   </nav>
 
-  @if (offlineNotice(); as notice) {
-    <ll-alert tone="success" [message]="notice" />
-  }
-  @if (offlineError(); as err) {
-    <ll-alert tone="error" [message]="err" />
-  }
-
   @if (courseResource.isLoading()) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else if (course(); as c) {
@@ -44,12 +37,23 @@
 
         <div class="flex-1 min-w-0 space-y-3">
           <div class="flex flex-wrap items-center gap-2">
-            <ll-badge tone="warm">{{ c.levelScale }} {{ c.levelCode }}</ll-badge>
+            <ll-badge tone="warm">{{ c.levelCode }}</ll-badge>
+            @if (c.program) {
+              <ll-badge tone="primary">
+                <ll-icon name="compass" [size]="11" />
+                <span>{{ c.program }}</span>
+              </ll-badge>
+            }
             <ll-badge tone="neutral">{{ c.targetLanguage.toUpperCase() }}</ll-badge>
             @if (isOfflineDownloaded()) {
               <ll-badge tone="success">
                 <ll-icon name="cloud-check" [size]="12" />
                 <span>{{ 'm4.offlineBadge' | t }}</span>
+              </ll-badge>
+            } @else if (isAutoCaching()) {
+              <ll-badge tone="neutral">
+                <ll-icon name="refresh" [size]="11" />
+                <span>{{ 'm4.offlineSyncingNow' | t }}</span>
               </ll-badge>
             }
           </div>
@@ -91,40 +95,7 @@
                 </ll-link>
               }
 
-              @if (session.hasOfflineAccess()) {
-                @if (!isOfflineDownloaded()) {
-                  <ll-button
-                    variant="secondary"
-                    size="md"
-                    [loading]="savingOffline()"
-                    [disabled]="!offlineStorage.isOnline()"
-                    (clicked)="saveCourseOffline()"
-                  >
-                    <ll-icon name="download" [size]="15" />
-                    <span>{{ 'm4.offlineSaveCourseBtn' | t }}</span>
-                  </ll-button>
-                } @else {
-                  <ll-button
-                    variant="secondary"
-                    size="sm"
-                    [loading]="savingOffline()"
-                    [disabled]="!offlineStorage.isOnline()"
-                    (clicked)="saveCourseOffline()"
-                  >
-                    <ll-icon name="refresh" [size]="14" />
-                    <span>{{ 'm4.offlineUpdateCourseBtn' | t }}</span>
-                  </ll-button>
-                  <ll-button
-                    variant="ghost"
-                    size="sm"
-                    [disabled]="savingOffline()"
-                    (clicked)="removeCourseOffline()"
-                  >
-                    <ll-icon name="trash" [size]="14" />
-                    <span>{{ 'm4.offlineRemoveCourseBtn' | t }}</span>
-                  </ll-button>
-                }
-              } @else {
+              @if (!session.hasOfflineAccess()) {
                 <ll-link
                   to="/pricing"
                   [queryParams]="{ feature: offlineFeatureKey }"

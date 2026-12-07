@@ -26,7 +26,7 @@
               </div>
               <div class="text-sm text-[var(--color-text-secondary)]">{{ email() }}</div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
-                <ll-badge tone="primary">CEFR {{ model().levelCode }}</ll-badge>
+                <ll-badge tone="primary">{{ model().levelCode }}</ll-badge>
                 <ll-badge tone="warm">
                   <span class="inline-flex items-center gap-1">
                     <ll-icon name="clock" [size]="12" />
@@ -201,7 +201,7 @@
                 <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary)] text-white" aria-hidden="true">
                   <ll-icon name="check" [size]="12" />
                 </span>
-                <span>CEFR {{ model().levelCode }}</span>
+                <span>{{ model().levelCode }}</span>
               </li>
               <li class="flex items-center gap-2.5">
                 <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]" aria-hidden="true">

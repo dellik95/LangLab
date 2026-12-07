@@ -154,7 +154,7 @@
 
                     <div class="space-y-3">
                       <div class="flex items-center gap-2">
-                        <ll-badge tone="neutral">CEFR {{ question.levelBand }}</ll-badge>
+                        <ll-badge tone="neutral">{{ question.levelBand }}</ll-badge>
                         <span class="text-xs text-[var(--color-text-secondary)]">{{ question.skill }}</span>
                       </div>
 
@@ -336,7 +336,7 @@
                   @for (level of cefrLevels; track level; let idx = $index) {
                     <ll-selection-card
                       [icon]="['🌱', '🌿', '🌳', '🔥', '⭐', '👑'][idx]"
-                      [label]="'CEFR ' + level"
+                      [label]="level"
                       [description]="('landing.level' + level) | t"
                       [selected]="selectedLevel() === level"
                       (toggled)="selectedLevel.set(level)"

@@ -622,7 +622,7 @@ import {
                       <th class="py-2 pr-3">Trace ID</th>
                       <th class="py-2 pr-3">{{ 'admin.aiAgent' | t }}</th>
                       <th class="py-2 pr-3">{{ 'admin.aiModel' | t }}</th>
-                      <th class="py-2 pr-3">Lang / CEFR</th>
+                      <th class="py-2 pr-3">Lang / Level</th>
                       <th class="py-2 pr-3 text-right">Tokens</th>
                       <th class="py-2 pr-3 text-right">ms</th>
                       <th class="py-2 pr-3">{{ 'common.status' | t }}</th>
@@ -819,12 +819,12 @@ export class AdminAiPage {
   ];
 
   protected readonly levelOptions: readonly UiSelectOption[] = [
-    { value: 'A1', label: 'CEFR A1' },
-    { value: 'A2', label: 'CEFR A2' },
-    { value: 'B1', label: 'CEFR B1' },
-    { value: 'B2', label: 'CEFR B2' },
-    { value: 'C1', label: 'CEFR C1' },
-    { value: 'C2', label: 'CEFR C2' },
+    { value: 'A1', label: 'A1' },
+    { value: 'A2', label: 'A2' },
+    { value: 'B1', label: 'B1' },
+    { value: 'B2', label: 'B2' },
+    { value: 'C1', label: 'C1' },
+    { value: 'C2', label: 'C2' },
   ];
 
   protected readonly periodOptions: readonly UiSelectOption[] = [

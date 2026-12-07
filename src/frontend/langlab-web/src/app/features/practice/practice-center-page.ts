@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../core/practice/practice-api.service';
 import { ExerciseTypeValue, PracticeModeSummaryDto } from '../../core/practice/practice.models';
@@ -12,6 +13,7 @@ import {
   UiButton,
   UiCard,
   UiIcon,
+  UiIconName,
   UiLink,
   UiPageHeader,
   UiProgressRing,
@@ -38,6 +40,7 @@ import {
 })
 export class PracticeCenterPage {
   private readonly practiceApi = inject(PracticeApiService);
+  private readonly i18n = inject(I18nStore);
   protected readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);
 
@@ -86,59 +89,78 @@ export class PracticeCenterPage {
     }
   }
 
-  protected modeIcon(modeKey: string): string {
-    switch (modeKey) {
+  protected modeIconName(modeKey: string): UiIconName {
+    const normalized = modeKey.startsWith('grammar:') ? 'grammar' : modeKey;
+    switch (normalized) {
       case 'multiplechoice':
-        return '☑️';
+        return 'check-circle';
       case 'fillinblank':
-        return '✍️';
+        return 'edit';
       case 'truefalse':
-        return '⚖️';
+        return 'sliders';
       case 'wordorder':
-        return '🧩';
+        return 'layers';
       case 'matching':
-        return '🔗';
+        return 'swap';
       case 'translation':
-        return '🌐';
+        return 'globe';
       case 'conjugation':
-        return '📐';
+        return 'book-open';
       case 'dictation':
-        return '🎧';
+        return 'activity';
       case 'readingcomprehension':
-        return '📖';
+        return 'book';
       case 'errorcorrection':
-        return '🔍';
+        return 'search';
       case 'freewriting':
-        return '📝';
+        return 'file-text';
       case 'roleplayprompt':
-        return '🎭';
+        return 'message';
       case 'spokenresponse':
-        return '🎙️';
+        return 'sparkles';
+      case 'grammar':
+        return 'book-open';
+      case 'mistakes':
+      case 'micro_mistakes':
+        return 'refresh';
       default:
-        return '🎯';
+        return 'target';
     }
+  }
+
+  protected formatSessionMode(modeKey: string): string {
+    const translationKey = `practice.mode_${modeKey}`;
+    const translated = this.i18n.translate(translationKey);
+    if (translated !== translationKey) {
+      return translated;
+    }
+    if (modeKey.startsWith('grammar:')) {
+      const topic = modeKey.slice('grammar:'.length).replace(/[-_]+/g, ' ').trim();
+      return topic ? `${this.i18n.translate('nav.grammar')} · ${topic}` : this.i18n.translate('nav.grammar');
+    }
+    return modeKey.replace(/[:_-]+/g, ' ').trim();
   }
 
   protected modeBgClass(modeKey: string): string {
     switch (modeKey) {
       case 'multiplechoice':
       case 'freewriting':
-        return 'bg-[var(--color-primary-soft)]';
+        return 'bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]';
       case 'fillinblank':
       case 'conjugation':
-        return 'bg-[var(--color-accent-warm-soft)]';
+        return 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-ink)]';
       case 'truefalse':
       case 'dictation':
-        return 'bg-[var(--color-pastel-sky)]';
+        return 'bg-[var(--color-pastel-sky)] text-[#0369A1] dark:text-[#7DD3FC]';
       case 'wordorder':
       case 'readingcomprehension':
       case 'roleplayprompt':
-        return 'bg-[var(--color-pastel-lavender)]';
+        return 'bg-[var(--color-pastel-lavender)] text-[var(--color-primary-on-soft)]';
       case 'matching':
       case 'spokenresponse':
-        return 'bg-[var(--color-success-soft)]';
+        return 'bg-[var(--color-success-soft)] text-[var(--color-success-ink)]';
       default:
-        return 'bg-[var(--color-rose-soft)]';
+        return 'bg-[var(--color-rose-soft)] text-[var(--color-primary-on-soft)]';
     }
   }
 }

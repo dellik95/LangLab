@@ -96,7 +96,7 @@ import {
                     @for (lp of u.languageProfiles; track lp.targetLanguage) {
                       <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] px-3 py-2 text-xs">
                         <span class="font-extrabold uppercase">{{ lp.targetLanguage }}</span>
-                        <ll-badge tone="primary">{{ lp.levelScale }} {{ lp.levelCode ?? 'A1' }}</ll-badge>
+                        <ll-badge tone="primary">{{ lp.levelCode ?? 'A1' }}</ll-badge>
                         <span class="text-[var(--color-text-secondary)]">{{ lp.dailyMinutes }}m/day · {{ lp.onboardingStep }}</span>
                       </div>
                     }

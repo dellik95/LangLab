@@ -56,7 +56,8 @@ public sealed record ImportedCourseInput(
     string Title,
     string Summary,
     IReadOnlyList<ImportedModuleInput> Modules,
-    string? CoverUrl = null);
+    string? CoverUrl = null,
+    string? Program = null);
 
 public sealed record ImportSummaryReport(
     string Adapter,

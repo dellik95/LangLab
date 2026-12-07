@@ -28,7 +28,8 @@ public sealed class AdminContentRepository(
             q = q.Where(c =>
                 c.Title.ToUpper().Contains(term) ||
                 c.Slug.ToUpper().Contains(term) ||
-                c.Summary.ToUpper().Contains(term));
+                c.Summary.ToUpper().Contains(term) ||
+                (c.Program != null && c.Program.ToUpper().Contains(term)));
         }
 
         if (!string.IsNullOrWhiteSpace(query.TargetLanguage))
@@ -45,6 +46,12 @@ public sealed class AdminContentRepository(
         if (query.Status.HasValue)
         {
             q = q.Where(c => c.Status == query.Status.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(query.Program))
+        {
+            var prog = query.Program.ToUpperInvariant();
+            q = q.Where(c => c.Program != null && c.Program.ToUpper() == prog);
         }
 
         var totalCount = await q.CountAsync(cancellationToken);
@@ -72,7 +79,8 @@ public sealed class AdminContentRepository(
             c.Version,
             c.Modules.Count,
             c.Modules.Sum(m => m.Lessons.Count),
-            c.CreatedAtUtc)).ToArray();
+            c.CreatedAtUtc,
+            c.Program)).ToArray();
 
         return new PagedCoursesResponse(items, query.Page, query.PageSize, totalCount, totalPages);
     }
