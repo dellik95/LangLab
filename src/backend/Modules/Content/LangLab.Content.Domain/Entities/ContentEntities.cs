@@ -64,6 +64,7 @@ public sealed class Course : AuditableAggregateRoot<Guid>, ILanguageScoped
     public string InstructionLocale { get; private set; } = DefaultLocales.Ukrainian;
     public string LevelScale { get; private set; } = DefaultLocales.CefrScale;
     public string LevelCode { get; private set; } = string.Empty;
+    public string? Program { get; private set; }
     public string Title { get; private set; } = string.Empty;
     public string Summary { get; private set; } = string.Empty;
     public string? CoverUrl { get; private set; }
@@ -80,7 +81,8 @@ public sealed class Course : AuditableAggregateRoot<Guid>, ILanguageScoped
         Level level,
         string title,
         string summary,
-        string? coverUrl = null)
+        string? coverUrl = null,
+        string? program = null)
     {
         if (string.IsNullOrWhiteSpace(title) || title.Trim().Length > ValidationLimits.TitleMaxLength)
         {
@@ -97,6 +99,7 @@ public sealed class Course : AuditableAggregateRoot<Guid>, ILanguageScoped
             InstructionLocale = instructionLocale,
             LevelScale = level.Scale,
             LevelCode = level.Code,
+            Program = NormalizeProgram(program),
             Title = title.Trim(),
             Summary = summary.Trim(),
             CoverUrl = string.IsNullOrWhiteSpace(coverUrl) ? null : coverUrl.Trim(),
@@ -111,7 +114,8 @@ public sealed class Course : AuditableAggregateRoot<Guid>, ILanguageScoped
         Level level,
         string instructionLocale,
         string? coverUrl,
-        int expectedVersion)
+        int expectedVersion,
+        string? program = null)
     {
         if (Version != expectedVersion)
         {
@@ -131,11 +135,23 @@ public sealed class Course : AuditableAggregateRoot<Guid>, ILanguageScoped
         Summary = summary.Trim();
         LevelScale = level.Scale;
         LevelCode = level.Code;
+        Program = NormalizeProgram(program);
         InstructionLocale = instructionLocale;
         CoverUrl = string.IsNullOrWhiteSpace(coverUrl) ? null : coverUrl.Trim();
         Version++;
 
         return Success.Value;
+    }
+
+    private static string? NormalizeProgram(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return null;
+        }
+
+        var trimmed = value.Trim();
+        return trimmed.Length <= 80 ? trimmed : trimmed[..80].TrimEnd();
     }
 
     public CommandOutcome Publish(bool hasPublishedLessonInPublishedModule, int expectedVersion)

@@ -104,7 +104,7 @@
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug">
                   {{ isEnglish() ? topic.titleEn : topic.titleUk }}
                 </h2>
-                <ll-badge tone="primary" class="shrink-0 whitespace-nowrap">CEFR {{ topic.levelCode }}</ll-badge>
+                <ll-badge tone="primary" class="shrink-0 whitespace-nowrap">{{ topic.levelCode }}</ll-badge>
                 <ll-badge tone="neutral" class="shrink-0 whitespace-nowrap">{{ 'grammar.cat_' + topic.category | t }}</ll-badge>
               </div>
               <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
@@ -265,7 +265,7 @@
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] leading-snug">
                   {{ isEnglish() ? topic.titleEn : topic.titleUk }}
                 </h2>
-                <ll-badge tone="primary" class="shrink-0 whitespace-nowrap">CEFR {{ topic.level }}</ll-badge>
+                <ll-badge tone="primary" class="shrink-0 whitespace-nowrap">{{ topic.level }}</ll-badge>
               </div>
               <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
                 {{ isEnglish() ? topic.subtitleEn : topic.subtitleUk }}

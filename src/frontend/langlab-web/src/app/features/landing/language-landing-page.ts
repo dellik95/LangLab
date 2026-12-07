@@ -43,7 +43,7 @@ import {
         <!-- SEO Hero -->
         <header class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-6 sm:p-10 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center gap-2">
-            <ll-badge tone="primary">CEFR A1–C2</ll-badge>
+            <ll-badge tone="primary">A1–C2</ll-badge>
             <ll-badge tone="success">{{ d.publishedCoursesCount }} {{ 'nav.courses' | t }}</ll-badge>
             <ll-badge tone="neutral">{{ d.publishedLessonsCount }} {{ 'demo.lessonsReady' | t }}</ll-badge>
           </div>
@@ -146,7 +146,7 @@ import {
                   {{ 'demo.miniLessonHeading' | t }}
                 </h2>
                 <p class="text-sm text-[var(--color-text-secondary)]">
-                  {{ lesson.courseTitle }} · CEFR {{ lesson.levelCode }}
+                  {{ lesson.courseTitle }} · {{ lesson.levelCode }}
                 </p>
               </div>
               <a

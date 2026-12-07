@@ -7,21 +7,22 @@
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else if (session(); as s) {
     <!-- Celebration Banner -->
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#4F46E5] via-[#5B4FE9] to-[#7C3AED] text-white p-7 sm:p-8 shadow-md flex flex-wrap items-center justify-between gap-6">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#B53720] via-[#CE4F24] to-[#E27B29] text-white p-7 sm:p-8 ring-1 ring-inset ring-white/20 shadow-[0_18px_42px_-14px_rgba(181,55,32,0.44)] flex flex-wrap items-center justify-between gap-6">
       <div class="space-y-2 max-w-xl">
-        <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+        <span class="inline-block rounded-full bg-white/18 backdrop-blur-xs px-3 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-white/25">
           {{ ('practice.mode_' + s.mode) | t }}
         </span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          <span lang="es">¡Práctica completada!</span> 🏆
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-2.5">
+          <span lang="es">¡Práctica completada!</span>
+          <ll-icon name="trophy" [size]="26" class="text-amber-200" />
         </h1>
-        <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+        <p class="text-xs sm:text-sm text-amber-50/90 leading-relaxed">
           {{ 'practice.resultsSubtitle' | t : { correct: s.correctItems, total: s.totalItems } }}
         </p>
       </div>
 
-      <div class="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-lg font-extrabold">
-        <span aria-hidden="true">⚡</span>
+      <div class="inline-flex items-center gap-2 rounded-2xl bg-white/18 backdrop-blur-xs ring-1 ring-white/25 px-5 py-3 text-lg font-extrabold">
+        <ll-icon name="bolt" [size]="20" class="text-amber-200" />
         <span>+{{ s.xpAwarded }} XP</span>
       </div>
     </div>
@@ -40,17 +41,17 @@
             />
             <div class="space-y-3 text-sm">
               <div class="flex items-center gap-2">
-                <span aria-hidden="true">🎯</span>
+                <ll-icon name="target" [size]="16" class="text-[var(--color-primary-on-soft)]" />
                 <span class="text-[var(--color-text-secondary)]">{{ 'practice.accuracyLabel' | t }}:</span>
                 <strong class="text-[var(--color-text-primary)]">{{ s.correctItems }} / {{ s.totalItems }}</strong>
               </div>
               <div class="flex items-center gap-2">
-                <span aria-hidden="true">⚡</span>
+                <ll-icon name="bolt" [size]="16" class="text-[var(--color-accent-warm-text)]" />
                 <span class="text-[var(--color-text-secondary)]">{{ 'practice.xpEarnedLabel' | t }}:</span>
                 <ll-badge tone="primary">+{{ s.xpAwarded }} XP</ll-badge>
               </div>
               <div class="flex items-center gap-2">
-                <span aria-hidden="true">🔄</span>
+                <ll-icon name="refresh" [size]="16" class="text-[var(--color-sky)]" />
                 <span class="text-[var(--color-text-secondary)]">{{ 'practice.mistakesLabel' | t }}:</span>
                 <strong class="text-[var(--color-text-primary)]">{{ missedItems().length }}</strong>
               </div>
@@ -74,7 +75,8 @@
             <div class="flex flex-wrap items-center gap-3 pt-2">
               @if (missedItems().length > 0) {
                 <ll-button [loading]="retrying()" (clicked)="onRetryErrors()">
-                  🔄 {{ 'practice.retryErrorsCta' | t : { count: missedItems().length } }}
+                  <ll-icon name="refresh" [size]="14" />
+                  <span>{{ 'practice.retryErrorsCta' | t : { count: missedItems().length } }}</span>
                 </ll-button>
               }
               <ll-link to="/app/practice" [variant]="missedItems().length > 0 ? 'secondary' : 'primary'" size="md">
@@ -121,7 +123,7 @@
 
       <div class="rounded-3xl border border-[#F5A623]/30 bg-[var(--color-accent-warm-soft)] p-6 space-y-3">
         <h2 class="text-base font-extrabold text-[var(--color-accent-warm-text)] flex items-center gap-2">
-          <span aria-hidden="true">🎯</span>
+          <ll-icon name="target" [size]="17" />
           <span>{{ 'practice.areasToImproveTitle' | t }} ({{ missedItems().length }})</span>
         </h2>
         @if (missedItems().length === 0) {

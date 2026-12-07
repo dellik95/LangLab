@@ -34,7 +34,8 @@ public sealed record OfflineCourseManifestDto(
     string Summary = "",
     string? CoverUrl = null,
     string InstructionLocale = "uk",
-    string LevelScale = "CEFR");
+    string LevelScale = "CEFR",
+    string? Program = null);
 
 public sealed record OfflineSyncActionItem(
     string ClientEventId,
@@ -74,7 +75,8 @@ public sealed record OfflineCourseSourceData(
     string Summary = "",
     string? CoverUrl = null,
     string InstructionLocale = "uk",
-    string LevelScale = "CEFR");
+    string LevelScale = "CEFR",
+    string? Program = null);
 
 public sealed record OfflineLessonCheckInfo(
     Guid LessonId,
@@ -109,7 +111,7 @@ public sealed class OfflineSyncHandler(IOfflineSyncRepository repository, IClock
 
         if (!HasCourseLevelAccess(source.LevelCode, hasAllLevelsEntitlement))
         {
-            return (DomainFailure)new ForbiddenFailure("OFFLINE_ACCESS_DENIED", $"Active subscription required to download CEFR {source.LevelCode} courses offline.");
+            return (DomainFailure)new ForbiddenFailure("OFFLINE_ACCESS_DENIED", $"Active subscription required to download level {source.LevelCode} courses offline.");
         }
 
         var now = clock.UtcNow;
@@ -140,7 +142,8 @@ public sealed class OfflineSyncHandler(IOfflineSyncRepository repository, IClock
             source.Summary,
             source.CoverUrl,
             source.InstructionLocale,
-            source.LevelScale);
+            source.LevelScale,
+            source.Program);
     }
 
     public async Task<Outcome<OfflineSyncBatchResponse>> SyncActionsAsync(

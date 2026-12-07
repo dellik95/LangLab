@@ -164,17 +164,17 @@ export class ProgressPage {
   protected skillColorClass(skillKey: string): string {
     switch (skillKey) {
       case 'reading':
-        return 'bg-[#5B4FE9]';
+        return 'bg-[#C84B24]';
       case 'writing':
-        return 'bg-[#EC4899]';
+        return 'bg-[#E11D48]';
       case 'grammar':
-        return 'bg-[#0EA5E9]';
+        return 'bg-[#0284C7]';
       case 'vocabulary':
-        return 'bg-[#F59E0B]';
+        return 'bg-[#D97706]';
       case 'listening':
-        return 'bg-[#10B981]';
+        return 'bg-[#16A34A]';
       default:
-        return 'bg-[#8B5CF6]';
+        return 'bg-[#EA580C]';
     }
   }
 

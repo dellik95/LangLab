@@ -12,6 +12,12 @@
         <div class="flex flex-wrap items-center gap-3">
           <h1 class="text-2xl font-bold text-[var(--color-text-primary)]">{{ c.title }}</h1>
           <ll-badge tone="primary">{{ c.levelCode }}</ll-badge>
+          @if (c.program) {
+            <ll-badge tone="warm">
+              <ll-icon name="compass" [size]="11" />
+              <span>{{ c.program }}</span>
+            </ll-badge>
+          }
           <ll-badge [tone]="statusTone(c.status)" [dot]="true">{{ statusLabelKey(c.status) | t }}</ll-badge>
         </div>
         <p class="text-sm text-[var(--color-text-secondary)]">/{{ c.slug }} · {{ c.summary }}</p>

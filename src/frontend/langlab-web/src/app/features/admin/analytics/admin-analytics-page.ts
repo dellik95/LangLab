@@ -166,7 +166,7 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
                   @for (cohort of data.cefrDistribution; track cohort.levelCode) {
                     <div class="space-y-1">
                       <div class="flex items-center justify-between text-xs font-bold">
-                        <span>CEFR {{ cohort.levelCode }}</span>
+                        <span>{{ cohort.levelCode }}</span>
                         @if (cohort.suppressed) {
                           <span class="text-[var(--color-text-muted)] italic">
                             &lt; {{ data.suppressionThreshold }} ({{ 'admin.suppressedLabel' | t }})

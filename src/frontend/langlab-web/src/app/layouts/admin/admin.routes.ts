@@ -121,7 +121,7 @@ import { AdminShell } from './admin-shell';
                 <ul class="space-y-2 text-xs font-semibold">
                   @for (cohort of data.cefrDistribution; track cohort.levelCode) {
                     <li class="flex items-center justify-between">
-                      <span>CEFR {{ cohort.levelCode }}</span>
+                      <span>{{ cohort.levelCode }}</span>
                       @if (cohort.suppressed) {
                         <span class="text-[var(--color-text-muted)] italic">&lt; {{ data.suppressionThreshold }}</span>
                       } @else {

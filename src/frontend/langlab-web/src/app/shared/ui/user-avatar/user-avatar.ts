@@ -5,7 +5,7 @@ import { Component, computed, input } from '@angular/core';
   template: `
     <span
       [class]="sizeClasses()"
-      class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#6C5CE7] to-[#F5A623] font-bold text-white shadow-xs select-none"
+      class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#C84B24] to-[#EAB308] font-bold text-white shadow-xs select-none"
       aria-hidden="true"
     >
       {{ initials() }}
