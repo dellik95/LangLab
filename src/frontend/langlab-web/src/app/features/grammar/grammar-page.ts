@@ -9,12 +9,35 @@ import {
   Wave5LearningApiService,
 } from '../../core/learning/wave5-learning-api.service';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
-import { UiAlert, UiBadge, UiButton, UiHint, UiIcon, UiSpeakButton, UiStateBox } from '../../shared/ui';
+import {
+  UiAlert,
+  UiBadge,
+  UiButton,
+  UiHint,
+  UiIcon,
+  UiInteractiveText,
+  UiSelect,
+  UiSelectOption,
+  UiSpeakButton,
+  UiStateBox,
+} from '../../shared/ui';
 import { GrammarTopic, SPANISH_GRAMMAR_TOPICS } from './grammar-topics.data';
 
 @Component({
   selector: 'll-grammar-page',
-  imports: [RouterLink, TranslatePipe, UiAlert, UiBadge, UiButton, UiHint, UiIcon, UiSpeakButton, UiStateBox],
+  imports: [
+    RouterLink,
+    TranslatePipe,
+    UiAlert,
+    UiBadge,
+    UiButton,
+    UiHint,
+    UiIcon,
+    UiInteractiveText,
+    UiSelect,
+    UiSpeakButton,
+    UiStateBox,
+  ],
   templateUrl: './grammar-page.html',
 })
 export class GrammarPage implements OnInit {
@@ -44,6 +67,15 @@ export class GrammarPage implements OnInit {
 
   protected readonly isEnglish = computed(() => this.i18n.locale() === 'en');
   protected readonly useApiMode = computed(() => this.dbTopics().length > 0);
+  protected readonly categoryOptions = computed<readonly UiSelectOption[]>(() =>
+    this.categories.map((cat) => ({
+      value: cat,
+      label:
+        cat === 'ALL'
+          ? this.i18n.translate('grammar.allCategories')
+          : this.i18n.translate(`grammar.cat_${cat}`),
+    })),
+  );
 
   protected readonly filteredDbTopics = computed<readonly GrammarTopicSummaryDto[]>(() => {
     const lvl = this.selectedLevel();

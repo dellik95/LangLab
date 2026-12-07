@@ -98,19 +98,38 @@ describe('VocabularyPage', () => {
 
     expect((fixture.nativeElement.textContent as string)).toContain('la ciudad');
 
+    // Uses styled ll-select instead of native <select>
+    expect(fixture.nativeElement.querySelectorAll('select').length).toBe(0);
+    expect(fixture.nativeElement.querySelectorAll('ll-select').length).toBeGreaterThanOrEqual(2);
+
     const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
     tabs[1].click();
     fixture.detectChanges();
 
     expect((fixture.nativeElement.textContent as string)).toContain('FSRS-5');
 
-    // Flip with Space key -> reveals 4 FSRS-5 rating buttons
-    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }));
+    // Clicking the card surface flips it without requiring a separate button
+    const flipSurface = fixture.nativeElement.querySelector('.ll-flip-scene[role="button"]') as HTMLElement | null;
+    expect(flipSurface).toBeTruthy();
+    expect(flipSurface!.getAttribute('aria-pressed')).toBe('false');
+    flipSurface!.click();
     fixture.detectChanges();
 
+    expect(flipSurface!.getAttribute('aria-pressed')).toBe('true');
     const html = fixture.nativeElement.textContent as string;
     expect(html).toContain('місто');
     expect(html).toContain('7 дн.');
+
+    // Dragging across text (>5px) does NOT flip the card back
+    flipSurface!.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 100, clientY: 100 }));
+    flipSurface!.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 180, clientY: 100 }));
+    fixture.detectChanges();
+    expect(flipSurface!.getAttribute('aria-pressed')).toBe('true');
+
+    // Flip back with Space key
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }));
+    fixture.detectChanges();
+    expect(flipSurface!.getAttribute('aria-pressed')).toBe('false');
   });
 
   it('hides SRS flashcards tab and skips due-reviews API call for Free users', async () => {
@@ -191,28 +210,38 @@ describe('VocabularyPage', () => {
     addBtn!.click();
     fixture.detectChanges();
 
-    // Level select must not be present in the add-word form
-    expect(fixture.nativeElement.querySelector('#vocab-level')).toBeNull();
-    expect(fixture.nativeElement.querySelector('#vocab-lemma')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('#vocab-translation')).not.toBeNull();
+    // Opens inside a modal dialog with styled ll-select (no native <select>)
+    const modal = fixture.nativeElement.querySelector('[role="dialog"][aria-modal="true"]') as HTMLElement | null;
+    expect(modal).toBeTruthy();
+    expect(modal!.querySelectorAll('select').length).toBe(0);
+    expect(modal!.querySelector('ll-select')).toBeTruthy();
 
-    const lemmaInput = fixture.nativeElement.querySelector('#vocab-lemma') as HTMLInputElement;
+    // Level select must not be present in the add-word modal
+    expect(modal!.querySelector('#vocab-level')).toBeNull();
+    expect(modal!.querySelector('#vocab-lemma')).not.toBeNull();
+    expect(modal!.querySelector('#vocab-translation')).not.toBeNull();
+
+    const lemmaInput = modal!.querySelector('#vocab-lemma') as HTMLInputElement;
     lemmaInput.value = 'el libro';
     lemmaInput.dispatchEvent(new Event('input'));
 
-    const trInput = fixture.nativeElement.querySelector('#vocab-translation') as HTMLInputElement;
+    const trInput = modal!.querySelector('#vocab-translation') as HTMLInputElement;
     trInput.value = 'книга';
     trInput.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    const form = modal!.querySelector('form') as HTMLFormElement;
     form.dispatchEvent(new Event('submit'));
     await fixture.whenStable();
 
+    // Saves cleanly with empty optional fields (topic, partOfSpeech, example)
     expect(savedPayload).toEqual(
       expect.objectContaining({
         lemma: 'el libro',
         translation: 'книга',
+        example: null,
+        topic: null,
+        partOfSpeech: null,
         sourceType: 'Manual',
       }),
     );

@@ -44,8 +44,8 @@ describe('UiInteractiveText (#122 Tap-to-Translate & Save)', () => {
     fixture.detectChanges();
 
     const wordButtons = Array.from(
-      fixture.nativeElement.querySelectorAll('button[lang="es"]'),
-    ) as HTMLButtonElement[];
+      fixture.nativeElement.querySelectorAll('[role="button"][lang="es"]'),
+    ) as HTMLElement[];
     const ciudadBtn = wordButtons.find((b) => b.textContent?.trim() === 'ciudad');
     expect(ciudadBtn).toBeTruthy();
 
@@ -99,8 +99,8 @@ describe('UiInteractiveText (#122 Tap-to-Translate & Save)', () => {
     fixture.detectChanges();
 
     const wordButtons = Array.from(
-      fixture.nativeElement.querySelectorAll('button[lang="es"]'),
-    ) as HTMLButtonElement[];
+      fixture.nativeElement.querySelectorAll('[role="button"][lang="es"]'),
+    ) as HTMLElement[];
     const ciudadBtn = wordButtons.find((b) => b.textContent?.trim() === 'ciudad');
     expect(ciudadBtn).toBeTruthy();
 
@@ -121,5 +121,15 @@ describe('UiInteractiveText (#122 Tap-to-Translate & Save)', () => {
       x: 140,
       y: 220,
     });
+  });
+
+  it('recognizes Spanish phrases vs Ukrainian prose and preserves multi-word phrase punctuation', () => {
+    const service = new WordContextMenuService();
+
+    expect(service.isTargetLanguageText('¿Cómo está usted?', 'es')).toBe(true);
+    expect(service.isTargetLanguageText('Que tengas un buen día', 'es')).toBe(true);
+    expect(service.isTargetLanguageText('Обидві колонки передають ту саму думку.', 'es')).toBe(false);
+    expect(service.cleanWord('  ¿Cómo está usted?  ')).toBe('¿Cómo está usted?');
+    expect(service.cleanWord('«hablo»,')).toBe('hablo');
   });
 });
