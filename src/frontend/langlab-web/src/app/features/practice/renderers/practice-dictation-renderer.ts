@@ -84,12 +84,10 @@ export class PracticeDictationRenderer implements OnDestroy {
   protected readonly transcriptText = signal<string | null>(null);
 
   private activeAudio: HTMLAudioElement | null = null;
-  private cachedBlobUrl: string | null = null;
   private cachedItemId: string | null = null;
 
   ngOnDestroy(): void {
     this.stopAudio();
-    this.revokeBlob();
   }
 
   protected async playAudio(speed: 1 | 0.75): Promise<void> {
@@ -100,7 +98,7 @@ export class PracticeDictationRenderer implements OnDestroy {
 
     const itemId = this.sessionItemId();
     if (this.cachedItemId !== itemId) {
-      this.revokeBlob();
+      this.transcriptText.set(null);
       this.cachedItemId = itemId;
     }
 
@@ -108,33 +106,21 @@ export class PracticeDictationRenderer implements OnDestroy {
     this.audioFallbackNotice.set(false);
 
     try {
-      if (!this.cachedBlobUrl) {
-        const blob = await firstValueFrom(
-          this.practiceApi.getDictationAudio(this.sessionId(), itemId),
-        );
-        if (blob && blob.size > 0) {
-          this.cachedBlobUrl = URL.createObjectURL(blob);
-        }
-      }
-
-      if (this.cachedBlobUrl) {
-        const audio = new Audio(this.cachedBlobUrl);
-        audio.playbackRate = speed;
-        this.activeAudio = audio;
-        this.playing.set(true);
-        audio.onended = () => {
-          this.playing.set(false);
-          this.activeAudio = null;
-        };
-        audio.onerror = () => {
-          this.playing.set(false);
-          this.activeAudio = null;
-        };
-        await audio.play();
-        return;
-      }
-
-      await this.fallbackSpeakOrTranscript(speed);
+      const playback = await firstValueFrom(this.practiceApi.getDictationAudio(this.sessionId(), itemId));
+      if (itemId !== this.sessionItemId()) return;
+      const audio = new Audio(playback.url);
+      audio.playbackRate = speed;
+      this.activeAudio = audio;
+      this.playing.set(true);
+      audio.onended = () => {
+        this.playing.set(false);
+        this.activeAudio = null;
+      };
+      audio.onerror = () => {
+        this.playing.set(false);
+        this.activeAudio = null;
+      };
+      await audio.play();
     } catch {
       await this.fallbackSpeakOrTranscript(speed);
     } finally {
@@ -188,10 +174,4 @@ export class PracticeDictationRenderer implements OnDestroy {
     this.playing.set(false);
   }
 
-  private revokeBlob(): void {
-    if (this.cachedBlobUrl) {
-      URL.revokeObjectURL(this.cachedBlobUrl);
-      this.cachedBlobUrl = null;
-    }
-  }
 }

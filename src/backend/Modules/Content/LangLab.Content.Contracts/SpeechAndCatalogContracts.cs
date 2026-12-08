@@ -5,14 +5,24 @@ public sealed record CachedSpeechAudioDto(
     string ContentType,
     byte[] AudioData);
 
+public sealed record SpeechPlaybackUrl(Uri Url, DateTimeOffset ExpiresAt);
+
+public interface ISpeechBlobStore
+{
+    Task<int?> FindSizeAsync(string hash, CancellationToken ct);
+    Task UploadAsync(string hash, byte[] audio, CancellationToken ct);
+    Task<SpeechPlaybackUrl> GetPlaybackUrlAsync(string hash, CancellationToken ct);
+}
+
 public sealed record SaveSpeechAudioCommand(
     string ContentHash,
     string Language,
     string Voice,
     string NormalizedText,
     string ContentType,
-    byte[] AudioData,
-    string Provider);
+    int ByteSize,
+    string Provider,
+    string? ExistingHash);
 
 public sealed record LexemeAudioSourceDto(
     Guid LexemeId,

@@ -43,6 +43,7 @@ public static class DependencyInjection
         services.AddContentApplication();
         services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
         services.AddScoped<IPrivatePracticeSessionLauncher, PrivatePracticeSessionLauncher>();
+        services.AddSingleton<ISpeechBlobStore, AzureSpeechBlobStore>();
         services.AddScoped<ISpeechAudioCacheStore, EfSpeechAudioCacheStore>();
         services.AddScoped<IPublishedLessonCatalogReader, PublishedLessonCatalogReader>();
         services.AddScoped<IAdminContentRepository, AdminContentRepository>();

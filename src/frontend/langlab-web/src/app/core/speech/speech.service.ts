@@ -21,14 +21,19 @@ interface SpeechVoicesApiResponse {
 
 const DEFAULT_RATE: SpeechSpeed = 1;
 const SLOW_RATE: SpeechSpeed = 0.75;
-const MAX_BLOB_CACHE_ENTRIES = 120;
+export interface SpeechPlaybackUrl {
+  readonly url: string;
+  readonly expiresAt: string;
+}
+
+const MAX_URL_CACHE_ENTRIES = 120;
 
 @Service()
 export class SpeechService {
   private readonly http = inject(HttpClient);
   private readonly apiBaseUrl = inject(API_BASE_URL);
 
-  private readonly audioCache = new Map<string, string>();
+  private readonly audioCache = new Map<string, SpeechPlaybackUrl>();
   private activeAudio: HTMLAudioElement | null = null;
   private voicesLoadedFromServer = false;
   private playGeneration = 0;
@@ -178,41 +183,19 @@ export class SpeechService {
       this.isSpeaking.set(true);
       this.speakingText.set(text);
 
-      let blobUrl = this.audioCache.get(cacheKey);
-      if (!blobUrl) {
-        const blob = await firstValueFrom(
-          this.http.post(
-            buildApiUrl(this.apiBaseUrl, API_ROUTES.speechSynthesize),
-            { text, language, voice },
-            { responseType: 'blob' },
-          ),
-        );
-        if (this.playGeneration !== generation) {
-          return true;
+      let playback = this.audioCache.get(cacheKey);
+      if (!playback || Date.parse(playback.expiresAt) <= Date.now() + 30_000) {
+        playback = await firstValueFrom(this.http.post<SpeechPlaybackUrl>(
+          buildApiUrl(this.apiBaseUrl, API_ROUTES.speechSynthesize), { text, language, voice },
+        ));
+        if (this.playGeneration !== generation) return true;
+        if (this.audioCache.size >= MAX_URL_CACHE_ENTRIES) {
+          const oldest = this.audioCache.keys().next().value;
+          if (oldest) this.audioCache.delete(oldest);
         }
-        if (!blob || blob.size === 0) {
-          this.isSpeaking.set(false);
-          this.speakingText.set(null);
-          return false;
-        }
-
-        if (this.audioCache.size >= MAX_BLOB_CACHE_ENTRIES) {
-          const oldestKey = this.audioCache.keys().next().value;
-          if (oldestKey) {
-            URL.revokeObjectURL(this.audioCache.get(oldestKey)!);
-            this.audioCache.delete(oldestKey);
-          }
-        }
-
-        blobUrl = URL.createObjectURL(blob);
-        this.audioCache.set(cacheKey, blobUrl);
+        this.audioCache.set(cacheKey, playback);
       }
-
-      if (this.playGeneration !== generation) {
-        return true;
-      }
-
-      const audio = new Audio(blobUrl);
+      const audio = new Audio(playback.url);
       audio.playbackRate = this.rate();
       this.activeAudio = audio;
 
@@ -225,6 +208,7 @@ export class SpeechService {
       };
 
       audio.onerror = () => {
+        this.audioCache.delete(cacheKey);
         if (this.activeAudio === audio) {
           this.activeAudio = null;
           this.isSpeaking.set(false);
