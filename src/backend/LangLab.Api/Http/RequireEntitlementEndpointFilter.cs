@@ -1,6 +1,6 @@
 using LangLab.Api.Constants;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Authorization;
+using LangLab.Identity.Contracts.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
 
 namespace LangLab.Api.Http;

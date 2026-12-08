@@ -3,6 +3,7 @@ using Azure.Identity;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using Azure.Storage.Sas;
+using LangLab.Content.Application.Speech;
 using LangLab.Content.Contracts;
 using Microsoft.Extensions.Configuration;
 

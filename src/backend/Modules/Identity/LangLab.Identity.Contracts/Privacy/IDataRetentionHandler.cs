@@ -1,4 +1,4 @@
-namespace LangLab.BuildingBlocks.Application.Privacy;
+namespace LangLab.Identity.Contracts.Privacy;
 
 public sealed class DataRetentionPolicyOptions
 {

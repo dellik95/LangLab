@@ -79,6 +79,48 @@ public sealed class ModularMonolithArchitectureTests
     }
 
     [Fact]
+    public void ModuleProjects_ReferenceOtherModulesOnlyThroughTheirContracts()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root is not null && !Directory.Exists(Path.Combine(root.FullName, "src", "backend", "Modules")))
+            root = root.Parent;
+        Assert.NotNull(root);
+        var modules = Path.Combine(root.FullName, "src", "backend", "Modules");
+        foreach (var module in Directory.GetDirectories(modules))
+        {
+            foreach (var project in Directory.GetFiles(module, "*.csproj", SearchOption.AllDirectories))
+            {
+                if (project.EndsWith(".Tests.csproj", StringComparison.Ordinal))
+                    continue;
+
+                var references = System.Xml.Linq.XDocument.Load(project).Descendants("ProjectReference");
+                foreach (var reference in references)
+                {
+                    var include = ((string)reference.Attribute("Include")!).Replace('\\', Path.DirectorySeparatorChar);
+                    var target = Path.GetFullPath(include, Path.GetDirectoryName(project)!);
+                    var relative = Path.GetRelativePath(modules, target).Split(Path.DirectorySeparatorChar);
+                    if (relative[0] == ".." || relative[0] == Path.GetFileName(module))
+                        continue;
+
+                    Assert.Equal($"LangLab.{relative[0]}.Contracts.csproj", Path.GetFileName(target));
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void ApplicationHandlers_BelongToAFeatureNamespace()
+    {
+        foreach (var assembly in ApplicationAssemblies)
+        {
+            var misplaced = assembly.GetTypes().Where(type => type.IsClass &&
+                type.Name.EndsWith("Handler", StringComparison.Ordinal) &&
+                type.Namespace == assembly.GetName().Name);
+            Assert.Empty(misplaced);
+        }
+    }
+
+    [Fact]
     public void HttpEndpoints_ShouldNotDependOnInfrastructure()
     {
         var result = Types.InAssembly(typeof(Program).Assembly)

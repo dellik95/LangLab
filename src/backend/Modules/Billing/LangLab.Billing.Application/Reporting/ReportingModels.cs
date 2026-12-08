@@ -1,0 +1,19 @@
+namespace LangLab.Billing.Application;
+
+public sealed record BillingPlanDto(
+    Guid Id,
+    string Code,
+    string Name,
+    string Currency,
+    int MonthlyPriceCents,
+    int AnnualPriceCents,
+    IReadOnlyList<string> Features,
+    int DisplayOrder);
+
+public sealed record AdminBillingOverviewDto(
+    IReadOnlyList<BillingPlanDto> Plans,
+    IReadOnlyList<SubscriptionDto> RecentSubscriptions,
+    IReadOnlyList<InvoiceDto> RecentInvoices,
+    int TotalActiveSubscriptions,
+    long TotalPaidRevenueCents,
+    string PaymentProvider);

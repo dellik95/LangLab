@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
-using LangLab.Content.Contracts;
+using LangLab.Content.Application.Speech;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;

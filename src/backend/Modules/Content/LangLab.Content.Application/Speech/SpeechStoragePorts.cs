@@ -1,11 +1,11 @@
-namespace LangLab.Content.Contracts;
+using LangLab.Content.Contracts;
+
+namespace LangLab.Content.Application.Speech;
 
 public sealed record CachedSpeechAudioDto(
     string ContentHash,
     string ContentType,
     byte[] AudioData);
-
-public sealed record SpeechPlaybackUrl(Uri Url, DateTimeOffset ExpiresAt);
 
 public interface ISpeechBlobStore
 {
@@ -45,24 +45,4 @@ public interface ISpeechCatalogReader
 {
     Task<CourseAudioPrewarmSourceDto?> GetCoursePrewarmSourceAsync(Guid courseId, CancellationToken cancellationToken = default);
     Task<LexemeAudioSourceDto?> GetLexemeAudioSourceAsync(Guid lexemeId, CancellationToken cancellationToken = default);
-}
-
-public sealed record PublishedLessonRefDto(
-    Guid LessonId,
-    Guid CourseId,
-    string CourseSlug,
-    string CourseTitle,
-    string LessonTitle,
-    string LevelCode,
-    int EstimatedMinutes);
-
-/// <summary>
-/// Cross-module read-only contract allowing AI Study Planner (#43) to validate generated
-/// lesson references strictly against published courses and lessons.
-/// </summary>
-public interface IPublishedLessonCatalogReader
-{
-    Task<IReadOnlyList<PublishedLessonRefDto>> GetPublishedLessonsAsync(
-        string targetLanguage,
-        CancellationToken cancellationToken = default);
 }

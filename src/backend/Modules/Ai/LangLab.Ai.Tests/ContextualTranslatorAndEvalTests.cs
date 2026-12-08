@@ -1,4 +1,4 @@
-using LangLab.BuildingBlocks.Application.Authorization;
+using LangLab.Identity.Contracts.Authorization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LangLab.Ai.Application.Gateway;

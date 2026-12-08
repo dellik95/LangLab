@@ -3,7 +3,7 @@ using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Authorization;
+using LangLab.Identity.Contracts.Authorization;
 using LangLab.Identity.Application.PasswordRecovery;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Sessions;
