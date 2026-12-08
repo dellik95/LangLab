@@ -1,3 +1,8 @@
+using LangLab.Content.Application.Vocabulary.LearningPaths;
+using LangLab.Content.Application.Vocabulary.Lexemes;
+using LangLab.Content.Application.Vocabulary.Lookup;
+using LangLab.Content.Application.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Vocabulary.Reviews;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
@@ -40,57 +45,58 @@ public sealed class VocabularyAndLearningPathTests
 
         var repo = new InMemoryVocabularyRepo([]);
         var progressRepo = new StubProgressRepo();
-        var handler = new VocabularyHandler(
-            repo,
-            LanguageNormalizerRegistry.CreateDefault(),
-            new StudentProgressHandler(progressRepo, clock),
-            clock);
+        var dictionary = new PersonalDictionaryHandler(repo, clock);
+        var catalog = new LexemeCatalogHandler(repo, LanguageNormalizerRegistry.CreateDefault());
+        var reviews = new VocabularyReviewHandler(repo, new StudentProgressHandler(progressRepo, clock), clock);
 
         // Admin lexeme creation prevents duplicates by (targetLanguage, normalizedLemma, partOfSpeech)
-        var lex1 = Assert.IsType<AdminLexemeDto>((await handler.CreateAdminLexemeAsync(
+        var lex1 = Assert.IsType<AdminLexemeDto>((await catalog.CreateAdminLexemeAsync(
             new CreateAdminLexemeRequest("es", "la ciudad", "noun", "A1", "місто", "city"))).Value);
-        var dupLex = Assert.IsType<DomainFailure>((await handler.CreateAdminLexemeAsync(
+        var dupLex = Assert.IsType<DomainFailure>((await catalog.CreateAdminLexemeAsync(
             new CreateAdminLexemeRequest("es", "  LA   CIUDAD ", "noun", "A1", "місто", "city"))).Value);
         Assert.IsType<ConflictFailure>(dupLex.Value);
 
         // Save lexeme to User A's dictionary twice -> idempotent single UserWord
-        var word1 = Assert.IsType<UserWordDto>((await handler.SaveWordAsync(
+        var word1 = Assert.IsType<UserWordDto>((await dictionary.SaveWordAsync(
             userA, new SaveUserWordRequest(LexemeId: lex1.Id), "es", "uk")).Value);
-        var word1Again = Assert.IsType<UserWordDto>((await handler.SaveWordAsync(
+        var word1Again = Assert.IsType<UserWordDto>((await dictionary.SaveWordAsync(
             userA, new SaveUserWordRequest(LexemeId: lex1.Id), "es", "uk")).Value);
         Assert.Equal(word1.Id, word1Again.Id);
 
         // User B cannot edit or delete User A's word
-        var forbiddenPatch = Assert.IsType<DomainFailure>((await handler.PatchWordAsync(
+        var forbiddenPatch = Assert.IsType<DomainFailure>((await dictionary.PatchWordAsync(
             userB, word1.Id, new PatchUserWordRequest(Translation: "hacked"))).Value);
         Assert.IsType<ForbiddenFailure>(forbiddenPatch.Value);
 
-        var forbiddenDelete = Assert.IsType<DomainFailure>((await handler.DeleteWordAsync(userB, word1.Id)).Value);
+        var forbiddenDelete = Assert.IsType<DomainFailure>((await dictionary.DeleteWordAsync(userB, word1.Id)).Value);
         Assert.IsType<ForbiddenFailure>(forbiddenDelete.Value);
 
         // Due queue contains word1 right now
-        var dueBefore = await handler.GetDueReviewsAsync(userA, "es");
+        var dueBefore = await reviews.GetDueReviewsAsync(userA, "es");
         Assert.Single(dueBefore.Cards);
 
+        var missingRequestId = await reviews.RateCardAsync(userA, word1.Id, new RateReviewCardRequest(" ", SrsRating.Easy));
+        Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(missingRequestId.Value).Value);
+
         // Rate word1 Easy -> moves DueAtUtc 7 days into the future
-        var rated = Assert.IsType<RateReviewCardResponse>((await handler.RateCardAsync(
+        var rated = Assert.IsType<RateReviewCardResponse>((await reviews.RateCardAsync(
             userA, word1.Id, new RateReviewCardRequest("req-srs-1", SrsRating.Easy))).Value);
         Assert.False(rated.DuplicateRequest);
         Assert.True(rated.NewIntervalDays >= 7.0);
 
         // Duplicate requestId returns identical result without re-scheduling
-        var ratedDup = Assert.IsType<RateReviewCardResponse>((await handler.RateCardAsync(
+        var ratedDup = Assert.IsType<RateReviewCardResponse>((await reviews.RateCardAsync(
             userA, word1.Id, new RateReviewCardRequest("req-srs-1", SrsRating.Again))).Value);
         Assert.True(ratedDup.DuplicateRequest);
         Assert.Equal(SrsRating.Easy, ratedDup.Rating);
 
         // Future DueAt card no longer appears in today's due queue
-        var dueAfter = await handler.GetDueReviewsAsync(userA, "es");
+        var dueAfter = await reviews.GetDueReviewsAsync(userA, "es");
         Assert.Empty(dueAfter.Cards);
 
         // Complete SRS session -> awards +10 XP idempotently
         var prefs = new StudentLearningPreferences("Europe/Kyiv", "es", 15);
-        var srsDone = await handler.CompleteSrsSessionAsync(userA, new CompleteSrsSessionRequest("sess-1", 1, 45), prefs);
+        var srsDone = await reviews.CompleteSrsSessionAsync(userA, new CompleteSrsSessionRequest("sess-1", 1, 45), prefs);
         Assert.Equal(XpRulesV1.SrsSessionCompletedXp, srsDone.XpAwarded);
     }
 
@@ -101,13 +107,9 @@ public sealed class VocabularyAndLearningPathTests
         var now = new DateTimeOffset(2026, 6, 1, 12, 0, 0, TimeSpan.Zero);
         var clock = new FixedTimeProvider(now);
         var repo = new InMemoryVocabularyRepo([]);
-        var handler = new VocabularyHandler(
-            repo,
-            LanguageNormalizerRegistry.CreateDefault(),
-            new StudentProgressHandler(new StubProgressRepo(), clock),
-            clock);
+        var dictionary = new PersonalDictionaryHandler(repo, clock);
 
-        var outcome = await handler.SaveWordAsync(
+        var outcome = await dictionary.SaveWordAsync(
             userId,
             new SaveUserWordRequest(
                 TargetLanguage: "es",
@@ -141,7 +143,7 @@ public sealed class VocabularyAndLearningPathTests
         public override DateTimeOffset GetUtcNow() => utcNow;
     }
 
-    private sealed class InMemoryVocabularyRepo(List<Course> courses) : IVocabularyRepository
+    private sealed class InMemoryVocabularyRepo(List<Course> courses) : IVocabularyReviewRepository, ILexemeLookupRepository, ILexemeCatalogRepository, IPersonalDictionaryRepository, ILearningPathRepository
     {
         public List<CourseEnrollment> Enrollments { get; } = [];
         public List<Lexeme> Lexemes { get; } = [];

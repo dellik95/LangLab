@@ -22,7 +22,7 @@ public sealed class ContextualTranslatorHandler(
     ITranslationStore store,
     IAiRepository repository,
     IAiGatewayOptions options,
-    IClock clock)
+    IClock clock) : IContextualTranslator
 {
     public static bool IsLanguageCode(string? code) =>
         code is { Length: >= 2 and <= AiLimits.LanguageCodeMaxLength } &&

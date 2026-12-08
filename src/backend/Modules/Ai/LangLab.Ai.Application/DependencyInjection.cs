@@ -1,3 +1,7 @@
+using LangLab.Ai.Application.Roleplay.Sessions;
+using LangLab.Ai.Application.Roleplay.Summary;
+using LangLab.Ai.Application.Roleplay.Turns;
+using LangLab.Content.Contracts;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Admin;
 using LangLab.Ai.Application.CourseArchitect;
@@ -24,13 +28,19 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddAiApplication(this IServiceCollection services)
     {
+        services.AddScoped<IPlacementAssessor, OnboardingPlacementAssessor>();
+        services.AddScoped<TranslationAdministrationHandler>();
+        services.AddScoped<KnowledgeReindexHandler>();
         services.AddSingleton<PromptTemplateRenderer>();
         services.AddSingleton<IAiContentModerator, RuleBasedAiContentModerator>();
         services.AddScoped<IAgentRunner, AgentRunner>();
         services.AddScoped<ContextualTranslatorHandler>();
+        services.AddScoped<IContextualTranslator>(sp => sp.GetRequiredService<ContextualTranslatorHandler>());
         services.AddScoped<AiTutorHandler>();
         services.AddScoped<ExerciseGeneratorHandler>();
-        services.AddScoped<AiRoleplayHandler>();
+        services.AddScoped<RoleplaySessionsHandler>();
+        services.AddScoped<RoleplayTurnHandler>();
+        services.AddScoped<RoleplaySummaryHandler>();
         services.AddScoped<AiWritingReviewHandler>();
         services.AddScoped<AiStudyPlanHandler>();
         services.AddScoped<AiSpeakingHandler>();

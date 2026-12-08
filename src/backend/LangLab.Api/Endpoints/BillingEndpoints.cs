@@ -1,3 +1,8 @@
+using LangLab.Billing.Application.Checkout;
+using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Application.Subscriptions;
+using LangLab.Billing.Application.Invoices;
+using LangLab.Billing.Application.Reporting;
 using System.Security.Claims;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
@@ -25,12 +30,12 @@ public static class BillingEndpoints
 
     public static IEndpointRouteBuilder MapBillingEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapGet(StatusRoute, (BillingHandler handler) => Results.Ok(handler.GetBillingStatus()))
+        app.MapGet(StatusRoute, (CheckoutHandler handler) => Results.Ok(handler.GetBillingStatus()))
         .AllowAnonymous()
         .WithName("GetBillingStatus")
         .WithTags(ApiTags.Billing);
 
-        app.MapGet(PlansRoute, async (BillingHandler handler, CancellationToken ct) =>
+        app.MapGet(PlansRoute, async (BillingOverviewHandler handler, CancellationToken ct) =>
         {
             var plans = await handler.GetPlansAsync(ct);
             return Results.Ok(plans);
@@ -43,7 +48,7 @@ public static class BillingEndpoints
             CreateCheckoutRequest request,
             ICurrentUser currentUser,
             ClaimsPrincipal principal,
-            BillingHandler handler,
+            CheckoutHandler handler,
             IConfiguration configuration,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -65,7 +70,7 @@ public static class BillingEndpoints
         app.MapPost(CompleteDevCheckoutRoute, async (
             CompleteDevCheckoutRequest request,
             ICurrentUser currentUser,
-            BillingHandler handler,
+            CheckoutHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -79,7 +84,7 @@ public static class BillingEndpoints
 
         app.MapPost(PortalRoute, async (
             ICurrentUser currentUser,
-            BillingHandler handler,
+            SubscriptionHandler handler,
             IConfiguration configuration,
             CancellationToken ct) =>
         {
@@ -95,7 +100,7 @@ public static class BillingEndpoints
         app.MapPost(WebhooksRoute, async (
             string provider,
             HttpRequest request,
-            BillingHandler handler,
+            PaymentWebhookHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -112,7 +117,7 @@ public static class BillingEndpoints
 
         app.MapGet(MySubscriptionRoute, async (
             ICurrentUser currentUser,
-            BillingHandler handler,
+            SubscriptionHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
@@ -125,7 +130,7 @@ public static class BillingEndpoints
 
         app.MapPost(MySubscriptionCancelRoute, async (
             ICurrentUser currentUser,
-            BillingHandler handler,
+            SubscriptionHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -139,7 +144,7 @@ public static class BillingEndpoints
 
         app.MapPost(MySubscriptionResumeRoute, async (
             ICurrentUser currentUser,
-            BillingHandler handler,
+            SubscriptionHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -153,7 +158,7 @@ public static class BillingEndpoints
 
         app.MapGet(MyInvoicesRoute, async (
             ICurrentUser currentUser,
-            BillingHandler handler,
+            InvoiceHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
@@ -168,7 +173,7 @@ public static class BillingEndpoints
             Guid id,
             ICurrentUser currentUser,
             ClaimsPrincipal principal,
-            BillingHandler handler,
+            InvoiceHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -183,7 +188,7 @@ public static class BillingEndpoints
         .WithTags(ApiTags.Billing);
 
         app.MapGet(AdminBillingOverviewRoute, async (
-            BillingHandler handler,
+            BillingOverviewHandler handler,
             CancellationToken ct) =>
         {
             var overview = await handler.GetAdminOverviewAsync(ct);
@@ -195,7 +200,7 @@ public static class BillingEndpoints
 
         app.MapPost(AdminBillingRefundRoute, async (
             Guid id,
-            BillingHandler handler,
+            InvoiceHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {

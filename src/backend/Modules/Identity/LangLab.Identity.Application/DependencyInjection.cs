@@ -1,3 +1,5 @@
+using LangLab.Identity.Application.Security.ExternalLogins;
+using LangLab.Identity.Application.Security.Mfa;
 using FluentValidation;
 using LangLab.Identity.Application.AdminUsers;
 using LangLab.Identity.Application.PasswordRecovery;
@@ -16,6 +18,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddIdentityApplication(this IServiceCollection services)
     {
+        services.AddScoped<LangLab.Identity.Application.Privacy.PrivacyDataRequestService>();
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
         services.AddScoped<RegisterUserHandler>();
         services.AddScoped<VerifyEmailHandler>();
@@ -30,8 +33,9 @@ public static class DependencyInjection
         services.AddScoped<AdminUsersHandler>();
         services.AddScoped<ProfileHandler>();
         services.AddScoped<RemindersHandler>();
-        services.AddScoped<MfaAndExternalLoginHandler>();
-        services.AddScoped<IMfaChallengeIssuer>(sp => sp.GetRequiredService<MfaAndExternalLoginHandler>());
+        services.AddScoped<MfaHandler>();
+        services.AddScoped<ExternalLoginHandler>();
+        services.AddScoped<IMfaChallengeIssuer>(sp => sp.GetRequiredService<MfaHandler>());
         services.AddScoped<SystemOpsHandler>();
         return services;
     }

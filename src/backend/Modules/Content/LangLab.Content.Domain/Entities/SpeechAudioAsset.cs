@@ -21,6 +21,14 @@ public sealed class SpeechAudioAsset
 
     private SpeechAudioAsset() { }
 
+    public void RecordBlob(string hash, int byteSize, DateTimeOffset now)
+    {
+        ContentHash = hash;
+        ByteSize = byteSize;
+        AudioData = [];
+        UpdatedAtUtc = now;
+    }
+
     public static SpeechAudioAsset Create(
         string contentHash,
         string language,
