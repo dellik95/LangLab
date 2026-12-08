@@ -13,7 +13,7 @@
     <div class="flex items-center gap-1.5 sm:gap-2">
       <ng-content select="[mobileTopBarExtra]" />
       <ll-theme-switcher />
-      <ll-locale-switcher />
+      <ll-locale-switcher class="hidden min-[400px]:block" />
       <button
         type="button"
         [attr.aria-expanded]="drawerOpen()"
@@ -61,6 +61,8 @@
           <ll-icon name="x" [size]="17" />
         </button>
       </div>
+
+      <ll-locale-switcher class="block min-[400px]:hidden" />
 
       <!-- Primary Navigation Slot -->
       <nav [attr.aria-label]="navAriaLabel()" class="space-y-4" (click)="closeDrawer()">

@@ -1,8 +1,9 @@
-using System.Text.Json;
+using System.Security.Cryptography;
+using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Contracts;
+using LangLab.Api.Http;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Ai.Application.Abstractions;
-using LangLab.Ai.Application.Prompts;
-using LangLab.Ai.Application.Safety;
-using LangLab.Ai.Domain.Constants;
 using LangLab.Api.Constants;
 using LangLab.Api.Middleware;
 using LangLab.Content.Domain.Enums;
@@ -142,7 +143,9 @@ public static class PublicDemoEndpoints
 
         app.MapPost(GuestTranslateRoute, async (
             PublicDemoTranslateRequest request,
-            IAiChatProvider aiProvider,
+            ContextualTranslatorHandler translator,
+            ICurrentUser user,
+            HttpContext http,
             IAiContentModerator moderator,
             CancellationToken ct) =>
         {
@@ -162,55 +165,47 @@ public static class PublicDemoEndpoints
                 return Results.BadRequest(new { detail = modDecision.UserFriendlyMessage ?? "Input blocked by safety moderation." });
             }
 
-            try
-            {
-                var systemPrompt = PromptInjectionGuard.BuildIsolatedSystemPrompt(
-                    $"You are LangLab guest demo translator. Translate from {src} to {tgt}. Write a 1-sentence explanation strictly in {locale}. Return JSON with keys: translation, explanation.");
-                var userPrompt = PromptInjectionGuard.WrapUntrustedUserInput(
-                    "Guest demo phrase",
-                    text,
-                    $"Direction: {src} -> {tgt}\nInstruction locale for all explanations: {locale}");
-
-                var aiResponse = await aiProvider.CompleteStructuredAsync<JsonElement>(
-                    new AiProviderRequest(
-                        AiAgentKeys.Translator,
-                        "gpt-4.1-nano",
-                        systemPrompt,
-                        userPrompt,
-                        $"guest-{Guid.NewGuid():N}"[..16],
-                        locale,
-                        [],
-                        0.2f,
-                        250,
-                        RequireJsonObject: true),
-                    ct);
-
-                using var doc = JsonDocument.Parse(aiResponse.RawContent);
-                var root = doc.RootElement;
-                if (root.TryGetProperty("data", out var inner) && inner.ValueKind == JsonValueKind.Object)
-                {
-                    root = inner;
-                }
-
-                var translation = root.TryGetProperty("translation", out var tr) ? tr.GetString() ?? text : text;
-                var explanation = root.TryGetProperty("explanation", out var ex) ? ex.GetString() ?? string.Empty : string.Empty;
-
-                return Results.Ok(new PublicDemoTranslateResponse(translation, explanation, src, tgt));
-            }
-            catch
-            {
-                var fallbackExplanation = locale == "uk"
-                    ? "Створіть безкоштовний акаунт LangLab для повного AI-розбору граматики та контекстних прикладів."
-                    : "Create a free LangLab account for full AI grammar breakdowns and contextual examples.";
-                return Results.Ok(new PublicDemoTranslateResponse($"[{tgt.ToUpperInvariant()}] {text}", fallbackExplanation, src, tgt));
-            }
+            var owner = user.UserId ?? GuestOwner(http);
+            var outcome = await translator.TranslateAsync(owner, new TranslateTextRequest(src, tgt, text, "A1",
+                InstructionLocale: locale), ApiOutcomeMapper.ResolveTraceId(http), ct);
+            http.Response.Headers.CacheControl = "private, no-store";
+            return outcome.ToHttpResult(http, result => Results.Ok(new PublicDemoTranslateResponse(result.Translation,
+                result.Explanation, result.SourceLanguage, result.TargetLanguage)));
         })
         .AllowAnonymous()
         .RequireRateLimiting(RateLimitPolicies.PublicDemo)
         .WithName("PublicDemoTranslate")
         .WithTags(ApiTags.PublicDemo);
 
+        app.MapDelete(GuestTranslateRoute, async (HttpContext http, LangLab.Ai.Infrastructure.Persistence.AiDbContext db, CancellationToken ct) =>
+        {
+            if (http.Request.Cookies.ContainsKey(GuestCookie))
+            {
+                var owner = GuestOwner(http);
+                await db.TranslationEntries.Where(x => x.UserId == owner).ExecuteDeleteAsync(ct);
+                http.Response.Cookies.Delete(GuestCookie, new CookieOptions { Path = GuestTranslateRoute });
+            }
+            return Results.NoContent();
+        }).AllowAnonymous().RequireRateLimiting(RateLimitPolicies.PublicDemo).WithTags(ApiTags.PublicDemo);
+
         return app;
+    }
+
+    // Only the browser holds the random capability. Database and audit IDs cannot be replayed as cookies.
+    private const string GuestCookie = "langlab.demo.translation";
+
+    private static Guid GuestOwner(HttpContext http)
+    {
+        if (!http.Request.Cookies.TryGetValue(GuestCookie, out var token) || token.Length != 64 || !token.All(Uri.IsHexDigit))
+        {
+            token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+            http.Response.Cookies.Append(GuestCookie, token, new CookieOptions
+            {
+                HttpOnly = true, Secure = http.Request.IsHttps, SameSite = SameSiteMode.Strict, Path = GuestTranslateRoute,
+                MaxAge = TimeSpan.FromDays(180)
+            });
+        }
+        return new Guid(SHA256.HashData(Convert.FromHexString(token)).AsSpan(0, 16));
     }
 
     private static string NormalizeLanguageSlugOrCode(string raw) => raw.Trim().ToLowerInvariant() switch

@@ -196,7 +196,7 @@ public static class PracticeEndpoints
                 return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
             }
 
-            httpContext.Response.Headers.CacheControl = "private, max-age=86400";
+            httpContext.Response.Headers.CacheControl = "private, no-cache";
             return Results.File(audioBytes, SpeechSynthesisService.ContentType);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

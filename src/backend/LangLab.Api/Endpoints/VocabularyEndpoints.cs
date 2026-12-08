@@ -8,12 +8,14 @@ using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary;
 using LangLab.Identity.Contracts;
-using Microsoft.Extensions.Caching.Memory;
+using LangLab.BuildingBlocks.Domain.Outcomes;
 
 namespace LangLab.Api.Endpoints;
 
 public static class VocabularyEndpoints
 {
+    public sealed record LookupRequest(string? Language, string? Term, string? Context, Guid? LessonId, string? Locale);
+
     public const string EnrollmentsRoute = "/api/me/enrollments";
     public const string LearningPathRoute = "/api/me/learning-path";
     public const string CoursePathRoute = "/api/me/courses/{id:guid}/path";
@@ -143,17 +145,13 @@ public static class VocabularyEndpoints
 
         // --- Tap-to-Translate & Save Instant Lexeme Lookup (#122 [UX01]) ---
 
-        app.MapGet(LexemeLookupRoute, async (
-            string? language,
-            string? term,
-            string? context,
-            Guid? lessonId,
-            string? locale,
+        app.MapPost(LexemeLookupRoute, async (
+            LookupRequest request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
             VocabularyHandler vocabHandler,
             ContextualTranslatorHandler aiTranslator,
-            IMemoryCache memoryCache,
+            LangLab.Content.Application.Catalog.ILessonPlayerRepository lessons,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -162,6 +160,8 @@ public static class VocabularyEndpoints
                 return Results.Unauthorized();
             }
 
+            var (language, term, context, lessonId, locale) = request;
+            httpContext.Response.Headers.CacheControl = "private, no-store";
             var cleanedTerm = (term ?? string.Empty).Trim();
             if (string.IsNullOrWhiteSpace(cleanedTerm) || cleanedTerm.Length > 160)
             {
@@ -173,6 +173,15 @@ public static class VocabularyEndpoints
             var instructionLocale = !string.IsNullOrWhiteSpace(locale) && (locale.Equals("uk", StringComparison.OrdinalIgnoreCase) || locale.Equals("en", StringComparison.OrdinalIgnoreCase))
                 ? locale.Trim().ToLowerInvariant()
                 : ResolveLocale(httpContext);
+
+            var publishedCourse = lessonId.HasValue ? await lessons.FindPublishedCourseContainingLessonAsync(lessonId.Value, ct) : null;
+            var lesson = publishedCourse?.Modules.SelectMany(m => m.Lessons).FirstOrDefault(l => l.Id == lessonId);
+            if (lesson is null) lessonId = null;
+            var excerpt = string.IsNullOrWhiteSpace(context) ? cleanedTerm : context.Trim();
+            var publicText = lesson?.IsDemoPreview == true && publishedCourse!.TargetLanguage.Value == targetLang
+                && excerpt.Contains(cleanedTerm, StringComparison.Ordinal)
+                && new[] { lesson.TheoryText, lesson.ExamplesText, lesson.Title, lesson.Summary }
+                    .Any(field => field?.Contains(excerpt, StringComparison.Ordinal) == true);
 
             // 1. Instant local Lexeme / LessonLexeme / Personal Dictionary lookup (<100ms)
             var localHit = await vocabHandler.LookupLexemeAsync(
@@ -189,25 +198,6 @@ public static class VocabularyEndpoints
                 return Results.Ok(localHit);
             }
 
-            // 2. Server cache check for prior AI contextual lookup
-            var normalizedContextKey = (context ?? string.Empty).Trim();
-            if (normalizedContextKey.Length > 140)
-            {
-                normalizedContextKey = normalizedContextKey[..140];
-            }
-            var cacheKey = $"lexeme-lookup:{targetLang}:{instructionLocale}:{cleanedTerm.ToLowerInvariant()}:{normalizedContextKey.ToLowerInvariant()}";
-
-            if (memoryCache.TryGetValue<LexemeLookupDto>(cacheKey, out var cached) && cached is not null)
-            {
-                var savedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, cleanedTerm, ct);
-                return Results.Ok(cached with
-                {
-                    Source = "AiCached",
-                    SavedUserWordId = savedId
-                });
-            }
-
-            // 3. Contextual AI Translator fallback (#39) + 24h server cache
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
             var aiOutcome = await aiTranslator.TranslateAsync(
                 userId,
@@ -215,12 +205,12 @@ public static class VocabularyEndpoints
                     SourceLanguage: targetLang,
                     TargetLanguage: instructionLocale,
                     Text: cleanedTerm,
-                    LevelCode: "A1",
+                    LevelCode: userContext.LevelCode,
                     Context: string.IsNullOrWhiteSpace(context) ? null : context.Trim(),
                     InstructionLocale: instructionLocale,
-                    RequestId: $"lookup-{targetLang}-{instructionLocale}-{cleanedTerm.ToLowerInvariant()}-{Guid.NewGuid():N}"),
+                    RequestId: Guid.NewGuid().ToString("N")),
                 traceId,
-                ct);
+                ct, publishedLessonText: publicText);
 
             if (aiOutcome.Value is TranslationResultDto aiResult)
             {
@@ -240,29 +230,14 @@ public static class VocabularyEndpoints
                     PronunciationIpa: null,
                     GrammarNote: firstBreakdown?.GrammarNote ?? aiResult.Explanation,
                     ContextExample: !string.IsNullOrWhiteSpace(context) ? context.Trim() : aiResult.Examples.FirstOrDefault() ?? cleanedTerm,
-                    Source: "AiLive",
+                    Source: aiResult.Provider,
                     LexemeId: null,
                     SavedUserWordId: savedId);
 
-                memoryCache.Set(cacheKey, dto with { SavedUserWordId = null }, TimeSpan.FromHours(24));
                 return Results.Ok(dto);
             }
 
-            // Graceful fallback when AI quota is exhausted
-            var fallbackSavedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, cleanedTerm, ct);
-            return Results.Ok(new LexemeLookupDto(
-                Term: cleanedTerm,
-                Lemma: cleanedTerm,
-                TargetLanguage: targetLang,
-                Translation: cleanedTerm,
-                PartOfSpeech: cleanedTerm.Contains(' ', StringComparison.Ordinal) ? "phrase" : "word",
-                LevelCode: "A1",
-                PronunciationIpa: null,
-                GrammarNote: null,
-                ContextExample: !string.IsNullOrWhiteSpace(context) ? context.Trim() : cleanedTerm,
-                Source: "Fallback",
-                LexemeId: null,
-                SavedUserWordId: fallbackSavedId));
+            return ((DomainFailure)aiOutcome.Value!).ToProblemResult(httpContext);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .RequireEntitlement(EntitlementKeys.VocabTapTranslate)

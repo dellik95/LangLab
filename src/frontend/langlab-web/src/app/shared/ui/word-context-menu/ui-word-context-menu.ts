@@ -1,10 +1,10 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, effect, ElementRef, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { ENTITLEMENT_KEYS, SessionStore } from '../../../core/session/session.store';
+import { SessionStore } from '../../../core/session/session.store';
 import { SpeechService } from '../../../core/speech/speech.service';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
 import { LexemeLookupDto, WordLookupService } from '../../../core/vocabulary/word-lookup.service';
@@ -23,7 +23,7 @@ const VIEWPORT_PADDING_PX = 12;
     '(document:mousedown)': 'onDocumentMouseDown($event)',
     '(window:scroll)': 'onScroll()',
   },
-  imports: [TranslatePipe, UiBadge, UiIcon],
+  imports: [RouterLink, TranslatePipe, UiBadge, UiIcon],
   template: `
     @if (menu(); as m) {
       <div
@@ -125,7 +125,7 @@ const VIEWPORT_PADDING_PX = 12;
               </button>
             </div>
           </form>
-        } @else {
+        } @else if (authenticated()) {
           <button
             type="button"
             role="menuitem"
@@ -145,17 +145,16 @@ const VIEWPORT_PADDING_PX = 12;
         }
 
         <div class="border-t border-[var(--color-border)] pt-1 space-y-0.5">
-          @if (canOpenTranslator()) {
-            <button
-              type="button"
-              role="menuitem"
-              (click)="onOpenInTranslator()"
-              class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
-            >
-              <ll-icon name="globe" [size]="14" class="text-[var(--color-primary)]" />
-              <span>{{ 'ux.openInTranslatorMenu' | t }}</span>
-            </button>
-          }
+          <a
+            routerLink="/app/ai/translator"
+            [queryParams]="translatorParams()"
+            role="menuitem"
+            (click)="close()"
+            class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
+          >
+            <ll-icon name="globe" [size]="14" class="text-[var(--color-primary)]" />
+            <span>{{ 'ux.openInTranslatorMenu' | t }}</span>
+          </a>
 
           @if (speechSupported()) {
             <button
@@ -194,16 +193,19 @@ export class UiWordContextMenu {
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly sessionStore = inject(SessionStore);
   private readonly speech = inject(SpeechService);
-  private readonly router = inject(Router);
   private readonly i18n = inject(I18nStore);
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly document = inject(DOCUMENT);
 
   protected readonly menu = this.menuService.state;
   protected readonly speechSupported = this.speech.supported;
-  protected readonly canOpenTranslator = computed(() =>
-    this.sessionStore.hasEntitlement(ENTITLEMENT_KEYS.aiTranslator),
-  );
+  protected readonly authenticated = this.sessionStore.isAuthenticated;
+  protected readonly translatorParams = computed(() => {
+    const current = this.menu();
+    const from = current?.targetLanguage.split('-')[0] || 'es';
+    const locale = this.i18n.locale() === 'en' ? 'en' : 'uk';
+    return { text: current?.word, from, to: from === locale ? 'es' : locale };
+  });
 
   protected readonly lookingUp = signal(false);
   protected readonly saving = signal(false);
@@ -344,19 +346,6 @@ export class UiWordContextMenu {
     } finally {
       this.saving.set(false);
     }
-  }
-
-  protected onOpenInTranslator(): void {
-    const current = this.menu();
-    if (!current) return;
-    const text = current.word.trim();
-    const uiLang = this.i18n.locale() === 'en' ? 'en' : 'uk';
-    const from = current.targetLanguage.split('-')[0] || 'es';
-    const to = from === uiLang ? 'es' : uiLang;
-    this.close();
-    void this.router.navigate(['/app/ai-translator'], {
-      queryParams: { text, from, to },
-    });
   }
 
   protected onSpeak(): void {

@@ -12,6 +12,7 @@ Provisions LangLab `dev`, `staging`, and `prod` cloud resources in **Azure `west
 | **Key Vault (Standard)** | RBAC-only, soft-delete 90d, purge protection in `prod` | **~$0.05** |
 | **Storage Account (`Standard_LRS`)** | StorageV2, private blobs, soft-delete + prod versioning | **~$0.10–$0.50** |
 | **Azure Monitor SLO Alerts** | Email Action Group + 4 Scheduled Query Rules (5xx, p95, readiness, queue) | **~$0.50–$1.50** |
+| **Azure AI Translator** | Single-service TextTranslation F0 in the owning stack (dev by default) | **2 million characters/month included** |
 | **Azure OpenAI EU (`swedencentral`)** | `gpt-4.1-nano` pay-per-token (zero idle cost) | **Pay-per-use** |
 
 **Total baseline idle/low-traffic cost:** **~$0.50–$2.00 / month** per environment.
@@ -50,3 +51,5 @@ To opt in to Azure Cache for Redis or Azure Container Registry later:
 pulumi config set langlab:enableRedis true --stack prod
 pulumi config set langlab:enableAcr true --stack prod
 ```
+
+Translation provider setup, shared F0 accounts, Google credentials, migrations and live checks are documented in the [translation module runbook](../../docs/architecture/translations.md).

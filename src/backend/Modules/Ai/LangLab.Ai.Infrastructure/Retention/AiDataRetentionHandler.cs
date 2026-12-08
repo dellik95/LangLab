@@ -20,7 +20,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
 
         // 1. Purge translation history older than 180 days (#117)
         var oldTranslations = await dbContext.TranslationEntries
-            .Where(t => t.CreatedAtUtc < translationCutoff)
+            .Where(t => t.IdentityKey == null && t.CreatedAtUtc < translationCutoff)
             .OrderBy(t => t.CreatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);
@@ -130,6 +130,10 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
                 t.LevelCode,
                 t.SourceText,
                 t.TranslatedText,
+                t.Context,
+                t.ExplanationJson,
+                t.Provider,
+                t.UpdatedAtUtc,
                 t.CreatedAtUtc
             })
             .ToListAsync(cancellationToken);

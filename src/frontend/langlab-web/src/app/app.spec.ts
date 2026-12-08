@@ -1,8 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { App } from './app';
+import { WordContextMenuService } from './shared/ui/word-context-menu/word-context-menu.service';
 import { routes } from './app.routes';
 import { IDENTITY_ROLES, SessionStore } from './core/session/session.store';
 
@@ -51,6 +53,25 @@ describe('App Shell Routing & Guards (#58, #68)', () => {
     // Non-admin attempting /admin is redirected back to /app
     await harness.navigateByUrl('/admin');
     expect(harness.routeNativeElement?.querySelector('ll-student-dashboard-page')).toBeTruthy();
+  });
+
+  it('opens the internal translator with the selected Spanish word', async () => {
+    TestBed.inject(SessionStore).setSession({
+      accessToken: 'jwt-student', expiresAtUtc: '2099-01-01T00:00:00Z',
+      user: { id: 'u1', email: 'student@langlab.eu', displayName: 'Student',
+        roles: [IDENTITY_ROLES.student], uiLocale: 'uk', activeTargetLanguage: 'es', onboardingCompleted: true },
+    });
+    const fixture = TestBed.createComponent(App);
+    const menu = TestBed.inject(WordContextMenuService);
+    menu.open({ word: 'perro', targetLanguage: 'es', contextSentence: 'perro', lessonId: null, x: 10, y: 10 });
+    fixture.detectChanges();
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('[role="menu"] a');
+    expect(link.getAttribute('href')).toBe('/app/ai/translator?text=perro&from=es&to=uk');
+    link.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(TestBed.inject(Router).url).toBe('/app/ai/translator?text=perro&from=es&to=uk');
+    expect(fixture.nativeElement.querySelector('ll-ai-translator-page textarea').value).toBe('perro');
   });
 
   it('opens admin shell for authenticated administrator', async () => {

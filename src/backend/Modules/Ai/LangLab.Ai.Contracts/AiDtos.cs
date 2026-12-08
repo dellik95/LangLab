@@ -39,7 +39,8 @@ public sealed record TranslationResultDto(
     string Model,
     string TraceId,
     bool FromIdempotentCache,
-    DateTimeOffset CreatedAtUtc);
+    DateTimeOffset CreatedAtUtc,
+    string Provider);
 
 public sealed record TranslationHistoryItemDto(
     Guid Id,
@@ -55,7 +56,10 @@ public sealed record TranslationHistoryItemDto(
     string UsageNote,
     IReadOnlyList<string> Examples,
     string TraceId,
-    DateTimeOffset CreatedAtUtc);
+    DateTimeOffset CreatedAtUtc,
+    string Provider,
+    string Model,
+    string PromptVersion);
 
 public sealed record SubmitAiReportRequest(
     string AgentKey,
@@ -475,3 +479,5 @@ public sealed record PlacementEvaluationResultDto(
     string Model,
     string TraceId,
     bool UsedAiEvaluation);
+
+public sealed record TranslationBatchItem(TranslationResultDto? Result, string? ErrorCode);
