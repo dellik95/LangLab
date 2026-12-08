@@ -1,3 +1,8 @@
+using LangLab.Content.Application.Vocabulary.LearningPaths;
+using LangLab.Content.Application.Vocabulary.Lexemes;
+using LangLab.Content.Application.Vocabulary.Lookup;
+using LangLab.Content.Application.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Vocabulary.Reviews;
 using LangLab.Content.Application.Speech;
 using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
@@ -62,7 +67,11 @@ public static class DependencyInjection
         services.AddScoped<IStudentProgressRepository, StudentProgressRepository>();
         services.AddScoped<IExerciseRepository, ExerciseRepository>();
         services.AddScoped<IMistakeRepository, MistakeRepository>();
-        services.AddScoped<IVocabularyRepository, VocabularyRepository>();
+        services.AddScoped<IVocabularyReviewRepository, VocabularyRepository>();
+        services.AddScoped<ILexemeLookupRepository, VocabularyRepository>();
+        services.AddScoped<ILexemeCatalogRepository, VocabularyRepository>();
+        services.AddScoped<IPersonalDictionaryRepository, VocabularyRepository>();
+        services.AddScoped<ILearningPathRepository, VocabularyRepository>();
         services.AddScoped<IGrammarRepository, GrammarRepository>();
         services.AddScoped<IGamificationRepository, GamificationRepository>();
         services.AddScoped<IPlacementRepository, PlacementRepository>();
