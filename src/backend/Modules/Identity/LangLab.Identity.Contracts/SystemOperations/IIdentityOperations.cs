@@ -10,13 +10,6 @@ public sealed record SystemAuditEntryDto(
     string TraceId,
     DateTimeOffset CreatedAtUtc);
 
-public sealed record CommunityProfile(string Email, string? DisplayName);
-
-public interface ICommunityProfileReader
-{
-    Task<CommunityProfile?> FindAsync(Guid userId, CancellationToken ct);
-}
-
 public interface IIdentityOperations
 {
     Task<bool> CanConnectAsync(CancellationToken ct);

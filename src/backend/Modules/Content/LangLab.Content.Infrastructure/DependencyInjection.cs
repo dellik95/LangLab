@@ -1,5 +1,5 @@
 using LangLab.Content.Application.Speech;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application;
 using LangLab.Content.Application.AdminCourses;

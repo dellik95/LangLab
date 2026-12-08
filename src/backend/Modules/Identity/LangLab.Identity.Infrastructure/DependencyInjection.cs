@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using System.Text;
-using LangLab.BuildingBlocks.Application.Authorization;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Authorization;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Application;
 using LangLab.Identity.Application.Abstractions;
