@@ -1,7 +1,7 @@
 using System.Text.Json;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Authorization;
+using LangLab.Identity.Contracts.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Identity.Application.AdminUsers;

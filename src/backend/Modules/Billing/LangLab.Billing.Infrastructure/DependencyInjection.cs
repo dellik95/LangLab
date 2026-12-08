@@ -1,9 +1,10 @@
 using LangLab.Billing.Application;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Infrastructure.Gateways;
+using LangLab.Billing.Infrastructure.Documents;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.Billing.Infrastructure.Retention;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -17,7 +18,9 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        services.AddScoped<LangLab.Billing.Contracts.IBillingAnalyticsReader, LangLab.Billing.Infrastructure.Persistence.BillingAnalyticsReader>();
         services.AddBillingApplication();
+        services.AddSingleton<IInvoicePdfRenderer, InvoicePdfRenderer>();
         services.Configure<BillingOptions>(configuration.GetSection(BillingOptions.SectionName));
         services.AddHttpClient("StripeApi");
 

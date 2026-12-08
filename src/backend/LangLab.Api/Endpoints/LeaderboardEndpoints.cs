@@ -2,8 +2,7 @@ using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Application.Leaderboards;
-using LangLab.Identity.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
 
@@ -18,15 +17,12 @@ public static class LeaderboardEndpoints
         app.MapGet(PreferenceRoute, async (
             string? targetLanguage,
             ICurrentUser currentUser,
-            IdentityDbContext identityDb,
+            ICommunityProfileReader profiles,
             LeaderboardsHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var displayName = await identityDb.UserProfiles.AsNoTracking()
-                .Where(p => p.UserId == userId)
-                .Select(p => p.DisplayName)
-                .SingleOrDefaultAsync(ct) ?? "Learner";
+            var displayName = (await profiles.FindAsync(userId, ct))?.DisplayName ?? "Learner";
             var pref = await handler.GetPreferenceAsync(userId, targetLanguage ?? "es", displayName, ct);
             return Results.Ok(pref);
         })

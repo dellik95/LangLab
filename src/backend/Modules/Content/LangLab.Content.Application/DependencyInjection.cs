@@ -1,3 +1,9 @@
+using LangLab.Content.Application.Vocabulary.LearningPaths;
+using LangLab.Content.Application.Vocabulary.Lexemes;
+using LangLab.Content.Application.Vocabulary.Lookup;
+using LangLab.Content.Application.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Vocabulary.Reviews;
+using LangLab.Content.Application.Speech;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
 using LangLab.Content.Application.Cms;
@@ -22,6 +28,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddContentApplication(this IServiceCollection services)
     {
+        services.AddScoped<SpeechSynthesisService>();
         services.AddSingleton<ITextNormalizer, SpanishTextNormalizer>();
         services.AddSingleton<LanguageNormalizerRegistry>();
         services.AddSingleton<ExerciseGradingService>();
@@ -36,7 +43,10 @@ public static class DependencyInjection
         services.AddScoped<PracticeSessionHandler>();
         services.AddScoped<SmartMistakesHandler>();
         services.AddScoped<LearningPathHandler>();
-        services.AddScoped<VocabularyHandler>();
+        services.AddScoped<LexemeLookupHandler>();
+        services.AddScoped<PersonalDictionaryHandler>();
+        services.AddScoped<VocabularyReviewHandler>();
+        services.AddScoped<LexemeCatalogHandler>();
         services.AddScoped<GrammarHandler>();
         services.AddScoped<GamificationHandler>();
         services.AddScoped<PlacementPersistenceHandler>();

@@ -8,14 +8,11 @@ using LangLab.Api.Health;
 using LangLab.Api.Hubs;
 using LangLab.Api.Middleware;
 using LangLab.Api.Notifications;
-using LangLab.Api.Privacy;
-using LangLab.Api.Speech;
 using LangLab.Api.Telemetry;
 using LangLab.Billing.Infrastructure;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure;
 using LangLab.Content.Infrastructure;
-using LangLab.Content.Application.Placement;
 using LangLab.Identity.Infrastructure;
 using LangLab.Identity.Infrastructure.Security;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -56,7 +53,6 @@ builder.Services.AddBuildingBlocksInfrastructure(configureOpenTelemetry: false);
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddContentModule(builder.Configuration);
 builder.Services.AddAiModule(builder.Configuration);
-builder.Services.AddScoped<IPlacementAssessor, OnboardingPlacementAssessor>();
 builder.Services.AddBillingModule(builder.Configuration);
 builder.Services.AddHostedService<ReminderDispatchHostedService>();
 
@@ -65,10 +61,9 @@ builder.Services.AddSignalR();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddLangLabRateLimiting(builder.Configuration);
-builder.Services.AddLangLabSpeech(builder.Configuration);
 builder.Services.AddLangLabTelemetry(builder.Configuration);
-builder.Services.AddScoped<PrivacyDataRequestService>();
 builder.Services.AddScoped<AdminAnalyticsService>();
+builder.Services.AddScoped<SystemOperationsReader>();
 
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseReadinessHealthCheck>(

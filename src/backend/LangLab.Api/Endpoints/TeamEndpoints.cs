@@ -3,8 +3,7 @@ using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Teams;
-using LangLab.Identity.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
 
@@ -33,25 +32,18 @@ public static class TeamEndpoints
         app.MapPost(TeamsRoute, async (
             CreateTeamRequest request,
             ICurrentUser currentUser,
-            IdentityDbContext identityDb,
+            ICommunityProfileReader profiles,
             TeamsHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var user = await identityDb.Users.AsNoTracking()
-                .Where(u => u.Id == userId)
-                .Select(u => new { u.Email })
-                .SingleOrDefaultAsync(ct);
-            var displayName = await identityDb.UserProfiles.AsNoTracking()
-                .Where(p => p.UserId == userId)
-                .Select(p => p.DisplayName)
-                .SingleOrDefaultAsync(ct);
+            var profile = await profiles.FindAsync(userId, ct);
 
             var outcome = await handler.CreateTeamAsync(
                 userId,
-                displayName ?? user?.Email ?? "Owner",
-                user?.Email ?? "owner@langlab.local",
+                profile?.DisplayName ?? profile?.Email ?? "Owner",
+                profile?.Email ?? "owner@langlab.local",
                 request,
                 ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{TeamsRoute}/{dto.Id}", dto));
@@ -79,25 +71,18 @@ public static class TeamEndpoints
         app.MapPost(AcceptInviteRoute, async (
             AcceptTeamInviteRequest request,
             ICurrentUser currentUser,
-            IdentityDbContext identityDb,
+            ICommunityProfileReader profiles,
             TeamsHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var user = await identityDb.Users.AsNoTracking()
-                .Where(u => u.Id == userId)
-                .Select(u => new { u.Email })
-                .SingleOrDefaultAsync(ct);
-            var displayName = await identityDb.UserProfiles.AsNoTracking()
-                .Where(p => p.UserId == userId)
-                .Select(p => p.DisplayName)
-                .SingleOrDefaultAsync(ct);
+            var profile = await profiles.FindAsync(userId, ct);
 
             var outcome = await handler.AcceptInviteAsync(
                 userId,
-                displayName ?? user?.Email ?? "Member",
-                user?.Email ?? "member@langlab.local",
+                profile?.DisplayName ?? profile?.Email ?? "Member",
+                profile?.Email ?? "member@langlab.local",
                 request,
                 ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);

@@ -1,13 +1,13 @@
+using LangLab.Identity.Contracts;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Authorization;
+using LangLab.Identity.Contracts.Authorization;
 using LangLab.Identity.Application.PasswordRecovery;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Application.Verification;
-using LangLab.Identity.Infrastructure.Security;
 
 namespace LangLab.Api.Endpoints;
 
@@ -28,7 +28,7 @@ public static class AuthEndpoints
     public static void AppendRefreshCookie(HttpContext httpContext, string rawToken, DateTimeOffset expiresAtUtc)
     {
         httpContext.Response.Cookies.Append(
-            JwtOptions.RefreshCookieName,
+            IdentitySessionProtocol.RefreshCookieName,
             rawToken,
             new CookieOptions
             {
@@ -43,7 +43,7 @@ public static class AuthEndpoints
     public static void ClearRefreshCookie(HttpContext httpContext)
     {
         httpContext.Response.Cookies.Delete(
-            JwtOptions.RefreshCookieName,
+            IdentitySessionProtocol.RefreshCookieName,
             new CookieOptions
             {
                 HttpOnly = true,
@@ -133,7 +133,7 @@ public static class AuthEndpoints
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var rawToken = httpContext.Request.Cookies[JwtOptions.RefreshCookieName];
+            var rawToken = httpContext.Request.Cookies[IdentitySessionProtocol.RefreshCookieName];
             var deviceInfo = httpContext.Request.Headers.UserAgent.ToString();
             var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
             var outcome = await handler.HandleAsync(rawToken, deviceInfo, ct, rawIp);
@@ -160,7 +160,7 @@ public static class AuthEndpoints
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var rawToken = httpContext.Request.Cookies[JwtOptions.RefreshCookieName];
+            var rawToken = httpContext.Request.Cookies[IdentitySessionProtocol.RefreshCookieName];
             await handler.HandleAsync(rawToken, ct);
             ClearRefreshCookie(httpContext);
             return Results.NoContent();

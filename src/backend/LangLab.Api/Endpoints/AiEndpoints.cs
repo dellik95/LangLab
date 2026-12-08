@@ -106,7 +106,7 @@ public static partial class AiEndpoints
         group.MapPost(TranslationsRoute + "/batch", async (TranslateTextRequest[] inputs, IUserLearningContextReader context,
             ContextualTranslatorHandler handler, HttpContext http, CancellationToken ct) =>
         {
-            if (inputs.Length is < 1 or > 50 || inputs.Any(x => x == null)) return Results.BadRequest();
+            if (!TranslateTextRequest.IsValidBatch(inputs)) return Results.BadRequest();
             var owner = http.GetRequiredUserId();
             if (inputs.Any(x => string.IsNullOrWhiteSpace(x.LevelCode)))
             {

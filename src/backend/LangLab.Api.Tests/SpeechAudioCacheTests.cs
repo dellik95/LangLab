@@ -1,5 +1,8 @@
 using System.Net;
-using LangLab.Api.Speech;
+using DotNet.Testcontainers.Builders;
+using LangLab.Content.Domain.Entities;
+using Microsoft.Extensions.Configuration;
+using LangLab.Content.Application.Speech;
 using LangLab.Content.Contracts;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Speech;
@@ -15,6 +18,20 @@ namespace LangLab.Api.Tests;
 
 public sealed class SpeechAudioCacheTests
 {
+    private sealed class MemoryBlobs : ISpeechBlobStore
+    {
+        private readonly Dictionary<string, byte[]> files = [];
+        public Task<int?> FindSizeAsync(string hash, CancellationToken ct) =>
+            Task.FromResult(files.TryGetValue(hash, out var bytes) ? (int?)bytes.Length : null);
+        public Task UploadAsync(string hash, byte[] audio, CancellationToken ct)
+        {
+            files.Add(hash, audio);
+            return Task.CompletedTask;
+        }
+        public Task<SpeechPlaybackUrl> GetPlaybackUrlAsync(string hash, CancellationToken ct) =>
+            Task.FromResult(new SpeechPlaybackUrl(new Uri($"https://storage.test/{hash}.mp3"), DateTimeOffset.UtcNow.AddMinutes(15)));
+    }
+
     private sealed class CountingTtsHttpHandler : HttpMessageHandler
     {
         private int calls;
@@ -72,7 +89,20 @@ public sealed class SpeechAudioCacheTests
     public async Task IndependentCaches_ShareOneSqlGeneration_AndReuseExistingProviderAudio()
     {
         await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
-        await sql.StartAsync();
+        var key = Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
+        await using var azurite = new ContainerBuilder("mcr.microsoft.com/azure-storage/azurite:3.35.0")
+            .WithEnvironment("AZURITE_ACCOUNTS", $"speechtests:{key}")
+            .WithPortBinding(10000, true)
+            .WithWaitStrategy(Wait.ForUnixContainer().UntilInternalTcpPortIsAvailable(10000))
+            .Build();
+        await Task.WhenAll(sql.StartAsync(), azurite.StartAsync());
+        var endpoint = $"http://{azurite.Hostname}:{azurite.GetMappedPublicPort(10000)}/speechtests";
+        var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:SpeechBlobs"] = $"DefaultEndpointsProtocol=http;AccountName=speechtests;AccountKey={key};BlobEndpoint={endpoint}"
+        }).Build();
+        var blobs = new AzureSpeechBlobStore(config);
+        using var player = new HttpClient();
         var dbOptions = new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(sql.GetConnectionString()).Options;
         await using var seed = new ContentDbContext(dbOptions);
         await seed.Database.MigrateAsync();
@@ -80,7 +110,8 @@ public sealed class SpeechAudioCacheTests
         var voice = SpeechOptions.DefaultPiperSpanishVoice;
         var legacyHash = SpeechSynthesisService.ComputeContentHash("es-ES", voice, "Hola");
         byte[] legacyAudio = [1, 2, 3];
-        await new EfSpeechAudioCacheStore(seed).SaveAsync(new(legacyHash, "es-ES", voice, "Hola", "audio/mpeg", legacyAudio, provider.ToString()));
+        seed.SpeechAudioAssets.Add(SpeechAudioAsset.Create(legacyHash, "es-ES", voice, "Hola", "audio/mpeg", legacyAudio, provider.ToString(), DateTimeOffset.UtcNow));
+        await seed.SaveChangesAsync();
 
         var handler = new CountingTtsHttpHandler();
         using var http = new HttpClient(handler);
@@ -89,9 +120,16 @@ public sealed class SpeechAudioCacheTests
             await using var db = new ContentDbContext(dbOptions);
             var options = Options.Create(new SpeechOptions { Provider = kind, Endpoint = "https://tts.local",
                 AzureRegion = "test", AzureKey = "test", DefaultSpanishVoice = voice });
-            var service = new SpeechSynthesisService(new SingleClientFactory(http), options, CreateFreshHybridCache(),
-                new EfSpeechAudioCacheStore(db), new StubLanguageRegistryReader(), NullLogger<SpeechSynthesisService>.Instance);
-            return await service.SynthesizeAsync(new(text, "es", voice));
+            var service = new SpeechSynthesisService(new SpeechAudioProvider(new SingleClientFactory(http), NullLogger<SpeechAudioProvider>.Instance), options, new SpeechAvailabilityCache(CreateFreshHybridCache()),
+                new EfSpeechAudioCacheStore(db), blobs, new StubLanguageRegistryReader(), new SpeechCatalogReader(db));
+            var playback = await service.SynthesizeAsync(new(text, "es", voice));
+            Assert.NotNull(playback);
+            Assert.Contains("sp=r", playback.Url.Query);
+            using var response = await player.GetAsync(playback.Url);
+            response.EnsureSuccessStatusCode();
+            Assert.Equal("audio/mpeg", response.Content.Headers.ContentType?.MediaType);
+            Assert.InRange(playback.ExpiresAt, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddMinutes(16));
+            return await response.Content.ReadAsByteArrayAsync();
         }
 
         Assert.Equal(legacyAudio, await ReadAsync("Hola", provider));
@@ -104,10 +142,11 @@ public sealed class SpeechAudioCacheTests
         Assert.Equal(differentProvider, await ReadAsync("Hola", SpeechProviderKind.AzureSpeech));
         Assert.Equal(2, handler.CallCount);
         Assert.Equal(3, await seed.SpeechAudioAssets.CountAsync());
+        Assert.All(await seed.SpeechAudioAssets.AsNoTracking().ToListAsync(), asset => Assert.Empty(asset.AudioData));
     }
 
     [Fact]
-    public async Task SynthesizeAsync_PersistsAudioInDb_SkipsTtsWhenTextUnchanged_AndResynthesizesOnlyWhenTextChanges()
+    public async Task UploadSurvivesMetadataFailure_AndPrewarmOnlySynthesizesNewText()
     {
         var dbOptions = new DbContextOptionsBuilder<ContentDbContext>()
             .UseInMemoryDatabase($"speech_cache_{Guid.NewGuid():N}")
@@ -126,15 +165,17 @@ public sealed class SpeechAudioCacheTests
         });
 
         var languageRegistry = new StubLanguageRegistryReader();
+        var blobs = new MemoryBlobs();
 
         // 1. First request synthesizes via TTS provider and persists to DB
         var svc1 = new SpeechSynthesisService(
-            clientFactory,
+            new SpeechAudioProvider(clientFactory, NullLogger<SpeechAudioProvider>.Instance),
             speechOptions,
-            CreateFreshHybridCache(),
+            new SpeechAvailabilityCache(CreateFreshHybridCache()),
             store,
+            blobs,
             languageRegistry,
-            NullLogger<SpeechSynthesisService>.Instance);
+            new SpeechCatalogReader(db));
 
         var bytes1 = await svc1.SynthesizeAsync(new SynthesizeSpeechRequest("Buenos días", "es-ES"));
         Assert.NotNull(bytes1);
@@ -153,21 +194,22 @@ public sealed class SpeechAudioCacheTests
             db.SavingChanges -= rejectWrite;
         }
         var retry = await svc1.SynthesizeAsync(new("Hasta luego", "es"));
-        Assert.NotEmpty(retry!);
-        Assert.Equal(3, httpHandler.CallCount);
+        Assert.NotNull(retry);
+        Assert.Equal(2, httpHandler.CallCount);
 
         // 2. Second request after a simulated restart (brand-new HybridCache!) hits DB with 0 TTS calls
         var svcAfterRestart = new SpeechSynthesisService(
-            clientFactory,
+            new SpeechAudioProvider(clientFactory, NullLogger<SpeechAudioProvider>.Instance),
             speechOptions,
-            CreateFreshHybridCache(),
+            new SpeechAvailabilityCache(CreateFreshHybridCache()),
             store,
+            blobs,
             languageRegistry,
-            NullLogger<SpeechSynthesisService>.Instance);
+            new SpeechCatalogReader(db));
 
         var bytes2 = await svcAfterRestart.SynthesizeAsync(new SynthesizeSpeechRequest("Buenos días", "es-ES"));
-        Assert.Equal(bytes1, bytes2);
-        Assert.Equal(3, httpHandler.CallCount); // Restored from SQL without another provider call.
+        Assert.Equal(bytes1!.Url, bytes2!.Url);
+        Assert.Equal(2, httpHandler.CallCount); // Restored from SQL without another provider call.
 
         // 3. Prewarm with 1 unchanged word + 1 changed/new word synthesizes ONLY the changed word
         var prewarm = await svcAfterRestart.PrewarmTextsAsync(["Buenos días", "Buenas noches"]);
@@ -175,7 +217,7 @@ public sealed class SpeechAudioCacheTests
         Assert.Equal(1, prewarm.AlreadyCached);
         Assert.Equal(1, prewarm.Synthesized);
         Assert.Equal(0, prewarm.Failed);
-        Assert.Equal(4, httpHandler.CallCount);
+        Assert.Equal(3, httpHandler.CallCount);
         Assert.Equal(3, await db.SpeechAudioAssets.CountAsync());
     }
 }

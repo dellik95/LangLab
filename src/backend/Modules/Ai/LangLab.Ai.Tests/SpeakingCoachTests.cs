@@ -9,7 +9,7 @@ using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Ai.Infrastructure.Retention;
 using LangLab.Ai.Infrastructure.Testing;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;

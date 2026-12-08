@@ -226,6 +226,13 @@ const storageAccount = new storage.StorageAccount("storage", {
   tags: commonTags,
 });
 
+new storage.BlobContainer("tts-audio", {
+  resourceGroupName: resourceGroup.name,
+  accountName: storageAccount.name,
+  containerName: "tts",
+  publicAccess: storage.PublicAccess.None,
+});
+
 // Data protection, PITR/LTR backups, least-privilege RBAC (Key Vault, Storage, OpenAI, ACR) & prod CanNotDelete locks (#91)
 const dataProtection = new LangLabDataProtection("data-protection", {
   environment,

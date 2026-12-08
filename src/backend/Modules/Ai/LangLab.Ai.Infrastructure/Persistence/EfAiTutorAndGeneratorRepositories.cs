@@ -1,3 +1,5 @@
+using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;

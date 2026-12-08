@@ -1,7 +1,9 @@
+using LangLab.Identity.Application.Security.ExternalLogins;
+using LangLab.Identity.Application.Security.Mfa;
 using System.Security.Claims;
 using System.Text;
-using LangLab.BuildingBlocks.Application.Authorization;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Authorization;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Application;
 using LangLab.Identity.Application.Abstractions;
@@ -34,6 +36,10 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddIdentityModule(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddScoped<LangLab.Identity.Application.Privacy.IPrivacyRequestRepository, LangLab.Identity.Infrastructure.Persistence.PrivacyRequestRepository>();
+        services.AddScoped<LangLab.Identity.Contracts.IIdentityAnalyticsReader, LangLab.Identity.Infrastructure.Persistence.IdentityAnalyticsReader>();
+        services.AddScoped<LangLab.Identity.Contracts.ICommunityProfileReader, LangLab.Identity.Infrastructure.Persistence.IdentityOperations>();
+        services.AddScoped<LangLab.Identity.Contracts.IIdentityOperations, LangLab.Identity.Infrastructure.Persistence.IdentityOperations>();
         services.AddIdentityApplication();
         services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
         services.Configure<PublicAppOptions>(configuration.GetSection(PublicAppOptions.SectionName));
@@ -123,7 +129,8 @@ public static class DependencyInjection
         services.AddScoped<IAdminUserRepository, AdminUserRepository>();
         services.AddScoped<IProfileRepository, ProfileRepository>();
         services.AddScoped<IRemindersRepository, RemindersRepository>();
-        services.AddScoped<IMfaSecurityRepository, EfMfaSecurityRepository>();
+        services.AddScoped<IMfaRepository, EfMfaSecurityRepository>();
+        services.AddScoped<IExternalLoginRepository, EfMfaSecurityRepository>();
         services.AddScoped<ISystemOpsRepository, EfSystemOpsRepository>();
         services.AddScoped<IUserBillingPlanSync, UserBillingPlanSyncService>();
         services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();

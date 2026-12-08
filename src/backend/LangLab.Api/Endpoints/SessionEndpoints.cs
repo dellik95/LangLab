@@ -4,7 +4,6 @@ using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Contracts;
-using LangLab.Identity.Infrastructure.Security;
 
 namespace LangLab.Api.Endpoints;
 
@@ -91,7 +90,7 @@ public static class SessionEndpoints
 
     private static Guid? ExtractSessionFamilyId(ClaimsPrincipal principal)
     {
-        var raw = principal.FindFirstValue(JwtOptions.SessionFamilyClaim);
+        var raw = principal.FindFirstValue(IdentitySessionProtocol.SessionFamilyClaim);
         return Guid.TryParse(raw, out var id) ? id : null;
     }
 }
