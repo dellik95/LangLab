@@ -30,7 +30,8 @@ public static class AiRagWorkflowEndpoints
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var hasPremium = (await entitlements.CheckAsync(userId, EntitlementKeys.CoursesAllLevels, ct)).IsAllowed;
-            var hits = await retrieval.SearchAsync(query, targetLanguage ?? "es", hasPremium, topK ?? 5, ct);
+            var hits = await retrieval.SearchAsync(query, targetLanguage ?? "es", hasPremium, topK ?? 5, ct,
+                useVectors: (await entitlements.CheckAsync(userId, EntitlementKeys.AiTutor, ct)).IsAllowed);
             return Results.Ok(hits);
         })
         .RequireAuthorization()
@@ -52,7 +53,9 @@ public static class AiRagWorkflowEndpoints
                 hasPremium,
                 request,
                 httpContext.TraceIdentifier,
-                ct);
+                ct,
+                allowGeneration: (await entitlements.CheckAsync(userId, EntitlementKeys.AiTutor, ct)).IsAllowed
+                    && (await entitlements.CheckAsync(userId, EntitlementKeys.AiExerciseGenerator, ct)).IsAllowed);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()

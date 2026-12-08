@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { SessionStore, ENTITLEMENT_KEYS } from '../../../core/session/session.store';
 import { RouterLink } from '@angular/router';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
@@ -20,15 +21,16 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../sh
           <div class="flex items-center gap-2">
             <ll-icon name="sparkles" [size]="18" class="text-[var(--color-primary)]" />
             <h3 class="text-sm font-extrabold text-[var(--color-text-primary)]">
-              {{ 'm4.ragWorkflowTitle' | t }}
+              {{ (searchOnly() ? 'm4.lessonSearch' : 'm4.ragWorkflowTitle') | t }}
             </h3>
           </div>
-          <ll-badge tone="primary">RAG · 2-Step Agent</ll-badge>
         </div>
 
+        @if (!searchOnly()) {
         <p class="text-xs text-[var(--color-text-secondary)]">
           {{ 'm4.ragWorkflowSubtitle' | t }}
         </p>
+        }
 
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex-1 min-w-[220px]">
@@ -47,7 +49,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../sh
             (clicked)="runWorkflow()"
           >
             <ll-icon name="rocket" [size]="14" />
-            {{ 'm4.ragRunWorkflowBtn' | t }}
+            {{ (searchOnly() ? 'm4.findLessons' : 'm4.ragRunWorkflowBtn') | t }}
           </ll-button>
         </div>
 
@@ -57,12 +59,14 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../sh
 
         @if (result(); as res) {
           <div class="space-y-3 pt-2 border-t border-[var(--color-border)]">
+            @if (res.status !== 'SearchOnly') {
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <ll-badge [tone]="res.status === 'Completed' ? 'success' : 'warning'" [dot]="true">{{ res.status }}</ll-badge>
               <ll-badge tone="neutral">Tokens: {{ res.totalTokensUsed }} / {{ res.budgetLimitTokens }}</ll-badge>
               <span class="font-mono text-[11px] text-[var(--color-text-muted)]">trace: {{ res.traceId }}</span>
             </div>
 
+            }
             @if (res.partialFailureNotice) {
               <ll-alert tone="warning" [message]="res.partialFailureNotice" />
             }
@@ -80,7 +84,9 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../sh
                       class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)]/40 px-2.5 py-1 text-xs font-semibold text-[var(--color-primary)] hover:underline"
                     >
                       <ll-icon name="book-open" [size]="12" />
-                      <span>{{ src.title }}</span>
+                      <span>{{ src.title }}
+                        @if (res.status === 'SearchOnly') { <span class="block text-xs font-normal">{{ src.excerpt }}</span> }
+                      </span>
                       <span class="text-[10px] opacity-75">({{ src.levelCode }})</span>
                     </a>
                   }
@@ -88,6 +94,8 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../sh
               </div>
             }
 
+            @if (res.status === 'SearchOnly' && !res.citedSources.length) { <p>{{ 'm4.noMatchingLessons' | t }}</p> }
+            @if (res.explanationReply) {
             <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3.5 space-y-1.5 text-xs sm:text-sm">
               <p class="font-semibold text-[var(--color-text-primary)]">{{ res.explanationReply }}</p>
               @if (res.detailedExplanation) {
@@ -95,6 +103,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../sh
               }
             </div>
 
+            }
             @if (res.generatedExercisesJob; as gen) {
               <div class="rounded-xl border border-[var(--color-success)]/30 bg-[var(--color-success-soft)]/30 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span class="font-bold text-[var(--color-text-primary)]">
@@ -112,6 +121,9 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../sh
   `,
 })
 export class AiRagWorkflowPanelComponent {
+  private readonly session = inject(SessionStore);
+  protected readonly searchOnly = computed(() => !this.session.hasEntitlement(ENTITLEMENT_KEYS.aiTutor)
+    || !this.session.hasEntitlement(ENTITLEMENT_KEYS.aiExerciseGenerator));
   private readonly api = inject(M4Wave10ApiService);
   private readonly i18n = inject(I18nStore);
 
@@ -128,7 +140,7 @@ export class AiRagWorkflowPanelComponent {
       const res = await firstValueFrom(
         this.api.runExplainAndPractice({
           topicQuery: this.topicQuery().trim(),
-          targetLanguage: 'es',
+          targetLanguage: this.session.user()?.activeTargetLanguage ?? 'es',
           instructionLocale: this.i18n.locale(),
           levelCode: 'A1',
           exerciseCount: 3,
