@@ -1,3 +1,5 @@
+using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Infrastructure.Translation;
 using LangLab.Ai.Application;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Retrieval;
@@ -33,6 +35,12 @@ public static class DependencyInjection
                 sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name))
             .AddLangLabInterceptors(sp));
 
+        services.AddScoped<ITranslationStore, TranslationStore>();
+        services.AddScoped<ITranslationProvider, AzureTranslationProvider>();
+        services.AddSingleton<Google.Apis.Auth.OAuth2.ITokenAccess, GoogleTranslationToken>();
+        services.AddScoped<ITranslationProvider, GoogleTranslationProvider>();
+        services.AddHttpClient("translation").RemoveAllLoggers()
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         services.AddScoped<IAiRepository, EfAiRepository>();
         services.AddScoped<IAdminAiRepository, EfAdminAiRepository>();
         services.AddScoped<IAiTutorRepository, EfAiTutorRepository>();
@@ -50,6 +58,9 @@ public static class DependencyInjection
 
         var useAzure = string.Equals(configuredOptions.Provider, "AzureOpenAI", StringComparison.OrdinalIgnoreCase)
             && !string.IsNullOrWhiteSpace(configuredOptions.AzureOpenAi.Endpoint);
+
+        if (useAzure || configuration.GetValue<bool>("Translation:AllowTestProvider"))
+            services.AddScoped<ITranslationProvider, AiTranslationProvider>();
 
         if (useAzure)
         {

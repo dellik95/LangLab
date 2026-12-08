@@ -1,3 +1,4 @@
+import * as cognitiveservices from "@pulumi/azure-native/cognitiveservices";
 import * as pulumi from "@pulumi/pulumi";
 import * as app from "@pulumi/azure-native/app";
 import * as applicationinsights from "@pulumi/azure-native/applicationinsights";
@@ -322,6 +323,53 @@ const apiEnv: inputTypes.app.EnvironmentVarArgs[] = [
   { name: "DataRetention__DataExportArchiveDays", value: "7" },
   { name: "DataRetention__SecurityAuditLogDays", value: "365" },
 ];
+
+// A stack may consume the F0 account provisioned by another LangLab stack.
+const sharedTranslator = config.getObject<{ name: string; resourceGroup: string; region: string }>("sharedTranslator");
+const provisionTranslator = config.getBoolean("enableTranslator") ?? (environment === "dev" && !sharedTranslator);
+if (provisionTranslator && sharedTranslator) {
+  throw new Error("Choose a shared Translator account or enableTranslator.");
+}
+if (provisionTranslator || sharedTranslator) {
+  const account = provisionTranslator ? new cognitiveservices.Account("translator", {
+    accountName: `tr-${namePrefix}`,
+    resourceGroupName: resourceGroup.name,
+    location,
+    kind: "TextTranslation",
+    sku: { name: "F0" },
+    properties: {},
+    tags: commonTags,
+  }) : undefined;
+  const keys = cognitiveservices.listAccountKeysOutput({
+    accountName: account?.name ?? sharedTranslator!.name,
+    resourceGroupName: sharedTranslator?.resourceGroup ?? resourceGroup.name,
+  });
+  const key = new keyvault.Secret("kv-secret-translator", {
+    resourceGroupName: resourceGroup.name,
+    vaultName: keyVault.name,
+    secretName: "translator-key",
+    properties: { value: pulumi.secret(keys.key1) },
+  });
+  apiSecrets.push({ name: "translator-key", keyVaultUrl: key.properties.secretUriWithVersion, identity: appIdentity.id });
+  apiEnv.push({ name: "Translation__Azure__Key", secretRef: "translator-key" },
+    { name: "Translation__Azure__Region", value: sharedTranslator?.region ?? location });
+}
+
+const googleProject = config.get("googleTranslationProject");
+if (googleProject) {
+  apiEnv.push({ name: "Translation__Google__Project", value: googleProject });
+  const googleKey = config.getSecret("googleTranslationServiceAccountJson");
+  if (googleKey) {
+    const secret = new keyvault.Secret("kv-secret-google-translation", {
+      resourceGroupName: resourceGroup.name,
+      vaultName: keyVault.name,
+      secretName: "google-translation-credentials",
+      properties: { value: googleKey },
+    });
+    apiSecrets.push({ name: "google-translation", keyVaultUrl: secret.properties.secretUriWithVersion, identity: appIdentity.id });
+    apiEnv.push({ name: "Translation__Google__ServiceAccountJson", secretRef: "google-translation" });
+  }
+}
 
 if (azureOpenAiEndpoint) {
   apiEnv.push({ name: "Ai__Provider", value: "AzureOpenAI" });

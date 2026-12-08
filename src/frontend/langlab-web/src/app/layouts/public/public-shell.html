@@ -10,7 +10,7 @@
     <div class="max-w-6xl mx-auto px-4 h-18 flex items-center justify-between gap-4">
       <ll-brand-logo link="/" (navigated)="closeMenu()" />
 
-      <nav [attr.aria-label]="'nav.home' | t" class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <nav [attr.aria-label]="'nav.home' | t" class="hidden lg:flex items-center gap-6 text-sm font-medium">
         <ll-link to="/" variant="nav" [exact]="true">{{ 'nav.home' | t }}</ll-link>
         <ll-link to="/" fragment="features" variant="nav">{{ 'nav.features' | t }}</ll-link>
         <ll-link to="/courses" variant="nav">{{ 'nav.courses' | t }}</ll-link>
@@ -19,7 +19,7 @@
         <ll-link to="/legal/privacy" variant="nav">{{ 'nav.about' | t }}</ll-link>
       </nav>
 
-      <div class="hidden md:flex items-center gap-2.5 text-sm font-medium">
+      <div class="hidden lg:flex items-center gap-2.5 text-sm font-medium">
         <ll-theme-switcher />
         <ll-locale-switcher />
         @if (session.isAuthenticated()) {
@@ -30,9 +30,9 @@
         }
       </div>
 
-      <div class="flex md:hidden items-center gap-2">
-        <ll-theme-switcher />
-        <ll-locale-switcher />
+      <div class="flex lg:hidden items-center gap-2">
+        <ll-theme-switcher class="hidden sm:block" />
+        <ll-locale-switcher class="hidden sm:block" />
         <button
           #menuToggleBtn
           type="button"
@@ -51,12 +51,17 @@
       <nav
         id="public-mobile-nav"
         [attr.aria-label]="'nav.menu' | t"
-        class="md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 flex flex-col gap-2 text-sm font-medium"
+        class="lg:hidden border-t border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 flex flex-col gap-2 text-sm font-medium"
       >
+        <div class="flex items-center gap-2 sm:hidden">
+          <ll-theme-switcher />
+          <ll-locale-switcher />
+        </div>
         <ll-link to="/" fragment="features" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.features' | t }}</ll-link>
         <ll-link to="/courses" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.courses' | t }}</ll-link>
         <ll-link to="/learn/spanish" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.tryDemo' | t }}</ll-link>
         <ll-link to="/pricing" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.pricing' | t }}</ll-link>
+        <ll-link to="/legal/privacy" variant="sidebar" (navigated)="closeMenu()">{{ 'nav.about' | t }}</ll-link>
         @if (session.isAuthenticated()) {
           <ll-link to="/app" variant="primary" [fullWidth]="true" (navigated)="closeMenu()">{{ 'nav.dashboard' | t }}</ll-link>
         } @else {

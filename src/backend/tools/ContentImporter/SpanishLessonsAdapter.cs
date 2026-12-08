@@ -662,7 +662,8 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                 .Where(t => t.Rows is { Count: > 0 })
                 .Select(t => new HandbookTable(
                     (t.Headers ?? []).Select(NormalizeNfc).ToList(),
-                    (t.Rows ?? []).Select(r => r.Select(NormalizeNfc).ToList()).ToList()))
+                    (t.Rows ?? []).Select(r => r.Select(NormalizeNfc).ToList()).ToList(),
+                    t.ReadingColumns))
                 .ToList();
 
             var examples = new List<HandbookExample>();
@@ -867,7 +868,8 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
 
     private sealed record HandbookTable(
         IReadOnlyList<string> Headers,
-        IReadOnlyList<IReadOnlyList<string>> Rows);
+        IReadOnlyList<IReadOnlyList<string>> Rows,
+        IReadOnlyList<int>? ReadingColumns);
 
     private sealed record HandbookExample(
         string Target,
@@ -1203,6 +1205,9 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
 
         [JsonPropertyName("rows")]
         public List<List<string>>? Rows { get; init; }
+
+        [JsonPropertyName("readingColumns")]
+        public List<int>? ReadingColumns { get; init; }
     }
 
     private sealed class QuizQuestionEntry

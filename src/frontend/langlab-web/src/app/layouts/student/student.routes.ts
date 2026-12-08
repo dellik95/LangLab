@@ -81,7 +81,6 @@ export const STUDENT_ROUTES: Routes = [
       },
       {
         path: APP_ROUTES.aiTranslator,
-        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTranslator)],
         loadComponent: () =>
           import('../../features/ai/ai-translator-page').then((m) => m.AiTranslatorPage),
       },

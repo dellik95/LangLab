@@ -311,9 +311,8 @@ public sealed class AgentRunner(
                 AiErrorCodes.ProviderUnavailable, traceId, clock.UtcNow, CancellationToken.None);
             RecordMetric(agent.AgentKey, agent.Model, provider.ProviderName, "provider_error", stopwatch.Elapsed.TotalMilliseconds, 0);
             logger.LogError(
-                ex,
-                "AI gateway provider error: agent={AgentKey} model={Model} durationMs={DurationMs} traceId={TraceId}",
-                agent.AgentKey, agent.Model, (int)stopwatch.ElapsedMilliseconds, traceId);
+                "AI gateway provider error: agent={AgentKey} model={Model} errorType={ErrorType} durationMs={DurationMs} traceId={TraceId}",
+                agent.AgentKey, agent.Model, ex.GetType().Name, (int)stopwatch.ElapsedMilliseconds, traceId);
             return new DomainFailure(new UnexpectedFailure(
                 AiErrorCodes.ProviderUnavailable,
                 renderedPrompt.Parameters.InstructionLocale == "uk"
