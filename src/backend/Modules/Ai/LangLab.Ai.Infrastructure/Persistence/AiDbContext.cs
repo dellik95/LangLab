@@ -131,7 +131,8 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength).IsRequired();
 
             entity.HasIndex(x => new { x.UserId, x.CreatedAtUtc });
-            entity.HasIndex(x => new { x.CreatedAtUtc, x.AgentKey, x.TargetLanguage });
+            entity.HasIndex(x => new { x.CreatedAtUtc, x.AgentKey, x.TargetLanguage })
+                .IncludeProperties(x => new { x.InputTokens, x.OutputTokens, x.DurationMs, x.CostUsd });
             entity.HasIndex(x => x.TraceId);
         });
 
@@ -400,6 +401,7 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.HasIndex(x => x.TraceId);
         });
 
+        modelBuilder.Entity<DeletionReceipt>().ToTable("DeletionReceipts").HasKey(x => x.Id);
         modelBuilder.ConfigureOutboxTables(AiSchema.Name);
     }
 }

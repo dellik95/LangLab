@@ -66,6 +66,7 @@ public static class PrivacyEndpoints
                 AuthEndpoints.ClearRefreshCookie(httpContext);
             }
 
+            if (kind == PrivacyResultKind.Accepted) return Results.Accepted($"{DataRequestsRoute}/{result.Id}", result);
             return statusCode == StatusCodes.Status201Created
                 ? Results.Created($"{DataRequestsRoute}/{result.Id}", result)
                 : Results.Ok(result);
@@ -73,6 +74,7 @@ public static class PrivacyEndpoints
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .WithName("CreateMyDataRequest")
         .WithTags(ApiTags.Profile)
+        .Produces<DataRequestDto>(StatusCodes.Status202Accepted)
         .Produces<DataRequestDto>(StatusCodes.Status201Created)
         .Produces<DataRequestDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status400BadRequest);
@@ -153,6 +155,7 @@ public static class PrivacyEndpoints
     private static int ToStatusCode(PrivacyResultKind kind) => kind switch
     {
         PrivacyResultKind.Completed => StatusCodes.Status200OK,
+        PrivacyResultKind.Accepted => StatusCodes.Status202Accepted,
         PrivacyResultKind.Created => StatusCodes.Status201Created,
         PrivacyResultKind.Missing => StatusCodes.Status404NotFound,
         PrivacyResultKind.Invalid => StatusCodes.Status400BadRequest,

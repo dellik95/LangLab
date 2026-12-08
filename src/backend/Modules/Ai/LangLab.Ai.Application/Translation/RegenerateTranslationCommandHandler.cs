@@ -9,7 +9,7 @@ namespace LangLab.Ai.Application.Translation;
 public sealed class RegenerateTranslationCommandHandler(TranslationRevisionEditor editor, GenerateTranslationCommandHandler generator, IClock clock)
 {
     public Task<CommandOutcome> HandleAsync(Guid id, TranslationChange change, Guid actor, string traceId, CancellationToken ct) =>
-        editor.ApplyAsync(id, change.Revision, async entry =>
+        editor.ApplyAsync(id, change.Revision, new(actor, "regenerate", id.ToString(), traceId), async entry =>
         {
             if (entry.IdentityKey is null) return Invalid();
             var request = new TranslateTextRequest(entry.SourceLanguage, entry.TargetLanguage, entry.SourceText, entry.LevelCode,
