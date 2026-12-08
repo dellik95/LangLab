@@ -64,6 +64,8 @@ export class AiTutorPage implements OnInit, OnDestroy {
   protected readonly settingsMenuOpen = signal(false);
   protected readonly showDiacritics = signal(false);
 
+  protected readonly canUseTutor = computed(() => this.sessionStore.hasEntitlement(ENTITLEMENT_KEYS.aiTutor));
+
   protected readonly canUseGenerator = computed(
     () =>
       !this.sessionStore.isAuthenticated() ||
@@ -144,7 +146,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
   ]);
 
   ngOnInit(): void {
-    void this.loadInitialData();
+    if (this.canUseTutor()) void this.loadInitialData();
   }
 
   ngOnDestroy(): void {
