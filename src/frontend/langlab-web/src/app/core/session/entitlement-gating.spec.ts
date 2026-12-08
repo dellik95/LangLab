@@ -4,7 +4,7 @@ import { AiToolsNav } from '../../features/ai/components/ai-tools-nav';
 import { ENTITLEMENT_KEYS, IDENTITY_ROLES, PLAN_CODES, SessionStore } from './session.store';
 
 describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
-  it('hides AI tools and paid entitlements for Free plan students', () => {
+  it('shows the translator and hides paid AI tools for Free plan students', () => {
     TestBed.configureTestingModule({
       imports: [AiToolsNav],
       providers: [provideRouter([])],
@@ -44,7 +44,8 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
     const fixture = TestBed.createComponent(AiToolsNav);
     fixture.detectChanges();
     const links = fixture.nativeElement.querySelectorAll('a');
-    expect(links.length).toBe(0);
+    expect(links.length).toBe(1);
+    expect(links[0].getAttribute('href')).toBe('/app/ai/translator');
   });
 
   it('shows all AI tools and enables paid entitlements for Premium plan students', () => {

@@ -46,7 +46,7 @@
           [attr.lang]="sourceLanguage()"
           [attr.aria-label]="'ai.inputLabel' | t"
           [placeholder]="'ai.inputPlaceholder' | t"
-          maxlength="500"
+          maxlength="4000"
           rows="5"
           class="w-full flex-1 resize-none bg-transparent text-base font-semibold text-[var(--color-text-primary)] placeholder:font-normal placeholder:text-[var(--color-text-secondary)] focus:outline-none leading-relaxed"
         ></textarea>
@@ -73,7 +73,7 @@
             [class.text-[var(--color-danger)]]="charCount() >= 480"
             [class.text-[var(--color-text-secondary)]]="charCount() < 480"
           >
-            {{ charCount() }} / 500
+            {{ charCount() }} / 4000
           </span>
         </div>
       </div>

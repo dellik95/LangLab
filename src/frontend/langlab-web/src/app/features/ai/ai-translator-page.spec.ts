@@ -25,6 +25,7 @@ describe('AiTranslatorPage', () => {
   const sampleResult: TranslationResultDto = {
     entryId: 'entry-1',
     requestId: 'req-1',
+    provider: 'AzureOpenAI',
     sourceLanguage: 'uk',
     targetLanguage: 'es',
     instructionLocale: 'uk',

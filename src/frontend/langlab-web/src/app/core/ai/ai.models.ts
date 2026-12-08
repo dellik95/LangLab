@@ -23,6 +23,7 @@ export interface RelatedExpressionDto {
 }
 
 export interface TranslationResultDto {
+  readonly provider: string;
   readonly entryId: string;
   readonly requestId: string;
   readonly sourceLanguage: TranslationLangCode;
@@ -44,6 +45,9 @@ export interface TranslationResultDto {
 }
 
 export interface TranslationHistoryItemDto {
+  readonly provider: string;
+  readonly model: string;
+  readonly promptVersion: string;
   readonly id: string;
   readonly sourceLanguage: TranslationLangCode;
   readonly targetLanguage: TranslationLangCode;

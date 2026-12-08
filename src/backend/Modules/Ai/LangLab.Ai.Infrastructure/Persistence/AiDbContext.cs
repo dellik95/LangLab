@@ -135,6 +135,23 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.HasIndex(x => x.TraceId);
         });
 
+        modelBuilder.Entity<TranslationAttempt>(entity =>
+        {
+            entity.HasIndex(x => new { x.Provider, x.StartedAtUtc });
+            entity.Property(x => x.Provider).HasMaxLength(32);
+            entity.Property(x => x.CostUsd).HasPrecision(18, 8);
+        });
+
+        modelBuilder.Entity<TranslationProviderSettings>(entity =>
+        {
+            entity.HasKey(x => x.Name);
+            entity.Property(x => x.PricePerMillion).HasPrecision(12, 4);
+            entity.HasData(
+                new TranslationProviderSettings { Name = "Azure", Priority = 1, MonthlyCharacterLimit = 2000000 },
+                new TranslationProviderSettings { Name = "Google", Priority = 2 },
+                new TranslationProviderSettings { Name = "AI", Priority = 3 });
+        });
+
         modelBuilder.Entity<TranslationEntry>(entity =>
         {
             entity.ToTable("TranslationEntries");
@@ -144,13 +161,18 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
             entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
             entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+            entity.HasIndex(x => new { x.UserId, x.IdentityKey }).IsUnique();
+            entity.Property(x => x.IdentityKey).HasMaxLength(64).IsUnicode(false);
+            entity.Property(x => x.GenerationCostUsd).HasPrecision(18, 8);
+            entity.Property(x => x.Revision).IsConcurrencyToken();
+            entity.Property(x => x.ChangeHistoryJson).HasDefaultValue("[]");
             entity.Property(x => x.SourceText).HasMaxLength(AiLimits.TranslationTextMaxLength).IsRequired();
-            entity.Property(x => x.TranslatedText).HasMaxLength(1500).IsRequired();
+            entity.Property(x => x.TranslatedText).HasMaxLength(AiLimits.TranslationOutputMaxLength).IsRequired();
             entity.Property(x => x.ExplanationJson).IsRequired();
             entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength).IsRequired();
 
             entity.HasIndex(x => new { x.UserId, x.CreatedAtUtc });
-            entity.HasIndex(x => new { x.UserId, x.RequestId }).IsUnique();
+            entity.HasIndex(x => new { x.UserId, x.RequestId });
         });
 
         modelBuilder.Entity<AiSafetyReport>(entity =>

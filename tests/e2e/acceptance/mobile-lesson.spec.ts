@@ -1,0 +1,145 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const examples = [
+  { target: 'desafortunadamente', translation: 'на превеликий жаль' },
+  { target: 'el ferrocarril', translation: 'залізниця' },
+  { target: 'el supermercado', translation: 'великий продовольчий супермаркет самообслуговування' },
+];
+
+test.use({ hasTouch: true, isMobile: true });
+
+async function signIn(page: Page) {
+  // Keep the fixture's synthetic token away from the real API.
+  await page.route('**/api/**', route => route.fulfill({ status: 404, json: {} }));
+  await page.route('**/api/auth/refresh', route => route.fulfill({ json: {
+    accessToken: 'layout-test', expiresAtUtc: '2099-01-01T00:00:00Z',
+    user: { id: 'student', roles: ['Student'], activeTargetLanguage: 'es', uiLocale: 'uk',
+      displayName: 'Учень', onboardingCompleted: true },
+  } }));
+}
+
+type Point = { x: number; y: number };
+
+async function swipe(page: Page, start: Point, end: Point) {
+  const session = await page.context().newCDPSession(page);
+  try {
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] });
+    for (let step = 1; step <= 8; step++) {
+      const x = start.x + (end.x - start.x) * step / 8;
+      const y = start.y + (end.y - start.y) * step / 8;
+      await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
+    }
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } finally {
+    await session.detach();
+  }
+}
+
+for (const student of [false, true]) {
+  for (const width of [320, 390, 768, 1024, 1366]) {
+    test(`${student ? 'Student' : 'Demo'} lesson headings and word pairs fit at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      const title = 'Іспанська вимова та словосполучення';
+      const sections = [{ id: 'pronunciation', title, blocks: [{ title: 'Слова', notes: [], examples }] }];
+      const lesson = { id: 'demo', lessonId: 'demo', courseSlug: 'spanish', courseTitle: 'Іспанська',
+        moduleTitle: 'Вимова', title, targetLanguage: 'es', contentJson: JSON.stringify({ sections }) };
+      if (student) {
+        await signIn(page);
+        await page.route('**/api/lessons/demo', route => route.fulfill({ json: lesson }));
+      } else {
+        await page.route('**/api/public/demo/languages/*', route => route.fulfill({ json: {
+          code: 'es', nativeName: 'Español', publishedCoursesCount: 1, publishedLessonsCount: 1, demoLesson: lesson,
+        } }));
+      }
+      await page.goto(student ? '/app/lessons/demo' : '/learn/spanish');
+      const board = page.locator('ll-word-match-game');
+      await expect(board).toBeVisible();
+      const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+      expect(await fits()).toBe(true);
+      const rightColumnFits = () => board.evaluate(host => {
+        const container = host.parentElement!.getBoundingClientRect();
+        const rows = Array.from(host.querySelectorAll('[data-right-id] button'));
+        return rows.length > 0 && rows.every(button => {
+          const rect = button.getBoundingClientRect();
+          return rect.width > 0 && rect.left >= container.left && rect.right <= container.right + 1
+            && rect.right <= document.documentElement.clientWidth + 1 && button.scrollWidth <= button.clientWidth + 1;
+        });
+      });
+      expect(await rightColumnFits()).toBe(true);
+
+      const card = page.locator('ll-flashcard-deck .ll-flip-scene');
+      const navigation = page.locator('ll-flashcard-deck ll-button[variant="secondary"] button');
+      await expect(navigation).toHaveCount(2);
+      for (const button of await navigation.all()) {
+        if (width < 768) await expect(button).toBeHidden();
+        else await expect(button).toBeVisible();
+      }
+      await card.evaluate(scene => scene.addEventListener('animationstart', event => {
+        if ((event as AnimationEvent).animationName === 'll-card-arrive') {
+          scene.setAttribute('data-tested-offset', getComputedStyle(event.target as Element).getPropertyValue('--ll-card-offset').trim());
+        }
+      }));
+      await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const rect = (await card.boundingBox())!;
+      const left = { x: rect.x + rect.width * 0.25, y: rect.y + rect.height / 2 };
+      const right = { x: rect.x + rect.width * 0.75, y: left.y };
+      const front = card.locator('ll-target-text').first();
+      await swipe(page, right, left);
+      await expect(front).toHaveText(examples[1].target);
+      await expect(card).toHaveAttribute('data-tested-offset', '6%');
+      await expect(card).toHaveAttribute('aria-pressed', 'false');
+      await swipe(page, left, right);
+      await expect(front).toHaveText(examples[0].target);
+      await expect(card).toHaveAttribute('data-tested-offset', '-6%');
+      await card.tap();
+      await expect(card).toHaveAttribute('aria-pressed', 'true');
+      const heading = page.locator('#handbook-pronunciation h2');
+      expect(await heading.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      const labels = board.locator('ll-target-text, [data-right-id] button > span:first-child');
+      expect(await labels.evaluateAll(els => els.every(el => el.scrollWidth <= el.clientWidth + 1))).toBe(true);
+      await board.evaluate(el => el.querySelector('[data-left-port]')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const start = (await board.locator('[data-left-port="1"]').boundingBox())!;
+      const end = (await board.locator('[data-right-port="1"]').boundingBox())!;
+      expect(end.x + end.width).toBeLessThanOrEqual(width);
+      await swipe(page, { x: start.x + start.width / 2, y: start.y + start.height / 2 },
+        { x: end.x + end.width / 2, y: end.y + end.height / 2 });
+      await expect(board.locator('[data-right-id="1"] button')).toBeDisabled();
+      await expect(board.locator('path[marker-end="url(#ll-match-arrow-matched)"]')).toHaveCount(1);
+      for (const { target, translation } of examples.slice(1)) {
+        const source = board.getByRole('button', { name: target, exact: true });
+        const answer = board.getByRole('button', { name: translation, exact: true });
+        await source.tap();
+        await expect(source).toHaveAttribute('aria-pressed', 'true');
+        await answer.tap();
+        await expect(answer).toBeDisabled();
+      }
+      await expect(board.locator('[data-right-id] button:disabled')).toHaveCount(examples.length);
+      expect(await rightColumnFits()).toBe(true);
+      expect(await fits()).toBe(true);
+    });
+  }
+}
+test('practice keeps the translation column inside the exercise after pairing on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await signIn(page);
+  const { target, translation } = examples[2];
+  await page.route('**/api/exercise-sessions/mobile', route => route.fulfill({ json: {
+    sessionId: 'mobile', mode: 'matching', status: 'InProgress', currentItemIndex: 0, totalItems: 1,
+    answeredItems: 0, items: [{ sessionItemId: 'pair', lastFeedback: null, prompt: {
+      type: 'Matching', levelCode: 'A1', targetLanguage: 'es', prompt: 'З’єднай пари',
+      payload: { leftItems: [target], rightItems: [translation] },
+    } }],
+  } }));
+  await page.goto('/app/practice/session/mobile');
+  const left = page.getByRole('button').filter({ has: page.getByText(target, { exact: true }) });
+  const right = page.getByRole('button', { name: translation, exact: true });
+  await left.tap();
+  await right.tap();
+  await expect(left).toContainText(translation);
+  const leftBox = (await left.boundingBox())!;
+  const rightBox = (await right.boundingBox())!;
+  const card = (await right.locator('xpath=ancestor::ll-card[1]').boundingBox())!;
+  expect(rightBox.x).toBeGreaterThanOrEqual(leftBox.x + leftBox.width);
+  expect(rightBox.x + rightBox.width).toBeLessThanOrEqual(Math.min(card.x + card.width, 320));
+  expect(await right.evaluate(button => button.scrollWidth <= button.clientWidth + 1)).toBe(true);
+});

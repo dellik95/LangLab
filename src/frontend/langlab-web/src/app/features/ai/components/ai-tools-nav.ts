@@ -8,7 +8,7 @@ interface AiNavLink {
   readonly route: string;
   readonly labelKey: string;
   readonly icon: UiIconName;
-  readonly entitlementKey: EntitlementKey;
+  readonly entitlementKey?: EntitlementKey;
 }
 
 const ALL_AI_TOOLS: readonly AiNavLink[] = [
@@ -28,7 +28,6 @@ const ALL_AI_TOOLS: readonly AiNavLink[] = [
     route: '/app/ai/translator',
     labelKey: 'ai.navTranslator',
     icon: 'sparkles',
-    entitlementKey: ENTITLEMENT_KEYS.aiTranslator,
   },
   {
     route: '/app/ai/generator',
@@ -93,6 +92,6 @@ export class AiToolsNav {
       return ALL_AI_TOOLS;
     }
 
-    return ALL_AI_TOOLS.filter((item) => this.sessionStore.hasEntitlement(item.entitlementKey));
+    return ALL_AI_TOOLS.filter((item) => !item.entitlementKey || this.sessionStore.hasEntitlement(item.entitlementKey));
   });
 }

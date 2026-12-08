@@ -28,7 +28,7 @@ export class TranslatorWorkspaceCard {
 
   protected readonly charCount = computed(() => this.sourceText().length);
   protected readonly canTranslate = computed(
-    () => this.sourceText().trim().length > 0 && this.sourceText().length <= 500 && !this.translating(),
+    () => this.sourceText().trim().length > 0 && this.sourceText().length <= 4000 && !this.translating(),
   );
 
   protected readonly sourceOptions = computed<readonly TranslationLangCode[]>(() =>

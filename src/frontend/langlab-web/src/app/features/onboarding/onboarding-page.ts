@@ -2,12 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AiApiService } from '../../core/ai/ai-api.service';
-import {
-  PlacementAnswerSubmission,
-  PlacementEvaluationResultDto,
-  PlacementTestDto,
-} from '../../core/ai/ai.models';
+import { PlacementEvaluationResultDto } from '../../core/ai/ai.models';
 import { isApiError } from '../../core/api/api-error.model';
 import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
 import { I18nStore, UiLocale } from '../../core/i18n/i18n.store';
@@ -60,7 +55,6 @@ const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
 })
 export class OnboardingPage implements OnInit {
   private readonly profileApi = inject(ProfileApiService);
-  private readonly aiApi = inject(AiApiService);
   private readonly learningApi = inject(Wave5LearningApiService);
   private readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
@@ -108,46 +102,21 @@ export class OnboardingPage implements OnInit {
   protected readonly placementEvaluating = signal(false);
   protected readonly adaptiveAttempt = signal<PlacementAttemptDto | null>(null);
   protected readonly selectedAdaptiveOption = signal<number | null>(null);
-  protected readonly placementTest = signal<PlacementTestDto | null>(null);
-  protected readonly placementIndex = signal(0);
-  protected readonly placementAnswers = signal<Readonly<Record<string, number>>>({});
+  protected readonly responseText = signal('');
   protected readonly placementSelfNote = signal('');
   protected readonly placementResult = signal<PlacementEvaluationResultDto | null>(null);
 
-  protected readonly currentPlacementQuestion = computed(() => {
-    const adaptive = this.adaptiveAttempt();
-    if (adaptive) {
-      return adaptive.nextQuestion;
-    }
-    const test = this.placementTest();
-    if (!test || test.questions.length === 0) {
-      return null;
-    }
-    return test.questions[this.placementIndex()] ?? null;
-  });
-
-  protected readonly placementTotal = computed(
-    () => this.adaptiveAttempt()?.totalPlannedQuestions ?? this.placementTest()?.questions.length ?? 0,
-  );
-
-  protected readonly placementAnsweredCount = computed(
-    () => this.adaptiveAttempt()?.answeredCount ?? Object.keys(this.placementAnswers()).length,
-  );
+  protected readonly currentPlacementQuestion = computed(() => this.adaptiveAttempt()?.nextQuestion);
+  protected readonly placementTotal = computed(() => this.adaptiveAttempt()?.totalPlannedQuestions ?? 0);
+  protected readonly placementAnsweredCount = computed(() => this.adaptiveAttempt()?.answeredCount ?? 0);
+  protected readonly canSubmitAnswer = computed(() => this.currentPlacementQuestion()?.options.length
+    ? this.selectedAdaptiveOption() !== null : !!this.responseText().trim());
 
   protected readonly placementProgressPercent = computed(() => {
     const total = this.placementTotal();
     if (total === 0) return 0;
     const answered = this.placementAnsweredCount();
     return Math.min(100, Math.round((Math.min(answered + 1, total) / total) * 100));
-  });
-
-  protected readonly isLastPlacementQuestion = computed(() => {
-    const adaptive = this.adaptiveAttempt();
-    if (adaptive) {
-      return adaptive.readyToFinish;
-    }
-    const total = this.placementTotal();
-    return total > 0 && this.placementIndex() >= total - 1;
   });
 
   async ngOnInit(): Promise<void> {
@@ -201,10 +170,10 @@ export class OnboardingPage implements OnInit {
     this.errorMessage.set(null);
     this.traceId.set(null);
     this.placementResult.set(null);
-    this.placementAnswers.set({});
+    this.responseText.set('');
     this.selectedAdaptiveOption.set(null);
     this.placementSelfNote.set('');
-    this.placementIndex.set(0);
+    this.adaptiveAttempt.set(null);
     this.placementOpen.set(true);
     this.placementLoading.set(true);
 
@@ -234,40 +203,20 @@ export class OnboardingPage implements OnInit {
     this.placementOpen.set(false);
   }
 
-  protected selectPlacementOption(questionId: string, optionIndex: number): void {
-    if (this.adaptiveAttempt()) {
-      this.selectedAdaptiveOption.set(optionIndex);
-      return;
-    }
-    this.placementAnswers.update((current) => ({
-      ...current,
-      [questionId]: optionIndex,
-    }));
-  }
-
-  protected isPlacementOptionSelected(questionId: string, optionIndex: number): boolean {
-    if (this.adaptiveAttempt()) {
-      return this.selectedAdaptiveOption() === optionIndex;
-    }
-    return this.placementAnswers()[questionId] === optionIndex;
-  }
-
-  protected prevPlacementQuestion(): void {
-    this.placementIndex.update((i) => Math.max(0, i - 1));
-  }
-
-  protected async nextPlacementQuestion(): Promise<void> {
+  protected async nextPlacementQuestion(skipped = false): Promise<void> {
     const adaptive = this.adaptiveAttempt();
     const currentQ = adaptive?.nextQuestion;
     const selectedOpt = this.selectedAdaptiveOption();
-    if (adaptive && currentQ && selectedOpt !== null && !this.placementEvaluating()) {
+    if (adaptive && currentQ && (skipped || this.canSubmitAnswer()) && !this.placementEvaluating()) {
       this.placementEvaluating.set(true);
       this.errorMessage.set(null);
       try {
         const updated = await firstValueFrom(
-          this.learningApi.submitPlacementAnswer(adaptive.attemptId, currentQ.id, selectedOpt),
+          this.learningApi.submitPlacementAnswer(adaptive.attemptId, currentQ.id, skipped ? null : selectedOpt,
+            skipped || currentQ.options.length ? undefined : this.responseText().trim(), skipped),
         );
         this.adaptiveAttempt.set(updated);
+        this.responseText.set('');
         this.selectedAdaptiveOption.set(null);
       } catch (error: unknown) {
         if (isApiError(error)) {
@@ -282,8 +231,6 @@ export class OnboardingPage implements OnInit {
       return;
     }
 
-    const maxIndex = Math.max(0, this.placementTotal() - 1);
-    this.placementIndex.update((i) => Math.min(maxIndex, i + 1));
   }
 
   protected onPlacementSelfNoteInput(event: Event): void {
@@ -323,41 +270,6 @@ export class OnboardingPage implements OnInit {
       return;
     }
 
-    const answerEntries = Object.entries(this.placementAnswers());
-    if (answerEntries.length === 0) {
-      return;
-    }
-
-    this.placementEvaluating.set(true);
-    this.errorMessage.set(null);
-    this.traceId.set(null);
-
-    const answers: PlacementAnswerSubmission[] = answerEntries.map(
-      ([questionId, selectedOptionIndex]) => ({ questionId, selectedOptionIndex }),
-    );
-
-    try {
-      const result = await firstValueFrom(
-        this.aiApi.evaluatePlacementTest({
-          targetLanguage: this.activeTargetLanguage(),
-          instructionLocale: this.i18n.locale(),
-          answers,
-          selfNote: this.placementSelfNote().trim() || undefined,
-        }),
-      );
-      this.placementResult.set(result);
-      this.selectedLevel.set(result.recommendedLevel);
-      this.placementOpen.set(false);
-    } catch (error: unknown) {
-      if (isApiError(error)) {
-        this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));
-        this.traceId.set(error.traceId);
-      } else {
-        this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
-      }
-    } finally {
-      this.placementEvaluating.set(false);
-    }
   }
 
   private applyCompletedAdaptiveResult(finished: PlacementAttemptDto): void {
@@ -366,14 +278,14 @@ export class OnboardingPage implements OnInit {
       recommendedLevel: level,
       scorePercent: finished.scorePercent,
       correctCount: finished.correctCount,
-      totalQuestions: finished.answeredCount || finished.totalPlannedQuestions,
+      totalQuestions: finished.breakdown.reduce((sum, band) => sum + band.total, 0),
       summary: finished.summary ?? '',
       strengths: finished.strengths,
       focusAreas: finished.focusAreas,
       breakdown: finished.breakdown,
       model: 'adaptive-cefr',
       traceId: finished.attemptId,
-      usedAiEvaluation: false,
+      usedAiEvaluation: !!finished.usedAiEvaluation,
     });
     this.selectedLevel.set(level);
   }
