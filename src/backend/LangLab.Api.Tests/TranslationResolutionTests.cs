@@ -3,6 +3,8 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Infrastructure.Translation;
+using LangLab.Identity.Contracts;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
@@ -246,5 +248,18 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
         using var scope = second.Services.CreateScope();
         var identity = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
         Assert.True(await identity.AuditEntries.AnyAsync(x => x.Action == LangLab.Identity.Domain.Enums.AuditAction.TranslationAdministration));
+        var messages = await scope.ServiceProvider.GetRequiredService<AiDbContext>().OutboxMessages.AsNoTracking()
+            .Where(x => x.Type == nameof(TranslationChangeAudit)).ToListAsync();
+        Assert.Equal(2, messages.Count); // provider change and edit; stale revision must not publish
+        foreach (var message in messages)
+        {
+            var change = JsonSerializer.Deserialize<TranslationChangeAudit>(message.PayloadJson)!;
+            // Simulate Identity committing before the publisher can acknowledge the event.
+            await scope.ServiceProvider.GetRequiredService<IIdentityOperations>()
+                .RecordTranslationChangeAsync(message.Id, change, message.OccurredAtUtc, default);
+            await scope.ServiceProvider.GetRequiredService<TranslationAuditDispatcher>().DeliverAsync(message.Id, default);
+        }
+        Assert.Equal(2, await identity.AuditEntries.CountAsync(x => x.Action == LangLab.Identity.Domain.Enums.AuditAction.TranslationChangeCommitted));
+        Assert.Equal(2, await identity.ProcessedMessages.CountAsync(x => x.HandlerName == "TranslationChangeAudit"));
     }
 }

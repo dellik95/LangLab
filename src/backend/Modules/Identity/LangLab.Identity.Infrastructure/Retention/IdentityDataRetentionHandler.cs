@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -142,10 +143,15 @@ public sealed class IdentityDataRetentionHandler(IdentityDbContext dbContext) : 
     }
 
     public async Task<UserDeletionResult> DeleteOrAnonymizeUserDataAsync(
+        Guid requestId,
         Guid userId,
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
+        var receipt = await dbContext.Set<DeletionReceipt>().FindAsync([requestId], cancellationToken);
+        if (receipt is not null)
+            return new UserDeletionResult(ModuleName, receipt.RecordsDeleted, receipt.RecordsAnonymized);
+
         var deleted = 0;
         var anonymized = 0;
 
@@ -220,11 +226,8 @@ public sealed class IdentityDataRetentionHandler(IdentityDbContext dbContext) : 
             anonymized++;
         }
 
-        if (deleted > 0 || anonymized > 0)
-        {
-            await dbContext.SaveChangesAsync(cancellationToken);
-        }
-
+        dbContext.Add(new DeletionReceipt(requestId, deleted, anonymized));
+        await dbContext.SaveChangesAsync(cancellationToken);
         return new UserDeletionResult(ModuleName, deleted, anonymized);
     }
 }

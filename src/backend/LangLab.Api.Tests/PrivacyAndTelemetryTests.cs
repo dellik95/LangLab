@@ -48,7 +48,8 @@ public sealed class PrivacyAndTelemetryTests
             handlers,
             new AspNetPasswordHasherService(),
             policy,
-            clock);
+            clock,
+            NullLogger<PrivacyDataRequestService>.Instance);
 
         var coordinator = new DataRetentionCoordinator(
             handlers,

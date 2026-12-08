@@ -10,7 +10,7 @@ public sealed class CreateStandardTranslationCommandHandler(
     ITranslationStore store,
     IClock clock)
 {
-    public async Task<Outcome<Guid>> HandleAsync(StandardTranslation input, string traceId, CancellationToken ct)
+    public async Task<Outcome<Guid>> HandleAsync(StandardTranslation input, string traceId, Guid actor, CancellationToken ct)
     {
         if (TranslationAdminValidator.InvalidStandard(input)) return Invalid();
         var text = input.Text.Trim().Normalize();
@@ -23,7 +23,7 @@ public sealed class CreateStandardTranslationCommandHandler(
         entry.SetOrigin(key, "", "Manual", "", "");
         entry.Edit(input.Translation, now);
         admin.Add(entry);
-        if (!await admin.TrySaveAsync(ct)) return Conflict();
+        if (!await admin.TrySaveAsync(new(actor, "create-standard", entry.Id.ToString(), traceId), ct)) return Conflict();
         return entry.Id;
     }
 }
