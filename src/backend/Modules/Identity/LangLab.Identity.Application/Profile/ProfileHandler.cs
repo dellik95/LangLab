@@ -5,49 +5,10 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Contracts;
 using LangLab.Identity.Application.Constants;
-using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 
 namespace LangLab.Identity.Application.Profile;
-
-public sealed record UserLanguageProfileDto(
-    string TargetLanguage,
-    string LevelScale,
-    string? LevelCode,
-    int DailyMinutes,
-    OnboardingStep OnboardingStep,
-    DateTimeOffset? CompletedAtUtc,
-    IReadOnlyList<string> Goals,
-    IReadOnlyList<string> Interests,
-    int Version);
-
-public sealed record UserProfileDto(
-    Guid UserId,
-    string Email,
-    string DisplayName,
-    string UiLocale,
-    string NativeLanguage,
-    string Timezone,
-    UiTheme Theme,
-    string ActiveTargetLanguage,
-    int Version,
-    UserLanguageProfileDto ActiveLanguageProfile);
-
-public sealed record PatchUserProfileRequest(
-    int ExpectedVersion,
-    string? DisplayName = null,
-    string? UiLocale = null,
-    string? NativeLanguage = null,
-    string? Timezone = null,
-    UiTheme? Theme = null,
-    string? ActiveTargetLanguage = null,
-    string? LevelCode = null,
-    int? DailyMinutes = null,
-    OnboardingStep? OnboardingStep = null,
-    IReadOnlyList<string>? Goals = null,
-    IReadOnlyList<string>? Interests = null,
-    bool CompleteOnboarding = false);
 
 public interface IProfileRepository
 {
@@ -107,46 +68,14 @@ public sealed class ProfileHandler(
                 "Profile was updated in another session. Reload and retry.");
         }
 
-        var fieldErrors = new Dictionary<string, string[]>(StringComparer.Ordinal);
-
-        if (request.DisplayName is not null &&
-            (string.IsNullOrWhiteSpace(request.DisplayName) || request.DisplayName.Trim().Length > ValidationLimits.DisplayNameMaxLength))
-        {
-            fieldErrors[FieldNames.DisplayName] = [$"Display name must be between 1 and {ValidationLimits.DisplayNameMaxLength} characters."];
-        }
-
-        if (request.UiLocale is not null &&
-            !string.Equals(request.UiLocale, DefaultLocales.Ukrainian, StringComparison.OrdinalIgnoreCase) &&
-            !string.Equals(request.UiLocale, DefaultLocales.English, StringComparison.OrdinalIgnoreCase))
-        {
-            fieldErrors[FieldNames.UiLocale] = ["UI locale must be 'uk' or 'en'."];
-        }
-
-        if (request.DailyMinutes.HasValue && !OnboardingConstants.AllowedDailyMinutes.Contains(request.DailyMinutes.Value))
-        {
-            fieldErrors["dailyMinutes"] = [$"Daily minutes must be one of: {string.Join(", ", OnboardingConstants.AllowedDailyMinutes)}."];
-        }
-
-        if (request.LevelCode is not null &&
-            !OnboardingConstants.AllowedCefrLevels.Contains(request.LevelCode.Trim().ToUpperInvariant()))
-        {
-            fieldErrors[FieldNames.LevelCode] = [$"Level code must be one of: {string.Join(", ", OnboardingConstants.AllowedCefrLevels)}."];
-        }
-
         var effectiveTargetLanguage = request.ActiveTargetLanguage is not null
             ? request.ActiveTargetLanguage.Trim().ToLowerInvariant()
             : user.Profile.ActiveTargetLanguage;
 
         var activeLanguageMeta = await languageRegistry.FindActiveByCodeAsync(effectiveTargetLanguage, cancellationToken);
-        if (activeLanguageMeta is null || !activeLanguageMeta.IsEnabled)
-        {
-            fieldErrors[FieldNames.TargetLanguage] = [$"Target language '{effectiveTargetLanguage}' is not available."];
-        }
-
-        if (fieldErrors.Count > 0)
-        {
-            return (DomainFailure)ValidationFailure.FromFields(fieldErrors);
-        }
+        var validation = ProfileUpdateValidator.Validate(request, effectiveTargetLanguage, activeLanguageMeta?.IsEnabled == true);
+        if (validation is not null)
+            return (DomainFailure)validation;
 
         var normalizedUiLocale = request.UiLocale?.Trim().ToLowerInvariant();
         var normalizedNative = request.NativeLanguage?.Trim().ToLowerInvariant();
