@@ -20,7 +20,7 @@ public static class ProgressEndpoints
             string? language,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            StudentProgressHandler handler,
+            GetDashboardQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -30,7 +30,7 @@ public static class ProgressEndpoints
 
             var context = await contextReader.GetAsync(userId, language, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var dashboard = await handler.GetDashboardAsync(userId, prefs, ct);
+            var dashboard = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(dashboard);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -44,7 +44,7 @@ public static class ProgressEndpoints
             int? period,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            StudentProgressHandler handler,
+            GetProgressOverviewQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -54,7 +54,7 @@ public static class ProgressEndpoints
 
             var context = await contextReader.GetAsync(userId, language, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var overview = await handler.GetProgressOverviewAsync(userId, period, prefs, ct);
+            var overview = await handler.HandleAsync(userId, period, prefs, ct);
             return Results.Ok(overview);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -67,7 +67,7 @@ public static class ProgressEndpoints
             string? language,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            StudentProgressHandler handler,
+            GetRewardsSummaryQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -77,7 +77,7 @@ public static class ProgressEndpoints
 
             var context = await contextReader.GetAsync(userId, language, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var summary = await handler.GetRewardsSummaryAsync(userId, prefs, ct);
+            var summary = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(summary);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -91,7 +91,7 @@ public static class ProgressEndpoints
             RecordLessonPositionRequest request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            StudentProgressHandler handler,
+            RecordPositionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -102,7 +102,7 @@ public static class ProgressEndpoints
 
             var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var outcome = await handler.RecordPositionAsync(userId, id, request, prefs, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, prefs, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -117,7 +117,7 @@ public static class ProgressEndpoints
             CompleteLessonRequest? request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            StudentProgressHandler handler,
+            CompleteLessonCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -128,7 +128,7 @@ public static class ProgressEndpoints
 
             var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var outcome = await handler.CompleteLessonAsync(userId, id, request ?? new CompleteLessonRequest(), prefs, ct);
+            var outcome = await handler.HandleAsync(userId, id, request ?? new CompleteLessonRequest(), prefs, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

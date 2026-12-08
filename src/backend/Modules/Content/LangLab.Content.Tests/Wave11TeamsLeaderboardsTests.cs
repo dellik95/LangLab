@@ -87,39 +87,43 @@ public sealed class Wave11TeamsLeaderboardsTests
     {
         var clock = new FakeClock(new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero));
         var repo = new InMemoryTeamRepo();
-        var handler = new TeamsHandler(repo, clock);
+        var createTeamCommand = new CreateTeamCommandHandler(repo, clock);
+        var createInviteCommand = new CreateInviteCommandHandler(repo, clock);
+        var acceptInviteCommand = new AcceptInviteCommandHandler(repo, clock);
+        var getTeamProgressQuery = new GetTeamProgressQueryHandler(repo, clock);
+        var removeMemberCommand = new RemoveMemberCommandHandler(repo, clock);
 
         var ownerId = Guid.CreateVersion7();
         var user2Id = Guid.CreateVersion7();
         var user3Id = Guid.CreateVersion7();
 
-        var created = (TeamSummaryDto)(await handler.CreateTeamAsync(ownerId, "Owner", "o@x.com", new CreateTeamRequest("Sales ES", "es", SeatLimit: 2))).Value!;
-        var inv1 = (TeamInviteCreatedDto)(await handler.CreateInviteAsync(created.Id, ownerId, new CreateTeamInviteRequest("u2@x.com"))).Value!;
+        var created = (TeamSummaryDto)(await createTeamCommand.HandleAsync(ownerId, "Owner", "o@x.com", new CreateTeamRequest("Sales ES", "es", SeatLimit: 2))).Value!;
+        var inv1 = (TeamInviteCreatedDto)(await createInviteCommand.HandleAsync(created.Id, ownerId, new CreateTeamInviteRequest("u2@x.com"))).Value!;
 
         // User 2 accepts invite -> fills seat 2/2
-        var accept1 = await handler.AcceptInviteAsync(user2Id, "User 2", "u2@x.com", new AcceptTeamInviteRequest(inv1.RawToken));
+        var accept1 = await acceptInviteCommand.HandleAsync(user2Id, "User 2", "u2@x.com", new AcceptTeamInviteRequest(inv1.RawToken));
         Assert.IsType<TeamSummaryDto>(accept1.Value);
 
         // Reusing same token fails (single-use)
-        var reuse = await handler.AcceptInviteAsync(user3Id, "User 3", "u3@x.com", new AcceptTeamInviteRequest(inv1.RawToken));
+        var reuse = await acceptInviteCommand.HandleAsync(user3Id, "User 3", "u3@x.com", new AcceptTeamInviteRequest(inv1.RawToken));
         var reuseFail = Assert.IsType<DomainFailure>(reuse.Value);
         Assert.IsType<ConflictFailure>(reuseFail.Value);
 
         // Creating another invite when 2/2 seats occupied fails
-        var overCap = await handler.CreateInviteAsync(created.Id, ownerId, new CreateTeamInviteRequest("u3@x.com"));
+        var overCap = await createInviteCommand.HandleAsync(created.Id, ownerId, new CreateTeamInviteRequest("u3@x.com"));
         var overCapFail = Assert.IsType<DomainFailure>(overCap.Value);
         Assert.IsType<ConflictFailure>(overCapFail.Value);
 
         // Non-member cannot read progress (strict isolation)
-        var nonMemberProgress = await handler.GetTeamProgressAsync(created.Id, user3Id);
+        var nonMemberProgress = await getTeamProgressQuery.HandleAsync(created.Id, user3Id);
         var nonMemberFail = Assert.IsType<DomainFailure>(nonMemberProgress.Value);
         Assert.IsType<ForbiddenFailure>(nonMemberFail.Value);
 
         // Remove user 2 -> immediate loss of access (403)
-        var removed = await handler.RemoveMemberAsync(created.Id, ownerId, user2Id);
+        var removed = await removeMemberCommand.HandleAsync(created.Id, ownerId, user2Id);
         Assert.True((bool)removed.Value!);
 
-        var afterRemoval = await handler.GetTeamProgressAsync(created.Id, user2Id);
+        var afterRemoval = await getTeamProgressQuery.HandleAsync(created.Id, user2Id);
         var afterRemovalFail = Assert.IsType<DomainFailure>(afterRemoval.Value);
         Assert.IsType<ForbiddenFailure>(afterRemovalFail.Value);
     }
@@ -131,33 +135,35 @@ public sealed class Wave11TeamsLeaderboardsTests
         var clock = new FakeClock(now);
         var teamRepo = new InMemoryTeamRepo();
         var lbRepo = new InMemoryLeaderboardRepo();
-        var handler = new LeaderboardsHandler(lbRepo, teamRepo, clock);
+        var getLeaderboardPreferenceQuery = new GetLeaderboardPreferenceQueryHandler(lbRepo);
+        var updatePreferenceCommand = new UpdatePreferenceCommandHandler(lbRepo, clock);
+        var getLeaderboardQuery = new GetLeaderboardQueryHandler(lbRepo, teamRepo, clock);
 
         var alice = Guid.CreateVersion7();
         var bob = Guid.CreateVersion7();
         var charlie = Guid.CreateVersion7(); // not opted in
 
         // Default preference is opted-out
-        var defaultPref = await handler.GetPreferenceAsync(charlie, "es", "Charlie");
+        var defaultPref = await getLeaderboardPreferenceQuery.HandleAsync(charlie, "es", "Charlie");
         Assert.False(defaultPref.IsOptedIn);
 
-        await handler.UpdatePreferenceAsync(alice, new UpdateLeaderboardPreferenceRequest("es", true, "AliceES"));
-        await handler.UpdatePreferenceAsync(bob, new UpdateLeaderboardPreferenceRequest("es", true, "BobES"));
+        await updatePreferenceCommand.HandleAsync(alice, new UpdateLeaderboardPreferenceRequest("es", true, "AliceES"));
+        await updatePreferenceCommand.HandleAsync(bob, new UpdateLeaderboardPreferenceRequest("es", true, "BobES"));
 
         // Alice and Bob tie at 450 XP, but Bob earned first -> Bob ranks #1 deterministically
         lbRepo.XpRows.Add(new UserPeriodXpRow(alice, "AliceES", 450, now.AddHours(-1)));
         lbRepo.XpRows.Add(new UserPeriodXpRow(bob, "BobES", 450, now.AddHours(-3)));
         lbRepo.XpRows.Add(new UserPeriodXpRow(charlie, "Charlie", 999, now.AddHours(-5)));
 
-        var board = (LeaderboardResponseDto)(await handler.GetLeaderboardAsync(alice, "weekly", "global", "es", null)).Value!;
+        var board = (LeaderboardResponseDto)(await getLeaderboardQuery.HandleAsync(alice, "weekly", "global", "es", null)).Value!;
         Assert.Equal(2, board.Entries.Count); // Charlie excluded!
         Assert.Equal(bob, board.Entries[0].UserId);
         Assert.Equal(alice, board.Entries[1].UserId);
         Assert.Equal("Gold", board.Entries[0].League);
 
         // Bob opts out -> disappears immediately
-        await handler.UpdatePreferenceAsync(bob, new UpdateLeaderboardPreferenceRequest("es", false, "BobES"));
-        var afterOptOut = (LeaderboardResponseDto)(await handler.GetLeaderboardAsync(alice, "weekly", "global", "es", null)).Value!;
+        await updatePreferenceCommand.HandleAsync(bob, new UpdateLeaderboardPreferenceRequest("es", false, "BobES"));
+        var afterOptOut = (LeaderboardResponseDto)(await getLeaderboardQuery.HandleAsync(alice, "weekly", "global", "es", null)).Value!;
         Assert.Single(afterOptOut.Entries);
         Assert.Equal(alice, afterOptOut.Entries[0].UserId);
     }

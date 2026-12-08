@@ -31,10 +31,10 @@ public sealed class ProfileHandlerTests
         db.Users.Add(user);
         await db.SaveChangesAsync();
 
-        var handler = new ProfileHandler(new ProfileRepository(db), new SpanishOnlyRegistry(), new FixedClock(FixedNow));
+        var handler = new UpdateProfileCommandHandler(new ProfileRepository(db), new SpanishOnlyRegistry(), new FixedClock(FixedNow));
 
         // Partial step 1 save
-        var step1 = Assert.IsType<UserProfileDto>((await handler.PatchAsync(
+        var step1 = Assert.IsType<UserProfileDto>((await handler.HandleAsync(
             user.Id,
             new PatchUserProfileRequest(ExpectedVersion: 1, Goals: ["travel"], OnboardingStep: OnboardingStep.Goals))).Value);
         Assert.Equal(2, step1.Version);
@@ -42,13 +42,13 @@ public sealed class ProfileHandlerTests
         Assert.Null(step1.ActiveLanguageProfile.CompletedAtUtc);
 
         // Stale version returns 409 Conflict
-        var stale = Assert.IsType<DomainFailure>((await handler.PatchAsync(
+        var stale = Assert.IsType<DomainFailure>((await handler.HandleAsync(
             user.Id,
             new PatchUserProfileRequest(ExpectedVersion: 1, DailyMinutes: 15))).Value);
         Assert.Equal(IdentityErrorCodes.ProfileVersionConflict, Assert.IsType<ConflictFailure>(stale.Value).Code);
 
         // Invalid dailyMinutes & CEFR level return 400 validation errors
-        var invalid = Assert.IsType<DomainFailure>((await handler.PatchAsync(
+        var invalid = Assert.IsType<DomainFailure>((await handler.HandleAsync(
             user.Id,
             new PatchUserProfileRequest(ExpectedVersion: 2, DailyMinutes: 99, LevelCode: "Z9"))).Value);
         var vf = Assert.IsType<ValidationFailure>(invalid.Value);
@@ -56,7 +56,7 @@ public sealed class ProfileHandlerTests
         Assert.Contains(FieldNames.LevelCode, vf.FieldErrors.Keys);
 
         // Complete onboarding sets CompletedAtUtc
-        var completed = Assert.IsType<UserProfileDto>((await handler.PatchAsync(
+        var completed = Assert.IsType<UserProfileDto>((await handler.HandleAsync(
             user.Id,
             new PatchUserProfileRequest(ExpectedVersion: 2, LevelCode: "A2", DailyMinutes: 20, CompleteOnboarding: true))).Value);
         Assert.Equal(FixedNow, completed.ActiveLanguageProfile.CompletedAtUtc);
@@ -77,13 +77,14 @@ public sealed class ProfileHandlerTests
         await db.SaveChangesAsync();
 
         var repo = new ProfileRepository(db);
-        var multiHandler = new ProfileHandler(repo, new MultiLanguageRegistry(), new FixedClock(FixedNow));
+        var updateProfileCommand = new UpdateProfileCommandHandler(repo, new MultiLanguageRegistry(), new FixedClock(FixedNow));
+        var getProfileQuery = new GetOrCreateProfileCommandHandler(repo);
 
-        var esUpdated = Assert.IsType<UserProfileDto>((await multiHandler.PatchAsync(
+        var esUpdated = Assert.IsType<UserProfileDto>((await updateProfileCommand.HandleAsync(
             user.Id,
             new PatchUserProfileRequest(ExpectedVersion: 1, ActiveTargetLanguage: "es", LevelCode: "B1", DailyMinutes: 20))).Value);
 
-        var enUpdated = Assert.IsType<UserProfileDto>((await multiHandler.PatchAsync(
+        var enUpdated = Assert.IsType<UserProfileDto>((await updateProfileCommand.HandleAsync(
             user.Id,
             new PatchUserProfileRequest(ExpectedVersion: esUpdated.Version, ActiveTargetLanguage: "en", LevelCode: "A1", DailyMinutes: 10))).Value);
 
@@ -91,7 +92,7 @@ public sealed class ProfileHandlerTests
         Assert.Equal("A1", enUpdated.ActiveLanguageProfile.LevelCode);
         Assert.Equal(10, enUpdated.ActiveLanguageProfile.DailyMinutes);
 
-        var esReloaded = Assert.IsType<UserProfileDto>((await multiHandler.GetAsync(user.Id, "es")).Value);
+        var esReloaded = Assert.IsType<UserProfileDto>((await getProfileQuery.HandleAsync(user.Id, "es")).Value);
         Assert.Equal("B1", esReloaded.ActiveLanguageProfile.LevelCode);
         Assert.Equal(20, esReloaded.ActiveLanguageProfile.DailyMinutes);
     }

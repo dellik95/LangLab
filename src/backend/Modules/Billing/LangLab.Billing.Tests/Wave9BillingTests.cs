@@ -7,8 +7,6 @@ using LangLab.Billing.Application;
 using LangLab.Billing.Domain.Tax;
 using LangLab.Billing.Infrastructure.Documents;
 using LangLab.Billing.Domain.Constants;
-using LangLab.Billing.Domain.Entities;
-using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Gateways;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.Billing.Infrastructure.Retention;
@@ -71,12 +69,15 @@ public sealed class Wave9BillingTests
         var planSync = new FakePlanSync();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 6, 16, 0, 0, TimeSpan.Zero));
         var settlement = new PaymentSettlement(repo, planSync, clock);
-        var checkoutHandler = new CheckoutHandler(repo, new DevPaymentGateway(), clock, settlement);
-        var invoicesHandler = new InvoiceHandler(repo, new InvoicePdfRenderer(), settlement);
+        var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DevPaymentGateway(), clock);
+        var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DevPaymentGateway(), settlement);
+        var getMyInvoicesQuery = new GetMyInvoicesQueryHandler(repo);
+        var downloadInvoicePdfQuery = new DownloadInvoicePdfQueryHandler(repo, new InvoicePdfRenderer());
+        var adminIssueRefundCommand = new AdminIssueRefundCommandHandler(repo, settlement);
         var userId = Guid.NewGuid();
 
         // 1. Rejects checkout without EU withdrawal waiver
-        var blocked = await checkoutHandler.CreateCheckoutSessionAsync(
+        var blocked = await createCheckoutSessionCommand.HandleAsync(
             userId, "student@langlab.local", "Olena",
             new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: false),
             "127.0.0.0", "http://localhost:4200");
@@ -86,7 +87,7 @@ public sealed class Wave9BillingTests
 
         // 2. Creates checkout session with waiver accepted
         var checkout = Assert.IsType<CheckoutSessionResponseDto>(
-            (await checkoutHandler.CreateCheckoutSessionAsync(
+            (await createCheckoutSessionCommand.HandleAsync(
                 userId, "student@langlab.local", "Olena",
                 new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: true),
                 "127.0.0.0", "http://localhost:4200")).Value);
@@ -94,23 +95,23 @@ public sealed class Wave9BillingTests
         Assert.Equal(19m, checkout.VatBreakdown.VatRatePercent);
 
         // 3. Complete dev checkout -> activates subscription, syncs user plan to premium, issues invoice
-        var sub = Assert.IsType<SubscriptionDto>((await checkoutHandler.CompleteDevCheckoutAsync(userId, checkout.SessionId)).Value);
+        var sub = Assert.IsType<SubscriptionDto>((await completeDevCheckoutCommand.HandleAsync(userId, checkout.SessionId)).Value);
         Assert.Equal("Active", sub.Status);
         Assert.Equal("premium", planSync.Plans[userId]);
 
-        var invoices = await invoicesHandler.GetMyInvoicesAsync(userId);
+        var invoices = await getMyInvoicesQuery.HandleAsync(userId);
         var invoice = Assert.Single(invoices);
         Assert.StartsWith("LL-2026-", invoice.InvoiceNumber);
         Assert.Equal("Invoice", invoice.Kind);
 
         // 4. Download valid PDF
-        var pdfOutcome = await invoicesHandler.DownloadInvoicePdfAsync(userId, invoice.Id, isAdmin: false);
+        var pdfOutcome = await downloadInvoicePdfQuery.HandleAsync(userId, invoice.Id, isAdmin: false);
         var pdf = Assert.IsType<(string FileName, byte[] PdfBytes)>(pdfOutcome.Value);
         Assert.EndsWith(".pdf", pdf.FileName);
         Assert.StartsWith("%PDF-1.4", Encoding.ASCII.GetString(pdf.PdfBytes, 0, 8));
 
         // 5. Admin Refund -> revokes plan to free and issues CreditNote
-        var creditNote = Assert.IsType<InvoiceDto>((await invoicesHandler.AdminIssueRefundAsync(invoice.Id)).Value);
+        var creditNote = Assert.IsType<InvoiceDto>((await adminIssueRefundCommand.HandleAsync(invoice.Id)).Value);
         Assert.Equal("CreditNote", creditNote.Kind);
         Assert.Equal(-invoice.TotalCents, creditNote.TotalCents);
         Assert.Equal("free", planSync.Plans[userId]);
@@ -153,20 +154,22 @@ public sealed class Wave9BillingTests
         var planSync = new FakePlanSync();
         var repo = new EfBillingRepository(db);
         var clock = new FixedClock(DateTimeOffset.UtcNow);
-        var checkoutHandler = new CheckoutHandler(repo, new DisabledPaymentGateway(), clock, new PaymentSettlement(repo, planSync, clock));
+        var getBillingStatusQuery = new GetBillingStatusQueryHandler(new DisabledPaymentGateway());
+        var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DisabledPaymentGateway(), clock);
+        var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DisabledPaymentGateway(), new PaymentSettlement(repo, planSync, clock));
         var userId = Guid.CreateVersion7();
 
-        var status = checkoutHandler.GetBillingStatus();
+        var status = getBillingStatusQuery.Handle();
         Assert.False(status.PaymentsEnabled);
         Assert.False(status.IsDevMode);
 
-        var checkoutOutcome = await checkoutHandler.CreateCheckoutSessionAsync(
+        var checkoutOutcome = await createCheckoutSessionCommand.HandleAsync(
             userId, "u@x.com", "User",
             new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: true),
             "127.0.0.0", "http://localhost:4200");
         Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(checkoutOutcome.Value).Value);
 
-        var devCompleteOutcome = await checkoutHandler.CompleteDevCheckoutAsync(userId, "cs_dev_fake");
+        var devCompleteOutcome = await completeDevCheckoutCommand.HandleAsync(userId, "cs_dev_fake");
         Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(devCompleteOutcome.Value).Value);
         Assert.Empty(planSync.Plans);
     }

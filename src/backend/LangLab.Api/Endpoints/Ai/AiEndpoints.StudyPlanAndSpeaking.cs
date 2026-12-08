@@ -17,13 +17,13 @@ public static partial class AiEndpoints
         group.MapGet(CurrentStudyPlanRoute, async (
             string? language,
             IUserLearningContextReader contextReader,
-            AiStudyPlanHandler handler,
+            GetCurrentStudyPlanQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             var userId = httpContext.GetRequiredUserId();
             var ctx = await contextReader.GetAsync(userId, language, ct);
-            var overview = await handler.GetCurrentAsync(userId, ctx.ActiveTargetLanguage, ct);
+            var overview = await handler.HandleAsync(userId, ctx.ActiveTargetLanguage, ct);
             return Results.Ok(overview);
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
@@ -33,7 +33,7 @@ public static partial class AiEndpoints
         group.MapPost(GenerateStudyPlanRoute, async (
             GenerateStudyPlanRequest? request,
             IUserLearningContextReader contextReader,
-            AiStudyPlanHandler handler,
+            GenerateStudyPlanCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -41,7 +41,7 @@ public static partial class AiEndpoints
             var req = request ?? new GenerateStudyPlanRequest();
             var ctx = await contextReader.GetAsync(userId, req.TargetLanguage, ct);
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.GenerateAsync(
+            var outcome = await handler.HandleAsync(
                 userId,
                 req,
                 ctx.DailyMinutes,
@@ -58,11 +58,11 @@ public static partial class AiEndpoints
 
         group.MapPost(AcceptStudyPlanRoute, async (
             Guid id,
-            AiStudyPlanHandler handler,
+            AcceptStudyPlanCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.AcceptAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
@@ -73,11 +73,11 @@ public static partial class AiEndpoints
 
         group.MapPost(ToggleStudyPlanItemRoute, async (
             Guid itemId,
-            AiStudyPlanHandler handler,
+            ToggleStudyPlanItemCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.ToggleItemAsync(httpContext.GetRequiredUserId(), itemId, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), itemId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
@@ -91,19 +91,19 @@ public static partial class AiEndpoints
         group.MapGet(SpeakingPromptsRoute, (
             string? language,
             string? locale,
-            AiSpeakingHandler handler) =>
-            Results.Ok(handler.ListPrompts(language, locale)))
+            ListSpeakingPromptsQueryHandler handler) =>
+            Results.Ok(handler.Handle(language, locale)))
         .RequireEntitlement(EntitlementKeys.AiPronunciation)
         .WithName("ListAiSpeakingPrompts")
         .Produces<IReadOnlyList<SpeakingPromptDto>>(StatusCodes.Status200OK);
 
         group.MapGet(SpeechAttemptsRoute, async (
             int? limit,
-            AiSpeakingHandler handler,
+            ListSpeakingAttemptsQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.ListAttemptsAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiPronunciation)
@@ -112,12 +112,12 @@ public static partial class AiEndpoints
 
         group.MapPost(SpeechAttemptsRoute, async (
             CreateSpeechAttemptRequest request,
-            AiSpeakingHandler handler,
+            CreateSpeakingAttemptCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.CreateAttemptAsync(httpContext.GetRequiredUserId(), request, traceId, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, traceId, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/ai/speech-attempts/{dto.Id}", dto));
         })
         .RequireEntitlement(EntitlementKeys.AiPronunciation)
@@ -129,11 +129,11 @@ public static partial class AiEndpoints
 
         group.MapGet(SpeechAttemptByIdRoute, async (
             Guid id,
-            AiSpeakingHandler handler,
+            GetSpeakingAttemptQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetAttemptAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiPronunciation)
@@ -144,11 +144,11 @@ public static partial class AiEndpoints
 
         group.MapGet(SpeechAttemptAudioRoute, async (
             Guid id,
-            AiSpeakingHandler handler,
+            GetSpeakingAudioQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetAudioAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             if (outcome.Value is SpeechAudioPayload audio)
             {
                 httpContext.Response.Headers.CacheControl = "private, no-store";
@@ -165,11 +165,11 @@ public static partial class AiEndpoints
 
         group.MapDelete(SpeechAttemptAudioRoute, async (
             Guid id,
-            AiSpeakingHandler handler,
+            DeleteSpeakingAudioCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteAudioAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiPronunciation)
@@ -183,19 +183,19 @@ public static partial class AiEndpoints
         group.MapGet(PlacementTestRoute, (
             string? targetLanguage,
             string? instructionLocale,
-            AiPlacementHandler handler) =>
-            Results.Ok(handler.GetTest(targetLanguage, instructionLocale)))
+            GetPlacementTestQueryHandler handler) =>
+            Results.Ok(handler.Handle(targetLanguage, instructionLocale)))
         .WithName("GetAiPlacementTest")
         .Produces<PlacementTestDto>(StatusCodes.Status200OK);
 
         group.MapPost(PlacementEvaluateRoute, async (
             EvaluatePlacementRequest request,
-            AiPlacementHandler handler,
+            EvaluatePlacementTestCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.EvaluateAsync(httpContext.GetRequiredUserId(), request, traceId, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .WithName("EvaluateAiPlacementTest")
