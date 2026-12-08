@@ -39,6 +39,10 @@
         </ll-link>
       }
 
+      <ll-link to="/app/ai/translator" variant="sidebar">
+        <ll-icon name="book-open" [size]="18" />
+        <span>{{ 'ai.navTranslator' | t }}</span>
+      </ll-link>
       <ll-link to="/app/vocabulary" variant="sidebar">
         <ll-icon name="book-open" [size]="18" />
         <span>{{ 'nav.vocabulary' | t }}</span>
@@ -269,5 +273,3 @@
     </a>
   </div>
 </ll-app-shell>
-
-<ll-word-context-menu />

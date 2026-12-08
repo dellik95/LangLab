@@ -38,6 +38,7 @@ export interface ArrowConnector {
   imports: [TargetText, TranslatePipe, UiBadge, UiButton],
   templateUrl: './ui-word-match-game.html',
   host: {
+    class: 'block w-full min-w-0 max-w-full [container-type:inline-size]',
     '(window:pointermove)': 'onWindowPointerMove($event)',
     '(window:pointerup)': 'onWindowPointerUp($event)',
     '(window:pointercancel)': 'onWindowPointerCancel()',
@@ -168,6 +169,7 @@ export class UiWordMatchGame {
   }
 
   protected onLeftPointerDown(item: WordPairItem, event: PointerEvent): void {
+    if (!event.isPrimary && event.pointerType === 'touch') return;
     if (this.matchedIds().has(item.id) || event.button !== 0) return;
     // Ignore pointer starts on the explicit speaker button
     if ((event.target as HTMLElement | null)?.closest('[data-speak-btn]')) {
@@ -220,7 +222,9 @@ export class UiWordMatchGame {
 
     this.clearDragState();
 
-    if (wasDrag && dropRightId !== null) {
+    if (!wasDrag && event.pointerType === 'touch') {
+      this.toggleLeft(dragId);
+    } else if (wasDrag && dropRightId !== null) {
       this.attemptMatch(dragId, dropRightId);
     }
   }
@@ -229,11 +233,16 @@ export class UiWordMatchGame {
     this.clearDragState();
   }
 
-  protected selectLeft(item: WordPairItem): void {
-    if (this.matchedIds().has(item.id)) return;
+  protected selectLeft(item: WordPairItem, event?: MouseEvent): void {
+    if (event instanceof PointerEvent && event.pointerType === 'touch') return;
+    this.toggleLeft(item.id);
+  }
+
+  private toggleLeft(id: number): void {
+    if (this.matchedIds().has(id)) return;
     this.measurePorts();
     this.wrongPair.set(null);
-    this.selectedLeftId.set(this.selectedLeftId() === item.id ? null : item.id);
+    this.selectedLeftId.set(this.selectedLeftId() === id ? null : id);
   }
 
   protected selectRight(item: WordPairItem): void {
@@ -333,6 +342,6 @@ export class UiWordMatchGame {
 }
 
 function buildBezierPath(start: Point, end: Point): string {
-  const dx = Math.max(36, Math.abs(end.x - start.x) * 0.55);
+  const dx = Math.abs(end.x - start.x) * 0.55;
   return `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} C ${(start.x + dx).toFixed(1)} ${start.y.toFixed(1)}, ${(end.x - dx).toFixed(1)} ${end.y.toFixed(1)}, ${end.x.toFixed(1)} ${end.y.toFixed(1)}`;
 }

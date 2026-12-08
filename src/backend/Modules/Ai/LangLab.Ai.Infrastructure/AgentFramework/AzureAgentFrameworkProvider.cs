@@ -162,7 +162,7 @@ public sealed class AzureAgentFrameworkProvider : IAiChatProvider
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Azure OpenAI execution failed: deployment={Deployment} traceId={TraceId}", deploymentName, request.CorrelationId);
+            _logger.LogError("Azure OpenAI execution failed: deployment={Deployment} errorType={ErrorType} traceId={TraceId}", deploymentName, ex.GetType().Name, request.CorrelationId);
             throw new AiProviderException(AiProviderErrorKind.Unavailable, "Azure OpenAI provider call failed.", innerException: ex);
         }
     }

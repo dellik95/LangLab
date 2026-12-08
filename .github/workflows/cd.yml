@@ -1,8 +1,6 @@
 name: CD (Azure via Pulumi)
 
 on:
-  push:
-    branches: [develop]
   workflow_dispatch:
     inputs:
       environment:
@@ -29,17 +27,18 @@ permissions:
   packages: write
 
 concurrency:
-  group: cd-azure-deploy-${{ inputs.environment || 'dev' }}
+  group: cd-azure-deploy-${{ inputs.environment }}
   cancel-in-progress: false
 
 jobs:
   deploy:
-    name: Build, Provision (Pulumi) & Deploy (${{ inputs.environment || 'dev' }})
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    name: Build, Provision (Pulumi) & Deploy (${{ inputs.environment }})
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment || 'dev' }}
+    environment: ${{ inputs.environment }}
     env:
-      TARGET_ENV: ${{ inputs.environment || 'dev' }}
-      PULUMI_ACTION: ${{ inputs.pulumi_action || 'up' }}
+      TARGET_ENV: ${{ inputs.environment }}
+      PULUMI_ACTION: ${{ inputs.pulumi_action }}
       IMAGE_TAG: ${{ github.sha }}
 
     steps:
@@ -99,7 +98,7 @@ jobs:
           npm ci
           npm run typecheck
 
-      - name: Run Pulumi (${{ inputs.pulumi_action || 'up' }}) against Azure Blob state
+      - name: Run Pulumi (${{ inputs.pulumi_action }}) against Azure Blob state
         id: pulumi
         working-directory: infrastructure/pulumi
         env:
@@ -161,7 +160,7 @@ jobs:
           SQL_ADMIN_PASSWORD: ${{ secrets.SQL_ADMIN_PASSWORD }}
           BootstrapAdmin__Email: ${{ secrets.BOOTSTRAP_ADMIN_EMAIL }}
           BootstrapAdmin__Password: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD }}
-          BootstrapAdmin__DisplayName: "LangLab ${{ inputs.environment || 'dev' }} Admin"
+          BootstrapAdmin__DisplayName: "LangLab ${{ inputs.environment }} Admin"
         run: |
           RG="${{ steps.pulumi.outputs.resource_group }}"
           SQL_SERVER="${{ steps.pulumi.outputs.sql_server_name }}"

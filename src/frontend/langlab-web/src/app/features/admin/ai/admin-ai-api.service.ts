@@ -222,9 +222,72 @@ export interface AdminAiSafetyReportsPageDto {
   readonly pageSize: number;
 }
 
+export interface TranslationSettings {
+  name: string;
+  enabled: boolean;
+  priority: number;
+  timeoutSeconds: number;
+  retryCount: number;
+  requestsPerMinute: number;
+  monthlyCharacterLimit: number;
+  allowFallback: boolean;
+  endpoint: string;
+  circuitFailures: number;
+  circuitSeconds: number;
+  pricePerMillion: number;
+  region: string;
+  languages: string;
+}
+
+export interface StoredTranslation {
+  id: string;
+  revision: string;
+  sourceLanguage: string;
+  targetLanguage: string;
+  sourceText: string;
+  translatedText: string;
+  context: string;
+  provider: string;
+  model: string;
+  isManual: boolean;
+  standard: boolean;
+  updatedAtUtc: string;
+}
+
+export interface TranslationUsage {
+  provider: string;
+  status: string;
+  requests: number;
+  characters: number;
+  costUsd: number;
+}
+
 @Service()
 export class AdminAiApiService {
   private readonly http = inject(HttpClient);
+
+  private readonly translations = '/api/admin/ai/translations';
+
+  translationProviders() { return this.http.get<TranslationSettings[]>(this.translations + '/providers'); }
+  translationUsage() { return this.http.get<TranslationUsage[]>(this.translations + '/usage'); }
+  saveTranslationProvider(settings: TranslationSettings) {
+    return this.http.put<void>(this.translations + '/providers/' + settings.name, settings);
+  }
+  testTranslationProvider(name: string) {
+    return this.http.post(this.translations + '/providers/' + name + '/test', {});
+  }
+  listTranslations(params: Record<string, string | number>) {
+    return this.http.post<{items: StoredTranslation[]; count: number}>(this.translations + '/search', params);
+  }
+  changeTranslation(row: StoredTranslation, action: string, text: string, provider: string) {
+    return this.http.post<void>(this.translations + '/' + row.id + '/' + action, { revision: row.revision, text, provider: provider || null });
+  }
+  translationHistory(id: string) {
+    return this.http.get<{at: string; text: string}[]>(this.translations + '/' + id + '/history');
+  }
+  addStandardTranslation(input: Record<string, string>) {
+    return this.http.post(this.translations + '/standard', input);
+  }
 
   listAgents(): Observable<readonly AdminAiAgentSummaryDto[]> {
     return this.http.get<readonly AdminAiAgentSummaryDto[]>('/api/admin/ai/agents');

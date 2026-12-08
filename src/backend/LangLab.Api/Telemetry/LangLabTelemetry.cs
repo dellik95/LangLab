@@ -62,6 +62,7 @@ public static class LangLabTelemetryExtensions
                     .AddAspNetCoreInstrumentation()
                     .AddHttpClientInstrumentation()
                     .AddMeter("LangLab.Api.Http")
+                    .AddMeter("LangLab.Translation")
                     .AddMeter("LangLab.Ai.Gateway")
                     .AddMeter("LangLab.Privacy.Retention");
 

@@ -9,13 +9,6 @@ export interface WordContextMenuState {
   readonly y: number;
 }
 
-export interface ExtractedSelection {
-  readonly text: string;
-  readonly contextSentence: string;
-  readonly x: number;
-  readonly y: number;
-}
-
 const TRIM_SINGLE_WORD_PUNCT_REGEX = /^[\s¡¿.,!?;:«»"'()[\]{}—–-]+|[\s¡¿.,!?;:«»"'()[\]{}—–-]+$/g;
 const TRIM_PHRASE_EDGE_REGEX = /^[\s«»"'()[\]{}—–-]+|[\s«»"'()[\]{}—–,;:-]+$/g;
 const WORD_CHAR_REGEX = /[\p{L}\p{M}'’-]/u;
@@ -99,7 +92,7 @@ export class WordContextMenuService {
     const cyrillicCount = text.match(CYRILLIC_LETTER_REGEX)?.length ?? 0;
 
     if (LATIN_SCRIPT_LANGUAGES.has(baseLang)) {
-      return latinCount > 0 && latinCount >= cyrillicCount;
+      return latinCount > 0 && cyrillicCount === 0;
     }
 
     if (CYRILLIC_SCRIPT_LANGUAGES.has(baseLang)) {
@@ -108,68 +101,6 @@ export class WordContextMenuService {
 
     // For non-Latin/non-Cyrillic target scripts (e.g. ja, ko, zh, ar), avoid triggering on pure Cyrillic UI text
     return cyrillicCount === 0;
-  }
-
-  extractSelectionFromDocument(doc: Document, activeLang: string): ExtractedSelection | null {
-    const selection = doc.defaultView?.getSelection();
-    if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
-      return null;
-    }
-
-    const rawText = selection.toString();
-    const cleaned = this.cleanWord(rawText);
-    if (
-      !cleaned ||
-      cleaned.length > MAX_SELECTION_CHARS ||
-      cleaned.split(/\s+/).length > MAX_SELECTION_WORDS
-    ) {
-      return null;
-    }
-
-    const range = selection.getRangeAt(0);
-    const commonNode = range.commonAncestorContainer;
-    const commonEl =
-      commonNode.nodeType === Node.ELEMENT_NODE
-        ? (commonNode as HTMLElement)
-        : commonNode.parentElement;
-
-    if (!commonEl) {
-      return null;
-    }
-
-    if (
-      commonEl.closest(
-        'input, textarea, select, [contenteditable="true"], ll-word-context-menu, ll-word-popover, [role="dialog"], nav, header',
-      )
-    ) {
-      return null;
-    }
-
-    const normalizedActive = activeLang.trim().toLowerCase();
-    const langHost = commonEl.closest<HTMLElement>('[lang]');
-    const langCode = langHost?.getAttribute('lang')?.trim().toLowerCase() ?? '';
-    const insideTargetLang =
-      Boolean(langHost) &&
-      (langCode === normalizedActive || langCode.startsWith(`${normalizedActive}-`));
-
-    if (!insideTargetLang && !this.isTargetLanguageText(cleaned, normalizedActive)) {
-      return null;
-    }
-
-    const rect = range.getBoundingClientRect();
-    if (!rect || (rect.width === 0 && rect.height === 0)) {
-      return null;
-    }
-
-    const contextHost = langHost ?? commonEl.closest<HTMLElement>('p, td, li, div, article') ?? commonEl;
-    const contextSentence = (contextHost.textContent ?? cleaned).replace(/\s+/g, ' ').trim().slice(0, 240);
-
-    return {
-      text: cleaned,
-      contextSentence,
-      x: rect.left,
-      y: rect.bottom + 8,
-    };
   }
 
   extractWordFromEvent(event: MouseEvent, doc: Document): string | null {

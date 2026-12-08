@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Authorization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LangLab.Ai.Application.Gateway;
@@ -18,6 +19,14 @@ namespace LangLab.Ai.Tests;
 
 public sealed partial class ContextualTranslatorAndEvalTests
 {
+    private sealed class TestEntitlements : IEntitlementChecker
+    {
+        public Task<EntitlementCheckResult> CheckAsync(Guid userId, string entitlementKey, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new EntitlementCheckResult(true, "test", "test", entitlementKey, "test"));
+        public Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(Guid userId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public void InvalidateCache(Guid userId) { }
+    }
+
     [GeneratedRegex(@"[\u0400-\u04FF]")]
     private static partial Regex CyrillicRegex();
 
@@ -28,6 +37,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
             .Options;
 
         var db = new AiDbContext(dbOptions);
+        await db.Database.EnsureCreatedAsync();
         await AiAgentSeeder.SeedAsync(db);
 
         var options = new AiGatewayOptions
@@ -51,7 +61,9 @@ public sealed partial class ContextualTranslatorAndEvalTests
             clock,
             NullLogger<AgentRunner>.Instance);
 
-        var handler = new ContextualTranslatorHandler(runner, repo, options, clock);
+        var store = new TranslationStore(db, new Microsoft.Extensions.Caching.Memory.MemoryCache(new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions()),
+            new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
+        var handler = new ContextualTranslatorHandler([new AiTranslationProvider(runner, new TestEntitlements())], store, repo, options, clock);
         return (handler, provider, db);
     }
 
@@ -89,6 +101,37 @@ public sealed partial class ContextualTranslatorAndEvalTests
         // Bob cannot delete Alice's translation entry
         var bobDelete = await handler.DeleteHistoryItemAsync(bob, res1.EntryId);
         Assert.IsType<DomainFailure>(bobDelete.Value);
+    }
+
+    [Fact]
+    public async Task SemanticIdentity_ReusesAcrossRequestIdsAndProviderChanges_ButIsolatesPrivateInputs()
+    {
+        var (handler, provider, db) = await CreateTranslatorAsync();
+        var user = Guid.NewGuid();
+        var request = new TranslateTextRequest("es", "en", "  café  ");
+        var first = Assert.IsType<TranslationResultDto>((await handler.TranslateAsync(user, request, "first")).Value);
+        var config = await db.Set<LangLab.Ai.Domain.Entities.TranslationProviderSettings>().SingleAsync(p => p.Name == "AI");
+        config.Enabled = false;
+        await db.SaveChangesAsync();
+        var reused = Assert.IsType<TranslationResultDto>((await handler.TranslateAsync(user,
+            request with { Text = "cafe\u0301", RequestId = "second" }, "second")).Value);
+        Assert.Equal(first.EntryId, reused.EntryId);
+        Assert.True(reused.FromIdempotentCache);
+        Assert.IsType<DomainFailure>((await handler.TranslateAsync(Guid.NewGuid(), request, "other")).Value);
+        Assert.IsType<DomainFailure>((await handler.TranslateAsync(user, request with { Context = "restaurant" }, "context")).Value);
+        Assert.Equal(1, provider.CallCount);
+    }
+
+    [Fact]
+    public async Task PublishedLessonGeneration_IsShared_AndDoesNotExposePrivateEntries()
+    {
+        var (handler, provider, db) = await CreateTranslatorAsync();
+        var request = new TranslateTextRequest("en", "es", "Good morning", "A1");
+        var first = await handler.TranslateAsync(Guid.NewGuid(), request, "lesson", publishedLessonText: true);
+        var other = await handler.TranslateAsync(Guid.NewGuid(), request, "other");
+        Assert.Equal(Assert.IsType<TranslationResultDto>(first.Value).EntryId, Assert.IsType<TranslationResultDto>(other.Value).EntryId);
+        Assert.Equal(Guid.Empty, (await db.TranslationEntries.SingleAsync()).UserId);
+        Assert.Equal(1, provider.CallCount);
     }
 
     [Fact]

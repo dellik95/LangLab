@@ -10,6 +10,7 @@ import { UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton } from '../../../share
   template: `
     @if (result(); as res) {
       <div class="space-y-5">
+        @if (res.explanation) {
         <!-- Explanation & Grammar Breakdown (soft lavender tinted block matching ai-translator-uk.png) -->
         <div class="rounded-2xl border border-[var(--color-primary)]/18 bg-[var(--color-primary-soft)]/50 p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -127,6 +128,7 @@ import { UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton } from '../../../share
           </ll-card>
         </div>
 
+        }
         <!-- Minimal Metadata & Safety Report Footer (#115) -->
         <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-3 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--color-text-secondary)]">
@@ -134,7 +136,7 @@ import { UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton } from '../../../share
               <ll-icon name="shield" [size]="14" class="text-[var(--color-primary-on-soft)]" />
               <span>{{ 'ai.euResidencyBadge' | t }}</span>
               <span>·</span>
-              <ll-badge tone="neutral">{{ res.model }}</ll-badge>
+              <ll-badge tone="neutral">{{ res.provider }} {{ res.model }}</ll-badge>
               <span>{{ res.promptVersion }}</span>
               @if (res.fromIdempotentCache) {
                 <ll-badge tone="success">{{ 'ai.cachedBadge' | t }}</ll-badge>

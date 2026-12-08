@@ -87,7 +87,7 @@ Run the idempotent bootstrap script from the repository root:
 - **CI (`.github/workflows/ci.yml`):** Runs on pushes and PRs to `develop`/`main` (Backend .NET 11 + migrations check, Frontend Angular 22 + i18n parity + unit tests, Docker image verification).
 - **Accessibility Audit (`.github/workflows/a11y.yml`):** Manual-only (`workflow_dispatch`) Playwright + axe-core WCAG 2.1 AA audit.
 - **CD (`.github/workflows/cd.yml`):**
-  - Triggers automatically on pushes to `develop` (targeting `dev`), or manually via `workflow_dispatch` for `dev`/`staging`/`prod` (`up` or `preview`).
+  - Runs only via manual `workflow_dispatch` from `main` or `develop` for `dev`/`staging`/`prod` (`up` or `preview`).
   - Uses a single serialized concurrency queue (`cd-azure-deploy`, `cancel-in-progress: false`) so deployments never run in parallel.
   - Builds & pushes immutable SHA-tagged images to `ghcr.io`, runs `pulumi up` against Azure Blob state, applies EF Core migrations & seed data (`LangLab.Migrator` with a temporary firewall rule), and runs API + Web reverse-proxy smoke tests.
 

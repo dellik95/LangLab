@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206155837_AddWave10RagAndWorkflowRuns";
+    public override string LastMigrationId => "20261207174147_PersistentTranslations";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1133,11 +1133,60 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("StudyPlanItems", "ai");
             });
 
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.TranslationAttempt", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Characters")
+                    .HasColumnType("int");
+
+                b.Property<decimal>("CostUsd")
+                    .HasPrecision(18, 8)
+                    .HasColumnType("decimal(18,8)");
+
+                b.Property<int>("DurationMs")
+                    .HasColumnType("int");
+
+                b.Property<string>("Provider")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTimeOffset>("StartedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Provider", "StartedAtUtc");
+
+                b.ToTable("TranslationAttempt", "ai");
+            });
+
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.TranslationEntry", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("ChangeHistoryJson")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("nvarchar(max)")
+                    .HasDefaultValue("[]");
+
+                b.Property<string>("ContentType")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Context")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<DateTimeOffset>("CreatedAtUtc")
                     .HasColumnType("datetimeoffset");
@@ -1146,20 +1195,48 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<decimal>("GenerationCostUsd")
+                    .HasPrecision(18, 8)
+                    .HasColumnType("decimal(18,8)");
+
+                b.Property<string>("IdentityKey")
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
                 b.Property<string>("InstructionLocale")
                     .IsRequired()
                     .HasMaxLength(16)
                     .HasColumnType("nvarchar(16)");
+
+                b.Property<bool>("IsManual")
+                    .HasColumnType("bit");
 
                 b.Property<string>("LevelCode")
                     .IsRequired()
                     .HasMaxLength(16)
                     .HasColumnType("nvarchar(16)");
 
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("PromptVersion")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Provider")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<string>("RequestId")
                     .IsRequired()
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
+
+                b.Property<Guid>("Revision")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("SourceLanguage")
                     .IsRequired()
@@ -1168,8 +1245,8 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("SourceText")
                     .IsRequired()
-                    .HasMaxLength(500)
-                    .HasColumnType("nvarchar(500)");
+                    .HasMaxLength(4000)
+                    .HasColumnType("nvarchar(4000)");
 
                 b.Property<string>("TargetLanguage")
                     .IsRequired()
@@ -1183,8 +1260,11 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("TranslatedText")
                     .IsRequired()
-                    .HasMaxLength(1500)
-                    .HasColumnType("nvarchar(1500)");
+                    .HasMaxLength(12000)
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
 
                 b.Property<Guid>("UserId")
                     .HasColumnType("uniqueidentifier");
@@ -1193,10 +1273,119 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("UserId", "CreatedAtUtc");
 
-                b.HasIndex("UserId", "RequestId")
-                    .IsUnique();
+                b.HasIndex("UserId", "IdentityKey")
+                    .IsUnique()
+                    .HasFilter("[IdentityKey] IS NOT NULL");
+
+                b.HasIndex("UserId", "RequestId");
 
                 b.ToTable("TranslationEntries", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.TranslationProviderSettings", b =>
+            {
+                b.Property<string>("Name")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<bool>("AllowFallback")
+                    .HasColumnType("bit");
+
+                b.Property<int>("CircuitFailures")
+                    .HasColumnType("int");
+
+                b.Property<int>("CircuitSeconds")
+                    .HasColumnType("int");
+
+                b.Property<bool>("Enabled")
+                    .HasColumnType("bit");
+
+                b.Property<string>("Endpoint")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Languages")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<long>("MonthlyCharacterLimit")
+                    .HasColumnType("bigint");
+
+                b.Property<decimal>("PricePerMillion")
+                    .HasPrecision(12, 4)
+                    .HasColumnType("decimal(12,4)");
+
+                b.Property<int>("Priority")
+                    .HasColumnType("int");
+
+                b.Property<string>("Region")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("RequestsPerMinute")
+                    .HasColumnType("int");
+
+                b.Property<int>("RetryCount")
+                    .HasColumnType("int");
+
+                b.Property<int>("TimeoutSeconds")
+                    .HasColumnType("int");
+
+                b.HasKey("Name");
+
+                b.ToTable("TranslationProviderSettings", "ai");
+
+                b.HasData(
+                    new
+                    {
+                        Name = "Azure",
+                        AllowFallback = true,
+                        CircuitFailures = 5,
+                        CircuitSeconds = 30,
+                        Enabled = true,
+                        Endpoint = "",
+                        Languages = "uk,en,es",
+                        MonthlyCharacterLimit = 2000000L,
+                        PricePerMillion = 0m,
+                        Priority = 1,
+                        Region = "",
+                        RequestsPerMinute = 0,
+                        RetryCount = 0,
+                        TimeoutSeconds = 15
+                    },
+                    new
+                    {
+                        Name = "Google",
+                        AllowFallback = true,
+                        CircuitFailures = 5,
+                        CircuitSeconds = 30,
+                        Enabled = true,
+                        Endpoint = "",
+                        Languages = "uk,en,es",
+                        MonthlyCharacterLimit = 0L,
+                        PricePerMillion = 0m,
+                        Priority = 2,
+                        Region = "",
+                        RequestsPerMinute = 0,
+                        RetryCount = 0,
+                        TimeoutSeconds = 15
+                    },
+                    new
+                    {
+                        Name = "AI",
+                        AllowFallback = true,
+                        CircuitFailures = 5,
+                        CircuitSeconds = 30,
+                        Enabled = true,
+                        Endpoint = "",
+                        Languages = "uk,en,es",
+                        MonthlyCharacterLimit = 0L,
+                        PricePerMillion = 0m,
+                        Priority = 3,
+                        Region = "",
+                        RequestsPerMinute = 0,
+                        RetryCount = 0,
+                        TimeoutSeconds = 15
+                    });
             });
 
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.UsageReservation", b =>
