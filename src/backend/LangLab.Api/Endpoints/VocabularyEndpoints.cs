@@ -2,7 +2,7 @@ using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
-using LangLab.Api.Speech;
+using LangLab.Content.Application.Speech;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Progress;
@@ -14,7 +14,10 @@ namespace LangLab.Api.Endpoints;
 
 public static class VocabularyEndpoints
 {
-    public sealed record LookupRequest(string? Language, string? Term, string? Context, Guid? LessonId, string? Locale);
+    public sealed record LookupRequest(string? Language, string? Term, string? Context, Guid? LessonId, string? Locale)
+    {
+        public bool HasValidTerm() => Term?.Trim().Length is > 0 and <= 160;
+    }
 
     public const string EnrollmentsRoute = "/api/me/enrollments";
     public const string LearningPathRoute = "/api/me/learning-path";
@@ -163,7 +166,7 @@ public static class VocabularyEndpoints
             var (language, term, context, lessonId, locale) = request;
             httpContext.Response.Headers.CacheControl = "private, no-store";
             var cleanedTerm = (term ?? string.Empty).Trim();
-            if (string.IsNullOrWhiteSpace(cleanedTerm) || cleanedTerm.Length > 160)
+            if (!request.HasValidTerm())
             {
                 return Results.BadRequest(new { error = "A valid term (1-160 chars) is required." });
             }

@@ -2,7 +2,7 @@ using System.Net;
 using DotNet.Testcontainers.Builders;
 using LangLab.Content.Domain.Entities;
 using Microsoft.Extensions.Configuration;
-using LangLab.Api.Speech;
+using LangLab.Content.Application.Speech;
 using LangLab.Content.Contracts;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Speech;
@@ -120,8 +120,8 @@ public sealed class SpeechAudioCacheTests
             await using var db = new ContentDbContext(dbOptions);
             var options = Options.Create(new SpeechOptions { Provider = kind, Endpoint = "https://tts.local",
                 AzureRegion = "test", AzureKey = "test", DefaultSpanishVoice = voice });
-            var service = new SpeechSynthesisService(new SingleClientFactory(http), options, CreateFreshHybridCache(),
-                new EfSpeechAudioCacheStore(db), blobs, new StubLanguageRegistryReader(), NullLogger<SpeechSynthesisService>.Instance);
+            var service = new SpeechSynthesisService(new SpeechAudioProvider(new SingleClientFactory(http), NullLogger<SpeechAudioProvider>.Instance), options, new SpeechAvailabilityCache(CreateFreshHybridCache()),
+                new EfSpeechAudioCacheStore(db), blobs, new StubLanguageRegistryReader(), new SpeechCatalogReader(db));
             var playback = await service.SynthesizeAsync(new(text, "es", voice));
             Assert.NotNull(playback);
             Assert.Contains("sp=r", playback.Url.Query);
@@ -169,13 +169,13 @@ public sealed class SpeechAudioCacheTests
 
         // 1. First request synthesizes via TTS provider and persists to DB
         var svc1 = new SpeechSynthesisService(
-            clientFactory,
+            new SpeechAudioProvider(clientFactory, NullLogger<SpeechAudioProvider>.Instance),
             speechOptions,
-            CreateFreshHybridCache(),
+            new SpeechAvailabilityCache(CreateFreshHybridCache()),
             store,
             blobs,
             languageRegistry,
-            NullLogger<SpeechSynthesisService>.Instance);
+            new SpeechCatalogReader(db));
 
         var bytes1 = await svc1.SynthesizeAsync(new SynthesizeSpeechRequest("Buenos días", "es-ES"));
         Assert.NotNull(bytes1);
@@ -199,13 +199,13 @@ public sealed class SpeechAudioCacheTests
 
         // 2. Second request after a simulated restart (brand-new HybridCache!) hits DB with 0 TTS calls
         var svcAfterRestart = new SpeechSynthesisService(
-            clientFactory,
+            new SpeechAudioProvider(clientFactory, NullLogger<SpeechAudioProvider>.Instance),
             speechOptions,
-            CreateFreshHybridCache(),
+            new SpeechAvailabilityCache(CreateFreshHybridCache()),
             store,
             blobs,
             languageRegistry,
-            NullLogger<SpeechSynthesisService>.Instance);
+            new SpeechCatalogReader(db));
 
         var bytes2 = await svcAfterRestart.SynthesizeAsync(new SynthesizeSpeechRequest("Buenos días", "es-ES"));
         Assert.Equal(bytes1!.Url, bytes2!.Url);

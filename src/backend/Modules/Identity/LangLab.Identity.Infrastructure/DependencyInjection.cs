@@ -34,6 +34,10 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddIdentityModule(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddScoped<LangLab.Identity.Application.Privacy.IPrivacyRequestRepository, LangLab.Identity.Infrastructure.Persistence.PrivacyRequestRepository>();
+        services.AddScoped<LangLab.Identity.Contracts.IIdentityAnalyticsReader, LangLab.Identity.Infrastructure.Persistence.IdentityAnalyticsReader>();
+        services.AddScoped<LangLab.Identity.Contracts.ICommunityProfileReader, LangLab.Identity.Infrastructure.Persistence.IdentityOperations>();
+        services.AddScoped<LangLab.Identity.Contracts.IIdentityOperations, LangLab.Identity.Infrastructure.Persistence.IdentityOperations>();
         services.AddIdentityApplication();
         services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
         services.Configure<PublicAppOptions>(configuration.GetSection(PublicAppOptions.SectionName));

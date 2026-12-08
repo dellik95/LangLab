@@ -1,5 +1,5 @@
 using LangLab.Api.Constants;
-using LangLab.Api.Speech;
+using LangLab.Content.Application.Speech;
 using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
@@ -57,7 +57,7 @@ public static class SpeechEndpoints
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            if (string.IsNullOrWhiteSpace(request.Text))
+            if (!request.HasText())
             {
                 return Results.BadRequest();
             }

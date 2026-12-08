@@ -6,10 +6,7 @@ using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Application.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
-using LangLab.Content.Domain.Enums;
-using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Identity.Contracts;
-using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Api.Endpoints;
 
@@ -68,55 +65,8 @@ public static class AiRagWorkflowEndpoints
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
         .WithTags(ApiTags.AdminAi);
 
-        app.MapPost(AdminKnowledgeReindexRoute, async (
-            ContentDbContext contentDb,
-            IKnowledgeIndexSynchronizer synchronizer,
-            CancellationToken ct) =>
-        {
-            var publishedCourses = await contentDb.Courses
-                .AsNoTracking()
-                .Include(c => c.Modules)
-                    .ThenInclude(m => m.Lessons)
-                .ToListAsync(ct);
-
-            var indexedLessons = 0;
-            var indexedChunks = 0;
-            var archivedLessons = 0;
-
-            foreach (var course in publishedCourses)
-            {
-                var visibility = course.LevelCode is "A1" or "A2" ? "Public" : "Premium";
-                foreach (var lesson in course.Modules.SelectMany(m => m.Lessons))
-                {
-                    if (course.Status == PublicationStatus.Published && lesson.Status == PublicationStatus.Published)
-                    {
-                        var combined = string.Join("\n", new[] { lesson.Title, lesson.Summary, lesson.TheoryText, lesson.ExamplesText, lesson.ContentJson }
-                            .Where(s => !string.IsNullOrWhiteSpace(s)));
-                        var count = await synchronizer.UpsertLessonAsync(
-                            new KnowledgeIndexDocument(
-                                course.Id,
-                                lesson.Id,
-                                lesson.PublishedRevisionId,
-                                course.TargetLanguage.Value,
-                                course.InstructionLocale,
-                                course.LevelCode,
-                                visibility,
-                                $"{course.Title}: {lesson.Title}",
-                                combined),
-                            ct);
-                        indexedLessons++;
-                        indexedChunks += count;
-                    }
-                    else
-                    {
-                        var removed = await synchronizer.ArchiveLessonAsync(lesson.Id, ct);
-                        if (removed > 0) archivedLessons++;
-                    }
-                }
-            }
-
-            return Results.Ok(new { indexedLessons, indexedChunks, archivedLessons });
-        })
+        app.MapPost(AdminKnowledgeReindexRoute, async (KnowledgeReindexHandler handler, CancellationToken ct) =>
+            Results.Ok(await handler.RunAsync(ct)))
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
         .WithTags(ApiTags.AdminAi);
 

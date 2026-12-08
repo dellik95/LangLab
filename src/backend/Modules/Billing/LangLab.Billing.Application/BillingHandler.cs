@@ -4,6 +4,7 @@ using System.Text.Json;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
+using LangLab.Billing.Domain.Tax;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
@@ -15,7 +16,8 @@ public sealed class BillingHandler(
     IBillingRepository repository,
     IPaymentGateway paymentGateway,
     IUserBillingPlanSync planSync,
-    IClock clock)
+    IClock clock,
+    IInvoicePdfRenderer pdfRenderer)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -143,7 +145,8 @@ public sealed class BillingHandler(
             gatewayResult.SessionId,
             gatewayResult.CheckoutUrl,
             gatewayResult.IsDevMode,
-            vat);
+            new VatBreakdownDto(vat.CountryCode, vat.VatRatePercent, vat.SubtotalCents, vat.VatAmountCents,
+                vat.TotalCents, vat.ReverseChargeApplied));
     }
 
     public async Task<Outcome<SubscriptionDto>> CompleteDevCheckoutAsync(
@@ -340,7 +343,7 @@ public sealed class BillingHandler(
             return (DomainFailure)new NotFoundFailure(BillingErrorCodes.InvoiceNotFound, "Invoice not found.");
         }
 
-        var bytes = InvoicePdfGenerator.Generate(invoice);
+        var bytes = pdfRenderer.Generate(invoice);
         return ($"{invoice.InvoiceNumber}.pdf", bytes);
     }
 

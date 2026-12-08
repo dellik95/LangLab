@@ -24,6 +24,9 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        services.AddScoped<LangLab.Ai.Contracts.IAiAnalyticsReader, LangLab.Ai.Infrastructure.Persistence.AiAnalyticsReader>();
+        services.AddScoped<ITranslationAdministrationStore, TranslationAdministrationStore>();
+        services.AddScoped<LangLab.Ai.Contracts.IAiOperations, LangLab.Ai.Infrastructure.Persistence.AiOperations>();
         services.AddAiApplication();
 
         services.Configure<AiGatewayOptions>(configuration.GetSection(AiGatewayOptions.SectionName));

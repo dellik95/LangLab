@@ -5,10 +5,9 @@ using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.Content.Application.Placement;
-using LangLab.Content.Domain.Entities;
+using LangLab.Content.Contracts;
 
-namespace LangLab.Api.Endpoints;
+namespace LangLab.Ai.Application.Placement;
 
 public sealed class OnboardingPlacementAssessor(IAgentRunner runner) : IPlacementAssessor
 {
@@ -17,12 +16,12 @@ public sealed class OnboardingPlacementAssessor(IAgentRunner runner) : IPlacemen
         Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
     };
 
-    public async Task<Outcome<PlacementFeedback>> AssessAsync(PlacementAttempt attempt, string objectiveLevel,
+    public async Task<Outcome<PlacementFeedback>> AssessAsync(PlacementAssessmentContext attempt, string objectiveLevel,
         IReadOnlyList<PlacementEvidence> responses, string? selfNote, CancellationToken cancellationToken)
     {
         var request = new AgentRunRequest(attempt.UserId, AiAgentKeys.PlacementAssessor,
             $"onboarding:{attempt.Id:N}:{attempt.AssessmentRetries}", attempt.Id.ToString(),
-            new PromptRenderParameters(attempt.TargetLanguage.Value, "es-ES", attempt.InstructionLocale, "CEFR", "unassessed"),
+            new PromptRenderParameters(attempt.TargetLanguage, "es-ES", attempt.InstructionLocale, "CEFR", "unassessed"),
             "PLACEMENT_RESPONSES", JsonSerializer.Serialize(new { responses, selfNote }, EvidenceJson),
             $"""
             Baseline CEFR level from diagnostic scoring: {objectiveLevel} (objective items only, which stop at B1).

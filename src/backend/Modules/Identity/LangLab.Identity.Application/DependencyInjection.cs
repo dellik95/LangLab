@@ -16,6 +16,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddIdentityApplication(this IServiceCollection services)
     {
+        services.AddScoped<LangLab.Identity.Application.Privacy.PrivacyDataRequestService>();
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
         services.AddScoped<RegisterUserHandler>();
         services.AddScoped<VerifyEmailHandler>();
