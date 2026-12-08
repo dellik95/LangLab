@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
@@ -47,10 +48,15 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
     }
 
     public async Task<UserDeletionResult> DeleteOrAnonymizeUserDataAsync(
+        Guid requestId,
         Guid userId,
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
+        var receipt = await dbContext.Set<DeletionReceipt>().FindAsync([requestId], cancellationToken);
+        if (receipt is not null)
+            return new UserDeletionResult(ModuleName, receipt.RecordsDeleted, receipt.RecordsAnonymized);
+
         var anonymized = 0;
 
         var customer = await dbContext.Customers.FirstOrDefaultAsync(c => c.UserId == userId, cancellationToken);
@@ -78,6 +84,7 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
             anonymized++;
         }
 
+        dbContext.Add(new DeletionReceipt(requestId, 0, anonymized));
         await dbContext.SaveChangesAsync(cancellationToken);
         return new UserDeletionResult(ModuleName, 0, anonymized);
     }

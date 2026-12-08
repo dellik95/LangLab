@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207174147_PersistentTranslations";
+    public override string LastMigrationId => "20261208215442_CoverAnalyticsReportQueries";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -411,7 +411,9 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("UserId", "CreatedAtUtc");
 
-                b.HasIndex("CreatedAtUtc", "AgentKey", "TargetLanguage");
+                var index = b.HasIndex("CreatedAtUtc", "AgentKey", "TargetLanguage");
+
+                SqlServerIndexBuilderExtensions.IncludeProperties(index, new[] { "InputTokens", "OutputTokens", "DurationMs", "CostUsd" });
 
                 b.ToTable("AiExecutionLogs", "ai");
             });
@@ -1590,6 +1592,23 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("MessageId", "HandlerName");
 
                 b.ToTable("ProcessedMessages", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.BuildingBlocks.Infrastructure.Persistence.DeletionReceipt", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("RecordsAnonymized")
+                    .HasColumnType("int");
+
+                b.Property<int>("RecordsDeleted")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.ToTable("DeletionReceipts", "ai");
             });
 
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.AgentEvalRun", b =>

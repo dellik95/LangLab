@@ -141,6 +141,7 @@ public static class DependencyInjection
         services.AddScoped<DataRetentionCoordinator>();
         services.AddHostedService<IdentityOutboxBackgroundService>();
         services.AddHostedService<DataRetentionHostedService>();
+        services.AddHostedService<DeletionRecoveryWorker>();
 
         var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);
         services.AddDbContext<IdentityDbContext>((sp, options) =>

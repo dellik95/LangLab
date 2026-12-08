@@ -118,7 +118,7 @@ public sealed class Wave9BillingTests
 
         // 6. GDPR Retention -> anonymizes PII while preserving tax numbers & amounts
         var retention = new BillingDataRetentionHandler(db);
-        await retention.DeleteOrAnonymizeUserDataAsync(userId, clock.UtcNow);
+        await retention.DeleteOrAnonymizeUserDataAsync(Guid.NewGuid(), userId, clock.UtcNow);
         var dbInvoice = await db.Invoices.FirstAsync(i => i.Id == invoice.Id);
         Assert.True(dbInvoice.IsPiiAnonymized);
         Assert.Equal(invoice.InvoiceNumber, dbInvoice.InvoiceNumber);

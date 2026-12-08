@@ -1,4 +1,5 @@
 using LangLab.Ai.Domain.Entities;
+using LangLab.Identity.Contracts;
 
 namespace LangLab.Ai.Application.Translation;
 
@@ -21,6 +22,6 @@ public interface ITranslationAdministrationStore
     Task<bool> UpdateProviderAsync(TranslationProviderConfiguration input, CancellationToken ct);
     void Add(TranslationEntry entry);
     void Remove(TranslationEntry entry);
-    Task<bool> TrySaveAsync(CancellationToken ct);
+    Task<bool> TrySaveAsync(TranslationChangeAudit change, CancellationToken ct);
     Task DeleteGuestEntriesAsync(Guid owner, CancellationToken ct);
 }
