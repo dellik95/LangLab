@@ -19,7 +19,7 @@ public static class GamificationEndpoints
             string? language,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            GamificationHandler handler,
+            RefreshAchievementsCommandHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -29,7 +29,7 @@ public static class GamificationEndpoints
 
             var ctx = await contextReader.GetAsync(userId, language, ct);
             var prefs = new StudentLearningPreferences(ctx.Timezone, ctx.ActiveTargetLanguage, ctx.DailyMinutes);
-            var dto = await handler.GetAchievementsAsync(userId, prefs, ct);
+            var dto = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(dto);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -41,7 +41,7 @@ public static class GamificationEndpoints
             string? language,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            GamificationHandler handler,
+            RefreshDailyChallengesCommandHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -51,7 +51,7 @@ public static class GamificationEndpoints
 
             var ctx = await contextReader.GetAsync(userId, language, ct);
             var prefs = new StudentLearningPreferences(ctx.Timezone, ctx.ActiveTargetLanguage, ctx.DailyMinutes);
-            var dto = await handler.GetTodayChallengesAsync(userId, prefs, ct);
+            var dto = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(dto);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -60,10 +60,10 @@ public static class GamificationEndpoints
         .Produces<TodayChallengesDto>(StatusCodes.Status200OK);
 
         app.MapGet(AdminRewardRulesRoute, async (
-            GamificationHandler handler,
+            GetRewardRulesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var versions = await handler.GetRewardRulesAsync(ct);
+            var versions = await handler.HandleAsync(ct);
             return Results.Ok(versions);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -73,11 +73,11 @@ public static class GamificationEndpoints
 
         app.MapPost(AdminRewardRulesRoute, async (
             CreateRewardRuleVersionRequest request,
-            GamificationHandler handler,
+            CreateRewardRuleVersionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CreateRewardRuleVersionAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created(AdminRewardRulesRoute, dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)

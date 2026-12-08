@@ -46,7 +46,7 @@ public static class PublicDemoEndpoints
 
         app.MapPost(GuestTranslateRoute, async (
             PublicDemoTranslateRequest request,
-            ContextualTranslatorHandler translator,
+            TranslateCommandHandler translator,
             ICurrentUser user,
             HttpContext http,
             IAiContentModerator moderator,

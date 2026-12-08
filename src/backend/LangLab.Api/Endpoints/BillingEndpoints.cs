@@ -30,14 +30,14 @@ public static class BillingEndpoints
 
     public static IEndpointRouteBuilder MapBillingEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapGet(StatusRoute, (CheckoutHandler handler) => Results.Ok(handler.GetBillingStatus()))
+        app.MapGet(StatusRoute, (GetBillingStatusQueryHandler handler) => Results.Ok(handler.Handle()))
         .AllowAnonymous()
         .WithName("GetBillingStatus")
         .WithTags(ApiTags.Billing);
 
-        app.MapGet(PlansRoute, async (BillingOverviewHandler handler, CancellationToken ct) =>
+        app.MapGet(PlansRoute, async (GetPlansQueryHandler handler, CancellationToken ct) =>
         {
-            var plans = await handler.GetPlansAsync(ct);
+            var plans = await handler.HandleAsync(ct);
             return Results.Ok(plans);
         })
         .AllowAnonymous()
@@ -48,7 +48,7 @@ public static class BillingEndpoints
             CreateCheckoutRequest request,
             ICurrentUser currentUser,
             ClaimsPrincipal principal,
-            CheckoutHandler handler,
+            CreateCheckoutSessionCommandHandler handler,
             IConfiguration configuration,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -60,7 +60,7 @@ public static class BillingEndpoints
             var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
             var maskedIp = rawIp is not null && rawIp.Contains('.') ? string.Join('.', rawIp.Split('.').Take(3)) + ".0" : rawIp;
 
-            var outcome = await handler.CreateCheckoutSessionAsync(userId, email, name, request, maskedIp, baseUrl, ct);
+            var outcome = await handler.HandleAsync(userId, email, name, request, maskedIp, baseUrl, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -70,12 +70,12 @@ public static class BillingEndpoints
         app.MapPost(CompleteDevCheckoutRoute, async (
             CompleteDevCheckoutRequest request,
             ICurrentUser currentUser,
-            CheckoutHandler handler,
+            CompleteDevCheckoutCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.CompleteDevCheckoutAsync(userId, request.SessionId, ct);
+            var outcome = await handler.HandleAsync(userId, request.SessionId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -84,13 +84,13 @@ public static class BillingEndpoints
 
         app.MapPost(PortalRoute, async (
             ICurrentUser currentUser,
-            SubscriptionHandler handler,
+            CreatePortalSessionCommandHandler handler,
             IConfiguration configuration,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var baseUrl = configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200";
-            var portal = await handler.CreatePortalSessionAsync(userId, baseUrl, ct);
+            var portal = await handler.HandleAsync(userId, baseUrl, ct);
             return Results.Ok(portal);
         })
         .RequireAuthorization()
@@ -117,11 +117,11 @@ public static class BillingEndpoints
 
         app.MapGet(MySubscriptionRoute, async (
             ICurrentUser currentUser,
-            SubscriptionHandler handler,
+            GetMySubscriptionQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var sub = await handler.GetMySubscriptionAsync(userId, ct);
+            var sub = await handler.HandleAsync(userId, ct);
             return Results.Ok(sub);
         })
         .RequireAuthorization()
@@ -130,12 +130,12 @@ public static class BillingEndpoints
 
         app.MapPost(MySubscriptionCancelRoute, async (
             ICurrentUser currentUser,
-            SubscriptionHandler handler,
+            CancelMySubscriptionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.CancelMySubscriptionAsync(userId, ct);
+            var outcome = await handler.HandleAsync(userId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -144,12 +144,12 @@ public static class BillingEndpoints
 
         app.MapPost(MySubscriptionResumeRoute, async (
             ICurrentUser currentUser,
-            SubscriptionHandler handler,
+            ResumeMySubscriptionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.ResumeMySubscriptionAsync(userId, ct);
+            var outcome = await handler.HandleAsync(userId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -158,11 +158,11 @@ public static class BillingEndpoints
 
         app.MapGet(MyInvoicesRoute, async (
             ICurrentUser currentUser,
-            InvoiceHandler handler,
+            GetMyInvoicesQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var invoices = await handler.GetMyInvoicesAsync(userId, ct);
+            var invoices = await handler.HandleAsync(userId, ct);
             return Results.Ok(invoices);
         })
         .RequireAuthorization()
@@ -173,13 +173,13 @@ public static class BillingEndpoints
             Guid id,
             ICurrentUser currentUser,
             ClaimsPrincipal principal,
-            InvoiceHandler handler,
+            DownloadInvoicePdfQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var isAdmin = principal.IsInRole(IdentityRoles.Administrator);
-            var outcome = await handler.DownloadInvoicePdfAsync(userId, id, isAdmin, ct);
+            var outcome = await handler.HandleAsync(userId, id, isAdmin, ct);
             return outcome.ToHttpResult(httpContext, file =>
                 Results.File(file.PdfBytes, "application/pdf", file.FileName));
         })
@@ -188,10 +188,10 @@ public static class BillingEndpoints
         .WithTags(ApiTags.Billing);
 
         app.MapGet(AdminBillingOverviewRoute, async (
-            BillingOverviewHandler handler,
+            GetAdminOverviewQueryHandler handler,
             CancellationToken ct) =>
         {
-            var overview = await handler.GetAdminOverviewAsync(ct);
+            var overview = await handler.HandleAsync(ct);
             return Results.Ok(overview);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -200,11 +200,11 @@ public static class BillingEndpoints
 
         app.MapPost(AdminBillingRefundRoute, async (
             Guid id,
-            InvoiceHandler handler,
+            AdminIssueRefundCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.AdminIssueRefundAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)

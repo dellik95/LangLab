@@ -27,10 +27,10 @@ public static class CatalogEndpoints
             string? program,
             int? page,
             int? pageSize,
-            PublicCatalogHandler handler,
+            SearchCatalogCoursesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var response = await handler.SearchAsync(
+            var response = await handler.HandleAsync(
                 new CatalogCoursesQuery(
                     q,
                     language,
@@ -49,10 +49,10 @@ public static class CatalogEndpoints
 
         app.MapMethods(CoursesRoute, [AdminCourseEndpoints.QueryHttpMethod], async (
             CatalogCoursesQuery query,
-            PublicCatalogHandler handler,
+            SearchCatalogCoursesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var response = await handler.SearchAsync(query, ct);
+            var response = await handler.HandleAsync(query, ct);
             return Results.Ok(response);
         })
         .AllowAnonymous()
@@ -62,11 +62,11 @@ public static class CatalogEndpoints
 
         app.MapGet(CourseBySlugRoute, async (
             string slug,
-            PublicCatalogHandler handler,
+            GetCatalogCourseBySlugQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetBySlugAsync(slug, ct);
+            var outcome = await handler.HandleAsync(slug, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .AllowAnonymous()
@@ -78,7 +78,7 @@ public static class CatalogEndpoints
         app.MapGet(CourseProgressRoute, async (
             string slug,
             ICurrentUser currentUser,
-            LessonPlayerHandler handler,
+            GetCourseProgressQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -87,7 +87,7 @@ public static class CatalogEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.GetCourseProgressAsync(userId, slug, ct);
+            var outcome = await handler.HandleAsync(userId, slug, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -100,11 +100,11 @@ public static class CatalogEndpoints
         app.MapGet(LessonByIdRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            LessonPlayerHandler handler,
+            GetPublishedLessonQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetPublishedLessonAsync(id, currentUser.UserId, ct);
+            var outcome = await handler.HandleAsync(id, currentUser.UserId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -119,8 +119,8 @@ public static class CatalogEndpoints
             SaveLessonProgressRequest request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            LessonPlayerHandler handler,
-            StudentProgressHandler progressHandler,
+            SaveProgressCommandHandler handler,
+            CompleteLessonCommandHandler progressHandler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -129,13 +129,13 @@ public static class CatalogEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.SaveProgressAsync(userId, id, request, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct);
             if (outcome.Value is LessonProgressDto saved &&
                 (saved.IsCompleted || request.IsCompleted || request.ProgressPercent >= ContentLimits.MaxProgressPercent))
             {
                 var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
                 var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-                await progressHandler.CompleteLessonAsync(
+                await progressHandler.HandleAsync(
                     userId,
                     id,
                     new CompleteLessonRequest(LastSectionId: request.LastSectionId, StateJson: request.StateJson),

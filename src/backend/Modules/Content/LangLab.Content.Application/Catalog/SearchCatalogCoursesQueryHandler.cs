@@ -1,0 +1,22 @@
+using LangLab.Content.Application.AdminCourses;
+
+namespace LangLab.Content.Application.Catalog;
+
+public sealed class SearchCatalogCoursesQueryHandler(IPublicCatalogRepository repository)
+{
+    public Task<PagedPublicCatalogResponse> HandleAsync(
+        CatalogCoursesQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        var sanitized = new CatalogCoursesQuery(
+            string.IsNullOrWhiteSpace(query.Search) ? null : query.Search.Trim(),
+            string.IsNullOrWhiteSpace(query.TargetLanguage) ? null : query.TargetLanguage.Trim().ToLowerInvariant(),
+            string.IsNullOrWhiteSpace(query.InstructionLocale) ? null : query.InstructionLocale.Trim().ToLowerInvariant(),
+            string.IsNullOrWhiteSpace(query.LevelCode) ? null : query.LevelCode.Trim().ToUpperInvariant(),
+            Math.Max(ContentPaginationDefaults.DefaultPage, query.Page),
+            Math.Clamp(query.PageSize, 1, ContentPaginationDefaults.MaxPageSize),
+            string.IsNullOrWhiteSpace(query.Program) ? null : query.Program.Trim());
+
+        return repository.SearchPublishedAsync(sanitized, cancellationToken);
+    }
+}

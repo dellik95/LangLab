@@ -24,22 +24,33 @@ public static class TranslationAdministration
             return await next(ctx);
         });
 
-        group.MapGet("/providers", (TranslationAdministrationHandler handler, CancellationToken ct) => handler.GetProvidersAsync(ct));
-        group.MapPut("/providers/{name}", async (string name, TranslationProviderConfiguration input, TranslationAdministrationHandler handler,
-            HttpContext http, CancellationToken ct) => (await handler.SetProviderAsync(name, input, ct)).ToHttpResult(http, Results.NoContent));
-        group.MapPost("/providers/{name}/test", async (string name, HttpContext http, ContextualTranslatorHandler handler, CancellationToken ct) =>
+        group.MapGet("/providers", (GetTranslationProvidersQueryHandler handler, CancellationToken ct) => handler.HandleAsync(ct));
+        group.MapPut("/providers/{name}", async (string name, TranslationProviderConfiguration input, SetTranslationProviderCommandHandler handler,
+            HttpContext http, CancellationToken ct) => (await handler.HandleAsync(name, input, ct)).ToHttpResult(http, Results.NoContent));
+        group.MapPost("/providers/{name}/test", async (string name, HttpContext http, GenerateTranslationCommandHandler handler, CancellationToken ct) =>
         {
             var request = new TranslateTextRequest("en", "es", "Good morning", "A1", "", "en", Guid.NewGuid().ToString("N"));
-            var result = await handler.GenerateAsync(http.GetRequiredUserId(), request, ApiOutcomeMapper.ResolveTraceId(http), name, ct);
+            var result = await handler.HandleAsync(http.GetRequiredUserId(), request, ApiOutcomeMapper.ResolveTraceId(http), name, ct);
             return result.ToHttpResult(http, _ => Results.Ok(new { connected = true }));
         });
-        group.MapGet("/usage", (ITranslationAdministrationStore store, CancellationToken ct) => store.GetUsageAsync(ct));
-        group.MapPost("/search", (TranslationSearch search, ITranslationAdministrationStore store, CancellationToken ct) => store.SearchAsync(search, ct));
-        group.MapPost("/standard", async (StandardTranslation input, TranslationAdministrationHandler handler, HttpContext http, CancellationToken ct) =>
-            (await handler.CreateStandardAsync(input, ApiOutcomeMapper.ResolveTraceId(http), ct)).ToHttpResult(http, id => Results.Ok(new { id })));
-        group.MapGet("/{id:guid}/history", async (Guid id, ITranslationAdministrationStore store, CancellationToken ct) =>
-            await store.GetHistoryAsync(id, ct) is { } history ? Results.Content(history, "application/json") : Results.NotFound());
-        group.MapPost("/{id:guid}/{action}", async (Guid id, string action, TranslationChange change, TranslationAdministrationHandler handler, HttpContext http, CancellationToken ct) =>
-            (await handler.ChangeAsync(id, action, change, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct)).ToHttpResult(http, Results.NoContent));
+        group.MapGet("/usage", (GetTranslationUsageQueryHandler handler, CancellationToken ct) => handler.HandleAsync(ct));
+        group.MapPost("/search", (TranslationSearch search, SearchTranslationsQueryHandler handler, CancellationToken ct) => handler.HandleAsync(search, ct));
+        group.MapPost("/standard", async (StandardTranslation input, CreateStandardTranslationCommandHandler handler, HttpContext http, CancellationToken ct) =>
+            (await handler.HandleAsync(input, ApiOutcomeMapper.ResolveTraceId(http), ct)).ToHttpResult(http, id => Results.Ok(new { id })));
+        group.MapGet("/{id:guid}/history", async (Guid id, GetTranslationRevisionHistoryQueryHandler handler, CancellationToken ct) =>
+            await handler.HandleAsync(id, ct) is { } history ? Results.Content(history, "application/json") : Results.NotFound());
+        group.MapPost("/{id:guid}/{action}", async (Guid id, string action, TranslationChange change,
+            EditTranslationCommandHandler edit, RegenerateTranslationCommandHandler regenerate,
+            InvalidateTranslationCommandHandler invalidate, TranslationRevisionEditor editor, HttpContext http, CancellationToken ct) =>
+        {
+            var result = action switch
+            {
+                "edit" => await edit.HandleAsync(id, change, http.GetRequiredUserId(), ct),
+                "regenerate" => await regenerate.HandleAsync(id, change, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct),
+                "invalidate" => await invalidate.HandleAsync(id, change.Revision, ct),
+                _ => await editor.RejectUnsupportedActionAsync(id, change.Revision, ct)
+            };
+            return result.ToHttpResult(http, Results.NoContent);
+        });
     }
 }
