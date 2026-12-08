@@ -24,7 +24,7 @@ public static class GrammarEndpoints
             string? search,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            GrammarHandler handler,
+            ListGrammarTopicsQueryHandler handler,
             CancellationToken ct) =>
         {
             var effectiveLang = language;
@@ -34,7 +34,7 @@ public static class GrammarEndpoints
                 effectiveLang = ctx.ActiveTargetLanguage;
             }
 
-            var items = await handler.ListTopicsAsync(effectiveLang, level, category, search, ct);
+            var items = await handler.HandleAsync(effectiveLang, level, category, search, ct);
             return Results.Ok(items);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -47,7 +47,7 @@ public static class GrammarEndpoints
             string? language,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            GrammarHandler handler,
+            GetGrammarTopicQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -58,7 +58,7 @@ public static class GrammarEndpoints
                 effectiveLang = ctx.ActiveTargetLanguage;
             }
 
-            var outcome = await handler.GetTopicAsync(effectiveLang, slug, ct);
+            var outcome = await handler.HandleAsync(effectiveLang, slug, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -72,7 +72,7 @@ public static class GrammarEndpoints
             string? language,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            GrammarHandler handler,
+            StartTopicPracticeCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -82,7 +82,7 @@ public static class GrammarEndpoints
             }
 
             var ctx = await contextReader.GetAsync(userId, language, ct);
-            var outcome = await handler.StartTopicPracticeAsync(userId, ctx.ActiveTargetLanguage, slug, ct);
+            var outcome = await handler.HandleAsync(userId, ctx.ActiveTargetLanguage, slug, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/exercise-sessions/{dto.SessionId}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -93,11 +93,11 @@ public static class GrammarEndpoints
 
         app.MapPost(AdminGrammarRoute, async (
             CreateGrammarTopicRequest request,
-            GrammarHandler handler,
+            CreateTopicCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CreateTopicAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{GrammarListRoute}/{dto.Slug}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -110,11 +110,11 @@ public static class GrammarEndpoints
         app.MapPut(AdminGrammarByIdRoute, async (
             Guid id,
             UpdateGrammarTopicRequest request,
-            GrammarHandler handler,
+            UpdateTopicCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UpdateTopicAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -125,11 +125,11 @@ public static class GrammarEndpoints
 
         app.MapDelete(AdminGrammarByIdRoute, async (
             Guid id,
-            GrammarHandler handler,
+            DeleteTopicCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteTopicAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)

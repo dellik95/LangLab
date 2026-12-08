@@ -163,34 +163,39 @@ public sealed class Wave8CmsMediaOpsTests
         repo.Lessons.Add(lesson);
 
         var clock = new TestClock(new DateTimeOffset(2026, 12, 6, 15, 0, 0, TimeSpan.Zero));
-        var handler = new LessonCmsHandler(repo, clock);
+        var saveBlocksCommand = new SaveBlocksCommandHandler(repo, clock);
+        var getLessonRevisionsQuery = new GetLessonRevisionsQueryHandler(repo);
+        var restoreLessonRevisionCommand = new RestoreLessonRevisionCommandHandler(repo, clock);
+        var submitForReviewCommand = new SubmitForReviewCommandHandler(repo, clock);
+        var approveReviewCommand = new ApproveReviewCommandHandler(repo, clock);
+        var publishLessonCommand = new PublishLessonCommandHandler(repo, clock);
         var editorId = Guid.NewGuid();
         var reviewerId = Guid.NewGuid();
         var publisherId = Guid.NewGuid();
 
         var handbookV1 = """{"schema":"langlab.handbook.v1","sections":[{"id":"s1","title":"Greetings","blocks":[{"type":"theory","text":"Hola!"}]}]}""";
-        var save1 = await handler.SaveBlocksAsync(lesson.Id, new SaveLessonBlocksRequest("Lesson 1 v1", null, null, null, handbookV1, "Initial handbook"), editorId);
+        var save1 = await saveBlocksCommand.HandleAsync(lesson.Id, new SaveLessonBlocksRequest("Lesson 1 v1", null, null, null, handbookV1, "Initial handbook"), editorId);
         var dto1 = Assert.IsType<LessonCmsDetailDto>(save1.Value);
         Assert.Equal("Lesson 1 v1", dto1.Title);
 
         var handbookV2 = """{"schema":"langlab.handbook.v1","sections":[{"id":"s1","title":"Greetings Updated","blocks":[{"type":"theory","text":"¡Buenos días!"}]}]}""";
-        await handler.SaveBlocksAsync(lesson.Id, new SaveLessonBlocksRequest("Lesson 1 v2", null, null, null, handbookV2, "Updated"), editorId);
+        await saveBlocksCommand.HandleAsync(lesson.Id, new SaveLessonBlocksRequest("Lesson 1 v2", null, null, null, handbookV2, "Updated"), editorId);
 
-        var revsOutcome = await handler.GetRevisionsAsync(lesson.Id);
+        var revsOutcome = await getLessonRevisionsQuery.HandleAsync(lesson.Id);
         var revs = Assert.IsAssignableFrom<IReadOnlyList<LessonRevisionDto>>(revsOutcome.Value);
         Assert.Equal(2, revs.Count);
 
         var rev1 = revs.Single(r => r.RevisionNumber == 1);
-        var restored = Assert.IsType<LessonCmsDetailDto>((await handler.RestoreRevisionAsync(lesson.Id, rev1.Id, editorId)).Value);
+        var restored = Assert.IsType<LessonCmsDetailDto>((await restoreLessonRevisionCommand.HandleAsync(lesson.Id, rev1.Id, editorId)).Value);
         Assert.Equal("Lesson 1 v1", restored.Title);
 
-        var inReview = Assert.IsType<LessonCmsDetailDto>((await handler.SubmitForReviewAsync(lesson.Id, editorId)).Value);
+        var inReview = Assert.IsType<LessonCmsDetailDto>((await submitForReviewCommand.HandleAsync(lesson.Id, editorId)).Value);
         Assert.Equal(LessonReviewStatus.InReview, inReview.ReviewStatus);
 
-        var approved = Assert.IsType<LessonCmsDetailDto>((await handler.ApproveReviewAsync(lesson.Id, new ReviewDecisionRequest("Looks great!"), reviewerId)).Value);
+        var approved = Assert.IsType<LessonCmsDetailDto>((await approveReviewCommand.HandleAsync(lesson.Id, new ReviewDecisionRequest("Looks great!"), reviewerId)).Value);
         Assert.Equal(LessonReviewStatus.Approved, approved.ReviewStatus);
 
-        var published = Assert.IsType<LessonCmsDetailDto>((await handler.PublishLessonAsync(lesson.Id, publisherId)).Value);
+        var published = Assert.IsType<LessonCmsDetailDto>((await publishLessonCommand.HandleAsync(lesson.Id, publisherId)).Value);
         Assert.Equal(PublicationStatus.Published, published.Status);
         Assert.NotNull(published.PublishedRevisionId);
     }
@@ -208,8 +213,8 @@ public sealed class Wave8CmsMediaOpsTests
         repo.Modules.AddRange([esMod, deMod]);
         repo.Lessons.Add(esLesson);
 
-        var handler = new LessonCmsHandler(repo, new TestClock(DateTimeOffset.UtcNow));
-        var outcome = await handler.MoveLessonAsync(esLesson.Id, new MoveLessonRequest(deMod.Id));
+        var handler = new MoveLessonCommandHandler(repo);
+        var outcome = await handler.HandleAsync(esLesson.Id, new MoveLessonRequest(deMod.Id));
         var failure = Assert.IsType<DomainFailure>(outcome.Value);
         var conflict = Assert.IsType<ConflictFailure>(failure.Value);
         Assert.Equal(ContentErrorCodes.LessonCrossLanguageMoveForbidden, conflict.Code);
@@ -219,14 +224,14 @@ public sealed class Wave8CmsMediaOpsTests
     public async Task MediaLibrary_AcceptsValidPngAndRejectsSvgScript()
     {
         var repo = new FakeCmsRepository();
-        var handler = new MediaLibraryHandler(repo, new InMemoryMediaStorage(), new TestClock(DateTimeOffset.UtcNow));
+        var handler = new UploadMediaCommandHandler(repo, new InMemoryMediaStorage(), new TestClock(DateTimeOffset.UtcNow));
 
         var svgBytes = System.Text.Encoding.UTF8.GetBytes("<svg onload='alert(1)'></svg>");
-        var svgOutcome = await handler.UploadAsync(svgBytes, "evil.svg", "image/svg+xml", "bad", "es", null, null, Guid.NewGuid());
+        var svgOutcome = await handler.HandleAsync(svgBytes, "evil.svg", "image/svg+xml", "bad", "es", null, null, Guid.NewGuid());
         Assert.IsType<DomainFailure>(svgOutcome.Value);
 
         var pngBytes = new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D };
-        var pngOutcome = await handler.UploadAsync(pngBytes, "cover.png", "image/png", "Spanish flag", "es", null, null, Guid.NewGuid());
+        var pngOutcome = await handler.HandleAsync(pngBytes, "cover.png", "image/png", "Spanish flag", "es", null, null, Guid.NewGuid());
         var asset = Assert.IsType<MediaAssetDto>(pngOutcome.Value);
         Assert.Equal("image/png", asset.MimeType);
         Assert.Equal("Clean", asset.ScanStatus);
@@ -239,8 +244,10 @@ public sealed class Wave8CmsMediaOpsTests
         var repo = new FakeCmsRepository();
         var clock = new TestClock(DateTimeOffset.UtcNow);
         var langValidator = new TargetLanguageValidator(new FakeLanguageRegistry());
-        var importExport = new ContentImportExportHandler(repo, langValidator, clock);
-        var issues = new ContentIssuesHandler(repo, clock);
+        var importExport = new ImportCoursePackageCommandHandler(repo, langValidator, clock);
+        var reportLessonIssueCommand = new ReportLessonIssueCommandHandler(repo, clock);
+        var updateIssueStatusCommand = new UpdateIssueStatusCommandHandler(repo, clock);
+        var getHealthSummaryQuery = new GetHealthSummaryQueryHandler(repo);
         var adminId = Guid.NewGuid();
 
         var pkg = new CoursePackageDto(
@@ -264,25 +271,25 @@ public sealed class Wave8CmsMediaOpsTests
             ]);
         var json = JsonSerializer.Serialize(pkg);
 
-        var dryRun = Assert.IsType<ContentImportResultDto>((await importExport.ImportCoursePackageAsync(new ImportCoursePackageRequest(json, DryRun: true), adminId)).Value);
+        var dryRun = Assert.IsType<ContentImportResultDto>((await importExport.HandleAsync(new ImportCoursePackageRequest(json, DryRun: true), adminId)).Value);
         Assert.True(dryRun.DryRun);
         Assert.Equal(1, dryRun.ModulesToCreate);
         Assert.Equal(1, dryRun.LessonsToCreate);
         Assert.Empty(repo.Courses);
 
-        var commit = Assert.IsType<ContentImportResultDto>((await importExport.ImportCoursePackageAsync(new ImportCoursePackageRequest(json, DryRun: false), adminId)).Value);
+        var commit = Assert.IsType<ContentImportResultDto>((await importExport.HandleAsync(new ImportCoursePackageRequest(json, DryRun: false), adminId)).Value);
         Assert.Equal("Completed", commit.Status);
         Assert.Single(repo.Courses);
         var lesson = Assert.Single(repo.Lessons);
         Assert.True(lesson.IsDemoPreview);
 
-        var reported = Assert.IsType<ContentIssueReportDto>((await issues.ReportLessonIssueAsync(lesson.Id, new ReportContentIssueRequest("Typo", "Missing accent on está"), Guid.NewGuid())).Value);
+        var reported = Assert.IsType<ContentIssueReportDto>((await reportLessonIssueCommand.HandleAsync(lesson.Id, new ReportContentIssueRequest("Typo", "Missing accent on está"), Guid.NewGuid())).Value);
         Assert.Equal("Open", reported.Status);
 
-        var resolved = Assert.IsType<ContentIssueReportDto>((await issues.UpdateIssueStatusAsync(reported.Id, new UpdateContentIssueStatusRequest("Resolved", "Fixed accent."), adminId)).Value);
+        var resolved = Assert.IsType<ContentIssueReportDto>((await updateIssueStatusCommand.HandleAsync(reported.Id, new UpdateContentIssueStatusRequest("Resolved", "Fixed accent."), adminId)).Value);
         Assert.Equal("Resolved", resolved.Status);
 
-        var health = await issues.GetHealthSummaryAsync("es");
+        var health = await getHealthSummaryQuery.HandleAsync("es");
         Assert.Equal(1, health.TotalCourses);
         Assert.Equal(1, health.TotalLessons);
         Assert.Equal(0, health.OpenIssueReports);

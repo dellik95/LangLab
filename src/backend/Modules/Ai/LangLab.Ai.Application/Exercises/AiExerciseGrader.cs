@@ -12,8 +12,8 @@ namespace LangLab.Ai.Application.Exercises;
 /// pipelines while preserving quota enforcement, safety guardrails, and graceful provider fallback.
 /// </summary>
 public sealed class AiExerciseGrader(
-    AiWritingReviewHandler writingReviewHandler,
-    AiSpeakingHandler speakingHandler) : IAiExerciseGrader
+    CreateWritingReviewCommandHandler writingReviewHandler,
+    CreateSpeakingAttemptCommandHandler speakingHandler) : IAiExerciseGrader
 {
     public async Task<AiExerciseGradeResult> GradeAsync(
         AiExerciseGradeRequest request,
@@ -65,7 +65,7 @@ public sealed class AiExerciseGrader(
 
         try
         {
-            var outcome = await writingReviewHandler.CreateReviewAsync(
+            var outcome = await writingReviewHandler.HandleAsync(
                 request.UserId,
                 new CreateWritingReviewRequest(
                     SourceText: submittedText.Trim(),
@@ -150,7 +150,7 @@ public sealed class AiExerciseGrader(
 
         try
         {
-            var outcome = await speakingHandler.CreateAttemptAsync(
+            var outcome = await speakingHandler.HandleAsync(
                 request.UserId,
                 new CreateSpeechAttemptRequest(
                     ExpectedText: expectedText,

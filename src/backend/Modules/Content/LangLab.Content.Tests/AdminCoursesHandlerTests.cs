@@ -31,9 +31,9 @@ public sealed class AdminCoursesHandlerTests
     public async Task CreateAsync_ValidSpanishCourse_CreatesDraftAndInvalidatesCache()
     {
         var repo = new InMemoryAdminContentRepository();
-        var handler = new AdminCoursesHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
+        var handler = new CreateAdminCourseCommandHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
 
-        var outcome = await handler.CreateAsync(new CreateCourseRequest(
+        var outcome = await handler.HandleAsync(new CreateCourseRequest(
             "spanish-a1-basics",
             DefaultLocales.Spanish,
             DefaultLocales.Ukrainian,
@@ -54,9 +54,9 @@ public sealed class AdminCoursesHandlerTests
     public async Task CreateAsync_DisabledTargetLanguage_ReturnsValidationFailure()
     {
         var repo = new InMemoryAdminContentRepository();
-        var handler = new AdminCoursesHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
+        var handler = new CreateAdminCourseCommandHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
 
-        var outcome = await handler.CreateAsync(new CreateCourseRequest(
+        var outcome = await handler.HandleAsync(new CreateCourseRequest(
             "french-a1",
             "fr",
             DefaultLocales.English,
@@ -74,9 +74,9 @@ public sealed class AdminCoursesHandlerTests
     public async Task CreateAsync_DuplicateSlug_ReturnsConflict()
     {
         var repo = new InMemoryAdminContentRepository();
-        var handler = new AdminCoursesHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
+        var handler = new CreateAdminCourseCommandHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
 
-        await handler.CreateAsync(new CreateCourseRequest(
+        await handler.HandleAsync(new CreateCourseRequest(
             "spanish-a1",
             DefaultLocales.Spanish,
             DefaultLocales.English,
@@ -85,7 +85,7 @@ public sealed class AdminCoursesHandlerTests
             "Spanish A1",
             "Intro"));
 
-        var duplicateOutcome = await handler.CreateAsync(new CreateCourseRequest(
+        var duplicateOutcome = await handler.HandleAsync(new CreateCourseRequest(
             "spanish-a1",
             DefaultLocales.Spanish,
             DefaultLocales.English,
@@ -103,9 +103,10 @@ public sealed class AdminCoursesHandlerTests
     public async Task UpdateAsync_StaleExpectedVersion_ReturnsConflict()
     {
         var repo = new InMemoryAdminContentRepository();
-        var handler = new AdminCoursesHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
+        var createAdminCourseCommand = new CreateAdminCourseCommandHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
+        var updateAdminCourseCommand = new UpdateAdminCourseCommandHandler(repo);
 
-        var createOutcome = await handler.CreateAsync(new CreateCourseRequest(
+        var createOutcome = await createAdminCourseCommand.HandleAsync(new CreateCourseRequest(
             "spanish-a2",
             DefaultLocales.Spanish,
             DefaultLocales.Ukrainian,
@@ -115,7 +116,7 @@ public sealed class AdminCoursesHandlerTests
             "Опис"));
         var created = Assert.IsType<AdminCourseDetailDto>(createOutcome.Value);
 
-        var firstUpdate = await handler.UpdateAsync(created.Id, new UpdateCourseRequest(
+        var firstUpdate = await updateAdminCourseCommand.HandleAsync(created.Id, new UpdateCourseRequest(
             "Іспанська A2 Оновлено",
             "Новий опис",
             DefaultLocales.CefrScale,
@@ -126,7 +127,7 @@ public sealed class AdminCoursesHandlerTests
         var updated = Assert.IsType<AdminCourseDetailDto>(firstUpdate.Value);
         Assert.Equal(2, updated.Version);
 
-        var staleUpdate = await handler.UpdateAsync(created.Id, new UpdateCourseRequest(
+        var staleUpdate = await updateAdminCourseCommand.HandleAsync(created.Id, new UpdateCourseRequest(
             "Stale",
             "Stale",
             DefaultLocales.CefrScale,
@@ -144,9 +145,10 @@ public sealed class AdminCoursesHandlerTests
     public async Task ChangeStatusAsync_PublishRequiresPublishedModuleAndLesson_ArchiveAndDraftInvalidateCache()
     {
         var repo = new InMemoryAdminContentRepository();
-        var handler = new AdminCoursesHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
+        var createAdminCourseCommand = new CreateAdminCourseCommandHandler(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])));
+        var changeAdminCourseStatusCommand = new ChangeAdminCourseStatusCommandHandler(repo);
 
-        var created = Assert.IsType<AdminCourseDetailDto>((await handler.CreateAsync(new CreateCourseRequest(
+        var created = Assert.IsType<AdminCourseDetailDto>((await createAdminCourseCommand.HandleAsync(new CreateCourseRequest(
             "spanish-lifecycle",
             DefaultLocales.Spanish,
             DefaultLocales.Ukrainian,
@@ -156,7 +158,7 @@ public sealed class AdminCoursesHandlerTests
             "Опис"))).Value);
 
         // Cannot publish empty course
-        var emptyPublish = await handler.ChangeStatusAsync(
+        var emptyPublish = await changeAdminCourseStatusCommand.HandleAsync(
             created.Id,
             new ChangeCourseStatusRequest(PublicationStatus.Published, created.Version));
         var emptyFailure = Assert.IsType<DomainFailure>(emptyPublish.Value);
@@ -173,19 +175,19 @@ public sealed class AdminCoursesHandlerTests
         lesson.Update("L1", "", "T", "E", 1, PublicationStatus.Published, lesson.Version);
         repo.Lessons.Add(lesson);
 
-        var published = Assert.IsType<AdminCourseDetailDto>((await handler.ChangeStatusAsync(
+        var published = Assert.IsType<AdminCourseDetailDto>((await changeAdminCourseStatusCommand.HandleAsync(
             created.Id,
             new ChangeCourseStatusRequest(PublicationStatus.Published, created.Version))).Value);
         Assert.Equal(PublicationStatus.Published, published.Status);
         Assert.Equal(2, published.Version);
 
-        var archived = Assert.IsType<AdminCourseDetailDto>((await handler.ChangeStatusAsync(
+        var archived = Assert.IsType<AdminCourseDetailDto>((await changeAdminCourseStatusCommand.HandleAsync(
             created.Id,
             new ChangeCourseStatusRequest(PublicationStatus.Archived, published.Version))).Value);
         Assert.Equal(PublicationStatus.Archived, archived.Status);
         Assert.Equal(3, archived.Version);
 
-        var drafted = Assert.IsType<AdminCourseDetailDto>((await handler.ChangeStatusAsync(
+        var drafted = Assert.IsType<AdminCourseDetailDto>((await changeAdminCourseStatusCommand.HandleAsync(
             created.Id,
             new ChangeCourseStatusRequest(PublicationStatus.Draft, archived.Version))).Value);
         Assert.Equal(PublicationStatus.Draft, drafted.Status);

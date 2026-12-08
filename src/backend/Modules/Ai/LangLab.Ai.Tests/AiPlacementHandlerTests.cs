@@ -12,11 +12,10 @@ public sealed class AiPlacementHandlerTests
     [Fact]
     public void GetTest_ReturnsTenTieredLocalizedQuestions()
     {
-        var handler = new AiPlacementHandler(new StubAgentRunner(_ =>
-            throw new InvalidOperationException("Should not call AI for GetTest.")));
+        var handler = new GetPlacementTestQueryHandler();
 
-        var ukTest = handler.GetTest("es", "uk");
-        var enTest = handler.GetTest("es", "en");
+        var ukTest = handler.Handle("es", "uk");
+        var enTest = handler.Handle("es", "en");
 
         Assert.Equal("es", ukTest.TargetLanguage);
         Assert.Equal("uk", ukTest.InstructionLocale);
@@ -46,13 +45,13 @@ public sealed class AiPlacementHandlerTests
                 "trace-123",
                 false));
 
-        var handler = new AiPlacementHandler(runner);
+        var handler = new EvaluatePlacementTestCommandHandler(runner);
         var defs = PlacementQuestionBank.GetDefinitions("es");
         // Answer first 8 correctly (A1..B2), miss C1
         var answers = defs.Select((q, idx) =>
             new PlacementAnswerSubmission(q.Id, idx < 8 ? q.CorrectIndex : (q.CorrectIndex + 1) % q.Options.Count)).ToArray();
 
-        var outcome = await handler.EvaluateAsync(
+        var outcome = await handler.HandleAsync(
             Guid.NewGuid(),
             new EvaluatePlacementRequest("es", "uk", answers, "Estudio español desde hace dos años."),
             "trace-123");
@@ -73,13 +72,13 @@ public sealed class AiPlacementHandlerTests
         var runner = new StubAgentRunner(_ =>
             (DomainFailure)new UnexpectedFailure(AiErrorCodes.ProviderUnavailable, "Provider down"));
 
-        var handler = new AiPlacementHandler(runner);
+        var handler = new EvaluatePlacementTestCommandHandler(runner);
         var defs = PlacementQuestionBank.GetDefinitions("es");
         // Answer first 4 correctly (A1 + A2)
         var answers = defs.Select((q, idx) =>
             new PlacementAnswerSubmission(q.Id, idx < 4 ? q.CorrectIndex : (q.CorrectIndex + 1) % q.Options.Count)).ToArray();
 
-        var outcome = await handler.EvaluateAsync(
+        var outcome = await handler.HandleAsync(
             Guid.NewGuid(),
             new EvaluatePlacementRequest("es", "uk", answers),
             "trace-fallback");
@@ -97,10 +96,10 @@ public sealed class AiPlacementHandlerTests
     [Fact]
     public async Task EvaluateAsync_WithNoAnswers_ReturnsValidationFailure()
     {
-        var handler = new AiPlacementHandler(new StubAgentRunner(_ =>
+        var handler = new EvaluatePlacementTestCommandHandler(new StubAgentRunner(_ =>
             throw new InvalidOperationException("Should not call AI.")));
 
-        var outcome = await handler.EvaluateAsync(
+        var outcome = await handler.HandleAsync(
             Guid.NewGuid(),
             new EvaluatePlacementRequest("es", "uk", []),
             "trace-empty");

@@ -26,10 +26,10 @@ public static class AdminUserEndpoints
             UserStatus? status,
             int? page,
             int? pageSize,
-            AdminUsersHandler handler,
+            SearchAdminUsersQueryHandler handler,
             CancellationToken ct) =>
         {
-            var result = await handler.SearchAsync(
+            var result = await handler.HandleAsync(
                 new AdminUsersQuery(
                     q,
                     status,
@@ -45,10 +45,10 @@ public static class AdminUserEndpoints
 
         app.MapMethods(AdminUsersRoute, [QueryHttpMethod], async (
             AdminUsersQuery query,
-            AdminUsersHandler handler,
+            SearchAdminUsersQueryHandler handler,
             CancellationToken ct) =>
         {
-            var result = await handler.SearchAsync(query, ct);
+            var result = await handler.HandleAsync(query, ct);
             return Results.Ok(result);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -60,7 +60,7 @@ public static class AdminUserEndpoints
             Guid id,
             UpdateAdminUserRequest request,
             ICurrentUser currentUser,
-            AdminUsersHandler handler,
+            UpdateAdminUserCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -70,7 +70,7 @@ public static class AdminUserEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.UpdateAsync(id, request, actorId, traceId, ct);
+            var outcome = await handler.HandleAsync(id, request, actorId, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -83,7 +83,7 @@ public static class AdminUserEndpoints
         app.MapGet(AdminUserByIdRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            AdminUsersHandler handler,
+            ViewAndAuditAdminUserCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -93,7 +93,7 @@ public static class AdminUserEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.GetDetailAsync(id, actorId, traceId, ct);
+            var outcome = await handler.HandleAsync(id, actorId, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
@@ -105,7 +105,7 @@ public static class AdminUserEndpoints
         app.MapPost(AdminUserRevokeSessionsRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            AdminUsersHandler handler,
+            RevokeUserSessionsCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -115,7 +115,7 @@ public static class AdminUserEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.RevokeUserSessionsAsync(id, actorId, traceId, ct);
+            var outcome = await handler.HandleAsync(id, actorId, traceId, ct);
             return outcome.ToHttpResult(httpContext, count => Results.Ok(new { revokedCount = count }));
         })
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
@@ -129,10 +129,10 @@ public static class AdminUserEndpoints
             Guid? targetUserId,
             int? page,
             int? pageSize,
-            AdminUsersHandler handler,
+            SearchAuditLogsQueryHandler handler,
             CancellationToken ct) =>
         {
-            var logs = await handler.SearchAuditLogsAsync(
+            var logs = await handler.HandleAsync(
                 action,
                 targetUserId,
                 page ?? 1,
@@ -147,10 +147,10 @@ public static class AdminUserEndpoints
 
         app.MapGet(AdminRolesRoute, async (
             string? roleCode,
-            AdminUsersHandler handler,
+            GetRolesOverviewQueryHandler handler,
             CancellationToken ct) =>
         {
-            var overview = await handler.GetRolesOverviewAsync(roleCode, ct);
+            var overview = await handler.HandleAsync(roleCode, ct);
             return Results.Ok(overview);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminConsoleAccess)
@@ -162,7 +162,7 @@ public static class AdminUserEndpoints
             Guid id,
             GrantScopedRoleRequest request,
             ICurrentUser currentUser,
-            AdminUsersHandler handler,
+            GrantScopedRoleCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -172,7 +172,7 @@ public static class AdminUserEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.GrantScopedRoleAsync(id, request, actorId, traceId, ct);
+            var outcome = await handler.HandleAsync(id, request, actorId, traceId, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{AdminUserRolesRoute}/{dto.Id}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -187,7 +187,7 @@ public static class AdminUserEndpoints
             Guid id,
             Guid assignmentId,
             ICurrentUser currentUser,
-            AdminUsersHandler handler,
+            RevokeScopedRoleCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -197,7 +197,7 @@ public static class AdminUserEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.RevokeScopedRoleAsync(id, assignmentId, actorId, traceId, ct);
+            var outcome = await handler.HandleAsync(id, assignmentId, actorId, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
