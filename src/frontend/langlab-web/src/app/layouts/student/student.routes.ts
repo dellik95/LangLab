@@ -75,7 +75,6 @@ export const STUDENT_ROUTES: Routes = [
       },
       {
         path: APP_ROUTES.aiTutor,
-        canActivate: [entitlementGuard(ENTITLEMENT_KEYS.aiTutor)],
         loadComponent: () =>
           import('../../features/ai/tutor/ai-tutor-page').then((m) => m.AiTutorPage),
       },

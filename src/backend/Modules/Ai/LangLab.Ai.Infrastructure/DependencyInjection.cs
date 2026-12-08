@@ -59,6 +59,8 @@ public static class DependencyInjection
         services.AddScoped<IWritingReviewRepository, EfWritingReviewRepository>();
         services.AddScoped<IStudyPlanRepository, EfStudyPlanRepository>();
         services.AddScoped<ISpeechAttemptRepository, EfSpeechAttemptRepository>();
+        services.AddScoped<IKnowledgeSearchReader, KnowledgeSearchReader>();
+        services.AddKnowledgeVectorIndex(configuration);
         services.AddScoped<IKnowledgeRepository, EfKnowledgeRepository>();
         services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
         services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
