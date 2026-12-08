@@ -4,7 +4,7 @@ using LangLab.Ai.Contracts;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Authorization;
+using LangLab.Identity.Contracts.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Contracts;
 

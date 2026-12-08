@@ -1,4 +1,4 @@
-using LangLab.Content.Contracts;
+using LangLab.Content.Application.Speech;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 

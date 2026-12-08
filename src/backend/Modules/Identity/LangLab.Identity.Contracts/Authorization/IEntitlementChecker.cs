@@ -1,4 +1,4 @@
-namespace LangLab.BuildingBlocks.Application.Authorization;
+namespace LangLab.Identity.Contracts.Authorization;
 
 public sealed record UserEntitlementSnapshot(
     Guid UserId,

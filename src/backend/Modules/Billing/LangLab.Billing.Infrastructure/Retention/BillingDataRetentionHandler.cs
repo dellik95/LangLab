@@ -1,5 +1,5 @@
 using LangLab.Billing.Infrastructure.Persistence;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Billing.Infrastructure.Retention;

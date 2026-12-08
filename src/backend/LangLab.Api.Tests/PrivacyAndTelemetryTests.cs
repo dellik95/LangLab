@@ -4,7 +4,7 @@ using LangLab.Ai.Infrastructure.Retention;
 using LangLab.Identity.Application.Privacy;
 using LangLab.Api.Telemetry;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Retention;
