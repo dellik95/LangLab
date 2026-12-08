@@ -39,22 +39,10 @@ public static class AdminMediaEndpoints
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            if (!request.HasFormContentType)
-            {
-                return Results.BadRequest(new { detail = "Multipart form data with 'file' field is required." });
-            }
-
-            var form = await request.ReadFormAsync(ct);
-            var file = form.Files.GetFile("file") ?? form.Files.FirstOrDefault();
-            if (file is null || file.Length == 0)
-            {
-                return Results.BadRequest(new { detail = "A non-empty file is required." });
-            }
-
-            if (file.Length > MagicByteMediaScanner.MaxFileSizeBytes)
-            {
-                return Results.BadRequest(new { detail = "File exceeds maximum 10 MB limit." });
-            }
+            var (upload, error) = await MultipartUpload.ReadAsync(request, isMedia: true, ct);
+            if (upload is null) return Results.BadRequest(new { detail = error });
+            var file = upload.File;
+            var form = upload.Fields;
 
             using var ms = new MemoryStream((int)file.Length);
             await file.CopyToAsync(ms, ct);

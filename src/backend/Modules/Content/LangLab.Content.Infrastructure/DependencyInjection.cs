@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Speech;
 using LangLab.BuildingBlocks.Application.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application;
@@ -40,6 +41,15 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddContentModule(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddScoped<LangLab.Content.Contracts.IContentAnalyticsReader, LangLab.Content.Infrastructure.Persistence.ContentAnalyticsReader>();
+        services.AddScoped<IPublicDemoReader, CatalogOperations>();
+        services.AddScoped<ICatalogStatistics, CatalogOperations>();
+        services.AddScoped<ILessonIndexSource, CatalogOperations>();
+        services.Configure<SpeechOptions>(configuration.GetSection(SpeechOptions.SectionName));
+        services.AddHttpClient(SpeechAudioProvider.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(20));
+        services.AddSingleton<ISpeechAvailabilityCache, SpeechAvailabilityCache>();
+        services.AddScoped<ISpeechAudioProvider, SpeechAudioProvider>();
+        services.AddScoped<ISpeechCatalogReader, SpeechCatalogReader>();
         services.AddContentApplication();
         services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
         services.AddScoped<IPrivatePracticeSessionLauncher, PrivatePracticeSessionLauncher>();

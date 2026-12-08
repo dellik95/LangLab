@@ -1,3 +1,4 @@
+using LangLab.Content.Contracts;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
@@ -169,7 +170,7 @@ public sealed class Wave5PracticeAndPersistenceTests
     private sealed class RecordingAssessor : IPlacementAssessor
     {
         public int Calls;
-        public Task<Outcome<PlacementFeedback>> AssessAsync(PlacementAttempt attempt, string objectiveLevel,
+        public Task<Outcome<PlacementFeedback>> AssessAsync(PlacementAssessmentContext attempt, string objectiveLevel,
             IReadOnlyList<PlacementEvidence> responses, string? selfNote, CancellationToken cancellationToken)
         {
             Calls++;

@@ -1,3 +1,4 @@
+using LangLab.Content.Contracts;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Admin;
 using LangLab.Ai.Application.CourseArchitect;
@@ -24,6 +25,9 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddAiApplication(this IServiceCollection services)
     {
+        services.AddScoped<IPlacementAssessor, OnboardingPlacementAssessor>();
+        services.AddScoped<TranslationAdministrationHandler>();
+        services.AddScoped<KnowledgeReindexHandler>();
         services.AddSingleton<PromptTemplateRenderer>();
         services.AddSingleton<IAiContentModerator, RuleBasedAiContentModerator>();
         services.AddScoped<IAgentRunner, AgentRunner>();
