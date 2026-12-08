@@ -1,3 +1,4 @@
+import type { SpeechPlaybackUrl } from '../speech/speech.service';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -62,14 +63,14 @@ export class PracticeApiService {
     );
   }
 
-  getDictationAudio(sessionId: string, sessionItemId: string, voice?: string): Observable<Blob> {
+  getDictationAudio(sessionId: string, sessionItemId: string, voice?: string): Observable<SpeechPlaybackUrl> {
     let params = new HttpParams();
     if (voice) {
       params = params.set('voice', voice);
     }
-    return this.http.get(
+    return this.http.get<SpeechPlaybackUrl>(
       `${API_ROUTES.exerciseSessions}/${encodeURIComponent(sessionId)}/items/${encodeURIComponent(sessionItemId)}/audio`,
-      { params, responseType: 'blob' },
+      { params },
     );
   }
 

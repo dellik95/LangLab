@@ -188,21 +188,21 @@ public static class PracticeEndpoints
                 return sourceOutcome.ToHttpResult(httpContext, Results.Ok);
             }
 
-            var audioBytes = await speechService.SynthesizeAsync(
+            var playback = await speechService.SynthesizeAsync(
                 new SynthesizeSpeechRequest(source.Transcript, source.TargetLanguage, voice),
                 ct);
-            if (audioBytes is null || audioBytes.Length == 0)
+            if (playback is null)
             {
                 return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
             }
 
-            httpContext.Response.Headers.CacheControl = "private, no-cache";
-            return Results.File(audioBytes, SpeechSynthesisService.ContentType);
+            httpContext.Response.Headers.CacheControl = "private, no-store";
+            return Results.Ok(playback);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .WithName("GetDictationItemAudio")
         .WithTags(ApiTags.Practice)
-        .Produces(StatusCodes.Status200OK, contentType: "audio/mpeg")
+        .Produces<LangLab.Content.Contracts.SpeechPlaybackUrl>()
         .Produces(StatusCodes.Status404NotFound)
         .Produces(StatusCodes.Status503ServiceUnavailable);
 

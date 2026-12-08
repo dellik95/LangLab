@@ -41,7 +41,7 @@ public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext) : ISpeec
 
         var existing = await dbContext.SpeechAudioAssets
             .AsNoTracking()
-            .Where(a => unique.Contains(a.ContentHash) && a.Provider == provider && a.ByteSize > 0)
+            .Where(a => unique.Contains(a.ContentHash) && a.Provider == provider && a.AudioData.Length == 0 && a.ByteSize > 0)
             .Select(a => a.ContentHash)
             .ToListAsync(cancellationToken);
 
@@ -52,22 +52,17 @@ public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext) : ISpeec
         SaveSpeechAudioCommand command,
         CancellationToken cancellationToken = default)
     {
-        if (command.AudioData.Length == 0)
+        var asset = command.ExistingHash is null ? null : await dbContext.SpeechAudioAssets
+            .SingleAsync(a => a.ContentHash == command.ExistingHash, cancellationToken);
+        var now = DateTimeOffset.UtcNow;
+        if (asset is null)
         {
-            return;
+            asset = SpeechAudioAsset.Create(command.ContentHash, command.Language, command.Voice,
+                command.NormalizedText, command.ContentType, [], command.Provider, now);
+            dbContext.SpeechAudioAssets.Add(asset);
         }
-
-        var asset = SpeechAudioAsset.Create(
-            command.ContentHash,
-            command.Language,
-            command.Voice,
-            command.NormalizedText,
-            command.ContentType,
-            command.AudioData,
-            command.Provider,
-            DateTimeOffset.UtcNow);
-
-        var entry = dbContext.SpeechAudioAssets.Add(asset);
+        asset.RecordBlob(command.ContentHash, command.ByteSize, now);
+        var entry = dbContext.Entry(asset);
         try
         {
             await dbContext.SaveChangesAsync(cancellationToken);
