@@ -57,6 +57,7 @@ public static class AdminSystemOpsEndpoints
     public static IEndpointRouteBuilder MapAdminSystemOpsEndpoints(this IEndpointRouteBuilder app)
     {
         app.MapGet(HealthRoute, async (
+            AiDbContext aiDb,
             IdentityDbContext identityDb,
             IConfiguration config,
             IClock clock,
@@ -89,15 +90,33 @@ public static class AdminSystemOpsEndpoints
             // 4. Piper TTS HTTP probe
             checks.Add(await ProbeTcpAsync("Piper TTS", "localhost", 5002, ct));
 
+            if (checks[0].Status == "Healthy")
+            {
+                var providers = await aiDb.Set<LangLab.Ai.Domain.Entities.TranslationProviderSettings>().AsNoTracking().ToListAsync(ct);
+                foreach (var provider in providers)
+                {
+                    var configured = provider.Name switch
+                    {
+                        "Azure" => !string.IsNullOrWhiteSpace(config["Translation:Azure:Key"]),
+                        "Google" => !string.IsNullOrWhiteSpace(config["Translation:Google:Project"]),
+                        _ => !string.IsNullOrWhiteSpace(config["Ai:AzureOpenAi:Endpoint"]) || config.GetValue<bool>("Translation:AllowTestProvider")
+                    };
+                    var last = await aiDb.Set<LangLab.Ai.Domain.Entities.TranslationAttempt>().Where(x => x.Provider == provider.Name)
+                        .OrderByDescending(x => x.StartedAtUtc).Select(x => x.Status).FirstOrDefaultAsync(ct);
+                    var status = !provider.Enabled ? "Disabled" : !configured ? "Unconfigured" :
+                        last is null or "pending" ? "Configured" : last == "success" ? "Healthy" : "Degraded";
+                    checks.Add(new DependencyHealthDto($"Translation · {provider.Name}", status, 0, last ?? status));
+                }
+            }
+
             // 5. Azure OpenAI configuration check
             var aiEndpoint = config["Ai:AzureOpenAi:Endpoint"] ?? config["AzureOpenAi:Endpoint"];
-            var aiKey = config["Ai:AzureOpenAi:ApiKey"] ?? config["AzureOpenAi:ApiKey"];
-            var hasAzure = !string.IsNullOrWhiteSpace(aiEndpoint) && !string.IsNullOrWhiteSpace(aiKey);
+            var hasAzure = !string.IsNullOrWhiteSpace(aiEndpoint) && string.Equals(config["Ai:Provider"], "AzureOpenAI", StringComparison.OrdinalIgnoreCase);
             checks.Add(new DependencyHealthDto(
                 "Azure OpenAI",
                 hasAzure ? "Healthy" : "Degraded",
                 1,
-                hasAzure ? $"Configured ({config["Ai:AzureOpenAi:Deployment"] ?? "gpt-4.1-nano"})" : "Fallback MockLlmProvider active"));
+                hasAzure ? $"Configured ({config["Ai:AzureOpenAi:DeploymentName"] ?? "gpt-4.1-nano"})" : "Fallback MockLlmProvider active"));
 
             var overall = checks.Any(c => c.Status == "Unavailable")
                 ? "Degraded"

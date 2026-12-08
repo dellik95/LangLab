@@ -10,7 +10,8 @@
         </ll-badge>
       </div>
       <span class="text-xs text-[var(--color-text-secondary)]">
-        {{ 'lesson.flashcardHint' | t }}
+        <span class="md:hidden">{{ 'lesson.flashcardSwipeHint' | t }}</span>
+        <span class="hidden md:inline">{{ 'lesson.flashcardHint' | t }}</span>
       </span>
     </div>
 
@@ -20,107 +21,113 @@
       tabindex="0"
       [attr.aria-pressed]="flipped()"
       (pointerdown)="onCardPointerDown($event)"
+      (pointerup)="onCardPointerUp($event)"
+      (pointercancel)="cancelCardGesture()"
       (click)="onCardClick($event)"
+      (keydown.arrowleft)="$event.preventDefault(); prev()"
+      (keydown.arrowright)="$event.preventDefault(); next()"
       (keydown.enter)="flip()"
       (keydown.space)="$event.preventDefault(); flip()"
-      class="ll-flip-scene cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+      class="ll-flip-scene touch-pan-y cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
     >
-      <div class="ll-flip-card" [class.is-flipped]="flipped()">
-        <!-- Front Face (Target Language) -->
-        <div
-          class="ll-flip-face relative min-h-56 rounded-3xl border-2 border-[var(--color-primary)] bg-gradient-to-br from-[var(--color-pastel-lavender)] to-[var(--color-surface-card)] p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3 shadow-xs hover:shadow-md transition-shadow"
-        >
-          <div class="absolute top-4 left-4">
-            <span class="rounded-full bg-[var(--color-surface-card)]/90 border border-[var(--color-border)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
-              {{ 'lesson.flashcardFront' | t }}
+      @for (index of [currentIndex()]; track index) {
+        <div [animate.enter]="entryAnimation()" class="ll-flip-card" [class.is-flipped]="flipped()">
+          <!-- Front Face (Target Language) -->
+          <div
+            class="ll-flip-face relative min-h-56 rounded-3xl border-2 border-[var(--color-primary)] bg-gradient-to-br from-[var(--color-pastel-lavender)] to-[var(--color-surface-card)] p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3 shadow-xs hover:shadow-md transition-shadow"
+          >
+            <div class="absolute top-4 left-4">
+              <span class="rounded-full bg-[var(--color-surface-card)]/90 border border-[var(--color-border)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                {{ 'lesson.flashcardFront' | t }}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              (click)="onSpeak($event)"
+              [attr.aria-pressed]="isCurrentSpeaking()"
+              [attr.aria-label]="isCurrentSpeaking() ? ('lesson.stopAudio' | t) : (('lesson.listen' | t) + ': ' + card.target)"
+              class="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm cursor-pointer transition-colors"
+              [class.border-[var(--color-danger)]/50]="isCurrentSpeaking()"
+              [class.bg-[var(--color-danger-soft)]]="isCurrentSpeaking()"
+              [class.text-[var(--color-danger)]]="isCurrentSpeaking()"
+              [class.border-[var(--color-border)]]="!isCurrentSpeaking()"
+              [class.bg-[var(--color-surface-card)]]="!isCurrentSpeaking()"
+              [class.hover:bg-[var(--color-primary-soft)]]="!isCurrentSpeaking()"
+              [class.hover:text-[var(--color-primary)]]="!isCurrentSpeaking()"
+            >
+              {{ isCurrentSpeaking() ? '⏹' : '🔊' }}
+            </button>
+
+            <div class="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight max-w-xl select-text cursor-text">
+              <ll-target-text [targetLanguage]="targetLanguage()">{{ card.target }}</ll-target-text>
+            </div>
+            @if (showPhonetics() && (card.phonetics || card.ipa)) {
+              <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[var(--color-primary)]">
+                @if (card.phonetics) {
+                  <span>[{{ card.phonetics }}]</span>
+                }
+                @if (card.ipa) {
+                  <span class="opacity-75">/{{ card.ipa }}/</span>
+                }
+              </div>
+            }
+            <span class="text-xs font-semibold text-[var(--color-text-secondary)] pt-2">
+              👆 {{ 'lesson.flashcardTapFlip' | t }}
             </span>
           </div>
 
-          <button
-            type="button"
-            (click)="onSpeak($event)"
-            [attr.aria-pressed]="isCurrentSpeaking()"
-            [attr.aria-label]="isCurrentSpeaking() ? ('lesson.stopAudio' | t) : (('lesson.listen' | t) + ': ' + card.target)"
-            class="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm cursor-pointer transition-colors"
-            [class.border-[var(--color-danger)]/50]="isCurrentSpeaking()"
-            [class.bg-[var(--color-danger-soft)]]="isCurrentSpeaking()"
-            [class.text-[var(--color-danger)]]="isCurrentSpeaking()"
-            [class.border-[var(--color-border)]]="!isCurrentSpeaking()"
-            [class.bg-[var(--color-surface-card)]]="!isCurrentSpeaking()"
-            [class.hover:bg-[var(--color-primary-soft)]]="!isCurrentSpeaking()"
-            [class.hover:text-[var(--color-primary)]]="!isCurrentSpeaking()"
+          <!-- Back Face (Translation) -->
+          <div
+            class="ll-flip-face ll-flip-face-back relative min-h-56 rounded-3xl border-2 border-[var(--color-success)] bg-gradient-to-br from-[var(--color-success-soft)] to-[var(--color-surface-card)] p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3 shadow-xs hover:shadow-md transition-shadow"
           >
-            {{ isCurrentSpeaking() ? '⏹' : '🔊' }}
-          </button>
-
-          <div class="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight max-w-xl select-text cursor-text">
-            <ll-target-text [targetLanguage]="targetLanguage()">{{ card.target }}</ll-target-text>
-          </div>
-          @if (showPhonetics() && (card.phonetics || card.ipa)) {
-            <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[var(--color-primary)]">
-              @if (card.phonetics) {
-                <span>[{{ card.phonetics }}]</span>
-              }
-              @if (card.ipa) {
-                <span class="opacity-75">/{{ card.ipa }}/</span>
-              }
+            <div class="absolute top-4 left-4">
+              <span class="rounded-full bg-[var(--color-surface-card)]/90 border border-[var(--color-border)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--color-success)]">
+                {{ 'lesson.flashcardBack' | t }}
+              </span>
             </div>
-          }
-          <span class="text-xs font-semibold text-[var(--color-text-secondary)] pt-2">
-            👆 {{ 'lesson.flashcardTapFlip' | t }}
-          </span>
-        </div>
 
-        <!-- Back Face (Translation) -->
-        <div
-          class="ll-flip-face ll-flip-face-back relative min-h-56 rounded-3xl border-2 border-[var(--color-success)] bg-gradient-to-br from-[var(--color-success-soft)] to-[var(--color-surface-card)] p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3 shadow-xs hover:shadow-md transition-shadow"
-        >
-          <div class="absolute top-4 left-4">
-            <span class="rounded-full bg-[var(--color-surface-card)]/90 border border-[var(--color-border)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--color-success)]">
-              {{ 'lesson.flashcardBack' | t }}
-            </span>
-          </div>
+            <button
+              type="button"
+              (click)="onSpeak($event)"
+              [attr.aria-pressed]="isCurrentSpeaking()"
+              [attr.aria-label]="isCurrentSpeaking() ? ('lesson.stopAudio' | t) : (('lesson.listen' | t) + ': ' + card.target)"
+              class="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm cursor-pointer transition-colors"
+              [class.border-[var(--color-danger)]/50]="isCurrentSpeaking()"
+              [class.bg-[var(--color-danger-soft)]]="isCurrentSpeaking()"
+              [class.text-[var(--color-danger)]]="isCurrentSpeaking()"
+              [class.border-[var(--color-border)]]="!isCurrentSpeaking()"
+              [class.bg-[var(--color-surface-card)]]="!isCurrentSpeaking()"
+              [class.hover:bg-[var(--color-primary-soft)]]="!isCurrentSpeaking()"
+              [class.hover:text-[var(--color-primary)]]="!isCurrentSpeaking()"
+            >
+              {{ isCurrentSpeaking() ? '⏹' : '🔊' }}
+            </button>
 
-          <button
-            type="button"
-            (click)="onSpeak($event)"
-            [attr.aria-pressed]="isCurrentSpeaking()"
-            [attr.aria-label]="isCurrentSpeaking() ? ('lesson.stopAudio' | t) : (('lesson.listen' | t) + ': ' + card.target)"
-            class="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm cursor-pointer transition-colors"
-            [class.border-[var(--color-danger)]/50]="isCurrentSpeaking()"
-            [class.bg-[var(--color-danger-soft)]]="isCurrentSpeaking()"
-            [class.text-[var(--color-danger)]]="isCurrentSpeaking()"
-            [class.border-[var(--color-border)]]="!isCurrentSpeaking()"
-            [class.bg-[var(--color-surface-card)]]="!isCurrentSpeaking()"
-            [class.hover:bg-[var(--color-primary-soft)]]="!isCurrentSpeaking()"
-            [class.hover:text-[var(--color-primary)]]="!isCurrentSpeaking()"
-          >
-            {{ isCurrentSpeaking() ? '⏹' : '🔊' }}
-          </button>
-
-          <div class="text-xs font-bold text-[var(--color-primary)] select-text cursor-text">
-            <ll-target-text [targetLanguage]="targetLanguage()">{{ card.target }}</ll-target-text>
-          </div>
-          <div class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] max-w-xl select-text cursor-text">
-            {{ card.translation }}
-          </div>
-          @if (showPhonetics() && (card.phonetics || card.ipa)) {
-            <div class="text-xs text-[var(--color-text-secondary)]">
-              @if (card.phonetics) {
-                <span>[{{ card.phonetics }}]</span>
-              }
-              @if (card.ipa) {
-                <span class="ml-1.5">/{{ card.ipa }}/</span>
-              }
+            <div class="text-xs font-bold text-[var(--color-primary)] select-text cursor-text">
+              <ll-target-text [targetLanguage]="targetLanguage()">{{ card.target }}</ll-target-text>
             </div>
-          }
+            <div class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)] max-w-xl select-text cursor-text">
+              {{ card.translation }}
+            </div>
+            @if (showPhonetics() && (card.phonetics || card.ipa)) {
+              <div class="text-xs text-[var(--color-text-secondary)]">
+                @if (card.phonetics) {
+                  <span>[{{ card.phonetics }}]</span>
+                }
+                @if (card.ipa) {
+                  <span class="ml-1.5">/{{ card.ipa }}/</span>
+                }
+              </div>
+            }
+          </div>
         </div>
-      </div>
+      }
     </div>
 
     <!-- Navigation & Know-it Actions -->
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
+      <div class="hidden items-center gap-2 md:flex">
         <ll-button variant="secondary" size="sm" (clicked)="prev()">
           ← {{ 'common.back' | t }}
         </ll-button>

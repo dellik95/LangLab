@@ -7,15 +7,14 @@ import { OfflineStorageService } from '../../core/offline/offline-storage.servic
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionCoordinator } from '../../core/session/session-coordinator.service';
 import { SessionStore } from '../../core/session/session.store';
-import { UiAppShell, UiIcon, UiLink, UiWordContextMenu, WordContextMenuService } from '../../shared/ui';
+import { UiAppShell, UiIcon, UiLink, WordContextMenuService } from '../../shared/ui';
 
 @Component({
   selector: 'll-student-shell',
   host: {
     '(contextmenu)': 'onHostContextMenu($event)',
-    '(mouseup)': 'onHostMouseUp($event)',
   },
-  imports: [RouterLink, RouterLinkActive, TranslatePipe, UiAppShell, UiIcon, UiLink, UiWordContextMenu],
+  imports: [RouterLink, RouterLinkActive, TranslatePipe, UiAppShell, UiIcon, UiLink],
   templateUrl: './student-shell.html',
 })
 export class StudentShell {
@@ -86,41 +85,6 @@ export class StudentShell {
     }
   }
 
-  protected onHostMouseUp(event: MouseEvent): void {
-    if (event.button !== 0 || !this.sessionStore.isAuthenticated()) {
-      return;
-    }
-
-    const target = event.target as HTMLElement | null;
-    if (
-      !target ||
-      target.closest(
-        'input, textarea, select, [contenteditable="true"], ll-word-context-menu, ll-word-popover, [role="dialog"], nav, header',
-      )
-    ) {
-      return;
-    }
-
-    const activeLang = (this.sessionStore.user()?.activeTargetLanguage ?? 'es').toLowerCase();
-    // Defer one tick so the browser finalizes the selection range after mouse release
-    setTimeout(() => {
-      const extracted = this.wordContextMenu.extractSelectionFromDocument(this.document, activeLang);
-      if (!extracted) {
-        return;
-      }
-
-      const lessonMatch = this.router.url.match(/\/app\/lessons\/([^/?#]+)/);
-      this.wordContextMenu.open({
-        word: extracted.text,
-        targetLanguage: activeLang,
-        contextSentence: extracted.contextSentence,
-        lessonId: lessonMatch?.[1] ?? null,
-        x: extracted.x,
-        y: extracted.y,
-      });
-    }, 10);
-  }
-
   protected onHostContextMenu(event: MouseEvent): void {
     const target = event.target as HTMLElement | null;
     if (!target || !this.sessionStore.isAuthenticated()) {
@@ -129,7 +93,7 @@ export class StudentShell {
 
     if (
       target.closest(
-        'input, textarea, select, [contenteditable="true"], ll-word-context-menu, ll-word-popover, [role="dialog"], nav, header',
+        'll-lesson-handbook table, ll-interactive-text, input, textarea, select, [contenteditable="true"], ll-word-context-menu, ll-word-popover, [role="dialog"], nav, header',
       )
     ) {
       return;
@@ -146,7 +110,7 @@ export class StudentShell {
       return;
     }
 
-    if (!insideTargetLang && !this.wordContextMenu.isTargetLanguageText(word, activeLang)) {
+    if (!insideTargetLang || !this.wordContextMenu.isTargetLanguageText(word, activeLang)) {
       return;
     }
 

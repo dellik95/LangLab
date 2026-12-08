@@ -84,7 +84,7 @@ sequenceDiagram
 | Core courses, lessons, base practice, vocabulary | Yes | Yes | Yes |
 | Unlimited practice & Mistakes Review (`practice.unlimited`) | No | Yes | Yes |
 | Automatic PWA Offline Mode (`mobile.offline`) | No | Yes | Yes |
-| AI Translator (`ai.translator`) | No | Yes | Yes |
+| Generate a new AI translation (`ai.translator`) | No | Yes | Yes |
 | AI Tutor & Study Plan (`ai.tutor`) | No | Yes | Yes |
 | AI Exercise Generator (`ai.exercise_generator`) | No | Yes | Yes |
 | AI Roleplay (`ai.roleplay`) | No | Yes | Yes |

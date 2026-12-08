@@ -6,6 +6,7 @@ import { UiButton } from '../button/ui-button';
 import { TargetText } from '../target-text/target-text';
 
 const DRAG_THRESHOLD_PX = 5;
+const SWIPE_THRESHOLD_PX = 36;
 
 export interface FlashcardItem {
   readonly target: string;
@@ -35,8 +36,10 @@ export class UiFlashcardDeck {
     computation: () => 0,
   });
 
+  protected readonly entryAnimation = signal('');
   protected readonly flipped = signal(false);
-  private pointerDownPos: { x: number; y: number } | null = null;
+  private pointerDownPos: { x: number; y: number; id: number; started: number } | null = null;
+  private handledTouch = false;
 
   protected readonly currentCard = computed<FlashcardItem | null>(() => {
     const list = this.cards();
@@ -65,11 +68,38 @@ export class UiFlashcardDeck {
   }
 
   protected onCardPointerDown(event: PointerEvent): void {
-    if (event.button !== 0) return;
-    this.pointerDownPos = { x: event.clientX, y: event.clientY };
+    if (event.button !== 0 || !event.isPrimary) return;
+    this.handledTouch = false;
+    this.pointerDownPos = (event.target as Element).closest('button, a, input, textarea, [data-no-flip]')
+      ? null : { x: event.clientX, y: event.clientY, id: event.pointerId, started: event.timeStamp };
+  }
+
+  protected onCardPointerUp(event: PointerEvent): void {
+    const start = this.pointerDownPos;
+    if (!start || event.pointerId !== start.id || event.pointerType !== 'touch') return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    this.handledTouch = true;
+    this.pointerDownPos = null;
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) this.next();
+      else this.prev();
+    } else if (Math.hypot(dx, dy) <= DRAG_THRESHOLD_PX && event.timeStamp - start.started < 500
+      && !this.document.defaultView?.getSelection()?.toString().trim()) {
+      this.flip();
+    }
+  }
+
+  protected cancelCardGesture(): void {
+    this.pointerDownPos = null;
+    this.handledTouch = false;
   }
 
   protected onCardClick(event: MouseEvent): void {
+    if (this.handledTouch && event.detail !== 0) {
+      this.handledTouch = false;
+      return;
+    }
     const target = event.target as HTMLElement | null;
     if (target?.closest('button, a, input, textarea, [data-no-flip], [role="menuitem"], [role="dialog"]')) {
       this.pointerDownPos = null;
@@ -94,17 +124,19 @@ export class UiFlashcardDeck {
   }
 
   protected prev(): void {
-    const len = this.cards().length;
-    if (len === 0) return;
-    this.flipped.set(false);
-    this.currentIndex.update((i) => (i - 1 + len) % len);
+    this.move(-1);
   }
 
   protected next(): void {
-    const len = this.cards().length;
-    if (len === 0) return;
+    this.move(1);
+  }
+
+  private move(step: -1 | 1): void {
+    const length = this.cards().length;
     this.flipped.set(false);
-    this.currentIndex.update((i) => (i + 1) % len);
+    if (length < 2) return;
+    this.entryAnimation.set(step === 1 ? 'll-card-from-right' : 'll-card-from-left');
+    this.currentIndex.update(index => (index + step + length) % length);
   }
 
   protected markKnown(): void {

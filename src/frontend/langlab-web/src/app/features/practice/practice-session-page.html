@@ -36,9 +36,9 @@
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else if (session(); as s) {
     @if (currentItem(); as item) {
-      <div class="grid gap-6 items-start" [class.lg:grid-cols-12]="!focusMode()">
+      <div class="grid grid-cols-1 gap-6 items-start" [class.lg:grid-cols-12]="!focusMode()">
         <!-- Main Exercise Card -->
-        <div [class.lg:col-span-8]="!focusMode()" [class.max-w-3xl]="focusMode()" [class.mx-auto]="focusMode()" class="w-full space-y-5">
+        <div [class.lg:col-span-8]="!focusMode()" [class.max-w-3xl]="focusMode()" [class.mx-auto]="focusMode()" class="w-full min-w-0 space-y-5">
           <ll-card padding="lg">
             <div class="space-y-6">
               <!-- Segmented Progress Bar -->
@@ -277,14 +277,14 @@
                   <p class="text-xs text-[var(--color-text-secondary)]">
                     {{ 'lesson.matchInstructions' | t }}
                   </p>
-                  <div class="grid gap-4 sm:grid-cols-2">
-                    <div class="space-y-2">
+                  <div class="grid grid-cols-2 gap-2 sm:gap-4 [overflow-wrap:anywhere]">
+                    <div class="min-w-0 space-y-2">
                       @for (left of matchingLeftItems(); track left) {
                         <button
                           type="button"
                           [disabled]="currentFeedback() !== null"
                           (click)="matchedPairs()[left] ? unmatchLeft(left) : selectLeft(left)"
-                          class="w-full text-left rounded-xl border px-4 py-3 text-sm font-bold transition-all flex items-center justify-between gap-2 cursor-pointer"
+                          class="w-full text-left rounded-xl border px-2 py-3 sm:px-4 text-sm font-bold transition-all flex flex-col items-start gap-1 cursor-pointer"
                           [class.border-[var(--color-primary)]]="selectedLeftItem() === left"
                           [class.bg-[var(--color-primary-soft)]]="selectedLeftItem() === left"
                           [class.border-[var(--color-success)]]="!!matchedPairs()[left]"
@@ -299,13 +299,13 @@
                       }
                     </div>
 
-                    <div class="space-y-2">
+                    <div class="min-w-0 space-y-2">
                       @for (right of matchingRightItems(); track right) {
                         <button
                           type="button"
                           [disabled]="currentFeedback() !== null || !selectedLeftItem()"
                           (click)="selectRight(right)"
-                          class="w-full text-left rounded-xl border px-4 py-3 text-sm font-semibold transition-all cursor-pointer disabled:opacity-60"
+                          class="w-full text-left rounded-xl border px-2 py-3 sm:px-4 text-sm font-semibold transition-all cursor-pointer disabled:opacity-60"
                           [class.border-[var(--color-success)]]="isRightUsed(right)"
                           [class.bg-[var(--color-success-soft)]]="isRightUsed(right)"
                           [class.border-[var(--color-border)]]="!isRightUsed(right)"

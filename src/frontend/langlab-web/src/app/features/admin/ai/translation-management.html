@@ -1,0 +1,72 @@
+<div class="space-y-4">
+  @if (notice()) { <p role="status">{{ notice() }}</p> }
+  <ll-card><h2 class="font-bold mb-3">Провайдери перекладу</h2>
+    @for (p of providers(); track p.name) {
+      <details class="py-2"><summary>{{ p.priority }} · {{ p.name }} · {{ p.enabled ? 'Увімкнено' : 'Вимкнено' }}</summary>
+        <div class="grid gap-3 sm:grid-cols-3 my-3">
+          <label>Увімкнено<input type="checkbox" [(ngModel)]="p.enabled"></label>
+          <label>Доступний для fallback<input type="checkbox" [(ngModel)]="p.allowFallback"></label>
+          @if (p.name !== 'AI') { <label>API endpoint<input [(ngModel)]="p.endpoint" placeholder="EU за замовчуванням"></label> }
+          <label>Мови через кому<input [(ngModel)]="p.languages"></label>
+          @if (p.name !== 'AI') { <label>Регіон<input [(ngModel)]="p.region"></label> }
+          @for (field of numberFields; track field[0]) {
+            @if (field[0] === 'priority' || p.name !== 'AI') {
+              <label>{{field[1]}}<input type="number" min="0" [(ngModel)]="p[field[0]]"></label>
+            }
+          }
+        </div>
+        <ll-button [disabled]="busy()" (clicked)="save(p)">Зберегти</ll-button>
+        <ll-button variant="secondary" [disabled]="busy()" (clicked)="test(p)">Тестовий переклад</ll-button>
+      </details>
+    }
+    @if (usage().length) {
+      <table><caption>Використання хмарних провайдерів</caption><thead><tr><th>Провайдер</th><th>Статус</th><th>Запити</th><th>Символи</th><th>USD</th></tr></thead>
+        <tbody>@for (u of usage(); track u.provider + u.status) {
+          <tr><td>{{u.provider}}</td><td>{{u.status}}</td><td>{{u.requests}}</td><td>{{u.characters}}</td><td>{{u.costUsd}}</td></tr>
+        }</tbody>
+      </table>
+    }
+  </ll-card>
+  <ll-card><details><summary>Додати загальнодоступний навчальний переклад</summary>
+    <div class="grid gap-3 sm:grid-cols-2 my-3">
+      <label>Вихідний текст<textarea [(ngModel)]="standard.text"></textarea></label>
+      <label>Переклад<textarea [(ngModel)]="standard.translation"></textarea></label>
+      <label>З мови<input [(ngModel)]="standard.sourceLanguage"></label><label>На мову<input [(ngModel)]="standard.targetLanguage"></label>
+      <label>Мова пояснення<input [(ngModel)]="standard.instructionLocale"></label><label>Рівень<input [(ngModel)]="standard.levelCode"></label>
+    </div><ll-button [disabled]="busy()" (clicked)="add()">Додати</ll-button>
+  </details></ll-card>
+  <ll-card><h2 class="font-bold">Збережені переклади</h2>
+    <form class="grid gap-2 sm:grid-cols-4 my-3" (ngSubmit)="search(1)">
+      <label>Пошук<input name="q" [(ngModel)]="filters.q"></label>
+      <label>З мови<input name="source" [(ngModel)]="filters.source"></label><label>На мову<input name="target" [(ngModel)]="filters.target"></label>
+      <label>Провайдер<input name="provider" [(ngModel)]="filters.provider"></label>
+      <label>Тип тексту<select name="contentType" [(ngModel)]="filters.contentType"><option value="">Усі</option><option value="word">Слово</option><option value="phrase">Фраза</option><option value="sentence">Речення</option><option value="block">Блок</option></select></label>
+      <label>Доступ<select name="type" [(ngModel)]="filters.type"><option value="">Усі</option><option value="private">Приватні</option><option value="standard">Навчальні</option></select></label>
+      <label>Від дати<input type="date" name="from" [(ngModel)]="filters.from"></label><label>До дати (виключно)<input type="date" name="until" [(ngModel)]="filters.until"></label>
+      <label>Сортування<select name="sort" [(ngModel)]="filters.sort"><option value="">Новіші</option><option value="oldest">Старіші</option><option value="text">За текстом</option></select></label>
+      <ll-button type="submit">Знайти</ll-button>
+    </form>
+    @for (row of entries(); track row.id) {
+      <button class="block border-b py-2 w-full text-left" (click)="select(row)">
+        <strong>{{row.sourceLanguage}} → {{row.targetLanguage}}</strong> · {{row.sourceText}} → {{row.translatedText}}
+      </button>
+    } @empty { <p>Перекладів не знайдено.</p> }
+    <div class="flex items-center gap-3 my-3">
+      <ll-button variant="secondary" [disabled]="page <= 1" (clicked)="search(page-1)">Назад</ll-button>
+      <span>{{page}} · {{count()}} записів</span>
+      <ll-button variant="secondary" [disabled]="page*25 >= count()" (clicked)="search(page+1)">Далі</ll-button>
+    </div>
+    @if (selected(); as row) {
+      <div class="space-y-3">
+        <p>{{row.sourceText}} · {{row.standard ? 'Навчальний' : 'Приватний'}} · {{row.isManual ? 'Ручна редакція' : row.provider}} · {{row.model}}</p>
+        @if (row.context) { <p>Контекст · {{row.context}}</p> }
+        <label>Текст редакції<textarea [(ngModel)]="draft"></textarea></label>
+        <ll-button [disabled]="busy()" (clicked)="change(row,'edit')">Зберегти редакцію</ll-button>
+        <label>Провайдер генерації<select [(ngModel)]="provider"><option value="">За пріоритетом</option>@for(p of providers(); track p.name){<option [value]="p.name">{{p.name}}</option>}</select></label>
+        <ll-button variant="secondary" [disabled]="busy()" (clicked)="change(row,'regenerate')">Згенерувати повторно</ll-button>
+        <ll-button variant="danger" [disabled]="busy()" (clicked)="change(row,'invalidate')">Видалити</ll-button>
+        @for (version of history(); track $index) { <p>{{version.at | date:'short'}} · {{version.text}}</p> }
+      </div>
+    }
+  </ll-card>
+</div>

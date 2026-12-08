@@ -10,7 +10,7 @@
 
 ```mermaid
 flowchart LR
-    Dev["develop (інтеграційна гілка)\n-> авто-деплой CD у Azure Dev"]
+    Dev["develop (інтеграційна гілка)"]
     Feat["feat/* · fix/* · refactor/* · docs/*"]
     PR1["PR -> develop\n(Обов'язково зелений CI:\nBackend + Frontend + Docker)"]
     PR2["Release PR: develop -> main"]

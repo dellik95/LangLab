@@ -214,6 +214,20 @@
   will-change: transform;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .ll-card-from-right, .ll-card-from-left {
+    animation: ll-card-arrive 220ms ease-out;
+  }
+
+  .ll-card-from-left { --ll-card-offset: -6%; }
+  .ll-card-from-right { --ll-card-offset: 6%; }
+
+  @keyframes ll-card-arrive {
+    from { translate: var(--ll-card-offset) 0; opacity: 0.35; }
+    to { translate: 0 0; opacity: 1; }
+  }
+}
+
 .ll-flip-card.is-flipped {
   transform: rotateY(180deg);
 }
