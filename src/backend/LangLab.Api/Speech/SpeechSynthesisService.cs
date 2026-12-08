@@ -180,7 +180,9 @@ public sealed class SpeechSynthesisService(
 
         var voicesResponse = await GetVoicesAsync(langCode, cancellationToken);
         var voice = ResolveVoice(opts, request.Voice, voicesResponse.Voices);
-        var contentHash = ComputeContentHash(localeTag, voice, cleanedText);
+        var provider = opts.Provider.ToString();
+        var legacyHash = ComputeContentHash(localeTag, voice, cleanedText);
+        var contentHash = ProviderHash(provider, legacyHash);
         var cacheKey = $"langlab:speech:mp3:{contentHash}";
 
         var result = await cache.GetOrCreateAsync(
@@ -188,11 +190,15 @@ public sealed class SpeechSynthesisService(
             async ct =>
             {
                 // L2 persistent DB lookup (survives restarts, zero TTS call if text unchanged)
-                var persisted = await persistentStore.FindByHashAsync(contentHash, ct);
+                var persisted = await persistentStore.FindByHashAsync(contentHash, legacyHash, provider, ct);
                 if (persisted is not null && persisted.AudioData.Length > 0)
                 {
                     return persisted.AudioData;
                 }
+
+                await using var lease = await persistentStore.LockAsync(contentHash, ct);
+                persisted = await persistentStore.FindByHashAsync(contentHash, legacyHash, provider, ct);
+                if (persisted is not null) return persisted.AudioData;
 
                 // L3 synthesize via TTS provider only when text is new or changed
                 var synthesized = opts.Provider switch
@@ -260,21 +266,23 @@ public sealed class SpeechSynthesisService(
             return new SpeechPrewarmResultDto(cleanedList.Length, 0, 0, 0);
         }
 
+        var provider = opts.Provider.ToString();
         var hashPairs = cleanedList
-            .Select(text => (Text: text, Hash: ComputeContentHash(localeTag, voice, text)))
+            .Select(text => (Text: text, Legacy: ComputeContentHash(localeTag, voice, text)))
+            .Select(p => (p.Text, p.Legacy, Hash: ProviderHash(provider, p.Legacy)))
             .ToArray();
 
         var existingHashes = await persistentStore.GetExistingHashesAsync(
-            hashPairs.Select(p => p.Hash),
+            hashPairs.SelectMany(p => new[] { p.Hash, p.Legacy }), provider,
             cancellationToken);
 
         var alreadyCached = 0;
         var synthesized = 0;
         var failed = 0;
 
-        foreach (var (text, hash) in hashPairs)
+        foreach (var (text, legacy, hash) in hashPairs)
         {
-            if (existingHashes.Contains(hash))
+            if (existingHashes.Contains(hash) || existingHashes.Contains(legacy))
             {
                 alreadyCached++;
                 continue;
@@ -444,6 +452,9 @@ public sealed class SpeechSynthesisService(
             .Replace("___", " ", StringComparison.Ordinal)
             .Replace("…", " ", StringComparison.Ordinal)
             .Trim();
+
+    private static string ProviderHash(string provider, string legacyHash) =>
+        HashingHelpers.Sha256Hex($"{provider}|{legacyHash}");
 
     public static string ComputeContentHash(string language, string voice, string cleanedText) =>
         HashingHelpers.Sha256Hex($"{language.Trim().ToLowerInvariant()}|{voice.Trim().ToLowerInvariant()}|{cleanedText}");

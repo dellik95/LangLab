@@ -25,8 +25,9 @@ public sealed record CourseAudioPrewarmSourceDto(
 
 public interface ISpeechAudioCacheStore
 {
-    Task<CachedSpeechAudioDto?> FindByHashAsync(string contentHash, CancellationToken cancellationToken = default);
-    Task<IReadOnlySet<string>> GetExistingHashesAsync(IEnumerable<string> contentHashes, CancellationToken cancellationToken = default);
+    Task<IAsyncDisposable> LockAsync(string contentHash, CancellationToken cancellationToken);
+    Task<CachedSpeechAudioDto?> FindByHashAsync(string contentHash, string legacyHash, string provider, CancellationToken cancellationToken = default);
+    Task<IReadOnlySet<string>> GetExistingHashesAsync(IEnumerable<string> contentHashes, string provider, CancellationToken cancellationToken = default);
     Task SaveAsync(SaveSpeechAudioCommand command, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<string>> GetCourseListenableTextsAsync(Guid courseId, CancellationToken cancellationToken = default);
     Task<CourseAudioPrewarmSourceDto?> GetCoursePrewarmSourceAsync(Guid courseId, CancellationToken cancellationToken = default);

@@ -398,13 +398,17 @@ export class UiLessonHandbook {
     return this.wordContextMenu.isTargetLanguageText(text, this.targetLanguage());
   }
 
-  protected isTargetLanguageCell(cell: string, table: HandbookTable, colIndex: number): boolean {
-    const trimmed = (cell ?? '').trim();
-    if (!trimmed) return false;
-    if (Array.isArray(table.readingColumns) && table.readingColumns.length > 0) {
-      return table.readingColumns.includes(colIndex);
+  protected readingText(cell: string, table: HandbookTable, column: number): string {
+    if (table.readingColumns != null) {
+      if (!table.readingColumns.includes(column)) return '';
+    } else {
+      // Older imports omitted the author's reading columns.
+      const header = table.headers[column]?.trim() ?? '';
+      if (/^(Використання|Вимова|Голосна|День|Звук|Знак|Значення|Комбінація|Літери|Наголос|Переклад|Правило|Практика|Символ|Тема|Тип|Українська|Хто говорить)$/iu.test(header)) return '';
     }
-    return this.wordContextMenu.isTargetLanguageText(trimmed, this.targetLanguage());
+    const term = cell.split(/\s+[—–-]\s+(?=[^—–]*\p{Script=Cyrillic})/u, 1)[0].trim();
+    if (!term || /^\[.*\]$|^\/.*\/$/u.test(term)) return '';
+    return this.wordContextMenu.isTargetLanguageText(term, this.targetLanguage()) ? term : '';
   }
 
   protected scrollToSection(elementId: string): void {

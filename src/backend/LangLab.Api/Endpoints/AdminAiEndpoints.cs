@@ -24,6 +24,7 @@ public static class AdminAiEndpoints
 
     public static IEndpointRouteBuilder MapAdminAiEndpoints(this IEndpointRouteBuilder app)
     {
+        app.MapTranslationAdministration();
         app.MapGet(AgentsRoute, async (AdminAiAgentsHandler handler, CancellationToken ct) =>
         {
             var items = await handler.ListAgentsAsync(ct);

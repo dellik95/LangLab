@@ -121,6 +121,8 @@ export interface TodayChallengesDto {
 
 // --- Persistent Adaptive Placement DTOs (#37) ---
 export interface AdaptivePlacementQuestionDto {
+  readonly canSkip?: boolean;
+  readonly kind?: 'choice' | 'cards' | 'gap' | 'phrase' | 'writing';
   readonly id: string;
   readonly levelBand: string;
   readonly skill: string;
@@ -136,6 +138,7 @@ export interface AdaptivePlacementBandScoreDto {
 }
 
 export interface PlacementAttemptDto {
+  readonly usedAiEvaluation?: boolean;
   readonly attemptId: string;
   readonly targetLanguage: string;
   readonly instructionLocale: string;
@@ -216,11 +219,13 @@ export class Wave5LearningApiService {
   submitPlacementAnswer(
     attemptId: string,
     questionId: string,
-    selectedOptionIndex: number,
+    selectedOptionIndex: number | null,
+    responseText?: string,
+    skipped = false,
   ): Observable<PlacementAttemptDto> {
     return this.http.post<PlacementAttemptDto>(
       `${API_ROUTES.mePlacement}/${encodeURIComponent(attemptId)}/answers`,
-      { questionId, selectedOptionIndex },
+      { questionId, selectedOptionIndex, responseText, skipped },
     );
   }
 

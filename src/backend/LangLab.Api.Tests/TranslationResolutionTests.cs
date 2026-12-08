@@ -1,0 +1,250 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
+using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Entities;
+using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Identity.Domain.Constants;
+using LangLab.Identity.Domain.Entities;
+using LangLab.Identity.Infrastructure.Persistence;
+using LangLab.Identity.Infrastructure.Security;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Testcontainers.MsSql;
+using Xunit;
+
+namespace LangLab.Api.Tests;
+
+public sealed class TranslationResolutionTests : IAsyncLifetime
+{
+    private readonly MsSqlContainer sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+    private const string Route = "/api/ai/translations";
+    private const string Admin = "/api/admin/ai/translations";
+    private const string Password = "OnlyForTest_927!";
+    private readonly Cloud cloud = new();
+
+    private sealed class Cloud : HttpMessageHandler
+    {
+        public int Calls;
+        public bool GoogleAvailable;
+        public bool AzureAvailable = true;
+        public string? EmptyAzureResultFor;
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage message, CancellationToken ct)
+        {
+            Interlocked.Increment(ref Calls);
+            await Task.Delay(20, ct);
+            var inputs = await message.Content!.ReadFromJsonAsync<JsonElement>(ct);
+            if (message.RequestUri!.Host == "translate-eu.googleapis.com")
+            {
+                if (!GoogleAvailable) return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = JsonContent.Create(new {
+                    translations = inputs.GetProperty("contents").EnumerateArray().Select(x => new { translatedText = "Google " + x.GetString() }) }) };
+            }
+            if (!AzureAvailable) return new HttpResponseMessage(HttpStatusCode.TooManyRequests);
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = JsonContent.Create(inputs.EnumerateArray().Select(x =>
+                new { translations = new[] { new { text = x.GetProperty("text").GetString() == EmptyAzureResultFor ? "" : "ES " + x.GetProperty("text").GetString() } } })) };
+        }
+    }
+
+    private WebApplicationFactory<Program> CreateApp(bool live = false) => new WebApplicationFactory<Program>()
+        .WithWebHostBuilder(builder =>
+        {
+            builder.UseSetting("ConnectionStrings:DefaultConnection", sql.GetConnectionString());
+            builder.UseSetting("Translation:CacheSeconds", "1");
+            if (!live)
+            {
+                builder.UseSetting("Translation:AllowTestProvider", "true");
+                builder.UseSetting("Translation:Azure:Key", "offline-test-key");
+                builder.UseSetting("Translation:Google:Project", "offline-project");
+                builder.ConfigureServices(services =>
+                {
+                    services.AddSingleton<Google.Apis.Auth.OAuth2.ITokenAccess>(Google.Apis.Auth.OAuth2.GoogleCredential.FromAccessToken("offline"));
+                    services.AddHttpClient("translation").ConfigurePrimaryHttpMessageHandler(() => cloud);
+                });
+            }
+        });
+
+    public async Task InitializeAsync()
+    {
+        await sql.StartAsync();
+        await using var app = CreateApp();
+        using var scope = app.Services.CreateScope();
+        var ai = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        await ai.Database.MigrateAsync();
+        await AiAgentSeeder.SeedAsync(ai);
+        var db = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
+        await db.Database.MigrateAsync();
+        foreach (var role in new[] { "admin", "student" })
+        {
+            var email = Email.FromTrusted($"{role}@translation.test");
+            var user = User.Register(email, new AspNetPasswordHasherService().HashPassword(Password), role, "en", "es");
+            user.ConfirmEmail(DateTimeOffset.UtcNow);
+            user.AssignRole(role == "admin" ? IdentityRoleIds.Administrator : IdentityRoleIds.Student);
+            db.Users.Add(user);
+        }
+        await db.SaveChangesAsync();
+    }
+
+    public Task DisposeAsync() => sql.DisposeAsync().AsTask();
+
+    private static async Task<HttpClient> LoginAsync(WebApplicationFactory<Program> app, string role)
+    {
+        var client = app.CreateClient();
+        using var login = await client.PostAsJsonAsync("/api/auth/login", new { email = $"{role}@translation.test", password = Password });
+        login.EnsureSuccessStatusCode();
+        var token = (await login.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("accessToken").GetString();
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        return client;
+    }
+
+    private static async Task<JsonElement> SearchAsync(HttpClient client, object query)
+    {
+        using var response = await client.PostAsJsonAsync(Admin + "/search", query);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<JsonElement>();
+    }
+
+    private static async Task<TranslationResultDto> TranslateAsync(HttpClient client, TranslateTextRequest request)
+    {
+        using var response = await client.PostAsJsonAsync(Route, request);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<TranslationResultDto>())!;
+    }
+
+    [Fact]
+    public async Task ProviderFallback_UsesGoogleThenAiAndPreservesManualAndSharedTranslations()
+    {
+        cloud.AzureAvailable = false;
+        cloud.GoogleAvailable = true;
+        await using var app = CreateApp();
+        using var admin = await LoginAsync(app, "admin");
+        using var student = await LoginAsync(app, "student");
+        var request = new TranslateTextRequest("en", "es", "morning", "A1");
+        Assert.Equal("Google morning", (await TranslateAsync(admin, request)).Translation);
+        Assert.Equal(2, cloud.Calls);
+        cloud.GoogleAvailable = false;
+        var ai = await TranslateAsync(admin, request with { Text = "good evening" });
+        Assert.NotEmpty(ai.Explanation);
+        Assert.Equal(4, cloud.Calls);
+        Assert.Equal(HttpStatusCode.Forbidden, (await student.PostAsJsonAsync(Route, request)).StatusCode);
+
+        (await admin.PostAsJsonAsync(Admin + "/standard", new { request.SourceLanguage, request.TargetLanguage,
+            text = "a standard phrase", translation = "frase", instructionLocale = "en", levelCode = "A1" })).EnsureSuccessStatusCode();
+        var shared = request with { Text = "a standard phrase" };
+        var first = await TranslateAsync(student, shared);
+        Assert.Equal("frase", first.Translation);
+        Assert.Equal(first.EntryId, (await TranslateAsync(admin, shared)).EntryId);
+        var row = (await SearchAsync(admin, new { type = "standard" })).GetProperty("items")[0];
+        cloud.GoogleAvailable = true;
+        (await admin.PostAsJsonAsync($"{Admin}/{first.EntryId}/regenerate", new { revision = row.GetProperty("revision"), provider = "Google" })).EnsureSuccessStatusCode();
+        Assert.Equal("Google a standard phrase", (await TranslateAsync(student, shared)).Translation);
+    }
+
+    [Fact]
+    public async Task PartialBatch_RetriesOnlyMissingRows_EnforcesCharacterBudgetAndUniqueIndex()
+    {
+        cloud.EmptyAzureResultFor = "two";
+        cloud.GoogleAvailable = true;
+        await using var app = CreateApp();
+        using var admin = await LoginAsync(app, "admin");
+        var one = new TranslateTextRequest("en", "es", "one", "A1");
+        using var response = await admin.PostAsJsonAsync(Route + "/batch", new[] { one, one with { Text = "two" }, one });
+        response.EnsureSuccessStatusCode();
+        var rows = (await response.Content.ReadFromJsonAsync<TranslationBatchItem[]>())!;
+        Assert.Equal("Azure", rows[0].Result!.Provider);
+        Assert.Equal("Google", rows[1].Result!.Provider);
+        Assert.Equal(rows[0].Result!.EntryId, rows[2].Result!.EntryId);
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        Assert.Equal(3, (await db.Set<TranslationAttempt>().SingleAsync(x => x.Provider == "Google")).Characters);
+        var azure = await db.Set<TranslationProviderSettings>().SingleAsync(x => x.Name == "Azure");
+        azure.MonthlyCharacterLimit = 6;
+        await db.SaveChangesAsync();
+        Assert.Equal("Google", (await TranslateAsync(admin, one with { Text = "three" })).Provider);
+        Assert.Equal(1, await db.Set<TranslationAttempt>().CountAsync(x => x.Provider == "Azure"));
+        var entry = await db.TranslationEntries.FirstAsync();
+        var duplicate = TranslationEntry.Create(entry.UserId, "another", entry.SourceLanguage, entry.TargetLanguage,
+            entry.InstructionLocale, entry.LevelCode, entry.SourceText, entry.TranslatedText, "{}", "dup", DateTimeOffset.UtcNow);
+        duplicate.SetOrigin(entry.IdentityKey!, "", "Google", "", "");
+        db.Add(duplicate);
+        await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+    }
+
+    private sealed class LiveProviderFactAttribute : FactAttribute
+    {
+        public LiveProviderFactAttribute()
+        {
+            if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("LANGLAB_LIVE_TRANSLATION_PROVIDER")))
+                Skip = "Requires a configured live provider and quota.";
+        }
+    }
+
+    [LiveProviderFact]
+    public async Task LiveProvider_PersistsAndReusesTranslation()
+    {
+        var name = Environment.GetEnvironmentVariable("LANGLAB_LIVE_TRANSLATION_PROVIDER")!;
+        await using var app = CreateApp(live: true);
+        using var admin = await LoginAsync(app, "admin");
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        foreach (var provider in await db.Set<TranslationProviderSettings>().ToListAsync())
+            provider.Enabled = provider.Name == name;
+        await db.SaveChangesAsync();
+        var request = new TranslateTextRequest("en", "es", "Good morning", "A1");
+        var first = await TranslateAsync(admin, request);
+        Assert.False(first.FromIdempotentCache);
+        var row = await db.TranslationEntries.AsNoTracking().SingleAsync();
+        Assert.Equal(name == "AI" ? "AzureOpenAI" : name, row.Provider);
+        var second = await TranslateAsync(admin, request);
+        Assert.True(second.FromIdempotentCache);
+        Assert.Equal(first.EntryId, second.EntryId);
+    }
+
+    [Fact]
+    public async Task SqlAndHttp_PersistBatchAndConcurrentMisses_InvalidateAcrossHosts_EnforceEntitlementOnMiss()
+    {
+        await using var first = CreateApp();
+        await using var second = CreateApp();
+        using var alice = await LoginAsync(first, "student");
+        using var otherHost = await LoginAsync(second, "student");
+        using var admin = await LoginAsync(second, "admin");
+        var request = new TranslateTextRequest("en", "es", "morning", "A1");
+        var results = await Task.WhenAll(Enumerable.Range(0, 6).Select(i => TranslateAsync(i % 2 == 0 ? alice : otherHost, request)));
+        Assert.Single(results.Select(x => x.EntryId).Distinct());
+        Assert.Equal(1, cloud.Calls);
+        var next = request with { Text = "evening" };
+        using var batch = await alice.PostAsJsonAsync(Route + "/batch", new[] { request, next, next, next with { Text = "night" }, next with { Text = "" } });
+        batch.EnsureSuccessStatusCode();
+        var items = (await batch.Content.ReadFromJsonAsync<TranslationBatchItem[]>())!;
+        Assert.Equal(5, items.Length);
+        Assert.Equal(items[1].Result!.EntryId, items[2].Result!.EntryId);
+        Assert.NotNull(items[4].ErrorCode);
+        Assert.Equal(2, cloud.Calls);
+
+        Assert.Equal(HttpStatusCode.Forbidden, (await alice.GetAsync(Admin + "/providers")).StatusCode);
+        var settings = (await admin.GetFromJsonAsync<List<TranslationProviderSettings>>(Admin + "/providers"))!;
+        var azure = settings.Single(x => x.Name == "Azure");
+        azure.Enabled = false;
+        (await admin.PutAsJsonAsync(Admin + "/providers/Azure", azure)).EnsureSuccessStatusCode();
+        await Task.Delay(1100);
+        Assert.Equal(results[0].EntryId, (await TranslateAsync(alice, request)).EntryId);
+        Assert.Equal(HttpStatusCode.Forbidden, (await alice.PostAsJsonAsync(Route, request with { Text = "new" })).StatusCode);
+        Assert.Equal(3, cloud.Calls); // Google failed before the AI entitlement check.
+        var listing = await SearchAsync(admin, new { q = "morning" });
+        var row = listing.GetProperty("items")[0];
+        var mutation = new { revision = row.GetProperty("revision").GetGuid(), text = "Buenos días" };
+        (await admin.PostAsJsonAsync($"{Admin}/{results[0].EntryId}/edit", mutation)).EnsureSuccessStatusCode();
+        Assert.Equal("Buenos días", (await TranslateAsync(alice, request)).Translation);
+        Assert.Equal(HttpStatusCode.Conflict, (await admin.PostAsJsonAsync($"{Admin}/{results[0].EntryId}/edit", mutation)).StatusCode);
+        Assert.Equal(3, cloud.Calls);
+        var history = await admin.GetFromJsonAsync<JsonElement>($"{Admin}/{results[0].EntryId}/history");
+        Assert.Equal(1, history.GetArrayLength());
+        using var scope = second.Services.CreateScope();
+        var identity = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
+        Assert.True(await identity.AuditEntries.AnyAsync(x => x.Action == LangLab.Identity.Domain.Enums.AuditAction.TranslationAdministration));
+    }
+}

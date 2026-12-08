@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { API_ROUTES } from '../constants/app.constants';
@@ -25,7 +25,6 @@ export class WordLookupService {
   private readonly http = inject(HttpClient);
   private readonly i18n = inject(I18nStore);
   private readonly vocabApi = inject(VocabularyApiService);
-  private readonly cache = new Map<string, LexemeLookupDto>();
 
   async lookup(
     term: string,
@@ -35,30 +34,9 @@ export class WordLookupService {
   ): Promise<LexemeLookupDto> {
     const cleaned = term.trim();
     const locale = this.i18n.locale();
-    const cacheKey = this.buildKey(targetLanguage, locale, cleaned, contextSentence ?? '');
-
-    const cached = this.cache.get(cacheKey);
-    if (cached) {
-      return { ...cached, source: cached.source === 'AiLive' ? 'AiCached' : cached.source };
-    }
-
-    let params = new HttpParams()
-      .set('language', targetLanguage)
-      .set('term', cleaned)
-      .set('locale', locale);
-
-    if (contextSentence?.trim()) {
-      params = params.set('context', contextSentence.trim().slice(0, 240));
-    }
-    if (lessonId) {
-      params = params.set('lessonId', lessonId);
-    }
-
-    const dto = await firstValueFrom(
-      this.http.get<LexemeLookupDto>(API_ROUTES.lexemeLookup, { params }),
-    );
-    this.cache.set(cacheKey, dto);
-    return dto;
+    return firstValueFrom(this.http.post<LexemeLookupDto>(API_ROUTES.lexemeLookup, {
+      language: targetLanguage, term: cleaned, locale, context: contextSentence?.trim(), lessonId,
+    }));
   }
 
   async saveToDictionary(
@@ -79,18 +57,6 @@ export class WordLookupService {
       }),
     );
 
-    const updated: LexemeLookupDto = {
-      ...dto,
-      savedUserWordId: saved.id,
-    };
-
-    const locale = this.i18n.locale();
-    const cacheKey = this.buildKey(dto.targetLanguage, locale, dto.term, contextSentence ?? '');
-    this.cache.set(cacheKey, updated);
-    return updated;
-  }
-
-  private buildKey(language: string, locale: string, term: string, context: string): string {
-    return `${language.toLowerCase()}|${locale}|${term.toLowerCase()}|${context.trim().slice(0, 80).toLowerCase()}`;
+    return { ...dto, savedUserWordId: saved.id };
   }
 }

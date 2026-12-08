@@ -377,10 +377,9 @@
               </div>
             }
 
-            <!-- Sleek Pill Composer -->
-            <div class="border-t border-[var(--color-border)]/70 px-5 py-4 space-y-2.5">
+            <div class="border-t border-[var(--color-border)]/70 px-3 py-3 sm:px-5 sm:py-4 space-y-2.5">
               @if (showDiacritics()) {
-                <div class="flex flex-wrap items-center gap-1.5 pl-12" role="toolbar" [attr.aria-label]="'ai.spanishCharsLabel' | t">
+                <div class="flex flex-wrap items-center gap-1.5" role="toolbar" [attr.aria-label]="'ai.spanishCharsLabel' | t">
                   @for (ch of spanishChars; track ch) {
                     <button
                       type="button"
@@ -393,7 +392,18 @@
                 </div>
               }
 
-              <form (submit)="$event.preventDefault(); onSendTurn()" class="flex items-center gap-2.5">
+              <form (submit)="$event.preventDefault(); onSendTurn()" class="grid grid-cols-2 gap-2.5">
+                <label for="roleplay-message-input" class="sr-only">{{ 'ai.roleplayInputPlaceholder' | t }}</label>
+                <textarea
+                  id="roleplay-message-input"
+                  rows="3"
+                  [value]="draftText()"
+                  (input)="onDraftInput($event)"
+                  (keydown)="onKeyDown($event)"
+                  [placeholder]="'ai.roleplayInputPlaceholder' | t"
+                  class="col-span-2 w-full min-w-0 min-h-24 max-h-48 [field-sizing:content] resize-none overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-base leading-6 text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-primary)]"
+                ></textarea>
+
                 <button
                   type="button"
                   (click)="showDiacritics.set(!showDiacritics())"
@@ -404,22 +414,11 @@
                   <ll-icon name="plus" [size]="18" />
                 </button>
 
-                <label for="roleplay-message-input" class="sr-only">{{ 'ai.roleplayInputPlaceholder' | t }}</label>
-                <textarea
-                  id="roleplay-message-input"
-                  rows="1"
-                  [value]="draftText()"
-                  (input)="onDraftInput($event)"
-                  (keydown)="onKeyDown($event)"
-                  [placeholder]="'ai.roleplayInputPlaceholder' | t"
-                  class="flex-1 resize-none rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-primary)]"
-                ></textarea>
-
                 <button
                   type="submit"
                   [disabled]="!draftText().trim() || sending()"
                   [attr.aria-label]="'ai.tutorSend' | t"
-                  class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-xs hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  class="justify-self-end inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-xs hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="22" y1="2" x2="11" y2="13" />
