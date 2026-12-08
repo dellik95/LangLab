@@ -53,3 +53,11 @@ pulumi config set langlab:enableAcr true --stack prod
 ```
 
 Translation provider setup, shared F0 accounts, Google credentials, migrations and live checks are documented in the [translation module runbook](../../docs/architecture/translations.md).
+
+## Lesson search
+
+The dev stack enables semantic lesson search with `langlab:enableKnowledgeVectors`. Pulumi provisions a single-region Cosmos DB for NoSQL free-tier account, a dedicated 400 RU/s container and data access for the API managed identity. Azure allows one free-tier account per subscription. The deployment requires an available free-tier slot.
+
+The stack provisions a 1536-dimensional `text-embedding-3-small` deployment on the configured Azure OpenAI account. Set `langlab:knowledgeEmbeddingDeployment` to reuse an existing compatible deployment. Embedding requests incur separate Azure OpenAI charges. After deployment, reindex published lessons from the admin search settings to populate the container.
+
+With vectors disabled, lesson search uses SQL. Plans without tutor access always use SQL search. The SQL migration creates a full-text index when the database engine supports it. Local SQL installations without that component search persisted lesson tokens.

@@ -1,3 +1,4 @@
+import * as cosmosdb from "@pulumi/azure-native/cosmosdb";
 import * as cognitiveservices from "@pulumi/azure-native/cognitiveservices";
 import * as pulumi from "@pulumi/pulumi";
 import * as app from "@pulumi/azure-native/app";
@@ -331,6 +332,55 @@ const apiEnv: inputTypes.app.EnvironmentVarArgs[] = [
   { name: "DataRetention__SecurityAuditLogDays", value: "365" },
 ];
 
+const knowledgeResources: pulumi.Resource[] = [];
+if (config.getBoolean("enableKnowledgeVectors")) {
+  const account = new cosmosdb.DatabaseAccount("knowledge-account", {
+    accountName: config.get("knowledgeAccountName") ?? pulumi.interpolate`llknowledge${environment}${clientConfig.subscriptionId.apply(id => id.slice(0, 8))}`,
+    resourceGroupName: resourceGroup.name,
+    location,
+    locations: [{ locationName: location, failoverPriority: 0 }],
+    databaseAccountOfferType: "Standard",
+    kind: "GlobalDocumentDB",
+    capabilities: [{ name: "EnableNoSQLVectorSearch" }],
+    enableFreeTier: true,
+    disableLocalAuth: true,
+    tags: commonTags,
+  });
+  const database = new cosmosdb.SqlResourceSqlDatabase("knowledge-db", {
+    resourceGroupName: resourceGroup.name, accountName: account.name,
+    databaseName: "langlab", resource: { id: "langlab" },
+  });
+  const container = new cosmosdb.SqlResourceSqlContainer("knowledge-chunks", {
+    resourceGroupName: resourceGroup.name, accountName: account.name, databaseName: database.name,
+    containerName: "knowledge", options: { throughput: 400 },
+    resource: {
+      id: "knowledge", partitionKey: { paths: ["/id"], kind: "Hash", version: 2 },
+      vectorEmbeddingPolicy: { vectorEmbeddings: [{ path: "/embedding", dataType: "float32", distanceFunction: "cosine", dimensions: 1536 }] },
+      indexingPolicy: { automatic: true, indexingMode: "consistent", includedPaths: [{ path: "/*" }],
+        excludedPaths: [{ path: "/embedding/*" }], vectorIndexes: [{ path: "/embedding", type: "quantizedFlat" }] },
+    },
+  });
+  const access = new cosmosdb.SqlResourceSqlRoleAssignment("knowledge-access", {
+    resourceGroupName: resourceGroup.name, accountName: account.name, principalId: appIdentity.principalId,
+    roleDefinitionId: pulumi.interpolate`${account.id}/sqlRoleDefinitions/00000000-0000-0000-0000-000000000002`,
+    scope: pulumi.interpolate`${account.id}/dbs/langlab/colls/knowledge`,
+  }, { dependsOn: [container] });
+  let embeddingName: pulumi.Input<string> | undefined = config.get("knowledgeEmbeddingDeployment");
+  if (!embeddingName) {
+    const parts = azureOpenAiResourceId?.match(/\/resourceGroups\/([^/]+)\/providers\/Microsoft.CognitiveServices\/accounts\/([^/]+)$/i);
+    if (!parts || !azureOpenAiEndpoint) throw new Error("Knowledge vectors require the Azure OpenAI account and endpoint.");
+    const embedding = new cognitiveservices.Deployment("knowledge-embedding", {
+      resourceGroupName: parts[1], accountName: parts[2], deploymentName: `langlab-${environment}-embedding`,
+      sku: { name: "Standard", capacity: 1 },
+      properties: { model: { format: "OpenAI", name: "text-embedding-3-small", version: "1" } },
+    });
+    embeddingName = embedding.name;
+  }
+  knowledgeResources.push(access);
+  apiEnv.push({ name: "Knowledge__CosmosEndpoint", value: account.documentEndpoint },
+    { name: "Knowledge__EmbeddingDeployment", value: embeddingName });
+}
+
 // A stack may consume the F0 account provisioned by another LangLab stack.
 const sharedTranslator = config.getObject<{ name: string; resourceGroup: string; region: string }>("sharedTranslator");
 const provisionTranslator = config.getBoolean("enableTranslator") ?? (environment === "dev" && !sharedTranslator);
@@ -459,7 +509,7 @@ const apiApp = new app.ContainerApp(
     tags: commonTags,
   },
   {
-    dependsOn: [dataProtection.kvSecretsUserRole, sqlConnectionSecret, jwtSigningKeySecret],
+    dependsOn: [...knowledgeResources, dataProtection.kvSecretsUserRole, sqlConnectionSecret, jwtSigningKeySecret],
   }
 );
 

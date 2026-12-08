@@ -58,7 +58,8 @@ public sealed class AgentWorkflowCoordinator(
         bool includePremiumSources,
         ExplainAndPracticeWorkflowRequest request,
         string traceId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken,
+        bool allowGeneration)
     {
         if (string.IsNullOrWhiteSpace(request.TopicQuery) || request.TopicQuery.Trim().Length < 3)
         {
@@ -69,6 +70,13 @@ public sealed class AgentWorkflowCoordinator(
         var locale = string.Equals(request.InstructionLocale, "en", StringComparison.OrdinalIgnoreCase) ? "en" : "uk";
         var level = string.IsNullOrWhiteSpace(request.LevelCode) ? "A1" : request.LevelCode.Trim().ToUpperInvariant();
         var topic = request.TopicQuery.Trim();
+
+        var sources = await retrievalService.SearchAsync(topic, lang, includePremiumSources, 4, cancellationToken, useVectors: allowGeneration);
+        if (!allowGeneration)
+        {
+            return new ExplainAndPracticeWorkflowResponse(Guid.Empty, traceId, "SearchOnly", 0, 0,
+                sources, string.Empty, string.Empty, null, [], null);
+        }
 
         var now = clock.UtcNow;
         var run = AgentWorkflowRun.Start(
@@ -85,7 +93,7 @@ public sealed class AgentWorkflowCoordinator(
         var totalTokens = 0;
 
         // Grounded RAG Retrieval (language + active + visibility filtered)
-        var sources = await retrievalService.SearchAsync(topic, lang, includePremiumSources, topK: 4, cancellationToken);
+
 
         // STEP 1: Create temporary tutor conversation & get RAG-grounded explanation
         var convOutcome = await tutorHandler.CreateConversationAsync(
@@ -95,7 +103,7 @@ public sealed class AgentWorkflowCoordinator(
                 InstructionLocale: locale,
                 LevelCode: level,
                 Mode: "grammar",
-                Title: $"RAG: {topic[..Math.Min(topic.Length, 48)]}"),
+                Title: topic[..Math.Min(topic.Length, 48)]),
             cancellationToken);
 
         if (convOutcome.Value is DomainFailure convFail)
@@ -157,7 +165,7 @@ public sealed class AgentWorkflowCoordinator(
         {
             finalStatus = "PartialSuccess";
             partialFailureNotice = locale == "en"
-                ? "Step 2 (exercise generation) failed; Step 1 explanation and RAG citations were preserved without extra cost."
+                ? "Step 2 (exercise generation) failed; Step 1 explanation and lesson references were preserved without extra cost."
                 : "Крок 2 (генерація вправ) не вдався; пояснення з Кроку 1 та джерела збережено без повторного списання.";
             steps.Add(new WorkflowStepStatusDto(2, "exercise_generator", "Failed", 0, partialFailureNotice));
         }
