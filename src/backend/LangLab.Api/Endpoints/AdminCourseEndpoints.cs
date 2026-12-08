@@ -23,10 +23,10 @@ public static class AdminCourseEndpoints
             PublicationStatus? status,
             int? page,
             int? pageSize,
-            AdminCoursesHandler handler,
+            SearchAdminCoursesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var result = await handler.SearchAsync(
+            var result = await handler.HandleAsync(
                 new AdminCoursesQuery(
                     q,
                     language,
@@ -45,10 +45,10 @@ public static class AdminCourseEndpoints
 
         app.MapMethods(AdminCoursesRoute, [QueryHttpMethod], async (
             AdminCoursesQuery query,
-            AdminCoursesHandler handler,
+            SearchAdminCoursesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var result = await handler.SearchAsync(query, ct);
+            var result = await handler.HandleAsync(query, ct);
             return Results.Ok(result);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -58,11 +58,11 @@ public static class AdminCourseEndpoints
 
         app.MapGet(AdminCourseByIdRoute, async (
             Guid id,
-            AdminCoursesHandler handler,
+            GetAdminCourseQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetByIdAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -73,11 +73,11 @@ public static class AdminCourseEndpoints
 
         app.MapPost(AdminCoursesRoute, async (
             CreateCourseRequest request,
-            AdminCoursesHandler handler,
+            CreateAdminCourseCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CreateAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, created => Results.Created($"{AdminCoursesRoute}/{created.Id}", created));
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -90,11 +90,11 @@ public static class AdminCourseEndpoints
         app.MapPut(AdminCourseByIdRoute, async (
             Guid id,
             UpdateCourseRequest request,
-            AdminCoursesHandler handler,
+            UpdateAdminCourseCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UpdateAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -107,11 +107,11 @@ public static class AdminCourseEndpoints
         app.MapPatch(AdminCourseStatusRoute, async (
             Guid id,
             ChangeCourseStatusRequest request,
-            AdminCoursesHandler handler,
+            ChangeAdminCourseStatusCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.ChangeStatusAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)

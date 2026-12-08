@@ -1,5 +1,4 @@
 using System.Text.Json;
-using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Application.Tutor;
@@ -46,8 +45,9 @@ public sealed record ExplainAndPracticeWorkflowResponse(
 /// </summary>
 public sealed class AgentWorkflowCoordinator(
     KnowledgeRetrievalService retrievalService,
-    AiTutorHandler tutorHandler,
-    ExerciseGeneratorHandler exerciseGenerator,
+    CreateConversationCommandHandler createConversationCommand,
+            SendMessageCommandHandler sendMessageCommand,
+    GenerateExerciseSetCommandHandler exerciseGenerator,
     IKnowledgeRepository repository,
     IClock clock)
 {
@@ -96,7 +96,7 @@ public sealed class AgentWorkflowCoordinator(
 
 
         // STEP 1: Create temporary tutor conversation & get RAG-grounded explanation
-        var convOutcome = await tutorHandler.CreateConversationAsync(
+        var convOutcome = await createConversationCommand.HandleAsync(
             userId,
             new CreateAiConversationRequest(
                 TargetLanguage: lang,
@@ -129,7 +129,7 @@ public sealed class AgentWorkflowCoordinator(
             step1Prompt = step1Prompt[..1147] + "...";
         }
 
-        var step1Outcome = await tutorHandler.SendMessageAsync(
+        var step1Outcome = await sendMessageCommand.HandleAsync(
             userId,
             conv.Id,
             new SendTutorMessageRequest(step1Prompt, $"wf-s1:{traceId}"),
@@ -177,7 +177,7 @@ public sealed class AgentWorkflowCoordinator(
         }
         else
         {
-            var step2Outcome = await exerciseGenerator.GenerateSetAsync(
+            var step2Outcome = await exerciseGenerator.HandleAsync(
                 userId,
                 new GenerateExerciseSetRequest(
                     Topic: topic,

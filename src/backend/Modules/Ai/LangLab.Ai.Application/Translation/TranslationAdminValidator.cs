@@ -16,12 +16,12 @@ public static class TranslationAdminValidator
                 input.RequestsPerMinute < 0 || input.CircuitFailures is < 0 or > 100 || input.CircuitSeconds is < 1 or > 3600 ||
                 input.Region is null || !Regex.IsMatch(input.Region, "^[a-z0-9-]{0,40}$") ||
                 string.IsNullOrEmpty(input.Languages) || input.Languages.Length > 500 ||
-                !input.Languages.Split(',').All(ContextualTranslatorHandler.IsLanguageCode);
+                !input.Languages.Split(',').All(TranslationGeneration.IsLanguageCode);
 
     public static bool InvalidStandard(StandardTranslation input) =>
         string.IsNullOrWhiteSpace(input.Text) || input.Text.Length > AiLimits.TranslationTextMaxLength || string.IsNullOrWhiteSpace(input.Translation) ||
-                input.Translation.Length > AiLimits.TranslationOutputMaxLength || !ContextualTranslatorHandler.IsLanguageCode(input.SourceLanguage) ||
-                !ContextualTranslatorHandler.IsLanguageCode(input.TargetLanguage) || input.TargetLanguage == input.SourceLanguage || input.InstructionLocale is not ("uk" or "en") ||
+                input.Translation.Length > AiLimits.TranslationOutputMaxLength || !TranslationGeneration.IsLanguageCode(input.SourceLanguage) ||
+                !TranslationGeneration.IsLanguageCode(input.TargetLanguage) || input.TargetLanguage == input.SourceLanguage || input.InstructionLocale is not ("uk" or "en") ||
                 input.LevelCode is not ("A1" or "A2" or "B1" or "B2" or "C1" or "C2");
 
     public static bool ValidEdit(string? text) => !string.IsNullOrWhiteSpace(text) && text.Length <= AiLimits.TranslationOutputMaxLength;

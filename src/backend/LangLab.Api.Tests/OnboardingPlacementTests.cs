@@ -2,7 +2,6 @@ using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Application.Placement;
 using LangLab.Content.Infrastructure.Persistence;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,22 +32,22 @@ public sealed class OnboardingPlacementTests
             var ai = scope.ServiceProvider.GetRequiredService<AiDbContext>();
             await ai.Database.MigrateAsync();
             await AiAgentSeeder.SeedAsync(ai);
-            attempt = await scope.ServiceProvider.GetRequiredService<PlacementPersistenceHandler>()
-                .StartOrResumeAsync(user, new("es", "uk"));
+            attempt = await scope.ServiceProvider.GetRequiredService<StartOrResumePlacementAttemptCommandHandler>()
+                .HandleAsync(user, new("es", "uk"));
         }
         while (attempt.NextQuestion is { } q)
         {
             using var scope = app.Services.CreateScope();
-            var handler = scope.ServiceProvider.GetRequiredService<PlacementPersistenceHandler>();
+            var handler = scope.ServiceProvider.GetRequiredService<SubmitPlacementAnswerCommandHandler>();
             var submission = q.Options.Count > 0 ? new SubmitPlacementAnswerRequest(q.Id, 0)
                 : new(q.Id, ResponseText: "Consideraría ambas opciones antes de tomar una decisión.");
-            attempt = Assert.IsType<PlacementAttemptDto>((await handler.SubmitAnswerAsync(user, attempt.AttemptId, submission)).Value);
+            attempt = Assert.IsType<PlacementAttemptDto>((await handler.HandleAsync(user, attempt.AttemptId, submission)).Value);
         }
         for (var read = 0; read < 2; read++)
         {
             using var scope = app.Services.CreateScope();
-            var handler = scope.ServiceProvider.GetRequiredService<PlacementPersistenceHandler>();
-            var result = (await handler.FinishAsync(user, attempt.AttemptId, new("Estudio español."))).Value;
+            var handler = scope.ServiceProvider.GetRequiredService<FinishPlacementAttemptCommandHandler>();
+            var result = (await handler.HandleAsync(user, attempt.AttemptId, new("Estudio español."))).Value;
             Assert.True(result is not DomainFailure, result is DomainFailure error ? error.GetMessage() : null);
             var completed = Assert.IsType<PlacementAttemptDto>(result);
             Assert.True(completed.UsedAiEvaluation);

@@ -29,27 +29,27 @@ public static class AdminSystemOpsEndpoints
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
-        app.MapGet(JobsRoute, async (int? limit, SystemOpsHandler handler, CancellationToken ct) =>
-            Results.Ok(await handler.ListJobsAsync(limit ?? 30, ct)))
+        app.MapGet(JobsRoute, async (int? limit, ListSystemJobsCommandHandler handler, CancellationToken ct) =>
+            Results.Ok(await handler.HandleAsync(limit ?? 30, ct)))
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
         app.MapPost(RetryJobRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            SystemOpsHandler handler,
+            RetryJobCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.RetryJobAsync(id, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
+            var outcome = await handler.HandleAsync(id, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
         .WithTags(ApiTags.AdminAnalytics);
 
-        app.MapGet(SettingsRoute, async (SystemOpsHandler handler, CancellationToken ct) =>
-            Results.Ok(await handler.ListSettingsAsync(ct)))
+        app.MapGet(SettingsRoute, async (ListSettingsCommandHandler handler, CancellationToken ct) =>
+            Results.Ok(await handler.HandleAsync(ct)))
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
@@ -57,19 +57,19 @@ public static class AdminSystemOpsEndpoints
             string key,
             UpdateSystemSettingRequest request,
             ICurrentUser currentUser,
-            SystemOpsHandler handler,
+            UpdateSettingCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.UpdateSettingAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
+            var outcome = await handler.HandleAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
         .WithTags(ApiTags.AdminAnalytics);
 
-        app.MapGet(FeatureFlagsRoute, async (SystemOpsHandler handler, CancellationToken ct) =>
-            Results.Ok(await handler.ListFeatureFlagsAsync(ct)))
+        app.MapGet(FeatureFlagsRoute, async (ListFeatureFlagsCommandHandler handler, CancellationToken ct) =>
+            Results.Ok(await handler.HandleAsync(ct)))
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
@@ -77,12 +77,12 @@ public static class AdminSystemOpsEndpoints
             string key,
             UpdateFeatureFlagRequest request,
             ICurrentUser currentUser,
-            SystemOpsHandler handler,
+            UpdateFeatureFlagCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.UpdateFeatureFlagAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
+            var outcome = await handler.HandleAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)

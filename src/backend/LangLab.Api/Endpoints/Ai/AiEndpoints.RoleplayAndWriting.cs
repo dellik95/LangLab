@@ -1,7 +1,6 @@
 using LangLab.Ai.Application.Roleplay.Sessions;
 using LangLab.Ai.Application.Roleplay.Summary;
 using LangLab.Ai.Application.Roleplay.Turns;
-using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Writing;
 using LangLab.Ai.Contracts;
 using LangLab.Api.Http;
@@ -18,9 +17,9 @@ public static partial class AiEndpoints
         group.MapGet(RoleplayScenariosRoute, (
             string? language,
             string? locale,
-            RoleplaySessionsHandler handler) =>
+            ListScenariosQueryHandler handler) =>
         {
-            var items = handler.ListScenarios(language, locale);
+            var items = handler.Handle(language, locale);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
@@ -29,11 +28,11 @@ public static partial class AiEndpoints
 
         group.MapGet(RoleplaysRoute, async (
             int? limit,
-            RoleplaySessionsHandler handler,
+            ListSessionsQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.ListSessionsAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
@@ -42,11 +41,11 @@ public static partial class AiEndpoints
 
         group.MapPost(RoleplaysRoute, async (
             StartRoleplayRequest request,
-            RoleplaySessionsHandler handler,
+            StartRoleplaySessionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.StartSessionAsync(httpContext.GetRequiredUserId(), request, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/ai/roleplays/{dto.Id}", dto));
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
@@ -56,11 +55,11 @@ public static partial class AiEndpoints
 
         group.MapGet(RoleplayByIdRoute, async (
             Guid id,
-            RoleplaySessionsHandler handler,
+            GetRoleplaySessionQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetSessionAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
@@ -109,11 +108,11 @@ public static partial class AiEndpoints
 
         group.MapGet(WritingReviewsRoute, async (
             int? limit,
-            AiWritingReviewHandler handler,
+            ListWritingReviewsQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.ListReviewsAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiWritingReview)
@@ -122,12 +121,12 @@ public static partial class AiEndpoints
 
         group.MapPost(WritingReviewsRoute, async (
             CreateWritingReviewRequest request,
-            AiWritingReviewHandler handler,
+            CreateWritingReviewCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.CreateReviewAsync(httpContext.GetRequiredUserId(), request, traceId, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, traceId, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/ai/writing-reviews/{dto.Id}", dto));
         })
         .RequireEntitlement(EntitlementKeys.AiWritingReview)
@@ -139,11 +138,11 @@ public static partial class AiEndpoints
 
         group.MapGet(WritingReviewByIdRoute, async (
             Guid id,
-            AiWritingReviewHandler handler,
+            GetWritingReviewQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetReviewAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiWritingReview)

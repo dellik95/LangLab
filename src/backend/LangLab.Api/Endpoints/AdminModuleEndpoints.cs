@@ -16,11 +16,11 @@ public static class AdminModuleEndpoints
         app.MapPost(CourseModulesRoute, async (
             Guid courseId,
             CreateModuleRequest request,
-            AdminModulesHandler handler,
+            CreateAdminModuleCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CreateAsync(courseId, request, ct);
+            var outcome = await handler.HandleAsync(courseId, request, ct);
             return outcome.ToHttpResult(httpContext, created => Results.Created($"/api/admin/modules/{created.Id}", created));
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -33,11 +33,11 @@ public static class AdminModuleEndpoints
         app.MapPut(ModuleByIdRoute, async (
             Guid id,
             UpdateModuleRequest request,
-            AdminModulesHandler handler,
+            UpdateAdminModuleCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UpdateAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -51,11 +51,11 @@ public static class AdminModuleEndpoints
         app.MapPut(CourseModulesReorderRoute, async (
             Guid courseId,
             ReorderModulesRequest request,
-            AdminModulesHandler handler,
+            ReorderAdminModuleCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.ReorderAsync(courseId, request, ct);
+            var outcome = await handler.HandleAsync(courseId, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -67,11 +67,11 @@ public static class AdminModuleEndpoints
 
         app.MapDelete(ModuleByIdRoute, async (
             Guid id,
-            AdminModulesHandler handler,
+            DeleteAdminModuleCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)

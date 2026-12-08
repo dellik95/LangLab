@@ -85,8 +85,8 @@ public sealed class ReminderDispatchHostedService(
 
             try
             {
-                var unsubscribeUrl = RemindersHandler.BuildUnsubscribeUrl(baseUrl, pref.UnsubscribeToken);
-                var msg = RemindersHandler.BuildStudyReminderEmail(email, displayName, uiLocale, baseUrl, unsubscribeUrl);
+                var unsubscribeUrl = RemindersRules.BuildUnsubscribeUrl(baseUrl, pref.UnsubscribeToken);
+                var msg = RemindersRules.BuildStudyReminderEmail(email, displayName, uiLocale, baseUrl, unsubscribeUrl);
                 await emailSender.SendAsync(msg, ct);
                 await repo.AddDeliveryAsync(
                     ReminderDelivery.Create(pref.UserId, "DailyStudy", targetLang, localDate, "Email", nowUtc),

@@ -1,0 +1,85 @@
+using static LangLab.Content.Application.Vocabulary.VocabularyLanguage;
+using System.Text.RegularExpressions;
+using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Domain.Constants;
+using LangLab.Content.Domain.Vocabulary;
+
+namespace LangLab.Content.Application.Vocabulary.Reviews;
+
+public sealed class GetDueReviewsQueryHandler(
+    IVocabularyReviewRepository repository,
+    TimeProvider? timeProvider = null)
+{
+    private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
+
+    public async Task<DueReviewsQueueDto> HandleAsync(
+        Guid userId,
+        string targetLanguageCode,
+        int? limit = null,
+        CancellationToken cancellationToken = default)
+    {
+        var nowUtc = _timeProvider.GetUtcNow();
+        var lang = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
+        var take = Math.Clamp(limit ?? VocabularyLimits.DefaultDueQueueLimit, 1, VocabularyLimits.MaxDueQueueLimit);
+
+        var allWords = await repository.GetUserWordsAsync(userId, lang, cancellationToken);
+        var dueWords = allWords
+            .Where(w => (w.ReviewState?.DueAtUtc ?? nowUtc) <= nowUtc)
+            .OrderBy(w => w.ReviewState?.DueAtUtc ?? nowUtc)
+            .ThenBy(w => w.CreatedAtUtc)
+            .ToArray();
+
+        var cards = dueWords
+            .Take(take)
+            .Select(w =>
+            {
+                var fsrsState = w.ReviewState?.ToFsrs5State() ?? Fsrs5Scheduler.CreateInitial(nowUtc);
+                var preview = Fsrs5Scheduler.Preview(fsrsState, nowUtc);
+                return new DueReviewCardDto(
+                    w.Id,
+                    w.TargetLanguage.Value,
+                    w.Lemma,
+                    w.Translation,
+                    w.Example,
+                    BuildClozeSentence(w.Example, w.Lemma),
+                    w.Topic,
+                    w.LevelCode,
+                    w.PartOfSpeech,
+                    w.PronunciationIpa,
+                    w.IsFavorite,
+                    fsrsState.State,
+                    fsrsState.Repetitions,
+                    fsrsState.Lapses,
+                    fsrsState.DueAtUtc,
+                    new SrsIntervalPreviewDto(preview.AgainMinutes, preview.HardDays, preview.GoodDays, preview.EasyDays));
+            })
+            .ToArray();
+
+        return new DueReviewsQueueDto(
+            lang.Value,
+            VocabularyLimits.Fsrs5AlgorithmVersion,
+            dueWords.Length,
+            allWords.Count,
+            cards);
+    }
+
+    private static string BuildClozeSentence(string example, string lemma)
+    {
+        if (string.IsNullOrWhiteSpace(example))
+        {
+            return string.Empty;
+        }
+
+        // Strip leading Spanish article (el/la/los/las/un/una) to find core stem in context sentence
+        var core = Regex.Replace(lemma.Trim(), @"^(el|la|los|las|un|una)\s+", string.Empty, RegexOptions.IgnoreCase);
+        if (core.Length < 2)
+        {
+            return example;
+        }
+
+        var replaced = Regex.Replace(example, Regex.Escape(core), "_____", RegexOptions.IgnoreCase);
+        return string.Equals(replaced, example, StringComparison.Ordinal)
+            ? example
+            : replaced;
+    }
+}

@@ -31,7 +31,7 @@ public static class PracticeEndpoints
             string? language,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            PracticeSessionHandler handler,
+            RefreshPracticeOverviewCommandHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -41,7 +41,7 @@ public static class PracticeEndpoints
 
             var context = await contextReader.GetAsync(userId, language, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var overview = await handler.GetOverviewAsync(userId, prefs, ct);
+            var overview = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(overview);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -53,11 +53,11 @@ public static class PracticeEndpoints
         app.MapPost(ExerciseCheckRoute, async (
             Guid id,
             CheckExerciseRequest request,
-            PracticeSessionHandler handler,
+            CheckSingleExerciseCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CheckSingleExerciseAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -72,7 +72,7 @@ public static class PracticeEndpoints
             StartExerciseSessionRequest? request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            PracticeSessionHandler handler,
+            StartPracticeSessionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -83,7 +83,7 @@ public static class PracticeEndpoints
 
             var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var outcome = await handler.StartSessionAsync(userId, request ?? new StartExerciseSessionRequest(), prefs, ct);
+            var outcome = await handler.HandleAsync(userId, request ?? new StartExerciseSessionRequest(), prefs, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/exercise-sessions/{dto.SessionId}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -96,7 +96,7 @@ public static class PracticeEndpoints
         app.MapGet(SessionByIdRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            PracticeSessionHandler handler,
+            RefreshPracticeSessionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -105,7 +105,7 @@ public static class PracticeEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.GetSessionAsync(userId, id, ct);
+            var outcome = await handler.HandleAsync(userId, id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -120,7 +120,7 @@ public static class PracticeEndpoints
             Guid id,
             SubmitSessionAnswerRequest request,
             ICurrentUser currentUser,
-            PracticeSessionHandler handler,
+            SubmitPracticeAnswerCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -129,7 +129,7 @@ public static class PracticeEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.SubmitAnswerAsync(userId, id, request, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -146,7 +146,7 @@ public static class PracticeEndpoints
             Guid id,
             SkipSessionItemRequest request,
             ICurrentUser currentUser,
-            PracticeSessionHandler handler,
+            SkipItemCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -155,7 +155,7 @@ public static class PracticeEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.SkipItemAsync(userId, id, request, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -172,7 +172,7 @@ public static class PracticeEndpoints
             Guid itemId,
             string? voice,
             ICurrentUser currentUser,
-            PracticeSessionHandler handler,
+            GetDictationAudioSourceQueryHandler handler,
             SpeechSynthesisService speechService,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -182,7 +182,7 @@ public static class PracticeEndpoints
                 return Results.Unauthorized();
             }
 
-            var sourceOutcome = await handler.GetDictationAudioSourceAsync(userId, id, itemId, ct);
+            var sourceOutcome = await handler.HandleAsync(userId, id, itemId, ct);
             if (sourceOutcome.Value is not DictationTranscriptDto source)
             {
                 return sourceOutcome.ToHttpResult(httpContext, Results.Ok);
@@ -210,7 +210,7 @@ public static class PracticeEndpoints
             Guid id,
             Guid itemId,
             ICurrentUser currentUser,
-            PracticeSessionHandler handler,
+            GetDictationAudioSourceQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -219,7 +219,7 @@ public static class PracticeEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.GetDictationAudioSourceAsync(userId, id, itemId, ct);
+            var outcome = await handler.HandleAsync(userId, id, itemId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -234,7 +234,7 @@ public static class PracticeEndpoints
             Guid id,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            PracticeSessionHandler handler,
+            CompleteSessionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -245,7 +245,7 @@ public static class PracticeEndpoints
 
             var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var outcome = await handler.CompleteSessionAsync(userId, id, prefs, ct);
+            var outcome = await handler.HandleAsync(userId, id, prefs, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -259,7 +259,7 @@ public static class PracticeEndpoints
         app.MapPost(SessionRetryErrorsRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            PracticeSessionHandler handler,
+            RetryErrorsCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -268,7 +268,7 @@ public static class PracticeEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.RetryErrorsAsync(userId, id, ct);
+            var outcome = await handler.HandleAsync(userId, id, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/exercise-sessions/{dto.SessionId}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -287,7 +287,7 @@ public static class PracticeEndpoints
             int? limit,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            SmartMistakesHandler handler,
+            GetMistakeQueueQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -296,7 +296,7 @@ public static class PracticeEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var queue = await handler.GetQueueAsync(userId, context.ActiveTargetLanguage, limit ?? 30, ct);
+            var queue = await handler.HandleAsync(userId, context.ActiveTargetLanguage, limit ?? 30, ct);
             return Results.Ok(queue);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -310,7 +310,7 @@ public static class PracticeEndpoints
             StartMistakesSessionRequest? request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            SmartMistakesHandler handler,
+            StartMicroSessionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -320,7 +320,7 @@ public static class PracticeEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, request?.TargetLanguage, ct);
-            var outcome = await handler.StartMicroSessionAsync(
+            var outcome = await handler.HandleAsync(
                 userId,
                 context.ActiveTargetLanguage,
                 request?.MaxItems,

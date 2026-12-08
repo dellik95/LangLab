@@ -19,7 +19,7 @@ public static class AdminCourseStudioEndpoints
     {
         app.MapPost(ExtractSourceRoute, async (
             HttpRequest request,
-            CourseStudioHandler handler,
+            ExtractSourceQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -29,7 +29,7 @@ public static class AdminCourseStudioEndpoints
 
             using var ms = new MemoryStream();
             await file.CopyToAsync(ms, ct);
-            var outcome = await handler.ExtractSourceAsync(ms.ToArray(), file.FileName, ct);
+            var outcome = await handler.HandleAsync(ms.ToArray(), file.FileName, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .DisableAntiforgery()
@@ -40,12 +40,12 @@ public static class AdminCourseStudioEndpoints
         app.MapPost(GenerateCourseBlueprintRoute, async (
             GenerateCourseBlueprintRequestDto request,
             ICurrentUser currentUser,
-            CourseStudioHandler handler,
+            GenerateCourseBlueprintCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } adminId) return Results.Unauthorized();
-            var outcome = await handler.GenerateCourseBlueprintAsync(adminId, request, httpContext.TraceIdentifier, ct);
+            var outcome = await handler.HandleAsync(adminId, request, httpContext.TraceIdentifier, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -55,12 +55,12 @@ public static class AdminCourseStudioEndpoints
         app.MapPost(CommitCourseBlueprintRoute, async (
             CommitCourseBlueprintRequestDto request,
             ICurrentUser currentUser,
-            CourseStudioHandler handler,
+            CommitCourseBlueprintCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } adminId) return Results.Unauthorized();
-            var outcome = await handler.CommitCourseBlueprintAsync(adminId, request, ct);
+            var outcome = await handler.HandleAsync(adminId, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -70,12 +70,12 @@ public static class AdminCourseStudioEndpoints
         app.MapPost(GenerateLessonBlocksRoute, async (
             GenerateLessonBlocksRequestDto request,
             ICurrentUser currentUser,
-            CourseStudioHandler handler,
+            GenerateLessonBlocksCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } adminId) return Results.Unauthorized();
-            var outcome = await handler.GenerateLessonBlocksAsync(adminId, request, httpContext.TraceIdentifier, ct);
+            var outcome = await handler.HandleAsync(adminId, request, httpContext.TraceIdentifier, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -84,10 +84,10 @@ public static class AdminCourseStudioEndpoints
 
         app.MapGet(BlockTemplatesRoute, async (
             string? targetLanguage,
-            CourseStudioHandler handler,
+            ListBlockTemplatesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var items = await handler.ListBlockTemplatesAsync(targetLanguage, ct);
+            var items = await handler.HandleAsync(targetLanguage, ct);
             return Results.Ok(items);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -97,12 +97,12 @@ public static class AdminCourseStudioEndpoints
         app.MapPost(BlockTemplatesRoute, async (
             SaveCustomBlockTemplateRequestDto request,
             ICurrentUser currentUser,
-            CourseStudioHandler handler,
+            CreateBlockTemplateCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } adminId) return Results.Unauthorized();
-            var outcome = await handler.CreateBlockTemplateAsync(adminId, request, ct);
+            var outcome = await handler.HandleAsync(adminId, request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{BlockTemplatesRoute}/{dto.Id}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -111,11 +111,11 @@ public static class AdminCourseStudioEndpoints
 
         app.MapDelete(BlockTemplateByIdRoute, async (
             Guid templateId,
-            CourseStudioHandler handler,
+            DeleteBlockTemplateCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteBlockTemplateAsync(templateId, ct);
+            var outcome = await handler.HandleAsync(templateId, ct);
             return outcome.ToHttpResult(httpContext, _ => Results.NoContent());
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
