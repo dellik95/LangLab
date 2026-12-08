@@ -69,7 +69,7 @@ public static class PublicDemoEndpoints
             }
 
             var owner = user.UserId ?? GuestOwner(http);
-            var outcome = await translator.TranslateAsync(owner, new TranslateTextRequest(src, tgt, text, "A1",
+            var outcome = await translator.HandleAsync(owner, new TranslateTextRequest(src, tgt, text, "A1",
                 InstructionLocale: locale), ApiOutcomeMapper.ResolveTraceId(http), ct);
             http.Response.Headers.CacheControl = "private, no-store";
             return outcome.ToHttpResult(http, result => Results.Ok(new PublicDemoTranslateResponse(result.Translation,

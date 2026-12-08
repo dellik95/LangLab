@@ -11,20 +11,21 @@ interface MailpitMessageSummary {
   To: Array<{ Address: string }>;
 }
 
-async function waitForMailpitMessage(recipientEmail: string, timeoutMs = 20_000): Promise<{ subject: string; text: string; html: string }> {
+async function waitForMailpitMessage(recipientEmail: string, previousId?: string, timeoutMs = 20_000): Promise<{ id: string; subject: string; text: string; html: string }> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     const listRes = await fetch(`${MAILPIT_URL}/api/v1/messages?limit=50`);
     if (listRes.ok) {
       const payload = (await listRes.json()) as { messages?: MailpitMessageSummary[] };
       const match = (payload.messages ?? []).find((m) =>
-        m.To.some((t) => t.Address.toLowerCase() === recipientEmail.toLowerCase()),
+        m.ID !== previousId && m.To.some((t) => t.Address.toLowerCase() === recipientEmail.toLowerCase()),
       );
       if (match) {
         const msgRes = await fetch(`${MAILPIT_URL}/api/v1/message/${match.ID}`);
         if (msgRes.ok) {
           const detail = (await msgRes.json()) as { Subject?: string; Text?: string; HTML?: string };
           return {
+            id: match.ID,
             subject: detail.Subject ?? '',
             text: detail.Text ?? '',
             html: detail.HTML ?? '',
@@ -170,7 +171,8 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
     await page.fill('#reg-email', studentEmail);
     await page.fill('#reg-password', initialPassword);
     await page.fill('#reg-confirm-password', initialPassword);
-    await page.check('#reg-consent');
+    await page.locator('#reg-consent').press('Space');
+    await expect(page.locator('#reg-consent')).toBeChecked();
     await page.click('button[type="submit"]');
 
     await expect(page.getByText(studentEmail)).toBeVisible();
@@ -196,11 +198,11 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
     await expect(page.getByRole('heading', { name: `Іспанська E2E ${suffix}` })).toBeVisible();
     await expect(page.getByText('Прихована чернетка')).toHaveCount(0);
 
-    await page.locator(`a[href="/app/lessons/${pubLesson.id}"]`).click();
+    await page.getByRole('link', { name: 'Читати урок', exact: true }).click();
     await page.waitForURL(`**/app/lessons/${pubLesson.id}`);
 
     // Verify Spanish lang="es" target text and interactive char palette
-    const spanishExample = page.locator('[lang="es"]').first();
+    const spanishExample = page.locator('[lang="es"]').filter({ hasText: '¡Hola!' }).first();
     await expect(spanishExample).toBeVisible();
     await expect(spanishExample).toContainText('¡Hola!');
 
@@ -240,9 +242,6 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
     expect(voicesRes.status()).toBe(200);
 
     // 8. Password recovery via Mailpit -> revokes old token & allows login with new password
-    // Clear Mailpit messages first so we fetch the reset email cleanly
-    await fetch(`${MAILPIT_URL}/api/v1/messages`, { method: 'DELETE' });
-
     expect(
       (
         await request.post(`${API_URL}/api/auth/forgot-password`, {
@@ -251,7 +250,7 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
       ).status(),
     ).toBe(202);
 
-    const resetMail = await waitForMailpitMessage(studentEmail);
+    const resetMail = await waitForMailpitMessage(studentEmail, activationMail.id);
     const resetToken = extractTokenFromBody(resetMail.html || resetMail.text);
 
     expect(

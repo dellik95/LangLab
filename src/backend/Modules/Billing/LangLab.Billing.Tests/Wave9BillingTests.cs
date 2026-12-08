@@ -159,7 +159,7 @@ public sealed class Wave9BillingTests
         var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DisabledPaymentGateway(), new PaymentSettlement(repo, planSync, clock));
         var userId = Guid.CreateVersion7();
 
-        var status = getBillingStatusQuery.Handle();
+        var status = await getBillingStatusQuery.HandleAsync();
         Assert.False(status.PaymentsEnabled);
         Assert.False(status.IsDevMode);
 

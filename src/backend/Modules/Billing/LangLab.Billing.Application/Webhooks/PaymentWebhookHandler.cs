@@ -14,7 +14,7 @@ namespace LangLab.Billing.Application.Webhooks;
 
 public sealed class PaymentWebhookHandler(IBillingRepository repository, IPaymentGateway paymentGateway, IClock clock, IUserBillingPlanSync planSync, PaymentSettlement settlement)
 {
-    public async Task<Outcome<WebhookHandleResultDto>> HandleWebhookAsync(
+    public async Task<Outcome<WebhookHandleResultDto>> HandleAsync(
         string provider,
         string rawPayload,
         string? signatureHeader,
