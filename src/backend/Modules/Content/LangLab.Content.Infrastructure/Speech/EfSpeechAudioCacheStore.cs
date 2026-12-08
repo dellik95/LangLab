@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Infrastructure.Persistence;
@@ -7,21 +8,25 @@ namespace LangLab.Content.Infrastructure.Speech;
 
 public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext) : ISpeechAudioCacheStore
 {
+    public Task<IAsyncDisposable> LockAsync(string contentHash, CancellationToken cancellationToken) =>
+        CacheGenerationLock.AcquireAsync(dbContext, $"speech:{contentHash}", cancellationToken);
+
     public async Task<CachedSpeechAudioDto?> FindByHashAsync(
-        string contentHash,
+        string contentHash, string legacyHash, string provider,
         CancellationToken cancellationToken = default)
     {
         var item = await dbContext.SpeechAudioAssets
             .AsNoTracking()
-            .Where(a => a.ContentHash == contentHash)
+            .Where(a => (a.ContentHash == contentHash || a.ContentHash == legacyHash) && a.Provider == provider && a.ByteSize > 0)
+            .OrderByDescending(a => a.ContentHash == contentHash)
             .Select(a => new CachedSpeechAudioDto(a.ContentHash, a.ContentType, a.AudioData))
-            .SingleOrDefaultAsync(cancellationToken);
+            .FirstOrDefaultAsync(cancellationToken);
 
         return item;
     }
 
     public async Task<IReadOnlySet<string>> GetExistingHashesAsync(
-        IEnumerable<string> contentHashes,
+        IEnumerable<string> contentHashes, string provider,
         CancellationToken cancellationToken = default)
     {
         var unique = contentHashes
@@ -36,7 +41,7 @@ public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext) : ISpeec
 
         var existing = await dbContext.SpeechAudioAssets
             .AsNoTracking()
-            .Where(a => unique.Contains(a.ContentHash))
+            .Where(a => unique.Contains(a.ContentHash) && a.Provider == provider && a.ByteSize > 0)
             .Select(a => a.ContentHash)
             .ToListAsync(cancellationToken);
 
@@ -52,15 +57,6 @@ public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext) : ISpeec
             return;
         }
 
-        var exists = await dbContext.SpeechAudioAssets
-            .AsNoTracking()
-            .AnyAsync(a => a.ContentHash == command.ContentHash, cancellationToken);
-
-        if (exists)
-        {
-            return;
-        }
-
         var asset = SpeechAudioAsset.Create(
             command.ContentHash,
             command.Language,
@@ -71,15 +67,14 @@ public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext) : ISpeec
             command.Provider,
             DateTimeOffset.UtcNow);
 
-        dbContext.SpeechAudioAssets.Add(asset);
+        var entry = dbContext.SpeechAudioAssets.Add(asset);
         try
         {
             await dbContext.SaveChangesAsync(cancellationToken);
         }
-        catch (DbUpdateException)
+        finally
         {
-            // Concurrent insert of the same contentHash is safely idempotent
-            dbContext.Entry(asset).State = EntityState.Detached;
+            entry.State = EntityState.Detached;
         }
     }
 
