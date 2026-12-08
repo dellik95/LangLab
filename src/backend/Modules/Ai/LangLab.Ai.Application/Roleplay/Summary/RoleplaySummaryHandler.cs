@@ -19,7 +19,7 @@ public sealed class RoleplaySummaryHandler(
     IAiTutorRepository tutorRepository,
     IClock clock)
 {
-    public async Task<Outcome<RoleplaySessionDetailDto>> FinishSessionAsync(
+    public async Task<Outcome<RoleplaySessionDetailDto>> HandleAsync(
         Guid userId,
         Guid sessionId,
         string traceId,

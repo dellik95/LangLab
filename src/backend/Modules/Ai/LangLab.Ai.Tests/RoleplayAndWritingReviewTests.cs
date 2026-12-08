@@ -92,11 +92,11 @@ public sealed class RoleplayAndWritingReviewTests
         Assert.Equal(3, started.Missions.Count);
         Assert.All(started.Missions, m => Assert.False(m.Completed));
 
-        var emptyTurn = await turns.SendMessageAsync(studentId, started.Id, new SendRoleplayMessageRequest("  ", "empty"), "trace-empty");
+        var emptyTurn = await turns.HandleAsync(studentId, started.Id, new SendRoleplayMessageRequest("  ", "empty"), "trace-empty");
         Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(emptyTurn.Value).Value);
 
         // 2. Learner greets and orders paella
-        var turn1Outcome = await turns.SendMessageAsync(
+        var turn1Outcome = await turns.HandleAsync(
             studentId,
             started.Id,
             new SendRoleplayMessageRequest("¡Hola! Quisiera un agua y una paella, por favor.", "rp-msg-1"),
@@ -106,7 +106,7 @@ public sealed class RoleplayAndWritingReviewTests
         Assert.Contains(turn1.Session.Missions, m => m.Id == "order" && m.Completed);
 
         // 3. Learner asks for the bill (la cuenta)
-        var turn2Outcome = await turns.SendMessageAsync(
+        var turn2Outcome = await turns.HandleAsync(
             studentId,
             started.Id,
             new SendRoleplayMessageRequest("Todo delicioso. ¿Me podría traer la cuenta, por favor?", "rp-msg-2"),
@@ -124,7 +124,7 @@ public sealed class RoleplayAndWritingReviewTests
         Assert.Equal(AiErrorCodes.RoleplaySessionForbidden, forbidden.GetCode());
 
         // 5. Finish returns summary and repeated finish is idempotent (no second LLM call, single persisted summary)
-        var finish1Outcome = await summary.FinishSessionAsync(studentId, started.Id, "trace-fin-1");
+        var finish1Outcome = await summary.HandleAsync(studentId, started.Id, "trace-fin-1");
         var finished1 = Assert.IsType<RoleplaySessionDetailDto>(finish1Outcome.Value);
         Assert.Equal("Completed", finished1.Status);
         Assert.NotNull(finished1.Summary);
@@ -132,7 +132,7 @@ public sealed class RoleplayAndWritingReviewTests
         Assert.NotEmpty(finished1.Summary.StrongPhrases);
 
         var callsAfterFirstFinish = mock.CallCount;
-        var finish2Outcome = await summary.FinishSessionAsync(studentId, started.Id, "trace-fin-2");
+        var finish2Outcome = await summary.HandleAsync(studentId, started.Id, "trace-fin-2");
         var finished2 = Assert.IsType<RoleplaySessionDetailDto>(finish2Outcome.Value);
         Assert.Equal(callsAfterFirstFinish, mock.CallCount);
         Assert.Equal(finished1.Summary.OverallScore, finished2.Summary!.OverallScore);

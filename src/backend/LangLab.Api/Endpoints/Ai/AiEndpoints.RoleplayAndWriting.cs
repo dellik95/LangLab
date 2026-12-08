@@ -14,12 +14,12 @@ public static partial class AiEndpoints
     {
         // --- AI Roleplay (#88 [AI1]) ---
 
-        group.MapGet(RoleplayScenariosRoute, (
+        group.MapGet(RoleplayScenariosRoute, async (
             string? language,
             string? locale,
             ListScenariosQueryHandler handler) =>
         {
-            var items = handler.Handle(language, locale);
+            var items = await handler.HandleAsync(language, locale);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
@@ -76,7 +76,7 @@ public static partial class AiEndpoints
             CancellationToken ct) =>
         {
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.SendMessageAsync(httpContext.GetRequiredUserId(), id, request, traceId, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, request, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
@@ -95,7 +95,7 @@ public static partial class AiEndpoints
             CancellationToken ct) =>
         {
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.FinishSessionAsync(httpContext.GetRequiredUserId(), id, traceId, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)

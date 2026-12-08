@@ -35,13 +35,13 @@ public sealed class LexemeLookupTests
 
         var user = Guid.NewGuid();
         var lookup = services.GetRequiredService<LexemeLookupHandler>();
-        var invalid = await lookup.LookupAsync(user, new("es", " ", null, null, null), "uk", "invalid", default);
+        var invalid = await lookup.HandleAsync(user, new("es", " ", null, null, null), "uk", "invalid", default);
         Assert.Equal(LookupRequest.InvalidTermCode, Assert.IsType<DomainFailure>(invalid.Value).GetCode());
-        var local = await lookup.LookupAsync(user, new("es", "casa", null, null, null), "uk", "local", default);
+        var local = await lookup.HandleAsync(user, new("es", "casa", null, null, null), "uk", "local", default);
         Assert.Equal("будинок", Assert.IsType<LexemeLookupDto>(local.Value).Translation);
         Assert.Empty(translator.Requests);
 
-        var missing = await lookup.LookupAsync(user, new("es", "desconocido", null, null, "en"), "uk", "miss", default);
+        var missing = await lookup.HandleAsync(user, new("es", "desconocido", null, null, "en"), "uk", "miss", default);
         Assert.Equal("translator.unavailable", Assert.IsType<DomainFailure>(missing.Value).GetCode());
         var call = Assert.Single(translator.Requests);
         Assert.Equal(("desconocido", "es", "en", false), call);

@@ -88,11 +88,11 @@ public static partial class AiEndpoints
 
         // --- AI Speaking Coach / Pronunciation (#90 [AI3]) ---
 
-        group.MapGet(SpeakingPromptsRoute, (
+        group.MapGet(SpeakingPromptsRoute, async (
             string? language,
             string? locale,
             ListSpeakingPromptsQueryHandler handler) =>
-            Results.Ok(handler.Handle(language, locale)))
+            Results.Ok(await handler.HandleAsync(language, locale)))
         .RequireEntitlement(EntitlementKeys.AiPronunciation)
         .WithName("ListAiSpeakingPrompts")
         .Produces<IReadOnlyList<SpeakingPromptDto>>(StatusCodes.Status200OK);
@@ -180,11 +180,11 @@ public static partial class AiEndpoints
 
         // --- Onboarding AI Placement Test (available to every authenticated learner) ---
 
-        group.MapGet(PlacementTestRoute, (
+        group.MapGet(PlacementTestRoute, async (
             string? targetLanguage,
             string? instructionLocale,
             GetPlacementTestQueryHandler handler) =>
-            Results.Ok(handler.Handle(targetLanguage, instructionLocale)))
+            Results.Ok(await handler.HandleAsync(targetLanguage, instructionLocale)))
         .WithName("GetAiPlacementTest")
         .Produces<PlacementTestDto>(StatusCodes.Status200OK);
 
