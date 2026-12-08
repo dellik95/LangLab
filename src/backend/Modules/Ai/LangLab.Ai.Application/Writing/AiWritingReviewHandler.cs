@@ -10,24 +10,6 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 
 namespace LangLab.Ai.Application.Writing;
 
-public sealed record RawWritingAnnotation(
-    int Start,
-    int Length,
-    string? OriginalText,
-    string Category,
-    string Replacement,
-    string Explanation);
-
-public sealed record WritingCoachAgentOutput(
-    string CorrectedText,
-    int OverallScore,
-    int GrammarScore,
-    int VocabularyScore,
-    int CoherenceScore,
-    int StyleScore,
-    string SummaryFeedback,
-    IReadOnlyList<RawWritingAnnotation> Annotations);
-
 public sealed class AiWritingReviewHandler(
     IAgentRunner agentRunner,
     IWritingReviewRepository repository,
@@ -93,30 +75,9 @@ public sealed class AiWritingReviewHandler(
         CancellationToken cancellationToken = default)
     {
         var sourceText = (request.SourceText ?? string.Empty).Trim();
-        if (sourceText.Length < AiLimits.WritingTextMinLength)
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "sourceText",
-                $"Please enter at least {AiLimits.WritingTextMinLength} characters to review.",
-                AiErrorCodes.TextRequired);
-        }
-
-        if (sourceText.Length > AiLimits.WritingTextMaxLength)
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "sourceText",
-                $"Text must not exceed {AiLimits.WritingTextMaxLength} characters.",
-                AiErrorCodes.TextTooLong);
-        }
-
         var targetLang = string.IsNullOrWhiteSpace(request.TargetLanguage) ? "es" : request.TargetLanguage.Trim().ToLowerInvariant();
-        if (!string.Equals(targetLang, "es", StringComparison.OrdinalIgnoreCase))
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "targetLanguage",
-                $"Unsupported target language '{targetLang}'.",
-                AiErrorCodes.InvalidLanguagePair);
-        }
+        if (WritingReviewValidator.Validate(sourceText, targetLang) is { } invalid)
+            return (DomainFailure)invalid;
 
         var locale = string.Equals(request.InstructionLocale?.Trim(), "en", StringComparison.OrdinalIgnoreCase) ? "en" : "uk";
         var levelCode = SupportedLevels.Contains(request.LevelCode?.Trim() ?? string.Empty)

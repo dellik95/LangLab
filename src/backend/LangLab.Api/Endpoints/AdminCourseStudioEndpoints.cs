@@ -23,17 +23,9 @@ public static class AdminCourseStudioEndpoints
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            if (!request.HasFormContentType)
-            {
-                return Results.BadRequest(new { detail = "Expected multipart/form-data with a 'file' field." });
-            }
-
-            var form = await request.ReadFormAsync(ct);
-            var file = form.Files.GetFile("file") ?? form.Files.FirstOrDefault();
-            if (file is null || file.Length == 0)
-            {
-                return Results.BadRequest(new { detail = "Please attach a non-empty source file (.pptx, .docx, .pdf, .md, .txt)." });
-            }
+            var (upload, error) = await MultipartUpload.ReadAsync(request, isMedia: false, ct);
+            if (upload is null) return Results.BadRequest(new { detail = error });
+            var file = upload.File;
 
             using var ms = new MemoryStream();
             await file.CopyToAsync(ms, ct);

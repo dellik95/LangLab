@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;

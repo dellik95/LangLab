@@ -1,4 +1,4 @@
-using LangLab.BuildingBlocks.Application.Authorization;
+using LangLab.Identity.Contracts.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Infrastructure.Persistence;

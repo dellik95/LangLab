@@ -1,4 +1,4 @@
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;

@@ -1,4 +1,10 @@
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Content.Application.Vocabulary.LearningPaths;
+using LangLab.Content.Application.Vocabulary.Lexemes;
+using LangLab.Content.Application.Vocabulary.Lookup;
+using LangLab.Content.Application.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Vocabulary.Reviews;
+using LangLab.Content.Application.Speech;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application;
 using LangLab.Content.Application.AdminCourses;
@@ -40,9 +46,19 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddContentModule(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddScoped<LangLab.Content.Contracts.IContentAnalyticsReader, LangLab.Content.Infrastructure.Persistence.ContentAnalyticsReader>();
+        services.AddScoped<IPublicDemoReader, CatalogOperations>();
+        services.AddScoped<ICatalogStatistics, CatalogOperations>();
+        services.AddScoped<ILessonIndexSource, CatalogOperations>();
+        services.Configure<SpeechOptions>(configuration.GetSection(SpeechOptions.SectionName));
+        services.AddHttpClient(SpeechAudioProvider.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(20));
+        services.AddSingleton<ISpeechAvailabilityCache, SpeechAvailabilityCache>();
+        services.AddScoped<ISpeechAudioProvider, SpeechAudioProvider>();
+        services.AddScoped<ISpeechCatalogReader, SpeechCatalogReader>();
         services.AddContentApplication();
         services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
         services.AddScoped<IPrivatePracticeSessionLauncher, PrivatePracticeSessionLauncher>();
+        services.AddSingleton<ISpeechBlobStore, AzureSpeechBlobStore>();
         services.AddScoped<ISpeechAudioCacheStore, EfSpeechAudioCacheStore>();
         services.AddScoped<IPublishedLessonCatalogReader, PublishedLessonCatalogReader>();
         services.AddScoped<IAdminContentRepository, AdminContentRepository>();
@@ -51,7 +67,11 @@ public static class DependencyInjection
         services.AddScoped<IStudentProgressRepository, StudentProgressRepository>();
         services.AddScoped<IExerciseRepository, ExerciseRepository>();
         services.AddScoped<IMistakeRepository, MistakeRepository>();
-        services.AddScoped<IVocabularyRepository, VocabularyRepository>();
+        services.AddScoped<IVocabularyReviewRepository, VocabularyRepository>();
+        services.AddScoped<ILexemeLookupRepository, VocabularyRepository>();
+        services.AddScoped<ILexemeCatalogRepository, VocabularyRepository>();
+        services.AddScoped<IPersonalDictionaryRepository, VocabularyRepository>();
+        services.AddScoped<ILearningPathRepository, VocabularyRepository>();
         services.AddScoped<IGrammarRepository, GrammarRepository>();
         services.AddScoped<IGamificationRepository, GamificationRepository>();
         services.AddScoped<IPlacementRepository, PlacementRepository>();

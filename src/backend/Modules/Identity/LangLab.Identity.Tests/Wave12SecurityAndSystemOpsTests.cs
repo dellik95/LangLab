@@ -1,3 +1,5 @@
+using LangLab.Identity.Application.Security.ExternalLogins;
+using LangLab.Identity.Application.Security.Mfa;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Identity.Application.Abstractions;
@@ -26,7 +28,7 @@ public sealed class Wave12SecurityAndSystemOpsTests
     private sealed class FakeCrypto : ICryptoTokenService
     {
         public string GenerateOpaqueToken() => Guid.NewGuid().ToString("N");
-        public string ComputeSha256Hex(string input) => MfaAndExternalLoginHandler.HashSha256(input);
+        public string ComputeSha256Hex(string input) => LangLab.BuildingBlocks.Domain.Helpers.HashingHelpers.Sha256Hex(input);
     }
 
     private sealed class FakeJwt : IJwtTokenService
@@ -35,7 +37,7 @@ public sealed class Wave12SecurityAndSystemOpsTests
             new("jwt-token", DateTimeOffset.UtcNow.AddMinutes(15));
     }
 
-    private sealed class InMemoryMfaRepo : IMfaSecurityRepository
+    private sealed class InMemoryMfaRepo : IMfaRepository, IExternalLoginRepository
     {
         public List<User> Users { get; } = [];
         public List<MfaCredential> Creds { get; } = [];
@@ -123,7 +125,12 @@ public sealed class Wave12SecurityAndSystemOpsTests
         user.ConfirmEmail(now);
         repo.Users.Add(user);
 
-        var handler = new MfaAndExternalLoginHandler(repo, new InMemorySessionRepo(repo.Users), new FakeHasher(), new FakeCrypto(), new FakeJwt(), clock);
+        var sessions = new InMemorySessionRepo(repo.Users);
+        var handler = new MfaHandler(repo, sessions, new FakeHasher(), new FakeCrypto(), new FakeJwt(), clock);
+        var external = new ExternalLoginHandler(repo, sessions, new FakeHasher(), new FakeCrypto(), new FakeJwt(), clock, handler);
+
+        var missingChallenge = await handler.VerifyMfaLoginAsync(new VerifyMfaLoginRequest(" ", "123456"), "Edge", "127.0.0.1");
+        Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(missingChallenge.Value).Value);
 
         // Enroll requires current password
         var setup = (MfaEnrollSetupDto)(await handler.BeginMfaEnrollmentAsync(user.Id, new BeginMfaEnrollRequest("StrongPass1!"))).Value!;
@@ -147,23 +154,23 @@ public sealed class Wave12SecurityAndSystemOpsTests
         Assert.IsType<DomainFailure>(reuseRecovery.Value);
 
         // OIDC bad state is rejected without linking
-        var start = (OidcStartResponse)(await handler.StartExternalOidcAsync("google", user.Id)).Value!;
-        var badState = await handler.CompleteExternalLinkCallbackAsync("google", user.Id, new OidcCallbackRequest("wrong-state", start.Nonce, "sub-1", "g@x.com"), "tr-3");
+        var start = (OidcStartResponse)(await external.StartExternalOidcAsync("google", user.Id)).Value!;
+        var badState = await external.CompleteExternalLinkCallbackAsync("google", user.Id, new OidcCallbackRequest("wrong-state", start.Nonce, "sub-1", "g@x.com"), "tr-3");
         Assert.IsType<DomainFailure>(badState.Value);
         Assert.Empty(repo.ExternalLogins);
 
         // Valid OIDC callback links once; duplicate (Issuer, Subject) is rejected
-        var linked = (ExternalLoginDto)(await handler.CompleteExternalLinkCallbackAsync("google", user.Id, new OidcCallbackRequest(start.State, start.Nonce, "sub-1", "g@x.com"), "tr-4")).Value!;
+        var linked = (ExternalLoginDto)(await external.CompleteExternalLinkCallbackAsync("google", user.Id, new OidcCallbackRequest(start.State, start.Nonce, "sub-1", "g@x.com"), "tr-4")).Value!;
         Assert.Equal("google", linked.Provider);
 
-        var start2 = (OidcStartResponse)(await handler.StartExternalOidcAsync("google", user.Id)).Value!;
-        var dup = await handler.CompleteExternalLinkCallbackAsync("google", user.Id, new OidcCallbackRequest(start2.State, start2.Nonce, "sub-1", "g@x.com"), "tr-5");
+        var start2 = (OidcStartResponse)(await external.StartExternalOidcAsync("google", user.Id)).Value!;
+        var dup = await external.CompleteExternalLinkCallbackAsync("google", user.Id, new OidcCallbackRequest(start2.State, start2.Nonce, "sub-1", "g@x.com"), "tr-5");
         var dupFail = Assert.IsType<DomainFailure>(dup.Value);
         Assert.IsType<ConflictFailure>(dupFail.Value);
 
         // Google Login for a brand-new user auto-provisions verified Student & issues tokens
-        var loginStart = (OidcStartResponse)(await handler.StartExternalOidcAsync("google", initiatingUserId: null)).Value!;
-        var googleLogin = await handler.CompleteExternalLoginAsync(
+        var loginStart = (OidcStartResponse)(await external.StartExternalOidcAsync("google", initiatingUserId: null)).Value!;
+        var googleLogin = await external.CompleteExternalLoginAsync(
             "google",
             loginStart.State,
             new VerifiedExternalIdentity("google", "sub-new-user", "newgoogle@langlab.local", "Olena Google", true),
@@ -175,8 +182,8 @@ public sealed class Wave12SecurityAndSystemOpsTests
         Assert.Equal("newgoogle@langlab.local", loginPair.User.Email);
 
         // Google Login for a user with MFA enabled MUST require MFA challenge (never bypass!)
-        var mfaLoginStart = (OidcStartResponse)(await handler.StartExternalOidcAsync("google", initiatingUserId: null)).Value!;
-        var mfaGoogleLogin = await handler.CompleteExternalLoginAsync(
+        var mfaLoginStart = (OidcStartResponse)(await external.StartExternalOidcAsync("google", initiatingUserId: null)).Value!;
+        var mfaGoogleLogin = await external.CompleteExternalLoginAsync(
             "google",
             mfaLoginStart.State,
             new VerifiedExternalIdentity("google", "sub-1", "sec@langlab.local", "Sec User", true),

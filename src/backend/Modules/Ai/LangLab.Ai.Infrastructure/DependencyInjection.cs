@@ -1,3 +1,10 @@
+using LangLab.Ai.Application.Admin;
+using LangLab.Ai.Application.Speaking;
+using LangLab.Ai.Application.StudyPlanner;
+using LangLab.Ai.Application.Writing;
+using LangLab.Ai.Application.Roleplay;
+using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Infrastructure.Translation;
 using LangLab.Ai.Application;
@@ -9,7 +16,7 @@ using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Ai.Infrastructure.Retention;
 using LangLab.Ai.Infrastructure.Testing;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -24,6 +31,9 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        services.AddScoped<LangLab.Ai.Contracts.IAiAnalyticsReader, LangLab.Ai.Infrastructure.Persistence.AiAnalyticsReader>();
+        services.AddScoped<ITranslationAdministrationStore, TranslationAdministrationStore>();
+        services.AddScoped<LangLab.Ai.Contracts.IAiOperations, LangLab.Ai.Infrastructure.Persistence.AiOperations>();
         services.AddAiApplication();
 
         services.Configure<AiGatewayOptions>(configuration.GetSection(AiGatewayOptions.SectionName));

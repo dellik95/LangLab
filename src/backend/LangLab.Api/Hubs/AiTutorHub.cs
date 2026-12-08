@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using System.Security.Claims;
 using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Contracts;
-using LangLab.BuildingBlocks.Application.Authorization;
+using LangLab.Identity.Contracts.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Identity.Contracts;

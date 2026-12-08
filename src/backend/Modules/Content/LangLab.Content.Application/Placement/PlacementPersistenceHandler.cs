@@ -1,3 +1,4 @@
+using LangLab.Content.Contracts;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
@@ -28,10 +29,23 @@ public sealed record StartPlacementAttemptRequest(
 
 public sealed record SubmitPlacementAnswerRequest(
     string QuestionId,
-    int? SelectedOptionIndex = null, string? ResponseText = null, bool Skipped = false);
+    int? SelectedOptionIndex = null, string? ResponseText = null, bool Skipped = false)
+{
+    public bool IsValidFor(int options, bool allowSkip)
+    {
+        var index = SelectedOptionIndex ?? -1;
+        var text = ResponseText?.Trim();
+        if (Skipped) return allowSkip && index == -1 && string.IsNullOrEmpty(text);
+        if (options > 0) return index >= 0 && index < options && string.IsNullOrEmpty(text);
+        return index == -1 && text is { Length: > 0 and <= 1200 };
+    }
+}
 
 public sealed record FinishPlacementAttemptRequest(
-    string? SelfNote = null);
+    string? SelfNote = null)
+{
+    public bool HasValidNote() => SelfNote is null or { Length: <= 500 };
+}
 
 public sealed record PlacementAttemptDto(
     Guid AttemptId,
@@ -183,13 +197,7 @@ public sealed class PlacementPersistenceHandler(
 
         var text = request.ResponseText?.Trim();
         var index = request.SelectedOptionIndex ?? -1;
-        var validAnswer = (request.Skipped, question.Options.Count > 0) switch
-        {
-            (true, _) => attempt.UsesMixedTest && index == -1 && string.IsNullOrEmpty(text),
-            (false, true) => index >= 0 && index < question.Options.Count && string.IsNullOrEmpty(text),
-            (false, false) => index == -1 && text is { Length: > 0 and <= 1200 }
-        };
-        if (!validAnswer)
+        if (!request.IsValidFor(question.Options.Count, attempt.UsesMixedTest))
             return (DomainFailure)ValidationFailure.ForField("answer", "Provide a valid answer.");
 
         var isCorrect = !request.Skipped && (question.Options.Count > 0
@@ -302,9 +310,10 @@ public sealed class PlacementPersistenceHandler(
                     answer.ResponseText ?? (answer.SelectedOptionIndex >= 0 ? q.Options[answer.SelectedOptionIndex] : null),
                     q.Options.Count > 0 ? q.Options[q.CorrectIndex] : q.Expected);
             }).ToArray();
-            if (request?.SelfNote?.Length > 500)
+            if (request is not null && !request.HasValidNote())
                 return (DomainFailure)ValidationFailure.ForField("selfNote", "Maximum length is 500 characters.");
-            var evaluation = await assessor.AssessAsync(attempt, recommendedLevel, responses,
+            var evaluation = await assessor.AssessAsync(new(attempt.Id, attempt.UserId, attempt.TargetLanguage.Value,
+                attempt.InstructionLocale, attempt.AssessmentRetries), recommendedLevel, responses,
                 request?.SelfNote?.Trim(), cancellationToken);
             if (evaluation.Value is DomainFailure failure)
             {
