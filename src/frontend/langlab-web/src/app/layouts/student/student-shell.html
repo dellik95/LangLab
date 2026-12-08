@@ -32,12 +32,10 @@
       <p class="px-3 pb-1 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[var(--color-text-secondary)]/75">
         {{ 'nav.sectionTools' | t }}
       </p>
-      @if (sessionStore.hasAnyAiEntitlement()) {
-        <ll-link to="/app/ai-tutor" variant="sidebar">
-          <ll-icon name="sparkles" [size]="18" />
-          <span>{{ 'nav.aiTutor' | t }}</span>
-        </ll-link>
-      }
+      <ll-link to="/app/ai-tutor" variant="sidebar">
+        <ll-icon [name]="sessionStore.hasEntitlement('ai.tutor') ? 'sparkles' : 'search'" [size]="18" />
+        <span>{{ (sessionStore.hasEntitlement('ai.tutor') ? 'nav.aiTutor' : 'm4.lessonSearch') | t }}</span>
+      </ll-link>
 
       <ll-link to="/app/ai/translator" variant="sidebar">
         <ll-icon name="book-open" [size]="18" />
@@ -240,14 +238,14 @@
     </a>
 
     <a
-      [routerLink]="sessionStore.hasAnyAiEntitlement() ? '/app/ai-tutor' : '/app/practice'"
+      routerLink="/app/ai-tutor"
       routerLinkActive="text-[var(--color-primary-on-soft)] [&_.tab-pill]:bg-[var(--color-primary-soft)] font-extrabold"
       class="flex flex-col items-center justify-center gap-0.5 min-h-[52px] rounded-xl text-[10.5px] font-semibold text-[var(--color-text-secondary)] transition-colors"
     >
       <span class="tab-pill inline-flex h-7 w-11 items-center justify-center rounded-full transition-colors">
-        <ll-icon [name]="sessionStore.hasAnyAiEntitlement() ? 'sparkles' : 'target'" [size]="19" />
+        <ll-icon [name]="sessionStore.hasEntitlement('ai.tutor') ? 'sparkles' : 'search'" [size]="19" />
       </span>
-      <span class="truncate max-w-full">{{ (sessionStore.hasAnyAiEntitlement() ? 'nav.shortAi' : 'nav.practice') | t }}</span>
+      <span class="truncate max-w-full">{{ (sessionStore.hasEntitlement('ai.tutor') ? 'nav.shortAi' : 'm4.shortSearch') | t }}</span>
     </a>
 
     <a

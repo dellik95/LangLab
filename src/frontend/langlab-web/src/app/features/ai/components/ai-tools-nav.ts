@@ -16,7 +16,6 @@ const ALL_AI_TOOLS: readonly AiNavLink[] = [
     route: '/app/ai-tutor',
     labelKey: 'ai.navTutor',
     icon: 'message',
-    entitlementKey: ENTITLEMENT_KEYS.aiTutor,
   },
   {
     route: '/app/ai/roleplay',
@@ -74,7 +73,7 @@ const ALL_AI_TOOLS: readonly AiNavLink[] = [
               class="inline-flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
             >
               <ll-icon [name]="item.icon" [size]="17" />
-              <span class="truncate">{{ item.labelKey | t }}</span>
+              <span class="truncate">{{ (item.route === '/app/ai-tutor' && !sessionStore.hasEntitlement('ai.tutor') ? 'm4.lessonSearch' : item.labelKey) | t }}</span>
             </a>
           }
         </nav>
@@ -85,7 +84,7 @@ const ALL_AI_TOOLS: readonly AiNavLink[] = [
   `,
 })
 export class AiToolsNav {
-  private readonly sessionStore = inject(SessionStore);
+  protected readonly sessionStore = inject(SessionStore);
 
   protected readonly visibleItems = computed<readonly AiNavLink[]>(() => {
     if (!this.sessionStore.isAuthenticated()) {
