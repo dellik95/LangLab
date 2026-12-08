@@ -30,17 +30,18 @@ public sealed class AdminModulesHandlerTests
         var repo = new AdminCoursesHandlerTests.InMemoryAdminContentRepository();
         var course = CreateCourse();
         repo.Courses.Add(course);
-        var handler = new AdminModulesHandler(repo);
+        var createAdminModuleCommand = new CreateAdminModuleCommandHandler(repo);
+        var reorderAdminModuleCommand = new ReorderAdminModuleCommandHandler(repo);
 
-        var m1 = Assert.IsType<AdminModuleDetailDto>((await handler.CreateAsync(course.Id, new CreateModuleRequest("Модуль 1", "Опис 1"))).Value);
-        var m2 = Assert.IsType<AdminModuleDetailDto>((await handler.CreateAsync(course.Id, new CreateModuleRequest("Модуль 2", "Опис 2"))).Value);
-        var m3 = Assert.IsType<AdminModuleDetailDto>((await handler.CreateAsync(course.Id, new CreateModuleRequest("Модуль 3", "Опис 3"))).Value);
+        var m1 = Assert.IsType<AdminModuleDetailDto>((await createAdminModuleCommand.HandleAsync(course.Id, new CreateModuleRequest("Модуль 1", "Опис 1"))).Value);
+        var m2 = Assert.IsType<AdminModuleDetailDto>((await createAdminModuleCommand.HandleAsync(course.Id, new CreateModuleRequest("Модуль 2", "Опис 2"))).Value);
+        var m3 = Assert.IsType<AdminModuleDetailDto>((await createAdminModuleCommand.HandleAsync(course.Id, new CreateModuleRequest("Модуль 3", "Опис 3"))).Value);
 
         Assert.Equal(1, m1.Position);
         Assert.Equal(2, m2.Position);
         Assert.Equal(3, m3.Position);
 
-        var reorderedOutcome = await handler.ReorderAsync(course.Id, new ReorderModulesRequest([m3.Id, m1.Id, m2.Id]));
+        var reorderedOutcome = await reorderAdminModuleCommand.HandleAsync(course.Id, new ReorderModulesRequest([m3.Id, m1.Id, m2.Id]));
         var reordered = Assert.IsAssignableFrom<IReadOnlyList<AdminModuleDetailDto>>(reorderedOutcome.Value);
 
         Assert.Equal([m3.Id, m1.Id, m2.Id], reordered.Select(m => m.Id).ToArray());
@@ -53,15 +54,16 @@ public sealed class AdminModulesHandlerTests
         var repo = new AdminCoursesHandlerTests.InMemoryAdminContentRepository();
         var course = CreateCourse();
         repo.Courses.Add(course);
-        var handler = new AdminModulesHandler(repo);
+        var createAdminModuleCommand = new CreateAdminModuleCommandHandler(repo);
+        var updateAdminModuleCommand = new UpdateAdminModuleCommandHandler(repo);
 
-        var created = Assert.IsType<AdminModuleDetailDto>((await handler.CreateAsync(course.Id, new CreateModuleRequest("M1", "S1"))).Value);
-        var updated = Assert.IsType<AdminModuleDetailDto>((await handler.UpdateAsync(
+        var created = Assert.IsType<AdminModuleDetailDto>((await createAdminModuleCommand.HandleAsync(course.Id, new CreateModuleRequest("M1", "S1"))).Value);
+        var updated = Assert.IsType<AdminModuleDetailDto>((await updateAdminModuleCommand.HandleAsync(
             created.Id,
             new UpdateModuleRequest("M1 v2", "S1", PublicationStatus.Published, created.Version))).Value);
         Assert.Equal(2, updated.Version);
 
-        var stale = await handler.UpdateAsync(
+        var stale = await updateAdminModuleCommand.HandleAsync(
             created.Id,
             new UpdateModuleRequest("M1 stale", "S1", PublicationStatus.Draft, created.Version));
 
@@ -76,13 +78,14 @@ public sealed class AdminModulesHandlerTests
         var repo = new AdminCoursesHandlerTests.InMemoryAdminContentRepository();
         var course = CreateCourse();
         repo.Courses.Add(course);
-        var handler = new AdminModulesHandler(repo);
+        var createAdminModuleCommand = new CreateAdminModuleCommandHandler(repo);
+        var deleteAdminModuleCommand = new DeleteAdminModuleCommandHandler(repo);
 
-        var m1 = Assert.IsType<AdminModuleDetailDto>((await handler.CreateAsync(course.Id, new CreateModuleRequest("M1", ""))).Value);
-        var m2 = Assert.IsType<AdminModuleDetailDto>((await handler.CreateAsync(course.Id, new CreateModuleRequest("M2", ""))).Value);
-        var m3 = Assert.IsType<AdminModuleDetailDto>((await handler.CreateAsync(course.Id, new CreateModuleRequest("M3", ""))).Value);
+        var m1 = Assert.IsType<AdminModuleDetailDto>((await createAdminModuleCommand.HandleAsync(course.Id, new CreateModuleRequest("M1", ""))).Value);
+        var m2 = Assert.IsType<AdminModuleDetailDto>((await createAdminModuleCommand.HandleAsync(course.Id, new CreateModuleRequest("M2", ""))).Value);
+        var m3 = Assert.IsType<AdminModuleDetailDto>((await createAdminModuleCommand.HandleAsync(course.Id, new CreateModuleRequest("M3", ""))).Value);
 
-        var deleteOutcome = await handler.DeleteAsync(m2.Id);
+        var deleteOutcome = await deleteAdminModuleCommand.HandleAsync(m2.Id);
         Assert.IsType<Success>(deleteOutcome.Value);
 
         var remaining = await repo.GetCourseModulesOrderedAsync(course.Id);

@@ -13,11 +13,19 @@ public static class DependencyInjection
     public static IServiceCollection AddBillingApplication(this IServiceCollection services)
     {
         services.AddScoped<PaymentSettlement>();
-        services.AddScoped<CheckoutHandler>();
+        services.AddScoped<GetBillingStatusQueryHandler>();
+        services.AddScoped<CreateCheckoutSessionCommandHandler>();
+        services.AddScoped<CompleteDevCheckoutCommandHandler>();
         services.AddScoped<PaymentWebhookHandler>();
-        services.AddScoped<SubscriptionHandler>();
-        services.AddScoped<InvoiceHandler>();
-        services.AddScoped<BillingOverviewHandler>();
+        services.AddScoped<GetMySubscriptionQueryHandler>();
+        services.AddScoped<CancelMySubscriptionCommandHandler>();
+        services.AddScoped<ResumeMySubscriptionCommandHandler>();
+        services.AddScoped<CreatePortalSessionCommandHandler>();
+        services.AddScoped<GetMyInvoicesQueryHandler>();
+        services.AddScoped<DownloadInvoicePdfQueryHandler>();
+        services.AddScoped<AdminIssueRefundCommandHandler>();
+        services.AddScoped<GetPlansQueryHandler>();
+        services.AddScoped<GetAdminOverviewQueryHandler>();
         return services;
     }
 }

@@ -33,9 +33,9 @@ public sealed class AdminLessonsHandlerTests
         var (course, module) = CreateCourseAndModule();
         repo.Courses.Add(course);
         repo.Modules.Add(module);
-        var handler = new AdminLessonsHandler(repo);
+        var handler = new CreateAdminLessonCommandHandler(repo);
 
-        var first = await handler.CreateAsync(module.Id, new CreateLessonRequest(
+        var first = await handler.HandleAsync(module.Id, new CreateLessonRequest(
             "greetings",
             "Привітання",
             "Як вітатися іспанською",
@@ -45,7 +45,7 @@ public sealed class AdminLessonsHandlerTests
         Assert.Equal(1, created.Position);
         Assert.Equal(PublicationStatus.Draft, created.Status);
 
-        var duplicate = await handler.CreateAsync(module.Id, new CreateLessonRequest(
+        var duplicate = await handler.HandleAsync(module.Id, new CreateLessonRequest(
             "greetings",
             "Дублікат",
             "Опис",
@@ -63,25 +63,27 @@ public sealed class AdminLessonsHandlerTests
         var (course, module) = CreateCourseAndModule();
         repo.Courses.Add(course);
         repo.Modules.Add(module);
-        var handler = new AdminLessonsHandler(repo);
+        var createAdminLessonCommand = new CreateAdminLessonCommandHandler(repo);
+        var getAdminLessonPreviewQuery = new GetAdminLessonPreviewQueryHandler(repo);
+        var updateAdminLessonCommand = new UpdateAdminLessonCommandHandler(repo);
 
-        var created = Assert.IsType<AdminLessonDetailDto>((await handler.CreateAsync(
+        var created = Assert.IsType<AdminLessonDetailDto>((await createAdminLessonCommand.HandleAsync(
             module.Id,
             new CreateLessonRequest("ser-estar", "Ser vs Estar", "Різниця", "Теорія", "Yo soy estudiante."))).Value);
 
-        var previewOutcome = await handler.GetPreviewAsync(created.Id);
+        var previewOutcome = await getAdminLessonPreviewQuery.HandleAsync(created.Id);
         var preview = Assert.IsType<AdminLessonPreviewDto>(previewOutcome.Value);
         Assert.Equal(PublicationStatus.Draft, preview.Status);
         Assert.Equal(DefaultLocales.Spanish, preview.TargetLanguage);
         Assert.Equal("spanish-a1", preview.CourseSlug);
 
-        var updated = Assert.IsType<AdminLessonDetailDto>((await handler.UpdateAsync(
+        var updated = Assert.IsType<AdminLessonDetailDto>((await updateAdminLessonCommand.HandleAsync(
             created.Id,
             new UpdateLessonRequest("Ser vs Estar v2", "Різниця", "Оновлена теорія", "Yo estoy en casa.", 1, PublicationStatus.Published, created.Version))).Value);
         Assert.Equal(2, updated.Version);
         Assert.Equal(PublicationStatus.Published, updated.Status);
 
-        var stale = await handler.UpdateAsync(
+        var stale = await updateAdminLessonCommand.HandleAsync(
             created.Id,
             new UpdateLessonRequest("Stale", "S", "T", "E", 1, PublicationStatus.Draft, created.Version));
         var failure = Assert.IsType<DomainFailure>(stale.Value);

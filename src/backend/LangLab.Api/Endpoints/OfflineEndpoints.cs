@@ -18,13 +18,13 @@ public static class OfflineEndpoints
             Guid courseId,
             ICurrentUser currentUser,
             IEntitlementChecker entitlements,
-            OfflineSyncHandler handler,
+            GetCourseManifestQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var hasAll = (await entitlements.CheckAsync(userId, EntitlementKeys.CoursesAllLevels, ct)).IsAllowed;
-            var outcome = await handler.GetCourseManifestAsync(userId, courseId, hasAll, ct);
+            var outcome = await handler.HandleAsync(userId, courseId, hasAll, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -35,13 +35,13 @@ public static class OfflineEndpoints
             OfflineSyncBatchRequest request,
             ICurrentUser currentUser,
             IEntitlementChecker entitlements,
-            OfflineSyncHandler handler,
+            SyncActionsCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var hasAll = (await entitlements.CheckAsync(userId, EntitlementKeys.CoursesAllLevels, ct)).IsAllowed;
-            var outcome = await handler.SyncActionsAsync(userId, hasAll, request, ct);
+            var outcome = await handler.HandleAsync(userId, hasAll, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()

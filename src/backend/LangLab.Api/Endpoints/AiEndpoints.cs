@@ -5,7 +5,6 @@ using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
-using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
@@ -76,7 +75,7 @@ public static partial class AiEndpoints
         static async Task<IResult> HandleTranslateAsync(
             TranslateTextRequest request,
             IUserLearningContextReader contextReader,
-            ContextualTranslatorHandler handler,
+            TranslateCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct)
         {
@@ -104,7 +103,7 @@ public static partial class AiEndpoints
             .ProducesProblem(StatusCodes.Status429TooManyRequests);
 
         group.MapPost(TranslationsRoute + "/batch", async (TranslateTextRequest[] inputs, IUserLearningContextReader context,
-            ContextualTranslatorHandler handler, HttpContext http, CancellationToken ct) =>
+            ResolveTranslationBatchCommandHandler handler, HttpContext http, CancellationToken ct) =>
         {
             if (!TranslateTextRequest.IsValidBatch(inputs)) return Results.BadRequest();
             var owner = http.GetRequiredUserId();
@@ -113,7 +112,7 @@ public static partial class AiEndpoints
                 var learner = await context.GetAsync(owner, targetLanguageOverride: null, ct);
                 inputs = inputs.Select(x => string.IsNullOrWhiteSpace(x.LevelCode) ? x with { LevelCode = learner.LevelCode } : x).ToArray();
             }
-            var results = await handler.ResolveBatchAsync(owner, inputs, ApiOutcomeMapper.ResolveTraceId(http), ct);
+            var results = await handler.HandleAsync(owner, inputs, ApiOutcomeMapper.ResolveTraceId(http), ct);
             return Results.Ok(results.Select(x => x.Value is TranslationResultDto result
                 ? new TranslationBatchItem(result, null)
                 : new TranslationBatchItem(null, ((DomainFailure)x.Value!).GetCode())));
@@ -121,11 +120,11 @@ public static partial class AiEndpoints
 
         group.MapGet(MyTranslationsRoute, async (
             int? limit,
-            ContextualTranslatorHandler handler,
+            GetTranslationHistoryQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var history = await handler.GetHistoryAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var history = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
             return Results.Ok(history);
         })
         .WithName("GetMyTranslations")
@@ -133,11 +132,11 @@ public static partial class AiEndpoints
 
         group.MapDelete(MyTranslationByIdRoute, async (
             Guid id,
-            ContextualTranslatorHandler handler,
+            DeleteHistoryItemCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteHistoryItemAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .WithName("DeleteMyTranslation")
@@ -146,11 +145,11 @@ public static partial class AiEndpoints
 
         group.MapGet(QuotaRoute, async (
             string? agentKey,
-            ContextualTranslatorHandler handler,
+            GetOrCreateAiQuotaCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var quota = await handler.GetQuotaSummaryAsync(
+            var quota = await handler.HandleAsync(
                 httpContext.GetRequiredUserId(),
                 string.IsNullOrWhiteSpace(agentKey) ? AiAgentKeys.Translator : agentKey,
                 ct);

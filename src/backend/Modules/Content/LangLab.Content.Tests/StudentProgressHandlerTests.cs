@@ -18,9 +18,9 @@ public sealed class StudentProgressHandlerTests
         var userId = Guid.CreateVersion7();
         var fakeRepo = new InMemoryStudentProgressRepository([BuildLessonMeta(lessonId, "Saludos", 1, 1)]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 12, 0, 0, TimeSpan.Zero));
-        var handler = new StudentProgressHandler(fakeRepo, clock);
+        var handler = new CompleteLessonCommandHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
 
-        var firstOutcome = await handler.CompleteLessonAsync(
+        var firstOutcome = await handler.HandleAsync(
             userId,
             lessonId,
             new CompleteLessonRequest(ActiveDurationSec: 120, LastSectionId: "sec-quiz"),
@@ -34,7 +34,7 @@ public sealed class StudentProgressHandlerTests
         Assert.Equal(1, first.CurrentStreak);
 
         // Second completion of the same lesson must NOT double-award XP or increment completed count
-        var secondOutcome = await handler.CompleteLessonAsync(
+        var secondOutcome = await handler.HandleAsync(
             userId,
             lessonId,
             new CompleteLessonRequest(ActiveDurationSec: 30, LastSectionId: "sec-quiz"),
@@ -55,11 +55,11 @@ public sealed class StudentProgressHandlerTests
         var userId = Guid.CreateVersion7();
         var fakeRepo = new InMemoryStudentProgressRepository([BuildLessonMeta(lessonId, "Alfabeto", 1, 1)]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 14, 0, 0, TimeSpan.Zero));
-        var handler = new StudentProgressHandler(fakeRepo, clock);
+        var handler = new RecordPositionCommandHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
         var prefs = new StudentLearningPreferences("Europe/Kyiv", "es", DailyMinutes: 5); // 300s goal
 
         // Pass 999 seconds (idle spike) -> clamped to MaxActiveIntervalSeconds (300s), meets 5-min goal -> +10 XP
-        var firstOutcome = await handler.RecordPositionAsync(
+        var firstOutcome = await handler.HandleAsync(
             userId,
             lessonId,
             new RecordLessonPositionRequest("sec-theory", ActiveDurationSec: 999, ProgressPercent: 60, EventId: "evt-1"),
@@ -73,7 +73,7 @@ public sealed class StudentProgressHandlerTests
         Assert.Equal(XpRulesV1.DailyGoalMetXp, first.DailyGoalBonusXp);
 
         // Replay exact same eventId with lower progressPercent -> non-regressive progress, no duplicate seconds/XP
-        var duplicateOutcome = await handler.RecordPositionAsync(
+        var duplicateOutcome = await handler.HandleAsync(
             userId,
             lessonId,
             new RecordLessonPositionRequest("sec-intro", ActiveDurationSec: 120, ProgressPercent: 20, EventId: "evt-1"),
@@ -91,15 +91,16 @@ public sealed class StudentProgressHandlerTests
         var userId = Guid.CreateVersion7();
         var fakeRepo = new InMemoryStudentProgressRepository([]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 10, 0, 0, TimeSpan.Zero));
-        var handler = new StudentProgressHandler(fakeRepo, clock);
+        var getDashboardQuery = new GetDashboardQueryHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
+        var getProgressOverviewQuery = new GetProgressOverviewQueryHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
 
-        var dashboard = await handler.GetDashboardAsync(userId, DefaultPrefs);
+        var dashboard = await getDashboardQuery.HandleAsync(userId, DefaultPrefs);
         Assert.Null(dashboard.ContinueLearning);
         Assert.Empty(dashboard.ActiveCourses);
         Assert.Equal(7, dashboard.WeeklyActivity.Count);
         Assert.All(dashboard.WeeklyActivity, d => Assert.Equal(0, d.XpEarned));
 
-        var overview = await handler.GetProgressOverviewAsync(userId, 30, DefaultPrefs);
+        var overview = await getProgressOverviewQuery.HandleAsync(userId, 30, DefaultPrefs);
         Assert.Equal(0, overview.OverallProgressPercent);
         Assert.Equal(0, overview.TotalPublishedLessons);
         Assert.Equal(30, overview.ActivitySeries.Count);
@@ -121,10 +122,11 @@ public sealed class StudentProgressHandlerTests
             BuildLessonMeta(lesson2Id, "Урок 2", 1, 2, courseId, moduleId)
         ]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 12, 0, 0, TimeSpan.Zero));
-        var handler = new StudentProgressHandler(fakeRepo, clock);
+        var completeLessonCommand = new CompleteLessonCommandHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
+        var getDashboardQuery = new GetDashboardQueryHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
 
-        await handler.CompleteLessonAsync(userId, lesson1Id, new CompleteLessonRequest(120), DefaultPrefs);
-        var dashboard = await handler.GetDashboardAsync(userId, DefaultPrefs);
+        await completeLessonCommand.HandleAsync(userId, lesson1Id, new CompleteLessonRequest(120), DefaultPrefs);
+        var dashboard = await getDashboardQuery.HandleAsync(userId, DefaultPrefs);
 
         Assert.NotNull(dashboard.ContinueLearning);
         Assert.Equal(lesson2Id, dashboard.ContinueLearning!.LessonId);
