@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Vocabulary.Lexemes;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
@@ -5,10 +6,10 @@ using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 
-namespace LangLab.Content.Application.Vocabulary;
+namespace LangLab.Content.Application.Vocabulary.LearningPaths;
 
 public sealed class LearningPathHandler(
-    IVocabularyRepository repository,
+    ILearningPathRepository repository,
     TimeProvider? timeProvider = null)
 {
     private static readonly string[] CefrLevelsOrder = ["A1", "A2", "B1", "B2", "C1", "C2"];

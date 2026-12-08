@@ -1,3 +1,5 @@
+using LangLab.Identity.Application.Security.ExternalLogins;
+using LangLab.Identity.Application.Security.Mfa;
 using System.Security.Claims;
 using System.Text;
 using LangLab.Identity.Contracts.Authorization;
@@ -127,7 +129,8 @@ public static class DependencyInjection
         services.AddScoped<IAdminUserRepository, AdminUserRepository>();
         services.AddScoped<IProfileRepository, ProfileRepository>();
         services.AddScoped<IRemindersRepository, RemindersRepository>();
-        services.AddScoped<IMfaSecurityRepository, EfMfaSecurityRepository>();
+        services.AddScoped<IMfaRepository, EfMfaSecurityRepository>();
+        services.AddScoped<IExternalLoginRepository, EfMfaSecurityRepository>();
         services.AddScoped<ISystemOpsRepository, EfSystemOpsRepository>();
         services.AddScoped<IUserBillingPlanSync, UserBillingPlanSyncService>();
         services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();

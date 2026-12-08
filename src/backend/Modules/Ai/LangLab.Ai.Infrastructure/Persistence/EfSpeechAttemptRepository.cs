@@ -1,3 +1,4 @@
+using LangLab.Ai.Application.Speaking;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Domain.Entities;
 using Microsoft.EntityFrameworkCore;

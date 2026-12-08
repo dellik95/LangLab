@@ -1,3 +1,6 @@
+using LangLab.Ai.Application.Roleplay.Sessions;
+using LangLab.Ai.Application.Roleplay.Summary;
+using LangLab.Ai.Application.Roleplay.Turns;
 using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Writing;
 using LangLab.Ai.Contracts;
@@ -15,7 +18,7 @@ public static partial class AiEndpoints
         group.MapGet(RoleplayScenariosRoute, (
             string? language,
             string? locale,
-            AiRoleplayHandler handler) =>
+            RoleplaySessionsHandler handler) =>
         {
             var items = handler.ListScenarios(language, locale);
             return Results.Ok(items);
@@ -26,7 +29,7 @@ public static partial class AiEndpoints
 
         group.MapGet(RoleplaysRoute, async (
             int? limit,
-            AiRoleplayHandler handler,
+            RoleplaySessionsHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -39,7 +42,7 @@ public static partial class AiEndpoints
 
         group.MapPost(RoleplaysRoute, async (
             StartRoleplayRequest request,
-            AiRoleplayHandler handler,
+            RoleplaySessionsHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -53,7 +56,7 @@ public static partial class AiEndpoints
 
         group.MapGet(RoleplayByIdRoute, async (
             Guid id,
-            AiRoleplayHandler handler,
+            RoleplaySessionsHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -69,7 +72,7 @@ public static partial class AiEndpoints
         group.MapPost(RoleplayMessagesRoute, async (
             Guid id,
             SendRoleplayMessageRequest request,
-            AiRoleplayHandler handler,
+            RoleplayTurnHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -88,7 +91,7 @@ public static partial class AiEndpoints
 
         group.MapPost(RoleplayFinishRoute, async (
             Guid id,
-            AiRoleplayHandler handler,
+            RoleplaySummaryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {

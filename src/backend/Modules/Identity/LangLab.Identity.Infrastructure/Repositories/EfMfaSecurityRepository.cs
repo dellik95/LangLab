@@ -1,3 +1,5 @@
+using LangLab.Identity.Application.Security.ExternalLogins;
+using LangLab.Identity.Application.Security.Mfa;
 using LangLab.Identity.Application.Security;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -5,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Identity.Infrastructure.Repositories;
 
-public sealed class EfMfaSecurityRepository(IdentityDbContext db) : IMfaSecurityRepository
+public sealed class EfMfaSecurityRepository(IdentityDbContext db) : IMfaRepository, IExternalLoginRepository
 {
     public Task<User?> FindUserAsync(Guid userId, CancellationToken ct) =>
         db.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);

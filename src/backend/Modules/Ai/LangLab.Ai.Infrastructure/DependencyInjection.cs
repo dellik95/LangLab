@@ -1,3 +1,10 @@
+using LangLab.Ai.Application.Admin;
+using LangLab.Ai.Application.Speaking;
+using LangLab.Ai.Application.StudyPlanner;
+using LangLab.Ai.Application.Writing;
+using LangLab.Ai.Application.Roleplay;
+using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Infrastructure.Translation;
 using LangLab.Ai.Application;

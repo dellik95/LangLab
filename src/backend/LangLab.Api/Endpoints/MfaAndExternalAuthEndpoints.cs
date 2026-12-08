@@ -1,3 +1,5 @@
+using LangLab.Identity.Application.Security.ExternalLogins;
+using LangLab.Identity.Application.Security.Mfa;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.Api.Middleware;
@@ -27,7 +29,7 @@ public static class MfaAndExternalAuthEndpoints
     {
         app.MapGet(MfaStatusRoute, async (
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            MfaHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
@@ -39,7 +41,7 @@ public static class MfaAndExternalAuthEndpoints
         app.MapPost(MfaEnrollRoute, async (
             BeginMfaEnrollRequest request,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            MfaHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -53,7 +55,7 @@ public static class MfaAndExternalAuthEndpoints
         app.MapPost(MfaConfirmRoute, async (
             ConfirmMfaEnrollRequest request,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            MfaHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -67,7 +69,7 @@ public static class MfaAndExternalAuthEndpoints
         app.MapPost(MfaDisableRoute, async (
             DisableMfaRequest request,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            MfaHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -80,7 +82,7 @@ public static class MfaAndExternalAuthEndpoints
 
         app.MapPost(MfaVerifyLoginRoute, async (
             VerifyMfaLoginRequest request,
-            MfaAndExternalLoginHandler handler,
+            MfaHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -98,7 +100,7 @@ public static class MfaAndExternalAuthEndpoints
 
         app.MapGet(ExternalLoginsRoute, async (
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            ExternalLoginHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
@@ -109,7 +111,7 @@ public static class MfaAndExternalAuthEndpoints
 
         app.MapGet(OidcProvidersRoute, async (
             IGoogleOidcClient googleClient,
-            MfaAndExternalLoginHandler handler,
+            ExternalLoginHandler handler,
             CancellationToken ct) =>
         {
             var status = await handler.GetProvidersStatusAsync(googleClient.IsConfigured, ct);
@@ -123,7 +125,7 @@ public static class MfaAndExternalAuthEndpoints
             string? returnUrl,
             ICurrentUser currentUser,
             IGoogleOidcClient googleClient,
-            MfaAndExternalLoginHandler handler,
+            ExternalLoginHandler handler,
             IConfiguration configuration,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -175,7 +177,7 @@ public static class MfaAndExternalAuthEndpoints
             string? state,
             string? error,
             IGoogleOidcClient googleClient,
-            MfaAndExternalLoginHandler handler,
+            ExternalLoginHandler handler,
             IConfiguration configuration,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -246,7 +248,7 @@ public static class MfaAndExternalAuthEndpoints
         app.MapPost(OidcStartRoute, async (
             string provider,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            ExternalLoginHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -259,7 +261,7 @@ public static class MfaAndExternalAuthEndpoints
             string provider,
             OidcCallbackRequest request,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            ExternalLoginHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -273,7 +275,7 @@ public static class MfaAndExternalAuthEndpoints
         app.MapDelete(ExternalLoginByIdRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            ExternalLoginHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
