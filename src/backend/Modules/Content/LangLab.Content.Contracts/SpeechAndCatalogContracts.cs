@@ -39,7 +39,10 @@ public interface ISpeechAudioCacheStore
     Task<CachedSpeechAudioDto?> FindByHashAsync(string contentHash, string legacyHash, string provider, CancellationToken cancellationToken = default);
     Task<IReadOnlySet<string>> GetExistingHashesAsync(IEnumerable<string> contentHashes, string provider, CancellationToken cancellationToken = default);
     Task SaveAsync(SaveSpeechAudioCommand command, CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<string>> GetCourseListenableTextsAsync(Guid courseId, CancellationToken cancellationToken = default);
+}
+
+public interface ISpeechCatalogReader
+{
     Task<CourseAudioPrewarmSourceDto?> GetCoursePrewarmSourceAsync(Guid courseId, CancellationToken cancellationToken = default);
     Task<LexemeAudioSourceDto?> GetLexemeAudioSourceAsync(Guid lexemeId, CancellationToken cancellationToken = default);
 }

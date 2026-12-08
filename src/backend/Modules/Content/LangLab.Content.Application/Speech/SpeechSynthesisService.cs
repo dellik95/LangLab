@@ -1,13 +1,13 @@
-using System.Net.Http.Headers;
-using System.Security;
-using System.Text;
-using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Helpers;
 using LangLab.Content.Contracts;
-using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 
-namespace LangLab.Api.Speech;
+namespace LangLab.Content.Application.Speech;
+
+public interface ISpeechAudioProvider
+{
+    Task<byte[]> GenerateAsync(SpeechOptions options, string locale, string voice, string text, CancellationToken ct);
+}
 
 public enum SpeechProviderKind
 {
@@ -44,7 +44,10 @@ public sealed record SpeechVoicesResponseDto(
 public sealed record SynthesizeSpeechRequest(
     string Text,
     string? Language = null,
-    string? Voice = null);
+    string? Voice = null)
+{
+    public bool HasText() => !string.IsNullOrWhiteSpace(Text);
+}
 
 public sealed record SpeechPrewarmResultDto(
     int TotalTexts,
@@ -56,26 +59,15 @@ public sealed record SpeechPrewarmResultDto(
 /// Resolves private, content-addressed MP3s and signs a fresh playback URL.
 /// </summary>
 public sealed class SpeechSynthesisService(
-    IHttpClientFactory httpClientFactory,
+    ISpeechAudioProvider audioProvider,
     IOptions<SpeechOptions> options,
-    HybridCache cache,
+    ISpeechAvailabilityCache cache,
     ISpeechAudioCacheStore persistentStore,
     ISpeechBlobStore blobs,
     ILanguageRegistryReader languageRegistry,
-    ILogger<SpeechSynthesisService> logger)
+    ISpeechCatalogReader catalog)
 {
-    public const string HttpClientName = "LangLabSpeechTts";
     private const string AudioMpegContentType = "audio/mpeg";
-    private const string Mp3Format = "mp3";
-    private const string AzureOutputFormat = "audio-24khz-96kbitrate-mono-mp3";
-    private const string SpeechCacheTag = "speech-tts";
-
-    private static readonly HybridCacheEntryOptions AudioCacheOptions = new()
-    {
-        Expiration = TimeSpan.FromHours(24),
-        LocalCacheExpiration = TimeSpan.FromHours(4)
-    };
-
     private static readonly SpeechVoiceOptionDto[] PiperSpanishVoices =
     [
         new(SpeechOptions.DefaultPiperSpanishVoice, "Español · DaveFX (Neural)", "es-ES"),
@@ -182,10 +174,10 @@ public sealed class SpeechSynthesisService(
         var provider = opts.Provider.ToString();
         var legacyHash = ComputeContentHash(localeTag, voice, cleanedText);
         var contentHash = ProviderHash(provider, legacyHash);
-        var cacheKey = $"langlab:speech:blob:{contentHash}";
 
-        var result = await cache.GetOrCreateAsync(
-            cacheKey,
+
+        var result = await cache.EnsureAvailableAsync(
+            contentHash,
             async ct =>
             {
                 await using var lease = await persistentStore.LockAsync(contentHash, ct);
@@ -196,12 +188,7 @@ public sealed class SpeechSynthesisService(
                     var audio = stored?.AudioData;
                     if (audio is not { Length: > 0 })
                     {
-                        audio = opts.Provider switch
-                        {
-                            SpeechProviderKind.OpenAiCompatible => await SynthesizeOpenAiCompatibleAsync(opts, voice, cleanedText, ct),
-                            SpeechProviderKind.AzureSpeech => await SynthesizeAzureAsync(opts, localeTag, voice, cleanedText, ct),
-                            _ => []
-                        };
+                        audio = await audioProvider.GenerateAsync(opts, localeTag, voice, cleanedText, ct);
                     }
                     if (audio.Length == 0) return false;
                     await blobs.UploadAsync(contentHash, audio, ct);
@@ -212,13 +199,10 @@ public sealed class SpeechSynthesisService(
                         AudioMpegContentType, size.Value, provider, stored?.ContentHash), ct);
                 return true;
             },
-            AudioCacheOptions,
-            tags: [SpeechCacheTag],
-            cancellationToken: cancellationToken);
+            cancellationToken);
 
         if (!result)
         {
-            await cache.RemoveAsync(cacheKey, cancellationToken);
             return null;
         }
         return await blobs.GetPlaybackUrlAsync(contentHash, cancellationToken);
@@ -293,7 +277,7 @@ public sealed class SpeechSynthesisService(
         Guid courseId,
         CancellationToken cancellationToken = default)
     {
-        var source = await persistentStore.GetCoursePrewarmSourceAsync(courseId, cancellationToken);
+        var source = await catalog.GetCoursePrewarmSourceAsync(courseId, cancellationToken);
         if (source is null)
         {
             return new SpeechPrewarmResultDto(0, 0, 0, 0);
@@ -307,7 +291,7 @@ public sealed class SpeechSynthesisService(
         string? requestedVoice = null,
         CancellationToken cancellationToken = default)
     {
-        var source = await persistentStore.GetLexemeAudioSourceAsync(lexemeId, cancellationToken);
+        var source = await catalog.GetLexemeAudioSourceAsync(lexemeId, cancellationToken);
         if (source is null)
         {
             return (null, NotFound: true);
@@ -317,92 +301,6 @@ public sealed class SpeechSynthesisService(
             new SynthesizeSpeechRequest(source.Text, source.TargetLanguage, requestedVoice),
             cancellationToken);
         return (playback, NotFound: false);
-    }
-
-    private async Task<byte[]> SynthesizeOpenAiCompatibleAsync(
-        SpeechOptions opts,
-        string voice,
-        string text,
-        CancellationToken cancellationToken)
-    {
-        var client = httpClientFactory.CreateClient(HttpClientName);
-        using var message = new HttpRequestMessage(HttpMethod.Post, opts.Endpoint);
-        if (!string.IsNullOrWhiteSpace(opts.ApiKey))
-        {
-            message.Headers.Authorization = new AuthenticationHeaderValue("Bearer", opts.ApiKey);
-        }
-
-        var payload = JsonSerializer.Serialize(new
-        {
-            model = voice,
-            voice,
-            input = text,
-            response_format = Mp3Format
-        });
-
-        message.Content = new StringContent(payload, Encoding.UTF8, "application/json");
-
-        try
-        {
-            using var response = await client.SendAsync(message, cancellationToken);
-            if (!response.IsSuccessStatusCode)
-            {
-                logger.LogWarning(
-                    "OpenAI-compatible TTS returned HTTP {StatusCode} for voice {Voice}.",
-                    (int)response.StatusCode,
-                    voice);
-                return [];
-            }
-
-            return await response.Content.ReadAsByteArrayAsync(cancellationToken);
-        }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
-        {
-            logger.LogWarning(ex, "OpenAI-compatible TTS synthesis failed for voice {Voice}.", voice);
-            return [];
-        }
-    }
-
-    private async Task<byte[]> SynthesizeAzureAsync(
-        SpeechOptions opts,
-        string xmlLang,
-        string voice,
-        string text,
-        CancellationToken cancellationToken)
-    {
-        var client = httpClientFactory.CreateClient(HttpClientName);
-        var endpoint = $"https://{opts.AzureRegion}.tts.speech.microsoft.com/cognitiveservices/v1";
-        using var message = new HttpRequestMessage(HttpMethod.Post, endpoint);
-        message.Headers.Add("Ocp-Apim-Subscription-Key", opts.AzureKey);
-        message.Headers.Add("X-Microsoft-OutputFormat", AzureOutputFormat);
-        message.Headers.UserAgent.ParseAdd("LangLab-TTS/1.0");
-
-        var escapedText = SecurityElement.Escape(text) ?? text;
-        var rawLang = string.IsNullOrWhiteSpace(xmlLang) ? "es-ES" : xmlLang.Trim();
-        var safeLang = SecurityElement.Escape(rawLang) ?? "es-ES";
-        var safeVoice = SecurityElement.Escape(voice) ?? voice;
-        var ssml = $"""<speak version='1.0' xml:lang='{safeLang}'><voice xml:lang='{safeLang}' name='{safeVoice}'>{escapedText}</voice></speak>""";
-        message.Content = new StringContent(ssml, Encoding.UTF8, "application/ssml+xml");
-
-        try
-        {
-            using var response = await client.SendAsync(message, cancellationToken);
-            if (!response.IsSuccessStatusCode)
-            {
-                logger.LogWarning(
-                    "Azure Speech TTS returned HTTP {StatusCode} for voice {Voice}.",
-                    (int)response.StatusCode,
-                    voice);
-                return [];
-            }
-
-            return await response.Content.ReadAsByteArrayAsync(cancellationToken);
-        }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
-        {
-            logger.LogWarning(ex, "Azure Speech TTS synthesis failed for voice {Voice}.", voice);
-            return [];
-        }
     }
 
     private static bool IsConfigured(SpeechOptions opts) =>
@@ -449,20 +347,4 @@ public sealed class SpeechSynthesisService(
     public static string ComputeContentHash(string voice, string cleanedText) =>
         ComputeContentHash("es-es", voice, cleanedText);
 
-}
-
-public static class SpeechServiceCollectionExtensions
-{
-    public static IServiceCollection AddLangLabSpeech(
-        this IServiceCollection services,
-        IConfiguration configuration)
-    {
-        services.Configure<SpeechOptions>(configuration.GetSection(SpeechOptions.SectionName));
-        services.AddHttpClient(SpeechSynthesisService.HttpClientName, client =>
-        {
-            client.Timeout = TimeSpan.FromSeconds(20);
-        });
-        services.AddScoped<SpeechSynthesisService>();
-        return services;
-    }
 }

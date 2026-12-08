@@ -1,0 +1,61 @@
+using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace LangLab.Ai.Infrastructure.Persistence;
+
+public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslationAdministrationStore
+{
+    public Task<List<ProviderUsage>> GetUsageAsync(CancellationToken ct) =>
+        db.Set<TranslationAttempt>().GroupBy(x => new { x.Provider, x.Status }).Select(g => new ProviderUsage(
+            g.Key.Provider, g.Key.Status, g.Count(), g.Sum(x => (long)x.Characters),
+            g.Sum(x => x.CostUsd), g.Average(x => x.DurationMs))).ToListAsync(ct);
+
+    public async Task<TranslationPage> SearchAsync(TranslationSearch search, CancellationToken ct)
+    {
+        var (q, source, target, provider, type, contentType, from, until, sort, page) = search;
+        var query = db.TranslationEntries.AsNoTracking().AsQueryable();
+        if (!string.IsNullOrWhiteSpace(q)) query = query.Where(x => x.SourceText.Contains(q) || x.TranslatedText.Contains(q));
+        if (source != null) query = query.Where(x => x.SourceLanguage == source);
+        if (target != null) query = query.Where(x => x.TargetLanguage == target);
+        if (provider != null) query = query.Where(x => x.Provider == provider);
+        if (type == "standard") query = query.Where(x => x.UserId == Guid.Empty);
+        if (type == "private") query = query.Where(x => x.UserId != Guid.Empty);
+        if (contentType != null) query = query.Where(x => x.ContentType == contentType);
+        if (from != null) query = query.Where(x => x.CreatedAtUtc >= from);
+        if (until != null) query = query.Where(x => x.CreatedAtUtc < until);
+        var count = await query.CountAsync(ct);
+        var ordered = sort switch { "text" => query.OrderBy(x => x.SourceText), "oldest" => query.OrderBy(x => x.CreatedAtUtc),
+            _ => query.OrderByDescending(x => x.CreatedAtUtc) };
+        var items = await ordered.ThenBy(x => x.Id).Skip((Math.Clamp(page ?? 1, 1, 1000000) - 1) * 25).Take(25)
+            .Select(x => new TranslationRow(x.Id, x.SourceText, x.TranslatedText, x.SourceLanguage, x.TargetLanguage,
+                x.Context, x.Provider, x.Model, x.LevelCode, x.InstructionLocale, x.Revision, x.IsManual,
+                x.CreatedAtUtc, x.UpdatedAtUtc, x.UserId == Guid.Empty)).ToListAsync(ct);
+        return new(items, count);
+    }
+
+    public Task<TranslationOwner?> GetOwnerAsync(Guid id, CancellationToken ct) =>
+        db.TranslationEntries.Where(x => x.Id == id).Select(x => new TranslationOwner(x.UserId, x.IdentityKey)).SingleOrDefaultAsync(ct);
+    public Task<TranslationEntry?> LoadAsync(Guid id, CancellationToken ct) =>
+        db.TranslationEntries.SingleOrDefaultAsync(x => x.Id == id, ct);
+    public Task<string?> GetHistoryAsync(Guid id, CancellationToken ct) =>
+        db.TranslationEntries.Where(x => x.Id == id).Select(x => x.ChangeHistoryJson).FirstOrDefaultAsync(ct);
+
+    public async Task<bool> UpdateProviderAsync(TranslationProviderConfiguration input, CancellationToken ct)
+    {
+        var config = await db.Set<TranslationProviderSettings>().FindAsync([input.Name], ct);
+        if (config is null) return false;
+        db.Entry(config).CurrentValues.SetValues(input);
+        return true;
+    }
+
+    public void Add(TranslationEntry entry) => db.Add(entry);
+    public void Remove(TranslationEntry entry) => db.Remove(entry);
+    public async Task<bool> TrySaveAsync(CancellationToken ct)
+    {
+        try { await db.SaveChangesAsync(ct); return true; }
+        catch (DbUpdateConcurrencyException) { return false; }
+    }
+    public Task DeleteGuestEntriesAsync(Guid owner, CancellationToken ct) =>
+        db.TranslationEntries.Where(x => x.UserId == owner).ExecuteDeleteAsync(ct);
+}

@@ -7,11 +7,11 @@ using LangLab.BuildingBlocks.Application.Privacy;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
-using LangLab.Identity.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
-namespace LangLab.Api.Privacy;
+namespace LangLab.Identity.Application.Privacy;
+
+public enum PrivacyResultKind { Completed, Created, Missing, Invalid, Expired, Forbidden }
 
 public sealed record CreateDataRequestInput(
     DataRequestType Type,
@@ -28,13 +28,13 @@ public sealed record DataRequestDto(
     bool IsExpired);
 
 public sealed record DataRequestDownloadResult(
-    int StatusCode,
+    PrivacyResultKind Kind,
     string? PayloadJson = null,
     string? FileName = null,
     string? ErrorMessage = null);
 
 public sealed class PrivacyDataRequestService(
-    IdentityDbContext identityDb,
+    IPrivacyRequestRepository requests,
     IEnumerable<IDataRetentionHandler> retentionHandlers,
     IPasswordHasherService passwordHasher,
     IOptions<DataRetentionPolicyOptions> retentionOptions,
@@ -51,14 +51,9 @@ public sealed class PrivacyDataRequestService(
         CancellationToken cancellationToken = default)
     {
         var nowUtc = clock.UtcNow;
-        var requests = await identityDb.DataRequests
-            .AsNoTracking()
-            .Where(r => r.OwnerId == userId)
-            .OrderByDescending(r => r.CreatedAtUtc)
-            .Take(20)
-            .ToListAsync(cancellationToken);
+        var rows = await requests.ListOwnAsync(userId, cancellationToken);
 
-        return requests.Select(r => MapDto(r, nowUtc)).ToArray();
+        return rows.Select(r => MapDto(r, nowUtc)).ToArray();
     }
 
     public async Task<DataRequestDto?> GetOwnByIdAsync(
@@ -66,27 +61,26 @@ public sealed class PrivacyDataRequestService(
         Guid requestId,
         CancellationToken cancellationToken = default)
     {
-        var req = await identityDb.DataRequests
-            .AsNoTracking()
-            .SingleOrDefaultAsync(r => r.Id == requestId && r.OwnerId == userId, cancellationToken);
+        var req = await requests.FindOwnAsync(userId, requestId, cancellationToken);
 
         return req is null ? null : MapDto(req, clock.UtcNow);
     }
 
-    public async Task<(DataRequestDto? Result, string? ErrorMessage, int StatusCode)> CreateAsync(
+    public async Task<(DataRequestDto? Result, string? ErrorMessage, PrivacyResultKind Kind)> CreateAsync(
         Guid userId,
         CreateDataRequestInput input,
         string traceId,
         CancellationToken cancellationToken = default)
     {
         var nowUtc = clock.UtcNow;
-        var user = await identityDb.Users
-            .SingleOrDefaultAsync(u => u.Id == userId, cancellationToken);
+        var user = await requests.FindUserAsync(userId, cancellationToken);
 
         if (user is null || user.Status == UserStatus.Deleted)
         {
-            return (null, "Account not found.", StatusCodes.Status404NotFound);
+            return (null, "Account not found.", PrivacyResultKind.Missing);
         }
+
+        if (!Enum.IsDefined(input.Type)) return (null, "Unknown data request type.", PrivacyResultKind.Invalid);
 
         if (input.Type == DataRequestType.Export)
         {
@@ -122,8 +116,7 @@ public sealed class PrivacyDataRequestService(
                 nowUtc,
                 retentionOptions.Value.DataExportArchiveDays);
 
-            identityDb.DataRequests.Add(request);
-            identityDb.AuditEntries.Add(AuditEntry.Create(
+            requests.Add(request, AuditEntry.Create(
                 userId,
                 userId,
                 AuditAction.DataExportRequested,
@@ -132,15 +125,15 @@ public sealed class PrivacyDataRequestService(
                 traceId,
                 nowUtc));
 
-            await identityDb.SaveChangesAsync(cancellationToken);
-            return (MapDto(request, nowUtc), null, StatusCodes.Status201Created);
+            await requests.SaveChangesAsync(cancellationToken);
+            return (MapDto(request, nowUtc), null, PrivacyResultKind.Created);
         }
 
         // Account deletion requires re-authentication via currentPassword (#96)
         if (string.IsNullOrWhiteSpace(input.CurrentPassword)
             || !passwordHasher.VerifyPassword(user.PasswordHash, input.CurrentPassword))
         {
-            return (null, "Current password confirmation is required and must match.", StatusCodes.Status400BadRequest);
+            return (null, "Current password confirmation is required and must match.", PrivacyResultKind.Invalid);
         }
 
         var deletionSummary = new List<UserDeletionResult>();
@@ -151,8 +144,7 @@ public sealed class PrivacyDataRequestService(
         }
 
         var deleteRequest = DataRequest.CreateDeletion(userId, nowUtc);
-        identityDb.DataRequests.Add(deleteRequest);
-        identityDb.AuditEntries.Add(AuditEntry.Create(
+        requests.Add(deleteRequest, AuditEntry.Create(
             userId,
             userId,
             AuditAction.AccountDeleted,
@@ -161,8 +153,8 @@ public sealed class PrivacyDataRequestService(
             traceId,
             nowUtc));
 
-        await identityDb.SaveChangesAsync(cancellationToken);
-        return (MapDto(deleteRequest, nowUtc), null, StatusCodes.Status200OK);
+        await requests.SaveChangesAsync(cancellationToken);
+        return (MapDto(deleteRequest, nowUtc), null, PrivacyResultKind.Completed);
     }
 
     public async Task<DataRequestDownloadResult> DownloadExportAsync(
@@ -172,17 +164,16 @@ public sealed class PrivacyDataRequestService(
         CancellationToken cancellationToken = default)
     {
         var nowUtc = clock.UtcNow;
-        var req = await identityDb.DataRequests
-            .SingleOrDefaultAsync(r => r.Id == requestId, cancellationToken);
+        var req = await requests.FindOwnAsync(userId, requestId, cancellationToken);
 
         if (req is null || req.OwnerId != userId)
         {
-            return new DataRequestDownloadResult(StatusCodes.Status404NotFound, ErrorMessage: "Data request not found.");
+            return new DataRequestDownloadResult(PrivacyResultKind.Missing, ErrorMessage: "Data request not found.");
         }
 
         if (req.Type != DataRequestType.Export)
         {
-            return new DataRequestDownloadResult(StatusCodes.Status400BadRequest, ErrorMessage: "This request is not a data export.");
+            return new DataRequestDownloadResult(PrivacyResultKind.Invalid, ErrorMessage: "This request is not a data export.");
         }
 
         if (req.IsExpired(nowUtc) || string.IsNullOrWhiteSpace(req.PayloadJson))
@@ -190,9 +181,9 @@ public sealed class PrivacyDataRequestService(
             if (req.Status != DataRequestStatus.Expired || req.PayloadJson is not null)
             {
                 req.ExpirePayload();
-                await identityDb.SaveChangesAsync(cancellationToken);
+                await requests.SaveChangesAsync(cancellationToken);
             }
-            return new DataRequestDownloadResult(StatusCodes.Status410Gone, ErrorMessage: "Export link has expired.");
+            return new DataRequestDownloadResult(PrivacyResultKind.Expired, ErrorMessage: "Export link has expired.");
         }
 
         var providedToken = token?.Trim();
@@ -202,11 +193,11 @@ public sealed class PrivacyDataRequestService(
                 Encoding.UTF8.GetBytes(req.DownloadToken),
                 Encoding.UTF8.GetBytes(providedToken)))
         {
-            return new DataRequestDownloadResult(StatusCodes.Status403Forbidden, ErrorMessage: "Invalid export token.");
+            return new DataRequestDownloadResult(PrivacyResultKind.Forbidden, ErrorMessage: "Invalid export token.");
         }
 
         var fileName = $"langlab-data-export-{req.CreatedAtUtc:yyyyMMdd}.json";
-        return new DataRequestDownloadResult(StatusCodes.Status200OK, req.PayloadJson, fileName);
+        return new DataRequestDownloadResult(PrivacyResultKind.Completed, req.PayloadJson, fileName);
     }
 
     private static DataRequestDto MapDto(DataRequest req, DateTimeOffset nowUtc)

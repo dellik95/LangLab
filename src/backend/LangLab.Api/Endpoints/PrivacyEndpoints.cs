@@ -1,7 +1,7 @@
 using System.Text;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
-using LangLab.Api.Privacy;
+using LangLab.Identity.Application.Privacy;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Enums;
@@ -47,7 +47,8 @@ public static class PrivacyEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var (result, error, statusCode) = await service.CreateAsync(userId, input, traceId, ct);
+            var (result, error, kind) = await service.CreateAsync(userId, input, traceId, ct);
+            var statusCode = ToStatusCode(kind);
             if (result is null)
             {
                 var problem = ApiOutcomeMapper.BuildProblemDetails(
@@ -124,17 +125,17 @@ public static class PrivacyEndpoints
             }
 
             var download = await service.DownloadExportAsync(userId, id, token, ct);
-            if (download.StatusCode != StatusCodes.Status200OK || download.PayloadJson is null)
+            if (ToStatusCode(download.Kind) != StatusCodes.Status200OK || download.PayloadJson is null)
             {
                 var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
                 var problem = ApiOutcomeMapper.BuildProblemDetails(
-                    download.StatusCode,
+                    ToStatusCode(download.Kind),
                     ProblemDetailsConstants.NotFoundType,
                     "Export unavailable",
                     download.ErrorMessage ?? "Export archive is no longer available.",
                     "privacy.export_unavailable",
                     traceId);
-                return Results.Json(problem, contentType: ProblemDetailsConstants.ContentType, statusCode: download.StatusCode);
+                return Results.Json(problem, contentType: ProblemDetailsConstants.ContentType, statusCode: ToStatusCode(download.Kind));
             }
 
             var bytes = Encoding.UTF8.GetBytes(download.PayloadJson);
@@ -149,4 +150,14 @@ public static class PrivacyEndpoints
 
         return app;
     }
+    private static int ToStatusCode(PrivacyResultKind kind) => kind switch
+    {
+        PrivacyResultKind.Completed => StatusCodes.Status200OK,
+        PrivacyResultKind.Created => StatusCodes.Status201Created,
+        PrivacyResultKind.Missing => StatusCodes.Status404NotFound,
+        PrivacyResultKind.Invalid => StatusCodes.Status400BadRequest,
+        PrivacyResultKind.Expired => StatusCodes.Status410Gone,
+        PrivacyResultKind.Forbidden => StatusCodes.Status403Forbidden,
+        _ => throw new ArgumentOutOfRangeException(nameof(kind))
+    };
 }

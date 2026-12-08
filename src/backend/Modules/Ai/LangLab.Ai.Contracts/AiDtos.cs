@@ -9,7 +9,11 @@ public sealed record TranslateTextRequest(
     string? LevelCode = null,
     string? Context = null,
     string? InstructionLocale = null,
-    string? RequestId = null);
+    string? RequestId = null)
+{
+    public static bool IsValidBatch(IReadOnlyList<TranslateTextRequest> requests) =>
+        requests.Count is >= 1 and <= 50 && requests.All(item => item is not null);
+}
 
 public sealed record TranslationBreakdownItemDto(
     string Term,

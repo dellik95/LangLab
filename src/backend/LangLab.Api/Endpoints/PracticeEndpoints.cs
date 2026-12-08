@@ -1,6 +1,6 @@
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
-using LangLab.Api.Speech;
+using LangLab.Content.Application.Speech;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Exercises;

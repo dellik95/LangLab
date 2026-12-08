@@ -50,6 +50,47 @@ public sealed class ModularMonolithArchitectureTests
         typeof(LangLab.Billing.Application.DependencyInjection).Assembly
     ];
 
+    [Theory]
+    [InlineData("Ai")]
+    [InlineData("Billing")]
+    [InlineData("Content")]
+    [InlineData("Identity")]
+    public void InnerLayers_OnlyReferenceTheirAllowedLayers(string module)
+    {
+        foreach (var layer in new[] { "Domain", "Contracts", "Application" })
+        {
+            var name = $"LangLab.{module}.{layer}";
+            var references = Assembly.Load(name).GetReferencedAssemblies().Select(a => a.Name!);
+            foreach (var reference in references)
+            {
+                if (reference.StartsWith("LangLab.", StringComparison.Ordinal))
+                {
+                    var allowed = reference == "LangLab.BuildingBlocks.Domain" ||
+                        (layer == "Application" && (reference == "LangLab.BuildingBlocks.Application" ||
+                            reference == $"LangLab.{module}.Domain" || reference.EndsWith(".Contracts", StringComparison.Ordinal)));
+                    Assert.True(allowed, $"{name} depends on {reference}");
+                }
+
+                string[] adapters = ["Azure.", "Google.", "Microsoft.EntityFrameworkCore", "Microsoft.AspNetCore",
+                    "Microsoft.Extensions.Caching", "Hangfire", "MailKit", "Microsoft.Data.SqlClient"];
+                Assert.DoesNotContain(adapters, prefix => reference.StartsWith(prefix, StringComparison.Ordinal));
+            }
+        }
+    }
+
+    [Fact]
+    public void HttpEndpoints_ShouldNotDependOnInfrastructure()
+    {
+        var result = Types.InAssembly(typeof(Program).Assembly)
+            .That().ResideInNamespaceStartingWith("LangLab.Api.Endpoints")
+            .ShouldNot().HaveDependencyOnAny("Microsoft.EntityFrameworkCore",
+                LayerNamespaces.IdentityInfrastructure, LayerNamespaces.ContentInfrastructure,
+                LayerNamespaces.AiInfrastructure, LayerNamespaces.BillingInfrastructure)
+            .GetResult();
+
+        Assert.True(result.IsSuccessful, string.Join(", ", result.FailingTypeNames ?? []));
+    }
+
     [Fact]
     public void DomainLayer_ShouldNotDependOn_ApplicationInfrastructureApiOrFrameworks()
     {

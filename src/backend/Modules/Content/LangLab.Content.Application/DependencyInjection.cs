@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Speech;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
 using LangLab.Content.Application.Cms;
@@ -22,6 +23,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddContentApplication(this IServiceCollection services)
     {
+        services.AddScoped<SpeechSynthesisService>();
         services.AddSingleton<ITextNormalizer, SpanishTextNormalizer>();
         services.AddSingleton<LanguageNormalizerRegistry>();
         services.AddSingleton<ExerciseGradingService>();

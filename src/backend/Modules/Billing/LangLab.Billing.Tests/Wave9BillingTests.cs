@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
 using LangLab.Billing.Application;
+using LangLab.Billing.Domain.Tax;
+using LangLab.Billing.Infrastructure.Documents;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
@@ -65,7 +67,7 @@ public sealed class Wave9BillingTests
         var repo = new EfBillingRepository(db);
         var planSync = new FakePlanSync();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 6, 16, 0, 0, TimeSpan.Zero));
-        var handler = new BillingHandler(repo, new DevPaymentGateway(), planSync, clock);
+        var handler = new BillingHandler(repo, new DevPaymentGateway(), planSync, clock, new InvoicePdfRenderer());
         var userId = Guid.NewGuid();
 
         // 1. Rejects checkout without EU withdrawal waiver
@@ -144,7 +146,7 @@ public sealed class Wave9BillingTests
             .Options;
         await using var db = new BillingDbContext(opts);
         var planSync = new FakePlanSync();
-        var handler = new BillingHandler(new EfBillingRepository(db), new DisabledPaymentGateway(), planSync, new FixedClock(DateTimeOffset.UtcNow));
+        var handler = new BillingHandler(new EfBillingRepository(db), new DisabledPaymentGateway(), planSync, new FixedClock(DateTimeOffset.UtcNow), new InvoicePdfRenderer());
         var userId = Guid.CreateVersion7();
 
         var status = handler.GetBillingStatus();
