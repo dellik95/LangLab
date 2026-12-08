@@ -15,6 +15,7 @@ using LangLab.Billing.Infrastructure;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure;
 using LangLab.Content.Infrastructure;
+using LangLab.Content.Application.Placement;
 using LangLab.Identity.Infrastructure;
 using LangLab.Identity.Infrastructure.Security;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -55,6 +56,7 @@ builder.Services.AddBuildingBlocksInfrastructure(configureOpenTelemetry: false);
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddContentModule(builder.Configuration);
 builder.Services.AddAiModule(builder.Configuration);
+builder.Services.AddScoped<IPlacementAssessor, OnboardingPlacementAssessor>();
 builder.Services.AddBillingModule(builder.Configuration);
 builder.Services.AddHostedService<ReminderDispatchHostedService>();
 

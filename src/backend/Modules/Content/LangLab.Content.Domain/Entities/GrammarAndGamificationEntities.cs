@@ -411,6 +411,10 @@ public sealed class PlacementAttempt : Entity<Guid>
     public LanguageCode TargetLanguage { get; private set; }
     public string InstructionLocale { get; private set; } = "uk";
     public PlacementAttemptStatus Status { get; private set; } = PlacementAttemptStatus.InProgress;
+    public int AssessmentRetries { get; private set; }
+    public void RetryAssessment() => AssessmentRetries++;
+
+    public bool UsesMixedTest { get; private set; }
     public string CurrentBand { get; private set; } = "A2";
     public int TotalPlannedQuestions { get; private set; } = 8;
     public string? RecommendedLevel { get; private set; }
@@ -437,7 +441,8 @@ public sealed class PlacementAttempt : Entity<Guid>
         TargetLanguage = targetLanguage,
         InstructionLocale = string.Equals(instructionLocale?.Trim(), "en", StringComparison.OrdinalIgnoreCase) ? "en" : "uk",
         Status = PlacementAttemptStatus.InProgress,
-        CurrentBand = "A2",
+        UsesMixedTest = true,
+        CurrentBand = "A1",
         TotalPlannedQuestions = Math.Clamp(totalPlannedQuestions, 4, 15),
         StartedAtUtc = nowUtc
     };
@@ -449,9 +454,10 @@ public sealed class PlacementAttempt : Entity<Guid>
         int selectedOptionIndex,
         bool isCorrect,
         string nextBand,
-        DateTimeOffset nowUtc)
+        DateTimeOffset nowUtc,
+        string? responseText = null)
     {
-        var answer = PlacementAnswer.Create(Id, questionId, levelBand, skill, selectedOptionIndex, isCorrect, nowUtc);
+        var answer = PlacementAnswer.Create(Id, questionId, levelBand, skill, selectedOptionIndex, isCorrect, nowUtc, responseText);
         _answers.Add(answer);
         CurrentBand = nextBand;
         return answer;
@@ -496,6 +502,7 @@ public sealed class PlacementAnswer : Entity<Guid>
     public string LevelBand { get; private set; } = "A1";
     public string Skill { get; private set; } = "grammar";
     public int SelectedOptionIndex { get; private set; }
+    public string? ResponseText { get; private set; }
     public bool IsCorrect { get; private set; }
     public DateTimeOffset AnsweredAtUtc { get; private set; }
 
@@ -506,7 +513,8 @@ public sealed class PlacementAnswer : Entity<Guid>
         string skill,
         int selectedOptionIndex,
         bool isCorrect,
-        DateTimeOffset nowUtc) => new()
+        DateTimeOffset nowUtc,
+        string? responseText = null) => new()
     {
         Id = Guid.CreateVersion7(),
         AttemptId = attemptId,
@@ -514,6 +522,7 @@ public sealed class PlacementAnswer : Entity<Guid>
         LevelBand = levelBand.Trim().ToUpperInvariant(),
         Skill = skill.Trim().ToLowerInvariant(),
         SelectedOptionIndex = selectedOptionIndex,
+        ResponseText = responseText,
         IsCorrect = isCorrect,
         AnsweredAtUtc = nowUtc
     };
