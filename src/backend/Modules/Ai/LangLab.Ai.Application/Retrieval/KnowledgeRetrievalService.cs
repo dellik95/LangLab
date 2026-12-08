@@ -17,7 +17,6 @@ public sealed record KnowledgeIndexStatsDto(
 public interface IKnowledgeRepository
 {
     Task<IReadOnlyList<KnowledgeChunk>> GetActiveChunksByLessonAsync(Guid lessonId, CancellationToken ct = default);
-    Task<IReadOnlyList<KnowledgeChunk>> GetSearchableChunksAsync(string targetLanguage, bool includePremium, CancellationToken ct = default);
     Task AddChunksAsync(IEnumerable<KnowledgeChunk> chunks, CancellationToken ct = default);
     Task<KnowledgeIndexStatsDto> GetStatsAsync(CancellationToken ct = default);
     Task AddWorkflowRunAsync(AgentWorkflowRun run, CancellationToken ct = default);
@@ -27,11 +26,13 @@ public interface IKnowledgeRepository
 
 /// <summary>
 /// Indexes published lesson revisions into deduplicated, language-isolated KnowledgeChunks
-/// and performs hybrid lexical + TF-IDF cosine retrieval with strict archival & visibility filtering (#56 [X07]).
+/// and retrieves current lessons through full-text or vector search.
 /// </summary>
 public sealed partial class KnowledgeRetrievalService(
     IKnowledgeRepository repository,
-    IClock clock) : IKnowledgeIndexSynchronizer
+    IClock clock,
+    IKnowledgeSearchReader searchReader,
+    IKnowledgeVectorIndex? vectorIndex = null) : IKnowledgeIndexSynchronizer
 {
     private const int ChunkSizeChars = 650;
     private const int ChunkOverlapChars = 100;
@@ -39,15 +40,26 @@ public sealed partial class KnowledgeRetrievalService(
     public async Task<int> UpsertLessonAsync(KnowledgeIndexDocument document, CancellationToken cancellationToken = default)
     {
         var existing = await repository.GetActiveChunksByLessonAsync(document.LessonId, cancellationToken);
+        var parts = SplitIntoChunks(document.FullText);
+        var hashes = parts.Select(part => ComputeSha256($"{document.TargetLanguage}|{document.Title}|{part}")).ToArray();
+        if (existing.Count == hashes.Length && existing.All(c => c.CourseId == document.CourseId &&
+            c.RevisionId == document.RevisionId && c.Visibility == document.Visibility &&
+            c.InstructionLocale == document.InstructionLocale && c.LevelCode == document.LevelCode) &&
+            existing.Select(c => c.TextHash).Order().SequenceEqual(hashes.Order()))
+        {
+            if (vectorIndex is not null) await vectorIndex.EnsureAsync(existing, cancellationToken);
+            return existing.Count;
+        }
+
         foreach (var old in existing)
         {
             old.Deactivate();
         }
 
-        var parts = SplitIntoChunks(document.FullText);
         if (parts.Count == 0)
         {
             await repository.SaveChangesAsync(cancellationToken);
+            if (vectorIndex is not null) await vectorIndex.RemoveAsync(existing, cancellationToken);
             return 0;
         }
 
@@ -76,6 +88,8 @@ public sealed partial class KnowledgeRetrievalService(
 
         await repository.AddChunksAsync(created, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
+        if (vectorIndex is not null) await vectorIndex.EnsureAsync(created, cancellationToken);
+        if (vectorIndex is not null) await vectorIndex.RemoveAsync(existing, cancellationToken);
         return created.Count;
     }
 
@@ -88,6 +102,7 @@ public sealed partial class KnowledgeRetrievalService(
         }
 
         await repository.SaveChangesAsync(cancellationToken);
+        if (vectorIndex is not null) await vectorIndex.RemoveAsync(existing, cancellationToken);
         return existing.Count;
     }
 
@@ -96,91 +111,24 @@ public sealed partial class KnowledgeRetrievalService(
         string targetLanguage,
         bool includePremium,
         int topK = 5,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        bool useVectors = false)
     {
         var cleanQuery = (query ?? string.Empty).Trim();
-        if (cleanQuery.Length < 2)
+        if (cleanQuery.Length is < 2 or > 4000)
         {
             return [];
         }
 
         var lang = string.IsNullOrWhiteSpace(targetLanguage) ? "es" : targetLanguage.Trim().ToLowerInvariant();
-        var candidates = await repository.GetSearchableChunksAsync(lang, includePremium, cancellationToken);
-        if (candidates.Count == 0)
+        topK = Math.Clamp(topK, 1, 12);
+        if (useVectors && vectorIndex is not null)
         {
-            return [];
+            var ids = await vectorIndex.SearchAsync(cleanQuery, lang, includePremium, topK, cancellationToken);
+            var hits = await searchReader.ResolveAsync(ids, lang, includePremium, topK, cancellationToken);
+            if (hits.Count > 0) return hits;
         }
-
-        var queryTokens = Tokenize(cleanQuery);
-        if (queryTokens.Count == 0)
-        {
-            return [];
-        }
-
-        var docCount = candidates.Count;
-        var parsedDocs = candidates.Select(c =>
-        {
-            var toks = ParseTokens(c.TokensJson, c.Title + " " + c.ContentText);
-            return (Chunk: c, Tokens: toks, Distinct: toks.ToHashSet(StringComparer.OrdinalIgnoreCase));
-        }).ToArray();
-
-        // Compute inverse document frequency (IDF) for query terms
-        var idf = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
-        foreach (var qt in queryTokens.Distinct(StringComparer.OrdinalIgnoreCase))
-        {
-            var df = parsedDocs.Count(d => d.Distinct.Contains(qt));
-            idf[qt] = Math.Log((docCount + 1.0) / (df + 1.0)) + 1.0;
-        }
-
-        var scored = new List<(KnowledgeChunk Chunk, double Score)>();
-        foreach (var doc in parsedDocs)
-        {
-            double score = 0;
-            foreach (var qt in queryTokens)
-            {
-                if (doc.Distinct.Contains(qt))
-                {
-                    var tf = 1.0 + Math.Log(Math.Max(1, doc.Tokens.Count(t => t.Equals(qt, StringComparison.OrdinalIgnoreCase))));
-                    score += tf * idf[qt];
-                }
-                else if (doc.Chunk.ContentText.Contains(qt, StringComparison.OrdinalIgnoreCase)
-                    || doc.Chunk.Title.Contains(qt, StringComparison.OrdinalIgnoreCase))
-                {
-                    score += 0.45 * idf[qt];
-                }
-            }
-
-            // Phrase match bonus
-            if (doc.Chunk.Title.Contains(cleanQuery, StringComparison.OrdinalIgnoreCase))
-            {
-                score += 3.0;
-            }
-            else if (doc.Chunk.ContentText.Contains(cleanQuery, StringComparison.OrdinalIgnoreCase))
-            {
-                score += 1.8;
-            }
-
-            if (score > 0.05)
-            {
-                scored.Add((doc.Chunk, Math.Round(score, 3)));
-            }
-        }
-
-        return scored
-            .OrderByDescending(x => x.Score)
-            .ThenByDescending(x => x.Chunk.IndexedAtUtc)
-            .Take(Math.Clamp(topK, 1, 12))
-            .Select(x => new KnowledgeSearchHitDto(
-                x.Chunk.Id,
-                x.Chunk.CourseId,
-                x.Chunk.LessonId,
-                x.Chunk.RevisionId,
-                x.Chunk.TargetLanguage,
-                x.Chunk.LevelCode,
-                x.Chunk.Title,
-                x.Chunk.ContentText.Length > 260 ? x.Chunk.ContentText[..260] + "..." : x.Chunk.ContentText,
-                x.Score))
-            .ToArray();
+        return await searchReader.FullTextAsync(cleanQuery, lang, includePremium, topK, cancellationToken);
     }
 
     public Task<KnowledgeIndexStatsDto> GetStatsAsync(CancellationToken ct = default) => repository.GetStatsAsync(ct);
@@ -210,17 +158,6 @@ public sealed partial class KnowledgeRetrievalService(
             .Where(w => w.Length >= 2)
             .Take(200)
             .ToList();
-
-    private static List<string> ParseTokens(string json, string fallback)
-    {
-        try
-        {
-            var parsed = JsonSerializer.Deserialize<List<string>>(json);
-            if (parsed is { Count: > 0 }) return parsed;
-        }
-        catch { /* fallback */ }
-        return Tokenize(fallback);
-    }
 
     private static string ComputeSha256(string input) =>
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(input))).ToLowerInvariant();
