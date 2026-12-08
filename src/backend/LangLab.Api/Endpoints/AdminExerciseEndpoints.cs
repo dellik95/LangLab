@@ -22,10 +22,10 @@ public static class AdminExerciseEndpoints
             PublicationStatus? status,
             int? page,
             int? pageSize,
-            AdminExercisesHandler handler,
+            SearchAdminExercisesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var result = await handler.SearchAsync(
+            var result = await handler.HandleAsync(
                 new AdminExerciseSearchQuery(q, language, level, type, status, page ?? 1, pageSize ?? 20),
                 ct);
             return Results.Ok(result);
@@ -37,11 +37,11 @@ public static class AdminExerciseEndpoints
 
         app.MapGet(ExerciseByIdRoute, async (
             Guid id,
-            AdminExercisesHandler handler,
+            GetAdminExerciseQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetByIdAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -52,11 +52,11 @@ public static class AdminExerciseEndpoints
 
         app.MapPost(ExercisesRoute, async (
             CreateAdminExerciseRequest request,
-            AdminExercisesHandler handler,
+            CreateAdminExerciseCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CreateAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/admin/exercises/{dto.Id}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -68,11 +68,11 @@ public static class AdminExerciseEndpoints
         app.MapPut(ExerciseByIdRoute, async (
             Guid id,
             UpdateAdminExerciseRequest request,
-            AdminExercisesHandler handler,
+            UpdateAdminExerciseCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UpdateAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -86,11 +86,11 @@ public static class AdminExerciseEndpoints
         app.MapPut(LessonExercisesRoute, async (
             Guid id,
             ReplaceLessonExercisesRequest request,
-            AdminExercisesHandler handler,
+            ReplaceLessonExercisesCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.ReplaceLessonExercisesAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)

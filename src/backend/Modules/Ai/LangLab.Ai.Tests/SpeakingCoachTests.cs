@@ -24,7 +24,12 @@ public sealed class SpeakingCoachTests
         public DateTimeOffset UtcNow { get; set; } = now;
     }
 
-    private static async Task<(AiDbContext Db, AiSpeakingHandler Handler, FixedClock Clock)> CreateHarnessAsync()
+    private sealed record SpeakingActions(
+        CreateSpeakingAttemptCommandHandler CreateAttempt,
+        GetSpeakingAudioQueryHandler GetAudio,
+        DeleteSpeakingAudioCommandHandler DeleteAudio);
+
+    private static async Task<(AiDbContext Db, SpeakingActions Handler, FixedClock Clock)> CreateHarnessAsync()
     {
         var db = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()
             .UseInMemoryDatabase($"ai_speaking_{Guid.NewGuid():N}")
@@ -42,7 +47,11 @@ public sealed class SpeakingCoachTests
             clock,
             NullLogger<AgentRunner>.Instance);
 
-        return (db, new AiSpeakingHandler(runner, new EfSpeechAttemptRepository(db), clock), clock);
+        var attempts = new EfSpeechAttemptRepository(db);
+        return (db, new SpeakingActions(
+            new CreateSpeakingAttemptCommandHandler(runner, attempts, clock),
+            new GetSpeakingAudioQueryHandler(attempts, clock),
+            new DeleteSpeakingAudioCommandHandler(attempts, clock)), clock);
     }
 
     [Fact]
@@ -54,7 +63,7 @@ public sealed class SpeakingCoachTests
         var validAudioB64 = Convert.ToBase64String(new byte[] { 0x1A, 0x45, 0xDF, 0xA3, 0x01, 0x02, 0x03 });
 
         // 1. Missing GDPR consent -> rejected
-        var noConsent = await handler.CreateAttemptAsync(
+        var noConsent = await handler.CreateAttempt.HandleAsync(
             ownerId,
             new CreateSpeechAttemptRequest(
                 ExpectedText: "El perro corre rápido.",
@@ -65,7 +74,7 @@ public sealed class SpeakingCoachTests
         Assert.Equal(AiErrorCodes.SpeechConsentRequired, Assert.IsType<DomainFailure>(noConsent.Value).GetCode());
 
         // 2. Invalid MIME type -> rejected
-        var badMime = await handler.CreateAttemptAsync(
+        var badMime = await handler.CreateAttempt.HandleAsync(
             ownerId,
             new CreateSpeechAttemptRequest(
                 ExpectedText: "El perro corre rápido.",
@@ -76,7 +85,7 @@ public sealed class SpeakingCoachTests
         Assert.Equal(AiErrorCodes.SpeechAudioInvalidFormat, Assert.IsType<DomainFailure>(badMime.Value).GetCode());
 
         // 3. Valid voice attempt with codec suffix -> persisted with 30-day retention & feedback
-        var createdOutcome = await handler.CreateAttemptAsync(
+        var createdOutcome = await handler.CreateAttempt.HandleAsync(
             ownerId,
             new CreateSpeechAttemptRequest(
                 ExpectedText: "El perro corre rápido.",
@@ -94,24 +103,24 @@ public sealed class SpeakingCoachTests
         Assert.NotEmpty(created.FeedbackItems);
 
         // 4. Owner can stream audio; intruder gets 403 Forbidden
-        var ownerAudio = Assert.IsType<SpeechAudioPayload>((await handler.GetAudioAsync(ownerId, created.Id)).Value);
+        var ownerAudio = Assert.IsType<SpeechAudioPayload>((await handler.GetAudio.HandleAsync(ownerId, created.Id)).Value);
         Assert.Equal("audio/webm", ownerAudio.ContentType);
         Assert.Equal(7, ownerAudio.Data.Length);
 
-        var intruderAudio = Assert.IsType<DomainFailure>((await handler.GetAudioAsync(intruderId, created.Id)).Value);
+        var intruderAudio = Assert.IsType<DomainFailure>((await handler.GetAudio.HandleAsync(intruderId, created.Id)).Value);
         Assert.Equal(AiErrorCodes.SpeechAttemptForbidden, intruderAudio.GetCode());
 
         // 5. After deletion, audio URL is inaccessible (#90 acceptance criterion)
-        var deleted = Assert.IsType<SpeechAttemptDto>((await handler.DeleteAudioAsync(ownerId, created.Id)).Value);
+        var deleted = Assert.IsType<SpeechAttemptDto>((await handler.DeleteAudio.HandleAsync(ownerId, created.Id)).Value);
         Assert.False(deleted.HasAudio);
         Assert.Null(deleted.AudioUrl);
 
-        var afterDeleteAudio = Assert.IsType<DomainFailure>((await handler.GetAudioAsync(ownerId, created.Id)).Value);
+        var afterDeleteAudio = Assert.IsType<DomainFailure>((await handler.GetAudio.HandleAsync(ownerId, created.Id)).Value);
         Assert.Equal(AiErrorCodes.SpeechAudioDeleted, afterDeleteAudio.GetCode());
 
         // 6. Second attempt purged automatically after 30 days by GDPR retention handler (#117)
         clock.UtcNow = clock.UtcNow.AddMinutes(5);
-        var attempt2 = Assert.IsType<SpeechAttemptDto>((await handler.CreateAttemptAsync(
+        var attempt2 = Assert.IsType<SpeechAttemptDto>((await handler.CreateAttempt.HandleAsync(
             ownerId,
             new CreateSpeechAttemptRequest(
                 ExpectedText: "Mañana viajaré a España.",
@@ -126,7 +135,7 @@ public sealed class SpeakingCoachTests
         var purgeResult = await retention.PurgeExpiredDataAsync(new DataRetentionPolicyOptions(), clock.UtcNow);
         Assert.True(purgeResult.RecordsDeleted >= 1);
 
-        var expiredAudio = Assert.IsType<DomainFailure>((await handler.GetAudioAsync(ownerId, attempt2.Id)).Value);
+        var expiredAudio = Assert.IsType<DomainFailure>((await handler.GetAudio.HandleAsync(ownerId, attempt2.Id)).Value);
         Assert.Equal(AiErrorCodes.SpeechAudioDeleted, expiredAudio.GetCode());
     }
 }

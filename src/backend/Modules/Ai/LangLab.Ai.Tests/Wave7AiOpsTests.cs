@@ -50,17 +50,14 @@ public sealed class Wave7AiOpsTests
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero));
         var repo = new EfAdminAiRepository(db);
         var renderer = new PromptTemplateRenderer();
-        var agentsHandler = new AdminAiAgentsHandler(repo, renderer, clock);
-        var playgroundHandler = new AdminAiPlaygroundHandler(
-            repo,
-            new MockLlmProvider(),
-            new RuleBasedAiContentModerator(),
-            renderer,
-            clock);
+        var createVersionCommand = new CreateVersionCommandHandler(repo, renderer, clock);
+        var publishVersionCommand = new PublishVersionCommandHandler(repo, clock);
+        var rollbackAgentCommand = new RollbackAgentCommandHandler(repo, clock);
+        var playgroundHandler = new EvaluateVersionCommandHandler(repo, new MockLlmProvider(), renderer, clock);
         var adminId = Guid.NewGuid();
 
         // 1. Create draft v3 for translator
-        var createOutcome = await agentsHandler.CreateVersionAsync(
+        var createOutcome = await createVersionCommand.HandleAsync(
             AiAgentKeys.Translator,
             new CreateAgentVersionRequest(
                 Provider: "AzureOpenAI",
@@ -84,13 +81,13 @@ public sealed class Wave7AiOpsTests
         Assert.Equal("NotRun", draft.EvalStatus);
 
         // 2. Publish BEFORE Golden Eval MUST fail with 409 Conflict (ai.eval_gate_required)
-        var blockedPublish = await agentsHandler.PublishVersionAsync(AiAgentKeys.Translator, draft.Id, adminId);
+        var blockedPublish = await publishVersionCommand.HandleAsync(AiAgentKeys.Translator, draft.Id, adminId);
         var failure = Assert.IsType<DomainFailure>(blockedPublish.Value);
         var conflict = Assert.IsType<ConflictFailure>(failure.Value);
         Assert.Equal(AiErrorCodes.EvalGateRequired, conflict.Code);
 
         // 3. Run Golden Eval -> Passed
-        var evalOutcome = await playgroundHandler.EvaluateVersionAsync(
+        var evalOutcome = await playgroundHandler.HandleAsync(
             AiAgentKeys.Translator,
             draft.Id,
             new EvaluateAgentVersionRequest("es", 0.90),
@@ -101,13 +98,13 @@ public sealed class Wave7AiOpsTests
         Assert.Equal(evalRun.TotalCases, evalRun.Cases.Count);
 
         // 4. Publish AFTER Eval -> Succeeds, archives v2
-        var publishOutcome = await agentsHandler.PublishVersionAsync(AiAgentKeys.Translator, draft.Id, adminId);
+        var publishOutcome = await publishVersionCommand.HandleAsync(AiAgentKeys.Translator, draft.Id, adminId);
         var published = Assert.IsType<AdminAgentVersionDto>(publishOutcome.Value);
         Assert.True(published.IsActive);
         Assert.Equal("Published", published.Status);
 
         // 5. Instant Rollback -> Restores v2
-        var rollbackOutcome = await agentsHandler.RollbackAgentAsync(AiAgentKeys.Translator, null, adminId);
+        var rollbackOutcome = await rollbackAgentCommand.HandleAsync(AiAgentKeys.Translator, null, adminId);
         var rolledBack = Assert.IsType<AdminAgentVersionDto>(rollbackOutcome.Value);
         Assert.Equal(2, rolledBack.Version);
         Assert.True(rolledBack.IsActive);
@@ -121,8 +118,8 @@ public sealed class Wave7AiOpsTests
         await AiAgentSeeder.SeedAsync(db);
 
         var clock = new FixedClock(DateTimeOffset.UtcNow);
-        var adminHandler = new AdminAiAgentsHandler(new EfAdminAiRepository(db), new PromptTemplateRenderer(), clock);
-        var toggleOutcome = await adminHandler.ToggleAgentAsync(AiAgentKeys.Translator, isEnabled: false);
+        var adminHandler = new ToggleAgentCommandHandler(new EfAdminAiRepository(db));
+        var toggleOutcome = await adminHandler.HandleAsync(AiAgentKeys.Translator, isEnabled: false);
         var summary = Assert.IsType<AdminAiAgentSummaryDto>(toggleOutcome.Value);
         Assert.False(summary.IsEnabled);
 
@@ -160,15 +157,12 @@ public sealed class Wave7AiOpsTests
         var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
         var clock = new FixedClock(now);
         var repo = new EfAdminAiRepository(db);
-        var playground = new AdminAiPlaygroundHandler(
-            repo,
-            new MockLlmProvider(),
-            new RuleBasedAiContentModerator(),
-            new PromptTemplateRenderer(),
-            clock);
-        var analytics = new AdminAiAnalyticsHandler(repo, clock);
+        var playground = new RunPlaygroundCommandHandler(repo, new MockLlmProvider(), new RuleBasedAiContentModerator(), new PromptTemplateRenderer());
+        var getUsageSummaryQuery = new GetUsageSummaryQueryHandler(repo, clock);
+        var queryLogsQuery = new QueryLogsQueryHandler(repo, clock);
+        var updateSafetyReportStatusCommand = new UpdateSafetyReportStatusCommandHandler(repo, clock);
 
-        var pgOutcome = await playground.RunPlaygroundAsync(
+        var pgOutcome = await playground.HandleAsync(
             new PlaygroundRunRequest(
                 AgentKey: AiAgentKeys.Translator,
                 VersionId: null,
@@ -199,18 +193,18 @@ public sealed class Wave7AiOpsTests
         db.AiSafetyReports.Add(report);
         await db.SaveChangesAsync();
 
-        var summary = await analytics.GetUsageSummaryAsync("30d", null, null);
+        var summary = await getUsageSummaryQuery.HandleAsync("30d", null, null);
         Assert.Equal(2, summary.TotalRequests);
         Assert.Equal(1, summary.ErrorRequests);
         Assert.Equal(420, summary.P95DurationMs);
         Assert.Equal(2, summary.ByAgent.Count);
 
-        var logsPage = await analytics.QueryLogsAsync("30d", null, null, null, "trace-alpha", 1, 20);
+        var logsPage = await queryLogsQuery.HandleAsync("30d", null, null, null, "trace-alpha", 1, 20);
         Assert.Equal(1, logsPage.TotalCount);
         Assert.StartsWith("usr_", logsPage.Items[0].AnonymizedUserHash);
         Assert.DoesNotContain(studentId.ToString(), logsPage.Items[0].AnonymizedUserHash);
 
-        var updateOutcome = await analytics.UpdateSafetyReportStatusAsync(
+        var updateOutcome = await updateSafetyReportStatusCommand.HandleAsync(
             report.Id,
             new UpdateAiSafetyReportStatusRequest("Resolved", "Adjusted Spanish ser/estar rule."),
             Guid.NewGuid());

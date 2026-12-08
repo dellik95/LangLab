@@ -19,7 +19,7 @@ public static class PlacementEndpoints
             StartPlacementAttemptRequest? request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            PlacementPersistenceHandler handler,
+            StartOrResumePlacementAttemptCommandHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -34,7 +34,7 @@ public static class PlacementEndpoints
                 req = req with { TargetLanguage = ctx.ActiveTargetLanguage };
             }
 
-            var dto = await handler.StartOrResumeAsync(userId, req, ct);
+            var dto = await handler.HandleAsync(userId, req, ct);
             return Results.Ok(dto);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -46,7 +46,7 @@ public static class PlacementEndpoints
             Guid id,
             SubmitPlacementAnswerRequest request,
             ICurrentUser currentUser,
-            PlacementPersistenceHandler handler,
+            SubmitPlacementAnswerCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -55,7 +55,7 @@ public static class PlacementEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.SubmitAnswerAsync(userId, id, request, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -71,7 +71,7 @@ public static class PlacementEndpoints
             Guid id,
             FinishPlacementAttemptRequest? request,
             ICurrentUser currentUser,
-            PlacementPersistenceHandler handler,
+            FinishPlacementAttemptCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -80,7 +80,7 @@ public static class PlacementEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.FinishAsync(userId, id, request, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -94,7 +94,7 @@ public static class PlacementEndpoints
             string? language,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            PlacementPersistenceHandler handler,
+            GetLatestPlacementAttemptQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -103,7 +103,7 @@ public static class PlacementEndpoints
             }
 
             var ctx = await contextReader.GetAsync(userId, language, ct);
-            var latest = await handler.GetLatestAsync(userId, ctx.ActiveTargetLanguage, ct);
+            var latest = await handler.HandleAsync(userId, ctx.ActiveTargetLanguage, ct);
             return latest is null ? Results.NoContent() : Results.Ok(latest);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

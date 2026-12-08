@@ -25,9 +25,9 @@ public static class AdminAiEndpoints
     public static IEndpointRouteBuilder MapAdminAiEndpoints(this IEndpointRouteBuilder app)
     {
         app.MapTranslationAdministration();
-        app.MapGet(AgentsRoute, async (AdminAiAgentsHandler handler, CancellationToken ct) =>
+        app.MapGet(AgentsRoute, async (ListAgentsQueryHandler handler, CancellationToken ct) =>
         {
-            var items = await handler.ListAgentsAsync(ct);
+            var items = await handler.HandleAsync(ct);
             return Results.Ok(items);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -37,11 +37,11 @@ public static class AdminAiEndpoints
 
         app.MapGet(AgentDetailRoute, async (
             string agentKey,
-            AdminAiAgentsHandler handler,
+            GetAgentDetailQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetAgentDetailAsync(agentKey, ct);
+            var outcome = await handler.HandleAsync(agentKey, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -53,7 +53,7 @@ public static class AdminAiEndpoints
             string agentKey,
             CreateAgentVersionRequest request,
             ICurrentUser currentUser,
-            AdminAiAgentsHandler handler,
+            CreateVersionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -62,7 +62,7 @@ public static class AdminAiEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.CreateVersionAsync(agentKey, request, adminUserId, ct);
+            var outcome = await handler.HandleAsync(agentKey, request, adminUserId, ct);
             return outcome.ToHttpResult(httpContext, created => Results.Created($"/api/admin/ai/agents/{created.AgentKey}/versions/{created.Id}", created));
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -74,11 +74,11 @@ public static class AdminAiEndpoints
             string agentKey,
             Guid versionId,
             CreateAgentVersionRequest request,
-            AdminAiAgentsHandler handler,
+            UpdateDraftVersionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UpdateDraftVersionAsync(agentKey, versionId, request, ct);
+            var outcome = await handler.HandleAsync(agentKey, versionId, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -89,11 +89,11 @@ public static class AdminAiEndpoints
         app.MapPatch(AgentToggleRoute, async (
             string agentKey,
             ToggleAgentRequest request,
-            AdminAiAgentsHandler handler,
+            ToggleAgentCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.ToggleAgentAsync(agentKey, request.IsEnabled, ct);
+            var outcome = await handler.HandleAsync(agentKey, request.IsEnabled, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -106,7 +106,7 @@ public static class AdminAiEndpoints
             Guid versionId,
             EvaluateAgentVersionRequest? request,
             ICurrentUser currentUser,
-            AdminAiPlaygroundHandler handler,
+            EvaluateVersionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -115,7 +115,7 @@ public static class AdminAiEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.EvaluateVersionAsync(
+            var outcome = await handler.HandleAsync(
                 agentKey,
                 versionId,
                 request ?? new EvaluateAgentVersionRequest(),
@@ -132,7 +132,7 @@ public static class AdminAiEndpoints
             string agentKey,
             Guid versionId,
             ICurrentUser currentUser,
-            AdminAiAgentsHandler handler,
+            PublishVersionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -141,7 +141,7 @@ public static class AdminAiEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.PublishVersionAsync(agentKey, versionId, adminUserId, ct);
+            var outcome = await handler.HandleAsync(agentKey, versionId, adminUserId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -153,7 +153,7 @@ public static class AdminAiEndpoints
             string agentKey,
             RollbackAgentRequest? request,
             ICurrentUser currentUser,
-            AdminAiAgentsHandler handler,
+            RollbackAgentCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -162,7 +162,7 @@ public static class AdminAiEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.RollbackAgentAsync(agentKey, request?.TargetVersionId, adminUserId, ct);
+            var outcome = await handler.HandleAsync(agentKey, request?.TargetVersionId, adminUserId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -173,7 +173,7 @@ public static class AdminAiEndpoints
         app.MapPost(PlaygroundRunRoute, async (
             PlaygroundRunRequest request,
             ICurrentUser currentUser,
-            AdminAiPlaygroundHandler handler,
+            RunPlaygroundCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -182,7 +182,7 @@ public static class AdminAiEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.RunPlaygroundAsync(request, adminUserId, ct);
+            var outcome = await handler.HandleAsync(request, adminUserId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -194,10 +194,10 @@ public static class AdminAiEndpoints
             string? period,
             string? agentKey,
             string? targetLanguage,
-            AdminAiAnalyticsHandler handler,
+            GetUsageSummaryQueryHandler handler,
             CancellationToken ct) =>
         {
-            var summary = await handler.GetUsageSummaryAsync(period, agentKey, targetLanguage, ct);
+            var summary = await handler.HandleAsync(period, agentKey, targetLanguage, ct);
             return Results.Ok(summary);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -213,10 +213,10 @@ public static class AdminAiEndpoints
             string? traceId,
             int? page,
             int? pageSize,
-            AdminAiAnalyticsHandler handler,
+            QueryLogsQueryHandler handler,
             CancellationToken ct) =>
         {
-            var result = await handler.QueryLogsAsync(
+            var result = await handler.HandleAsync(
                 period,
                 agentKey,
                 targetLanguage,
@@ -237,10 +237,10 @@ public static class AdminAiEndpoints
             string? agentKey,
             int? page,
             int? pageSize,
-            AdminAiAnalyticsHandler handler,
+            QuerySafetyReportsQueryHandler handler,
             CancellationToken ct) =>
         {
-            var result = await handler.QuerySafetyReportsAsync(
+            var result = await handler.HandleAsync(
                 status,
                 agentKey,
                 page ?? 1,
@@ -257,7 +257,7 @@ public static class AdminAiEndpoints
             Guid reportId,
             UpdateAiSafetyReportStatusRequest request,
             ICurrentUser currentUser,
-            AdminAiAnalyticsHandler handler,
+            UpdateSafetyReportStatusCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -266,7 +266,7 @@ public static class AdminAiEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.UpdateSafetyReportStatusAsync(reportId, request, adminUserId, ct);
+            var outcome = await handler.HandleAsync(reportId, request, adminUserId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)

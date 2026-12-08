@@ -53,16 +53,14 @@ public sealed class StudyPlanTests
             clock,
             NullLogger<AgentRunner>.Instance);
 
-        var handler = new AiStudyPlanHandler(
-            runner,
-            new EfStudyPlanRepository(db),
-            new StubCatalogReader([publishedLesson1, publishedLesson2]),
-            clock);
+        var generateStudyPlanCommand = new GenerateStudyPlanCommandHandler(runner, new EfStudyPlanRepository(db), new StubCatalogReader([publishedLesson1, publishedLesson2]), clock);
+        var acceptStudyPlanCommand = new AcceptStudyPlanCommandHandler(new EfStudyPlanRepository(db), clock);
+        var toggleStudyPlanItemCommand = new ToggleStudyPlanItemCommandHandler(new EfStudyPlanRepository(db), clock);
 
         var userId = Guid.CreateVersion7();
 
         // 1. Generate plan with strict 10 min/day cap (#43)
-        var gen1Outcome = await handler.GenerateAsync(
+        var gen1Outcome = await generateStudyPlanCommand.HandleAsync(
             userId,
             new GenerateStudyPlanRequest("es", "uk", "A1", DailyMinutesOverride: 10),
             profileDailyMinutes: 10,
@@ -82,7 +80,7 @@ public sealed class StudyPlanTests
         }
 
         // 2. Accept Draft -> becomes Active
-        var acc1Outcome = await handler.AcceptAsync(userId, gen1.DraftPlan.Id);
+        var acc1Outcome = await acceptStudyPlanCommand.HandleAsync(userId, gen1.DraftPlan.Id);
         var acc1 = Assert.IsType<StudyPlansOverviewDto>(acc1Outcome.Value);
         Assert.NotNull(acc1.ActivePlan);
         Assert.Equal("Active", acc1.ActivePlan!.State);
@@ -90,12 +88,12 @@ public sealed class StudyPlanTests
 
         // Toggle an item completed on Active plan
         var firstItem = acc1.ActivePlan.Items[0];
-        var toggled = Assert.IsType<StudyPlanItemDto>((await handler.ToggleItemAsync(userId, firstItem.Id)).Value);
+        var toggled = Assert.IsType<StudyPlanItemDto>((await toggleStudyPlanItemCommand.HandleAsync(userId, firstItem.Id)).Value);
         Assert.True(toggled.IsCompleted);
 
         // 3. Regenerate -> creates Draft v2 WITHOUT replacing Active v1 until accepted!
         clock.UtcNow = clock.UtcNow.AddMinutes(1);
-        var gen2Outcome = await handler.GenerateAsync(
+        var gen2Outcome = await generateStudyPlanCommand.HandleAsync(
             userId,
             new GenerateStudyPlanRequest("es", "uk", "A2", DailyMinutesOverride: 15),
             profileDailyMinutes: 15,
@@ -126,7 +124,7 @@ public sealed class StudyPlanTests
             new(1, "practice", "Overflow Drill", null, 5, "Must be dropped")
         };
 
-        var result = AiStudyPlanHandler.ValidateAndClampSchedule(
+        var result = AiStudyPlanRules.ValidateAndClampSchedule(
             rawItems,
             new Dictionary<Guid, PublishedLessonRefDto> { [publishedId] = published },
             [published],

@@ -50,6 +50,19 @@ public sealed class ModularMonolithArchitectureTests
         typeof(LangLab.Billing.Application.DependencyInjection).Assembly
     ];
 
+    [Fact]
+    public void ApplicationHandlers_ExposeOneUseCase()
+    {
+        var handlers = ApplicationAssemblies.SelectMany(assembly => assembly.GetTypes())
+            .Where(type => type.IsClass && !type.IsAbstract && type.Name.EndsWith("Handler", StringComparison.Ordinal));
+        foreach (var handler in handlers)
+        {
+            var operations = handler.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly)
+                .Where(method => !method.IsSpecialName);
+            Assert.True(operations.Count() == 1, $"{handler.FullName} should expose exactly one operation.");
+        }
+    }
+
     [Theory]
     [InlineData("Ai")]
     [InlineData("Billing")]

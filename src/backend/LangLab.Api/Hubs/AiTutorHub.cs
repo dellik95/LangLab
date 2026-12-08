@@ -25,7 +25,7 @@ public sealed record AiStreamChunk(
 /// </summary>
 [Authorize(Policy = AuthorizationPolicies.AuthenticatedUser)]
 public sealed class AiTutorHub(
-    AiTutorHandler tutorHandler,
+    SendMessageCommandHandler tutorHandler,
     IEntitlementChecker entitlementChecker) : Hub
 {
     public const string HubRoute = "/hubs/ai";
@@ -51,7 +51,7 @@ public sealed class AiTutorHub(
         }
 
         var traceId = Context.ConnectionId;
-        var outcome = await tutorHandler.SendMessageAsync(
+        var outcome = await tutorHandler.HandleAsync(
             userId,
             conversationId,
             new SendTutorMessageRequest(content, clientMessageId ?? Guid.NewGuid().ToString("N")),

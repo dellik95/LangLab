@@ -1,0 +1,47 @@
+using System.Text.Json;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.Identity.Domain.Entities;
+using LangLab.Identity.Domain.Enums;
+using static LangLab.Identity.Application.SystemOps.SystemDefaults;
+
+namespace LangLab.Identity.Application.SystemOps;
+
+public sealed class UpdateFeatureFlagCommandHandler(
+    ISystemOpsRepository repository,
+    IClock clock,
+    SystemDefaults systemDefaults)
+{
+    public async Task<Outcome<FeatureFlagDto>> HandleAsync(
+        string key,
+        UpdateFeatureFlagRequest request,
+        Guid actorId,
+        string traceId,
+        CancellationToken ct = default)
+    {
+        await systemDefaults.EnsureDefaultOperationalSeedsAsync(ct);
+        var flag = await repository.FindFeatureFlagAsync(key.Trim(), ct);
+        if (flag is null)
+        {
+            return (DomainFailure)new NotFoundFailure("FeatureFlag", key);
+        }
+
+        if (flag.Version != request.ExpectedVersion)
+        {
+            return (DomainFailure)new ConflictFailure(
+                "FLAG_VERSION_CONFLICT",
+                $"Feature flag '{flag.Key}' version mismatch (expected v{request.ExpectedVersion}, actual v{flag.Version}).");
+        }
+
+        var now = clock.UtcNow;
+        var oldJson = JsonSerializer.Serialize(new { flag.Key, flag.Enabled, flag.Version });
+        flag.Toggle(request.Enabled, request.Description, actorId, now);
+        var newJson = JsonSerializer.Serialize(new { flag.Key, flag.Enabled, flag.Version });
+
+        await repository.AddAuditEntryAsync(
+            AuditEntry.Create(actorId, null, AuditAction.FeatureFlagChanged, oldJson, newJson, traceId, now),
+            ct);
+        await repository.SaveChangesAsync(ct);
+        return ToFlagDto(flag);
+    }
+}

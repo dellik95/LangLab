@@ -16,11 +16,11 @@ public static class NotificationEndpoints
     {
         app.MapGet(MyRemindersRoute, async (
             ICurrentUser currentUser,
-            RemindersHandler handler,
+            GetOrCreatePreferenceCommandHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var dto = await handler.GetOrCreatePreferenceAsync(userId, ct);
+            var dto = await handler.HandleAsync(userId, ct);
             return Results.Ok(dto);
         })
         .RequireAuthorization()
@@ -30,11 +30,11 @@ public static class NotificationEndpoints
         app.MapPut(MyRemindersRoute, async (
             UpdateReminderPreferenceRequest request,
             ICurrentUser currentUser,
-            RemindersHandler handler,
+            UpdatePreferenceCommandHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var dto = await handler.UpdatePreferenceAsync(userId, request, ct);
+            var dto = await handler.HandleAsync(userId, request, ct);
             return Results.Ok(dto);
         })
         .RequireAuthorization()
@@ -43,14 +43,14 @@ public static class NotificationEndpoints
 
         app.MapPost(MyRemindersTestRoute, async (
             ICurrentUser currentUser,
-            RemindersHandler handler,
+            SendTestReminderCommandHandler handler,
             IConfiguration configuration,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var baseUrl = configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200";
-            var outcome = await handler.SendTestReminderAsync(userId, baseUrl, ct);
+            var outcome = await handler.HandleAsync(userId, baseUrl, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -60,13 +60,13 @@ public static class NotificationEndpoints
         app.MapPost(MyPushSubscriptionsRoute, async (
             RegisterPushSubscriptionRequest request,
             ICurrentUser currentUser,
-            RemindersHandler handler,
+            RegisterPushSubscriptionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var ua = httpContext.Request.Headers.UserAgent.ToString();
-            var outcome = await handler.RegisterPushSubscriptionAsync(userId, request, ua, ct);
+            var outcome = await handler.HandleAsync(userId, request, ua, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization()
@@ -76,12 +76,12 @@ public static class NotificationEndpoints
         app.MapDelete(MyPushSubscriptionsRoute, async (
             string endpoint,
             ICurrentUser currentUser,
-            RemindersHandler handler,
+            DeletePushSubscriptionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.DeletePushSubscriptionAsync(userId, endpoint, ct);
+            var outcome = await handler.HandleAsync(userId, endpoint, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization()
@@ -91,11 +91,11 @@ public static class NotificationEndpoints
         // RFC 8058 One-Click Unsubscribe (supports both POST from mail clients & GET from link click)
         app.MapPost(UnsubscribeRoute, async (
             string? token,
-            RemindersHandler handler,
+            UnsubscribeByTokenCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UnsubscribeByTokenAsync(token ?? string.Empty, ct);
+            var outcome = await handler.HandleAsync(token ?? string.Empty, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .AllowAnonymous()
@@ -104,11 +104,11 @@ public static class NotificationEndpoints
 
         app.MapGet(UnsubscribeRoute, async (
             string? token,
-            RemindersHandler handler,
+            UnsubscribeByTokenCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UnsubscribeByTokenAsync(token ?? string.Empty, ct);
+            var outcome = await handler.HandleAsync(token ?? string.Empty, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .AllowAnonymous()

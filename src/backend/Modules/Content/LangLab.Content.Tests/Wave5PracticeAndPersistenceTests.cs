@@ -135,11 +135,13 @@ public sealed class Wave5PracticeAndPersistenceTests
     {
         var repo = new InMemoryPlacementRepo();
         var assessor = new RecordingAssessor();
-        var handler = new PlacementPersistenceHandler(repo, assessor);
+        var startOrResumePlacementAttemptCommand = new StartOrResumePlacementAttemptCommandHandler(repo);
+        var finishPlacementAttemptCommand = new FinishPlacementAttemptCommandHandler(repo, assessor);
+        var submitPlacementAnswerCommand = new SubmitPlacementAnswerCommandHandler(repo);
         var user = Guid.NewGuid();
-        var attempt = await handler.StartOrResumeAsync(user, new("es", "uk"));
+        var attempt = await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk"));
         Assert.Equal("A1", attempt.CurrentBand);
-        Assert.IsType<DomainFailure>((await handler.FinishAsync(user, attempt.AttemptId, null)).Value);
+        Assert.IsType<DomainFailure>((await finishPlacementAttemptCommand.HandleAsync(user, attempt.AttemptId, null)).Value);
         var kinds = new List<string>();
         var bands = new List<string>();
         while (attempt.NextQuestion is { } q)
@@ -153,17 +155,17 @@ public sealed class Wave5PracticeAndPersistenceTests
                 "phrase" => new(q.Id, Skipped: true),
                 _ => new(q.Id, ResponseText: "Yo recomendaría comparar las alternativas.")
             };
-            var updated = (await handler.SubmitAnswerAsync(user, attempt.AttemptId, input)).Value;
+            var updated = (await submitPlacementAnswerCommand.HandleAsync(user, attempt.AttemptId, input)).Value;
             Assert.IsType<PlacementAttemptDto>(updated);
-            attempt = await handler.StartOrResumeAsync(user, new("es", "uk"));
+            attempt = await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk"));
         }
         Assert.Equal(new[] { "cards", "cards", "choice", "gap", "gap", "phrase", "writing", "writing" }, kinds);
         Assert.Equal(new[] { "A1", "A1", "A1", "A2", "B1", "B1", "B2", "C1" }, bands);
-        var result = Assert.IsType<PlacementAttemptDto>((await handler.FinishAsync(user, attempt.AttemptId, null)).Value);
+        var result = Assert.IsType<PlacementAttemptDto>((await finishPlacementAttemptCommand.HandleAsync(user, attempt.AttemptId, null)).Value);
         Assert.Equal("B2", result.RecommendedLevel);
         Assert.True(result.UsedAiEvaluation);
         Assert.Equal(5, result.Breakdown.Sum(b => b.Total));
-        await handler.FinishAsync(user, attempt.AttemptId, null);
+        await finishPlacementAttemptCommand.HandleAsync(user, attempt.AttemptId, null);
         Assert.Equal(1, assessor.Calls);
     }
 

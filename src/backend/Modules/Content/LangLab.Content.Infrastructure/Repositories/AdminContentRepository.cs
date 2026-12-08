@@ -150,7 +150,7 @@ public sealed class AdminContentRepository(
 
             for (var i = 0; i < orderedModules.Count; i++)
             {
-                orderedModules[i].SetPosition(AdminModulesHandler.ReorderTempOffset + i + 1);
+                orderedModules[i].SetPosition(AdminModulesRules.ReorderTempOffset + i + 1);
             }
 
             await dbContext.SaveChangesAsync(cancellationToken);

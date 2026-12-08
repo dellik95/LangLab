@@ -16,11 +16,11 @@ public static partial class AiEndpoints
 
         group.MapGet(ConversationsRoute, async (
             int? limit,
-            AiTutorHandler handler,
+            ListConversationsQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.ListConversationsAsync(httpContext.GetRequiredUserId(), limit ?? 25, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 25, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
@@ -30,7 +30,7 @@ public static partial class AiEndpoints
         group.MapPost(ConversationsRoute, async (
             CreateAiConversationRequest? request,
             IUserLearningContextReader contextReader,
-            AiTutorHandler handler,
+            CreateConversationCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -46,7 +46,7 @@ public static partial class AiEndpoints
                 };
             }
 
-            var outcome = await handler.CreateConversationAsync(userId, effectiveRequest, ct);
+            var outcome = await handler.HandleAsync(userId, effectiveRequest, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{ConversationsRoute}/{dto.Id}", dto));
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
@@ -56,11 +56,11 @@ public static partial class AiEndpoints
 
         group.MapGet(ConversationMessagesRoute, async (
             Guid id,
-            AiTutorHandler handler,
+            GetConversationQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetConversationAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
@@ -72,7 +72,7 @@ public static partial class AiEndpoints
         group.MapPost(ConversationMessagesRoute, async (
             Guid id,
             SendTutorMessageRequest request,
-            AiTutorHandler handler,
+            SendMessageCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -82,7 +82,7 @@ public static partial class AiEndpoints
                 : request;
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.SendMessageAsync(httpContext.GetRequiredUserId(), id, effectiveRequest, traceId, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, effectiveRequest, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
@@ -95,11 +95,11 @@ public static partial class AiEndpoints
 
         group.MapDelete(ConversationByIdRoute, async (
             Guid id,
-            AiTutorHandler handler,
+            DeleteConversationCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteConversationAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
@@ -111,11 +111,11 @@ public static partial class AiEndpoints
 
         group.MapGet(ExerciseSetsRoute, async (
             int? limit,
-            ExerciseGeneratorHandler handler,
+            ListExerciseSetsQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.ListSetsAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
@@ -125,7 +125,7 @@ public static partial class AiEndpoints
         group.MapPost(ExerciseSetsRoute, async (
             GenerateExerciseSetRequest request,
             IUserLearningContextReader contextReader,
-            ExerciseGeneratorHandler handler,
+            GenerateExerciseSetCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -146,7 +146,7 @@ public static partial class AiEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.GenerateSetAsync(userId, effectiveRequest, traceId, ct);
+            var outcome = await handler.HandleAsync(userId, effectiveRequest, traceId, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{ExerciseSetsRoute}/{dto.Job.Id}", dto));
         })
         .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
@@ -157,11 +157,11 @@ public static partial class AiEndpoints
 
         group.MapGet(ExerciseSetByIdRoute, async (
             Guid id,
-            ExerciseGeneratorHandler handler,
+            GetExerciseSetQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetSetAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
@@ -173,7 +173,7 @@ public static partial class AiEndpoints
         group.MapPost(ExerciseSetStartRoute, async (
             Guid id,
             StartExerciseSetRequest? request,
-            ExerciseGeneratorHandler handler,
+            StartPrivateSessionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -181,7 +181,7 @@ public static partial class AiEndpoints
                 ? request.StartRequestKey
                 : httpContext.Request.Headers[ApiHeaders.IdempotencyKey].FirstOrDefault();
 
-            var outcome = await handler.StartPrivateSessionAsync(httpContext.GetRequiredUserId(), id, startKey, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, startKey, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
@@ -193,11 +193,11 @@ public static partial class AiEndpoints
 
         group.MapPost(ExerciseSetSubmitReviewRoute, async (
             Guid id,
-            ExerciseGeneratorHandler handler,
+            SubmitForEditorialReviewCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.SubmitForEditorialReviewAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)

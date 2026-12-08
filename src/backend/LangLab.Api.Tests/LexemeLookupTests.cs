@@ -4,7 +4,6 @@ using LangLab.Content.Application.Vocabulary.Lexemes;
 using LangLab.Content.Application.Vocabulary.Lookup;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Persistence;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,8 +29,8 @@ public sealed class LexemeLookupTests
         var services = scope.ServiceProvider;
         await services.GetRequiredService<ContentDbContext>().Database.MigrateAsync();
         await services.GetRequiredService<IdentityDbContext>().Database.MigrateAsync();
-        var catalog = services.GetRequiredService<LexemeCatalogHandler>();
-        var created = await catalog.CreateAdminLexemeAsync(new("es", "casa", "noun", "A1", "будинок", "house"));
+        var catalog = services.GetRequiredService<CreateAdminLexemeCommandHandler>();
+        var created = await catalog.HandleAsync(new("es", "casa", "noun", "A1", "будинок", "house"));
         Assert.IsType<AdminLexemeDto>(created.Value);
 
         var user = Guid.NewGuid();
