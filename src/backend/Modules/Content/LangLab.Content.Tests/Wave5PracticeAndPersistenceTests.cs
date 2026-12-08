@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Exercises;
 using LangLab.Content.Application.Placement;
@@ -129,31 +130,55 @@ public sealed class Wave5PracticeAndPersistenceTests
     }
 
     [Fact]
-    public async Task AdaptivePlacement_AdaptsBandUpAndPersistsResult()
+    public async Task Placement_ProgressesFromCardsToWriting_AndReusesCompletedAssessment()
     {
         var repo = new InMemoryPlacementRepo();
-        var handler = new PlacementPersistenceHandler(repo);
-        var userId = Guid.NewGuid();
+        var assessor = new RecordingAssessor();
+        var handler = new PlacementPersistenceHandler(repo, assessor);
+        var user = Guid.NewGuid();
+        var attempt = await handler.StartOrResumeAsync(user, new("es", "uk"));
+        Assert.Equal("A1", attempt.CurrentBand);
+        Assert.IsType<DomainFailure>((await handler.FinishAsync(user, attempt.AttemptId, null)).Value);
+        var kinds = new List<string>();
+        var bands = new List<string>();
+        while (attempt.NextQuestion is { } q)
+        {
+            kinds.Add(q.Kind);
+            bands.Add(q.LevelBand);
+            var input = q.Kind switch
+            {
+                "cards" or "choice" => new SubmitPlacementAnswerRequest(q.Id, 0),
+                "gap" => new(q.Id, ResponseText: "gustan"),
+                "phrase" => new(q.Id, Skipped: true),
+                _ => new(q.Id, ResponseText: "Yo recomendaría comparar las alternativas.")
+            };
+            var updated = (await handler.SubmitAnswerAsync(user, attempt.AttemptId, input)).Value;
+            Assert.IsType<PlacementAttemptDto>(updated);
+            attempt = await handler.StartOrResumeAsync(user, new("es", "uk"));
+        }
+        Assert.Equal(new[] { "cards", "cards", "choice", "gap", "gap", "phrase", "writing", "writing" }, kinds);
+        Assert.Equal(new[] { "A1", "A1", "A1", "A2", "B1", "B1", "B2", "C1" }, bands);
+        var result = Assert.IsType<PlacementAttemptDto>((await handler.FinishAsync(user, attempt.AttemptId, null)).Value);
+        Assert.Equal("B2", result.RecommendedLevel);
+        Assert.True(result.UsedAiEvaluation);
+        Assert.Equal(5, result.Breakdown.Sum(b => b.Total));
+        await handler.FinishAsync(user, attempt.AttemptId, null);
+        Assert.Equal(1, assessor.Calls);
+    }
 
-        var started = await handler.StartOrResumeAsync(userId, new StartPlacementAttemptRequest("es", "uk"));
-        Assert.Equal("A2", started.CurrentBand);
-        Assert.NotNull(started.NextQuestion);
-
-        // Answer first A2 question correctly (es-a2-1 -> correctIndex = 1)
-        var afterFirstOutcome = await handler.SubmitAnswerAsync(
-            userId,
-            started.AttemptId,
-            new SubmitPlacementAnswerRequest(started.NextQuestion!.Id, SelectedOptionIndex: 1));
-
-        var afterFirst = Assert.IsType<PlacementAttemptDto>(afterFirstOutcome.Value);
-        Assert.Equal(1, afterFirst.AnsweredCount);
-        Assert.Equal("B1", afterFirst.CurrentBand);
-
-        var finishedOutcome = await handler.FinishAsync(userId, started.AttemptId, new FinishPlacementAttemptRequest());
-        var finished = Assert.IsType<PlacementAttemptDto>(finishedOutcome.Value);
-        Assert.Equal(PlacementAttemptStatus.Completed, finished.Status);
-        Assert.False(string.IsNullOrWhiteSpace(finished.RecommendedLevel));
-        Assert.Equal(100, finished.ScorePercent);
+    private sealed class RecordingAssessor : IPlacementAssessor
+    {
+        public int Calls;
+        public Task<Outcome<PlacementFeedback>> AssessAsync(PlacementAttempt attempt, string objectiveLevel,
+            IReadOnlyList<PlacementEvidence> responses, string? selfNote, CancellationToken cancellationToken)
+        {
+            Calls++;
+            Assert.Equal(8, responses.Count);
+            Assert.Equal("Agua", responses[0].Answer);
+            Assert.Null(responses[5].Answer);
+            Assert.Equal("Yo recomendaría comparar las alternativas.", responses[^1].Answer);
+            return Task.FromResult<Outcome<PlacementFeedback>>(new PlacementFeedback("B2", "Summary", ["Strength"], ["Focus"]));
+        }
     }
 
     private sealed class InMemoryPlacementRepo : IPlacementRepository

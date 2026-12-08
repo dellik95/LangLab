@@ -680,6 +680,8 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.Entity<PlacementAnswer>(entity =>
         {
             entity.ToTable("PlacementAnswers");
+            entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.Property(x => x.ResponseText).HasMaxLength(1200);
             entity.HasKey(x => x.Id);
             entity.Property(x => x.QuestionId).HasMaxLength(64).IsRequired();
             entity.Property(x => x.LevelBand).HasMaxLength(8).IsRequired();

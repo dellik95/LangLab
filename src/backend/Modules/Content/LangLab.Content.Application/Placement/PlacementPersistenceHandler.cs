@@ -14,7 +14,7 @@ public sealed record AdaptivePlacementQuestionDto(
     string Skill,
     string Prompt,
     string? Context,
-    IReadOnlyList<string> Options);
+    IReadOnlyList<string> Options, string Kind = "choice", bool CanSkip = false);
 
 public sealed record AdaptivePlacementBandScoreDto(
     string LevelCode,
@@ -28,7 +28,7 @@ public sealed record StartPlacementAttemptRequest(
 
 public sealed record SubmitPlacementAnswerRequest(
     string QuestionId,
-    int SelectedOptionIndex);
+    int? SelectedOptionIndex = null, string? ResponseText = null, bool Skipped = false);
 
 public sealed record FinishPlacementAttemptRequest(
     string? SelfNote = null);
@@ -51,7 +51,7 @@ public sealed record PlacementAttemptDto(
     IReadOnlyList<string> FocusAreas,
     IReadOnlyList<AdaptivePlacementBandScoreDto> Breakdown,
     DateTimeOffset StartedAtUtc,
-    DateTimeOffset? CompletedAtUtc);
+    DateTimeOffset? CompletedAtUtc, bool UsedAiEvaluation);
 
 public interface IPlacementRepository
 {
@@ -64,6 +64,7 @@ public interface IPlacementRepository
 
 public sealed class PlacementPersistenceHandler(
     IPlacementRepository repository,
+    IPlacementAssessor assessor,
     TimeProvider? timeProvider = null)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
@@ -82,7 +83,19 @@ public sealed class PlacementPersistenceHandler(
         string PromptEn,
         string? Context,
         IReadOnlyList<string> Options,
-        int CorrectIndex);
+        int CorrectIndex, string Kind = "choice", string? Expected = null);
+
+    private static readonly QuestionDef[] MixedBank =
+    [
+        new("mix-1", "A1", "vocabulary", "Виберіть картку з привітанням.", "Pick the greeting card.", null, ["Agua", "Hola", "Pan"], 1, "cards"),
+        new("mix-2", "A1", "vocabulary", "Яку картку ви показали б, щоб подякувати?", "Which card would you use to say thank you?", null, ["Gracias", "Adiós", "Perdón"], 0, "cards"),
+        new("mix-3", "A1", "grammar", "Оберіть правильну відповідь.", "Choose the correct answer.", "Yo ___ estudiante.", ["es", "son", "soy"], 2),
+        new("mix-4", "A2", "grammar", "Вставте пропущену форму gustar.", "Insert the missing form of gustar.", "A mí me ___ mucho los viajes.", [], -1, "gap", "gustan"),
+        new("mix-5", "B1", "grammar", "Вставте пропущену форму tener.", "Insert the missing form of tener.", "Espero que tú ___ un buen viaje.", [], -1, "gap", "tengas"),
+        new("mix-6", "B1", "writing", "Завершіть фразу іспанською та поясніть свою думку.", "Finish the phrase in Spanish and give a reason.", "Si pudiera viajar mañana, …", [], -1, "phrase"),
+        new("mix-7", "B2", "writing", "Друг хоче змінити роботу. Напишіть йому пораду іспанською та порівняйте два варіанти.", "A friend wants to change jobs. Write advice in Spanish and compare two options.", null, [], -1, "writing"),
+        new("mix-8", "C1", "writing", "Чи варто обмежити автомобільний рух у центрі міста? Сформулюйте позицію іспанською, розгляньте заперечення й запропонуйте компроміс.", "Should cities restrict cars downtown? Argue your position in Spanish, consider an objection and propose a compromise.", null, [], -1, "writing")
+    ];
 
     private static readonly IReadOnlyList<QuestionDef> SpanishAdaptiveBank =
     [
@@ -123,7 +136,7 @@ public sealed class PlacementPersistenceHandler(
             }
         }
 
-        var attempt = PlacementAttempt.Create(userId, lang, locale, totalPlannedQuestions: 8, nowUtc);
+        var attempt = PlacementAttempt.Create(userId, lang, locale, totalPlannedQuestions: MixedBank.Length, nowUtc);
         await repository.AddAsync(attempt, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
 
@@ -152,7 +165,8 @@ public sealed class PlacementPersistenceHandler(
             return (DomainFailure)new ConflictFailure(ContentErrorCodes.PlacementAlreadyCompleted, "Placement attempt is already completed.");
         }
 
-        var question = SpanishAdaptiveBank.FirstOrDefault(q =>
+        var bank = attempt.UsesMixedTest ? MixedBank : SpanishAdaptiveBank;
+        var question = bank.FirstOrDefault(q =>
             string.Equals(q.Id, request.QuestionId?.Trim(), StringComparison.OrdinalIgnoreCase));
         if (question is null)
         {
@@ -164,17 +178,36 @@ public sealed class PlacementPersistenceHandler(
             return MapDto(attempt);
         }
 
-        var isCorrect = request.SelectedOptionIndex == question.CorrectIndex;
-        var nextBand = ComputeNextAdaptiveBand(attempt.CurrentBand, isCorrect);
+        if (MapDto(attempt).NextQuestion?.Id != question.Id)
+            return (DomainFailure)ValidationFailure.ForField("questionId", "Answer the current question first.");
+
+        var text = request.ResponseText?.Trim();
+        var index = request.SelectedOptionIndex ?? -1;
+        var validAnswer = (request.Skipped, question.Options.Count > 0) switch
+        {
+            (true, _) => attempt.UsesMixedTest && index == -1 && string.IsNullOrEmpty(text),
+            (false, true) => index >= 0 && index < question.Options.Count && string.IsNullOrEmpty(text),
+            (false, false) => index == -1 && text is { Length: > 0 and <= 1200 }
+        };
+        if (!validAnswer)
+            return (DomainFailure)ValidationFailure.ForField("answer", "Provide a valid answer.");
+
+        var isCorrect = !request.Skipped && (question.Options.Count > 0
+            ? index == question.CorrectIndex
+            : string.Equals(text, question.Expected, StringComparison.OrdinalIgnoreCase));
+        var nextBand = attempt.UsesMixedTest
+            ? MixedBank[Math.Min(attempt.Answers.Count + 1, MixedBank.Length - 1)].LevelBand
+            : ComputeNextAdaptiveBand(attempt.CurrentBand, isCorrect);
 
         attempt.RecordAnswer(
             question.Id,
             question.LevelBand,
             question.Skill,
-            request.SelectedOptionIndex,
+            question.Options.Count > 0 ? index : -1,
             isCorrect,
             nextBand,
-            _timeProvider.GetUtcNow());
+            _timeProvider.GetUtcNow(),
+            question.Options.Count == 0 ? text : null);
 
         await repository.SaveChangesAsync(cancellationToken);
         return MapDto(attempt);
@@ -202,7 +235,11 @@ public sealed class PlacementPersistenceHandler(
             return MapDto(attempt);
         }
 
-        var answers = attempt.Answers.ToArray();
+        if (attempt.Status != PlacementAttemptStatus.InProgress || !MapDto(attempt).ReadyToFinish)
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.PlacementAlreadyCompleted, "Complete all questions before evaluation.");
+
+        var answers = attempt.Answers.Where(a => !attempt.UsesMixedTest ||
+            MixedBank.Any(q => q.Id == a.QuestionId && q.Kind is not ("phrase" or "writing"))).ToArray();
         var total = Math.Max(1, answers.Length);
         var correct = answers.Count(a => a.IsCorrect);
         var scorePercent = (int)Math.Round(correct * 100.0 / total);
@@ -256,6 +293,35 @@ public sealed class PlacementPersistenceHandler(
             ];
         }
 
+        if (attempt.UsesMixedTest)
+        {
+            var responses = MixedBank.Select(q =>
+            {
+                var answer = attempt.Answers.Single(a => a.QuestionId == q.Id);
+                return new PlacementEvidence(q.LevelBand, q.Kind, isEn ? q.PromptEn : q.PromptUk, q.Context,
+                    answer.ResponseText ?? (answer.SelectedOptionIndex >= 0 ? q.Options[answer.SelectedOptionIndex] : null),
+                    q.Options.Count > 0 ? q.Options[q.CorrectIndex] : q.Expected);
+            }).ToArray();
+            if (request?.SelfNote?.Length > 500)
+                return (DomainFailure)ValidationFailure.ForField("selfNote", "Maximum length is 500 characters.");
+            var evaluation = await assessor.AssessAsync(attempt, recommendedLevel, responses,
+                request?.SelfNote?.Trim(), cancellationToken);
+            if (evaluation.Value is DomainFailure failure)
+            {
+                if (failure.Value is not ConflictFailure)
+                {
+                    attempt.RetryAssessment();
+                    await repository.SaveChangesAsync(cancellationToken);
+                }
+                return failure;
+            }
+            var feedback = (PlacementFeedback)evaluation.Value;
+            recommendedLevel = feedback.RecommendedLevel;
+            summary = feedback.Summary;
+            strengths = feedback.Strengths;
+            focusAreas = feedback.FocusAreas;
+        }
+
         attempt.Complete(
             recommendedLevel,
             scorePercent,
@@ -292,7 +358,7 @@ public sealed class PlacementPersistenceHandler(
         AdaptivePlacementQuestionDto? nextQuestion = null;
         if (attempt.Status == PlacementAttemptStatus.InProgress && !readyToFinish)
         {
-            var nextDef = SelectNextQuestion(attempt.CurrentBand, answeredIds);
+            var nextDef = attempt.UsesMixedTest ? MixedBank.FirstOrDefault(q => !answeredIds.Contains(q.Id)) : SelectNextQuestion(attempt.CurrentBand, answeredIds);
             if (nextDef is not null)
             {
                 var isEn = string.Equals(attempt.InstructionLocale, "en", StringComparison.OrdinalIgnoreCase);
@@ -302,7 +368,7 @@ public sealed class PlacementPersistenceHandler(
                     nextDef.Skill,
                     isEn ? nextDef.PromptEn : nextDef.PromptUk,
                     nextDef.Context,
-                    nextDef.Options);
+                    nextDef.Options, nextDef.Kind, attempt.UsesMixedTest);
             }
             else
             {
@@ -332,7 +398,8 @@ public sealed class PlacementPersistenceHandler(
             focusAreas,
             breakdown,
             attempt.StartedAtUtc,
-            attempt.CompletedAtUtc);
+            attempt.CompletedAtUtc,
+            attempt.UsesMixedTest && attempt.Status == PlacementAttemptStatus.Completed);
     }
 
     private static QuestionDef? SelectNextQuestion(string currentBand, HashSet<string> answeredIds)
