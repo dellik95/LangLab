@@ -171,7 +171,7 @@ export class SpeechService {
 
   private async playNeuralAudio(text: string, language: string): Promise<boolean> {
     const voice = this.selectedVoiceId() || this.serverVoices()[0]?.id || '';
-    const cacheKey = `${voice}|${text}`;
+    const cacheKey = JSON.stringify([language.trim().toLowerCase(), voice, text]);
     const generation = ++this.playGeneration;
 
     try {
