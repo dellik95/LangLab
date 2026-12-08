@@ -53,15 +53,14 @@ public sealed record SpeechPrewarmResultDto(
     int Failed);
 
 /// <summary>
-/// Quota-free TTS synthesis service backed by a 2-tier content-addressed audio cache:
-/// L1 HybridCache (RAM) -> L2 SQL DB SpeechAudioAssets (keyed by SHA-256 of voice+text) -> L3 TTS Provider.
-/// Re-synthesizes ONLY when a word/phrase text changes (new hash).
+/// Resolves private, content-addressed MP3s and signs a fresh playback URL.
 /// </summary>
 public sealed class SpeechSynthesisService(
     IHttpClientFactory httpClientFactory,
     IOptions<SpeechOptions> options,
     HybridCache cache,
     ISpeechAudioCacheStore persistentStore,
+    ISpeechBlobStore blobs,
     ILanguageRegistryReader languageRegistry,
     ILogger<SpeechSynthesisService> logger)
 {
@@ -152,7 +151,7 @@ public sealed class SpeechSynthesisService(
         return new SpeechVoicesResponseDto(enabled, opts.Provider.ToString(), defaultVoice, voices);
     }
 
-    public async Task<byte[]?> SynthesizeAsync(
+    public async Task<SpeechPlaybackUrl?> SynthesizeAsync(
         SynthesizeSpeechRequest request,
         CancellationToken cancellationToken = default)
     {
@@ -183,58 +182,46 @@ public sealed class SpeechSynthesisService(
         var provider = opts.Provider.ToString();
         var legacyHash = ComputeContentHash(localeTag, voice, cleanedText);
         var contentHash = ProviderHash(provider, legacyHash);
-        var cacheKey = $"langlab:speech:mp3:{contentHash}";
+        var cacheKey = $"langlab:speech:blob:{contentHash}";
 
         var result = await cache.GetOrCreateAsync(
             cacheKey,
             async ct =>
             {
-                // L2 persistent DB lookup (survives restarts, zero TTS call if text unchanged)
-                var persisted = await persistentStore.FindByHashAsync(contentHash, legacyHash, provider, ct);
-                if (persisted is not null && persisted.AudioData.Length > 0)
-                {
-                    return persisted.AudioData;
-                }
-
                 await using var lease = await persistentStore.LockAsync(contentHash, ct);
-                persisted = await persistentStore.FindByHashAsync(contentHash, legacyHash, provider, ct);
-                if (persisted is not null) return persisted.AudioData;
-
-                // L3 synthesize via TTS provider only when text is new or changed
-                var synthesized = opts.Provider switch
+                var stored = await persistentStore.FindByHashAsync(contentHash, legacyHash, provider, ct);
+                var size = await blobs.FindSizeAsync(contentHash, ct);
+                if (size is null)
                 {
-                    SpeechProviderKind.OpenAiCompatible => await SynthesizeOpenAiCompatibleAsync(opts, voice, cleanedText, ct),
-                    SpeechProviderKind.AzureSpeech => await SynthesizeAzureAsync(opts, localeTag, voice, cleanedText, ct),
-                    _ => []
-                };
-
-                if (synthesized.Length > 0)
-                {
-                    await persistentStore.SaveAsync(
-                        new SaveSpeechAudioCommand(
-                            ContentHash: contentHash,
-                            Language: localeTag,
-                            Voice: voice,
-                            NormalizedText: cleanedText,
-                            ContentType: AudioMpegContentType,
-                            AudioData: synthesized,
-                            Provider: opts.Provider.ToString()),
-                        ct);
+                    var audio = stored?.AudioData;
+                    if (audio is not { Length: > 0 })
+                    {
+                        audio = opts.Provider switch
+                        {
+                            SpeechProviderKind.OpenAiCompatible => await SynthesizeOpenAiCompatibleAsync(opts, voice, cleanedText, ct),
+                            SpeechProviderKind.AzureSpeech => await SynthesizeAzureAsync(opts, localeTag, voice, cleanedText, ct),
+                            _ => []
+                        };
+                    }
+                    if (audio.Length == 0) return false;
+                    await blobs.UploadAsync(contentHash, audio, ct);
+                    size = audio.Length;
                 }
-
-                return synthesized;
+                if (stored is null || stored.AudioData.Length > 0 || stored.ContentHash != contentHash)
+                    await persistentStore.SaveAsync(new(contentHash, localeTag, voice, cleanedText,
+                        AudioMpegContentType, size.Value, provider, stored?.ContentHash), ct);
+                return true;
             },
             AudioCacheOptions,
             tags: [SpeechCacheTag],
             cancellationToken: cancellationToken);
 
-        // Never leave empty audio cached in L1 after a transient TTS provider failure.
-        if (result.Length == 0)
+        if (!result)
         {
             await cache.RemoveAsync(cacheKey, cancellationToken);
+            return null;
         }
-
-        return result;
+        return await blobs.GetPlaybackUrlAsync(contentHash, cancellationToken);
     }
 
     /// <summary>
@@ -288,8 +275,8 @@ public sealed class SpeechSynthesisService(
                 continue;
             }
 
-            var bytes = await SynthesizeAsync(new SynthesizeSpeechRequest(text, localeTag, voice), cancellationToken);
-            if (bytes is { Length: > 0 })
+            var playback = await SynthesizeAsync(new SynthesizeSpeechRequest(text, localeTag, voice), cancellationToken);
+            if (playback is not null)
             {
                 synthesized++;
             }
@@ -315,7 +302,7 @@ public sealed class SpeechSynthesisService(
         return await PrewarmTextsAsync(source.Texts, source.TargetLanguage, null, cancellationToken);
     }
 
-    public async Task<(byte[]? Audio, bool NotFound)> SynthesizeLexemeAsync(
+    public async Task<(SpeechPlaybackUrl? Audio, bool NotFound)> SynthesizeLexemeAsync(
         Guid lexemeId,
         string? requestedVoice = null,
         CancellationToken cancellationToken = default)
@@ -326,10 +313,10 @@ public sealed class SpeechSynthesisService(
             return (null, NotFound: true);
         }
 
-        var bytes = await SynthesizeAsync(
+        var playback = await SynthesizeAsync(
             new SynthesizeSpeechRequest(source.Text, source.TargetLanguage, requestedVoice),
             cancellationToken);
-        return (bytes, NotFound: false);
+        return (playback, NotFound: false);
     }
 
     private async Task<byte[]> SynthesizeOpenAiCompatibleAsync(
@@ -462,7 +449,6 @@ public sealed class SpeechSynthesisService(
     public static string ComputeContentHash(string voice, string cleanedText) =>
         ComputeContentHash("es-es", voice, cleanedText);
 
-    public static string ContentType => AudioMpegContentType;
 }
 
 public static class SpeechServiceCollectionExtensions
