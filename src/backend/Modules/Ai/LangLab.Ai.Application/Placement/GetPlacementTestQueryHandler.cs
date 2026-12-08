@@ -4,6 +4,6 @@ namespace LangLab.Ai.Application.Placement;
 
 public sealed class GetPlacementTestQueryHandler
 {
-    public PlacementTestDto Handle(string? targetLanguage, string? instructionLocale) =>
-        PlacementQuestionBank.BuildClientTest(targetLanguage, instructionLocale);
+    public Task<PlacementTestDto> HandleAsync(string? targetLanguage, string? instructionLocale) =>
+        Task.FromResult(PlacementQuestionBank.BuildClientTest(targetLanguage, instructionLocale));
 }

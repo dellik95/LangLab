@@ -20,7 +20,7 @@ public sealed class RoleplayTurnHandler(
     IAiTutorRepository tutorRepository,
     IClock clock)
 {
-    public async Task<Outcome<SendRoleplayMessageResponse>> SendMessageAsync(
+    public async Task<Outcome<SendRoleplayMessageResponse>> HandleAsync(
         Guid userId,
         Guid sessionId,
         SendRoleplayMessageRequest request,

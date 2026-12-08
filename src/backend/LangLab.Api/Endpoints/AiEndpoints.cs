@@ -92,7 +92,7 @@ public static partial class AiEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.TranslateAsync(userId, effectiveRequest, traceId, ct);
+            var outcome = await handler.HandleAsync(userId, effectiveRequest, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         }
 
@@ -164,7 +164,7 @@ public static partial class AiEndpoints
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.SubmitReportAsync(httpContext.GetRequiredUserId(), request, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{ReportsRoute}/{dto.Id}", dto));
         })
         .WithName("SubmitAiSafetyReport")

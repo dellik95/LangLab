@@ -158,7 +158,7 @@ public static class VocabularyEndpoints
             }
 
             httpContext.Response.Headers.CacheControl = "private, no-store";
-            var outcome = await handler.LookupAsync(userId, request, ResolveLocale(httpContext), ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
+            var outcome = await handler.HandleAsync(userId, request, ResolveLocale(httpContext), ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             if (outcome.Value is DomainFailure { Value: ValidationFailure { Code: LookupRequest.InvalidTermCode } invalid })
                 return Results.BadRequest(new { error = invalid.Message });
 

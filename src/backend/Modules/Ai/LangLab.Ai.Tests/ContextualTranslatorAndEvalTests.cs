@@ -82,7 +82,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
         var alice = Guid.NewGuid();
         var bob = Guid.NewGuid();
 
-        var ukToEs = await handler.Translate.TranslateAsync(
+        var ukToEs = await handler.Translate.HandleAsync(
             alice,
             new TranslateTextRequest("uk", "es", "Я зазвичай снідаю о 8-й годині, а потім йду на заняття.", "A1", RequestId: "t-1"),
             "trace-t-1");
@@ -92,7 +92,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
         Assert.NotEmpty(res1.Explanation);
         Assert.NotEmpty(res1.RelatedExpressions);
 
-        var esToUk = await handler.Translate.TranslateAsync(
+        var esToUk = await handler.Translate.HandleAsync(
             alice,
             new TranslateTextRequest("es", "uk", "Quiero reservar una habitación para dos personas del 10 al 15 de julio.", "A2", RequestId: "t-2"),
             "trace-t-2");
@@ -117,16 +117,16 @@ public sealed partial class ContextualTranslatorAndEvalTests
         var (handler, provider, db) = await CreateTranslatorAsync();
         var user = Guid.NewGuid();
         var request = new TranslateTextRequest("es", "en", "  café  ");
-        var first = Assert.IsType<TranslationResultDto>((await handler.Translate.TranslateAsync(user, request, "first")).Value);
+        var first = Assert.IsType<TranslationResultDto>((await handler.Translate.HandleAsync(user, request, "first")).Value);
         var config = await db.Set<LangLab.Ai.Domain.Entities.TranslationProviderSettings>().SingleAsync(p => p.Name == "AI");
         config.Enabled = false;
         await db.SaveChangesAsync();
-        var reused = Assert.IsType<TranslationResultDto>((await handler.Translate.TranslateAsync(user,
+        var reused = Assert.IsType<TranslationResultDto>((await handler.Translate.HandleAsync(user,
             request with { Text = "cafe\u0301", RequestId = "second" }, "second")).Value);
         Assert.Equal(first.EntryId, reused.EntryId);
         Assert.True(reused.FromIdempotentCache);
-        Assert.IsType<DomainFailure>((await handler.Translate.TranslateAsync(Guid.NewGuid(), request, "other")).Value);
-        Assert.IsType<DomainFailure>((await handler.Translate.TranslateAsync(user, request with { Context = "restaurant" }, "context")).Value);
+        Assert.IsType<DomainFailure>((await handler.Translate.HandleAsync(Guid.NewGuid(), request, "other")).Value);
+        Assert.IsType<DomainFailure>((await handler.Translate.HandleAsync(user, request with { Context = "restaurant" }, "context")).Value);
         Assert.Equal(1, provider.CallCount);
     }
 
@@ -135,8 +135,8 @@ public sealed partial class ContextualTranslatorAndEvalTests
     {
         var (handler, provider, db) = await CreateTranslatorAsync();
         var request = new TranslateTextRequest("en", "es", "Good morning", "A1");
-        var first = await handler.Translate.TranslateAsync(Guid.NewGuid(), request, "lesson", publishedLessonText: true);
-        var other = await handler.Translate.TranslateAsync(Guid.NewGuid(), request, "other");
+        var first = await handler.Translate.HandleAsync(Guid.NewGuid(), request, "lesson", publishedLessonText: true);
+        var other = await handler.Translate.HandleAsync(Guid.NewGuid(), request, "other");
         Assert.Equal(Assert.IsType<TranslationResultDto>(first.Value).EntryId, Assert.IsType<TranslationResultDto>(other.Value).EntryId);
         Assert.Equal(Guid.Empty, (await db.TranslationEntries.SingleAsync()).UserId);
         Assert.Equal(1, provider.CallCount);
@@ -148,11 +148,11 @@ public sealed partial class ContextualTranslatorAndEvalTests
         var (handler, provider, _) = await CreateTranslatorAsync();
         var userId = Guid.NewGuid();
 
-        var emptyRes = await handler.Translate.TranslateAsync(userId, new TranslateTextRequest("uk", "es", "   "), "trace-empty");
+        var emptyRes = await handler.Translate.HandleAsync(userId, new TranslateTextRequest("uk", "es", "   "), "trace-empty");
         var emptyFail = Assert.IsType<DomainFailure>(emptyRes.Value);
         Assert.Equal(AiErrorCodes.TextRequired, Assert.IsType<ValidationFailure>(emptyFail.Value).Code);
 
-        var badPairRes = await handler.Translate.TranslateAsync(userId, new TranslateTextRequest("uk", "fr", "Привіт"), "trace-pair");
+        var badPairRes = await handler.Translate.HandleAsync(userId, new TranslateTextRequest("uk", "fr", "Привіт"), "trace-pair");
         var pairFail = Assert.IsType<DomainFailure>(badPairRes.Value);
         Assert.Equal(AiErrorCodes.InvalidLanguagePair, Assert.IsType<ValidationFailure>(pairFail.Value).Code);
 
@@ -175,7 +175,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
 
         foreach (var item in dataset.Cases)
         {
-            var outcome = await handler.Translate.TranslateAsync(
+            var outcome = await handler.Translate.HandleAsync(
                 evalUserId,
                 new TranslateTextRequest(
                     item.SourceLanguage,

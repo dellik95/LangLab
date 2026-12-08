@@ -8,7 +8,7 @@ public sealed class TryCreateChallengeIfMfaEnabledCommandHandler(
     IMfaRepository repository,
     IClock clock) : IMfaChallengeIssuer
 {
-    public async Task<string?> TryCreateChallengeIfMfaEnabledAsync(Guid userId, bool rememberMe, CancellationToken ct)
+    public async Task<string?> HandleAsync(Guid userId, bool rememberMe, CancellationToken ct)
     {
         var cred = await repository.FindMfaCredentialAsync(userId, ct);
         if (cred is null || !cred.IsEnabled)
@@ -22,4 +22,7 @@ public sealed class TryCreateChallengeIfMfaEnabledCommandHandler(
         await repository.SaveChangesAsync(ct);
         return rawToken;
     }
+
+    Task<string?> IMfaChallengeIssuer.TryCreateChallengeIfMfaEnabledAsync(Guid userId, bool rememberMe, CancellationToken ct) =>
+        HandleAsync(userId, rememberMe, ct);
 }

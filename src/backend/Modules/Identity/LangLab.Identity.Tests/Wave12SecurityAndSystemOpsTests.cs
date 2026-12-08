@@ -148,12 +148,12 @@ public sealed class Wave12SecurityAndSystemOpsTests
         Assert.Equal(10, confirmed.RecoveryCodes.Count);
 
         // Recovery code works once, fails on second use
-        var challenge1 = await tryCreateChallengeIfMfaEnabledCommand.TryCreateChallengeIfMfaEnabledAsync(user.Id, false, CancellationToken.None);
+        var challenge1 = await tryCreateChallengeIfMfaEnabledCommand.HandleAsync(user.Id, false, CancellationToken.None);
         Assert.NotNull(challenge1);
         var okLogin = await verifyMfaLoginCommand.HandleAsync(new VerifyMfaLoginRequest(challenge1!, confirmed.RecoveryCodes[0]), "Edge", "127.0.0.1");
         Assert.IsType<AuthTokenPair>(okLogin.Value);
 
-        var challenge2 = await tryCreateChallengeIfMfaEnabledCommand.TryCreateChallengeIfMfaEnabledAsync(user.Id, false, CancellationToken.None);
+        var challenge2 = await tryCreateChallengeIfMfaEnabledCommand.HandleAsync(user.Id, false, CancellationToken.None);
         var reuseRecovery = await verifyMfaLoginCommand.HandleAsync(new VerifyMfaLoginRequest(challenge2!, confirmed.RecoveryCodes[0]), "Edge", "127.0.0.1");
         Assert.IsType<DomainFailure>(reuseRecovery.Value);
 

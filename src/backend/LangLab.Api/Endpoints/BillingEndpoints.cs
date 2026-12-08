@@ -30,7 +30,7 @@ public static class BillingEndpoints
 
     public static IEndpointRouteBuilder MapBillingEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapGet(StatusRoute, (GetBillingStatusQueryHandler handler) => Results.Ok(handler.Handle()))
+        app.MapGet(StatusRoute, async (GetBillingStatusQueryHandler handler) => Results.Ok(await handler.HandleAsync()))
         .AllowAnonymous()
         .WithName("GetBillingStatus")
         .WithTags(ApiTags.Billing);
@@ -108,7 +108,7 @@ public static class BillingEndpoints
             var rawPayload = await reader.ReadToEndAsync(ct);
             var sig = request.Headers["Stripe-Signature"].FirstOrDefault();
 
-            var outcome = await handler.HandleWebhookAsync(provider, rawPayload, sig, ct);
+            var outcome = await handler.HandleAsync(provider, rawPayload, sig, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .AllowAnonymous()
