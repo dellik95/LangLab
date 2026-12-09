@@ -9,7 +9,7 @@ import { AdminCoursesApiService } from './admin-courses-api.service';
   selector: 'll-admin-lesson-preview-page',
   imports: [LessonReader, RouterLink, TranslatePipe, UiIcon, UiLessonHandbook, UiStateBox],
   template: `
-    <section class="space-y-6 max-w-5xl">
+    <section class="space-y-6">
       @if (lesson(); as item) {
         <nav aria-label="Breadcrumb" class="flex items-center justify-between gap-3 text-sm text-[var(--color-text-secondary)]">
           <a
