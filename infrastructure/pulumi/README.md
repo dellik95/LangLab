@@ -19,15 +19,23 @@ Provisions LangLab `dev`, `staging`, and `prod` cloud resources in **Azure `west
 
 ## Included Components
 
-- `components/data-protection.ts` — SQL PITR backup retention (`7d` staging / `35d` prod, `12h` diff -> `RPO <= 1h`), SQL LTR (`4w`/`3m` in prod), Storage soft-delete + versioning, least-privilege Managed Identity RBAC (`Key Vault Secrets User`, `Storage Blob Data Contributor`, optional `AcrPull`), and `CanNotDelete` resource locks in `prod`.
-- `components/monitoring/index.ts` — Shared Azure Monitor Action Group + 4 SLO alerts (`5xx > 1% / 5m`, `p95 > 1000ms / 5m`, `/health/ready` fail `> 2m`, background email/outbox/retention errors) wired for both `staging` and `prod`.
+- `src/LangLab.Infrastructure.BuildingBlocks/DataProtection.cs` — SQL PITR backup retention (`7d` staging / `35d` prod, `12h` diff -> `RPO <= 1h`), SQL LTR (`4w`/`3m` in prod), Storage soft-delete + versioning, least-privilege Managed Identity RBAC (`Key Vault Secrets User`, `Storage Blob Data Contributor`, optional `AcrPull`), and `CanNotDelete` resource locks in `prod`.
+- `src/LangLab.Infrastructure.BuildingBlocks/Monitoring.cs` — Shared Azure Monitor Action Group + 4 SLO alerts (`5xx > 1% / 5m`, `p95 > 1000ms / 5m`, `/health/ready` fail `> 2m`, background email/outbox/retention errors) wired for both `staging` and `prod`.
+
+## Solution
+
+- `App` is the Pulumi entry point.
+- `Core` composes the Azure infrastructure and exports stack outputs.
+- `Shared` reads typed stack settings.
+- `BuildingBlocks` defines the data protection and monitoring components.
+
+The .NET program uses the existing `langlab-azure` project, stack YAML files, Azure Blob backend and Azure Native provider version. Before the first update of an existing stack, preview it against the current checkpoint and confirm the plan has no unexpected replacements or deletions.
 
 ## Usage
 
 ```bash
 cd infrastructure/pulumi
-npm install
-npm run typecheck
+dotnet build LangLab.Infrastructure.slnx
 
 # Staging (Free-Tier defaults, Redis OFF, ACR OFF)
 pulumi stack select staging
