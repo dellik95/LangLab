@@ -1,0 +1,111 @@
+@if (errorMessage(); as message) { <ll-alert tone="error" [message]="message" /> }
+<form class="space-y-4" (submit)="onSubmit($event)" novalidate>
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="text-lg font-semibold">
+      {{ (editingCourse() ? 'admin.editCourse' : 'admin.newCourse') | t }}
+    </h2>
+    <ll-button variant="ghost" size="sm" (clicked)="cancelled.emit()">
+      {{ 'common.close' | t }}
+    </ll-button>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <ll-field [label]="'admin.courseTitle' | t" fieldId="course-title" [required]="true">
+      <ll-input
+        inputId="course-title"
+        [value]="formModel().title"
+        (valueChange)="updateField('title', $event)"
+      />
+    </ll-field>
+
+    <ll-field [label]="'admin.courseCoverUrl' | t" fieldId="course-cover">
+      <ll-input inputId="course-cover" [value]="formModel().coverUrl" (valueChange)="updateField('coverUrl', $event)" />
+    </ll-field>
+
+    <ll-field [label]="'admin.courseSlug' | t" fieldId="course-slug" [required]="true">
+      <ll-input
+        inputId="course-slug"
+        [readonly]="editingCourse() !== null"
+        [value]="formModel().slug"
+        (valueChange)="updateField('slug', $event)"
+      />
+    </ll-field>
+
+    <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="course-lang" [required]="true">
+      <ll-select
+        inputId="course-lang"
+        [disabled]="editingCourse() !== null"
+        [options]="languageSelectOptions()"
+        [value]="formModel().targetLanguage"
+        (valueChange)="updateField('targetLanguage', $event)"
+      />
+    </ll-field>
+
+    <ll-field [label]="'admin.courseLevel' | t" fieldId="course-level" [required]="true">
+      <ll-select
+        inputId="course-level"
+        [options]="levelSelectOptions"
+        [value]="formModel().levelCode"
+        (valueChange)="updateField('levelCode', $event)"
+      />
+    </ll-field>
+
+    <ll-field [label]="'admin.courseInstructionLocale' | t" fieldId="course-instruction">
+      <ll-select
+        inputId="course-instruction"
+        [options]="instructionLocaleOptions"
+        [value]="formModel().instructionLocale"
+        (valueChange)="updateField('instructionLocale', $event)"
+      />
+    </ll-field>
+
+    <ll-field
+      [label]="'admin.courseProgram' | t"
+      [hint]="'admin.courseProgramHint' | t"
+      fieldId="course-program"
+    >
+      <ll-input
+        inputId="course-program"
+        [value]="formModel().program"
+        [placeholder]="'admin.courseProgramPlaceholder' | t"
+        (valueChange)="updateField('program', $event)"
+      />
+    </ll-field>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-1.5">
+    @for (preset of programPresets; track preset) {
+      <button
+        type="button"
+        (click)="updateField('program', preset)"
+        class="rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
+        [class.border-[var(--color-primary)]]="formModel().program === preset"
+        [class.bg-[var(--color-primary-soft)]]="formModel().program === preset"
+        [class.text-[var(--color-primary-on-soft)]]="formModel().program === preset"
+        [class.border-[var(--color-border)]]="formModel().program !== preset"
+        [class.bg-[var(--color-surface-canvas)]]="formModel().program !== preset"
+        [class.text-[var(--color-text-secondary)]]="formModel().program !== preset"
+      >
+        {{ preset }}
+      </button>
+    }
+  </div>
+
+  <ll-field [label]="'admin.courseSummary' | t" fieldId="course-summary">
+    <ll-textarea
+      inputId="course-summary"
+      [rows]="3"
+      [value]="formModel().summary"
+      (valueChange)="updateField('summary', $event)"
+    />
+  </ll-field>
+
+  <div class="flex justify-end gap-2">
+    <ll-button variant="secondary" (clicked)="cancelled.emit()">
+      {{ 'common.cancel' | t }}
+    </ll-button>
+    <ll-button type="submit" variant="primary" [loading]="saving()">
+      {{ 'common.save' | t }}
+    </ll-button>
+  </div>
+</form>

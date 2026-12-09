@@ -44,7 +44,7 @@
     />
   </div>
 
-  <ll-data-table
+  <ll-data-table class="admin-data-table"
     [caption]="'admin.usersTitle' | t"
     [loading]="usersResource.isLoading()"
     [empty]="!usersResource.isLoading() && items().length === 0"
@@ -67,7 +67,7 @@
     <ng-container tableBody>
       @for (user of items(); track user.id) {
         <tr class="hover:bg-[var(--color-surface-canvas)]/70">
-          <td class="px-4 py-3">
+          <td [attr.data-label]="'auth.displayNameLabel' | t" class="px-4 py-3">
             <div class="flex items-center gap-3">
               <ll-user-avatar [name]="user.displayName" size="sm" />
               <div class="min-w-0">
@@ -76,12 +76,12 @@
               </div>
             </div>
           </td>
-          <td class="px-4 py-3">
+          <td [attr.data-label]="'admin.roleColumn' | t" class="px-4 py-3">
             <ll-badge [tone]="user.role === 'Administrator' ? 'primary' : 'neutral'">
               {{ user.role === 'Administrator' ? ('admin.roleAdmin' | t) : ('admin.roleStudent' | t) }}
             </ll-badge>
           </td>
-          <td class="px-4 py-3">
+          <td [attr.data-label]="'admin.planColumn' | t" class="px-4 py-3">
             <div class="w-32">
               <ll-select
                 size="sm"
@@ -93,12 +93,12 @@
               />
             </div>
           </td>
-          <td class="px-4 py-3">
+          <td [attr.data-label]="'common.status' | t" class="px-4 py-3">
             <ll-badge [tone]="statusTone(user.status)" [dot]="true">
               {{ statusLabelKey(user.status) | t }}
             </ll-badge>
           </td>
-          <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+          <td [attr.data-label]="'common.actions' | t" class="px-4 py-3 text-right space-x-2">
             <a
               [routerLink]="['/admin/users', user.id]"
               class="inline-flex items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
