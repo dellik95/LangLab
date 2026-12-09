@@ -1,0 +1,291 @@
+{
+  "place": "Barcelona, España",
+  "estimatedMinutes": 20,
+  "xpReward": 70,
+  "objectives": [
+    "Безпомилково відрізняти por (причина, обмін, маршрут, тривалість) від para (мета, адресат, дедлайн)",
+    "Запам’ятати найуживаніші сталі вирази з por і para",
+    "Уникати класичної помилки «gracias para» та «estudio por viajar»"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Логіка двох стрілок: POR (назад / крізь) vs PARA (вперед)",
+      "notes": [
+        "PARA завжди дивиться ВПЕРЕД — до мети, кінцевого пункту, отримувача або дедлайну: «Estudio para hablar con fluidez», «Este regalo es para ti», «El informe es para el viernes».",
+        "POR пояснює причину (що підштовхнуло), маршрут (крізь яке місце), спосіб зв’язку, обмін (ціна) та тривалість: «Gracias por tu ayuda», «Paseamos por el Barrio Gótico», «Lo compré por 20 euros»."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Пастка №1: «Trabajo por ti» vs «Trabajo para ti»",
+        "body": "«Trabajo PARA ti» = ти мій роботодавець/клієнт. «Trabajo POR ti» = я сьогодні вийшов на зміну ЗАМІСТЬ тебе! Один прийменник — зовсім інший зміст."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Значення",
+            "POR",
+            "PARA"
+          ],
+          "rows": [
+            [
+              "Причина vs Мета",
+              "No salimos por la lluvia. (через дощ)",
+              "Salimos para comprar pan. (щоб купити)"
+            ],
+            [
+              "Маршрут vs Пункт призначення",
+              "Caminamos por la Rambla. (вздовж/по)",
+              "El tren sale para Madrid. (у напрямку)"
+            ],
+            [
+              "Обмін / Ціна vs Отримувач",
+              "Pagué 15 euros por el libro.",
+              "Compré este libro para mi hermana."
+            ],
+            [
+              "Тривалість / Частина доби vs Дедлайн",
+              "Estudio por la mañana / por dos horas.",
+              "La tarea es para mañana."
+            ],
+            [
+              "Засіб зв’язку vs Особиста думка",
+              "Te escribo por WhatsApp.",
+              "Para mí, el español es fascinante."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Muchas gracias por tu paciencia.",
+          "Дуже дякую за твоє терпіння.",
+          "му́час ґра́сйас пор ту пасйе́нсйа",
+          "ˈmutʃas ˈɣɾaθjas poɾ tu paˈθjenθja"
+        ],
+        [
+          "Estudio español para mudarme a Barcelona.",
+          "Я вчу іспанську, щоб переїхати до Барселони.",
+          "есту́дйо еспаньо́л па́ра муда́рме а барсело́на",
+          "esˈtuðjo espaˈɲol ˈpaɾa muˈðaɾme a βaɾθeˈlona"
+        ],
+        [
+          "Te llamo por teléfono por la tarde.",
+          "Я зателефоную тобі по телефону ввечері.",
+          "те лья́мо пор теле́фоно пор ла та́рде",
+          "te ˈʎamo poɾ teˈlefono poɾ la ˈtaɾðe"
+        ],
+        [
+          "Para mí, este proyecto es una prioridad.",
+          "На мою думку, цей проєкт — пріоритет.",
+          "па́ра мі е́сте проє́кто ес у́на прйоріда́д",
+          "ˈpaɾa mi ˈeste pɾoˈʝekto es ˈuna pɾjoɾiˈðað"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог у коворкінгу Барселони",
+      "notes": [
+        "Зверни увагу, як колеги природно поєднують por (причина, канал, подяка) та para (дедлайн, адресат, мета)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marc",
+          "target": "Oye, ¿este documento es para el cliente de Valencia?",
+          "translation": "Слухай, цей документ для клієнта з Валенсії?",
+          "note": "para = отримувач"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Sí, y lo necesito listo para el jueves por la tarde.",
+          "translation": "Так, і він потрібен готовим на четвер по обіді.",
+          "note": "para el jueves (дедлайн) + por la tarde (час доби)"
+        },
+        {
+          "speaker": "Marc",
+          "target": "Perfecto. Te lo envío por correo en cuanto termine.",
+          "translation": "Чудово. Надішлю тобі поштою, щойно закінчу.",
+          "note": "por correo = засіб зв’язку"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Mil gracias por ayudarme tan rápido! ¿Vamos luego a pasear por el puerto?",
+          "translation": "Тисяча подяк за таку швидку допомогу! Підемо потім прогулятися біля порту?",
+          "note": "gracias por + pasear por (маршрут)"
+        },
+        {
+          "speaker": "Marc",
+          "target": "¡Claro! Para mí es el mejor plan para desconectar.",
+          "translation": "Звісно! Як на мене, це найкращий план, щоб перезавантажитись.",
+          "note": "para mí (думка) + para + інфінітив (мета)"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "gracias por",
+      "por favor",
+      "por supuesto",
+      "por fin",
+      "por la mañana",
+      "para mí",
+      "para siempre",
+      "para el lunes",
+      "por correo",
+      "por el centro"
+    ],
+    "gaps": [
+      {
+        "prompt": "Gracias ___ invitarme a tu fiesta. (подяка)",
+        "solution": "por"
+      },
+      {
+        "prompt": "Este regalo es ___ mi madre. (отримувач)",
+        "solution": "para"
+      },
+      {
+        "prompt": "Estudio español ___ encontrar un trabajo internacional. (мета)",
+        "solution": "para"
+      },
+      {
+        "prompt": "Caminamos ___ las calles estrechas del casco antiguo. (маршрут)",
+        "solution": "por"
+      },
+      {
+        "prompt": "Necesito el informe ___ el viernes a mediodía. (дедлайн)",
+        "solution": "para"
+      },
+      {
+        "prompt": "Compré estos zapatos ___ cincuenta euros. (обмін/ціна)",
+        "solution": "por"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Дякую за твою допомогу!",
+        "solution": "Gracias por tu ayuda."
+      },
+      {
+        "prompt": "Цей лист для тебе.",
+        "solution": "Esta carta es para ti."
+      },
+      {
+        "prompt": "Я вчу іспанську, щоб подорожувати.",
+        "solution": "Estudio español para viajar."
+      },
+      {
+        "prompt": "На мою думку, це чудова ідея.",
+        "solution": "Para mí, es una gran idea."
+      },
+      {
+        "prompt": "Напиши мені через електронну пошту.",
+        "solution": "Escríbeme por correo electrónico."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Сталі вирази з POR і PARA",
+      "items": [
+        {
+          "term": "por supuesto / por fin",
+          "meaning": "звісно / нарешті"
+        },
+        {
+          "term": "por ejemplo / por eso",
+          "meaning": "наприклад / тому (через це)"
+        },
+        {
+          "term": "gracias por",
+          "meaning": "дякую за (завжди por!)"
+        },
+        {
+          "term": "para mí",
+          "meaning": "на мою думку / для мене"
+        },
+        {
+          "term": "para + інфінітив",
+          "meaning": "для того, щоб..."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильний варіант: «Gracias ___ todo»:",
+      "options": [
+        "para",
+        "por",
+        "de",
+        "en"
+      ],
+      "answer": 1,
+      "why": "Після gracias завжди вживається прийменник por."
+    },
+    {
+      "prompt": "Доповни речення про дедлайн: «El proyecto es ___ el lunes»:",
+      "options": [
+        "por",
+        "para",
+        "desde",
+        "con"
+      ],
+      "answer": 1,
+      "why": "Кінцевий термін (дедлайн) завжди передаємо через para."
+    },
+    {
+      "prompt": "Як сказати «Я надішлю файл електронною поштою»?",
+      "options": [
+        "Envío el archivo para correo.",
+        "Envío el archivo por correo.",
+        "Envío el archivo en para correo.",
+        "Envío el archivo a correo."
+      ],
+      "answer": 1,
+      "why": "Канал зв’язку та спосіб передачі вживаються з por."
+    },
+    {
+      "prompt": "Доповни: «Ahorro dinero ___ comprar un billete a Madrid»:",
+      "options": [
+        "por",
+        "para",
+        "sin",
+        "hacia"
+      ],
+      "answer": 1,
+      "why": "Перед інфінітивом для позначення мети завжди стоїть para."
+    },
+    {
+      "prompt": "Що означає «por fin»?",
+      "options": [
+        "наприклад",
+        "нарешті",
+        "звісно",
+        "до речі"
+      ],
+      "answer": 1,
+      "why": "Por fin означає «нарешті!»."
+    },
+    {
+      "prompt": "У якому реченні використано «por» через обмін/ціну?",
+      "options": [
+        "Es para ti.",
+        "Lo cambié por otro libro.",
+        "Salimos para Valencia.",
+        "Es fácil para mí."
+      ],
+      "answer": 1,
+      "why": "Обмін однієї речі на іншу або оплата суми передається через por."
+    }
+  ],
+  "mission": {
+    "title": "Робоче повідомлення з por та para",
+    "prompt": "Напиши короткий лист колезі (5–6 речень): подякуй за допомогу (por), вкажи дедлайн проєкту (para), поясни, навіщо ви це робите (para + інф.), і запропонуй зв’язатися телефоном чи поштою (por).",
+    "criteria": [
+      "Використано щонайменше по 3 правильні випадки por та para.",
+      "Додано щонайменше один сталий вираз (por supuesto / para mí / por eso)."
+    ]
+  }
+}

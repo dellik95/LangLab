@@ -1,0 +1,161 @@
+<div class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row ll-cabinet-canvas text-[var(--color-text-primary)]">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-xl focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
+  >
+    {{ 'common.skipToContent' | t }}
+  </a>
+
+  <!-- Sticky Frosted Mobile Top Header (< lg) -->
+  <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-[var(--color-border)] ll-frosted-bar px-3.5 sm:px-5 h-16 shrink-0 shadow-[0_2px_12px_-4px_rgba(20,19,42,0.08)]">
+    <ll-brand-logo [link]="brandLink()" [subtitle]="brandSubtitle()" size="sm" (navigated)="closeDrawer()" />
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <ng-content select="[mobileTopBarExtra]" />
+      <ll-theme-switcher />
+      <ll-locale-switcher class="hidden min-[400px]:block" />
+      <button
+        type="button"
+        [attr.aria-expanded]="drawerOpen()"
+        aria-controls="app-sidebar-nav"
+        [attr.aria-label]="'nav.menu' | t"
+        (click)="toggleDrawer()"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-text-primary)] shadow-xs hover:border-[var(--color-primary)]/45 hover:bg-[var(--color-primary-soft)]/60 active:scale-95 transition-all cursor-pointer"
+      >
+        <ll-icon [name]="drawerOpen() ? 'x' : 'menu'" [size]="19" />
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Backdrop Scrim -->
+  @if (drawerOpen()) {
+    <div
+      class="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-[2px] lg:hidden transition-opacity"
+      aria-hidden="true"
+      (click)="closeDrawer()"
+    ></div>
+  }
+
+  <!-- Unified Sidebar (Slide-Over Drawer on < lg, Pinned Elevated Rail on lg+) -->
+  <aside
+    id="app-sidebar-nav"
+    class="fixed inset-y-0 left-0 z-50 w-[284px] max-w-[86vw] h-full overflow-y-auto shrink-0 border-r border-[var(--color-border)] p-4 flex flex-col justify-between gap-4 transition-transform duration-200 ease-out shadow-2xl lg:shadow-none lg:static lg:z-auto lg:w-[264px] lg:h-screen lg:translate-x-0 lg:visible lg:pointer-events-auto"
+    [class.bg-[var(--color-admin-sidebar)]]="sidebarTone() === 'admin'"
+    [class.bg-[var(--color-surface-card)]]="sidebarTone() !== 'admin'"
+    [class.translate-x-0]="drawerOpen()"
+    [class.-translate-x-full]="!drawerOpen()"
+    [class.visible]="drawerOpen()"
+    [class.invisible]="!drawerOpen()"
+    [class.pointer-events-none]="!drawerOpen()"
+  >
+    <div class="space-y-5">
+      <!-- Brand Header inside Sidebar -->
+      <div class="flex items-center justify-between gap-2 px-1.5 pt-1">
+        <ll-brand-logo [link]="brandLink()" [subtitle]="brandSubtitle()" (navigated)="closeDrawer()" />
+        <button
+          type="button"
+          (click)="closeDrawer()"
+          [attr.aria-label]="'common.close' | t"
+          class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] cursor-pointer"
+        >
+          <ll-icon name="x" [size]="17" />
+        </button>
+      </div>
+
+      <ll-locale-switcher class="block min-[400px]:hidden" />
+
+      <!-- Primary Navigation Slot -->
+      <nav [attr.aria-label]="navAriaLabel()" class="space-y-4" (click)="closeDrawer()">
+        <ng-content select="[sidebarNav]" />
+      </nav>
+    </div>
+
+    <div class="space-y-3 pt-2">
+      <div (click)="closeDrawer()">
+        <ng-content select="[sidebarExtra]" />
+      </div>
+
+      <!-- Tactile User Profile Card + Back Link + Logout Footer -->
+      <div class="pt-3 border-t border-[var(--color-border)] space-y-2">
+        @if (sessionStore.user(); as currentUser) {
+          <a
+            routerLink="/app/profile"
+            routerLinkActive="!bg-[var(--color-primary-soft)] !border-[var(--color-primary)]/25"
+            (click)="closeDrawer()"
+            class="group flex items-center gap-2.5 px-2.5 py-2 rounded-xl border border-[var(--color-border)]/70 bg-[var(--color-surface-canvas)]/70 hover:bg-[var(--color-primary-soft)]/70 hover:border-[var(--color-primary)]/25 transition-all"
+          >
+            <ll-user-avatar [name]="currentUser.displayName" size="sm" />
+            <div class="min-w-0 flex-1 leading-tight">
+              <p class="text-xs font-extrabold truncate text-[var(--color-text-primary)]">
+                {{ currentUser.displayName }}
+              </p>
+              <p class="text-[11px] text-[var(--color-text-secondary)] truncate mt-0.5">
+                {{ profileSubtitle() || currentUser.email }}
+              </p>
+            </div>
+            <ll-icon
+              name="chevron-right"
+              [size]="14"
+              class="shrink-0 text-[var(--color-text-secondary)] group-hover:translate-x-0.5 transition-transform"
+            />
+          </a>
+        }
+
+        @if (backLinkTo(); as backTo) {
+          <ll-link [to]="backTo" variant="secondary" size="sm" [fullWidth]="true" (navigated)="closeDrawer()">
+            <ll-icon name="chevron-left" [size]="14" />
+            <span>{{ backLinkLabel() }}</span>
+          </ll-link>
+        }
+
+        @if (sessionStore.isAuthenticated()) {
+          <button
+            type="button"
+            (click)="logout()"
+            class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-danger-soft)] hover:text-[var(--color-danger)] hover:border-transparent active:scale-[0.98] cursor-pointer transition-all"
+          >
+            <ll-icon name="log-out" [size]="14" />
+            <span>{{ 'nav.logout' | t }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace with Pinned Frosted Top Bar & Independently Scrollable Content -->
+  <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-hidden">
+    <header class="hidden lg:flex items-center justify-between gap-4 h-16 shrink-0 px-8 border-b border-[var(--color-border)] ll-frosted-bar z-20">
+      <div class="flex-1 min-w-0 max-w-md">
+        <ng-content select="[topBarLeft]" />
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <ng-content select="[topBarExtra]" />
+        <ll-theme-switcher />
+        <ll-locale-switcher />
+      </div>
+    </header>
+
+    <main id="main-content" class="min-w-0 flex-1 lg:overflow-y-auto">
+      <div
+        class="p-4 sm:p-6 lg:p-8 w-full min-w-0"
+        [class.max-w-6xl]="sidebarTone() !== 'admin'"
+        [class.mx-auto]="sidebarTone() !== 'admin'"
+        [class.pb-24]="hasMobileBottomNav()"
+        [class.lg:pb-10]="hasMobileBottomNav()"
+      >
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+
+  <!-- Optional Persistent Mobile Bottom Tab Bar (< lg) -->
+  @if (hasMobileBottomNav()) {
+    <nav
+      [attr.aria-label]="'nav.mobileNavAriaLabel' | t"
+      class="lg:hidden fixed bottom-0 inset-x-0 z-30 ll-frosted-bar border-t border-[var(--color-border)] shadow-[0_-8px_28px_-10px_rgba(20,19,42,0.16)] pb-safe"
+    >
+      <ng-content select="[mobileBottomNav]" />
+    </nav>
+  }
+</div>

@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  infrastructure:
+    name: Pulumi (.NET 11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet build infrastructure/pulumi/LangLab.Infrastructure.slnx --configuration Release
+
+  backend:
+    name: Backend (.NET 11) + Migrations
+    runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "LangLab_CiPassword1!"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P LangLab_CiPassword1! -C -Q 'SELECT 1'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Restore backend dependencies
+        run: dotnet restore src/backend/LangLab.slnx
+
+      - name: Build solution (Release, warnings as errors)
+        run: dotnet build src/backend/LangLab.slnx --configuration Release --no-restore
+
+      - name: Run unit, contract, and architecture tests
+        run: >-
+          dotnet test src/backend/LangLab.slnx
+          --configuration Release
+          --no-build
+          --filter "FullyQualifiedName!~MigrationsIntegrationTests"
+          --logger "trx;LogFileName=backend-tests.trx"
+
+      - name: Apply EF Core migrations and verify admin bootstrap on SQL Server
+        env:
+          ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=LangLabCi;User Id=sa;Password=LangLab_CiPassword1!;TrustServerCertificate=True;Encrypt=False"
+          BootstrapAdmin__Email: "admin@langlab.eu"
+          BootstrapAdmin__Password: "CiAdminPassword123!"
+          BootstrapAdmin__DisplayName: "LangLab CI Admin"
+        run: dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release --no-build
+
+      - name: Upload backend test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-test-results
+          path: "**/TestResults/*.trx"
+          if-no-files-found: ignore
+
+  frontend:
+    name: Frontend (Angular 22.3) + i18n
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/frontend/langlab-web
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/frontend/langlab-web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify UK/EN i18n key parity
+        run: npm run i18n:check
+
+      - name: Production build
+        run: npm run build
+
+      - name: Run unit tests (Vitest)
+        run: npm test -- --watch=false
+
+  docker-build:
+    name: Verify Docker image (API + SPA monolith)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build unified App image (ASP.NET Core + Angular wwwroot)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: src/backend/LangLab.Api/Dockerfile
+          push: false
+          tags: langlab-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

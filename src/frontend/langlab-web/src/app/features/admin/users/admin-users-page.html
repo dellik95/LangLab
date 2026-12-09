@@ -1,0 +1,135 @@
+<section class="space-y-6">
+  <ll-page-header [title]="'admin.usersTitle' | t">
+    <ll-icon headerIcon name="users" [size]="22" />
+  </ll-page-header>
+
+  <!-- 4 User KPI Cards -->
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ll-stat-card [value]="totalUsersCount()" [label]="'nav.adminUsers' | t" tone="primary">
+      <ll-icon statIcon name="users" [size]="18" />
+    </ll-stat-card>
+    <ll-stat-card [value]="activeCount()" [label]="'admin.userActive' | t" tone="success">
+      <ll-icon statIcon name="check" [size]="18" />
+    </ll-stat-card>
+    <ll-stat-card [value]="pendingCount()" [label]="'admin.userPending' | t" tone="warm">
+      <ll-icon statIcon name="clock" [size]="18" />
+    </ll-stat-card>
+    <ll-stat-card [value]="adminCount()" [label]="'admin.roleAdmin' | t" tone="rose">
+      <ll-icon statIcon name="shield" [size]="18" />
+    </ll-stat-card>
+  </div>
+
+  @if (errorMessage()) {
+    <ll-alert tone="error" [message]="errorMessage()!" [traceId]="traceId()" />
+  }
+
+  <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+    <div class="w-full md:max-w-sm">
+      <ll-input
+        type="search"
+        icon="search"
+        [clearable]="true"
+        [value]="searchText()"
+        (valueChange)="onSearchChange($event)"
+        [placeholder]="'admin.usersSearchPlaceholder' | t"
+        [ariaLabel]="'admin.usersSearchPlaceholder' | t"
+      />
+    </div>
+
+    <ll-pill-filter
+      [ariaLabel]="'common.status' | t"
+      [options]="statusOptions()"
+      [selected]="statusFilter()"
+      (selectedChange)="onStatusChange($event)"
+    />
+  </div>
+
+  <ll-data-table class="admin-data-table"
+    [caption]="'admin.usersTitle' | t"
+    [loading]="usersResource.isLoading()"
+    [empty]="!usersResource.isLoading() && items().length === 0"
+    [loadingLabel]="'common.loading' | t"
+    [emptyTitle]="'common.noResults' | t"
+    [page]="page()"
+    [totalPages]="totalPages()"
+    [prevLabel]="'common.back' | t"
+    [nextLabel]="'common.next' | t"
+    (pageChange)="onPageChange($event)"
+  >
+    <tr tableHeader>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'auth.displayNameLabel' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.roleColumn' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'admin.planColumn' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold">{{ 'common.status' | t }}</th>
+      <th scope="col" class="px-4 py-3 font-semibold text-right">{{ 'common.actions' | t }}</th>
+    </tr>
+
+    <ng-container tableBody>
+      @for (user of items(); track user.id) {
+        <tr class="hover:bg-[var(--color-surface-canvas)]/70">
+          <td [attr.data-label]="'auth.displayNameLabel' | t" class="px-4 py-3">
+            <div class="flex items-center gap-3">
+              <ll-user-avatar [name]="user.displayName" size="sm" />
+              <div class="min-w-0">
+                <div class="font-semibold text-[var(--color-text-primary)] truncate">{{ user.displayName }}</div>
+                <div class="text-xs text-[var(--color-text-secondary)] truncate">{{ user.email }}</div>
+              </div>
+            </div>
+          </td>
+          <td [attr.data-label]="'admin.roleColumn' | t" class="px-4 py-3">
+            <ll-badge [tone]="user.role === 'Administrator' ? 'primary' : 'neutral'">
+              {{ user.role === 'Administrator' ? ('admin.roleAdmin' | t) : ('admin.roleStudent' | t) }}
+            </ll-badge>
+          </td>
+          <td [attr.data-label]="'admin.planColumn' | t" class="px-4 py-3">
+            <div class="w-32">
+              <ll-select
+                size="sm"
+                [options]="planOptions"
+                [value]="user.planCode ?? 'free'"
+                (valueChange)="onPlanValueChange(user, $event)"
+                [disabled]="saving()"
+                [ariaLabel]="('admin.planColumn' | t) + ': ' + user.displayName"
+              />
+            </div>
+          </td>
+          <td [attr.data-label]="'common.status' | t" class="px-4 py-3">
+            <ll-badge [tone]="statusTone(user.status)" [dot]="true">
+              {{ statusLabelKey(user.status) | t }}
+            </ll-badge>
+          </td>
+          <td [attr.data-label]="'common.actions' | t" class="px-4 py-3 text-right space-x-2">
+            <a
+              [routerLink]="['/admin/users', user.id]"
+              class="inline-flex items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
+            >
+              {{ 'admin.userDetailBtn' | t }} →
+            </a>
+            <ll-button variant="secondary" size="sm" (clicked)="promptRoleToggle(user)">
+              {{ 'admin.changeRole' | t }}
+            </ll-button>
+            <ll-button
+              [variant]="user.status === 'Blocked' ? 'secondary' : 'danger'"
+              size="sm"
+              (clicked)="promptStatusToggle(user)"
+            >
+              {{ (user.status === 'Blocked' ? 'admin.unblockUser' : 'admin.blockUser') | t }}
+            </ll-button>
+          </td>
+        </tr>
+      }
+    </ng-container>
+  </ll-data-table>
+
+  <ll-confirm-dialog
+    [open]="pendingAction() !== null"
+    [title]="'admin.confirmActionTitle' | t"
+    [message]="confirmMessage()"
+    [confirmLabel]="'common.confirm' | t"
+    [cancelLabel]="'common.cancel' | t"
+    [destructive]="pendingAction()?.kind === 'block'"
+    [loading]="saving()"
+    (confirmed)="executePendingAction()"
+    (cancelled)="pendingAction.set(null)"
+  />
+</section>

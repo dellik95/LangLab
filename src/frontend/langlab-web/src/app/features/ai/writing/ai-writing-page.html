@@ -1,0 +1,336 @@
+<section class="max-w-7xl mx-auto pb-10">
+  <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 items-start">
+    <!-- Left Vertical AI Tools Sidebar + Recent Reviews -->
+    <ll-ai-tools-nav>
+      <div class="border-t border-[var(--color-border)] pt-3.5 space-y-2.5">
+        <h3 class="px-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+          {{ 'ai.writingHistory' | t }}
+        </h3>
+
+        @if (loadingHistory()) {
+          <p class="px-2 text-xs text-[var(--color-text-secondary)]">{{ 'common.loading' | t }}</p>
+        } @else if (recentReviews().length === 0) {
+          <p class="px-2 text-xs text-[var(--color-text-secondary)] leading-relaxed">
+            {{ 'ai.writingNoHistory' | t }}
+          </p>
+        } @else {
+          <ul class="space-y-1 max-h-[280px] overflow-y-auto pr-0.5">
+            @for (item of recentReviews(); track item.id) {
+              <li>
+                <button
+                  type="button"
+                  (click)="onSelectHistoryReview(item)"
+                  [class]="
+                    currentReview()?.id === item.id
+                      ? 'w-full text-left rounded-xl bg-[var(--color-primary-soft)]/70 px-2.5 py-2 cursor-pointer'
+                      : 'w-full text-left rounded-xl hover:bg-[var(--color-surface-subtle)] px-2.5 py-2 cursor-pointer'
+                  "
+                >
+                  <p lang="es" class="text-xs font-semibold text-[var(--color-text-primary)] truncate">
+                    {{ item.textPreview }}
+                  </p>
+                  <div class="flex items-center justify-between text-[11px] text-[var(--color-text-secondary)] mt-0.5">
+                    <span>v{{ item.sourceVersion }} · {{ item.levelCode }}</span>
+                    <span class="font-bold text-[var(--color-primary-on-soft)]">{{ item.overallScore }}/100</span>
+                  </div>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </ll-ai-tools-nav>
+
+    <!-- Main Writing Coach Workspace -->
+    <div class="space-y-6 min-w-0">
+      <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-xs overflow-hidden">
+        <!-- Header -->
+        <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)]/70 px-6 py-5">
+          <div class="flex items-center gap-3.5">
+            <span
+              class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]"
+              aria-hidden="true"
+            >
+              <ll-icon name="edit" [size]="21" />
+            </span>
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+                {{ 'ai.writingTitle' | t }}
+              </h1>
+              <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] mt-0.5">
+                {{ 'ai.writingSubtitle' | t }}
+              </p>
+            </div>
+          </div>
+
+          @if (quota(); as q) {
+            <span
+              class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)]"
+              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString()"
+            >
+              <ll-icon name="shield" [size]="13" class="text-[var(--color-primary-on-soft)]" />
+              <span>EU · {{ compactRemainingTokens() }}</span>
+            </span>
+          }
+        </header>
+
+        @if (errorMessage(); as err) {
+          <div class="px-6 pt-4">
+            <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
+          </div>
+        }
+
+        <!-- Editor Form -->
+        <form (submit)="$event.preventDefault(); onSubmitReview()" class="p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Writing Type Pills -->
+            <div class="flex flex-wrap items-center gap-1.5" role="group" [attr.aria-label]="'ai.writingTypeLabel' | t">
+              @for (wt of writingTypes; track wt) {
+                <button
+                  type="button"
+                  (click)="selectedType.set(wt)"
+                  [attr.aria-pressed]="selectedType() === wt"
+                  [class]="
+                    selectedType() === wt
+                      ? 'rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-white cursor-pointer'
+                      : 'rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer'
+                  "
+                >
+                  {{ 'ai.writingType_' + wt | t }}
+                </button>
+              }
+            </div>
+
+            <!-- CEFR Level Pills -->
+            <div class="flex items-center gap-1.5" role="group" [attr.aria-label]="'ai.tutorLevelLabel' | t">
+              @for (lvl of levels; track lvl) {
+                <button
+                  type="button"
+                  (click)="selectedLevel.set(lvl)"
+                  [attr.aria-pressed]="selectedLevel() === lvl"
+                  [class]="
+                    selectedLevel() === lvl
+                      ? 'rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] border border-[var(--color-primary)] px-2.5 py-1 text-xs font-bold cursor-pointer'
+                      : 'rounded-lg border border-[var(--color-border)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text-secondary)] cursor-pointer'
+                  "
+                >
+                  {{ lvl }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Sample Spanish Texts -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ 'ai.samplesLabel' | t }}:</span>
+            @for (sample of sampleTexts; track sample.id) {
+              <button
+                type="button"
+                (click)="applySample(sample.text)"
+                class="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer"
+              >
+                {{ sample.labelKey | t }}
+              </button>
+            }
+          </div>
+
+          <!-- Textarea + Spanish Diacritics -->
+          <div class="space-y-2">
+            <label for="writing-source-input" class="sr-only">{{ 'ai.writingPlaceholder' | t }}</label>
+            <textarea
+              id="writing-source-input"
+              rows="5"
+              lang="es"
+              [value]="sourceText()"
+              (input)="onTextInput($event)"
+              [placeholder]="'ai.writingPlaceholder' | t"
+              class="w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/60 p-4 text-sm sm:text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-primary)] leading-relaxed"
+            ></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1" role="toolbar" [attr.aria-label]="'ai.spanishCharsLabel' | t">
+                @for (ch of spanishChars; track ch) {
+                  <button
+                    type="button"
+                    (click)="appendSpecialChar(ch)"
+                    class="h-7 min-w-7 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-2 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer"
+                  >
+                    {{ ch }}
+                  </button>
+                }
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-[var(--color-text-secondary)]">
+                  {{ wordCount() }} {{ 'ai.writingWordsUnit' | t }} · v{{ sourceVersion() }}
+                </span>
+                <ll-button
+                  type="submit"
+                  variant="primary"
+                  [loading]="reviewing()"
+                  [disabled]="sourceText().trim().length < 5 || reviewing()"
+                >
+                  <ll-icon name="sparkles" [size]="16" />
+                  <span>{{ reviewing() ? ('ai.writingReviewing' | t) : ('ai.writingSubmitCta' | t) }}</span>
+                </ll-button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Review Result Panel (aria-live="polite") -->
+      <div aria-live="polite">
+        @if (reviewing()) {
+          <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-6">
+            <ll-state-box kind="loading" [title]="'ai.writingReviewing' | t" />
+          </div>
+        } @else if (currentReview(); as review) {
+          <div class="space-y-5">
+            <!-- Stale Version Warning (#89: edited text marks old review as previous) -->
+            @if (isReviewOutdated()) {
+              <ll-alert tone="warning" [message]="'ai.writingOutdatedBanner' | t : { version: review.sourceVersion }" />
+            }
+
+            <!-- Rubric Score Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div class="rounded-2xl border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)]/50 p-4 text-center">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-primary-on-soft)]">
+                  {{ 'ai.writingScoreOverall' | t }}
+                </span>
+                <span class="text-2xl font-extrabold text-[var(--color-primary-on-soft)]">{{ review.overallScore }}</span>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 text-center">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  {{ 'ai.writingCat_grammar' | t }}
+                </span>
+                <span class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ review.grammarScore }}</span>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 text-center">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  {{ 'ai.writingCat_vocabulary' | t }}
+                </span>
+                <span class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ review.vocabularyScore }}</span>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 text-center">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  {{ 'ai.writingCoherence' | t }}
+                </span>
+                <span class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ review.coherenceScore }}</span>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 text-center">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  {{ 'ai.writingCat_style' | t }}
+                </span>
+                <span class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ review.styleScore }}</span>
+              </div>
+            </div>
+
+            <!-- Annotated Source Text + Inline Explanations Side-by-Side -->
+            <div class="grid gap-5 lg:grid-cols-12 items-start">
+              <div class="lg:col-span-7 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                    {{ 'ai.writingAnnotatedTitle' | t }}
+                  </h2>
+                  <ll-badge [tone]="isReviewOutdated() ? 'warning' : 'neutral'">
+                    v{{ review.sourceVersion }}{{ isReviewOutdated() ? ' · ' + ('ai.writingPreviousBadge' | t) : '' }}
+                  </ll-badge>
+                </div>
+
+                <!-- Highlighted UTF-16 Spans -->
+                <p lang="es" class="rounded-2xl bg-[var(--color-surface-subtle)] p-4 text-base leading-loose text-[var(--color-text-primary)] whitespace-pre-wrap">
+                  @for (seg of annotatedSegments(); track seg.id) {
+                    @if (seg.annotation; as ann) {
+                      <button
+                        type="button"
+                        (click)="onSelectAnnotation(seg.annotationIndex!)"
+                        [class]="categoryHighlightClass(ann.category, selectedAnnotationIndex() === seg.annotationIndex)"
+                        [attr.aria-label]="('ai.writingCat_' + ann.category | t) + ': ' + ann.originalText + ' → ' + ann.replacement"
+                      >{{ seg.text }}</button>
+                    } @else {
+                      <span>{{ seg.text }}</span>
+                    }
+                  }
+                </p>
+
+                <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                  {{ review.summaryFeedback }}
+                </p>
+
+                <!-- Polished Corrected Version -->
+                <div class="rounded-2xl border border-[var(--color-success)]/30 bg-[var(--color-success-soft)]/30 p-4 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-success)]">
+                      {{ 'ai.writingCorrectedTitle' | t }}
+                    </h3>
+                    <div class="flex items-center gap-1.5">
+                      <ll-speak-button [text]="review.correctedText" language="es" />
+                      <button
+                        type="button"
+                        (click)="onCopyCorrected()"
+                        class="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] cursor-pointer"
+                      >
+                        <ll-icon [name]="copied() ? 'check' : 'copy'" [size]="13" />
+                        <span>{{ copied() ? ('ai.copied' | t) : ('ai.copyBtn' | t) }}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p lang="es" class="text-sm font-medium text-[var(--color-text-primary)] whitespace-pre-wrap leading-relaxed">
+                    {{ review.correctedText }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Annotations Breakdown List -->
+              <aside class="lg:col-span-5 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+                    {{ 'ai.writingAnnotationsTitle' | t }}
+                  </h2>
+                  <ll-badge tone="primary">{{ review.annotations.length }}</ll-badge>
+                </div>
+
+                @if (review.annotations.length === 0) {
+                  <p class="text-sm text-[var(--color-success)] font-medium py-3">
+                    {{ 'ai.writingNoIssues' | t }}
+                  </p>
+                } @else {
+                  <ul class="space-y-2.5">
+                    @for (ann of review.annotations; track ann.start + '-' + ann.length; let idx = $index) {
+                      <li>
+                        <button
+                          type="button"
+                          (click)="onSelectAnnotation(idx)"
+                          [class]="
+                            selectedAnnotationIndex() === idx
+                              ? 'w-full text-left rounded-2xl border-2 border-[var(--color-primary)] bg-[var(--color-primary-soft)]/30 p-3.5 space-y-1.5 cursor-pointer'
+                              : 'w-full text-left rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/50 p-3.5 space-y-1.5 hover:border-[var(--color-primary)]/60 cursor-pointer'
+                          "
+                        >
+                          <div class="flex items-center justify-between gap-2">
+                            <ll-badge [tone]="categoryBadgeTone(ann.category)">
+                              {{ 'ai.writingCat_' + ann.category | t }}
+                            </ll-badge>
+                          </div>
+                          <p class="text-sm">
+                            <span lang="es" class="line-through text-[var(--color-danger)] font-medium">{{ ann.originalText }}</span>
+                            <span class="mx-1.5 text-[var(--color-text-muted)]">→</span>
+                            <span lang="es" class="font-bold text-[var(--color-success)]">{{ ann.replacement }}</span>
+                          </p>
+                          <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                            {{ ann.explanation }}
+                          </p>
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                }
+              </aside>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
