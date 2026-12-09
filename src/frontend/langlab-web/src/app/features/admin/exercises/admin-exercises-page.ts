@@ -1,5 +1,6 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../../core/practice/practice-api.service';
 import {
@@ -16,6 +17,7 @@ import {
   UiCard,
   UiField,
   UiPageHeader,
+  UiSelect,
   UiStateBox,
 } from '../../../shared/ui';
 
@@ -30,6 +32,7 @@ import {
     UiCard,
     UiField,
     UiPageHeader,
+    UiSelect,
     UiStateBox,
   ],
   templateUrl: './admin-exercises-page.html',
@@ -76,6 +79,31 @@ export class AdminExercisesPage {
     'RoleplayPrompt',
     'SpokenResponse',
   ];
+
+  private readonly i18n = inject(I18nStore);
+  private readonly typeOptions = computed(() => this.exerciseTypes.map(value => ({
+    value, label: this.i18n.translate('practice.mode_' + value.toLowerCase()),
+  })));
+  protected readonly createTypes = computed(() => this.typeOptions().filter(o =>
+    !['WordOrder', 'Matching', 'ReadingComprehension'].includes(o.value)));
+  protected readonly filterTypes = computed(() => [
+    { value: '', label: this.i18n.translate('admin.allExerciseTypes') }, ...this.typeOptions(),
+  ]);
+  protected readonly levelOptions = ['A1', 'A2', 'B1', 'B2'].map(value => ({ value, label: value }));
+  protected readonly filterLevels = computed(() => [
+    { value: '', label: this.i18n.translate('catalog.allLevels') }, ...this.levelOptions,
+  ]);
+  protected readonly accentOptions = ['Lenient', 'Strict'].map(value => ({ value, label: value }));
+
+  protected setAccent(value: string): void {
+    if (value === 'Lenient' || value === 'Strict') this.newAccentPolicy.set(value);
+  }
+
+  protected setType(value: string, filter: boolean): void {
+    const type = this.exerciseTypes.find(t => t === value);
+    if (filter) this.filterType.set(type ?? null);
+    else if (type) this.newType.set(type);
+  }
 
   protected readonly exercisesResource = resource({
     params: () => ({

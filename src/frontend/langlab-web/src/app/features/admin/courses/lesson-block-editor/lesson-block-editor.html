@@ -975,6 +975,24 @@
                   <ll-textarea inputId="cms-lesson-summary" [rows]="2" [(value)]="summary" />
                 </ll-field>
 
+                @if (!embeddedMode()) {
+                  <div class="grid gap-3 sm:grid-cols-2">
+                    <ll-field [label]="'admin.lessonSlug' | t" fieldId="cms-slug">
+                      <ll-input inputId="cms-slug" [value]="lessonDetail()?.slug ?? ''" [readonly]="true" />
+                    </ll-field>
+                    <ll-field [label]="'common.status' | t" fieldId="cms-status">
+                      <ll-select inputId="cms-status" [options]="statusOptions()" [value]="status()"
+                        (valueChange)="($event === 'Draft' || $event === 'Published' || $event === 'Archived') && status.set($event)" />
+                    </ll-field>
+                    <ll-field [label]="'admin.lessonTheory' | t" fieldId="cms-theory">
+                      <ll-textarea inputId="cms-theory" [rows]="4" [(value)]="theoryText" />
+                    </ll-field>
+                    <ll-field [label]="'admin.lessonExamples' | t" fieldId="cms-examples">
+                      <ll-textarea inputId="cms-examples" [rows]="4" [(value)]="examplesText" />
+                    </ll-field>
+                  </div>
+                }
+
                 <div class="grid gap-3 sm:grid-cols-3">
                   <ll-field label="Локація / Тема" fieldId="studio-loc">
                     <ll-input inputId="studio-loc" size="sm" [value]="doc().location" (valueChange)="updateDocMeta('location', $event)" />

@@ -43,6 +43,8 @@ export interface LessonRevisionDto {
 }
 
 export interface SaveLessonBlocksRequest {
+  readonly status?: PublicationStatusValue;
+  readonly expectedVersion?: number;
   readonly title: string | null;
   readonly summary: string | null;
   readonly theoryText: string | null;
