@@ -10,7 +10,7 @@ This guide establishes the engineering conventions for contributing to **LangLab
 
 ```mermaid
 flowchart LR
-    Dev["develop (integration branch)\n-> auto-deploys CD to Azure Dev"]
+    Dev["develop (integration branch)"]
     Feat["feat/* · fix/* · refactor/* · docs/*"]
     PR1["PR -> develop\n(Requires green CI:\nBackend + Frontend + Docker)"]
     PR2["Release PR: develop -> main"]

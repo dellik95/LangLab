@@ -20,20 +20,20 @@ public sealed class LessonPlayerHandlerTests
             out var draftLesson,
             out var lesson2InModule2);
 
-        var handler = new LessonPlayerHandler(new SingleCourseRepository(course));
+        var handler = new GetPublishedLessonQueryHandler(new SingleCourseRepository(course));
 
-        var firstOutcome = await handler.GetPublishedLessonAsync(lesson1.Id);
+        var firstOutcome = await handler.HandleAsync(lesson1.Id);
         var first = Assert.IsType<PublishedLessonDto>(firstOutcome.Value);
         Assert.Null(first.PreviousLessonId);
         Assert.Equal(lesson2InModule2.Id, first.NextLessonId);
         Assert.Equal(2, first.Syllabus.Count);
 
-        var secondOutcome = await handler.GetPublishedLessonAsync(lesson2InModule2.Id);
+        var secondOutcome = await handler.HandleAsync(lesson2InModule2.Id);
         var second = Assert.IsType<PublishedLessonDto>(secondOutcome.Value);
         Assert.Equal(lesson1.Id, second.PreviousLessonId);
         Assert.Null(second.NextLessonId);
 
-        var draftOutcome = await handler.GetPublishedLessonAsync(draftLesson.Id);
+        var draftOutcome = await handler.HandleAsync(draftLesson.Id);
         var draftFailure = Assert.IsType<DomainFailure>(draftOutcome.Value);
         Assert.Equal(ContentErrorCodes.LessonNotFound, Assert.IsType<NotFoundFailure>(draftFailure.Value).Code);
     }
@@ -47,9 +47,12 @@ public sealed class LessonPlayerHandlerTests
             out _);
 
         var userId = Guid.CreateVersion7();
-        var handler = new LessonPlayerHandler(new SingleCourseRepository(course));
+        var repository = new SingleCourseRepository(course);
+        var saveProgressCommand = new SaveProgressCommandHandler(repository);
+        var getPublishedLessonQuery = new GetPublishedLessonQueryHandler(repository);
+        var getCourseProgressQuery = new GetCourseProgressQueryHandler(repository);
 
-        var saveOutcome = await handler.SaveProgressAsync(
+        var saveOutcome = await saveProgressCommand.HandleAsync(
             userId,
             lesson1.Id,
             new SaveLessonProgressRequest(100, true, """{"completedSections":["sec-1"]}""", "handbook-sec-1"));
@@ -58,14 +61,14 @@ public sealed class LessonPlayerHandlerTests
         Assert.Equal(100, saved.ProgressPercent);
         Assert.Equal("handbook-sec-1", saved.LastSectionId);
 
-        var loadedOutcome = await handler.GetPublishedLessonAsync(lesson1.Id, userId);
+        var loadedOutcome = await getPublishedLessonQuery.HandleAsync(lesson1.Id, userId);
         var loaded = Assert.IsType<PublishedLessonDto>(loadedOutcome.Value);
         Assert.NotNull(loaded.Progress);
         Assert.True(loaded.Progress!.IsCompleted);
         Assert.Equal("handbook-sec-1", loaded.Progress!.LastSectionId);
         Assert.Contains(lesson1.Id, loaded.CompletedLessonIds);
 
-        var courseProgressOutcome = await handler.GetCourseProgressAsync(userId, course.Slug);
+        var courseProgressOutcome = await getCourseProgressQuery.HandleAsync(userId, course.Slug);
         var courseProgress = Assert.IsType<CourseProgressSummaryDto>(courseProgressOutcome.Value);
         Assert.Equal(2, courseProgress.TotalLessons);
         Assert.Equal(1, courseProgress.CompletedLessons);

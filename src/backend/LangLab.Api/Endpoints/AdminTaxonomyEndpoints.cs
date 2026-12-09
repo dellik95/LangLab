@@ -23,30 +23,32 @@ public static class AdminTaxonomyEndpoints
             string? category,
             string? tag,
             string? locale,
-            TaxonomyLocalizationHandler handler,
+            ListCategoriesQueryHandler listCategoriesQuery,
+            ListTagsQueryHandler listTagsQuery,
+            SearchCoursesQueryHandler searchCoursesQuery,
             CancellationToken ct) =>
         {
-            var categories = await handler.ListCategoriesAsync(ct);
-            var tags = await handler.ListTagsAsync(ct);
-            var courses = await handler.SearchCoursesAsync(category, tag, locale, publishedOnly: true, ct);
+            var categories = await listCategoriesQuery.HandleAsync(ct);
+            var tags = await listTagsQuery.HandleAsync(ct);
+            var courses = await searchCoursesQuery.HandleAsync(category, tag, locale, publishedOnly: true, ct);
             return Results.Ok(new { categories, tags, courses });
         })
         .AllowAnonymous()
         .WithName("GetPublicTaxonomyCatalog")
         .WithTags(ApiTags.Catalog);
 
-        app.MapGet(CategoriesRoute, async (TaxonomyLocalizationHandler handler, CancellationToken ct) =>
-            Results.Ok(await handler.ListCategoriesAsync(ct)))
+        app.MapGet(CategoriesRoute, async (ListCategoriesQueryHandler handler, CancellationToken ct) =>
+            Results.Ok(await handler.HandleAsync(ct)))
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithTags(ApiTags.AdminContentOps);
 
         app.MapPost(CategoriesRoute, async (
             CreateCategoryRequest request,
-            TaxonomyLocalizationHandler handler,
+            CreateCategoryCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CreateCategoryAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{CategoriesRoute}/{dto.Id}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -54,28 +56,28 @@ public static class AdminTaxonomyEndpoints
 
         app.MapDelete(CategoryByIdRoute, async (
             Guid id,
-            TaxonomyLocalizationHandler handler,
+            DeleteCategoryCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteCategoryAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, _ => Results.NoContent());
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithTags(ApiTags.AdminContentOps);
 
-        app.MapGet(TagsRoute, async (TaxonomyLocalizationHandler handler, CancellationToken ct) =>
-            Results.Ok(await handler.ListTagsAsync(ct)))
+        app.MapGet(TagsRoute, async (ListTagsQueryHandler handler, CancellationToken ct) =>
+            Results.Ok(await handler.HandleAsync(ct)))
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithTags(ApiTags.AdminContentOps);
 
         app.MapPost(TagsRoute, async (
             CreateTagRequest request,
-            TaxonomyLocalizationHandler handler,
+            CreateTagCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CreateTagAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{TagsRoute}/{dto.Id}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -83,11 +85,11 @@ public static class AdminTaxonomyEndpoints
 
         app.MapDelete(TagByIdRoute, async (
             Guid id,
-            TaxonomyLocalizationHandler handler,
+            DeleteTagCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteTagAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, _ => Results.NoContent());
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -95,11 +97,11 @@ public static class AdminTaxonomyEndpoints
 
         app.MapPost(AssignTagRoute, async (
             AssignTagRequest request,
-            TaxonomyLocalizationHandler handler,
+            AssignTagCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.AssignTagAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -109,10 +111,10 @@ public static class AdminTaxonomyEndpoints
             string entityType,
             Guid entityId,
             Guid tagId,
-            TaxonomyLocalizationHandler handler,
+            RemoveTagAssignmentCommandHandler handler,
             CancellationToken ct) =>
         {
-            var remaining = await handler.RemoveTagAssignmentAsync(new AssignTagRequest(entityType, entityId, tagId), ct);
+            var remaining = await handler.HandleAsync(new AssignTagRequest(entityType, entityId, tagId), ct);
             return Results.Ok(remaining);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -120,11 +122,11 @@ public static class AdminTaxonomyEndpoints
 
         app.MapPatch(AssignCourseCategoryRoute, async (
             AssignCourseCategoryRequest request,
-            TaxonomyLocalizationHandler handler,
+            AssignCourseCategoryCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.AssignCourseCategoryAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, _ => Results.NoContent());
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -134,10 +136,10 @@ public static class AdminTaxonomyEndpoints
             string? category,
             string? tag,
             string? locale,
-            TaxonomyLocalizationHandler handler,
+            SearchCoursesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var courses = await handler.SearchCoursesAsync(category, tag, locale, publishedOnly: false, ct);
+            var courses = await handler.HandleAsync(category, tag, locale, publishedOnly: false, ct);
             return Results.Ok(courses);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -146,10 +148,10 @@ public static class AdminTaxonomyEndpoints
         app.MapGet(TranslationsRoute, async (
             Guid? courseId,
             string? locale,
-            TaxonomyLocalizationHandler handler,
+            GetTranslationsQueryHandler handler,
             CancellationToken ct) =>
         {
-            var rows = await handler.GetTranslationsAsync(courseId, locale ?? "en", ct);
+            var rows = await handler.HandleAsync(courseId, locale ?? "en", ct);
             return Results.Ok(rows);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -157,11 +159,11 @@ public static class AdminTaxonomyEndpoints
 
         app.MapPatch(TranslationsRoute, async (
             UpsertTranslationRequest request,
-            TaxonomyLocalizationHandler handler,
+            UpsertTranslationCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UpsertTranslationAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)

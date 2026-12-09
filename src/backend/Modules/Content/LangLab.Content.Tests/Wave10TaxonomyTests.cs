@@ -101,27 +101,32 @@ public sealed class Wave10TaxonomyTests
         var repo = new FakeTaxonomyRepository();
         var courseId = Guid.NewGuid();
         repo.Courses.Add((courseId, "Іспанська A1", "Базовий курс", "es", true));
-        var handler = new TaxonomyLocalizationHandler(repo, new FixedClock(DateTimeOffset.UtcNow));
+        var createCategoryCommand = new CreateCategoryCommandHandler(repo, new FixedClock(DateTimeOffset.UtcNow));
+        var createTagCommand = new CreateTagCommandHandler(repo, new FixedClock(DateTimeOffset.UtcNow));
+        var assignTagCommand = new AssignTagCommandHandler(repo, new FixedClock(DateTimeOffset.UtcNow));
+        var assignCourseCategoryCommand = new AssignCourseCategoryCommandHandler(repo, new FixedClock(DateTimeOffset.UtcNow));
+        var searchCoursesQuery = new SearchCoursesQueryHandler(repo);
+        var upsertTranslationCommand = new UpsertTranslationCommandHandler(repo, new FixedClock(DateTimeOffset.UtcNow));
 
-        var cat = (ContentCategoryDto)(await handler.CreateCategoryAsync(new CreateCategoryRequest("Travel", "travel", "Travel Spanish"))).Value!;
-        var tag = (ContentTagDto)(await handler.CreateTagAsync(new CreateTagRequest("Cafe", "cafe"))).Value!;
+        var cat = (ContentCategoryDto)(await createCategoryCommand.HandleAsync(new CreateCategoryRequest("Travel", "travel", "Travel Spanish"))).Value!;
+        var tag = (ContentTagDto)(await createTagCommand.HandleAsync(new CreateTagRequest("Cafe", "cafe"))).Value!;
 
         // Re-attaching the same tag must preserve exactly 1 link (#85 [H02])
-        await handler.AssignTagAsync(new AssignTagRequest("Course", courseId, tag.Id));
-        var tagsAfterDuplicate = (IReadOnlyList<ContentTagDto>)(await handler.AssignTagAsync(new AssignTagRequest("Course", courseId, tag.Id))).Value!;
+        await assignTagCommand.HandleAsync(new AssignTagRequest("Course", courseId, tag.Id));
+        var tagsAfterDuplicate = (IReadOnlyList<ContentTagDto>)(await assignTagCommand.HandleAsync(new AssignTagRequest("Course", courseId, tag.Id))).Value!;
         Assert.Single(tagsAfterDuplicate);
         Assert.Single(repo.TagLinks);
 
-        await handler.AssignCourseCategoryAsync(new AssignCourseCategoryRequest(courseId, cat.Id));
-        var found = await handler.SearchCoursesAsync("travel", "cafe", "en", publishedOnly: true);
+        await assignCourseCategoryCommand.HandleAsync(new AssignCourseCategoryRequest(courseId, cat.Id));
+        var found = await searchCoursesQuery.HandleAsync("travel", "cafe", "en", publishedOnly: true);
         Assert.Single(found);
 
         // Upsert EN translation -> returns translated value; clearing it -> falls back to base uk value
-        var translated = (TranslationFieldPairDto)(await handler.UpsertTranslationAsync(new UpsertTranslationRequest("Course", courseId, "title", "en", "Spanish A1"))).Value!;
+        var translated = (TranslationFieldPairDto)(await upsertTranslationCommand.HandleAsync(new UpsertTranslationRequest("Course", courseId, "title", "en", "Spanish A1"))).Value!;
         Assert.Equal("Spanish A1", translated.EffectiveValue);
         Assert.False(translated.UsingFallback);
 
-        var cleared = (TranslationFieldPairDto)(await handler.UpsertTranslationAsync(new UpsertTranslationRequest("Course", courseId, "title", "en", "   "))).Value!;
+        var cleared = (TranslationFieldPairDto)(await upsertTranslationCommand.HandleAsync(new UpsertTranslationRequest("Course", courseId, "title", "en", "   "))).Value!;
         Assert.Equal("Іспанська A1", cleared.EffectiveValue);
         Assert.True(cleared.UsingFallback);
     }

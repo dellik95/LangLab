@@ -317,6 +317,7 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             entity.HasIndex(x => x.StartedAtUtc);
         });
 
+        modelBuilder.Entity<DeletionReceipt>().ToTable("DeletionReceipts").HasKey(x => x.Id);
         modelBuilder.ConfigureOutboxTables(IdentitySchema.Name);
     }
 }

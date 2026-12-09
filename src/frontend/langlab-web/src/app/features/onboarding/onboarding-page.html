@@ -132,7 +132,7 @@
                       <ll-badge tone="primary">✨ AI</ll-badge>
                       @if (placementTotal() > 0) {
                         <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
-                          {{ 'onboarding.placementQuestionProgress' | t : { current: placementIndex() + 1, total: placementTotal() } }}
+                          {{ 'onboarding.placementQuestionProgress' | t : { current: currentPlacementQuestion() ? placementAnsweredCount() + 1 : placementTotal(), total: placementTotal() } }}
                         </span>
                       }
                     </div>
@@ -158,43 +158,42 @@
                         <span class="text-xs text-[var(--color-text-secondary)]">{{ question.skill }}</span>
                       </div>
 
-                      <p class="text-base font-bold text-[var(--color-text-primary)] leading-snug">
+                      <p id="placement-prompt" class="text-base font-bold text-[var(--color-text-primary)] leading-snug">
                         {{ question.prompt }}
                       </p>
 
-                      <div class="grid gap-2.5 sm:grid-cols-2">
-                        @for (opt of question.options; track $index; let optIdx = $index) {
-                          <button
-                            type="button"
-                            class="w-full text-left rounded-xl border-2 px-4 py-3 text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
-                            [attr.aria-pressed]="isPlacementOptionSelected(question.id, optIdx)"
-                            [class.border-[var(--color-primary)]]="isPlacementOptionSelected(question.id, optIdx)"
-                            [class.bg-[var(--color-primary-soft)]]="isPlacementOptionSelected(question.id, optIdx)"
-                            [class.text-[var(--color-primary)]]="isPlacementOptionSelected(question.id, optIdx)"
-                            [class.border-[var(--color-border)]]="!isPlacementOptionSelected(question.id, optIdx)"
-                            [class.bg-[var(--color-surface-card)]]="!isPlacementOptionSelected(question.id, optIdx)"
-                            [class.text-[var(--color-text-primary)]]="!isPlacementOptionSelected(question.id, optIdx)"
-                            (click)="selectPlacementOption(question.id, optIdx)"
-                          >
-                            {{ opt }}
-                          </button>
-                        }
-                      </div>
-
-                      @if (isLastPlacementQuestion()) {
-                        <div class="pt-2 space-y-1.5">
-                          <label for="placement-self-note" class="block text-xs font-semibold text-[var(--color-text-secondary)]">
-                            {{ 'onboarding.placementSelfNoteLabel' | t }}
-                          </label>
-                          <textarea
-                            id="placement-self-note"
-                            rows="2"
-                            [value]="placementSelfNote()"
-                            (input)="onPlacementSelfNoteInput($event)"
-                            [placeholder]="'onboarding.placementSelfNotePlaceholder' | t"
-                            class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]"
-                          ></textarea>
+                      @if (question.context) {
+                        <p lang="es" class="text-lg">{{ question.context }}</p>
+                      }
+                      @if (question.options.length) {
+                        <div class="grid gap-2.5 sm:grid-cols-2">
+                          @for (opt of question.options; track $index; let optIdx = $index) {
+                            <button
+                              type="button"
+                              class="w-full rounded-xl border-2 px-4 py-3 text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+                              lang="es"
+                              [class.min-h-20]="question.kind === 'cards'"
+                              [class.text-left]="question.kind !== 'cards'"
+                              [class.text-center]="question.kind === 'cards'"
+                              [attr.aria-pressed]="selectedAdaptiveOption() === optIdx"
+                              [class.border-[var(--color-primary)]]="selectedAdaptiveOption() === optIdx"
+                              [class.bg-[var(--color-primary-soft)]]="selectedAdaptiveOption() === optIdx"
+                              [class.text-[var(--color-primary)]]="selectedAdaptiveOption() === optIdx"
+                              [class.border-[var(--color-border)]]="selectedAdaptiveOption() !== optIdx"
+                              [class.bg-[var(--color-surface-card)]]="selectedAdaptiveOption() !== optIdx"
+                              [class.text-[var(--color-text-primary)]]="selectedAdaptiveOption() !== optIdx"
+                              (click)="selectedAdaptiveOption.set(optIdx)"
+                            >
+                              {{ opt }}
+                            </button>
+                          }
                         </div>
+
+                      } @else {
+                        <textarea #answerInput aria-labelledby="placement-prompt" lang="es" maxlength="1200"
+                          [rows]="question.kind === 'gap' ? 2 : 5" [value]="responseText()"
+                          (input)="responseText.set(answerInput.value)"
+                          class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3 text-base"></textarea>
                       }
                     </div>
 
@@ -203,32 +202,20 @@
                         {{ 'onboarding.placementAnsweredCount' | t : { answered: placementAnsweredCount(), total: placementTotal() } }}
                       </span>
 
-                      <div class="flex items-center gap-2">
-                        @if (placementIndex() > 0) {
-                          <ll-button variant="secondary" size="sm" [disabled]="placementEvaluating()" (clicked)="prevPlacementQuestion()">
-                            ← {{ 'onboarding.placementPrevQuestion' | t }}
+                      <div class="flex flex-wrap items-center gap-2">
+                        @if (question.canSkip) {
+                          <ll-button variant="ghost" size="sm" [disabled]="placementEvaluating()" (clicked)="nextPlacementQuestion(true)">
+                            {{ 'onboarding.placementSkipAnswer' | t }}
                           </ll-button>
                         }
-
-                        @if (!isLastPlacementQuestion()) {
                           <ll-button
                             size="sm"
                             [loading]="placementEvaluating()"
-                            [disabled]="adaptiveAttempt() !== null && selectedAdaptiveOption() === null"
+                            [disabled]="!canSubmitAnswer()"
                             (clicked)="nextPlacementQuestion()"
                           >
                             {{ 'onboarding.placementNextQuestion' | t }} →
                           </ll-button>
-                        } @else {
-                          <ll-button
-                            size="sm"
-                            [loading]="placementEvaluating()"
-                            [disabled]="placementAnsweredCount() === 0"
-                            (clicked)="submitPlacementTest()"
-                          >
-                            {{ (placementEvaluating() ? 'onboarding.placementEvaluating' : 'onboarding.placementSubmitCta') | t }} ✨
-                          </ll-button>
-                        }
                       </div>
                     </div>
                   } @else if (adaptiveAttempt()?.readyToFinish) {
@@ -238,7 +225,7 @@
                           {{ 'onboarding.placementSelfNoteLabel' | t }}
                         </label>
                         <textarea
-                          id="placement-self-note-final"
+                          id="placement-self-note-final" maxlength="500"
                           rows="2"
                           [value]="placementSelfNote()"
                           (input)="onPlacementSelfNoteInput($event)"

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../LangLab.Infrastructure.BuildingBlocks/LangLab.Infrastructure.BuildingBlocks.csproj" />
+    <ProjectReference Include="../LangLab.Infrastructure.Shared/LangLab.Infrastructure.Shared.csproj" />
+    <PackageReference Include="Pulumi.AzureNative" Version="3.32.0" />
+  </ItemGroup>
+</Project>

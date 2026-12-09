@@ -16,7 +16,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206162723_AddWave12MfaExternalLoginAndSystemOps";
+    public override string LastMigrationId => "20261208215033_RecordDeletionReceipts";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -86,6 +86,23 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("MessageId", "HandlerName");
 
                 b.ToTable("ProcessedMessages", "identity");
+            });
+
+        modelBuilder.Entity("LangLab.BuildingBlocks.Infrastructure.Persistence.DeletionReceipt", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("RecordsAnonymized")
+                    .HasColumnType("int");
+
+                b.Property<int>("RecordsDeleted")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.ToTable("DeletionReceipts", "identity");
             });
 
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.AuditEntry", b =>

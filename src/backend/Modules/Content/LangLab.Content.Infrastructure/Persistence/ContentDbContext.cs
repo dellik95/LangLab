@@ -203,6 +203,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
 
         modelBuilder.Entity<LearningActivity>(entity =>
         {
+            entity.HasIndex(x => x.OccurredAtUtc).IncludeProperties(x => new { x.TargetLanguage, x.UserId, x.Kind });
             entity.ToTable("LearningActivities");
             entity.HasKey(x => x.Id);
             entity.Property(x => x.TargetLanguage)
@@ -325,6 +326,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
 
         modelBuilder.Entity<ExerciseSession>(entity =>
         {
+            entity.HasIndex(x => new { x.Status, x.CompletedAtUtc }).IncludeProperties(x => new { x.TargetLanguage, x.ScorePercent });
             entity.ToTable("ExerciseSessions");
             entity.HasKey(x => x.Id);
             entity.Property(x => x.TargetLanguage)
@@ -680,6 +682,8 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.Entity<PlacementAnswer>(entity =>
         {
             entity.ToTable("PlacementAnswers");
+            entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.Property(x => x.ResponseText).HasMaxLength(1200);
             entity.HasKey(x => x.Id);
             entity.Property(x => x.QuestionId).HasMaxLength(64).IsRequired();
             entity.Property(x => x.LevelBand).HasMaxLength(8).IsRequired();
@@ -891,6 +895,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.HasIndex(x => x.ProcessedAtUtc);
         });
 
+        modelBuilder.Entity<DeletionReceipt>().ToTable("DeletionReceipts").HasKey(x => x.Id);
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);
     }
 }

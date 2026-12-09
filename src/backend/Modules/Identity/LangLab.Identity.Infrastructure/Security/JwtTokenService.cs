@@ -1,3 +1,4 @@
+using LangLab.Identity.Contracts;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -14,9 +15,7 @@ public sealed class JwtOptions
 {
     public const string SectionName = "Jwt";
     public const string CredentialsVersionClaim = "cred_ver";
-    public const string SessionFamilyClaim = "sid";
     public const string ScopedRoleClaim = "role_scope";
-    public const string RefreshCookieName = "langlab_refresh_token";
     public const string DefaultDevSigningKey = "LangLab_Local_Development_Signing_Key_Must_Be_At_Least_32_Bytes_Long!";
 
     public string Issuer { get; init; } = "https://api.langlab.local";
@@ -46,7 +45,7 @@ public sealed class JwtTokenService(IOptions<JwtOptions> options, IClock clock) 
 
         if (sessionFamilyId.HasValue)
         {
-            claims.Add(new Claim(JwtOptions.SessionFamilyClaim, sessionFamilyId.Value.ToString()));
+            claims.Add(new Claim(IdentitySessionProtocol.SessionFamilyClaim, sessionFamilyId.Value.ToString()));
         }
 
         foreach (var role in roles)

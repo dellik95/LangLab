@@ -1,9 +1,12 @@
+using LangLab.Billing.Application.Checkout;
+using LangLab.Billing.Application.Invoices;
+using LangLab.Billing.Application.Payments;
 using System.Security.Cryptography;
 using System.Text;
 using LangLab.Billing.Application;
+using LangLab.Billing.Domain.Tax;
+using LangLab.Billing.Infrastructure.Documents;
 using LangLab.Billing.Domain.Constants;
-using LangLab.Billing.Domain.Entities;
-using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Gateways;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.Billing.Infrastructure.Retention;
@@ -65,11 +68,16 @@ public sealed class Wave9BillingTests
         var repo = new EfBillingRepository(db);
         var planSync = new FakePlanSync();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 6, 16, 0, 0, TimeSpan.Zero));
-        var handler = new BillingHandler(repo, new DevPaymentGateway(), planSync, clock);
+        var settlement = new PaymentSettlement(repo, planSync, clock);
+        var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DevPaymentGateway(), clock);
+        var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DevPaymentGateway(), settlement);
+        var getMyInvoicesQuery = new GetMyInvoicesQueryHandler(repo);
+        var downloadInvoicePdfQuery = new DownloadInvoicePdfQueryHandler(repo, new InvoicePdfRenderer());
+        var adminIssueRefundCommand = new AdminIssueRefundCommandHandler(repo, settlement);
         var userId = Guid.NewGuid();
 
         // 1. Rejects checkout without EU withdrawal waiver
-        var blocked = await handler.CreateCheckoutSessionAsync(
+        var blocked = await createCheckoutSessionCommand.HandleAsync(
             userId, "student@langlab.local", "Olena",
             new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: false),
             "127.0.0.0", "http://localhost:4200");
@@ -79,7 +87,7 @@ public sealed class Wave9BillingTests
 
         // 2. Creates checkout session with waiver accepted
         var checkout = Assert.IsType<CheckoutSessionResponseDto>(
-            (await handler.CreateCheckoutSessionAsync(
+            (await createCheckoutSessionCommand.HandleAsync(
                 userId, "student@langlab.local", "Olena",
                 new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: true),
                 "127.0.0.0", "http://localhost:4200")).Value);
@@ -87,30 +95,30 @@ public sealed class Wave9BillingTests
         Assert.Equal(19m, checkout.VatBreakdown.VatRatePercent);
 
         // 3. Complete dev checkout -> activates subscription, syncs user plan to premium, issues invoice
-        var sub = Assert.IsType<SubscriptionDto>((await handler.CompleteDevCheckoutAsync(userId, checkout.SessionId)).Value);
+        var sub = Assert.IsType<SubscriptionDto>((await completeDevCheckoutCommand.HandleAsync(userId, checkout.SessionId)).Value);
         Assert.Equal("Active", sub.Status);
         Assert.Equal("premium", planSync.Plans[userId]);
 
-        var invoices = await handler.GetMyInvoicesAsync(userId);
+        var invoices = await getMyInvoicesQuery.HandleAsync(userId);
         var invoice = Assert.Single(invoices);
         Assert.StartsWith("LL-2026-", invoice.InvoiceNumber);
         Assert.Equal("Invoice", invoice.Kind);
 
         // 4. Download valid PDF
-        var pdfOutcome = await handler.DownloadInvoicePdfAsync(userId, invoice.Id, isAdmin: false);
+        var pdfOutcome = await downloadInvoicePdfQuery.HandleAsync(userId, invoice.Id, isAdmin: false);
         var pdf = Assert.IsType<(string FileName, byte[] PdfBytes)>(pdfOutcome.Value);
         Assert.EndsWith(".pdf", pdf.FileName);
         Assert.StartsWith("%PDF-1.4", Encoding.ASCII.GetString(pdf.PdfBytes, 0, 8));
 
         // 5. Admin Refund -> revokes plan to free and issues CreditNote
-        var creditNote = Assert.IsType<InvoiceDto>((await handler.AdminIssueRefundAsync(invoice.Id)).Value);
+        var creditNote = Assert.IsType<InvoiceDto>((await adminIssueRefundCommand.HandleAsync(invoice.Id)).Value);
         Assert.Equal("CreditNote", creditNote.Kind);
         Assert.Equal(-invoice.TotalCents, creditNote.TotalCents);
         Assert.Equal("free", planSync.Plans[userId]);
 
         // 6. GDPR Retention -> anonymizes PII while preserving tax numbers & amounts
         var retention = new BillingDataRetentionHandler(db);
-        await retention.DeleteOrAnonymizeUserDataAsync(userId, clock.UtcNow);
+        await retention.DeleteOrAnonymizeUserDataAsync(Guid.NewGuid(), userId, clock.UtcNow);
         var dbInvoice = await db.Invoices.FirstAsync(i => i.Id == invoice.Id);
         Assert.True(dbInvoice.IsPiiAnonymized);
         Assert.Equal(invoice.InvoiceNumber, dbInvoice.InvoiceNumber);
@@ -144,20 +152,24 @@ public sealed class Wave9BillingTests
             .Options;
         await using var db = new BillingDbContext(opts);
         var planSync = new FakePlanSync();
-        var handler = new BillingHandler(new EfBillingRepository(db), new DisabledPaymentGateway(), planSync, new FixedClock(DateTimeOffset.UtcNow));
+        var repo = new EfBillingRepository(db);
+        var clock = new FixedClock(DateTimeOffset.UtcNow);
+        var getBillingStatusQuery = new GetBillingStatusQueryHandler(new DisabledPaymentGateway());
+        var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DisabledPaymentGateway(), clock);
+        var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DisabledPaymentGateway(), new PaymentSettlement(repo, planSync, clock));
         var userId = Guid.CreateVersion7();
 
-        var status = handler.GetBillingStatus();
+        var status = await getBillingStatusQuery.HandleAsync();
         Assert.False(status.PaymentsEnabled);
         Assert.False(status.IsDevMode);
 
-        var checkoutOutcome = await handler.CreateCheckoutSessionAsync(
+        var checkoutOutcome = await createCheckoutSessionCommand.HandleAsync(
             userId, "u@x.com", "User",
             new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: true),
             "127.0.0.0", "http://localhost:4200");
         Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(checkoutOutcome.Value).Value);
 
-        var devCompleteOutcome = await handler.CompleteDevCheckoutAsync(userId, "cs_dev_fake");
+        var devCompleteOutcome = await completeDevCheckoutCommand.HandleAsync(userId, "cs_dev_fake");
         Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(devCompleteOutcome.Value).Value);
         Assert.Empty(planSync.Plans);
     }

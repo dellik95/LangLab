@@ -3,12 +3,13 @@ config:
   langlab:sqlLocation: francecentral
   langlab:sqlServerName: sql-langlab-dev-eu
   langlab:environment: dev
+  langlab:enableKnowledgeVectors: false
   langlab:containerRegistryServer: ghcr.io/dellik95
   langlab:apiImageTag: latest
   # Free-tier / Ultra-low-cost EU Dev defaults (single monolith Container App, no Nginx/Redis/ACR)
   langlab:enableRedis: "false"
   langlab:enableAcr: "false"
-  langlab:enableMonitoring: "true"
+  langlab:enableMonitoring: "false"
   langlab:requireEmailVerification: "false"
   langlab:sqlUseFreeOffer: "true"
   langlab:sqlSkuName: GP_S_Gen5

@@ -2,4 +2,7 @@
   <PropertyGroup>
     <RootNamespace>LangLab.Ai.Contracts</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Domain\LangLab.BuildingBlocks.Domain.csproj" />
+  </ItemGroup>
 </Project>
