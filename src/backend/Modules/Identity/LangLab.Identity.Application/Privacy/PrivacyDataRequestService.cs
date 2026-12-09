@@ -8,10 +8,11 @@ using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Logging;
 
 namespace LangLab.Identity.Application.Privacy;
 
-public enum PrivacyResultKind { Completed, Created, Missing, Invalid, Expired, Forbidden }
+public enum PrivacyResultKind { Completed, Created, Missing, Invalid, Expired, Forbidden, Accepted }
 
 public sealed record CreateDataRequestInput(
     DataRequestType Type,
@@ -38,7 +39,8 @@ public sealed class PrivacyDataRequestService(
     IEnumerable<IDataRetentionHandler> retentionHandlers,
     IPasswordHasherService passwordHasher,
     IOptions<DataRetentionPolicyOptions> retentionOptions,
-    IClock clock)
+    IClock clock,
+    ILogger<PrivacyDataRequestService> logger)
 {
     private static readonly JsonSerializerOptions ExportJsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -73,6 +75,8 @@ public sealed class PrivacyDataRequestService(
         CancellationToken cancellationToken = default)
     {
         var nowUtc = clock.UtcNow;
+        await using var lease = input.Type == DataRequestType.Delete
+            ? await requests.LockDeletionAsync(userId, cancellationToken) : null;
         var user = await requests.FindUserAsync(userId, cancellationToken);
 
         if (user is null || user.Status == UserStatus.Deleted)
@@ -116,7 +120,8 @@ public sealed class PrivacyDataRequestService(
                 nowUtc,
                 retentionOptions.Value.DataExportArchiveDays);
 
-            requests.Add(request, AuditEntry.Create(
+            requests.Add(request);
+            requests.Audit(AuditEntry.Create(
                 userId,
                 userId,
                 AuditAction.DataExportRequested,
@@ -136,25 +141,48 @@ public sealed class PrivacyDataRequestService(
             return (null, "Current password confirmation is required and must match.", PrivacyResultKind.Invalid);
         }
 
-        var deletionSummary = new List<UserDeletionResult>();
-        foreach (var handler in retentionHandlers)
+        var deletion = await requests.FindPendingDeletionAsync(userId, cancellationToken);
+        if (deletion is null)
         {
-            var res = await handler.DeleteOrAnonymizeUserDataAsync(userId, nowUtc, cancellationToken);
-            deletionSummary.Add(res);
+            deletion = DataRequest.CreateDeletion(userId, nowUtc);
+            user.Block();
+            requests.Add(deletion);
+            await requests.SaveChangesAsync(cancellationToken);
         }
 
-        var deleteRequest = DataRequest.CreateDeletion(userId, nowUtc);
-        requests.Add(deleteRequest, AuditEntry.Create(
-            userId,
-            userId,
-            AuditAction.AccountDeleted,
-            null,
-            JsonSerializer.Serialize(new { requestId = deleteRequest.Id, modules = deletionSummary }),
-            traceId,
-            nowUtc));
+        var pending = MapDto(deletion, nowUtc);
+        try
+        {
+            await CompleteDeletionAsync(deletion, traceId, cancellationToken);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            logger.LogError(ex, "Confirmed deletion {RequestId} is pending recovery", deletion.Id);
+            return (pending, null, PrivacyResultKind.Accepted);
+        }
+        return (MapDto(deletion, clock.UtcNow), null, PrivacyResultKind.Completed);
+    }
 
-        await requests.SaveChangesAsync(cancellationToken);
-        return (MapDto(deleteRequest, nowUtc), null, PrivacyResultKind.Completed);
+    public async Task ResumeDeletionAsync(Guid owner, CancellationToken ct)
+    {
+        await using var lease = await requests.LockDeletionAsync(owner, ct);
+        if (await requests.FindPendingDeletionAsync(owner, ct) is { } deletion)
+            await CompleteDeletionAsync(deletion, deletion.Id.ToString(), ct);
+    }
+
+    private async Task CompleteDeletionAsync(DataRequest deletion, string traceId, CancellationToken ct)
+    {
+        var summary = new List<UserDeletionResult>();
+        foreach (var handler in retentionHandlers.OrderBy(h => h.ModuleName == "Identity"))
+        {
+            summary.Add(await handler.DeleteOrAnonymizeUserDataAsync(deletion.Id, deletion.OwnerId, deletion.CreatedAtUtc, ct));
+        }
+
+        var now = clock.UtcNow;
+        deletion.CompleteDeletion(now);
+        requests.Audit(AuditEntry.Create(deletion.OwnerId, deletion.OwnerId, AuditAction.AccountDeleted, null,
+            JsonSerializer.Serialize(new { requestId = deletion.Id, modules = summary }), traceId, now));
+        await requests.SaveChangesAsync(ct);
     }
 
     public async Task<DataRequestDownloadResult> DownloadExportAsync(

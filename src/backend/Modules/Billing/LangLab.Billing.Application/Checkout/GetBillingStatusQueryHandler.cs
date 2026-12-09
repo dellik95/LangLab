@@ -3,6 +3,6 @@ namespace LangLab.Billing.Application.Checkout;
 
 public sealed class GetBillingStatusQueryHandler(IPaymentGateway paymentGateway)
 {
-    public BillingStatusDto Handle() =>
-        new(paymentGateway.ProviderName, paymentGateway.IsEnabled, paymentGateway.IsDevMode);
+    public Task<BillingStatusDto> HandleAsync() =>
+        Task.FromResult(new BillingStatusDto(paymentGateway.ProviderName, paymentGateway.IsEnabled, paymentGateway.IsDevMode));
 }

@@ -119,6 +119,28 @@ public sealed class AzureAgentFrameworkProvider : IAiChatProvider
 
         try
         {
+            if (request.RequireNativeSchema)
+            {
+                var schemaOptions = new ChatClientAgentRunOptions
+                {
+                    ChatOptions = new ChatOptions
+                    {
+                        RawRepresentationFactory = _ => new OpenAI.Chat.ChatCompletionOptions
+                        {
+                            ResponseFormat = OpenAI.Chat.ChatResponseFormat.CreateJsonSchemaFormat(
+                                typeof(TOutput).Name, AzureStructuredOutputSchema<TOutput>.Json, jsonSchemaIsStrict: true)
+                        },
+                        MaxOutputTokens = request.MaxOutputTokens,
+                        Temperature = request.Temperature
+                    }
+                };
+                var responseWithSchema = await agent.RunAsync(request.UserPrompt, options: schemaOptions, cancellationToken: cancellationToken);
+                var json = responseWithSchema.Text;
+                return new(JsonSerializer.Deserialize<TOutput>(json, JsonOptions), json,
+                    (int)(responseWithSchema.Usage?.InputTokenCount ?? EstimateTokens(request.UserPrompt)),
+                    (int)(responseWithSchema.Usage?.OutputTokenCount ?? EstimateTokens(json)), ProviderName, deploymentName);
+            }
+
             // 3. Native Microsoft Agent Framework structured typed output: agent.RunAsync<TOutput>(...)
             var response = await agent.RunAsync<TOutput>(
                 message: request.UserPrompt,

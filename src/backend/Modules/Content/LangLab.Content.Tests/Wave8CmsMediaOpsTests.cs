@@ -57,7 +57,7 @@ public sealed class Wave8CmsMediaOpsTests
         }
     }
 
-    private sealed class FakeCmsRepository : ICmsRepository
+    internal sealed class FakeCmsRepository : ICmsRepository
     {
         public List<Course> Courses { get; } = [];
         public List<CourseModule> Modules { get; } = [];
@@ -174,9 +174,16 @@ public sealed class Wave8CmsMediaOpsTests
         var publisherId = Guid.NewGuid();
 
         var handbookV1 = """{"schema":"langlab.handbook.v1","sections":[{"id":"s1","title":"Greetings","blocks":[{"type":"theory","text":"Hola!"}]}]}""";
-        var save1 = await saveBlocksCommand.HandleAsync(lesson.Id, new SaveLessonBlocksRequest("Lesson 1 v1", null, null, null, handbookV1, "Initial handbook"), editorId);
+        var firstEdit = new SaveLessonBlocksRequest("Lesson 1 v1", null, "Theory v1", null, handbookV1, "Initial handbook",
+            Status: PublicationStatus.Archived, ExpectedVersion: lesson.Version);
+        var save1 = await saveBlocksCommand.HandleAsync(lesson.Id, firstEdit, editorId);
         var dto1 = Assert.IsType<LessonCmsDetailDto>(save1.Value);
         Assert.Equal("Lesson 1 v1", dto1.Title);
+        Assert.Equal(PublicationStatus.Archived, dto1.Status);
+        Assert.Equal("Theory v1", dto1.TheoryText);
+        var stale = await saveBlocksCommand.HandleAsync(lesson.Id, firstEdit with { Title = "Stale edit" }, editorId);
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(stale.Value).Value);
+        Assert.Single(repo.Revisions);
 
         var handbookV2 = """{"schema":"langlab.handbook.v1","sections":[{"id":"s1","title":"Greetings Updated","blocks":[{"type":"theory","text":"¡Buenos días!"}]}]}""";
         await saveBlocksCommand.HandleAsync(lesson.Id, new SaveLessonBlocksRequest("Lesson 1 v2", null, null, null, handbookV2, "Updated"), editorId);

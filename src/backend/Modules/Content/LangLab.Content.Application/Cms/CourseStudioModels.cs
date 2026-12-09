@@ -21,7 +21,8 @@ public sealed record GenerateCourseBlueprintRequestDto(
     string PedagogicalStyle,
     int DesiredModulesCount,
     int LessonsPerModule,
-    string? AdditionalInstructions);
+    string? AdditionalInstructions,
+    bool OutlineOnly = false);
 
 public sealed record BlueprintLessonDto(
     string Title,
@@ -76,7 +77,9 @@ public sealed record GenerateLessonBlocksRequestDto(
     string LevelCode,
     string TargetAudience,
     string PedagogicalStyle,
-    string? ExistingHandbookJson);
+    string? ExistingHandbookJson,
+    string? ModuleTitle = null,
+    string? LessonFocus = null);
 
 public sealed record GenerateLessonBlocksResponseDto(
     string Title,

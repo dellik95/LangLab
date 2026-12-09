@@ -46,13 +46,20 @@ public sealed class DataRequest : Entity<Guid>
             Id = Guid.CreateVersion7(),
             OwnerId = ownerId,
             Type = DataRequestType.Delete,
-            Status = DataRequestStatus.Completed,
+            Status = DataRequestStatus.Pending,
             DownloadToken = null,
             PayloadJson = null,
             ExpiresAtUtc = nowUtc.AddDays(30),
-            CompletedAtUtc = nowUtc,
             CreatedAtUtc = nowUtc
         };
+    }
+
+    public void CompleteDeletion(DateTimeOffset now)
+    {
+        if (Type != DataRequestType.Delete || Status != DataRequestStatus.Pending)
+            throw new InvalidOperationException("Expected a pending deletion request.");
+        Status = DataRequestStatus.Completed;
+        CompletedAtUtc = now;
     }
 
     public bool IsExpired(DateTimeOffset nowUtc) => nowUtc >= ExpiresAtUtc || Status == DataRequestStatus.Expired;

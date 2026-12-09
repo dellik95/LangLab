@@ -7,7 +7,7 @@ public sealed record ReindexResult(int IndexedLessons, int IndexedChunks, int Ar
 
 public sealed class KnowledgeReindexHandler(ILessonIndexSource catalog, IKnowledgeIndexSynchronizer synchronizer)
 {
-    public async Task<ReindexResult> RunAsync(CancellationToken ct)
+    public async Task<ReindexResult> HandleAsync(CancellationToken ct)
     {
         int lessons = 0, chunks = 0, archived = 0;
         await foreach (var item in catalog.ReadLessonsForIndexAsync(ct))

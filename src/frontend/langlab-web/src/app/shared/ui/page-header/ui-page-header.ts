@@ -26,7 +26,7 @@ import { Component, input } from '@angular/core';
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+      <div class="flex flex-wrap items-center gap-2.5 min-w-0 max-w-full">
         <ng-content select="[headerActions]" />
       </div>
     </header>

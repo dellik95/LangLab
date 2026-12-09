@@ -17,7 +17,7 @@ public sealed class LexemeLookupHandler(
     ILessonPlayerRepository lessons,
     IContextualTranslator aiTranslator)
 {
-    public async Task<Outcome<LexemeLookupDto>> LookupAsync(Guid userId, LookupRequest request,
+    public async Task<Outcome<LexemeLookupDto>> HandleAsync(Guid userId, LookupRequest request,
         string defaultLocale, string traceId, CancellationToken ct)
     {
         var (language, term, context, lessonId, locale) = request;

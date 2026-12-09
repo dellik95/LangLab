@@ -1,6 +1,9 @@
+using System.Text.Json;
+using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using LangLab.Identity.Contracts;
 
 namespace LangLab.Ai.Infrastructure.Persistence;
 
@@ -51,8 +54,11 @@ public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslatio
 
     public void Add(TranslationEntry entry) => db.Add(entry);
     public void Remove(TranslationEntry entry) => db.Remove(entry);
-    public async Task<bool> TrySaveAsync(CancellationToken ct)
+    public async Task<bool> TrySaveAsync(TranslationChangeAudit change, CancellationToken ct)
     {
+        db.OutboxMessages.Add(new OutboxMessage {
+            Type = nameof(TranslationChangeAudit), PayloadJson = JsonSerializer.Serialize(change), OccurredAtUtc = DateTimeOffset.UtcNow
+        });
         try { await db.SaveChangesAsync(ct); return true; }
         catch (DbUpdateConcurrencyException) { return false; }
     }

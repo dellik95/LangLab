@@ -1,12 +1,13 @@
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.Cms;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using static LangLab.Content.Application.AdminCourses.AdminLessonMapping;
 
 namespace LangLab.Content.Application.AdminCourses;
 
-public sealed class CreateAdminLessonCommandHandler(IAdminContentRepository repository)
+public sealed class CreateAdminLessonCommandHandler(IAdminContentRepository repository, ICmsRepository cms)
 {
     public async Task<Outcome<AdminLessonDetailDto>> HandleAsync(
         Guid moduleId,
@@ -37,6 +38,9 @@ public sealed class CreateAdminLessonCommandHandler(IAdminContentRepository repo
             ? request.Position.Value
             : await repository.GetNextLessonPositionAsync(moduleId, cancellationToken);
 
+        var contentError = await LessonBlocksValidator.ValidateAsync(request.ContentJson, cms, cancellationToken);
+        if (contentError is not null) return (DomainFailure)ValidationFailure.ForField("contentJson", contentError);
+
         var lessonOutcome = Lesson.Create(
             moduleId,
             slug,
@@ -44,7 +48,7 @@ public sealed class CreateAdminLessonCommandHandler(IAdminContentRepository repo
             request.Summary,
             request.TheoryText,
             request.ExamplesText,
-            position);
+            position, contentJson: request.ContentJson);
 
         if (lessonOutcome.Value is DomainFailure failure)
         {

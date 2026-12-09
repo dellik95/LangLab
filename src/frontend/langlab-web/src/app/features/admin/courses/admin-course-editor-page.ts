@@ -29,6 +29,8 @@ import {
   AdminModuleDetailDto,
   PublicationStatusValue,
 } from './admin-courses-api.service';
+import { CourseDetailsForm } from './course-details-form';
+import { ModuleLessonGenerator } from './module-lesson-generator';
 import { LessonBlockEditorComponent } from './lesson-block-editor/lesson-block-editor';
 
 interface ModuleFormModel {
@@ -44,7 +46,6 @@ interface LessonFormModel {
   theoryText: string;
   examplesText: string;
   position: number;
-  status: PublicationStatusValue;
 }
 
 @Component({
@@ -54,6 +55,8 @@ interface LessonFormModel {
     CdkDragHandle,
     CdkDropList,
     LessonBlockEditorComponent,
+    ModuleLessonGenerator,
+    CourseDetailsForm,
     RouterLink,
     TranslatePipe,
     UiAlert,
@@ -77,6 +80,7 @@ export class AdminCourseEditorPage {
   private readonly cmsApi = inject(AdminCmsApiService);
   private readonly i18n = inject(I18nStore);
 
+  protected readonly detailsOpen = signal(false);
   protected readonly activeTab = signal<string>('structure');
   protected readonly blockEditorLesson = signal<{ id: string; moduleTitle: string } | null>(null);
   protected readonly courseId = signal(this.route.snapshot.paramMap.get('id') ?? '');
@@ -84,8 +88,8 @@ export class AdminCourseEditorPage {
   protected readonly editingModule = signal<AdminModuleDetailDto | null>(null);
   protected readonly moduleToDelete = signal<AdminModuleDetailDto | null>(null);
 
+  protected readonly aiModuleId = signal<string | null>(null);
   protected readonly activeLessonModuleId = signal<string | null>(null);
-  protected readonly editingLesson = signal<AdminLessonDetailDto | null>(null);
   protected readonly lessonToDelete = signal<AdminLessonDetailDto | null>(null);
   protected readonly pendingCourseStatus = signal<PublicationStatusValue | null>(null);
 
@@ -106,7 +110,6 @@ export class AdminCourseEditorPage {
     theoryText: '',
     examplesText: '',
     position: 1,
-    status: 'Draft',
   });
 
   protected readonly editorTabs = computed<readonly UiTabItem[]>(() => [
@@ -192,7 +195,6 @@ export class AdminCourseEditorPage {
 
   protected openCreateLesson(module: AdminModuleDetailDto): void {
     this.activeLessonModuleId.set(module.id);
-    this.editingLesson.set(null);
     this.errorMessage.set(null);
     this.lessonModel.set({
       slug: '',
@@ -201,28 +203,11 @@ export class AdminCourseEditorPage {
       theoryText: '',
       examplesText: '',
       position: module.lessons.length + 1,
-      status: 'Draft',
-    });
-  }
-
-  protected openEditLesson(lesson: AdminLessonDetailDto): void {
-    this.activeLessonModuleId.set(lesson.moduleId);
-    this.editingLesson.set(lesson);
-    this.errorMessage.set(null);
-    this.lessonModel.set({
-      slug: lesson.slug,
-      title: lesson.title,
-      summary: lesson.summary,
-      theoryText: lesson.theoryText,
-      examplesText: lesson.examplesText,
-      position: lesson.position,
-      status: lesson.status,
     });
   }
 
   protected closeLessonForm(): void {
     this.activeLessonModuleId.set(null);
-    this.editingLesson.set(null);
   }
 
   protected async saveModule(event: Event): Promise<void> {
@@ -277,7 +262,7 @@ export class AdminCourseEditorPage {
     }
 
     const value = this.lessonModel();
-    if (!value.title.trim() || (!this.editingLesson() && !value.slug.trim())) {
+    if (!value.title.trim() || !value.slug.trim()) {
       return;
     }
 
@@ -286,31 +271,16 @@ export class AdminCourseEditorPage {
     this.traceId.set(null);
 
     try {
-      const editing = this.editingLesson();
-      if (editing) {
-        await firstValueFrom(
-          this.api.updateLesson(editing.id, {
-            title: value.title.trim(),
-            summary: value.summary.trim(),
-            theoryText: value.theoryText,
-            examplesText: value.examplesText,
-            position: Number(value.position) || editing.position,
-            status: value.status,
-            expectedVersion: editing.version,
-          }),
-        );
-      } else {
-        await firstValueFrom(
-          this.api.createLesson(moduleId, {
-            slug: value.slug.trim().toLowerCase(),
-            title: value.title.trim(),
-            summary: value.summary.trim(),
-            theoryText: value.theoryText,
-            examplesText: value.examplesText,
-            position: Number(value.position) || null,
-          }),
-        );
-      }
+      await firstValueFrom(
+        this.api.createLesson(moduleId, {
+          slug: value.slug.trim().toLowerCase(),
+          title: value.title.trim(),
+          summary: value.summary.trim(),
+          theoryText: value.theoryText,
+          examplesText: value.examplesText,
+          position: Number(value.position) || null,
+        }),
+      );
 
       this.closeLessonForm();
       this.courseResource.reload();

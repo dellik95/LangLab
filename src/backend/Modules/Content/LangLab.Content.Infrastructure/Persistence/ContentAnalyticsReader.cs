@@ -14,21 +14,18 @@ public sealed class ContentAnalyticsReader(ContentDbContext contentDb) : IConten
             activitiesBase = activitiesBase.Where(a => a.TargetLanguage == langCodeFilter.Value);
         }
 
-        var currentActivities = await activitiesBase
-            .Where(a => a.OccurredAtUtc >= currentStartOffset)
-            .Select(a => new { a.UserId, a.OccurredAtUtc, a.Kind })
-            .ToListAsync(cancellationToken);
-
-        var prevActiveLearners = await activitiesBase
-            .Where(a => a.OccurredAtUtc >= prevStartOffset && a.OccurredAtUtc < currentStartOffset)
-            .Select(a => a.UserId)
-            .Distinct()
-            .CountAsync(cancellationToken);
-
-        var currentActiveLearners = currentActivities.Select(a => a.UserId).Distinct().Count();
-        var completedLessonsCurrent = currentActivities.Count(a => a.Kind == LearningActivityKind.LessonCompleted);
-        var completedLessonsPrev = await activitiesBase
-            .CountAsync(a => a.OccurredAtUtc >= prevStartOffset && a.OccurredAtUtc < currentStartOffset && a.Kind == LearningActivityKind.LessonCompleted, cancellationToken);
+        var periods = await activitiesBase.Where(a => a.OccurredAtUtc >= prevStartOffset)
+            .GroupBy(a => a.OccurredAtUtc >= currentStartOffset)
+            .Select(g => new { Current = g.Key, Active = g.Select(a => a.UserId).Distinct().Count(),
+                Lessons = g.Count(a => a.Kind == LearningActivityKind.LessonCompleted) })
+            .ToDictionaryAsync(p => p.Current, cancellationToken);
+        var current = periods.GetValueOrDefault(true);
+        var previous = periods.GetValueOrDefault(false);
+        var activityDays = await activitiesBase.Where(a => a.OccurredAtUtc >= currentStartOffset)
+            .GroupBy(a => EF.Functions.DateDiffDay(DateTimeOffset.UnixEpoch, a.OccurredAtUtc))
+            .Select(g => new { Day = g.Key, Active = g.Select(a => a.UserId).Distinct().Count(),
+                Lessons = g.Count(a => a.Kind == LearningActivityKind.LessonCompleted) })
+            .ToDictionaryAsync(g => DateOnly.FromDateTime(DateTime.UnixEpoch).AddDays(g.Day), g => new LearningDay(g.Active, g.Lessons, 0), cancellationToken);
 
         var sessionsBase = contentDb.ExerciseSessions.AsNoTracking().Where(s => s.Status == ExerciseSessionStatus.Completed);
         if (langCodeFilter.HasValue)
@@ -38,15 +35,17 @@ public sealed class ContentAnalyticsReader(ContentDbContext contentDb) : IConten
 
         var currentSessions = await sessionsBase
             .Where(s => s.CompletedAtUtc >= currentStartOffset)
-            .Select(s => new { s.CompletedAtUtc, s.ScorePercent })
+            .GroupBy(s => EF.Functions.DateDiffDay(DateTimeOffset.UnixEpoch, s.CompletedAtUtc!.Value))
+            .Select(g => new { Day = g.Key, Count = g.Count(), Score = g.Sum(s => (long)s.ScorePercent) })
             .ToListAsync(cancellationToken);
 
         var prevPracticeCount = await sessionsBase
             .CountAsync(s => s.CompletedAtUtc >= prevStartOffset && s.CompletedAtUtc < currentStartOffset, cancellationToken);
 
-        var avgPracticeScore = currentSessions.Count == 0
+        var sessionCount = currentSessions.Sum(g => g.Count);
+        var avgPracticeScore = sessionCount == 0
             ? 0.0
-            : Math.Round(currentSessions.Average(s => s.ScorePercent), 1);
+            : Math.Round((double)currentSessions.Sum(g => g.Score) / sessionCount, 1);
 
         var coursesQuery = contentDb.Courses
             .AsNoTracking()
@@ -117,15 +116,13 @@ public sealed class ContentAnalyticsReader(ContentDbContext contentDb) : IConten
         .Take(6)
         .ToArray();
 
-        var activityDays = currentActivities.GroupBy(a => DateOnly.FromDateTime(a.OccurredAtUtc.UtcDateTime))
-            .ToDictionary(g => g.Key, g => new LearningDay(g.Select(a => a.UserId).Distinct().Count(),
-                g.Count(a => a.Kind == LearningActivityKind.LessonCompleted), 0));
-        foreach (var group in currentSessions.Where(s => s.CompletedAtUtc.HasValue)
-                     .GroupBy(s => DateOnly.FromDateTime(s.CompletedAtUtc!.Value.UtcDateTime)))
+        foreach (var group in currentSessions)
         {
-            var day = activityDays.GetValueOrDefault(group.Key) ?? new LearningDay(0, 0, 0);
-            activityDays[group.Key] = day with { Practice = group.Count() };
+            var date = DateOnly.FromDateTime(DateTime.UnixEpoch).AddDays(group.Day);
+            var day = activityDays.GetValueOrDefault(date) ?? new LearningDay(0, 0, 0);
+            activityDays[date] = day with { Practice = group.Count };
         }
-        return new(currentActiveLearners, prevActiveLearners, completedLessonsCurrent, completedLessonsPrev, currentSessions.Count, prevPracticeCount, avgPracticeScore, topCourses, activityDays);
+        return new(current?.Active ?? 0, previous?.Active ?? 0, current?.Lessons ?? 0, previous?.Lessons ?? 0,
+            sessionCount, prevPracticeCount, avgPracticeScore, topCourses, activityDays);
     }
 }

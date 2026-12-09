@@ -60,6 +60,9 @@ public sealed class CommitCourseBlueprintCommandHandler(
 
             foreach (var les in mod.Lessons)
             {
+                if (string.IsNullOrWhiteSpace(les.ContentJson))
+                    return (DomainFailure)ValidationFailure.ForField("contentJson", $"Lesson '{les.Title}' is awaiting generation.");
+
                 var validationError = await LessonBlocksValidator.ValidateAsync(les.ContentJson, cmsRepository, cancellationToken);
                 if (validationError is not null)
                 {
