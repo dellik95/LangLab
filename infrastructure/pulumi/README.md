@@ -56,7 +56,7 @@ Translation provider setup, shared F0 accounts, Google credentials, migrations a
 
 ## Lesson search
 
-The dev stack enables semantic lesson search with `langlab:enableKnowledgeVectors`. Pulumi provisions a single-region Cosmos DB for NoSQL free-tier account, a dedicated 400 RU/s container and data access for the API managed identity. Azure allows one free-tier account per subscription. The deployment requires an available free-tier slot.
+The dev stack defaults to SQL lesson search because the subscription’s Cosmos DB free-tier slot is in use. Set `langlab:enableKnowledgeVectors` to true in a stack with an available free-tier slot and a supported embedding deployment. Pulumi provisions a single-region Cosmos DB for NoSQL free-tier account, a dedicated 400 RU/s container and data access for the API managed identity. Azure allows one free-tier account per subscription. The deployment requires an available free-tier slot.
 
 The stack provisions a 1536-dimensional `text-embedding-3-small` deployment on the configured Azure OpenAI account. Set `langlab:knowledgeEmbeddingDeployment` to reuse an existing compatible deployment. Embedding requests incur separate Azure OpenAI charges. After deployment, reindex published lessons from the admin search settings to populate the container.
 
