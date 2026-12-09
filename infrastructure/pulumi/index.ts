@@ -289,7 +289,7 @@ const containerEnv = new app.ManagedEnvironment("cae", {
       customerId: logAnalytics.customerId,
       sharedKey: sharedKeys.primarySharedKey,
     },
-  } : { destination: "none" },
+  } : {},
   tags: commonTags,
 });
 
