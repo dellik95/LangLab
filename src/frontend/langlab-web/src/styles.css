@@ -251,3 +251,16 @@
   pointer-events: none;
   user-select: none;
 }
+
+/* Switch admin tables to labelled rows when the admin workspace narrows. */
+.admin-data-table { display: block; min-width: 0; container-type: inline-size; }
+.admin-data-table td { overflow-wrap: anywhere; }
+.admin-data-table ll-badge span { white-space: normal; }
+@container (max-width: 60rem) {
+  .admin-data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .admin-data-table table, .admin-data-table tbody { display: block; }
+  .admin-data-table tbody tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); padding: .5rem; }
+  .admin-data-table td { display: block; min-width: 0; padding: .5rem; text-align: start; }
+  .admin-data-table td:first-child, .admin-data-table td:last-child { grid-column: 1 / -1; }
+  .admin-data-table td:not(:first-child):not(:last-child)::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--color-text-secondary); }
+}

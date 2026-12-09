@@ -28,49 +28,15 @@
 
         <div class="grid gap-4 sm:grid-cols-4">
           <ll-field fieldId="ex-type" [label]="'admin.exerciseType' | t">
-            <select
-              id="ex-type"
-              [value]="newType()"
-              (change)="newType.set($any($event.target).value)"
-              class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            >
-              <option value="MultipleChoice">{{ 'practice.mode_multiplechoice' | t }}</option>
-              <option value="FillInBlank">{{ 'practice.mode_fillinblank' | t }}</option>
-              <option value="TrueFalse">{{ 'practice.mode_truefalse' | t }}</option>
-              <option value="Translation">{{ 'practice.mode_translation' | t }}</option>
-              <option value="Conjugation">{{ 'practice.mode_conjugation' | t }}</option>
-              <option value="Dictation">{{ 'practice.mode_dictation' | t }}</option>
-              <option value="ErrorCorrection">{{ 'practice.mode_errorcorrection' | t }}</option>
-              <option value="FreeWriting">{{ 'practice.mode_freewriting' | t }}</option>
-              <option value="RoleplayPrompt">{{ 'practice.mode_roleplayprompt' | t }}</option>
-              <option value="SpokenResponse">{{ 'practice.mode_spokenresponse' | t }}</option>
-            </select>
+            <ll-select inputId="ex-type" [options]="createTypes()" [value]="newType()" (valueChange)="setType($event, false)" />
           </ll-field>
 
           <ll-field fieldId="ex-level" [label]="'admin.courseLevel' | t">
-            <select
-              id="ex-level"
-              [value]="newLevel()"
-              (change)="newLevel.set($any($event.target).value)"
-              class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            >
-              <option value="A1">A1</option>
-              <option value="A2">A2</option>
-              <option value="B1">B1</option>
-              <option value="B2">B2</option>
-            </select>
+            <ll-select inputId="ex-level" [options]="levelOptions" [value]="newLevel()" (valueChange)="newLevel.set($event)" />
           </ll-field>
 
           <ll-field fieldId="ex-accent" [label]="'admin.accentPolicy' | t">
-            <select
-              id="ex-accent"
-              [value]="newAccentPolicy()"
-              (change)="newAccentPolicy.set($any($event.target).value)"
-              class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            >
-              <option value="Lenient">Lenient</option>
-              <option value="Strict">Strict</option>
-            </select>
+            <ll-select inputId="ex-accent" [options]="accentOptions" [value]="newAccentPolicy()" (valueChange)="setAccent($event)" />
           </ll-field>
 
           <ll-field fieldId="ex-topic" [label]="'admin.exerciseTopic' | t">
@@ -196,29 +162,9 @@
       class="w-full sm:w-72 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2 text-sm"
     />
 
-    <select
-      [value]="filterType() ?? ''"
-      (change)="filterType.set($any($event.target).value || null)"
-      [attr.aria-label]="'admin.exerciseType' | t"
-      class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-    >
-      <option value="">{{ 'admin.allExerciseTypes' | t }}</option>
-      @for (t of exerciseTypes; track t) {
-        <option [value]="t">{{ ('practice.mode_' + t.toLowerCase()) | t }}</option>
-      }
-    </select>
+    <ll-select [ariaLabel]="'admin.exerciseType' | t" [options]="filterTypes()" [value]="filterType() ?? ''" (valueChange)="setType($event, true)" />
 
-    <select
-      [value]="filterLevel() ?? ''"
-      (change)="filterLevel.set($any($event.target).value || null)"
-      [attr.aria-label]="'admin.courseLevel' | t"
-      class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-    >
-      <option value="">{{ 'catalog.allLevels' | t }}</option>
-      <option value="A1">A1</option>
-      <option value="A2">A2</option>
-      <option value="B1">B1</option>
-    </select>
+    <ll-select [ariaLabel]="'admin.courseLevel' | t" [options]="filterLevels()" [value]="filterLevel() ?? ''" (valueChange)="filterLevel.set($event || null)" />
   </div>
 
   @if (exercisesResource.isLoading() && exercises().length === 0) {

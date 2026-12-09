@@ -127,10 +127,6 @@ interface AudienceCardOption {
                         (change)="onFileSelected($event)"
                       />
                     </label>
-                    <ll-button size="sm" variant="secondary" (clicked)="fillSampleSyllabus()">
-                      <ll-icon name="sparkles" [size]="13" />
-                      {{ 'studio.loadSampleMaterialBtn' | t }}
-                    </ll-button>
                   </div>
 
                   @if (extractedInfo(); as info) {
@@ -513,21 +509,6 @@ export class AdminAiCourseStudioPage {
       void this.handleFileUpload(file);
     }
     input.value = '';
-  }
-
-  protected fillSampleSyllabus(): void {
-    this.sourceTitle.set('Іспанська для подорожі в Барселону (A1)');
-    this.sourceText.set(
-      [
-        '--- Slide 1: Привітання та знайомство ---',
-        '¡Hola! Buenos días / Buenas tardes. Me llamo Ana. Soy de Ucrania.',
-        'Ввічливі форми: por favor, gracias, perdón, con permiso.',
-        '',
-        '--- Slide 2: У кав’ярні та ресторані ---',
-        'Quisiera un café con leche y una tortilla española, por favor.',
-        '¿Cuánto cuesta? La cuenta, por favor. ¡Está delicioso!',
-      ].join('\n'),
-    );
   }
 
   private async handleFileUpload(file: File): Promise<void> {

@@ -32,13 +32,17 @@ public sealed class SaveBlocksCommandHandler(
         }
 
         var (lesson, _, course) = ctx.Value;
+        if (request.ExpectedVersion.HasValue && request.ExpectedVersion != lesson.Version)
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.LessonVersionConflict, "Lesson has been modified by another user.");
+
         lesson.UpdateContentBlocks(
             request.ContentJson,
             request.Title,
             request.Summary,
             request.TheoryText,
             request.ExamplesText,
-            request.IsDemoPreview);
+            request.IsDemoPreview,
+            request.Status);
 
         var nextRev = await repository.GetNextRevisionNumberAsync(lesson.Id, cancellationToken);
         var revision = LessonRevision.Create(
