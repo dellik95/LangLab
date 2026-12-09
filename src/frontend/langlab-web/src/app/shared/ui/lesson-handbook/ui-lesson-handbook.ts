@@ -85,7 +85,7 @@ export class UiLessonHandbook {
   protected readonly showPhonetics = signal(true);
   protected readonly settingsOpen = signal(false);
   protected readonly selectedLetterIndex = signal(0);
-  protected readonly collapsedSections = signal<ReadonlySet<string>>(new Set());
+  private readonly sectionCollapseOverrides = signal<ReadonlyMap<string, boolean>>(new Map());
   protected readonly activePracticeTab = signal<PracticeTab>('reading');
   protected readonly revealedTranslations = signal<ReadonlySet<number>>(new Set());
   protected readonly revealedGaps = signal<ReadonlySet<number>>(new Set());
@@ -94,6 +94,7 @@ export class UiLessonHandbook {
   protected readonly speechSupported = this.speech.supported;
 
   private lastHydratedKey = '';
+  private currentLessonId?: string;
 
   constructor() {
     this.destroyRef.onDestroy(() => this.speech.stop());
@@ -107,7 +108,10 @@ export class UiLessonHandbook {
       this.state.set(parseProgressState(this.initialStateJson()));
       this.isCompleted.set(this.initialCompleted());
       this.selectedLetterIndex.set(0);
-      this.collapsedSections.set(new Set());
+      if (this.currentLessonId !== this.lessonId()) {
+        this.currentLessonId = this.lessonId();
+        this.sectionCollapseOverrides.set(new Map());
+      }
       this.revealedTranslations.set(new Set());
       this.revealedGaps.set(new Set());
 
@@ -314,16 +318,12 @@ export class UiLessonHandbook {
   });
 
   protected isSectionCollapsed(sectionId: string): boolean {
-    return this.collapsedSections().has(sectionId);
+    return this.sectionCollapseOverrides().get(sectionId) ?? this.isSectionCompleted(sectionId);
   }
 
   protected toggleSectionCollapsed(sectionId: string): void {
-    this.collapsedSections.update((set) => {
-      const next = new Set(set);
-      if (next.has(sectionId)) next.delete(sectionId);
-      else next.add(sectionId);
-      return next;
-    });
+    const collapsed = !this.isSectionCollapsed(sectionId);
+    this.sectionCollapseOverrides.update((overrides) => new Map(overrides).set(sectionId, collapsed));
   }
 
   protected isSectionCompleted(sectionId: string): boolean {
