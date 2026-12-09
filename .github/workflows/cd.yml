@@ -80,23 +80,18 @@ jobs:
           docker push "${REG}/langlab-api:${IMAGE_TAG}"
           docker push "${REG}/langlab-api:${TARGET_ENV}"
 
-      - name: Setup Node.js 24
-        uses: actions/setup-node@v7
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v6
         with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: infrastructure/pulumi/package-lock.json
+          dotnet-version: 11.0.x
 
       - name: Install Pulumi CLI
         run: |
           curl -fsSL https://get.pulumi.com | sh
           echo "$HOME/.pulumi/bin" >> "$GITHUB_PATH"
 
-      - name: Install Pulumi program dependencies & typecheck
-        working-directory: infrastructure/pulumi
-        run: |
-          npm ci
-          npm run typecheck
+      - name: Build Pulumi solution
+        run: dotnet build infrastructure/pulumi/LangLab.Infrastructure.slnx --configuration Release
 
       - name: Run Pulumi (${{ inputs.pulumi_action }}) against Azure Blob state
         id: pulumi
@@ -146,12 +141,6 @@ jobs:
               echo "app_fqdn=$(pulumi stack output apiFqdn)"
             } >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Setup .NET 11 SDK for database migrator
-        if: ${{ env.PULUMI_ACTION == 'up' }}
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 11.0.x
 
       - name: Run EF Core migrations and seed data
         if: ${{ env.PULUMI_ACTION == 'up' }}
