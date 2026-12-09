@@ -44,7 +44,9 @@ public sealed class GenerateLessonBlocksCommandHandler(
                     TargetAudience: TargetAudiences.Normalize(request.TargetAudience),
                     PedagogicalStyle: PedagogicalStyles.Normalize(request.PedagogicalStyle),
                     ExistingHandbookJson: request.ExistingHandbookJson,
-                    TraceId: traceId),
+                    TraceId: traceId,
+                    ModuleTitle: request.ModuleTitle,
+                    LessonFocus: request.LessonFocus),
                 cancellationToken);
 
             return new GenerateLessonBlocksResponseDto(

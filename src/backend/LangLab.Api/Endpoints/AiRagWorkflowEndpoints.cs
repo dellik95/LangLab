@@ -69,7 +69,7 @@ public static class AiRagWorkflowEndpoints
         .WithTags(ApiTags.AdminAi);
 
         app.MapPost(AdminKnowledgeReindexRoute, async (KnowledgeReindexHandler handler, CancellationToken ct) =>
-            Results.Ok(await handler.RunAsync(ct)))
+            Results.Ok(await handler.HandleAsync(ct)))
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
         .WithTags(ApiTags.AdminAi);
 

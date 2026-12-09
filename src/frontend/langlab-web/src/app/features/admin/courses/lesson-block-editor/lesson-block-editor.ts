@@ -1,4 +1,5 @@
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, CdkDropListGroup, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
+import { PublicationStatusValue } from '../admin-courses-api.service';
 import { DatePipe } from '@angular/common';
 import { extractApiError } from '../../../../core/api/api-error.model';
 import { Component, computed, effect, inject, input, output, resource, signal } from '@angular/core';
@@ -96,6 +97,9 @@ export class LessonBlockEditorComponent {
 
   protected readonly title = signal('');
   protected readonly summary = signal('');
+  protected readonly status = signal<PublicationStatusValue>('Draft');
+  protected readonly statusOptions = computed(() => (['Draft', 'Published', 'Archived'] as const)
+    .map(value => ({ value, label: this.i18n.translate('admin.status' + value) })));
   protected readonly theoryText = signal('');
   protected readonly examplesText = signal('');
   protected readonly contentJson = signal('');
@@ -199,6 +203,7 @@ export class LessonBlockEditorComponent {
 
       const detail = this.detailResource.value();
       if (!detail) return;
+      this.status.set(detail.status);
       this.title.set(detail.title);
       this.summary.set(detail.summary);
       this.theoryText.set(detail.theoryText);
@@ -875,6 +880,8 @@ export class LessonBlockEditorComponent {
           contentJson: serialized || null,
           changeSummary: this.changeSummary().trim() || 'Updated via Visual CMS Block Studio',
           isDemoPreview: this.isDemoPreview(),
+          status: this.status(),
+          expectedVersion: this.lessonDetail()?.version,
         }),
       );
       this.feedbackTone.set('success');

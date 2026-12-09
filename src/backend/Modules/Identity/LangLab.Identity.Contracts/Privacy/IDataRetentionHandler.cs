@@ -41,6 +41,7 @@ public interface IDataRetentionHandler
         CancellationToken cancellationToken = default);
 
     Task<UserDeletionResult> DeleteOrAnonymizeUserDataAsync(
+        Guid requestId,
         Guid userId,
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default);

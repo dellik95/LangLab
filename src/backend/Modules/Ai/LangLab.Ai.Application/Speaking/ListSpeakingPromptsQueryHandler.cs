@@ -4,6 +4,6 @@ namespace LangLab.Ai.Application.Speaking;
 
 public sealed class ListSpeakingPromptsQueryHandler
 {
-    public IReadOnlyList<SpeakingPromptDto> Handle(string? targetLanguage, string? instructionLocale) =>
-        SpeakingPromptCatalog.ListLocalized(targetLanguage, instructionLocale);
+    public Task<IReadOnlyList<SpeakingPromptDto>> HandleAsync(string? targetLanguage, string? instructionLocale) =>
+        Task.FromResult(SpeakingPromptCatalog.ListLocalized(targetLanguage, instructionLocale));
 }

@@ -10,13 +10,13 @@ public sealed class IdentityAnalyticsReader(IdentityDbContext identityDb) : IIde
     {
         var usersQuery = identityDb.Users.AsNoTracking().Where(u => u.Status != UserStatus.Deleted);
         var totalUsers = await usersQuery.CountAsync(cancellationToken);
-        var newUsersCurrent = await usersQuery.CountAsync(u => u.CreatedAtUtc >= currentStartOffset, cancellationToken);
         var newUsersPrev = await usersQuery.CountAsync(u => u.CreatedAtUtc >= prevStartOffset && u.CreatedAtUtc < currentStartOffset, cancellationToken);
 
         var registrationDates = await usersQuery
             .Where(u => u.CreatedAtUtc >= currentStartOffset)
-            .Select(u => u.CreatedAtUtc)
-            .ToListAsync(cancellationToken);
+            .GroupBy(u => EF.Functions.DateDiffDay(DateTimeOffset.UnixEpoch, u.CreatedAtUtc))
+            .Select(g => new { Day = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(g => DateOnly.FromDateTime(DateTime.UnixEpoch).AddDays(g.Day), g => g.Count, cancellationToken);
 
         var lpQuery = identityDb.UserLanguageProfiles.AsNoTracking().AsQueryable();
         if (langCodeFilter.HasValue)
@@ -44,6 +44,6 @@ public sealed class IdentityAnalyticsReader(IdentityDbContext identityDb) : IIde
             })
             .ToArray();
 
-        return new(totalUsers, newUsersCurrent, newUsersPrev, registrationDates.GroupBy(d => DateOnly.FromDateTime(d.UtcDateTime)).ToDictionary(g => g.Key, g => g.Count()), cefrDistribution);
+        return new(totalUsers, registrationDates.Values.Sum(), newUsersPrev, registrationDates, cefrDistribution);
     }
 }

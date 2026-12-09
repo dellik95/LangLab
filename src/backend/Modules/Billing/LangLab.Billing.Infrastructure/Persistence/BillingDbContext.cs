@@ -140,6 +140,7 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
             entity.HasIndex(x => new { x.Provider, x.ExternalEventId }).IsUnique();
         });
 
+        modelBuilder.Entity<DeletionReceipt>().ToTable("DeletionReceipts").HasKey(x => x.Id);
         modelBuilder.ConfigureOutboxTables(BillingSchema.Name);
     }
 }

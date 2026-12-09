@@ -383,8 +383,10 @@ public sealed class Lesson : AuditableEntity<Guid>
         string? summary = null,
         string? theoryText = null,
         string? examplesText = null,
-        bool? isDemoPreview = null)
+        bool? isDemoPreview = null,
+        PublicationStatus? status = null)
     {
+        if (status.HasValue) Status = status.Value;
         ContentJson = string.IsNullOrWhiteSpace(contentJson) ? null : contentJson;
         if (!string.IsNullOrWhiteSpace(title)) Title = title.Trim();
         if (summary is not null) Summary = summary.Trim();
