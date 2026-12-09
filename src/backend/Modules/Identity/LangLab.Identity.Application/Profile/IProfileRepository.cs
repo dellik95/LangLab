@@ -1,0 +1,10 @@
+using LangLab.Identity.Domain.Entities;
+
+namespace LangLab.Identity.Application.Profile;
+
+public interface IProfileRepository
+{
+    Task<User?> FindUserWithProfilesAsync(Guid userId, CancellationToken cancellationToken = default);
+    Task AddLanguageProfileAsync(UserLanguageProfile languageProfile, CancellationToken cancellationToken = default);
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+}

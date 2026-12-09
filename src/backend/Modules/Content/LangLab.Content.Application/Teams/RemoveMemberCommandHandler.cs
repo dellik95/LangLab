@@ -1,0 +1,37 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+
+namespace LangLab.Content.Application.Teams;
+
+public sealed class RemoveMemberCommandHandler(
+    ITeamRepository repository,
+    IClock clock)
+{
+    public async Task<Outcome<bool>> HandleAsync(
+        Guid teamId,
+        Guid actingUserId,
+        Guid targetUserId,
+        CancellationToken ct = default)
+    {
+        var actor = await repository.FindActiveMembershipAsync(teamId, actingUserId, ct);
+        if (actor is null || actor.Role is not ("Owner" or "Manager"))
+        {
+            return (DomainFailure)new ForbiddenFailure("TEAM_FORBIDDEN", "Only team owners or managers can remove members.");
+        }
+
+        var target = await repository.FindActiveMembershipAsync(teamId, targetUserId, ct);
+        if (target is null)
+        {
+            return (DomainFailure)new NotFoundFailure("TeamMember", targetUserId.ToString());
+        }
+
+        if (target.Role == "Owner")
+        {
+            return (DomainFailure)ValidationFailure.ForField("userId", "Cannot remove the team owner.");
+        }
+
+        target.Remove(clock.UtcNow);
+        await repository.SaveChangesAsync(ct);
+        return true;
+    }
+}

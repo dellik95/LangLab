@@ -1,0 +1,353 @@
+<section class="max-w-7xl mx-auto pb-10">
+  <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 items-start">
+    <!-- Left Vertical AI Tools Sidebar + Recent Speaking Attempts -->
+    <ll-ai-tools-nav>
+      <div class="border-t border-[var(--color-border)] pt-3.5 space-y-2.5">
+        <h3 class="px-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+          {{ 'ai.speakingHistory' | t }}
+        </h3>
+
+        @if (recentAttempts().length === 0) {
+          <p class="px-2 text-xs text-[var(--color-text-secondary)] leading-relaxed">
+            {{ 'ai.speakingNoHistory' | t }}
+          </p>
+        } @else {
+          <ul class="space-y-1 max-h-[280px] overflow-y-auto pr-0.5">
+            @for (item of recentAttempts(); track item.id) {
+              <li>
+                <button
+                  type="button"
+                  (click)="onSelectAttempt(item)"
+                  [class]="
+                    activeAttempt()?.id === item.id
+                      ? 'w-full text-left rounded-xl bg-[var(--color-primary-soft)]/70 px-2.5 py-2 cursor-pointer'
+                      : 'w-full text-left rounded-xl hover:bg-[var(--color-surface-subtle)] px-2.5 py-2 cursor-pointer'
+                  "
+                >
+                  <p lang="es" class="text-xs font-semibold text-[var(--color-text-primary)] truncate">
+                    {{ item.expectedText }}
+                  </p>
+                  <div class="flex items-center justify-between text-[11px] text-[var(--color-text-secondary)] mt-0.5">
+                    <span>{{ item.levelCode }} · {{ item.hasAudio ? '🎙️' : '📝' }}</span>
+                    <span class="font-bold text-[var(--color-primary-on-soft)]">{{ item.overallScore }}/100</span>
+                  </div>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </ll-ai-tools-nav>
+
+    <!-- Main Speaking Coach Workspace -->
+    <div class="space-y-6 min-w-0">
+      <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-xs overflow-hidden">
+        <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)]/70 px-6 py-5">
+          <div class="flex items-center gap-3.5">
+            <span
+              class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)] text-xl"
+              aria-hidden="true"
+            >
+              🎙️
+            </span>
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+                {{ 'ai.speakingTitle' | t }}
+              </h1>
+              <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] mt-0.5">
+                {{ 'ai.speakingSubtitle' | t }}
+              </p>
+            </div>
+          </div>
+
+          @if (quota(); as q) {
+            <span
+              class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)]"
+              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString()"
+            >
+              <ll-icon name="shield" [size]="13" class="text-[var(--color-primary-on-soft)]" />
+              <span>EU · {{ compactRemainingTokens() }}</span>
+            </span>
+          }
+        </header>
+
+        @if (errorMessage(); as err) {
+          <div class="px-6 pt-4">
+            <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
+          </div>
+        }
+        @if (infoBanner(); as notice) {
+          <div class="px-6 pt-4">
+            <ll-alert tone="success" [message]="notice" />
+          </div>
+        }
+
+        <div class="p-6 space-y-6">
+          @if (loading() && prompts().length === 0) {
+            <ll-state-box kind="loading" [title]="'common.loading' | t" />
+          } @else {
+            <!-- Step 1: Choose Reference Phrase -->
+            <div class="space-y-2.5">
+              <span class="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                {{ 'ai.speakingChoosePrompt' | t }}
+              </span>
+              <div class="flex flex-wrap gap-2">
+                @for (p of prompts(); track p.id) {
+                  <button
+                    type="button"
+                    (click)="selectPrompt(p)"
+                    [attr.aria-pressed]="selectedPrompt()?.id === p.id"
+                    [class]="
+                      selectedPrompt()?.id === p.id
+                        ? 'rounded-xl bg-[var(--color-primary)] px-3.5 py-2 text-xs font-bold text-white cursor-pointer'
+                        : 'rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer'
+                    "
+                  >
+                    {{ p.levelCode }} · {{ p.category }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <!-- Selected Reference Phrase Card with Zero-Quota TTS Playback -->
+            @if (selectedPrompt(); as prompt) {
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/70 p-5 space-y-3">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                      <ll-badge tone="primary">{{ prompt.levelCode }}</ll-badge>
+                      <span class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ prompt.category }}</span>
+                    </div>
+                    <p lang="es" class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)] leading-snug pt-1">
+                      {{ prompt.targetText }}
+                    </p>
+                    <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+                      {{ prompt.translation }}
+                    </p>
+                  </div>
+
+                  <ll-speak-button [text]="prompt.targetText" language="es" />
+                </div>
+
+                <div class="flex items-start gap-2 rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)] px-3.5 py-2.5 text-xs text-[var(--color-text-secondary)]">
+                  <ll-icon name="lightbulb" [size]="15" class="text-[var(--color-warning)] shrink-0 mt-0.5" />
+                  <span>{{ prompt.pronunciationTip }}</span>
+                </div>
+              </div>
+
+              <!-- Step 2: Explicit GDPR Consent Checkbox (#90, #117) -->
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4">
+                <ll-checkbox
+                  inputId="speaking-consent-checkbox"
+                  [checked]="consentGranted()"
+                  (checkedChange)="consentGranted.set($event)"
+                >
+                  <span class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                    <strong class="text-[var(--color-text-primary)]">{{ 'ai.speakingConsentTitle' | t }}:</strong>
+                    {{ 'ai.speakingConsentBody' | t }}
+                  </span>
+                </ll-checkbox>
+              </div>
+
+              <!-- Mic Permission Denied Banner -> Clear Text Fallback Instructions (#90 criterion #1) -->
+              @if (micDenied()) {
+                <div class="rounded-2xl border border-[var(--color-warning)]/40 bg-[var(--color-warning-soft)]/50 p-4 space-y-2 text-xs sm:text-sm">
+                  <p class="font-bold text-[var(--color-text-primary)]">
+                    {{ 'ai.speakingMicDeniedTitle' | t }}
+                  </p>
+                  <p class="text-[var(--color-text-secondary)] leading-relaxed">
+                    {{ 'ai.speakingMicDeniedBody' | t }}
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <a
+                      routerLink="/app/ai/roleplay"
+                      class="text-xs font-bold text-[var(--color-primary-on-soft)] hover:underline"
+                    >
+                      {{ 'ai.navRoleplay' | t }} →
+                    </a>
+                    <a
+                      routerLink="/app/ai-tutor"
+                      class="text-xs font-bold text-[var(--color-primary-on-soft)] hover:underline"
+                    >
+                      {{ 'ai.navTutor' | t }} →
+                    </a>
+                  </div>
+                </div>
+              }
+
+              <!-- Step 3: Voice Recorder Controls + Draft Playback & Re-record (#90 criterion #2) -->
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/40 p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-3">
+                    @if (recorderStatus() === 'recording') {
+                      <ll-button variant="danger" (clicked)="onStopRecording()">
+                        <span class="inline-block h-2.5 w-2.5 rounded-full bg-white animate-pulse"></span>
+                        <span>{{ 'ai.speakingStopBtn' | t }} ({{ recordingSeconds() }}s)</span>
+                      </ll-button>
+                    } @else {
+                      <ll-button
+                        variant="primary"
+                        [disabled]="!consentGranted() || recorderStatus() === 'submitting'"
+                        (clicked)="onStartRecording()"
+                      >
+                        <span>🎙️ {{ draftAudioBlob() ? ('ai.speakingReRecordBtn' | t) : ('ai.speakingRecordBtn' | t) }}</span>
+                      </ll-button>
+                    }
+
+                    <button
+                      type="button"
+                      (click)="textFallbackMode.set(!textFallbackMode())"
+                      class="text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-primary-on-soft)] underline cursor-pointer"
+                    >
+                      {{ textFallbackMode() ? ('ai.speakingHideTextMode' | t) : ('ai.speakingUseTextMode' | t) }}
+                    </button>
+                  </div>
+
+                  @if (recorderStatus() === 'submitting') {
+                    <span class="text-xs font-semibold text-[var(--color-primary-on-soft)]">
+                      {{ 'ai.speakingAnalyzing' | t }}
+                    </span>
+                  }
+                </div>
+
+                <!-- Local Draft Playback Preview Before Sending -->
+                @if (draftAudioBlob()) {
+                  <div class="rounded-xl border border-[var(--color-primary)]/30 bg-[var(--color-surface-card)] p-4 space-y-3">
+                    <p class="text-xs font-bold text-[var(--color-text-primary)]">
+                      {{ 'ai.speakingDraftPreview' | t }}
+                    </p>
+                    @if (draftAudioUrl(); as url) {
+                      <audio controls [src]="url" class="w-full h-10"></audio>
+                    }
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <ll-button
+                        variant="primary"
+                        size="sm"
+                        [loading]="recorderStatus() === 'submitting'"
+                        (clicked)="onSubmitVoiceAttempt()"
+                      >
+                        <ll-icon name="sparkles" [size]="15" />
+                        <span>{{ 'ai.speakingSendBtn' | t }}</span>
+                      </ll-button>
+                      <ll-button variant="secondary" size="sm" (clicked)="onDiscardDraft()">
+                        <span>{{ 'ai.speakingDiscardBtn' | t }}</span>
+                      </ll-button>
+                    </div>
+                  </div>
+                }
+
+                <!-- Text Fallback Practice Mode -->
+                @if (textFallbackMode()) {
+                  <form (submit)="$event.preventDefault(); onSubmitTextFallback()" class="space-y-2.5 pt-2 border-t border-[var(--color-border)]">
+                    <label for="speaking-text-fallback" class="block text-xs font-bold text-[var(--color-text-secondary)]">
+                      {{ 'ai.speakingTextFallbackLabel' | t }}
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                      <input
+                        id="speaking-text-fallback"
+                        type="text"
+                        lang="es"
+                        [value]="textFallbackInput()"
+                        (input)="onTextFallbackInput($event)"
+                        [placeholder]="prompt.targetText"
+                        class="flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-primary)]"
+                      />
+                      <ll-button
+                        type="submit"
+                        variant="primary"
+                        size="sm"
+                        [loading]="recorderStatus() === 'submitting'"
+                        [disabled]="!textFallbackInput().trim() || recorderStatus() === 'submitting'"
+                      >
+                        <span>{{ 'ai.speakingSendBtn' | t }}</span>
+                      </ll-button>
+                    </div>
+                  </form>
+                }
+              </div>
+            }
+          }
+        </div>
+      </div>
+
+      <!-- Feedback Result Card (aria-live="polite") -->
+      <div aria-live="polite">
+        @if (activeAttempt(); as attempt) {
+          <article class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-6 shadow-xs space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--color-border)] pb-4">
+              <div class="space-y-1">
+                <h2 class="text-lg font-extrabold text-[var(--color-text-primary)]">
+                  {{ 'ai.speakingResultTitle' | t }}
+                </h2>
+                <p class="text-xs text-[var(--color-text-secondary)]">
+                  {{ 'ai.speakingRetentionUntil' | t }}: {{ attempt.expiresAtUtc | date : 'mediumDate' }}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <ll-badge tone="primary">{{ 'ai.writingScoreOverall' | t }}: {{ attempt.overallScore }}/100</ll-badge>
+                <ll-badge tone="success">{{ 'ai.speakingAccuracy' | t }}: {{ attempt.accuracyScore }}</ll-badge>
+                <ll-badge tone="neutral">{{ 'ai.speakingFluency' | t }}: {{ attempt.fluencyScore }}</ll-badge>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[var(--color-surface-subtle)] p-4 space-y-1.5">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                {{ 'ai.speakingTranscriptLabel' | t }}
+              </span>
+              <p lang="es" class="text-base font-bold text-[var(--color-text-primary)]">
+                {{ attempt.transcript }}
+              </p>
+              <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed pt-1">
+                {{ attempt.summaryFeedback }}
+              </p>
+            </div>
+
+            @if (attempt.feedbackItems.length > 0) {
+              <div class="space-y-2.5">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  {{ 'ai.speakingSegmentsTitle' | t }}
+                </h3>
+                <ul class="grid gap-3 md:grid-cols-2">
+                  @for (fb of attempt.feedbackItems; track fb.segment + fb.comment) {
+                    <li class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/50 p-4 space-y-1.5">
+                      <span lang="es" class="inline-block rounded-lg bg-[var(--color-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-primary-on-soft)]">
+                        {{ fb.segment }}
+                      </span>
+                      <p class="text-xs sm:text-sm text-[var(--color-text-primary)]">{{ fb.comment }}</p>
+                      @if (fb.suggestion) {
+                        <p class="text-xs text-[var(--color-text-secondary)]">💡 {{ fb.suggestion }}</p>
+                      }
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <!-- GDPR Immediate Audio Deletion Control (#90 criterion #3) -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--color-border)]">
+              @if (attempt.hasAudio) {
+                <span class="text-xs text-[var(--color-text-secondary)]">
+                  🔒 {{ 'ai.speakingAudioStoredNote' | t }}
+                </span>
+                <ll-button
+                  variant="danger"
+                  size="sm"
+                  [loading]="deletingAudio()"
+                  (clicked)="onDeleteStoredAudio(attempt)"
+                >
+                  <ll-icon name="trash" [size]="14" />
+                  <span>{{ 'ai.speakingDeleteAudioBtn' | t }}</span>
+                </ll-button>
+              } @else {
+                <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
+                  ✓ {{ 'ai.speakingAudioRemovedLabel' | t }}
+                </span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

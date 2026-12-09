@@ -1,0 +1,95 @@
+<ll-auth-split-layout
+  [title]="'auth.loginTitle' | t"
+  [subtitle]="'auth.loginSubtitle' | t"
+>
+  @if (mfaChallengeToken()) {
+    <form (submit)="onVerifyMfa($event)" class="space-y-4" novalidate>
+      @if (formError()) {
+        <ll-alert tone="error" [message]="formError()!" [traceId]="traceId()" />
+      }
+      <div class="rounded-xl border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)]/30 p-3.5 text-xs flex items-center gap-2">
+        <ll-icon name="shield" [size]="16" class="text-[var(--color-primary)]" />
+        <span>{{ 'm4.mfaLoginPrompt' | t }}</span>
+      </div>
+      <ll-field fieldId="login-mfa-code" [label]="'m4.totpCodeLabel' | t" [required]="true">
+        <ll-input inputId="login-mfa-code" [(value)]="mfaCode" placeholder="123456 / ABCD-EF12" />
+      </ll-field>
+      <ll-button type="submit" [loading]="submitting()" [fullWidth]="true">
+        {{ 'm4.mfaConfirmBtn' | t }}
+      </ll-button>
+    </form>
+  } @else {
+  <form (submit)="onSubmit($event)" class="space-y-4" novalidate>
+    @if (formError()) {
+      <ll-alert tone="error" [message]="formError()!" [traceId]="traceId()" />
+    }
+
+    <ll-field
+      fieldId="login-email"
+      [label]="'auth.emailLabel' | t"
+      [required]="true"
+      [errorMessage]="emailError()"
+    >
+      <input
+        id="login-email"
+        type="email"
+        autocomplete="email"
+        [formField]="loginForm.email"
+        [placeholder]="'auth.emailPlaceholder' | t"
+        class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+      />
+    </ll-field>
+
+    <ll-field
+      fieldId="login-password"
+      [label]="'auth.passwordLabel' | t"
+      [required]="true"
+      [errorMessage]="passwordError()"
+    >
+      <div class="relative">
+        <input
+          id="login-password"
+          [type]="showPassword() ? 'text' : 'password'"
+          autocomplete="current-password"
+          [formField]="loginForm.password"
+          class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 pr-24 text-sm"
+        />
+        <button
+          type="button"
+          (click)="togglePasswordVisibility()"
+          class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-medium text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer"
+        >
+          {{ (showPassword() ? 'auth.hidePassword' : 'auth.showPassword') | t }}
+        </button>
+      </div>
+    </ll-field>
+
+    <div class="flex items-center justify-between gap-2 text-xs">
+      <ll-checkbox
+        inputId="login-remember"
+        size="sm"
+        [checked]="model().rememberMe"
+        (checkedChange)="setRememberMe($event)"
+        [label]="'auth.rememberMe' | t"
+      />
+
+      <a routerLink="/auth/forgot-password" class="font-semibold text-[var(--color-primary)] hover:underline">
+        {{ 'auth.forgotPassword' | t }}
+      </a>
+    </div>
+
+    <ll-button type="submit" [loading]="submitting()" [fullWidth]="true">
+      {{ (submitting() ? 'auth.submitting' : 'auth.submitLogin') | t }}
+    </ll-button>
+
+    <ll-google-signin-button mode="login" [returnUrl]="returnUrl()" />
+
+    <p class="text-center text-sm text-[var(--color-text-secondary)]">
+      {{ 'auth.noAccount' | t }}
+      <a routerLink="/auth/register" class="font-semibold text-[var(--color-primary)] hover:underline">
+        {{ 'nav.register' | t }}
+      </a>
+    </p>
+  </form>
+  }
+</ll-auth-split-layout>

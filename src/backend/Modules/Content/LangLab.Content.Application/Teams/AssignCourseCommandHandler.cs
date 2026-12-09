@@ -1,0 +1,48 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.Content.Domain.Teams;
+
+namespace LangLab.Content.Application.Teams;
+
+public sealed class AssignCourseCommandHandler(
+    ITeamRepository repository,
+    IClock clock)
+{
+    public async Task<Outcome<TeamAssignmentDto>> HandleAsync(
+        Guid teamId,
+        Guid actingUserId,
+        AssignTeamCourseRequest request,
+        CancellationToken ct = default)
+    {
+        var actor = await repository.FindActiveMembershipAsync(teamId, actingUserId, ct);
+        if (actor is null || actor.Role is not ("Owner" or "Manager"))
+        {
+            return (DomainFailure)new ForbiddenFailure("TEAM_FORBIDDEN", "Only team owners or managers can assign courses.");
+        }
+
+        if (!await repository.CourseExistsAsync(request.CourseId, ct))
+        {
+            return (DomainFailure)new NotFoundFailure("Course", request.CourseId.ToString());
+        }
+
+        var existing = await repository.FindAssignmentAsync(teamId, request.CourseId, ct);
+        if (existing is null)
+        {
+            existing = TeamCourseAssignment.Create(teamId, request.CourseId, request.DueAtUtc, actingUserId, clock.UtcNow);
+            await repository.AddAssignmentAsync(existing, ct);
+        }
+        else
+        {
+            existing.UpdateDueDate(request.DueAtUtc);
+        }
+
+        await repository.SaveChangesAsync(ct);
+        var info = await repository.GetCoursesInfoAsync([request.CourseId], ct);
+        var course = info.TryGetValue(request.CourseId, out var c)
+            ? c
+            : new CourseBasicInfo(request.CourseId, "Course", "A1");
+        var activeCount = await repository.CountActiveMembersAsync(teamId, ct);
+
+        return new TeamAssignmentDto(existing.Id, course.Id, course.Title, course.LevelCode, existing.DueAtUtc, 0, activeCount);
+    }
+}

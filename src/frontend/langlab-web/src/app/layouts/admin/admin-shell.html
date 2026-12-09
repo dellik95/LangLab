@@ -1,0 +1,81 @@
+<ll-app-shell
+  brandLink="/admin"
+  [brandSubtitle]="'nav.adminConsole' | t"
+  [navAriaLabel]="'nav.adminConsole' | t"
+  sidebarTone="admin"
+  [profileSubtitle]="'admin.roleAdmin' | t"
+  backLinkTo="/app"
+  [backLinkLabel]="'nav.dashboard' | t"
+>
+  <ng-container sidebarNav>
+    <ll-link to="/admin" variant="sidebar" [exact]="true">
+      <ll-icon name="home" [size]="18" />
+      <span>{{ 'nav.adminOverview' | t }}</span>
+    </ll-link>
+
+    @if (sessionStore.canViewSupport()) {
+      <ll-link to="/admin/users" variant="sidebar">
+        <ll-icon name="users" [size]="18" />
+        <span>{{ 'nav.adminUsers' | t }}</span>
+      </ll-link>
+    }
+
+    @if (sessionStore.canEditContent()) {
+      <ll-link to="/admin/courses" variant="sidebar" [exact]="true">
+        <ll-icon name="book-open" [size]="18" />
+        <span>{{ 'nav.adminCourses' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/admin/courses/ai-studio" variant="sidebar">
+        <ll-icon name="sparkles" [size]="18" />
+        <span>{{ 'nav.adminAiCourseStudio' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/admin/exercises" variant="sidebar">
+        <ll-icon name="target" [size]="18" />
+        <span>{{ 'nav.adminExercises' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/admin/media" variant="sidebar">
+        <ll-icon name="image" [size]="18" />
+        <span>{{ 'nav.adminMedia' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/admin/content-ops" variant="sidebar">
+        <ll-icon name="folder" [size]="18" />
+        <span>{{ 'nav.adminContentOps' | t }}</span>
+      </ll-link>
+    }
+
+    @if (sessionStore.isAdmin()) {
+      <ll-link to="/admin/roles" variant="sidebar">
+        <ll-icon name="shield" [size]="18" />
+        <span>{{ 'nav.adminRoles' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/admin/ai" variant="sidebar">
+        <ll-icon name="bot" [size]="18" />
+        <span>{{ 'nav.adminAi' | t }}</span>
+      </ll-link>
+
+      <ll-link to="/admin/system" variant="sidebar">
+        <ll-icon name="activity" [size]="18" />
+        <span>{{ 'nav.adminSystemOps' | t }}</span>
+      </ll-link>
+    }
+
+    <ll-link to="/admin/analytics" variant="sidebar">
+      <ll-icon name="bar-chart" [size]="18" />
+      <span>{{ 'nav.adminAnalytics' | t }}</span>
+    </ll-link>
+
+    <ll-link to="/admin/settings" variant="sidebar">
+      <ll-icon name="settings" [size]="18" />
+      <span>{{ 'nav.adminSettings' | t }}</span>
+    </ll-link>
+  </ng-container>
+
+  <span topBarLeft class="text-xs font-medium text-[var(--color-text-secondary)]">
+    {{ 'nav.adminConsole' | t }}
+  </span>
+</ll-app-shell>

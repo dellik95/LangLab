@@ -1,0 +1,1105 @@
+<div class="space-y-4" cdkDropListGroup>
+  @if (feedback(); as fb) {
+    <ll-alert [tone]="feedbackTone()" [message]="fb" />
+  }
+
+  <!-- Editorial Review Workflow & Mode Toolbar -->
+  <ll-card>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+          <ll-icon name="layers" [size]="20" />
+        </span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-extrabold text-sm text-[var(--color-text-primary)]">
+              {{ title() || ('studio.untitledLesson' | t) }}
+            </span>
+            @if (!embeddedMode() && lessonDetail(); as detail) {
+              <ll-badge [tone]="detail.status === 'Published' ? 'success' : 'warning'" [dot]="true">
+                {{ detail.status }}
+              </ll-badge>
+              <ll-badge [tone]="reviewTone(detail.reviewStatus)">
+                Review: {{ detail.reviewStatus }}
+              </ll-badge>
+            }
+          </div>
+          <p class="text-[11px] text-[var(--color-text-secondary)]">
+            {{ 'studio.visualBuilderSubtitle' | t }}
+          </p>
+        </div>
+      </div>
+
+      <!-- View Mode Switcher + Quick Tools -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div
+          class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5 text-xs font-semibold"
+          role="group"
+          aria-label="Studio View Mode"
+        >
+          <button
+            type="button"
+            (click)="viewMode.set('split')"
+            class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
+            [class]="viewMode() === 'split' ? 'bg-[var(--color-primary)] text-white shadow-2xs' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'"
+          >
+            <ll-icon name="layers" [size]="13" />
+            <span>{{ 'studio.modeSplit' | t }}</span>
+          </button>
+          <button
+            type="button"
+            (click)="viewMode.set('studio')"
+            class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
+            [class]="viewMode() === 'studio' ? 'bg-[var(--color-primary)] text-white shadow-2xs' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'"
+          >
+            <ll-icon name="edit" [size]="13" />
+            <span>{{ 'studio.modeEditor' | t }}</span>
+          </button>
+          <button
+            type="button"
+            (click)="viewMode.set('preview')"
+            class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
+            [class]="viewMode() === 'preview' ? 'bg-[var(--color-primary)] text-white shadow-2xs' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'"
+          >
+            <ll-icon name="eye" [size]="13" />
+            <span>{{ 'studio.modePreview' | t }}</span>
+          </button>
+          <button
+            type="button"
+            (click)="viewMode.set('json')"
+            class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
+            [class]="viewMode() === 'json' ? 'bg-[var(--color-primary)] text-white shadow-2xs' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'"
+          >
+            <ll-icon name="code" [size]="13" />
+            <span>JSON</span>
+          </button>
+        </div>
+
+        <ll-button size="sm" variant="secondary" (clicked)="showAiGenerator.set(!showAiGenerator())">
+          <ll-icon name="sparkles" [size]="14" />
+          {{ 'studio.aiGenerateLessonBtn' | t }}
+        </ll-button>
+
+        <ll-button size="sm" variant="secondary" (clicked)="showTemplatesDrawer.set(!showTemplatesDrawer())">
+          <ll-icon name="folder" [size]="14" />
+          {{ 'studio.customTemplatesBtn' | t }} ({{ savedTemplates().length }})
+        </ll-button>
+
+        @if (!embeddedMode()) {
+          <ll-button size="sm" variant="secondary" (clicked)="showRevisions.set(!showRevisions())">
+            <ll-icon name="clock" [size]="14" />
+            {{ 'admin.cmsRevisionsBtn' | t }} ({{ revisions().length }})
+          </ll-button>
+
+          @if (lessonDetail(); as detail) {
+            @if (detail.reviewStatus === 'Draft' || detail.reviewStatus === 'Rejected') {
+              <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="submitForReview()">
+                <ll-icon name="rocket" [size]="14" />
+                {{ 'admin.cmsSubmitReview' | t }}
+              </ll-button>
+            }
+            @if (detail.reviewStatus === 'InReview') {
+              <ll-button size="sm" variant="primary" [disabled]="busy()" (clicked)="approveReview()">
+                <ll-icon name="check-circle" [size]="14" />
+                {{ 'admin.cmsApproveReview' | t }}
+              </ll-button>
+              <ll-button size="sm" variant="danger" [disabled]="busy()" (clicked)="rejectReview()">
+                <ll-icon name="x-circle" [size]="14" />
+                {{ 'admin.cmsRejectReview' | t }}
+              </ll-button>
+            }
+            @if (detail.reviewStatus !== 'Rejected') {
+              <ll-button size="sm" variant="primary" [disabled]="busy()" (clicked)="publishCms()">
+                <ll-icon name="check" [size]="14" />
+                {{ 'admin.publish' | t }}
+              </ll-button>
+            }
+          }
+        }
+      </div>
+    </div>
+  </ll-card>
+
+  <!-- Inline AI Lesson Generator Drawer (from PPTX / DOCX / PDF / MD / Notes) -->
+  @if (showAiGenerator()) {
+    <ll-card>
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+            <ll-icon name="sparkles" [size]="16" class="text-[var(--color-primary)]" />
+            {{ 'studio.aiLessonDrawerTitle' | t }}
+          </h3>
+          <ll-button size="sm" variant="ghost" (clicked)="showAiGenerator.set(false)">
+            <ll-icon name="x" [size]="14" />
+          </ll-button>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-3">
+          <div class="rounded-2xl border border-dashed border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)]/25 p-3.5 flex flex-col justify-between gap-2">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-[var(--color-text-primary)] flex items-center gap-1.5">
+                <ll-icon name="upload" [size]="14" class="text-[var(--color-primary)]" />
+                {{ 'studio.uploadMaterialLabel' | t }}
+              </div>
+              <p class="text-[11px] text-[var(--color-text-secondary)]">
+                .pptx, .docx, .pdf, .md, .txt
+              </p>
+              @if (aiUploadedFileName(); as fname) {
+                <ll-badge tone="success">{{ fname }}</ll-badge>
+              }
+            </div>
+            <label class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-bold text-[var(--color-primary)] hover:border-[var(--color-primary)] cursor-pointer">
+              <ll-icon name="file-text" [size]="13" />
+              <span>{{ 'studio.chooseFileBtn' | t }}</span>
+              <input
+                type="file"
+                accept=".pptx,.docx,.pdf,.md,.txt,.csv,.json"
+                class="sr-only"
+                (change)="onAiFileSelected($event)"
+              />
+            </label>
+          </div>
+
+          <ll-field [label]="'studio.audienceLabel' | t" fieldId="lesson-ai-aud">
+            <ll-select inputId="lesson-ai-aud" [options]="audienceOptions" [(value)]="aiAudience" />
+          </ll-field>
+
+          <ll-field [label]="'studio.styleLabel' | t" fieldId="lesson-ai-style">
+            <ll-select inputId="lesson-ai-style" [options]="styleOptions" [(value)]="aiStyle" />
+          </ll-field>
+        </div>
+
+        <ll-field [label]="'studio.sourceNotesLabel' | t" fieldId="lesson-ai-source">
+          <ll-textarea
+            inputId="lesson-ai-source"
+            [rows]="4"
+            [(value)]="aiSourceText"
+            [placeholder]="'studio.sourceNotesPlaceholder' | t"
+          />
+        </ll-field>
+
+        <div class="flex justify-end gap-2">
+          <ll-button size="sm" variant="secondary" (clicked)="showAiGenerator.set(false)">
+            {{ 'common.cancel' | t }}
+          </ll-button>
+          <ll-button
+            size="sm"
+            variant="primary"
+            [loading]="aiBusy()"
+            [disabled]="!aiSourceText().trim()"
+            (clicked)="generateBlocksWithAi()"
+          >
+            <ll-icon name="sparkles" [size]="14" />
+            {{ 'studio.runAiGenerateBtn' | t }}
+          </ll-button>
+        </div>
+      </div>
+    </ll-card>
+  }
+
+  <!-- Custom Saved Block Templates Drawer -->
+  @if (showTemplatesDrawer()) {
+    <ll-card>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+            <ll-icon name="folder" [size]="16" class="text-[var(--color-primary)]" />
+            {{ 'studio.customTemplatesTitle' | t }}
+          </h3>
+          <ll-button size="sm" variant="ghost" (clicked)="showTemplatesDrawer.set(false)">
+            <ll-icon name="x" [size]="14" />
+          </ll-button>
+        </div>
+        <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          @for (tpl of savedTemplates(); track tpl.id) {
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs text-[var(--color-text-primary)] truncate">{{ tpl.name }}</span>
+                  <ll-badge tone="neutral">{{ tpl.category }}</ll-badge>
+                </div>
+                @if (tpl.description) {
+                  <p class="text-[11px] text-[var(--color-text-secondary)] line-clamp-2">{{ tpl.description }}</p>
+                }
+              </div>
+              <div class="flex items-center justify-between gap-1.5 pt-1">
+                <ll-button size="sm" variant="primary" (clicked)="insertFromCustomTemplate(tpl)">
+                  <ll-icon name="plus" [size]="12" />
+                  {{ 'studio.insertTemplateBtn' | t }}
+                </ll-button>
+                <ll-button size="sm" variant="ghost" (clicked)="deleteCustomTemplate(tpl.id)">
+                  <ll-icon name="trash" [size]="13" />
+                </ll-button>
+              </div>
+            </div>
+          } @empty {
+            <p class="text-xs text-[var(--color-text-muted)] py-4 col-span-full text-center">
+              {{ 'studio.noCustomTemplates' | t }}
+            </p>
+          }
+        </div>
+      </div>
+    </ll-card>
+  }
+
+  <!-- Save Block As Custom Template Modal -->
+  @if (saveTemplateModalBlock()) {
+    <ll-card>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+            <ll-icon name="layers" [size]="16" class="text-[var(--color-primary)]" />
+            {{ 'studio.saveTemplateTitle' | t }}
+          </h3>
+          <ll-button size="sm" variant="ghost" (clicked)="saveTemplateModalBlock.set(null)">
+            <ll-icon name="x" [size]="14" />
+          </ll-button>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <ll-field [label]="'studio.templateNameLabel' | t" fieldId="tpl-name">
+            <ll-input inputId="tpl-name" [(value)]="newTemplateName" />
+          </ll-field>
+          <ll-field [label]="'studio.templateDescLabel' | t" fieldId="tpl-desc">
+            <ll-input inputId="tpl-desc" [(value)]="newTemplateDesc" />
+          </ll-field>
+        </div>
+        <div class="flex justify-end gap-2">
+          <ll-button size="sm" variant="secondary" (clicked)="saveTemplateModalBlock.set(null)">
+            {{ 'common.cancel' | t }}
+          </ll-button>
+          <ll-button size="sm" variant="primary" [loading]="busy()" [disabled]="!newTemplateName().trim()" (clicked)="confirmSaveTemplate()">
+            <ll-icon name="check" [size]="14" />
+            {{ 'common.save' | t }}
+          </ll-button>
+        </div>
+      </div>
+    </ll-card>
+  }
+
+  <!-- Media Library Picker Drawer -->
+  @if (mediaPickerTarget()) {
+    <ll-card>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+            <ll-icon name="image" [size]="16" class="text-[var(--color-primary)]" />
+            {{ 'studio.pickMediaTitle' | t }}
+          </h3>
+          <ll-button size="sm" variant="ghost" (clicked)="mediaPickerTarget.set(null)">
+            <ll-icon name="x" [size]="14" />
+          </ll-button>
+        </div>
+        <div class="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-4 max-h-64 overflow-y-auto">
+          @for (asset of mediaAssets(); track asset.id) {
+            <button
+              type="button"
+              (click)="pickMediaAsset(asset)"
+              class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 text-left hover:border-[var(--color-primary)] transition-colors space-y-1.5 cursor-pointer"
+            >
+              @if (asset.kind === 'Image') {
+                <img [src]="asset.publicUrl" [alt]="asset.altText || asset.fileName" class="w-full h-20 object-cover rounded-lg" />
+              } @else {
+                <div class="h-20 rounded-lg bg-[var(--color-primary-soft)] flex items-center justify-center text-[var(--color-primary)]">
+                  <ll-icon name="play" [size]="22" />
+                </div>
+              }
+              <div class="text-xs font-bold truncate text-[var(--color-text-primary)]">{{ asset.fileName }}</div>
+              <ll-badge tone="neutral">{{ asset.kind }}</ll-badge>
+            </button>
+          } @empty {
+            <p class="text-xs text-[var(--color-text-muted)] py-4 col-span-full text-center">
+              {{ 'common.noResults' | t }}
+            </p>
+          }
+        </div>
+      </div>
+    </ll-card>
+  }
+
+  <!-- Revision History Drawer -->
+  @if (!embeddedMode() && showRevisions()) {
+    <ll-card>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+            <ll-icon name="clock" [size]="16" class="text-[var(--color-primary)]" />
+            {{ 'admin.cmsRevisionHistoryTitle' | t }}
+          </h3>
+          <ll-button size="sm" variant="ghost" (clicked)="showRevisions.set(false)">
+            <ll-icon name="x" [size]="14" />
+          </ll-button>
+        </div>
+        <div class="space-y-2 max-h-56 overflow-y-auto">
+          @for (rev of revisions(); track rev.id) {
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] px-3 py-2 text-xs">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold">Rev #{{ rev.revisionNumber }}</span>
+                  @if (rev.isPublishedSnapshot) {
+                    <ll-badge tone="success">Published</ll-badge>
+                  }
+                  <span class="text-[var(--color-text-secondary)]">{{ rev.changeSummary || rev.title }}</span>
+                </div>
+                <div class="text-[11px] text-[var(--color-text-muted)]">{{ rev.createdAtUtc | date: 'short' }}</div>
+              </div>
+              <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="restoreRevision(rev.id)">
+                <ll-icon name="rotate-ccw" [size]="13" />
+                {{ 'admin.cmsRestoreRevision' | t }}
+              </ll-button>
+            </div>
+          } @empty {
+            <p class="text-xs text-[var(--color-text-muted)] py-3 text-center">{{ 'common.noResults' | t }}</p>
+          }
+        </div>
+      </div>
+    </ll-card>
+  }
+
+  <!-- Main Workspace: Split / Studio / Preview / JSON -->
+  <div class="grid gap-5" [class]="viewMode() === 'split' ? 'xl:grid-cols-12' : 'grid-cols-1'">
+    <!-- LEFT: Visual Block Studio or JSON -->
+    @if (viewMode() !== 'preview') {
+      <div [class]="viewMode() === 'split' ? 'xl:col-span-6 space-y-4' : 'space-y-4'">
+        @if (viewMode() === 'json') {
+          <ll-card>
+            <div class="space-y-3">
+              <ll-field [label]="'admin.cmsHandbookJsonLabel' | t" fieldId="cms-raw-json">
+                <ll-textarea
+                  inputId="cms-raw-json"
+                  [rows]="20"
+                  [monospace]="true"
+                  [value]="contentJson()"
+                  (valueChange)="onRawJsonEdited($event)"
+                />
+              </ll-field>
+            </div>
+          </ll-card>
+        } @else {
+          <!-- Ready-Made Drag & Drop Block Palette -->
+          <ll-card>
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] flex items-center gap-1.5">
+                    <ll-icon name="plus" [size]="13" class="text-[var(--color-primary)]" />
+                    {{ 'studio.paletteTitle' | t }}
+                  </h3>
+                  <p class="text-[11px] text-[var(--color-text-muted)]">{{ 'studio.paletteHint' | t }}</p>
+                </div>
+
+                <!-- Studio Sub-Tabs -->
+                <div class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5 text-xs font-semibold">
+                  <button
+                    type="button"
+                    (click)="activeStudioTab.set('blocks')"
+                    class="rounded-lg px-2.5 py-1 cursor-pointer transition-colors"
+                    [class]="activeStudioTab() === 'blocks' ? 'bg-[var(--color-primary)] text-white' : 'text-[var(--color-text-secondary)]'"
+                  >
+                    {{ 'studio.tabBlocks' | t }}
+                  </button>
+                  <button
+                    type="button"
+                    (click)="activeStudioTab.set('activities')"
+                    class="rounded-lg px-2.5 py-1 cursor-pointer transition-colors"
+                    [class]="activeStudioTab() === 'activities' ? 'bg-[var(--color-primary)] text-white' : 'text-[var(--color-text-secondary)]'"
+                  >
+                    {{ 'studio.tabActivities' | t }}
+                  </button>
+                  <button
+                    type="button"
+                    (click)="activeStudioTab.set('settings')"
+                    class="rounded-lg px-2.5 py-1 cursor-pointer transition-colors"
+                    [class]="activeStudioTab() === 'settings' ? 'bg-[var(--color-primary)] text-white' : 'text-[var(--color-text-secondary)]'"
+                  >
+                    {{ 'studio.tabSettings' | t }}
+                  </button>
+                </div>
+              </div>
+
+              @if (activeStudioTab() === 'blocks') {
+                <div
+                  id="studio-palette-list"
+                  cdkDropList
+                  [cdkDropListConnectedTo]="sectionDropListIds()"
+                  [cdkDropListSortingDisabled]="true"
+                  class="grid grid-cols-2 sm:grid-cols-3 gap-2"
+                >
+                  @for (item of palette; track item.kind) {
+                    <button
+                      type="button"
+                      cdkDrag
+                      [cdkDragData]="item.kind"
+                      (click)="insertBlockFromPalette(item.kind)"
+                      class="group flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-2.5 py-2 text-left hover:border-[var(--color-primary)] hover:shadow-2xs transition-all cursor-grab active:cursor-grabbing"
+                    >
+                      <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" [class]="item.toneClass">
+                        <ll-icon [name]="item.icon" [size]="14" />
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block text-xs font-bold text-[var(--color-text-primary)] truncate">{{ item.labelKey | t }}</span>
+                        <span class="block text-[10px] text-[var(--color-text-muted)] truncate">{{ item.descKey | t }}</span>
+                      </span>
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </ll-card>
+
+          <!-- TAB 1: SECTIONS & DRAG-AND-DROP BLOCKS CANVAS -->
+          @if (activeStudioTab() === 'blocks') {
+            <div
+              cdkDropList
+              (cdkDropListDropped)="onDropSection($event)"
+              class="space-y-4"
+            >
+              @for (sec of doc().sections; track sec.id; let secIdx = $index) {
+                <div
+                  cdkDrag
+                  class="rounded-2xl border bg-[var(--color-surface-card)] shadow-2xs overflow-hidden transition-colors"
+                  [class]="activeSectionIndex() === secIdx ? 'border-[var(--color-primary)]/50' : 'border-[var(--color-border)]'"
+                >
+                  <!-- Section Header -->
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-2 bg-[var(--color-surface-canvas)]/70 px-4 py-3 border-b border-[var(--color-border)]"
+                    (click)="activeSectionIndex.set(secIdx)"
+                  >
+                    <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+                      <span cdkDragHandle class="text-[var(--color-text-muted)] cursor-grab" title="Перетягнути розділ">
+                        <ll-icon name="grip-vertical" [size]="15" />
+                      </span>
+                      <ll-badge tone="primary">S{{ secIdx + 1 }}</ll-badge>
+                      <div class="w-24">
+                        <ll-input
+                          size="sm"
+                          [value]="sec.label"
+                          (valueChange)="updateSectionField(secIdx, 'label', $event)"
+                          placeholder="01"
+                        />
+                      </div>
+                      <div class="flex-1">
+                        <ll-input
+                          size="sm"
+                          [value]="sec.title"
+                          (valueChange)="updateSectionField(secIdx, 'title', $event)"
+                          [placeholder]="'studio.sectionTitlePlaceholder' | t"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                      @if (doc().sections.length > 1) {
+                        <ll-button size="sm" variant="ghost" (clicked)="removeSection(secIdx)">
+                          <ll-icon name="trash" [size]="13" />
+                        </ll-button>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 space-y-3">
+                    <ll-input
+                      size="sm"
+                      [value]="sec.description"
+                      (valueChange)="updateSectionField(secIdx, 'description', $event)"
+                      [placeholder]="'studio.sectionDescPlaceholder' | t"
+                    />
+
+                    <!-- Alphabet Letters Editor (when present in section) -->
+                    @if (sec.letters.length > 0) {
+                      <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                          <span class="text-xs font-bold text-[var(--color-primary)] flex items-center gap-1.5">
+                            <ll-icon name="globe" [size]="13" />
+                            {{ 'studio.blockAlphabet' | t }} ({{ sec.letters.length }})
+                          </span>
+                          <ll-button size="sm" variant="secondary" (clicked)="addAlphabetLetter(secIdx)">
+                            <ll-icon name="plus" [size]="12" />
+                            Літера
+                          </ll-button>
+                        </div>
+                        @for (ltr of sec.letters; track $index; let lIdx = $index) {
+                          <div class="grid gap-1.5 sm:grid-cols-5 items-center">
+                            <ll-input size="sm" [value]="ltr.letter" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'letter', $event)" placeholder="A" />
+                            <ll-input size="sm" [value]="ltr.name" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'name', $event)" placeholder="Назва" />
+                            <ll-input size="sm" [value]="ltr.word" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'word', $event)" placeholder="Слово" />
+                            <ll-input size="sm" [value]="ltr.translation" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'translation', $event)" placeholder="Переклад" />
+                            <div class="flex items-center gap-1">
+                              <ll-input size="sm" [value]="ltr.note" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'note', $event)" placeholder="Нотатка" />
+                              <ll-button size="sm" variant="ghost" (clicked)="removeAlphabetLetter(secIdx, lIdx)">
+                                <ll-icon name="x" [size]="12" />
+                              </ll-button>
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    }
+
+                    <!-- Blocks Drop Zone inside Section -->
+                    <div
+                      [id]="'studio-sec-drop-' + secIdx"
+                      cdkDropList
+                      [cdkDropListData]="sec.blocks"
+                      [cdkDropListConnectedTo]="sectionDropListIds()"
+                      (cdkDropListDropped)="onDropBlock(secIdx, $event)"
+                      class="space-y-2.5 min-h-[56px] rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-canvas)]/45 p-2.5"
+                    >
+                      @for (blk of sec.blocks; track blk.id; let blkIdx = $index) {
+                        <div
+                          cdkDrag
+                          class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-2xs overflow-hidden"
+                        >
+                          <!-- Block Card Bar -->
+                          <div class="flex items-center justify-between gap-2 px-3 py-2 bg-[var(--color-surface-canvas)]/60 border-b border-[var(--color-border)]/70">
+                            <div class="flex items-center gap-2 min-w-0 flex-1">
+                              <span cdkDragHandle class="text-[var(--color-text-muted)] cursor-grab">
+                                <ll-icon name="grip-vertical" [size]="14" />
+                              </span>
+                              <button
+                                type="button"
+                                (click)="toggleBlockExpanded(blk.id)"
+                                class="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer"
+                              >
+                                <ll-icon [name]="iconForKind(blk.kind)" [size]="14" class="text-[var(--color-primary)] shrink-0" />
+                                <ll-badge tone="neutral">{{ blk.kind }}</ll-badge>
+                                <span class="text-xs font-bold text-[var(--color-text-primary)] truncate">
+                                  {{ blk.title || ('studio.untitledBlock' | t) }}
+                                </span>
+                              </button>
+                            </div>
+
+                            <div class="flex items-center gap-0.5 shrink-0">
+                              <button type="button" (click)="moveBlock(secIdx, blkIdx, -1)" [disabled]="blkIdx === 0" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer" title="Вгору">
+                                <ll-icon name="arrow-up" [size]="13" />
+                              </button>
+                              <button type="button" (click)="moveBlock(secIdx, blkIdx, 1)" [disabled]="blkIdx === sec.blocks.length - 1" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer" title="Вниз">
+                                <ll-icon name="arrow-down" [size]="13" />
+                              </button>
+                              <button type="button" (click)="duplicateBlock(secIdx, blkIdx)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer" title="Дублювати">
+                                <ll-icon name="copy" [size]="13" />
+                              </button>
+                              <button type="button" (click)="openSaveTemplate(blk)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer" title="Зберегти як шаблон">
+                                <ll-icon name="layers" [size]="13" />
+                              </button>
+                              <button type="button" (click)="removeBlock(secIdx, blkIdx)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-danger)] cursor-pointer" title="Видалити">
+                                <ll-icon name="trash" [size]="13" />
+                              </button>
+                              <button type="button" (click)="toggleBlockExpanded(blk.id)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer">
+                                <ll-icon [name]="expandedBlockId() === blk.id ? 'chevron-up' : 'chevron-down'" [size]="14" />
+                              </button>
+                            </div>
+                          </div>
+
+                          <!-- Expanded Block Visual Editor -->
+                          @if (expandedBlockId() === blk.id) {
+                            <div class="p-3.5 space-y-3.5">
+                              <ll-field [label]="'studio.blockTitleLabel' | t" [fieldId]="'blk-title-' + blk.id">
+                                <ll-input
+                                  [inputId]="'blk-title-' + blk.id"
+                                  size="sm"
+                                  [value]="blk.title"
+                                  (valueChange)="updateBlockTitle(secIdx, blkIdx, $event)"
+                                />
+                              </ll-field>
+
+                              <!-- Notes Section (Theory / Pronunciation / Vocabulary / Custom / any block with notes) -->
+                              @if (blk.kind === 'theory' || blk.kind === 'pronunciation' || blk.kind === 'custom' || blk.notes.length > 0) {
+                                <div class="space-y-2">
+                                  <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+                                      {{ 'studio.notesLabel' | t }}
+                                    </span>
+                                    <ll-button size="sm" variant="ghost" (clicked)="addBlockNote(secIdx, blkIdx)">
+                                      <ll-icon name="plus" [size]="12" />
+                                      {{ 'studio.addNoteBtn' | t }}
+                                    </ll-button>
+                                  </div>
+                                  @for (note of blk.notes; track $index; let nIdx = $index) {
+                                    <div class="flex items-start gap-1.5">
+                                      <ll-textarea
+                                        [rows]="2"
+                                        [value]="note"
+                                        (valueChange)="updateBlockNote(secIdx, blkIdx, nIdx, $event)"
+                                      />
+                                      <ll-button size="sm" variant="ghost" (clicked)="removeBlockNote(secIdx, blkIdx, nIdx)">
+                                        <ll-icon name="x" [size]="13" />
+                                      </ll-button>
+                                    </div>
+                                  }
+                                </div>
+                              }
+
+                              <!-- Callout Editor -->
+                              @if (blk.kind === 'callout' || blk.callout) {
+                                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5">
+                                  <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">Callout / Порада</span>
+                                    @if (blk.kind === 'custom' && blk.callout) {
+                                      <ll-button size="sm" variant="ghost" (clicked)="removeCallout(secIdx, blkIdx)">
+                                        <ll-icon name="x" [size]="12" />
+                                      </ll-button>
+                                    }
+                                  </div>
+                                  <div class="grid gap-2 sm:grid-cols-2">
+                                    <ll-select
+                                      size="sm"
+                                      [options]="calloutToneOptions"
+                                      [value]="blk.callout?.tone || 'tip'"
+                                      (valueChange)="updateCallout(secIdx, blkIdx, 'tone', $event)"
+                                    />
+                                    <ll-input
+                                      size="sm"
+                                      [value]="blk.callout?.title || ''"
+                                      (valueChange)="updateCallout(secIdx, blkIdx, 'title', $event)"
+                                      placeholder="Заголовок поради"
+                                    />
+                                  </div>
+                                  <ll-textarea
+                                    [rows]="2"
+                                    [value]="blk.callout?.body || ''"
+                                    (valueChange)="updateCallout(secIdx, blkIdx, 'body', $event)"
+                                    placeholder="Текст культурного факту або підказки..."
+                                  />
+                                </div>
+                              }
+
+                              <!-- Media Editor -->
+                              @if (blk.kind === 'media' || blk.media) {
+                                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5">
+                                  <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">Медіа</span>
+                                    <ll-button size="sm" variant="secondary" (clicked)="mediaPickerTarget.set({ secIdx, blkIdx })">
+                                      <ll-icon name="image" [size]="13" />
+                                      {{ 'studio.pickFromMediaLibrary' | t }}
+                                    </ll-button>
+                                  </div>
+                                  <div class="grid gap-2 sm:grid-cols-2">
+                                    <ll-select
+                                      size="sm"
+                                      [options]="mediaKindOptions"
+                                      [value]="blk.media?.mediaKind || 'image'"
+                                      (valueChange)="updateMedia(secIdx, blkIdx, 'mediaKind', $event)"
+                                    />
+                                    <ll-input
+                                      size="sm"
+                                      [value]="blk.media?.url || ''"
+                                      (valueChange)="updateMedia(secIdx, blkIdx, 'url', $event)"
+                                      placeholder="/api/media/... або https://..."
+                                    />
+                                  </div>
+                                  <div class="grid gap-2 sm:grid-cols-2">
+                                    <ll-input
+                                      size="sm"
+                                      [value]="blk.media?.caption || ''"
+                                      (valueChange)="updateMedia(secIdx, blkIdx, 'caption', $event)"
+                                      placeholder="Підпис під медіа"
+                                    />
+                                    <ll-input
+                                      size="sm"
+                                      [value]="blk.media?.altText || ''"
+                                      (valueChange)="updateMedia(secIdx, blkIdx, 'altText', $event)"
+                                      placeholder="Alt-текст для доступності"
+                                    />
+                                  </div>
+                                </div>
+                              }
+
+                              <!-- Vocabulary / Examples Editor -->
+                              @if (blk.kind === 'vocabulary' || blk.kind === 'pronunciation' || blk.examples.length > 0) {
+                                <div class="space-y-2">
+                                  <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+                                      {{ 'studio.examplesLabel' | t }} ({{ blk.examples.length }})
+                                    </span>
+                                    <ll-button size="sm" variant="secondary" (clicked)="addExample(secIdx, blkIdx)">
+                                      <ll-icon name="plus" [size]="12" />
+                                      {{ 'studio.addPhraseBtn' | t }}
+                                    </ll-button>
+                                  </div>
+                                  @for (ex of blk.examples; track $index; let exIdx = $index) {
+                                    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-1.5">
+                                      <div class="grid gap-2 sm:grid-cols-2">
+                                        <ll-input size="sm" [value]="ex.target" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'target', $event)" placeholder="Фраза мовою курсу" />
+                                        <ll-input size="sm" [value]="ex.translation" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'translation', $event)" placeholder="Переклад" />
+                                      </div>
+                                      <div class="flex items-center gap-2">
+                                        <ll-input size="sm" [value]="ex.phonetics" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'phonetics', $event)" placeholder="Вимова (укр)" />
+                                        <ll-input size="sm" [value]="ex.ipa" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'ipa', $event)" placeholder="IPA /.../" />
+                                        <ll-button size="sm" variant="ghost" (clicked)="removeExample(secIdx, blkIdx, exIdx)">
+                                          <ll-icon name="trash" [size]="13" />
+                                        </ll-button>
+                                      </div>
+                                    </div>
+                                  }
+                                </div>
+                              }
+
+                              <!-- Dialogue Editor -->
+                              @if (blk.kind === 'dialogue' || blk.dialogue.length > 0) {
+                                <div class="space-y-2">
+                                  <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+                                      {{ 'studio.dialogueLinesLabel' | t }} ({{ blk.dialogue.length }})
+                                    </span>
+                                    <ll-button size="sm" variant="secondary" (clicked)="addDialogueLine(secIdx, blkIdx)">
+                                      <ll-icon name="plus" [size]="12" />
+                                      {{ 'studio.addLineBtn' | t }}
+                                    </ll-button>
+                                  </div>
+                                  @for (line of blk.dialogue; track $index; let dIdx = $index) {
+                                    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-1.5">
+                                      <div class="grid gap-2 sm:grid-cols-3">
+                                        <ll-input size="sm" [value]="line.speaker" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'speaker', $event)" placeholder="Спікер" />
+                                        <div class="sm:col-span-2">
+                                          <ll-input size="sm" [value]="line.target" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'target', $event)" placeholder="Репліка мовою курсу" />
+                                        </div>
+                                      </div>
+                                      <div class="flex items-center gap-2">
+                                        <ll-input size="sm" [value]="line.translation" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'translation', $event)" placeholder="Переклад репліки" />
+                                        <ll-input size="sm" [value]="line.note" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'note', $event)" placeholder="Примітка" />
+                                        <ll-button size="sm" variant="ghost" (clicked)="removeDialogueLine(secIdx, blkIdx, dIdx)">
+                                          <ll-icon name="trash" [size]="13" />
+                                        </ll-button>
+                                      </div>
+                                    </div>
+                                  }
+                                </div>
+                              }
+
+                              <!-- Grammar Table Editor -->
+                              @if (blk.kind === 'grammar-table' || blk.tables.length > 0) {
+                                <div class="space-y-2">
+                                  <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">Таблиці ({{ blk.tables.length }})</span>
+                                    <ll-button size="sm" variant="secondary" (clicked)="addTable(secIdx, blkIdx)">
+                                      <ll-icon name="plus" [size]="12" />
+                                      Таблиця
+                                    </ll-button>
+                                  </div>
+                                  @for (tbl of blk.tables; track $index; let tIdx = $index) {
+                                    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-2 overflow-x-auto">
+                                      <div class="flex items-center gap-1.5">
+                                        @for (h of tbl.headers; track $index; let hIdx = $index) {
+                                          <ll-input size="sm" [value]="h" (valueChange)="updateTableHeader(secIdx, blkIdx, tIdx, hIdx, $event)" placeholder="Заголовок" />
+                                        }
+                                        <ll-button size="sm" variant="ghost" (clicked)="addTableColumn(secIdx, blkIdx, tIdx)" title="+ Стовпець">
+                                          <ll-icon name="plus" [size]="12" />
+                                        </ll-button>
+                                      </div>
+                                      @for (row of tbl.rows; track $index; let rIdx = $index) {
+                                        <div class="flex items-center gap-1.5">
+                                          @for (cell of row; track $index; let cIdx = $index) {
+                                            <ll-input size="sm" [value]="cell" (valueChange)="updateTableCell(secIdx, blkIdx, tIdx, rIdx, cIdx, $event)" placeholder="Значення" />
+                                          }
+                                          <ll-button size="sm" variant="ghost" (clicked)="removeTableRow(secIdx, blkIdx, tIdx, rIdx)">
+                                            <ll-icon name="x" [size]="12" />
+                                          </ll-button>
+                                        </div>
+                                      }
+                                      <ll-button size="sm" variant="secondary" (clicked)="addTableRow(secIdx, blkIdx, tIdx)">
+                                        <ll-icon name="plus" [size]="12" />
+                                        + Рядок
+                                      </ll-button>
+                                    </div>
+                                  }
+                                </div>
+                              }
+
+                              <!-- Custom Block Composer Quick-Add Parts -->
+                              @if (blk.kind === 'custom') {
+                                <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--color-border)]">
+                                  <span class="text-[11px] font-bold text-[var(--color-text-muted)] mr-1">+ Додати елемент:</span>
+                                  @if (!blk.callout) {
+                                    <ll-button size="sm" variant="secondary" (clicked)="ensureCallout(secIdx, blkIdx)">+ Callout</ll-button>
+                                  }
+                                  @if (!blk.media) {
+                                    <ll-button size="sm" variant="secondary" (clicked)="ensureMedia(secIdx, blkIdx)">+ Медіа</ll-button>
+                                  }
+                                  @if (blk.examples.length === 0) {
+                                    <ll-button size="sm" variant="secondary" (clicked)="addExample(secIdx, blkIdx)">+ Словник</ll-button>
+                                  }
+                                  @if (blk.dialogue.length === 0) {
+                                    <ll-button size="sm" variant="secondary" (clicked)="addDialogueLine(secIdx, blkIdx)">+ Діалог</ll-button>
+                                  }
+                                  @if (blk.tables.length === 0) {
+                                    <ll-button size="sm" variant="secondary" (clicked)="addTable(secIdx, blkIdx)">+ Таблиця</ll-button>
+                                  }
+                                </div>
+                              }
+                            </div>
+                          }
+                        </div>
+                      } @empty {
+                        <p class="py-5 text-center text-xs text-[var(--color-text-muted)]">
+                          {{ 'studio.emptySectionDropHint' | t }}
+                        </p>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="flex justify-start">
+              <ll-button size="sm" variant="secondary" (clicked)="addSection()">
+                <ll-icon name="plus" [size]="14" />
+                {{ 'admin.cmsAddSection' | t }}
+              </ll-button>
+            </div>
+          }
+
+          <!-- TAB 2: PRACTICE, QUIZ & MISSION -->
+          @if (activeStudioTab() === 'activities') {
+            <div class="space-y-4">
+              <!-- Practice -->
+              <ll-card>
+                <div class="space-y-4">
+                  <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                    <ll-icon name="target" [size]="16" class="text-[var(--color-primary)]" />
+                    {{ 'studio.practiceSectionTitle' | t }}
+                  </h3>
+
+                  <ll-field [label]="'studio.readingWordsLabel' | t" fieldId="studio-words">
+                    <ll-input
+                      inputId="studio-words"
+                      size="sm"
+                      [value]="doc().practice.words.join(', ')"
+                      (valueChange)="updatePracticeWordsCsv($event)"
+                      placeholder="¡Hola!, Gracias, Por favor"
+                    />
+                  </ll-field>
+
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-[var(--color-text-secondary)]">Заповни пропуск (Gaps)</span>
+                      <ll-button size="sm" variant="secondary" (clicked)="addGapExercise()">
+                        <ll-icon name="plus" [size]="12" /> Додати
+                      </ll-button>
+                    </div>
+                    @for (g of doc().practice.gaps; track $index; let gIdx = $index) {
+                      <div class="flex items-center gap-2">
+                        <ll-input size="sm" [value]="g.prompt" (valueChange)="updateGapExercise(gIdx, 'prompt', $event)" placeholder="¡___ días!" />
+                        <ll-input size="sm" [value]="g.solution" (valueChange)="updateGapExercise(gIdx, 'solution', $event)" placeholder="Buenos" />
+                        <ll-button size="sm" variant="ghost" (clicked)="removeGapExercise(gIdx)"><ll-icon name="trash" [size]="13" /></ll-button>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-[var(--color-text-secondary)]">Переклад речень (Translations)</span>
+                      <ll-button size="sm" variant="secondary" (clicked)="addTranslationExercise()">
+                        <ll-icon name="plus" [size]="12" /> Додати
+                      </ll-button>
+                    </div>
+                    @for (tr of doc().practice.translations; track $index; let tIdx = $index) {
+                      <div class="flex items-center gap-2">
+                        <ll-input size="sm" [value]="tr.prompt" (valueChange)="updateTranslationExercise(tIdx, 'prompt', $event)" placeholder="Завдання" />
+                        <ll-input size="sm" [value]="tr.solution" (valueChange)="updateTranslationExercise(tIdx, 'solution', $event)" placeholder="Правильний переклад" />
+                        <ll-button size="sm" variant="ghost" (clicked)="removeTranslationExercise(tIdx)"><ll-icon name="trash" [size]="13" /></ll-button>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </ll-card>
+
+              <!-- Quiz -->
+              <ll-card>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                      <ll-icon name="check-circle" [size]="16" class="text-[var(--color-primary)]" />
+                      Міні-тест (Quiz · {{ doc().quiz.length }})
+                    </h3>
+                    <ll-button size="sm" variant="secondary" (clicked)="addQuizQuestion()">
+                      <ll-icon name="plus" [size]="12" /> Питання
+                    </ll-button>
+                  </div>
+                  @for (q of doc().quiz; track $index; let qIdx = $index) {
+                    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2">
+                      <div class="flex items-center gap-2">
+                        <ll-input size="sm" [value]="q.prompt" (valueChange)="updateQuizQuestion(qIdx, 'prompt', $event)" placeholder="Запитання..." />
+                        <ll-button size="sm" variant="ghost" (clicked)="removeQuizQuestion(qIdx)"><ll-icon name="trash" [size]="13" /></ll-button>
+                      </div>
+                      <div class="grid gap-1.5 sm:grid-cols-3">
+                        @for (opt of q.options; track $index; let oIdx = $index) {
+                          <ll-input size="sm" [value]="opt" (valueChange)="updateQuizOption(qIdx, oIdx, $event)" [placeholder]="'Варіант ' + (oIdx + 1)" />
+                        }
+                      </div>
+                      <div class="grid gap-2 sm:grid-cols-2">
+                        <ll-select
+                          size="sm"
+                          [options]="quizAnswerOptions(q.options)"
+                          [value]="'' + q.answer"
+                          (valueChange)="updateQuizAnswer(qIdx, $event)"
+                        />
+                        <ll-input size="sm" [value]="q.why" (valueChange)="updateQuizQuestion(qIdx, 'why', $event)" placeholder="Пояснення відповіді" />
+                      </div>
+                    </div>
+                  }
+                </div>
+              </ll-card>
+
+              <!-- Mission -->
+              <ll-card>
+                <div class="space-y-3">
+                  <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                    <ll-icon name="rocket" [size]="16" class="text-[var(--color-primary)]" />
+                    Фінальна місія уроку
+                  </h3>
+                  <ll-input size="sm" [value]="doc().mission.title" (valueChange)="updateMission('title', $event)" placeholder="Назва місії" />
+                  <ll-textarea [rows]="2" [value]="doc().mission.prompt" (valueChange)="updateMission('prompt', $event)" placeholder="Опис завдання для студента..." />
+                  <ll-textarea [rows]="2" [value]="doc().mission.criteria.join('\n')" (valueChange)="updateMissionCriteriaLines($event)" placeholder="Критерії (по одному на рядок)" />
+                </div>
+              </ll-card>
+            </div>
+          }
+
+          <!-- TAB 3: LESSON SETTINGS & OBJECTIVES -->
+          @if (activeStudioTab() === 'settings') {
+            <ll-card>
+              <div class="space-y-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <ll-field [label]="'admin.lessonTitle' | t" fieldId="cms-lesson-title">
+                    <ll-input inputId="cms-lesson-title" [(value)]="title" />
+                  </ll-field>
+                  <ll-field [label]="'admin.cmsChangeSummary' | t" fieldId="cms-change-summary">
+                    <ll-input
+                      inputId="cms-change-summary"
+                      [(value)]="changeSummary"
+                      [placeholder]="'admin.cmsChangeSummaryPlaceholder' | t"
+                    />
+                  </ll-field>
+                </div>
+
+                <ll-field [label]="'admin.lessonSummary' | t" fieldId="cms-lesson-summary">
+                  <ll-textarea inputId="cms-lesson-summary" [rows]="2" [(value)]="summary" />
+                </ll-field>
+
+                @if (!embeddedMode()) {
+                  <div class="grid gap-3 sm:grid-cols-2">
+                    <ll-field [label]="'admin.lessonSlug' | t" fieldId="cms-slug">
+                      <ll-input inputId="cms-slug" [value]="lessonDetail()?.slug ?? ''" [readonly]="true" />
+                    </ll-field>
+                    <ll-field [label]="'common.status' | t" fieldId="cms-status">
+                      <ll-select inputId="cms-status" [options]="statusOptions()" [value]="status()"
+                        (valueChange)="($event === 'Draft' || $event === 'Published' || $event === 'Archived') && status.set($event)" />
+                    </ll-field>
+                    <ll-field [label]="'admin.lessonTheory' | t" fieldId="cms-theory">
+                      <ll-textarea inputId="cms-theory" [rows]="4" [(value)]="theoryText" />
+                    </ll-field>
+                    <ll-field [label]="'admin.lessonExamples' | t" fieldId="cms-examples">
+                      <ll-textarea inputId="cms-examples" [rows]="4" [(value)]="examplesText" />
+                    </ll-field>
+                  </div>
+                }
+
+                <div class="grid gap-3 sm:grid-cols-3">
+                  <ll-field label="Локація / Тема" fieldId="studio-loc">
+                    <ll-input inputId="studio-loc" size="sm" [value]="doc().location" (valueChange)="updateDocMeta('location', $event)" />
+                  </ll-field>
+                  <ll-field label="Хвилин" fieldId="studio-min">
+                    <ll-input inputId="studio-min" size="sm" type="number" [value]="'' + doc().estimatedMinutes" (valueChange)="updateDocMeta('estimatedMinutes', $event)" />
+                  </ll-field>
+                  <ll-field label="XP нагорода" fieldId="studio-xp">
+                    <ll-input inputId="studio-xp" size="sm" type="number" [value]="'' + doc().xpReward" (valueChange)="updateDocMeta('xpReward', $event)" />
+                  </ll-field>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-[var(--color-text-secondary)]">Цілі уроку ({{ doc().objectives.length }})</span>
+                    <ll-button size="sm" variant="secondary" (clicked)="addObjective()">
+                      <ll-icon name="plus" [size]="12" /> Ціль
+                    </ll-button>
+                  </div>
+                  @for (obj of doc().objectives; track $index; let oIdx = $index) {
+                    <div class="flex items-center gap-2">
+                      <ll-input size="sm" [value]="obj" (valueChange)="updateObjective(oIdx, $event)" />
+                      <ll-button size="sm" variant="ghost" (clicked)="removeObjective(oIdx)"><ll-icon name="x" [size]="13" /></ll-button>
+                    </div>
+                  }
+                </div>
+              </div>
+            </ll-card>
+          }
+        }
+
+        @if (!embeddedMode()) {
+          <ll-card>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <ll-checkbox
+                variant="switch"
+                size="sm"
+                [(checked)]="isDemoPreview"
+                [label]="'admin.cmsDemoPreviewToggle' | t"
+              />
+              <ll-button variant="primary" [loading]="busy()" (clicked)="saveBlocks()">
+                <ll-icon name="check" [size]="15" />
+                {{ 'admin.cmsSaveRevision' | t }}
+              </ll-button>
+            </div>
+          </ll-card>
+        }
+      </div>
+    }
+
+    <!-- RIGHT: LIVE STUDENT HANDBOOK PREVIEW (Desktop / Mobile) -->
+    @if (viewMode() === 'split' || viewMode() === 'preview') {
+      <div class="flex min-w-0 flex-col gap-3" [class.xl:col-span-6]="viewMode() === 'split'">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+            <ll-icon name="eye" [size]="16" class="text-[var(--color-primary)]" />
+            {{ 'admin.cmsLivePreviewTitle' | t }}
+          </h3>
+
+          <div class="flex items-center gap-2">
+            <div class="inline-flex rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] p-0.5 text-[11px] font-bold">
+              <button
+                type="button"
+                (click)="previewDevice.set('desktop')"
+                class="rounded-md px-2 py-1 cursor-pointer"
+                [class]="previewDevice() === 'desktop' ? 'bg-[var(--color-primary)] text-white' : 'text-[var(--color-text-secondary)]'"
+              >
+                Desktop
+              </button>
+              <button
+                type="button"
+                (click)="previewDevice.set('mobile')"
+                class="rounded-md px-2 py-1 cursor-pointer"
+                [class]="previewDevice() === 'mobile' ? 'bg-[var(--color-primary)] text-white' : 'text-[var(--color-text-secondary)]'"
+              >
+                Mobile
+              </button>
+            </div>
+
+            @if (parsedHandbook()) {
+              <ll-badge tone="success">Live OK</ll-badge>
+            } @else {
+              <ll-badge tone="danger">Invalid JSON</ll-badge>
+            }
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 flex flex-1 min-w-0 justify-center items-start">
+          @if (parsedHandbook(); as hb) {
+            <div [class]="previewDevice() === 'mobile' ? 'w-full max-w-[390px] rounded-3xl border-4 border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2 shadow-md' : 'w-full'">
+              <ll-lesson-handbook
+                [handbook]="hb"
+                [title]="title() || ('studio.untitledLesson' | t)"
+                [summary]="summary()"
+                [moduleTitle]="moduleTitle()"
+                [targetLanguage]="targetLanguage()"
+                [lessonId]="lessonId()"
+              />
+            </div>
+          } @else {
+            <div class="py-16 text-center space-y-2 text-sm text-[var(--color-text-secondary)]">
+              <ll-icon name="book-open" [size]="28" class="mx-auto text-[var(--color-text-muted)]" />
+              <p>{{ 'admin.cmsNoHandbookPreview' | t }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

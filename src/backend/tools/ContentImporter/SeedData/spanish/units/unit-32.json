@@ -1,0 +1,382 @@
+{
+  "number": 32,
+  "place": "Logroño, España",
+  "image": "cities/logrono.webp",
+  "title": "Їжа, паковання та харчові звички",
+  "intro": "Прочитай список покупок, розрізни продукт і тару та розкажи, що й коли зазвичай їси.",
+  "blocks": [
+    {
+      "title": "Що в якій тарі",
+      "notes": [
+        "Для вмісту тари використовуй схему назва паковання + de + продукт. Артикль і число належать до тари. Одна й та сама їжа може продаватися в різних пакованнях."
+      ],
+      "examples": [
+        [
+          "una botella de agua",
+          "пляшка води",
+          "у́на боте́йа де а́ґуа",
+          "ˈuna boˈteʝa de ˈaɡwa"
+        ],
+        [
+          "un bote de garbanzos",
+          "банка нуту",
+          "ун бо́те де ґарба́нсос",
+          "un ˈbote de ɡaɾˈbanθos"
+        ],
+        [
+          "una lata de atún",
+          "бляшанка тунця",
+          "у́на ла́та де ату́н",
+          "ˈuna ˈlata de aˈtun"
+        ],
+        [
+          "un paquete de arroz",
+          "пачка рису",
+          "ун паке́те де арро́с",
+          "un paˈkete de aˈroθ"
+        ],
+        [
+          "un cartón de leche",
+          "паковання молока",
+          "ун карто́н де ле́че",
+          "un kaɾˈton de ˈletʃe"
+        ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тара / Міра",
+            "Переклад",
+            "Із якими продуктами вживається"
+          ],
+          "rows": [
+            [
+              "una lata de...",
+              "бляшанка",
+              "atún, aceitunas, refresco"
+            ],
+            [
+              "un paquete / una caja de...",
+              "пачка / коробка",
+              "arroz, pasta, galletas, cereales"
+            ],
+            [
+              "un bote / un tarro de...",
+              "скляна банка",
+              "mermelada, garbanzos, miel"
+            ],
+            [
+              "una barra / una rebanada de...",
+              "багет / скибка",
+              "pan de pueblo, pan de molde"
+            ],
+            [
+              "una docena / media docena",
+              "дюжина (12) / пів дюжини (6)",
+              "huevos frescos"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Дієслово звичок «SOLER + інфінітив» і покупки без зайвої тари",
+        "body": "Щоб сказати «я зазвичай вечеряю о дев’ятій», іспанці замість довгого «normalmente» часто вживають soler (o→ue): «Suelo cenar a las nueve». А на ринках популярно купувати крупи й горіхи «a granel» (на вагу)."
+      }
+    },
+    {
+      "title": "Міра та порція",
+      "notes": [
+        "Для кількості так само вживай de: medio kilo de, un litro de. Media узгоджується з іменником жіночого роду, medio — з чоловічим. Слово granel у виразі a granel означає продаж на вагу або на розсип."
+      ],
+      "examples": [
+        [
+          "medio kilo de lentejas",
+          "пів кілограма сочевиці",
+          "ме́дйо кі́ло де ленте́хас",
+          "ˈmedjo ˈkilo de lenˈtexas"
+        ],
+        [
+          "media docena de huevos",
+          "пів дюжини яєць, тобто шість яєць",
+          "ме́дйа досе́на де уе́бос",
+          "ˈmedja doˈθena de ˈwebos"
+        ],
+        [
+          "un litro de aceite",
+          "літр олії",
+          "ун лі́тро де асе́йте",
+          "un ˈlitɾo de aˈθejte"
+        ],
+        [
+          "una rebanada de pan",
+          "скибка хліба",
+          "у́на ребана́да де пан",
+          "ˈuna rebaˈnada de pan"
+        ],
+        [
+          "arroz a granel",
+          "рис на вагу",
+          "арро́с а ґране́л",
+          "aˈroθ a ɡɾaˈnel"
+        ]
+      ]
+    },
+    {
+      "title": "Приймання їжі протягом дня",
+      "notes": [
+        "Desayunar — снідати, comer у цьому контексті — обідати, merendar — перекушувати між обідом і вечерею, cenar — вечеряти. Розклад різниться від родини до родини. Звичку можна передати soler у теперішньому часі та інфінітивом."
+      ],
+      "examples": [
+        [
+          "Suelo desayunar en casa.",
+          "Я зазвичай снідаю вдома.",
+          "суе́ло десайуна́р ен ка́са",
+          "ˈswelo desaʝuˈnaɾ en ˈkasa"
+        ],
+        [
+          "Como a las dos.",
+          "Я обідаю о другій.",
+          "ко́мо а лас дос",
+          "ˈkomo a las dos"
+        ],
+        [
+          "Meriendo fruta.",
+          "На полуденок їм фрукти.",
+          "мерйе́ндо фру́та",
+          "meˈɾjendo ˈfɾuta"
+        ],
+        [
+          "Cenamos temprano.",
+          "Ми вечеряємо рано.",
+          "сена́мос темпра́но",
+          "θeˈnamos temˈpɾano"
+        ]
+      ]
+    },
+    {
+      "title": "Практика: збираємо продукти на тиждень",
+      "notes": [
+        "Пройди діалог від питання про запаси до списку покупок. Потім заміни яйця молоком. Кількість треба буде виміряти літрами чи пакованнями."
+      ],
+      "examples": [
+        [
+          "¿Qué nos falta?",
+          "Чого нам бракує?",
+          "ке нос фа́лта",
+          "ke nos ˈfalta"
+        ],
+        [
+          "Quedan dos huevos.",
+          "Залишилося два яйця.",
+          "ке́дан дос уе́бос",
+          "ˈkedan dos ˈwebos"
+        ],
+        [
+          "Compra una docena.",
+          "Купи дюжину.",
+          "ко́мпра у́на досе́на",
+          "ˈkompɾa ˈuna doˈθena"
+        ],
+        [
+          "También hace falta pan.",
+          "Ще потрібен хліб.",
+          "тамбйе́н а́се фа́лта пан",
+          "tamˈbjen ˈaθe ˈfalta pan"
+        ]
+      ],
+      "kind": "dialogue",
+      "dialogue": [
+        {
+          "speaker": "Vendedora",
+          "target": "¿Qué nos falta?",
+          "translation": "Чого нам бракує?",
+          "note": "ке нос фа́лта"
+        },
+        {
+          "speaker": "Roman",
+          "target": "Quedan dos huevos.",
+          "translation": "Залишилося два яйця.",
+          "note": "ке́дан дос уе́бос"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Compra una docena.",
+          "translation": "Купи дюжину.",
+          "note": "ко́мпра у́на досе́на"
+        },
+        {
+          "speaker": "Roman",
+          "target": "También hace falta pan.",
+          "translation": "Ще потрібен хліб.",
+          "note": "тамбйе́н а́се фа́лта пан"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка тара найтиповіша для консервованого тунця?",
+      "options": [
+        "Una lata.",
+        "Una rebanada.",
+        "Una docena."
+      ],
+      "answer": 0,
+      "why": "Lata — бляшанка, rebanada — скибка, docena — кількість."
+    },
+    {
+      "prompt": "Скільки яєць у media docena?",
+      "options": [
+        "Дванадцять.",
+        "Шість.",
+        "Три."
+      ],
+      "answer": 1,
+      "why": "Половина дюжини дорівнює шести."
+    },
+    {
+      "prompt": "Яка фраза означає звичку?",
+      "options": [
+        "Voy a cenar.",
+        "Acabo de cenar.",
+        "Suelo cenar temprano."
+      ],
+      "answer": 2,
+      "why": "Soler + інфінітив описує звичну дію."
+    },
+    {
+      "prompt": "Як попросити пів кілограма сочевиці?",
+      "options": [
+        "Medio kilo de lentejas.",
+        "Media kilo lentejas.",
+        "Mitad lentejas kilo."
+      ],
+      "answer": 0,
+      "why": "Kilo чоловічого роду, а продукт приєднується через de."
+    },
+    {
+      "prompt": "Що означає arroz a granel?",
+      "options": [
+        "Варений рис.",
+        "Рис на вагу.",
+        "Рис для сніданку."
+      ],
+      "answer": 1,
+      "why": "A granel описує спосіб продажу без готових порцій."
+    }
+  ],
+  "mission": {
+    "title": "Продукти на один день",
+    "prompt": "Склади умовний список продуктів для сніданку, обіду та вечері. До кожного додай доречну упаковку або одиницю, потім опиши одну власну звичку.",
+    "criteria": [
+      "У списку розрізнено ємності, вагу й окремі штуки.",
+      "Опис звички стосується конкретної людини та містить вираз частотності."
+    ]
+  },
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "reviewLists": [
+    {
+      "title": "Ключові фрази й форми уроку",
+      "items": [
+        {
+          "term": "una botella de agua",
+          "meaning": "пляшка води"
+        },
+        {
+          "term": "un bote de garbanzos",
+          "meaning": "банка нуту"
+        },
+        {
+          "term": "una lata de atún",
+          "meaning": "бляшанка тунця"
+        },
+        {
+          "term": "un paquete de arroz",
+          "meaning": "пачка рису"
+        },
+        {
+          "term": "un cartón de leche",
+          "meaning": "паковання молока"
+        },
+        {
+          "term": "medio kilo de lentejas",
+          "meaning": "пів кілограма сочевиці"
+        },
+        {
+          "term": "media docena de huevos",
+          "meaning": "пів дюжини яєць, тобто шість яєць"
+        },
+        {
+          "term": "un litro de aceite",
+          "meaning": "літр олії"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "una botella de agua",
+      "un bote de garbanzos",
+      "una lata de atún",
+      "un paquete de arroz",
+      "un cartón de leche",
+      "medio kilo de lentejas",
+      "media docena de huevos",
+      "un litro de aceite",
+      "una rebanada de pan",
+      "arroz a granel",
+      "Suelo desayunar en casa.",
+      "Como a las dos."
+    ],
+    "gaps": [
+      {
+        "prompt": "___ desayunar tostadas con tomate y aceite. (зазвичай — soler, yo)",
+        "solution": "Suelo"
+      },
+      {
+        "prompt": "Necesito una ___ de atún para la ensalada. (бляшанка)",
+        "solution": "lata"
+      },
+      {
+        "prompt": "Ponme media ___ de huevos, por favor. (6 штук)",
+        "solution": "docena"
+      },
+      {
+        "prompt": "Quiero medio ___ de lentejas a granel. (пів кілограма)",
+        "solution": "kilo"
+      },
+      {
+        "prompt": "Compramos una ___ de pan recién hecho. (батон/багет)",
+        "solution": "barra"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "пляшка води",
+        "solution": "una botella de agua"
+      },
+      {
+        "prompt": "банка нуту",
+        "solution": "un bote de garbanzos"
+      },
+      {
+        "prompt": "бляшанка тунця",
+        "solution": "una lata de atún"
+      },
+      {
+        "prompt": "пачка рису",
+        "solution": "un paquete de arroz"
+      },
+      {
+        "prompt": "паковання молока",
+        "solution": "un cartón de leche"
+      },
+      {
+        "prompt": "пів кілограма сочевиці",
+        "solution": "medio kilo de lentejas"
+      }
+    ]
+  }
+}

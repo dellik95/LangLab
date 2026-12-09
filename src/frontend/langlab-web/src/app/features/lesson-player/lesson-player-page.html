@@ -1,0 +1,416 @@
+<section class="space-y-6">
+  @if (lessonResource.isLoading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (lesson(); as item) {
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--color-text-secondary)]">
+      <div class="flex flex-wrap items-center gap-2">
+        <a routerLink="/app/courses" class="hover:text-[var(--color-primary)]">
+          {{ 'catalog.title' | t }}
+        </a>
+        <span aria-hidden="true">/</span>
+        <a [routerLink]="['/app/courses', item.courseSlug]" class="hover:text-[var(--color-primary)]">
+          {{ item.courseTitle }}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="font-semibold text-[var(--color-text-primary)]">{{ item.title }}</span>
+        @if (loadedFromOfflineCache() || !offlineStorage.isOnline()) {
+          <ll-badge tone="success">
+            <ll-icon name="cloud-check" [size]="11" />
+            <span>{{ 'm4.offlineBadge' | t }}</span>
+          </ll-badge>
+        }
+      </div>
+
+      @if (resumedFromAnchor()) {
+        <div
+          role="status"
+          class="inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary-on-soft)]"
+        >
+          <span>📍 {{ 'lesson.resumedPositionNotice' | t }}</span>
+          <button
+            type="button"
+            (click)="scrollToTop()"
+            class="underline underline-offset-2 font-bold hover:opacity-80 cursor-pointer"
+          >
+            {{ 'lesson.backToTop' | t }}
+          </button>
+          <button
+            type="button"
+            (click)="dismissResumedBanner()"
+            [attr.aria-label]="'common.close' | t"
+            class="ml-0.5 opacity-70 hover:opacity-100 cursor-pointer"
+          >
+            ×
+          </button>
+        </div>
+      }
+    </nav>
+
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_280px] items-start">
+      <div class="space-y-6 min-w-0">
+        @if (handbook(); as hb) {
+          <ll-lesson-handbook
+            [lessonId]="item.id"
+            [title]="item.title"
+            [summary]="item.summary"
+            [moduleTitle]="item.moduleTitle"
+            [targetLanguage]="item.targetLanguage"
+            [handbook]="hb"
+            [initialStateJson]="item.progress?.stateJson ?? null"
+            [initialCompleted]="item.progress?.isCompleted ?? false"
+            [savingProgress]="savingProgress()"
+            [nextLessonId]="item.nextLessonId"
+            (progressChange)="onProgressChange($event)"
+          />
+        } @else {
+          <ll-lesson-reader
+            [title]="item.title"
+            [summary]="item.summary"
+            [moduleTitle]="item.moduleTitle"
+            [targetLanguage]="item.targetLanguage"
+            [theoryText]="item.theoryText"
+            [examplesText]="item.examplesText"
+            [previewMode]="false"
+            [showPracticeInput]="true"
+          />
+        }
+
+        <!-- Unified Lesson Lexemes Vocabulary Strip (#21 + #113 + #34) -->
+        @if (lessonLexemes().length > 0) {
+          <div id="handbook-vocabulary" class="scroll-mt-24">
+            <ll-card padding="lg">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                  <span aria-hidden="true">📖</span>
+                  <span>{{ 'vocab.lessonVocabTitle' | t }} ({{ lessonLexemes().length }})</span>
+                </h2>
+                <ll-link to="/app/vocabulary" variant="inline">
+                  <span class="text-xs">{{ 'nav.vocabulary' | t }} →</span>
+                </ll-link>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                @for (lex of lessonLexemes(); track lex.lexemeId) {
+                  <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3.5 flex items-start justify-between gap-3">
+                    <div class="min-w-0 space-y-1">
+                      <div class="flex items-center gap-2">
+                        <ll-speak-button
+                          [text]="lex.lemma"
+                          size="xs"
+                          [ariaLabel]="('lesson.listen' | t) + ': ' + lex.lemma"
+                        />
+                        <span class="text-sm font-extrabold text-[var(--color-text-primary)]" lang="es">
+                          {{ lex.lemma }}
+                        </span>
+                      </div>
+                      <p class="text-xs font-semibold text-[var(--color-text-primary)]">{{ lex.translation }}</p>
+                      @if (lex.contextExample) {
+                        <p class="text-[11px] text-[var(--color-text-secondary)] italic">
+                          «<ll-interactive-text [text]="lex.contextExample" [targetLanguage]="item.targetLanguage" [lessonId]="item.id" />»
+                        </p>
+                      }
+                    </div>
+
+                    <div class="shrink-0">
+                      @if (lex.savedUserWordId) {
+                        <ll-badge tone="success">✓ {{ 'vocab.savedInDictBadge' | t }}</ll-badge>
+                      } @else {
+                        <button
+                          type="button"
+                          [disabled]="savingLexemeId() === lex.lexemeId"
+                          (click)="saveLexemeToDictionary(lex)"
+                          class="rounded-xl border border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--color-primary-on-soft)] hover:opacity-90 cursor-pointer disabled:opacity-50"
+                        >
+                          + {{ 'vocab.saveToDictBtn' | t }}
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </ll-card>
+          </div>
+        }
+
+        <nav
+          aria-label="Lesson navigation"
+          class="flex flex-wrap items-center justify-between gap-3 pt-2"
+        >
+          @if (item.previousLessonId; as prevId) {
+            <ll-link [to]="['/app/lessons', prevId]" variant="secondary" size="md">
+              ← {{ 'lesson.previousLesson' | t }}
+            </ll-link>
+          } @else {
+            <ll-link [to]="['/app/courses', item.courseSlug]" variant="secondary" size="md">
+              ← {{ 'lesson.backToCourse' | t }}
+            </ll-link>
+          }
+
+          <div class="flex flex-wrap items-center gap-2">
+            <ll-button variant="ghost" size="sm" (clicked)="showIssueForm.set(!showIssueForm())">
+              <ll-icon name="flag" [size]="14" />
+              {{ 'lesson.reportIssueBtn' | t }}
+            </ll-button>
+
+            @if (item.nextLessonId; as nextId) {
+              <ll-link [to]="['/app/lessons', nextId]" variant="primary" size="md">
+                {{ 'lesson.nextLesson' | t }} →
+              </ll-link>
+            }
+          </div>
+        </nav>
+
+        @if (issueSubmittedNotice(); as notice) {
+          <ll-alert tone="success" [message]="notice" />
+        }
+
+        @if (showIssueForm()) {
+          <ll-card>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                  <ll-icon name="flag" [size]="15" class="text-[var(--color-primary)]" />
+                  {{ 'lesson.reportIssueTitle' | t }}
+                </h3>
+                <ll-button variant="ghost" size="sm" (clicked)="showIssueForm.set(false)">
+                  <ll-icon name="x" [size]="14" />
+                </ll-button>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-3">
+                <ll-field [label]="'lesson.reportCategoryLabel' | t" fieldId="issue-cat">
+                  <ll-select inputId="issue-cat" [options]="issueCategoryOptions" [(value)]="issueCategory" />
+                </ll-field>
+                <div class="sm:col-span-2">
+                  <ll-field [label]="'lesson.reportDescLabel' | t" fieldId="issue-desc">
+                    <ll-textarea
+                      inputId="issue-desc"
+                      [rows]="2"
+                      [(value)]="issueDescription"
+                      [placeholder]="'lesson.reportDescPlaceholder' | t"
+                    />
+                  </ll-field>
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <ll-button
+                  variant="primary"
+                  size="sm"
+                  [loading]="submittingIssue()"
+                  [disabled]="issueDescription().trim().length < 5"
+                  (clicked)="submitLessonIssue()"
+                >
+                  {{ 'lesson.reportSubmitBtn' | t }}
+                </ll-button>
+              </div>
+            </div>
+          </ll-card>
+        }
+      </div>
+
+      <aside
+        class="order-first xl:order-none sticky top-2 xl:top-6 z-20 space-y-4"
+        [attr.aria-label]="'lesson.sectionsMapTitle' | t"
+      >
+        <ll-card>
+          <div class="space-y-4">
+            <!-- Live Lesson Progress + Mobile/Tablet Collapsible Trigger -->
+            <div class="space-y-2 xl:pb-3 xl:border-b xl:border-[var(--color-border)]">
+              <div class="flex items-center justify-between gap-2 text-xs font-bold">
+                <button
+                  type="button"
+                  (click)="mobileOutlineOpen.set(!mobileOutlineOpen())"
+                  [attr.aria-expanded]="mobileOutlineOpen()"
+                  class="xl:hidden flex-1 flex items-center justify-between gap-2 text-left cursor-pointer"
+                >
+                  <span class="uppercase tracking-wide text-[var(--color-text-secondary)]">
+                    {{ 'lesson.sectionsMapTitle' | t }}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-[var(--color-primary)]">
+                    <span>{{ liveLessonPercent() }}%</span>
+                    <span
+                      class="text-[11px] opacity-80 transition-transform"
+                      [class.rotate-180]="mobileOutlineOpen()"
+                      aria-hidden="true"
+                    >
+                      ▾
+                    </span>
+                  </span>
+                </button>
+
+                <span class="hidden xl:inline uppercase tracking-wide text-[var(--color-text-secondary)]">
+                  {{ 'lesson.sectionsMapTitle' | t }}
+                </span>
+                <span class="hidden xl:inline text-[var(--color-primary)]">{{ liveLessonPercent() }}%</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
+                <div
+                  class="h-full rounded-full transition-all duration-300"
+                  [class.bg-[var(--color-success)]]="liveLessonPercent() >= 100"
+                  [class.bg-[var(--color-primary)]]="liveLessonPercent() < 100"
+                  [style.width.%]="liveLessonPercent()"
+                ></div>
+              </div>
+            </div>
+
+            <!-- In-Lesson Quick Navigation (collapsible on < xl, always open on xl+) -->
+            <div
+              class="space-y-4"
+              [class.hidden]="!mobileOutlineOpen()"
+              [class.xl:block]="true"
+            >
+              @if (handbook(); as hb) {
+                <nav [attr.aria-label]="'lesson.sectionsMapTitle' | t" class="space-y-1 max-h-[55vh] xl:max-h-[60vh] overflow-y-auto pr-1 pt-2 xl:pt-0 border-t border-[var(--color-border)] xl:border-t-0">
+                @for (sec of hb.sections; track sec.id; let secIdx = $index) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-' + sec.id)"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-' + sec.id"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-' + sec.id"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-' + sec.id"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-' + sec.id"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-' + sec.id"
+                  >
+                    <span class="truncate">{{ secIdx + 1 }}. {{ sec.title }}</span>
+                    @if (completedSectionIds().has(sec.id)) {
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                    }
+                  </button>
+                }
+
+                @if (handbookHasFlashcards()) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-flashcards')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-flashcards'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-flashcards'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-flashcards'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-flashcards'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-flashcards'"
+                  >
+                    <span class="truncate">🃏 {{ 'lesson.flashcardsTitle' | t }}</span>
+                  </button>
+                }
+
+                @if (handbookHasGames()) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-games')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-games'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-games'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-games'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-games'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-games'"
+                  >
+                    <span class="truncate">🎮 {{ 'lesson.gamesSectionTitle' | t }}</span>
+                    @if (liveLessonState().matchGameDone && liveLessonState().sentenceGameDone) {
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                    }
+                  </button>
+                }
+
+                @if (handbookHasPractice()) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-practice')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-practice'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-practice'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-practice'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-practice'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-practice'"
+                  >
+                    <span class="truncate">✏️ {{ 'lesson.practiceSectionTitle' | t }}</span>
+                  </button>
+                }
+
+                @if (hb.quiz.length > 0) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-quiz')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-quiz'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-quiz'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-quiz'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-quiz'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-quiz'"
+                  >
+                    <span class="truncate">✅ {{ 'lesson.quizSectionTitle' | t }}</span>
+                    <span class="shrink-0 text-[11px] font-semibold text-[var(--color-text-secondary)]">
+                      {{ handbookQuizAnsweredCount() }}/{{ hb.quiz.length }}
+                    </span>
+                  </button>
+                }
+
+                @if (hb.reviewLists.length > 0) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-review')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-review'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-review'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-review'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-review'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-review'"
+                  >
+                    <span class="truncate">📋 {{ 'lesson.reviewChecklistsTitle' | t }}</span>
+                  </button>
+                }
+
+                @if (hb.mission) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-mission')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-mission'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-mission'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-mission'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-mission'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-mission'"
+                  >
+                    <span class="truncate">🚀 {{ 'lesson.missionSectionTitle' | t }}</span>
+                  </button>
+                }
+
+                @if (lessonLexemes().length > 0) {
+                  <button
+                    type="button"
+                    (click)="scrollToAnchor('handbook-vocabulary')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-vocabulary'"
+                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-vocabulary'"
+                    [class.font-semibold]="activeOutlineId() === 'handbook-vocabulary'"
+                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-vocabulary'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-vocabulary'"
+                  >
+                    <span class="truncate">📖 {{ 'vocab.lessonVocabTitle' | t }} ({{ lessonLexemes().length }})</span>
+                  </button>
+                }
+              </nav>
+            }
+
+            <!-- Compact Course Link Footer -->
+            <div class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between gap-2 text-xs">
+              <a
+                [routerLink]="['/app/courses', item.courseSlug]"
+                class="font-semibold text-[var(--color-primary)] hover:underline truncate"
+              >
+                ← {{ 'lesson.backToCourse' | t }}
+              </a>
+              <span class="shrink-0 text-[11px] text-[var(--color-text-secondary)]">
+                {{ completedLessonIds().size }}/{{ totalSyllabusLessons() }}
+              </span>
+            </div>
+            </div>
+          </div>
+        </ll-card>
+      </aside>
+    </div>
+  } @else {
+    <ll-state-box kind="empty" [title]="'common.noResults' | t" />
+  }
+</section>

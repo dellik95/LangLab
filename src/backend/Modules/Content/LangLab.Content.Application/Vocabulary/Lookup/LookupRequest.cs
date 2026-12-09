@@ -1,0 +1,8 @@
+namespace LangLab.Content.Application.Vocabulary.Lookup;
+
+public sealed record LookupRequest(string? Language, string? Term, string? Context, Guid? LessonId, string? Locale)
+{
+    public const string InvalidTermCode = "vocabulary.invalid_lookup_term";
+
+    public bool HasValidTerm() => Term?.Trim().Length is > 0 and <= 160;
+}

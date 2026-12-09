@@ -1,0 +1,297 @@
+<section
+  class="space-y-8"
+  [class.mx-auto]="isPublicPreview"
+  [class.max-w-6xl]="isPublicPreview"
+  [class.px-4]="isPublicPreview"
+  [class.py-10]="isPublicPreview"
+>
+  <!-- 1. Illustrated Catalog Hero Banner -->
+  <header class="relative overflow-hidden rounded-3xl ll-surface-card bg-gradient-to-br from-[var(--color-surface-card)] via-[var(--color-pastel-lavender)] to-[var(--color-pastel-warm)] p-6 sm:p-8">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <ll-badge tone="primary">
+            <ll-icon name="globe" [size]="12" />
+            <span>{{ 'catalog.heroBadge' | t }}</span>
+          </ll-badge>
+          @if (items().length > 0) {
+            <ll-badge tone="warm">
+              {{ 'catalog.modulesCount' | t: { count: totalModules() } }} · {{ 'catalog.lessonsCount' | t: { count: totalLessons() } }}
+            </ll-badge>
+          }
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+          {{ 'catalog.title' | t }}
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--color-text-secondary)] max-w-2xl leading-relaxed">
+          {{ 'catalog.subtitle' | t }}
+        </p>
+      </div>
+
+      <div class="hidden lg:block lg:col-span-5">
+        <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] shadow-sm h-40">
+          <img
+            [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
+            width="460"
+            height="220"
+            priority
+            alt="Sunny Spanish courtyard archway"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Elevated Filter Toolbar Card -->
+  <div class="rounded-2xl ll-surface-card p-4 sm:p-5 space-y-4">
+    <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between">
+      <div class="relative flex-1 md:max-w-md">
+        <ll-icon
+          name="search"
+          [size]="16"
+          class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)]"
+        />
+        <input
+          type="search"
+          class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] pl-10 pr-4 py-2.5 text-sm focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/18 focus:outline-none transition-all"
+          [value]="searchText()"
+          [placeholder]="'catalog.searchPlaceholder' | t"
+          [attr.aria-label]="'common.search' | t"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <ll-target-language-selector
+          [label]="'profile.activeLanguage' | t"
+          [selected]="selectedLanguage()"
+          (selectedChange)="onLanguageChange($event)"
+        />
+
+        <!-- Grid / List View Switcher -->
+        <div class="inline-flex items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-1 gap-1">
+          <button
+            type="button"
+            (click)="viewMode.set('grid')"
+            [attr.aria-pressed]="viewMode() === 'grid'"
+            aria-label="Grid view"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
+            [class.bg-[var(--color-primary-soft)]]="viewMode() === 'grid'"
+            [class.text-[var(--color-primary-on-soft)]]="viewMode() === 'grid'"
+            [class.text-[var(--color-text-secondary)]]="viewMode() !== 'grid'"
+          >
+            <ll-icon name="layout-grid" [size]="16" />
+          </button>
+          <button
+            type="button"
+            (click)="viewMode.set('list')"
+            [attr.aria-pressed]="viewMode() === 'list'"
+            aria-label="List view"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
+            [class.bg-[var(--color-primary-soft)]]="viewMode() === 'list'"
+            [class.text-[var(--color-primary-on-soft)]]="viewMode() === 'list'"
+            [class.text-[var(--color-text-secondary)]]="viewMode() !== 'list'"
+          >
+            <ll-icon name="list" [size]="16" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-3 pt-3 border-t border-[var(--color-border)]">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <ll-pill-filter
+          [options]="levelOptions()"
+          [selected]="selectedLevel()"
+          [ariaLabel]="'admin.courseLevel' | t"
+          (selectedChange)="onLevelChange($event)"
+        />
+
+        @if (hasActiveFilters()) {
+          <ll-button variant="ghost" size="sm" (clicked)="clearFilters()">
+            {{ 'common.clearFilters' | t }}
+          </ll-button>
+        }
+      </div>
+
+      @if (programOptions().length > 0) {
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--color-border)]/60">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-text-secondary)]">
+            <ll-icon name="compass" [size]="13" class="text-[var(--color-primary-on-soft)]" />
+            <span>{{ 'catalog.programFilterLabel' | t }}:</span>
+          </span>
+          <ll-pill-filter
+            [options]="programOptions()"
+            [selected]="selectedProgram()"
+            [ariaLabel]="'catalog.programFilterLabel' | t"
+            (selectedChange)="onProgramChange($event)"
+          />
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Offline Mode Banner when browsing cached courses -->
+  @if (loadedFromOfflineCache()) {
+    <ll-alert tone="info" [message]="'m4.offlineModeCatalogBanner' | t" />
+  }
+
+  <!-- 3. Available Published Courses -->
+  @if (coursesResource.isLoading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (coursesResource.error()) {
+    <ll-state-box
+      kind="error"
+      [title]="'common.errorGeneric' | t"
+      [actionLabel]="'common.retry' | t"
+      (action)="coursesResource.reload()"
+    />
+  } @else if (items().length === 0) {
+    <ll-state-box
+      kind="empty"
+      [title]="'catalog.emptyTitle' | t"
+      [description]="'catalog.emptySubtitle' | t"
+      [actionLabel]="hasActiveFilters() ? ('common.clearFilters' | t) : null"
+      (action)="clearFilters()"
+    />
+  } @else {
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+          <ll-icon name="sparkles" [size]="18" class="text-[var(--color-primary-on-soft)]" />
+          <span>{{ 'catalog.availableNow' | t }}</span>
+        </h2>
+        <div class="flex items-center gap-2.5">
+          @if (session.hasOfflineAccess() && offlineStorage.downloadedCourseIds().size > 0 && !loadedFromOfflineCache()) {
+            <button
+              type="button"
+              (click)="toggleOfflineOnly()"
+              [attr.aria-pressed]="offlineOnly()"
+              class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-all cursor-pointer"
+              [class.border-[var(--color-success)]]="offlineOnly()"
+              [class.bg-[var(--color-success-soft)]]="offlineOnly()"
+              [class.text-[var(--color-success)]]="offlineOnly()"
+              [class.border-[var(--color-border)]]="!offlineOnly()"
+              [class.bg-[var(--color-surface-card)]]="!offlineOnly()"
+              [class.text-[var(--color-text-secondary)]]="!offlineOnly()"
+            >
+              <ll-icon name="cloud-check" [size]="13" />
+              <span>{{ 'm4.offlineFilterOnly' | t }} ({{ offlineStorage.downloadedCourseIds().size }})</span>
+            </button>
+          }
+          <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
+            {{ items().length }} {{ 'catalog.coursesUnit' | t }}
+          </span>
+        </div>
+      </div>
+
+      <div
+        [class.grid]="viewMode() === 'grid'"
+        [class.gap-6]="viewMode() === 'grid'"
+        [class.sm:grid-cols-2]="viewMode() === 'grid'"
+        [class.space-y-4]="viewMode() === 'list'"
+      >
+        @for (course of items(); track course.id) {
+          <ll-course-card
+            [course]="course"
+            [linkTo]="courseLink(course)"
+            [ctaLinkTo]="courseCtaLink(course)"
+            [ctaLabel]="courseCtaLabel(course)"
+            [progressPercent]="courseProgressPercent(course)"
+            [mode]="viewMode()"
+            [guestPreview]="guestPreviewMode()"
+            [isOfflineAvailable]="offlineStorage.downloadedCourseIds().has(course.id)"
+            [priority]="$first"
+          />
+        }
+      </div>
+    </div>
+  }
+
+  @if (totalPages() > 1) {
+    <nav aria-label="Catalog pagination" class="flex items-center justify-center gap-3 pt-2">
+      <ll-button
+        variant="secondary"
+        size="sm"
+        [disabled]="page() <= 1"
+        (clicked)="goToPage(page() - 1)"
+      >
+        {{ 'common.back' | t }}
+      </ll-button>
+      <span class="text-sm text-[var(--color-text-secondary)]">
+        {{ page() }} / {{ totalPages() }}
+      </span>
+      <ll-button
+        variant="secondary"
+        size="sm"
+        [disabled]="page() >= totalPages()"
+        (clicked)="goToPage(page() + 1)"
+      >
+        {{ 'common.next' | t }}
+      </ll-button>
+    </nav>
+  }
+
+  <!-- 4. Upcoming Roadmap Courses (shown when browsing full catalog) -->
+  @if (!hasActiveFilters() && upcomingCourses().length > 0) {
+    <section class="space-y-4 pt-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+            <ll-icon name="map" [size]="18" class="text-[var(--color-primary-on-soft)]" />
+            <span>{{ 'catalog.upcomingTitle' | t }}</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+            {{ 'catalog.upcomingSubtitle' | t }}
+          </p>
+        </div>
+        <ll-badge tone="warm">{{ 'placeholder.comingSoonBadge' | t }}</ll-badge>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @for (up of upcomingCourses(); track up.levelCode) {
+          <article class="overflow-hidden rounded-3xl ll-surface-card flex flex-col">
+            <div class="relative h-32 w-full overflow-hidden">
+              <img
+                [ngSrc]="up.coverUrl | themeImg"
+                width="320"
+                height="160"
+                [alt]="up.titleKey | t"
+                class="h-full w-full object-cover opacity-85"
+              />
+              <div class="absolute top-3 left-3">
+                <ll-badge [tone]="up.tone">{{ up.levelCode }}</ll-badge>
+              </div>
+              <div class="absolute top-3 right-3">
+                <ll-badge tone="warm">{{ 'placeholder.comingSoonBadge' | t }}</ll-badge>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <h3 class="text-sm font-extrabold text-[var(--color-text-primary)]">
+                  {{ up.titleKey | t }}
+                </h3>
+                <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                  {{ up.descKey | t }}
+                </p>
+              </div>
+              <div class="flex items-center gap-2.5 pt-2 border-t border-[var(--color-border)] text-[11px] font-semibold text-[var(--color-text-secondary)]">
+                <span class="inline-flex items-center gap-1">
+                  <ll-icon name="book-open" [size]="12" class="text-[var(--color-sky)]" />
+                  <span>{{ 'catalog.lessonsCount' | t: { count: up.lessons } }}</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="inline-flex items-center gap-1">
+                  <ll-icon name="clock" [size]="12" class="text-[var(--color-accent-warm-text)]" />
+                  <span>~{{ up.hours }} {{ 'catalog.hoursSuffix' | t }}</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+</section>

@@ -1,0 +1,256 @@
+<section class="max-w-7xl mx-auto pb-10">
+  <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 items-start">
+    <ll-ai-tools-nav />
+
+    <div class="space-y-6 min-w-0">
+      <!-- Header & Generator Card -->
+      <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-xs overflow-hidden">
+        <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)]/70 px-6 py-5">
+          <div class="flex items-center gap-3.5">
+            <span
+              class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]"
+              aria-hidden="true"
+            >
+              <ll-icon name="target" [size]="22" />
+            </span>
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+                {{ 'ai.planTitle' | t }}
+              </h1>
+              <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] mt-0.5">
+                {{ 'ai.planSubtitle' | t }}
+              </p>
+            </div>
+          </div>
+        </header>
+
+        @if (errorMessage(); as err) {
+          <div class="px-6 pt-4">
+            <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
+          </div>
+        }
+        @if (infoBanner(); as notice) {
+          <div class="px-6 pt-4">
+            <ll-alert tone="success" [message]="notice" />
+          </div>
+        }
+
+        <form (submit)="$event.preventDefault(); onGenerate()" class="p-6 grid gap-4 md:grid-cols-12 items-end">
+          <div class="md:col-span-3 space-y-1.5">
+            <span class="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+              {{ 'ai.tutorLevelLabel' | t }}
+            </span>
+            <div class="grid grid-cols-4 gap-1.5">
+              @for (lvl of levels; track lvl) {
+                <button
+                  type="button"
+                  (click)="selectedLevel.set(lvl)"
+                  [attr.aria-pressed]="selectedLevel() === lvl"
+                  [class]="
+                    selectedLevel() === lvl
+                      ? 'rounded-xl py-2 text-xs font-bold bg-[var(--color-primary)] text-white cursor-pointer'
+                      : 'rounded-xl py-2 text-xs font-semibold border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer'
+                  "
+                >
+                  {{ lvl }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="md:col-span-4 space-y-1.5">
+            <span class="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+              {{ 'ai.planDailyBudgetLabel' | t }}
+            </span>
+            <div class="grid grid-cols-4 gap-1.5">
+              @for (mins of minuteOptions; track mins) {
+                <button
+                  type="button"
+                  (click)="selectedMinutes.set(mins)"
+                  [attr.aria-pressed]="selectedMinutes() === mins"
+                  [class]="
+                    selectedMinutes() === mins
+                      ? 'rounded-xl py-2 text-xs font-bold bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] border border-[var(--color-primary)] cursor-pointer'
+                      : 'rounded-xl py-2 text-xs font-semibold border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer'
+                  "
+                >
+                  {{ mins }} {{ 'progress.minShort' | t }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="md:col-span-3 space-y-1.5">
+            <label for="plan-focus-input" class="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+              {{ 'ai.planFocusLabel' | t }}
+            </label>
+            <input
+              id="plan-focus-input"
+              type="text"
+              [value]="focusGoal()"
+              (input)="onFocusGoalInput($event)"
+              [placeholder]="'ai.planFocusPlaceholder' | t"
+              class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs sm:text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-primary)]"
+            />
+          </div>
+
+          <div class="md:col-span-2">
+            <ll-button
+              type="submit"
+              variant="primary"
+              [fullWidth]="true"
+              [loading]="generating()"
+              [disabled]="generating()"
+            >
+              <ll-icon name="sparkles" [size]="15" />
+              <span>{{ 'ai.planGenerateBtn' | t }}</span>
+            </ll-button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Active vs Draft Switcher when both exist (#43: new generation keeps Active untouched until accepted) -->
+      @if (overview().activePlan && overview().draftPlan) {
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-primary)]/35 bg-[var(--color-primary-soft)]/35 px-5 py-3.5">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              (click)="viewingTab.set('active')"
+              [class]="
+                viewingTab() === 'active'
+                  ? 'rounded-xl bg-[var(--color-primary)] px-3.5 py-1.5 text-xs font-bold text-white cursor-pointer'
+                  : 'rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] cursor-pointer'
+              "
+            >
+              {{ 'ai.planActiveTab' | t }} (v{{ overview().activePlan!.version }})
+            </button>
+            <button
+              type="button"
+              (click)="viewingTab.set('draft')"
+              [class]="
+                viewingTab() === 'draft'
+                  ? 'rounded-xl bg-[var(--color-primary)] px-3.5 py-1.5 text-xs font-bold text-white cursor-pointer'
+                  : 'rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] cursor-pointer'
+              "
+            >
+              {{ 'ai.planDraftTab' | t }} (v{{ overview().draftPlan!.version }})
+            </button>
+          </div>
+
+          <ll-button
+            variant="primary"
+            size="sm"
+            [loading]="accepting()"
+            (clicked)="onAcceptDraft(overview().draftPlan!.id)"
+          >
+            <ll-icon name="check" [size]="14" />
+            <span>{{ 'ai.planAcceptBtn' | t }}</span>
+          </ll-button>
+        </div>
+      }
+
+      <!-- Schedule Display -->
+      <div aria-live="polite">
+        @if (loading() || generating()) {
+          <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-6">
+            <ll-state-box kind="loading" [title]="'common.loading' | t" />
+          </div>
+        } @else if (displayedPlan(); as plan) {
+          <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-6 shadow-xs space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--color-border)] pb-4">
+              <div class="space-y-1 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2">
+                  <ll-badge [tone]="plan.state === 'Active' ? 'success' : 'warning'">
+                    {{ plan.state === 'Active' ? ('ai.planStateActive' | t) : ('ai.planStateDraft' | t) }}
+                  </ll-badge>
+                  <ll-badge tone="primary">{{ plan.levelCode }} · v{{ plan.version }}</ll-badge>
+                  <ll-badge tone="neutral">≤ {{ plan.dailyMinutesBudget }} {{ 'progress.minShort' | t }}/{{ 'ai.planPerDay' | t }}</ll-badge>
+                </div>
+                <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed pt-1">
+                  {{ plan.rationale }}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                @if (plan.state === 'Draft') {
+                  <ll-button
+                    variant="primary"
+                    size="sm"
+                    [loading]="accepting()"
+                    (clicked)="onAcceptDraft(plan.id)"
+                  >
+                    <ll-icon name="check" [size]="15" />
+                    <span>{{ 'ai.planAcceptBtn' | t }}</span>
+                  </ll-button>
+                } @else {
+                  <span class="rounded-full bg-[var(--color-success-soft)] px-3 py-1 text-xs font-bold text-[var(--color-success)]">
+                    {{ completedCount() }}/{{ totalItemsCount() }} {{ 'ai.planCompletedUnit' | t }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <div class="grid gap-4 md:grid-cols-2">
+              @for (day of dayGroups(); track day.dayIndex) {
+                <article class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/50 p-4 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-sm font-extrabold text-[var(--color-text-primary)]">
+                      {{ 'ai.planDayLabel' | t : { day: day.dayIndex } }} · {{ day.scheduledDate }}
+                    </h2>
+                    <ll-badge tone="neutral">{{ day.totalMinutes }} {{ 'progress.minShort' | t }}</ll-badge>
+                  </div>
+
+                  <ul class="space-y-2">
+                    @for (item of day.items; track item.id) {
+                      <li class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3 flex items-start gap-3">
+                        <button
+                          type="button"
+                          (click)="onToggleItem(item)"
+                          [attr.aria-pressed]="item.isCompleted"
+                          [attr.aria-label]="item.title"
+                          [class]="
+                            item.isCompleted
+                              ? 'mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--color-success)] text-white text-xs font-bold cursor-pointer'
+                              : 'mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-[var(--color-border)] hover:border-[var(--color-primary)] cursor-pointer'
+                          "
+                        >
+                          @if (item.isCompleted) { ✓ }
+                        </button>
+
+                        <div class="min-w-0 flex-1 space-y-1">
+                          <div class="flex items-center justify-between gap-2">
+                            <a
+                              [routerLink]="item.routePath"
+                              class="text-xs sm:text-sm font-bold text-[var(--color-text-primary)] hover:text-[var(--color-primary-on-soft)] hover:underline truncate"
+                            >
+                              <span aria-hidden="true" class="mr-1">{{ activityIcon(item.activityType) }}</span>
+                              {{ item.title }}
+                            </a>
+                            <span class="text-[11px] font-bold text-[var(--color-text-secondary)] shrink-0">
+                              {{ item.minutes }} {{ 'progress.minShort' | t }}
+                            </span>
+                          </div>
+                          <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                            {{ item.reason }}
+                          </p>
+                        </div>
+                      </li>
+                    }
+                  </ul>
+                </article>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-8">
+            <ll-state-box
+              kind="empty"
+              [title]="'ai.planEmptyTitle' | t"
+              [description]="'ai.planEmptyDesc' | t"
+            />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+<Solution>
+  <Folder Name="/BuildingBlocks/">
+    <Project Path="BuildingBlocks/LangLab.BuildingBlocks.Domain/LangLab.BuildingBlocks.Domain.csproj" />
+    <Project Path="BuildingBlocks/LangLab.BuildingBlocks.Application/LangLab.BuildingBlocks.Application.csproj" />
+    <Project Path="BuildingBlocks/LangLab.BuildingBlocks.Infrastructure/LangLab.BuildingBlocks.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Identity/">
+    <Project Path="Modules/Identity/LangLab.Identity.Contracts/LangLab.Identity.Contracts.csproj" />
+    <Project Path="Modules/Identity/LangLab.Identity.Domain/LangLab.Identity.Domain.csproj" />
+    <Project Path="Modules/Identity/LangLab.Identity.Application/LangLab.Identity.Application.csproj" />
+    <Project Path="Modules/Identity/LangLab.Identity.Infrastructure/LangLab.Identity.Infrastructure.csproj" />
+    <Project Path="Modules/Identity/LangLab.Identity.Tests/LangLab.Identity.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Content/">
+    <Project Path="Modules/Content/LangLab.Content.Contracts/LangLab.Content.Contracts.csproj" />
+    <Project Path="Modules/Content/LangLab.Content.Domain/LangLab.Content.Domain.csproj" />
+    <Project Path="Modules/Content/LangLab.Content.Application/LangLab.Content.Application.csproj" />
+    <Project Path="Modules/Content/LangLab.Content.Infrastructure/LangLab.Content.Infrastructure.csproj" />
+    <Project Path="Modules/Content/LangLab.Content.Tests/LangLab.Content.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Ai/">
+    <Project Path="Modules/Ai/LangLab.Ai.Contracts/LangLab.Ai.Contracts.csproj" />
+    <Project Path="Modules/Ai/LangLab.Ai.Domain/LangLab.Ai.Domain.csproj" />
+    <Project Path="Modules/Ai/LangLab.Ai.Application/LangLab.Ai.Application.csproj" />
+    <Project Path="Modules/Ai/LangLab.Ai.Infrastructure/LangLab.Ai.Infrastructure.csproj" />
+    <Project Path="Modules/Ai/LangLab.Ai.Tests/LangLab.Ai.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Billing/">
+    <Project Path="Modules/Billing/LangLab.Billing.Contracts/LangLab.Billing.Contracts.csproj" />
+    <Project Path="Modules/Billing/LangLab.Billing.Domain/LangLab.Billing.Domain.csproj" />
+    <Project Path="Modules/Billing/LangLab.Billing.Application/LangLab.Billing.Application.csproj" />
+    <Project Path="Modules/Billing/LangLab.Billing.Infrastructure/LangLab.Billing.Infrastructure.csproj" />
+    <Project Path="Modules/Billing/LangLab.Billing.Tests/LangLab.Billing.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="LangLab.Api.Tests/LangLab.Api.Tests.csproj" />
+    <Project Path="../../tests/architecture/LangLab.ArchitectureTests/LangLab.ArchitectureTests.csproj" />
+  </Folder>
+  <Folder Name="/Tools/">
+    <Project Path="tools/LangLab.Migrator/LangLab.Migrator.csproj" />
+    <Project Path="tools/ContentImporter/LangLab.ContentImporter.csproj" />
+  </Folder>
+  <Project Path="LangLab.Api/LangLab.Api.csproj" />
+</Solution>

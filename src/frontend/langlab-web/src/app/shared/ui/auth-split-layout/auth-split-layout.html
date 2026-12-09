@@ -1,0 +1,121 @@
+<section class="min-h-[calc(100vh-4.5rem)] ll-cabinet-canvas flex items-stretch">
+  <div class="w-full max-w-7xl mx-auto grid lg:grid-cols-12 items-stretch gap-6 lg:gap-0 px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <!-- Scenic Full-Height Spanish Panorama Column (Left 6 Cols on Desktop, Compact Banner on Mobile) -->
+    <div class="lg:col-span-6 relative overflow-hidden rounded-3xl lg:rounded-r-none lg:rounded-l-[2rem] border border-[var(--color-border)] lg:border-r-0 min-h-44 sm:min-h-56 lg:min-h-[640px] shadow-[var(--shadow-elevated)] flex flex-col justify-between">
+      <img
+        [ngSrc]="scenicImage() | themeImg"
+        fill
+        priority
+        alt="Spanish architecture illustration"
+        class="object-cover transition-opacity duration-500"
+      />
+
+      <!-- Soft Atmospheric Scrim for Crisp Editorial Overlay Readability -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/72 via-black/22 to-black/15"
+      ></div>
+
+      <!-- Top Brand Watermark Pill -->
+      <div class="relative z-10 p-5 sm:p-7 flex items-center justify-between">
+        <div class="inline-flex items-center rounded-2xl bg-black/35 backdrop-blur-md px-3.5 py-2 ring-1 ring-white/20">
+          <ll-brand-logo theme="dark" size="sm" />
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-black/35 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-amber-100 ring-1 ring-white/20">
+          <ll-icon name="globe" [size]="12" />
+          <span>ES · A1–C2</span>
+        </span>
+      </div>
+
+      <!-- Bottom Editorial Value Proposition Overlay -->
+      <div class="relative z-10 p-5 sm:p-7 lg:p-8 space-y-4 text-white">
+        <div class="space-y-1.5 max-w-md">
+          <h2 class="text-lg sm:text-2xl lg:text-[26px] font-extrabold tracking-tight leading-snug drop-shadow-xs">
+            {{ 'landing.heroTitle' | t }}
+          </h2>
+          <p class="hidden sm:block text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+            {{ 'landing.heroSubtitle' | t }}
+          </p>
+        </div>
+
+        @if (variant() === 'split') {
+          <ul class="hidden lg:grid grid-cols-1 gap-2.5 pt-1">
+            <li class="flex items-center gap-3 rounded-2xl bg-black/35 backdrop-blur-md px-3.5 py-2.5 ring-1 ring-white/18">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-400/22 text-amber-200">
+                <ll-icon name="book-open" [size]="16" />
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-white truncate">{{ 'landing.feature1Title' | t }}</div>
+                <div class="text-[11px] text-amber-50/80 truncate">{{ 'landing.feature1Desc' | t }}</div>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 rounded-2xl bg-black/35 backdrop-blur-md px-3.5 py-2.5 ring-1 ring-white/18">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-400/22 text-amber-200">
+                <ll-icon name="sparkles" [size]="16" />
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-white truncate">{{ 'nav.aiTutor' | t }}</div>
+                <div class="text-[11px] text-amber-50/80 truncate">{{ 'placeholder.aiTutorDesc' | t }}</div>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 rounded-2xl bg-black/35 backdrop-blur-md px-3.5 py-2.5 ring-1 ring-white/18">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-400/22 text-amber-200">
+                <ll-icon name="trophy" [size]="16" />
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-white truncate">{{ 'nav.progress' | t }}</div>
+                <div class="text-[11px] text-amber-50/80 truncate">{{ 'landing.feature2Desc' | t }}</div>
+              </div>
+            </li>
+          </ul>
+        } @else {
+          <div class="hidden sm:flex flex-wrap items-center gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/16 backdrop-blur-md px-3 py-1 text-xs font-bold text-white ring-1 ring-white/22">
+              <ll-icon name="book-open" [size]="13" />
+              <span>A1–C2</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/16 backdrop-blur-md px-3 py-1 text-xs font-bold text-white ring-1 ring-white/22">
+              <ll-icon name="sparkles" [size]="13" />
+              <span>{{ 'nav.aiTutor' | t }}</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/16 backdrop-blur-md px-3 py-1 text-xs font-bold text-white ring-1 ring-white/22">
+              <ll-icon name="cloud-check" [size]="13" />
+              <span>Offline PWA</span>
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Tactile Auth Form Column (Right 6 Cols on Desktop) -->
+    <div class="lg:col-span-6 flex items-center justify-center rounded-3xl lg:rounded-l-none lg:rounded-r-[2rem] ll-surface-card p-6 sm:p-10 lg:p-12">
+      <div class="w-full max-w-md space-y-6">
+        <div class="flex flex-col space-y-3 items-center text-center lg:items-start lg:text-left">
+          @if (icon() === 'lock') {
+            <span
+              class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] ring-1 ring-inset ring-[var(--color-primary)]/20"
+              aria-hidden="true"
+            >
+              <ll-icon name="lock" [size]="24" />
+            </span>
+          } @else {
+            <div class="lg:hidden">
+              <ll-brand-logo />
+            </div>
+          }
+
+          <header class="space-y-1.5">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+              {{ title() }}
+            </h1>
+            @if (subtitle()) {
+              <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">{{ subtitle() }}</p>
+            }
+          </header>
+        </div>
+
+        <ng-content />
+      </div>
+    </div>
+  </div>
+</section>

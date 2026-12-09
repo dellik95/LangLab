@@ -1,0 +1,185 @@
+<!-- Filter Toolbar -->
+<div class="flex flex-wrap items-center gap-3">
+  <div class="relative w-full sm:w-72">
+    <ll-icon
+      name="search"
+      [size]="15"
+      class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)]"
+    />
+    <input
+      type="search"
+      [value]="searchQuery()"
+      (input)="searchQuery.set($any($event.target).value)"
+      [placeholder]="'vocab.searchPlaceholder' | t"
+      [attr.aria-label]="'common.search' | t"
+      class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] pl-10 pr-3.5 py-2 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)]/75 focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/18 focus:outline-none transition-all min-h-[40px]"
+    />
+  </div>
+
+  <div class="w-40">
+    <ll-select
+      [options]="levelOptions()"
+      [value]="levelFilter() ?? ''"
+      (valueChange)="onLevelChange($event)"
+      [ariaLabel]="'admin.courseLevel' | t"
+    />
+  </div>
+
+  <div class="w-48">
+    <ll-select
+      [options]="statusOptions()"
+      [value]="statusFilter() ?? ''"
+      (valueChange)="onStatusChange($event)"
+      [ariaLabel]="'vocab.statusFilterLabel' | t"
+    />
+  </div>
+
+  <button
+    type="button"
+    (click)="favoritesOnly.set(!favoritesOnly())"
+    [attr.aria-pressed]="favoritesOnly()"
+    class="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer"
+    [class.border-[var(--color-accent-warm)]]="favoritesOnly()"
+    [class.bg-[var(--color-accent-warm-soft)]]="favoritesOnly()"
+    [class.text-[var(--color-accent-warm-text)]]="favoritesOnly()"
+    [class.border-[var(--color-border)]]="!favoritesOnly()"
+    [class.bg-[var(--color-surface-card)]]="!favoritesOnly()"
+    [class.text-[var(--color-text-secondary)]]="!favoritesOnly()"
+  >
+    <span aria-hidden="true">★</span>
+    <span>{{ 'vocab.favoritesFilter' | t }}</span>
+  </button>
+</div>
+
+@if (loading() && !dictionary()) {
+  <ll-state-box kind="loading" [title]="'common.loading' | t" />
+} @else if ((dictionary()?.items.length ?? 0) === 0) {
+  <ll-state-box
+    kind="empty"
+    [title]="'vocab.emptyTitle' | t"
+    [description]="'vocab.emptyDesc' | t"
+    [actionLabel]="'vocab.importStarterBtn' | t"
+    (action)="importStarterRequested.emit()"
+  />
+} @else {
+  <ll-card>
+    <ul class="divide-y divide-[var(--color-border)]">
+      @for (word of dictionary()!.items; track word.id) {
+        <li class="py-4 first:pt-1 last:pb-1 flex flex-wrap items-start justify-between gap-4">
+          <div class="flex items-start gap-3 min-w-0 flex-1">
+            <button
+              type="button"
+              (click)="toggleFavorite(word)"
+              [attr.aria-pressed]="word.isFavorite"
+              [attr.aria-label]="'vocab.toggleFavorite' | t"
+              class="mt-0.5 text-lg leading-none cursor-pointer"
+              [class.text-[var(--color-accent-warm)]]="word.isFavorite"
+              [class.text-[var(--color-border)]]="!word.isFavorite"
+            >
+              {{ word.isFavorite ? '★' : '☆' }}
+            </button>
+
+            <ll-speak-button
+              [text]="word.lemma"
+              [lang]="word.targetLanguage || activeLanguage()"
+              size="md"
+              [ariaLabel]="('lesson.listen' | t) + ': ' + word.lemma"
+            />
+
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span
+                  class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)] select-text"
+                  [attr.lang]="word.targetLanguage || activeLanguage()"
+                >
+                  {{ word.lemma }}
+                </span>
+                @if (word.pronunciationIpa) {
+                  <span class="text-xs font-mono text-[var(--color-text-secondary)]">
+                    {{ word.pronunciationIpa }}
+                  </span>
+                }
+                @if (word.levelCode) {
+                  <ll-badge tone="primary">{{ word.levelCode }}</ll-badge>
+                }
+                @if (word.partOfSpeech) {
+                  <ll-badge tone="neutral">{{ word.partOfSpeech }}</ll-badge>
+                }
+                @if (word.topic) {
+                  <ll-badge tone="neutral">{{ word.topic }}</ll-badge>
+                }
+              </div>
+
+              @if (editingWordId() === word.id) {
+                <div class="grid gap-2 sm:grid-cols-2 pt-2">
+                  <input
+                    type="text"
+                    [value]="editTranslation()"
+                    (input)="editTranslation.set($any($event.target).value)"
+                    [attr.aria-label]="'vocab.translationLabel' | t"
+                    class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs"
+                  />
+                  <input
+                    type="text"
+                    [value]="editExample()"
+                    (input)="editExample.set($any($event.target).value)"
+                    [attr.aria-label]="'vocab.exampleLabel' | t"
+                    class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs"
+                  />
+                </div>
+              } @else {
+                <p class="text-sm font-semibold text-[var(--color-text-primary)]">
+                  {{ word.translation }}
+                </p>
+                @if (word.example) {
+                  <p class="text-xs text-[var(--color-text-secondary)] italic">
+                    «<ll-interactive-text
+                      [text]="word.example"
+                      [targetLanguage]="word.targetLanguage || activeLanguage()"
+                    />»
+                  </p>
+                }
+              }
+            </div>
+          </div>
+
+          <div class="shrink-0 flex flex-wrap items-center gap-2">
+            @if (word.isMastered) {
+              <ll-badge tone="success">✓ {{ 'vocab.statusMastered' | t }}</ll-badge>
+            } @else if (word.isDue) {
+              <ll-badge tone="warm">{{ 'vocab.statusDue' | t }}</ll-badge>
+            } @else {
+              <ll-badge tone="neutral">{{ formatDaysInterval(word.intervalDays) }}</ll-badge>
+            }
+
+            @if (editingWordId() === word.id) {
+              <ll-button size="sm" [loading]="savingEdit()" (clicked)="saveEdit(word.id)">
+                {{ 'common.save' | t }}
+              </ll-button>
+              <ll-button size="sm" variant="secondary" (clicked)="cancelEdit()">
+                {{ 'common.cancel' | t }}
+              </ll-button>
+            } @else {
+              <button
+                type="button"
+                (click)="startEdit(word)"
+                [attr.aria-label]="'common.edit' | t"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+              >
+                <ll-icon name="edit" [size]="14" />
+              </button>
+              <button
+                type="button"
+                (click)="deleteWord(word.id)"
+                [attr.aria-label]="'common.delete' | t"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] transition-colors cursor-pointer"
+              >
+                <ll-icon name="trash" [size]="14" />
+              </button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  </ll-card>
+}

@@ -1,0 +1,124 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, finalize, firstValueFrom, Observable, of, shareReplay, tap, throwError } from 'rxjs';
+import { ApiErrorKind, isApiError } from '../api/api-error.model';
+import { AuthApiService } from '../auth/auth-api.service';
+import { OfflineStorageService } from '../offline/offline-storage.service';
+import { AuthSessionDto, SessionStore } from './session.store';
+
+function isNetworkFailure(error: unknown): boolean {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return true;
+  }
+  if (isApiError(error)) {
+    return error.kind === ApiErrorKind.Network || error.status === 0;
+  }
+  if (error instanceof HttpErrorResponse) {
+    return error.status === 0;
+  }
+  return false;
+}
+
+@Service()
+export class SessionCoordinator {
+  private readonly authApi = inject(AuthApiService);
+  private readonly offlineStorage = inject(OfflineStorageService);
+  private readonly sessionStore = inject(SessionStore);
+  private readonly router = inject(Router);
+
+  private inflightRefresh$: Observable<AuthSessionDto> | null = null;
+
+  establishOnlineSession(session: AuthSessionDto): void {
+    this.sessionStore.setSession(session);
+    if (this.sessionStore.hasOfflineAccess()) {
+      void this.offlineStorage.saveOfflineSessionSnapshot(session.user);
+      void this.offlineStorage.hydrateIndex(session.user.id);
+    } else {
+      void this.offlineStorage.clearAllPrivateData();
+    }
+  }
+
+  refreshSingleFlight(): Observable<AuthSessionDto> {
+    if (!this.inflightRefresh$) {
+      this.inflightRefresh$ = this.authApi.refresh().pipe(
+        tap((session) => this.establishOnlineSession(session)),
+        catchError((error) => {
+          if (!isNetworkFailure(error)) {
+            void this.offlineStorage.clearAllPrivateData();
+            this.sessionStore.clearSession();
+          }
+          return throwError(() => error);
+        }),
+        finalize(() => {
+          this.inflightRefresh$ = null;
+        }),
+        shareReplay(1),
+      );
+    }
+
+    return this.inflightRefresh$;
+  }
+
+  async tryRestoreSession(): Promise<boolean> {
+    if (this.sessionStore.isAuthenticated() && !this.sessionStore.isOfflineSession()) {
+      return true;
+    }
+
+    // Fast-path when browser already knows it is offline: restore Pro+ offline snapshot from IndexedDB
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return this.tryRestoreOfflineSnapshot();
+    }
+
+    let networkFailed = false;
+    try {
+      await firstValueFrom(
+        this.refreshSingleFlight().pipe(
+          catchError((err) => {
+            networkFailed = isNetworkFailure(err);
+            return of(null);
+          }),
+        ),
+      );
+
+      if (this.sessionStore.isAuthenticated()) {
+        return true;
+      }
+
+      if (networkFailed) {
+        return await this.tryRestoreOfflineSnapshot();
+      }
+
+      return false;
+    } finally {
+      this.sessionStore.markInitialized();
+    }
+  }
+
+  private async tryRestoreOfflineSnapshot(): Promise<boolean> {
+    try {
+      const snapshot = await this.offlineStorage.readOfflineSessionSnapshot();
+      if (!snapshot) {
+        this.sessionStore.markInitialized();
+        return false;
+      }
+
+      this.sessionStore.setOfflineSession(snapshot.user);
+      await this.offlineStorage.hydrateIndex(snapshot.user.id);
+      return true;
+    } catch {
+      this.sessionStore.markInitialized();
+      return false;
+    }
+  }
+
+  async logout(): Promise<void> {
+    try {
+      await firstValueFrom(this.authApi.logout().pipe(catchError(() => of(undefined))));
+    } finally {
+      await this.offlineStorage.clearAllPrivateData();
+      this.sessionStore.clearSession();
+      await this.router.navigateByUrl('/auth/login');
+    }
+  }
+}
