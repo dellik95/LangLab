@@ -25,6 +25,9 @@ public sealed class GenerateCourseBlueprintCommandHandler(
             return (DomainFailure)ValidationFailure.ForField("sourceText", "Please upload a file or provide at least 10 characters of material/notes.");
         }
 
+        if (request.DesiredModulesCount < 0 || request.LessonsPerModule < 0)
+            return (DomainFailure)ValidationFailure.ForField("structure", "Counts must be positive or zero for automatic sizing.");
+
         var langOutcome = await languageValidator.ValidateActiveLanguageAsync(request.TargetLanguage, cancellationToken);
         if (langOutcome.Value is DomainFailure langFailure)
         {
@@ -43,10 +46,11 @@ public sealed class GenerateCourseBlueprintCommandHandler(
                     LevelCode: string.IsNullOrWhiteSpace(request.LevelCode) ? "A1" : request.LevelCode.Trim().ToUpperInvariant(),
                     TargetAudience: TargetAudiences.Normalize(request.TargetAudience),
                     PedagogicalStyle: PedagogicalStyles.Normalize(request.PedagogicalStyle),
-                    DesiredModulesCount: Math.Clamp(request.DesiredModulesCount, 1, 6),
-                    LessonsPerModule: Math.Clamp(request.LessonsPerModule, 1, 5),
+                    DesiredModulesCount: request.DesiredModulesCount,
+                    LessonsPerModule: request.LessonsPerModule,
                     AdditionalInstructions: request.AdditionalInstructions,
-                    TraceId: traceId),
+                    TraceId: traceId,
+                    OutlineOnly: request.OutlineOnly),
                 cancellationToken);
 
             var modules = aiResult.Modules

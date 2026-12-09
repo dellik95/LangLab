@@ -131,6 +131,7 @@ export interface ReorderModulesDto {
 }
 
 export interface CreateLessonDto {
+  readonly contentJson?: string;
   readonly slug: string;
   readonly title: string;
   readonly summary: string;

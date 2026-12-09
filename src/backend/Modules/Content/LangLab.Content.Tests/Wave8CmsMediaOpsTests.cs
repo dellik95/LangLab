@@ -57,7 +57,7 @@ public sealed class Wave8CmsMediaOpsTests
         }
     }
 
-    private sealed class FakeCmsRepository : ICmsRepository
+    internal sealed class FakeCmsRepository : ICmsRepository
     {
         public List<Course> Courses { get; } = [];
         public List<CourseModule> Modules { get; } = [];

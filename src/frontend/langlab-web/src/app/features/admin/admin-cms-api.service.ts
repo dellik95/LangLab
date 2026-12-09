@@ -354,6 +354,7 @@ export interface GenerateCourseBlueprintRequestDto {
   readonly levelCode: string;
   readonly targetAudience: string;
   readonly pedagogicalStyle: string;
+  readonly outlineOnly?: boolean;
   readonly desiredModulesCount: number;
   readonly lessonsPerModule: number;
   readonly additionalInstructions: string | null;
@@ -417,6 +418,8 @@ export interface GenerateLessonBlocksRequestDto {
   readonly levelCode: string;
   readonly targetAudience: string;
   readonly pedagogicalStyle: string;
+  readonly moduleTitle?: string;
+  readonly lessonFocus?: string;
   readonly existingHandbookJson: string | null;
 }
 

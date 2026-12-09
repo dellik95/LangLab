@@ -1,4 +1,5 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
@@ -80,7 +81,7 @@ interface AudienceCardOption {
       @if (!blueprint()) {
         <div class="grid gap-6 lg:grid-cols-12 items-start">
           <!-- Left: File Dropzone + Extracted/Pasted Material -->
-          <div class="lg:col-span-7 space-y-5">
+          <div class="lg:col-span-7 min-w-0 space-y-5">
             <ll-card padding="lg">
               <div class="space-y-4">
                 <div class="flex items-center justify-between gap-2">
@@ -230,10 +231,10 @@ interface AudienceCardOption {
 
                 <div class="grid gap-3 sm:grid-cols-2">
                   <ll-field [label]="'studio.modulesCountLabel' | t" fieldId="ai-mod-cnt">
-                    <ll-select inputId="ai-mod-cnt" [options]="moduleCountOptions" [(value)]="desiredModules" />
+                    <ll-input type="number" min="1" step="1" inputId="ai-mod-cnt" [placeholder]="'studio.fromSource' | t" [(value)]="desiredModules" />
                   </ll-field>
                   <ll-field [label]="'studio.lessonsPerModuleLabel' | t" fieldId="ai-les-cnt">
-                    <ll-select inputId="ai-les-cnt" [options]="lessonCountOptions" [(value)]="lessonsPerModule" />
+                    <ll-input type="number" min="1" step="1" inputId="ai-les-cnt" [placeholder]="'studio.fromSource' | t" [(value)]="lessonsPerModule" />
                   </ll-field>
                 </div>
 
@@ -250,7 +251,7 @@ interface AudienceCardOption {
                   variant="primary"
                   [fullWidth]="true"
                   [loading]="generating()"
-                  [disabled]="!sourceTitle().trim() || sourceText().trim().length < 10"
+                  [disabled]="!validCounts() || extracting() || !sourceTitle().trim() || sourceText().trim().length < 10"
                   (clicked)="generateBlueprint()"
                 >
                   <ll-icon name="sparkles" [size]="16" />
@@ -267,7 +268,7 @@ interface AudienceCardOption {
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--color-border)]">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <ll-badge tone="success">{{ 'studio.previewReadyBadge' | t }}</ll-badge>
+                  <ll-badge tone="success">{{ 'studio.lessonsReady' | t }} {{ readyCount() }}/{{ lessonCount() }}</ll-badge>
                   <ll-badge tone="primary">{{ blueprint()!.levelCode }}</ll-badge>
                   <ll-badge tone="neutral">{{ blueprint()!.providerName }} · {{ blueprint()!.modelName }}</ll-badge>
                 </div>
@@ -277,11 +278,14 @@ interface AudienceCardOption {
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
-                <ll-button size="sm" variant="secondary" (clicked)="blueprint.set(null)">
+                <ll-button size="sm" variant="secondary" [disabled]="generating() || committing()" (clicked)="blueprint.set(null)">
                   <ll-icon name="chevron-left" [size]="14" />
                   {{ 'studio.backToMaterialBtn' | t }}
                 </ll-button>
-                <ll-button variant="primary" [loading]="committing()" (clicked)="commitBlueprint()">
+                @if (!generating() && readyCount() < lessonCount()) {
+                  <ll-button (clicked)="fillMissingLessons()">{{ 'studio.resumeLessons' | t }}</ll-button>
+                }
+                <ll-button variant="primary" [disabled]="readyCount() !== lessonCount() || generating()" [loading]="committing()" (clicked)="commitBlueprint()">
                   <ll-icon name="rocket" [size]="15" />
                   {{ 'studio.commitCourseToCmsBtn' | t }}
                 </ll-button>
@@ -344,7 +348,7 @@ interface AudienceCardOption {
           </div>
 
           <!-- Right: Live Student Preview OR Embedded Visual Block Studio for Selected Lesson -->
-          <div class="xl:col-span-8 space-y-4">
+          <div class="xl:col-span-8 min-w-0 space-y-4">
             @if (activeLesson(); as les) {
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-0.5 text-xs font-bold">
@@ -376,7 +380,9 @@ interface AudienceCardOption {
                 />
               </div>
 
-              @if (lessonPaneMode() === 'preview') {
+              @if (!les.contentJson) {
+                <p role="status">{{ 'studio.lessonPending' | t }}</p>
+              } @else if (lessonPaneMode() === 'preview') {
                 @if (activeHandbook(); as hb) {
                   <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4">
                     <ll-lesson-handbook
@@ -438,16 +444,6 @@ export class AdminAiCourseStudioPage {
     { value: 'academic', label: 'Структурований академічний' },
   ];
 
-  protected readonly moduleCountOptions: readonly UiSelectOption[] = ['1', '2', '3', '4'].map((n) => ({
-    value: n,
-    label: `${n}`,
-  }));
-
-  protected readonly lessonCountOptions: readonly UiSelectOption[] = ['1', '2', '3', '4'].map((n) => ({
-    value: n,
-    label: `${n}`,
-  }));
-
   protected readonly languageOptions = computed<readonly UiSelectOption[]>(() => {
     const langs = this.languageStore.languages();
     return langs.length > 0
@@ -463,13 +459,18 @@ export class AdminAiCourseStudioPage {
   protected readonly levelCode = signal('A1');
   protected readonly targetAudience = signal('adults');
   protected readonly pedagogicalStyle = signal('practical');
-  protected readonly desiredModules = signal('1');
-  protected readonly lessonsPerModule = signal('2');
+  protected readonly desiredModules = signal('');
+  protected readonly lessonsPerModule = signal('');
   protected readonly additionalInstructions = signal('');
 
   protected readonly draggingOver = signal(false);
   protected readonly extracting = signal(false);
   protected readonly extractedInfo = signal<ExtractSourceResponseDto | null>(null);
+  private readonly destroyRef = inject(DestroyRef);
+  protected readonly validCounts = computed(() => [this.desiredModules(), this.lessonsPerModule()]
+    .every(value => value === '' || /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value))));
+  protected readonly lessonCount = computed(() => this.blueprint()?.modules.reduce((n, m) => n + m.lessons.length, 0) ?? 0);
+  protected readonly readyCount = computed(() => this.blueprint()?.modules.reduce((n, m) => n + m.lessons.filter(l => l.contentJson).length, 0) ?? 0);
   protected readonly generating = signal(false);
   protected readonly committing = signal(false);
   protected readonly feedback = signal<string | null>(null);
@@ -561,19 +562,58 @@ export class AdminAiCourseStudioPage {
           levelCode: this.levelCode(),
           targetAudience: this.targetAudience(),
           pedagogicalStyle: this.pedagogicalStyle(),
-          desiredModulesCount: Number.parseInt(this.desiredModules(), 10) || 1,
-          lessonsPerModule: Number.parseInt(this.lessonsPerModule(), 10) || 2,
+          outlineOnly: true,
+          desiredModulesCount: Number(this.desiredModules()),
+          lessonsPerModule: Number(this.lessonsPerModule()),
           additionalInstructions: this.additionalInstructions().trim() || null,
-        }),
+        }).pipe(takeUntilDestroyed(this.destroyRef)),
       );
       this.blueprint.set(res);
       this.selectedModuleIdx.set(0);
       this.selectedLessonIdx.set(0);
       this.lessonPaneMode.set('preview');
-      this.feedbackTone.set('success');
-      this.feedback.set(`Проєкт курсу «${res.title}» готовий! Перегляньте прев’ю або відредагуйте блоки перед збереженням.`);
+      await this.fillMissingLessons();
     } catch (err: unknown) {
       this.showError(err);
+    } finally {
+      this.generating.set(false);
+    }
+  }
+
+  protected async fillMissingLessons(): Promise<void> {
+    const plan = this.blueprint();
+    if (!plan) return;
+    this.generating.set(true);
+    this.feedback.set(null);
+    try {
+      for (const [mi, module] of plan.modules.entries()) {
+        for (const [li, lesson] of module.lessons.entries()) {
+          if (lesson.contentJson || this.destroyRef.destroyed) continue;
+          const result = await firstValueFrom(this.cmsApi.generateLessonBlocks({
+            topicOrTitle: lesson.title,
+            sourceText: this.sourceText(),
+            moduleTitle: module.title,
+            lessonFocus: [module.summary, lesson.summary, this.additionalInstructions()].filter(Boolean).join('\n'),
+            levelCode: plan.levelCode,
+            targetLanguage: plan.targetLanguage,
+            instructionLocale: plan.instructionLocale,
+            targetAudience: plan.targetAudience,
+            pedagogicalStyle: plan.pedagogicalStyle,
+            existingHandbookJson: null,
+          }).pipe(takeUntilDestroyed(this.destroyRef)));
+          this.blueprint.update(bp => bp && ({
+            ...bp, providerName: result.providerName, modelName: result.modelName,
+            modules: bp.modules.map((m, i) => i !== mi ? m : ({
+              ...m, lessons: m.lessons.map((l, j) => j !== li ? l : ({
+                ...l, summary: result.summary, contentJson: result.contentJson,
+                theoryText: result.theoryText, examplesText: result.examplesText,
+              })),
+            })),
+          }));
+        }
+      }
+    } catch (error) {
+      if (!this.destroyRef.destroyed) this.showError(error);
     } finally {
       this.generating.set(false);
     }
