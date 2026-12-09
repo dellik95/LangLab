@@ -3,7 +3,7 @@ config:
   langlab:sqlLocation: francecentral
   langlab:sqlServerName: sql-langlab-dev-eu
   langlab:environment: dev
-  langlab:enableKnowledgeVectors: true
+  langlab:enableKnowledgeVectors: false
   langlab:containerRegistryServer: ghcr.io/dellik95
   langlab:apiImageTag: latest
   # Free-tier / Ultra-low-cost EU Dev defaults (single monolith Container App, no Nginx/Redis/ACR)
