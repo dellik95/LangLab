@@ -20,11 +20,11 @@ public static class AdminContentOpsEndpoints
     {
         app.MapGet(ExportCourseRoute, async (
             Guid courseId,
-            ContentImportExportHandler handler,
+            ExportCourseQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.ExportCourseAsync(courseId, ct);
+            var outcome = await handler.HandleAsync(courseId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -34,12 +34,12 @@ public static class AdminContentOpsEndpoints
         app.MapPost(ImportCourseRoute, async (
             ImportCoursePackageRequest request,
             ICurrentUser currentUser,
-            ContentImportExportHandler handler,
+            ImportCoursePackageCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } adminId) return Results.Unauthorized();
-            var outcome = await handler.ImportCoursePackageAsync(request, adminId, ct);
+            var outcome = await handler.HandleAsync(request, adminId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -48,10 +48,10 @@ public static class AdminContentOpsEndpoints
 
         app.MapGet(ImportJobsRoute, async (
             int? limit,
-            ContentImportExportHandler handler,
+            ListContentImportJobsQueryHandler handler,
             CancellationToken ct) =>
         {
-            var jobs = await handler.ListJobsAsync(limit ?? 20, ct);
+            var jobs = await handler.HandleAsync(limit ?? 20, ct);
             return Results.Ok(jobs);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -60,10 +60,10 @@ public static class AdminContentOpsEndpoints
 
         app.MapGet(ContentHealthRoute, async (
             string? targetLanguage,
-            ContentIssuesHandler handler,
+            GetHealthSummaryQueryHandler handler,
             CancellationToken ct) =>
         {
-            var health = await handler.GetHealthSummaryAsync(targetLanguage, ct);
+            var health = await handler.HandleAsync(targetLanguage, ct);
             return Results.Ok(health);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -75,10 +75,10 @@ public static class AdminContentOpsEndpoints
             string? targetLanguage,
             int? page,
             int? pageSize,
-            ContentIssuesHandler handler,
+            QueryIssuesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var pageResult = await handler.QueryIssuesAsync(status, targetLanguage, page ?? 1, pageSize ?? 25, ct);
+            var pageResult = await handler.HandleAsync(status, targetLanguage, page ?? 1, pageSize ?? 25, ct);
             return Results.Ok(pageResult);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -89,12 +89,12 @@ public static class AdminContentOpsEndpoints
             Guid reportId,
             UpdateContentIssueStatusRequest request,
             ICurrentUser currentUser,
-            ContentIssuesHandler handler,
+            UpdateIssueStatusCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } adminId) return Results.Unauthorized();
-            var outcome = await handler.UpdateIssueStatusAsync(reportId, request, adminId, ct);
+            var outcome = await handler.HandleAsync(reportId, request, adminId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -106,12 +106,12 @@ public static class AdminContentOpsEndpoints
             Guid lessonId,
             ReportContentIssueRequest request,
             ICurrentUser currentUser,
-            ContentIssuesHandler handler,
+            ReportLessonIssueCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } studentId) return Results.Unauthorized();
-            var outcome = await handler.ReportLessonIssueAsync(lessonId, request, studentId, ct);
+            var outcome = await handler.HandleAsync(lessonId, request, studentId, ct);
             return outcome.ToHttpResult(httpContext, created => Results.Created($"/api/admin/content/reports/{created.Id}", created));
         })
         .RequireAuthorization()

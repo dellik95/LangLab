@@ -44,7 +44,7 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
             await contentDb.Database.MigrateAsync();
 
             var roles = await identityDb.Roles.AsNoTracking().OrderBy(r => r.Code).ToListAsync();
-            Assert.Equal(2, roles.Count);
+            Assert.Equal(6, roles.Count);
             Assert.Contains(roles, r => r.Code == IdentityRoles.Student);
             Assert.Contains(roles, r => r.Code == IdentityRoles.Administrator);
 
@@ -81,7 +81,7 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
             await identityDb.Database.MigrateAsync();
             await contentDb.Database.MigrateAsync();
 
-            Assert.Equal(2, await identityDb.Roles.CountAsync());
+            Assert.Equal(6, await identityDb.Roles.CountAsync());
             Assert.Equal(1, await identityDb.Users.CountAsync());
             Assert.Equal(1, await contentDb.Languages.CountAsync());
             Assert.Equal(1, await contentDb.Courses.CountAsync());

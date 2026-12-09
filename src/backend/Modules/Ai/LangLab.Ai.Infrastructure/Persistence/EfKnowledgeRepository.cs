@@ -9,22 +9,6 @@ public sealed class EfKnowledgeRepository(AiDbContext dbContext) : IKnowledgeRep
     public async Task<IReadOnlyList<KnowledgeChunk>> GetActiveChunksByLessonAsync(Guid lessonId, CancellationToken ct = default) =>
         await dbContext.KnowledgeChunks.Where(c => c.LessonId == lessonId && c.IsActive).ToListAsync(ct);
 
-    public async Task<IReadOnlyList<KnowledgeChunk>> GetSearchableChunksAsync(
-        string targetLanguage,
-        bool includePremium,
-        CancellationToken ct = default)
-    {
-        var q = dbContext.KnowledgeChunks.AsNoTracking()
-            .Where(c => c.IsActive && c.TargetLanguage == targetLanguage);
-
-        if (!includePremium)
-        {
-            q = q.Where(c => c.Visibility == "Public");
-        }
-
-        return await q.ToListAsync(ct);
-    }
-
     public Task AddChunksAsync(IEnumerable<KnowledgeChunk> chunks, CancellationToken ct = default)
     {
         dbContext.KnowledgeChunks.AddRange(chunks);

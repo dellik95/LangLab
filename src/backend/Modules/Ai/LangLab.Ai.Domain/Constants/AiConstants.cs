@@ -79,7 +79,8 @@ public static class AiLimits
     public const int LevelCodeMaxLength = 16;
     public const int CurrencyMaxLength = 8;
     public const int ErrorCodeMaxLength = 64;
-    public const int TranslationTextMaxLength = 500;
+    public const int TranslationTextMaxLength = 4000;
+    public const int TranslationOutputMaxLength = 12000;
     public const int TranslationContextMaxLength = 300;
     public const int TutorMessageMaxLength = 1200;
     public const int TutorTitleMaxLength = 160;

@@ -85,7 +85,7 @@ export class UiLessonHandbook {
   protected readonly showPhonetics = signal(true);
   protected readonly settingsOpen = signal(false);
   protected readonly selectedLetterIndex = signal(0);
-  protected readonly collapsedSections = signal<ReadonlySet<string>>(new Set());
+  private readonly sectionCollapseOverrides = signal<ReadonlyMap<string, boolean>>(new Map());
   protected readonly activePracticeTab = signal<PracticeTab>('reading');
   protected readonly revealedTranslations = signal<ReadonlySet<number>>(new Set());
   protected readonly revealedGaps = signal<ReadonlySet<number>>(new Set());
@@ -94,6 +94,7 @@ export class UiLessonHandbook {
   protected readonly speechSupported = this.speech.supported;
 
   private lastHydratedKey = '';
+  private currentLessonId?: string;
 
   constructor() {
     this.destroyRef.onDestroy(() => this.speech.stop());
@@ -107,7 +108,10 @@ export class UiLessonHandbook {
       this.state.set(parseProgressState(this.initialStateJson()));
       this.isCompleted.set(this.initialCompleted());
       this.selectedLetterIndex.set(0);
-      this.collapsedSections.set(new Set());
+      if (this.currentLessonId !== this.lessonId()) {
+        this.currentLessonId = this.lessonId();
+        this.sectionCollapseOverrides.set(new Map());
+      }
       this.revealedTranslations.set(new Set());
       this.revealedGaps.set(new Set());
 
@@ -314,16 +318,12 @@ export class UiLessonHandbook {
   });
 
   protected isSectionCollapsed(sectionId: string): boolean {
-    return this.collapsedSections().has(sectionId);
+    return this.sectionCollapseOverrides().get(sectionId) ?? this.isSectionCompleted(sectionId);
   }
 
   protected toggleSectionCollapsed(sectionId: string): void {
-    this.collapsedSections.update((set) => {
-      const next = new Set(set);
-      if (next.has(sectionId)) next.delete(sectionId);
-      else next.add(sectionId);
-      return next;
-    });
+    const collapsed = !this.isSectionCollapsed(sectionId);
+    this.sectionCollapseOverrides.update((overrides) => new Map(overrides).set(sectionId, collapsed));
   }
 
   protected isSectionCompleted(sectionId: string): boolean {
@@ -398,13 +398,17 @@ export class UiLessonHandbook {
     return this.wordContextMenu.isTargetLanguageText(text, this.targetLanguage());
   }
 
-  protected isTargetLanguageCell(cell: string, table: HandbookTable, colIndex: number): boolean {
-    const trimmed = (cell ?? '').trim();
-    if (!trimmed) return false;
-    if (Array.isArray(table.readingColumns) && table.readingColumns.length > 0) {
-      return table.readingColumns.includes(colIndex);
+  protected readingText(cell: string, table: HandbookTable, column: number): string {
+    if (table.readingColumns != null) {
+      if (!table.readingColumns.includes(column)) return '';
+    } else {
+      // Older imports omitted the author's reading columns.
+      const header = table.headers[column]?.trim() ?? '';
+      if (/^(Використання|Вимова|Голосна|День|Звук|Знак|Значення|Комбінація|Літери|Наголос|Переклад|Правило|Практика|Символ|Тема|Тип|Українська|Хто говорить)$/iu.test(header)) return '';
     }
-    return this.wordContextMenu.isTargetLanguageText(trimmed, this.targetLanguage());
+    const term = cell.split(/\s+[—–-]\s+(?=[^—–]*\p{Script=Cyrillic})/u, 1)[0].trim();
+    if (!term || /^\[.*\]$|^\/.*\/$/u.test(term)) return '';
+    return this.wordContextMenu.isTargetLanguageText(term, this.targetLanguage()) ? term : '';
   }
 
   protected scrollToSection(elementId: string): void {

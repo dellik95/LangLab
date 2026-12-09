@@ -1,3 +1,4 @@
+using LangLab.Ai.Application.StudyPlanner;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;

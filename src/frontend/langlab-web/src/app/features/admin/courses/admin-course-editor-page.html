@@ -79,6 +79,15 @@
   }
 
   @if (activeTab() === 'structure') {
+    @if (course(); as currentCourse) {
+      <details class="rounded-xl border border-[var(--color-border)] p-4" #detailsPanel (toggle)="detailsOpen.set(detailsPanel.open)">
+        <summary class="cursor-pointer font-semibold">{{ 'admin.courseDetailsHeading' | t }}</summary>
+        @if (detailsOpen()) {
+          <ll-course-details-form [editingCourse]="currentCourse" (cancelled)="detailsPanel.open = false"
+            (saved)="detailsPanel.open = false; courseResource.reload()" />
+        }
+      </details>
+    }
     @if (showModuleForm()) {
       <ll-card>
         <form class="space-y-4" (submit)="saveModule($event)" novalidate>
@@ -139,7 +148,7 @@
         <form class="space-y-4" (submit)="saveLesson($event)" novalidate>
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-lg font-semibold">
-              {{ (editingLesson() ? 'common.edit' : 'admin.addLesson') | t }}
+              {{ 'admin.addLesson' | t }}
             </h2>
             <ll-button variant="ghost" size="sm" (clicked)="closeLessonForm()">
               <ll-icon name="x" [size]="15" />
@@ -159,22 +168,11 @@
             <ll-field [label]="'admin.lessonSlug' | t" fieldId="lesson-slug" [required]="true">
               <ll-input
                 inputId="lesson-slug"
-                [readonly]="editingLesson() !== null"
                 [value]="lessonModel().slug"
                 (valueChange)="updateLessonField('slug', $event)"
               />
             </ll-field>
 
-            @if (editingLesson() !== null) {
-              <ll-field [label]="'common.status' | t" fieldId="lesson-status">
-                <ll-select
-                  inputId="lesson-status"
-                  [options]="pubStatusOptions()"
-                  [value]="lessonModel().status"
-                  (valueChange)="updateLessonField('status', $any($event))"
-                />
-              </ll-field>
-            }
           </div>
 
           <ll-field [label]="'admin.lessonSummary' | t" fieldId="lesson-summary">
@@ -265,6 +263,9 @@
                   </div>
 
                   <div class="flex flex-wrap items-center gap-1.5">
+                    <ll-button variant="secondary" size="sm" (clicked)="aiModuleId.set(mod.id)">
+                      <ll-icon name="sparkles" [size]="14" /> {{ 'studio.generateModuleLesson' | t }}
+                    </ll-button>
                     <ll-button variant="primary" size="sm" (clicked)="openCreateLesson(mod)">
                       <ll-icon name="plus" [size]="14" />
                       {{ 'admin.addLesson' | t }}
@@ -297,6 +298,11 @@
                   </div>
                 </div>
 
+                @if (aiModuleId() === mod.id && course(); as currentCourse) {
+                  <ll-module-lesson-generator [course]="currentCourse" [module]="mod"
+                    (closed)="aiModuleId.set(null)" (saved)="aiModuleId.set(null); courseResource.reload()" />
+                }
+
                 @if (mod.lessons.length > 0) {
                   <div class="border-t border-[var(--color-border)] pt-3 space-y-2">
                     <h4 class="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
@@ -324,7 +330,7 @@
                                 <span class="text-xs text-[var(--color-text-secondary)]">
                                   {{ lesson.position }}.
                                 </span>
-                                <span class="font-medium text-sm">{{ lesson.title }}</span>
+                                <button type="button" class="text-left font-semibold text-sm text-[var(--color-primary)] hover:underline" (click)="openLessonBlockEditor(mod, lesson)">{{ lesson.title }}</button>
                                 <ll-badge [tone]="statusTone(lesson.status)" [dot]="true">
                                   {{ statusLabelKey(lesson.status) | t }}
                                 </ll-badge>
@@ -359,10 +365,6 @@
                             >
                               <ll-icon name="arrow-down" [size]="13" />
                             </ll-button>
-                            <ll-button variant="primary" size="sm" (clicked)="openLessonBlockEditor(mod, lesson)">
-                              <ll-icon name="code" [size]="13" />
-                              {{ 'admin.cmsBlocksBtn' | t }}
-                            </ll-button>
                             <a
                               [routerLink]="['/admin/lessons', lesson.id, 'preview']"
                               class="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--color-primary)] transition-colors"
@@ -370,7 +372,7 @@
                               <ll-icon name="eye" [size]="13" />
                               {{ 'admin.previewLesson' | t }}
                             </a>
-                            <ll-button variant="secondary" size="sm" (clicked)="openEditLesson(lesson)">
+                            <ll-button variant="secondary" size="sm" (clicked)="openLessonBlockEditor(mod, lesson)" [attr.aria-label]="('common.edit' | t) + ' ' + lesson.title" >
                               <ll-icon name="edit" [size]="13" />
                             </ll-button>
                             <ll-button variant="danger" size="sm" (clicked)="lessonToDelete.set(lesson)">

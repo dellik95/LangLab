@@ -69,7 +69,9 @@ public enum AuditAction
     ExternalLoginUnlinked = 18,
     SystemSettingChanged = 19,
     FeatureFlagChanged = 20,
-    SystemJobRetried = 21
+    SystemJobRetried = 21,
+    TranslationAdministration = 22,
+    TranslationChangeCommitted = 23
 }
 
 public enum DataRequestType

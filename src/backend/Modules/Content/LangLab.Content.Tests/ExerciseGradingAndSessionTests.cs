@@ -128,18 +128,22 @@ public sealed class ExerciseGradingAndSessionTests
 
         var exRepo = new InMemoryExerciseRepo(exercises);
         var progressRepo = new StubProgressRepo();
-        var progressHandler = new StudentProgressHandler(progressRepo);
-        var handler = new PracticeSessionHandler(exRepo, _grader, progressHandler);
+        var progressHandler = new RecordPracticeCompletionCommandHandler(new StudentRewards(progressRepo));
+        var startPracticeSessionCommand = new StartPracticeSessionCommandHandler(exRepo);
+        var getPracticeSessionQuery = new RefreshPracticeSessionCommandHandler(exRepo);
+        var submitPracticeAnswerCommand = new SubmitPracticeAnswerCommandHandler(exRepo, _grader);
+        var completeSessionCommand = new CompleteSessionCommandHandler(exRepo, progressHandler);
+        var retryErrorsCommand = new RetryErrorsCommandHandler(exRepo);
         var prefs = new StudentLearningPreferences("Europe/Kyiv", "es", 15);
 
         // Start 4-item session
-        var startOutcome = await handler.StartSessionAsync(userId, new StartExerciseSessionRequest(Count: 4), prefs);
+        var startOutcome = await startPracticeSessionCommand.HandleAsync(userId, new StartExerciseSessionRequest(Count: 4), prefs);
         var session = Assert.IsType<ExerciseSessionDto>(startOutcome.Value);
         Assert.Equal(4, session.TotalItems);
         Assert.Equal(0, session.CurrentItemIndex);
 
         // Another user cannot access this session
-        var forbiddenOutcome = await handler.GetSessionAsync(otherUserId, session.SessionId);
+        var forbiddenOutcome = await getPracticeSessionQuery.HandleAsync(otherUserId, session.SessionId);
         var forbiddenFailure = Assert.IsType<DomainFailure>(forbiddenOutcome.Value);
         Assert.IsType<ForbiddenFailure>(forbiddenFailure.Value);
 
@@ -147,7 +151,7 @@ public sealed class ExerciseGradingAndSessionTests
         using var rightAns = JsonDocument.Parse("""{"selectedIndex":0}""");
         using var wrongAns = JsonDocument.Parse("""{"selectedIndex":1}""");
 
-        var firstSubmit = Assert.IsType<SubmitSessionAnswerResponse>((await handler.SubmitAnswerAsync(
+        var firstSubmit = Assert.IsType<SubmitSessionAnswerResponse>((await submitPracticeAnswerCommand.HandleAsync(
             userId,
             session.SessionId,
             new SubmitSessionAnswerRequest(session.Items[0].SessionItemId, "req-0", rightAns.RootElement))).Value);
@@ -155,7 +159,7 @@ public sealed class ExerciseGradingAndSessionTests
         Assert.False(firstSubmit.DuplicateRequest);
 
         // Duplicate requestId must NOT change state or re-grade
-        var dupSubmit = Assert.IsType<SubmitSessionAnswerResponse>((await handler.SubmitAnswerAsync(
+        var dupSubmit = Assert.IsType<SubmitSessionAnswerResponse>((await submitPracticeAnswerCommand.HandleAsync(
             userId,
             session.SessionId,
             new SubmitSessionAnswerRequest(session.Items[0].SessionItemId, "req-0", wrongAns.RootElement))).Value);
@@ -163,27 +167,27 @@ public sealed class ExerciseGradingAndSessionTests
         Assert.True(dupSubmit.Grade.IsCorrect);
 
         // Reload mid-session resumes at index 1 (first unanswered item)
-        var resumed = Assert.IsType<ExerciseSessionDto>((await handler.GetSessionAsync(userId, session.SessionId)).Value);
+        var resumed = Assert.IsType<ExerciseSessionDto>((await getPracticeSessionQuery.HandleAsync(userId, session.SessionId)).Value);
         Assert.Equal(1, resumed.CurrentItemIndex);
 
-        await handler.SubmitAnswerAsync(userId, session.SessionId, new SubmitSessionAnswerRequest(session.Items[1].SessionItemId, "req-1", rightAns.RootElement));
-        await handler.SubmitAnswerAsync(userId, session.SessionId, new SubmitSessionAnswerRequest(session.Items[2].SessionItemId, "req-2", rightAns.RootElement));
-        await handler.SubmitAnswerAsync(userId, session.SessionId, new SubmitSessionAnswerRequest(session.Items[3].SessionItemId, "req-3", wrongAns.RootElement));
+        await submitPracticeAnswerCommand.HandleAsync(userId, session.SessionId, new SubmitSessionAnswerRequest(session.Items[1].SessionItemId, "req-1", rightAns.RootElement));
+        await submitPracticeAnswerCommand.HandleAsync(userId, session.SessionId, new SubmitSessionAnswerRequest(session.Items[2].SessionItemId, "req-2", rightAns.RootElement));
+        await submitPracticeAnswerCommand.HandleAsync(userId, session.SessionId, new SubmitSessionAnswerRequest(session.Items[3].SessionItemId, "req-3", wrongAns.RootElement));
 
         // Complete: 3/4 = 75%, +15 XP awarded
-        var completed = Assert.IsType<CompleteSessionResponse>((await handler.CompleteSessionAsync(userId, session.SessionId, prefs)).Value);
+        var completed = Assert.IsType<CompleteSessionResponse>((await completeSessionCommand.HandleAsync(userId, session.SessionId, prefs)).Value);
         Assert.Equal(75, completed.ScorePercent);
         Assert.Equal(3, completed.CorrectItems);
         Assert.Equal(1, completed.ErrorCount);
         Assert.Equal(XpRulesV1.PracticeCompletedXp, completed.XpAwarded);
 
         // Retry errors -> brand-new 1-item session, original session remains Completed with 75%
-        var retrySession = Assert.IsType<ExerciseSessionDto>((await handler.RetryErrorsAsync(userId, session.SessionId)).Value);
+        var retrySession = Assert.IsType<ExerciseSessionDto>((await retryErrorsCommand.HandleAsync(userId, session.SessionId)).Value);
         Assert.Equal(1, retrySession.TotalItems);
         Assert.Equal(session.SessionId, retrySession.SourceSessionId);
         Assert.Equal(session.Items[3].ExerciseId, retrySession.Items[0].ExerciseId);
 
-        var originalAfterRetry = Assert.IsType<ExerciseSessionDto>((await handler.GetSessionAsync(userId, session.SessionId)).Value);
+        var originalAfterRetry = Assert.IsType<ExerciseSessionDto>((await getPracticeSessionQuery.HandleAsync(userId, session.SessionId)).Value);
         Assert.Equal(ExerciseSessionStatus.Completed, originalAfterRetry.Status);
         Assert.Equal(75, originalAfterRetry.ScorePercent);
     }

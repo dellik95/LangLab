@@ -1,5 +1,6 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Ai.Infrastructure.Persistence;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Ai.Infrastructure.Retention;
@@ -20,7 +21,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
 
         // 1. Purge translation history older than 180 days (#117)
         var oldTranslations = await dbContext.TranslationEntries
-            .Where(t => t.CreatedAtUtc < translationCutoff)
+            .Where(t => t.IdentityKey == null && t.CreatedAtUtc < translationCutoff)
             .OrderBy(t => t.CreatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);
@@ -130,6 +131,10 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
                 t.LevelCode,
                 t.SourceText,
                 t.TranslatedText,
+                t.Context,
+                t.ExplanationJson,
+                t.Provider,
+                t.UpdatedAtUtc,
                 t.CreatedAtUtc
             })
             .ToListAsync(cancellationToken);
@@ -169,10 +174,15 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
     }
 
     public async Task<UserDeletionResult> DeleteOrAnonymizeUserDataAsync(
+        Guid requestId,
         Guid userId,
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
+        var receipt = await dbContext.Set<DeletionReceipt>().FindAsync([requestId], cancellationToken);
+        if (receipt is not null)
+            return new UserDeletionResult(ModuleName, receipt.RecordsDeleted, receipt.RecordsAnonymized);
+
         var deleted = 0;
         var anonymized = 0;
 
@@ -214,11 +224,8 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
             anonymized++;
         }
 
-        if (deleted > 0 || anonymized > 0)
-        {
-            await dbContext.SaveChangesAsync(cancellationToken);
-        }
-
+        dbContext.Add(new DeletionReceipt(requestId, deleted, anonymized));
+        await dbContext.SaveChangesAsync(cancellationToken);
         return new UserDeletionResult(ModuleName, deleted, anonymized);
     }
 }

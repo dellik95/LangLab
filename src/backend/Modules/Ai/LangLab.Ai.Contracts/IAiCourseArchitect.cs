@@ -12,7 +12,8 @@ public sealed record AiCourseBlueprintRequest(
     int DesiredModulesCount,
     int LessonsPerModule,
     string? AdditionalInstructions,
-    string TraceId);
+    string TraceId,
+    bool OutlineOnly = false);
 
 public sealed record AiBlueprintLessonDraft(
     string Title,
@@ -51,7 +52,9 @@ public sealed record AiLessonHandbookRequest(
     string TargetAudience,
     string PedagogicalStyle,
     string? ExistingHandbookJson,
-    string TraceId);
+    string TraceId,
+    string? ModuleTitle = null,
+    string? LessonFocus = null);
 
 public sealed record AiLessonHandbookResult(
     string Title,

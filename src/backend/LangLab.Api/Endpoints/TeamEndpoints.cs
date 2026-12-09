@@ -3,8 +3,7 @@ using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Teams;
-using LangLab.Identity.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
 
@@ -21,11 +20,11 @@ public static class TeamEndpoints
     {
         app.MapGet(TeamsRoute, async (
             ICurrentUser currentUser,
-            TeamsHandler handler,
+            ListMyTeamsQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            return Results.Ok(await handler.ListMyTeamsAsync(userId, ct));
+            return Results.Ok(await handler.HandleAsync(userId, ct));
         })
         .RequireAuthorization()
         .WithTags(ApiTags.Teams);
@@ -33,25 +32,18 @@ public static class TeamEndpoints
         app.MapPost(TeamsRoute, async (
             CreateTeamRequest request,
             ICurrentUser currentUser,
-            IdentityDbContext identityDb,
-            TeamsHandler handler,
+            ICommunityProfileReader profiles,
+            CreateTeamCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var user = await identityDb.Users.AsNoTracking()
-                .Where(u => u.Id == userId)
-                .Select(u => new { u.Email })
-                .SingleOrDefaultAsync(ct);
-            var displayName = await identityDb.UserProfiles.AsNoTracking()
-                .Where(p => p.UserId == userId)
-                .Select(p => p.DisplayName)
-                .SingleOrDefaultAsync(ct);
+            var profile = await profiles.FindAsync(userId, ct);
 
-            var outcome = await handler.CreateTeamAsync(
+            var outcome = await handler.HandleAsync(
                 userId,
-                displayName ?? user?.Email ?? "Owner",
-                user?.Email ?? "owner@langlab.local",
+                profile?.DisplayName ?? profile?.Email ?? "Owner",
+                profile?.Email ?? "owner@langlab.local",
                 request,
                 ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{TeamsRoute}/{dto.Id}", dto));
@@ -64,12 +56,12 @@ public static class TeamEndpoints
             Guid id,
             CreateTeamInviteRequest request,
             ICurrentUser currentUser,
-            TeamsHandler handler,
+            CreateInviteCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.CreateInviteAsync(id, userId, request, ct);
+            var outcome = await handler.HandleAsync(id, userId, request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{TeamsRoute}/{id}/invites/{dto.InvitationId}", dto));
         })
         .RequireAuthorization()
@@ -79,25 +71,18 @@ public static class TeamEndpoints
         app.MapPost(AcceptInviteRoute, async (
             AcceptTeamInviteRequest request,
             ICurrentUser currentUser,
-            IdentityDbContext identityDb,
-            TeamsHandler handler,
+            ICommunityProfileReader profiles,
+            AcceptInviteCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var user = await identityDb.Users.AsNoTracking()
-                .Where(u => u.Id == userId)
-                .Select(u => new { u.Email })
-                .SingleOrDefaultAsync(ct);
-            var displayName = await identityDb.UserProfiles.AsNoTracking()
-                .Where(p => p.UserId == userId)
-                .Select(p => p.DisplayName)
-                .SingleOrDefaultAsync(ct);
+            var profile = await profiles.FindAsync(userId, ct);
 
-            var outcome = await handler.AcceptInviteAsync(
+            var outcome = await handler.HandleAsync(
                 userId,
-                displayName ?? user?.Email ?? "Member",
-                user?.Email ?? "member@langlab.local",
+                profile?.DisplayName ?? profile?.Email ?? "Member",
+                profile?.Email ?? "member@langlab.local",
                 request,
                 ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
@@ -109,12 +94,12 @@ public static class TeamEndpoints
             Guid id,
             Guid userId,
             ICurrentUser currentUser,
-            TeamsHandler handler,
+            RemoveMemberCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.RemoveMemberAsync(id, actorId, userId, ct);
+            var outcome = await handler.HandleAsync(id, actorId, userId, ct);
             return outcome.ToHttpResult(httpContext, _ => Results.NoContent());
         })
         .RequireAuthorization()
@@ -125,12 +110,12 @@ public static class TeamEndpoints
             Guid id,
             AssignTeamCourseRequest request,
             ICurrentUser currentUser,
-            TeamsHandler handler,
+            AssignCourseCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.AssignCourseAsync(id, actorId, request, ct);
+            var outcome = await handler.HandleAsync(id, actorId, request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{TeamsRoute}/{id}/assignments/{dto.Id}", dto));
         })
         .RequireAuthorization()
@@ -140,12 +125,12 @@ public static class TeamEndpoints
         app.MapGet(TeamProgressRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            TeamsHandler handler,
+            GetTeamProgressQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.GetTeamProgressAsync(id, actorId, ct);
+            var outcome = await handler.HandleAsync(id, actorId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()

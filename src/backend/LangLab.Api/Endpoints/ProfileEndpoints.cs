@@ -15,7 +15,7 @@ public static class ProfileEndpoints
         app.MapGet(MeProfileRoute, async (
             string? targetLanguage,
             ICurrentUser currentUser,
-            ProfileHandler handler,
+            GetOrCreateProfileCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -24,7 +24,7 @@ public static class ProfileEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.GetAsync(userId, targetLanguage, ct);
+            var outcome = await handler.HandleAsync(userId, targetLanguage, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -35,7 +35,7 @@ public static class ProfileEndpoints
         app.MapPatch(MeProfileRoute, async (
             PatchUserProfileRequest request,
             ICurrentUser currentUser,
-            ProfileHandler handler,
+            UpdateProfileCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -44,7 +44,7 @@ public static class ProfileEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.PatchAsync(userId, request, ct);
+            var outcome = await handler.HandleAsync(userId, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

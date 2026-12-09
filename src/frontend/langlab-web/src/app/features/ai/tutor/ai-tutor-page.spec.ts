@@ -1,3 +1,4 @@
+import { SessionStore } from '../../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
@@ -81,6 +82,23 @@ describe('AiTutorPage (#40 [A03])', () => {
     fromIdempotentCache: false,
   };
 
+  it('shows lesson search without loading tutor conversations on a plan without AI', () => {
+    const listConversations = vi.fn();
+    TestBed.configureTestingModule({
+      imports: [AiTutorPage],
+      providers: [
+        provideRouter([]),
+        { provide: SessionStore, useValue: { user: () => null, hasEntitlement: () => false } },
+        { provide: AiApiService, useValue: { listConversations } },
+      ],
+    });
+    const fixture = TestBed.createComponent(AiTutorPage);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('ll-ai-rag-workflow-panel')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('#tutor-message-input')).toBeNull();
+    expect(listConversations).not.toHaveBeenCalled();
+  });
+
   it('creates conversation, sends message with clientMessageId, and renders corrections, tips, and aria-live log', async () => {
     let sentClientMessageId = '';
     const aiStub = {
@@ -98,6 +116,8 @@ describe('AiTutorPage (#40 [A03])', () => {
       imports: [AiTutorPage],
       providers: [
         provideRouter([]),
+        { provide: SessionStore, useValue: { user: () => null, isAuthenticated: () => true,
+          accessToken: () => null, hasEntitlement: () => true } },
         { provide: AiApiService, useValue: aiStub },
         { provide: VocabularyApiService, useValue: { saveWord: () => of({}) } },
       ],

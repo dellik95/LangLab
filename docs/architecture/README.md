@@ -109,3 +109,5 @@ flowchart BT
 - [Безпека, автентифікація, права доступу та GDPR](../security-and-auth.md) — JWT, MFA, OIDC, RBAC, Entitlements, Stripe.
 - [CI/CD, інфраструктура Azure та експлуатація](../operations-and-ci-cd.md) — GitHub Actions, Docker, Pulumi, OpenTelemetry.
 - [ADR-004 · Мультимовні конвенції (R1–R8)](multi-language-conventions.md) — `targetLanguage`, `uiLocale`, `instructionLocale`, реєстр мов, нормалізація та AI-промпти.
+
+[Сховище перекладів, провайдери, адміністрування та розгортання](translations.md)

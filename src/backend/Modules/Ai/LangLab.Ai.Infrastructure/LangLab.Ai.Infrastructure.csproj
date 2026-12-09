@@ -3,16 +3,19 @@
     <RootNamespace>LangLab.Ai.Infrastructure</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Identity\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Infrastructure\LangLab.BuildingBlocks.Infrastructure.csproj" />
     <ProjectReference Include="..\LangLab.Ai.Application\LangLab.Ai.Application.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Azure.AI.OpenAI" />
     <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="Google.Apis.Auth" />
     <PackageReference Include="Microsoft.Agents.AI" />
     <PackageReference Include="Microsoft.Agents.AI.OpenAI" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
+    <PackageReference Include="Microsoft.SemanticKernel.Connectors.CosmosNoSql" />
   </ItemGroup>
 </Project>

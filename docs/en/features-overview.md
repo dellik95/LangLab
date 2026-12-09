@@ -78,7 +78,7 @@ Multiple choice, fill-in-blank (with diacritic palette `á é í ó ú ü ñ ¿ 
 | Workspace | Route | Entitlement | Capabilities |
 |---|---|---|---|
 | **AI Tutor** | `/app/ai-tutor` | `ai.tutor` | 4 modes (practice, grammar, conversation, correction), SignalR streaming (`/hubs/ai-tutor`) + REST fallback, tips & vocab extraction |
-| **Contextual Translator** | `/app/ai/translator` | `ai.translator` | Context-aware translation with grammar breakdown, examples, alternatives & searchable history |
+| **Contextual Translator** | `/app/ai/translator` | Authenticated | Stored and machine translations. AI generation with learning notes requires `ai.translator` |
 | **Exercise Generator** | `/app/ai/generator` | `ai.exercise_generator` | Generates custom exercise sets by topic/level and launches private practice sessions |
 | **AI Roleplay** | `/app/ai/roleplay` | `ai.roleplay` | Scenario missions (restaurant, airport, doctor, job interview) with turn-by-turn feedback & scoring |
 | **Writing Review** | `/app/ai/writing` | `ai.writing_review` | Exact span error highlighting, grammar explanations, improved rewrite & scoring |

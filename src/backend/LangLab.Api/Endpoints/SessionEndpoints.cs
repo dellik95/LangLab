@@ -4,7 +4,6 @@ using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Contracts;
-using LangLab.Identity.Infrastructure.Security;
 
 namespace LangLab.Api.Endpoints;
 
@@ -21,7 +20,7 @@ public static class SessionEndpoints
         app.MapGet(MySessionsRoute, async (
             ICurrentUser currentUser,
             HttpContext httpContext,
-            UserSessionsHandler handler,
+            ListMySessionsQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -30,7 +29,7 @@ public static class SessionEndpoints
             }
 
             var familyId = ExtractSessionFamilyId(httpContext.User);
-            var sessions = await handler.ListMySessionsAsync(userId, familyId, ct);
+            var sessions = await handler.HandleAsync(userId, familyId, ct);
             return Results.Ok(sessions);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -41,7 +40,7 @@ public static class SessionEndpoints
         app.MapDelete(MySessionByIdRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            UserSessionsHandler handler,
+            RevokeSessionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -50,7 +49,7 @@ public static class SessionEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.RevokeSessionAsync(userId, id, ct);
+            var outcome = await handler.HandleAsync(userId, id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -63,7 +62,7 @@ public static class SessionEndpoints
             RevokeAllSessionsRequest? request,
             ICurrentUser currentUser,
             HttpContext httpContext,
-            UserSessionsHandler handler,
+            RevokeAllSessionsCommandHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -73,7 +72,7 @@ public static class SessionEndpoints
 
             var familyId = ExtractSessionFamilyId(httpContext.User);
             var revokeCurrent = request?.RevokeCurrentToo ?? false;
-            var res = await handler.RevokeAllSessionsAsync(userId, familyId, revokeCurrent, ct);
+            var res = await handler.HandleAsync(userId, familyId, revokeCurrent, ct);
             if (revokeCurrent)
             {
                 AuthEndpoints.ClearRefreshCookie(httpContext);
@@ -91,7 +90,7 @@ public static class SessionEndpoints
 
     private static Guid? ExtractSessionFamilyId(ClaimsPrincipal principal)
     {
-        var raw = principal.FindFirstValue(JwtOptions.SessionFamilyClaim);
+        var raw = principal.FindFirstValue(IdentitySessionProtocol.SessionFamilyClaim);
         return Guid.TryParse(raw, out var id) ? id : null;
     }
 }

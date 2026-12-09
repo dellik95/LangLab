@@ -11,7 +11,7 @@ public sealed class AiSafetyReportHandler(
     IAiRepository repository,
     IClock clock)
 {
-    public async Task<Outcome<AiReportDto>> SubmitReportAsync(
+    public async Task<Outcome<AiReportDto>> HandleAsync(
         Guid userId,
         SubmitAiReportRequest request,
         CancellationToken cancellationToken = default)

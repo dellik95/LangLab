@@ -100,6 +100,7 @@ Write-Host "==> 2. Registering required Azure Resource Providers..." -Foreground
 $providers = @(
     "Microsoft.App",
     "Microsoft.Sql",
+    "Microsoft.CognitiveServices",
     "Microsoft.KeyVault",
     "Microsoft.OperationalInsights",
     "Microsoft.Insights",
@@ -242,4 +243,4 @@ if (-not [string]::IsNullOrWhiteSpace($AzureOpenAiResourceGroup) -and -not [stri
 
 Write-Host ""
 Write-Host "Bootstrap completed for environment '$Environment'!" -ForegroundColor Green
-Write-Host "Next step: push to 'develop' (triggers CI -> CD) or run the 'CD (Azure via Pulumi)' workflow manually in GitHub Actions." -ForegroundColor Green
+Write-Host "Next step: run the 'CD (Azure via Pulumi)' workflow manually in GitHub Actions from 'main' or 'develop'." -ForegroundColor Green

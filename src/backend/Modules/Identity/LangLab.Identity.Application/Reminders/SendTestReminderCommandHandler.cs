@@ -1,0 +1,44 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.Identity.Application.Abstractions;
+using LangLab.Identity.Domain.Entities;
+using static LangLab.Identity.Application.Reminders.RemindersRules;
+
+namespace LangLab.Identity.Application.Reminders;
+
+public sealed class SendTestReminderCommandHandler(
+    IRemindersRepository repository,
+    IEmailSender emailSender,
+    IClock clock)
+{
+    public async Task<Outcome<TestReminderResultDto>> HandleAsync(
+        Guid userId,
+        string publicBaseUrl,
+        CancellationToken cancellationToken = default)
+    {
+        var user = await repository.FindUserRecipientAsync(userId, cancellationToken);
+        if (user is null)
+        {
+            return (DomainFailure)new NotFoundFailure("identity.user_not_found", "User not found.");
+        }
+
+        var pref = await repository.FindPreferenceByUserIdAsync(userId, cancellationToken);
+        if (pref is null)
+        {
+            pref = ReminderPreference.CreateDefault(userId, user.Value.Timezone, clock.UtcNow);
+            await repository.AddPreferenceAsync(pref, cancellationToken);
+            await repository.SaveChangesAsync(cancellationToken);
+        }
+
+        var unsubscribeUrl = BuildUnsubscribeUrl(publicBaseUrl, pref.UnsubscribeToken);
+        var message = BuildStudyReminderEmail(
+            user.Value.Email,
+            user.Value.DisplayName,
+            user.Value.UiLocale,
+            publicBaseUrl,
+            unsubscribeUrl);
+
+        await emailSender.SendAsync(message, cancellationToken);
+        return new TestReminderResultDto(true, user.Value.Email, unsubscribeUrl);
+    }
+}

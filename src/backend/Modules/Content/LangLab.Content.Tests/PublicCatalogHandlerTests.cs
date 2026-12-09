@@ -11,9 +11,9 @@ public sealed class PublicCatalogHandlerTests
     public async Task SearchAsync_NormalizesFiltersAndClampsPagination()
     {
         var repo = new RecordingPublicCatalogRepository();
-        var handler = new PublicCatalogHandler(repo);
+        var handler = new SearchCatalogCoursesQueryHandler(repo);
 
-        var result = await handler.SearchAsync(new CatalogCoursesQuery(
+        var result = await handler.HandleAsync(new CatalogCoursesQuery(
             Search: "  español  ",
             TargetLanguage: " ES ",
             InstructionLocale: " UK ",
@@ -35,9 +35,9 @@ public sealed class PublicCatalogHandlerTests
     public async Task GetBySlugAsync_MissingOrUnpublishedCourse_ReturnsNotFound()
     {
         var repo = new RecordingPublicCatalogRepository();
-        var handler = new PublicCatalogHandler(repo);
+        var handler = new GetCatalogCourseBySlugQueryHandler(repo);
 
-        var outcome = await handler.GetBySlugAsync("draft-course");
+        var outcome = await handler.HandleAsync("draft-course");
 
         var failure = Assert.IsType<DomainFailure>(outcome.Value);
         var notFound = Assert.IsType<NotFoundFailure>(failure.Value);
@@ -48,9 +48,9 @@ public sealed class PublicCatalogHandlerTests
     public async Task GetBySlugAsync_PublishedCourse_ReturnsOrderedSyllabus()
     {
         var repo = new RecordingPublicCatalogRepository();
-        var handler = new PublicCatalogHandler(repo);
+        var handler = new GetCatalogCourseBySlugQueryHandler(repo);
 
-        var outcome = await handler.GetBySlugAsync("  SPANISH-A1  ");
+        var outcome = await handler.HandleAsync("  SPANISH-A1  ");
 
         var detail = Assert.IsType<PublicCourseDetailDto>(outcome.Value);
         Assert.Equal("spanish-a1", detail.Slug);

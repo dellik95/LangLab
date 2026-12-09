@@ -1,10 +1,10 @@
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Ai.Infrastructure.Retention;
-using LangLab.Api.Privacy;
+using LangLab.Identity.Application.Privacy;
 using LangLab.Api.Telemetry;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Retention;
@@ -44,11 +44,12 @@ public sealed class PrivacyAndTelemetryTests
         ];
 
         var service = new PrivacyDataRequestService(
-            identityDb,
+            new PrivacyRequestRepository(identityDb),
             handlers,
             new AspNetPasswordHasherService(),
             policy,
-            clock);
+            clock,
+            NullLogger<PrivacyDataRequestService>.Instance);
 
         var coordinator = new DataRetentionCoordinator(
             handlers,
@@ -81,7 +82,7 @@ public sealed class PrivacyAndTelemetryTests
         await aiDb.SaveChangesAsync();
 
         var (created, err, status) = await service.CreateAsync(alice.Id, new CreateDataRequestInput(DataRequestType.Export), "trace-exp");
-        Assert.Equal(201, status);
+        Assert.Equal(PrivacyResultKind.Created, status);
         Assert.Null(err);
         Assert.NotNull(created);
         Assert.NotNull(created.DownloadUrl);
@@ -89,7 +90,7 @@ public sealed class PrivacyAndTelemetryTests
         // 1. Owner downloads JSON containing ONLY own data (never Bob's!)
         var token = created.DownloadUrl!.Split("token=")[1];
         var dl = await service.DownloadExportAsync(alice.Id, created.Id, token);
-        Assert.Equal(200, dl.StatusCode);
+        Assert.Equal(PrivacyResultKind.Completed, dl.Kind);
         Assert.Contains("alice@langlab.local", dl.PayloadJson);
         Assert.Contains("Привіт", dl.PayloadJson);
         Assert.DoesNotContain("Secret Bob text", dl.PayloadJson);
@@ -97,12 +98,12 @@ public sealed class PrivacyAndTelemetryTests
         // 2. Other account (Bob) cannot read or download Alice's request
         Assert.Null(await service.GetOwnByIdAsync(bob.Id, created.Id));
         var bobDl = await service.DownloadExportAsync(bob.Id, created.Id, token);
-        Assert.Equal(404, bobDl.StatusCode);
+        Assert.Equal(PrivacyResultKind.Missing, bobDl.Kind);
 
         // 3. After 7 days, link returns 410 Gone
         clock.UtcNow = now.AddDays(8);
         var expiredDl = await service.DownloadExportAsync(alice.Id, created.Id, token);
-        Assert.Equal(410, expiredDl.StatusCode);
+        Assert.Equal(PrivacyResultKind.Expired, expiredDl.Kind);
     }
 
     [Fact]
@@ -124,12 +125,12 @@ public sealed class PrivacyAndTelemetryTests
         // Wrong password rejected
         var (badRes, _, badCode) = await service.CreateAsync(user.Id, new CreateDataRequestInput(DataRequestType.Delete, "WrongPass"), "trace-1");
         Assert.Null(badRes);
-        Assert.Equal(400, badCode);
+        Assert.Equal(PrivacyResultKind.Invalid, badCode);
 
         // Correct password deletes & anonymizes
         var (okRes, _, okCode) = await service.CreateAsync(user.Id, new CreateDataRequestInput(DataRequestType.Delete, "CorrectPass123!"), "trace-2");
         Assert.NotNull(okRes);
-        Assert.Equal(200, okCode);
+        Assert.Equal(PrivacyResultKind.Completed, okCode);
 
         var dbUser = await identityDb.Users.Include(u => u.Profile).SingleAsync(u => u.Id == user.Id);
         Assert.Equal(UserStatus.Deleted, dbUser.Status);

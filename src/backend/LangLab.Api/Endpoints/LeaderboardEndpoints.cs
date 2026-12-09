@@ -2,8 +2,7 @@ using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Application.Leaderboards;
-using LangLab.Identity.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
 
@@ -18,16 +17,13 @@ public static class LeaderboardEndpoints
         app.MapGet(PreferenceRoute, async (
             string? targetLanguage,
             ICurrentUser currentUser,
-            IdentityDbContext identityDb,
-            LeaderboardsHandler handler,
+            ICommunityProfileReader profiles,
+            GetLeaderboardPreferenceQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var displayName = await identityDb.UserProfiles.AsNoTracking()
-                .Where(p => p.UserId == userId)
-                .Select(p => p.DisplayName)
-                .SingleOrDefaultAsync(ct) ?? "Learner";
-            var pref = await handler.GetPreferenceAsync(userId, targetLanguage ?? "es", displayName, ct);
+            var displayName = (await profiles.FindAsync(userId, ct))?.DisplayName ?? "Learner";
+            var pref = await handler.HandleAsync(userId, targetLanguage ?? "es", displayName, ct);
             return Results.Ok(pref);
         })
         .RequireAuthorization()
@@ -36,12 +32,12 @@ public static class LeaderboardEndpoints
         app.MapPut(PreferenceRoute, async (
             UpdateLeaderboardPreferenceRequest request,
             ICurrentUser currentUser,
-            LeaderboardsHandler handler,
+            UpdatePreferenceCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.UpdatePreferenceAsync(userId, request, ct);
+            var outcome = await handler.HandleAsync(userId, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -53,12 +49,12 @@ public static class LeaderboardEndpoints
             string? targetLanguage,
             Guid? teamId,
             ICurrentUser currentUser,
-            LeaderboardsHandler handler,
+            GetLeaderboardQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.GetLeaderboardAsync(
+            var outcome = await handler.HandleAsync(
                 userId,
                 period ?? "weekly",
                 scope ?? "global",
@@ -73,12 +69,12 @@ public static class LeaderboardEndpoints
         app.MapGet(TeamChallengesRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            LeaderboardsHandler handler,
+            ListTeamChallengesQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.ListTeamChallengesAsync(id, userId, ct);
+            var outcome = await handler.HandleAsync(id, userId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -88,12 +84,12 @@ public static class LeaderboardEndpoints
             Guid id,
             CreateGroupChallengeRequest request,
             ICurrentUser currentUser,
-            LeaderboardsHandler handler,
+            CreateTeamChallengeCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.CreateTeamChallengeAsync(id, userId, request, ct);
+            var outcome = await handler.HandleAsync(id, userId, request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/teams/{id}/challenges/{dto.Id}", dto));
         })
         .RequireAuthorization()

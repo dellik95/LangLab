@@ -3,6 +3,8 @@
     <RootNamespace>LangLab.Ai.Application</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="LangLab.Ai.Tests" />
+    <ProjectReference Include="..\..\Identity\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
     <ProjectReference Include="..\LangLab.Ai.Contracts\LangLab.Ai.Contracts.csproj" />
     <ProjectReference Include="..\LangLab.Ai.Domain\LangLab.Ai.Domain.csproj" />
