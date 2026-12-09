@@ -95,7 +95,7 @@ const appIdentity = new managedidentity.UserAssignedIdentity("app-identity", {
 });
 
 // Log Analytics Workspace: 30-day free retention + 0.1 GB/day cap (~3 GB/mo < 5 GB/mo free tier)
-const logAnalytics = new operationalinsights.Workspace("logs", {
+const logAnalytics = enableMonitoring ? new operationalinsights.Workspace("logs", {
   resourceGroupName: resourceGroup.name,
   workspaceName: `log-${namePrefix}`,
   location,
@@ -105,20 +105,19 @@ const logAnalytics = new operationalinsights.Workspace("logs", {
     dailyQuotaGb: logDailyQuotaGb,
   },
   tags: commonTags,
-});
+}) : undefined;
 
-const appInsights = new applicationinsights.Component("insights", {
+const appInsights = logAnalytics ? new applicationinsights.Component("insights", {
   resourceGroupName: resourceGroup.name,
   resourceName: `appi-${namePrefix}`,
   location,
   applicationType: "web",
   kind: "web",
   workspaceResourceId: logAnalytics.id,
-  publicNetworkAccessForIngestion: enableMonitoring ? "Enabled" : "Disabled",
   samplingPercentage: 50,
   retentionInDays: 30,
   tags: commonTags,
-});
+}) : undefined;
 
 const keyVault = new keyvault.Vault("kv", {
   resourceGroupName: resourceGroup.name,
@@ -274,7 +273,7 @@ const jwtSigningKeySecret = new keyvault.Secret("kv-secret-jwt-signing-key", {
   },
 });
 
-const sharedKeys = enableMonitoring ? operationalinsights.getSharedKeysOutput({
+const sharedKeys = logAnalytics ? operationalinsights.getSharedKeysOutput({
   resourceGroupName: resourceGroup.name,
   workspaceName: logAnalytics.name,
 }) : undefined;
@@ -283,13 +282,13 @@ const containerEnv = new app.ManagedEnvironment("cae", {
   resourceGroupName: resourceGroup.name,
   environmentName: `cae-${namePrefix}`,
   location,
-  appLogsConfiguration: sharedKeys ? {
+  appLogsConfiguration: logAnalytics && sharedKeys ? {
     destination: "log-analytics",
     logAnalyticsConfiguration: {
       customerId: logAnalytics.customerId,
       sharedKey: sharedKeys.primarySharedKey,
     },
-  } : { destination: "none" },
+  } : {},
   tags: commonTags,
 });
 
@@ -324,7 +323,7 @@ const apiEnv: inputTypes.app.EnvironmentVarArgs[] = [
   { name: "Jwt__SigningKey", secretRef: "jwt-signing-key" },
   { name: "PublicApp__BaseUrl", value: effectivePublicAppBaseUrl },
   { name: "Registration__RequireEmailVerification", value: String(requireEmailVerification) },
-  ...(enableMonitoring ? [{ name: "APPLICATIONINSIGHTS_CONNECTION_STRING", value: appInsights.connectionString }] : []),
+  ...(appInsights ? [{ name: "APPLICATIONINSIGHTS_CONNECTION_STRING", value: appInsights.connectionString }] : []),
   { name: "KeyVault__Uri", value: keyVault.properties.vaultUri },
   { name: "Storage__AccountName", value: storageAccount.name },
   { name: "DataRetention__AiTranslationHistoryDays", value: "180" },
@@ -517,7 +516,7 @@ const apiApp = new app.ContainerApp(
 const appIngressFqdn = pulumi.unsecret(apiApp.configuration.apply((c) => c?.ingress?.fqdn ?? ""));
 
 // Shared Azure Monitor SLO alerts & Action Group for dev, staging, and prod (#92)
-const monitoring = enableMonitoring
+const monitoring = logAnalytics && appInsights
   ? new LangLabMonitoring("monitoring", {
       environment,
       location,
