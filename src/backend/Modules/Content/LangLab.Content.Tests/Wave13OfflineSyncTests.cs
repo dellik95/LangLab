@@ -1,0 +1,108 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.Content.Application.Offline;
+using LangLab.Content.Domain.Offline;
+using Xunit;
+
+namespace LangLab.Content.Tests;
+
+public sealed class Wave13OfflineSyncTests
+{
+    private sealed class FakeClock(DateTimeOffset now) : IClock
+    {
+        public DateTimeOffset UtcNow => now;
+    }
+
+    private sealed class InMemoryOfflineRepo : IOfflineSyncRepository
+    {
+        public Dictionary<Guid, OfflineCourseSourceData> Courses { get; } = [];
+        public Dictionary<Guid, OfflineLessonCheckInfo> Lessons { get; } = [];
+        public List<OfflineSyncEvent> Events { get; } = [];
+        public int AppliedMutationCount { get; private set; }
+        public string? LastStateJson { get; private set; }
+        public string? LastSectionId { get; private set; }
+
+        public Task<OfflineCourseSourceData?> LoadCourseForManifestAsync(Guid courseId, CancellationToken ct) =>
+            Task.FromResult(Courses.GetValueOrDefault(courseId));
+
+        public Task<OfflineSyncEvent?> FindSyncEventAsync(Guid userId, string clientEventId, CancellationToken ct) =>
+            Task.FromResult(Events.FirstOrDefault(e => e.UserId == userId && e.ClientEventId == clientEventId));
+
+        public Task<OfflineLessonCheckInfo?> GetLessonCheckInfoAsync(Guid lessonId, CancellationToken ct) =>
+            Task.FromResult(Lessons.GetValueOrDefault(lessonId));
+
+        public Task ApplyLessonProgressAsync(Guid userId, Guid lessonId, int progressPercent, bool isCompleted, int activeDurationSec, DateTimeOffset nowUtc, string? stateJson, string? lastSectionId, CancellationToken ct)
+        {
+            AppliedMutationCount++;
+            LastStateJson = stateJson;
+            LastSectionId = lastSectionId;
+            return Task.CompletedTask;
+        }
+
+        public Task AddSyncEventAsync(OfflineSyncEvent syncEvent, CancellationToken ct) { Events.Add(syncEvent); return Task.CompletedTask; }
+        public Task SaveChangesAsync(CancellationToken ct) => Task.CompletedTask;
+    }
+
+    [Fact]
+    public async Task OfflineSync_EnforcesIdempotency_StaleRevision_AndRevokedAccess()
+    {
+        var now = new DateTimeOffset(2026, 12, 6, 15, 0, 0, TimeSpan.Zero);
+        var repo = new InMemoryOfflineRepo();
+        var getCourseManifestQuery = new GetCourseManifestQueryHandler(repo, new FakeClock(now));
+        var syncActionsCommand = new SyncActionsCommandHandler(repo, new FakeClock(now));
+        var userId = Guid.CreateVersion7();
+        var courseA1 = Guid.CreateVersion7();
+        var lessonA1 = Guid.CreateVersion7();
+        var lessonB2 = Guid.CreateVersion7();
+
+        repo.Courses[courseA1] = new OfflineCourseSourceData(
+            courseA1,
+            "es-a1",
+            "Spanish A1",
+            "es",
+            "A1",
+            true,
+            [new OfflineLessonPackageDto(lessonA1, Guid.CreateVersion7(), "M1", 1, 1, "l1", "L1", "S1", "T1", "E1", null, 2)],
+            Summary: "Starter Spanish summary",
+            CoverUrl: "/images/course-cover-spain.jpg",
+            InstructionLocale: "uk",
+            LevelScale: "CEFR");
+
+        repo.Lessons[lessonA1] = new OfflineLessonCheckInfo(lessonA1, courseA1, "A1", true, CurrentRevisionNumber: 2);
+        repo.Lessons[lessonB2] = new OfflineLessonCheckInfo(lessonB2, Guid.CreateVersion7(), "B2", true, CurrentRevisionNumber: 1);
+
+        // 1. Manifest checksum is deterministic SHA-256 and preserves course metadata
+        var manifest = (OfflineCourseManifestDto)(await getCourseManifestQuery.HandleAsync(userId, courseA1, hasAllLevelsEntitlement: false)).Value!;
+        Assert.Equal(64, manifest.ChecksumSha256.Length);
+        Assert.Equal("Starter Spanish summary", manifest.Summary);
+        Assert.Equal("/images/course-cover-spain.jpg", manifest.CoverUrl);
+        Assert.Single(manifest.Lessons);
+
+        // 2. First sync applies valid A1 lesson (with stateJson/lastSectionId), rejects stale revision, and rejects revoked B2 access
+        var batch = new OfflineSyncBatchRequest(
+        [
+            new OfflineSyncActionItem("evt-001", lessonA1, "lesson_progress", 100, true, 120, ExpectedRevisionNumber: 2, now, StateJson: "{\"completedSections\":[\"s1\"]}", LastSectionId: "handbook-s1"),
+            new OfflineSyncActionItem("evt-stale", lessonA1, "lesson_progress", 100, true, 60, ExpectedRevisionNumber: 1, now),
+            new OfflineSyncActionItem("evt-revoked", lessonB2, "lesson_progress", 50, false, 45, ExpectedRevisionNumber: 1, now),
+        ]);
+
+        var res1 = (OfflineSyncBatchResponse)(await syncActionsCommand.HandleAsync(userId, hasAllLevelsEntitlement: false, batch)).Value!;
+        Assert.Equal(1, res1.AppliedCount);
+        Assert.Equal(2, res1.RejectedCount);
+        Assert.Equal("Applied", res1.Results[0].Status);
+        Assert.Equal("StaleRevision", res1.Results[1].Status);
+        Assert.Equal("RevokedAccess", res1.Results[2].Status);
+        Assert.Equal(1, repo.AppliedMutationCount);
+        Assert.Equal("{\"completedSections\":[\"s1\"]}", repo.LastStateJson);
+        Assert.Equal("handbook-s1", repo.LastSectionId);
+
+        // 3. Replaying evt-001 returns Duplicate without mutating progress again
+        var res2 = (OfflineSyncBatchResponse)(await syncActionsCommand.HandleAsync(
+            userId,
+            hasAllLevelsEntitlement: false,
+            new OfflineSyncBatchRequest([new OfflineSyncActionItem("evt-001", lessonA1, "lesson_progress", 100, true, 120, 2, now)]))).Value!;
+        Assert.Equal(0, res2.AppliedCount);
+        Assert.Equal(1, res2.DuplicateCount);
+        Assert.Equal("Duplicate", res2.Results[0].Status);
+        Assert.Equal(1, repo.AppliedMutationCount);
+    }
+}

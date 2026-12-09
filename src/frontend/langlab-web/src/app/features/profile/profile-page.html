@@ -1,0 +1,234 @@
+<section class="max-w-5xl mx-auto space-y-8 pb-6">
+  <ll-page-header [title]="'profile.title' | t" [subtitle]="'nav.dashboard' | t">
+    <ll-icon headerIcon name="users" [size]="22" />
+
+    <!-- Admin Console entry is ONLY visible inside the Admin user's own Profile -->
+    @if (sessionStore.isStaff()) {
+      <ll-link headerActions to="/admin" variant="soft" size="sm">
+        <ll-icon name="shield" [size]="15" />
+        <span>{{ 'nav.adminConsole' | t }} →</span>
+      </ll-link>
+    }
+  </ll-page-header>
+
+  @if (loading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else {
+    <!-- Top Identity & 4 Pastel KPIs Card -->
+    <ll-card padding="lg">
+      <div class="space-y-7">
+        <div class="flex flex-wrap items-center justify-between gap-5 pb-6 border-b border-[var(--color-border)]">
+          <div class="flex items-center gap-5">
+            <ll-user-avatar [name]="model().displayName || email()" size="lg" />
+            <div class="space-y-1.5">
+              <div class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+                {{ model().displayName || email() }}
+              </div>
+              <div class="text-sm text-[var(--color-text-secondary)]">{{ email() }}</div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <ll-badge tone="primary">{{ model().levelCode }}</ll-badge>
+                <ll-badge tone="warm">
+                  <span class="inline-flex items-center gap-1">
+                    <ll-icon name="clock" [size]="12" />
+                    {{ model().dailyMinutes }} {{ 'onboarding.minutesSuffix' | t }}
+                  </span>
+                </ll-badge>
+                <ll-badge tone="neutral">
+                  <span class="inline-flex items-center gap-1">
+                    <ll-icon name="globe" [size]="12" />
+                    {{ model().timezone }}
+                  </span>
+                </ll-badge>
+              </div>
+            </div>
+          </div>
+
+          <ll-link to="/app/onboarding" variant="secondary" size="sm">
+            <ll-icon name="target" [size]="15" />
+            <span>{{ 'onboarding.title' | t }}</span>
+          </ll-link>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <ll-stat-card [value]="'' + progressStore.completedLessonsCount()" [label]="'dashboard.lessonsDoneLabel' | t" tone="primary">
+            <ll-icon statIcon name="target" [size]="20" />
+          </ll-stat-card>
+          <ll-stat-card [value]="progressStore.currentStreak() + ' ' + ('progress.daysUnit' | t)" [label]="'dashboard.streakLabel' | t" tone="warm">
+            <ll-icon statIcon name="flame" [size]="20" />
+          </ll-stat-card>
+          <ll-stat-card [value]="progressStore.formattedXp() + ' XP'" [label]="'dashboard.xpLabel' | t" tone="sky">
+            <ll-icon statIcon name="bolt" [size]="20" />
+          </ll-stat-card>
+          <ll-stat-card [value]="progressStore.totalStudyMinutes() + ' ' + ('progress.minShort' | t)" [label]="'progress.studyTimeLabel' | t" tone="rose">
+            <ll-icon statIcon name="clock" [size]="20" />
+          </ll-stat-card>
+        </div>
+      </div>
+    </ll-card>
+
+    <!-- Account, Learning, Billing, Notifications, Security & Privacy Tabs -->
+    <div class="grid gap-7 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-8 min-w-0">
+        <ll-card padding="lg">
+          <div class="space-y-7">
+            <ll-tabs [items]="profileTabs()" [(activeId)]="activeTab" />
+
+            @if (activeTab() === 'billing') {
+              <ll-profile-billing-tab />
+            } @else if (activeTab() === 'notifications') {
+              <ll-profile-notifications-tab />
+            } @else if (activeTab() === 'privacy') {
+              <ll-profile-privacy-tab />
+            } @else if (activeTab() === 'security') {
+              <ll-profile-security-tab />
+            } @else {
+              <form (submit)="onSave($event)" class="space-y-7" novalidate>
+                @if (savedNotice()) {
+                  <ll-alert tone="success" [message]="'profile.saved' | t" />
+                }
+                @if (errorMessage()) {
+                  <ll-alert tone="error" [message]="errorMessage()!" [traceId]="traceId()" />
+                }
+
+                @if (activeTab() === 'account') {
+                  <div class="space-y-6">
+                    <div class="grid gap-5 sm:grid-cols-2">
+                      <ll-field fieldId="prof-email" [label]="'auth.emailLabel' | t">
+                        <ll-input
+                          inputId="prof-email"
+                          type="email"
+                          [value]="email()"
+                          [readonly]="true"
+                          icon="mail"
+                        />
+                      </ll-field>
+
+                      <ll-field fieldId="prof-name" [label]="'profile.displayName' | t" [required]="true">
+                        <ll-input
+                          inputId="prof-name"
+                          type="text"
+                          [value]="model().displayName"
+                          (valueChange)="updateDisplayName($event)"
+                        />
+                      </ll-field>
+                    </div>
+
+                    <div class="grid gap-5 sm:grid-cols-2">
+                      <ll-field fieldId="prof-locale" [label]="'profile.uiLocale' | t">
+                        <ll-select
+                          inputId="prof-locale"
+                          [options]="localeOptions"
+                          [value]="model().uiLocale"
+                          (valueChange)="updateUiLocale($event)"
+                        />
+                      </ll-field>
+
+                      <ll-field fieldId="prof-theme" [label]="'profile.theme' | t">
+                        <ll-select
+                          inputId="prof-theme"
+                          [options]="themeOptions()"
+                          [value]="model().theme"
+                          (valueChange)="updateTheme($event)"
+                        />
+                      </ll-field>
+                    </div>
+
+                    <ll-field fieldId="prof-tz" [label]="'profile.timezone' | t">
+                      <ll-select
+                        inputId="prof-tz"
+                        [options]="timezoneOptions()"
+                        [value]="model().timezone"
+                        (valueChange)="updateTimezone($event)"
+                        icon="globe"
+                      />
+                    </ll-field>
+                  </div>
+                } @else {
+                  <div class="space-y-6">
+                    <div class="grid gap-5 sm:grid-cols-2">
+                      <ll-field fieldId="prof-level" [label]="'profile.level' | t">
+                        <ll-select
+                          inputId="prof-level"
+                          [options]="cefrOptions"
+                          [value]="model().levelCode"
+                          (valueChange)="updateLevelCode($event)"
+                        />
+                      </ll-field>
+
+                      <ll-field fieldId="prof-minutes" [label]="'profile.dailyMinutes' | t">
+                        <ll-select
+                          inputId="prof-minutes"
+                          [options]="dailyMinutesOptions()"
+                          [value]="'' + model().dailyMinutes"
+                          (valueChange)="updateDailyMinutes($event)"
+                          icon="clock"
+                        />
+                      </ll-field>
+                    </div>
+
+                    <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-4 text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                      {{ 'landing.feature2Desc' | t }}
+                    </div>
+                  </div>
+                }
+
+                <div class="flex items-center justify-end gap-3 pt-5 border-t border-[var(--color-border)]">
+                  <ll-button variant="secondary" [disabled]="!isDirty() || saving()" (clicked)="onCancel()">
+                    {{ 'common.cancel' | t }}
+                  </ll-button>
+                  <ll-button type="submit" [disabled]="!isDirty() || isFormInvalid()" [loading]="saving()">
+                    {{ 'common.save' | t }}
+                  </ll-button>
+                </div>
+              </form>
+            }
+          </div>
+        </ll-card>
+      </div>
+
+      <aside class="lg:col-span-4 min-w-0 space-y-6">
+        <ll-card padding="lg">
+          <div class="space-y-4">
+            <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+              <ll-icon name="target" [size]="18" class="text-[var(--color-primary)]" />
+              <span>{{ 'placeholder.goalsHeading' | t }}</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+              {{ 'landing.feature2Desc' | t }}
+            </p>
+            <ul class="space-y-2.5 pt-1 text-xs sm:text-sm text-[var(--color-text-primary)]">
+              <li class="flex items-center gap-2.5">
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary)] text-white" aria-hidden="true">
+                  <ll-icon name="check" [size]="12" />
+                </span>
+                <span>{{ model().levelCode }}</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]" aria-hidden="true">
+                  <ll-icon name="clock" [size]="12" />
+                </span>
+                <span>{{ model().dailyMinutes }} {{ 'onboarding.minutesSuffix' | t }}</span>
+              </li>
+            </ul>
+            <div class="pt-2 border-t border-[var(--color-border)]">
+              <ll-link to="/app/onboarding" variant="inline">
+                <span class="text-xs">{{ 'onboarding.title' | t }} →</span>
+              </ll-link>
+            </div>
+          </div>
+        </ll-card>
+
+        <div class="hidden lg:block overflow-hidden rounded-3xl border border-[var(--color-border)] shadow-xs">
+          <img
+            [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
+            width="480"
+            height="320"
+            priority
+            alt="Sunlit Spanish plaza illustration"
+            class="w-full h-52 object-cover"
+          />
+        </div>
+      </aside>
+    </div>
+  }
+</section>

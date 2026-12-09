@@ -1,0 +1,89 @@
+<section class="max-w-7xl mx-auto pb-10">
+  <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 items-start">
+    <ll-ai-tools-nav />
+
+    <div class="space-y-6 min-w-0">
+      <ll-page-header [title]="'ai.translatorTitle' | t" [subtitle]="'ai.translatorSubtitle' | t">
+        <ll-icon headerIcon name="sparkles" [size]="22" />
+
+        <div headerActions class="flex items-center gap-3">
+          @if (quota(); as q) {
+            <div
+              class="hidden sm:inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)]"
+              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString()"
+            >
+              <ll-icon name="shield" [size]="14" class="text-[var(--color-primary-on-soft)]" />
+              <span>EU · {{ compactRemainingTokens() }} tok</span>
+            </div>
+          }
+          <span
+            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]"
+            aria-hidden="true"
+          >
+            <ll-icon name="cloud-ai" [size]="22" />
+          </span>
+        </div>
+      </ll-page-header>
+
+      <ll-tabs [items]="tabs()" [(activeId)]="activeTab" />
+
+  @if (errorMessage(); as err) {
+    <ll-alert
+      tone="error"
+      [message]="retryAfterSeconds() ? err + ' ' + ('ai.retryAfterHint' | t : { seconds: retryAfterSeconds() ?? 0 }) : err"
+      [traceId]="errorTraceId()"
+    />
+  }
+
+  @if (infoBanner(); as notice) {
+    <ll-alert tone="success" [message]="notice" />
+  }
+
+  @if (activeTab() === 'translator') {
+    <!-- Subtle Sample Chips -->
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ 'ai.samplesLabel' | t }}:</span>
+      @for (sample of samplePrompts(); track sample.text) {
+        <button
+          type="button"
+          (click)="applySample(sample)"
+          class="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1 text-xs font-medium text-[var(--color-text-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary-on-soft)] transition-colors cursor-pointer truncate max-w-[290px]"
+        >
+          {{ sample.text }}
+        </button>
+      }
+    </div>
+
+    <ll-translator-workspace-card
+      [(sourceLanguage)]="sourceLanguage"
+      [(targetLanguage)]="targetLanguage"
+      [(sourceText)]="sourceText"
+      [result]="result()"
+      [isStale]="isResultStale()"
+      [translating]="translating()"
+      [savingWord]="savingWord()"
+      [savedMainPhrase]="savedMainPhrase()"
+      (translateRequested)="onTranslate()"
+      (swapRequested)="onSwapLanguages()"
+      (saveMainPhraseRequested)="onSaveMainPhrase()"
+    />
+
+    <ll-translator-insights-panel
+      [result]="result()"
+      [savedExpressions]="savedExpressions()"
+      [reporting]="reporting()"
+      [reportSubmitted]="reportSubmitted()"
+      (saveExpressionRequested)="onSaveExpression($event)"
+      (reportRequested)="onSubmitReport($event)"
+    />
+  } @else {
+    <ll-translator-history-list
+      [items]="history()"
+      [loading]="historyLoading()"
+      (loadRequested)="onLoadHistoryItem($event)"
+      (deleteRequested)="onDeleteHistoryItem($event)"
+    />
+  }
+    </div>
+  </div>
+</section>

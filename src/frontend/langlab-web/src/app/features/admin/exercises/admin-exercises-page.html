@@ -1,0 +1,201 @@
+<section class="space-y-6">
+  <ll-page-header [title]="'admin.exercisesTitle' | t" [subtitle]="'admin.exercisesSubtitle' | t">
+    <svg headerIcon width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" />
+    </svg>
+
+    <ll-button headerActions (clicked)="showCreator.set(!showCreator())">
+      {{ showCreator() ? ('common.cancel' | t) : '+ ' + ('admin.newExercise' | t) }}
+    </ll-button>
+  </ll-page-header>
+
+  @if (createSuccess()) {
+    <ll-alert tone="success" [message]="'admin.exerciseCreated' | t" />
+  }
+
+  @if (showCreator()) {
+    <ll-card padding="lg">
+      <form (submit)="onCreate($event)" class="space-y-5" novalidate>
+        <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+          {{ 'admin.newExercise' | t }}
+        </h2>
+
+        @if (createError()) {
+          <ll-alert tone="error" [message]="createError()! | t" />
+        }
+
+        <div class="grid gap-4 sm:grid-cols-4">
+          <ll-field fieldId="ex-type" [label]="'admin.exerciseType' | t">
+            <ll-select inputId="ex-type" [options]="createTypes()" [value]="newType()" (valueChange)="setType($event, false)" />
+          </ll-field>
+
+          <ll-field fieldId="ex-level" [label]="'admin.courseLevel' | t">
+            <ll-select inputId="ex-level" [options]="levelOptions" [value]="newLevel()" (valueChange)="newLevel.set($event)" />
+          </ll-field>
+
+          <ll-field fieldId="ex-accent" [label]="'admin.accentPolicy' | t">
+            <ll-select inputId="ex-accent" [options]="accentOptions" [value]="newAccentPolicy()" (valueChange)="setAccent($event)" />
+          </ll-field>
+
+          <ll-field fieldId="ex-topic" [label]="'admin.exerciseTopic' | t">
+            <input
+              id="ex-topic"
+              type="text"
+              [value]="newTopic()"
+              (input)="newTopic.set($any($event.target).value)"
+              class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+            />
+          </ll-field>
+        </div>
+
+        <ll-field fieldId="ex-prompt" [label]="'admin.exercisePrompt' | t" [required]="true">
+          <input
+            id="ex-prompt"
+            type="text"
+            [value]="newPrompt()"
+            (input)="newPrompt.set($any($event.target).value)"
+            class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+          />
+        </ll-field>
+
+        @if (newType() === 'MultipleChoice') {
+          <div class="grid gap-3 sm:grid-cols-2">
+            @for (opt of newOptions(); track $index; let idx = $index) {
+              <div class="flex items-center gap-2">
+                <input
+                  type="radio"
+                  name="correctOption"
+                  [checked]="newCorrectIndex() === idx"
+                  (change)="newCorrectIndex.set(idx)"
+                  [attr.aria-label]="'Option ' + (idx + 1)"
+                />
+                <input
+                  type="text"
+                  [value]="opt"
+                  (input)="onOptionChange(idx, $any($event.target).value)"
+                  [placeholder]="'Option ' + (idx + 1)"
+                  class="flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+                />
+              </div>
+            }
+          </div>
+        } @else if (newType() === 'TrueFalse') {
+          <ll-field fieldId="ex-statement" [label]="'admin.exerciseSentence' | t">
+            <input
+              id="ex-statement"
+              type="text"
+              [value]="newSentence()"
+              (input)="newSentence.set($any($event.target).value)"
+              class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-sm"
+            />
+          </ll-field>
+          <div class="flex items-center gap-4 text-sm font-semibold">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="tfCorrect" [checked]="newCorrectIndex() === 0" (change)="newCorrectIndex.set(0)" />
+              <span>{{ 'practice.trueOption' | t }}</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="tfCorrect" [checked]="newCorrectIndex() === 1" (change)="newCorrectIndex.set(1)" />
+              <span>{{ 'practice.falseOption' | t }}</span>
+            </label>
+          </div>
+        } @else {
+          <ll-char-palette-input
+            inputId="ex-sentence-es"
+            [label]="'admin.exerciseSentence' | t"
+            placeholder="Yo ___ a las siete."
+            targetLanguage="es"
+            [value]="newSentence()"
+            (valueChange)="newSentence.set($event)"
+          />
+          <ll-char-palette-input
+            inputId="ex-answer-es"
+            [label]="'admin.exerciseAcceptedAnswers' | t"
+            placeholder="me levanto | me despierto"
+            targetLanguage="es"
+            [value]="newAcceptedAnswer()"
+            (valueChange)="newAcceptedAnswer.set($event)"
+          />
+        }
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <ll-field fieldId="ex-hint" [label]="'practice.hintHeading' | t">
+            <input
+              id="ex-hint"
+              type="text"
+              [value]="newHint()"
+              (input)="newHint.set($any($event.target).value)"
+              class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+            />
+          </ll-field>
+
+          <ll-field fieldId="ex-expl" [label]="'admin.exerciseExplanation' | t">
+            <input
+              id="ex-expl"
+              type="text"
+              [value]="newExplanation()"
+              (input)="newExplanation.set($any($event.target).value)"
+              class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+            />
+          </ll-field>
+        </div>
+
+        <div class="flex justify-end">
+          <ll-button type="submit" [loading]="creating()">
+            {{ 'common.save' | t }}
+          </ll-button>
+        </div>
+      </form>
+    </ll-card>
+  }
+
+  <!-- Filters -->
+  <div class="flex flex-wrap items-center gap-3">
+    <input
+      type="search"
+      [value]="search()"
+      (input)="search.set($any($event.target).value)"
+      [placeholder]="'catalog.searchPlaceholder' | t"
+      [attr.aria-label]="'common.search' | t"
+      class="w-full sm:w-72 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2 text-sm"
+    />
+
+    <ll-select [ariaLabel]="'admin.exerciseType' | t" [options]="filterTypes()" [value]="filterType() ?? ''" (valueChange)="setType($event, true)" />
+
+    <ll-select [ariaLabel]="'admin.courseLevel' | t" [options]="filterLevels()" [value]="filterLevel() ?? ''" (valueChange)="filterLevel.set($event || null)" />
+  </div>
+
+  @if (exercisesResource.isLoading() && exercises().length === 0) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (exercises().length === 0) {
+    <ll-state-box kind="empty" [title]="'catalog.emptyTitle' | t" />
+  } @else {
+    <div class="grid gap-3">
+      @for (ex of exercises(); track ex.id) {
+        <ll-card>
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <ll-badge tone="primary">{{ ('practice.mode_' + ex.type.toLowerCase()) | t }}</ll-badge>
+                <ll-badge tone="neutral">{{ ex.levelCode }}</ll-badge>
+                <ll-badge tone="warm">{{ ex.accentPolicy }}</ll-badge>
+                @if (ex.topic) {
+                  <span class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ ex.topic }}</span>
+                }
+              </div>
+              <p class="text-sm font-bold text-[var(--color-text-primary)]">{{ ex.prompt }}</p>
+              @if (ex.explanation) {
+                <p class="text-xs text-[var(--color-text-secondary)]">{{ ex.explanation }}</p>
+              }
+            </div>
+            <div class="shrink-0 text-xs text-[var(--color-text-secondary)] font-mono">
+              v{{ ex.version }}
+            </div>
+          </div>
+        </ll-card>
+      }
+    </div>
+  }
+</section>

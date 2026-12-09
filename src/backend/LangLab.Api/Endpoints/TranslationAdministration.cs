@@ -1,0 +1,56 @@
+using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Contracts;
+using LangLab.Api.Constants;
+using LangLab.Api.Http;
+using LangLab.Identity.Contracts;
+
+namespace LangLab.Api.Endpoints;
+
+public static class TranslationAdministration
+{
+    public static void MapTranslationAdministration(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/api/admin/ai/translations").RequireAuthorization(AuthorizationPolicies.AdminOnly).WithTags(ApiTags.AdminAi);
+        group.AddEndpointFilter(async (ctx, next) =>
+        {
+            var http = ctx.HttpContext;
+            http.Response.Headers.CacheControl = "private, no-store";
+            if (!HttpMethods.IsGet(http.Request.Method) && http.Request.Path != "/api/admin/ai/translations/search")
+            {
+                var audit = http.RequestServices.GetRequiredService<IIdentityOperations>();
+                await audit.AuditTranslationAsync(http.GetRequiredUserId(), http.Request.Method, http.Request.Path.Value,
+                    ApiOutcomeMapper.ResolveTraceId(http), http.RequestAborted);
+            }
+            return await next(ctx);
+        });
+
+        group.MapGet("/providers", (GetTranslationProvidersQueryHandler handler, CancellationToken ct) => handler.HandleAsync(ct));
+        group.MapPut("/providers/{name}", async (string name, TranslationProviderConfiguration input, SetTranslationProviderCommandHandler handler,
+            HttpContext http, CancellationToken ct) => (await handler.HandleAsync(name, input, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct)).ToHttpResult(http, Results.NoContent));
+        group.MapPost("/providers/{name}/test", async (string name, HttpContext http, GenerateTranslationCommandHandler handler, CancellationToken ct) =>
+        {
+            var request = new TranslateTextRequest("en", "es", "Good morning", "A1", "", "en", Guid.NewGuid().ToString("N"));
+            var result = await handler.HandleAsync(http.GetRequiredUserId(), request, ApiOutcomeMapper.ResolveTraceId(http), name, ct);
+            return result.ToHttpResult(http, _ => Results.Ok(new { connected = true }));
+        });
+        group.MapGet("/usage", (GetTranslationUsageQueryHandler handler, CancellationToken ct) => handler.HandleAsync(ct));
+        group.MapPost("/search", (TranslationSearch search, SearchTranslationsQueryHandler handler, CancellationToken ct) => handler.HandleAsync(search, ct));
+        group.MapPost("/standard", async (StandardTranslation input, CreateStandardTranslationCommandHandler handler, HttpContext http, CancellationToken ct) =>
+            (await handler.HandleAsync(input, ApiOutcomeMapper.ResolveTraceId(http), http.GetRequiredUserId(), ct)).ToHttpResult(http, id => Results.Ok(new { id })));
+        group.MapGet("/{id:guid}/history", async (Guid id, GetTranslationRevisionHistoryQueryHandler handler, CancellationToken ct) =>
+            await handler.HandleAsync(id, ct) is { } history ? Results.Content(history, "application/json") : Results.NotFound());
+        group.MapPost("/{id:guid}/{action}", async (Guid id, string action, TranslationChange change,
+            EditTranslationCommandHandler edit, RegenerateTranslationCommandHandler regenerate,
+            InvalidateTranslationCommandHandler invalidate, TranslationRevisionEditor editor, HttpContext http, CancellationToken ct) =>
+        {
+            var result = action switch
+            {
+                "edit" => await edit.HandleAsync(id, change, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct),
+                "regenerate" => await regenerate.HandleAsync(id, change, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct),
+                "invalidate" => await invalidate.HandleAsync(id, change.Revision, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct),
+                _ => await editor.RejectUnsupportedActionAsync(id, change.Revision, ct)
+            };
+            return result.ToHttpResult(http, Results.NoContent);
+        });
+    }
+}

@@ -1,0 +1,98 @@
+name: Accessibility (Manual a11y Audit)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a11y-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e-axe-a11y:
+    name: Accessibility (WCAG 2.1 AA axe-core)
+    runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "LangLab_CiPassword1!"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P LangLab_CiPassword1! -C -Q 'SELECT 1'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/frontend/langlab-web/package-lock.json
+
+      - name: Build Angular SPA into API wwwroot
+        working-directory: src/frontend/langlab-web
+        run: |
+          npm ci
+          npm run build
+          rm -rf ../../backend/LangLab.Api/wwwroot
+          mkdir -p ../../backend/LangLab.Api/wwwroot
+          cp -r dist/langlab-web/browser/* ../../backend/LangLab.Api/wwwroot/
+
+      - name: Build backend & apply migrations with seeded test admin
+        env:
+          ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=LangLabA11y;User Id=sa;Password=LangLab_CiPassword1!;TrustServerCertificate=True;Encrypt=False"
+          BootstrapAdmin__Email: "admin@langlab.local"
+          BootstrapAdmin__Password: "Admin_Dev_Pass123!"
+          BootstrapAdmin__DisplayName: "LangLab A11y Admin"
+        run: |
+          dotnet build src/backend/LangLab.Api/LangLab.Api.csproj --configuration Release
+          dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release
+
+      - name: Install Playwright and Chromium
+        working-directory: tests/e2e
+        run: npm ci && npx playwright install --with-deps chromium
+
+      - name: Run WCAG 2.1 AA axe-core audit against live API + SPA monolith
+        env:
+          ASPNETCORE_ENVIRONMENT: "Development"
+          ASPNETCORE_URLS: "http://127.0.0.1:5080"
+          ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=LangLabA11y;User Id=sa;Password=LangLab_CiPassword1!;TrustServerCertificate=True;Encrypt=False"
+          E2E_BASE_URL: "http://127.0.0.1:5080"
+        run: |
+          dotnet run --project src/backend/LangLab.Api/LangLab.Api.csproj --configuration Release --no-build --no-launch-profile &
+          SERVER_PID=$!
+          cleanup() {
+            kill "$SERVER_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          for attempt in $(seq 1 30); do
+            if curl -fsS "http://127.0.0.1:5080/health/ready" > /dev/null 2>&1; then
+              echo "LangLab monolith ready on attempt ${attempt}."
+              break
+            fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              echo "LangLab.Api process exited unexpectedly."
+              exit 1
+            fi
+            sleep 2
+          done
+
+          curl -fsS "http://127.0.0.1:5080/health/ready" > /dev/null
+          cd tests/e2e
+          npm run test:a11y

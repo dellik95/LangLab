@@ -1,0 +1,39 @@
+using LangLab.Ai.Domain.Entities;
+
+namespace LangLab.Ai.Application.Translation;
+
+public sealed record TranslationProviderConfiguration
+{
+    public required string Name { get; init; }
+    public bool Enabled { get; init; } = true;
+    public bool AllowFallback { get; init; } = true;
+    public string Endpoint { get; init; } = "";
+    public int Priority { get; init; }
+    public int TimeoutSeconds { get; init; } = 15;
+    public int RetryCount { get; init; }
+    public int RequestsPerMinute { get; init; }
+    public int CircuitFailures { get; init; } = 5;
+    public int CircuitSeconds { get; init; } = 30;
+    public string Languages { get; init; } = "uk,en,es";
+    public string Region { get; init; } = "";
+    public long MonthlyCharacterLimit { get; init; }
+    public decimal PricePerMillion { get; init; }
+
+    public static TranslationProviderConfiguration From(TranslationProviderSettings settings) => new()
+    {
+        Name = settings.Name,
+        Enabled = settings.Enabled,
+        AllowFallback = settings.AllowFallback,
+        Endpoint = settings.Endpoint,
+        Priority = settings.Priority,
+        TimeoutSeconds = settings.TimeoutSeconds,
+        RetryCount = settings.RetryCount,
+        RequestsPerMinute = settings.RequestsPerMinute,
+        CircuitFailures = settings.CircuitFailures,
+        CircuitSeconds = settings.CircuitSeconds,
+        Languages = settings.Languages,
+        Region = settings.Region,
+        MonthlyCharacterLimit = settings.MonthlyCharacterLimit,
+        PricePerMillion = settings.PricePerMillion
+    };
+}

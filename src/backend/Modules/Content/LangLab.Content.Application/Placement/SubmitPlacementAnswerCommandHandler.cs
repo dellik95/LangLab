@@ -1,0 +1,87 @@
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.Content.Domain.Constants;
+using LangLab.Content.Domain.Enums;
+using static LangLab.Content.Application.Placement.PlacementAssessment;
+
+namespace LangLab.Content.Application.Placement;
+
+public sealed class SubmitPlacementAnswerCommandHandler(
+    IPlacementRepository repository,
+    TimeProvider? timeProvider = null)
+{
+    private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
+
+    public async Task<Outcome<PlacementAttemptDto>> HandleAsync(
+        Guid userId,
+        Guid attemptId,
+        SubmitPlacementAnswerRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var attempt = await repository.FindByIdWithAnswersAsync(attemptId, cancellationToken);
+        if (attempt is null)
+        {
+            return (DomainFailure)new NotFoundFailure(ContentErrorCodes.PlacementAttemptNotFound, "Placement attempt not found.");
+        }
+
+        if (attempt.UserId != userId)
+        {
+            return (DomainFailure)new ForbiddenFailure(ContentErrorCodes.PlacementAttemptForbidden, "You do not have access to this placement attempt.");
+        }
+
+        if (attempt.Status != PlacementAttemptStatus.InProgress)
+        {
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.PlacementAlreadyCompleted, "Placement attempt is already completed.");
+        }
+
+        var bank = attempt.UsesMixedTest ? MixedBank : SpanishAdaptiveBank;
+        var question = bank.FirstOrDefault(q =>
+            string.Equals(q.Id, request.QuestionId?.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (question is null)
+        {
+            return (DomainFailure)ValidationFailure.ForField("questionId", "Unknown placement question ID.");
+        }
+
+        if (attempt.Answers.Any(a => string.Equals(a.QuestionId, question.Id, StringComparison.OrdinalIgnoreCase)))
+        {
+            return MapDto(attempt);
+        }
+
+        if (MapDto(attempt).NextQuestion?.Id != question.Id)
+            return (DomainFailure)ValidationFailure.ForField("questionId", "Answer the current question first.");
+
+        var text = request.ResponseText?.Trim();
+        var index = request.SelectedOptionIndex ?? -1;
+        if (!request.IsValidFor(question.Options.Count, attempt.UsesMixedTest))
+            return (DomainFailure)ValidationFailure.ForField("answer", "Provide a valid answer.");
+
+        var isCorrect = !request.Skipped && (question.Options.Count > 0
+            ? index == question.CorrectIndex
+            : string.Equals(text, question.Expected, StringComparison.OrdinalIgnoreCase));
+        var nextBand = attempt.UsesMixedTest
+            ? MixedBank[Math.Min(attempt.Answers.Count + 1, MixedBank.Length - 1)].LevelBand
+            : ComputeNextAdaptiveBand(attempt.CurrentBand, isCorrect);
+
+        attempt.RecordAnswer(
+            question.Id,
+            question.LevelBand,
+            question.Skill,
+            question.Options.Count > 0 ? index : -1,
+            isCorrect,
+            nextBand,
+            _timeProvider.GetUtcNow(),
+            question.Options.Count == 0 ? text : null);
+
+        await repository.SaveChangesAsync(cancellationToken);
+        return MapDto(attempt);
+    }
+
+    private static string ComputeNextAdaptiveBand(string currentBand, bool wasCorrect)
+    {
+        var idx = Array.IndexOf(OrderedBands, currentBand.ToUpperInvariant());
+        if (idx < 0) idx = 1;
+        var nextIdx = wasCorrect
+            ? Math.Min(OrderedBands.Length - 1, idx + 1)
+            : Math.Max(0, idx - 1);
+        return OrderedBands[nextIdx];
+    }
+}
