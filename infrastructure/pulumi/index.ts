@@ -334,6 +334,7 @@ const apiEnv: inputTypes.app.EnvironmentVarArgs[] = [
 
 const knowledgeResources: pulumi.Resource[] = [];
 if (config.getBoolean("enableKnowledgeVectors")) {
+  const serverless = config.getBoolean("knowledgeServerless") ?? false;
   const account = new cosmosdb.DatabaseAccount("knowledge-account", {
     accountName: config.get("knowledgeAccountName") ?? pulumi.interpolate`llknowledge${environment}${clientConfig.subscriptionId.apply(id => id.slice(0, 8))}`,
     resourceGroupName: resourceGroup.name,
@@ -341,8 +342,8 @@ if (config.getBoolean("enableKnowledgeVectors")) {
     locations: [{ locationName: location, failoverPriority: 0 }],
     databaseAccountOfferType: "Standard",
     kind: "GlobalDocumentDB",
-    capabilities: [{ name: "EnableNoSQLVectorSearch" }],
-    enableFreeTier: true,
+    capabilities: [{ name: "EnableNoSQLVectorSearch" }, ...(serverless ? [{ name: "EnableServerless" }] : [])],
+    enableFreeTier: !serverless,
     disableLocalAuth: true,
     tags: commonTags,
   });
@@ -352,7 +353,7 @@ if (config.getBoolean("enableKnowledgeVectors")) {
   });
   const container = new cosmosdb.SqlResourceSqlContainer("knowledge-chunks", {
     resourceGroupName: resourceGroup.name, accountName: account.name, databaseName: database.name,
-    containerName: "knowledge", options: { throughput: 400 },
+    containerName: "knowledge", options: serverless ? undefined : { throughput: 400 },
     resource: {
       id: "knowledge", partitionKey: { paths: ["/id"], kind: "Hash", version: 2 },
       vectorEmbeddingPolicy: { vectorEmbeddings: [{ path: "/embedding", dataType: "float32", distanceFunction: "cosine", dimensions: 1536 }] },
@@ -371,7 +372,7 @@ if (config.getBoolean("enableKnowledgeVectors")) {
     if (!parts || !azureOpenAiEndpoint) throw new Error("Knowledge vectors require the Azure OpenAI account and endpoint.");
     const embedding = new cognitiveservices.Deployment("knowledge-embedding", {
       resourceGroupName: parts[1], accountName: parts[2], deploymentName: `langlab-${environment}-embedding`,
-      sku: { name: "Standard", capacity: 1 },
+      sku: { name: config.get("knowledgeEmbeddingSku") ?? "Standard", capacity: 1 },
       properties: { model: { format: "OpenAI", name: "text-embedding-3-small", version: "1" } },
     });
     embeddingName = embedding.name;
