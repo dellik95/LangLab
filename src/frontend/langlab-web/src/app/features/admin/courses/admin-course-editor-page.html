@@ -265,6 +265,9 @@
                   </div>
 
                   <div class="flex flex-wrap items-center gap-1.5">
+                    <ll-button variant="secondary" size="sm" (clicked)="aiModuleId.set(mod.id)">
+                      <ll-icon name="sparkles" [size]="14" /> {{ 'studio.generateModuleLesson' | t }}
+                    </ll-button>
                     <ll-button variant="primary" size="sm" (clicked)="openCreateLesson(mod)">
                       <ll-icon name="plus" [size]="14" />
                       {{ 'admin.addLesson' | t }}
@@ -296,6 +299,11 @@
                     </ll-button>
                   </div>
                 </div>
+
+                @if (aiModuleId() === mod.id && course(); as currentCourse) {
+                  <ll-module-lesson-generator [course]="currentCourse" [module]="mod"
+                    (closed)="aiModuleId.set(null)" (saved)="aiModuleId.set(null); courseResource.reload()" />
+                }
 
                 @if (mod.lessons.length > 0) {
                   <div class="border-t border-[var(--color-border)] pt-3 space-y-2">

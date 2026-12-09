@@ -8,7 +8,8 @@ public sealed record CreateLessonRequest(
     string Summary,
     string TheoryText,
     string ExamplesText,
-    int? Position = null);
+    int? Position = null,
+    string? ContentJson = null);
 
 public sealed record UpdateLessonRequest(
     string Title,

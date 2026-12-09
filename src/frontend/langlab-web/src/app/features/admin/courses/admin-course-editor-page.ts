@@ -29,6 +29,7 @@ import {
   AdminModuleDetailDto,
   PublicationStatusValue,
 } from './admin-courses-api.service';
+import { ModuleLessonGenerator } from './module-lesson-generator';
 import { LessonBlockEditorComponent } from './lesson-block-editor/lesson-block-editor';
 
 interface ModuleFormModel {
@@ -54,6 +55,7 @@ interface LessonFormModel {
     CdkDragHandle,
     CdkDropList,
     LessonBlockEditorComponent,
+    ModuleLessonGenerator,
     RouterLink,
     TranslatePipe,
     UiAlert,
@@ -84,6 +86,7 @@ export class AdminCourseEditorPage {
   protected readonly editingModule = signal<AdminModuleDetailDto | null>(null);
   protected readonly moduleToDelete = signal<AdminModuleDetailDto | null>(null);
 
+  protected readonly aiModuleId = signal<string | null>(null);
   protected readonly activeLessonModuleId = signal<string | null>(null);
   protected readonly editingLesson = signal<AdminLessonDetailDto | null>(null);
   protected readonly lessonToDelete = signal<AdminLessonDetailDto | null>(null);
