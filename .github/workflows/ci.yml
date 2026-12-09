@@ -14,6 +14,16 @@ permissions:
   contents: read
 
 jobs:
+  infrastructure:
+    name: Pulumi (.NET 11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet build infrastructure/pulumi/LangLab.Infrastructure.slnx --configuration Release
+
   backend:
     name: Backend (.NET 11) + Migrations
     runs-on: ubuntu-latest
