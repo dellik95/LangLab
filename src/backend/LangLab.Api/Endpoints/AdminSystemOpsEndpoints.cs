@@ -1,46 +1,11 @@
-using System.Diagnostics;
-using System.Net.Sockets;
-using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Api.Health;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Identity.Application.SystemOps;
 using LangLab.Identity.Contracts;
-using LangLab.Identity.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Api.Endpoints;
-
-public sealed record DependencyHealthDto(
-    string Name,
-    string Status, // Healthy | Degraded | Unavailable
-    long LatencyMs,
-    string Detail);
-
-public sealed record SystemHealthSnapshotDto(
-    string OverallStatus,
-    DateTimeOffset CheckedAtUtc,
-    IReadOnlyList<DependencyHealthDto> Dependencies);
-
-public sealed record SystemStorageSnapshotDto(
-    long MediaBytes,
-    int MediaFilesCount,
-    int UsersCount,
-    int CoursesCount,
-    int LessonsCount,
-    int KnowledgeChunksCount,
-    int AuditEntriesCount);
-
-public sealed record SystemAuditEntryDto(
-    Guid Id,
-    Guid? ActorId,
-    Guid? TargetId,
-    string Action,
-    string? OldValueJson,
-    string? NewValueJson,
-    string TraceId,
-    DateTimeOffset CreatedAtUtc);
 
 public static class AdminSystemOpsEndpoints
 {
@@ -56,117 +21,35 @@ public static class AdminSystemOpsEndpoints
 
     public static IEndpointRouteBuilder MapAdminSystemOpsEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapGet(HealthRoute, async (
-            IdentityDbContext identityDb,
-            IConfiguration config,
-            IClock clock,
-            CancellationToken ct) =>
-        {
-            var checks = new List<DependencyHealthDto>();
-
-            // 1. SQL Server live probe
-            var sw = Stopwatch.StartNew();
-            try
-            {
-                var canConnect = await identityDb.Database.CanConnectAsync(ct);
-                sw.Stop();
-                checks.Add(new DependencyHealthDto("SQL Server", canConnect ? "Healthy" : "Unavailable", sw.ElapsedMilliseconds, canConnect ? "Connected" : "Cannot connect"));
-            }
-            catch (Exception ex)
-            {
-                sw.Stop();
-                checks.Add(new DependencyHealthDto("SQL Server", "Unavailable", sw.ElapsedMilliseconds, ex.Message));
-            }
-
-            // 2. Redis TCP probe
-            checks.Add(await ProbeTcpAsync("Redis Cache", "localhost", 6379, ct));
-
-            // 3. SMTP / Mailpit TCP probe
-            var smtpHost = config["Smtp:Host"] ?? "localhost";
-            var smtpPort = int.TryParse(config["Smtp:Port"], out var p) ? p : 1025;
-            checks.Add(await ProbeTcpAsync("SMTP / Mailpit", smtpHost, smtpPort, ct));
-
-            // 4. Piper TTS HTTP probe
-            checks.Add(await ProbeTcpAsync("Piper TTS", "localhost", 5002, ct));
-
-            // 5. Azure OpenAI configuration check
-            var aiEndpoint = config["Ai:AzureOpenAi:Endpoint"] ?? config["AzureOpenAi:Endpoint"];
-            var aiKey = config["Ai:AzureOpenAi:ApiKey"] ?? config["AzureOpenAi:ApiKey"];
-            var hasAzure = !string.IsNullOrWhiteSpace(aiEndpoint) && !string.IsNullOrWhiteSpace(aiKey);
-            checks.Add(new DependencyHealthDto(
-                "Azure OpenAI",
-                hasAzure ? "Healthy" : "Degraded",
-                1,
-                hasAzure ? $"Configured ({config["Ai:AzureOpenAi:Deployment"] ?? "gpt-4.1-nano"})" : "Fallback MockLlmProvider active"));
-
-            var overall = checks.Any(c => c.Status == "Unavailable")
-                ? "Degraded"
-                : checks.Any(c => c.Status == "Degraded")
-                    ? "Degraded"
-                    : "Healthy";
-
-            return Results.Ok(new SystemHealthSnapshotDto(overall, clock.UtcNow, checks));
-        })
+        app.MapGet(HealthRoute, (SystemOperationsReader reader, CancellationToken ct) => reader.GetHealthAsync(ct))
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
-        app.MapGet(StorageRoute, async (
-            IdentityDbContext identityDb,
-            ContentDbContext contentDb,
-            AiDbContext aiDb,
-            IConfiguration configuration,
-            CancellationToken ct) =>
-        {
-            var configuredMedia = configuration["Media:LocalStoragePath"];
-            var mediaDir = string.IsNullOrWhiteSpace(configuredMedia)
-                ? Path.Combine(AppContext.BaseDirectory, "App_Data", "media")
-                : configuredMedia;
-            long mediaBytes = 0;
-            var mediaFiles = 0;
-            if (Directory.Exists(mediaDir))
-            {
-                foreach (var file in Directory.EnumerateFiles(mediaDir, "*", SearchOption.AllDirectories))
-                {
-                    mediaFiles++;
-                    mediaBytes += new FileInfo(file).Length;
-                }
-            }
-
-            var snapshot = new SystemStorageSnapshotDto(
-                mediaBytes,
-                mediaFiles,
-                await identityDb.Users.AsNoTracking().CountAsync(ct),
-                await contentDb.Courses.AsNoTracking().CountAsync(ct),
-                await contentDb.Lessons.AsNoTracking().CountAsync(ct),
-                await aiDb.KnowledgeChunks.AsNoTracking().CountAsync(c => c.IsActive, ct),
-                await identityDb.AuditEntries.AsNoTracking().CountAsync(ct));
-
-            return Results.Ok(snapshot);
-        })
+        app.MapGet(StorageRoute, (SystemOperationsReader reader, CancellationToken ct) => reader.GetStorageAsync(ct))
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
-        app.MapGet(JobsRoute, async (int? limit, SystemOpsHandler handler, CancellationToken ct) =>
-            Results.Ok(await handler.ListJobsAsync(limit ?? 30, ct)))
+        app.MapGet(JobsRoute, async (int? limit, ListSystemJobsCommandHandler handler, CancellationToken ct) =>
+            Results.Ok(await handler.HandleAsync(limit ?? 30, ct)))
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
         app.MapPost(RetryJobRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            SystemOpsHandler handler,
+            RetryJobCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.RetryJobAsync(id, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
+            var outcome = await handler.HandleAsync(id, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
         .WithTags(ApiTags.AdminAnalytics);
 
-        app.MapGet(SettingsRoute, async (SystemOpsHandler handler, CancellationToken ct) =>
-            Results.Ok(await handler.ListSettingsAsync(ct)))
+        app.MapGet(SettingsRoute, async (ListSettingsCommandHandler handler, CancellationToken ct) =>
+            Results.Ok(await handler.HandleAsync(ct)))
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
@@ -174,19 +57,19 @@ public static class AdminSystemOpsEndpoints
             string key,
             UpdateSystemSettingRequest request,
             ICurrentUser currentUser,
-            SystemOpsHandler handler,
+            UpdateSettingCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.UpdateSettingAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
+            var outcome = await handler.HandleAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
         .WithTags(ApiTags.AdminAnalytics);
 
-        app.MapGet(FeatureFlagsRoute, async (SystemOpsHandler handler, CancellationToken ct) =>
-            Results.Ok(await handler.ListFeatureFlagsAsync(ct)))
+        app.MapGet(FeatureFlagsRoute, async (ListFeatureFlagsCommandHandler handler, CancellationToken ct) =>
+            Results.Ok(await handler.HandleAsync(ct)))
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
 
@@ -194,12 +77,12 @@ public static class AdminSystemOpsEndpoints
             string key,
             UpdateFeatureFlagRequest request,
             ICurrentUser currentUser,
-            SystemOpsHandler handler,
+            UpdateFeatureFlagCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.UpdateFeatureFlagAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
+            var outcome = await handler.HandleAsync(key, request, actorId, ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -209,46 +92,10 @@ public static class AdminSystemOpsEndpoints
             string? traceId,
             string? action,
             int? limit,
-            IdentityDbContext identityDb,
+            IIdentityOperations identity,
             CancellationToken ct) =>
         {
-            var query = identityDb.AuditEntries.AsNoTracking().AsQueryable();
-            if (!string.IsNullOrWhiteSpace(traceId))
-            {
-                var trimmedTrace = traceId.Trim();
-                query = query.Where(a => a.TraceId.Contains(trimmedTrace));
-            }
-
-            if (!string.IsNullOrWhiteSpace(action))
-            {
-                var trimmedAction = action.Trim();
-                var matchingActions = Enum.GetValues<LangLab.Identity.Domain.Enums.AuditAction>()
-                    .Where(v => v.ToString().Contains(trimmedAction, StringComparison.OrdinalIgnoreCase))
-                    .ToArray();
-                if (matchingActions.Length == 0)
-                {
-                    return Results.Ok(Array.Empty<SystemAuditEntryDto>());
-                }
-
-                query = query.Where(a => matchingActions.Contains(a.Action));
-            }
-
-            var take = Math.Clamp(limit ?? 50, 1, 200);
-            var rows = await query
-                .OrderByDescending(a => a.CreatedAtUtc)
-                .Take(take)
-                .Select(a => new SystemAuditEntryDto(
-                    a.Id,
-                    a.ActorId,
-                    a.TargetId,
-                    a.Action.ToString(),
-                    a.OldValueJson,
-                    a.NewValueJson,
-                    a.TraceId,
-                    a.CreatedAtUtc))
-                .ToListAsync(ct);
-
-            return Results.Ok(rows);
+            return Results.Ok(await identity.SearchAuditAsync(traceId, action, limit, ct));
         })
         .RequireAuthorization(AuthorizationPolicies.SupportRead)
         .WithTags(ApiTags.AdminAnalytics);
@@ -256,22 +103,4 @@ public static class AdminSystemOpsEndpoints
         return app;
     }
 
-    private static async Task<DependencyHealthDto> ProbeTcpAsync(string name, string host, int port, CancellationToken ct)
-    {
-        var sw = Stopwatch.StartNew();
-        try
-        {
-            using var client = new TcpClient();
-            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeoutCts.CancelAfter(TimeSpan.FromMilliseconds(900));
-            await client.ConnectAsync(host, port, timeoutCts.Token);
-            sw.Stop();
-            return new DependencyHealthDto(name, "Healthy", sw.ElapsedMilliseconds, $"{host}:{port} reachable");
-        }
-        catch (Exception ex)
-        {
-            sw.Stop();
-            return new DependencyHealthDto(name, "Unavailable", sw.ElapsedMilliseconds, $"{host}:{port} unreachable ({ex.GetType().Name})");
-        }
-    }
 }

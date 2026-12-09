@@ -1,4 +1,5 @@
-using LangLab.BuildingBlocks.Application.Privacy;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -120,10 +121,15 @@ public sealed class ContentDataRetentionHandler(ContentDbContext dbContext) : ID
     }
 
     public async Task<UserDeletionResult> DeleteOrAnonymizeUserDataAsync(
+        Guid requestId,
         Guid userId,
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
+        var receipt = await dbContext.Set<DeletionReceipt>().FindAsync([requestId], cancellationToken);
+        if (receipt is not null)
+            return new UserDeletionResult(ModuleName, receipt.RecordsDeleted, receipt.RecordsAnonymized);
+
         var deleted = 0;
 
         var wordReviews = await dbContext.WordReviewEvents.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
@@ -153,11 +159,8 @@ public sealed class ContentDataRetentionHandler(ContentDbContext dbContext) : ID
         var stats = await dbContext.UserLanguageStats.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
         if (stats.Count > 0) { dbContext.UserLanguageStats.RemoveRange(stats); deleted += stats.Count; }
 
-        if (deleted > 0)
-        {
-            await dbContext.SaveChangesAsync(cancellationToken);
-        }
-
+        dbContext.Add(new DeletionReceipt(requestId, deleted, 0));
+        await dbContext.SaveChangesAsync(cancellationToken);
         return new UserDeletionResult(ModuleName, deleted, 0);
     }
 }

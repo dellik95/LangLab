@@ -186,7 +186,7 @@ public sealed class PromptAndSafetyTests
         var repo = new EfAiRepository(db);
         var handler = new AiSafetyReportHandler(repo, new FixedClock(DateTimeOffset.UtcNow));
 
-        var outcome = await handler.SubmitReportAsync(
+        var outcome = await handler.HandleAsync(
             Guid.NewGuid(),
             new SubmitAiReportRequest("translator", "trace-xyz-999", "Incorrect grammar note", "Normalmente desayuno..."));
 

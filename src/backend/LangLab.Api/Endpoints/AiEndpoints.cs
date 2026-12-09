@@ -1,10 +1,10 @@
+using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
-using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
@@ -12,7 +12,6 @@ namespace LangLab.Api.Endpoints;
 public static partial class AiEndpoints
 {
     public const string TranslationsRoute = "/api/ai/translations";
-    public const string TranslateAliasRoute = "/api/ai/translate";
     public const string MyTranslationsRoute = "/api/me/translations";
     public const string MyTranslationByIdRoute = "/api/me/translations/{id:guid}";
     public const string QuotaRoute = "/api/ai/quota";
@@ -76,7 +75,7 @@ public static partial class AiEndpoints
         static async Task<IResult> HandleTranslateAsync(
             TranslateTextRequest request,
             IUserLearningContextReader contextReader,
-            ContextualTranslatorHandler handler,
+            TranslateCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct)
         {
@@ -93,58 +92,64 @@ public static partial class AiEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.TranslateAsync(userId, effectiveRequest, traceId, ct);
+            var outcome = await handler.HandleAsync(userId, effectiveRequest, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         }
 
         group.MapPost(TranslationsRoute, HandleTranslateAsync)
-            .RequireEntitlement(EntitlementKeys.AiTranslator)
             .WithName("CreateAiTranslation")
             .Produces<TranslationResultDto>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status429TooManyRequests);
 
-        group.MapPost(TranslateAliasRoute, HandleTranslateAsync)
-            .RequireEntitlement(EntitlementKeys.AiTranslator)
-            .WithName("TranslateWithAi")
-            .Produces<TranslationResultDto>(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status400BadRequest)
-            .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        group.MapPost(TranslationsRoute + "/batch", async (TranslateTextRequest[] inputs, IUserLearningContextReader context,
+            ResolveTranslationBatchCommandHandler handler, HttpContext http, CancellationToken ct) =>
+        {
+            if (!TranslateTextRequest.IsValidBatch(inputs)) return Results.BadRequest();
+            var owner = http.GetRequiredUserId();
+            if (inputs.Any(x => string.IsNullOrWhiteSpace(x.LevelCode)))
+            {
+                var learner = await context.GetAsync(owner, targetLanguageOverride: null, ct);
+                inputs = inputs.Select(x => string.IsNullOrWhiteSpace(x.LevelCode) ? x with { LevelCode = learner.LevelCode } : x).ToArray();
+            }
+            var results = await handler.HandleAsync(owner, inputs, ApiOutcomeMapper.ResolveTraceId(http), ct);
+            return Results.Ok(results.Select(x => x.Value is TranslationResultDto result
+                ? new TranslationBatchItem(result, null)
+                : new TranslationBatchItem(null, ((DomainFailure)x.Value!).GetCode())));
+        }).WithName("BatchTranslate");
 
         group.MapGet(MyTranslationsRoute, async (
             int? limit,
-            ContextualTranslatorHandler handler,
+            GetTranslationHistoryQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var history = await handler.GetHistoryAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var history = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
             return Results.Ok(history);
         })
-        .RequireEntitlement(EntitlementKeys.AiTranslator)
         .WithName("GetMyTranslations")
         .Produces<IReadOnlyList<TranslationHistoryItemDto>>(StatusCodes.Status200OK);
 
         group.MapDelete(MyTranslationByIdRoute, async (
             Guid id,
-            ContextualTranslatorHandler handler,
+            DeleteHistoryItemCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteHistoryItemAsync(httpContext.GetRequiredUserId(), id, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
-        .RequireEntitlement(EntitlementKeys.AiTranslator)
         .WithName("DeleteMyTranslation")
         .Produces(StatusCodes.Status204NoContent)
         .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapGet(QuotaRoute, async (
             string? agentKey,
-            ContextualTranslatorHandler handler,
+            GetOrCreateAiQuotaCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var quota = await handler.GetQuotaSummaryAsync(
+            var quota = await handler.HandleAsync(
                 httpContext.GetRequiredUserId(),
                 string.IsNullOrWhiteSpace(agentKey) ? AiAgentKeys.Translator : agentKey,
                 ct);
@@ -159,7 +164,7 @@ public static partial class AiEndpoints
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.SubmitReportAsync(httpContext.GetRequiredUserId(), request, ct);
+            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{ReportsRoute}/{dto.Id}", dto));
         })
         .WithName("SubmitAiSafetyReport")

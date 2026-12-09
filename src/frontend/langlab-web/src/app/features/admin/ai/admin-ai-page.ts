@@ -1,3 +1,4 @@
+import { TranslationManagement } from './translation-management';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, effect, inject, resource, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
@@ -32,6 +33,7 @@ import {
 @Component({
   selector: 'll-admin-ai-page',
   imports: [
+    TranslationManagement,
     DatePipe,
     DecimalPipe,
     TranslatePipe,
@@ -69,6 +71,8 @@ import {
         [items]="tabs()"
         [(activeId)]="activeTab"
       />
+
+      @if (activeTab() === 'translations') { <ll-translation-management /> }
 
       <!-- TAB 1: AGENTS & VERSIONS (#97 [AG1]) -->
       @if (activeTab() === 'agents') {
@@ -801,9 +805,10 @@ export class AdminAiPage {
   protected readonly reportsAgentFilter = signal<string>('all');
 
   protected readonly tabs = computed<readonly UiTabItem[]>(() => [
+    { id: 'translations', label: 'Переклади', iconName: 'book-open' },
     { id: 'agents', label: 'Агенти та версії', iconName: 'cpu' },
     { id: 'playground', label: 'Промпти та Playground', iconName: 'sliders' },
-    { id: 'knowledge', label: 'База знань RAG', iconName: 'book-open' },
+    { id: 'knowledge', label: 'База знань', iconName: 'book-open' },
     { id: 'logs', label: 'Логи та витрати', iconName: 'bar-chart' },
     { id: 'reports', label: 'Звіти безпеки', iconName: 'shield' },
   ]);
@@ -860,7 +865,7 @@ export class AdminAiPage {
       this.knowledgeStatsResource.reload();
       this.feedbackTone.set('success');
       this.feedbackMessage.set(
-        `RAG індекс оновлено: уроків ${res.indexedLessons}, чанків ${res.indexedChunks}, архівовано ${res.archivedLessons}.`,
+        `Індекс уроків оновлено: уроків ${res.indexedLessons}, чанків ${res.indexedChunks}, архівовано ${res.archivedLessons}.`,
       );
     } catch {
       this.feedbackTone.set('error');

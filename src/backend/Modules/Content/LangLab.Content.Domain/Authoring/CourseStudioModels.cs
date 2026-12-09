@@ -176,8 +176,6 @@ public sealed record SourceDocumentExtraction(
 /// </summary>
 public sealed partial record CourseBlueprint
 {
-    public const int MaxModules = 10;
-    public const int MaxLessonsPerModule = 12;
 
     public string Title { get; }
     public string Slug { get; }
@@ -228,9 +226,9 @@ public sealed partial record CourseBlueprint
             throw new ArgumentException("Course title must be between 2 and 180 characters.", nameof(title));
         }
 
-        if (modules.Count == 0 || modules.Count > MaxModules)
+        if (modules.Count == 0)
         {
-            throw new ArgumentException($"Course blueprint must contain between 1 and {MaxModules} modules.", nameof(modules));
+            throw new ArgumentException("Course blueprint must contain at least one module.", nameof(modules));
         }
 
         var normalizedLang = string.IsNullOrWhiteSpace(targetLanguage) ? "es" : targetLanguage.Trim().ToLowerInvariant();

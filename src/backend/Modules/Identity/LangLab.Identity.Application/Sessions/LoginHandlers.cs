@@ -1,14 +1,13 @@
+using LangLab.BuildingBlocks.Application.Validation;
+using LangLab.Identity.Application.Security.Mfa;
 using FluentValidation;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Validation;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.Constants;
-using LangLab.Identity.Application.Security;
 using LangLab.Identity.Contracts;
-using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 

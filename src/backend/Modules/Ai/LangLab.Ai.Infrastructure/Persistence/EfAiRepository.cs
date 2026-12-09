@@ -265,16 +265,6 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    public Task<TranslationEntry?> GetTranslationByRequestIdAsync(
-        Guid userId,
-        string requestId,
-        CancellationToken cancellationToken = default)
-    {
-        return dbContext.TranslationEntries
-            .AsNoTracking()
-            .FirstOrDefaultAsync(e => e.UserId == userId && e.RequestId == requestId, cancellationToken);
-    }
-
     public async Task AddTranslationEntryAsync(TranslationEntry entry, CancellationToken cancellationToken = default)
     {
         dbContext.TranslationEntries.Add(entry);

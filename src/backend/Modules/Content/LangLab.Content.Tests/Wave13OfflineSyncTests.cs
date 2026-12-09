@@ -1,5 +1,4 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Application.Offline;
 using LangLab.Content.Domain.Offline;
 using Xunit;
@@ -48,7 +47,8 @@ public sealed class Wave13OfflineSyncTests
     {
         var now = new DateTimeOffset(2026, 12, 6, 15, 0, 0, TimeSpan.Zero);
         var repo = new InMemoryOfflineRepo();
-        var handler = new OfflineSyncHandler(repo, new FakeClock(now));
+        var getCourseManifestQuery = new GetCourseManifestQueryHandler(repo, new FakeClock(now));
+        var syncActionsCommand = new SyncActionsCommandHandler(repo, new FakeClock(now));
         var userId = Guid.CreateVersion7();
         var courseA1 = Guid.CreateVersion7();
         var lessonA1 = Guid.CreateVersion7();
@@ -71,7 +71,7 @@ public sealed class Wave13OfflineSyncTests
         repo.Lessons[lessonB2] = new OfflineLessonCheckInfo(lessonB2, Guid.CreateVersion7(), "B2", true, CurrentRevisionNumber: 1);
 
         // 1. Manifest checksum is deterministic SHA-256 and preserves course metadata
-        var manifest = (OfflineCourseManifestDto)(await handler.GetCourseManifestAsync(userId, courseA1, hasAllLevelsEntitlement: false)).Value!;
+        var manifest = (OfflineCourseManifestDto)(await getCourseManifestQuery.HandleAsync(userId, courseA1, hasAllLevelsEntitlement: false)).Value!;
         Assert.Equal(64, manifest.ChecksumSha256.Length);
         Assert.Equal("Starter Spanish summary", manifest.Summary);
         Assert.Equal("/images/course-cover-spain.jpg", manifest.CoverUrl);
@@ -85,7 +85,7 @@ public sealed class Wave13OfflineSyncTests
             new OfflineSyncActionItem("evt-revoked", lessonB2, "lesson_progress", 50, false, 45, ExpectedRevisionNumber: 1, now),
         ]);
 
-        var res1 = (OfflineSyncBatchResponse)(await handler.SyncActionsAsync(userId, hasAllLevelsEntitlement: false, batch)).Value!;
+        var res1 = (OfflineSyncBatchResponse)(await syncActionsCommand.HandleAsync(userId, hasAllLevelsEntitlement: false, batch)).Value!;
         Assert.Equal(1, res1.AppliedCount);
         Assert.Equal(2, res1.RejectedCount);
         Assert.Equal("Applied", res1.Results[0].Status);
@@ -96,7 +96,7 @@ public sealed class Wave13OfflineSyncTests
         Assert.Equal("handbook-s1", repo.LastSectionId);
 
         // 3. Replaying evt-001 returns Duplicate without mutating progress again
-        var res2 = (OfflineSyncBatchResponse)(await handler.SyncActionsAsync(
+        var res2 = (OfflineSyncBatchResponse)(await syncActionsCommand.HandleAsync(
             userId,
             hasAllLevelsEntitlement: false,
             new OfflineSyncBatchRequest([new OfflineSyncActionItem("evt-001", lessonA1, "lesson_progress", 100, true, 120, 2, now)]))).Value!;

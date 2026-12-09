@@ -1,0 +1,110 @@
+using LangLab.Ai.Application.Retrieval;
+using LangLab.Ai.Application.Workflows;
+using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Entities;
+using LangLab.Ai.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Testcontainers.MsSql;
+using Xunit;
+
+namespace LangLab.Api.Tests;
+
+public sealed class KnowledgeRetrievalTests
+{
+    private sealed class TestVectorIndex : IKnowledgeVectorIndex
+    {
+        public Guid[] Hits { get; set; } = [];
+        public int Queries { get; private set; }
+        public Task EnsureAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct) => Task.CompletedTask;
+        public Task RemoveAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct) => Task.CompletedTask;
+        public Task<IReadOnlyList<Guid>> SearchAsync(string query, string language, bool premium, int limit, CancellationToken ct)
+        {
+            Queries++;
+            return Task.FromResult<IReadOnlyList<Guid>>(Hits);
+        }
+    }
+
+    [Fact]
+    public void CosmosConnectorCanResolveTheConfiguredCollectionWithoutCloudCredentials()
+    {
+        using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        {
+            builder.UseSetting("Knowledge:CosmosEndpoint", "https://cosmos.example.invalid/");
+            builder.UseSetting("Knowledge:EmbeddingDeployment", "text-embedding-3-small");
+            builder.UseSetting("Ai:AzureOpenAI:Endpoint", "https://embedding.example.invalid/");
+        });
+        using var scope = app.Services.CreateScope();
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<IKnowledgeVectorIndex>());
+    }
+
+    [Fact]
+    public async Task KnowledgeRetrieval_FindsExpectedSource_EnforcesVisibility_AndExcludesArchivedRevisions()
+    {
+        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await sql.StartAsync();
+        var vectors = new TestVectorIndex();
+        await using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        {
+            builder.UseSetting("ConnectionStrings:DefaultConnection", sql.GetConnectionString());
+            builder.ConfigureServices(services => services.AddSingleton<IKnowledgeVectorIndex>(vectors));
+        });
+        using var scope = app.Services.CreateScope();
+        var services = scope.ServiceProvider;
+        var db = services.GetRequiredService<AiDbContext>();
+        await db.Database.MigrateAsync();
+        var svc = services.GetRequiredService<KnowledgeRetrievalService>();
+
+        var courseId = Guid.NewGuid();
+        var publicLessonId = Guid.NewGuid();
+        var premiumLessonId = Guid.NewGuid();
+        var revId = Guid.NewGuid();
+
+        await svc.UpsertLessonAsync(new KnowledgeIndexDocument(
+            courseId, publicLessonId, revId, "es", "uk", "A1", "Public",
+            "Ser vs Estar Basics",
+            "Use ser for permanent identity and professions. Use estar for location and temporary emotions like estoy cansado."));
+
+        await svc.UpsertLessonAsync(new KnowledgeIndexDocument(
+            courseId, premiumLessonId, Guid.NewGuid(), "es", "uk", "B2", "Premium",
+            "Subjunctive Advanced Triggers",
+            "El subjuntivo is triggered by doubt, wishes, and emotions such as espero que vengas."));
+
+        // Free user finds public Ser vs Estar with exact revisionId, does NOT see Premium subjunctive
+        var hitsFree = await svc.SearchAsync("ser estar location", "es", includePremium: false);
+        Assert.Single(hitsFree);
+        Assert.Equal(publicLessonId, hitsFree[0].LessonId);
+        Assert.Equal(revId, hitsFree[0].RevisionId);
+
+        var hitsFreeSubj = await svc.SearchAsync("subjuntivo espero", "es", includePremium: false);
+        Assert.Empty(hitsFreeSubj);
+
+        // Premium user sees Premium chunk
+        var hitsPremSubj = await svc.SearchAsync("subjuntivo espero", "es", includePremium: true);
+        Assert.Single(hitsPremSubj);
+
+        var coordinator = services.GetRequiredService<AgentWorkflowCoordinator>();
+        var result = await coordinator.ExecuteExplainAndPracticeAsync(Guid.NewGuid(), false,
+            new("ser estar location", "es", "en", "A1"), "test", default, allowGeneration: false);
+        var search = Assert.IsType<ExplainAndPracticeWorkflowResponse>(result.Value);
+        Assert.Equal("SearchOnly", search.Status);
+        Assert.Single(search.CitedSources);
+        Assert.Equal(0, search.TotalTokensUsed);
+        Assert.Empty(search.Steps);
+        Assert.Equal(0, vectors.Queries);
+        Assert.False(await db.AgentWorkflowRuns.AnyAsync());
+
+        vectors.Hits = [hitsPremSubj[0].ChunkId, hitsFree[0].ChunkId];
+        var scoped = await svc.SearchAsync("unrelated", "es", false, useVectors: true);
+        Assert.Equal(publicLessonId, Assert.Single(scoped).LessonId);
+        Assert.Equal(1, vectors.Queries);
+
+        // Archiving lesson immediately excludes it from search (#56 [X07])
+        await svc.ArchiveLessonAsync(publicLessonId);
+        var hitsAfterArchive = await svc.SearchAsync("ser estar location", "es", includePremium: true);
+        Assert.Empty(hitsAfterArchive);
+        Assert.Empty(await svc.SearchAsync("ser estar location", "es", false, useVectors: true));
+    }
+}

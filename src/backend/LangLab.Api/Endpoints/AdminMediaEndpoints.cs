@@ -20,10 +20,10 @@ public static class AdminMediaEndpoints
             string? language,
             int? page,
             int? pageSize,
-            MediaLibraryHandler handler,
+            SearchMediaQueryHandler handler,
             CancellationToken ct) =>
         {
-            var result = await handler.QueryAsync(search, kind, language, page ?? 1, pageSize ?? 24, ct);
+            var result = await handler.HandleAsync(search, kind, language, page ?? 1, pageSize ?? 24, ct);
             return Results.Ok(result);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -34,32 +34,20 @@ public static class AdminMediaEndpoints
         app.MapPost(AdminMediaRoute, async (
             HttpRequest request,
             ICurrentUser currentUser,
-            MediaLibraryHandler handler,
+            UploadMediaCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            if (!request.HasFormContentType)
-            {
-                return Results.BadRequest(new { detail = "Multipart form data with 'file' field is required." });
-            }
-
-            var form = await request.ReadFormAsync(ct);
-            var file = form.Files.GetFile("file") ?? form.Files.FirstOrDefault();
-            if (file is null || file.Length == 0)
-            {
-                return Results.BadRequest(new { detail = "A non-empty file is required." });
-            }
-
-            if (file.Length > MagicByteMediaScanner.MaxFileSizeBytes)
-            {
-                return Results.BadRequest(new { detail = "File exceeds maximum 10 MB limit." });
-            }
+            var (upload, error) = await MultipartUpload.ReadAsync(request, isMedia: true, ct);
+            if (upload is null) return Results.BadRequest(new { detail = error });
+            var file = upload.File;
+            var form = upload.Fields;
 
             using var ms = new MemoryStream((int)file.Length);
             await file.CopyToAsync(ms, ct);
 
-            var outcome = await handler.UploadAsync(
+            var outcome = await handler.HandleAsync(
                 ms.ToArray(),
                 file.FileName,
                 file.ContentType,
@@ -81,11 +69,11 @@ public static class AdminMediaEndpoints
         app.MapPatch(AdminMediaByIdRoute, async (
             Guid id,
             UpdateMediaMetadataRequest request,
-            MediaLibraryHandler handler,
+            UpdateMediaMetadataCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UpdateMetadataAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -94,11 +82,11 @@ public static class AdminMediaEndpoints
 
         app.MapDelete(AdminMediaByIdRoute, async (
             Guid id,
-            MediaLibraryHandler handler,
+            DeleteMediaCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -107,11 +95,11 @@ public static class AdminMediaEndpoints
 
         app.MapGet(PublicMediaRoute, async (
             Guid id,
-            MediaLibraryHandler handler,
+            OpenMediaStreamQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.OpenStreamAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, payload =>
             {
                 httpContext.Response.Headers.CacheControl = "public, max-age=86400";

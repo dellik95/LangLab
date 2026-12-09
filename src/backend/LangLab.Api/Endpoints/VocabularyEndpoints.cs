@@ -1,14 +1,16 @@
-using LangLab.Ai.Application.Translation;
-using LangLab.Ai.Contracts;
+using LangLab.Content.Application.Vocabulary.LearningPaths;
+using LangLab.Content.Application.Vocabulary.Lexemes;
+using LangLab.Content.Application.Vocabulary.Lookup;
+using LangLab.Content.Application.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Vocabulary.Reviews;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
-using LangLab.Api.Speech;
+using LangLab.Content.Application.Speech;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Progress;
-using LangLab.Content.Application.Vocabulary;
 using LangLab.Identity.Contracts;
-using Microsoft.Extensions.Caching.Memory;
+using LangLab.BuildingBlocks.Domain.Outcomes;
 
 namespace LangLab.Api.Endpoints;
 
@@ -39,7 +41,7 @@ public static class VocabularyEndpoints
         app.MapPost(EnrollmentsRoute, async (
             EnrollCourseRequest request,
             ICurrentUser currentUser,
-            LearningPathHandler handler,
+            EnrollInCourseCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -48,7 +50,7 @@ public static class VocabularyEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.EnrollAsync(userId, request.CourseId, ct);
+            var outcome = await handler.HandleAsync(userId, request.CourseId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -62,7 +64,7 @@ public static class VocabularyEndpoints
             string? courseSlug,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            LearningPathHandler handler,
+            GetLearningPathQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -71,7 +73,7 @@ public static class VocabularyEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var dto = await handler.GetLearningPathAsync(userId, context.ActiveTargetLanguage, courseSlug, ct);
+            var dto = await handler.HandleAsync(userId, context.ActiveTargetLanguage, courseSlug, ct);
             return Results.Ok(dto);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -82,7 +84,7 @@ public static class VocabularyEndpoints
         app.MapGet(CoursePathRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            LearningPathHandler handler,
+            GetCoursePathQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -91,7 +93,7 @@ public static class VocabularyEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.GetCoursePathAsync(userId, id, ct);
+            var outcome = await handler.HandleAsync(userId, id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -103,12 +105,12 @@ public static class VocabularyEndpoints
         app.MapGet(LessonVocabularyRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            LearningPathHandler handler,
+            GetLessonVocabularyQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             var locale = ResolveLocale(httpContext);
-            var outcome = await handler.GetLessonVocabularyAsync(id, currentUser.UserId, locale, ct);
+            var outcome = await handler.HandleAsync(id, currentUser.UserId, locale, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -122,7 +124,7 @@ public static class VocabularyEndpoints
             string? q,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            VocabularyHandler handler,
+            GetCuratedLexemesQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -133,7 +135,7 @@ public static class VocabularyEndpoints
 
             var context = await contextReader.GetAsync(userId, language, ct);
             var locale = ResolveLocale(httpContext);
-            var list = await handler.GetCuratedLexemesAsync(userId, context.ActiveTargetLanguage, locale, q, ct);
+            var list = await handler.HandleAsync(userId, context.ActiveTargetLanguage, locale, q, ct);
             return Results.Ok(list);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -143,17 +145,10 @@ public static class VocabularyEndpoints
 
         // --- Tap-to-Translate & Save Instant Lexeme Lookup (#122 [UX01]) ---
 
-        app.MapGet(LexemeLookupRoute, async (
-            string? language,
-            string? term,
-            string? context,
-            Guid? lessonId,
-            string? locale,
+        app.MapPost(LexemeLookupRoute, async (
+            LookupRequest request,
             ICurrentUser currentUser,
-            IUserLearningContextReader contextReader,
-            VocabularyHandler vocabHandler,
-            ContextualTranslatorHandler aiTranslator,
-            IMemoryCache memoryCache,
+            LexemeLookupHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -162,107 +157,12 @@ public static class VocabularyEndpoints
                 return Results.Unauthorized();
             }
 
-            var cleanedTerm = (term ?? string.Empty).Trim();
-            if (string.IsNullOrWhiteSpace(cleanedTerm) || cleanedTerm.Length > 160)
-            {
-                return Results.BadRequest(new { error = "A valid term (1-160 chars) is required." });
-            }
+            httpContext.Response.Headers.CacheControl = "private, no-store";
+            var outcome = await handler.HandleAsync(userId, request, ResolveLocale(httpContext), ApiOutcomeMapper.ResolveTraceId(httpContext), ct);
+            if (outcome.Value is DomainFailure { Value: ValidationFailure { Code: LookupRequest.InvalidTermCode } invalid })
+                return Results.BadRequest(new { error = invalid.Message });
 
-            var userContext = await contextReader.GetAsync(userId, language, ct);
-            var targetLang = userContext.ActiveTargetLanguage;
-            var instructionLocale = !string.IsNullOrWhiteSpace(locale) && (locale.Equals("uk", StringComparison.OrdinalIgnoreCase) || locale.Equals("en", StringComparison.OrdinalIgnoreCase))
-                ? locale.Trim().ToLowerInvariant()
-                : ResolveLocale(httpContext);
-
-            // 1. Instant local Lexeme / LessonLexeme / Personal Dictionary lookup (<100ms)
-            var localHit = await vocabHandler.LookupLexemeAsync(
-                userId,
-                targetLang,
-                cleanedTerm,
-                instructionLocale,
-                lessonId,
-                context,
-                ct);
-
-            if (localHit is not null)
-            {
-                return Results.Ok(localHit);
-            }
-
-            // 2. Server cache check for prior AI contextual lookup
-            var normalizedContextKey = (context ?? string.Empty).Trim();
-            if (normalizedContextKey.Length > 140)
-            {
-                normalizedContextKey = normalizedContextKey[..140];
-            }
-            var cacheKey = $"lexeme-lookup:{targetLang}:{instructionLocale}:{cleanedTerm.ToLowerInvariant()}:{normalizedContextKey.ToLowerInvariant()}";
-
-            if (memoryCache.TryGetValue<LexemeLookupDto>(cacheKey, out var cached) && cached is not null)
-            {
-                var savedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, cleanedTerm, ct);
-                return Results.Ok(cached with
-                {
-                    Source = "AiCached",
-                    SavedUserWordId = savedId
-                });
-            }
-
-            // 3. Contextual AI Translator fallback (#39) + 24h server cache
-            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var aiOutcome = await aiTranslator.TranslateAsync(
-                userId,
-                new TranslateTextRequest(
-                    SourceLanguage: targetLang,
-                    TargetLanguage: instructionLocale,
-                    Text: cleanedTerm,
-                    LevelCode: "A1",
-                    Context: string.IsNullOrWhiteSpace(context) ? null : context.Trim(),
-                    InstructionLocale: instructionLocale,
-                    RequestId: $"lookup-{targetLang}-{instructionLocale}-{cleanedTerm.ToLowerInvariant()}-{Guid.NewGuid():N}"),
-                traceId,
-                ct);
-
-            if (aiOutcome.Value is TranslationResultDto aiResult)
-            {
-                var firstBreakdown = aiResult.GrammarBreakdown.FirstOrDefault();
-                var isMultiWordPhrase = cleanedTerm.Contains(' ', StringComparison.Ordinal);
-                var resolvedLemma = isMultiWordPhrase
-                    ? cleanedTerm
-                    : (!string.IsNullOrWhiteSpace(firstBreakdown?.Term) ? firstBreakdown.Term : cleanedTerm);
-                var savedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, resolvedLemma, ct);
-                var dto = new LexemeLookupDto(
-                    Term: cleanedTerm,
-                    Lemma: resolvedLemma,
-                    TargetLanguage: targetLang,
-                    Translation: aiResult.Translation,
-                    PartOfSpeech: isMultiWordPhrase ? "phrase" : "word",
-                    LevelCode: aiResult.LevelCode,
-                    PronunciationIpa: null,
-                    GrammarNote: firstBreakdown?.GrammarNote ?? aiResult.Explanation,
-                    ContextExample: !string.IsNullOrWhiteSpace(context) ? context.Trim() : aiResult.Examples.FirstOrDefault() ?? cleanedTerm,
-                    Source: "AiLive",
-                    LexemeId: null,
-                    SavedUserWordId: savedId);
-
-                memoryCache.Set(cacheKey, dto with { SavedUserWordId = null }, TimeSpan.FromHours(24));
-                return Results.Ok(dto);
-            }
-
-            // Graceful fallback when AI quota is exhausted
-            var fallbackSavedId = await vocabHandler.FindSavedUserWordIdAsync(userId, targetLang, cleanedTerm, ct);
-            return Results.Ok(new LexemeLookupDto(
-                Term: cleanedTerm,
-                Lemma: cleanedTerm,
-                TargetLanguage: targetLang,
-                Translation: cleanedTerm,
-                PartOfSpeech: cleanedTerm.Contains(' ', StringComparison.Ordinal) ? "phrase" : "word",
-                LevelCode: "A1",
-                PronunciationIpa: null,
-                GrammarNote: null,
-                ContextExample: !string.IsNullOrWhiteSpace(context) ? context.Trim() : cleanedTerm,
-                Source: "Fallback",
-                LexemeId: null,
-                SavedUserWordId: fallbackSavedId));
+            return outcome.ToHttpResult(httpContext, dto => Results.Ok(dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .RequireEntitlement(EntitlementKeys.VocabTapTranslate)
@@ -283,7 +183,7 @@ public static class VocabularyEndpoints
             bool? favoritesOnly,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            VocabularyHandler handler,
+            GetDictionaryQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -292,7 +192,7 @@ public static class VocabularyEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var response = await handler.GetDictionaryAsync(
+            var response = await handler.HandleAsync(
                 userId,
                 context.ActiveTargetLanguage,
                 q,
@@ -312,7 +212,7 @@ public static class VocabularyEndpoints
             SaveUserWordRequest request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            VocabularyHandler handler,
+            SaveWordCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -323,7 +223,7 @@ public static class VocabularyEndpoints
 
             var context = await contextReader.GetAsync(userId, request.TargetLanguage, ct);
             var locale = ResolveLocale(httpContext);
-            var outcome = await handler.SaveWordAsync(userId, request, context.ActiveTargetLanguage, locale, ct);
+            var outcome = await handler.HandleAsync(userId, request, context.ActiveTargetLanguage, locale, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/me/words/{dto.Id}", dto));
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -336,7 +236,7 @@ public static class VocabularyEndpoints
             string? language,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            VocabularyHandler handler,
+            ImportStarterPackCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -347,7 +247,7 @@ public static class VocabularyEndpoints
 
             var context = await contextReader.GetAsync(userId, language, ct);
             var locale = ResolveLocale(httpContext);
-            var added = await handler.ImportStarterPackAsync(userId, context.ActiveTargetLanguage, locale, limit: 10, ct);
+            var added = await handler.HandleAsync(userId, context.ActiveTargetLanguage, locale, limit: 10, ct);
             return Results.Ok(new { added });
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -358,7 +258,7 @@ public static class VocabularyEndpoints
             Guid id,
             PatchUserWordRequest request,
             ICurrentUser currentUser,
-            VocabularyHandler handler,
+            PatchWordCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -367,7 +267,7 @@ public static class VocabularyEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.PatchWordAsync(userId, id, request, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -380,7 +280,7 @@ public static class VocabularyEndpoints
         app.MapDelete(MyWordByIdRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            VocabularyHandler handler,
+            DeleteWordCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -389,7 +289,7 @@ public static class VocabularyEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.DeleteWordAsync(userId, id, ct);
+            var outcome = await handler.HandleAsync(userId, id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -406,7 +306,7 @@ public static class VocabularyEndpoints
             int? limit,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            VocabularyHandler handler,
+            GetDueReviewsQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -415,7 +315,7 @@ public static class VocabularyEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var queue = await handler.GetDueReviewsAsync(userId, context.ActiveTargetLanguage, limit, ct);
+            var queue = await handler.HandleAsync(userId, context.ActiveTargetLanguage, limit, ct);
             return Results.Ok(queue);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -429,7 +329,7 @@ public static class VocabularyEndpoints
             Guid id,
             RateReviewCardRequest request,
             ICurrentUser currentUser,
-            VocabularyHandler handler,
+            RateCardCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -438,7 +338,7 @@ public static class VocabularyEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.RateCardAsync(userId, id, request, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -454,7 +354,7 @@ public static class VocabularyEndpoints
             CompleteSrsSessionRequest request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            VocabularyHandler handler,
+            CompleteSrsSessionCommandHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -464,7 +364,7 @@ public static class VocabularyEndpoints
 
             var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var result = await handler.CompleteSrsSessionAsync(userId, request, prefs, ct);
+            var result = await handler.HandleAsync(userId, request, prefs, ct);
             return Results.Ok(result);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -479,10 +379,10 @@ public static class VocabularyEndpoints
         app.MapGet(AdminLexemesRoute, async (
             string? language,
             string? q,
-            VocabularyHandler handler,
+            SearchAdminLexemesQueryHandler handler,
             CancellationToken ct) =>
         {
-            var items = await handler.SearchAdminLexemesAsync(language ?? "es", q, ct);
+            var items = await handler.HandleAsync(language ?? "es", q, ct);
             return Results.Ok(items);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -492,12 +392,12 @@ public static class VocabularyEndpoints
 
         app.MapPost(AdminLexemesRoute, async (
             CreateAdminLexemeRequest request,
-            VocabularyHandler handler,
+            CreateAdminLexemeCommandHandler handler,
             SpeechSynthesisService speechService,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CreateAdminLexemeAsync(request, ct);
+            var outcome = await handler.HandleAsync(request, ct);
             if (outcome.Value is AdminLexemeDto created)
             {
                 // Pre-cache TTS audio for newly created lexeme (zero-quota, content-hashed)
@@ -514,11 +414,11 @@ public static class VocabularyEndpoints
 
         app.MapGet(AdminLessonLexemesRoute, async (
             Guid id,
-            VocabularyHandler handler,
+            GetAdminLessonLexemesQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetAdminLessonLexemesAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)
@@ -529,11 +429,11 @@ public static class VocabularyEndpoints
         app.MapPut(AdminLessonLexemesRoute, async (
             Guid id,
             ReplaceLessonLexemesRequest request,
-            VocabularyHandler handler,
+            ReplaceAdminLessonLexemesCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.ReplaceAdminLessonLexemesAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.AdminOnly)

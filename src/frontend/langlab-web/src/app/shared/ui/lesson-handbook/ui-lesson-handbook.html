@@ -1,6 +1,6 @@
-<article class="space-y-7">
+<article class="min-w-0 space-y-7 [overflow-wrap:anywhere]">
   <!-- 1. Illustrated Hero Banner (1-to-1 with Lección de español_ Verbos reflexivos-1.webp) -->
-  <header class="rounded-3xl border border-[var(--color-border)] bg-gradient-to-br from-[var(--color-pastel-lavender)] via-[var(--color-surface-card)] to-[var(--color-surface-card)] p-5 sm:p-7 shadow-xs space-y-5">
+  <header class="rounded-3xl border border-[var(--color-border)] bg-gradient-to-br from-[var(--color-pastel-lavender)] via-[var(--color-surface-card)] to-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-xs space-y-5">
     <div class="flex flex-col md:flex-row md:items-center gap-6">
       <div class="relative shrink-0 overflow-hidden rounded-2xl w-full md:w-52 h-40 shadow-sm border border-[var(--color-border)]">
         <img
@@ -137,10 +137,10 @@
   @for (sec of handbook().sections; track sec.id; let secIndex = $index) {
     <section
       [id]="'handbook-' + sec.id"
-      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-5"
     >
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="flex items-start gap-3.5 min-w-0 flex-1">
+      <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div class="flex items-start gap-2.5 min-w-0 sm:flex-1 sm:gap-3.5">
           <span
             class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold"
             [class.bg-[var(--color-success-soft)]]="isSectionCompleted(sec.id)"
@@ -151,7 +151,7 @@
             {{ isSectionCompleted(sec.id) ? '✓' : secIndex + 1 }}
           </span>
           <div class="space-y-1 min-w-0">
-            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+            <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
               {{ sec.title }}
             </h2>
             @if (sec.description) {
@@ -438,30 +438,30 @@
                           <tr class="hover:bg-[var(--color-surface-canvas)]/60">
                             @for (cell of row; track $index; let cIdx = $index) {
                               <td class="px-4 py-2.5 align-middle" [class.font-bold]="cIdx === 0" [class.text-[var(--color-primary)]]="cIdx === 0">
-                                @if (isTargetLanguageCell(cell, tbl, cIdx)) {
+                                @if (readingText(cell, tbl, cIdx); as term) {
                                   <div class="flex items-center justify-between gap-2">
-                                    <ll-interactive-text
-                                      [text]="cell"
+                                    <span><ll-interactive-text
+                                      [text]="term"
                                       [targetLanguage]="targetLanguage()"
                                       [lessonId]="lessonId()"
-                                    />
+                                    />{{ cell.slice(cell.indexOf(term) + term.length) }}</span>
                                     @if (speechSupported()) {
                                       <button
                                         type="button"
-                                        (click)="speak(cell)"
-                                        [attr.aria-pressed]="isSpeaking(cell)"
-                                        [attr.aria-label]="isSpeaking(cell) ? ('lesson.stopAudio' | t) : (('lesson.listen' | t) + ': ' + cell)"
+                                        (click)="speak(term)"
+                                        [attr.aria-pressed]="isSpeaking(term)"
+                                        [attr.aria-label]="isSpeaking(term) ? ('lesson.stopAudio' | t) : (('lesson.listen' | t) + ': ' + term)"
                                         class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer"
-                                        [class.border-[var(--color-danger)]/50]="isSpeaking(cell)"
-                                        [class.bg-[var(--color-danger-soft)]]="isSpeaking(cell)"
-                                        [class.text-[var(--color-danger)]]="isSpeaking(cell)"
-                                        [class.border-[var(--color-border)]]="!isSpeaking(cell)"
-                                        [class.bg-[var(--color-surface-canvas)]]="!isSpeaking(cell)"
-                                        [class.text-[var(--color-text-secondary)]]="!isSpeaking(cell)"
-                                        [class.hover:bg-[var(--color-primary-soft)]]="!isSpeaking(cell)"
-                                        [class.hover:text-[var(--color-primary)]]="!isSpeaking(cell)"
+                                        [class.border-[var(--color-danger)]/50]="isSpeaking(term)"
+                                        [class.bg-[var(--color-danger-soft)]]="isSpeaking(term)"
+                                        [class.text-[var(--color-danger)]]="isSpeaking(term)"
+                                        [class.border-[var(--color-border)]]="!isSpeaking(term)"
+                                        [class.bg-[var(--color-surface-canvas)]]="!isSpeaking(term)"
+                                        [class.text-[var(--color-text-secondary)]]="!isSpeaking(term)"
+                                        [class.hover:bg-[var(--color-primary-soft)]]="!isSpeaking(term)"
+                                        [class.hover:text-[var(--color-primary)]]="!isSpeaking(term)"
                                       >
-                                        <ll-icon [name]="isSpeaking(cell) ? 'square' : 'volume'" [size]="13" />
+                                        <ll-icon [name]="isSpeaking(term) ? 'square' : 'volume'" [size]="13" />
                                       </button>
                                     }
                                   </div>
@@ -563,12 +563,12 @@
   @if (flashcards().length > 0) {
     <section
       id="handbook-flashcards"
-      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-5"
     >
       <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-lg" aria-hidden="true">🃏</span>
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-lg" aria-hidden="true">🃏</span>
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+          <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
             {{ 'lesson.flashcardsTitle' | t }}
           </h2>
           <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
@@ -593,12 +593,12 @@
   @if (hasGames()) {
     <section
       id="handbook-games"
-      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-6"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-6"
     >
       <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-pastel-sky)] text-lg" aria-hidden="true">🎮</span>
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-pastel-sky)] text-lg" aria-hidden="true">🎮</span>
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+          <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
             {{ 'lesson.gamesSectionTitle' | t }}
           </h2>
           <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
@@ -609,7 +609,7 @@
 
       <div class="space-y-6">
         @if (matchPairs().length >= 3) {
-          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 sm:p-5 space-y-3">
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-extrabold text-[var(--color-text-primary)]">
                 🔗 {{ 'lesson.matchGameTitle' | t }}
@@ -629,7 +629,7 @@
         }
 
         @if (sentenceBuilderItems().length > 0) {
-          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 sm:p-5 space-y-3">
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-extrabold text-[var(--color-text-primary)]">
                 🧩 {{ 'lesson.sentenceBuilderTitle' | t }}
@@ -655,13 +655,13 @@
     @if (handbook().practice; as practice) {
       <section
         id="handbook-practice"
-        class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5"
+        class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-5"
       >
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-border)] pb-4">
           <div class="flex items-center gap-3">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-lg" aria-hidden="true">✏️</span>
+            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-lg" aria-hidden="true">✏️</span>
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+              <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
                 {{ 'lesson.practiceSectionTitle' | t }}
               </h2>
               <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
@@ -888,13 +888,13 @@
   @if (handbook().quiz.length > 0) {
     <section
       id="handbook-quiz"
-      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-6"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-6"
     >
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] pb-4">
         <div class="flex items-center gap-3">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-warm-soft)] text-lg" aria-hidden="true">✅</span>
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent-warm-soft)] text-lg" aria-hidden="true">✅</span>
           <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+            <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
               {{ 'lesson.quizSectionTitle' | t }}
             </h2>
             <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
@@ -917,7 +917,7 @@
 
       <div class="space-y-4">
         @for (q of handbook().quiz; track $index; let qIdx = $index) {
-          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 sm:p-5 space-y-3">
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 sm:p-5 space-y-3">
             <p class="font-bold text-sm sm:text-base text-[var(--color-text-primary)]">
               {{ qIdx + 1 }}. {{ q.prompt }}
             </p>
@@ -965,7 +965,7 @@
 
   <!-- 8. Review Checklists -->
   @if (handbook().reviewLists.length > 0) {
-    <section id="handbook-review" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5">
+    <section id="handbook-review" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-5">
       <h2 class="text-xl font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
         <ll-icon name="file-text" [size]="20" class="text-[var(--color-primary)]" />
         <span>{{ 'lesson.reviewChecklistsTitle' | t }}</span>
@@ -1019,14 +1019,14 @@
   @if (handbook().mission; as mission) {
     <section
       id="handbook-mission"
-      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-7 shadow-2xs space-y-5"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-5"
     >
       <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-pastel-mint)] text-[var(--color-success)]" aria-hidden="true">
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-pastel-mint)] text-[var(--color-success)]" aria-hidden="true">
           <ll-icon name="rocket" [size]="20" />
         </span>
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+          <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
             {{ mission.title || ('lesson.missionSectionTitle' | t) }}
           </h2>
           <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
@@ -1083,7 +1083,7 @@
           [ariaLabel]="'lesson.progressLabel' | t"
         />
         <div class="space-y-1.5">
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+          <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
             {{ (isCompleted() ? 'lesson.completedBannerTitle' : 'lesson.finishBannerTitle') | t }}
           </h2>
           <p class="text-sm text-[var(--color-text-secondary)]">

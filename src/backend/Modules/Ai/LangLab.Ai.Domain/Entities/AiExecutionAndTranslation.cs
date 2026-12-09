@@ -87,6 +87,66 @@ public sealed class TranslationEntry : Entity<Guid>
     public string TraceId { get; private set; } = string.Empty;
     public DateTimeOffset CreatedAtUtc { get; private set; }
 
+    public string? IdentityKey { get; private set; }
+    public string ContentType { get; private set; } = "";
+    public string Context { get; private set; } = "";
+    public string Provider { get; private set; } = "";
+    public string Model { get; private set; } = "";
+    public string PromptVersion { get; private set; } = "";
+    public DateTimeOffset? UpdatedAtUtc { get; private set; }
+    public bool IsManual { get; private set; }
+    public Guid Revision { get; private set; }
+
+    public void SetOrigin(string identity, string context, string provider, string model, string promptVersion)
+    {
+        ContentType = SourceText.Contains('\n') ? "block"
+            : SourceText.EndsWith('.') || SourceText.EndsWith('?') || SourceText.EndsWith('!') ? "sentence"
+            : SourceText.Any(char.IsWhiteSpace) ? "phrase" : "word";
+        IdentityKey = identity;
+        Context = context;
+        Provider = provider;
+        Model = model;
+        PromptVersion = promptVersion;
+        Revision = Guid.NewGuid();
+        UpdatedAtUtc = CreatedAtUtc;
+    }
+
+    public decimal GenerationCostUsd { get; private set; }
+
+    public void SetCost(decimal usd) => GenerationCostUsd = usd;
+
+    public string ChangeHistoryJson { get; private set; } = "[]";
+
+    public void RecordRevision(Guid actor, DateTimeOffset now)
+    {
+        var history = System.Text.Json.Nodes.JsonNode.Parse(ChangeHistoryJson)!.AsArray();
+        history.Add(System.Text.Json.JsonSerializer.SerializeToNode(new { actor, at = now, text = TranslatedText, Provider, Model, IsManual }));
+        ChangeHistoryJson = history.ToJsonString();
+    }
+
+    public void Replace(TranslationEntry candidate, DateTimeOffset now)
+    {
+        TranslatedText = candidate.TranslatedText;
+        ExplanationJson = candidate.ExplanationJson;
+        GenerationCostUsd = candidate.GenerationCostUsd;
+        Provider = candidate.Provider;
+        Model = candidate.Model;
+        PromptVersion = candidate.PromptVersion;
+        TraceId = candidate.TraceId;
+        IsManual = false;
+        Revision = Guid.NewGuid();
+        UpdatedAtUtc = now;
+    }
+
+    public void Edit(string translation, DateTimeOffset now)
+    {
+        TranslatedText = translation.Trim();
+        ExplanationJson = "{}";
+        IsManual = true;
+        Revision = Guid.NewGuid();
+        UpdatedAtUtc = now;
+    }
+
     private TranslationEntry() { }
 
     public static TranslationEntry Create(

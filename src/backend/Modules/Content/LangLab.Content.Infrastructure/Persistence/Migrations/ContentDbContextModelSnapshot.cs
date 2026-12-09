@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207075756_AddCourseProgram";
+    public override string LastMigrationId => "20261208215442_CoverAnalyticsReportQueries";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -86,6 +86,23 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("MessageId", "HandlerName");
 
                 b.ToTable("ProcessedMessages", "content");
+            });
+
+        modelBuilder.Entity("LangLab.BuildingBlocks.Infrastructure.Persistence.DeletionReceipt", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("RecordsAnonymized")
+                    .HasColumnType("int");
+
+                b.Property<int>("RecordsDeleted")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.ToTable("DeletionReceipts", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Authoring.CustomBlockTemplate", b =>
@@ -778,6 +795,10 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                var index = b.HasIndex("Status", "CompletedAtUtc");
+
+                SqlServerIndexBuilderExtensions.IncludeProperties(index, new[] { "TargetLanguage", "ScorePercent" });
+
                 b.HasIndex("UserId", "TargetLanguage", "Status", "LastActivityAtUtc");
 
                 b.ToTable("ExerciseSessions", "content");
@@ -1189,6 +1210,10 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.HasIndex("LessonId");
+
+                var index = b.HasIndex("OccurredAtUtc");
+
+                SqlServerIndexBuilderExtensions.IncludeProperties(index, new[] { "TargetLanguage", "UserId", "Kind" });
 
                 b.HasIndex("UserId", "TargetLanguage", "LocalDate");
 
@@ -1646,7 +1671,6 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("LangLab.Content.Domain.Entities.PlacementAnswer", b =>
             {
                 b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<DateTimeOffset>("AnsweredAtUtc")
@@ -1667,6 +1691,10 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(64)
                     .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("ResponseText")
+                    .HasMaxLength(1200)
+                    .HasColumnType("nvarchar(1200)");
 
                 b.Property<int>("SelectedOptionIndex")
                     .HasColumnType("int");
@@ -1689,6 +1717,9 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("AssessmentRetries")
+                    .HasColumnType("int");
 
                 b.Property<string>("BreakdownJson")
                     .IsRequired()
@@ -1747,6 +1778,9 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<Guid>("UserId")
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<bool>("UsesMixedTest")
+                    .HasColumnType("bit");
 
                 b.HasKey("Id");
 

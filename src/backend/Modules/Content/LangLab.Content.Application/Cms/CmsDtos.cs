@@ -13,7 +13,9 @@ public sealed record SaveLessonBlocksRequest(
     string? ExamplesText,
     string? ContentJson,
     string? ChangeSummary,
-    bool? IsDemoPreview = null);
+    bool? IsDemoPreview = null,
+    PublicationStatus? Status = null,
+    int? ExpectedVersion = null);
 
 public sealed record ReviewDecisionRequest(string? Comment);
 

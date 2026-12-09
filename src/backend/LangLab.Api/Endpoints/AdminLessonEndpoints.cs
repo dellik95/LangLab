@@ -27,11 +27,11 @@ public static class AdminLessonEndpoints
         app.MapPost(ModuleLessonsRoute, async (
             Guid moduleId,
             CreateLessonRequest request,
-            AdminLessonsHandler handler,
+            CreateAdminLessonCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.CreateAsync(moduleId, request, ct);
+            var outcome = await handler.HandleAsync(moduleId, request, ct);
             return outcome.ToHttpResult(httpContext, created => Results.Created($"/api/admin/lessons/{created.Id}", created));
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -45,11 +45,11 @@ public static class AdminLessonEndpoints
         app.MapPut(LessonByIdRoute, async (
             Guid id,
             UpdateLessonRequest request,
-            AdminLessonsHandler handler,
+            UpdateAdminLessonCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.UpdateAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -62,11 +62,11 @@ public static class AdminLessonEndpoints
 
         app.MapDelete(LessonByIdRoute, async (
             Guid id,
-            AdminLessonsHandler handler,
+            DeleteAdminLessonCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.DeleteAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.NoContent);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -77,11 +77,11 @@ public static class AdminLessonEndpoints
 
         app.MapGet(LessonPreviewRoute, async (
             Guid id,
-            AdminLessonsHandler handler,
+            GetAdminLessonPreviewQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetPreviewAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -94,11 +94,11 @@ public static class AdminLessonEndpoints
         app.MapPut(ModuleLessonsReorderRoute, async (
             Guid moduleId,
             ReorderLessonsRequest request,
-            LessonCmsHandler handler,
+            ReorderLessonsCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.ReorderLessonsAsync(moduleId, request, ct);
+            var outcome = await handler.HandleAsync(moduleId, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -108,11 +108,11 @@ public static class AdminLessonEndpoints
         app.MapPost(LessonMoveRoute, async (
             Guid id,
             MoveLessonRequest request,
-            LessonCmsHandler handler,
+            MoveLessonCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.MoveLessonAsync(id, request, ct);
+            var outcome = await handler.HandleAsync(id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -121,11 +121,11 @@ public static class AdminLessonEndpoints
 
         app.MapGet(LessonByIdRoute, async (
             Guid id,
-            LessonCmsHandler handler,
+            GetLessonDetailQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetLessonDetailAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -136,12 +136,12 @@ public static class AdminLessonEndpoints
             Guid id,
             SaveLessonBlocksRequest request,
             ICurrentUser currentUser,
-            LessonCmsHandler handler,
+            SaveBlocksCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.SaveBlocksAsync(id, request, actorId, ct);
+            var outcome = await handler.HandleAsync(id, request, actorId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -150,11 +150,11 @@ public static class AdminLessonEndpoints
 
         app.MapGet(LessonRevisionsRoute, async (
             Guid id,
-            LessonCmsHandler handler,
+            GetLessonRevisionsQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.GetRevisionsAsync(id, ct);
+            var outcome = await handler.HandleAsync(id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -165,12 +165,12 @@ public static class AdminLessonEndpoints
             Guid id,
             Guid revisionId,
             ICurrentUser currentUser,
-            LessonCmsHandler handler,
+            RestoreLessonRevisionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.RestoreRevisionAsync(id, revisionId, actorId, ct);
+            var outcome = await handler.HandleAsync(id, revisionId, actorId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -180,12 +180,12 @@ public static class AdminLessonEndpoints
         app.MapPost(LessonSubmitReviewRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            LessonCmsHandler handler,
+            SubmitForReviewCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.SubmitForReviewAsync(id, actorId, ct);
+            var outcome = await handler.HandleAsync(id, actorId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -196,12 +196,12 @@ public static class AdminLessonEndpoints
             Guid id,
             ReviewDecisionRequest? request,
             ICurrentUser currentUser,
-            LessonCmsHandler handler,
+            ApproveReviewCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } reviewerId) return Results.Unauthorized();
-            var outcome = await handler.ApproveReviewAsync(id, request ?? new ReviewDecisionRequest(null), reviewerId, ct);
+            var outcome = await handler.HandleAsync(id, request ?? new ReviewDecisionRequest(null), reviewerId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentReview)
@@ -212,12 +212,12 @@ public static class AdminLessonEndpoints
             Guid id,
             ReviewDecisionRequest request,
             ICurrentUser currentUser,
-            LessonCmsHandler handler,
+            RejectReviewCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } reviewerId) return Results.Unauthorized();
-            var outcome = await handler.RejectReviewAsync(id, request, reviewerId, ct);
+            var outcome = await handler.HandleAsync(id, request, reviewerId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentReview)
@@ -227,12 +227,12 @@ public static class AdminLessonEndpoints
         app.MapPost(LessonPublishCmsRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            LessonCmsHandler handler,
+            PublishLessonCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } publisherId) return Results.Unauthorized();
-            var outcome = await handler.PublishLessonAsync(id, publisherId, ct);
+            var outcome = await handler.HandleAsync(id, publisherId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentPublish)

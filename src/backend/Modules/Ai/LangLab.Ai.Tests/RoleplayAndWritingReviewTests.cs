@@ -1,7 +1,8 @@
-using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Roleplay.Sessions;
+using LangLab.Ai.Application.Roleplay.Summary;
+using LangLab.Ai.Application.Roleplay.Turns;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
-using LangLab.Ai.Application.Roleplay;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Writing;
 using LangLab.Ai.Contracts;
@@ -24,7 +25,15 @@ public sealed class RoleplayAndWritingReviewTests
         public DateTimeOffset UtcNow { get; set; } = now;
     }
 
-    private static async Task<(AiDbContext Db, AiRoleplayHandler Roleplay, AiWritingReviewHandler Writing, MockLlmProvider Mock)> CreateHarnessAsync()
+    private sealed record SessionActions(
+        StartRoleplaySessionCommandHandler StartSession,
+        GetRoleplaySessionQueryHandler GetSession);
+
+    private sealed record WritingActions(
+        CreateWritingReviewCommandHandler CreateReview,
+        GetWritingReviewQueryHandler GetReview);
+
+    private static async Task<(AiDbContext Db, SessionActions Sessions, RoleplayTurnHandler Turns, RoleplaySummaryHandler Summary, WritingActions Writing, MockLlmProvider Mock)> CreateHarnessAsync()
     {
         var db = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()
             .UseInMemoryDatabase($"ai_rw_{Guid.NewGuid():N}")
@@ -56,20 +65,26 @@ public sealed class RoleplayAndWritingReviewTests
             clock,
             NullLogger<AgentRunner>.Instance);
 
-        var roleplay = new AiRoleplayHandler(runner, roleplayRepo, tutorRepo, clock);
-        var writing = new AiWritingReviewHandler(runner, writingRepo, clock);
-        return (db, roleplay, writing, mock);
+        var sessions = new SessionActions(
+            new StartRoleplaySessionCommandHandler(roleplayRepo, tutorRepo, clock),
+            new GetRoleplaySessionQueryHandler(roleplayRepo, tutorRepo));
+        var turns = new RoleplayTurnHandler(runner, roleplayRepo, tutorRepo, clock);
+        var summary = new RoleplaySummaryHandler(runner, roleplayRepo, tutorRepo, clock);
+        var writing = new WritingActions(
+            new CreateWritingReviewCommandHandler(runner, writingRepo, clock),
+            new GetWritingReviewQueryHandler(writingRepo));
+        return (db, sessions, turns, summary, writing, mock);
     }
 
     [Fact]
     public async Task Roleplay_RestaurantScenario_OrdersDishAsksBill_RestoresHistory_AndFinishIsIdempotent()
     {
-        var (_, roleplay, _, mock) = await CreateHarnessAsync();
+        var (_, sessions, turns, summary, _, mock) = await CreateHarnessAsync();
         var studentId = Guid.CreateVersion7();
         var intruderId = Guid.CreateVersion7();
 
         // 1. Start restaurant scenario
-        var startOutcome = await roleplay.StartSessionAsync(studentId, new StartRoleplayRequest("restaurant-madrid", "uk"));
+        var startOutcome = await sessions.StartSession.HandleAsync(studentId, new StartRoleplayRequest("restaurant-madrid", "uk"));
         var started = Assert.IsType<RoleplaySessionDetailDto>(startOutcome.Value);
         Assert.Equal("restaurant-madrid", started.Scenario.Id);
         Assert.Equal("Active", started.Status);
@@ -77,8 +92,11 @@ public sealed class RoleplayAndWritingReviewTests
         Assert.Equal(3, started.Missions.Count);
         Assert.All(started.Missions, m => Assert.False(m.Completed));
 
+        var emptyTurn = await turns.HandleAsync(studentId, started.Id, new SendRoleplayMessageRequest("  ", "empty"), "trace-empty");
+        Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(emptyTurn.Value).Value);
+
         // 2. Learner greets and orders paella
-        var turn1Outcome = await roleplay.SendMessageAsync(
+        var turn1Outcome = await turns.HandleAsync(
             studentId,
             started.Id,
             new SendRoleplayMessageRequest("¡Hola! Quisiera un agua y una paella, por favor.", "rp-msg-1"),
@@ -88,7 +106,7 @@ public sealed class RoleplayAndWritingReviewTests
         Assert.Contains(turn1.Session.Missions, m => m.Id == "order" && m.Completed);
 
         // 3. Learner asks for the bill (la cuenta)
-        var turn2Outcome = await roleplay.SendMessageAsync(
+        var turn2Outcome = await turns.HandleAsync(
             studentId,
             started.Id,
             new SendRoleplayMessageRequest("Todo delicioso. ¿Me podría traer la cuenta, por favor?", "rp-msg-2"),
@@ -97,16 +115,16 @@ public sealed class RoleplayAndWritingReviewTests
         Assert.All(turn2.Session.Missions, m => Assert.True(m.Completed));
 
         // 4. Restore session returns full history & blocks other user
-        var restoredOutcome = await roleplay.GetSessionAsync(studentId, started.Id);
+        var restoredOutcome = await sessions.GetSession.HandleAsync(studentId, started.Id);
         var restored = Assert.IsType<RoleplaySessionDetailDto>(restoredOutcome.Value);
         Assert.Equal(5, restored.Messages.Count); // opening + 2 user + 2 agent
 
-        var intruderOutcome = await roleplay.GetSessionAsync(intruderId, started.Id);
+        var intruderOutcome = await sessions.GetSession.HandleAsync(intruderId, started.Id);
         var forbidden = Assert.IsType<DomainFailure>(intruderOutcome.Value);
         Assert.Equal(AiErrorCodes.RoleplaySessionForbidden, forbidden.GetCode());
 
         // 5. Finish returns summary and repeated finish is idempotent (no second LLM call, single persisted summary)
-        var finish1Outcome = await roleplay.FinishSessionAsync(studentId, started.Id, "trace-fin-1");
+        var finish1Outcome = await summary.HandleAsync(studentId, started.Id, "trace-fin-1");
         var finished1 = Assert.IsType<RoleplaySessionDetailDto>(finish1Outcome.Value);
         Assert.Equal("Completed", finished1.Status);
         Assert.NotNull(finished1.Summary);
@@ -114,7 +132,7 @@ public sealed class RoleplayAndWritingReviewTests
         Assert.NotEmpty(finished1.Summary.StrongPhrases);
 
         var callsAfterFirstFinish = mock.CallCount;
-        var finish2Outcome = await roleplay.FinishSessionAsync(studentId, started.Id, "trace-fin-2");
+        var finish2Outcome = await summary.HandleAsync(studentId, started.Id, "trace-fin-2");
         var finished2 = Assert.IsType<RoleplaySessionDetailDto>(finish2Outcome.Value);
         Assert.Equal(callsAfterFirstFinish, mock.CallCount);
         Assert.Equal(finished1.Summary.OverallScore, finished2.Summary!.OverallScore);
@@ -123,12 +141,12 @@ public sealed class RoleplayAndWritingReviewTests
     [Fact]
     public async Task WritingReview_AyerVoy_HighlightsExactVerbSpan_AndEnforcesOwnerIsolation()
     {
-        var (_, _, writing, _) = await CreateHarnessAsync();
+        var (_, _, _, _, writing, _) = await CreateHarnessAsync();
         var ownerId = Guid.CreateVersion7();
         var otherUserId = Guid.CreateVersion7();
 
         const string text = "Ayer voy al restaurante y tomo un cafe muy bueno.";
-        var createOutcome = await writing.CreateReviewAsync(
+        var createOutcome = await writing.CreateReview.HandleAsync(
             ownerId,
             new CreateWritingReviewRequest(
                 SourceText: text,
@@ -153,10 +171,10 @@ public sealed class RoleplayAndWritingReviewTests
         Assert.Contains(review.Annotations, a => a.Category == "style");
 
         // Owner can fetch directly; another user is blocked with 403 Forbidden
-        var ownerFetch = await writing.GetReviewAsync(ownerId, review.Id);
+        var ownerFetch = await writing.GetReview.HandleAsync(ownerId, review.Id);
         Assert.IsType<WritingReviewDto>(ownerFetch.Value);
 
-        var otherFetch = await writing.GetReviewAsync(otherUserId, review.Id);
+        var otherFetch = await writing.GetReview.HandleAsync(otherUserId, review.Id);
         var forbidden = Assert.IsType<DomainFailure>(otherFetch.Value);
         Assert.Equal(AiErrorCodes.WritingReviewForbidden, forbidden.GetCode());
     }
@@ -175,7 +193,7 @@ public sealed class RoleplayAndWritingReviewTests
             new(Start: 0, Length: 3, OriginalText: "voy", Category: "grammar", Replacement: "fui", Explanation: "Past tense")
         };
 
-        var validated = AiWritingReviewHandler.ValidateAndAnchorAnnotations(source, raw);
+        var validated = AiWritingReviewRules.ValidateAndAnchorAnnotations(source, raw);
 
         var anchored = Assert.Single(validated);
         Assert.Equal(5, anchored.Start);

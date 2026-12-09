@@ -1,3 +1,5 @@
+using LangLab.Identity.Application.Security.ExternalLogins;
+using LangLab.Identity.Application.Security.Mfa;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.Api.Middleware;
@@ -27,11 +29,11 @@ public static class MfaAndExternalAuthEndpoints
     {
         app.MapGet(MfaStatusRoute, async (
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            GetMfaStatusQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            return Results.Ok(await handler.GetMfaStatusAsync(userId, ct));
+            return Results.Ok(await handler.HandleAsync(userId, ct));
         })
         .RequireAuthorization()
         .WithTags(ApiTags.Auth);
@@ -39,12 +41,12 @@ public static class MfaAndExternalAuthEndpoints
         app.MapPost(MfaEnrollRoute, async (
             BeginMfaEnrollRequest request,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            BeginMfaEnrollmentCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.BeginMfaEnrollmentAsync(userId, request, ct);
+            var outcome = await handler.HandleAsync(userId, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -53,12 +55,12 @@ public static class MfaAndExternalAuthEndpoints
         app.MapPost(MfaConfirmRoute, async (
             ConfirmMfaEnrollRequest request,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            ConfirmMfaEnrollmentCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.ConfirmMfaEnrollmentAsync(userId, request, httpContext.TraceIdentifier, ct);
+            var outcome = await handler.HandleAsync(userId, request, httpContext.TraceIdentifier, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -67,12 +69,12 @@ public static class MfaAndExternalAuthEndpoints
         app.MapPost(MfaDisableRoute, async (
             DisableMfaRequest request,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            DisableMfaCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.DisableMfaAsync(userId, request, httpContext.TraceIdentifier, ct);
+            var outcome = await handler.HandleAsync(userId, request, httpContext.TraceIdentifier, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
@@ -80,13 +82,13 @@ public static class MfaAndExternalAuthEndpoints
 
         app.MapPost(MfaVerifyLoginRoute, async (
             VerifyMfaLoginRequest request,
-            MfaAndExternalLoginHandler handler,
+            VerifyMfaLoginCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             var deviceInfo = httpContext.Request.Headers.UserAgent.ToString();
             var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
-            var outcome = await handler.VerifyMfaLoginAsync(request, deviceInfo, rawIp, ct);
+            var outcome = await handler.HandleAsync(request, deviceInfo, rawIp, ct);
             return outcome.ToHttpResult(httpContext, pair =>
             {
                 AuthEndpoints.AppendRefreshCookie(httpContext, pair.RawRefreshToken, pair.RefreshTokenExpiresAtUtc);
@@ -98,21 +100,21 @@ public static class MfaAndExternalAuthEndpoints
 
         app.MapGet(ExternalLoginsRoute, async (
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            ListExternalLoginsQueryHandler handler,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            return Results.Ok(await handler.ListExternalLoginsAsync(userId, ct));
+            return Results.Ok(await handler.HandleAsync(userId, ct));
         })
         .RequireAuthorization()
         .WithTags(ApiTags.Auth);
 
         app.MapGet(OidcProvidersRoute, async (
             IGoogleOidcClient googleClient,
-            MfaAndExternalLoginHandler handler,
+            GetProvidersStatusQueryHandler handler,
             CancellationToken ct) =>
         {
-            var status = await handler.GetProvidersStatusAsync(googleClient.IsConfigured, ct);
+            var status = await handler.HandleAsync(googleClient.IsConfigured, ct);
             return Results.Ok(status);
         })
         .AllowAnonymous()
@@ -123,7 +125,7 @@ public static class MfaAndExternalAuthEndpoints
             string? returnUrl,
             ICurrentUser currentUser,
             IGoogleOidcClient googleClient,
-            MfaAndExternalLoginHandler handler,
+            StartExternalOidcCommandHandler handler,
             IConfiguration configuration,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -145,7 +147,7 @@ public static class MfaAndExternalAuthEndpoints
                 return Results.Redirect($"{baseUrl}/auth/login?returnUrl=%2Fapp%2Fprofile");
             }
 
-            var startOutcome = await handler.StartExternalOidcAsync("google", initiatingUserId, ct);
+            var startOutcome = await handler.HandleAsync("google", initiatingUserId, ct);
             if (startOutcome.Value is not OidcStartResponse started)
             {
                 return Results.Redirect($"{baseUrl}/auth/login?oidc_error=provider_disabled");
@@ -175,7 +177,9 @@ public static class MfaAndExternalAuthEndpoints
             string? state,
             string? error,
             IGoogleOidcClient googleClient,
-            MfaAndExternalLoginHandler handler,
+            FindOidcStateQueryHandler findOidcStateQuery,
+            CompleteExternalLinkCallbackCommandHandler completeExternalLinkCallbackCommand,
+            CompleteExternalLoginCommandHandler completeExternalLoginCommand,
             IConfiguration configuration,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -189,7 +193,7 @@ public static class MfaAndExternalAuthEndpoints
                 return Results.Redirect($"{baseUrl}/auth/login?oidc_error=cancelled");
             }
 
-            var storedState = await handler.FindOidcStateAsync(state.Trim(), ct);
+            var storedState = await findOidcStateQuery.HandleAsync(state.Trim(), ct);
             if (storedState is null || !string.Equals(storedState.Provider, "google", StringComparison.OrdinalIgnoreCase))
             {
                 return Results.Redirect($"{baseUrl}/auth/login?oidc_error=state_invalid");
@@ -204,7 +208,7 @@ public static class MfaAndExternalAuthEndpoints
 
             if (storedState.FlowKind == "link" && storedState.InitiatingUserId.HasValue)
             {
-                var linkOutcome = await handler.CompleteExternalLinkCallbackAsync(
+                var linkOutcome = await completeExternalLinkCallbackCommand.HandleAsync(
                     "google",
                     storedState.InitiatingUserId.Value,
                     new OidcCallbackRequest(state, storedState.Nonce, verified.Subject, verified.Email),
@@ -217,7 +221,7 @@ public static class MfaAndExternalAuthEndpoints
 
             var deviceInfo = httpContext.Request.Headers.UserAgent.ToString();
             var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
-            var loginOutcome = await handler.CompleteExternalLoginAsync(
+            var loginOutcome = await completeExternalLoginCommand.HandleAsync(
                 "google",
                 state,
                 verified,
@@ -246,11 +250,11 @@ public static class MfaAndExternalAuthEndpoints
         app.MapPost(OidcStartRoute, async (
             string provider,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            StartExternalOidcCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var outcome = await handler.StartExternalOidcAsync(provider, currentUser.UserId, ct);
+            var outcome = await handler.HandleAsync(provider, currentUser.UserId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .WithTags(ApiTags.Auth);
@@ -259,12 +263,12 @@ public static class MfaAndExternalAuthEndpoints
             string provider,
             OidcCallbackRequest request,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            CompleteExternalLinkCallbackCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.CompleteExternalLinkCallbackAsync(provider, userId, request, httpContext.TraceIdentifier, ct);
+            var outcome = await handler.HandleAsync(provider, userId, request, httpContext.TraceIdentifier, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{ExternalLoginsRoute}/{dto.Id}", dto));
         })
         .RequireAuthorization()
@@ -273,12 +277,12 @@ public static class MfaAndExternalAuthEndpoints
         app.MapDelete(ExternalLoginByIdRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            MfaAndExternalLoginHandler handler,
+            UnlinkExternalLoginCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.UnlinkExternalLoginAsync(userId, id, httpContext.TraceIdentifier, ct);
+            var outcome = await handler.HandleAsync(userId, id, httpContext.TraceIdentifier, ct);
             return outcome.ToHttpResult(httpContext, _ => Results.NoContent());
         })
         .RequireAuthorization()

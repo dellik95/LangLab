@@ -2,7 +2,7 @@ import { Component, computed, ElementRef, inject, input, output } from '@angular
 import { Router } from '@angular/router';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { ENTITLEMENT_KEYS, SessionStore } from '../../../core/session/session.store';
+import { SessionStore } from '../../../core/session/session.store';
 import { LexemeLookupDto } from '../../../core/vocabulary/word-lookup.service';
 import { UiBadge } from '../badge/ui-badge';
 import { UiIcon } from '../icon/ui-icon';
@@ -61,8 +61,8 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
             @if (res.partOfSpeech) {
               <ll-badge tone="neutral">{{ res.partOfSpeech }}</ll-badge>
             }
-            @if (res.source === 'AiLive' || res.source === 'AiCached') {
-              <ll-badge tone="warm">AI</ll-badge>
+            @if (res.source === 'AzureOpenAI' || res.source === 'Azure' || res.source === 'Google') {
+              <ll-badge tone="warm">{{ res.source }}</ll-badge>
             }
           </div>
 
@@ -126,7 +126,7 @@ export class UiWordPopover {
   readonly closed = output<void>();
 
   protected readonly canOpenTranslator = computed(
-    () => Boolean(this.router) && this.sessionStore.hasEntitlement(ENTITLEMENT_KEYS.aiTranslator),
+    () => Boolean(this.router) && this.sessionStore.isAuthenticated(),
   );
 
   protected onOpenInTranslator(): void {
@@ -136,7 +136,7 @@ export class UiWordPopover {
     const from = this.targetLanguage().split('-')[0] || 'es';
     const to = from === uiLang ? 'es' : uiLang;
     this.closed.emit();
-    void this.router.navigate(['/app/ai-translator'], {
+    void this.router.navigate(['/app/ai/translator'], {
       queryParams: { text, from, to },
     });
   }

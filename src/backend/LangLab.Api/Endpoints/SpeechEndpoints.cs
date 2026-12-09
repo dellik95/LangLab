@@ -1,5 +1,5 @@
 using LangLab.Api.Constants;
-using LangLab.Api.Speech;
+using LangLab.Content.Application.Speech;
 using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
@@ -30,24 +30,24 @@ public static class SpeechEndpoints
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var (audioBytes, notFound) = await speechService.SynthesizeLexemeAsync(id, voice, ct);
+            var (playback, notFound) = await speechService.SynthesizeLexemeAsync(id, voice, ct);
             if (notFound)
             {
                 return Results.NotFound();
             }
 
-            if (audioBytes is null || audioBytes.Length == 0)
+            if (playback is null)
             {
                 return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
             }
 
-            httpContext.Response.Headers.CacheControl = "private, max-age=86400";
-            return Results.File(audioBytes, SpeechSynthesisService.ContentType);
+            httpContext.Response.Headers.CacheControl = "private, no-store";
+            return Results.Ok(playback);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .WithName("GetLexemeAudio")
         .WithTags(ApiTags.Speech)
-        .Produces(StatusCodes.Status200OK, contentType: "audio/mpeg")
+        .Produces<LangLab.Content.Contracts.SpeechPlaybackUrl>()
         .Produces(StatusCodes.Status404NotFound)
         .Produces(StatusCodes.Status503ServiceUnavailable);
 
@@ -57,24 +57,24 @@ public static class SpeechEndpoints
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            if (string.IsNullOrWhiteSpace(request.Text))
+            if (!request.HasText())
             {
                 return Results.BadRequest();
             }
 
-            var audioBytes = await speechService.SynthesizeAsync(request, ct);
-            if (audioBytes is null || audioBytes.Length == 0)
+            var playback = await speechService.SynthesizeAsync(request, ct);
+            if (playback is null)
             {
                 return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
             }
 
-            httpContext.Response.Headers.CacheControl = "private, max-age=86400";
-            return Results.File(audioBytes, SpeechSynthesisService.ContentType);
+            httpContext.Response.Headers.CacheControl = "private, no-store";
+            return Results.Ok(playback);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .WithName("SynthesizeSpeech")
         .WithTags(ApiTags.Speech)
-        .Produces(StatusCodes.Status200OK, contentType: "audio/mpeg")
+        .Produces<LangLab.Content.Contracts.SpeechPlaybackUrl>()
         .Produces(StatusCodes.Status400BadRequest)
         .Produces(StatusCodes.Status503ServiceUnavailable);
 

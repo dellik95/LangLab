@@ -43,10 +43,10 @@ public sealed class AdminUsersHandlerTests
         db.RefreshSessions.Add(session);
         await db.SaveChangesAsync();
 
-        var handler = new AdminUsersHandler(new AdminUserRepository(db), new FixedClock(FixedNow));
+        var handler = new UpdateAdminUserCommandHandler(new AdminUserRepository(db), new FixedClock(FixedNow));
 
         // Blocking the only active administrator must return 409 Conflict
-        var blockAdminOutcome = await handler.UpdateAsync(
+        var blockAdminOutcome = await handler.HandleAsync(
             admin.Id,
             new UpdateAdminUserRequest(null, UserStatus.Blocked, admin.CredentialsVersion),
             admin.Id,
@@ -56,7 +56,7 @@ public sealed class AdminUsersHandlerTests
         Assert.Equal(IdentityErrorCodes.LastAdminCannotBeRemoved, conflict.Code);
 
         // Blocking student revokes all sessions and writes audit entry
-        var blockStudentOutcome = await handler.UpdateAsync(
+        var blockStudentOutcome = await handler.HandleAsync(
             student.Id,
             new UpdateAdminUserRequest(null, UserStatus.Blocked, student.CredentialsVersion),
             admin.Id,

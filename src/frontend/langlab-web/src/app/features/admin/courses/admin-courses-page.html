@@ -38,112 +38,7 @@
 
   @if (showCreateForm()) {
     <ll-card>
-      <form class="space-y-4" (submit)="onSubmit($event)" novalidate>
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg font-semibold">
-            {{ (editingCourse() ? 'admin.editCourse' : 'admin.newCourse') | t }}
-          </h2>
-          <ll-button variant="ghost" size="sm" (clicked)="closeForm()">
-            {{ 'common.close' | t }}
-          </ll-button>
-        </div>
-
-        <div class="grid gap-4 md:grid-cols-2">
-          <ll-field [label]="'admin.courseTitle' | t" fieldId="course-title" [required]="true">
-            <ll-input
-              inputId="course-title"
-              [value]="formModel().title"
-              (valueChange)="updateField('title', $event)"
-            />
-          </ll-field>
-
-          <ll-field [label]="'admin.courseSlug' | t" fieldId="course-slug" [required]="true">
-            <ll-input
-              inputId="course-slug"
-              [readonly]="editingCourse() !== null"
-              [value]="formModel().slug"
-              (valueChange)="updateField('slug', $event)"
-            />
-          </ll-field>
-
-          <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="course-lang" [required]="true">
-            <ll-select
-              inputId="course-lang"
-              [disabled]="editingCourse() !== null"
-              [options]="languageSelectOptions()"
-              [value]="formModel().targetLanguage"
-              (valueChange)="updateField('targetLanguage', $event)"
-            />
-          </ll-field>
-
-          <ll-field [label]="'admin.courseLevel' | t" fieldId="course-level" [required]="true">
-            <ll-select
-              inputId="course-level"
-              [options]="levelSelectOptions"
-              [value]="formModel().levelCode"
-              (valueChange)="updateField('levelCode', $event)"
-            />
-          </ll-field>
-
-          <ll-field [label]="'admin.courseInstructionLocale' | t" fieldId="course-instruction">
-            <ll-select
-              inputId="course-instruction"
-              [options]="instructionLocaleOptions"
-              [value]="formModel().instructionLocale"
-              (valueChange)="updateField('instructionLocale', $event)"
-            />
-          </ll-field>
-
-          <ll-field
-            [label]="'admin.courseProgram' | t"
-            [hint]="'admin.courseProgramHint' | t"
-            fieldId="course-program"
-          >
-            <ll-input
-              inputId="course-program"
-              [value]="formModel().program"
-              [placeholder]="'admin.courseProgramPlaceholder' | t"
-              (valueChange)="updateField('program', $event)"
-            />
-          </ll-field>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5">
-          @for (preset of programPresets; track preset) {
-            <button
-              type="button"
-              (click)="updateField('program', preset)"
-              class="rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
-              [class.border-[var(--color-primary)]]="formModel().program === preset"
-              [class.bg-[var(--color-primary-soft)]]="formModel().program === preset"
-              [class.text-[var(--color-primary-on-soft)]]="formModel().program === preset"
-              [class.border-[var(--color-border)]]="formModel().program !== preset"
-              [class.bg-[var(--color-surface-canvas)]]="formModel().program !== preset"
-              [class.text-[var(--color-text-secondary)]]="formModel().program !== preset"
-            >
-              {{ preset }}
-            </button>
-          }
-        </div>
-
-        <ll-field [label]="'admin.courseSummary' | t" fieldId="course-summary">
-          <ll-textarea
-            inputId="course-summary"
-            [rows]="3"
-            [value]="formModel().summary"
-            (valueChange)="updateField('summary', $event)"
-          />
-        </ll-field>
-
-        <div class="flex justify-end gap-2">
-          <ll-button variant="secondary" (clicked)="closeForm()">
-            {{ 'common.cancel' | t }}
-          </ll-button>
-          <ll-button type="submit" variant="primary" [loading]="saving()">
-            {{ 'common.save' | t }}
-          </ll-button>
-        </div>
-      </form>
+      <ll-course-details-form (cancelled)="closeForm()" (saved)="closeForm(); coursesResource.reload()" />
     </ll-card>
   }
 
@@ -180,6 +75,7 @@
   </div>
 
   <ll-data-table
+    class="admin-data-table"
     [caption]="'admin.coursesTitle' | t"
     [loading]="coursesResource.isLoading()"
     [empty]="!coursesResource.isLoading() && items().length === 0"
@@ -203,7 +99,7 @@
     <ng-container tableBody>
       @for (course of items(); track course.id) {
         <tr class="hover:bg-[var(--color-surface-canvas)]/70">
-          <td class="px-4 py-3">
+          <td [attr.data-label]="'admin.courseTitle' | t" class="px-4 py-3">
             <div class="flex items-center gap-3">
               <img
                 [ngSrc]="(course.coverUrl || '/images/course-cover-spain.jpg') | themeImg"
@@ -214,7 +110,7 @@
               />
               <div class="min-w-0">
                 <a
-                  class="font-semibold text-[var(--color-text-primary)] hover:text-[var(--color-primary)] transition-colors block truncate"
+                  class="font-semibold text-[var(--color-text-primary)] hover:text-[var(--color-primary)] transition-colors block break-words"
                   [routerLink]="['/admin/courses', course.id]"
                 >
                   {{ course.title }}
@@ -226,7 +122,7 @@
               </div>
             </div>
           </td>
-          <td class="px-4 py-3">
+          <td [attr.data-label]="'admin.courseProgram' | t" class="px-4 py-3">
             @if (course.program) {
               <ll-badge tone="warm">
                 <ll-icon name="compass" [size]="11" />
@@ -236,17 +132,17 @@
               <span class="text-xs text-[var(--color-text-secondary)]">—</span>
             }
           </td>
-          <td class="px-4 py-3">
+          <td [attr.data-label]="'admin.courseLevel' | t" class="px-4 py-3">
             <ll-badge tone="primary">{{ course.levelCode }}</ll-badge>
           </td>
-          <td class="px-4 py-3 uppercase text-xs font-semibold">{{ course.targetLanguage }}</td>
-          <td class="px-4 py-3">
+          <td [attr.data-label]="'admin.courseTargetLanguage' | t" class="px-4 py-3 uppercase text-xs font-semibold">{{ course.targetLanguage }}</td>
+          <td [attr.data-label]="'common.status' | t" class="px-4 py-3">
             <ll-badge [tone]="statusTone(course.status)" [dot]="true">
               {{ statusLabelKey(course.status) | t }}
             </ll-badge>
           </td>
-          <td class="px-4 py-3 text-right whitespace-nowrap">
-            <div class="inline-flex items-center justify-end gap-1.5">
+          <td [attr.data-label]="'common.actions' | t" class="px-4 py-3 text-right">
+            <div class="inline-flex flex-wrap items-center justify-end gap-1.5">
             @if (course.status !== 'Published') {
               <ll-button
                 variant="primary"
@@ -274,7 +170,7 @@
                 {{ 'admin.archive' | t }}
               </ll-button>
             }
-            <ll-button variant="secondary" size="sm" (clicked)="openEditForm(course)">
+            <ll-button variant="secondary" size="sm" [routerLink]="['/admin/courses', course.id]" >
               {{ 'common.edit' | t }}
             </ll-button>
             </div>

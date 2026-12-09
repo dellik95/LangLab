@@ -35,10 +35,21 @@ public sealed class TutorAndExerciseGeneratorTests
         }
     }
 
+    private sealed record TutorActions(
+        CreateConversationCommandHandler CreateConversation,
+        SendMessageCommandHandler SendMessage,
+        GetConversationQueryHandler GetConversation,
+        DeleteConversationCommandHandler DeleteConversation);
+
+    private sealed record ExerciseActions(
+        GenerateExerciseSetCommandHandler GenerateSet,
+        StartPrivateSessionCommandHandler StartPrivateSession,
+        SubmitForEditorialReviewCommandHandler SubmitForEditorialReview);
+
     private static async Task<(
         AiDbContext Db,
-        AiTutorHandler Tutor,
-        ExerciseGeneratorHandler Generator,
+        TutorActions Tutor,
+        ExerciseActions Generator,
         MockLlmProvider Provider,
         StubPrivateSessionLauncher Launcher)> CreateHarnessAsync()
     {
@@ -74,8 +85,15 @@ public sealed class TutorAndExerciseGeneratorTests
             clock,
             NullLogger<AgentRunner>.Instance);
 
-        var tutor = new AiTutorHandler(runner, tutorRepo, clock);
-        var generator = new ExerciseGeneratorHandler(runner, genRepo, launcher, clock);
+        var tutor = new TutorActions(
+            new CreateConversationCommandHandler(tutorRepo, clock),
+            new SendMessageCommandHandler(runner, tutorRepo, clock),
+            new GetConversationQueryHandler(tutorRepo),
+            new DeleteConversationCommandHandler(tutorRepo));
+        var generator = new ExerciseActions(
+            new GenerateExerciseSetCommandHandler(runner, genRepo, clock),
+            new StartPrivateSessionCommandHandler(genRepo, launcher),
+            new SubmitForEditorialReviewCommandHandler(genRepo));
 
         return (db, tutor, generator, provider, launcher);
     }
@@ -87,12 +105,12 @@ public sealed class TutorAndExerciseGeneratorTests
         await using var _ = db;
         var userId = Guid.NewGuid();
 
-        var created = await tutor.CreateConversationAsync(
+        var created = await tutor.CreateConversation.HandleAsync(
             userId,
             new CreateAiConversationRequest("es", "uk", "B1", "grammar"));
         var conv = Assert.IsType<AiConversationSummaryDto>(created.Value);
 
-        var first = await tutor.SendMessageAsync(
+        var first = await tutor.SendMessage.HandleAsync(
             userId,
             conv.Id,
             new SendTutorMessageRequest("Hola, soy en Madrid hoy!", "msg-1"),
@@ -103,7 +121,7 @@ public sealed class TutorAndExerciseGeneratorTests
         Assert.NotEmpty(firstResp.AssistantMessage.Corrections);
         Assert.Equal("tutor-v1", firstResp.AssistantMessage.PromptVersion);
 
-        var second = await tutor.SendMessageAsync(
+        var second = await tutor.SendMessage.HandleAsync(
             userId,
             conv.Id,
             new SendTutorMessageRequest("Gracias, ahora digo: estoy en Madrid.", "msg-2"),
@@ -111,7 +129,7 @@ public sealed class TutorAndExerciseGeneratorTests
         Assert.IsType<SendTutorMessageResponse>(second.Value);
 
         // Reload conversation and verify order, roles, level, and count
-        var reloaded = await tutor.GetConversationAsync(userId, conv.Id);
+        var reloaded = await tutor.GetConversation.HandleAsync(userId, conv.Id);
         var detail = Assert.IsType<AiConversationDetailDto>(reloaded.Value);
         Assert.Equal("B1", detail.Conversation.LevelCode);
         Assert.Equal("es", detail.Conversation.TargetLanguage);
@@ -129,12 +147,12 @@ public sealed class TutorAndExerciseGeneratorTests
         var userId = Guid.NewGuid();
 
         var conv = Assert.IsType<AiConversationSummaryDto>(
-            (await tutor.CreateConversationAsync(userId, new CreateAiConversationRequest("es", "uk", "A2", "practice"))).Value);
+            (await tutor.CreateConversation.HandleAsync(userId, new CreateAiConversationRequest("es", "uk", "A2", "practice"))).Value);
 
         var first = Assert.IsType<SendTutorMessageResponse>(
-            (await tutor.SendMessageAsync(userId, conv.Id, new SendTutorMessageRequest("¡Hola!", "client-dup-1"), "t1")).Value);
+            (await tutor.SendMessage.HandleAsync(userId, conv.Id, new SendTutorMessageRequest("¡Hola!", "client-dup-1"), "t1")).Value);
         var second = Assert.IsType<SendTutorMessageResponse>(
-            (await tutor.SendMessageAsync(userId, conv.Id, new SendTutorMessageRequest("¡Hola!", "client-dup-1"), "t2")).Value);
+            (await tutor.SendMessage.HandleAsync(userId, conv.Id, new SendTutorMessageRequest("¡Hola!", "client-dup-1"), "t2")).Value);
 
         Assert.False(first.FromIdempotentCache);
         Assert.True(second.FromIdempotentCache);
@@ -152,25 +170,25 @@ public sealed class TutorAndExerciseGeneratorTests
         var userId = Guid.NewGuid();
 
         var conv = Assert.IsType<AiConversationSummaryDto>(
-            (await tutor.CreateConversationAsync(userId, new CreateAiConversationRequest("es", "en", "A2", "conversation"))).Value);
+            (await tutor.CreateConversation.HandleAsync(userId, new CreateAiConversationRequest("es", "en", "A2", "conversation"))).Value);
 
         // 1. Simulate timeout
         provider.FaultMode = MockLlmFaultMode.Timeout;
-        var failedOutcome = await tutor.SendMessageAsync(
+        var failedOutcome = await tutor.SendMessage.HandleAsync(
             userId,
             conv.Id,
             new SendTutorMessageRequest("¿Cómo estás hoy?", "retry-msg-1"),
             "trace-fail");
         Assert.IsType<DomainFailure>(failedOutcome.Value);
 
-        var afterFail = Assert.IsType<AiConversationDetailDto>((await tutor.GetConversationAsync(userId, conv.Id)).Value);
+        var afterFail = Assert.IsType<AiConversationDetailDto>((await tutor.GetConversation.HandleAsync(userId, conv.Id)).Value);
         var failedMsg = Assert.Single(afterFail.Messages);
         Assert.Equal("Failed", failedMsg.State);
         Assert.Equal(AiErrorCodes.ProviderTimeout, failedMsg.ErrorCode);
 
         // 2. Recover provider and retry with SAME clientMessageId
         provider.FaultMode = MockLlmFaultMode.None;
-        var retriedOutcome = await tutor.SendMessageAsync(
+        var retriedOutcome = await tutor.SendMessage.HandleAsync(
             userId,
             conv.Id,
             new SendTutorMessageRequest("¿Cómo estás hoy?", "retry-msg-1"),
@@ -192,18 +210,18 @@ public sealed class TutorAndExerciseGeneratorTests
         var otherUserId = Guid.NewGuid();
 
         var conv = Assert.IsType<AiConversationSummaryDto>(
-            (await tutor.CreateConversationAsync(ownerId, new CreateAiConversationRequest("es", "uk", "A1", "practice"))).Value);
+            (await tutor.CreateConversation.HandleAsync(ownerId, new CreateAiConversationRequest("es", "uk", "A1", "practice"))).Value);
 
-        var otherRead = await tutor.GetConversationAsync(otherUserId, conv.Id);
+        var otherRead = await tutor.GetConversation.HandleAsync(otherUserId, conv.Id);
         Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(otherRead.Value).Value);
 
-        var otherSend = await tutor.SendMessageAsync(otherUserId, conv.Id, new SendTutorMessageRequest("Hi", "m1"), "t1");
+        var otherSend = await tutor.SendMessage.HandleAsync(otherUserId, conv.Id, new SendTutorMessageRequest("Hi", "m1"), "t1");
         Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(otherSend.Value).Value);
 
-        var otherDelete = await tutor.DeleteConversationAsync(otherUserId, conv.Id);
+        var otherDelete = await tutor.DeleteConversation.HandleAsync(otherUserId, conv.Id);
         Assert.IsType<NotFoundFailure>(Assert.IsType<DomainFailure>(otherDelete.Value).Value);
 
-        var ownerDelete = await tutor.DeleteConversationAsync(ownerId, conv.Id);
+        var ownerDelete = await tutor.DeleteConversation.HandleAsync(ownerId, conv.Id);
         Assert.IsType<Success>(ownerDelete.Value);
         Assert.Empty(await db.AiConversations.ToListAsync());
     }
@@ -215,7 +233,7 @@ public sealed class TutorAndExerciseGeneratorTests
         await using var _ = db;
         var userId = Guid.NewGuid();
 
-        var outcome = await generator.GenerateSetAsync(
+        var outcome = await generator.GenerateSet.HandleAsync(
             userId,
             new GenerateExerciseSetRequest("Ser vs Estar", "es", "uk", "A2", "Mixed", Count: 5, RequestId: "gen-1"),
             "trace-gen-1");
@@ -242,7 +260,7 @@ public sealed class TutorAndExerciseGeneratorTests
         var userId = Guid.NewGuid();
 
         provider.FaultMode = MockLlmFaultMode.InvalidJsonSchema;
-        var outcome = await generator.GenerateSetAsync(
+        var outcome = await generator.GenerateSet.HandleAsync(
             userId,
             new GenerateExerciseSetRequest("Подорожі", "es", "uk", "A2", "MultipleChoice", Count: 5, RequestId: "gen-bad"),
             "trace-bad");
@@ -254,7 +272,7 @@ public sealed class TutorAndExerciseGeneratorTests
         Assert.Equal(GenerationJobStatus.ValidationFailed, job.Status);
         Assert.Empty(job.Exercises);
 
-        var startOutcome = await generator.StartPrivateSessionAsync(userId, job.Id, "start-bad");
+        var startOutcome = await generator.StartPrivateSession.HandleAsync(userId, job.Id, "start-bad");
         Assert.IsType<DomainFailure>(startOutcome.Value);
         Assert.Equal(0, launcher.LaunchCount);
     }
@@ -268,18 +286,18 @@ public sealed class TutorAndExerciseGeneratorTests
         var otherUserId = Guid.NewGuid();
 
         var detail = Assert.IsType<ExerciseSetDetailDto>(
-            (await generator.GenerateSetAsync(
+            (await generator.GenerateSet.HandleAsync(
                 ownerId,
                 new GenerateExerciseSetRequest("У кав'ярні", "es", "uk", "A1", "Mixed", Count: 5, RequestId: "gen-start"),
                 "trace-s1")).Value);
 
         // Other user is blocked
-        var forbiddenStart = await generator.StartPrivateSessionAsync(otherUserId, detail.Job.Id, "k1");
+        var forbiddenStart = await generator.StartPrivateSession.HandleAsync(otherUserId, detail.Job.Id, "k1");
         Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(forbiddenStart.Value).Value);
 
         // First start launches private session with all 5 exercises
         var firstStart = Assert.IsType<StartExerciseSetResponse>(
-            (await generator.StartPrivateSessionAsync(ownerId, detail.Job.Id, "start-key-1")).Value);
+            (await generator.StartPrivateSession.HandleAsync(ownerId, detail.Job.Id, "start-key-1")).Value);
         Assert.False(firstStart.ReusedExistingSession);
         Assert.Equal(5, firstStart.ItemCount);
         Assert.Equal(1, launcher.LaunchCount);
@@ -287,14 +305,14 @@ public sealed class TutorAndExerciseGeneratorTests
 
         // Repeated start with same key returns EXACT same SessionId without creating a duplicate session
         var secondStart = Assert.IsType<StartExerciseSetResponse>(
-            (await generator.StartPrivateSessionAsync(ownerId, detail.Job.Id, "start-key-1")).Value);
+            (await generator.StartPrivateSession.HandleAsync(ownerId, detail.Job.Id, "start-key-1")).Value);
         Assert.True(secondStart.ReusedExistingSession);
         Assert.Equal(firstStart.SessionId, secondStart.SessionId);
         Assert.Equal(1, launcher.LaunchCount);
 
         // Editorial review submission keeps private exercises gated for approval
         var submitted = Assert.IsType<ExerciseSetDetailDto>(
-            (await generator.SubmitForEditorialReviewAsync(ownerId, detail.Job.Id)).Value);
+            (await generator.SubmitForEditorialReview.HandleAsync(ownerId, detail.Job.Id)).Value);
         Assert.All(submitted.Exercises, ex => Assert.Equal("PendingEditorialReview", ex.ReviewStatus));
     }
 }

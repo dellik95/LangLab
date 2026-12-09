@@ -1,3 +1,8 @@
+using LangLab.Content.Application.Vocabulary.LearningPaths;
+using LangLab.Content.Application.Vocabulary.Lexemes;
+using LangLab.Content.Application.Vocabulary.Lookup;
+using LangLab.Content.Application.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Vocabulary.Reviews;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Vocabulary;
 using LangLab.Content.Domain.Entities;
@@ -7,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Content.Infrastructure.Repositories;
 
-public sealed class VocabularyRepository(ContentDbContext dbContext) : IVocabularyRepository
+public sealed class VocabularyRepository(ContentDbContext dbContext) : IVocabularyReviewRepository, ILexemeLookupRepository, ILexemeCatalogRepository, IPersonalDictionaryRepository, ILearningPathRepository
 {
     public Task<Course?> FindPublishedCourseByIdWithGraphAsync(
         Guid courseId,

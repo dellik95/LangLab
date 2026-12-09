@@ -1,3 +1,5 @@
+using LangLab.Ai.Application.Roleplay.Summary;
+using LangLab.Ai.Application.Roleplay.Turns;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LangLab.Ai.Application.Abstractions;
@@ -173,8 +175,8 @@ public sealed partial class MockLlmProvider : IAiChatProvider
             AiAgentKeys.StudyPlanner => BuildDeterministicStudyPlan(request.UserPrompt, isUk),
             AiAgentKeys.SpeakingCoach => BuildDeterministicSpeakingFeedback(request.UserPrompt, sourceText, isUk),
             AiAgentKeys.PlacementAssessor => BuildDeterministicPlacementAssessment(request.UserPrompt, isUk),
-            "course_architect" => BuildDeterministicCourseBlueprint(request.UserPrompt, isUk),
-            "lesson_architect" => BuildDeterministicSingleLesson(request.UserPrompt, isUk),
+            "course_architect" or "lesson_architect" => throw new InvalidOperationException(
+                "Для генерації курсу налаштуйте провайдер Azure OpenAI."),
             _ => BuildDeterministicTranslation(sourceText, sourceLang, targetLang, isUk)
         };
 
@@ -186,121 +188,6 @@ public sealed partial class MockLlmProvider : IAiChatProvider
         var inputTokens = Math.Max(80, (request.SystemPrompt.Length + request.UserPrompt.Length) / 4);
         var outputTokens = Math.Max(60, rawJson.Length / 4);
         return new AiProviderResponse<TOutput>(typedOutput, rawJson, inputTokens, outputTokens, ProviderName, request.Model);
-    }
-
-    private static object BuildDeterministicCourseBlueprint(string prompt, bool isUk)
-    {
-        var titleLine = prompt.Split('\n').FirstOrDefault(l => l.StartsWith("Course / Material Title:", StringComparison.OrdinalIgnoreCase));
-        var title = titleLine is not null ? titleLine["Course / Material Title:".Length..].Trim() : (isUk ? "Іспанська для подорожі" : "Travel Spanish A1");
-        return new
-        {
-            title,
-            slug = "spanish-studio-course",
-            summary = isUk
-                ? $"Інтерактивний курс на основі матеріалу «{title}» із живими діалогами, озвученням і практикою."
-                : $"Interactive course synthesized from '{title}' with dialogues, audio vocabulary, and practice.",
-            modules = new[]
-            {
-                new
-                {
-                    title = isUk ? $"Модуль 1: {title}" : $"Module 1: {title}",
-                    summary = isUk ? "Базові ситуації спілкування та жива лексика." : "Core everyday communication and vocabulary.",
-                    lessons = new[]
-                    {
-                        BuildDeterministicSingleLesson($"Lesson Topic / Title: {title} — 1", isUk),
-                        BuildDeterministicSingleLesson($"Lesson Topic / Title: {title} — 2", isUk)
-                    }
-                }
-            }
-        };
-    }
-
-    private static object BuildDeterministicSingleLesson(string prompt, bool isUk)
-    {
-        var titleLine = prompt.Split('\n').FirstOrDefault(l => l.StartsWith("Lesson Topic / Title:", StringComparison.OrdinalIgnoreCase));
-        var title = titleLine is not null ? titleLine["Lesson Topic / Title:".Length..].Trim() : (isUk ? "Знайомство та кав’ярня" : "Greetings & Cafe");
-        return new
-        {
-            title,
-            summary = isUk ? "Живі фрази, міні-діалог, культурна порада та інтерактивний тест." : "Essential phrases, mini-dialogue, cultural tip, and interactive quiz.",
-            location = "Barcelona · A1",
-            estimatedMinutes = 15,
-            xpReward = 65,
-            objectives = isUk
-                ? new[] { "Вітатися та ввічливо замовляти в кав’ярні", "Розуміти базові репліки співрозмовника" }
-                : new[] { "Greet people and order politely at a cafe", "Understand everyday responses" },
-            sections = new[]
-            {
-                new
-                {
-                    id = "sec-1",
-                    label = "01 · Старт",
-                    title,
-                    description = isUk ? "Сформовано на основі ваших слайдів та нотаток." : "Synthesized from your slides and notes.",
-                    blocks = new object[]
-                    {
-                        new
-                        {
-                            kind = "vocabulary",
-                            title = isUk ? "Ключові фрази" : "Key Phrases",
-                            notes = new[] { isUk ? "Натискайте на аудіо, щоб почути вимову." : "Tap audio to listen and repeat." },
-                            examples = new[]
-                            {
-                                new { target = "¡Hola! Buenos días.", translation = isUk ? "Привіт! Доброго ранку." : "Hi! Good morning.", phonetics = "ола, буенос діас", ipa = "ˈola ˈbwenos ˈðias" },
-                                new { target = "Un café con leche, por favor.", translation = isUk ? "Каву з молоком, будь ласка." : "A coffee with milk, please.", phonetics = "ун кафе кон лече, пор фавор", ipa = "un kaˈfe kon ˈletʃe poɾ faˈβoɾ" }
-                            }
-                        },
-                        new
-                        {
-                            kind = "dialogue",
-                            title = isUk ? "Міні-діалог у кав’ярні" : "Cafe Mini-Dialogue",
-                            notes = new[] { isUk ? "Прочитайте за ролями." : "Read aloud by roles." },
-                            dialogue = new[]
-                            {
-                                new { speaker = "Ana", target = "¡Buenos días! Quisiera un café con leche, por favor.", translation = isUk ? "Доброго ранку! Я б хотіла каву з молоком, будь ласка." : "Good morning! I'd like a coffee with milk, please.", note = (string?)(isUk ? "Ввічливе замовлення" : "Polite request") },
-                                new { speaker = "Camarero", target = "¡Claro! Enseguida. ¿Algo más?", translation = isUk ? "Звісно! Зараз принесу. Щось іще?" : "Of course! Right away. Anything else?", note = (string?)null }
-                            }
-                        },
-                        new
-                        {
-                            kind = "callout",
-                            title = isUk ? "Культурна порада" : "Cultural Tip",
-                            notes = Array.Empty<string>(),
-                            callout = new
-                            {
-                                tone = "culture",
-                                title = isUk ? "Традиції в Барселоні" : "Barcelona Tip",
-                                body = isUk ? "У кав’ярнях завжди доречно додати «por favor» і «gracias»." : "Adding 'por favor' and 'gracias' always creates a warm impression."
-                            }
-                        }
-                    }
-                }
-            },
-            practiceWords = new[] { "¡Hola!", "Gracias", "Por favor", "Un café" },
-            practiceGaps = new[] { new { prompt = "Un café con leche, ___ favor.", solution = "por" } },
-            practiceTranslations = new[] { new { prompt = isUk ? "Доброго ранку!" : "Good morning!", solution = "¡Buenos días!" } },
-            quiz = new[]
-            {
-                new
-                {
-                    prompt = isUk ? "Як ввічливо попросити рахунок іспанською?" : "How do you politely ask for the bill in Spanish?",
-                    options = new[] { "La cuenta, por favor.", "Hasta mañana.", "Mucho gusto." },
-                    answer = 0,
-                    why = isUk ? "«La cuenta, por favor» означає «Рахунок, будь ласка»." : "'La cuenta, por favor' means 'The bill, please'."
-                }
-            },
-            reviewTerms = new[]
-            {
-                new { term = "Buenos días", meaning = isUk ? "Доброго ранку" : "Good morning" },
-                new { term = "La cuenta, por favor", meaning = isUk ? "Рахунок, будь ласка" : "The bill, please" }
-            },
-            mission = new
-            {
-                title = isUk ? "Замовлення в Барселоні" : "Order in Barcelona",
-                prompt = isUk ? "Напишіть короткий діалог-замовлення з 2 реплік." : "Write a short 2-line cafe order.",
-                criteria = isUk ? new[] { "Використати привітання", "Додати por favor або gracias" } : new[] { "Use a greeting", "Include por favor or gracias" }
-            }
-        };
     }
 
     private static TutorAgentOutput BuildDeterministicTutorReply(string studentMessage, bool isUk)

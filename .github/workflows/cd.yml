@@ -1,8 +1,6 @@
 name: CD (Azure via Pulumi)
 
 on:
-  push:
-    branches: [develop]
   workflow_dispatch:
     inputs:
       environment:
@@ -29,17 +27,18 @@ permissions:
   packages: write
 
 concurrency:
-  group: cd-azure-deploy-${{ inputs.environment || 'dev' }}
+  group: cd-azure-deploy-${{ inputs.environment }}
   cancel-in-progress: false
 
 jobs:
   deploy:
-    name: Build, Provision (Pulumi) & Deploy (${{ inputs.environment || 'dev' }})
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    name: Build, Provision (Pulumi) & Deploy (${{ inputs.environment }})
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment || 'dev' }}
+    environment: ${{ inputs.environment }}
     env:
-      TARGET_ENV: ${{ inputs.environment || 'dev' }}
-      PULUMI_ACTION: ${{ inputs.pulumi_action || 'up' }}
+      TARGET_ENV: ${{ inputs.environment }}
+      PULUMI_ACTION: ${{ inputs.pulumi_action }}
       IMAGE_TAG: ${{ github.sha }}
 
     steps:
@@ -81,25 +80,20 @@ jobs:
           docker push "${REG}/langlab-api:${IMAGE_TAG}"
           docker push "${REG}/langlab-api:${TARGET_ENV}"
 
-      - name: Setup Node.js 24
-        uses: actions/setup-node@v7
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v6
         with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: infrastructure/pulumi/package-lock.json
+          dotnet-version: 11.0.x
 
       - name: Install Pulumi CLI
         run: |
           curl -fsSL https://get.pulumi.com | sh
           echo "$HOME/.pulumi/bin" >> "$GITHUB_PATH"
 
-      - name: Install Pulumi program dependencies & typecheck
-        working-directory: infrastructure/pulumi
-        run: |
-          npm ci
-          npm run typecheck
+      - name: Build Pulumi solution
+        run: dotnet build infrastructure/pulumi/LangLab.Infrastructure.slnx --configuration Release
 
-      - name: Run Pulumi (${{ inputs.pulumi_action || 'up' }}) against Azure Blob state
+      - name: Run Pulumi (${{ inputs.pulumi_action }}) against Azure Blob state
         id: pulumi
         working-directory: infrastructure/pulumi
         env:
@@ -148,12 +142,6 @@ jobs:
             } >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Setup .NET 11 SDK for database migrator
-        if: ${{ env.PULUMI_ACTION == 'up' }}
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 11.0.x
-
       - name: Run EF Core migrations and seed data
         if: ${{ env.PULUMI_ACTION == 'up' }}
         env:
@@ -161,7 +149,7 @@ jobs:
           SQL_ADMIN_PASSWORD: ${{ secrets.SQL_ADMIN_PASSWORD }}
           BootstrapAdmin__Email: ${{ secrets.BOOTSTRAP_ADMIN_EMAIL }}
           BootstrapAdmin__Password: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD }}
-          BootstrapAdmin__DisplayName: "LangLab ${{ inputs.environment || 'dev' }} Admin"
+          BootstrapAdmin__DisplayName: "LangLab ${{ inputs.environment }} Admin"
         run: |
           RG="${{ steps.pulumi.outputs.resource_group }}"
           SQL_SERVER="${{ steps.pulumi.outputs.sql_server_name }}"

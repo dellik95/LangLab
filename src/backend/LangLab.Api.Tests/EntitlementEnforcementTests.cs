@@ -1,7 +1,7 @@
 using System.Text.Json;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Authorization;
+using LangLab.Identity.Contracts.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Identity.Application.AdminUsers;
@@ -15,7 +15,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
 namespace LangLab.Api.Tests;
@@ -178,12 +177,9 @@ public sealed class EntitlementEnforcementTests
 
         // Upgrade user plan via AdminUsersHandler
         var repo = new AdminUserRepository(db);
-        var handler = new AdminUsersHandler(
-            repo,
-            new StubClock(DateTimeOffset.UtcNow),
-            checker);
+        var handler = new UpdateAdminUserCommandHandler(repo, new StubClock(DateTimeOffset.UtcNow), checker);
 
-        var outcome = await handler.UpdateAsync(
+        var outcome = await handler.HandleAsync(
             student.Id,
             new UpdateAdminUserRequest(
                 Role: null,
