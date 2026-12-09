@@ -114,6 +114,7 @@ const appInsights = new applicationinsights.Component("insights", {
   applicationType: "web",
   kind: "web",
   workspaceResourceId: logAnalytics.id,
+  publicNetworkAccessForIngestion: enableMonitoring ? "Enabled" : "Disabled",
   samplingPercentage: 50,
   retentionInDays: 30,
   tags: commonTags,
@@ -273,22 +274,22 @@ const jwtSigningKeySecret = new keyvault.Secret("kv-secret-jwt-signing-key", {
   },
 });
 
-const sharedKeys = operationalinsights.getSharedKeysOutput({
+const sharedKeys = enableMonitoring ? operationalinsights.getSharedKeysOutput({
   resourceGroupName: resourceGroup.name,
   workspaceName: logAnalytics.name,
-});
+}) : undefined;
 
 const containerEnv = new app.ManagedEnvironment("cae", {
   resourceGroupName: resourceGroup.name,
   environmentName: `cae-${namePrefix}`,
   location,
-  appLogsConfiguration: {
+  appLogsConfiguration: sharedKeys ? {
     destination: "log-analytics",
     logAnalyticsConfiguration: {
       customerId: logAnalytics.customerId,
       sharedKey: sharedKeys.primarySharedKey,
     },
-  },
+  } : { destination: "none" },
   tags: commonTags,
 });
 
@@ -323,7 +324,7 @@ const apiEnv: inputTypes.app.EnvironmentVarArgs[] = [
   { name: "Jwt__SigningKey", secretRef: "jwt-signing-key" },
   { name: "PublicApp__BaseUrl", value: effectivePublicAppBaseUrl },
   { name: "Registration__RequireEmailVerification", value: String(requireEmailVerification) },
-  { name: "APPLICATIONINSIGHTS_CONNECTION_STRING", value: appInsights.connectionString },
+  ...(enableMonitoring ? [{ name: "APPLICATIONINSIGHTS_CONNECTION_STRING", value: appInsights.connectionString }] : []),
   { name: "KeyVault__Uri", value: keyVault.properties.vaultUri },
   { name: "Storage__AccountName", value: storageAccount.name },
   { name: "DataRetention__AiTranslationHistoryDays", value: "180" },

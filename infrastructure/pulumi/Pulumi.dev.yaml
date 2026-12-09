@@ -9,7 +9,7 @@ config:
   # Free-tier / Ultra-low-cost EU Dev defaults (single monolith Container App, no Nginx/Redis/ACR)
   langlab:enableRedis: "false"
   langlab:enableAcr: "false"
-  langlab:enableMonitoring: "true"
+  langlab:enableMonitoring: "false"
   langlab:requireEmailVerification: "false"
   langlab:sqlUseFreeOffer: "true"
   langlab:sqlSkuName: GP_S_Gen5
