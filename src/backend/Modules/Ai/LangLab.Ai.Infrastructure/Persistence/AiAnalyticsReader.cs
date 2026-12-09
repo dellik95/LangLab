@@ -13,27 +13,16 @@ public sealed class AiAnalyticsReader(AiDbContext aiDb) : IAiAnalyticsReader
             aiBase = aiBase.Where(l => l.TargetLanguage == langFilter);
         }
 
-        var currentAiLogs = await aiBase
-            .Where(l => l.CreatedAtUtc >= currentStartOffset)
-            .Select(l => new { l.AgentKey, l.InputTokens, l.OutputTokens, l.CostUsd, l.DurationMs })
-            .ToListAsync(cancellationToken);
-
-        var prevAiCount = await aiBase
-            .CountAsync(l => l.CreatedAtUtc >= prevStartOffset && l.CreatedAtUtc < currentStartOffset, cancellationToken);
-
-        var totalAiCost = Math.Round(currentAiLogs.Sum(l => l.CostUsd), 4);
-
-        var aiByAgent = currentAiLogs
+        var groups = await aiBase.Where(l => l.CreatedAtUtc >= currentStartOffset)
             .GroupBy(l => l.AgentKey)
-            .Select(g => new AiAgentUsageSummaryDto(
-                g.Key,
-                g.Count(),
-                g.Sum(x => (long)x.InputTokens + x.OutputTokens),
-                Math.Round(g.Sum(x => x.CostUsd), 4),
-                Math.Round(g.Average(x => x.DurationMs), 1)))
-            .OrderByDescending(x => x.Requests)
-            .ToArray();
-
-        return new(currentAiLogs.Count, prevAiCount, totalAiCost, aiByAgent);
+            .Select(g => new {
+                Agent = g.Key, Requests = g.Count(), Tokens = g.Sum(l => (long)l.InputTokens + l.OutputTokens),
+                Cost = g.Sum(l => l.CostUsd), Latency = g.Average(l => (double)l.DurationMs)
+            })
+            .OrderByDescending(g => g.Requests).ThenBy(g => g.Agent).ToListAsync(cancellationToken);
+        var previous = await aiBase.CountAsync(l => l.CreatedAtUtc >= prevStartOffset && l.CreatedAtUtc < currentStartOffset, cancellationToken);
+        var agents = groups.Select(g => new AiAgentUsageSummaryDto(g.Agent, g.Requests, g.Tokens,
+            Math.Round(g.Cost, 4), Math.Round(g.Latency, 1))).ToArray();
+        return new(groups.Sum(g => g.Requests), previous, Math.Round(groups.Sum(g => g.Cost), 4), agents);
     }
 }

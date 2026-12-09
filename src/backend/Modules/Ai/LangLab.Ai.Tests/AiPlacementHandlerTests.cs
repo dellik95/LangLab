@@ -10,12 +10,12 @@ namespace LangLab.Ai.Tests;
 public sealed class AiPlacementHandlerTests
 {
     [Fact]
-    public void GetTest_ReturnsTenTieredLocalizedQuestions()
+    public async Task GetTest_ReturnsTenTieredLocalizedQuestions()
     {
         var handler = new GetPlacementTestQueryHandler();
 
-        var ukTest = handler.Handle("es", "uk");
-        var enTest = handler.Handle("es", "en");
+        var ukTest = await handler.HandleAsync("es", "uk");
+        var enTest = await handler.HandleAsync("es", "en");
 
         Assert.Equal("es", ukTest.TargetLanguage);
         Assert.Equal("uk", ukTest.InstructionLocale);

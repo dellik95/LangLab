@@ -136,9 +136,11 @@
       </div>
     </header>
 
-    <main id="main-content" class="flex-1 lg:overflow-y-auto">
+    <main id="main-content" class="min-w-0 flex-1 lg:overflow-y-auto">
       <div
-        class="p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto"
+        class="p-4 sm:p-6 lg:p-8 w-full min-w-0"
+        [class.max-w-6xl]="sidebarTone() !== 'admin'"
+        [class.mx-auto]="sidebarTone() !== 'admin'"
         [class.pb-24]="hasMobileBottomNav()"
         [class.lg:pb-10]="hasMobileBottomNav()"
       >

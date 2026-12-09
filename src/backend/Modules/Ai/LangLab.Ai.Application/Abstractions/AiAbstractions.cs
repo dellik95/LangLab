@@ -31,7 +31,8 @@ public sealed record AiProviderRequest(
     IReadOnlyList<string> EnabledTools,
     float Temperature,
     int MaxOutputTokens,
-    bool RequireJsonObject);
+    bool RequireJsonObject,
+    bool RequireNativeSchema = false);
 
 public sealed record AiProviderResponse<TOutput>(
     TOutput? TypedOutput,

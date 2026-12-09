@@ -43,6 +43,8 @@ export interface LessonRevisionDto {
 }
 
 export interface SaveLessonBlocksRequest {
+  readonly status?: PublicationStatusValue;
+  readonly expectedVersion?: number;
   readonly title: string | null;
   readonly summary: string | null;
   readonly theoryText: string | null;
@@ -354,6 +356,7 @@ export interface GenerateCourseBlueprintRequestDto {
   readonly levelCode: string;
   readonly targetAudience: string;
   readonly pedagogicalStyle: string;
+  readonly outlineOnly?: boolean;
   readonly desiredModulesCount: number;
   readonly lessonsPerModule: number;
   readonly additionalInstructions: string | null;
@@ -417,6 +420,8 @@ export interface GenerateLessonBlocksRequestDto {
   readonly levelCode: string;
   readonly targetAudience: string;
   readonly pedagogicalStyle: string;
+  readonly moduleTitle?: string;
+  readonly lessonFocus?: string;
   readonly existingHandbookJson: string | null;
 }
 

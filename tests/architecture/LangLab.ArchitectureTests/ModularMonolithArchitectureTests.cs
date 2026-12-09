@@ -59,7 +59,9 @@ public sealed class ModularMonolithArchitectureTests
         {
             var operations = handler.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly)
                 .Where(method => !method.IsSpecialName);
-            Assert.True(operations.Count() == 1, $"{handler.FullName} should expose exactly one operation.");
+            var operation = Assert.Single(operations);
+            Assert.True(operation.Name == "HandleAsync", $"{handler.FullName}.{operation.Name} must be named HandleAsync.");
+            Assert.True(typeof(Task).IsAssignableFrom(operation.ReturnType), $"{handler.FullName}.HandleAsync must return a Task.");
         }
     }
 
