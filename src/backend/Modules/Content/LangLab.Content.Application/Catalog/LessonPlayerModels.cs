@@ -16,7 +16,8 @@ public sealed record SaveLessonProgressRequest(
     int ProgressPercent,
     bool IsCompleted,
     string StateJson,
-    string? LastSectionId = null);
+    string? LastSectionId = null,
+    bool ResetTrainer = false);
 
 public sealed record CourseProgressSummaryDto(
     Guid CourseId,
@@ -60,5 +61,6 @@ public interface ILessonPlayerRepository
         string stateJson,
         DateTimeOffset nowUtc,
         string? lastSectionId = null,
+        bool resetTrainer = false,
         CancellationToken cancellationToken = default);
 }

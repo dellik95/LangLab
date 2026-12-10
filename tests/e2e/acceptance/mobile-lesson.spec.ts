@@ -174,6 +174,62 @@ test('lesson navigation and completed trainer answers survive a reload', async (
   await expect(board.locator('[data-right-id] button:disabled')).toHaveCount(0);
 });
 
+test('resetting trainers reopens a completed lesson and wrong attempts survive reload without credit', async ({ page }) => {
+  await signIn(page);
+  const examples = [
+    { target: 'Me llamo Ana', translation: 'Мене звати Ана' },
+    { target: 'Soy de Madrid', translation: 'Я з Мадрида' },
+    { target: 'hola', translation: 'привіт' },
+  ];
+  const contentJson = JSON.stringify({ sections: [
+    { id: 'intro', title: 'Вступ', blocks: [{ title: 'Слова', notes: [], examples }] },
+  ] });
+  let progress = {
+    isCompleted: true, progressPercent: 100,
+    stateJson: JSON.stringify({ completedSections: ['intro'], matchGameDone: true, sentenceGameDone: true }),
+  };
+  await page.route('**/api/lessons/demo', route => route.fulfill({ json: {
+    id: 'demo', courseSlug: 'spanish', title: 'Урок', targetLanguage: 'es', contentJson, progress,
+    completedLessonIds: progress.isCompleted ? ['demo'] : [],
+  } }));
+  await page.route('**/api/lessons/demo/progress', route => {
+    progress = route.request().postDataJSON();
+    return route.fulfill({ json: progress });
+  });
+  await page.goto('/app/lessons/demo');
+  const board = page.locator('ll-word-match-game');
+  const builder = page.locator('ll-sentence-builder');
+  await expect(board.locator('ll-badge')).toHaveText('3 / 3');
+  await expect(page.locator('#handbook-games h3 + ll-badge')).toHaveCount(2);
+  await board.locator('ll-button button').click();
+  await expect.poll(() => progress.progressPercent).toBe(67);
+  expect(progress.isCompleted).toBe(false);
+  await expect(builder.locator('ll-badge')).toHaveText('2 / 2');
+  await builder.locator('ll-button[variant="ghost"] button').click();
+  await expect.poll(() => progress.progressPercent).toBe(33);
+  await page.reload();
+  await expect(board.locator('ll-badge')).toHaveText('0 / 3');
+  await expect(builder.locator('ll-badge')).toHaveText('0 / 2');
+  await expect(page.locator('#handbook-games h3 + ll-badge')).toHaveCount(0);
+  await board.getByRole('button', { name: 'hola', exact: true }).click();
+  await board.locator('[data-right-id="1"] button').click();
+  await builder.getByRole('button', { name: 'Ana', exact: true }).click();
+  await builder.locator('ll-button[variant="primary"] button').click();
+  await expect.poll(() => JSON.parse(progress.stateJson).sentenceAttempt?.answers[0]?.feedback).toBe('wrong');
+  await page.reload();
+  await expect(board.locator('path[marker-end="url(#ll-match-arrow-wrong)"]')).toHaveCount(1);
+  await expect(builder.locator('.border-dashed button')).toHaveText(['Ana']);
+  await expect(builder).toContainText('Спробуйте ще раз');
+  expect(progress.progressPercent).toBe(33);
+  await board.locator('ll-button button').click();
+  await builder.locator('ll-button[variant="ghost"] button').click();
+  await expect.poll(() => Object.keys(JSON.parse(progress.stateJson).sentenceAttempt.answers)).toEqual([]);
+  await page.reload();
+  await expect(board.locator('path[marker-end="url(#ll-match-arrow-wrong)"]')).toHaveCount(0);
+  await expect(builder.locator('.border-dashed button')).toHaveCount(0);
+  expect(progress.progressPercent).toBe(33);
+});
+
 test('practice keeps the translation column inside the exercise after pairing on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await signIn(page);

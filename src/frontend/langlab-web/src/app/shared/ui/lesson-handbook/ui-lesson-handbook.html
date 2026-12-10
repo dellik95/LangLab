@@ -620,10 +620,11 @@
             </div>
             <ll-word-match-game
               [pairs]="matchPairs()"
+              [savedAttempt]="state().matchAttempt"
               [previouslyCompleted]="state().matchGameDone ?? false"
               [targetLanguage]="targetLanguage()"
               [speakingText]="activeSpeakingText()"
-              (completed)="onMatchGameCompleted()"
+              (attemptChange)="onMatchAttempt($event)"
               (speakRequested)="speak($event)"
             />
           </div>
@@ -641,9 +642,10 @@
             </div>
             <ll-sentence-builder
               [items]="sentenceBuilderItems()"
+              [savedAttempt]="state().sentenceAttempt"
               [previouslyCompleted]="state().sentenceGameDone ?? false"
               [targetLanguage]="targetLanguage()"
-              (completed)="onSentenceGameCompleted()"
+              (attemptChange)="onSentenceAttempt($event)"
               (speakRequested)="speak($event)"
             />
           </div>

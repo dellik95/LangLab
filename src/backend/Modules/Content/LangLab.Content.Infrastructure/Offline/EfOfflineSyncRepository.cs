@@ -99,12 +99,14 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
         DateTimeOffset nowUtc,
         string? stateJson,
         string? lastSectionId,
+        bool resetTrainer,
         CancellationToken ct)
     {
         var normalizedState = string.IsNullOrWhiteSpace(stateJson) ? null : stateJson.Trim();
         var normalizedSection = string.IsNullOrWhiteSpace(lastSectionId) ? null : lastSectionId.Trim();
 
-        var existing = await db.LessonProgresses.FirstOrDefaultAsync(p => p.UserId == userId && p.LessonId == lessonId, ct);
+        var existing = db.LessonProgresses.Local.FirstOrDefault(p => p.UserId == userId && p.LessonId == lessonId)
+            ?? await db.LessonProgresses.FirstOrDefaultAsync(p => p.UserId == userId && p.LessonId == lessonId, ct);
         if (existing is null)
         {
             var created = LessonProgress.Create(
@@ -126,7 +128,8 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
                 normalizedState ?? existing.StateJson,
                 nowUtc,
                 normalizedSection ?? existing.LastSectionId,
-                activeDurationSec);
+                activeDurationSec,
+                resetTrainer);
         }
     }
 
