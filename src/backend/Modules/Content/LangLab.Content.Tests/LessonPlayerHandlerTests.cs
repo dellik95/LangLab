@@ -73,6 +73,19 @@ public sealed class LessonPlayerHandlerTests
         Assert.Equal(2, courseProgress.TotalLessons);
         Assert.Equal(1, courseProgress.CompletedLessons);
         Assert.Equal(50, courseProgress.ProgressPercent);
+
+        var partial = new SaveLessonProgressRequest(67, false, """{"matchGameDone":false}""", "handbook-games");
+        var lateSave = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial);
+        Assert.True(Assert.IsType<LessonProgressDto>(lateSave.Value).IsCompleted);
+
+        var reset = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial with { ResetTrainer = true });
+        var reopened = Assert.IsType<LessonProgressDto>(reset.Value);
+        Assert.False(reopened.IsCompleted);
+        Assert.Null(reopened.CompletedAtUtc);
+        Assert.Equal(67, reopened.ProgressPercent);
+        Assert.Equal(partial.StateJson, reopened.StateJson);
+        var updatedCourse = await getCourseProgressQuery.HandleAsync(userId, course.Slug);
+        Assert.Equal(0, Assert.IsType<CourseProgressSummaryDto>(updatedCourse.Value).CompletedLessons);
     }
 
     private static Course BuildCourseGraph(out Lesson lesson1, out Lesson draftLesson, out Lesson lesson2InModule2)
@@ -135,11 +148,12 @@ public sealed class LessonPlayerHandlerTests
             string stateJson,
             DateTimeOffset nowUtc,
             string? lastSectionId = null,
+            bool resetTrainer = false,
             CancellationToken cancellationToken = default)
         {
             if (_progress.TryGetValue((userId, lessonId), out var existing))
             {
-                existing.Update(progressPercent, isCompleted, stateJson, nowUtc, lastSectionId);
+                existing.Update(progressPercent, isCompleted, stateJson, nowUtc, lastSectionId, resetTrainer: resetTrainer);
                 return Task.FromResult(existing);
             }
 

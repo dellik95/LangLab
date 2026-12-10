@@ -27,6 +27,9 @@ import {
   HandbookTable,
   LessonProgressChangeEvent,
   LessonProgressState,
+  MatchAttempt,
+  SentenceAttempt,
+  TrainerChange,
   normalizeAnswer,
   parseProgressState,
 } from './handbook.models';
@@ -338,12 +341,14 @@ export class UiLessonHandbook {
     );
   }
 
-  protected onMatchGameCompleted(): void {
-    this.updateState((prev) => ({ ...prev, matchGameDone: true }), 'handbook-games');
+  protected onMatchAttempt(change: TrainerChange<MatchAttempt>): void {
+    this.updateState(prev => ({ ...prev, matchAttempt: change.attempt, matchGameDone: change.completed }),
+      'handbook-games', change.reset);
   }
 
-  protected onSentenceGameCompleted(): void {
-    this.updateState((prev) => ({ ...prev, sentenceGameDone: true }), 'handbook-games');
+  protected onSentenceAttempt(change: TrainerChange<SentenceAttempt>): void {
+    this.updateState(prev => ({ ...prev, sentenceAttempt: change.attempt, sentenceGameDone: change.completed }),
+      'handbook-games', change.reset);
   }
 
   protected readonly activeSpeakingText = computed(() =>
@@ -578,18 +583,21 @@ export class UiLessonHandbook {
   private updateState(
     updater: (prev: LessonProgressState) => LessonProgressState,
     anchorId?: string,
+    resetTrainer = false,
   ): void {
+    if (resetTrainer) this.isCompleted.set(false);
     this.state.update((prev) => {
       const next = updater(prev);
       return anchorId ? { ...next, lastAnchorId: anchorId } : next;
     });
-    this.emitProgress(this.isCompleted());
+    this.emitProgress(this.isCompleted(), resetTrainer);
   }
 
-  private emitProgress(completed: boolean): void {
+  private emitProgress(completed: boolean, resetTrainer = false): void {
     const percent = completed ? 100 : this.progressPercent();
     const currentState = this.state();
     this.progressChange.emit({
+      resetTrainer,
       progressPercent: percent,
       isCompleted: completed || percent >= 100,
       stateJson: JSON.stringify(currentState),

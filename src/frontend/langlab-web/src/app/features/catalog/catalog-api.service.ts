@@ -79,6 +79,7 @@ export interface LessonProgressDto {
 }
 
 export interface SaveLessonProgressPayload {
+  readonly resetTrainer?: boolean;
   readonly progressPercent: number;
   readonly isCompleted: boolean;
   readonly stateJson: string;
@@ -149,6 +150,7 @@ export class CatalogApiService {
     return this.http.put<LessonProgressDto>(
       buildApiUrl(this.apiBaseUrl, `${API_ROUTES.lessons}/${encodeURIComponent(id)}/progress`),
       payload,
+      { keepalive: new Blob([JSON.stringify(payload)]).size < 64 * 1024 },
     );
   }
 }

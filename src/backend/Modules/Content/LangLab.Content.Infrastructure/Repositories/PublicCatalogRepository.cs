@@ -254,6 +254,7 @@ public sealed class PublicCatalogRepository(
         string stateJson,
         DateTimeOffset nowUtc,
         string? lastSectionId = null,
+        bool resetTrainer = false,
         CancellationToken cancellationToken = default)
     {
         var existing = await dbContext.LessonProgresses
@@ -274,7 +275,7 @@ public sealed class PublicCatalogRepository(
             return created;
         }
 
-        existing.Update(progressPercent, isCompleted, stateJson, nowUtc, lastSectionId);
+        existing.Update(progressPercent, isCompleted, stateJson, nowUtc, lastSectionId, resetTrainer: resetTrainer);
         await dbContext.SaveChangesAsync(cancellationToken);
         return existing;
     }
