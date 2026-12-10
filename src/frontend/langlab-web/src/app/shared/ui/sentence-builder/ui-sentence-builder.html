@@ -81,7 +81,7 @@
           >
             {{ 'lesson.checkAnswer' | t }}
           </ll-button>
-          @if (pickedChips().length > 0) {
+          @if (canClear()) {
             <ll-button variant="ghost" size="sm" (clicked)="clearPicked()">
               {{ 'lesson.clearAnswer' | t }}
             </ll-button>

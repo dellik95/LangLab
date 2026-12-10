@@ -521,16 +521,17 @@ public sealed class LessonProgress : Entity<Guid>
         string stateJson,
         DateTimeOffset nowUtc,
         string? lastSectionId = null,
-        int additionalDurationSec = 0)
+        int additionalDurationSec = 0,
+        bool resetTrainer = false)
     {
         var clampedPercent = Math.Clamp(progressPercent, ContentLimits.MinProgressPercent, ContentLimits.MaxProgressPercent);
         var wasCompleted = IsCompleted;
-        var completed = wasCompleted || isCompleted || clampedPercent >= ContentLimits.MaxProgressPercent;
+        var completed = (wasCompleted && !resetTrainer) || isCompleted || clampedPercent >= ContentLimits.MaxProgressPercent;
 
-        // Non-regressive progress: late updates from another device never reduce progress or undo completion
+        // Only an explicit trainer reset can reopen a lesson or lower its saved percentage.
         ProgressPercent = completed
             ? ContentLimits.MaxProgressPercent
-            : Math.Max(ProgressPercent, clampedPercent);
+            : Math.Max(resetTrainer ? 0 : ProgressPercent, clampedPercent);
         IsCompleted = completed;
 
         if (!string.IsNullOrWhiteSpace(lastSectionId))
@@ -551,10 +552,7 @@ public sealed class LessonProgress : Entity<Guid>
         UpdatedAtUtc = nowUtc;
         Version++;
 
-        if (completed && CompletedAtUtc is null)
-        {
-            CompletedAtUtc = nowUtc;
-        }
+        CompletedAtUtc = completed ? CompletedAtUtc ?? nowUtc : null;
 
         return !wasCompleted && completed;
     }

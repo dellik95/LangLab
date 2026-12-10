@@ -12,6 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import type { MatchAttempt, TrainerChange } from '../lesson-handbook/handbook.models';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
 import { TargetText } from '../target-text/target-text';
@@ -46,6 +47,8 @@ export interface ArrowConnector {
 })
 export class UiWordMatchGame {
   readonly pairs = input.required<readonly WordPairItem[]>();
+  readonly savedAttempt = input<MatchAttempt>();
+  readonly attemptChange = output<TrainerChange<MatchAttempt>>();
   readonly previouslyCompleted = input(false);
   readonly targetLanguage = input<string>('es');
   readonly speakingText = input<string | null>(null);
@@ -61,13 +64,28 @@ export class UiWordMatchGame {
     return Boolean(active && text.replace(/\s+/g, ' ').trim() === active);
   }
 
-  protected readonly roundSeed = signal(1);
-  protected readonly selectedLeftId = signal<number | null>(null);
-  protected readonly matchedIds = linkedSignal<readonly WordPairItem[], ReadonlySet<number>>({
-    source: this.pairs,
-    computation: (pairs) => new Set(this.previouslyCompleted() ? pairs.map((pair) => pair.id) : []),
+  private readonly attempt = linkedSignal<MatchAttempt>(() => {
+    const pairs = this.pairs();
+    return this.savedAttempt() ?? {
+      round: 1,
+      answers: this.previouslyCompleted() ? Object.fromEntries(pairs.map(({ id }) => [id, id])) : {},
+    };
   });
-  protected readonly wrongPair = signal<{ left: number; right: number } | null>(null);
+  protected readonly roundSeed = computed(() => this.attempt().round);
+  protected readonly selectedLeftId = signal<number | null>(null);
+  protected readonly matchedIds = computed(() => new Set(
+    this.pairs().filter(({ id }) => this.attempt().answers[id] === id).map(({ id }) => id),
+  ));
+  protected readonly wrongPairs = computed(() =>
+    this.pairs().flatMap(({ id }) => {
+      const right = this.attempt().answers[id];
+      return right !== undefined && right !== id ? [{ left: id, right }] : [];
+    }),
+  );
+  protected readonly wrongLeftIds = computed(() => new Set(this.wrongPairs().map(pair => pair.left)));
+  protected readonly wrongRightIds = computed(() => new Set(
+    this.wrongPairs().map(pair => pair.right).filter(id => !this.matchedIds().has(id)),
+  ));
 
   // Drag-to-connect live arrow state
   protected readonly draggingLeftId = signal<number | null>(null);
@@ -133,8 +151,7 @@ export class UiWordMatchGame {
       }
     }
 
-    const wrong = this.wrongPair();
-    if (wrong) {
+    for (const wrong of this.wrongPairs()) {
       const start = leftMap[wrong.left];
       const end = rightMap[wrong.right];
       if (start && end) {
@@ -178,7 +195,6 @@ export class UiWordMatchGame {
     }
 
     this.measurePorts();
-    this.wrongPair.set(null);
     this.dragStartClient = { x: event.clientX, y: event.clientY };
     this.dragActivated = false;
     this.draggingLeftId.set(item.id);
@@ -242,7 +258,6 @@ export class UiWordMatchGame {
   private toggleLeft(id: number): void {
     if (this.matchedIds().has(id)) return;
     this.measurePorts();
-    this.wrongPair.set(null);
     this.selectedLeftId.set(this.selectedLeftId() === id ? null : id);
   }
 
@@ -254,11 +269,10 @@ export class UiWordMatchGame {
   }
 
   protected reset(): void {
-    this.matchedIds.set(new Set());
     this.selectedLeftId.set(null);
-    this.wrongPair.set(null);
     this.clearDragState();
-    this.roundSeed.update((s) => s + 1);
+    this.attempt.set({ round: this.roundSeed() + 1, answers: {} });
+    this.attemptChange.emit({ attempt: this.attempt(), completed: false, reset: true });
   }
 
   private attemptMatch(leftId: number, rightId: number): void {
@@ -267,18 +281,12 @@ export class UiWordMatchGame {
     }
 
     this.measurePorts();
-    if (leftId === rightId) {
-      this.wrongPair.set(null);
-      this.selectedLeftId.set(null);
-      const next = new Set([...this.matchedIds(), rightId]);
-      this.matchedIds.set(next);
-      if (next.size === this.pairs().length) {
-        this.completed.emit();
-      }
-    } else {
-      this.wrongPair.set({ left: leftId, right: rightId });
-      this.selectedLeftId.set(leftId);
-    }
+    const answers = { ...this.attempt().answers, [leftId]: rightId };
+    this.selectedLeftId.set(leftId === rightId ? null : leftId);
+    this.attempt.set({ ...this.attempt(), answers });
+    const completed = this.allMatched();
+    this.attemptChange.emit({ attempt: this.attempt(), completed });
+    if (completed) this.completed.emit();
   }
 
   private clearDragState(): void {

@@ -102,6 +102,7 @@ export class LessonPlayerPage {
   }
   private readonly destroyRef = inject(DestroyRef);
 
+  private progressSave: Promise<void> = Promise.resolve();
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
   private positionSyncTimer: ReturnType<typeof setTimeout> | null = null;
   private activityTimer: ReturnType<typeof setInterval> | null = null;
@@ -183,7 +184,7 @@ export class LessonPlayerPage {
   protected readonly lesson = computed(() => this.lessonResource.value() ?? null);
   protected readonly handbook = computed(() => parseHandbookJson(this.lesson()?.contentJson));
   protected readonly savingProgress = signal(false);
-  protected readonly localCompletedIds = signal<ReadonlySet<string>>(new Set());
+  private readonly completionOverrides = signal<ReadonlyMap<string, boolean>>(new Map());
 
   // Live lesson progress state synced immediately with UiLessonHandbook for the right outline menu
   private readonly livePercentOverride = signal<{ lessonId: string; percent: number } | null>(null);
@@ -241,8 +242,9 @@ export class LessonPlayerPage {
   protected readonly completedLessonIds = computed(() => {
     const serverIds = this.lesson()?.completedLessonIds ?? [];
     const merged = new Set<string>(serverIds);
-    for (const id of this.localCompletedIds()) {
-      merged.add(id);
+    for (const [id, completed] of this.completionOverrides()) {
+      if (completed) merged.add(id);
+      else merged.delete(id);
     }
     return merged;
   });
@@ -432,8 +434,8 @@ export class LessonPlayerPage {
       state: parsedState,
     });
 
-    if (event.isCompleted) {
-      this.localCompletedIds.update((set) => new Set([...set, currentLessonId]));
+    if (event.isCompleted || event.resetTrainer) {
+      this.completionOverrides.update(values => new Map(values).set(currentLessonId, event.isCompleted));
     }
 
     if (this.saveTimer !== null) {
@@ -441,15 +443,16 @@ export class LessonPlayerPage {
       this.saveTimer = null;
     }
 
-    const persist = () => {
+    const userId = this.sessionStore.user()?.id;
+    const persist = async () => {
+      if (userId !== this.sessionStore.user()?.id) return;
       const payload = {
         progressPercent: event.progressPercent,
         isCompleted: event.isCompleted,
         stateJson: event.stateJson,
+        resetTrainer: event.resetTrainer,
         lastSectionId: sectionAnchor ?? null,
       };
-      const userId = this.sessionStore.user()?.id;
-
       const persistOffline = async () => {
         if (!userId || !this.sessionStore.hasOfflineAccess()) return;
         const activeSec = this.bufferedActiveSec;
@@ -458,30 +461,37 @@ export class LessonPlayerPage {
       };
 
       this.savingProgress.set(true);
-      if (!this.offlineStorage.isOnline() || this.sessionStore.isOfflineSession()) {
-        void persistOffline().finally(() => this.savingProgress.set(false));
-        return;
-      }
+      try {
+        if (!this.offlineStorage.isOnline() || this.sessionStore.isOfflineSession()) {
+          await persistOffline();
+          return;
+        }
 
-      void firstValueFrom(this.api.saveLessonProgress(currentLessonId, payload))
-        .then(() => {
-          if (sectionAnchor) {
-            this.lastSentSectionId = sectionAnchor;
-          }
-          if (event.isCompleted) {
-            void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
-          }
-        })
-        .catch(() => persistOffline())
-        .finally(() => {
-          this.savingProgress.set(false);
-        });
+        try {
+          await firstValueFrom(this.api.saveLessonProgress(currentLessonId, payload));
+        } catch {
+          await persistOffline();
+          return;
+        }
+        if (sectionAnchor && currentLessonId === this.lessonId()) {
+          this.lastSentSectionId = sectionAnchor;
+        }
+        if (event.isCompleted) {
+          void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
+        }
+      } finally {
+        this.savingProgress.set(false);
+      }
     };
 
-    if (event.isCompleted) {
-      persist();
+    const enqueue = () => {
+      // A late save from the previous round must not overwrite the new attempt.
+      this.progressSave = this.progressSave.then(persist, persist);
+    };
+    if (event.isCompleted || event.lastSectionId === 'handbook-games') {
+      enqueue();
     } else {
-      this.saveTimer = setTimeout(persist, PROGRESS_DEBOUNCE_MS);
+      this.saveTimer = setTimeout(enqueue, PROGRESS_DEBOUNCE_MS);
     }
   }
 
