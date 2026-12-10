@@ -159,6 +159,28 @@ export function handbookFlashcards(hb: HandbookDocument): readonly HandbookExamp
   return cards.slice(0, 14);
 }
 
+export interface MatchAttempt {
+  readonly answers: Readonly<Record<number, number>>;
+  readonly round: number;
+}
+
+export interface SentenceAnswer {
+  readonly pickedIds: readonly number[];
+  readonly feedback: 'idle' | 'correct' | 'wrong';
+  readonly solved: boolean;
+}
+
+export interface SentenceAttempt {
+  readonly index: number;
+  readonly answers: Readonly<Record<number, SentenceAnswer>>;
+}
+
+export interface TrainerChange<T> {
+  readonly attempt: T;
+  readonly completed: boolean;
+  readonly reset?: boolean;
+}
+
 export interface LessonProgressState {
   readonly completedSections: readonly string[];
   readonly studiedWords: readonly string[];
@@ -170,12 +192,15 @@ export interface LessonProgressState {
   readonly checklistDone: readonly string[];
   readonly missionCriteria: readonly number[];
   readonly missionText: string;
+  readonly matchAttempt?: MatchAttempt;
+  readonly sentenceAttempt?: SentenceAttempt;
   readonly matchGameDone?: boolean;
   readonly sentenceGameDone?: boolean;
   readonly lastAnchorId?: string | null;
 }
 
 export interface LessonProgressChangeEvent {
+  readonly resetTrainer?: boolean;
   readonly progressPercent: number;
   readonly isCompleted: boolean;
   readonly stateJson: string;
@@ -241,6 +266,10 @@ export function parseProgressState(raw: string | null | undefined): LessonProgre
       checklistDone: Array.isArray(parsed.checklistDone) ? parsed.checklistDone : [],
       missionCriteria: Array.isArray(parsed.missionCriteria) ? parsed.missionCriteria : [],
       missionText: typeof parsed.missionText === 'string' ? parsed.missionText : '',
+      matchAttempt: parsed.matchAttempt?.answers && typeof parsed.matchAttempt.answers === 'object'
+        ? parsed.matchAttempt : undefined,
+      sentenceAttempt: parsed.sentenceAttempt?.answers && typeof parsed.sentenceAttempt.answers === 'object'
+        ? parsed.sentenceAttempt : undefined,
       matchGameDone: Boolean(parsed.matchGameDone),
       sentenceGameDone: Boolean(parsed.sentenceGameDone),
       lastAnchorId: typeof parsed.lastAnchorId === 'string' && parsed.lastAnchorId.trim().length > 0
