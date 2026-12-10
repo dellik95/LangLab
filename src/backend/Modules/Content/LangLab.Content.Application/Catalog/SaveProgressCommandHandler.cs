@@ -38,6 +38,7 @@ public sealed class SaveProgressCommandHandler(
             request.StateJson,
             _timeProvider.GetUtcNow(),
             request.LastSectionId,
+            request.ResetTrainer,
             cancellationToken);
 
         return ToDto(saved);
