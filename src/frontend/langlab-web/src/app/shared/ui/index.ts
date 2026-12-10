@@ -31,7 +31,7 @@ export { UiFlashcardDeck } from './flashcard-deck/ui-flashcard-deck';
 export type { FlashcardItem } from './flashcard-deck/ui-flashcard-deck';
 export { LessonReader } from './lesson-reader/lesson-reader';
 export { UiLessonHandbook } from './lesson-handbook/ui-lesson-handbook';
-export { parseHandbookJson, parseProgressState } from './lesson-handbook/handbook.models';
+export { handbookFlashcards, parseHandbookJson, parseProgressState } from './lesson-handbook/handbook.models';
 export type {
   HandbookAlphabetLetter,
   HandbookBlock,

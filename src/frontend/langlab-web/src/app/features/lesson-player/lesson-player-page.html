@@ -280,7 +280,7 @@
                   </button>
                 }
 
-                @if (handbookHasFlashcards()) {
+                @if (flashcards().length > 0) {
                   <button
                     type="button"
                     (click)="scrollToAnchor('handbook-flashcards')"
@@ -292,6 +292,9 @@
                     [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-flashcards'"
                   >
                     <span class="truncate">🃏 {{ 'lesson.flashcardsTitle' | t }}</span>
+                    @if (flashcardsCompleted()) {
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                    }
                   </button>
                 }
 

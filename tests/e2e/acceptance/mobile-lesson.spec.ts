@@ -119,6 +119,61 @@ for (const student of [false, true]) {
     });
   }
 }
+test('lesson navigation and completed trainer answers survive a reload', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await signIn(page);
+  const sentences = ['Me llamo Ana', 'Soy de Madrid'];
+  const terms = [...sentences, ...Array.from({ length: 13 }, (_, i) => `palabra ${i + 1}`)];
+  const cards = terms.map((target, i) => ({ target, translation: `Переклад ${i + 1}` }));
+  const contentJson = JSON.stringify({ sections: [
+    { id: 'intro', title: 'Вступ', blocks: [{ title: 'Слова', notes: [], examples: cards }] },
+  ] });
+  // The fifteenth term is already studied, but falls outside the displayed deck.
+  let stateJson = JSON.stringify({ studiedWords: terms.slice(1) });
+  await page.route('**/api/lessons/demo', route => route.fulfill({ json: {
+    id: 'demo', courseSlug: 'spanish', title: 'Урок', targetLanguage: 'es', contentJson,
+    progress: { stateJson, isCompleted: false, progressPercent: 0 },
+  } }));
+  await page.route('**/api/lessons/demo/progress', route => {
+    stateJson = route.request().postDataJSON().stateJson;
+    return route.fulfill({ json: { stateJson } });
+  });
+  await page.goto('/app/lessons/demo');
+  const deck = page.locator('ll-flashcard-deck');
+  const outline = page.locator('aside nav button').filter({ hasText: '🃏' });
+  await expect(deck).toContainText('✓ 13 / 14');
+  await expect(outline).not.toContainText('✓');
+  await deck.locator('ll-button[variant="primary"] button').click();
+  await expect(outline).toContainText('✓');
+
+  const board = page.locator('ll-word-match-game');
+  for (const [index, term] of terms.slice(0, 5).entries()) {
+    await board.getByRole('button', { name: term, exact: true }).click();
+    await board.locator(`[data-right-id="${index + 1}"] button`).click();
+  }
+  const builder = page.locator('ll-sentence-builder');
+  for (const [index, sentence] of sentences.entries()) {
+    await builder.getByRole('button', { name: String(index + 1), exact: true }).click();
+    for (const word of sentence.split(' ')) {
+      await builder.getByRole('button', { name: word, exact: true }).click();
+    }
+    await builder.locator('ll-button[variant="primary"] button').click();
+  }
+  await expect.poll(() => JSON.parse(stateJson).sentenceGameDone).toBe(true);
+  await page.reload();
+  await expect(outline).toContainText('✓');
+  await expect(board.locator('[data-right-id] button:disabled')).toHaveCount(5);
+  await expect(board.locator('path[marker-end="url(#ll-match-arrow-matched)"]')).toHaveCount(5);
+  await expect(builder.locator('ll-badge')).toHaveText('2 / 2');
+  for (const [index, sentence] of sentences.entries()) {
+    await builder.getByRole('button', { name: '✓', exact: true }).nth(index).click();
+    await expect(builder.locator('.border-dashed button')).toHaveText(sentence.split(' '));
+    await expect(builder).toContainText(`✓ ¡Correcto! ${sentence}`);
+  }
+  await board.locator('ll-button button').click();
+  await expect(board.locator('[data-right-id] button:disabled')).toHaveCount(0);
+});
+
 test('practice keeps the translation column inside the exercise after pairing on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await signIn(page);
