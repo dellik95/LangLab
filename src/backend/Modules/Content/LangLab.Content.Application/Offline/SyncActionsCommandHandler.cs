@@ -97,6 +97,7 @@ public sealed class SyncActionsCommandHandler(
                 now,
                 action.StateJson,
                 action.LastSectionId,
+                action.ResetTrainer,
                 ct);
 
             var appliedEvent = OfflineSyncEvent.Create(userId, eventId, action.LessonId, action.Kind, "Applied", null, now);

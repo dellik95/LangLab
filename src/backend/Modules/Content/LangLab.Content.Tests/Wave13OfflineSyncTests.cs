@@ -30,7 +30,7 @@ public sealed class Wave13OfflineSyncTests
         public Task<OfflineLessonCheckInfo?> GetLessonCheckInfoAsync(Guid lessonId, CancellationToken ct) =>
             Task.FromResult(Lessons.GetValueOrDefault(lessonId));
 
-        public Task ApplyLessonProgressAsync(Guid userId, Guid lessonId, int progressPercent, bool isCompleted, int activeDurationSec, DateTimeOffset nowUtc, string? stateJson, string? lastSectionId, CancellationToken ct)
+        public Task ApplyLessonProgressAsync(Guid userId, Guid lessonId, int progressPercent, bool isCompleted, int activeDurationSec, DateTimeOffset nowUtc, string? stateJson, string? lastSectionId, bool resetTrainer, CancellationToken ct)
         {
             AppliedMutationCount++;
             LastStateJson = stateJson;

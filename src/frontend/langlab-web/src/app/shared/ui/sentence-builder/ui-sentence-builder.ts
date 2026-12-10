@@ -2,7 +2,7 @@ import { Component, computed, input, linkedSignal, output } from '@angular/core'
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
-import { normalizeAnswer } from '../lesson-handbook/handbook.models';
+import { normalizeAnswer, type SentenceAnswer, type SentenceAttempt, type TrainerChange } from '../lesson-handbook/handbook.models';
 
 export interface SentenceBuilderItem {
   readonly prompt: string;
@@ -21,21 +21,34 @@ interface WordChip {
 })
 export class UiSentenceBuilder {
   readonly items = input.required<readonly SentenceBuilderItem[]>();
+  readonly savedAttempt = input<SentenceAttempt>();
+  readonly attemptChange = output<TrainerChange<SentenceAttempt>>();
   readonly previouslyCompleted = input(false);
   readonly targetLanguage = input<string>('es');
 
   readonly completed = output<void>();
   readonly speakRequested = output<string>();
 
-  protected readonly currentIndex = linkedSignal<readonly SentenceBuilderItem[], number>({
-    source: this.items,
-    computation: () => 0,
+  private readonly attempt = linkedSignal<SentenceAttempt>(() => {
+    const items = this.items();
+    const saved = this.savedAttempt();
+    if (saved) return saved;
+    const answers: Record<number, SentenceAnswer> = {};
+    if (this.previouslyCompleted()) {
+      items.forEach((item, index) => {
+        answers[index] = {
+          pickedIds: item.sentence.trim().split(/\s+/).map((_, id) => id),
+          feedback: 'correct',
+          solved: true,
+        };
+      });
+    }
+    return { index: 0, answers };
   });
-
-  protected readonly solvedIndexes = linkedSignal<readonly SentenceBuilderItem[], ReadonlySet<number>>({
-    source: this.items,
-    computation: (items) => new Set(this.previouslyCompleted() ? items.map((_, index) => index) : []),
-  });
+  protected readonly currentIndex = computed(() => this.items()[this.attempt().index] ? this.attempt().index : 0);
+  protected readonly solvedIndexes = computed(() => new Set(
+    this.items().map((_, i) => i).filter(i => this.attempt().answers[i]?.solved),
+  ));
 
   protected readonly currentItem = computed<SentenceBuilderItem | null>(() => {
     const list = this.items();
@@ -63,17 +76,9 @@ export class UiSentenceBuilder {
     return shuffled;
   });
 
-  private readonly currentSolved = computed(() => this.solvedIndexes().has(this.currentIndex()));
-
-  protected readonly pickedIds = linkedSignal<readonly number[]>(() => {
-    const chips = this.sentenceChips();
-    return this.currentSolved() ? chips.map((chip) => chip.id) : [];
-  });
-
-  protected readonly feedback = linkedSignal<'idle' | 'correct' | 'wrong'>(() => {
-    this.currentItem();
-    return this.currentSolved() ? 'correct' : 'idle';
-  });
+  private readonly answer = computed(() => this.attempt().answers[this.currentIndex()]);
+  protected readonly pickedIds = computed(() => this.answer()?.pickedIds ?? []);
+  protected readonly feedback = computed(() => this.answer()?.feedback ?? 'idle');
 
   protected readonly availableChips = computed(() => {
     const used = new Set(this.pickedIds());
@@ -88,38 +93,45 @@ export class UiSentenceBuilder {
   });
 
   protected pickChip(id: number): void {
-    this.feedback.set('idle');
-    this.pickedIds.update((list) => [...list, id]);
+    this.setAnswer([...this.pickedIds(), id], 'idle');
   }
 
   protected removeChip(id: number): void {
-    this.feedback.set('idle');
-    this.pickedIds.update((list) => list.filter((x) => x !== id));
+    this.setAnswer(this.pickedIds().filter(chip => chip !== id), 'idle');
   }
 
   protected clearPicked(): void {
-    this.feedback.set('idle');
-    this.pickedIds.set([]);
+    this.attempt.set({ index: 0, answers: {} });
+    this.attemptChange.emit({ attempt: this.attempt(), completed: false, reset: true });
   }
 
   protected checkSentence(): void {
     const item = this.currentItem();
     if (!item) return;
     const built = this.pickedChips().map((c) => c.text).join(' ');
-    if (normalizeAnswer(built) === normalizeAnswer(item.sentence)) {
-      this.feedback.set('correct');
+    const correct = normalizeAnswer(built) === normalizeAnswer(item.sentence);
+    this.setAnswer(this.pickedIds(), correct ? 'correct' : 'wrong');
+    if (correct) {
       this.speakRequested.emit(item.sentence);
-      const nextSolved = new Set([...this.solvedIndexes(), this.currentIndex()]);
-      this.solvedIndexes.set(nextSolved);
-      if (nextSolved.size === this.items().length) {
-        this.completed.emit();
-      }
-    } else {
-      this.feedback.set('wrong');
+      if (this.solvedIndexes().size === this.items().length) this.completed.emit();
     }
   }
 
-  protected selectIndex(index: number): void {
-    this.currentIndex.set(index);
+  private setAnswer(pickedIds: readonly number[], feedback: SentenceAnswer['feedback']): void {
+    const index = this.currentIndex();
+    const answer = { pickedIds, feedback, solved: feedback === 'correct' || !!this.answer()?.solved };
+    this.saveAttempt({ index, answers: { ...this.attempt().answers, [index]: answer } });
   }
+
+  protected selectIndex(index: number): void {
+    if (index !== this.currentIndex()) this.saveAttempt({ ...this.attempt(), index });
+  }
+
+  private saveAttempt(attempt: SentenceAttempt): void {
+    this.attempt.set(attempt);
+    this.attemptChange.emit({ attempt, completed: this.solvedIndexes().size === this.items().length });
+  }
+
+  protected readonly canClear = computed(() => Object.values(this.attempt().answers)
+    .some(answer => answer.solved || answer.pickedIds.length > 0));
 }
