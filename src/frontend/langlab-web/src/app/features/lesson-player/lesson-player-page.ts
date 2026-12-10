@@ -11,6 +11,7 @@ import { SessionStore } from '../../core/session/session.store';
 import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
 import { LessonLexemeItemDto } from '../../core/vocabulary/vocabulary.models';
 import {
+  handbookFlashcards,
   LessonProgressChangeEvent,
   LessonProgressState,
   LessonReader,
@@ -214,19 +215,18 @@ export class LessonPlayerPage {
     () => new Set(this.liveLessonState().completedSections),
   );
 
-  protected readonly handbookHasFlashcards = computed(() => {
+  protected readonly flashcards = computed(() => {
     const hb = this.handbook();
-    if (!hb) return false;
-    return (
-      hb.sections.some(
-        (s) =>
-          (s.letters && s.letters.length > 0) ||
-          s.blocks.some((b) => b.examples && b.examples.length > 0),
-      ) || hb.reviewLists.some((r) => r.items.length > 0)
-    );
+    return hb ? handbookFlashcards(hb) : [];
   });
 
-  protected readonly handbookHasGames = computed(() => this.handbookHasFlashcards());
+  protected readonly flashcardsCompleted = computed(() => {
+    const cards = this.flashcards();
+    const studied = new Set(this.liveLessonState().studiedWords);
+    return cards.length > 0 && cards.every((card) => studied.has(card.target));
+  });
+
+  protected readonly handbookHasGames = computed(() => this.flashcards().length > 0);
 
   protected readonly handbookHasPractice = computed(() => {
     const p = this.handbook()?.practice;
