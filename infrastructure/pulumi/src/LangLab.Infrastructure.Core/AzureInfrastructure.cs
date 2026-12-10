@@ -364,6 +364,16 @@ Value = "365",
         var knowledgeResources = new List<Resource>();
         if (config.GetBoolean("enableKnowledgeVectors") == true)
         {
+            var serverless = config.GetBoolean("knowledgeServerless") ?? false;
+            var capabilities = new List<CosmosDB.Inputs.CapabilityArgs>
+            {
+                new() { Name = "EnableNoSQLVectorSearch" },
+            };
+            if (serverless)
+            {
+                capabilities.Add(new() { Name = "EnableServerless" });
+            }
+
             var account = new CosmosDB.DatabaseAccount("knowledge-account", new CosmosDB.DatabaseAccountArgs
             {
                 AccountName = config.Get("knowledgeAccountName") is string accountName ? accountName : Output.Format($"llknowledge{environment}{clientConfig.Apply(c => c.SubscriptionId[..8])}"),
@@ -378,13 +388,8 @@ Value = "365",
                 ],
                 DatabaseAccountOfferType = CosmosDB.DatabaseAccountOfferType.Standard,
                 Kind = "GlobalDocumentDB",
-                Capabilities = [
-                    new CosmosDB.Inputs.CapabilityArgs
-                    {
-                    Name = "EnableNoSQLVectorSearch",
-                    },
-                ],
-                EnableFreeTier = true,
+                Capabilities = capabilities,
+                EnableFreeTier = !serverless,
                 DisableLocalAuth = true,
                 Tags = commonTags,
             });
@@ -404,7 +409,7 @@ Value = "365",
                 AccountName = account.Name,
                 DatabaseName = database.Name,
                 ContainerName = "knowledge",
-                Options = new CosmosDB.Inputs.CreateUpdateOptionsArgs
+                Options = serverless ? (Input<CosmosDB.Inputs.CreateUpdateOptionsArgs>?)null : new CosmosDB.Inputs.CreateUpdateOptionsArgs
                 {
                     Throughput = 400,
                 },
@@ -481,7 +486,7 @@ Value = "365",
                     DeploymentName = $"langlab-{environment}-embedding",
                     Sku = new CognitiveServices.Inputs.SkuArgs
                     {
-                        Name = "Standard",
+                        Name = config.Get("knowledgeEmbeddingSku") ?? "Standard",
                         Capacity = 1,
                     },
                     Properties = new CognitiveServices.Inputs.DeploymentPropertiesArgs
