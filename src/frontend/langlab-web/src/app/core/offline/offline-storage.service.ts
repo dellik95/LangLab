@@ -65,6 +65,7 @@ export interface StoredOfflinePackage {
 }
 
 export interface OfflineQueuedAction {
+  readonly resetTrainer?: boolean;
   readonly clientEventId: string;
   readonly userId: string;
   readonly lessonId: string;
@@ -207,6 +208,7 @@ export class OfflineStorageService {
         kind: a.kind,
         progressPercent: a.progressPercent,
         isCompleted: a.isCompleted,
+        resetTrainer: a.resetTrainer,
         activeDurationSec: a.activeDurationSec,
         expectedRevisionNumber: a.expectedRevisionNumber,
         occurredAtUtc: a.occurredAtUtc,
@@ -540,20 +542,18 @@ export class OfflineStorageService {
       matchedLesson = found;
 
       const existingLocal = pkg.localProgress?.[lessonId];
+      const isCompleted = payload.isCompleted || (!payload.resetTrainer && !!existingLocal?.isCompleted);
       const updatedEntry: StoredOfflinePackage = {
         ...pkg,
         localProgress: {
           ...(pkg.localProgress ?? {}),
           [lessonId]: {
             progressPercent: payload.progressPercent,
-            isCompleted: payload.isCompleted || Boolean(existingLocal?.isCompleted),
+            isCompleted,
             stateJson: payload.stateJson,
             lastSectionId: payload.lastSectionId ?? existingLocal?.lastSectionId ?? null,
             updatedAtUtc: nowIso,
-            completedAtUtc:
-              payload.isCompleted
-                ? (existingLocal?.completedAtUtc ?? nowIso)
-                : (existingLocal?.completedAtUtc ?? null),
+            completedAtUtc: isCompleted ? existingLocal?.completedAtUtc ?? nowIso : null,
           },
         },
       };
@@ -583,6 +583,7 @@ export class OfflineStorageService {
       kind: 'lesson_progress',
       progressPercent: payload.progressPercent,
       isCompleted: payload.isCompleted,
+      resetTrainer: payload.resetTrainer,
       activeDurationSec: Math.max(0, Math.round(activeDurationSec)),
       expectedRevisionNumber: matchedLesson?.revisionNumber ?? 0,
       occurredAtUtc: nowIso,
@@ -658,13 +659,23 @@ export class OfflineStorageService {
     this.syncing.set(true);
     this.lastSyncError.set(null);
     try {
-      const report = await firstValueFrom(this.postSyncBatch(actions));
-      // Remove applied, duplicate, or permanently invalid/stale actions so queue does not loop forever
-      const removableIds = report.results.map((r) => r.clientEventId);
-      await this.removePendingActions(removableIds);
+      const ordered = [...actions].sort((a, b) => a.occurredAtUtc.localeCompare(b.occurredAtUtc));
+      const results: OfflineSyncItemResultDto[] = [];
+      let appliedCount = 0;
+      let duplicateCount = 0;
+      let rejectedCount = 0;
+      const batchSize = 100;
+      for (let start = 0; start < ordered.length; start += batchSize) {
+        const batch = await firstValueFrom(this.postSyncBatch(ordered.slice(start, start + batchSize)));
+        await this.removePendingActions(batch.results.map(result => result.clientEventId));
+        results.push(...batch.results);
+        appliedCount += batch.appliedCount;
+        duplicateCount += batch.duplicateCount;
+        rejectedCount += batch.rejectedCount;
+      }
       const remaining = await this.listPendingActions(userId);
       this.pendingSyncCount.set(remaining.length);
-      return report;
+      return { appliedCount, duplicateCount, rejectedCount, results };
     } catch (err: unknown) {
       const e = err as { detail?: string; message?: string };
       this.lastSyncError.set(e?.detail ?? e?.message ?? 'Offline sync failed');
