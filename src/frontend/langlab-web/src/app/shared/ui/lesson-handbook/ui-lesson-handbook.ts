@@ -9,7 +9,7 @@ import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
 import { UiCheckbox } from '../checkbox/ui-checkbox';
 import { CharPaletteInput } from '../char-palette-input/char-palette-input';
-import { FlashcardItem, UiFlashcardDeck } from '../flashcard-deck/ui-flashcard-deck';
+import { UiFlashcardDeck } from '../flashcard-deck/ui-flashcard-deck';
 import { UiHint } from '../hint/ui-hint';
 import { UiIcon, UiIconName } from '../icon/ui-icon';
 import { UiLink } from '../link/ui-link';
@@ -21,6 +21,7 @@ import { UiWordMatchGame, WordPairItem } from '../word-match-game/ui-word-match-
 import { UiInteractiveText } from '../word-popover/ui-interactive-text';
 import {
   EMPTY_PROGRESS_STATE,
+  handbookFlashcards,
   HandbookAlphabetLetter,
   HandbookDocument,
   HandbookTable,
@@ -180,44 +181,7 @@ export class UiLessonHandbook {
     return clean.slice(0, 2).toUpperCase();
   }
 
-  // Extract up to 14 unique flashcards from lesson examples, review phrase lists, or alphabet
-  protected readonly flashcards = computed<readonly FlashcardItem[]>(() => {
-    const hb = this.handbook();
-    const seen = new Set<string>();
-    const cards: FlashcardItem[] = [];
-
-    const add = (target: string, translation: string, phonetics?: string | null, ipa?: string | null) => {
-      const clean = target.trim();
-      const tr = translation.trim();
-      if (!clean || !tr || seen.has(clean.toLowerCase())) return;
-      seen.add(clean.toLowerCase());
-      cards.push({ target: clean, translation: tr, phonetics, ipa });
-    };
-
-    for (const sec of hb.sections) {
-      for (const block of sec.blocks) {
-        for (const ex of block.examples ?? []) {
-          add(ex.target, ex.translation, ex.phonetics, ex.ipa);
-        }
-      }
-    }
-
-    for (const list of hb.reviewLists) {
-      for (const item of list.items) {
-        if (item.meaning) {
-          add(item.term, item.meaning);
-        }
-      }
-    }
-
-    if (cards.length < 6) {
-      for (const ltr of this.alphabetLetters()) {
-        add(ltr.word, ltr.translation);
-      }
-    }
-
-    return cards.slice(0, 14);
-  });
+  protected readonly flashcards = computed(() => handbookFlashcards(this.handbook()));
 
   // Extract 5 crisp pairs for the Match-the-Pairs game
   protected readonly matchPairs = computed<readonly WordPairItem[]>(() =>
