@@ -122,6 +122,43 @@ export interface HandbookDocument {
   readonly mission?: HandbookMission | null;
 }
 
+export function handbookFlashcards(hb: HandbookDocument): readonly HandbookExample[] {
+  const seen = new Set<string>();
+  const cards: HandbookExample[] = [];
+
+  const add = (target: string, translation: string, phonetics?: string | null, ipa?: string | null) => {
+    const clean = target.trim();
+    const tr = translation.trim();
+    if (!clean || !tr || seen.has(clean.toLowerCase())) return;
+    seen.add(clean.toLowerCase());
+    cards.push({ target: clean, translation: tr, phonetics, ipa });
+  };
+
+  for (const sec of hb.sections) {
+    for (const block of sec.blocks) {
+      for (const ex of block.examples ?? []) {
+        add(ex.target, ex.translation, ex.phonetics, ex.ipa);
+      }
+    }
+  }
+
+  for (const list of hb.reviewLists) {
+    for (const item of list.items) {
+      if (item.meaning) {
+        add(item.term, item.meaning);
+      }
+    }
+  }
+
+  if (cards.length < 6) {
+    for (const ltr of hb.sections.find((section) => section.letters?.length)?.letters ?? []) {
+      add(ltr.word, ltr.translation);
+    }
+  }
+
+  return cards.slice(0, 14);
+}
+
 export interface LessonProgressState {
   readonly completedSections: readonly string[];
   readonly studiedWords: readonly string[];

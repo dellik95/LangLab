@@ -1,4 +1,4 @@
-import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
+import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
@@ -21,6 +21,7 @@ interface WordChip {
 })
 export class UiSentenceBuilder {
   readonly items = input.required<readonly SentenceBuilderItem[]>();
+  readonly previouslyCompleted = input(false);
   readonly targetLanguage = input<string>('es');
 
   readonly completed = output<void>();
@@ -33,24 +34,24 @@ export class UiSentenceBuilder {
 
   protected readonly solvedIndexes = linkedSignal<readonly SentenceBuilderItem[], ReadonlySet<number>>({
     source: this.items,
-    computation: () => new Set<number>(),
+    computation: (items) => new Set(this.previouslyCompleted() ? items.map((_, index) => index) : []),
   });
-
-  protected readonly pickedIds = signal<readonly number[]>([]);
-  protected readonly feedback = signal<'idle' | 'correct' | 'wrong'>('idle');
 
   protected readonly currentItem = computed<SentenceBuilderItem | null>(() => {
     const list = this.items();
     return list[this.currentIndex()] ?? null;
   });
 
-  protected readonly allChips = computed<readonly WordChip[]>(() => {
+  private readonly sentenceChips = computed<readonly WordChip[]>(() => {
     const item = this.currentItem();
     if (!item) return [];
     const tokens = item.sentence.split(/\s+/).filter((t) => t.length > 0);
-    const chips = tokens.map((text, id) => ({ id, text }));
+    return tokens.map((text, id) => ({ id, text }));
+  });
+
+  protected readonly allChips = computed<readonly WordChip[]>(() => {
     // Deterministic shuffle so words are scrambled
-    const shuffled = [...chips];
+    const shuffled = [...this.sentenceChips()];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = (i * 5 + this.currentIndex() * 3 + shuffled[i].text.length) % (i + 1);
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -60,6 +61,18 @@ export class UiSentenceBuilder {
       shuffled.push(first);
     }
     return shuffled;
+  });
+
+  private readonly currentSolved = computed(() => this.solvedIndexes().has(this.currentIndex()));
+
+  protected readonly pickedIds = linkedSignal<readonly number[]>(() => {
+    const chips = this.sentenceChips();
+    return this.currentSolved() ? chips.map((chip) => chip.id) : [];
+  });
+
+  protected readonly feedback = linkedSignal<'idle' | 'correct' | 'wrong'>(() => {
+    this.currentItem();
+    return this.currentSolved() ? 'correct' : 'idle';
   });
 
   protected readonly availableChips = computed(() => {
@@ -108,7 +121,5 @@ export class UiSentenceBuilder {
 
   protected selectIndex(index: number): void {
     this.currentIndex.set(index);
-    this.pickedIds.set([]);
-    this.feedback.set('idle');
   }
 }
