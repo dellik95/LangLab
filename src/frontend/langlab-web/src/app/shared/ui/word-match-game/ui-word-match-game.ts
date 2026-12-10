@@ -46,6 +46,7 @@ export interface ArrowConnector {
 })
 export class UiWordMatchGame {
   readonly pairs = input.required<readonly WordPairItem[]>();
+  readonly previouslyCompleted = input(false);
   readonly targetLanguage = input<string>('es');
   readonly speakingText = input<string | null>(null);
 
@@ -64,7 +65,7 @@ export class UiWordMatchGame {
   protected readonly selectedLeftId = signal<number | null>(null);
   protected readonly matchedIds = linkedSignal<readonly WordPairItem[], ReadonlySet<number>>({
     source: this.pairs,
-    computation: () => new Set<number>(),
+    computation: (pairs) => new Set(this.previouslyCompleted() ? pairs.map((pair) => pair.id) : []),
   });
   protected readonly wrongPair = signal<{ left: number; right: number } | null>(null);
 
