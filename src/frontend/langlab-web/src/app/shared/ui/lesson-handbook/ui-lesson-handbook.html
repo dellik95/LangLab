@@ -620,6 +620,7 @@
             </div>
             <ll-word-match-game
               [pairs]="matchPairs()"
+              [previouslyCompleted]="state().matchGameDone ?? false"
               [targetLanguage]="targetLanguage()"
               [speakingText]="activeSpeakingText()"
               (completed)="onMatchGameCompleted()"
@@ -640,6 +641,7 @@
             </div>
             <ll-sentence-builder
               [items]="sentenceBuilderItems()"
+              [previouslyCompleted]="state().sentenceGameDone ?? false"
               [targetLanguage]="targetLanguage()"
               (completed)="onSentenceGameCompleted()"
               (speakRequested)="speak($event)"
