@@ -1,0 +1,518 @@
+{
+  "place": "Cádiz, España",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Вмію вживати mí, ti, él, ella, nosotros, vosotros, ellos після прийменників (para mí, con ella)",
+    "Вмію казати conmigo та contigo й не плутати їх із «con mí / con ti»",
+    "Вмію розповісти про смаки: a mí me gusta, a ti te gusta, a él le gusta, a nosotros nos gusta, a ellos les gusta",
+    "Вмію погоджуватися та сперечатися: a mí también, a mí tampoco, a mí sí, a mí no",
+    "Вмію скаржитися на біль і говорити про інтереси: me duele, me encanta, me interesa"
+  ],
+  "blocks": [
+    {
+      "title": "Займенники після прийменників: para mí, con ella",
+      "notes": [
+        "Після прийменників (a, de, en, para, por, sin, con…) іспанська вживає особливий набір займенників. Для більшості осіб він збігається з звичайними: él, ella, usted, nosotros, vosotros, ellos. Відрізняються лише дві форми: замість yo кажемо mí, замість tú кажемо ti.",
+        "Приклад: «Este regalo es para mí» (Цей подарунок для мене), «Sin ti no voy» (Без тебе я не йду). Ніколи не кажемо «para yo» чи «para tú»."
+      ],
+      "tables": [
+        {
+          "headers": ["Особа", "Звичайний займенник", "Після прийменника", "Приклад"],
+          "rows": [
+            ["я", "yo", "mí", "Es para mí."],
+            ["ти", "tú", "ti", "Es para ti."],
+            ["він / вона / Ви", "él / ella / usted", "él / ella / usted", "Es para ella."],
+            ["ми", "nosotros / nosotras", "nosotros / nosotras", "Es para nosotros."],
+            ["ви (мн.)", "vosotros / vosotras", "vosotros / vosotras", "Es para vosotros."],
+            ["вони / Ви (мн.)", "ellos / ellas / ustedes", "ellos / ellas / ustedes", "Es para ellos."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este regalo es para mí.",
+          "Цей подарунок для мене.",
+          "е́сте рега́ло ес па́ра мі",
+          "ˈeste reˈɣalo es ˈpaɾa ˈmi"
+        ],
+        [
+          "Sin ti no voy a la fiesta.",
+          "Без тебе я не йду на вечірку.",
+          "син ті но бой а ла фйе́ста",
+          "sin ˈti no ˈboj a la ˈfjesta"
+        ],
+        [
+          "Esta mesa es para vosotros.",
+          "Цей столик для вас.",
+          "е́ста ме́са ес па́ра босо́трос",
+          "ˈesta ˈmesa es ˈpaɾa boˈsotɾos"
+        ],
+        [
+          "Hablo de ella todos los días.",
+          "Я щодня говорю про неї.",
+          "а́бло де е́йя то́дос лос ді́ас",
+          "ˈaβlo de ˈeʝa ˈtoðos los ˈdias"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "mí з наголосом ≠ mi без наголосу",
+        "body": "Займенник mí («мені, мене» після прийменника) пишеться з наголосом, щоб відрізнити його від присвійного mi («мій»): «para mí» (для мене), але «mi casa» (мій дім). Займенник ti, навпаки, наголосу не має."
+      }
+    },
+    {
+      "title": "Conmigo, contigo: «зі мною», «з тобою»",
+      "notes": [
+        "З прийменником con виникають два винятки: замість «con mí» і «con ti» іспанська має злиті форми conmigo (зі мною) та contigo (з тобою). Це одне слово, яке просто потрібно запам’ятати.",
+        "З усіма іншими особами con працює за звичайним правилом: con él, con ella, con usted, con nosotros, con vosotros, con ellos."
+      ],
+      "tables": [
+        {
+          "headers": ["Особа", "con + займенник", "Переклад"],
+          "rows": [
+            ["я", "conmigo", "зі мною"],
+            ["ти", "contigo", "з тобою"],
+            ["він", "con él", "з ним"],
+            ["вона", "con ella", "з нею"],
+            ["Ви (ввічливо)", "con usted", "з Вами"],
+            ["ми", "con nosotros / nosotras", "з нами"],
+            ["ви (мн.)", "con vosotros / vosotras", "з вами"],
+            ["вони", "con ellos / ellas", "з ними"]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Quieres venir conmigo a la playa?",
+          "Хочеш піти зі мною на пляж?",
+          "кйе́рес бені́р конмі́го а ла пла́йа",
+          "ˈkjeɾes beˈniɾ konˈmiɣo a la ˈplaʝa"
+        ],
+        [
+          "Voy contigo al mercado.",
+          "Я йду з тобою на ринок.",
+          "бой конті́го аль мерка́до",
+          "ˈboj konˈtiɣo al meɾˈkaðo"
+        ],
+        [
+          "Mi hermano vive con nosotros.",
+          "Мій брат живе з нами.",
+          "мі ерма́но бі́бе кон носо́трос",
+          "mi eɾˈmano ˈbiβe kon noˈsotɾos"
+        ],
+        [
+          "Hoy como con ella.",
+          "Сьогодні я обідаю з нею.",
+          "ой ко́мо кон е́йя",
+          "ˈoj ˈkomo kon ˈeʝa"
+        ]
+      ]
+    },
+    {
+      "title": "A mí me gusta: хто саме любить",
+      "notes": [
+        "Ти вже знаєш gusta/gustan. Щоб підкреслити, КОМУ подобається, перед слабкою формою (me, te, le, nos, os, les) додаємо a + займенник після прийменника. Слабка форма залишається завжди: «A mí me gusta», а не «A mí gusta».",
+        "Gusta вживаємо з одниною та інфінітивом (me gusta el mar, me gusta bailar), gustan — з множиною (me gustan los churros). Для третьої особи можна назвати людину: «A Marta le gusta el sol»."
+      ],
+      "tables": [
+        {
+          "headers": ["Кому", "a + займенник", "Слабка форма", "Приклад"],
+          "rows": [
+            ["мені", "a mí", "me", "A mí me gusta el mar."],
+            ["тобі", "a ti", "te", "A ti te gustan los churros."],
+            ["йому / їй / Вам", "a él / a ella / a usted", "le", "A ella le gusta leer."],
+            ["нам", "a nosotros / nosotras", "nos", "A nosotros nos gusta Cádiz."],
+            ["вам", "a vosotros / vosotras", "os", "¿A vosotros os gusta el pescado?"],
+            ["їм / Вам (мн.)", "a ellos / ellas / ustedes", "les", "A ellos les gusta bailar."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "A mí me gusta el mar.",
+          "Мені подобається море.",
+          "а мі ме гу́ста ель мар",
+          "a ˈmi me ˈɣusta el ˈmaɾ"
+        ],
+        [
+          "A ti te gustan los churros.",
+          "Тобі подобаються чурос.",
+          "а ті те гу́стан лос чу́рос",
+          "a ˈti te ˈɣustan los ˈtʃuros"
+        ],
+        [
+          "A nosotros nos gusta Cádiz.",
+          "Нам подобається Кадіс.",
+          "а носо́трос нос гу́ста ка́дис",
+          "a noˈsotɾos nos ˈɣusta ˈkaðiθ"
+        ],
+        [
+          "A ellos les gusta bailar.",
+          "Їм подобається танцювати.",
+          "а е́йос лес гу́ста байла́р",
+          "a ˈeʝos les ˈɣusta baiˈlaɾ"
+        ],
+        [
+          "¿A vosotros os gusta el pescado?",
+          "Вам подобається риба?",
+          "а босо́трос ос гу́ста ель песка́до",
+          "a boˈsotɾos os ˈɣusta el pesˈkaðo"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Можна без «a mí», але не без «me»",
+        "body": "«Me gusta el café» — нормальне речення, a mí лише підсилює або протиставляє. А от слабка форма обов’язкова завжди: «A mí gusta el café» — помилка."
+      }
+    },
+    {
+      "title": "¿Y a ti? A mí también, a mí tampoco",
+      "notes": [
+        "Щоб поставити зустрічне питання, кажемо «¿Y a ti?» (А тобі?) або ввічливо «¿Y a usted?». Відповідь залежить від того, що сказав співрозмовник: ствердження чи заперечення.",
+        "Після ствердження («Мені подобається…») згода — «A mí también», незгода — «A mí no». Після заперечення («Мені не подобається…») згода — «A mí tampoco», незгода — «A mí sí»."
+      ],
+      "tables": [
+        {
+          "headers": ["Співрозмовник каже", "Згода (і мені так)", "Незгода"],
+          "rows": [
+            ["Me gusta el mar.", "A mí también.", "A mí no."],
+            ["No me gusta el frío.", "A mí tampoco.", "A mí sí."],
+            ["Nos gusta Cádiz.", "A nosotros también.", "A nosotros no."],
+            ["No le gusta madrugar.", "A mí tampoco.", "A mí sí."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gusta el flamenco. ¿Y a ti?",
+          "Мені подобається фламенко. А тобі?",
+          "ме гу́ста ель фламе́нко і а ті",
+          "me ˈɣusta el flaˈmeŋko i a ˈti"
+        ],
+        [
+          "A mí también.",
+          "Мені теж.",
+          "а мі тамбйе́н",
+          "a ˈmi tamˈbjen"
+        ],
+        [
+          "No me gusta madrugar. — A mí tampoco.",
+          "Я не люблю рано вставати. — Я теж.",
+          "но ме гу́ста мадруга́р а мі тампо́ко",
+          "no me ˈɣusta maðɾuˈɣaɾ a ˈmi tamˈpoko"
+        ],
+        [
+          "A él no le gusta el calor, pero a mí sí.",
+          "Йому не подобається спека, а мені так.",
+          "а ель но ле гу́ста ель кало́р пе́ро а мі сі",
+          "a el no le ˈɣusta el kaˈloɾ ˈpeɾo a ˈmi ˈsi"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Теж: también чи tampoco?",
+        "body": "Українське «теж» має два іспанські відповідники. Якщо погоджуєшся зі ствердженням — también, якщо із запереченням — tampoco. Правило: «tampoco» = «también no», тож у відповіді вже ніколи не додавай ще одне «no»."
+      }
+    },
+    {
+      "title": "Doler, encantar, interesar: ті самі займенники",
+      "notes": [
+        "Дієслова doler (боліти), encantar (бути в захваті) та interesar (цікавити) працюють як gustar: підмет стоїть після дієслова, а особа виражається словами me, te, le, nos, os, les. Якщо предмет один — дієслово в однині (me duele la cabeza), якщо кілька — у множині (me duelen los pies).",
+        "На рівні A1 вчимо лише фіксовані фрази: me duele…, me encanta…, me interesa… Для підсилення можна додати «a mí», «a ella» тощо, як і з gustar."
+      ],
+      "tables": [
+        {
+          "headers": ["Дієслово", "Значення", "Однина", "Множина"],
+          "rows": [
+            ["doler", "боліти", "Me duele la cabeza.", "Me duelen los pies."],
+            ["encantar", "дуже подобатися", "Me encanta el helado.", "Nos encantan las playas."],
+            ["interesar", "цікавити", "¿Te interesa la historia?", "¿Te interesan los museos?"]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me duele la cabeza.",
+          "У мене болить голова.",
+          "ме дуе́ле ла кабе́са",
+          "me ˈdwele la kaˈβeθa"
+        ],
+        [
+          "Me duelen los pies.",
+          "У мене болять ноги.",
+          "ме дуе́лен лос пйес",
+          "me ˈdwelen los ˈpjes"
+        ],
+        [
+          "Le encantan las playas de Cádiz.",
+          "Йому дуже подобаються пляжі Кадіса.",
+          "ле енка́нтан лас пла́йас де ка́дис",
+          "le eŋˈkantan las ˈplaʝas de ˈkaðiθ"
+        ],
+        [
+          "¿Te interesa la historia?",
+          "Тебе цікавить історія?",
+          "те інтере́са ла істо́рйа",
+          "te inteˈɾesa la isˈtoɾja"
+        ],
+        [
+          "A nosotros nos interesa el arte.",
+          "Нас цікавить мистецтво.",
+          "а носо́трос нос інтере́са ель а́рте",
+          "a noˈsotɾos nos inteˈɾesa el ˈaɾte"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Маленький вступ: lo, la",
+        "body": "Це слабкі займенники прямого додатка: «¿Lo quieres? — Sí, lo quiero» (Ти цього хочеш? — Так, хочу цього). Вони стоять перед дієсловом і замінюють названий раніше предмет: lo (чол. р.), la (жін. р.). Детально вивчатимемо на рівні A2, поки що просто впізнавай їх."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "На пляжі Ла-Калета в Кадісі",
+      "notes": [
+        "Двоє друзів планують день на пляжі. Звертай увагу на conmigo, contigo, para ti і пари «a mí me / a ella le»."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кадіс і пляж Ла-Калета",
+        "body": "Кадіс — одне з найстаріших міст Західної Європи. Маленький пляж Ла-Калета в центрі міста знають як місце заходів сонця, а місцеві жителі після пляжу люблять замовити «pescaíto frito» — смажену рибу."
+      },
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "Pablo, ¿vienes conmigo a la playa?",
+          "translation": "Пабло, ти підеш зі мною на пляж?",
+          "note": "con + mí = conmigo"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Sí, voy contigo. A mí me encanta la Caleta.",
+          "translation": "Так, піду з тобою. Я обожнюю Ла-Калету.",
+          "note": "con + ti = contigo"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Y a Marta le gusta la playa?",
+          "translation": "А Марті подобається пляж?"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "No mucho. A ella no le gusta el sol, pero a nosotros sí.",
+          "translation": "Не дуже. Їй не подобається сонце, а нам подобається."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Hoy me duele la cabeza, pero quiero ir.",
+          "translation": "Сьогодні в мене болить голова, але я хочу піти.",
+          "note": "me duele + однина"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Tengo una botella de agua para ti.",
+          "translation": "У мене є пляшка води для тебе.",
+          "note": "para + ti"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Gracias. ¿Y a ti qué te interesa de Cádiz?",
+          "translation": "Дякую. А що тебе цікавить у Кадісі?"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "A mí me interesa la historia. ¿Y a ti?",
+          "translation": "Мене цікавить історія. А тебе?"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "A mí también. Mañana comemos con ella.",
+          "translation": "Мене теж. Завтра обідаємо з нею.",
+          "note": "con ella = з Мартою"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "mí",
+      "ti",
+      "conmigo",
+      "contigo",
+      "para mí",
+      "con ella",
+      "me gusta",
+      "te gusta",
+      "le gusta",
+      "nos gusta",
+      "les gusta",
+      "a mí también",
+      "a mí tampoco",
+      "me duele",
+      "me encanta",
+      "me interesa"
+    ],
+    "translations": [
+      {
+        "prompt": "Мені подобається море, а тобі?",
+        "solution": "A mí me gusta el mar, ¿y a ti?"
+      },
+      {
+        "prompt": "Ти йдеш зі мною до центру?",
+        "solution": "¿Vienes conmigo al centro?"
+      },
+      {
+        "prompt": "Цей подарунок для тебе.",
+        "solution": "Este regalo es para ti."
+      },
+      {
+        "prompt": "Їй не подобається спека.",
+        "solution": "A ella no le gusta el calor."
+      },
+      {
+        "prompt": "Нам дуже подобаються чурос.",
+        "solution": "A nosotros nos gustan mucho los churros."
+      },
+      {
+        "prompt": "У мене болить голова.",
+        "solution": "Me duele la cabeza."
+      },
+      {
+        "prompt": "Мені не подобається холод. — Мені теж.",
+        "solution": "No me gusta el frío. — A mí tampoco."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Vienes ___ al cine? (зі мною)",
+        "solution": "conmigo"
+      },
+      {
+        "prompt": "Este libro es para ___. (для тебе)",
+        "solution": "ti"
+      },
+      {
+        "prompt": "A nosotros ___ gusta la paella. (слабка форма для «нам»)",
+        "solution": "nos"
+      },
+      {
+        "prompt": "A mi hermana ___ encantan los gatos. (їй)",
+        "solution": "le"
+      },
+      {
+        "prompt": "— No me gusta el frío. — A mí ___. (мені теж ні)",
+        "solution": "tampoco"
+      },
+      {
+        "prompt": "Voy ___ al médico. No quiero ir solo. (з тобою)",
+        "solution": "contigo"
+      },
+      {
+        "prompt": "A ellos ___ gusta cantar. (слабка форма для «їм»)",
+        "solution": "les"
+      },
+      {
+        "prompt": "Me ___ los pies. (болять; doler)",
+        "solution": "duelen"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Займенники та прийменники",
+      "items": [
+        { "term": "para mí", "meaning": "для мене" },
+        { "term": "para ti", "meaning": "для тебе" },
+        { "term": "conmigo", "meaning": "зі мною" },
+        { "term": "contigo", "meaning": "з тобою" },
+        { "term": "con él / con ella", "meaning": "з ним / з нею" },
+        { "term": "con nosotros", "meaning": "з нами" },
+        { "term": "sin ti", "meaning": "без тебе" },
+        { "term": "¿Y a ti?", "meaning": "А тобі?" }
+      ]
+    },
+    {
+      "title": "Gustar та схожі дієслова",
+      "items": [
+        { "term": "a mí me gusta", "meaning": "мені подобається" },
+        { "term": "a él le gusta", "meaning": "йому подобається" },
+        { "term": "a nosotros nos gusta", "meaning": "нам подобається" },
+        { "term": "a ellos les gusta", "meaning": "їм подобається" },
+        { "term": "a mí también", "meaning": "мені теж (згода зі ствердженням)" },
+        { "term": "a mí tampoco", "meaning": "мені теж ні (згода із запереченням)" },
+        { "term": "me duele / me duelen", "meaning": "болить / болять" },
+        { "term": "me encanta / me interesa", "meaning": "дуже подобається / цікавить" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка форма правильна для «зі мною»?",
+      "options": ["con mí", "conmigo", "con yo", "contigo"],
+      "answer": 1,
+      "why": "З займенником «я» прийменник con утворює злите слово conmigo."
+    },
+    {
+      "prompt": "Як сказати «для тебе»?",
+      "options": ["para tú", "para te", "para ti"],
+      "answer": 2,
+      "why": "Після прийменника tú змінюється на ti: para ti."
+    },
+    {
+      "prompt": "Обери слабку форму: A ellos ___ gusta bailar.",
+      "options": ["les", "los", "se", "le"],
+      "answer": 0,
+      "why": "Для ellos/ellas/ustedes слабка форма gustar — les."
+    },
+    {
+      "prompt": "— No me gusta madrugar. — Що відповісти, щоб погодитися?",
+      "options": ["A mí también.", "A mí sí.", "Yo tampoco gusta.", "A mí tampoco."],
+      "answer": 3,
+      "why": "Після заперечення згоду виражаємо словом tampoco: «A mí tampoco»."
+    },
+    {
+      "prompt": "Чому кажемо «Me duelen los pies», а не «Me duele los pies»?",
+      "options": ["Бо pies — множина, тож дієслово теж у множині", "Бо «я» — множина", "Бо дієслово doler завжди duelen"],
+      "answer": 0,
+      "why": "Дієслово узгоджується з предметом, що болить: la cabeza → duele, los pies → duelen."
+    },
+    {
+      "prompt": "Обери слабку форму: A mi madre ___ encanta el mar.",
+      "options": ["me", "la", "le", "les"],
+      "answer": 2,
+      "why": "Мати — третя особа однини, тому слабка форма — le."
+    },
+    {
+      "prompt": "У чому різниця між mí та mi?",
+      "options": [
+        "Немає різниці",
+        "mi — займенник після прийменника, mí — «мій»",
+        "mí — займенник після прийменника, mi — «мій»"
+      ],
+      "answer": 2,
+      "why": "mí з наголосом — «мені/мене» після прийменника, mi без наголосу — присвійне «мій»."
+    },
+    {
+      "prompt": "— Me gusta el flamenco. — Хочеш не погодитися. Що сказати?",
+      "options": ["A mí sí.", "A mí también.", "A mí tampoco.", "A mí no."],
+      "answer": 3,
+      "why": "Після ствердження незгода звучить як «A mí no»."
+    },
+    {
+      "prompt": "Як сказати «Нас цікавить історія»?",
+      "options": ["Nos interesa la historia.", "Nos interesan la historia.", "Les interesa la historia."],
+      "answer": 0,
+      "why": "Предмет (la historia) — однина, тож interesa; для «нас» слабка форма — nos."
+    }
+  ],
+  "mission": {
+    "title": "Смаки пари друзів",
+    "prompt": "Напиши 5–6 речень про себе та друга/подругу: що тобі подобається (a mí me gusta…), що подобається йому або їй (a él/ella le gusta…), що подобається вам обом (a nosotros nos gusta…). Додай одну фразу з conmigo або contigo і одну з me duele / me interesa.",
+    "criteria": [
+      "Вжито щонайменше три різні слабкі форми (me, le, nos чи інші) разом із відповідним «a + займенник».",
+      "Є хоча б один зворот conmigo або contigo і хоча б один «a mí también / tampoco / sí / no».",
+      "Gusta/gustan і duele/duelen узгоджені з кількістю предметів."
+    ]
+  }
+}

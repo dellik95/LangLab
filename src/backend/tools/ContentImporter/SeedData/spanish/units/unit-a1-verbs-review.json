@@ -1,0 +1,932 @@
+{
+  "place": "Alicante, España",
+  "estimatedMinutes": 26,
+  "xpReward": 65,
+  "objectives": [
+    "Вмію визначати форму дієслова за алгоритмом: хто, яка група, чи є виняток",
+    "Вмію відмінювати правильні дієслова -ar, -er, -ir та ser, estar, ir, tener",
+    "Розпізнаю зміну кореня та особливе yo (hago, salgo, conozco, sé)",
+    "Вмію вживати зворотні дієслова: me levanto, te duchas, se llama",
+    "Уникаю типових помилок: *soy hambre, *soy veinte años, пропуск ser/estar"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Алгоритм: як визначити форму за три кроки",
+      "notes": [
+        "Щоб правильно відмінити будь-яке дієслово в теперішньому часі, поставте собі три запитання по черзі. Крок 1: хто виконує дію (yo, tú, él, nosotros, vosotros, ellos)? Крок 2: до якої групи належить дієслово (-ar, -er чи -ir)? Крок 3: чи є виняток (ser, estar, ir, tener, зміна кореня, особлива форма yo)?",
+        "Після цього беремо корінь, додаємо закінчення — і перевіряємо виняток. Якщо виняток є, він замінює звичайну форму лише там, де це потрібно (наприклад, тільки yo або всі форми, крім nosotros і vosotros)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Крок",
+            "Питання",
+            "Приклад: «ми працюємо»"
+          ],
+          "rows": [
+            [
+              "1",
+              "Хто виконує дію?",
+              "nosotros"
+            ],
+            [
+              "2",
+              "Яка група?",
+              "trabajar → -ar"
+            ],
+            [
+              "3",
+              "Чи є виняток?",
+              "Ні, правильне дієслово"
+            ],
+            [
+              "Результат",
+              "корінь + закінчення",
+              "trabajamos"
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Група",
+            "yo",
+            "tú",
+            "él",
+            "nosotros",
+            "vosotros",
+            "ellos"
+          ],
+          "rows": [
+            [
+              "-ar",
+              "-o",
+              "-as",
+              "-a",
+              "-amos",
+              "-áis",
+              "-an"
+            ],
+            [
+              "-er",
+              "-o",
+              "-es",
+              "-e",
+              "-emos",
+              "-éis",
+              "-en"
+            ],
+            [
+              "-ir",
+              "-o",
+              "-es",
+              "-e",
+              "-imos",
+              "-ís",
+              "-en"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Підмет можна не казати",
+        "body": "Закінчення вже показує особу, тому yo, tú, nosotros зазвичай пропускають: Vivo en Alicante замість Yo vivo en Alicante. Займенник додаємо тільки для контрасту: Yo vivo aquí, pero tú vives allí."
+      },
+      "examples": [
+        [
+          "Mi hermana trabaja en un banco.",
+          "Моя сестра працює в банку.",
+          "мі ерма́на траба́ха ен ун ба́нко",
+          "mi eɾˈmana tɾaˈβaxa en un ˈbaŋko"
+        ],
+        [
+          "Vosotros coméis a las dos.",
+          "Ви обідаєте о другій.",
+          "босо́трос коме́йс а лас дос",
+          "boˈsotɾos koˈmejs a las ˈdos"
+        ],
+        [
+          "Vivo en Alicante.",
+          "Я живу в Аліканте.",
+          "бі́бо ен аліка́нте",
+          "ˈbiβo en aliˈkante"
+        ],
+        [
+          "¿Dónde vives tú?",
+          "Де живеш ти?",
+          "до́нде бі́бес ту",
+          "ˈdonde ˈbiβes tu"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Правильні дієслова: hablar, comer, vivir",
+      "notes": [
+        "Правильні дієслова складають більшість словника. Відкидаємо закінчення інфінітива (-ar, -er, -ir), залишаємо корінь і додаємо закінчення за таблицею: habl-o, com-es, viv-imos.",
+        "Зверніть увагу: -er та -ir відрізняються лише у формах nosotros (comemos / vivimos) і vosotros (coméis / vivís). Усі інші форми однакові."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "hablar",
+            "comer",
+            "vivir"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablo",
+              "como",
+              "vivo"
+            ],
+            [
+              "tú",
+              "hablas",
+              "comes",
+              "vives"
+            ],
+            [
+              "él / ella / usted",
+              "habla",
+              "come",
+              "vive"
+            ],
+            [
+              "nosotros / -as",
+              "hablamos",
+              "comemos",
+              "vivimos"
+            ],
+            [
+              "vosotros / -as",
+              "habláis",
+              "coméis",
+              "vivís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablan",
+              "comen",
+              "viven"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hablo español y ucraniano.",
+          "Я говорю іспанською та українською.",
+          "а́бло еспаньо́л і укранья́но",
+          "ˈaβlo espaˈɲol i ukɾaˈnjano"
+        ],
+        [
+          "Comemos paella en casa.",
+          "Ми їмо паелью вдома.",
+          "коме́мос пае́я ен ка́са",
+          "koˈmemos paˈeʎa en ˈkasa"
+        ],
+        [
+          "Mis padres viven en Kiev.",
+          "Мої батьки живуть у Києві.",
+          "міс па́дрес бі́бен ен кі́ев",
+          "mis ˈpaðɾes ˈbiβen en ˈkjeβ"
+        ],
+        [
+          "¿Escribes un mensaje?",
+          "Ти пишеш повідомлення?",
+          "ескрі́бес ун менса́хе",
+          "esˈkɾiβes un menˈsaxe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Головні виняткові: ser, estar, ir, tener",
+      "notes": [
+        "Чотири дієслова, які ви використовуєте щодня, повністю неправильні, тому їх треба знати напам’ять. Ser — хто/який (сутність), estar — де/як (стан і місце), ir — рух, tener — мати.",
+        "Пам’ятайте: tener входить також у вирази tener hambre, tener sed, tener ... años, tener que + інфінітив."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "ser",
+            "estar",
+            "ir",
+            "tener"
+          ],
+          "rows": [
+            [
+              "yo",
+              "soy",
+              "estoy",
+              "voy",
+              "tengo"
+            ],
+            [
+              "tú",
+              "eres",
+              "estás",
+              "vas",
+              "tienes"
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "está",
+              "va",
+              "tiene"
+            ],
+            [
+              "nosotros / -as",
+              "somos",
+              "estamos",
+              "vamos",
+              "tenemos"
+            ],
+            [
+              "vosotros / -as",
+              "sois",
+              "estáis",
+              "vais",
+              "tenéis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "están",
+              "van",
+              "tienen"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ucraniana y estoy en Alicante.",
+          "Я українка і я в Аліканте.",
+          "сой укранья́на і есто́й ен аліка́нте",
+          "ˈsoj ukɾaˈnjana i esˈtoj en aliˈkante"
+        ],
+        [
+          "Tengo veinte años.",
+          "Мені двадцять років.",
+          "те́нґо бе́йнте а́ньос",
+          "ˈteŋɡo ˈbejnte ˈaɲos"
+        ],
+        [
+          "Vamos a la playa del Postiguet.",
+          "Ми йдемо на пляж Постігет.",
+          "ба́мос а ла пла́я дел постіґе́т",
+          "ˈbamos a la ˈplaʝa del postiˈɣet"
+        ],
+        [
+          "¿Cómo estáis? ¿Tenéis hambre?",
+          "Як ви? Ви голодні?",
+          "ко́мо еста́йс тене́йс а́мбре",
+          "ˈkomo esˈtajs teˈnejs ˈambɾe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Зміна кореня та особлива форма yo",
+      "notes": [
+        "Зміна кореня (e→ie, o→ue, e→i, u→ue) відбувається у формах yo, tú, él, ellos — «чобіт». Nosotros і vosotros лишаються з коренем інфінітива: queremos, podéis, pedimos, jugamos.",
+        "Окремо стоять дієслова з особливою формою yo: hago, salgo, conozco, sé, veo, doy. Інші форми цих дієслів правильні. Поєднані випадки (tengo/tienes, vengo/vienes, digo/dices) мають і зміну кореня, і особливе yo."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип",
+            "Інфінітив",
+            "yo",
+            "nosotros"
+          ],
+          "rows": [
+            [
+              "e → ie",
+              "querer",
+              "quiero",
+              "queremos"
+            ],
+            [
+              "o → ue",
+              "poder",
+              "puedo",
+              "podemos"
+            ],
+            [
+              "e → i",
+              "pedir",
+              "pido",
+              "pedimos"
+            ],
+            [
+              "u → ue",
+              "jugar",
+              "juego",
+              "jugamos"
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Особлива форма yo",
+            "Інфінітив",
+            "Решта форм"
+          ],
+          "rows": [
+            [
+              "hago",
+              "hacer",
+              "haces, hace, hacemos…"
+            ],
+            [
+              "salgo",
+              "salir",
+              "sales, sale, salimos…"
+            ],
+            [
+              "conozco",
+              "conocer",
+              "conoces, conoce, conocemos…"
+            ],
+            [
+              "sé / veo / doy",
+              "saber / ver / dar",
+              "sabes… / ves… / das…"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Перевірка «чобота»",
+        "body": "Скажіть форму nosotros: якщо корінь змінюється, ви помилилися. Не queriemos і не puedemos — правильно queremos і podemos."
+      },
+      "examples": [
+        [
+          "Pido un café con leche.",
+          "Я замовляю каву з молоком.",
+          "пі́до ун кафе́ кон ле́че",
+          "ˈpiðo un kaˈfe kon ˈletʃe"
+        ],
+        [
+          "Jugamos al fútbol en la playa.",
+          "Ми граємо у футбол на пляжі.",
+          "хуґа́мос аль фу́тбол ен ла пла́я",
+          "xuˈɣamos al ˈfuðβol en la ˈplaʝa"
+        ],
+        [
+          "Duermo siete horas cada noche.",
+          "Я сплю сім годин щоночі.",
+          "дуе́рмо сйе́те о́рас ка́да но́че",
+          "ˈdweɾmo ˈsjete ˈoɾas ˈkaða ˈnotʃe"
+        ],
+        [
+          "Hago deporte y conozco a mucha gente.",
+          "Я займаюся спортом і знаю багато людей.",
+          "а́ґо депо́рте і коно́ско а му́ча хе́нте",
+          "ˈaɣo deˈpoɾte i koˈnoθko a ˈmutʃa ˈxente"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Зворотні дієслова: me levanto, te duchas…",
+      "notes": [
+        "Зворотні дієслова мають частку -se в інфінітиві: levantarse, ducharse, llamarse, acostarse. Перед відмінюваною формою ставимо займенник: me, te, se, nos, os, se. Займенник і закінчення дієслова мають відповідати одній особі.",
+        "Me llamo Olena буквально «я називаю себе Олена». Деякі зворотні ще й змінюють корінь: acostarse → me acuesto."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "levantarse",
+            "ducharse",
+            "llamarse"
+          ],
+          "rows": [
+            [
+              "yo",
+              "me levanto",
+              "me ducho",
+              "me llamo"
+            ],
+            [
+              "tú",
+              "te levantas",
+              "te duchas",
+              "te llamas"
+            ],
+            [
+              "él / ella / usted",
+              "se levanta",
+              "se ducha",
+              "se llama"
+            ],
+            [
+              "nosotros / -as",
+              "nos levantamos",
+              "nos duchamos",
+              "nos llamamos"
+            ],
+            [
+              "vosotros / -as",
+              "os levantáis",
+              "os ducháis",
+              "os llamáis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "se levantan",
+              "se duchan",
+              "se llaman"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me levanto a las siete.",
+          "Я встаю о сьомій.",
+          "ме леба́нто а лас сйе́те",
+          "me leˈβanto a las ˈsjete"
+        ],
+        [
+          "¿A qué hora te duchas?",
+          "О котрій ти приймаєш душ?",
+          "а ке о́ра те ду́час",
+          "a ke ˈoɾa te ˈdutʃas"
+        ],
+        [
+          "Me llamo Olena y mi hermano se llama Taras.",
+          "Мене звати Олена, а мого брата — Тарас.",
+          "ме йа́мо оле́на і мі ерма́но се йа́ма та́рас",
+          "me ˈʝamo oˈlena i mi eɾˈmano se ˈʝama ˈtaɾas"
+        ],
+        [
+          "Nos acostamos tarde los viernes.",
+          "Ми лягаємо спати пізно по п’ятницях.",
+          "нос акоста́мос та́рде лос бйе́рнес",
+          "nos akosˈtamos ˈtaɾðe los ˈbjeɾnes"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Типові помилки україномовних",
+      "notes": [
+        "Українська мова підштовхує до буквальних перекладів: «я є голодний», «мені 20 років», «мій дім є в центрі». В іспанській для цих ситуацій потрібні інші дієслова.",
+        "Стежте й за узгодженням: підмет і дієслово мають збігатися за особою та числом, а прикметник — за родом і числом. Не змішуйте займенник однієї особи з дієслівною формою іншої."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Помилка",
+            "Правильно",
+            "Чому"
+          ],
+          "rows": [
+            [
+              "*Tú hablo español",
+              "Tú hablas español",
+              "tú → -as, а не -o (форма yo)"
+            ],
+            [
+              "*Yo soy hambre",
+              "Tengo hambre",
+              "голод — tener, а не ser"
+            ],
+            [
+              "*Soy veinte años",
+              "Tengo veinte años",
+              "вік — tener; числа в тексті пишемо словами"
+            ],
+            [
+              "*Yo profesor",
+              "Soy profesor",
+              "пропуск ser: дієслово обов’язкове"
+            ],
+            [
+              "*Mi casa es en el centro",
+              "Mi casa está en el centro",
+              "місце — estar"
+            ],
+            [
+              "*Ellos habla",
+              "Ellos hablan",
+              "ellos → -an, а не -a"
+            ],
+            [
+              "*Yo me levanta",
+              "Me levanto",
+              "me → закінчення -o"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Пропуск ser та estar",
+        "body": "В українській «Я студент» не потребує дієслова, а в іспанській — потребує завжди: Soy estudiante. Так само «Я в Аліканте» — Estoy en Alicante. Без ser чи estar речення звучить неповним."
+      },
+      "examples": [
+        [
+          "Tengo hambre.",
+          "Я голодний (голодна).",
+          "те́нґо а́мбре",
+          "ˈteŋɡo ˈambɾe"
+        ],
+        [
+          "Mi casa está en el centro.",
+          "Мій дім розташований у центрі.",
+          "мі ка́са еста́ ен ел се́нтро",
+          "mi ˈkasa esˈta en el ˈθentɾo"
+        ],
+        [
+          "Eres muy simpático.",
+          "Ти дуже симпатичний.",
+          "е́рес муй сімпа́тіко",
+          "ˈeɾes muj simˈpatiko"
+        ],
+        [
+          "Ellos hablan español.",
+          "Вони говорять іспанською.",
+          "е́йос а́блан еспаньо́л",
+          "ˈeʎos ˈaβlan espaˈɲol"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог у квартирі в Аліканте: ранок і плани",
+      "notes": [
+        "Оксана винаймає кімнату в Аліканте разом з Пабло. Вранці вони обговорюють день. Знайдіть правильні, виняткові й зворотні форми."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Пляж Постігет",
+        "body": "Playa del Postiguet — міський пляж Аліканте біля підніжжя замку Санта-Барбара. До нього можна дійти пішки з центру, тому там багато містян навіть у будні."
+      },
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "¡Buenos días, Oksana! ¿Cómo estás?",
+          "translation": "Доброго ранку, Оксано! Як справи?",
+          "note": "estar для стану"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "Estoy un poco cansada. Me levanto a las siete y tengo clase a las ocho.",
+          "translation": "Я трохи втомлена. Я встаю о сьомій і маю заняття о восьмій.",
+          "note": "зворотне + tener"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Yo me ducho ahora y salgo a las nueve. Trabajo en el puerto.",
+          "translation": "Я зараз приймаю душ і виходжу о дев’ятій. Я працюю в порту.",
+          "note": "salir → salgo"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "¿Vais a la playa del Postiguet esta tarde?",
+          "translation": "Ви йдете сьогодні по обіді на пляж Постігет?",
+          "note": "ir → vais (vosotros)"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Sí, vamos Marta y yo. ¿Quieres venir?",
+          "translation": "Так, ідемо Марта і я. Хочеш піти з нами?",
+          "note": "querer: quieres"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "Claro. Hago los deberes por la mañana y por la tarde tengo tiempo.",
+          "translation": "Звісно. Я роблю домашнє завдання зранку, а по обіді маю час.",
+          "note": "hacer → hago"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Perfecto. Marta y yo comemos en casa a las dos.",
+          "translation": "Чудово. Ми з Мартою обідаємо вдома о другій.",
+          "note": "comer — правильне"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "Genial. Yo traigo la fruta.",
+          "translation": "Чудово. Я принесу фрукти.",
+          "note": "traer → traigo"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablo",
+      "comes",
+      "vivimos",
+      "soy",
+      "estoy",
+      "voy",
+      "tengo",
+      "quiero",
+      "puedo",
+      "hago",
+      "conozco",
+      "me levanto",
+      "te duchas",
+      "se llama",
+      "tener hambre",
+      "tener años"
+    ],
+    "translations": [
+      {
+        "prompt": "Я говорю іспанською і трохи англійською.",
+        "solution": "Hablo español y un poco de inglés."
+      },
+      {
+        "prompt": "Ти живеш в Аліканте?",
+        "solution": "¿Vives en Alicante?"
+      },
+      {
+        "prompt": "Ми їмо вдома по неділях.",
+        "solution": "Comemos en casa los domingos."
+      },
+      {
+        "prompt": "Мені двадцять років.",
+        "solution": "Tengo veinte años."
+      },
+      {
+        "prompt": "Мій брат голодний.",
+        "solution": "Mi hermano tiene hambre."
+      },
+      {
+        "prompt": "Музей розташований у центрі.",
+        "solution": "El museo está en el centro."
+      },
+      {
+        "prompt": "Я встаю о сьомій і приймаю душ.",
+        "solution": "Me levanto a las siete y me ducho."
+      },
+      {
+        "prompt": "Ми йдемо на пляж.",
+        "solution": "Vamos a la playa."
+      },
+      {
+        "prompt": "Вони можуть прийти завтра.",
+        "solution": "Pueden venir mañana."
+      },
+      {
+        "prompt": "Я роблю вправи та знаю граматику.",
+        "solution": "Hago ejercicios y conozco la gramática."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ español en la universidad. (вчити — estudiar)",
+        "solution": "estudio"
+      },
+      {
+        "prompt": "Tú ___ pan en el desayuno. (їсти — comer)",
+        "solution": "comes"
+      },
+      {
+        "prompt": "Nosotros ___ en un piso pequeño. (жити — vivir)",
+        "solution": "vivimos"
+      },
+      {
+        "prompt": "Mi madre ___ profesora. (професія — ser)",
+        "solution": "es"
+      },
+      {
+        "prompt": "Vosotros ___ en la playa ahora. (місце — estar)",
+        "solution": "estáis"
+      },
+      {
+        "prompt": "Ellos ___ al mercado los sábados. (йти — ir)",
+        "solution": "van"
+      },
+      {
+        "prompt": "Yo ___ veinte años. (вік — tener)",
+        "solution": "tengo"
+      },
+      {
+        "prompt": "Nosotros ___ ir al cine. (хотіти — querer)",
+        "solution": "queremos"
+      },
+      {
+        "prompt": "Yo ___ a las siete. (вставати — levantarse)",
+        "solution": "me levanto"
+      },
+      {
+        "prompt": "Ella ___ Lucía. (називатися — llamarse)",
+        "solution": "se llama"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Зведення: хто, група, виняток",
+      "items": [
+        {
+          "term": "-ar: hablo, hablas, habla…",
+          "meaning": "закінчення -o, -as, -a, -amos, -áis, -an"
+        },
+        {
+          "term": "-er: como, comes, come…",
+          "meaning": "закінчення -o, -es, -e, -emos, -éis, -en"
+        },
+        {
+          "term": "-ir: vivo, vives, vive…",
+          "meaning": "закінчення -o, -es, -e, -imos, -ís, -en"
+        },
+        {
+          "term": "ser: soy, eres, es…",
+          "meaning": "бути (сутність)"
+        },
+        {
+          "term": "estar: estoy, estás, está…",
+          "meaning": "бути (стан, місце)"
+        },
+        {
+          "term": "ir: voy, vas, va…",
+          "meaning": "йти, їхати"
+        },
+        {
+          "term": "tener: tengo, tienes…",
+          "meaning": "мати; вік; голод; спрага"
+        },
+        {
+          "term": "querer, poder, pedir, jugar",
+          "meaning": "зміна кореня (крім nosotros, vosotros)"
+        },
+        {
+          "term": "hago, salgo, conozco, sé, veo, doy",
+          "meaning": "особливі форми yo"
+        }
+      ]
+    },
+    {
+      "title": "Зворотні та типові помилки",
+      "items": [
+        {
+          "term": "me levanto",
+          "meaning": "я встаю"
+        },
+        {
+          "term": "te duchas",
+          "meaning": "ти приймаєш душ"
+        },
+        {
+          "term": "se llama",
+          "meaning": "його (її) звати"
+        },
+        {
+          "term": "nos acostamos",
+          "meaning": "ми лягаємо спати"
+        },
+        {
+          "term": "tengo hambre",
+          "meaning": "я голодний (не *soy hambre)"
+        },
+        {
+          "term": "tengo veinte años",
+          "meaning": "мені двадцять років (не *soy)"
+        },
+        {
+          "term": "está en el centro",
+          "meaning": "розташований у центрі (не *es en)"
+        },
+        {
+          "term": "Soy estudiante.",
+          "meaning": "Я студент (ser не пропускаємо)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка форма дієслова comer для nosotros?",
+      "options": [
+        "comamos",
+        "comemos",
+        "comimos",
+        "comiemos"
+      ],
+      "answer": 1,
+      "why": "Для -er у формі nosotros закінчення -emos: comemos."
+    },
+    {
+      "prompt": "Оберіть правильне речення про вік.",
+      "options": [
+        "Soy veinte años.",
+        "Estoy veinte años.",
+        "Tengo veinte años.",
+        "Hay veinte años."
+      ],
+      "answer": 2,
+      "why": "Вік в іспанській передаємо через tener: tengo… años."
+    },
+    {
+      "prompt": "Яка форма tú дієслова hablar?",
+      "options": [
+        "hablas",
+        "hablo",
+        "habla",
+        "hablan"
+      ],
+      "answer": 0,
+      "why": "Закінчення -as: hablas. Форма hablo — для yo."
+    },
+    {
+      "prompt": "Як сказати «Мій дім у центрі»?",
+      "options": [
+        "Mi casa es en el centro.",
+        "Mi casa tiene en el centro.",
+        "Mi casa va en el centro.",
+        "Mi casa está en el centro."
+      ],
+      "answer": 3,
+      "why": "Місцезнаходження — завжди estar."
+    },
+    {
+      "prompt": "Яка форма vosotros дієслова vivir?",
+      "options": [
+        "vivéis",
+        "vivís",
+        "vivan",
+        "vivimos"
+      ],
+      "answer": 1,
+      "why": "У -ir закінчення vosotros: -ís (vivís). Закінчення -éis — для -er."
+    },
+    {
+      "prompt": "Яка форма yo дієслова hacer?",
+      "options": [
+        "hazo",
+        "hacio",
+        "hago",
+        "hago tú"
+      ],
+      "answer": 2,
+      "why": "Hacer має особливу форму yo: hago."
+    },
+    {
+      "prompt": "Оберіть правильну форму: «Ми хочемо піти».",
+      "options": [
+        "Quieremos ir.",
+        "Queremos a ir.",
+        "Queramos ir.",
+        "Queremos ir."
+      ],
+      "answer": 3,
+      "why": "У формі nosotros корінь не змінюється: queremos, і після querer немає прийменника."
+    },
+    {
+      "prompt": "Яка форма ir для ellos?",
+      "options": [
+        "van",
+        "vamos",
+        "vais",
+        "ven"
+      ],
+      "answer": 0,
+      "why": "Ir: voy, vas, va, vamos, vais, van."
+    },
+    {
+      "prompt": "Яка форма виправляє помилку «*Yo me levanta»?",
+      "options": [
+        "Yo se levanta",
+        "Me levanto",
+        "Me levantas",
+        "Yo levanta"
+      ],
+      "answer": 1,
+      "why": "Займенник me узгоджується з yo, а закінчення -o. Підмет yo можна опустити."
+    },
+    {
+      "prompt": "Що правильно: «Я студентка»?",
+      "options": [
+        "Yo estudiante.",
+        "Estoy estudiante.",
+        "Soy estudiante.",
+        "Tengo estudiante."
+      ],
+      "answer": 2,
+      "why": "Професія й статус — ser. Дієслово не пропускаємо."
+    }
+  ],
+  "mission": {
+    "title": "Мій день у теперішньому часі",
+    "prompt": "Напиши 7–8 речень про свій звичайний день: хто ти (soy), де ти живеш (vivo), коли встаєш (me levanto), що їси (como), що любиш і можеш (quiero, puedo), куди йдеш (voy) і як почуваєшся (estoy / tengo).",
+    "criteria": [
+      "Вжито правильні дієслова, ser/estar/ir/tener, одне зворотне та одне дієслово зі зміною кореня.",
+      "Перевірено закінчення за особою та відсутність типових помилок (soy hambre, пропуск ser/estar)."
+    ]
+  }
+}

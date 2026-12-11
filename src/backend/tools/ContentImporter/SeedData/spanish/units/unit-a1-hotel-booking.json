@@ -1,0 +1,569 @@
+{
+  "place": "Sevilla, España",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Вмію забронювати номер: reservar una habitación individual / doble",
+    "Вмію запитати про наявність і ціну: ¿Tiene…? ¿Hay…? ¿Cuánto cuesta por noche?",
+    "Вмію ввічливо просити: ¿Puede…? ¿Podría…? Quería…",
+    "Вмію назвати дати й терміни проживання: del 3 al 7 de agosto, la llegada, la salida",
+    "Вмію пройти реєстрацію з паспортом і повідомити про проблему: No funciona…, Falta…"
+  ],
+  "blocks": [
+    {
+      "title": "Бронювання номера: reservar, ¿Tiene…? ¿Hay…?",
+      "notes": [
+        "Щоб забронювати номер, кажемо Quiero reservar una habitación (Я хочу забронювати номер). Тип номера: individual (одномісний) або doble (двомісний). Додатково можна уточнити con baño (з ванною) чи con balcón (з балконом).",
+        "Запитати про вільні номери можна двома способами: ¿Tiene una habitación libre? (звертаємося до працівника на «Ви») або ¿Hay habitaciones libres? (чи взагалі є вільні номери). Libre — «вільний»."
+      ],
+      "tables": [
+        {
+          "headers": ["Іспанською", "Українською", "Коли вживати"],
+          "rows": [
+            ["Quiero reservar una habitación.", "Я хочу забронювати номер.", "початок розмови"],
+            ["una habitación individual", "одномісний номер", "на одну особу"],
+            ["una habitación doble", "двомісний номер", "на двох"],
+            ["¿Tiene una habitación libre?", "У Вас є вільний номер?", "питаємо працівника"],
+            ["¿Hay habitaciones libres?", "Чи є вільні номери?", "питаємо про наявність"],
+            ["con baño / con balcón", "з ванною / з балконом", "уточнення"]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero reservar una habitación doble.",
+          "Я хочу забронювати двомісний номер.",
+          "кйе́ро ресерба́р у́на абітасьо́н до́бле",
+          "ˈkjeɾo reseɾˈbaɾ ˈuna abitaˈθjon ˈdoble"
+        ],
+        [
+          "¿Tiene una habitación individual libre?",
+          "У Вас є вільний одномісний номер?",
+          "тйе́не у́на абітасьо́н індібідуа́ль лі́бре",
+          "ˈtjene ˈuna abitaˈθjon indibiˈdwal ˈlibɾe"
+        ],
+        [
+          "¿Hay habitaciones libres para esta noche?",
+          "Чи є вільні номери на цю ніч?",
+          "ай абітасьо́нес лі́брес па́ра е́ста но́че",
+          "ˈai abitaˈθjones ˈlibɾes ˈpaɾa ˈesta ˈnotʃe"
+        ],
+        [
+          "Es una habitación con baño y con balcón.",
+          "Це номер із ванною та з балконом.",
+          "ес у́на абітасьо́н кон ба́ньо і кон балко́н",
+          "es ˈuna abitaˈθjon kon ˈbaɲo i kon balˈkon"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Tener чи haber?",
+        "body": "¿Tiene…? означає «Чи є у Вас…?» і звернене до людини (працівника готелю). ¿Hay…? означає «Чи є (взагалі)…?» і не має підмета. Обидва варіанти правильні, але з «hay» ми ніколи не називаємо особу: ¿Hay una habitación libre? — ¿Tiene usted una habitación libre?"
+      }
+    },
+    {
+      "title": "Ціна та послуги: ¿Cuánto cuesta por noche?",
+      "notes": [
+        "Про ціну питаємо: ¿Cuánto cuesta la habitación por noche? (Скільки коштує номер за ніч?). Відповідь: Cuesta ochenta euros. Важливе уточнення — desayuno incluido (сніданок включено) або sin desayuno (без сніданку).",
+        "Корисні слова про послуги: wifi (gratis — безкоштовний), aire acondicionado, calefacción, ascensor, llave. Усе це зазвичай вживається з hay: ¿Hay wifi? ¿Hay ascensor?"
+      ],
+      "tables": [
+        {
+          "headers": ["Слово", "Переклад", "Приклад"],
+          "rows": [
+            ["la llave / la tarjeta", "ключ / картка-ключ", "Aquí tiene la llave."],
+            ["el wifi", "вайфай", "¿Hay wifi gratis?"],
+            ["el aire acondicionado", "кондиціонер", "La habitación tiene aire acondicionado."],
+            ["la calefacción", "опалення", "En invierno hay calefacción."],
+            ["el ascensor", "ліфт", "¿Hay ascensor?"],
+            ["el desayuno incluido", "сніданок включено", "El precio es con desayuno incluido."],
+            ["por noche", "за ніч", "Son ochenta euros por noche."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuánto cuesta la habitación por noche?",
+          "Скільки коштує номер за ніч?",
+          "куа́нто куе́ста ла абітасьо́н пор но́че",
+          "ˈkwanto ˈkwesta la abitaˈθjon poɾ ˈnotʃe"
+        ],
+        [
+          "Cuesta ochenta euros con desayuno incluido.",
+          "Коштує вісімдесят євро зі сніданком.",
+          "куе́ста оче́нта еу́рос кон десайу́но інклуі́до",
+          "ˈkwesta oˈtʃenta ˈeuɾos kon desaˈʝuno iŋˈklwiðo"
+        ],
+        [
+          "¿Hay wifi gratis y aire acondicionado?",
+          "Чи є безкоштовний вайфай і кондиціонер?",
+          "ай уі́фі гра́тіс і а́йре акондісьона́до",
+          "ˈai ˈwifi ˈɡɾatis i ˈaiɾe akondiθjoˈnaðo"
+        ],
+        [
+          "¿A qué hora es el desayuno?",
+          "О котрій сніданок?",
+          "а ке о́ра ес ель десайу́но",
+          "a ˈke ˈoɾa es el desaˈʝuno"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Хостал, пенсьйон, парадор",
+        "body": "В Іспанії hotel — звичайний готель, hostal і pensión — простіші та дешевші (часто сімейні), а parador — державний готель у старовинних замках і монастирях. Класичний іспанський сніданок: tostada con tomate (тост із томатом) та café con leche."
+      }
+    },
+    {
+      "title": "Ввічливі прохання: ¿Puede…? ¿Podría…? Quería…",
+      "notes": [
+        "У готелі важливо звучати ввічливо. Базова форма — ¿Puede + інфінітив…? (Чи можете Ви…?). Ще м’якша — ¿Podría + інфінітив…? (Чи не могли б Ви…?). Для побажань: Quería + інфінітив (Я хотів би…), це м’якша версія Quiero.",
+        "Завжди додавай por favor і gracias. Слабкі займенники me, te, le зливаються з інфінітивом: darme (дати мені), despertarme (розбудити мене)."
+      ],
+      "tables": [
+        {
+          "headers": ["Форма", "Рівень ввічливості", "Приклад"],
+          "rows": [
+            ["Quiero + inf.", "прямо", "Quiero reservar una habitación."],
+            ["Quería + inf.", "м’яко, ввічливо", "Quería reservar una habitación."],
+            ["¿Puede + inf.…?", "ввічливо", "¿Puede darme la llave?"],
+            ["¿Podría + inf.…?", "дуже ввічливо", "¿Podría darme otra toalla?"],
+            ["¿Me da…?", "коротко, у розмові", "¿Me da la llave, por favor?"]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Puede darme la llave, por favor?",
+          "Чи можете Ви дати мені ключ, будь ласка?",
+          "пуе́де да́рме ла я́бе пор фабо́р",
+          "ˈpwede ˈdaɾme la ˈʝabe poɾ faˈboɾ"
+        ],
+        [
+          "¿Podría darme otra toalla?",
+          "Чи не могли б Ви дати мені ще один рушник?",
+          "подрі́а да́рме о́тра тоа́йа",
+          "poˈðɾia ˈdaɾme ˈotɾa toˈaʝa"
+        ],
+        [
+          "Quería reservar una habitación.",
+          "Я хотів би забронювати номер.",
+          "кері́а ресерба́р у́на абітасьо́н",
+          "keˈɾia reseɾˈbaɾ ˈuna abitaˈθjon"
+        ],
+        [
+          "¿Puede repetir, por favor?",
+          "Чи можете Ви повторити, будь ласка?",
+          "пуе́де репеті́р пор фабо́р",
+          "ˈpwede repeˈtiɾ poɾ faˈboɾ"
+        ],
+        [
+          "¿Me puede despertar a las siete?",
+          "Чи можете Ви розбудити мене о сьомій?",
+          "ме пуе́де десперта́р а лас сье́те",
+          "me ˈpwede desperˈtaɾ a las ˈsjete"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Podría та quería — вчи як готові фрази",
+        "body": "Quería й podría — особливі форми минулого й умовного способу. Зараз не розбирай їх за граматикою: запам’ятай як фіксовані ввічливі зразки «Quería + інфінітив» і «¿Podría + інфінітив?». Саме так їх вживають у кожному готелі й магазині."
+      }
+    },
+    {
+      "title": "Дати, терміни та реєстрація",
+      "notes": [
+        "Дати кажемо за схемою el + число + de + місяць: el tres de agosto. Для проміжку: del 3 al 7 de agosto (з 3-го до 7-го серпня). Перше число зазвичай називають el uno, а не «el primero» у побутовій розмові. Місяці в іспанській пишуться з малої літери.",
+        "La llegada — заїзд (прибуття), la salida — виїзд. Кількість ночей: una noche, dos noches. Під час реєстрації вас попросять pasaporte або documento (для іспанців — DNI) і заповнити ficha (анкету)."
+      ],
+      "tables": [
+        {
+          "headers": ["Місяці 1–6", "Місяці 7–12"],
+          "rows": [
+            ["enero (січень)", "julio (липень)"],
+            ["febrero (лютий)", "agosto (серпень)"],
+            ["marzo (березень)", "septiembre (вересень)"],
+            ["abril (квітень)", "octubre (жовтень)"],
+            ["mayo (травень)", "noviembre (листопад)"],
+            ["junio (червень)", "diciembre (грудень)"]
+          ]
+        },
+        {
+          "headers": ["Фраза", "Переклад"],
+          "rows": [
+            ["la llegada / la salida", "заїзд / виїзд"],
+            ["del 3 al 7 de agosto", "з 3 до 7 серпня"],
+            ["dos noches / cuatro noches", "дві ночі / чотири ночі"],
+            ["el pasaporte / el documento", "паспорт / документ"],
+            ["rellenar la ficha", "заповнити анкету"]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero una habitación del 3 al 7 de agosto.",
+          "Мені потрібен номер із 3 до 7 серпня.",
+          "кйе́ро у́на абітасьо́н дель трес аль сье́те де аго́сто",
+          "ˈkjeɾo ˈuna abitaˈθjon del ˈtɾes al ˈsjete de aˈɣosto"
+        ],
+        [
+          "La llegada es el viernes y la salida es el martes.",
+          "Заїзд у п’ятницю, а виїзд у вівторок.",
+          "ла йега́да ес ель бйе́рнес і ла сали́да ес ель ма́ртес",
+          "la ʝeˈɣaða es el ˈbjeɾnes i la saˈliða es el ˈmaɾtes"
+        ],
+        [
+          "Somos dos personas y nos quedamos cuatro noches.",
+          "Нас двоє, і ми залишаємося на чотири ночі.",
+          "со́мос дос персо́нас і нос кеда́мос куа́тро но́чес",
+          "ˈsomos ˈdos peɾˈsonas i nos keˈðamos ˈkwatɾo ˈnotʃes"
+        ],
+        [
+          "Aquí tiene mi pasaporte.",
+          "Ось мій паспорт.",
+          "акі́ тйе́не мі пасапо́рте",
+          "aˈki ˈtjene mi pasaˈpoɾte"
+        ],
+        [
+          "La salida es antes de las doce.",
+          "Виїзд до дванадцятої.",
+          "ла сали́да ес а́нтес де лас до́се",
+          "la saˈliða es ˈantes de las ˈdose"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Del … al …: не забудь злиття",
+        "body": "У виразі «з 3 до 7» перед числом стоїть del (de + el), а перед другим числом — al (a + el), бо слово «día» чоловічого роду: del 3 al 7 de agosto. Після двох чисел місяць ставимо лише один раз у кінці."
+      }
+    },
+    {
+      "title": "Проблеми в номері: No funciona…, Falta…",
+      "notes": [
+        "Якщо щось не працює, кажемо No funciona + предмет: No funciona el aire acondicionado. Якщо чогось немає або бракує — Falta + однина чи Faltan + множина: Falta una toalla, Faltan toallas. Також корисні No hay agua caliente (немає гарячої води) і Hay mucho ruido (дуже шумно).",
+        "Спочатку називаємо проблему, потім ввічливо просимо про допомогу: ¿Puede ayudarme, por favor? Або конкретно: ¿Puede traer otra toalla?"
+      ],
+      "tables": [
+        {
+          "headers": ["Проблема", "Переклад", "Приклад"],
+          "rows": [
+            ["No funciona…", "не працює…", "No funciona el wifi."],
+            ["No hay…", "немає…", "No hay agua caliente."],
+            ["Falta / Faltan…", "бракує…", "Falta una toalla."],
+            ["Hay mucho ruido.", "Дуже шумно.", "Hay mucho ruido en la calle."],
+            ["La llave no abre.", "Ключ не відчиняє.", "La llave no abre la puerta."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "No funciona el aire acondicionado.",
+          "Кондиціонер не працює.",
+          "но фунсйо́на ель а́йре акондісьона́до",
+          "no funˈθjona el ˈaiɾe akondiθjoˈnaðo"
+        ],
+        [
+          "No hay agua caliente.",
+          "Немає гарячої води.",
+          "но ай а́гуа калье́нте",
+          "no ˈai ˈaɣwa kaˈljente"
+        ],
+        [
+          "Falta una toalla en el baño.",
+          "У ванній бракує рушника.",
+          "фа́льта у́на тоа́йа ен ель ба́ньо",
+          "ˈfalta ˈuna toˈaʝa en el ˈbaɲo"
+        ],
+        [
+          "La llave no abre la puerta.",
+          "Ключ не відчиняє двері.",
+          "ла я́бе но а́бре ла пуе́рта",
+          "la ˈʝabe no ˈabɾe la ˈpweɾta"
+        ],
+        [
+          "Hay mucho ruido en la habitación.",
+          "У номері дуже шумно.",
+          "ай му́чо руі́до ен ла абітасьо́н",
+          "ˈai ˈmutʃo ˈrwiðo en la abitaˈθjon"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "No funciona ≠ No hay",
+        "body": "«No funciona el wifi» означає, що вайфай є, але не працює. «No hay wifi» — що його взагалі немає. Не плутай ці фрази, бо адміністратор по-різному відреагує."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Реєстрація в готелі в Севільї",
+      "notes": [
+        "Ірина приїхала в готель у центрі Севільї. Знайди в діалозі бронювання, паспорт, вайфай, сніданок, виїзд і ввічливі прохання."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Севілья влітку",
+        "body": "У Севільї в липні та серпні часто понад 40 градусів, тож aire acondicionado — не розкіш, а необхідність. Місцеві роблять сієсту, а активне життя починається пізно ввечері, коли спека спадає. Закон в Іспанії вимагає реєструвати гостей за документом — тому на рецепції завжди просять паспорт."
+      },
+      "dialogue": [
+        {
+          "speaker": "Elena",
+          "target": "Buenas tardes. ¿Puedo ayudarla?",
+          "translation": "Добрий день. Чим можу допомогти?"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Buenas tardes. Tengo una reserva a nombre de Kovalenko.",
+          "translation": "Добрий день. У мене є бронювання на прізвище Коваленко.",
+          "note": "a nombre de = на ім’я / на прізвище"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Un momento… Sí, una habitación doble del 3 al 7 de agosto. ¿Me da su pasaporte, por favor?",
+          "translation": "Хвилинку… Так, двомісний номер із 3 до 7 серпня. Дайте, будь ласка, Ваш паспорт.",
+          "note": "del … al …"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Aquí tiene. ¿Hay wifi en la habitación?",
+          "translation": "Ось. Чи є в номері вайфай?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Sí, hay wifi gratis y aire acondicionado. El desayuno está incluido, de siete a diez.",
+          "translation": "Так, є безкоштовний вайфай і кондиціонер. Сніданок включено, з сьомої до десятої."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Perfecto. ¿A qué hora es la salida?",
+          "translation": "Чудово. О котрій виїзд?",
+          "note": "la salida = виїзд"
+        },
+        {
+          "speaker": "Elena",
+          "target": "La salida es a las doce. Aquí tiene dos llaves: habitación doce, en el primer piso.",
+          "translation": "Виїзд о дванадцятій. Ось два ключі: номер дванадцять, на першому поверсі."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Gracias. ¿Podría despertarme mañana a las ocho?",
+          "translation": "Дякую. Чи не могли б ви розбудити мене завтра о восьмій?",
+          "note": "podría + інфінітив"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Claro que sí. ¡Bienvenida a Sevilla!",
+          "translation": "Звісно. Ласкаво просимо до Севільї!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "reservar",
+      "la habitación",
+      "individual",
+      "doble",
+      "libre",
+      "la noche",
+      "el desayuno",
+      "incluido",
+      "la llave",
+      "el wifi",
+      "el aire acondicionado",
+      "la llegada",
+      "la salida",
+      "el pasaporte",
+      "¿Puede…?",
+      "¿Podría…?",
+      "Quería…",
+      "No funciona",
+      "Falta"
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу забронювати двомісний номер на три ночі.",
+        "solution": "Quiero reservar una habitación doble para tres noches."
+      },
+      {
+        "prompt": "Скільки коштує номер за ніч?",
+        "solution": "¿Cuánto cuesta la habitación por noche?"
+      },
+      {
+        "prompt": "Сніданок включено в ціну?",
+        "solution": "¿El desayuno está incluido?"
+      },
+      {
+        "prompt": "Заїзд третього серпня, виїзд сьомого.",
+        "solution": "La llegada es el tres de agosto y la salida es el siete."
+      },
+      {
+        "prompt": "Чи можете Ви дати мені ключ, будь ласка?",
+        "solution": "¿Puede darme la llave, por favor?"
+      },
+      {
+        "prompt": "У номері не працює кондиціонер.",
+        "solution": "No funciona el aire acondicionado en la habitación."
+      },
+      {
+        "prompt": "Ось мій паспорт.",
+        "solution": "Aquí tiene mi pasaporte."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Quiero ___ una habitación doble. (забронювати)",
+        "solution": "reservar"
+      },
+      {
+        "prompt": "¿___ una habitación libre? (у Вас є; usted)",
+        "solution": "Tiene"
+      },
+      {
+        "prompt": "¿___ wifi en el hotel? (чи є)",
+        "solution": "Hay"
+      },
+      {
+        "prompt": "Del tres ___ siete de agosto. (до; a + el)",
+        "solution": "al"
+      },
+      {
+        "prompt": "¿___ darme la llave, por favor? (дуже ввічливо: чи не могли б Ви)",
+        "solution": "Podría"
+      },
+      {
+        "prompt": "___ reservar una habitación para dos noches. (я хотів би)",
+        "solution": "Quería"
+      },
+      {
+        "prompt": "No ___ el aire acondicionado. (не працює)",
+        "solution": "funciona"
+      },
+      {
+        "prompt": "___ una toalla en el baño. (бракує)",
+        "solution": "Falta"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Бронювання та послуги",
+      "items": [
+        { "term": "reservar una habitación", "meaning": "забронювати номер" },
+        { "term": "habitación individual / doble", "meaning": "одномісний / двомісний номер" },
+        { "term": "¿Tiene…? / ¿Hay…?", "meaning": "У Вас є…? / Чи є…?" },
+        { "term": "¿Cuánto cuesta por noche?", "meaning": "Скільки коштує за ніч?" },
+        { "term": "desayuno incluido", "meaning": "сніданок включено" },
+        { "term": "la llave", "meaning": "ключ" },
+        { "term": "el wifi / el aire acondicionado", "meaning": "вайфай / кондиціонер" },
+        { "term": "la llegada / la salida", "meaning": "заїзд / виїзд" },
+        { "term": "el pasaporte / el documento", "meaning": "паспорт / документ" }
+      ]
+    },
+    {
+      "title": "Прохання та проблеми",
+      "items": [
+        { "term": "¿Puede…?", "meaning": "Чи можете Ви…?" },
+        { "term": "¿Podría…?", "meaning": "Чи не могли б Ви…?" },
+        { "term": "Quería…", "meaning": "Я хотів би…" },
+        { "term": "No funciona…", "meaning": "Не працює…" },
+        { "term": "No hay agua caliente", "meaning": "Немає гарячої води" },
+        { "term": "Falta / Faltan…", "meaning": "Бракує…" },
+        { "term": "del 3 al 7 de agosto", "meaning": "з 3 до 7 серпня" },
+        { "term": "Aquí tiene", "meaning": "Ось, прошу (коли щось подаємо)" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як ввічливо сказати «Я хотів би забронювати номер»?",
+      "options": [
+        "Quiero reserva habitación.",
+        "Quería reservar una habitación.",
+        "Reservo habitación tú."
+      ],
+      "answer": 1,
+      "why": "Quería + інфінітив — ввічлива, м’яка форма, а решта варіантів граматично неправильні."
+    },
+    {
+      "prompt": "Як запитати, чи є вільні номери?",
+      "options": [
+        "¿Hay habitaciones libres?",
+        "¿Es habitaciones libres?",
+        "¿Está habitaciones libres?"
+      ],
+      "answer": 0,
+      "why": "Для питання про наявність вживаємо hay: ¿Hay…?"
+    },
+    {
+      "prompt": "Як сказати «з 3 до 7 серпня»?",
+      "options": [
+        "de el tres a siete agosto",
+        "del tres hasta siete agosto",
+        "del 3 al 7 de agosto"
+      ],
+      "answer": 2,
+      "why": "Правильна схема: del + число + al + число + de + місяць."
+    },
+    {
+      "prompt": "Що означає desayuno incluido?",
+      "options": [
+        "сніданок за окрему плату",
+        "сніданок о сьомій",
+        "сніданок лише в ресторані",
+        "сніданок включено в ціну"
+      ],
+      "answer": 3,
+      "why": "Incluido — «включений»: сніданок уже входить у вартість."
+    },
+    {
+      "prompt": "Як сказати «У номері бракує рушника»?",
+      "options": [
+        "Hay toalla en la habitación.",
+        "Falta una toalla en la habitación.",
+        "No funciona la toalla."
+      ],
+      "answer": 1,
+      "why": "Бракує чогось — falta/faltan; No funciona вживаємо для техніки."
+    },
+    {
+      "prompt": "Яка фраза найввічливіша?",
+      "options": [
+        "¿Podría darme la llave, por favor?",
+        "¿Dame la llave?",
+        "¿Llave ahora?"
+      ],
+      "answer": 0,
+      "why": "¿Podría…? разом із por favor — найтактовніший варіант."
+    },
+    {
+      "prompt": "Що сказати, коли кондиціонер зламаний?",
+      "options": [
+        "No hay llave.",
+        "Tengo aire acondicionado.",
+        "No funciona el aire acondicionado."
+      ],
+      "answer": 2,
+      "why": "Якщо техніка є, але не працює — No funciona + предмет."
+    },
+    {
+      "prompt": "Що означає la salida у готелі?",
+      "options": ["заїзд", "ключ", "сніданок", "виїзд"],
+      "answer": 3,
+      "why": "La salida — «виїзд», а заїзд — la llegada."
+    },
+    {
+      "prompt": "Вибери слово: ¿___ wifi en el hotel?",
+      "options": ["Tiene", "Hay", "Está"],
+      "answer": 1,
+      "why": "Щоб запитати, чи взагалі є вайфай, вживаємо hay."
+    }
+  ],
+  "mission": {
+    "title": "Бронювання на ресепшені",
+    "prompt": "Уяви, що телефонуєш у готель у Севільї. Напиши міні-розмову з 6–8 реплік: ти хочеш забронювати номер на певні дати (del … al … de …), питаєш про ціну за ніч, сніданок і wifi, просиш ключ або рушник ввічливо (¿Puede…? / ¿Podría…?) і повідомляєш про одну проблему (No funciona… / Falta…).",
+    "criteria": [
+      "Названо тип номера, дати у форматі «del … al … de …» та кількість ночей.",
+      "Використано щонайменше дві ввічливі форми з ¿Puede…? / ¿Podría…? / Quería….",
+      "Є запитання про ціну або послуги (¿Cuánto cuesta…? ¿Hay…?) та одна фраза про проблему."
+    ]
+  }
+}

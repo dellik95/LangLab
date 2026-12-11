@@ -1,0 +1,787 @@
+{
+  "place": "Valladolid, España",
+  "estimatedMinutes": 22,
+  "xpReward": 58,
+  "objectives": [
+    "Вмію вибирати між el / la / los / las та un / una / unos / unas",
+    "Вмію визначати рід іменника за закінченням і пам’ятаю головні винятки",
+    "Вмію утворювати множину (-s, -es, -z → -ces)",
+    "Вмію узгоджувати прикметник з іменником за родом і числом",
+    "Вмію вживати al / del і знаю, коли артикль не потрібен (Soy profesor)"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Чотири артиклі: означений і неозначений",
+      "notes": [
+        "В іспанській кожен іменник має рід (чоловічий або жіночий) і число, а артикль має з ним збігатися. Означений артикль (el, la, los, las) вказує на конкретний, відомий співрозмовникам предмет: «той самий». Неозначений (un, una, unos, unas) — на «якийсь / один» предмет або «кілька».",
+        "У множині unos / unas означає «кілька, декілька»: unos libros — «кілька книжок». Артикль завжди ставиться перед іменником і стоїть у тому ж роді та числі."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Рід і число",
+            "Означений",
+            "Неозначений",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "чоловічий, однина",
+              "el",
+              "un",
+              "el libro — un libro"
+            ],
+            [
+              "жіночий, однина",
+              "la",
+              "una",
+              "la casa — una casa"
+            ],
+            [
+              "чоловічий, множина",
+              "los",
+              "unos",
+              "los libros — unos libros"
+            ],
+            [
+              "жіночий, множина",
+              "las",
+              "unas",
+              "las casas — unas casas"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Нова чи відома річ?",
+        "body": "Коли предмет згадуєш уперше — un / una: «Tengo un perro». Коли він уже відомий — el / la: «El perro se llama Max». Українською артиклів немає, тож просто питай себе: «це якийсь чи саме той?»"
+      },
+      "examples": [
+        [
+          "El libro es interesante.",
+          "Книжка цікава.",
+          "ел лі́бро ес інтере́санте",
+          "el ˈliβɾo es inteɾeˈsante"
+        ],
+        [
+          "Una mesa y unas sillas.",
+          "Стіл і кілька стільців.",
+          "у́на ме́са і у́нас сі́йяс",
+          "ˈuna ˈmesa i ˈunas ˈsiʝas"
+        ],
+        [
+          "Los días son largos.",
+          "Дні довгі.",
+          "лос ді́ас сон ла́рґос",
+          "los ˈdias son ˈlaɾɣos"
+        ],
+        [
+          "Las manos están frías.",
+          "Руки холодні.",
+          "лас ма́нос еста́н фрі́ас",
+          "las ˈmanos esˈtan ˈfɾias"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Рід іменників: закінчення та винятки",
+      "notes": [
+        "Здебільшого рід видно за закінченням: -o — чоловічий, -a — жіночий. Є й інші надійні підказки: -ción, -sión, -dad — жіночий; -or, -ma — чоловічий.",
+        "Рід в іспанській не завжди збігається з українським: el problema — чоловічого роду, хоча українське «проблема» — жіночого. Тому вчи іменники одразу з артиклем: не problema, а el problema."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Закінчення",
+            "Рід",
+            "Приклади",
+            "Виняток"
+          ],
+          "rows": [
+            [
+              "-o",
+              "чоловічий",
+              "el libro, el vaso, el coche",
+              "la mano, la foto, la moto"
+            ],
+            [
+              "-a",
+              "жіночий",
+              "la casa, la mesa, la clase",
+              "el día, el mapa"
+            ],
+            [
+              "-ma",
+              "чоловічий",
+              "el problema, el tema, el idioma",
+              "la cama"
+            ],
+            [
+              "-ción, -sión, -dad",
+              "жіночий",
+              "la estación, la ciudad",
+              "—"
+            ],
+            [
+              "-or",
+              "чоловічий",
+              "el color, el profesor",
+              "la flor"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Пастки роду",
+        "body": "La mano, la foto та la moto закінчуються на -o, але жіночі (foto і moto — скорочення від fotografía та motocicleta). El día, el mapa і el problema закінчуються на -a, але чоловічі. Слова на -e чи приголосну (el coche, la noche, el hotel, la leche) просто треба запам’ятати."
+      },
+      "examples": [
+        [
+          "El día es bonito.",
+          "День гарний.",
+          "ел ді́а ес боні́то",
+          "el ˈdia es boˈnito"
+        ],
+        [
+          "El problema es difícil.",
+          "Проблема складна.",
+          "ел пробле́ма ес діфі́сіл",
+          "el pɾoˈβlema es diˈfiθil"
+        ],
+        [
+          "La estación está cerca.",
+          "Станція близько.",
+          "ла естасйо́н еста́ се́рка",
+          "la estaˈθjon esˈta ˈθeɾka"
+        ],
+        [
+          "La foto es de mi madre.",
+          "Фото — моєї мами.",
+          "ла фо́то ес де мі ма́дре",
+          "la ˈfoto es de mi ˈmaðɾe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Множина іменників",
+      "notes": [
+        "Якщо іменник закінчується на голосну — додай -s. Якщо на приголосну — додай -es. Якщо на -z — змінюй z на c і додай -es: lápiz → lápices (в іспанській z перед e та i не пишуть).",
+        "Слова на -s, у яких наголос не на останньому складі, не змінюються: el lunes — los lunes, el paraguas — los paraguas. Артикль показує число. Якщо в групі є і хлопці, і дівчата, вживають чоловічу множину: los chicos."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Закінчення",
+            "Правило",
+            "Однина",
+            "Множина"
+          ],
+          "rows": [
+            [
+              "голосна (-a, -e, -o)",
+              "+ s",
+              "la casa",
+              "las casas"
+            ],
+            [
+              "приголосна",
+              "+ es",
+              "la ciudad",
+              "las ciudades"
+            ],
+            [
+              "-z",
+              "z → c + es",
+              "el lápiz",
+              "los lápices"
+            ],
+            [
+              "-s (ненаголошений)",
+              "не змінюється",
+              "el lunes",
+              "los lunes"
+            ],
+            [
+              "-ción",
+              "-ciones (без акцента)",
+              "la estación",
+              "las estaciones"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Акцент зникає",
+        "body": "У словах на -ción наголос лишається на тому ж складі, але в множині -ciones акцент не потрібен: la estación → las estaciones, la canción → las canciones."
+      },
+      "examples": [
+        [
+          "Tengo dos gatos negros.",
+          "У мене два чорні коти.",
+          "те́нґо дос ґа́тос не́ґрос",
+          "ˈteŋɡo dos ˈɡatos ˈneɣɾos"
+        ],
+        [
+          "Los lápices son rojos.",
+          "Олівці червоні.",
+          "лос ла́пісес сон ро́хос",
+          "los ˈlapiθes son ˈroxos"
+        ],
+        [
+          "Un pez, dos peces.",
+          "Одна риба, дві риби.",
+          "ун пес дос пе́сес",
+          "um peθ dos ˈpeθes"
+        ],
+        [
+          "Hay muchas ciudades bonitas.",
+          "Є багато гарних міст.",
+          "ай му́час сйуда́дес боні́тас",
+          "aj ˈmutʃas θjuˈðaðes boˈnitas"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Узгодження з прикметником",
+      "notes": [
+        "Прикметник стоїть зазвичай ПІСЛЯ іменника і збігається з ним у роді та числі: una casa blanca, unos libros interesantes. Прикметники на -o мають чотири форми, на -e та більшість на приголосну — дві (однина і множина).",
+        "Прикметники національності на приголосну в жіночому роді отримують -a: español → española. Слово trabajador (працьовитий) також має жіночу форму trabajadora."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип",
+            "Чол. одн.",
+            "Жін. одн.",
+            "Чол. мн.",
+            "Жін. мн."
+          ],
+          "rows": [
+            [
+              "-o / -a",
+              "bonito",
+              "bonita",
+              "bonitos",
+              "bonitas"
+            ],
+            [
+              "-e",
+              "grande",
+              "grande",
+              "grandes",
+              "grandes"
+            ],
+            [
+              "приголосна",
+              "difícil",
+              "difícil",
+              "difíciles",
+              "difíciles"
+            ],
+            [
+              "-ol",
+              "español",
+              "española",
+              "españoles",
+              "españolas"
+            ],
+            [
+              "-or",
+              "trabajador",
+              "trabajadora",
+              "trabajadores",
+              "trabajadoras"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Рід у різних країнах",
+        "body": "Рід слів іноді різниться навіть між іспаномовними країнами. В Іспанії кажуть el ordenador (комп’ютер, чол. рід) і el móvil, а в Латинській Америці — la computadora та el celular. Вчи слово разом з артиклем тієї країни, де живеш."
+      },
+      "examples": [
+        [
+          "La casa es blanca y grande.",
+          "Будинок білий і великий.",
+          "ла ка́са ес бла́нка і ґра́нде",
+          "la ˈkasa es ˈblaŋka i ˈɡɾande"
+        ],
+        [
+          "Las casas blancas son bonitas.",
+          "Білі будинки гарні.",
+          "лас ка́сас бла́нкас сон боні́тас",
+          "las ˈkasas ˈblaŋkas son boˈnitas"
+        ],
+        [
+          "Mi profesora es española.",
+          "Моя вчителька — іспанка.",
+          "мі професо́ра ес еспаньо́ла",
+          "mi pɾofeˈsoɾa es espaˈɲola"
+        ],
+        [
+          "Los ejercicios son fáciles.",
+          "Вправи легкі.",
+          "лос ехерсі́сйос сон фа́сілес",
+          "los exeɾˈθiθjos son ˈfaθiles"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Злиття al та del",
+      "notes": [
+        "Прийменник a («до, в») із артиклем el зливається в al, а прийменник de («з, від, чий») із el — у del. Із la, los, las злиття немає: a la playa, de los chicos.",
+        "Зверни увагу: злиття стосується лише артикля el. Якщо el є частиною імені чи назви (El Escorial), його не зливають."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сполучення",
+            "Форма",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "a + el",
+              "al",
+              "Voy al banco.",
+              "Я йду в банк."
+            ],
+            [
+              "de + el",
+              "del",
+              "Es el coche del profesor.",
+              "Це машина вчителя."
+            ],
+            [
+              "a + la",
+              "a la",
+              "Voy a la plaza.",
+              "Я йду на площу."
+            ],
+            [
+              "de + las",
+              "de las",
+              "Son las llaves de las chicas.",
+              "Це ключі дівчат."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Voy al mercado los sábados.",
+          "Я ходжу на ринок по суботах.",
+          "бой ал мерка́до лос са́бадос",
+          "boj al meɾˈkaðo los ˈsaβaðos"
+        ],
+        [
+          "Es el libro del profesor.",
+          "Це підручник вчителя.",
+          "ес ел лі́бро дел професо́р",
+          "es el ˈliβɾo del pɾofeˈsoɾ"
+        ],
+        [
+          "Voy a la biblioteca.",
+          "Я йду до бібліотеки.",
+          "бой а ла бібліоте́ка",
+          "boj a la biβljoˈteka"
+        ],
+        [
+          "Somos del norte de España.",
+          "Ми з півночі Іспанії.",
+          "со́мос дел но́рте де еспа́нья",
+          "ˈsomos del ˈnoɾte de esˈpaɲa"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Коли артикль не вживається",
+      "notes": [
+        "Після ser перед професією чи національністю артикль не ставимо: Soy profesor, Mi madre es médica, Somos ucranianos. Але якщо додати прикметник або уточнення, артикль з’являється: Es un médico muy bueno.",
+        "Також без артикля: назви мов після hablar, estudiar, aprender (Hablo español) і невизначена кількість у множині (Tengo amigos en Valladolid). Коли говоримо про мову загалом як про підмет, артикль повертається: El español es fácil."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Без артикля",
+            "З артиклем"
+          ],
+          "rows": [
+            [
+              "ser + професія",
+              "Soy estudiante.",
+              "Soy un estudiante muy trabajador."
+            ],
+            [
+              "мова після hablar",
+              "Hablo español.",
+              "El español es fácil."
+            ],
+            [
+              "невизначені речі",
+              "Tengo libros en casa.",
+              "Tengo los libros de clase."
+            ],
+            [
+              "напої та їжа загалом",
+              "Bebo agua.",
+              "El agua está fría."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не копіюй з англійської",
+        "body": "Якщо ти знаєш англійську, не додавай a перед професією: «Soy un profesor» звучить неприродно, коли кажеш просто, ким працюєш. Правильно: Soy profesor."
+      },
+      "examples": [
+        [
+          "Soy ingeniera en Valladolid.",
+          "Я інженерка у Вальядоліді.",
+          "сой інхеньє́ра ен баядолі́д",
+          "soj iŋxeˈnjeɾa em baʝaðoˈlið"
+        ],
+        [
+          "Mi padre es médico.",
+          "Мій тато — лікар.",
+          "мі па́дре ес ме́діко",
+          "mi ˈpaðɾe es ˈmeðiko"
+        ],
+        [
+          "Hablo español y ucraniano.",
+          "Я розмовляю іспанською та українською.",
+          "а́бло еспаньо́л і укранья́но",
+          "ˈaβlo espaˈɲol i ukɾaˈnjano"
+        ],
+        [
+          "Pablo es un médico simpático.",
+          "Пабло — симпатичний лікар.",
+          "па́бло ес ун ме́діко сімпа́тіко",
+          "ˈpaβlo es um ˈmeðiko simˈpatiko"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "У канцелярському магазині у Вальядоліді",
+      "notes": [
+        "Клієнтка заходить у papelería біля Plaza Mayor, щоб купити речі для курсів іспанської. Звертай увагу на el / la / los / las, un / una / unos / unas та узгодження прикметників."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependiente",
+          "target": "Buenos días. ¿Qué desea?",
+          "translation": "Доброго дня. Що бажаєте?"
+        },
+        {
+          "speaker": "Clienta",
+          "target": "Buenos días. Quiero un cuaderno y unos bolígrafos, por favor.",
+          "translation": "Доброго дня. Мені потрібен зошит і кілька ручок, будь ласка.",
+          "note": "un cuaderno (ч. одн.), unos bolígrafos (ч. мн.)"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "¿De qué color? Tengo bolígrafos azules y rojos.",
+          "translation": "Якого кольору? Є сині та червоні ручки.",
+          "note": "без артикля: bolígrafos — невизначена кількість"
+        },
+        {
+          "speaker": "Clienta",
+          "target": "Los azules, por favor. Y también quiero una mochila negra.",
+          "translation": "Сині, будь ласка. І ще хочу чорний рюкзак.",
+          "note": "los azules = los bolígrafos azules"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Aquí tiene. La mochila negra es muy bonita, pero la roja es barata.",
+          "translation": "Прошу. Чорний рюкзак дуже гарний, але червоний дешевий.",
+          "note": "mochila (ж.) → negra, roja"
+        },
+        {
+          "speaker": "Clienta",
+          "target": "Vale, la negra. ¿Cuánto es todo?",
+          "translation": "Гаразд, чорний. Скільки все разом?"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "El cuaderno, los bolígrafos y la mochila son veinte euros.",
+          "translation": "Зошит, ручки та рюкзак — двадцять євро."
+        },
+        {
+          "speaker": "Clienta",
+          "target": "Aquí tiene. Gracias, hasta luego.",
+          "translation": "Прошу. Дякую, до побачення."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "A usted. Hasta luego.",
+          "translation": "І вам. До побачення."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "el libro",
+      "la casa",
+      "los días",
+      "las manos",
+      "un problema",
+      "una foto",
+      "unos amigos",
+      "unas chicas",
+      "el lápiz",
+      "los lápices",
+      "al",
+      "del",
+      "español",
+      "española",
+      "la ciudad",
+      "el mapa"
+    ],
+    "translations": [
+      {
+        "prompt": "Це гарний будинок.",
+        "solution": "Es una casa bonita."
+      },
+      {
+        "prompt": "Мої друзі — іспанці.",
+        "solution": "Mis amigos son españoles."
+      },
+      {
+        "prompt": "Я йду до бібліотеки.",
+        "solution": "Voy a la biblioteca."
+      },
+      {
+        "prompt": "Мама — лікарка.",
+        "solution": "Mi madre es médica."
+      },
+      {
+        "prompt": "У мене два червоні олівці.",
+        "solution": "Tengo dos lápices rojos."
+      },
+      {
+        "prompt": "Це зошит вчителя.",
+        "solution": "Es el cuaderno del profesor."
+      },
+      {
+        "prompt": "Проблема не складна.",
+        "solution": "El problema no es difícil."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "___ libro es nuevo. (означений артикль, ч. р. однина)",
+        "solution": "El"
+      },
+      {
+        "prompt": "Tengo ___ amiga en Valladolid. (неозначений артикль, ж. р.)",
+        "solution": "una"
+      },
+      {
+        "prompt": "___ lápices son rojos. (означений артикль, ч. р. множина)",
+        "solution": "Los"
+      },
+      {
+        "prompt": "Voy ___ banco. (a + el)",
+        "solution": "al"
+      },
+      {
+        "prompt": "Es el coche ___ profesor. (de + el)",
+        "solution": "del"
+      },
+      {
+        "prompt": "Mi madre es ___ médica muy buena. (з прикметником потрібен артикль)",
+        "solution": "una"
+      },
+      {
+        "prompt": "Las casas son ___. (білі)",
+        "solution": "blancas"
+      },
+      {
+        "prompt": "Un lápiz, dos ___. (множина)",
+        "solution": "lápices"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Рід і число: головне",
+      "items": [
+        {
+          "term": "el / la",
+          "meaning": "означений артикль, однина (ч. / ж.)"
+        },
+        {
+          "term": "los / las",
+          "meaning": "означений артикль, множина"
+        },
+        {
+          "term": "un / una",
+          "meaning": "неозначений артикль, однина"
+        },
+        {
+          "term": "unos / unas",
+          "meaning": "кілька (неозначений, множина)"
+        },
+        {
+          "term": "el día, el mapa, el problema",
+          "meaning": "чоловічі іменники на -a"
+        },
+        {
+          "term": "la mano, la foto, la moto",
+          "meaning": "жіночі іменники на -o"
+        },
+        {
+          "term": "lápiz → lápices",
+          "meaning": "-z змінюється на -ces у множині"
+        },
+        {
+          "term": "estación → estaciones",
+          "meaning": "-ción: у множині акцент зникає"
+        },
+        {
+          "term": "a + el = al, de + el = del",
+          "meaning": "обов’язкове злиття"
+        },
+        {
+          "term": "Soy profesor",
+          "meaning": "після ser професія без артикля"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який артикль потрібен: ___ problema?",
+      "options": [
+        "la",
+        "el",
+        "las",
+        "una"
+      ],
+      "answer": 1,
+      "why": "Problema закінчується на -ma і є чоловічого роду: el problema."
+    },
+    {
+      "prompt": "Обери правильне речення:",
+      "options": [
+        "La mano es fría.",
+        "El mano es frío.",
+        "La mano es frío.",
+        "El mano es fría."
+      ],
+      "answer": 0,
+      "why": "Mano — жіночого роду попри -o, тому la mano і прикметник fría."
+    },
+    {
+      "prompt": "Множина від el lápiz:",
+      "options": [
+        "los lápizes",
+        "los lápices",
+        "los lápiz",
+        "las lápices"
+      ],
+      "answer": 1,
+      "why": "Слова на -z змінюють z на c: lápiz → lápices."
+    },
+    {
+      "prompt": "Як правильно сказати «Я йду в банк»?",
+      "options": [
+        "Voy a el banco.",
+        "Voy de el banco.",
+        "Voy al banco.",
+        "Voy del banco."
+      ],
+      "answer": 2,
+      "why": "a + el зливаються в al."
+    },
+    {
+      "prompt": "Яка форма прикметника доречна: «Las casas son ___»?",
+      "options": [
+        "blanco",
+        "blancas",
+        "blancos",
+        "blanca"
+      ],
+      "answer": 1,
+      "why": "Casas — жіночий рід, множина, тому blancas."
+    },
+    {
+      "prompt": "Яке речення правильне про професію?",
+      "options": [
+        "Soy un profesor.",
+        "Soy el profesor.",
+        "Soy profesor.",
+        "Soy unos profesor."
+      ],
+      "answer": 2,
+      "why": "Після ser професія без прикметника вживається без артикля: Soy profesor."
+    },
+    {
+      "prompt": "Яка множина слова «la estación»?",
+      "options": [
+        "las estaciónes",
+        "las estaciones",
+        "los estaciones",
+        "las estacións"
+      ],
+      "answer": 1,
+      "why": "Додаємо -es, акцент зникає: estaciones."
+    },
+    {
+      "prompt": "Яке слово чоловічого роду?",
+      "options": [
+        "la foto",
+        "la moto",
+        "el día",
+        "la mano"
+      ],
+      "answer": 2,
+      "why": "El día — виняток: чоловічий рід, хоча закінчується на -a."
+    },
+    {
+      "prompt": "Який переклад: «unas chicas simpáticas»?",
+      "options": [
+        "кілька симпатичних дівчат",
+        "ті симпатичні хлопці",
+        "одна симпатична дівчина",
+        "ці симпатичні дівчата"
+      ],
+      "answer": 0,
+      "why": "Unas — неозначений артикль ж. р. множини: «кілька»."
+    },
+    {
+      "prompt": "Що з наведеного правильне?",
+      "options": [
+        "El problema es difícil.",
+        "La problema es difícil.",
+        "El problema es difícila.",
+        "Los problema son difícil."
+      ],
+      "answer": 0,
+      "why": "Problema чоловічого роду, а прикметник на приголосну не змінюється в однині."
+    }
+  ],
+  "mission": {
+    "title": "Опиши свою кімнату",
+    "prompt": "Напиши 5–6 речень про свою кімнату або робоче місце: що там є (Hay un/una/unos/unas…), якого це кольору, де що стоїть. Скористайся хоча б двома іменниками в множині та одним al або del.",
+    "criteria": [
+      "Артиклі та прикметники узгоджені з родом і числом іменників (una mesa blanca, unos libros viejos).",
+      "Є принаймні один іменник на -z або -ción у множині та одне злиття al чи del."
+    ]
+  }
+}
