@@ -1,0 +1,477 @@
+{
+  "place": "Zaragoza, España",
+  "estimatedMinutes": 22,
+  "xpReward": 58,
+  "objectives": [
+    "Вмію відмінювати ser в усіх шести особах",
+    "Вмію сказати, хто я, звідки я і ким працюю",
+    "Вмію описувати людей і предмети, узгоджуючи прикметники за родом і числом",
+    "Вмію називати час, день тижня, матеріал, належність і загальну ціну",
+    "Вмію користуватися мнемонікою DOCTOR, щоб обрати ser"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ser: відміна дієслова «бути»",
+      "notes": [
+        "SER — одне з двох іспанських «бути» і найнеправильніше дієслово мови: форми не схожі на інфінітив, їх просто треба вивчити напам’ять. Зате вони дуже часті — ти почуєш їх у кожній розмові.",
+        "Займенники-підмети (yo, tú…) зазвичай опускають, бо закінчення вже показує особу: «Soy Marta» звучить природніше, ніж «Yo soy Marta». Займенник додають для контрасту: «Yo soy de Zaragoza, ¿y tú?»."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Tú чи usted?",
+        "body": "Дорослому незнайомцю або старшій людині кажуть «usted»: «¿Es usted de Madrid?» — дієслово тоді стоїть у формі es, як для він/вона. З друзями й однолітками — «tú»: «¿Eres de Madrid?»."
+      },
+      "tables": [
+        {
+          "headers": ["Особа", "SER", "Приклад"],
+          "rows": [
+            ["yo", "soy", "Soy estudiante."],
+            ["tú", "eres", "Eres muy amable."],
+            ["él / ella / usted", "es", "Ella es de Zaragoza."],
+            ["nosotros / nosotras", "somos", "Somos amigos."],
+            ["vosotros / vosotras", "sois", "¿Sois hermanos?"],
+            ["ellos / ellas / ustedes", "son", "Ellos son médicos."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Yo soy estudiante.",
+          "Я студент.",
+          "йо сой студья́нте",
+          "ʝo soj estuˈðjante"
+        ],
+        [
+          "¿Eres de Madrid?",
+          "Ти з Мадрида?",
+          "е́рес де мадрі́д",
+          "ˈeɾes de maˈðɾið"
+        ],
+        [
+          "Nosotros somos vecinos.",
+          "Ми сусіди.",
+          "носо́трос со́мос бесі́нос",
+          "noˈsotɾos ˈsomos βeˈθinos"
+        ],
+        [
+          "¿Sois españoles?",
+          "Ви (вдвох чи більше, на «ти») іспанці?",
+          "сойс еспаньо́лес",
+          "sojs espaˈɲoles"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Коли вживаємо ser: мнемоніка DOCTOR",
+      "notes": [
+        "Щоб не плутати ser і estar, запам’ятай слово DOCTOR — «лікар». Кожна літера відповідає одному вживанню ser: те, що в людини чи речі є сутністю, а не випадковим станом.",
+        "Дві поради. Професію називаємо без артикля: «Soy médico», «Mi madre es profesora». Національність і місто походження передаємо через «ser de»: «Soy de Ucrania»."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не став артикль перед професією",
+        "body": "Українською ми кажемо просто «Я лікар», і іспанською так само: «Soy médico», а не «Soy un médico». Артикль з’являється, лише якщо є прикметник: «Soy un médico muy bueno»."
+      },
+      "tables": [
+        {
+          "headers": ["Літера", "Значення", "Приклад"],
+          "rows": [
+            ["D — Description", "опис, якості, зовнішність", "Mi gato es negro."],
+            ["O — Occupation", "професія", "Soy programador."],
+            ["C — Characteristic", "характер, риси", "Eres muy simpático."],
+            ["T — Time", "час, дата, день тижня", "Hoy es lunes."],
+            ["O — Origin", "походження, національність", "Somos de Ucrania."],
+            ["R — Relation", "родинні та інші зв’язки", "Es mi hermano."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi madre es profesora.",
+          "Моя мама — вчителька.",
+          "мі ма́дре ес професо́ра",
+          "mi ˈmaðɾe es pɾofeˈsoɾa"
+        ],
+        [
+          "Somos de Ucrania.",
+          "Ми з України.",
+          "со́мос де укра́нья",
+          "ˈsomos de uˈkɾanja"
+        ],
+        [
+          "Es el hermano de Ana.",
+          "Він брат Ани.",
+          "ес ель ерма́но де а́на",
+          "es el eɾˈmano de ˈana"
+        ],
+        [
+          "Hoy es martes.",
+          "Сьогодні вівторок.",
+          "ой ес ма́ртес",
+          "oj es ˈmaɾtes"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Який він, яка вона: прикметники з ser",
+      "notes": [
+        "Прикметник в іспанській узгоджується з іменником за родом і числом, як і в українській. Більшість прикметників мають чотири форми: alto, alta, altos, altas. Прикметники на -e і більшість на приголосний мають однакову форму для чоловічого й жіночого роду: inteligente, joven.",
+        "Щоб утворити множину, додай -s після голосної та -es після приголосної: joven → jóvenes (наголос на o зберігається, тому з’являється знак ´). Національності на приголосний у жіночому роду отримують -a: español → española, trabajador → trabajadora."
+      ],
+      "tables": [
+        {
+          "headers": ["Чол. р. одн.", "Жін. р. одн.", "Чол. р. мн.", "Жін. р. мн.", "Значення"],
+          "rows": [
+            ["alto", "alta", "altos", "altas", "високий"],
+            ["simpático", "simpática", "simpáticos", "simpáticas", "симпатичний, приязний"],
+            ["inteligente", "inteligente", "inteligentes", "inteligentes", "розумний"],
+            ["joven", "joven", "jóvenes", "jóvenes", "молодий"],
+            ["español", "española", "españoles", "españolas", "іспанський"],
+            ["trabajador", "trabajadora", "trabajadores", "trabajadoras", "працьовитий"]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Узгоджуй до кінця",
+        "body": "Прикметник завжди «слухається» іменника: «el libro es nuevo», «la casa es nueva», «los libros son nuevos», «las casas son nuevas». Для групи з чоловіків і жінок обираємо чоловічий рід: «Marta y Pablo son simpáticos»."
+      },
+      "examples": [
+        [
+          "Mi hermana es alta y muy simpática.",
+          "Моя сестра висока й дуже приязна.",
+          "мі ерма́на ес а́льта і муй сімпа́тіка",
+          "mi eɾˈmana es ˈalta i muj simˈpatika"
+        ],
+        [
+          "Mis padres son jóvenes y trabajadores.",
+          "Мої батьки молоді та працьовиті.",
+          "міс па́дрес сон хо́венес і трабаха́дорес",
+          "mis ˈpaðɾes son ˈxoβenes i tɾaβaxaˈðoɾes"
+        ],
+        [
+          "Los profesores son españoles.",
+          "Викладачі іспанці.",
+          "лос професо́рес сон еспаньо́лес",
+          "los pɾofeˈsoɾes son espaˈɲoles"
+        ],
+        [
+          "Ella es ucraniana, no es española.",
+          "Вона українка, а не іспанка.",
+          "е́йя ес укранья́на но ес еспаньо́ла",
+          "ˈeʝa es ukɾaˈnjana no es espaˈɲola"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Матеріал, належність, час і ціна",
+      "notes": [
+        "Ser допомагає й у чотирьох «побутових» ситуаціях. Матеріал і належність передаємо конструкцією «ser de»: «La mesa es de madera», «El móvil es de Ana». Українською ми кажемо «стіл дерев’яний» або «телефон Ані», тут використовуємо прийменник de.",
+        "Для часу вживаємо ser у множині, бо рахуємо години: «Son las tres». Єдине виключення — перша година, де однина: «Es la una». Загальну ціну називаємо теж через ser: «Son diez euros»."
+      ],
+      "tables": [
+        {
+          "headers": ["Що виражаємо", "Модель", "Приклад"],
+          "rows": [
+            ["Матеріал", "ser de + матеріал", "El anillo es de oro."],
+            ["Належність", "ser de + власник", "La bici es de Pablo."],
+            ["Година (1:00)", "Es la una", "Es la una y diez."],
+            ["Година (2:00–12:00)", "Son las + число", "Son las cinco y media."],
+            ["День тижня", "Es + день", "Hoy es viernes."],
+            ["Загальна ціна", "Son + сума", "Son doce euros."]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ціна однієї речі — cuesta",
+        "body": "«Son diez euros» вживаємо, коли називаємо суму за все разом. Про ціну одного предмета іспанці частіше питають «¿Cuánto cuesta?» — цю модель ти вивчиш з дієсловами зі зміною кореня."
+      },
+      "examples": [
+        [
+          "La mesa es de madera.",
+          "Стіл дерев’яний.",
+          "ла ме́са ес де маде́ра",
+          "la ˈmesa es de maˈðeɾa"
+        ],
+        [
+          "El móvil es de Ana.",
+          "Телефон належить Ані.",
+          "ель мо́біл ес де а́на",
+          "el ˈmoβil es de ˈana"
+        ],
+        [
+          "Son las tres y media.",
+          "Пів на четверту.",
+          "сон лас трес і ме́дья",
+          "son las tɾes i ˈmeðja"
+        ],
+        [
+          "Son diez euros.",
+          "Разом десять євро.",
+          "сон дьєс еу́рос",
+          "son ˈdjeθ ˈewɾos"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: нові знайомі у мовній школі в Сарагосі",
+      "notes": [
+        "Марта й Олег зустрічаються перед першим заняттям. Зверни увагу, як ser працює у знайомстві: ім’я, походження, професія, опис і година."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Hola! Soy Marta y soy de Zaragoza. ¿Y tú?",
+          "translation": "Привіт! Я Марта, я із Сарагоси. А ти?",
+          "note": "soy de + місто"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Hola, Marta. Soy Oleh y soy de Ucrania.",
+          "translation": "Привіт, Марто. Я Олег, я з України."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Qué bien! ¿Eres estudiante?",
+          "translation": "Чудово! Ти студент?"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "No, soy programador. Mi hermana es estudiante.",
+          "translation": "Ні, я програміст. Моя сестра студентка.",
+          "note": "професія без артикля"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Cómo es tu hermana? ¿Es alta?",
+          "translation": "Яка твоя сестра? Вона висока?",
+          "note": "¿Cómo es…? — прохання описати"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Sí, es alta y muy simpática. Oye, ¿qué hora es?",
+          "translation": "Так, висока й дуже приязна. Слухай, котра година?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Son las cinco y media. ¡Es la hora de la clase!",
+          "translation": "Пів на шосту. Час на заняття!",
+          "note": "Son las… — час"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "¡Vamos! ¿Quién es el profesor?",
+          "translation": "Ходімо! А хто викладач?"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "soy",
+      "eres",
+      "es",
+      "somos",
+      "sois",
+      "son",
+      "ser de",
+      "el profesor",
+      "la profesora",
+      "alto",
+      "simpático",
+      "joven",
+      "la madera",
+      "el hermano",
+      "el lunes"
+    ],
+    "translations": [
+      {
+        "prompt": "Я з України, а моя мама з Сарагоси.",
+        "solution": "Soy de Ucrania y mi madre es de Zaragoza."
+      },
+      {
+        "prompt": "Ми студенти.",
+        "solution": "Somos estudiantes."
+      },
+      {
+        "prompt": "Моя сестра висока й дуже приязна.",
+        "solution": "Mi hermana es alta y muy simpática."
+      },
+      {
+        "prompt": "Цей стіл дерев’яний.",
+        "solution": "Esta mesa es de madera."
+      },
+      {
+        "prompt": "Зараз пів на четверту.",
+        "solution": "Son las tres y media."
+      },
+      {
+        "prompt": "Телефон належить Ані.",
+        "solution": "El móvil es de Ana."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ médico en Zaragoza. (ser, yo)",
+        "solution": "soy"
+      },
+      {
+        "prompt": "¿Vosotros ___ de Barcelona? (ser, vosotros)",
+        "solution": "sois"
+      },
+      {
+        "prompt": "Mis padres ___ muy trabajadores. (ser, ellos)",
+        "solution": "son"
+      },
+      {
+        "prompt": "Mi hermana es ___ y simpática. (високий, жін. р.)",
+        "solution": "alta"
+      },
+      {
+        "prompt": "Hoy ___ miércoles. (ser)",
+        "solution": "es"
+      },
+      {
+        "prompt": "___ las nueve de la mañana. (ser, година)",
+        "solution": "Son"
+      },
+      {
+        "prompt": "Las flores ___ de Ana. (ser, належність)",
+        "solution": "son"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ser: відміна та вживання",
+      "items": [
+        { "term": "soy", "meaning": "я є (yo)" },
+        { "term": "eres", "meaning": "ти є (tú)" },
+        { "term": "es", "meaning": "він / вона є; ви є (usted)" },
+        { "term": "somos", "meaning": "ми є" },
+        { "term": "sois", "meaning": "ви є (vosotros)" },
+        { "term": "son", "meaning": "вони є; ви є (ustedes)" },
+        { "term": "ser de + місто / країна", "meaning": "бути родом з…" },
+        { "term": "ser de + матеріал", "meaning": "бути зробленим з… (es de madera)" },
+        { "term": "ser de + власник", "meaning": "належати комусь (es de Ana)" },
+        { "term": "Son las tres. / Es la una.", "meaning": "Третя година. / Перша година." }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як сказати «Ми з України»?",
+      "options": [
+        "Estamos de Ucrania.",
+        "Somos de Ucrania.",
+        "Son de Ucrania.",
+        "Sois de Ucrania."
+      ],
+      "answer": 1,
+      "why": "Походження передаємо через ser de, а для nosotros форма — somos."
+    },
+    {
+      "prompt": "Яке речення про професію правильне?",
+      "options": [
+        "Mi padre es un médico.",
+        "Mi padre está médico.",
+        "Mi padre es médico.",
+        "Mi padre tiene médico."
+      ],
+      "answer": 2,
+      "why": "Професію називаємо через ser і без артикля, якщо немає прикметника."
+    },
+    {
+      "prompt": "Яка форма ser відповідає vosotros?",
+      "options": [
+        "sois",
+        "somos",
+        "son",
+        "eres"
+      ],
+      "answer": 0,
+      "why": "Vosotros / vosotras — sois (слово з Іспанії; в Латинській Америці кажуть ustedes son)."
+    },
+    {
+      "prompt": "Доповни: «Las chicas son ___.»",
+      "options": [
+        "simpático",
+        "simpáticos",
+        "simpática",
+        "simpáticas"
+      ],
+      "answer": 3,
+      "why": "Прикметник узгоджується з іменником: chicas — жіночий рід, множина → simpáticas."
+    },
+    {
+      "prompt": "Як правильно сказати, що зараз третя година?",
+      "options": [
+        "Es las tres.",
+        "Son la tres.",
+        "Es la tres.",
+        "Son las tres."
+      ],
+      "answer": 3,
+      "why": "З годинами від двох до дванадцяти вживаємо Son las…, лише для першої — Es la una."
+    },
+    {
+      "prompt": "Що означає речення «La mesa es de madera»?",
+      "options": [
+        "Стіл стоїть біля дерева.",
+        "Стіл дерев’яний.",
+        "Стіл належить Мадері.",
+        "Стіл новий."
+      ],
+      "answer": 1,
+      "why": "Ser de + матеріал показує, з чого зроблена річ."
+    },
+    {
+      "prompt": "Що означає «El libro es de Lucía»?",
+      "options": [
+        "Книжка про Люсію.",
+        "Книжка лежить у Люсії.",
+        "Книжка належить Люсії.",
+        "Люсія пише книжку."
+      ],
+      "answer": 2,
+      "why": "Ser de + ім’я власника виражає належність."
+    },
+    {
+      "prompt": "Яка літера в мнемоніці DOCTOR відповідає за «час і дату»?",
+      "options": [
+        "T",
+        "D",
+        "R",
+        "O"
+      ],
+      "answer": 0,
+      "why": "T — Time: Es lunes, Son las tres."
+    },
+    {
+      "prompt": "Обери правильне: «Mi hermano y yo ___ de Zaragoza.»",
+      "options": [
+        "son",
+        "somos",
+        "soy",
+        "es"
+      ],
+      "answer": 1,
+      "why": "Mi hermano y yo — це «ми» (nosotros), отже somos."
+    }
+  ],
+  "mission": {
+    "title": "Представ себе й свого друга",
+    "prompt": "Напиши 5–6 речень іспанською: хто ти, звідки ти, ким працюєш, який у тебе характер, а потім опиши друга чи подругу (професія, зовнішність, національність) і назви поточну годину.",
+    "criteria": [
+      "Вжито щонайменше три різні форми ser (наприклад, soy, es, son).",
+      "Прикметники узгоджені з іменниками за родом і числом, професія без артикля.",
+      "Є принаймні одне речення з ser de (походження, матеріал або належність) і одне з часом чи днем."
+    ]
+  }
+}

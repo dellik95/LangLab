@@ -1,0 +1,586 @@
+{
+  "place": "Santiago de Compostela, España",
+  "estimatedMinutes": 25,
+  "xpReward": 60,
+  "objectives": [
+    "Вмію вживати a для напрямку, часу та в конструкції ir a + інфінітив, а також злиття al / del",
+    "Вмію вживати de для походження, належності та матеріалу",
+    "Вмію розрізняти en (місце, транспорт) та a (напрямок): en tren, a pie, voy a casa",
+    "Вмію користуватися con, sin, por, para, desde, hasta у типових фразах",
+    "Вмію описати розташування: al lado de, delante de, detrás de, cerca de, lejos de, enfrente de, entre",
+    "Знаю типові помилки україномовних з прийменниками й уникаю їх"
+  ],
+  "blocks": [
+    {
+      "title": "A: напрямок, час та ir a + інфінітив",
+      "notes": [
+        "Прийменник a відповідає на питання «куди?»: voy a Madrid (їду до Мадрида), voy a la playa (іду на пляж). Також він вказує точний час (a las ocho — о восьмій), входить у конструкцію ir a + інфінітив (voy a estudiar — збираюся вчитися) та ставиться перед людиною-додатком (visito a mi abuela).",
+        "Прийменник a зливається з артиклем el: a + el = al. З іншими артиклями злиття немає: a la, a los, a las. Ніколи не пиши «a el»."
+      ],
+      "tables": [
+        {
+          "headers": ["Значення", "Іспанською", "Переклад"],
+          "rows": [
+            ["напрямок (місто)", "Voy a Santiago.", "Я їду до Сантьяго."],
+            ["напрямок (місце, ч. р.)", "Voy al mercado. (a + el)", "Я йду на ринок."],
+            ["напрямок (місце, ж. р.)", "Voy a la catedral.", "Я йду до собору."],
+            ["час", "Comemos a las dos.", "Ми обідаємо о другій."],
+            ["ir a + інфінітив", "Voy a estudiar esta tarde.", "Я збираюся вчитися цього вечора."],
+            ["a + людина", "Visito a mi abuela.", "Я відвідую бабусю."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Voy a Santiago en tren.",
+          "Я їду до Сантьяго потягом.",
+          "бой а сантья́го ен трен",
+          "ˈboj a sanˈtjaɣo en ˈtɾen"
+        ],
+        [
+          "La clase empieza a las nueve.",
+          "Заняття починається о дев’ятій.",
+          "ла кла́се емпйе́са а лас нуе́бе",
+          "la ˈklase emˈpjesa a las ˈnwebe"
+        ],
+        [
+          "Voy a estudiar esta tarde.",
+          "Цього вечора я збираюся вчитися.",
+          "бой а естудйа́р е́ста та́рде",
+          "ˈboj a estuˈðjaɾ ˈesta ˈtaɾðe"
+        ],
+        [
+          "Visito a mi abuela los domingos.",
+          "По неділях я відвідую бабусю.",
+          "бісі́то а мі абуе́ла лос домі́нгос",
+          "biˈsito a mi aˈbwela los doˈmiŋɡos"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Al та a él — не те саме",
+        "body": "Злиття al відбувається лише з артиклем el: «Voy al banco». Якщо el — це займенник «він», злиття немає: «Voy a él» (Я йду до нього). Так само: del = de + el, але «de él» (про нього, його) залишається окремо."
+      }
+    },
+    {
+      "title": "De: походження, належність, матеріал",
+      "notes": [
+        "Прийменник de відповідає на питання «звідки?», «чий?», «з чого?»: Soy de Ucrania (я з України), el libro de Ana (книга Ані), una mesa de madera (стіл із дерева). Також він використовується в проміжках часу: de lunes a viernes (з понеділка до п’ятниці).",
+        "Як і a, de зливається з артиклем el: de + el = del. Із la, los, las злиття немає: de la, de los, de las."
+      ],
+      "tables": [
+        {
+          "headers": ["Значення", "Іспанською", "Переклад"],
+          "rows": [
+            ["походження", "Soy de Ucrania.", "Я з України."],
+            ["початок руху", "Vengo del hotel. (de + el)", "Я йду з готелю."],
+            ["належність", "Es el móvil de mi hermana.", "Це телефон моєї сестри."],
+            ["матеріал", "La mesa es de madera.", "Стіл дерев’яний."],
+            ["проміжок часу", "Trabajo de lunes a viernes.", "Я працюю з понеділка до п’ятниці."],
+            ["de + la", "Vengo de la plaza.", "Я йду з площі."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy de Kiev, pero vivo en Santiago.",
+          "Я з Києва, але живу в Сантьяго.",
+          "сой де кйеб пе́ро бі́бо ен сантья́го",
+          "ˈsoj de ˈkjeb ˈpeɾo ˈbibo en sanˈtjaɣo"
+        ],
+        [
+          "Es el móvil de mi hermana.",
+          "Це телефон моєї сестри.",
+          "ес ель мо́біль де мі ерма́на",
+          "es el ˈmobil de mi eɾˈmana"
+        ],
+        [
+          "La mesa es de madera.",
+          "Стіл дерев’яний.",
+          "ла ме́са ес де маде́ра",
+          "la ˈmesa es de maˈðeɾa"
+        ],
+        [
+          "Vengo del hotel.",
+          "Я йду з готелю.",
+          "бе́нго дель оте́ль",
+          "ˈbeŋɡo del oˈtel"
+        ],
+        [
+          "Trabajo de lunes a viernes.",
+          "Я працюю з понеділка до п’ятниці.",
+          "траба́хо де лу́нес а бйе́рнес",
+          "tɾaˈbaxo de ˈlunes a ˈbjeɾnes"
+        ]
+      ]
+    },
+    {
+      "title": "En: місце та транспорт",
+      "notes": [
+        "Прийменник en відповідає на питання «де?»: estoy en casa (я вдома), vivo en Vigo (я живу у Віго), la llave está en la mesa (ключ на столі). Також en вказує на транспорт: en tren, en autobús, en coche. Єдиний виняток — «пішки»: a pie.",
+        "Порівняй: en = «де?» (стан), a = «куди?» (рух). «Estoy en casa» (я вдома) і «Voy a casa» (я йду додому)."
+      ],
+      "tables": [
+        {
+          "headers": ["Значення", "Іспанською", "Переклад"],
+          "rows": [
+            ["місце", "Estoy en la oficina.", "Я в офісі."],
+            ["місто / країна", "Vivo en Santiago de Compostela.", "Я живу в Сантьяго-де-Компостела."],
+            ["транспорт", "en tren / en autobús / en coche / en avión / en bici", "потягом / автобусом / машиною / літаком / велосипедом"],
+            ["пішки", "a pie", "пішки"],
+            ["пора року, місяць", "en verano, en julio", "влітку, у липні"]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vivo en Santiago de Compostela.",
+          "Я живу в Сантьяго-де-Компостела.",
+          "бі́бо ен сантья́го де компосте́ла",
+          "ˈbibo en sanˈtjaɣo de kompoˈstela"
+        ],
+        [
+          "Voy al trabajo en autobús.",
+          "Я їду на роботу автобусом.",
+          "бой аль траба́хо ен аутобу́с",
+          "ˈboj al tɾaˈbaxo en autoˈbus"
+        ],
+        [
+          "Los peregrinos llegan a pie.",
+          "Паломники приходять пішки.",
+          "лос перегрі́нос йе́ган а пйе",
+          "los peɾeˈɣɾinos ˈʝeɣan a ˈpje"
+        ],
+        [
+          "En verano hace mucho calor.",
+          "Влітку дуже спекотно.",
+          "ен бера́но а́се му́чо кало́р",
+          "en beˈɾano ˈaθe ˈmutʃo kaˈloɾ"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "A pie, а не «en pie»",
+        "body": "«Пішки» — тільки a pie (і a caballo — верхи). Вираз «en pie» існує, але означає «стоячи, на ногах». Пам’ятай: на транспорті en, на своїх двох — a."
+      }
+    },
+    {
+      "title": "Con, sin, por, para",
+      "notes": [
+        "Con означає «з» (café con leche), sin — «без» (sin azúcar). Після них артикль часто не потрібен: «un té sin azúcar».",
+        "Por і para на A1 вчимо за простими опорами. Por — «вранці/вдень», «через/вздовж», «за» (подяка): por la mañana, por la calle, gracias por. Para — «для» (одержувач), «щоб» (мета) та «до» (напрямок): para ti, para hablar, el tren para Madrid."
+      ],
+      "tables": [
+        {
+          "headers": ["Прийменник", "Значення", "Приклад"],
+          "rows": [
+            ["con", "з, разом із", "un café con leche"],
+            ["sin", "без", "un té sin azúcar"],
+            ["por", "частина доби", "por la mañana, por la tarde, por la noche"],
+            ["por", "через, вздовж", "Paseo por el centro."],
+            ["por", "за, дякую за", "Gracias por la ayuda."],
+            ["para", "для кого", "Este regalo es para ti."],
+            ["para", "щоб (мета) + інфінітив", "Estudio para hablar español."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Un café con leche y sin azúcar, por favor.",
+          "Каву з молоком і без цукру, будь ласка.",
+          "ун кафе́ кон ле́че і син асу́кар пор фабо́р",
+          "un kaˈfe kon ˈletʃe i sin aˈθukaɾ poɾ faˈboɾ"
+        ],
+        [
+          "Por la mañana estudio español.",
+          "Вранці я вчу іспанську.",
+          "пор ла манья́на есту́дйо еспаньо́ль",
+          "poɾ la maˈɲana esˈtudjo espaˈɲol"
+        ],
+        [
+          "Paseo por el centro.",
+          "Я гуляю центром.",
+          "пасе́о пор ель се́нтро",
+          "paˈseo poɾ el ˈθentɾo"
+        ],
+        [
+          "Estudio para hablar con mis amigos.",
+          "Я вчуся, щоб розмовляти з друзями.",
+          "есту́дйо па́ра абла́р кон міс амі́гос",
+          "esˈtudjo ˈpaɾa aˈblaɾ kon mis aˈmiɣos"
+        ],
+        [
+          "Gracias por tu ayuda.",
+          "Дякую за твою допомогу.",
+          "гра́сйас пор ту аю́да",
+          "ˈɡɾaθjas poɾ tu aˈʝuða"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Опора для por та para",
+        "body": "Para дивиться вперед — у ньому мета, одержувач, кінцева точка. Por дивиться назад або «всередину» — причина, шлях, частина доби. Питання «Чому?» — ¿Por qué?, відповідь — «Porque…»; питання «Для чого?» — ¿Para qué?"
+      }
+    },
+    {
+      "title": "Desde, hasta та прийменники місця",
+      "notes": [
+        "Desde — «від, з» (початкова точка в часі чи просторі), hasta — «до» (кінцева точка): desde las nueve hasta las cinco. Для напрямку руху вживаємо a, а hasta підкреслює межу: «hasta la plaza» (аж до площі).",
+        "Розташування описуємо за допомогою «прийменник + de»: al lado de, delante de, detrás de, cerca de, lejos de, encima de, debajo de, enfrente de. Виняток — entre (між), без de. Після de з артиклем el пам’ятай про злиття: «delante del hotel»."
+      ],
+      "tables": [
+        {
+          "headers": ["Прийменник", "Значення", "Приклад"],
+          "rows": [
+            ["desde", "від, з (початок)", "desde las nueve"],
+            ["hasta", "до (кінець)", "hasta las cinco"],
+            ["encima de", "над, на (зверху)", "El libro está encima de la mesa."],
+            ["debajo de", "під", "El gato está debajo de la silla."],
+            ["al lado de", "поруч із", "El hotel está al lado de la iglesia."],
+            ["delante de / detrás de", "перед / позаду", "La parada está delante del museo."],
+            ["cerca de / lejos de", "близько від / далеко від", "No está lejos de aquí."],
+            ["enfrente de", "навпроти", "La catedral está enfrente de la plaza."],
+            ["entre", "між", "La farmacia está entre el banco y el bar."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Trabajo desde las nueve hasta las cinco.",
+          "Я працюю з дев’ятої до п’ятої.",
+          "траба́хо де́сде лас нуе́бе а́ста лас си́нко",
+          "tɾaˈbaxo ˈdesde las ˈnwebe ˈasta las ˈθiŋko"
+        ],
+        [
+          "La catedral está enfrente de la plaza.",
+          "Собор знаходиться навпроти площі.",
+          "ла катедра́ль еста́ енфре́нте де ла пла́са",
+          "la kateˈðɾal esˈta eɱˈfɾente de la ˈplaθa"
+        ],
+        [
+          "El hotel está al lado de la iglesia.",
+          "Готель поруч із церквою.",
+          "ель оте́ль еста́ аль ла́до де ла іґле́сйа",
+          "el oˈtel esˈta al ˈlaðo de la iˈɣlesja"
+        ],
+        [
+          "El gato está debajo de la silla.",
+          "Кіт під стільцем.",
+          "ель га́то еста́ деба́хо де ла си́йя",
+          "el ˈɡato esˈta deˈbaxo de la ˈsiʝa"
+        ],
+        [
+          "La parada está cerca de aquí, no está lejos.",
+          "Зупинка близько звідси, це недалеко.",
+          "ла пара́да еста́ се́рка де акі́ но еста́ ле́хос",
+          "la paˈɾaða esˈta ˈθeɾka de aˈki no esˈta ˈlexos"
+        ]
+      ]
+    },
+    {
+      "title": "Типові помилки україномовних",
+      "notes": [
+        "Українські прийменники «на», «в», «до», «з» не мають прямих відповідників. Українське «на» може бути en, a або sobre залежно від ситуації. Ось найчастіші пастки."
+      ],
+      "tables": [
+        {
+          "headers": ["Помилка", "Правильно", "Чому"],
+          "rows": [
+            ["Voy en casa.", "Voy a casa.", "Рух до місця — a."],
+            ["Vivo a Madrid.", "Vivo en Madrid.", "Стан («де?») — en."],
+            ["Voy en pie.", "Voy a pie.", "Пішки — тільки a pie."],
+            ["Vengo de el hotel.", "Vengo del hotel.", "de + el завжди зливається в del."],
+            ["Soy desde Ucrania.", "Soy de Ucrania.", "Походження — de, а не desde."],
+            ["Para la mañana estudio.", "Por la mañana estudio.", "Частина доби — por."],
+            ["Gracias para tu ayuda.", "Gracias por tu ayuda.", "Подяка «за» — por."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Voy a casa.",
+          "Я йду додому.",
+          "бой а ка́са",
+          "ˈboj a ˈkasa"
+        ],
+        [
+          "Vivo en Vigo.",
+          "Я живу у Віго.",
+          "бі́бо ен бі́го",
+          "ˈbibo en ˈbiɣo"
+        ],
+        [
+          "Vengo del museo.",
+          "Я йду з музею.",
+          "бе́нго дель мусе́о",
+          "ˈbeŋɡo del muˈseo"
+        ],
+        [
+          "Gracias por la ayuda.",
+          "Дякую за допомогу.",
+          "гра́сйас пор ла аю́да",
+          "ˈɡɾaθjas poɾ la aˈʝuða"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Українське «на» — пастка",
+        "body": "«На роботу» — al trabajo (напрямок), «на роботі» — en el trabajo (місце), «на столі» — en la mesa або encima de la mesa, «на автобусі» — en autobús. Не перекладай слово в слово — спочатку питай себе: «де?» чи «куди?»."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Як дійти до собору в Сантьяго",
+      "notes": [
+        "Паломник питає в місцевої жительки дорогу. Знайди в діалозі прийменники a, de, en, por, desde, hasta і слова розташування."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Шлях святого Якова",
+        "body": "Сантьяго-де-Компостела — кінцева точка Camino de Santiago. Паломники приходять пішки, велосипедом, а часом навіть верхи. Біля собору, на площі Обрадойро, багато хто фотографується, коли нарешті добирається до мети."
+      },
+      "dialogue": [
+        {
+          "speaker": "Taras",
+          "target": "Perdone, ¿dónde está la catedral?",
+          "translation": "Перепрошую, де собор?"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Está cerca de aquí, enfrente de la plaza del Obradoiro.",
+          "translation": "Це недалеко звідси, навпроти площі Обрадойро.",
+          "note": "cerca de, enfrente de + de"
+        },
+        {
+          "speaker": "Taras",
+          "target": "¿Voy a pie o en autobús?",
+          "translation": "Мені йти пішки чи їхати автобусом?",
+          "note": "a pie, en autobús"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "A pie. Va por esta calle hasta la plaza.",
+          "translation": "Пішки. Ідіть цією вулицею аж до площі.",
+          "note": "por = вздовж, hasta = до"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Gracias por su ayuda. ¿A qué hora abre?",
+          "translation": "Дякую за допомогу. О котрій відчиняється?",
+          "note": "gracias por"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Abre desde las siete de la mañana hasta las ocho de la tarde.",
+          "translation": "Відчинено з сьомої ранку до восьмої вечора.",
+          "note": "desde… hasta…"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Soy de Ucrania y camino con mis amigos para llegar a la catedral.",
+          "translation": "Я з України і йду з друзями, щоб дійти до собору.",
+          "note": "para + інфінітив"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Bienvenido! El albergue está al lado de la catedral, detrás del museo.",
+          "translation": "Ласкаво просимо! Альберге поруч із собором, позаду музею.",
+          "note": "del = de + el"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "a",
+      "de",
+      "en",
+      "con",
+      "sin",
+      "por",
+      "para",
+      "desde",
+      "hasta",
+      "al / del",
+      "a pie",
+      "al lado de",
+      "delante de",
+      "detrás de",
+      "cerca de",
+      "lejos de",
+      "enfrente de",
+      "entre"
+    ],
+    "translations": [
+      {
+        "prompt": "Я їду до Мадрида потягом.",
+        "solution": "Voy a Madrid en tren."
+      },
+      {
+        "prompt": "Я з України.",
+        "solution": "Soy de Ucrania."
+      },
+      {
+        "prompt": "Готель поруч із собором.",
+        "solution": "El hotel está al lado de la catedral."
+      },
+      {
+        "prompt": "Це дерев’яний стіл.",
+        "solution": "Es una mesa de madera."
+      },
+      {
+        "prompt": "Вранці я п’ю каву з молоком.",
+        "solution": "Por la mañana bebo café con leche."
+      },
+      {
+        "prompt": "Я вчуся, щоб розмовляти іспанською.",
+        "solution": "Estudio para hablar español."
+      },
+      {
+        "prompt": "Банк навпроти вокзалу.",
+        "solution": "El banco está enfrente de la estación."
+      },
+      {
+        "prompt": "Я працюю з дев’ятої до п’ятої.",
+        "solution": "Trabajo desde las nueve hasta las cinco."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Voy ___ colegio. (до школи; a + el)",
+        "solution": "al"
+      },
+      {
+        "prompt": "Vengo ___ mercado. (з ринку; de + el)",
+        "solution": "del"
+      },
+      {
+        "prompt": "Vivo ___ Santiago. (у місті)",
+        "solution": "en"
+      },
+      {
+        "prompt": "Voy a la oficina ___ autobús. (автобусом)",
+        "solution": "en"
+      },
+      {
+        "prompt": "Un té ___ azúcar, por favor. (без)",
+        "solution": "sin"
+      },
+      {
+        "prompt": "Estudio ___ la mañana. (вранці)",
+        "solution": "por"
+      },
+      {
+        "prompt": "Este regalo es ___ mi madre. (для)",
+        "solution": "para"
+      },
+      {
+        "prompt": "Trabajo ___ las nueve hasta las cinco. (з)",
+        "solution": "desde"
+      },
+      {
+        "prompt": "El banco está ___ de la farmacia. (поруч)",
+        "solution": "al lado"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Основні прийменники",
+      "items": [
+        { "term": "a", "meaning": "до, о (годині), ir a + інфінітив" },
+        { "term": "de", "meaning": "з (походження), чий, з (матеріалу)" },
+        { "term": "en", "meaning": "в, на (місце), транспортом" },
+        { "term": "con / sin", "meaning": "з / без" },
+        { "term": "por", "meaning": "частина доби, через, за (подяка)" },
+        { "term": "para", "meaning": "для, щоб" },
+        { "term": "desde / hasta", "meaning": "від, з / до" },
+        { "term": "al / del", "meaning": "a + el / de + el" },
+        { "term": "a pie", "meaning": "пішки" }
+      ]
+    },
+    {
+      "title": "Прийменники місця",
+      "items": [
+        { "term": "encima de", "meaning": "зверху, над" },
+        { "term": "debajo de", "meaning": "під" },
+        { "term": "al lado de", "meaning": "поруч із" },
+        { "term": "delante de", "meaning": "перед" },
+        { "term": "detrás de", "meaning": "позаду" },
+        { "term": "cerca de", "meaning": "близько від" },
+        { "term": "lejos de", "meaning": "далеко від" },
+        { "term": "enfrente de", "meaning": "навпроти" },
+        { "term": "entre", "meaning": "між" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильну форму: Voy ___ mercado.",
+      "options": ["a el", "al", "a lo", "del"],
+      "answer": 1,
+      "why": "Прийменник a з артиклем el зливається в al."
+    },
+    {
+      "prompt": "Обери правильну форму: Vengo ___ hotel.",
+      "options": ["de el", "al", "del"],
+      "answer": 2,
+      "why": "de + el завжди дає del."
+    },
+    {
+      "prompt": "Як сказати «пішки»?",
+      "options": ["a pie", "en pie", "por pie"],
+      "answer": 0,
+      "why": "Стале сполучення — a pie. «En pie» означає «стоячи»."
+    },
+    {
+      "prompt": "Як сказати «Це подарунок для моєї мами»?",
+      "options": [
+        "Es un regalo por mi madre.",
+        "Es un regalo para mi madre.",
+        "Es un regalo de mi madre."
+      ],
+      "answer": 1,
+      "why": "Одержувач виражається прийменником para."
+    },
+    {
+      "prompt": "Обери прийменник: Gracias ___ tu ayuda.",
+      "options": ["para", "de", "por", "en"],
+      "answer": 2,
+      "why": "Подяка «за» щось — gracias por."
+    },
+    {
+      "prompt": "Як сказати «вранці»?",
+      "options": ["por la mañana", "a la mañana", "para la mañana"],
+      "answer": 0,
+      "why": "Частини доби позначаємо за допомогою por: por la mañana, por la tarde, por la noche."
+    },
+    {
+      "prompt": "Обери правильне речення про місце проживання:",
+      "options": ["Vivo a Vigo.", "Vivo en Vigo.", "Vivo de Vigo.", "Vivo por Vigo."],
+      "answer": 1,
+      "why": "Для відповіді на питання «де?» вживаємо en."
+    },
+    {
+      "prompt": "Що означає detrás de?",
+      "options": ["перед", "під", "поруч із", "позаду"],
+      "answer": 3,
+      "why": "Detrás de — «позаду», протилежне до delante de («перед»)."
+    },
+    {
+      "prompt": "Яке речення правильне?",
+      "options": ["Soy desde Ucrania.", "Soy de Ucrania.", "Soy en Ucrania."],
+      "answer": 1,
+      "why": "Походження позначаємо прийменником de."
+    }
+  ],
+  "mission": {
+    "title": "Мій маршрут по місту",
+    "prompt": "Напиши 6–7 речень: звідки ти (de), де живеш (en), як добираєшся на роботу чи навчання (en autobús / a pie), коли починаєш і закінчуєш день (desde… hasta…) та де розташований твій улюблений кафе-бар (al lado de, enfrente de…).",
+    "criteria": [
+      "Вжито щонайменше шість різних прийменників із цього уроку.",
+      "Правильно використано злиття al / del і виразу a pie.",
+      "Є мінімум два прийменники місця (al lado de, enfrente de, cerca de тощо)."
+    ]
+  }
+}

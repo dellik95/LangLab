@@ -1,0 +1,735 @@
+{
+  "place": "Santander, España",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Вмію відмінювати правильні дієслова на -ar у теперішньому часі",
+    "Знаю 11 найуживаніших дієслів на -ar (hablar, trabajar, estudiar...)",
+    "Вмію заперечувати (no) та ставити питання з дієсловами на -ar",
+    "Вживаю прислівники mucho, poco, bien, mal",
+    "Вмію розповісти, якими мовами говорю: «Hablo español, no hablo alemán»"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Основа + закінчення: формула дієслова на -ar",
+      "notes": [
+        "Інфінітив правильних дієслів першої групи закінчується на -ar. Щоб відмінювати, відкидаємо -ar, залишаємо основу (habl-, trabaj-, estudi-) і додаємо закінчення відповідно до особи: -o, -as, -a, -amos, -áis, -an.",
+        "Наголос у формах yo, tú, él, ellos падає на основу (HAblo, HAblas), у nosotros — на закінчення (haBLAmos), а в vosotros — на -áis (haBLÁIS). Закінчення -áis завжди має наголошений знак."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Закінчення",
+            "hablar",
+            "trabajar",
+            "estudiar"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-o",
+              "hablo",
+              "trabajo",
+              "estudio"
+            ],
+            [
+              "tú",
+              "-as",
+              "hablas",
+              "trabajas",
+              "estudias"
+            ],
+            [
+              "él / ella / usted",
+              "-a",
+              "habla",
+              "trabaja",
+              "estudia"
+            ],
+            [
+              "nosotros / nosotras",
+              "-amos",
+              "hablamos",
+              "trabajamos",
+              "estudiamos"
+            ],
+            [
+              "vosotros / vosotras",
+              "-áis",
+              "habláis",
+              "trabajáis",
+              "estudiáis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-an",
+              "hablan",
+              "trabajan",
+              "estudian"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hablo español en clase.",
+          "Я говорю іспанською на уроці.",
+          "а́бло еспаньо́ль ен кла́се",
+          "ˈaβlo espaˈɲol en ˈklase"
+        ],
+        [
+          "Marta trabaja en una oficina.",
+          "Марта працює в офісі.",
+          "ма́рта траба́ха ен у́на офісі́на",
+          "ˈmaɾta tɾaˈβaxa en ˈuna ofiˈθina"
+        ],
+        [
+          "Estudiamos español en Santander.",
+          "Ми вивчаємо іспанську в Сантандері.",
+          "естуді́амос еспаньо́ль ен сантандéр",
+          "estuˈðjamos espaˈɲol en santanˈdeɾ"
+        ],
+        [
+          "¿Bailáis flamenco?",
+          "Ви танцюєте фламенко?",
+          "байла́йс флáменко",
+          "baiˈlajs flaˈmeŋko"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Форми él і ellos — найпростіші",
+        "body": "У теперішньому часі дієслів на -ar форми yo (-o) та él (-a) відрізняються лише останньою літерою, а ellos просто додає -n до форми él: habla → hablan. Звідси проста стратегія: запам’ятай форму él, і ellos вже готова."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Одинадцять дієслів на -ar",
+      "notes": [
+        "Ці дієслова описують щоденні справи: розмову, роботу, навчання, покупки, відпочинок. Усі вони правильні — змінюється лише закінчення, основа залишається такою самою."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Значення",
+            "Форма yo",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "hablar",
+              "говорити",
+              "hablo",
+              "Hablo con Ana."
+            ],
+            [
+              "trabajar",
+              "працювати",
+              "trabajo",
+              "Trabajo en un hotel."
+            ],
+            [
+              "estudiar",
+              "вчитися, вивчати",
+              "estudio",
+              "Estudio inglés."
+            ],
+            [
+              "comprar",
+              "купувати",
+              "compro",
+              "Compro pan."
+            ],
+            [
+              "necesitar",
+              "потребувати",
+              "necesito",
+              "Necesito un taxi."
+            ],
+            [
+              "tomar",
+              "пити, брати, їсти",
+              "tomo",
+              "Tomo un café."
+            ],
+            [
+              "viajar",
+              "подорожувати",
+              "viajo",
+              "Viajo en tren."
+            ],
+            [
+              "escuchar",
+              "слухати",
+              "escucho",
+              "Escucho música."
+            ],
+            [
+              "bailar",
+              "танцювати",
+              "bailo",
+              "Bailo salsa."
+            ],
+            [
+              "cocinar",
+              "готувати їжу",
+              "cocino",
+              "Cocino paella."
+            ],
+            [
+              "llegar",
+              "прибувати",
+              "llego",
+              "Llego a las nueve."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Compro pan en la panadería.",
+          "Я купую хліб у пекарні.",
+          "ко́мпро пан ен ла панадері́я",
+          "ˈkompɾo pan en la panaðeˈɾia"
+        ],
+        [
+          "Necesito un taxi.",
+          "Мені потрібне таксі.",
+          "несесі́то ун та́кси",
+          "neθeˈsito un ˈtaksi"
+        ],
+        [
+          "Tomamos un café con leche.",
+          "Ми п’ємо каву з молоком.",
+          "то́мамос ун кафе́ кон ле́че",
+          "ˈtomamos un kaˈfe kon ˈletʃe"
+        ],
+        [
+          "Los amigos viajan en tren.",
+          "Друзі подорожують потягом.",
+          "лос амі́гос бія́хан ен трен",
+          "los aˈmiɣos ˈβjaxan en tɾen"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Escuchar та llegar: без зайвих прийменників",
+        "body": "Українське «слухати музику» — escuchar música, без прийменника: «Escucho música». Дієслово tomar часто означає «пити / замовляти»: «¿Tomamos un café?» — Вип’ємо кави? А llegar вимагає a: «Llego a Santander» — Я приїжджаю до Сантандера."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Заперечення, питання та прислівники",
+      "notes": [
+        "Щоб заперечити, постав no перед дієсловом: «No hablo alemán». Питання утворюють за допомогою інтонації та знаків ¿ ? — порядок слів не змінюється: «Trabajas aquí» → «¿Trabajas aquí?».",
+        "Прислівники mucho (багато), poco (мало), bien (добре), mal (погано) стоять після дієслова й не змінюються: «Trabajo mucho», «Bailo bien». Перед bien і mal можна додати muy: «muy bien»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Іспанською",
+            "Українською"
+          ],
+          "rows": [
+            [
+              "Ствердження",
+              "Trabajo mucho.",
+              "Я багато працюю."
+            ],
+            [
+              "Заперечення",
+              "No trabajo mucho.",
+              "Я небагато працюю."
+            ],
+            [
+              "Питання",
+              "¿Trabajas mucho?",
+              "Ти багато працюєш?"
+            ],
+            [
+              "Заперечне питання",
+              "¿No trabajas mucho?",
+              "Ти не дуже багато працюєш?"
+            ],
+            [
+              "bien / mal",
+              "Bailo bien, cocino mal.",
+              "Я добре танцюю, погано готую."
+            ],
+            [
+              "mucho / poco",
+              "Estudio poco.",
+              "Я мало вчуся."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "No hablo alemán.",
+          "Я не говорю німецькою.",
+          "но а́бло алемáн",
+          "no ˈaβlo aleˈman"
+        ],
+        [
+          "¿Trabajas mucho?",
+          "Ти багато працюєш?",
+          "траба́хас му́чо",
+          "tɾaˈβaxas ˈmutʃo"
+        ],
+        [
+          "Bailo bien, pero cocino mal.",
+          "Я добре танцюю, але погано готую.",
+          "ба́йло бьєн, пе́ро косі́но маль",
+          "ˈbailo ˈβjen ˈpeɾo koˈθino mal"
+        ],
+        [
+          "No necesitamos mucho.",
+          "Нам потрібно небагато.",
+          "но несесіта́мос му́чо",
+          "no neθesiˈtamos ˈmutʃo"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Не став no після дієслова",
+        "body": "В українській ми кажемо «Я не працюю», і в іспанській порядок такий самий: no + дієслово. Не плутай no (заперечення) з sí (так): «¿Hablas francés? — No, no hablo francés» — перше no відповідь, друге — заперечення дієслова."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Hablar і мови: ¿Qué idiomas hablas?",
+      "notes": [
+        "Назви мов в іспанській пишемо з малої літери й вживаємо без артикля після hablar: «Hablo español», «No hablo alemán». Ті самі слова позначають і мову, і чоловіка-представника (чоловічий рід однини): español, inglés, ucraniano.",
+        "Питання про мови: «¿Qué idiomas hablas?» (дослівно: «Які мови ти говориш?»). Відповідь: «Hablo ucraniano, español y un poco de inglés»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Мова (idioma)",
+            "Українською",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "español",
+              "іспанська",
+              "Hablo español."
+            ],
+            [
+              "inglés",
+              "англійська",
+              "Hablo un poco de inglés."
+            ],
+            [
+              "ucraniano",
+              "українська",
+              "Hablamos ucraniano en casa."
+            ],
+            [
+              "alemán",
+              "німецька",
+              "No hablo alemán."
+            ],
+            [
+              "francés",
+              "французька",
+              "¿Hablas francés?"
+            ],
+            [
+              "italiano",
+              "італійська",
+              "Hablan italiano."
+            ],
+            [
+              "portugués",
+              "португальська",
+              "No hablamos portugués."
+            ],
+            [
+              "polaco",
+              "польська",
+              "Hablo polaco un poco."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué idiomas hablas?",
+          "Якими мовами ти говориш?",
+          "ке ідіо́мас а́блас",
+          "ke iˈðjomas ˈaβlas"
+        ],
+        [
+          "Hablo ucraniano, español y un poco de inglés.",
+          "Я говорю українською, іспанською і трохи англійською.",
+          "а́бло украні́яно, еспаньо́ль і ун по́ко де інгле́с",
+          "ˈaβlo ukɾaˈnjano espaˈɲol i un ˈpoko de iŋˈɡles"
+        ],
+        [
+          "No hablamos francés.",
+          "Ми не говоримо французькою.",
+          "но абла́мос франсе́с",
+          "no aˈβlamos fɾanˈθes"
+        ],
+        [
+          "¿Hablan ustedes portugués?",
+          "Ви говорите португальською?",
+          "а́блан усте́дес португе́с",
+          "ˈaβlan usˈteðes poɾtuˈɣes"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанія — країна кількох мов",
+        "body": "Поруч із castellano (іспанською) в Іспанії мають офіційний статус catalán, gallego та euskera. Сантандер лежить у Кантабрії, де говорять переважно castellano. Тому на питання «¿Hablas español?» нерідко чуєш уточнення: castellano — так в Іспанії називають іспанську."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: обмін мовами в кафе",
+      "notes": [
+        "У Сантандері Тарас зустрічається з Інес на «intercambio de idiomas» — зустрічі, де люди вивчають мови разом. Зверни увагу на дієслова з різними особами."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Inés",
+          "target": "¡Hola! ¿Tú eres Taras? Yo soy Inés. ¿Qué idiomas hablas?",
+          "translation": "Привіт! Ти Тарас? Я Інес. Якими мовами ти говориш?"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Hablo ucraniano, un poco de español y un poco de inglés.",
+          "translation": "Я говорю українською, трохи іспанською та трохи англійською."
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Muy bien! Yo hablo español e inglés, pero no hablo ucraniano.",
+          "translation": "Дуже добре! Я говорю іспанською та англійською, але не говорю українською.",
+          "note": "перед словом на i- союз y змінюється на e: español e inglés"
+        },
+        {
+          "speaker": "Taras",
+          "target": "¿Trabajas o estudias en Santander?",
+          "translation": "Ти працюєш чи вчишся в Сантандері?"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Trabajo en una oficina y estudio inglés por la tarde. ¿Y tú?",
+          "translation": "Я працюю в офісі й учу англійську по обіді. А ти?"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Estudio español y trabajo poco. Necesito practicar mucho.",
+          "translation": "Я вчу іспанську й мало працюю. Мені треба багато практикуватися."
+        },
+        {
+          "speaker": "Inés",
+          "target": "Entonces hablamos español una hora y luego inglés. ¿Tomamos un café?",
+          "translation": "Тоді говоримо годину іспанською, а потім англійською. Вип’ємо кави?",
+          "note": "tomamos — запрошення «давай»"
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Vale! Yo tomo un café con leche.",
+          "translation": "Гаразд! Я візьму каву з молоком."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablar",
+      "trabajar",
+      "estudiar",
+      "comprar",
+      "necesitar",
+      "tomar",
+      "viajar",
+      "escuchar",
+      "bailar",
+      "cocinar",
+      "llegar",
+      "mucho",
+      "poco",
+      "bien",
+      "mal",
+      "el idioma"
+    ],
+    "translations": [
+      {
+        "prompt": "Я говорю іспанською.",
+        "solution": "Hablo español."
+      },
+      {
+        "prompt": "Ми працюємо в Сантандері.",
+        "solution": "Trabajamos en Santander."
+      },
+      {
+        "prompt": "Він не говорить німецькою.",
+        "solution": "No habla alemán."
+      },
+      {
+        "prompt": "Ви (друзі) багато вчитеся?",
+        "solution": "¿Estudiáis mucho?"
+      },
+      {
+        "prompt": "Вони слухають музику.",
+        "solution": "Escuchan música."
+      },
+      {
+        "prompt": "Ти добре танцюєш?",
+        "solution": "¿Bailas bien?"
+      },
+      {
+        "prompt": "Я купую квиток.",
+        "solution": "Compro un billete."
+      },
+      {
+        "prompt": "Якими мовами ти говориш?",
+        "solution": "¿Qué idiomas hablas?"
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ español en casa. (hablar)",
+        "solution": "hablo"
+      },
+      {
+        "prompt": "Nosotros ___ en una tienda. (trabajar)",
+        "solution": "trabajamos"
+      },
+      {
+        "prompt": "¿Vosotros ___ música? (escuchar)",
+        "solution": "escucháis"
+      },
+      {
+        "prompt": "Ellos ___ paella los domingos. (cocinar)",
+        "solution": "cocinan"
+      },
+      {
+        "prompt": "Tú ___ un café con leche. (tomar)",
+        "solution": "tomas"
+      },
+      {
+        "prompt": "Ana ___ a Santander a las nueve. (llegar)",
+        "solution": "llega"
+      },
+      {
+        "prompt": "Yo no ___ alemán. (hablar)",
+        "solution": "hablo"
+      },
+      {
+        "prompt": "Nosotras ___ mucho. (bailar)",
+        "solution": "bailamos"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Закінчення дієслів на -ar",
+      "items": [
+        {
+          "term": "yo → -o",
+          "meaning": "hablo"
+        },
+        {
+          "term": "tú → -as",
+          "meaning": "hablas"
+        },
+        {
+          "term": "él / ella / usted → -a",
+          "meaning": "habla"
+        },
+        {
+          "term": "nosotros → -amos",
+          "meaning": "hablamos"
+        },
+        {
+          "term": "vosotros → -áis",
+          "meaning": "habláis"
+        },
+        {
+          "term": "ellos / ustedes → -an",
+          "meaning": "hablan"
+        },
+        {
+          "term": "no + дієслово",
+          "meaning": "заперечення: No hablo alemán"
+        },
+        {
+          "term": "¿...?",
+          "meaning": "питання за інтонацією: ¿Hablas español?"
+        }
+      ]
+    },
+    {
+      "title": "Дієслова та прислівники",
+      "items": [
+        {
+          "term": "hablar",
+          "meaning": "говорити"
+        },
+        {
+          "term": "trabajar",
+          "meaning": "працювати"
+        },
+        {
+          "term": "estudiar",
+          "meaning": "вчитися"
+        },
+        {
+          "term": "comprar",
+          "meaning": "купувати"
+        },
+        {
+          "term": "necesitar",
+          "meaning": "потребувати"
+        },
+        {
+          "term": "tomar",
+          "meaning": "пити, брати"
+        },
+        {
+          "term": "viajar",
+          "meaning": "подорожувати"
+        },
+        {
+          "term": "escuchar",
+          "meaning": "слухати"
+        },
+        {
+          "term": "bailar",
+          "meaning": "танцювати"
+        },
+        {
+          "term": "cocinar",
+          "meaning": "готувати"
+        },
+        {
+          "term": "llegar",
+          "meaning": "прибувати"
+        },
+        {
+          "term": "mucho / poco",
+          "meaning": "багато / мало"
+        },
+        {
+          "term": "bien / mal",
+          "meaning": "добре / погано"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке закінчення мають дієслова на -ar у формі nosotros?",
+      "options": [
+        "-emos",
+        "-amos",
+        "-áis",
+        "-an"
+      ],
+      "answer": 1,
+      "why": "Для nosotros закінчення -amos: hablamos, trabajamos."
+    },
+    {
+      "prompt": "Як сказати «ви (друзі) говорите» в Іспанії?",
+      "options": [
+        "habláis",
+        "hablan",
+        "hablamos"
+      ],
+      "answer": 0,
+      "why": "Vosotros має закінчення -áis."
+    },
+    {
+      "prompt": "Як правильно сказати «Він не працює»?",
+      "options": [
+        "No trabaja",
+        "Trabaja no",
+        "No trabajo",
+        "Trabaja nada"
+      ],
+      "answer": 0,
+      "why": "Заперечення no стоїть перед дієсловом, форма él — trabaja."
+    },
+    {
+      "prompt": "Яка форма tú від cocinar?",
+      "options": [
+        "cocinan",
+        "cocina",
+        "cocinamos",
+        "cocinas"
+      ],
+      "answer": 3,
+      "why": "Tú → -as: cocinas."
+    },
+    {
+      "prompt": "Що означає «Hablo poco inglés»?",
+      "options": [
+        "Я добре говорю англійською",
+        "Я багато говорю англійською",
+        "Я мало говорю англійською"
+      ],
+      "answer": 2,
+      "why": "Poco означає «мало»."
+    },
+    {
+      "prompt": "Яка форма відповідає ustedes?",
+      "options": [
+        "trabaja",
+        "trabajáis",
+        "trabajan",
+        "trabajamos"
+      ],
+      "answer": 2,
+      "why": "Ustedes, як і ellos, має закінчення -an."
+    },
+    {
+      "prompt": "Яка основа дієслова estudiar?",
+      "options": [
+        "estudi-",
+        "estud-",
+        "estudia-"
+      ],
+      "answer": 0,
+      "why": "Відкидаємо -ar: estudi- + o = estudio."
+    },
+    {
+      "prompt": "Про що питає «¿Qué idiomas hablas?»",
+      "options": [
+        "Яка твоя професія",
+        "Якими мовами ти говориш",
+        "Де ти живеш"
+      ],
+      "answer": 1,
+      "why": "Idioma — мова, hablas — ти говориш."
+    },
+    {
+      "prompt": "Яке слово означає «погано»?",
+      "options": [
+        "bien",
+        "poco",
+        "mal",
+        "mucho"
+      ],
+      "answer": 2,
+      "why": "Mal — погано, bien — добре."
+    }
+  ],
+  "mission": {
+    "title": "Мовний профіль",
+    "prompt": "Напиши 5–6 речень про себе та друга: якими мовами ви говорите, де працюєте або вчитеся, що слухаєте чи готуєте. Додай одне заперечення з no та два прислівники.",
+    "criteria": [
+      "Вжито щонайменше чотири різні дієслова на -ar у правильних формах (yo та хоча б одна форма множини).",
+      "Є заперечення з no та прислівники (mucho/poco/bien/mal) після дієслова.",
+      "Названо мови без артикля: Hablo español, no hablo alemán."
+    ]
+  }
+}

@@ -1,0 +1,697 @@
+{
+  "place": "Segovia, España",
+  "estimatedMinutes": 22,
+  "xpReward": 56,
+  "objectives": [
+    "Вмію називати дні тижня й розрізняти lunes та el lunes",
+    "Вмію називати й записувати дату (el cinco de mayo) та питати «Який сьогодні день?»",
+    "Вмію говорити про пори року та частини дня (por la mañana, a las ocho)",
+    "Вмію вживати прислівники частоти siempre, normalmente, a veces, nunca",
+    "Вмію розповісти, що і як часто я роблю протягом тижня"
+  ],
+  "blocks": [
+    {
+      "kind": "vocabulary",
+      "title": "Дні тижня: lunes…domingo",
+      "notes": [
+        "В Іспанії тиждень починається з понеділка. Назви днів пишуться з малої літери й чоловічого роду. У переліку артикль не потрібен: Hoy es martes. Але el + день означає «у цей день, щоразу»: el lunes — «у понеділок» (або «щопонеділка»), los lunes — «по понеділках».",
+        "Від lunes до viernes множина не змінюється: los lunes, los martes. А sábado та domingo отримують -s: los sábados, los domingos."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Українською",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "lunes",
+              "понеділок",
+              "El lunes tengo clase."
+            ],
+            [
+              "martes",
+              "вівторок",
+              "Hoy es martes."
+            ],
+            [
+              "miércoles",
+              "середа",
+              "El miércoles voy al mercado."
+            ],
+            [
+              "jueves",
+              "четвер",
+              "Los jueves estudio español."
+            ],
+            [
+              "viernes",
+              "п’ятниця",
+              "El viernes trabajo poco."
+            ],
+            [
+              "sábado",
+              "субота",
+              "Los sábados paseo por el centro."
+            ],
+            [
+              "domingo",
+              "неділя",
+              "El domingo descanso."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Вихідні й Martes 13",
+        "body": "В Іспанії та більшості країн Латинської Америки нещасливим днем вважають не п’ятницю 13-те, а martes 13 («вівторок тринадцяте»). Є навіть приказка: En martes, ni te cases ni te embarques («У вівторок не одружуйся і не вирушай у дорогу»)."
+      },
+      "examples": [
+        [
+          "Hoy es martes.",
+          "Сьогодні вівторок.",
+          "ой ес ма́ртес",
+          "oj es ˈmaɾtes"
+        ],
+        [
+          "El lunes tengo clase de español.",
+          "У понеділок у мене заняття з іспанської.",
+          "ел лу́нес те́нґо кла́се де еспаньо́л",
+          "el ˈlunes ˈteŋɡo ˈklase de espaˈɲol"
+        ],
+        [
+          "Los sábados voy al mercado.",
+          "По суботах я ходжу на ринок.",
+          "лос са́бадос бой ал мерка́до",
+          "los ˈsaβaðos βoj al meɾˈkaðo"
+        ],
+        [
+          "De lunes a viernes trabajo en la oficina.",
+          "З понеділка по п’ятницю я працюю в офісі.",
+          "де лу́нес а бйе́рнес траба́хо ен ла офісі́на",
+          "de ˈlunes a ˈbjeɾnes tɾaˈβaxo en la ofiˈθina"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Дата: ¿Qué día es hoy? ¿A cuántos estamos?",
+      "notes": [
+        "Дату називаємо так: el + число + de + місяць (+ de + рік): el cinco de mayo. Числа — звичайні (cardinales): el dos, el quince. Лише перше число часто називають el uno або el primero de enero.",
+        "Є кілька способів спитати про дату. ¿Qué día es hoy? — «Який сьогодні день?» (відповідь: Hoy es lunes, cinco de mayo). ¿A cuántos estamos? — «Яке сьогодні число?» (відповідь: Estamos a cinco de mayo). ¿Cuál es la fecha? — «Яка дата?»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "№",
+            "Місяць",
+            "№",
+            "Місяць"
+          ],
+          "rows": [
+            [
+              "1",
+              "enero",
+              "7",
+              "julio"
+            ],
+            [
+              "2",
+              "febrero",
+              "8",
+              "agosto"
+            ],
+            [
+              "3",
+              "marzo",
+              "9",
+              "septiembre"
+            ],
+            [
+              "4",
+              "abril",
+              "10",
+              "octubre"
+            ],
+            [
+              "5",
+              "mayo",
+              "11",
+              "noviembre"
+            ],
+            [
+              "6",
+              "junio",
+              "12",
+              "diciembre"
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Питання",
+            "Відповідь"
+          ],
+          "rows": [
+            [
+              "¿Qué día es hoy?",
+              "Hoy es lunes, cinco de mayo."
+            ],
+            [
+              "¿A cuántos estamos?",
+              "Estamos a cinco de mayo."
+            ],
+            [
+              "¿Cuándo es tu cumpleaños?",
+              "Es el doce de octubre."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Маленькі літери і de",
+        "body": "Дні тижня та місяці пишуться з малої літери: el cinco de mayo, а не «5 de Mayo». Прийменник de між числом і місяцем — обов’язковий: не «el cinco mayo»."
+      },
+      "examples": [
+        [
+          "Hoy es lunes, cinco de mayo.",
+          "Сьогодні понеділок, п’яте травня.",
+          "ой ес лу́нес сі́нко де ма́йо",
+          "oj es ˈlunes ˈθiŋko de ˈmajo"
+        ],
+        [
+          "¿A cuántos estamos hoy?",
+          "Яке сьогодні число?",
+          "а куа́нтос еста́мос ой",
+          "a ˈkwantos esˈtamos oj"
+        ],
+        [
+          "Estamos a quince de febrero.",
+          "Сьогодні п’ятнадцяте лютого.",
+          "еста́мос а кі́нсе де фебре́ро",
+          "esˈtamos a ˈkinθe de feˈβɾeɾo"
+        ],
+        [
+          "Mi cumpleaños es el doce de octubre.",
+          "Мій день народження — дванадцятого жовтня.",
+          "мі кумплеа́ньос ес ел до́се де окту́бре",
+          "mi kumpleˈaɲos es el ˈdose de okˈtuβɾe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Пори року та частини дня",
+      "notes": [
+        "Пори року: la primavera, el verano, el otoño, el invierno. Для «навесні, влітку…» кажемо en + пора року без артикля: en verano, en invierno. Погоду описуємо через hacer: En invierno hace frío, en verano hace calor.",
+        "Частини дня: por la mañana (вранці), por la tarde (по обіді), por la noche (ввечері, вночі). Якщо назвали годину, кажемо de la mañana / de la tarde / de la noche: a las ocho de la mañana. Опівдні — al mediodía."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Українською",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la primavera / en primavera",
+              "весна / навесні",
+              "En primavera hay flores."
+            ],
+            [
+              "el verano / en verano",
+              "літо / влітку",
+              "En verano hace calor."
+            ],
+            [
+              "el otoño / en otoño",
+              "осінь / восени",
+              "En otoño llueve mucho."
+            ],
+            [
+              "el invierno / en invierno",
+              "зима / взимку",
+              "En invierno hace frío."
+            ],
+            [
+              "por la mañana",
+              "вранці",
+              "Estudio por la mañana."
+            ],
+            [
+              "por la tarde",
+              "по обіді, надвечір",
+              "Trabajo por la tarde."
+            ],
+            [
+              "por la noche",
+              "ввечері, вночі",
+              "Ceno por la noche."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Розклад дня в Іспанії",
+        "body": "В Іспанії пізній ритм життя: обід (la comida) близько 14:00–15:00, вечеря (la cena) близько 21:00–22:00. La tarde триває до 20–21 години, тому «по обіді» тут — це ще й початок вечора. Не здивуйся, що ресторани навіть не відкриваються до 20:30."
+      },
+      "examples": [
+        [
+          "En invierno hace frío en Segovia.",
+          "Взимку в Сеговії холодно.",
+          "ен імбйе́рно а́се фрі́о ен сеґо́бія",
+          "en imˈbjeɾno ˈaθe ˈfɾio en seˈɣoβja"
+        ],
+        [
+          "La primavera es mi estación favorita.",
+          "Весна — моя улюблена пора року.",
+          "ла прімабе́ра ес мі естасйо́н фаворі́та",
+          "la pɾimaˈβeɾa es mi estaˈθjon faβoˈɾita"
+        ],
+        [
+          "Estudio por la mañana y trabajo por la tarde.",
+          "Я вчуся вранці, а працюю по обіді.",
+          "есту́дйо пор ла манья́на і траба́хо пор ла та́рде",
+          "esˈtuðjo poɾ la maˈɲana i tɾaˈβaxo poɾ la ˈtaɾðe"
+        ],
+        [
+          "Ceno a las diez de la noche.",
+          "Я вечеряю о десятій вечора.",
+          "се́но а лас дйес де ла но́че",
+          "ˈθeno a las ˈdjeθ de la ˈnotʃe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Прислівники частоти",
+      "notes": [
+        "Прислівники частоти відповідають на питання «як часто?». Зазвичай вони стоять ПЕРЕД дієсловом: Siempre desayuno café. Деякі (a menudo, a veces) можуть стояти й на початку або в кінці речення.",
+        "З nunca діє подвійне заперечення: Nunca llego tarde = No llego nunca tarde. Перед дієсловом nunca не потребує no, а після дієслова потрібне: No voy nunca al gimnasio."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прислівник",
+            "Українською",
+            "Частота",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "siempre",
+              "завжди",
+              "100%",
+              "Siempre desayuno café."
+            ],
+            [
+              "normalmente",
+              "зазвичай",
+              "~80%",
+              "Normalmente como a las dos."
+            ],
+            [
+              "a menudo",
+              "часто",
+              "~60%",
+              "A menudo voy al cine."
+            ],
+            [
+              "a veces",
+              "іноді",
+              "~40%",
+              "A veces ceno tarde."
+            ],
+            [
+              "casi nunca",
+              "майже ніколи",
+              "~10%",
+              "Casi nunca bebo refrescos."
+            ],
+            [
+              "nunca",
+              "ніколи",
+              "0%",
+              "Nunca llego tarde."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Подвійне заперечення — це норма",
+        "body": "В іспанській nunca після дієслова вимагає no перед ним: No como nunca carne. Українською це звучить так само природно («я ніколи не їм м’яса»), тому подвійне заперечення не помилка, а правило."
+      },
+      "examples": [
+        [
+          "Siempre desayuno café con leche.",
+          "Я завжди снідаю кавою з молоком.",
+          "сйе́мпре десайу́но кафе́ кон ле́че",
+          "ˈsjempɾe desaˈʝuno kaˈfe kon ˈletʃe"
+        ],
+        [
+          "Normalmente como a las dos.",
+          "Зазвичай я обідаю о другій.",
+          "норма́льменте ко́мо а лас дос",
+          "noɾˈmalmente ˈkomo a las dos"
+        ],
+        [
+          "A veces voy al cine los viernes.",
+          "Іноді по п’ятницях я ходжу в кіно.",
+          "а бе́сес бой ал сі́не лос бйе́рнес",
+          "a ˈβeθes βoj al ˈθine los ˈβjeɾnes"
+        ],
+        [
+          "Casi nunca bebo refrescos.",
+          "Я майже ніколи не п’ю газованих напоїв.",
+          "ка́сі ну́нка бе́бо рефре́скос",
+          "ˈkasi ˈnuŋka ˈbeβo reˈfɾeskos"
+        ],
+        [
+          "Nunca llego tarde a clase.",
+          "Я ніколи не спізнююсь на заняття.",
+          "ну́нка йє́ґо та́рде а кла́се",
+          "ˈnuŋka ˈʝeɣo ˈtaɾðe a ˈklase"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Плани на тиждень у Сеговії",
+      "notes": [
+        "Двоє друзів гуляють біля римського акведука в Сеговії та домовляються про зустріч. Звертай увагу на дні, дату, частини дня та прислівники частоти."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, Pablo! ¿Qué día es hoy?",
+          "translation": "Привіт, Пабло! Який сьогодні день?"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Hola, Lucía. Hoy es jueves, doce de junio. ¿Tienes planes?",
+          "translation": "Привіт, Лусіє. Сьогодні четвер, дванадцяте червня. Маєш плани?",
+          "note": "день тижня без артикля"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Normalmente los jueves trabajo por la tarde, pero hoy estoy libre.",
+          "translation": "Зазвичай по четвергах я працюю по обіді, але сьогодні вільна.",
+          "note": "los jueves = щочетверга"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Perfecto. ¿Quedamos mañana a las ocho de la tarde en la plaza?",
+          "translation": "Чудово. Зустрінемось завтра о восьмій вечора на площі?",
+          "note": "a las ocho de la tarde"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Mañana es viernes. A veces ceno tarde los viernes, a las diez.",
+          "translation": "Завтра п’ятниця. Іноді по п’ятницях я вечеряю пізно, о десятій."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Yo siempre ceno a las nueve. ¿Y el sábado?",
+          "translation": "А я завжди вечеряю о дев’ятій. А в суботу?"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "El sábado voy al mercado por la mañana. Por la tarde estoy libre.",
+          "translation": "У суботу вранці я йду на ринок. По обіді я вільна."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Entonces el sábado a las seis. ¿A cuántos estamos el sábado?",
+          "translation": "Тоді в суботу о шостій. Яке число буде в суботу?"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Estamos a catorce de junio. ¡Hasta el sábado!",
+          "translation": "Чотирнадцяте червня. До суботи!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "lunes",
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes",
+      "sábado",
+      "domingo",
+      "enero",
+      "mayo",
+      "primavera",
+      "verano",
+      "otoño",
+      "invierno",
+      "por la mañana",
+      "siempre",
+      "a veces",
+      "nunca"
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні середа.",
+        "solution": "Hoy es miércoles."
+      },
+      {
+        "prompt": "Мій день народження — п’ятого травня.",
+        "solution": "Mi cumpleaños es el cinco de mayo."
+      },
+      {
+        "prompt": "По суботах я не працюю.",
+        "solution": "Los sábados no trabajo."
+      },
+      {
+        "prompt": "Яке сьогодні число?",
+        "solution": "¿A cuántos estamos hoy?"
+      },
+      {
+        "prompt": "Взимку в Сеговії дуже холодно.",
+        "solution": "En invierno hace mucho frío en Segovia."
+      },
+      {
+        "prompt": "Я завжди вечеряю о дев’ятій вечора.",
+        "solution": "Siempre ceno a las nueve de la noche."
+      },
+      {
+        "prompt": "Вона ніколи не п’є каву ввечері.",
+        "solution": "Ella nunca bebe café por la noche."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy es ___. (понеділок)",
+        "solution": "lunes"
+      },
+      {
+        "prompt": "Mi cumpleaños es el cinco ___ mayo. (прийменник)",
+        "solution": "de"
+      },
+      {
+        "prompt": "___ veces voy al cine. (іноді)",
+        "solution": "A"
+      },
+      {
+        "prompt": "Estudio por la ___ y trabajo por la tarde. (ранок)",
+        "solution": "mañana"
+      },
+      {
+        "prompt": "___ llego tarde: siempre llego a tiempo. (ніколи)",
+        "solution": "Nunca"
+      },
+      {
+        "prompt": "En ___ hace frío y nieva. (зима)",
+        "solution": "invierno"
+      },
+      {
+        "prompt": "Estamos ___ diez de junio. (прийменник)",
+        "solution": "a"
+      },
+      {
+        "prompt": "Ceno por la ___. (ніч / вечір)",
+        "solution": "noche"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Дні, дати, частота",
+      "items": [
+        {
+          "term": "lunes, martes, miércoles",
+          "meaning": "понеділок, вівторок, середа"
+        },
+        {
+          "term": "jueves, viernes, sábado, domingo",
+          "meaning": "четвер, п’ятниця, субота, неділя"
+        },
+        {
+          "term": "el lunes / los lunes",
+          "meaning": "у понеділок / по понеділках"
+        },
+        {
+          "term": "¿Qué día es hoy?",
+          "meaning": "Який сьогодні день?"
+        },
+        {
+          "term": "¿A cuántos estamos?",
+          "meaning": "Яке сьогодні число?"
+        },
+        {
+          "term": "el cinco de mayo",
+          "meaning": "п’яте травня"
+        },
+        {
+          "term": "la primavera / el verano / el otoño / el invierno",
+          "meaning": "весна / літо / осінь / зима"
+        },
+        {
+          "term": "por la mañana / tarde / noche",
+          "meaning": "вранці / по обіді / ввечері"
+        },
+        {
+          "term": "siempre, normalmente",
+          "meaning": "завжди, зазвичай"
+        },
+        {
+          "term": "a menudo, a veces",
+          "meaning": "часто, іноді"
+        },
+        {
+          "term": "casi nunca, nunca",
+          "meaning": "майже ніколи, ніколи"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення означає «по понеділках у мене заняття»?",
+      "options": [
+        "Lunes tengo clase.",
+        "Los lunes tengo clase.",
+        "El lunes tienen clase.",
+        "Es lunes clase."
+      ],
+      "answer": 1,
+      "why": "Los + день у множині означає повторюваність: «по понеділках»."
+    },
+    {
+      "prompt": "Як правильно сказати «п’яте травня»?",
+      "options": [
+        "el cinco mayo",
+        "cinco de Mayo",
+        "el cinco de mayo",
+        "el quinto de mayo"
+      ],
+      "answer": 2,
+      "why": "Потрібен прийменник de, число — звичайне, місяць з малої літери."
+    },
+    {
+      "prompt": "Що відповісти на ¿A cuántos estamos?",
+      "options": [
+        "Hoy es el lunes.",
+        "Estamos a quince de abril.",
+        "Tengo quince años.",
+        "Son las quince."
+      ],
+      "answer": 1,
+      "why": "Це питання про число; відповідь: Estamos a + число + de + місяць."
+    },
+    {
+      "prompt": "Яка множина слова «el sábado»?",
+      "options": [
+        "los sábados",
+        "los sábado",
+        "los sábadoes",
+        "las sábados"
+      ],
+      "answer": 0,
+      "why": "Назви субота та неділя в множині отримують -s: los sábados."
+    },
+    {
+      "prompt": "Яке речення правильне?",
+      "options": [
+        "Siempre yo desayuno café.",
+        "Yo siempre desayuno café.",
+        "Yo desayuno café siempre no.",
+        "Siempre desayuno de café."
+      ],
+      "answer": 1,
+      "why": "Прислівник частоти стоїть перед дієсловом: Yo siempre desayuno café."
+    },
+    {
+      "prompt": "Яке закінчення потрібне: «Nunca ___ tarde»?",
+      "options": [
+        "no llego",
+        "llego",
+        "llegar",
+        "llegas no"
+      ],
+      "answer": 1,
+      "why": "Перед дієсловом nunca сама заперечує; no не потрібне."
+    },
+    {
+      "prompt": "Як сказати «о восьмій вечора»?",
+      "options": [
+        "a las ocho de la tarde",
+        "al ocho de la mañana",
+        "a las ocho por la mañana",
+        "en las ocho de tarde"
+      ],
+      "answer": 0,
+      "why": "З годиною: a las + година + de la tarde (вечора)."
+    },
+    {
+      "prompt": "Яка пора року — «el otoño»?",
+      "options": [
+        "весна",
+        "літо",
+        "осінь",
+        "зима"
+      ],
+      "answer": 2,
+      "why": "El otoño — осінь."
+    },
+    {
+      "prompt": "Що означає «casi nunca»?",
+      "options": [
+        "завжди",
+        "іноді",
+        "майже ніколи",
+        "часто"
+      ],
+      "answer": 2,
+      "why": "Casi nunca — «майже ніколи»."
+    },
+    {
+      "prompt": "Як сказати «Сьогодні п’ятниця»?",
+      "options": [
+        "Hoy es el viernes.",
+        "Hoy es viernes.",
+        "Hoy estoy viernes.",
+        "Hoy tiene viernes."
+      ],
+      "answer": 1,
+      "why": "У переліку чи відповіді про день артикль не потрібен: Hoy es viernes."
+    }
+  ],
+  "mission": {
+    "title": "Мій тиждень",
+    "prompt": "Напиши 6–7 речень про свій звичайний тиждень: що ти робиш у певні дні (los lunes…), у яку пору дня та як часто. Додай дату свого дня народження й улюблену пору року.",
+    "criteria": [
+      "Вжито принаймні три дні тижня й три прислівники частоти в правильній позиції.",
+      "Є дата у форматі el + число + de + місяць, частини дня (por la mañana / a las … de la tarde) і пора року з en."
+    ]
+  }
+}
