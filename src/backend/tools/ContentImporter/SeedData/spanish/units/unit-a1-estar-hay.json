@@ -1,0 +1,523 @@
+{
+  "place": "Pamplona, España",
+  "estimatedMinutes": 23,
+  "xpReward": 60,
+  "objectives": [
+    "Вмію відмінювати estar в усіх шести особах",
+    "Вмію запитати й сказати, де щось знаходиться (¿Dónde está…?)",
+    "Вмію розповісти про свій стан і настрій (estoy cansado, estoy bien)",
+    "Вмію відрізняти hay від está та обирати правильну конструкцію",
+    "Вмію бачити різницю між ser і estar на парах на кшталт es aburrido / está aburrido"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Estar: відміна та два головні вживання",
+      "notes": [
+        "ESTAR — друге іспанське «бути». Воно має правильні закінчення, але в формах yo, tú, él, ellos наголос падає на кінцеву голосну чи слог: estoy, estás, está, están. Тому знак наголосу на estás, está, estáis, están обов’язковий.",
+        "Estar відповідає на два питання: «Де?» (місцезнаходження) і «Як?» (тимчасовий стан, настрій, самопочуття). Усе, що може швидко змінитися, — це estar."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Приказка-мнемоніка PLACE",
+        "body": "Estar вживаємо для Position, Location, Action (-ando/-iendo, пізніше), Condition, Emotion. На рівні A1 тобі потрібні три літери: Location (де), Condition (стан) і Emotion (почуття)."
+      },
+      "tables": [
+        {
+          "headers": ["Особа", "ESTAR", "Приклад"],
+          "rows": [
+            ["yo", "estoy", "Estoy en Pamplona."],
+            ["tú", "estás", "¿Cómo estás?"],
+            ["él / ella / usted", "está", "Ana está en casa."],
+            ["nosotros / nosotras", "estamos", "Estamos en el hotel."],
+            ["vosotros / vosotras", "estáis", "¿Dónde estáis?"],
+            ["ellos / ellas / ustedes", "están", "Los niños están en el parque."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Estoy en Pamplona con mi familia.",
+          "Я в Памплоні зі своєю родиною.",
+          "есто́й ен пампло́на кон мі фамі́лья",
+          "esˈtoj em pamˈplona kon mi faˈmilja"
+        ],
+        [
+          "¿Dónde estáis?",
+          "Де ви (на «ти»)?",
+          "до́нде еста́йс",
+          "ˈdonde esˈtajs"
+        ],
+        [
+          "Mi madre está en casa.",
+          "Моя мама вдома.",
+          "мі ма́дре еста́ ен ка́са",
+          "mi ˈmaðɾe esˈta eŋ ˈkasa"
+        ],
+        [
+          "Los niños están en el parque.",
+          "Діти в парку.",
+          "лос ні́ньос еста́н ен ель па́рке",
+          "los ˈniɲos esˈtan en el ˈpaɾke"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Де це? Прийменники місця",
+      "notes": [
+        "Щоб сказати, де щось, до estar додаємо прийменник або прислівник місця. Багато з них закінчуються на de: у поєднанні з el вони дають скорочення del (cerca del hotel), але з la — cerca de la plaza.",
+        "Запитання «Де?» — ¿Dónde está…? для однини й ¿Dónde están…? для множини. Іспанські міста типу Памплони зручно тренувати саме так: ¿Dónde está el ayuntamiento?"
+      ],
+      "tables": [
+        {
+          "headers": ["Іспанською", "Українською", "Приклад"],
+          "rows": [
+            ["en", "в, на", "El libro está en la mesa."],
+            ["cerca de", "поруч, неподалік від", "La plaza está cerca del hotel."],
+            ["lejos de", "далеко від", "Mi casa está lejos del centro."],
+            ["al lado de", "біля, поруч із", "El banco está al lado de la farmacia."],
+            ["delante de", "перед", "El coche está delante de la casa."],
+            ["detrás de", "за, позаду", "El jardín está detrás de la casa."],
+            ["debajo de", "під", "El gato está debajo de la mesa."],
+            ["entre", "між", "El bar está entre el banco y la tienda."]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "A + el = al, de + el = del",
+        "body": "Іспанці зливають прийменники з чоловічим артиклем: «al lado del banco» (а не «de el»). З жіночим артиклем зливання немає: «al lado de la farmacia»."
+      },
+      "examples": [
+        [
+          "El banco está al lado de la farmacia.",
+          "Банк поруч з аптекою.",
+          "ель ба́нко еста́ аль ла́до де ла фарма́сья",
+          "el ˈbaŋko esˈta al ˈlaðo de la faɾˈmaθja"
+        ],
+        [
+          "La plaza está cerca del hotel.",
+          "Площа неподалік від готелю.",
+          "ла пла́са еста́ се́рка дель оте́ль",
+          "la ˈplaθa esˈta ˈθeɾka del oˈtel"
+        ],
+        [
+          "Mi casa está lejos del centro.",
+          "Мій дім далеко від центру.",
+          "мі ка́са еста́ ле́хос дель се́нтро",
+          "mi ˈkasa esˈta ˈlexos del ˈθentɾo"
+        ],
+        [
+          "El gato está debajo de la mesa.",
+          "Кіт під столом.",
+          "ель ґа́то еста́ деба́хо де ла ме́са",
+          "el ˈɡato esˈta deˈβaxo de la ˈmesa"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Hay чи está: «є» чи «знаходиться»",
+      "notes": [
+        "HAY (без змін для однини й множини) каже, що щось існує або є десь у місці: «У місті є банк». Після hay ідуть невизначений артикль (un, una, unos, unas), числівник, слова mucho/poco, слово no чи взагалі без артикля: «Hay un banco», «Hay tres bares», «No hay agua».",
+        "ESTAR каже, де саме знаходиться вже відомий, конкретний предмет. Після estar (у питанні) вживаємо означений артикль, присвійне чи власну назву: «El banco está en la calle Mayor», «Mi hotel está cerca». Правило: невизначене → hay; означене → está."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Ніколи «hay el…»",
+        "body": "Речення «Hay el banco en la calle» неправильне. Якщо в реченні є el, la, los, las, mi чи ім’я — вживай está/están: «El banco está en la calle». Якщо un, una, dos, muchos — вживай hay: «Hay un banco en la calle»."
+      },
+      "tables": [
+        {
+          "headers": ["", "HAY", "ESTAR"],
+          "rows": [
+            ["Що виражає", "існування, наявність", "розташування конкретного предмета"],
+            ["Артикль / слова", "un, una, dos, muchos, no… (невизначене)", "el, la, mi, ім’я (означене)"],
+            ["Питання", "¿Hay un banco por aquí?", "¿Dónde está el banco?"],
+            ["Відповідь", "Sí, hay uno al lado de la farmacia.", "Está en la calle Mayor."],
+            ["Множина", "Hay tres restaurantes.", "Los restaurantes están en la plaza."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hay un banco en la calle.",
+          "На вулиці є банк.",
+          "ай ун ба́нко ен ла ка́йе",
+          "aj um ˈbaŋko en la ˈkaʝe"
+        ],
+        [
+          "El banco está en la calle Mayor.",
+          "Банк знаходиться на вулиці Майор.",
+          "ель ба́нко еста́ ен ла ка́йе майо́р",
+          "el ˈbaŋko esˈta en la ˈkaʝe maˈʝoɾ"
+        ],
+        [
+          "En la plaza hay tres restaurantes.",
+          "На площі є три ресторани.",
+          "ен ла пла́са ай трес рестаура́нтес",
+          "en la ˈplaθa aj tɾes restauˈɾantes"
+        ],
+        [
+          "¿Hay un cajero por aquí?",
+          "Тут десь є банкомат?",
+          "ай ун кахе́ро пор акі́",
+          "aj uŋ kaˈxeɾo poɾ aˈki"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Як ти? Стан і настрій з estar",
+      "notes": [
+        "Для самопочуття й емоцій іспанською вживаємо estar, а не ser: «Estoy cansado» — «Я втомлений (зараз)». Слова bien («добре») і mal («погано») — прислівники, тому не змінюються: «Estoy bien», «Estamos mal».",
+        "Прикметники стану узгоджуються з тим, хто це відчуває: чоловік каже «Estoy cansado», жінка — «Estoy cansada», а група дівчат — «Estamos cansadas»."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Памплона й свято Сан-Фермін",
+        "body": "Щороку 6–14 липня Памплона святкує Сан-Фермін: люди в білому з червоними хустками, а вулицями бігають бики (encierro). У ці дні кажуть «Estoy en Pamplona» з особливою гордістю — і бари повністю заповнені!"
+      },
+      "tables": [
+        {
+          "headers": ["Слово", "Значення", "Приклад"],
+          "rows": [
+            ["bien / mal", "добре / погано", "Estoy bien, gracias."],
+            ["cansado/a", "втомлений/-а", "Hoy estoy muy cansado."],
+            ["contento/a", "задоволений/-а", "Mi hermana está contenta."],
+            ["triste", "сумний/-а", "Los niños están tristes."],
+            ["nervioso/a", "знервований/-а", "Estás nervioso por el examen."],
+            ["enfermo/a", "хворий/-а", "Mi padre está enfermo."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy estoy muy cansado.",
+          "Сьогодні я дуже втомлений.",
+          "ой есто́й муй кансадо",
+          "oj esˈtoj muj kanˈsaðo"
+        ],
+        [
+          "Mi hermana está contenta.",
+          "Моя сестра задоволена.",
+          "мі ерма́на еста́ конте́нта",
+          "mi eɾˈmana esˈta konˈtenta"
+        ],
+        [
+          "¿Cómo estás? — Estoy bien, gracias.",
+          "Як ти? — Добре, дякую.",
+          "ко́мо еста́с есто́й бйен гра́сьяс",
+          "ˈkomo esˈtas esˈtoj βjen ˈɡɾaθjas"
+        ],
+        [
+          "Los niños están tristes.",
+          "Діти сумні.",
+          "лос ні́ньос еста́н трі́стес",
+          "los ˈniɲos esˈtan ˈtɾistes"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Ser чи estar: один прикметник — два сенси",
+      "notes": [
+        "Деякі прикметники змінюють значення залежно від дієслова. З ser вони описують сталу якість («він такий»), з estar — стан чи враження зараз («він зараз такий»).",
+        "Запам’ятай пари з таблиці — вони трапляються постійно. Решту дивись у a1-05; тут головне — відчути різницю через практику."
+      ],
+      "tables": [
+        {
+          "headers": ["Прикметник", "SER (риса)", "ESTAR (стан)"],
+          "rows": [
+            ["aburrido", "Es aburrido — він нудний", "Está aburrido — йому нудно"],
+            ["listo", "Es listo — він кмітливий", "Está listo — він готовий"],
+            ["rico", "Es rico — він багатий", "Está rico — це смачно"],
+            ["malo", "Es malo — він поганий", "Está malo — він захворів"],
+            ["guapo", "Es guapo — він вродливий", "Está guapo — він гарно виглядає"]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi profesor es aburrido.",
+          "Мій викладач нудний.",
+          "мі професо́р ес абуррі́до",
+          "mi pɾofeˈsoɾ es aβuˈriðo"
+        ],
+        [
+          "Estoy aburrido en casa.",
+          "Мені нудно вдома.",
+          "есто́й абуррі́до ен ка́са",
+          "esˈtoj aβuˈriðo eŋ ˈkasa"
+        ],
+        [
+          "Pablo es listo.",
+          "Пабло кмітливий.",
+          "па́бло ес лі́сто",
+          "ˈpaβlo es ˈlisto"
+        ],
+        [
+          "La paella está muy rica.",
+          "Паелья дуже смачна.",
+          "ла паéйя еста́ муй рі́ка",
+          "la paˈeʝa esˈta muj ˈrika"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: як дійти до собору в Памплоні",
+      "notes": [
+        "Турист розпитує місцеву мешканку. Звертай увагу, де звучить hay (невизначене), а де está (означене)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Turista",
+          "target": "Perdone, ¿dónde está la catedral?",
+          "translation": "Вибачте, де собор?",
+          "note": "la catedral — означене → está"
+        },
+        {
+          "speaker": "Vecina",
+          "target": "Está en el centro, cerca de la plaza del Castillo.",
+          "translation": "Він у центрі, неподалік від площі Кастільйо."
+        },
+        {
+          "speaker": "Turista",
+          "target": "¿Está lejos de aquí?",
+          "translation": "Це далеко звідси?"
+        },
+        {
+          "speaker": "Vecina",
+          "target": "No, no está lejos. Está a diez minutos andando.",
+          "translation": "Ні, недалеко. Це десять хвилин пішки."
+        },
+        {
+          "speaker": "Turista",
+          "target": "¿Hay un cajero por aquí? Quiero sacar dinero.",
+          "translation": "Тут десь є банкомат? Я хочу зняти гроші.",
+          "note": "un cajero — невизначене → hay"
+        },
+        {
+          "speaker": "Vecina",
+          "target": "Sí, hay un cajero al lado de la farmacia.",
+          "translation": "Так, є банкомат поруч з аптекою."
+        },
+        {
+          "speaker": "Turista",
+          "target": "Muchas gracias. Estoy un poco perdido.",
+          "translation": "Дуже дякую. Я трохи заблукав.",
+          "note": "estar + прикметник стану"
+        },
+        {
+          "speaker": "Vecina",
+          "target": "De nada. ¡Disfruta de Pamplona!",
+          "translation": "Нема за що. Насолоджуйся Памплоною!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "estoy",
+      "estás",
+      "está",
+      "estamos",
+      "estáis",
+      "están",
+      "hay",
+      "cerca de",
+      "lejos de",
+      "al lado de",
+      "delante de",
+      "detrás de",
+      "debajo de",
+      "cansado",
+      "contento"
+    ],
+    "translations": [
+      {
+        "prompt": "Де знаходиться готель?",
+        "solution": "¿Dónde está el hotel?"
+      },
+      {
+        "prompt": "Тут десь є аптека?",
+        "solution": "¿Hay una farmacia por aquí?"
+      },
+      {
+        "prompt": "Сьогодні я дуже втомлена.",
+        "solution": "Hoy estoy muy cansada."
+      },
+      {
+        "prompt": "Банк поруч із площею.",
+        "solution": "El banco está al lado de la plaza."
+      },
+      {
+        "prompt": "Ми зараз у Памплоні.",
+        "solution": "Estamos en Pamplona."
+      },
+      {
+        "prompt": "На площі є два бари.",
+        "solution": "En la plaza hay dos bares."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Dónde ___ mis llaves? (estar)",
+        "solution": "están"
+      },
+      {
+        "prompt": "___ un supermercado cerca de aquí. (існує)",
+        "solution": "Hay"
+      },
+      {
+        "prompt": "Vosotros ___ en la playa. (estar)",
+        "solution": "estáis"
+      },
+      {
+        "prompt": "El museo ___ lejos del hotel. (estar)",
+        "solution": "está"
+      },
+      {
+        "prompt": "Mi abuela está ___ porque tiene gripe. (хвора, жін. р.)",
+        "solution": "enferma"
+      },
+      {
+        "prompt": "La catedral está ___ de la plaza. (неподалік)",
+        "solution": "cerca"
+      },
+      {
+        "prompt": "¿___ estás? — Estoy bien, gracias. (як)",
+        "solution": "Cómo"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Estar і hay: головні фрази",
+      "items": [
+        { "term": "estoy / estás / está", "meaning": "я є / ти є / він, вона є" },
+        { "term": "estamos / estáis / están", "meaning": "ми є / ви є / вони є" },
+        { "term": "¿Dónde está…?", "meaning": "Де знаходиться…?" },
+        { "term": "¿Hay…?", "meaning": "Чи є…? Чи існує…?" },
+        { "term": "hay un / una / dos…", "meaning": "є (невизначений предмет)" },
+        { "term": "cerca de / lejos de", "meaning": "поруч із / далеко від" },
+        { "term": "al lado de", "meaning": "поруч, біля" },
+        { "term": "estoy cansado/a", "meaning": "я втомлений / втомлена" },
+        { "term": "estoy bien / mal", "meaning": "мені добре / погано" },
+        { "term": "es aburrido / está aburrido", "meaning": "він нудний / йому нудно" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка форма estar відповідає vosotros?",
+      "options": [
+        "estamos",
+        "estáis",
+        "están",
+        "estás"
+      ],
+      "answer": 1,
+      "why": "Vosotros — estáis; не забувай про знак наголосу."
+    },
+    {
+      "prompt": "Обери правильне речення: «Тут є банк».",
+      "options": [
+        "Hay un banco aquí.",
+        "Está un banco aquí.",
+        "Es un banco aquí.",
+        "Hay el banco aquí."
+      ],
+      "answer": 0,
+      "why": "Невизначений артикль un вимагає hay, а не estar."
+    },
+    {
+      "prompt": "Обери правильне: «Банк знаходиться на вулиці Майор».",
+      "options": [
+        "Hay el banco en la calle Mayor.",
+        "Es el banco en la calle Mayor.",
+        "El banco hay en la calle Mayor.",
+        "El banco está en la calle Mayor."
+      ],
+      "answer": 3,
+      "why": "Конкретний, означений предмет (el banco) → estar."
+    },
+    {
+      "prompt": "Як сказати «Я втомлений»?",
+      "options": [
+        "Soy cansado.",
+        "Estoy cansado.",
+        "Hay cansado.",
+        "Tengo cansado."
+      ],
+      "answer": 1,
+      "why": "Тимчасовий стан передає estar + прикметник."
+    },
+    {
+      "prompt": "У чому різниця між «Es listo» та «Está listo»?",
+      "options": [
+        "Es listo — готовий; Está listo — розумний.",
+        "Різниці немає.",
+        "Es listo — розумний; Está listo — готовий.",
+        "Обидва означають «зайнятий»."
+      ],
+      "answer": 2,
+      "why": "Ser описує сталу рису (кмітливий), estar — стан зараз (готовий)."
+    },
+    {
+      "prompt": "Що означає «La paella está muy rica»?",
+      "options": [
+        "Паелья дуже дорога.",
+        "Паелья дуже смачна.",
+        "Паелья дуже велика.",
+        "Паелья дуже гаряча."
+      ],
+      "answer": 1,
+      "why": "Estar rico — «смачний» (про їжу), а es rico означає «багатий»."
+    },
+    {
+      "prompt": "Доповни: «El hotel está ___ de la estación.»",
+      "options": [
+        "lejos",
+        "hay",
+        "estar",
+        "soy"
+      ],
+      "answer": 0,
+      "why": "Після estar ставимо прислівник місця: lejos de, cerca de, al lado de."
+    },
+    {
+      "prompt": "Яка відповідь на питання «¿Hay una farmacia por aquí?»",
+      "options": [
+        "Sí, está.",
+        "Sí, es una farmacia.",
+        "Sí, hay una al final de la calle.",
+        "Sí, estoy."
+      ],
+      "answer": 2,
+      "why": "На питання з hay відповідаємо теж через hay (або «Sí, hay una»)."
+    },
+    {
+      "prompt": "Яка форма estar потрібна: «Mis amigos ___ en el bar»?",
+      "options": [
+        "está",
+        "estamos",
+        "están",
+        "estáis"
+      ],
+      "answer": 2,
+      "why": "Mis amigos = ellos, форма — están."
+    }
+  ],
+  "mission": {
+    "title": "Мапа мого кварталу",
+    "prompt": "Напиши 6 речень про район, де ти живеш або відпочиваєш: що там є (hay), де знаходяться головні місця (está/están) і як ти себе почуваєш сьогодні (estoy…).",
+    "criteria": [
+      "Щонайменше два речення з hay (невизначене) і два з estar та прийменником місця.",
+      "Є одне речення про твій стан з estar і узгодженим прикметником.",
+      "Не вжито «hay» разом з означеним артиклем або присвійним словом."
+    ]
+  }
+}

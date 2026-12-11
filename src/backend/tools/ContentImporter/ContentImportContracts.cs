@@ -1,4 +1,4 @@
-using LangLab.Content.Domain.Entities;
+﻿using LangLab.Content.Domain.Entities;
 
 namespace LangLab.ContentImporter;
 
@@ -9,7 +9,7 @@ public static class ImportConstants
 
     public const string DefaultStarterCourseSlug = "spanish-starter-a1";
     public const string DefaultStarterCourseTitle = "Іспанська з нуля (A1)";
-    public const string DefaultStarterCourseSummary = "Повний курс іспанської з нуля (5 модулів · 20 інтерактивних уроків): алфавіт, читання, ключові дієслова, питання, родина, дім, місто, гастрономія, шопінг, здоров’я, плани, культура Іспанії та фінальний чеклист A1.";
+    public const string DefaultStarterCourseSummary = "Повний курс іспанської з нуля (8 модулів · 39 інтерактивних уроків): алфавіт, читання, займенники та дієвідмінювання, ключові дієслова, питання, родина, дім, місто, гастрономія, шопінг, здоров’я, плани, культура Іспанії та фінальний чеклист A1.";
     public const string DefaultStarterLevelCode = "A1";
     public const string DefaultStarterCoverUrl = "/images/course-cover-spain.jpg";
 

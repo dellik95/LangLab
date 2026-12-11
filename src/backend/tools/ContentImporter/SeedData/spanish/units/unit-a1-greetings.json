@@ -1,0 +1,759 @@
+{
+  "place": "Sevilla, España",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Вітатися залежно від часу доби.",
+    "Запитати про самопочуття й відповісти.",
+    "Попрощатися й побажати гарного дня.",
+    "Користуватися ввічливими фразами: gracias, por favor, perdón."
+  ],
+  "blocks": [
+    {
+      "title": "Вітання протягом дня",
+      "notes": [
+        "В Іспанії buenos días часто кажуть до обіду, buenas tardes — після обіду, buenas noches — увечері й перед сном. ¡Buenas! підходить для короткого вітання в магазині чи кафе."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "¡Hola!",
+              "Привіт!"
+            ],
+            [
+              "¡Buenos días!",
+              "Добрий ранок!"
+            ],
+            [
+              "¡Buenas tardes!",
+              "Добрий день!"
+            ],
+            [
+              "¡Buenas noches!",
+              "Добрий вечір!"
+            ],
+            [
+              "¡Buenas!",
+              "Вітаю!"
+            ],
+            [
+              "¡Hola a todos!",
+              "Привіт усім!"
+            ],
+            [
+              "¡Bienvenido!",
+              "Ласкаво просимо! (ч.)"
+            ],
+            [
+              "¡Bienvenida!",
+              "Ласкаво просимо! (ж.)"
+            ],
+            [
+              "¡Bienvenidos!",
+              "Ласкаво просимо! (множина)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Як запитати про справи?",
+      "notes": [
+        "Почни з ¿Qué tal? Другові можна сказати ¿Cómo estás?, а для ввічливого звертання вживай ¿Cómo está usted?"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "¿Qué tal?",
+              "Як справи?"
+            ],
+            [
+              "¿Cómo estás?",
+              "Як ти?"
+            ],
+            [
+              "¿Cómo está usted?",
+              "Як Ви?"
+            ],
+            [
+              "¿Cómo te va?",
+              "Як у тебе справи?"
+            ],
+            [
+              "¿Cómo va todo?",
+              "Як усе йде?"
+            ],
+            [
+              "¿Qué tal todo?",
+              "Як усе?"
+            ],
+            [
+              "¿Qué hay de nuevo?",
+              "Що нового?"
+            ],
+            [
+              "¿Qué pasa?",
+              "Що нового? / Що сталося?"
+            ],
+            [
+              "¿Todo bien?",
+              "Усе добре?"
+            ],
+            [
+              "¿Qué tal el día?",
+              "Як проходить день?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Як ти сьогодні?",
+      "notes": [],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська",
+            "Українська"
+          ],
+          "rows": [
+            [
+              "¡Genial!",
+              "Чудово!"
+            ],
+            [
+              "Muy bien",
+              "Дуже добре"
+            ],
+            [
+              "Bien",
+              "Добре"
+            ],
+            [
+              "Más o menos",
+              "Більш-менш"
+            ],
+            [
+              "Regular",
+              "Так собі"
+            ],
+            [
+              "No muy bien",
+              "Не дуже добре"
+            ],
+            [
+              "Mal",
+              "Погано"
+            ],
+            [
+              "Muy mal",
+              "Дуже погано"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Відповіді та зустрічні запитання",
+      "notes": [
+        "Додай gracias, а потім поверни запитання співрозмовнику."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Perfectamente",
+              "Прекрасно"
+            ],
+            [
+              "Muy bien, gracias",
+              "Дуже добре, дякую"
+            ],
+            [
+              "Bien, gracias",
+              "Добре, дякую"
+            ],
+            [
+              "Bastante bien",
+              "Досить добре"
+            ],
+            [
+              "Todo bien",
+              "Усе добре"
+            ],
+            [
+              "No está mal",
+              "Непогано"
+            ],
+            [
+              "Como siempre",
+              "Як завжди"
+            ],
+            [
+              "Tirando",
+              "Потихеньку (розмовне)"
+            ],
+            [
+              "Estoy cansado / cansada",
+              "Я втомлений / втомлена"
+            ],
+            [
+              "Estoy ocupado / ocupada",
+              "Я зайнятий / зайнята"
+            ],
+            [
+              "¿Y tú?",
+              "А ти?"
+            ],
+            [
+              "¿Y usted?",
+              "А Ви?"
+            ],
+            [
+              "¿Y vosotros?",
+              "А ви? (множина)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Прощання",
+      "notes": [
+        "Hasta luego доречне й без домовленості про наступну зустріч."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "¡Adiós!",
+              "До побачення!"
+            ],
+            [
+              "¡Hasta luego!",
+              "До зустрічі!"
+            ],
+            [
+              "¡Hasta pronto!",
+              "До скорої зустрічі!"
+            ],
+            [
+              "¡Hasta mañana!",
+              "До завтра!"
+            ],
+            [
+              "¡Hasta esta tarde!",
+              "До зустрічі сьогодні вдень!"
+            ],
+            [
+              "¡Hasta esta noche!",
+              "До зустрічі сьогодні ввечері!"
+            ],
+            [
+              "¡Hasta el lunes!",
+              "До понеділка!"
+            ],
+            [
+              "¡Hasta la próxima!",
+              "До наступної зустрічі!"
+            ],
+            [
+              "¡Nos vemos!",
+              "Побачимося!"
+            ],
+            [
+              "¡Nos vemos pronto!",
+              "Скоро побачимося!"
+            ],
+            [
+              "¡Nos vemos mañana!",
+              "Побачимося завтра!"
+            ],
+            [
+              "¡Chao!",
+              "Бувай!"
+            ],
+            [
+              "¡Hasta otra!",
+              "До наступного разу!"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Побажання",
+      "notes": [
+        "Другові скажи Cuídate, а при звертанні на Ви — Cuídese."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "¡Que tengas un buen día!",
+              "Гарного тобі дня!"
+            ],
+            [
+              "¡Que tenga un buen día!",
+              "Гарного Вам дня!"
+            ],
+            [
+              "¡Que vaya bien!",
+              "Нехай усе буде добре!"
+            ],
+            [
+              "¡Que te vaya bien!",
+              "Нехай у тебе все буде добре!"
+            ],
+            [
+              "¡Buen fin de semana!",
+              "Гарних вихідних!"
+            ],
+            [
+              "¡Buenas noches!",
+              "Добраніч!"
+            ],
+            [
+              "¡Que descanses!",
+              "Гарного відпочинку!"
+            ],
+            [
+              "¡Felices sueños!",
+              "Солодких снів!"
+            ],
+            [
+              "¡Cuídate!",
+              "Бережи себе!"
+            ],
+            [
+              "¡Cuídese!",
+              "Бережіть себе!"
+            ],
+            [
+              "¡Buena suerte!",
+              "Удачі!"
+            ],
+            [
+              "¡Buen viaje!",
+              "Гарної подорожі!"
+            ],
+            [
+              "¡Que lo pases bien!",
+              "Гарно провести час!"
+            ],
+            [
+              "¡Hasta siempre!",
+              "Прощавай! (тривале або остаточне прощання)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ввічливі фрази",
+      "notes": [
+        "Vale в Іспанії часто означає «добре», «гаразд» або «домовилися»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Por favor",
+              "Будь ласка (прохання)"
+            ],
+            [
+              "Gracias",
+              "Дякую"
+            ],
+            [
+              "Muchas gracias",
+              "Дуже дякую"
+            ],
+            [
+              "Muchísimas gracias",
+              "Величезне дякую"
+            ],
+            [
+              "De nada",
+              "Нема за що"
+            ],
+            [
+              "No hay de qué",
+              "Нема за що"
+            ],
+            [
+              "A ti",
+              "Тобі дякую"
+            ],
+            [
+              "A usted",
+              "Вам дякую"
+            ],
+            [
+              "Perdón",
+              "Перепрошую"
+            ],
+            [
+              "Perdona",
+              "Вибач"
+            ],
+            [
+              "Perdone",
+              "Вибачте"
+            ],
+            [
+              "Disculpa",
+              "Вибач"
+            ],
+            [
+              "Disculpe",
+              "Вибачте"
+            ],
+            [
+              "Lo siento",
+              "Мені шкода / Вибач"
+            ],
+            [
+              "No pasa nada",
+              "Нічого страшного"
+            ],
+            [
+              "Con permiso",
+              "З вашого дозволу"
+            ],
+            [
+              "Claro",
+              "Звичайно"
+            ],
+            [
+              "Vale",
+              "Добре / Домовилися"
+            ],
+            [
+              "De acuerdo",
+              "Згоден / Домовилися"
+            ],
+            [
+              "Sí",
+              "Так"
+            ],
+            [
+              "No",
+              "Ні"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "hola",
+      "buenos días",
+      "buenas tardes",
+      "buenas noches",
+      "adiós",
+      "hasta luego",
+      "gracias",
+      "por favor",
+      "perdón",
+      "de nada",
+      "buenas",
+      "qué tal",
+      "cómo estás",
+      "hasta mañana"
+    ],
+    "translations": [
+      {
+        "prompt": "Привіт! Як справи?",
+        "solution": "¡Hola! ¿Qué tal?"
+      },
+      {
+        "prompt": "Добрий ранок!",
+        "solution": "¡Buenos días!"
+      },
+      {
+        "prompt": "Дуже добре, дякую. А ти?",
+        "solution": "Muy bien, gracias. ¿Y tú?"
+      },
+      {
+        "prompt": "До завтра!",
+        "solution": "¡Hasta mañana!"
+      },
+      {
+        "prompt": "Гарного дня!",
+        "solution": "¡Que tengas un buen día!"
+      },
+      {
+        "prompt": "Дуже дякую!",
+        "solution": "¡Muchas gracias!"
+      },
+      {
+        "prompt": "Бережи себе!",
+        "solution": "¡Cuídate!"
+      },
+      {
+        "prompt": "Побачимося!",
+        "solution": "¡Nos vemos!"
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos ___.",
+        "solution": "días"
+      },
+      {
+        "prompt": "¿Cómo ___?",
+        "solution": "estás"
+      },
+      {
+        "prompt": "Muchas ___.",
+        "solution": "gracias"
+      },
+      {
+        "prompt": "De ___.",
+        "solution": "nada"
+      },
+      {
+        "prompt": "Hasta ___. (До завтра)",
+        "solution": "mañana"
+      },
+      {
+        "prompt": "Hasta ___. (До зустрічі)",
+        "solution": "luego"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Вітання, прощання, ввічливість",
+      "items": [
+        {
+          "term": "Hola",
+          "meaning": "Привіт"
+        },
+        {
+          "term": "Buenos días",
+          "meaning": "Добрий ранок"
+        },
+        {
+          "term": "Buenas tardes",
+          "meaning": "Добрий день"
+        },
+        {
+          "term": "Buenas noches",
+          "meaning": "Добрий вечір / Добраніч"
+        },
+        {
+          "term": "Buenas",
+          "meaning": "Вітаю"
+        },
+        {
+          "term": "¿Qué tal?",
+          "meaning": "Як справи?"
+        },
+        {
+          "term": "¿Cómo estás?",
+          "meaning": "Як ти?"
+        },
+        {
+          "term": "Muy bien",
+          "meaning": "Дуже добре"
+        },
+        {
+          "term": "¿Y tú?",
+          "meaning": "А ти?"
+        },
+        {
+          "term": "Gracias",
+          "meaning": "Дякую"
+        },
+        {
+          "term": "Muchas gracias",
+          "meaning": "Дуже дякую"
+        },
+        {
+          "term": "De nada",
+          "meaning": "Нема за що"
+        },
+        {
+          "term": "Por favor",
+          "meaning": "Будь ласка"
+        },
+        {
+          "term": "Perdón",
+          "meaning": "Перепрошую"
+        },
+        {
+          "term": "Lo siento",
+          "meaning": "Мені шкода"
+        },
+        {
+          "term": "Adiós",
+          "meaning": "До побачення"
+        },
+        {
+          "term": "Hasta luego",
+          "meaning": "До зустрічі"
+        },
+        {
+          "term": "Hasta mañana",
+          "meaning": "До завтра"
+        },
+        {
+          "term": "Hasta pronto",
+          "meaning": "До скорої зустрічі"
+        },
+        {
+          "term": "Nos vemos",
+          "meaning": "Побачимося"
+        },
+        {
+          "term": "Vale",
+          "meaning": "Добре / ОК"
+        },
+        {
+          "term": "Que tengas un buen día",
+          "meaning": "Гарного дня"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як сказати «Добрий ранок»?",
+      "options": [
+        "Buenas tardes",
+        "Buenos días",
+        "Buenas noches"
+      ],
+      "answer": 1,
+      "why": "Buenos días кажуть у першій половині дня."
+    },
+    {
+      "prompt": "Як відповісти на Muchas gracias?",
+      "options": [
+        "Lo siento",
+        "De nada",
+        "Hasta mañana"
+      ],
+      "answer": 1,
+      "why": "De nada означає «нема за що»."
+    },
+    {
+      "prompt": "Як сказати «До завтра»?",
+      "options": [
+        "Hasta mañana",
+        "Hasta pronto",
+        "Hasta luego"
+      ],
+      "answer": 0,
+      "why": "Mañana тут означає «завтра»."
+    },
+    {
+      "prompt": "Як сказати «Гарних вихідних»?",
+      "options": [
+        "Buen viaje",
+        "Buena suerte",
+        "Buen fin de semana"
+      ],
+      "answer": 2,
+      "why": "Fin de semana означає «вихідні»."
+    },
+    {
+      "prompt": "Яке вітання підходить о 15:00?",
+      "options": [
+        "Buenas noches",
+        "Buenos días",
+        "Buenas tardes"
+      ],
+      "answer": 2,
+      "why": "Buenas tardes кажуть після обіду до настання темряви."
+    },
+    {
+      "prompt": "Як сказати «Нема за що»?",
+      "options": [
+        "Por favor",
+        "Perdón",
+        "De nada"
+      ],
+      "answer": 2,
+      "why": "De nada — стандартна відповідь на gracias."
+    },
+    {
+      "prompt": "Що означає «¿Qué tal?»",
+      "options": [
+        "Як справи?",
+        "Як тебе звати?",
+        "Звідки ти?"
+      ],
+      "answer": 0,
+      "why": "¿Qué tal? — неформальне запитання про справи."
+    },
+    {
+      "prompt": "Що означає «Hasta luego»?",
+      "options": [
+        "Дякую",
+        "До зустрічі (скоро)",
+        "Привіт"
+      ],
+      "answer": 1,
+      "why": "Hasta luego використовують, коли розраховують побачитися скоро."
+    }
+  ],
+  "mission": {
+    "title": "Ранок, день, вечір",
+    "prompt": "Напиши три коротких мікродіалоги: вітання вранці з другом, у середині дня з колегою і ввечері в кафе. Додай прощання.",
+    "criteria": [
+      "Вжито Buenos días, Buenas tardes, Buenas noches у правильний час доби.",
+      "Є щонайменше одне запитання про справи й одна відповідь."
+    ]
+  }
+}
