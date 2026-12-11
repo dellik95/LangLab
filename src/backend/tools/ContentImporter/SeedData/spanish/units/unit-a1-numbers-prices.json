@@ -1,0 +1,794 @@
+{
+  "place": "Málaga, España",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Вмію рахувати від 32 до 99 і називати вік (Tengo treinta y dos años)",
+    "Вмію називати сотні та тисячі, узгоджуючи 200–900 за родом",
+    "Вмію питати про ціну й називати суми в євро та центах",
+    "Вмію диктувати та записувати номер телефону парами цифр",
+    "Вмію вживати порядкові числівники primero…décimo"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Десятки та числа 32–99",
+      "notes": [
+        "Ти вже знаєш числа 0–31. Далі все просто: назва десятків + y + одиниця. Після 30 пишемо окремо й з y: treinta y dos, cuarenta y cinco. Числа 16–29 пишуться одним словом (veintidós), а з 31 — трьома.",
+        "Одиниця 1 перед іменником скорочується: un euro, cuarenta y un euros, а перед жіночим — una: cuarenta y una personas."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Число",
+            "Іспанською",
+            "Зверни увагу"
+          ],
+          "rows": [
+            [
+              "30",
+              "treinta",
+              "основа для 31–39"
+            ],
+            [
+              "40",
+              "cuarenta",
+              "пишеться cu-"
+            ],
+            [
+              "50",
+              "cincuenta",
+              "cinco → cincuenta"
+            ],
+            [
+              "60",
+              "sesenta",
+              "seis → sesenta"
+            ],
+            [
+              "70",
+              "setenta",
+              "siete → setenta"
+            ],
+            [
+              "80",
+              "ochenta",
+              "ocho → ochenta"
+            ],
+            [
+              "90",
+              "noventa",
+              "nueve → noventa"
+            ],
+            [
+              "32 / 41 / 68 / 99",
+              "treinta y dos / cuarenta y uno / sesenta y ocho / noventa y nueve",
+              "десяток + y + одиниця"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo treinta y dos años.",
+          "Мені тридцять два роки.",
+          "те́нґо тре́йнта і дос а́ньос",
+          "ˈteŋɡo ˈtɾejnta i dos ˈaɲos"
+        ],
+        [
+          "Mi abuelo tiene setenta y cinco años.",
+          "Моєму дідові сімдесят п’ять років.",
+          "мі абуе́ло тйе́не сете́нта і сі́нко а́ньос",
+          "mi aˈβwelo ˈtjene seˈtenta i ˈθiŋko ˈaɲos"
+        ],
+        [
+          "En la clase hay cuarenta y ocho sillas.",
+          "У класі сорок вісім стільців.",
+          "ен ла кла́се ай куаре́нта і о́чо сі́йяс",
+          "en la ˈklase aj kwaˈɾenta i ˈotʃo ˈsiʝas"
+        ],
+        [
+          "Son noventa y nueve euros.",
+          "Це дев’яносто дев’ять євро.",
+          "сон нове́нта і нуе́бе еу́рос",
+          "son noˈβenta i ˈnweβe ˈewɾos"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Сотні та тисячі",
+      "notes": [
+        "Рівно 100 — cien, а 101–199 — ciento: ciento uno, ciento veinte. Сотні від 200 до 900 змінюються за родом іменника: doscientos euros, але doscientas personas. Три форми легко переплутати: quinientos (не cincoientos), setecientos (не sietecientos), novecientos (не nuevecientos).",
+        "Тисяча — mil, і слово не змінюється та не має un: mil euros, dos mil euros. Сотні та десятки йдуть після mil: mil quinientos."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Число",
+            "Чоловічий рід",
+            "Жіночий рід"
+          ],
+          "rows": [
+            [
+              "100",
+              "cien",
+              "cien"
+            ],
+            [
+              "101–199",
+              "ciento (+ число)",
+              "ciento (+ число)"
+            ],
+            [
+              "200",
+              "doscientos",
+              "doscientas"
+            ],
+            [
+              "300",
+              "trescientos",
+              "trescientas"
+            ],
+            [
+              "400",
+              "cuatrocientos",
+              "cuatrocientas"
+            ],
+            [
+              "500",
+              "quinientos",
+              "quinientas"
+            ],
+            [
+              "600",
+              "seiscientos",
+              "seiscientas"
+            ],
+            [
+              "700",
+              "setecientos",
+              "setecientas"
+            ],
+            [
+              "800",
+              "ochocientos",
+              "ochocientas"
+            ],
+            [
+              "900",
+              "novecientos",
+              "novecientas"
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Число",
+            "Іспанською"
+          ],
+          "rows": [
+            [
+              "125",
+              "ciento veinticinco"
+            ],
+            [
+              "750",
+              "setecientos cincuenta"
+            ],
+            [
+              "999",
+              "novecientos noventa y nueve"
+            ],
+            [
+              "1000",
+              "mil"
+            ],
+            [
+              "1500",
+              "mil quinientos"
+            ],
+            [
+              "2000",
+              "dos mil"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Cien чи ciento?",
+        "body": "Перед іменником і в круглому числі завжди cien: cien euros, cien personas. Якщо далі йде ще число, ставимо ciento: ciento diez euros. Не кажи «un mil» — просто mil."
+      },
+      "examples": [
+        [
+          "Cien euros.",
+          "Сто євро.",
+          "сйен еу́рос",
+          "θjen ˈewɾos"
+        ],
+        [
+          "Ciento veinte personas.",
+          "Сто двадцять людей.",
+          "сйе́нто бе́йнте персо́нас",
+          "ˈθjento ˈbejnte peɾˈsonas"
+        ],
+        [
+          "Doscientas cincuenta sillas.",
+          "Двісті п’ятдесят стільців.",
+          "доссйе́нтас сінкуе́нта сі́йяс",
+          "dosˈθjentas θiŋˈkwenta ˈsiʝas"
+        ],
+        [
+          "Quinientos euros al mes.",
+          "П’ятсот євро на місяць.",
+          "кінйе́нтос еу́рос аль мес",
+          "kiˈnjentos ˈewɾos al mes"
+        ],
+        [
+          "Novecientas páginas.",
+          "Дев’ятсот сторінок.",
+          "новесйе́нтас па́хінас",
+          "noβeˈθjentas ˈpaxinas"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Ціни: euros і céntimos",
+      "notes": [
+        "Щоб спитати про ціну одного предмета, кажемо ¿Cuánto cuesta…? А якщо предметів кілька — ¿Cuánto cuestan…? Відповідь: Cuesta / Cuestan + сума. Для «скільки все разом?» часто питають ¿Cuánto es? або ¿Cuánto es todo?",
+        "Суму читаємо так: 3,50 € — tres euros con cincuenta (céntimos). У записі в Іспанії десяткова частина відділяється комою: 2,20 €. Слово con («з») з’єднує євро й центи."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Запис",
+            "Іспанською",
+            "Питання / відповідь"
+          ],
+          "rows": [
+            [
+              "1 €",
+              "un euro",
+              "¿Cuánto cuesta? — Un euro."
+            ],
+            [
+              "2,20 €",
+              "dos euros con veinte",
+              "Cuesta dos euros con veinte."
+            ],
+            [
+              "3,50 €",
+              "tres euros con cincuenta",
+              "Son tres euros con cincuenta."
+            ],
+            [
+              "12,99 €",
+              "doce euros con noventa y nueve",
+              "¿Cuánto cuestan? — Doce con noventa y nueve."
+            ],
+            [
+              "0,50 €",
+              "cincuenta céntimos",
+              "Cuesta cincuenta céntimos."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Євро та песо",
+        "body": "В Іспанії розраховуються євро: це euros та céntimos. У Мексиці, Аргентині, Колумбії та Чилі гроші називаються pesos, а в розмові часто чуєш і plata (букв. «срібло»). Десяткову кому деякі країни Латинської Америки замінюють крапкою, тож уважно дивись на цінник."
+      },
+      "examples": [
+        [
+          "¿Cuánto cuesta este bocadillo?",
+          "Скільки коштує цей бутерброд?",
+          "куа́нто куе́ста е́сте бокаді́йо",
+          "ˈkwanto ˈkwesta ˈeste βokaˈðiʝo"
+        ],
+        [
+          "Cuesta tres euros con cincuenta.",
+          "Коштує три євро п’ятдесят центів.",
+          "куе́ста трес еу́рос кон сінкуе́нта",
+          "ˈkwesta tɾes ˈewɾos kon θiŋˈkwenta"
+        ],
+        [
+          "¿Cuánto cuestan las naranjas?",
+          "Скільки коштують апельсини?",
+          "куа́нто куе́стан лас нара́нхас",
+          "ˈkwanto ˈkwestan las naˈɾaŋxas"
+        ],
+        [
+          "El abrigo cuesta ciento veinte euros.",
+          "Пальто коштує сто двадцять євро.",
+          "ел абрі́ґо куе́ста сйе́нто бе́йнте еу́рос",
+          "el aˈβɾiɣo ˈkwesta ˈθjento ˈbejnte ˈewɾos"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "На ринку Атарасанас у Малазі",
+      "notes": [
+        "Клієнтка купує фрукти та овочі на ринку Atarazanas. Слухай, як називають ціни, суму і диктують номер телефону парами."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Frutero",
+          "target": "¡Buenos días! ¿Qué desea?",
+          "translation": "Доброго дня! Що бажаєте?"
+        },
+        {
+          "speaker": "Clienta",
+          "target": "Buenos días. ¿Cuánto cuestan las naranjas?",
+          "translation": "Доброго дня. Скільки коштують апельсини?",
+          "note": "las naranjas — множина, тому cuestan"
+        },
+        {
+          "speaker": "Frutero",
+          "target": "Cuestan un euro con ochenta el kilo.",
+          "translation": "Один євро вісімдесят центів за кілограм."
+        },
+        {
+          "speaker": "Clienta",
+          "target": "Perfecto. Dos kilos de naranjas y un kilo de tomates. ¿Cuánto cuestan los tomates?",
+          "translation": "Чудово. Два кілограми апельсинів і кілограм помідорів. Скільки коштують помідори?"
+        },
+        {
+          "speaker": "Frutero",
+          "target": "Los tomates cuestan dos euros con cincuenta el kilo. En total son seis euros con diez.",
+          "translation": "Помідори — два євро п’ятдесят за кілограм. Разом шість євро десять центів.",
+          "note": "con = «і» між євро та центами"
+        },
+        {
+          "speaker": "Clienta",
+          "target": "Aquí tiene diez euros.",
+          "translation": "Ось десять євро."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "Tres euros con noventa de cambio. ¡Gracias!",
+          "translation": "Три євро дев’яносто центів решти. Дякую!"
+        },
+        {
+          "speaker": "Clienta",
+          "target": "Gracias. ¿Cuál es el número de teléfono de la tienda? Quiero pedir más fruta.",
+          "translation": "Дякую. Який номер телефону магазину? Хочу замовити ще фруктів."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "Es el nueve, cinco, dos, doce, treinta y cuatro, cincuenta y seis.",
+          "translation": "Дев’ять, п’ять, два, дванадцять, тридцять чотири, п’ятдесят шість.",
+          "note": "номер 952 12 34 56: перші три цифри — по одній, далі парами"
+        },
+        {
+          "speaker": "Clienta",
+          "target": "Perfecto, ¡hasta pronto!",
+          "translation": "Чудово, до скорого!"
+        }
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Номер телефону та вік",
+      "notes": [
+        "В Іспанії мобільні номери мають 9 цифр: 612 34 56 78. Перші три цифри часто називають по одній, а решту — парами: seis, uno, dos, treinta y cuatro, cincuenta y seis, setenta y ocho. Нуль — cero: 07 = cero siete.",
+        "Для віку вживаємо tener + кількість + años, а не ser: Tengo cuarenta y un años. Питання: ¿Cuántos años tienes? (до тебе) або ¿Cuántos años tiene? (до нього, неї, до вас на usted)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Що кажемо",
+            "Іспанською",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "Мій номер…",
+              "Mi número es…",
+              "Mi número es el seis, uno, dos…"
+            ],
+            [
+              "Який твій номер?",
+              "¿Cuál es tu número de teléfono?",
+              "— Es el 612 34 56 78."
+            ],
+            [
+              "Скільки тобі років?",
+              "¿Cuántos años tienes?",
+              "— Tengo treinta y cinco años."
+            ],
+            [
+              "Скільки їй років?",
+              "¿Cuántos años tiene ella?",
+              "— Tiene doce años."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Вік — з tener",
+        "body": "«Мені 30 років» — Tengo treinta años. Не вживай ser чи estar: «Soy treinta años» — помилка. Слово años пиши завжди, навіть якщо в українській його опускають у розмові."
+      },
+      "examples": [
+        [
+          "¿Cuál es tu número de teléfono?",
+          "Який твій номер телефону?",
+          "куа́ль ес ту ну́меро де теле́фоно",
+          "kwal es tu ˈnumeɾo de teˈlefono"
+        ],
+        [
+          "Es el seis, uno, dos, treinta y cuatro.",
+          "Це шість, один, два, тридцять чотири.",
+          "ес ел сейс у́но дос тре́йнта і куа́тро",
+          "es el sejs ˈuno dos ˈtɾejnta i ˈkwatɾo"
+        ],
+        [
+          "¿Cuántos años tienes?",
+          "Скільки тобі років?",
+          "куа́нтос а́ньос тйе́нес",
+          "ˈkwantos ˈaɲos ˈtjenes"
+        ],
+        [
+          "Mi hija tiene doce años.",
+          "Моїй доньці дванадцять років.",
+          "мі і́ха тйе́не до́се а́ньос",
+          "mi ˈixa ˈtjene ˈdose ˈaɲos"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Порядкові числівники: primero…décimo",
+      "notes": [
+        "Порядкові числівники (перший, другий…) змінюються за родом і числом, як прикметники: el primer piso, la primera calle, los segundos platos. Перед чоловічим іменником в однині primero і tercero скорочуються до primer і tercer.",
+        "Після décimo (10-й) в розмові частіше кажуть звичайні числа: el piso once. Порядкові стоять перед іменником."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "№",
+            "Чоловічий",
+            "Жіночий"
+          ],
+          "rows": [
+            [
+              "1",
+              "primero (primer)",
+              "primera"
+            ],
+            [
+              "2",
+              "segundo",
+              "segunda"
+            ],
+            [
+              "3",
+              "tercero (tercer)",
+              "tercera"
+            ],
+            [
+              "4",
+              "cuarto",
+              "cuarta"
+            ],
+            [
+              "5",
+              "quinto",
+              "quinta"
+            ],
+            [
+              "6",
+              "sexto",
+              "sexta"
+            ],
+            [
+              "7",
+              "séptimo",
+              "séptima"
+            ],
+            [
+              "8",
+              "octavo",
+              "octava"
+            ],
+            [
+              "9",
+              "noveno",
+              "novena"
+            ],
+            [
+              "10",
+              "décimo",
+              "décima"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vivo en el tercer piso.",
+          "Я живу на третьому поверсі.",
+          "бі́бо ен ел терсе́р пі́со",
+          "ˈbiβo en el teɾˈθeɾ ˈpiso"
+        ],
+        [
+          "Es la primera calle a la derecha.",
+          "Це перша вулиця праворуч.",
+          "ес ла пріме́ра ка́йе а ла дере́ча",
+          "es la pɾiˈmeɾa ˈkaʝe a la deˈɾetʃa"
+        ],
+        [
+          "Mi clase es en la quinta planta.",
+          "Мій клас на п’ятому поверсі.",
+          "мі кла́се ес ен ла кі́нта пла́нта",
+          "mi ˈklase es en la ˈkinta ˈplanta"
+        ],
+        [
+          "Hoy es mi primer día de trabajo.",
+          "Сьогодні мій перший робочий день.",
+          "ой ес мі пріме́р ді́а де траба́хо",
+          "oj es mi pɾiˈmeɾ ˈdia de tɾaˈβaxo"
+        ]
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "treinta",
+      "cuarenta",
+      "cincuenta",
+      "sesenta",
+      "setenta",
+      "ochenta",
+      "noventa",
+      "cien",
+      "ciento",
+      "quinientos",
+      "mil",
+      "euro",
+      "céntimo",
+      "¿Cuánto cuesta?",
+      "primero",
+      "tercero"
+    ],
+    "translations": [
+      {
+        "prompt": "Мені тридцять два роки.",
+        "solution": "Tengo treinta y dos años."
+      },
+      {
+        "prompt": "Скільки коштує цей зошит?",
+        "solution": "¿Cuánto cuesta este cuaderno?"
+      },
+      {
+        "prompt": "Вони коштують п’ять євро.",
+        "solution": "Cuestan cinco euros."
+      },
+      {
+        "prompt": "У нас двісті стільців.",
+        "solution": "Tenemos doscientas sillas."
+      },
+      {
+        "prompt": "Мій номер — шість, один, два, тридцять чотири.",
+        "solution": "Mi número es el seis, uno, dos, treinta y cuatro."
+      },
+      {
+        "prompt": "Я живу на другому поверсі.",
+        "solution": "Vivo en el segundo piso."
+      },
+      {
+        "prompt": "Коштує тисяча п’ятсот євро.",
+        "solution": "Cuesta mil quinientos euros."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Tengo ___ años. (40)",
+        "solution": "cuarenta"
+      },
+      {
+        "prompt": "Son ___ euros. (500)",
+        "solution": "quinientos"
+      },
+      {
+        "prompt": "Hay ___ sillas en la sala. (200, ж. р.)",
+        "solution": "doscientas"
+      },
+      {
+        "prompt": "¿Cuánto ___ las naranjas? (коштують)",
+        "solution": "cuestan"
+      },
+      {
+        "prompt": "Vivo en el ___ piso. (3-й)",
+        "solution": "tercer"
+      },
+      {
+        "prompt": "Son ___ euros. (рівно 100)",
+        "solution": "cien"
+      },
+      {
+        "prompt": "Mi hija ___ doce años. (мати)",
+        "solution": "tiene"
+      },
+      {
+        "prompt": "Tres euros ___ cincuenta. (з’єднувальний прийменник)",
+        "solution": "con"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Числа, ціни, вік",
+      "items": [
+        {
+          "term": "treinta, cuarenta, cincuenta",
+          "meaning": "30, 40, 50"
+        },
+        {
+          "term": "sesenta, setenta, ochenta, noventa",
+          "meaning": "60, 70, 80, 90"
+        },
+        {
+          "term": "treinta y dos",
+          "meaning": "32 (десяток + y + одиниця)"
+        },
+        {
+          "term": "cien / ciento",
+          "meaning": "100 / 101–199 перед числом"
+        },
+        {
+          "term": "quinientos, setecientos, novecientos",
+          "meaning": "500, 700, 900 (особливі основи)"
+        },
+        {
+          "term": "doscientos / doscientas",
+          "meaning": "200 (за родом іменника)"
+        },
+        {
+          "term": "mil",
+          "meaning": "1000 (без un)"
+        },
+        {
+          "term": "¿Cuánto cuesta / cuestan?",
+          "meaning": "скільки коштує / коштують"
+        },
+        {
+          "term": "tres euros con cincuenta",
+          "meaning": "3,50 євро"
+        },
+        {
+          "term": "tener … años",
+          "meaning": "вік: Tengo veinte años"
+        },
+        {
+          "term": "primero → primer, tercero → tercer",
+          "meaning": "скорочення перед чол. іменником"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як написати 32 іспанською?",
+      "options": [
+        "treinta dos",
+        "treinta y dos",
+        "treintaidós",
+        "treinta con dos"
+      ],
+      "answer": 1,
+      "why": "Після 30 пишемо десяток + y + одиниця окремо: treinta y dos."
+    },
+    {
+      "prompt": "Який варіант правильний: 500 стільців?",
+      "options": [
+        "cincocientas sillas",
+        "quinientos sillas",
+        "quinientas sillas",
+        "cinco cientas sillas"
+      ],
+      "answer": 2,
+      "why": "Quinientos — особлива форма, а sillas жіночого роду, тому quinientas."
+    },
+    {
+      "prompt": "Яке число: «setecientos»?",
+      "options": [
+        "600",
+        "700",
+        "800",
+        "900"
+      ],
+      "answer": 1,
+      "why": "Setecientos — 700 (siete → sete-)."
+    },
+    {
+      "prompt": "Як спитати про ціну двох книжок?",
+      "options": [
+        "¿Cuánto cuesta los libros?",
+        "¿Cuánto cuestan los libros?",
+        "¿Cuántos cuesta los libros?",
+        "¿Cuánto es los libros?"
+      ],
+      "answer": 1,
+      "why": "Предметів кілька, тому cuestan."
+    },
+    {
+      "prompt": "Як прочитати 3,50 €?",
+      "options": [
+        "tres con cincuenta euros",
+        "tres euros con cincuenta",
+        "tres y cincuenta euros",
+        "tres euros y cincuenta céntimos con"
+      ],
+      "answer": 1,
+      "why": "Спочатку євро, потім con і центи: tres euros con cincuenta."
+    },
+    {
+      "prompt": "Як сказати «Мені 40 років»?",
+      "options": [
+        "Soy cuarenta años.",
+        "Estoy cuarenta años.",
+        "Tengo cuarenta años.",
+        "Hago cuarenta años."
+      ],
+      "answer": 2,
+      "why": "Вік передаємо через tener: Tengo cuarenta años."
+    },
+    {
+      "prompt": "Яке число пишемо як «cien»?",
+      "options": [
+        "100 перед іменником",
+        "101",
+        "150",
+        "1000"
+      ],
+      "answer": 0,
+      "why": "Cien — рівно 100; з 101 до 199 вживаємо ciento."
+    },
+    {
+      "prompt": "Обери правильну форму: «el ___ piso» (3-й):",
+      "options": [
+        "tercero",
+        "tercer",
+        "tercera",
+        "tres"
+      ],
+      "answer": 1,
+      "why": "Перед чол. іменником tercero скорочується до tercer."
+    },
+    {
+      "prompt": "Як правильно: 1000 євро?",
+      "options": [
+        "un mil euros",
+        "mil euros",
+        "mil de euros",
+        "mil un euros"
+      ],
+      "answer": 1,
+      "why": "Mil не вживається з un: mil euros."
+    },
+    {
+      "prompt": "Як прочитати телефон 612 34 56 78 (формат пар)?",
+      "options": [
+        "seis, uno, dos, treinta y cuatro, cincuenta y seis, setenta y ocho",
+        "seiscientos doce, treinta y cuatro, cincuenta y seis, setenta y ocho",
+        "seis, uno, dos, trece, cuarenta y cinco, sesenta y siete, ocho",
+        "sesenta y uno, dos, treinta y cuatro, cincuenta y seis"
+      ],
+      "answer": 0,
+      "why": "Номер диктуємо цифрами та парами, а не сотнями."
+    }
+  ],
+  "mission": {
+    "title": "Покупки на ринку",
+    "prompt": "Склади міні-діалог (6–8 реплік) між покупцем і продавцем: спитай про ціни трьох продуктів, порахуй суму в євро та центах, назви свій вік і продиктуй номер телефону парами цифр.",
+    "criteria": [
+      "Використано ¿Cuánto cuesta? та ¿Cuánto cuestan? з правильним узгодженням, суми записано словами (con cincuenta).",
+      "Є число понад 100 (з правильним родом сотень), вік через tener і номер телефону парами."
+    ]
+  }
+}

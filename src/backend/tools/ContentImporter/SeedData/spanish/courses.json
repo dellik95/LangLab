@@ -8,15 +8,15 @@
       "levelScale": "CEFR",
       "instructionLocale": "uk",
       "title": "Іспанська з нуля (A1)",
-      "summary": "Максимально повний курс іспанської з нуля (5 модулів · 20 інтерактивних уроків): алфавіт, читання, ключові дієслова, питання, родина, дім, місто, гастрономія, шопінг, здоров’я, плани, культура Іспанії та фінальний чеклист A1.",
+      "summary": "Максимально повний курс іспанської з нуля (8 модулів · 39 інтерактивних уроків): алфавіт і читання, знайомство, особові займенники та дієвідмінювання (правильні, неправильні, зі зміною кореня), ser/estar/hay, родина, дім, місто, гастрономія, шопінг, здоров’я, плани, культура Іспанії та фінальний чеклист A1.",
       "coverUrl": "/images/course-cover-spain.jpg",
       "modules": [
         {
           "key": "a1-mod-1",
           "sourceKey": "spanish-lessons:module:a1-mod-1",
           "position": 1,
-          "title": "Перші кроки, вимова та знайомство",
-          "summary": "Алфавіт, правила читання й наголосу, країни, національності, професії, числа 0–100 та правильні дієслова.",
+          "title": "Алфавіт, вимова та перші фрази",
+          "summary": "Алфавіт і голосні, правила читання, наголос, вітання, прощання, ввічливість, tú та usted і перше знайомство.",
           "lessons": [
             {
               "number": 1,
@@ -24,13 +24,62 @@
               "sourceKey": "spanish-lessons:handbook:unit-01",
               "slug": "lesson-01-primeros-pasos",
               "courseDocId": "primeros-pasos",
-              "title": "Перші кроки в іспанській",
-              "summary": "Навчися читати іспанською, познайомся зі співрозмовником і розіграй перші діалоги. З поясненнями українською та прикладами з Іспанії.",
+              "title": "Алфавіт і голосні",
+              "summary": "Познайомся з іспанським алфавітом: назви 27 літер, п’ять голосних і як читати підказки вимови.",
               "place": "Sevilla, España",
               "isDemoPreview": true
             },
             {
-              "number": 2,
+              "id": "a1-reading-rules",
+              "sourceKey": "spanish-lessons:handbook:a1-reading-rules",
+              "slug": "lesson-a1-reading-rules",
+              "file": "unit-a1-reading-rules.json",
+              "title": "Правила читання: від літери до звука",
+              "summary": "Опануй читання літер C, G, H, J, B/V, Q, Ñ, R/RR, LL/Y, Z і диграфів.",
+              "place": "Sevilla, España",
+              "number": 2
+            },
+            {
+              "id": "a1-stress",
+              "sourceKey": "spanish-lessons:handbook:a1-stress",
+              "slug": "lesson-a1-stress",
+              "file": "unit-a1-stress.json",
+              "title": "Наголос, тильда та знаки письма",
+              "summary": "Дізнайся, де ставити наголос, коли потрібна тильда та як писати ¿? і ¡!.",
+              "place": "Córdoba, España",
+              "number": 3
+            },
+            {
+              "id": "a1-greetings",
+              "sourceKey": "spanish-lessons:handbook:a1-greetings",
+              "slug": "lesson-a1-greetings",
+              "file": "unit-a1-greetings.json",
+              "title": "Вітання, прощання та ввічливість",
+              "summary": "Привітайся залежно від часу доби, запитай про справи, попрощайся й будь чемним.",
+              "place": "Sevilla, España",
+              "number": 4
+            },
+            {
+              "id": "a1-introductions",
+              "sourceKey": "spanish-lessons:handbook:a1-introductions",
+              "slug": "lesson-a1-introductions",
+              "file": "unit-a1-introductions.json",
+              "title": "Tú чи usted? Знайомство та розмовна практика",
+              "summary": "Обери форму звертання, представся, розкажи звідки ти й де живеш, продиктуй ім’я по літерах.",
+              "place": "Sevilla, España",
+              "number": 5
+            }
+          ]
+        },
+        {
+          "key": "a1-mod-2",
+          "sourceKey": "spanish-lessons:module:a1-mod-2",
+          "position": 2,
+          "title": "Про себе: країни, професії, числа та час",
+          "summary": "Країни та національності, професії, числа до 1000, ціни, артиклі, рід і число, дні тижня та дати.",
+          "lessons": [
+            {
+              "number": 6,
               "id": "unit-2",
               "sourceKey": "spanish-lessons:handbook:unit-02",
               "slug": "lesson-02",
@@ -40,7 +89,7 @@
               "place": "Madrid, España"
             },
             {
-              "number": 3,
+              "number": 7,
               "id": "unit-3",
               "sourceKey": "spanish-lessons:handbook:unit-03",
               "slug": "lesson-03",
@@ -50,7 +99,56 @@
               "place": "Salamanca, España"
             },
             {
-              "number": 4,
+              "id": "a1-articles",
+              "sourceKey": "spanish-lessons:handbook:a1-articles",
+              "slug": "lesson-a1-articles",
+              "file": "unit-a1-articles.json",
+              "title": "Артиклі, рід і число іменників",
+              "summary": "Розрізняй el/la/los/las та un/una, визначай рід іменників і утворюй множину.",
+              "place": "Valladolid, España",
+              "number": 8
+            },
+            {
+              "id": "a1-numbers-prices",
+              "sourceKey": "spanish-lessons:handbook:a1-numbers-prices",
+              "slug": "lesson-a1-numbers-prices",
+              "file": "unit-a1-numbers-prices.json",
+              "title": "Числа 32–1000, ціни та номер телефону",
+              "summary": "Рахуй до тисячі, питай про ціну, називай номер телефону й вік.",
+              "place": "Málaga, España",
+              "number": 9
+            },
+            {
+              "id": "a1-days-dates",
+              "sourceKey": "spanish-lessons:handbook:a1-days-dates",
+              "slug": "lesson-a1-days-dates",
+              "file": "unit-a1-days-dates.json",
+              "title": "Дні тижня, дати, пори року та частота",
+              "summary": "Назви день і дату, пору року, частину доби та скажи, як часто щось робиш.",
+              "place": "Segovia, España",
+              "number": 10
+            }
+          ]
+        },
+        {
+          "key": "a1-mod-3",
+          "sourceKey": "spanish-lessons:module:a1-mod-3",
+          "position": 3,
+          "title": "Займенники та правильні дієслова",
+          "summary": "Особові займенники, три дієвідміни теперішнього часу, детально ser та estar з hay.",
+          "lessons": [
+            {
+              "id": "a1-pronouns",
+              "sourceKey": "spanish-lessons:handbook:a1-pronouns",
+              "slug": "lesson-a1-pronouns",
+              "file": "unit-a1-pronouns.json",
+              "title": "Особові займенники: yo, tú, usted…",
+              "summary": "Опануй займенники, зрозумій tú/usted, vosotros/ustedes і коли займенник можна опустити.",
+              "place": "Salamanca, España",
+              "number": 11
+            },
+            {
+              "number": 12,
               "id": "unit-4",
               "sourceKey": "spanish-lessons:handbook:unit-04",
               "slug": "lesson-04",
@@ -58,18 +156,58 @@
               "title": "Навчання, адреса та правильні дієслова (-ar, -er, -ir)",
               "summary": "Заповни анкету для запису на курс, розкажи про навчання та опануй три моделі дієвідмінювання в теперішньому часі.",
               "place": "Barcelona, España"
+            },
+            {
+              "id": "a1-verbs-ar",
+              "sourceKey": "spanish-lessons:handbook:a1-verbs-ar",
+              "slug": "lesson-a1-verbs-ar",
+              "file": "unit-a1-verbs-ar.json",
+              "title": "Правильні дієслова на -ar",
+              "summary": "Дієвідмінюй hablar, trabajar, estudiar та ще десяток популярних дієслів.",
+              "place": "Santander, España",
+              "number": 13
+            },
+            {
+              "id": "a1-verbs-er-ir",
+              "sourceKey": "spanish-lessons:handbook:a1-verbs-er-ir",
+              "slug": "lesson-a1-verbs-er-ir",
+              "file": "unit-a1-verbs-er-ir.json",
+              "title": "Правильні дієслова на -er та -ir",
+              "summary": "Дієвідмінюй comer, beber, vivir, escribir і порівняй три дієвідміни.",
+              "place": "Logroño, España",
+              "number": 14
+            },
+            {
+              "id": "a1-ser",
+              "sourceKey": "spanish-lessons:handbook:a1-ser",
+              "slug": "lesson-a1-ser",
+              "file": "unit-a1-ser.json",
+              "title": "Ser: хто я і який я",
+              "summary": "Вживай ser для ідентичності, професії, походження, характеристик, часу й належності.",
+              "place": "Zaragoza, España",
+              "number": 15
+            },
+            {
+              "id": "a1-estar-hay",
+              "sourceKey": "spanish-lessons:handbook:a1-estar-hay",
+              "slug": "lesson-a1-estar-hay",
+              "file": "unit-a1-estar-hay.json",
+              "title": "Estar і hay: де це і як ти",
+              "summary": "Говори про місцезнаходження й стан, відрізняй hay від estar.",
+              "place": "Pamplona, España",
+              "number": 16
             }
           ]
         },
         {
-          "key": "a1-mod-2",
-          "sourceKey": "spanish-lessons:module:a1-mod-2",
-          "position": 2,
-          "title": "Фундамент спілкування, родина та інтереси",
-          "summary": "Ключові дієслова виживання (ser, estar, tener, ir, hacer, querer, poder), питання й заперечення, опис родини та хобі з gustar.",
+          "key": "a1-mod-4",
+          "sourceKey": "spanish-lessons:module:a1-mod-4",
+          "position": 4,
+          "title": "Неправильні дієслова та конструкції",
+          "summary": "Ключові дієслова виживання, зміна кореня, особлива форма yo, дієслово + інфінітив і тренажер теперішнього часу.",
           "lessons": [
             {
-              "number": 5,
+              "number": 17,
               "id": "a1-survival-verbs",
               "sourceKey": "spanish-lessons:handbook:a1-survival-verbs",
               "slug": "lesson-a1-survival-verbs",
@@ -79,7 +217,56 @@
               "place": "Málaga, España"
             },
             {
-              "number": 6,
+              "id": "a1-stem-changing",
+              "sourceKey": "spanish-lessons:handbook:a1-stem-changing",
+              "slug": "lesson-a1-stem-changing",
+              "file": "unit-a1-stem-changing.json",
+              "title": "Дієслова зі зміною кореня: e→ie, o→ue, e→i",
+              "summary": "Опануй querer, poder, pedir та інших дієслів із «чобітком».",
+              "place": "Burgos, España",
+              "number": 18
+            },
+            {
+              "id": "a1-irregular-yo",
+              "sourceKey": "spanish-lessons:handbook:a1-irregular-yo",
+              "slug": "lesson-a1-irregular-yo",
+              "file": "unit-a1-irregular-yo.json",
+              "title": "Дієслова з особливою формою yo",
+              "summary": "Запам’ятай hago, pongo, salgo, conozco, sé, veo, doy, voy.",
+              "place": "Granada, España",
+              "number": 19
+            },
+            {
+              "id": "a1-modal-verbs",
+              "sourceKey": "spanish-lessons:handbook:a1-modal-verbs",
+              "slug": "lesson-a1-modal-verbs",
+              "file": "unit-a1-modal-verbs.json",
+              "title": "Хочу, можу, мушу: дієслово + інфінітив",
+              "summary": "Будуй речення з querer, poder, deber, tener que, hay que та ir a.",
+              "place": "Valencia, España",
+              "number": 20
+            },
+            {
+              "id": "a1-verbs-review",
+              "sourceKey": "spanish-lessons:handbook:a1-verbs-review",
+              "slug": "lesson-a1-verbs-review",
+              "file": "unit-a1-verbs-review.json",
+              "title": "Тренажер: теперішній час повністю",
+              "summary": "Закріпи всі групи дієслів у великому тренажері з типовими помилками.",
+              "place": "Alicante, España",
+              "number": 21
+            }
+          ]
+        },
+        {
+          "key": "a1-mod-5",
+          "sourceKey": "spanish-lessons:module:a1-mod-5",
+          "position": 5,
+          "title": "Спілкування, родина та інтереси",
+          "summary": "Питання й заперечення, родина та опис людей, gustar, saber і conocer, займенники з прийменниками.",
+          "lessons": [
+            {
+              "number": 22,
               "id": "a1-questions-negation",
               "sourceKey": "spanish-lessons:handbook:a1-questions-negation",
               "slug": "lesson-a1-questions-negation",
@@ -89,7 +276,7 @@
               "place": "Madrid, España"
             },
             {
-              "number": 7,
+              "number": 23,
               "id": "unit-5",
               "sourceKey": "spanish-lessons:handbook:unit-05",
               "slug": "lesson-05",
@@ -99,7 +286,7 @@
               "place": "Córdoba, España"
             },
             {
-              "number": 8,
+              "number": 24,
               "id": "unit-6",
               "sourceKey": "spanish-lessons:handbook:unit-06",
               "slug": "lesson-06",
@@ -107,18 +294,28 @@
               "title": "Вільний час: gustar, saber і conocer",
               "summary": "Домовся про спільне дозвілля: розкажи, що тобі подобається, що ти вмієш і які місця чи людей знаєш.",
               "place": "Granada, España"
+            },
+            {
+              "id": "a1-object-pronouns",
+              "sourceKey": "spanish-lessons:handbook:a1-object-pronouns",
+              "slug": "lesson-a1-object-pronouns",
+              "file": "unit-a1-object-pronouns.json",
+              "title": "Займенники з прийменником та gustar: a mí, conmigo",
+              "summary": "Кажи «мені подобається», «з тобою», «для нього» і відповідай «я теж» або «я теж ні».",
+              "place": "Cádiz, España",
+              "number": 25
             }
           ]
         },
         {
-          "key": "a1-mod-3",
-          "sourceKey": "spanish-lessons:module:a1-mod-3",
-          "position": 3,
-          "title": "Дім, ритм дня та навігація містом",
-          "summary": "Кімнати й меблі (hay vs estar), розпорядок дня і годинник, транспорт і квитки, орієнтування на карті міста.",
+          "key": "a1-mod-6",
+          "sourceKey": "spanish-lessons:module:a1-mod-6",
+          "position": 6,
+          "title": "Дім, ритм дня, місто та подорожі",
+          "summary": "Кімнати й меблі, розпорядок дня, транспорт, орієнтація в місті, прийменники та готель.",
           "lessons": [
             {
-              "number": 9,
+              "number": 26,
               "id": "unit-7",
               "sourceKey": "spanish-lessons:handbook:unit-07",
               "slug": "lesson-07",
@@ -128,7 +325,7 @@
               "place": "Cuenca, España"
             },
             {
-              "number": 10,
+              "number": 27,
               "id": "unit-8",
               "sourceKey": "spanish-lessons:handbook:unit-08",
               "slug": "lesson-08",
@@ -138,7 +335,7 @@
               "place": "Valencia, España"
             },
             {
-              "number": 11,
+              "number": 28,
               "id": "unit-9",
               "sourceKey": "spanish-lessons:handbook:unit-09",
               "slug": "lesson-09",
@@ -148,7 +345,7 @@
               "place": "Zaragoza, España"
             },
             {
-              "number": 12,
+              "number": 29,
               "id": "unit-10",
               "sourceKey": "spanish-lessons:handbook:unit-10",
               "slug": "lesson-10",
@@ -156,18 +353,38 @@
               "title": "Моє місто: як знайти дорогу",
               "summary": "Зорієнтуйся на карті міста, поясни маршрут від площі до вокзалу й обери правильне звертання tú/usted.",
               "place": "Toledo, España"
+            },
+            {
+              "id": "a1-prepositions",
+              "sourceKey": "spanish-lessons:handbook:a1-prepositions",
+              "slug": "lesson-a1-prepositions",
+              "file": "unit-a1-prepositions.json",
+              "title": "Прийменники: a, de, en, con, por, para, desde, hasta",
+              "summary": "Розрізняй найважливіші прийменники та прийменники місця.",
+              "place": "Santiago de Compostela, España",
+              "number": 30
+            },
+            {
+              "id": "a1-hotel-booking",
+              "sourceKey": "spanish-lessons:handbook:a1-hotel-booking",
+              "slug": "lesson-a1-hotel-booking",
+              "file": "unit-a1-hotel-booking.json",
+              "title": "У готелі: бронювання, прохання та послуги",
+              "summary": "Забронюй номер, запитай про ціну й послуги та ввічливо попроси допомоги.",
+              "place": "Sevilla, España",
+              "number": 31
             }
           ]
         },
         {
-          "key": "a1-mod-4",
-          "sourceKey": "spanish-lessons:module:a1-mod-4",
-          "position": 4,
+          "key": "a1-mod-7",
+          "sourceKey": "spanish-lessons:module:a1-mod-7",
+          "position": 7,
           "title": "Гастрономія, шопінг і самопочуття",
-          "summary": "Іспанська кухня й супермаркет, замовлення в ресторані, одяг і погода, а також візит до аптеки та фрази про здоров’я.",
+          "summary": "Іспанська кухня й супермаркет, ресторан, одяг і погода, здоров’я та аптека.",
           "lessons": [
             {
-              "number": 13,
+              "number": 32,
               "id": "unit-11",
               "sourceKey": "spanish-lessons:handbook:unit-11",
               "slug": "lesson-11",
@@ -177,7 +394,7 @@
               "place": "Alicante, España"
             },
             {
-              "number": 14,
+              "number": 33,
               "id": "unit-12",
               "sourceKey": "spanish-lessons:handbook:unit-12",
               "slug": "lesson-12",
@@ -187,7 +404,7 @@
               "place": "San Sebastián, España"
             },
             {
-              "number": 15,
+              "number": 34,
               "id": "unit-15",
               "sourceKey": "spanish-lessons:handbook:unit-15",
               "slug": "lesson-15",
@@ -197,7 +414,7 @@
               "place": "Burgos, España"
             },
             {
-              "number": 16,
+              "number": 35,
               "id": "a1-health-pharmacy",
               "sourceKey": "spanish-lessons:handbook:a1-health-pharmacy",
               "slug": "lesson-a1-health-pharmacy",
@@ -209,14 +426,14 @@
           ]
         },
         {
-          "key": "a1-mod-5",
-          "sourceKey": "spanish-lessons:module:a1-mod-5",
-          "position": 5,
-          "title": "Плани, мистецтво, культура Іспанії та фінал A1",
-          "summary": "Найближче майбутнє (ir a + інфінітив), порівняння й вказівні слова, живі традиції Іспанії та повний підсумковий довідник A1.",
+          "key": "a1-mod-8",
+          "sourceKey": "spanish-lessons:module:a1-mod-8",
+          "position": 8,
+          "title": "Плани, культура Іспанії та фінал A1",
+          "summary": "Найближче майбутнє, порівняння й вказівні слова, культура й етикет та фінальна перевірка A1.",
           "lessons": [
             {
-              "number": 17,
+              "number": 36,
               "id": "unit-13",
               "sourceKey": "spanish-lessons:handbook:unit-13",
               "slug": "lesson-13",
@@ -226,7 +443,7 @@
               "place": "Palma, España"
             },
             {
-              "number": 18,
+              "number": 37,
               "id": "unit-14",
               "sourceKey": "spanish-lessons:handbook:unit-14",
               "slug": "lesson-14",
@@ -236,7 +453,7 @@
               "place": "Bilbao, España"
             },
             {
-              "number": 19,
+              "number": 38,
               "id": "a1-culture-etiquette",
               "sourceKey": "spanish-lessons:handbook:a1-culture-etiquette",
               "slug": "lesson-a1-culture-etiquette",
@@ -246,7 +463,7 @@
               "place": "Granada, España"
             },
             {
-              "number": 20,
+              "number": 39,
               "id": "unit-16",
               "sourceKey": "spanish-lessons:handbook:unit-16",
               "slug": "lesson-16",

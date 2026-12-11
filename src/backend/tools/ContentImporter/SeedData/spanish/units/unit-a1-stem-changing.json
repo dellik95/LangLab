@@ -1,0 +1,530 @@
+{
+  "place": "Burgos, España",
+  "estimatedMinutes": 25,
+  "xpReward": 62,
+  "objectives": [
+    "Розумію, чому голосна кореня змінюється лише у 4 формах із 6 (правило «чобітка»)",
+    "Вмію відмінювати дієслова e→ie: querer, preferir, empezar, pensar, entender, cerrar",
+    "Вмію відмінювати дієслова o→ue: poder, volver, dormir, encontrar, costar та jugar (u→ue)",
+    "Вмію відмінювати дієслова e→i: pedir, repetir, seguir",
+    "Вмію запитати про час і ціну (¿A qué hora empieza…? ¿Cuánto cuesta…?) та замовити каву"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "«Чобіток»: чому корінь змінюється лише у 4 формах",
+      "notes": [
+        "Деякі дієслова міняють голосну в корені: querer → quiero, poder → puedo, pedir → pido. Зміна відбувається лише тоді, коли голосна кореня під наголосом, тобто в формах yo, tú, él/ella/usted та ellos/ellas/ustedes.",
+        "У формах nosotros і vosotros наголос переходить на закінчення (queREmos, queRÉIS), тому корінь залишається «спокійним» і голосна не змінюється. Якщо у таблиці відмін обвести змінні форми, вийде фігура у формі чобітка: чотири форми всередині й дві (nosotros, vosotros) зовні."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Малюнок-чобіток",
+        "body": "Намалюй таблицю з двох колонок: ліва — yo, tú, él (однина), права — nosotros, vosotros, ellos (множина). Усі форми, окрім nosotros і vosotros, змінюють голосну. Лінія навколо цих форм нагадує «чобіток», у якому «ступня» — це nosotros і vosotros. Інфінітив і ці дві форми — «без змін»."
+      },
+      "tables": [
+        {
+          "headers": ["Особа", "QUERER (e→ie)", "Корінь", "Наголос"],
+          "rows": [
+            ["yo", "quiero", "змінюється", "на корені: QUIE-ro"],
+            ["tú", "quieres", "змінюється", "на корені: QUIE-res"],
+            ["él / ella / usted", "quiere", "змінюється", "на корені: QUIE-re"],
+            ["nosotros / nosotras", "queremos", "без змін", "на закінченні: que-RE-mos"],
+            ["vosotros / vosotras", "queréis", "без змін", "на закінченні: que-RÉIS"],
+            ["ellos / ellas / ustedes", "quieren", "змінюється", "на корені: QUIE-ren"]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero un café.",
+          "Я хочу каву.",
+          "кйе́ро ун кафе́",
+          "ˈkjeɾo uŋ kaˈfe"
+        ],
+        [
+          "¿Qué quieres tomar?",
+          "Що ти хочеш випити?",
+          "ке кйе́рес тома́р",
+          "ke ˈkjeɾes toˈmaɾ"
+        ],
+        [
+          "Queremos ir a la catedral.",
+          "Ми хочемо піти до собору.",
+          "кере́мос ір а ла катедра́ль",
+          "keˈɾemos iɾ a la kateˈðɾal"
+        ],
+        [
+          "¿Queréis agua?",
+          "Хочете води?",
+          "кере́йс а́ґуа",
+          "keˈɾejs ˈaɣwa"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "E → IE: querer, preferir, empezar, pensar, entender, cerrar",
+      "notes": [
+        "Шість найчастіших дієслів цієї групи: querer («хотіти»), preferir («віддавати перевагу»), empezar («починати»), pensar («думати»), entender («розуміти»), cerrar («зачиняти»). Закінчення звичайні (-ar, -er, -ir), змінюється лише e → ie.",
+        "Empezar і pensar часто стоять з прийменником: empezar a + інфінітив («починати щось робити»), pensar + інфінітив («збиратися, мати намір»): «Pienso viajar a Burgos»."
+      ],
+      "tables": [
+        {
+          "headers": ["Особа", "querer", "preferir", "empezar", "pensar", "entender", "cerrar"],
+          "rows": [
+            ["yo", "quiero", "prefiero", "empiezo", "pienso", "entiendo", "cierro"],
+            ["tú", "quieres", "prefieres", "empiezas", "piensas", "entiendes", "cierras"],
+            ["él / ella / ud.", "quiere", "prefiere", "empieza", "piensa", "entiende", "cierra"],
+            ["nosotros / -as", "queremos", "preferimos", "empezamos", "pensamos", "entendemos", "cerramos"],
+            ["vosotros / -as", "queréis", "preferís", "empezáis", "pensáis", "entendéis", "cerráis"],
+            ["ellos / ellas / uds.", "quieren", "prefieren", "empiezan", "piensan", "entienden", "cierran"]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Empezar: написання z → c",
+        "body": "Перед e літера z міняється на c, щоб зберегти звук /θ/: empiezo, але empecemos — це майбутня тема. На A1 запам’ятай лише: у формах empiezo, empiezas, empieza, empezamos, empezáis, empiezan написання вже готове, нічого міняти не треба."
+      },
+      "examples": [
+        [
+          "Prefiero el té.",
+          "Я віддаю перевагу чаю.",
+          "префйе́ро ель те",
+          "pɾeˈfjeɾo el te"
+        ],
+        [
+          "¿A qué hora empieza la película?",
+          "О котрій починається фільм?",
+          "а ке о́ра емпйе́са ла пелі́кула",
+          "a ke ˈoɾa emˈpjesa la peˈlikula"
+        ],
+        [
+          "No entiendo la pregunta.",
+          "Я не розумію запитання.",
+          "но ентйе́ндо ла прегу́нта",
+          "no enˈtjendo la pɾeˈɣunta"
+        ],
+        [
+          "Cierran la tienda a las ocho.",
+          "Крамницю зачиняють о восьмій.",
+          "сйе́ран ла тйе́нда а лас о́чо",
+          "ˈθjeran la ˈtjenda a las ˈotʃo"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "O → UE: poder, volver, dormir, encontrar, costar і jugar (U → UE)",
+      "notes": [
+        "Тут o перетворюється на ue: poder («могти»), volver («повертатися»), dormir («спати»), encontrar («знаходити»), costar («коштувати»). Правило «чобітка» діє так само: podemos, volvemos, dormimos, encontramos — без змін.",
+        "Дієслово jugar («грати») особливе: у ньому змінюється u → ue (juego, juegas, juega, jugamos, jugáis, juegan). Це єдине таке дієслово, тому просто запам’ятай його. Costar найчастіше вживається в 3-й особі: cuesta, cuestan."
+      ],
+      "tables": [
+        {
+          "headers": ["Особа", "poder", "volver", "dormir", "encontrar", "costar", "jugar"],
+          "rows": [
+            ["yo", "puedo", "vuelvo", "duermo", "encuentro", "—", "juego"],
+            ["tú", "puedes", "vuelves", "duermes", "encuentras", "—", "juegas"],
+            ["él / ella / ud.", "puede", "vuelve", "duerme", "encuentra", "cuesta", "juega"],
+            ["nosotros / -as", "podemos", "volvemos", "dormimos", "encontramos", "—", "jugamos"],
+            ["vosotros / -as", "podéis", "volvéis", "dormís", "encontráis", "—", "jugáis"],
+            ["ellos / ellas / uds.", "pueden", "vuelven", "duermen", "encuentran", "cuestan", "juegan"]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не плутай корінь у nosotros",
+        "body": "Типова помилка — «puedemos» або «duermemos». Пам’ятай чобіток: у формах nosotros і vosotros корінь залишається як в інфінітиві — podemos, dormimos, volvéis, jugáis."
+      },
+      "examples": [
+        [
+          "¿Puedo pagar con tarjeta?",
+          "Можна заплатити карткою?",
+          "пуе́до паґа́р кон тархе́та",
+          "ˈpweðo paˈɣaɾ koŋ taɾˈxeta"
+        ],
+        [
+          "Vuelvo a casa a las siete.",
+          "Я повертаюся додому о сьомій.",
+          "буе́льво а ка́са а лас сйе́те",
+          "ˈbwelβo a ˈkasa a las ˈsjete"
+        ],
+        [
+          "Duermo ocho horas.",
+          "Я сплю вісім годин.",
+          "дуе́рмо о́чо о́рас",
+          "ˈdweɾmo ˈotʃo ˈoɾas"
+        ],
+        [
+          "Los niños juegan al fútbol.",
+          "Діти грають у футбол.",
+          "лос ні́ньос хуе́ґан аль фу́тбол",
+          "los ˈniɲos ˈxweɣan al ˈfuðβol"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "E → I: pedir, repetir, seguir",
+      "notes": [
+        "Дієслова на -ir міняють e на i (а не ie): pedir («просити, замовляти»), repetir («повторювати»), seguir («йти далі, продовжувати»). Правило чобітка те саме: nosotros pedimos, vosotros pedís.",
+        "У seguir у формі yo додатково випадає u: sigo (а не «siguo»). Решта форм — sigues, sigue, seguimos, seguís, siguen. Для орієнтування в місті це дуже корисно: «Siga todo recto» і «Sigo por esta calle»."
+      ],
+      "tables": [
+        {
+          "headers": ["Особа", "pedir", "repetir", "seguir"],
+          "rows": [
+            ["yo", "pido", "repito", "sigo"],
+            ["tú", "pides", "repites", "sigues"],
+            ["él / ella / usted", "pide", "repite", "sigue"],
+            ["nosotros / nosotras", "pedimos", "repetimos", "seguimos"],
+            ["vosotros / vosotras", "pedís", "repetís", "seguís"],
+            ["ellos / ellas / ustedes", "piden", "repiten", "siguen"]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Замовляй як іспанець",
+        "body": "Іспанці замовляють у барі просто: «Quiero un café, por favor», «Me pone una caña» або «Pido una tostada». У Бургосі, відомому морсільєю (morcilla de Burgos) та оладками, офіціант питає: «¿Qué van a tomar?» — «Що будете пити?»."
+      },
+      "examples": [
+        [
+          "Pido una cerveza.",
+          "Я замовляю пиво.",
+          "пі́до у́на серве́са",
+          "ˈpiðo ˈuna θeɾˈβeθa"
+        ],
+        [
+          "¿Puedes repetir, por favor?",
+          "Можеш повторити, будь ласка?",
+          "пуе́дес репеті́р пор фаво́р",
+          "ˈpweðes repeˈtiɾ poɾ faˈβoɾ"
+        ],
+        [
+          "Sigo todo recto.",
+          "Я йду прямо.",
+          "сі́ґо то́до ре́кто",
+          "ˈsiɣo ˈtoðo ˈrekto"
+        ],
+        [
+          "Mis amigos piden paella.",
+          "Мої друзі замовляють паелью.",
+          "міс амі́ґос пі́ден паéйя",
+          "mis aˈmiɣos ˈpiðen paˈeʝa"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Корисні вирази: час, ціна, замовлення",
+      "notes": [
+        "З цими дієсловами ти вже можеш вирішувати щоденні побутові завдання: питати, о котрій щось починається, скільки воно коштує і що ти хочеш. Склади готові «цеглинки»: ¿A qué hora + дієслово…? і ¿Cuánto cuesta / cuestan…?",
+        "Для множини вживай cuestan: «¿Cuánto cuestan las entradas?». Для вічливого запиту краще додати «por favor» і «¿Puedo…?»: «¿Puedo pagar con tarjeta?»."
+      ],
+      "tables": [
+        {
+          "headers": ["Вираз", "Значення", "Відповідь-приклад"],
+          "rows": [
+            ["¿A qué hora empieza…?", "О котрій починається…?", "Empieza a las nueve."],
+            ["¿A qué hora cierran…?", "О котрій зачиняють…?", "Cerramos a las diez."],
+            ["¿Cuánto cuesta…?", "Скільки коштує…?", "Cuesta dos euros."],
+            ["¿Cuánto cuestan…?", "Скільки коштують…?", "Cuestan cinco euros."],
+            ["Quiero un café.", "Я хочу каву.", "Claro, ahora mismo."],
+            ["¿Puedes repetir?", "Можеш повторити?", "Sí, claro."]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuánto cuesta este bocadillo?",
+          "Скільки коштує цей бутерброд?",
+          "куа́нто куе́ста е́сте бокаді́йо",
+          "ˈkwanto ˈkwesta ˈeste βokaˈðiʝo"
+        ],
+        [
+          "¿Cuánto cuestan las entradas?",
+          "Скільки коштують квитки?",
+          "куа́нто куе́стан лас ентра́дас",
+          "ˈkwanto ˈkwestan las enˈtɾaðas"
+        ],
+        [
+          "Empezamos a las nueve.",
+          "Ми починаємо о дев’ятій.",
+          "емпеса́мос а лас нуе́ве",
+          "empeˈθamos a las ˈnweβe"
+        ],
+        [
+          "Quiero un café con leche.",
+          "Я хочу каву з молоком.",
+          "кйе́ро ун кафе́ кон ле́че",
+          "ˈkjeɾo uŋ kaˈfe koŋ ˈletʃe"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: кав’ярня в Бургосі",
+      "notes": [
+        "Лусія й Томас сідають у кав’ярні поблизу собору. Знайди у розмові дієслова зі зміною кореня та вирази для ціни й часу."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "Buenas tardes. ¿Qué quieren tomar?",
+          "translation": "Добрий день. Що ви хочете випити?",
+          "note": "quieren — ellos/ustedes"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Yo quiero un café con leche. ¿Y tú, Tomás?",
+          "translation": "Я хочу каву з молоком. А ти, Томасе?",
+          "note": "quiero — yo"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Prefiero un zumo de naranja. ¿Cuánto cuesta?",
+          "translation": "Я надаю перевагу апельсиновому соку. Скільки він коштує?"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Cuesta dos euros con cincuenta.",
+          "translation": "Два євро п’ятдесят."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Vale. ¿A qué hora cierran?",
+          "translation": "Добре. О котрій ви зачиняєтеся?"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Cerramos a las diez.",
+          "translation": "Ми зачиняємося о десятій.",
+          "note": "cerramos — без змін (nosotros)"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Entonces podemos estar aquí un rato. Pedimos también una tostada.",
+          "translation": "Тоді ми можемо побути тут якийсь час. Замовимо ще тост.",
+          "note": "podemos і pedimos — nosotros, без змін"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Perfecto. Yo pido una también.",
+          "translation": "Чудово. Я теж замовляю.",
+          "note": "pido — yo, e→i"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "querer",
+      "preferir",
+      "empezar",
+      "pensar",
+      "entender",
+      "cerrar",
+      "poder",
+      "volver",
+      "dormir",
+      "encontrar",
+      "costar",
+      "pedir",
+      "repetir",
+      "seguir",
+      "jugar"
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу каву з молоком.",
+        "solution": "Quiero un café con leche."
+      },
+      {
+        "prompt": "О котрій починається фільм?",
+        "solution": "¿A qué hora empieza la película?"
+      },
+      {
+        "prompt": "Скільки коштує цей бутерброд?",
+        "solution": "¿Cuánto cuesta este bocadillo?"
+      },
+      {
+        "prompt": "Ми не можемо прийти сьогодні.",
+        "solution": "No podemos venir hoy."
+      },
+      {
+        "prompt": "Діти грають у парку.",
+        "solution": "Los niños juegan en el parque."
+      },
+      {
+        "prompt": "Я не розумію, можеш повторити?",
+        "solution": "No entiendo, ¿puedes repetir?"
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ té, no café. (preferir)",
+        "solution": "prefiero"
+      },
+      {
+        "prompt": "Nosotros ___ a las nueve. (empezar)",
+        "solution": "empezamos"
+      },
+      {
+        "prompt": "Ellos ___ ocho horas. (dormir)",
+        "solution": "duermen"
+      },
+      {
+        "prompt": "¿___ pagar con tarjeta? (yo, poder)",
+        "solution": "Puedo"
+      },
+      {
+        "prompt": "Tú ___ una cerveza. (pedir)",
+        "solution": "pides"
+      },
+      {
+        "prompt": "Yo ___ por esta calle. (seguir)",
+        "solution": "sigo"
+      },
+      {
+        "prompt": "El bocadillo ___ cuatro euros. (costar)",
+        "solution": "cuesta"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Дієслова зі зміною кореня",
+      "items": [
+        { "term": "querer → quiero", "meaning": "хотіти (e→ie)" },
+        { "term": "preferir → prefiero", "meaning": "віддавати перевагу (e→ie)" },
+        { "term": "empezar → empiezo", "meaning": "починати (e→ie)" },
+        { "term": "pensar → pienso", "meaning": "думати, збиратися (e→ie)" },
+        { "term": "entender → entiendo", "meaning": "розуміти (e→ie)" },
+        { "term": "cerrar → cierro", "meaning": "зачиняти (e→ie)" },
+        { "term": "poder → puedo", "meaning": "могти (o→ue)" },
+        { "term": "volver → vuelvo", "meaning": "повертатися (o→ue)" },
+        { "term": "dormir → duermo", "meaning": "спати (o→ue)" },
+        { "term": "encontrar → encuentro", "meaning": "знаходити (o→ue)" },
+        { "term": "costar → cuesta", "meaning": "коштувати (o→ue)" },
+        { "term": "pedir → pido", "meaning": "просити, замовляти (e→i)" },
+        { "term": "repetir → repito", "meaning": "повторювати (e→i)" },
+        { "term": "seguir → sigo", "meaning": "продовжувати, йти далі (e→i)" },
+        { "term": "jugar → juego", "meaning": "грати (u→ue)" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "У яких формах дієслова змінюється голосна кореня?",
+      "options": [
+        "У всіх шести.",
+        "Лише в yo.",
+        "У nosotros і vosotros.",
+        "У yo, tú, él та ellos — але не в nosotros і vosotros."
+      ],
+      "answer": 3,
+      "why": "Зміна відбувається там, де наголос падає на корінь; у nosotros і vosotros наголос на закінченні."
+    },
+    {
+      "prompt": "Яка форма відповідає nosotros для дієслова querer?",
+      "options": [
+        "quieremos",
+        "queramos",
+        "queremos",
+        "quieres"
+      ],
+      "answer": 2,
+      "why": "У формі nosotros корінь не змінюється: queremos."
+    },
+    {
+      "prompt": "Як сказати «Я не розумію»?",
+      "options": [
+        "No entiendo.",
+        "No entendo.",
+        "No entenderio.",
+        "No entiendes."
+      ],
+      "answer": 0,
+      "why": "Entender: e→ie, отже yo entiendo."
+    },
+    {
+      "prompt": "Обери правильну форму: «Ellos ___ a las ocho.» (empezar)",
+      "options": [
+        "empezan",
+        "empezamos",
+        "empiezan",
+        "empiezas"
+      ],
+      "answer": 2,
+      "why": "Ellos → empiezan (e→ie, закінчення -an)."
+    },
+    {
+      "prompt": "Що з дієслів змінює u на ue?",
+      "options": [
+        "poder",
+        "jugar",
+        "dormir",
+        "pedir"
+      ],
+      "answer": 1,
+      "why": "Jugar — єдине дієслово з u→ue: juego, juegas, juega…"
+    },
+    {
+      "prompt": "Яка форма yo дієслова seguir?",
+      "options": [
+        "siguo",
+        "seguo",
+        "sigo",
+        "sijo"
+      ],
+      "answer": 2,
+      "why": "У seguir форма yo — sigo (e→i і зникає u)."
+    },
+    {
+      "prompt": "Як запитати про ціну однієї речі?",
+      "options": [
+        "¿Cuánto cuestan?",
+        "¿Cuánto cuesta?",
+        "¿A qué hora cuesta?",
+        "¿Cuántos cuesta?"
+      ],
+      "answer": 1,
+      "why": "Cuesta — однина, cuestan — множина."
+    },
+    {
+      "prompt": "Яка форма vosotros відповідає дієслову dormir?",
+      "options": [
+        "duermís",
+        "dormís",
+        "duermen",
+        "dormimos"
+      ],
+      "answer": 1,
+      "why": "У vosotros корінь без змін: dormís."
+    },
+    {
+      "prompt": "Які слова обрати: «Yo ___ un café y tú ___ un té»?",
+      "options": [
+        "quiero, prefieres",
+        "queremos, prefieres",
+        "quiero, prefiero",
+        "quieres, prefiere"
+      ],
+      "answer": 0,
+      "why": "Yo → quiero, tú → prefieres."
+    }
+  ],
+  "mission": {
+    "title": "Мій день у кав’ярні",
+    "prompt": "Напиши міні-діалог чи розповідь на 6–8 речень: ти заходиш у кав’ярню, робиш замовлення (querer, pedir, preferir), питаєш про ціну (¿Cuánto cuesta…?) і про час закриття (¿A qué hora cierran?), та розповідаєш, о котрій повертаєшся додому (volver).",
+    "criteria": [
+      "Вжито щонайменше чотири різні дієслова зі зміною кореня у правильних формах.",
+      "Є принаймні одна форма nosotros або vosotros без зміни кореня.",
+      "Включено запитання про ціну та про час."
+    ]
+  }
+}

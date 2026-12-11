@@ -1,0 +1,921 @@
+{
+  "place": "Logroño, España",
+  "estimatedMinutes": 25,
+  "xpReward": 60,
+  "objectives": [
+    "Вмію відмінювати правильні дієслова на -er (comer, beber, aprender)",
+    "Вмію відмінювати правильні дієслова на -ir (vivir, escribir, abrir)",
+    "Знаю, що -er та -ir різняться лише у формах nosotros і vosotros",
+    "Розпізнаю особу за закінченням дієслова",
+    "Вживаю vivir en, comer та beber з їжею й напоями, deber + інфінітив"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслова на -er: comer, beber, aprender",
+      "notes": [
+        "Друга група правильних дієслів має інфінітив на -er. Відкидаємо -er, залишаємо основу (com-, beb-, aprend-) і додаємо закінчення: -o, -es, -e, -emos, -éis, -en.",
+        "Порівняй з групою -ar: у -er замість a скрізь стоїть e (hablas → comes, habla → come, hablamos → comemos, habláis → coméis, hablan → comen), а форма yo однакова — -o."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Закінчення",
+            "comer",
+            "beber",
+            "aprender"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-o",
+              "como",
+              "bebo",
+              "aprendo"
+            ],
+            [
+              "tú",
+              "-es",
+              "comes",
+              "bebes",
+              "aprendes"
+            ],
+            [
+              "él / ella / usted",
+              "-e",
+              "come",
+              "bebe",
+              "aprende"
+            ],
+            [
+              "nosotros / nosotras",
+              "-emos",
+              "comemos",
+              "bebemos",
+              "aprendemos"
+            ],
+            [
+              "vosotros / vosotras",
+              "-éis",
+              "coméis",
+              "bebéis",
+              "aprendéis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-en",
+              "comen",
+              "beben",
+              "aprenden"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Como en casa a las dos.",
+          "Я обідаю вдома о другій.",
+          "ко́мо ен ка́са а лас дос",
+          "ˈkomo en ˈkasa a las ˈðos"
+        ],
+        [
+          "¿Bebes agua o zumo?",
+          "Ти п’єш воду чи сік?",
+          "бе́бес а́гуа о су́мо",
+          "ˈbeβes ˈaɣwa o ˈθumo"
+        ],
+        [
+          "Aprendemos español cada día.",
+          "Ми вчимо іспанську щодня.",
+          "апренде́мос еспаньо́ль ка́да ді́а",
+          "apɾenˈdemos espaˈɲol ˈkaða ˈðia"
+        ],
+        [
+          "¿Coméis paella los domingos?",
+          "Ви їсте паелью по неділях?",
+          "коме́йс пае́я лос домі́нгос",
+          "koˈmejs paˈeʝa los doˈmiŋɡos"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "У vosotros наголос на закінчення",
+        "body": "Закінчення -éis має наголос і письмовий акцент: coméis, bebéis, aprendéis. Без акцента форма вважалася б помилкою. Для порівняння: в групі -ar було -áis."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Дієслова на -ir: vivir, escribir, abrir",
+      "notes": [
+        "Третя група має інфінітив на -ir. Закінчення майже збігаються з -er: -o, -es, -e, -imos, -ís, -en. Різниця лише у двох формах: nosotros — -imos (а не -emos) і vosotros — -ís (а не -éis).",
+        "Зверни увагу: у формі vosotros із закінченням -ís наголос падає на і, тож пишемо vivís, escribís, abrís. Це наголошений склад, а не виняток."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Закінчення",
+            "vivir",
+            "escribir",
+            "abrir"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-o",
+              "vivo",
+              "escribo",
+              "abro"
+            ],
+            [
+              "tú",
+              "-es",
+              "vives",
+              "escribes",
+              "abres"
+            ],
+            [
+              "él / ella / usted",
+              "-e",
+              "vive",
+              "escribe",
+              "abre"
+            ],
+            [
+              "nosotros / nosotras",
+              "-imos",
+              "vivimos",
+              "escribimos",
+              "abrimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "-ís",
+              "vivís",
+              "escribís",
+              "abrís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-en",
+              "viven",
+              "escriben",
+              "abren"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vivo en Logroño.",
+          "Я живу в Логроньйо.",
+          "бі́во ен логро́ньо",
+          "ˈbiβo en loˈɣɾoɲo"
+        ],
+        [
+          "Escribes un mensaje.",
+          "Ти пишеш повідомлення.",
+          "ескрі́бес ун менса́хе",
+          "esˈkɾiβes un menˈsaxe"
+        ],
+        [
+          "Abrimos la tienda a las diez.",
+          "Ми відкриваємо магазин о десятій.",
+          "абрі́мос ла тьє́нда а лас дьєс",
+          "aˈβɾimos la ˈtjenda a las ˈðjeθ"
+        ],
+        [
+          "¿Vivís en Madrid?",
+          "Ви живете в Мадриді?",
+          "біві́с ен мадрі́д",
+          "biˈβis en maˈðɾið"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не змішуй -emos та -imos",
+        "body": "Comemos (від comer), але vivimos (від vivir). Запам’ятай пару: nosotros — літера з інфінітива (e або i), vosotros — наголошений склад (-éis / -ís)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Три групи поруч: -ar, -er, -ir",
+      "notes": [
+        "Якщо поставити hablar, comer і vivir поруч, видно закономірність: закінчення змінюють «тематичну голосну» a → e → i. У формі yo всі три мають -o, у формі ellos — -an / -en / -en.",
+        "Єдині відмінності між -er та -ir: nosotros (-emos / -imos) і vosotros (-éis / -ís). Усі інші чотири форми однакові, тож їх можна вчити разом."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "-ar (hablar)",
+            "-er (comer)",
+            "-ir (vivir)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablo",
+              "como",
+              "vivo"
+            ],
+            [
+              "tú",
+              "hablas",
+              "comes",
+              "vives"
+            ],
+            [
+              "él / ella / usted",
+              "habla",
+              "come",
+              "vive"
+            ],
+            [
+              "nosotros / nosotras",
+              "hablamos",
+              "comemos",
+              "vivimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "habláis",
+              "coméis",
+              "vivís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablan",
+              "comen",
+              "viven"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hablamos, comemos y vivimos aquí.",
+          "Ми розмовляємо, їмо й живемо тут.",
+          "абла́мос, коме́мос і біві́мос акі́",
+          "aˈβlamos koˈmemos i biˈβimos aˈki"
+        ],
+        [
+          "Corren y leen cada mañana.",
+          "Вони бігають і читають щоранку.",
+          "ко́рен і ле́єн ка́да манья́на",
+          "ˈkoren i ˈleen ˈkaða maˈɲana"
+        ],
+        [
+          "Escucháis música y bebéis té.",
+          "Ви слухаєте музику й п’єте чай.",
+          "ескуча́йс му́сіка і бебе́йс те",
+          "eskuˈtʃajs ˈmusika i beˈβejs te"
+        ],
+        [
+          "Recibimos y abrimos el paquete.",
+          "Ми отримуємо й відкриваємо посилку.",
+          "ресібі́мос і абрі́мос ель паке́те",
+          "reθiˈβimos i aˈβɾimos el paˈkete"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Вчи наголос разом із закінченням",
+        "body": "Запам’ятай три форми з письмовим акцентом: -áis, -éis, -ís. Усі вони для vosotros і всі наголошені. Решта форм акцента не мають."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Нові дієслова: -er і -ir",
+      "notes": [
+        "Вісім дієслів на -er (comer, beber, aprender, leer, vender, correr, comprender, deber) і шість на -ir (vivir, escribir, abrir, recibir, subir, decidir). Усі вони правильні."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Значення",
+            "Форма yo",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "comer",
+              "їсти",
+              "como",
+              "Como fruta."
+            ],
+            [
+              "beber",
+              "пити",
+              "bebo",
+              "Bebo agua."
+            ],
+            [
+              "aprender",
+              "вчити, навчатися",
+              "aprendo",
+              "Aprendo rápido."
+            ],
+            [
+              "leer",
+              "читати",
+              "leo",
+              "Leo un libro."
+            ],
+            [
+              "vender",
+              "продавати",
+              "vendo",
+              "Vendo fruta."
+            ],
+            [
+              "correr",
+              "бігати",
+              "corro",
+              "Corro por el parque."
+            ],
+            [
+              "comprender",
+              "розуміти",
+              "comprendo",
+              "Comprendo todo."
+            ],
+            [
+              "deber",
+              "бути винним, мусити",
+              "debo",
+              "Debo estudiar."
+            ],
+            [
+              "vivir",
+              "жити",
+              "vivo",
+              "Vivo en Logroño."
+            ],
+            [
+              "escribir",
+              "писати",
+              "escribo",
+              "Escribo una carta."
+            ],
+            [
+              "abrir",
+              "відкривати",
+              "abro",
+              "Abro la puerta."
+            ],
+            [
+              "recibir",
+              "отримувати",
+              "recibo",
+              "Recibo un correo."
+            ],
+            [
+              "subir",
+              "підніматися, сідати (в транспорт)",
+              "subo",
+              "Subo al tren."
+            ],
+            [
+              "decidir",
+              "вирішувати",
+              "decido",
+              "Decido ahora."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Leo un libro en el tren.",
+          "Я читаю книжку в потязі.",
+          "ле́о ун лі́бро ен ель трен",
+          "ˈleo un ˈliβɾo en el tɾen"
+        ],
+        [
+          "Vendo fruta en el mercado.",
+          "Я продаю фрукти на ринку.",
+          "бе́ндо фру́та ен ель мерка́до",
+          "ˈbendo ˈfɾuta en el meɾˈkaðo"
+        ],
+        [
+          "Corremos por el parque.",
+          "Ми бігаємо парком.",
+          "ко́ремос пор ель па́рке",
+          "ˈkoɾemos poɾ el ˈpaɾke"
+        ],
+        [
+          "Debo estudiar más.",
+          "Мені треба більше вчитися.",
+          "де́бо естудіа́р мас",
+          "ˈdeβo estuˈðjaɾ mas"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Vivir en, comer і beber: типові поєднання",
+      "notes": [
+        "Із vivir місце вказуємо прийменником en: «Vivo en Logroño», «Vivimos en España». З comer і beber після дієслова називаємо їжу й напої: «Como tortilla», «Bebo agua». Артикль часто опускається, коли мова про їжу взагалі.",
+        "Дієслово deber з інфінітивом означає «мусити, слід»: «Debes beber más agua». Форма інфінітива після deber не змінюється, відмінюється лише deber."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Приклад",
+            "Українською"
+          ],
+          "rows": [
+            [
+              "vivir en + місце",
+              "Vivimos en una casa pequeña.",
+              "Ми живемо в маленькому будинку."
+            ],
+            [
+              "comer + їжа",
+              "Como tortilla y bebo agua.",
+              "Я їм тортилью й п’ю воду."
+            ],
+            [
+              "beber + напій",
+              "No bebo vino.",
+              "Я не п’ю вина."
+            ],
+            [
+              "deber + інфінітив",
+              "Debes beber más agua.",
+              "Тобі слід пити більше води."
+            ],
+            [
+              "leer / escribir + текст",
+              "Escribo un mensaje.",
+              "Я пишу повідомлення."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vivimos en una casa pequeña.",
+          "Ми живемо в маленькому будинку.",
+          "біві́мос ен у́на ка́са пеке́нья",
+          "biˈβimos en ˈuna ˈkasa peˈkeɲa"
+        ],
+        [
+          "Como tortilla y bebo agua.",
+          "Я їм тортилью й п’ю воду.",
+          "ко́мо торті́лья і бе́бо а́гуа",
+          "ˈkomo toɾˈtiʎa i ˈβeβo ˈaɣwa"
+        ],
+        [
+          "Debes beber más agua.",
+          "Тобі слід пити більше води.",
+          "де́бес бебе́р мас а́гуа",
+          "ˈdeβes beˈβeɾ mas ˈaɣwa"
+        ],
+        [
+          "No comemos carne.",
+          "Ми не їмо м’яса.",
+          "но коме́мос ка́рне",
+          "no koˈmemos ˈkaɾne"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Логроньйо та вулиця Лаурель",
+        "body": "Логроньйо — столиця регіону Ла-Ріоха, відомого вином. У центрі є вулиця Calle del Laurel, де в десятках барів їдять pinchos — маленькі закуски, наприклад із грибами. Іспанці зазвичай обідають о другій-третій годині дня, а вечеряють після дев’ятої."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Тренування: яка це особа?",
+      "notes": [
+        "Оскільки займенник часто опускають, закінчення — головний підказник особи. Вивчи таблицю: побачивши -es, -éis чи -imos, ти одразу знаєш, про кого йдеться. Закінчення -o завжди означає «я»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Закінчення",
+            "Особа",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "-o",
+              "yo",
+              "bebo, escribo"
+            ],
+            [
+              "-as / -es",
+              "tú",
+              "hablas, comes, vives"
+            ],
+            [
+              "-a / -e",
+              "él / ella / usted",
+              "habla, come, vive"
+            ],
+            [
+              "-amos / -emos / -imos",
+              "nosotros / nosotras",
+              "hablamos, comemos, vivimos"
+            ],
+            [
+              "-áis / -éis / -ís",
+              "vosotros / vosotras",
+              "habláis, coméis, vivís"
+            ],
+            [
+              "-an / -en",
+              "ellos / ellas / ustedes",
+              "hablan, comen, viven"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Bebes mucha agua.",
+          "Ти п’єш багато води. (tú)",
+          "бе́бес му́ча а́гуа",
+          "ˈbeβes ˈmutʃa ˈaɣwa"
+        ],
+        [
+          "Reciben cartas cada semana.",
+          "Вони отримують листи щотижня. (ellos)",
+          "ресі́бен ка́ртас ка́да сема́на",
+          "reˈθiβen ˈkaɾtas ˈkaða seˈmana"
+        ],
+        [
+          "Subís por la escalera.",
+          "Ви підіймаєтесь сходами. (vosotros)",
+          "субі́с пор ла ескале́ра",
+          "suˈβis poɾ la eskaˈleɾa"
+        ],
+        [
+          "Comprendemos todo.",
+          "Ми розуміємо все. (nosotros)",
+          "компренде́мос то́до",
+          "kompɾenˈdemos ˈtoðo"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Прочитай закінчення з кінця",
+        "body": "Спершу дивись на останні літери: -n → ellos, -mos → nosotros, -áis / -éis / -ís → vosotros, інше -s → tú, -o → yo, а -a або -e наприкінці — це він, вона чи usted."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: пінчос на вулиці Лаурель",
+      "notes": [
+        "Лена та Марко мандрують Іспанією й заходять до бару в Логроньйо. Знайди в діалозі дієслова на -er та -ir і визнач особу за закінченням."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas noches! ¿Qué queréis comer?",
+          "translation": "Добрий вечір! Що ви хочете з’їсти?"
+        },
+        {
+          "speaker": "Lena",
+          "target": "Yo como un pincho de champiñones. ¿Tú qué comes, Marco?",
+          "translation": "Я їм пінчо з печерицями. А ти що їси, Марко?",
+          "note": "como / comes — форми yo та tú"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Yo como una tortilla y bebo vino de La Rioja.",
+          "translation": "Я їм тортилью й п’ю вино з Ла-Ріохи."
+        },
+        {
+          "speaker": "Lena",
+          "target": "Yo no bebo vino. Bebo agua.",
+          "translation": "Я не п’ю вина. Я п’ю воду."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¿Vivís aquí, en Logroño?",
+          "translation": "Ви тут живете, в Логроньйо?",
+          "note": "vivís — vosotros, -ís"
+        },
+        {
+          "speaker": "Marco",
+          "target": "No, vivimos en Valencia, pero escribimos un blog sobre tapas.",
+          "translation": "Ні, ми живемо у Валенсії, але пишемо блог про тапас.",
+          "note": "vivimos / escribimos — -imos"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Qué bien! Aquí abrimos hasta tarde y todos comen en la calle.",
+          "translation": "Чудово! Тут ми відчинені допізна, і всі їдять на вулиці.",
+          "note": "abrimos (nosotros) — comen (ellos)"
+        },
+        {
+          "speaker": "Lena",
+          "target": "Perfecto. Entonces debemos comer mucho.",
+          "translation": "Чудово. Тоді нам слід багато їсти.",
+          "note": "debemos + інфінітив"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "comer",
+      "beber",
+      "aprender",
+      "leer",
+      "vender",
+      "correr",
+      "comprender",
+      "deber",
+      "vivir",
+      "escribir",
+      "abrir",
+      "recibir",
+      "subir",
+      "decidir",
+      "el pincho",
+      "la tortilla"
+    ],
+    "translations": [
+      {
+        "prompt": "Ми їмо вдома.",
+        "solution": "Comemos en casa."
+      },
+      {
+        "prompt": "Ти п’єш воду?",
+        "solution": "¿Bebes agua?"
+      },
+      {
+        "prompt": "Вона живе в Логроньйо.",
+        "solution": "Vive en Logroño."
+      },
+      {
+        "prompt": "Ви (друзі) пишете листа.",
+        "solution": "Escribís una carta."
+      },
+      {
+        "prompt": "Вони відкривають магазин о десятій.",
+        "solution": "Abren la tienda a las diez."
+      },
+      {
+        "prompt": "Я читаю книжку.",
+        "solution": "Leo un libro."
+      },
+      {
+        "prompt": "Ми живемо в Іспанії.",
+        "solution": "Vivimos en España."
+      },
+      {
+        "prompt": "Ти повинен вчитися.",
+        "solution": "Debes estudiar."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ paella los domingos. (comer)",
+        "solution": "como"
+      },
+      {
+        "prompt": "Tú ___ mucha agua. (beber)",
+        "solution": "bebes"
+      },
+      {
+        "prompt": "Nosotros ___ en Logroño. (vivir)",
+        "solution": "vivimos"
+      },
+      {
+        "prompt": "¿Vosotros ___ cartas? (recibir)",
+        "solution": "recibís"
+      },
+      {
+        "prompt": "Ellos ___ por el parque. (correr)",
+        "solution": "corren"
+      },
+      {
+        "prompt": "Ana ___ un libro. (leer)",
+        "solution": "lee"
+      },
+      {
+        "prompt": "Nosotros ___ español. (aprender)",
+        "solution": "aprendemos"
+      },
+      {
+        "prompt": "Vosotros ___ la puerta. (abrir)",
+        "solution": "abrís"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Закінчення -er та -ir",
+      "items": [
+        {
+          "term": "-er: -o, -es, -e",
+          "meaning": "como, comes, come"
+        },
+        {
+          "term": "-er: -emos, -éis, -en",
+          "meaning": "comemos, coméis, comen"
+        },
+        {
+          "term": "-ir: -o, -es, -e",
+          "meaning": "vivo, vives, vive"
+        },
+        {
+          "term": "-ir: -imos, -ís, -en",
+          "meaning": "vivimos, vivís, viven"
+        },
+        {
+          "term": "-er / -ir відрізняються",
+          "meaning": "лише у nosotros та vosotros"
+        },
+        {
+          "term": "-áis / -éis / -ís",
+          "meaning": "vosotros, завжди з акцентом"
+        },
+        {
+          "term": "vivir en + місце",
+          "meaning": "жити в..."
+        },
+        {
+          "term": "deber + інфінітив",
+          "meaning": "слід, мусити"
+        }
+      ]
+    },
+    {
+      "title": "Дієслова -er та -ir",
+      "items": [
+        {
+          "term": "comer",
+          "meaning": "їсти"
+        },
+        {
+          "term": "beber",
+          "meaning": "пити"
+        },
+        {
+          "term": "aprender",
+          "meaning": "вчити"
+        },
+        {
+          "term": "leer",
+          "meaning": "читати"
+        },
+        {
+          "term": "vender",
+          "meaning": "продавати"
+        },
+        {
+          "term": "correr",
+          "meaning": "бігати"
+        },
+        {
+          "term": "comprender",
+          "meaning": "розуміти"
+        },
+        {
+          "term": "deber",
+          "meaning": "мусити"
+        },
+        {
+          "term": "vivir",
+          "meaning": "жити"
+        },
+        {
+          "term": "escribir",
+          "meaning": "писати"
+        },
+        {
+          "term": "abrir",
+          "meaning": "відкривати"
+        },
+        {
+          "term": "recibir",
+          "meaning": "отримувати"
+        },
+        {
+          "term": "subir",
+          "meaning": "підніматися"
+        },
+        {
+          "term": "decidir",
+          "meaning": "вирішувати"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка форма nosotros від vivir?",
+      "options": [
+        "vivemos",
+        "vivimos",
+        "viven",
+        "vivís"
+      ],
+      "answer": 1,
+      "why": "У дієсловах на -ir для nosotros закінчення -imos."
+    },
+    {
+      "prompt": "Яка форма vosotros від comer?",
+      "options": [
+        "coméis",
+        "comís",
+        "comen",
+        "comemos"
+      ],
+      "answer": 0,
+      "why": "У -er для vosotros закінчення -éis."
+    },
+    {
+      "prompt": "Чим відрізняються -er та -ir у теперішньому часі?",
+      "options": [
+        "У всіх формах",
+        "Лише у nosotros та vosotros",
+        "Лише у yo",
+        "Лише у ellos"
+      ],
+      "answer": 1,
+      "why": "Різниця тільки в -emos/-imos та -éis/-ís."
+    },
+    {
+      "prompt": "Яка форма ellos від beber?",
+      "options": [
+        "bebe",
+        "bebes",
+        "beben",
+        "bebemos"
+      ],
+      "answer": 2,
+      "why": "Ellos → -en: beben."
+    },
+    {
+      "prompt": "Яку особу показує форма «escribís»?",
+      "options": [
+        "tú",
+        "ellos",
+        "nosotros",
+        "vosotros"
+      ],
+      "answer": 3,
+      "why": "Закінчення -ís означає vosotros."
+    },
+    {
+      "prompt": "Що означає «Debo estudiar»?",
+      "options": [
+        "Мені слід вчитися",
+        "Я хочу вчитися",
+        "Я вчуся",
+        "Я не вчуся"
+      ],
+      "answer": 0,
+      "why": "Deber + інфінітив — «мушу, слід»."
+    },
+    {
+      "prompt": "Як сказати «Я живу в Логроньйо»?",
+      "options": [
+        "Vivo a Logroño",
+        "Vivo de Logroño",
+        "Vivo en Logroño"
+      ],
+      "answer": 2,
+      "why": "З vivir місце вводить прийменник en."
+    },
+    {
+      "prompt": "Яка форма tú від leer?",
+      "options": [
+        "lés",
+        "lees",
+        "leo"
+      ],
+      "answer": 1,
+      "why": "Tú → -es: lees."
+    },
+    {
+      "prompt": "Яке закінчення вказує на tú в дієсловах на -ir?",
+      "options": [
+        "-as",
+        "-es",
+        "-e"
+      ],
+      "answer": 1,
+      "why": "Tú в -er та -ir має -es: vives, comes."
+    }
+  ],
+  "mission": {
+    "title": "Мій день за столом і за книжкою",
+    "prompt": "Напиши 5–6 речень про себе та родину чи друзів: що ви їсте й п’єте, де живете, що читаєте чи пишете. Використай щонайменше чотири різні дієслова на -er та -ir.",
+    "criteria": [
+      "Вжито по два різні дієслова на -er та на -ir у правильних формах.",
+      "Є хоча б одна форма множини (nosotros або ellos) і правильне закінчення -imos чи -emos.",
+      "Місце проживання виражено через vivir en, їжа й напої без помилок у закінченнях."
+    ]
+  }
+}

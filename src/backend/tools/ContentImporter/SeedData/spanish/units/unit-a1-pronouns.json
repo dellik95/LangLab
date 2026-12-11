@@ -1,0 +1,751 @@
+{
+  "place": "Salamanca, España",
+  "estimatedMinutes": 22,
+  "xpReward": 55,
+  "objectives": [
+    "Вмію назвати всі шість особових займенників іспанською",
+    "Вмію обирати між tú та usted залежно від ситуації",
+    "Розрізняю vosotros (Іспанія) та ustedes (Америка)",
+    "Розумію, чому займенник зазвичай опускають і коли він потрібен",
+    "Вмію обирати рід множини: nosotros/nosotras, ellos/ellas"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Шість осіб: від yo до ellos",
+      "notes": [
+        "Особових займенників в іспанській мові шість: три в однині та три в множині. Кожному відповідає окрема форма дієслова, тому займенник — це «ярлик» особи: yo (я), tú (ти), él / ella / usted (він / вона / Ви), nosotros (ми), vosotros (ви), ellos / ellas / ustedes (вони / Ви у множині).",
+        "У трьох займенників є жіночий варіант: nosotras, vosotras, ellas. Для однини рід видно з самого слова: él — чоловік, ella — жінка. Слово usted — ввічливе «Ви» до однієї людини, і воно не має роду."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник",
+            "Українською",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "1-ша одн.",
+              "yo",
+              "я",
+              "Yo soy Ana."
+            ],
+            [
+              "2-га одн.",
+              "tú",
+              "ти",
+              "Tú eres ucraniano."
+            ],
+            [
+              "3-тя одн.",
+              "él / ella / usted",
+              "він / вона / Ви (ввічливо)",
+              "Ella es profesora."
+            ],
+            [
+              "1-ша мн.",
+              "nosotros / nosotras",
+              "ми",
+              "Nosotros somos amigos."
+            ],
+            [
+              "2-га мн.",
+              "vosotros / vosotras",
+              "ви (до друзів, Іспанія)",
+              "Vosotras sois estudiantes."
+            ],
+            [
+              "3-тя мн.",
+              "ellos / ellas / ustedes",
+              "вони / Ви (мн., ввічливо)",
+              "Ellos son de Madrid."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Yo soy Ana.",
+          "Я Ана.",
+          "йо сой а́на",
+          "ʝo soj ˈana"
+        ],
+        [
+          "Tú eres ucraniano.",
+          "Ти українець.",
+          "ту е́рес украні́яно",
+          "tu ˈeɾes ukɾaˈnjano"
+        ],
+        [
+          "Nosotras somos amigas.",
+          "Ми (дівчата) подруги.",
+          "носо́трас со́мос амі́гас",
+          "noˈsotɾas ˈsomos aˈmiɣas"
+        ],
+        [
+          "Ellos son estudiantes.",
+          "Вони студенти.",
+          "е́йос сон естудіа́нтес",
+          "ˈeʝos son estuˈðjantes"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Usted — це «він/вона» за формою",
+        "body": "Хоча usted перекладається як «Ви», дієслово після нього стоїть у формі 3-ї особи однини, так само як після él / ella: «Ella es amable» і «Usted es amable» мають однакове es. Те саме з ustedes та ellos / ellas."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Tú чи usted: на «ти» чи на «Ви»",
+      "notes": [
+        "Українське «ти / Ви» має точний відповідник: tú — неформальне звернення, usted — ввічливе. Tú вживають до друзів, родичів, однокурсників, дітей, а в Іспанії — часто й до ровесників, яких бачиш уперше.",
+        "Usted обирають для незнайомих дорослих, літніх людей, клієнтів, лікарів, викладачів, офіціантів у пафосному закладі. Якщо сумніваєшся — почни з usted: ввічливість ніколи не образить."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Звернення",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "Друг, однокурсник, ровесник",
+              "tú",
+              "¿Eres de Salamanca?"
+            ],
+            [
+              "Родина, діти",
+              "tú",
+              "¿Eres estudiante?"
+            ],
+            [
+              "Незнайомий дорослий",
+              "usted",
+              "¿Es usted de Salamanca?"
+            ],
+            [
+              "Лікар, викладач, клієнт",
+              "usted",
+              "¿Es usted el señor López?"
+            ],
+            [
+              "Літня людина",
+              "usted",
+              "Usted es muy amable."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Eres estudiante?",
+          "Ти студент(ка)?",
+          "е́рес естудіа́нте",
+          "ˈeɾes estuˈðjante"
+        ],
+        [
+          "¿Es usted el señor López?",
+          "Ви пан Лопес?",
+          "ес усте́д ель сеньо́р ло́пес",
+          "es usˈteð el seˈɲoɾ ˈlopeθ"
+        ],
+        [
+          "Usted es muy amable.",
+          "Ви дуже люб’язні.",
+          "усте́д ес муй ама́бле",
+          "usˈteð es muj aˈmaβle"
+        ],
+        [
+          "¿Hablas español?",
+          "Ти говориш іспанською?",
+          "а́блас еспаньо́ль",
+          "ˈaβlas espaˈɲol"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Саламанка: університетське місто на «ти»",
+        "body": "У Саламанці, де навчаються тисячі студентів, молодь одразу переходить на tú — навіть із викладачами може бути неформально. Але в магазині, в банку чи з літнім сусідом усе одно звучить usted. Слово «Ви» іспанською коротке, тож його легко вжити."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Vosotros чи ustedes: «ви» в Іспанії та Америці",
+      "notes": [
+        "В Іспанії множина від tú — це vosotros / vosotras: «Vosotros sois amigos». Множина від usted — ustedes: «Ustedes son profesores» (ввічливо). Тобто в Іспанії розрізняють неформальне та ввічливе «ви».",
+        "У Латинській Америці форми vosotros немає: до друзів і до незнайомців однаково кажуть ustedes. Тому в курсі ми вчимо обидві форми: vosotros — для Іспанії, ustedes — для розуміння американців та для ввічливої мови."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Кому кажемо «ви»",
+            "Іспанія",
+            "Латинська Америка"
+          ],
+          "rows": [
+            [
+              "Кілька друзів",
+              "vosotros / vosotras",
+              "ustedes"
+            ],
+            [
+              "Кілька незнайомців",
+              "ustedes",
+              "ustedes"
+            ],
+            [
+              "Одному другові",
+              "tú",
+              "tú (в Аргентині — vos)"
+            ],
+            [
+              "Одному незнайомцю",
+              "usted",
+              "usted"
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Склад групи",
+            "Ми",
+            "Ви (Іспанія)",
+            "Вони"
+          ],
+          "rows": [
+            [
+              "Тільки чоловіки",
+              "nosotros",
+              "vosotros",
+              "ellos"
+            ],
+            [
+              "Тільки жінки",
+              "nosotras",
+              "vosotras",
+              "ellas"
+            ],
+            [
+              "Змішана група",
+              "nosotros",
+              "vosotros",
+              "ellos"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vosotros sois de Madrid.",
+          "Ви (друзі) з Мадрида.",
+          "босо́трос сойс де мадрі́д",
+          "boˈsotɾos sojs de maˈðɾið"
+        ],
+        [
+          "Ustedes son de México.",
+          "Ви (ввічливо) з Мексики.",
+          "усте́дес сон де ме́хіко",
+          "usˈteðes son de ˈmexiko"
+        ],
+        [
+          "Ellas son profesoras.",
+          "Вони (жінки) викладачки.",
+          "е́йяс сон професо́рас",
+          "ˈeʝas son pɾofeˈsoɾas"
+        ],
+        [
+          "Ellos son Ana y Pablo.",
+          "Це Ана і Пабло (вони).",
+          "е́йос сон а́на і па́бло",
+          "ˈeʝos son ˈana i ˈpaβlo"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Один хлопець змінює рід усієї групи",
+        "body": "Якщо в групі є хоч один чоловік, вживаємо чоловічий рід: десять дівчат і один хлопець — це ellos, nosotros, vosotros. Жіночі форми nosotras, vosotras, ellas — тільки коли в групі самі жінки."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Чому займенник зазвичай «зникає»",
+      "notes": [
+        "Закінчення іспанського дієслова вже показує особу: soy — це точно «я», somos — «ми». Тому «Soy Ana» звучить природніше, ніж «Yo soy Ana». Українською ми теж іноді кажемо «Працюю в банку», але займенник «я» там вживається набагато частіше, ніж yo в іспанській.",
+        "Займенник повертається, коли він потрібен для змісту: для контрасту («я — а не він»), для уточнення, коли форма не показує, про кого мова (él / ella / usted мають однакову форму), у відповіді на питання «Хто?» та для наголосу."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Займенник",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "Звичайне речення",
+              "не потрібен",
+              "Soy de Salamanca."
+            ],
+            [
+              "Контраст «я — вона»",
+              "потрібен",
+              "Yo soy Ana, ella es María."
+            ],
+            [
+              "Не зрозуміло, хто саме",
+              "потрібен",
+              "Él es médico y ella es profesora."
+            ],
+            [
+              "Відповідь на «Хто?»",
+              "потрібен",
+              "¿Quién es? — Soy yo."
+            ],
+            [
+              "Протиставлення груп",
+              "потрібен",
+              "Ellos trabajan, pero nosotros estudiamos."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy de Salamanca.",
+          "Я із Саламанки.",
+          "сой де саламáнка",
+          "soj de salaˈmaŋka"
+        ],
+        [
+          "Yo soy Ana, ella es María.",
+          "Я Ана, а вона — Марія.",
+          "йо сой а́на, е́йя ес марі́я",
+          "ʝo soj ˈana ˈeʝa es maˈɾia"
+        ],
+        [
+          "¿Eres tú, Pablo?",
+          "Це ти, Пабло?",
+          "е́рес ту, па́бло",
+          "ˈeɾes tu ˈpaβlo"
+        ],
+        [
+          "Ellos trabajan, pero nosotros estudiamos.",
+          "Вони працюють, а ми вчимося.",
+          "е́йос траба́хан, пе́ро носо́трос естуді́амос",
+          "ˈeʝos tɾaˈβaxan ˈpeɾo noˈsotɾos estuˈðjamos"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не копіюй «я» з української",
+        "body": "Фраза «Yo hablo español, yo vivo en Kiev, yo trabajo...» звучить по-іноземному й навіть трохи самовпевнено. Починай із дієслова, а займенник залишай для контрасту. Виняток — ввічливе usted: його вживають частіше, щоб прозвучати чемно."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Порівняння з українською: чого бракує",
+      "notes": [
+        "Українські «я, ти, він, вона, ми, ви, вони» мають усі іспанські відповідники. Але українського «воно» (середнього роду) в іспанській немає: безособові речення просто опускають підмет — «Es tarde» (Пізно), «Es interesante» (Це цікаво).",
+        "Окрім того, наше «ви» має два значення (багато людей або одна людина з повагою), а іспанська розрізняє usted (одна людина), ustedes та vosotros (багато людей)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Українською",
+            "Іспанською",
+            "Зауваження"
+          ],
+          "rows": [
+            [
+              "я",
+              "yo",
+              "часто опускають"
+            ],
+            [
+              "ти",
+              "tú",
+              "друзі, родина"
+            ],
+            [
+              "він / вона",
+              "él / ella",
+              "рід видно зі слова"
+            ],
+            [
+              "Ви (одна людина)",
+              "usted",
+              "ввічливо, дієслово як для él / ella"
+            ],
+            [
+              "ми",
+              "nosotros / nosotras",
+              "рід за складом групи"
+            ],
+            [
+              "ви (друзі)",
+              "vosotros / vosotras",
+              "тільки Іспанія"
+            ],
+            [
+              "вони / Ви (мн.)",
+              "ellos / ellas / ustedes",
+              "рід за складом групи"
+            ],
+            [
+              "воно",
+              "—",
+              "підмет не вживають: Es tarde."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Es tarde.",
+          "Пізно.",
+          "ес та́рде",
+          "es ˈtaɾde"
+        ],
+        [
+          "Es interesante.",
+          "Це цікаво.",
+          "ес інтереса́нте",
+          "es inteɾeˈsante"
+        ],
+        [
+          "Somos cuatro.",
+          "Нас четверо.",
+          "со́мос куа́тро",
+          "ˈsomos ˈkwatɾo"
+        ],
+        [
+          "Son las tres.",
+          "Третя година.",
+          "сон лас трес",
+          "son las tɾes"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: перший день у Саламанці",
+      "notes": [
+        "Українські студенти знайомляться в університеті. Прислухайся, де займенники потрібні для контрасту, а де їх немає зовсім."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Hola! Yo soy Marta, soy de Salamanca. ¿Y vosotros?",
+          "translation": "Привіт! Я Марта, я із Саламанки. А ви?",
+          "note": "Yo — для контрасту, soy — без займенника"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Yo soy Taras y ella es Olena. Somos de Ucrania.",
+          "translation": "Я Тарас, а вона — Олена. Ми з України.",
+          "note": "Yo / ella — протиставлення"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Encantada! Y él es Diego. Diego, ellos son Taras y Olena.",
+          "translation": "Дуже приємно! А це Дієго. Дієго, це Тарас і Олена.",
+          "note": "Encantada — жіночий рід, бо говорить жінка"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Encantado. ¿Vosotros habláis español?",
+          "translation": "Приємно. Ви говорите іспанською?",
+          "note": "vosotros — кілька друзів в Іспанії"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, hablamos un poco. ¿Y tú, hablas ucraniano?",
+          "translation": "Так, трохи говоримо. А ти говориш українською?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "No, pero hablo inglés. Perdone, ¿usted es la profesora de español?",
+          "translation": "Ні, але я говорю англійською. Вибачте, Ви викладачка іспанської?",
+          "note": "перехід на usted до дорослої незнайомки"
+        },
+        {
+          "speaker": "Profesora",
+          "target": "Sí, soy yo. ¿Ustedes son los estudiantes nuevos?",
+          "translation": "Так, це я. Ви нові студенти?",
+          "note": "ustedes — ввічливо до кількох людей"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Sí, somos nuevos. Ella y yo somos estudiantes de Erasmus.",
+          "translation": "Так, ми нові. Ми з нею — студенти за програмою Erasmus."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "yo",
+      "tú",
+      "él",
+      "ella",
+      "usted",
+      "nosotros",
+      "nosotras",
+      "vosotros",
+      "vosotras",
+      "ellos",
+      "ellas",
+      "ustedes",
+      "también",
+      "pero",
+      "encantado / encantada",
+      "nuevo"
+    ],
+    "translations": [
+      {
+        "prompt": "Я — Ана.",
+        "solution": "Yo soy Ana."
+      },
+      {
+        "prompt": "Ти з України? (неформально)",
+        "solution": "¿Eres de Ucrania?"
+      },
+      {
+        "prompt": "Ви, пане, з Мадрида? (ввічливо)",
+        "solution": "¿Es usted de Madrid?"
+      },
+      {
+        "prompt": "Ми (дівчата) — студентки.",
+        "solution": "Nosotras somos estudiantes."
+      },
+      {
+        "prompt": "Вони (хлопці й дівчата) з Іспанії.",
+        "solution": "Ellos son de España."
+      },
+      {
+        "prompt": "Він із Севільї, а вона з Мадрида.",
+        "solution": "Él es de Sevilla y ella es de Madrid."
+      },
+      {
+        "prompt": "Ви (друзі) говорите іспанською?",
+        "solution": "¿Vosotros habláis español?"
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "___ soy Ana y ella es María. (я — для контрасту)",
+        "solution": "Yo"
+      },
+      {
+        "prompt": "¿___ eres de Salamanca? (ти, неформально)",
+        "solution": "Tú"
+      },
+      {
+        "prompt": "Ana y Pablo: ___ son amigos. (вони, змішана група)",
+        "solution": "ellos"
+      },
+      {
+        "prompt": "¿___ es el profesor López? (Ви, ввічливо до однієї людини)",
+        "solution": "Usted"
+      },
+      {
+        "prompt": "Marta y yo somos dos chicas: ___ somos amigas. (ми, жіночий рід)",
+        "solution": "nosotras"
+      },
+      {
+        "prompt": "Pablo y tú, ¿___ sois de Madrid? (ви, друзі, Іспанія)",
+        "solution": "vosotros"
+      },
+      {
+        "prompt": "___ son de México. (Ви, ввічливо до кількох людей)",
+        "solution": "Ustedes"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Особові займенники",
+      "items": [
+        {
+          "term": "yo",
+          "meaning": "я"
+        },
+        {
+          "term": "tú",
+          "meaning": "ти (неформально)"
+        },
+        {
+          "term": "él / ella",
+          "meaning": "він / вона"
+        },
+        {
+          "term": "usted",
+          "meaning": "Ви (ввічливо, одна людина)"
+        },
+        {
+          "term": "nosotros / nosotras",
+          "meaning": "ми (чол. або змішана / жін.)"
+        },
+        {
+          "term": "vosotros / vosotras",
+          "meaning": "ви (друзі, Іспанія)"
+        },
+        {
+          "term": "ellos / ellas",
+          "meaning": "вони (чол. або змішана / жін.)"
+        },
+        {
+          "term": "ustedes",
+          "meaning": "Ви (мн., ввічливо) / ви (Америка)"
+        }
+      ]
+    },
+    {
+      "title": "Корисні слова",
+      "items": [
+        {
+          "term": "también",
+          "meaning": "також"
+        },
+        {
+          "term": "pero",
+          "meaning": "але"
+        },
+        {
+          "term": "encantado / encantada",
+          "meaning": "приємно познайомитися"
+        },
+        {
+          "term": "nuevo / nueva",
+          "meaning": "новий / нова"
+        },
+        {
+          "term": "un poco",
+          "meaning": "трохи"
+        },
+        {
+          "term": "Perdone",
+          "meaning": "вибачте (ввічливо)"
+        },
+        {
+          "term": "¿Quién es?",
+          "meaning": "Хто це?"
+        },
+        {
+          "term": "Soy yo.",
+          "meaning": "Це я."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який займенник Іспанії для неформального «ви» до кількох друзів?",
+      "options": [
+        "ustedes",
+        "vosotros",
+        "ellos",
+        "nosotros"
+      ],
+      "answer": 1,
+      "why": "У Іспанії неформальна множина — vosotros / vosotras; ustedes — ввічливо або в Америці."
+    },
+    {
+      "prompt": "Як звернутися до незнайомого літнього пана?",
+      "options": [
+        "tú",
+        "vosotros",
+        "usted"
+      ],
+      "answer": 2,
+      "why": "Для ввічливого звернення до однієї людини вживаємо usted."
+    },
+    {
+      "prompt": "Чому у фразі «Hablo español» немає yo?",
+      "options": [
+        "Це помилка",
+        "Закінчення -o вже показує, що це «я»",
+        "Yo пишуть тільки в листах",
+        "Займенник завжди зайвий"
+      ],
+      "answer": 1,
+      "why": "Закінчення дієслова вказує на особу, тому займенник можна опустити."
+    },
+    {
+      "prompt": "Як сказати «вони» про двох дівчат і одного хлопця?",
+      "options": [
+        "ellos",
+        "ellas",
+        "ella",
+        "ustedes"
+      ],
+      "answer": 0,
+      "why": "У змішаній групі вживається чоловічий рід: ellos."
+    },
+    {
+      "prompt": "Коли займенник yo справді потрібен?",
+      "options": [
+        "Ніколи",
+        "У кожному реченні",
+        "Для контрасту: Yo soy Ana, ella es María",
+        "Лише в питаннях"
+      ],
+      "answer": 2,
+      "why": "Займенник додають, коли протиставляють осіб або уточнюють, про кого мова."
+    },
+    {
+      "prompt": "Яка форма дієслова вживається після usted?",
+      "options": [
+        "як після yo",
+        "як після tú",
+        "як після ellos",
+        "як після él / ella"
+      ],
+      "answer": 3,
+      "why": "Usted має форму 3-ї особи однини: Usted es, Ella es."
+    },
+    {
+      "prompt": "Який займенник можна вжити в Мексиці до двох друзів?",
+      "options": [
+        "ustedes",
+        "vosotros",
+        "tú"
+      ],
+      "answer": 0,
+      "why": "У Латинській Америці vosotros не вживають: кажуть ustedes."
+    },
+    {
+      "prompt": "Як сказати «ми» про групу чоловіків?",
+      "options": [
+        "nosotras",
+        "nosotros",
+        "vosotros"
+      ],
+      "answer": 1,
+      "why": "Nosotros — чоловічий або змішаний рід, nosotras — лише жінки."
+    },
+    {
+      "prompt": "До кого звернене питання «¿Sois de Madrid?»",
+      "options": [
+        "до одного друга",
+        "до одного незнайомого пана",
+        "до кількох друзів"
+      ],
+      "answer": 2,
+      "why": "Sois — форма vosotros, тобто до кількох друзів в Іспанії."
+    }
+  ],
+  "mission": {
+    "title": "Представ трьох людей",
+    "prompt": "Напиши 5–6 коротких речень: представ себе, свого друга (él / ella) та двох друзів разом (ellos / ellas). Використай займенник хоча б у двох реченнях для контрасту, а в решті опусти його.",
+    "criteria": [
+      "Є форми yo, él/ella і ellos/ellas у правильному роді, дієслово ser узгоджене з особою.",
+      "Займенник вжито лише для контрасту чи уточнення, у решті речень його опущено.",
+      "Додано одне ввічливе звернення з usted та одне з tú."
+    ]
+  }
+}

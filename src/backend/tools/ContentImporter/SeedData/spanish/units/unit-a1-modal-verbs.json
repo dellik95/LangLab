@@ -1,0 +1,803 @@
+{
+  "place": "Valencia, España",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Вмію говорити «хочу, можу, мушу» з querer, poder, deber, tener que + інфінітив",
+    "Вмію казати про плани й уміння: voy a + інфінітив, sé + інфінітив",
+    "Вмію ввічливо просити: ¿Puede repetir, por favor? Quería…",
+    "Вмію питати й розуміти дозволи та заборони: Se puede… / No se puede…",
+    "Правильно ставлю заперечення no перед дієсловом"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Querer, poder, deber + інфінітив",
+      "notes": [
+        "Схема дуже проста: відмінюємо перше дієслово, а друге залишаємо в інфінітиві. Quiero comer — «Я хочу їсти», Puedo venir — «Я можу прийти», Debes descansar — «Тобі слід відпочити».",
+        "Querer (e→ie) та poder (o→ue) змінюють корінь у всіх формах, крім nosotros і vosotros. Deber — правильне дієслово: debo, debes, debe, debemos, debéis, deben. Deber передає мораль або обов’язок («слід»), а не примус."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "querer (хотіти)",
+            "poder (могти)",
+            "deber (слід)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "quiero",
+              "puedo",
+              "debo"
+            ],
+            [
+              "tú",
+              "quieres",
+              "puedes",
+              "debes"
+            ],
+            [
+              "él / ella / usted",
+              "quiere",
+              "puede",
+              "debe"
+            ],
+            [
+              "nosotros / -as",
+              "queremos",
+              "podemos",
+              "debemos"
+            ],
+            [
+              "vosotros / -as",
+              "queréis",
+              "podéis",
+              "debéis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "quieren",
+              "pueden",
+              "deben"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Без прийменника!",
+        "body": "Українською ми кажемо «хочу поїсти», а іспанською після querer, poder, deber прийменника немає зовсім: Quiero comer, а не «Quiero a comer». Прийменники з’являються лише в tener que, ir a."
+      },
+      "examples": [
+        [
+          "Quiero aprender español.",
+          "Я хочу вивчити іспанську.",
+          "кйе́ро апренде́р еспаньо́л",
+          "ˈkjeɾo apɾenˈdeɾ espaˈɲol"
+        ],
+        [
+          "¿Puedes venir mañana?",
+          "Ти можеш прийти завтра?",
+          "пуе́дес бені́р маньа́на",
+          "ˈpwedes beˈniɾ maˈɲana"
+        ],
+        [
+          "Debemos llegar a las nueve.",
+          "Нам слід прибути о дев’ятій.",
+          "дебе́мос йеґа́р а лас нуе́бе",
+          "deˈβemos ʎeˈɣaɾ a las ˈnweβe"
+        ],
+        [
+          "Mis amigos quieren ir a la playa.",
+          "Мої друзі хочуть піти на пляж.",
+          "міс амі́ґос кйе́рен ір а ла пла́я",
+          "mis aˈmiɣos ˈkjeɾen iɾ a la ˈplaʝa"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Tener que, hay que, necesitar, ir a, saber, preferir",
+      "notes": [
+        "Tener que + інфінітив — особистий обов’язок: Tengo que trabajar. Hay que + інфінітив — безособове «треба, потрібно» (для всіх): Hay que reservar mesa. Necesitar + інфінітив — «мені потрібно»: Necesito descansar.",
+        "Ir a + інфінітив — найближчі плани (як «збираюся»): Voy a comer. Saber + інфінітив — «вміти»: Sé nadar. Preferir (e→ie) — «віддавати перевагу»: Prefiero caminar."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Значення",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "tener que + inf.",
+              "мусити (особисто)",
+              "Tengo que estudiar."
+            ],
+            [
+              "hay que + inf.",
+              "треба (взагалі)",
+              "Hay que llegar pronto."
+            ],
+            [
+              "necesitar + inf.",
+              "потрібно",
+              "Necesito comprar pan."
+            ],
+            [
+              "ir a + inf.",
+              "збиратися, план",
+              "Voy a cenar fuera."
+            ],
+            [
+              "saber + inf.",
+              "уміти",
+              "Sabe cocinar muy bien."
+            ],
+            [
+              "preferir + inf.",
+              "волів би, віддаю перевагу",
+              "Prefiero ir en tren."
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Особа",
+            "tener que",
+            "ir a",
+            "preferir"
+          ],
+          "rows": [
+            [
+              "yo",
+              "tengo que",
+              "voy a",
+              "prefiero"
+            ],
+            [
+              "tú",
+              "tienes que",
+              "vas a",
+              "prefieres"
+            ],
+            [
+              "él / ella / usted",
+              "tiene que",
+              "va a",
+              "prefiere"
+            ],
+            [
+              "nosotros / -as",
+              "tenemos que",
+              "vamos a",
+              "preferimos"
+            ],
+            [
+              "vosotros / -as",
+              "tenéis que",
+              "vais a",
+              "preferís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "tienen que",
+              "van a",
+              "prefieren"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Hay que не змінюється",
+        "body": "Конструкція hay que має лише одну форму — ніяких yo, tú, nosotros. Вона говорить про загальну потребу: Hay que pagar en caja — «Треба платити в касі»."
+      },
+      "examples": [
+        [
+          "Tengo que trabajar hasta las seis.",
+          "Я мушу працювати до шостої.",
+          "те́нґо ке трабаха́р а́ста лас сейс",
+          "ˈteŋɡo ke tɾaβaˈxaɾ ˈasta las ˈsejs"
+        ],
+        [
+          "Hay que reservar mesa.",
+          "Треба забронювати столик.",
+          "ай ке ресерва́р ме́са",
+          "aj ke reseɾˈβaɾ ˈmesa"
+        ],
+        [
+          "Voy a visitar el museo mañana.",
+          "Я збираюся завтра відвідати музей.",
+          "бой а бісіта́р ел музе́о маньа́на",
+          "ˈboj a bisiˈtaɾ el muˈseo maˈɲana"
+        ],
+        [
+          "Sabemos hablar un poco de inglés.",
+          "Ми вміємо трохи говорити англійською.",
+          "сабе́мос абла́р ун по́ко де інґле́с",
+          "saˈβemos aˈβlaɾ un ˈpoko de iŋˈɡles"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Ввічливі прохання: ¿Puedes…? ¿Puede…? Quería…",
+      "notes": [
+        "Щоб ввічливо попросити, найпростіше поставити питання з poder: ¿Puedes ayudarme? (до друга, на tú) і ¿Puede repetir, por favor? (до незнайомого, на usted). Додайте por favor — і прохання звучить м’яко.",
+        "Quería un café, por favor — готова фраза з минулого часу (imperfecto) для ввічливого замовлення. Зараз просто вчіть її як шаблон: у кафе й магазині вона звучить природніше, ніж Quiero."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Фраза",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Просимо друга",
+              "¿Puedes ayudarme?",
+              "Ти можеш мені допомогти?"
+            ],
+            [
+              "Просимо незнайомого",
+              "¿Puede repetir, por favor?",
+              "Ви можете повторити, будь ласка?"
+            ],
+            [
+              "Просимо говорити повільніше",
+              "¿Puede hablar más despacio?",
+              "Ви можете говорити повільніше?"
+            ],
+            [
+              "Замовляємо ввічливо",
+              "Quería un café con leche.",
+              "Я б хотів (хотіла) каву з молоком."
+            ],
+            [
+              "Питаємо про можливість",
+              "¿Podemos pagar con tarjeta?",
+              "Можна заплатити карткою?"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Tú чи usted?",
+        "body": "В Іспанії з однолітками, друзями й у неформальних кафе швидко переходять на tú. З літніми людьми, у банку, у готелі безпечніше казати usted: ¿Puede ayudarme?"
+      },
+      "examples": [
+        [
+          "¿Puedes ayudarme, por favor?",
+          "Ти можеш мені допомогти, будь ласка?",
+          "пуе́дес айуда́рме пор фабо́р",
+          "ˈpwedes ajuˈðaɾme poɾ faˈβoɾ"
+        ],
+        [
+          "¿Puede repetir, por favor?",
+          "Ви можете повторити, будь ласка?",
+          "пуе́де репеті́р пор фабо́р",
+          "ˈpwede repeˈtiɾ poɾ faˈβoɾ"
+        ],
+        [
+          "Quería una botella de agua.",
+          "Я б хотів пляшку води.",
+          "кері́а у́на боте́йя де а́ґуа",
+          "keˈɾia ˈuna boˈteʎa de ˈaɣwa"
+        ],
+        [
+          "¿Podemos pagar con tarjeta?",
+          "Можна заплатити карткою?",
+          "поде́мос ага́р кон тархе́та",
+          "poˈðemos paˈɣaɾ kon taɾˈxeta"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Дозволено чи заборонено: Se puede… / No se puede…",
+      "notes": [
+        "Se puede + інфінітив — безособове «можна»: Se puede entrar. No se puede + інфінітив — «не можна, заборонено»: No se puede fumar aquí. Дієслово puede тут завжди в одній формі, особа не змінюється.",
+        "Запитання до людини: ¿Se puede pasar? («Можна зайти?»), ¿Se puede sacar fotos? («Можна фотографувати?»). Такі фрази ви побачите на табличках у музеях, парках, транспорті."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза",
+            "Переклад",
+            "Де побачите"
+          ],
+          "rows": [
+            [
+              "Se puede entrar.",
+              "Можна входити.",
+              "двері кафе"
+            ],
+            [
+              "No se puede fumar.",
+              "Курити не можна.",
+              "ресторан, вокзал"
+            ],
+            [
+              "No se puede aparcar aquí.",
+              "Тут не можна паркуватися.",
+              "вулиця"
+            ],
+            [
+              "¿Se puede pagar con tarjeta?",
+              "Можна платити карткою?",
+              "каса"
+            ],
+            [
+              "Hay que comprar el billete.",
+              "Треба купити квиток.",
+              "метро"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Se puede entrar sin reserva.",
+          "Можна заходити без бронювання.",
+          "се пуе́де ентра́р син ресе́рба",
+          "se ˈpwede enˈtɾaɾ sin reˈseɾβa"
+        ],
+        [
+          "No se puede fumar aquí.",
+          "Тут курити не можна.",
+          "но се пуе́де фума́р акі́",
+          "no se ˈpwede fuˈmaɾ aˈki"
+        ],
+        [
+          "¿Se puede sacar fotos?",
+          "Можна фотографувати?",
+          "се пуе́де сака́р фо́тос",
+          "se ˈpwede saˈkaɾ ˈfotos"
+        ],
+        [
+          "No se puede aparcar en esta calle.",
+          "На цій вулиці не можна паркуватися.",
+          "но се пуе́де апарка́р ен е́ста ка́йе",
+          "no se ˈpwede apaɾˈkaɾ en ˈesta ˈkaʎe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Порядок слів і заперечення",
+      "notes": [
+        "Заперечення no ставимо перед відмінюваним дієсловом: No puedo venir, No quiero comer, No tengo que trabajar. Інфінітив не заперечуємо: фраза Quiero no ir можлива, але на рівні A1 користуйтеся простою схемою.",
+        "Займенники можна приєднати до інфінітива: ¿Puedes ayudarme? або поставити перед першим дієсловом: ¿Me puedes ayudar? Обидва варіанти правильні. Для першого кроку обирайте приєднання до інфінітива."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Структура",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "підмет + дієслово + інфінітив",
+              "Quiero viajar.",
+              "Я хочу подорожувати."
+            ],
+            [
+              "no + дієслово + інфінітив",
+              "No puedo venir.",
+              "Я не можу прийти."
+            ],
+            [
+              "питання: ¿дієслово + інфінітив?",
+              "¿Quieres bailar?",
+              "Ти хочеш танцювати?"
+            ],
+            [
+              "інфінітив + займенник",
+              "¿Puedes ayudarme?",
+              "Ти можеш мені допомогти?"
+            ],
+            [
+              "ir a + інфінітив, заперечення",
+              "No voy a cocinar hoy.",
+              "Сьогодні я не буду готувати."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не додавайте зайвих слів",
+        "body": "Помилка: «Yo puedo a venir» або «Quiero que comer». Правильно: Puedo venir, Quiero comer. Іспанська коротша: два дієслова поруч, перше відмінюється, друге — інфінітив."
+      },
+      "examples": [
+        [
+          "No puedo venir hoy.",
+          "Я не можу прийти сьогодні.",
+          "но пуе́до бені́р ой",
+          "no ˈpwedo beˈniɾ oj"
+        ],
+        [
+          "No quiero comer más.",
+          "Я не хочу більше їсти.",
+          "но кйе́ро коме́р мас",
+          "no ˈkjeɾo koˈmeɾ mas"
+        ],
+        [
+          "¿Quieres tomar algo?",
+          "Хочеш щось випити?",
+          "кйе́рес тома́р а́льґо",
+          "ˈkjeɾes toˈmaɾ ˈalɣo"
+        ],
+        [
+          "Esta noche no vamos a salir.",
+          "Сьогодні ввечері ми не збираємося виходити.",
+          "е́ста но́че но ба́мос а салі́р",
+          "ˈesta ˈnotʃe no ˈbamos a saˈliɾ"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог у ресторані біля пляжу у Валенсії",
+      "notes": [
+        "Ірина й Дієго обідають біля пляжу Мальварроса у Валенсії. Знайди у розмові всі конструкції «дієслово + інфінітив»."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Паелья — валенсійська страва",
+        "body": "Справжня паелья родом із Валенсії: її традиційно готують на вогні, а їдять уполудні, майже ніколи ввечері. Багато закладів готують її мінімум на двох людей."
+      },
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "Buenas tardes. ¿Qué quieren tomar?",
+          "translation": "Добрий день. Що бажаєте?",
+          "note": "querer + інфінітив"
+        },
+        {
+          "speaker": "Irina",
+          "target": "Quería una mesa en la terraza, por favor. ¿Se puede?",
+          "translation": "Я б хотіла столик на терасі, будь ласка. Можна?",
+          "note": "Quería — ввічлива готова фраза"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Claro. Pero hay que esperar diez minutos.",
+          "translation": "Звісно. Але треба почекати десять хвилин.",
+          "note": "hay que — для всіх"
+        },
+        {
+          "speaker": "Diego",
+          "target": "No tenemos prisa. Queremos probar la paella valenciana.",
+          "translation": "Ми не поспішаємо. Хочемо спробувати валенсійську паелью.",
+          "note": "tener, querer + інфінітив"
+        },
+        {
+          "speaker": "Irina",
+          "target": "Perdón, ¿puede repetir, por favor? No entiendo la palabra «socarrat».",
+          "translation": "Вибачте, ви можете повторити, будь ласка? Я не розумію слово «сокаррат».",
+          "note": "puede — usted"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Es la capa crujiente de arroz. Los clientes prefieren comerla caliente.",
+          "translation": "Це хрустка скоринка рису. Клієнти воліють їсти її гарячою.",
+          "note": "preferir + інфінітив"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Genial. Después de comer vamos a pasear por la playa.",
+          "translation": "Чудово. Після обіду ми підемо прогулятися пляжем.",
+          "note": "ir a + інфінітив"
+        },
+        {
+          "speaker": "Irina",
+          "target": "Yo no puedo caminar mucho, pero sé nadar bien.",
+          "translation": "Я не можу багато ходити, але добре вмію плавати.",
+          "note": "no puedo, sé + інфінітив"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "querer",
+      "poder",
+      "deber",
+      "tener que",
+      "hay que",
+      "necesitar",
+      "ir a",
+      "saber",
+      "preferir",
+      "quería",
+      "se puede",
+      "no se puede",
+      "por favor",
+      "despacio"
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу замовити каву.",
+        "solution": "Quiero pedir un café."
+      },
+      {
+        "prompt": "Ти можеш допомогти мені?",
+        "solution": "¿Puedes ayudarme?"
+      },
+      {
+        "prompt": "Я не можу прийти сьогодні.",
+        "solution": "No puedo venir hoy."
+      },
+      {
+        "prompt": "Ми мусимо працювати завтра.",
+        "solution": "Tenemos que trabajar mañana."
+      },
+      {
+        "prompt": "Тут не можна курити.",
+        "solution": "No se puede fumar aquí."
+      },
+      {
+        "prompt": "Я збираюся відвідати Валенсію.",
+        "solution": "Voy a visitar Valencia."
+      },
+      {
+        "prompt": "Ви можете повторити, будь ласка?",
+        "solution": "¿Puede repetir, por favor?"
+      },
+      {
+        "prompt": "Вона вміє добре готувати.",
+        "solution": "Ella sabe cocinar muy bien."
+      },
+      {
+        "prompt": "Я волію їхати потягом.",
+        "solution": "Prefiero ir en tren."
+      }
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ comer paella. (хотіти — querer)",
+        "solution": "quiero"
+      },
+      {
+        "prompt": "¿___ hablar más despacio? (ти можеш — poder)",
+        "solution": "Puedes"
+      },
+      {
+        "prompt": "Hoy tengo ___ estudiar. (мусити)",
+        "solution": "que"
+      },
+      {
+        "prompt": "Mañana ___ a visitar el museo. (ми підемо — ir)",
+        "solution": "vamos"
+      },
+      {
+        "prompt": "No ___ fumar en el tren. (можна — безособово)",
+        "solution": "se puede"
+      },
+      {
+        "prompt": "Ellos ___ salir temprano. (віддавати перевагу — preferir)",
+        "solution": "prefieren"
+      },
+      {
+        "prompt": "___ que comprar el billete. (треба — безособово)",
+        "solution": "Hay"
+      },
+      {
+        "prompt": "Yo ___ nadar muy bien. (вміти — saber)",
+        "solution": "sé"
+      },
+      {
+        "prompt": "Nosotros ___ ayudar a Marta. (ми повинні — deber)",
+        "solution": "debemos"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Конструкції з інфінітивом",
+      "items": [
+        {
+          "term": "querer + inf.",
+          "meaning": "хотіти щось зробити"
+        },
+        {
+          "term": "poder + inf.",
+          "meaning": "могти, мати змогу"
+        },
+        {
+          "term": "deber + inf.",
+          "meaning": "слід, повинен (моральний обов’язок)"
+        },
+        {
+          "term": "tener que + inf.",
+          "meaning": "мусити"
+        },
+        {
+          "term": "hay que + inf.",
+          "meaning": "треба (для всіх)"
+        },
+        {
+          "term": "necesitar + inf.",
+          "meaning": "потребувати зробити"
+        },
+        {
+          "term": "ir a + inf.",
+          "meaning": "збиратися (план)"
+        },
+        {
+          "term": "saber + inf.",
+          "meaning": "уміти"
+        },
+        {
+          "term": "preferir + inf.",
+          "meaning": "віддавати перевагу"
+        }
+      ]
+    },
+    {
+      "title": "Ввічливі фрази",
+      "items": [
+        {
+          "term": "¿Puedes ayudarme?",
+          "meaning": "Ти можеш мені допомогти?"
+        },
+        {
+          "term": "¿Puede repetir, por favor?",
+          "meaning": "Ви можете повторити, будь ласка?"
+        },
+        {
+          "term": "Quería…",
+          "meaning": "Я б хотів (хотіла)… (ввічливо)"
+        },
+        {
+          "term": "Se puede…",
+          "meaning": "Можна…"
+        },
+        {
+          "term": "No se puede…",
+          "meaning": "Не можна…"
+        },
+        {
+          "term": "más despacio",
+          "meaning": "повільніше"
+        },
+        {
+          "term": "No puedo venir.",
+          "meaning": "Я не можу прийти."
+        },
+        {
+          "term": "No quiero comer.",
+          "meaning": "Я не хочу їсти."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну фразу: «Я хочу їсти».",
+      "options": [
+        "Quiero a comer.",
+        "Quiero que comer.",
+        "Quiero comer.",
+        "Quiero comiendo."
+      ],
+      "answer": 2,
+      "why": "Після querer одразу йде інфінітив, без прийменника."
+    },
+    {
+      "prompt": "Яка форма poder для nosotros?",
+      "options": [
+        "podemos",
+        "puedemos",
+        "pudemos",
+        "poden"
+      ],
+      "answer": 0,
+      "why": "У формах nosotros і vosotros корінь не змінюється: podemos, podéis."
+    },
+    {
+      "prompt": "Що означає «Hay que llegar pronto»?",
+      "options": [
+        "Я мушу прийти рано.",
+        "Він прибуває рано.",
+        "Ми прибули рано.",
+        "Треба прибути рано."
+      ],
+      "answer": 3,
+      "why": "Hay que — безособова конструкція «треба»."
+    },
+    {
+      "prompt": "Як ввічливо попросити незнайомого повторити?",
+      "options": [
+        "¿Puedes repetir?",
+        "¿Puede repetir, por favor?",
+        "¿Quiero repetir?",
+        "¿Hay que repetir?"
+      ],
+      "answer": 1,
+      "why": "До незнайомого звертаємося на usted: puede. Додаємо por favor."
+    },
+    {
+      "prompt": "Знайдіть правильне заперечення: «Я не можу прийти».",
+      "options": [
+        "Puedo no venir.",
+        "Puedo venir no.",
+        "No puedo venir.",
+        "No poder venir."
+      ],
+      "answer": 2,
+      "why": "No ставимо перед відмінюваним дієсловом."
+    },
+    {
+      "prompt": "Як сказати «Я збираюся їсти»?",
+      "options": [
+        "Voy a comer.",
+        "Voy comer.",
+        "Voy de comer.",
+        "Voy en comer."
+      ],
+      "answer": 0,
+      "why": "Ir завжди потребує прийменника a: voy a + інфінітив."
+    },
+    {
+      "prompt": "Що означає «No se puede aparcar»?",
+      "options": [
+        "Паркуватися можна.",
+        "Паркуватися не можна.",
+        "Я не можу паркуватися.",
+        "Він не вміє паркуватися."
+      ],
+      "answer": 1,
+      "why": "No se puede — безособова заборона."
+    },
+    {
+      "prompt": "Яка форма querer для tú?",
+      "options": [
+        "quiere",
+        "queres",
+        "quieren",
+        "quieres"
+      ],
+      "answer": 3,
+      "why": "Querer: e→ie у формі tú — quieres."
+    },
+    {
+      "prompt": "Яке дієслово означає «вміти»?",
+      "options": [
+        "saber",
+        "poder",
+        "tener",
+        "deber"
+      ],
+      "answer": 0,
+      "why": "Saber + інфінітив — уміти робити щось: Sé nadar."
+    },
+    {
+      "prompt": "Яка форма tener que підходить: «Ми мусимо йти»?",
+      "options": [
+        "Tenemos ir.",
+        "Tenemos a ir.",
+        "Tenemos que ir.",
+        "Tienemos que ir."
+      ],
+      "answer": 2,
+      "why": "Tener у формі nosotros — tenemos (без зміни кореня), далі que + інфінітив."
+    }
+  ],
+  "mission": {
+    "title": "Мій вихідний у Валенсії",
+    "prompt": "Напиши 5–6 речень: що ти хочеш зробити (quiero), що мусиш (tengo que), що збираєшся робити (voy a), що вмієш (sé) і що не можеш (no puedo). Додай одне ввічливе прохання з ¿Puede…? або ¿Puedes…?",
+    "criteria": [
+      "Вжито щонайменше чотири різні конструкції «дієслово + інфінітив».",
+      "Є одне заперечення з no та одне ввічливе прохання, прийменники a / que вжито правильно."
+    ]
+  }
+}

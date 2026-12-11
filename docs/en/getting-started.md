@@ -104,7 +104,7 @@ dotnet run --project src/backend/tools/ContentImporter/LangLab.ContentImporter.c
 ```
 
 Populates and publishes 3 full courses with dedicated programs:
-- **A1 (`spanish-starter-a1`)** — *"Повна базова програма"* (5 modules, 20 lessons, demo preview + final A1 exam)
+- **A1 (`spanish-starter-a1`)** — *"Повна базова програма"* (8 modules, 39 lessons, demo preview + final A1 exam)
 - **A2 (`spanish-everyday-a2`)** — *"Життя та подорожі"* (5 modules, 19 lessons)
 - **B1 (`spanish-fluency-b1`)** — *"Кар’єра та вільне спілкування"* (3 modules, 6 lessons)
 
