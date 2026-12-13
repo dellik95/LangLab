@@ -100,7 +100,7 @@ public sealed partial class KnowledgeRetrievalService(
         bool includePremium,
         int topK = 5,
         CancellationToken cancellationToken = default,
-        bool useVectors = true)
+        bool useVectors = false)
     {
         var cleanQuery = (query ?? string.Empty).Trim();
         if (cleanQuery.Length is < 2 or > 4000)

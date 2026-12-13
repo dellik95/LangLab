@@ -47,7 +47,7 @@ public sealed class AgentWorkflowCoordinator(
         var level = string.IsNullOrWhiteSpace(request.LevelCode) ? "A1" : request.LevelCode.Trim().ToUpperInvariant();
         var topic = request.TopicQuery.Trim();
 
-        var sources = await retrievalService.SearchAsync(topic, lang, includePremiumSources, 4, cancellationToken, useVectors: true);
+        var sources = await retrievalService.SearchAsync(topic, lang, includePremiumSources, 4, cancellationToken, useVectors: allowGeneration);
         if (!allowGeneration)
         {
             return new ExplainAndPracticeWorkflowResponse(Guid.Empty, traceId, "SearchOnly", 0, 0,
