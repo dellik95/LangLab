@@ -6,6 +6,7 @@ import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { UiAlert, UiButton, UiField, UiInput, UiSelect, UiSelectOption, UiTextarea } from '../../../shared/ui';
+import { AdminCmsApiService } from '../admin-cms-api.service';
 import { AdminCourseDetailDto, AdminCoursesApiService } from './admin-courses-api.service';
 
 const DEFAULT_LEVEL_SCALE = 'CEFR';
@@ -41,10 +42,12 @@ export class CourseDetailsForm {
   readonly saved = output<void>();
   readonly cancelled = output<void>();
   private readonly api = inject(AdminCoursesApiService);
+  private readonly mediaApi = inject(AdminCmsApiService);
   private readonly i18n = inject(I18nStore);
   private readonly languageStore = inject(LanguageRegistryStore);
   protected readonly programPresets = PROGRAM_PRESETS;
   protected readonly saving = signal(false);
+  protected readonly uploadingCover = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly formModel = linkedSignal<CourseFormModel>(() => {
     const course = this.editingCourse();
@@ -74,9 +77,35 @@ export class CourseDetailsForm {
     this.formModel.update((prev) => ({ ...prev, [field]: value }));
   }
 
+  protected async chooseCover(event: Event): Promise<void> {
+    const picker = event.target as HTMLInputElement;
+    const file = picker.files?.item(0);
+    picker.value = '';
+    if (!file || this.saving() || this.uploadingCover()) return;
+
+    this.uploadingCover.set(true);
+    this.errorMessage.set(null);
+    const data = new FormData();
+    data.append('file', file);
+    try {
+      const asset = await firstValueFrom(this.mediaApi.uploadMedia(data));
+      if (asset.kind.toLowerCase() !== 'image') {
+        this.errorMessage.set(this.i18n.translate('admin.courseCoverImageRequired'));
+        return;
+      }
+      this.updateField('coverUrl', asset.publicUrl);
+    } catch (error: unknown) {
+      this.errorMessage.set(
+        (isApiError(error) && error.detail) || this.i18n.translate('common.errorGeneric'),
+      );
+    } finally {
+      this.uploadingCover.set(false);
+    }
+  }
+
   protected async onSubmit(event: Event): Promise<void> {
     event.preventDefault();
-    if (this.saving()) {
+    if (this.saving() || this.uploadingCover()) {
       return;
     }
 

@@ -1,0 +1,808 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 28,
+  "xpReward": 85,
+  "objectives": [
+    "Впевнено відмінювати правильні дієслова на -ar, -er та -ir у Pretérito Indefinido",
+    "Знати «велику вісімку» неправильних Indefinido (fui, estuve, tuve, hice, pude, vine, dije, di) без зайвих наголосів",
+    "Використовувати маркери завершеного минулого (ayer, anoche, la semana pasada, en 2022, hace tres días)",
+    "Розповідати біографії митців і головні події життя (nacer, estudiar, mudarse, crear, ganar)",
+    "Чітко розрізняти на слух і в мовленні пари з наголосом (hablo vs habló, compro vs compró) та описувати свої поїздки"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Indefinido: правильні дієслова (-ar, -er, -ir)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Сонячні вулиці Севільї — ідеальні декорації для розповіді про твою найкращу подорож!",
+        "altText": "Мальовнича сонячна вулиця старого іспанського міста"
+      },
+      "notes": [
+        "Час підкорити найенергійніший минулий час іспанської — Pretérito Indefinido! Це час конкретних, повністю завершених подій у минулому: поїздок, дат біографій, вчорашніх пригод і поворотних моментів життя.",
+        "Чудова новина: у правильних дієсловах лише ДВА набори закінчень! Група -ar має свої (-é, -aste, -ó, -amos, -asteis, -aron), а групи -er і -ir мають абсолютно однакові (-í, -iste, -ió, -imos, -isteis, -ieron). Ще краще: у правильних -ar та -er дієслів у Indefinido зникають кореневі зміни теперішнього часу (pensar → pensé, volver → volví)!",
+        "Зверни увагу на маленький граматичний двійник: форма nosotros для -ar (-amos) та -ir (-imos) виглядає так само, як у теперішньому часі (hablamos, vivimos). Як зрозуміти, що це минуле? За маркером часу! «Hoy hablamos» (сьогодні) vs «Ayer hablamos» (учора)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Наголос у yo та él/ella — справа життя і смерті!",
+        "body": "У правильних дієсловах наголос на останній склад у 1-й та 3-й особі однини обов’язковий: hablé / habló, comí / comió, viví / vivió. Без наголосу «hablo» перетворюється на «я говорю» (Presente), а «habló» — це «він/вона сказав» (Indefinido)!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "-AR (viajar)",
+            "-ER (comer)",
+            "-IR (vivir)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "viajé",
+              "comí",
+              "viví"
+            ],
+            [
+              "tú",
+              "viajaste",
+              "comiste",
+              "viviste"
+            ],
+            [
+              "él / ella / usted",
+              "viajó",
+              "comió",
+              "vivió"
+            ],
+            [
+              "nosotros / as",
+              "viajamos",
+              "comimos",
+              "vivimos"
+            ],
+            [
+              "vosotros / as",
+              "viajasteis",
+              "comisteis",
+              "vivisteis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "viajaron",
+              "comieron",
+              "vivieron"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El año pasado viajé a Sevilla y recorrí todo el centro a pie.",
+          "Минулого року я поїхав до Севільї та обійшов увесь центр пішки.",
+          "ел а́ньо паса́до бйахе́ а севі́лья і рекоррі́ то́до ел се́нтро а пйе",
+          "el ˈaɲo paˈsaðo βjaˈxe a seˈβiʎa i rekoˈri ˈtoðo el ˈθentɾo a pje"
+        ],
+        [
+          "¿A qué hora llegaste al hotel anoche?",
+          "О котрій годині ти прибув до готелю вчора ввечері?",
+          "а ке о́ра льєґа́сте ал оте́л ано́че",
+          "a ke ˈoɾa ʎeˈɣaste al oˈtel aˈnotʃe"
+        ],
+        [
+          "En aquel viaje comimos salmorejo todos los días y aprendimos muchas palabras.",
+          "У тій поїздці ми щодня їли сальморехо й вивчили багато слів.",
+          "ен аке́л бйа́хе комі́мос салморе́хо то́дос лос ді́ас і апренді́мос му́час пала́брас",
+          "en aˈkel ˈβjaxe koˈmimos salmoˈɾexo ˈtoðos los ˈðias i apɾenˈdimoz ˈmutʃas paˈlaβɾas"
+        ],
+        [
+          "Mis amigos salieron de fiesta el sábado y volvieron a las cuatro.",
+          "Мої друзі пішли на вечірку в суботу й повернулися о четвертій.",
+          "міс амі́ґос салйе́рон де фйе́ста ел са́бадо і болбйе́рон а лас куа́тро",
+          "mis aˈmiɣos saˈljeɾon de ˈfjesta el ˈsaβaðo i βolˈβjeɾon a las ˈkwatɾo"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Велика вісімка неправильних Indefinido: головні дієслова життя",
+      "notes": [
+        "Не намагайся зазубрити одразу тридцять неправильних дієслів! На рівні A2 85% усіх живих розмов про поїздки й біографії тримаються на «великій вісімці»: ser/ir (fui), estar (estuve), tener (tuve), hacer (hice), poder (pude), venir (vine), decir (dije) і dar (di).",
+        "Усі ці дієслова (крім fui та di) поділяють один спільний набір НЕНАГОЛОШЕНИХ закінчень: -e, -iste, -o, -imos, -isteis, -ieron. Запам’ятай два орфографічні сюрпризи: 1) у 3-й особі однини від hacer пишеться «hizo» (через z, щоб зберегти звук); 2) після j у 3-й особі множини літера i випадає: «dijeron» (ніколи *dijieron!).",
+        "І найприємніший трюк: «ser» та «ir» в Indefinido — абсолютні близнюки (fui, fuiste, fue, fuimos, fuisteis, fueron). Плутанини ніколи немає: «Fui a Granada» = я поїхав (ir), «Fue un viaje increíble» = це була неймовірна поїздка (ser)!"
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Жодних графічних наголосів у великій вісімці!",
+        "body": "На відміну від правильних дієслів (hablé, comió), у жодній із форм великої вісімки НЕ ставиться графічний наголос: fui, fue, estuve, estuvo, tuve, tuvo, hice, hizo, pude, pudo, vine, vino, dije, dijo, di, dio!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "yo",
+            "tú",
+            "él / ella",
+            "nosotros",
+            "ellos / ellas"
+          ],
+          "rows": [
+            [
+              "ser / ir",
+              "fui",
+              "fuiste",
+              "fue",
+              "fuimos",
+              "fueron"
+            ],
+            [
+              "estar",
+              "estuve",
+              "estuviste",
+              "estuvo",
+              "estuvimos",
+              "estuvieron"
+            ],
+            [
+              "tener",
+              "tuve",
+              "tuviste",
+              "tuvo",
+              "tuvimos",
+              "tuvieron"
+            ],
+            [
+              "hacer",
+              "hice",
+              "hiciste",
+              "hizo",
+              "hicimos",
+              "hicieron"
+            ],
+            [
+              "poder",
+              "pude",
+              "pudiste",
+              "pudo",
+              "pudimos",
+              "pudieron"
+            ],
+            [
+              "venir",
+              "vine",
+              "viniste",
+              "vino",
+              "vinimos",
+              "vinieron"
+            ],
+            [
+              "decir",
+              "dije",
+              "dijiste",
+              "dijo",
+              "dijimos",
+              "dijeron"
+            ],
+            [
+              "dar",
+              "di",
+              "diste",
+              "dio",
+              "dimos",
+              "dieron"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El verano pasado fui a Andalucía y estuve cinco días en Sevilla.",
+          "Минулого літа я поїхав в Андалусію і пробув п’ять днів у Севільї.",
+          "ел бера́но паса́до фуі́ а андалусі́а і есту́бе сі́нко ді́ас ен севі́лья",
+          "el βeˈɾano paˈsaðo ˈfwi a andaluˈθia i esˈtuβe ˈθiŋko ˈðias en seˈβiʎa"
+        ],
+        [
+          "¿Qué hiciste el domingo? — Hice un tour en bici y tuve mucha suerte con el tiempo.",
+          "Що ти робив у неділю? — Поїхав у велотур, і мені дуже пощастило з погодою.",
+          "ке ісі́сте ел домі́нґо — і́се ун тур ен бі́сі і ту́бе му́ча суе́рте кон ел тйе́мпо",
+          "ke iˈθiste el doˈmiŋɡo ˈiθe un tuɾ em ˈbiθi i ˈtuβe ˈmutʃa ˈsweɾte kon el ˈtjempo"
+        ],
+        [
+          "Perdona, no pude ir a tu fiesta porque vine muy tarde del aeropuerto.",
+          "Вибач, я не зміг прийти на твою вечірку, бо дуже пізно приїхав з аеропорту.",
+          "пердо́на но пу́де ір а ту фйе́ста по́рке бі́не му́й та́рде дел аеропуе́рто",
+          "peɾˈðona no ˈpuðe iɾ a tu ˈfjesta ˈpoɾke ˈβine muj ˈtaɾðe ðel aeɾoˈpweɾto"
+        ],
+        [
+          "Nos dijeron que el Real Alcázar cerraba pronto, así que dimos un paseo por el río.",
+          "Нам сказали, що Королівський Алькасар зачиняється рано, тож ми прогулялися вздовж річки.",
+          "нос діхе́рон ке ел реа́л алка́сар серра́ба про́нто асі́ ке ді́мос ун пасе́о пор ел рі́о",
+          "noz ðiˈxeɾoŋ ke el reˈal alˈkaθaɾ θeˈraβa ˈpɾonto aˈsi ke ˈðimos um paˈseo poɾ el ˈrio"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Машина часу: маркери завершеного минулого й «hace + час»",
+      "notes": [
+        "Щоб мозок автоматично перемикався на Indefinido, подружися з його вірними часовими маркерами! Усі вони вказують на закритий, завершений відрізок часу, який уже відірваний від теперішнього моменту: ayer (учора), anteayer (позавчора), anoche (вчора ввечері), el lunes pasado (минулого понеділка), la semana pasada (минулого тижня), en 2022 (у 2022 році).",
+        "Особливо полюби конструкцію «hace + відрізок часу» — вона відповідає українському «...тому»: hace tres días (три дні тому), hace dos semanas (два тижні тому), hace un año (рік тому). Зверни увагу: тут «hace» завжди в однині, навіть якщо йдеться про 10 років (hace diez años)!",
+        "А для біографій і подорожей чудово працюють «en + місяць / рік» (en mayo, en 1998), «aquel día / aquel verano» (того дня / того літа) та зв’язка «desde... hasta...» (з... до...): «Vivió en Madrid desde 2018 hasta 2023»."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Hace tres días» vs «Desde hace tres días»",
+        "body": "Не плутай двох родичів! «Llegué hace tres días» (без desde + Indefinido) = «Я приїхав три дні тому» (завершена точка в минулому). «Vivo aquí desde hace tres años» (із desde + Presente) = «Я живу тут уже три роки» (триває досі!)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Категорія",
+            "Маркери Indefinido",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Вчорашній день",
+              "ayer, anoche, anteayer",
+              "учора, вчора ввечері, позавчора"
+            ],
+            [
+              "Минулий період",
+              "el lunes / mes / año pasado; la semana pasada",
+              "минулого понеділка / місяця / року / тижня"
+            ],
+            [
+              "Точні дати",
+              "en 2022, en agosto, el 15 de marzo",
+              "у 2022 році, у серпні, 15 березня"
+            ],
+            [
+              "«...тому»",
+              "hace dos días, hace un mes, hace cinco años",
+              "два дні тому, місяць тому, п’ять років тому"
+            ],
+            [
+              "Закритий відрізок",
+              "aquel día, durante una semana, desde 2019 hasta 2021",
+              "того дня, протягом тижня, з 2019 по 2021"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Anoche cené en una terraza preciosa cerca de la Giralda.",
+          "Учора ввечері я повечеряв на чудовій терасі біля Хіральди.",
+          "ано́че сене́ ен у́на терра́са пресйо́са се́рка де ла хіра́лда",
+          "aˈnotʃe θeˈne en ˈuna teˈrasa pɾeˈθjosa ˈθeɾka ðe la xiˈɾalða"
+        ],
+        [
+          "Hace tres años hice mi primer viaje sola por España.",
+          "Три роки тому я здійснила свою першу самостійну подорож Іспанією.",
+          "а́се трес а́ньос і́се мі пріме́р бйа́хе со́ла пор еспа́нья",
+          "ˈaθe tɾes ˈaɲos ˈiθe mi pɾiˈmeɾ ˈβjaxe ˈsola poɾ esˈpaɲa"
+        ],
+        [
+          "La semana pasada fuimos a Ronda y sacamos cien fotos del puente.",
+          "Минулого тижня ми поїхали до Ронди й зробили сто фото мосту.",
+          "ла сема́на паса́да фуі́мос а ро́нда і сака́мос сйен фо́тос дел пуе́нте",
+          "la seˈmana paˈsaða ˈfwimos a ˈronda i saˈkamos θjeɱ ˈfotoz ðel ˈpwente"
+        ],
+        [
+          "Viví en Valencia desde 2020 hasta 2022 y conocí a gente maravillosa.",
+          "Я прожив у Валенсії з 2020 по 2022 рік і познайомився з чудовими людьми.",
+          "бібі́ ен бале́нсйа де́сде дос міл бе́йнте а́ста дос міл бейнтідо́с і коносі́ а хе́нте марабільйо́са",
+          "biˈβi em baˈlenθja ˈðezðe ðoz mil ˈβejnte ˈasta ðoz mil βejntiˈðos i konoˈθi a ˈxente maɾaβiˈʎosa"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Біографії митців і віхи життя: від nacer до triunfar",
+      "notes": [
+        "Pretérito Indefinido — це рідна стихія біографій! Севілья подарувала світові геніального художника Дієго Веласкеса, Андалусія — поета Федеріко Гарсію Лорку, а Мексика — Фріду Кало. Щоб розповісти історію митця чи власну біографію, вистачить десятка дієслів-маяків.",
+        "Запам’ятай хронологічний ланцюжок життя: nacer (народитися), crecer (вирости), estudiar (навчатися), mudarse a (переїхати в), empezar a + inf (почати), crear / pintar / escribir / publicar (створити / написати картину / написати / опублікувати), casarse con (одружитися з), ganar un premio (виграти премію), viajar por (подорожувати), morir (померти — у 3-й особі: murió!).",
+        "Зверни увагу на маленьку хитрість двох дієслів із біографій: у «empezar» у формі yo літера z змінюється на c (empecé, але empezó!), а в «morir» у 3-й особі o змінюється на u (murió, murieron)."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Дієго Веласкес — гордість Севільї",
+        "body": "Diego Velázquez nació en Sevilla en 1599, empezó a pintar muy joven, se mudó a Madrid en 1623 y allí creó su obra maestra «Las Meninas». Поглянь, як природно й легко вкладається ціла біографія в чотири форми Indefinido!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "yo / él-ella (Indefinido)",
+            "Український переклад",
+            "Приклад у біографії"
+          ],
+          "rows": [
+            [
+              "nacer / crecer",
+              "nací / nació; crecí / creció",
+              "народитися / вирости",
+              "Nació en Sevilla y creció en Triana."
+            ],
+            [
+              "estudiar / graduarse",
+              "estudié / estudió",
+              "навчатися / закінчити виш",
+              "Estudió Bellas Artes en Madrid."
+            ],
+            [
+              "mudarse a",
+              "me mudé / se mudó",
+              "переїхати (в інше місто/дім)",
+              "Se mudó a Barcelona en 2019."
+            ],
+            [
+              "empezar a + inf",
+              "empecé / empezó",
+              "почати щось робити",
+              "Empezó a escribir poemas con quince años."
+            ],
+            [
+              "crear / publicar / ganar",
+              "creó / publicó / ganó",
+              "створити / опублікувати / виграти",
+              "Publicó su primera novela y ganó un premio."
+            ],
+            [
+              "casarse / morir",
+              "se casó / murió",
+              "одружитися / померти",
+              "Frida Kahlo nació en 1907 y murió en 1954."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Diego Velázquez nació en Sevilla en 1599 y se mudó a Madrid con veinticuatro años.",
+          "Дієго Веласкес народився в Севільї 1599 року й переїхав до Мадрида у двадцять чотири роки.",
+          "дйе́ґо бела́скес насйо́ ен севі́лья ен міл кіньє́нтос нобе́нта і нуе́бе і се мудо́ а мадрі́д кон бейнтікуа́тро а́ньос",
+          "ˈdjeɣo βeˈlaθkeθ naˈθjo en seˈβiʎa em mil kiˈnjentoz noˈβenta i ˈnweβe i se muˈðo a maˈðɾið kom bejntiˈkwatɾo ˈaɲos"
+        ],
+        [
+          "Frida Kahlo empezó a pintar tras un accidente y creó obras inolvidables.",
+          "Фріда Кало почала малювати після аварії та створила незабутні твори.",
+          "фрі́да ка́ло емпесо́ а пінта́р трас ун аксіде́нте і крео́ о́брас інолбіда́блес",
+          "ˈfɾiða ˈkalo empeˈθo a pinˈtaɾ tɾas un akθiˈðente i kɾeˈo ˈoβɾas inolβiˈðaβles"
+        ],
+        [
+          "Hace dos años me mudé a otra ciudad y empecé un proyecto nuevo.",
+          "Два роки тому я переїхав до іншого міста й розпочав новий проєкт.",
+          "а́се дос а́ньос ме муде́ а о́тра сйуда́д і емпесе́ ун проє́кто нуе́бо",
+          "ˈaθe ðos ˈaɲoz me muˈðe a ˈotɾa θjuˈðað i empeˈθe um pɾoˈʝekto ˈnweβo"
+        ],
+        [
+          "El escritor publicó su libro en 2021 y ganó dos premios internacionales.",
+          "Письменник опублікував свою книжку у 2021 році й виграв дві міжнародні премії.",
+          "ел ескріто́р публіко́ су лі́бро ен дос міл бейнтіу́но і ґано́ дос пре́мйос інтернасйона́лес",
+          "el eskɾiˈtoɾ puβliˈko su ˈliβɾo en doz mil βejntiˈuno i ɣaˈno ðos ˈpɾemjos inteɾnaθjoˈnales"
+        ]
+      ]
+    },
+    {
+      "kind": "pronunciation",
+      "title": "Сила наголосу: hablo vs habló, compro vs compró",
+      "notes": [
+        "У Pretérito Indefinido наголос — це не косметика, а головний перемикач змісту! У правильних дієсловах на -ar форми yo в Presente (hablo, compro, visito, llamo) та él/ella в Indefinido (habló, compró, visitó, llamó) відрізняються ВИКЛЮЧНО місцем наголосу!",
+        "Потренуйся вимовляти ці пари з чітким ритмічним контрастом: в Presente наголос падає на передостанній склад (А-бло, КОМ-про), а в Indefinido — різко й чітко вдаряє по останньому складу (а-БЛО́, ком-ПРО́, ві-сі-ТО́). Навпаки, у сильних неправильних дієсловах (tuve, hice, pude, vino, dijo) наголос завжди на передостанньому складі!"
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Стережися підступної пари «compró» vs «compro»!",
+        "body": "Якщо ти розказуєш про подругу й скажеш «Marta compro un billete» з наголосом на першому «o», іспанець почує «Марта — я купую квиток»! Упевнено бий голосом у фінальну «ó»: «Marta comprÓ un billete»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Presente (yo)",
+            "Вимова",
+            "Indefinido (él / ella)",
+            "Вимова"
+          ],
+          "rows": [
+            [
+              "hablo (я говорю)",
+              "А́-бло",
+              "habló (він/вона сказав)",
+              "а-БЛО́"
+            ],
+            [
+              "compro (я купую)",
+              "КО́М-про",
+              "compró (він/вона купив)",
+              "ком-ПРО́"
+            ],
+            [
+              "viajo (я подорожую)",
+              "бйА́-хо",
+              "viajó (він/вона поїхав)",
+              "бйа-ХО́"
+            ],
+            [
+              "paso (я проводжу)",
+              "ПА́-со",
+              "pasó (сталося / минуло)",
+              "па-СО́"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Normalmente compro el pan aquí, pero ayer lo compró mi hermano.",
+          "Зазвичай я купую хліб тут, але вчора його купив мій брат.",
+          "нормалме́нте ко́мпро ел пан акі́ пе́ро ає́р ло компро́ мі ерма́но",
+          "noɾmalˈmente ˈkompɾo el pan aˈki ˈpeɾo aˈʝeɾ lo komˈpɾo mi eɾˈmano"
+        ],
+        [
+          "Yo siempre hablo despacio, pero el guía habló rapidísimo.",
+          "Я завжди говорю повільно, але гід говорив надзвичайно швидко.",
+          "йо сйе́мпре а́бло деспа́сйо пе́ро ел ґі́а абло́ рапіді́сімо",
+          "ʝo ˈsjempɾe ˈaβlo ðesˈpaθjo ˈpeɾo el ˈɣia aˈβlo rapiˈðisimo"
+        ],
+        [
+          "Cada verano viajo al norte, pero en 2023 Ana viajó a México.",
+          "Щоліта я їжджу на північ, але у 2023 році Ана поїхала до Мексики.",
+          "ка́да бера́но бйа́хо ал но́рте пе́ро ен дос міл бейнтітре́с а́на бйахо́ а ме́хіко",
+          "ˈkaða βeˈɾano ˈβjaxo al ˈnoɾte ˈpeɾo en doz mil βejntiˈtɾes ˈana βjaˈxo a ˈmexiko"
+        ],
+        [
+          "Ayer tuve poco tiempo, pero hoy por fin descansé bien.",
+          "Учора я мав мало часу, але сьогодні нарешті добре відпочив.",
+          "ає́р ту́бе по́ко тйе́мпо пе́ро о́й пор фін дескансе́ бйен",
+          "aˈʝeɾ ˈtuβe ˈpoko ˈtjempo ˈpeɾo oj poɾ fin deskanˈse βjen"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог у Севільї: «Як пройшли твої вихідні в Андалусії?»",
+      "notes": [
+        "Катерина щойно повернулася з яскравої триденної поїздки до Севільї та розповідає своєму другові Хав’єру про всі пригоди, маршрути та несподіванки. Зверни увагу на живий баланс правильних і неправильних форм Indefinido!"
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Plaza de España та Real Alcázar у Севільї",
+        "body": "Площа Іспанії (Plaza de España) в Севільї — одна з найфотогенічніших площ Європи з 48 керамічними панно провінцій Іспанії й каналом із човниками. А Королівський Алькасар — палац, де знімали сцени «Гри престолів»!"
+      },
+      "dialogue": [
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Kateryna! ¿Qué tal fue tu escapada a Sevilla el fin de semana pasado?",
+          "translation": "Привіт, Катерино! Як минула твоя поїздка на вихідні до Севільї?",
+          "note": "fue (ser в Indefinido); escapada = коротка поїздка на вікенд"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Fue espectacular! Llegué el viernes por la tarde y aproveché cada minuto.",
+          "translation": "Було неперевершено! Я приїхала в п’ятницю ввечері й використала кожну хвилину.",
+          "note": "llegué (у дієсловах на -gar перед e додається u: llegué); aproveché"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Cuéntame todo. ¿Qué hiciste el sábado?",
+          "translation": "Розкажи мені все. Що ти робила в суботу?",
+          "note": "hiciste (hacer в Indefinido)"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Por la mañana visité el Real Alcázar y luego di un paseo en barca por la Plaza de España.",
+          "translation": "Уранці я відвідала Королівський Алькасар, а потім покаталася на човні площею Іспанії.",
+          "note": "visité (правильне -ar); di un paseo (dar — неправильне)"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Qué planazo! ¿Y pudiste subir a la Giralda?",
+          "translation": "Який крутий план! А ти змогла піднятися на Хіральду?",
+          "note": "pudiste (poder в Indefinido)"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "No pude subir el sábado porque no quedaban entradas, pero tuve suerte y fui el domingo a primera hora.",
+          "translation": "У суботу я не змогла піднятися, бо не лишилося квитків, але мені пощастило, і я пішла в неділю з самого ранку.",
+          "note": "no pude, tuve, fui — три гіганти великої вісімки в одному реченні!"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¿Y qué tal la comida? ¿Probaste el salmorejo?",
+          "translation": "А як їжа? Скуштувала сальморехо?",
+          "note": "probaste (правильне -ar, без зміни o→ue)"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Sí, dos veces! En el barrio de Triana conocí a una pareja local y me dijeron el nombre de un bar increíble.",
+          "translation": "Так, двічі! У кварталі Тріана я познайомилася з місцевою парою, і вони підказали мені назву неймовірного бару.",
+          "note": "conocí (познайомилася); dijeron (decir, без i після j!)"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Qué envidia sana! Yo estuve allí hace cuatro años y todavía sueño con volver.",
+          "translation": "Яка біла заздрість! Я був там чотири роки тому й досі мрію повернутися.",
+          "note": "envidia sana = біла заздрість; estuve ... hace cuatro años"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "viajé",
+      "comimos",
+      "vivieron",
+      "fui",
+      "estuve",
+      "tuve",
+      "hice",
+      "hizo",
+      "pude",
+      "vine",
+      "dijeron",
+      "di un paseo",
+      "ayer",
+      "anoche",
+      "la semana pasada",
+      "hace tres días"
+    ],
+    "gaps": [
+      {
+        "prompt": "El verano pasado ___ a Sevilla con mi mejor amiga. (поїхав — ir, yo)",
+        "solution": "fui"
+      },
+      {
+        "prompt": "¿Qué ___ vosotros el domingo por la tarde? (робили — hacer, vosotros)",
+        "solution": "hicisteis"
+      },
+      {
+        "prompt": "Diego Velázquez ___ en Sevilla en 1599. (народився — nacer)",
+        "solution": "nació"
+      },
+      {
+        "prompt": "Ayer ___ mucho trabajo y no pude salir a cenar. (мав — tener, yo)",
+        "solution": "tuve"
+      },
+      {
+        "prompt": "El guía nos ___ que el palacio tiene mil años de historia. (сказав — decir, él)",
+        "solution": "dijo"
+      },
+      {
+        "prompt": "Anoche ___ en un restaurante andaluz y todo estuvo buenísimo. (вечеряли — cenar, nosotros)",
+        "solution": "cenamos"
+      },
+      {
+        "prompt": "Llegué a España ___ dos semanas. (тому — маркер часу)",
+        "solution": "hace"
+      },
+      {
+        "prompt": "Los vecinos nos ___ dónde estaba la mejor heladería. (сказали — decir, ellos)",
+        "solution": "dijeron"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Учора я поговорив із мамою й розповів їй про поїздку.",
+        "solution": "Ayer hablé con mi madre y le conté sobre el viaje."
+      },
+      {
+        "prompt": "Минулого тижня ми поїхали до Севільї і пробули там три дні.",
+        "solution": "La semana pasada fuimos a Sevilla y estuvimos allí tres días."
+      },
+      {
+        "prompt": "Що ти робив учора ввечері?",
+        "solution": "¿Qué hiciste anoche?"
+      },
+      {
+        "prompt": "Я не зміг купити квитки, бо вони закінчилися.",
+        "solution": "No pude comprar las entradas porque se agotaron."
+      },
+      {
+        "prompt": "Три роки тому я переїхав до нового міста.",
+        "solution": "Hace tres años me mudé a una ciudad nueva."
+      },
+      {
+        "prompt": "Фріда Кало народилася 1907 року й створила неймовірні картини.",
+        "solution": "Frida Kahlo nació en 1907 y creó cuadros increíbles."
+      },
+      {
+        "prompt": "У неділю ми прогулялися парком і з’їли морозиво.",
+        "solution": "El domingo dimos un paseo por el parque y comimos un helado."
+      },
+      {
+        "prompt": "Мої друзі приїхали потягом і сказали, що місто чудове.",
+        "solution": "Mis amigos vinieron en tren y dijeron que la ciudad es preciosa."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Шпаргалка A2: Pretérito Indefinido (правильні + велика вісімка)",
+      "items": [
+        {
+          "term": "-AR: -é, -aste, -ó, -amos, -asteis, -aron",
+          "meaning": "закінчення правильних дієслів на -ar (наголос у yo та él!)"
+        },
+        {
+          "term": "-ER / -IR: -í, -iste, -ió, -imos, -isteis, -ieron",
+          "meaning": "спільні закінчення для правильних -er та -ir"
+        },
+        {
+          "term": "ser / ir: fui, fuiste, fue, fuimos, fuisteis, fueron",
+          "meaning": "однакові форми, значення підказує контекст"
+        },
+        {
+          "term": "estar: estuve, estuviste, estuvo, estuvimos, estuvieron",
+          "meaning": "був / перебував (без наголосів!)"
+        },
+        {
+          "term": "tener: tuve, tuviste, tuvo, tuvimos, tuvieron",
+          "meaning": "мав / довелося (tuve que + inf)"
+        },
+        {
+          "term": "hacer: hice, hiciste, hizo, hicimos, hicieron",
+          "meaning": "зробив (увага: él/ella = hizo через z!)"
+        },
+        {
+          "term": "poder: pude, pudiste, pudo, pudimos, pudieron",
+          "meaning": "зміг / не вдалося (no pude)"
+        },
+        {
+          "term": "venir: vine, viniste, vino, vinimos, vinieron",
+          "meaning": "прийшов / приїхав"
+        },
+        {
+          "term": "decir: dije, dijiste, dijo, dijimos, dijeron",
+          "meaning": "сказав (у множині -eron без i: dijeron!)"
+        },
+        {
+          "term": "dar: di, diste, dio, dimos, dieron",
+          "meaning": "дав / прогулявся (di un paseo)"
+        }
+      ]
+    },
+    {
+      "title": "Маркери завершеного минулого та біографії",
+      "items": [
+        {
+          "term": "ayer / anoche / anteayer",
+          "meaning": "учора / вчора ввечері / позавчора"
+        },
+        {
+          "term": "el mes / año pasado; la semana pasada",
+          "meaning": "минулого місяця / року / тижня"
+        },
+        {
+          "term": "hace + час (hace tres días)",
+          "meaning": "три дні тому (завжди hace в однині!)"
+        },
+        {
+          "term": "en 2022 / desde 2019 hasta 2021",
+          "meaning": "у 2022 році / з 2019 по 2021"
+        },
+        {
+          "term": "nacer / mudarse / empezar (empecé)",
+          "meaning": "народитися / переїхати / почати"
+        },
+        {
+          "term": "crear / publicar / ganar / morir (murió)",
+          "meaning": "створити / опублікувати / виграти / померти"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка форма 3-ї особи однини (él/ella) від дієслова «hacer» в Indefinido?",
+      "options": [
+        "hico",
+        "hizo",
+        "hició",
+        "hacía"
+      ],
+      "answer": 1,
+      "why": "Hacer має сильну основу hic-, а перед o літера c змінюється на z для збереження звуку, без графічного наголосу: hizo."
+    },
+    {
+      "prompt": "Обери правильний варіант для «Мої друзі сказали мені, що поїздка була неймовірною»:",
+      "options": [
+        "Mis amigos me dijieron que el viaje fue increíble.",
+        "Mis amigos me decieron que el viaje fue increíble.",
+        "Mis amigos me dijeron que el viaje fue increíble.",
+        "Mis amigos me dijo que el viaje fue increíble."
+      ],
+      "answer": 2,
+      "why": "У j-основі decir у 3-й особі множини літера i випадає: dijeron (а не *dijieron)."
+    },
+    {
+      "prompt": "У чому різниця між «hablo» і «habló»?",
+      "options": [
+        "hablo = я говорю (Presente); habló = він/вона сказав (Indefinido).",
+        "hablo = минулий час; habló = теперішній час.",
+        "Жодної різниці, наголос необов’язковий.",
+        "habló = я говорив."
+      ],
+      "answer": 0,
+      "why": "Наголос на останній склад (-ó) є ознакою 3-ї особи однини Indefinido для дієслів на -ar: él/ella habló."
+    },
+    {
+      "prompt": "Як правильно сказати «Ми приїхали до Севільї п’ять днів тому»?",
+      "options": [
+        "Llegamos a Sevilla hacen cinco días.",
+        "Llegamos a Sevilla desde hace cinco días.",
+        "Llegamos a Sevilla hace cinco días.",
+        "Hemos llegado a Sevilla hace cinco días."
+      ],
+      "answer": 2,
+      "why": "Конструкція «hace + час» (завжди в однині: hace) означає «...тому» і поєднується з Indefinido."
+    },
+    {
+      "prompt": "Яка форма правильна для 1-ї особи однини (yo) від дієслова «empezar» в Indefinido?",
+      "options": [
+        "empezé",
+        "empecé",
+        "empiezó",
+        "empezó"
+      ],
+      "answer": 1,
+      "why": "В іспанській перед голосною e літера z змінюється на c: empezar → empecé (але él empezó!)."
+    },
+    {
+      "prompt": "У якому реченні «fui» означає «був» (від ser), а не «поїхав» (від ir)?",
+      "options": [
+        "El sábado fui a Córdoba en tren.",
+        "Ayer fui al museo con mi hermana.",
+        "El verano pasado fui a la playa.",
+        "En aquel proyecto fui el responsable del diseño."
+      ],
+      "answer": 3,
+      "why": "Після «fui» від ir зазвичай стоїть напрямок (a + місце), а «fui el responsable» описує роль/характеристику (ser)."
+    },
+    {
+      "prompt": "Доповни біографію митця: «En 1929 el poeta ___ a Nueva York y allí ___ uno de sus libros más famosos» (viajar / escribir):",
+      "options": [
+        "viajo / escribio",
+        "viajó / escribió",
+        "viajé / escribí",
+        "viajaba / escribe"
+      ],
+      "answer": 1,
+      "why": "Конкретна завершена дата (en 1929) і 3-тя особа однини вимагають форм Indefinido з наголосом на кінці: viajó та escribió."
+    },
+    {
+      "prompt": "Обери правильний варіант для «Учора я не зміг прийти, бо мав багато роботи»:",
+      "options": [
+        "Ayer no podí venir porque tení mucho trabajo.",
+        "Ayer no pudé venir porque tuvé mucho trabajo.",
+        "Ayer no pude venir porque tuve mucho trabajo.",
+        "Ayer no puedo venir porque tengo mucho trabajo."
+      ],
+      "answer": 2,
+      "why": "Poder → pude, tener → tuve (сильні основи Indefinido без графічних наголосів)."
+    },
+    {
+      "prompt": "Чому «Ayer hablamos dos horas» означає минулий час, хоча «hablamos» виглядає як Presente?",
+      "options": [
+        "Бо в іспанській немає минулого часу для nosotros.",
+        "Бо форма nosotros у -ar та -ir дієслів збігається в Presente й Indefinido, а час визначає маркер «ayer».",
+        "Бо це помилка замість *hablámos.",
+        "Бо дієслово hablar неправильне."
+      ],
+      "answer": 1,
+      "why": "Форма nosotros (-amos / -imos) однакова в теперішньому часі та Indefinido — маркер часу («ayer», «la semana pasada») однозначно задає минуле."
+    }
+  ],
+  "mission": {
+    "title": "Міні-біографія або щоденник найкращої поїздки",
+    "prompt": "Обери один із двох форматів і напиши живу розповідь (8–10 речень) у Pretérito Indefinido: А) розкажи про незабутню поїздку чи вікенд (куди поїхав, що побачив, що скуштував, з ким познайомився і яка трапилася пригода); або Б) напиши коротку біографію улюбленого митця, музиканта чи мандрівника!",
+    "criteria": [
+      "Вжито щонайменше 4 правильні форми Indefinido (-ar, -er, -ir) із коректними графічними наголосами",
+      "Вжито щонайменше 4 дієслова з «великої вісімки» неправильних (fui, estuve, tuve, hice, pude, vine, dije, di)",
+      "Використано мінімум 3 маркери завершеного минулого (ayer, el año pasado, en + рік, hace + час тощо)"
+    ]
+  }
+}

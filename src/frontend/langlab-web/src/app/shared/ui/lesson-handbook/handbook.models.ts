@@ -112,6 +112,7 @@ export interface HandbookMission {
 export interface HandbookDocument {
   readonly schema: string;
   readonly location: string;
+  readonly heroImageUrl?: string | null;
   readonly estimatedMinutes: number;
   readonly xpReward: number;
   readonly objectives: readonly string[];
@@ -235,6 +236,10 @@ export function parseHandbookJson(raw: string | null | undefined): HandbookDocum
     return {
       schema: parsed.schema ?? 'langlab.handbook.v1',
       location: parsed.location ?? '',
+      heroImageUrl:
+        typeof parsed.heroImageUrl === 'string' && parsed.heroImageUrl.trim().length > 0
+          ? parsed.heroImageUrl.trim()
+          : null,
       estimatedMinutes: parsed.estimatedMinutes ?? 15,
       xpReward: parsed.xpReward ?? 50,
       objectives: parsed.objectives ?? [],

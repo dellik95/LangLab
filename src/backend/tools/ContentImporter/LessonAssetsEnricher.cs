@@ -11,18 +11,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.ContentImporter;
 
-public sealed record LessonEnrichmentReport(
-    int CreatedExercises,
-    int LinkedLessonExercises,
-    int CreatedLexemes,
-    int LinkedLessonLexemes);
-
 /// <summary>
 /// Idempotently enriches imported handbook lessons (<c>langlab.handbook.v1</c>) with linked
 /// Practice Center exercises (MultipleChoice, FillInBlank, Translation) and per-lesson vocabulary lexemes,
 /// and links the curated multi-mode exercise/lexeme seed banks to published lessons.
 /// </summary>
-public sealed class LessonAssetsEnricher(ContentDbContext dbContext)
+public sealed partial class LessonAssetsEnricher(ContentDbContext dbContext)
 {
     private const int MaxLexemesPerLesson = 12;
     private const int MaxLexemeLemmaLength = 60;
@@ -472,122 +466,4 @@ public sealed class LessonAssetsEnricher(ContentDbContext dbContext)
 
     private static string Truncate(string value, int maxLength) =>
         value.Length <= maxLength ? value : value[..maxLength].TrimEnd();
-
-    private sealed record LexemeCandidate(
-        string Lemma,
-        string Translation,
-        string? Ipa,
-        string ContextExample,
-        string? Notes);
-
-    private sealed class HandbookDoc
-    {
-        [JsonPropertyName("schema")]
-        public string? Schema { get; init; }
-
-        [JsonPropertyName("sections")]
-        public List<HandbookSec>? Sections { get; init; }
-
-        [JsonPropertyName("practice")]
-        public HandbookPrac? Practice { get; init; }
-
-        [JsonPropertyName("quiz")]
-        public List<HandbookQuiz>? Quiz { get; init; }
-
-        [JsonPropertyName("reviewLists")]
-        public List<HandbookReview>? ReviewLists { get; init; }
-    }
-
-    private sealed class HandbookSec
-    {
-        [JsonPropertyName("blocks")]
-        public List<HandbookBlk>? Blocks { get; init; }
-
-        [JsonPropertyName("letters")]
-        public List<HandbookLtr>? Letters { get; init; }
-    }
-
-    private sealed class HandbookBlk
-    {
-        [JsonPropertyName("examples")]
-        public List<HandbookEx>? Examples { get; init; }
-    }
-
-    private sealed class HandbookEx
-    {
-        [JsonPropertyName("target")]
-        public string? Target { get; init; }
-
-        [JsonPropertyName("translation")]
-        public string? Translation { get; init; }
-
-        [JsonPropertyName("ipa")]
-        public string? Ipa { get; init; }
-    }
-
-    private sealed class HandbookLtr
-    {
-        [JsonPropertyName("letter")]
-        public string? Letter { get; init; }
-
-        [JsonPropertyName("word")]
-        public string? Word { get; init; }
-
-        [JsonPropertyName("translation")]
-        public string? Translation { get; init; }
-
-        [JsonPropertyName("note")]
-        public string? Note { get; init; }
-    }
-
-    private sealed class HandbookPrac
-    {
-        [JsonPropertyName("translations")]
-        public List<HandbookPrompt>? Translations { get; init; }
-
-        [JsonPropertyName("gaps")]
-        public List<HandbookPrompt>? Gaps { get; init; }
-    }
-
-    private sealed class HandbookPrompt
-    {
-        [JsonPropertyName("prompt")]
-        public string? Prompt { get; init; }
-
-        [JsonPropertyName("solution")]
-        public string? Solution { get; init; }
-    }
-
-    private sealed class HandbookQuiz
-    {
-        [JsonPropertyName("prompt")]
-        public string? Prompt { get; init; }
-
-        [JsonPropertyName("options")]
-        public List<string>? Options { get; init; }
-
-        [JsonPropertyName("answer")]
-        public int Answer { get; init; }
-
-        [JsonPropertyName("why")]
-        public string? Why { get; init; }
-    }
-
-    private sealed class HandbookReview
-    {
-        [JsonPropertyName("title")]
-        public string? Title { get; init; }
-
-        [JsonPropertyName("items")]
-        public List<HandbookReviewItem>? Items { get; init; }
-    }
-
-    private sealed class HandbookReviewItem
-    {
-        [JsonPropertyName("term")]
-        public string? Term { get; init; }
-
-        [JsonPropertyName("meaning")]
-        public string? Meaning { get; init; }
-    }
 }

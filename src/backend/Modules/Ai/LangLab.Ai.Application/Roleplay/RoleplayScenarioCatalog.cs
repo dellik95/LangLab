@@ -1,4 +1,5 @@
 using LangLab.Ai.Contracts;
+using LangLab.BuildingBlocks.Domain.Learning;
 
 namespace LangLab.Ai.Application.Roleplay;
 
@@ -23,7 +24,8 @@ public sealed record RoleplayScenarioDefinition(
     string GoalUk,
     string GoalEn,
     string OpeningLine,
-    IReadOnlyList<RoleplayMissionDefinition> Missions);
+    IReadOnlyList<RoleplayMissionDefinition> Missions,
+    IReadOnlyList<LearningGoal>? LearningGoals = null);
 
 /// <summary>
 /// Versioned catalog of Spanish roleplay scenarios with 3 live communicative missions each (#88 [AI1]).
@@ -53,7 +55,8 @@ public static class RoleplayScenarioCatalog
                 new("greet", "Привітатися та обрати напій", "Greet the waiter and choose a drink"),
                 new("order", "Замовити основну страву з уточненням", "Order a main dish with a detail or question"),
                 new("bill", "Ввічливо попросити рахунок (la cuenta)", "Politely ask for the bill (la cuenta)")
-            ]),
+            ],
+            LearningGoals: [LearningGoal.Travel, LearningGoal.Culture]),
         new(
             Id: "hotel-checkin",
             Version: 1,
@@ -75,7 +78,8 @@ public static class RoleplayScenarioCatalog
                 new("confirm", "Повідомити про бронювання та своє ім’я", "Confirm your reservation and name"),
                 new("breakfast", "Запитати про сніданок або зручності", "Ask about breakfast hours or amenities"),
                 new("wifi", "Уточнити Wi-Fi або час виселення", "Ask about Wi-Fi or check-out time")
-            ]),
+            ],
+            LearningGoals: [LearningGoal.Travel]),
         new(
             Id: "cafe-smalltalk",
             Version: 1,
@@ -97,7 +101,8 @@ public static class RoleplayScenarioCatalog
                 new("intro", "Представитися та сказати, звідки ви", "Introduce yourself and say where you are from"),
                 new("hobby", "Поділитися хобі або улюбленою справою", "Share a hobby or favorite activity"),
                 new("question", "Поставити зустрічне запитання Софії", "Ask Sofía a follow-up question")
-            ]),
+            ],
+            LearningGoals: [LearningGoal.Culture, LearningGoal.Study]),
         new(
             Id: "doctor-visit",
             Version: 1,
@@ -119,7 +124,54 @@ public static class RoleplayScenarioCatalog
                 new("symptoms", "Описати симптоми та їх тривалість", "Describe your symptoms and how long they lasted"),
                 new("allergies", "Відповісти щодо алергій чи температури", "Answer about allergies or fever"),
                 new("prescription", "Уточнити дозування або рекомендації", "Clarify medication dosage or recovery advice")
-            ])
+            ],
+            LearningGoals: [LearningGoal.Relocation, LearningGoal.Travel]),
+        new(
+            Id: "job-interview-madrid",
+            Version: 1,
+            TargetLanguage: "es",
+            LevelCode: "B1",
+            TitleUk: "Співбесіда в міжнародній компанії",
+            TitleEn: "Job Interview at an International Company",
+            DescriptionUk: "Розкажіть про свій досвід, сильні сторони та запитайте про команду й формат роботи.",
+            DescriptionEn: "Present your experience, highlight key strengths, and ask about the team and work format.",
+            StudentRoleUk: "Кандидат на позицію",
+            StudentRoleEn: "Job candidate",
+            AgentRoleUk: "HR-менеджерка (Елена)",
+            AgentRoleEn: "HR manager (Elena)",
+            GoalUk: "Упевнено презентувати свій досвід і поставити професійне запитання.",
+            GoalEn: "Confidently present your background and ask a thoughtful role question.",
+            OpeningLine: "¡Buenos días! Gracias por conectarte. Soy Elena, responsable de talento. Para empezar, cuéntame un poco sobre tu experiencia profesional.",
+            Missions:
+            [
+                new("experience", "Коротко описати свій досвід або проєкт", "Briefly describe your background or a project"),
+                new("strengths", "Назвати 1–2 сильні сторони для ролі", "Highlight 1–2 strengths relevant to the role"),
+                new("role-question", "Поставити запитання про команду чи процеси", "Ask a question about the team or workflow")
+            ],
+            LearningGoals: [LearningGoal.Work, LearningGoal.Study]),
+        new(
+            Id: "apartment-rental-valencia",
+            Version: 1,
+            TargetLanguage: "es",
+            LevelCode: "A2",
+            TitleUk: "Оренда квартири у Валенсії",
+            TitleEn: "Renting an Apartment in Valencia",
+            DescriptionUk: "Уточніть умови оренди, комунальні платежі, депозит і домовтеся про перегляд житла.",
+            DescriptionEn: "Clarify rent terms, utility bills, deposit, and schedule an apartment viewing.",
+            StudentRoleUk: "Орендар",
+            StudentRoleEn: "Prospective tenant",
+            AgentRoleUk: "Рієлтор (Хав’єр)",
+            AgentRoleEn: "Real estate agent (Javier)",
+            GoalUk: "З’ясувати умови договору й призначити дату перегляду квартири.",
+            GoalEn: "Clarify contract details and book a viewing time.",
+            OpeningLine: "¡Hola! Soy Javier de Inmobiliaria Turia. He visto tu mensaje sobre el piso de dos habitaciones en Ruzafa. ¿Qué te gustaría saber?",
+            Missions:
+            [
+                new("price-bills", "Запитати про комунальні платежі та депозит", "Ask about utility bills and deposit"),
+                new("contract", "Уточнити термін договору та умови", "Clarify contract duration and terms"),
+                new("viewing", "Домовитися про день і час перегляду", "Agree on a day and time for a viewing")
+            ],
+            LearningGoals: [LearningGoal.Relocation])
     ];
 
     public static RoleplayScenarioDefinition? FindById(string? scenarioId) =>

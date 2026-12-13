@@ -4,12 +4,6 @@ using LangLab.Content.Domain.Constants;
 
 namespace LangLab.Content.Domain.Entities;
 
-public enum MistakeSourceType
-{
-    PracticeExercise = 0,
-    SrsCard = 1
-}
-
 public sealed class UserMistake : Entity<Guid>
 {
     public Guid UserId { get; private set; }

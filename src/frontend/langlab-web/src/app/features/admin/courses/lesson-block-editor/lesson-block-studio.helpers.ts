@@ -279,6 +279,7 @@ export function createEmptyHandbookDocument(title = 'Новий урок'): Hand
 export function cloneHandbookEditable(doc: HandbookDocument): {
   schema: string;
   location: string;
+  heroImageUrl: string | null;
   estimatedMinutes: number;
   xpReward: number;
   objectives: string[];
@@ -314,6 +315,7 @@ export function cloneHandbookEditable(doc: HandbookDocument): {
   return {
     schema: doc.schema || 'langlab.handbook.v1',
     location: doc.location || '',
+    heroImageUrl: doc.heroImageUrl ?? null,
     estimatedMinutes: doc.estimatedMinutes || 15,
     xpReward: doc.xpReward || 60,
     objectives: [...(doc.objectives ?? [])],
@@ -384,6 +386,7 @@ export function serializeEditableHandbook(doc: EditableHandbookDocument): string
   const cleaned: HandbookDocument = {
     schema: 'langlab.handbook.v1',
     location: doc.location.trim(),
+    ...(doc.heroImageUrl?.trim() ? { heroImageUrl: doc.heroImageUrl.trim() } : {}),
     estimatedMinutes: Math.max(1, Number(doc.estimatedMinutes) || 15),
     xpReward: Math.max(10, Number(doc.xpReward) || 60),
     objectives: doc.objectives.map((o) => o.trim()).filter((o) => o.length > 0),

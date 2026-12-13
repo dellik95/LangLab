@@ -1,47 +1,32 @@
 {
   "number": 2,
   "place": "Madrid, España",
-  "image": "cities/madrid.webp",
-  "title": "Звідки ти? Країни й національності",
-  "intro": "Представся на першому занятті, назви країну та національність. Навчися знаходити наголошений склад і добирати артикль.",
+  "heroImage": "/images/cities/madrid.webp",
+  "title": "Звідки ти? Країни, національності та секрети наголосу",
+  "intro": "Представся на першому вечорі мовного обміну в Мадриді: назви країну й національність, подружися з артиклями-бунтівниками та навчися безпомилково ставити наголос у будь-якому слові.",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Запитувати про походження та представляти себе й друзів за допомогою дієслова ser і прийменника de",
+    "Узгоджувати прикметники національності за родом і числом та писати їх правильно — з малої літери",
+    "Розрізняти чоловічий і жіночий рід іменників та уникати пасток на кшталт el mapa, el idioma і la mano",
+    "Визначати наголошений склад у незнайомому іспанському слові за двома золотими правилами",
+    "Вести невимушений діалог знайомства в інтернаціональній групі"
+  ],
   "blocks": [
     {
-      "title": "Країна та походження",
+      "kind": "grammar-table",
+      "title": "Звідки ти? Дієслово ser + de та карта світу",
       "notes": [
-        "Країну пишемо з великої літери. Щоб назвати походження, вживай форму дієслова ser і прийменник de. У більшості назв країн артикль у такій конструкції пропускають."
+        "Коли ти знайомишся в іспаномовній компанії, друге запитання після імені майже завжди — «¿De dónde eres?» («Звідки ти?»). Щоб назвати країну або місто походження, беремо дієслово ser («бути») і додаємо прийменник de («з»): «Soy de Ucrania», «Somos de Kyiv».",
+        "Зверни увагу на просту, але важливу деталь: у більшості назв країн артикль після de НЕ ставиться. Ми кажемо «Soy de España», «Es de Francia», «Son de Portugal» — коротко й природно. Назви країн завжди пишуться з великої літери.",
+        "Оскільки закінчення дієслова ser чітко показують особу (soy — це завжди «я», somos — завжди «ми»), займенники yo, tú, nosotros іспанці зазвичай опускають і додають лише тоді, коли хочуть підкреслити контраст: «Yo soy de Ucrania, ¿y tú?»."
       ],
-      "examples": [
-        [
-          "Soy de Ucrania.",
-          "Я з України.",
-          "сой де укра́нйа",
-          "soj de uˈkɾanja"
-        ],
-        [
-          "Eres de España.",
-          "Ти з Іспанії.",
-          "е́рес де еспа́ня",
-          "ˈeɾes de esˈpaɲa"
-        ],
-        [
-          "Es de México.",
-          "Він або вона з Мексики.",
-          "ес де ме́хіко",
-          "es de ˈmexiko"
-        ],
-        [
-          "Somos de Francia.",
-          "Ми з Франції.",
-          "со́мос де фра́нсйа",
-          "ˈsomos de ˈfɾanθja"
-        ],
-        [
-          "Son de Portugal.",
-          "Вони з Португалії.",
-          "сон де портуґа́л",
-          "son de poɾtuˈɡal"
-        ]
-      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Велика літера для країн, але мала для національностей і мов!",
+        "body": "В іспанській мові назви країн і міст (Ucrania, España, Madrid, México) завжди пишуться з великої літери, а от національності та назви мов (ucraniano, española, francés, español) — завжди з МАЛОЇ! Наприклад: «Soy de Francia, soy francesa y hablo francés»."
+      },
       "tables": [
         {
           "headers": [
@@ -64,7 +49,7 @@
               "española"
             ],
             [
-              "él / ella",
+              "él / ella / usted",
               "es de Francia",
               "francés",
               "francesa"
@@ -76,399 +61,672 @@
               "polaca"
             ],
             [
-              "ellos / ellas",
+              "vosotros / -as",
+              "sois de Italia",
+              "italiano",
+              "italiana"
+            ],
+            [
+              "ellos / ellas / ustedes",
               "son de México",
               "mexicano",
               "mexicana"
             ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
           ]
         }
       ],
+      "examples": [
+        [
+          "¿De dónde eres? — Soy de Ucrania, de Lviv.",
+          "Звідки ти? — Я з України, зі Львова.",
+          "де до́нде е́рес — сой де укра́нйа де льбіб",
+          "de ˈdonde ˈeɾes soj ðe uˈkɾanja ðe lβiβ"
+        ],
+        [
+          "Eres de España, ¿verdad?",
+          "Ти з Іспанії, правда?",
+          "е́рес де еспа́нья берда́д",
+          "ˈeɾes ðe esˈpaɲa βeɾˈðað"
+        ],
+        [
+          "Mateo es de México, pero vive en Madrid.",
+          "Матео з Мексики, але живе в Мадриді.",
+          "мате́о ес де ме́хіко пе́ро бі́бе ен мадрі́д",
+          "maˈteo es ðe ˈmexiko ˈpeɾo ˈβiβe em maˈðɾið"
+        ],
+        [
+          "Somos de Francia y estudiamos español aquí.",
+          "Ми з Франції й вивчаємо тут іспанську.",
+          "со́мос де фра́нсйа і естудйа́мос еспаньо́л акі́",
+          "ˈsomos ðe ˈfɾanθja i estuˈðjamos espaˈɲol aˈki"
+        ],
+        [
+          "Mis compañeros son de Portugal y de Italia.",
+          "Мої одногрупники з Португалії та Італії.",
+          "міс компаньє́рос сон де портуґа́л і де іта́лйа",
+          "mis kompaˈɲeɾos son de poɾtuˈɣal i ðe iˈtalja"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Національність і рід: чотири прості моделі",
+      "notes": [
+        "Щоб сказати «Я українець» або «Я українка», після ser просто називаємо прикметник національності — БЕЗ артикля un/una: «Soy ucraniano», «Soy ucraniana». Якщо додати артикль, фраза звучатиме неприродно (виняток — коли з'являється ще один прикметник, наприклад «un español muy simpático»).",
+        "Більшість національностей на -o легко утворюють жіночий рід заміною на -a (italiano → italiana, polaco → polaca). Якщо чоловіча форма закінчується на приголосний, просто додаємо -a (español → española, alemán → alemana). Зверни увагу: коли до слова з тильдою в останньому складі додається -a, тильда зникає: francés → francesa, portugués → portuguesa!",
+        "Є й зручні національності-універсали, які НЕ змінюються за родом: слова на -e (estadounidense — американець/американка, canadiense), на -a (belga — бельгієць/бельгійка) та на -í (marroquí — марокканець/марокканка). Для них чоловічий і жіночий рід збігаються повністю."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Чому «francés» має знак наголосу, а «francesa» — ні?",
+        "body": "У слові francés наголос падає на останній склад (що закінчується на -s), тому потрібен графічний знак. Щойно додаємо -a в francesa, наголошений склад стає передостаннім — а для слова на голосну це природна норма, тож тильда зникає! Те саме відбувається з alemán → alemana та inglés → inglesa."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Чоловічий рід",
+            "Жіночий рід",
+            "Множина (ч. / ж.)"
+          ],
+          "rows": [
+            [
+              "-o → -a",
+              "ucraniano",
+              "ucraniana",
+              "ucranianos / ucranianas"
+            ],
+            [
+              "приголосний → +a",
+              "español",
+              "española",
+              "españoles / españolas"
+            ],
+            [
+              "приголосний із тильдою → +a (без тильди)",
+              "francés / portugués",
+              "francesa / portuguesa",
+              "franceses / francesas"
+            ],
+            [
+              "незмінна форма (-e, -a, -í)",
+              "estadounidense / belga",
+              "estadounidense / belga",
+              "estadounidenses / belgas"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ucraniano y mi hermana también es ucraniana.",
+          "Я українець, і моя сестра теж українка.",
+          "сой укранйа́но і мі ерма́на тамбйе́н ес укранйа́на",
+          "soj ukɾaˈnjano i mi eɾˈmana tamˈbjen es ukɾaˈnjana"
+        ],
+        [
+          "Carlos es español y su amiga es alemana.",
+          "Карлос іспанець, а його подруга німкеня.",
+          "ка́рлос ес еспаньо́л і су амі́ґа ес алема́на",
+          "ˈkaɾlos es espaˈɲol i su aˈmiɣa es aleˈmana"
+        ],
+        [
+          "Luis es portugués, pero su madre es francesa.",
+          "Луїс португалець, але його мама француженка.",
+          "луі́с ес портуґе́с пе́ро су ма́дре ес франсе́са",
+          "ˈlwis es poɾtuˈɣes ˈpeɾo su ˈmaðɾe es fɾanˈθesa"
+        ],
+        [
+          "Sofía es belga y habla tres idiomas.",
+          "Софія бельгійка й говорить трьома мовами.",
+          "софі́а ес бе́лґа і а́бла трес ідйо́мас",
+          "soˈfia ez ˈβelɣa i ˈaβla tɾes iˈðjomas"
+        ],
+        [
+          "¿Sois canadienses o estadounidenses?",
+          "Ви канадці чи американці?",
+          "сойс канадйе́нсес о естадоуніде́нсес",
+          "sojs kanaˈðjenses o estaðouniˈðenses"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Артиклі та слова-бунтівники: el mapa, el idioma, la mano",
+      "notes": [
+        "В іспанській мові немає середнього роду для іменників — кожне слово належить до чоловічого (артикль el / un) або жіночого (артикль la / una). Найкраща звичка з першого тижня — вчити кожен новий іменник одразу в парі з артиклем: не просто «ciudad», а «la ciudad», не просто «país», а «el país».",
+        "Хороша новина: у 90% випадків закінчення підказує рід. Слова на -o майже завжди чоловічого роду (el libro, el mundo), а слова на -a, -dad, -tad, -ción та -sión — жіночого (la lengua, la ciudad, la nacionalidad, la estación).",
+        "Але є кілька знаменитих «бунтівників», яких треба знати в обличчя! Слова грецького походження на -ma (el mapa, el idioma, el problema, el clima, el tema) та слово el día — ЧОЛОВІЧОГО роду. А от la mano («рука») та скорочення на кшталт la foto (від fotografía), la moto (від motocicleta) і la radio — ЖІНОЧОГО роду попри закінчення -o!"
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Найпопулярніша пастка початківців: el mapa і la mano",
+        "body": "Не довіряй сліпо останній літері! Кажемо «el mapa de España» (мапа — ч.р.), «el idioma español» (мова — ч.р.), «buenos días» (день — ч.р.), але «la mano derecha» (права рука — ж.р.) і «una foto bonita» (гарне фото — ж.р.)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Категорія",
+            "Чоловічий рід (el / un)",
+            "Жіночий рід (la / una)"
+          ],
+          "rows": [
+            [
+              "Класичне правило (-o / -a)",
+              "el mundo (світ), el pasaporte (паспорт)",
+              "la lengua (мова), la escuela (школа)"
+            ],
+            [
+              "Надійні суфікси",
+              "el país (країна), el idioma (мова)",
+              "la ciudad (місто), la nacionalidad (національність)"
+            ],
+            [
+              "Грецькі слова на -ma (ч.р.!)",
+              "el mapa (мапа), el problema (проблема), el clima (клімат)",
+              "—"
+            ],
+            [
+              "Слова-винятки",
+              "el día (день), el sofá (диван)",
+              "la mano (рука), la foto (фото), la radio (радіо)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El mapa de Europa está en la pared de la clase.",
+          "Мапа Європи висить на стіні класу.",
+          "ел ма́па де еуро́па еста́ ен ла паре́д де ла кла́се",
+          "el ˈmapa ðe euˈɾopa esˈta en la paˈɾeð ðe la ˈklase"
+        ],
+        [
+          "Madrid es una ciudad enorme y muy viva.",
+          "Мадрид — величезне й дуже жваве місто.",
+          "мадрі́д ес у́на сйуда́д ено́рме і муй бі́ба",
+          "maˈðɾið es ˈuna θjuˈðað eˈnoɾme i muj ˈβiβa"
+        ],
+        [
+          "El español es un idioma muy musical.",
+          "Іспанська — дуже мелодійна мова.",
+          "ел еспаньо́л ес ун ідйо́ма муй мусіка́л",
+          "el espaˈɲol es un iˈðjoma muj musiˈkal"
+        ],
+        [
+          "Levanta la mano si sabes la respuesta.",
+          "Підніми руку, якщо знаєш відповідь.",
+          "леба́нта ла ма́но сі са́бес ла респуе́ста",
+          "leˈβanta la ˈmano si ˈsaβes la resˈpwesta"
+        ],
+        [
+          "Ucrania es un país con mucha historia.",
+          "Україна — країна з багатою історією.",
+          "укра́нйа ес ун паі́с кон му́ча істо́рйа",
+          "uˈkɾanja es um paˈis kom ˈmutʃa isˈtoɾja"
+        ],
+        [
+          "No hay problema, ¡hoy es un buen día para aprender!",
+          "Немає проблем, сьогодні чудовий день для навчання!",
+          "но ай пробле́ма ой ес ун буе́н ді́а па́ра апренде́р",
+          "no aj pɾoˈβlema oj es um bwen ˈdia ˈpaɾa apɾenˈdeɾ"
+        ]
+      ]
+    },
+    {
+      "kind": "pronunciation",
+      "title": "Два золоті правила наголосу (і магія тильди)",
+      "notes": [
+        "На відміну від української чи англійської, в іспанській мові наголос майже ніколи не треба вгадувати навмання — він підкоряється двом чітким правилам, що працюють як швейцарський годинник.",
+        "Правило 1: якщо слово закінчується на ГОЛОСНУ (a, e, i, o, u), -N або -S, наголос падає на ПЕРЕДОСТАННІЙ склад: ca-sa, e-res, ha-blan, a-mi-gos, fran-ce-sa. Правило 2: якщо слово закінчується на БУДЬ-ЯКИЙ ІНШИЙ приголосний (l, r, d, z тощо), наголошуємо ОСТАННІЙ склад: ciu-dad, es-pa-ñol, Ma-drid, Por-tu-gal.",
+        "А навіщо тоді письмовий знак наголосу — тильда (´)? Він з'являється саме тоді, коли слово порушує ці два правила (Mé-xi-co, fran-cés, Ma-la-ga → Má-la-ga), або коли треба «розклеїти» дві сусідні голосні в окремі склади: у слові pa-ís («країна») тильда над í робить його наголошеним окремим складом (па-І́С, а не «пайс»)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Лайфхак «НоС + голосні»",
+        "body": "Запам'ятай кодове слово «НоС» (літери N і S) + усі голосні: закінчується на них → наголос на ПЕРЕДОСТАННІЙ склад. Закінчується на інший приголосний → на ОСТАННІЙ. А якщо бачиш тильду (´) — навіть не думай, просто бий голосом туди, де вона стоїть!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Правило",
+            "Приклади",
+            "Куди падає наголос?"
+          ],
+          "rows": [
+            [
+              "Закінчення на голосну, -n, -s",
+              "casa, idioma, origen, hablan, francesa",
+              "Передостанній склад (ка́са, ідйо́ма, франсе́са)"
+            ],
+            [
+              "Закінчення на інший приголосний",
+              "ciudad, español, Madrid, Portugal, hablar",
+              "Останній склад (сйуда́д, еспаньо́л, мадрі́д)"
+            ],
+            [
+              "Слово з тильдою (виняток)",
+              "México, francés, alemán, inglés, diálogo",
+              "Точно на склад із тильдою (ме́хіко, франсе́с)"
+            ],
+            [
+              "Тильда розбиває дифтонг (hiato)",
+              "país, día, María, policía",
+              "Голосні читаються окремо (па-і́с, ді́-а)"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "casa — mapa — idioma",
+          "дім — мапа — мова (наголос на передостанньому складі)",
+          "ка́са — ма́па — ідйо́ма",
+          "ˈkasa ˈmapa iˈðjoma"
+        ],
+        [
+          "ciudad — español — Portugal",
+          "місто — іспанська — Португалія (наголос на останньому складі)",
+          "сйуда́д — еспаньо́л — портуґа́л",
+          "θjuˈðað espaˈɲol poɾtuˈɣal"
+        ],
+        [
+          "francés — francesa",
+          "француз — француженка (наголос той самий, тильда зникає)",
+          "франсе́с — франсе́са",
+          "fɾanˈθes fɾanˈθesa"
+        ],
+        [
+          "alemán — alemana",
+          "німець — німкеня (той самий принцип із тильдою)",
+          "алема́н — алема́на",
+          "aleˈman aleˈmana"
+        ],
+        [
+          "México — Málaga — Córdoba",
+          "Мексика — Малага — Кордова (наголос на 3-му з кінця завжди має тильду)",
+          "ме́хіко — ма́лаґа — ко́рдоба",
+          "ˈmexiko ˈmalaɣa ˈkoɾðoβa"
+        ],
+        [
+          "país — día — María",
+          "країна — день — Марія (дві окремі голосні)",
+          "паі́с — ді́а — марі́а",
+          "paˈis ˈdia maˈɾia"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: перший вечір у мовній школі Мадрида",
+      "notes": [
+        "Уяви сонячний клас у центрі Мадрида, де щойно зібралися студенти з різних куточків світу. Послухай, як Данило, Люсія та Матео знайомляться, плутаються в артиклях і жартують над першими словами.",
+        "Зверни увагу на живі розмовні реакції («¡Qué guay!», «¡Qué mezcla tan bonita!») та на те, як природно чергуються фрази з «ser de + країна» і «ser + національність»."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Знайомство на курсі іспанської в Мадриді: мапа світу допомагає швидко знайти країни всіх одногрупників.",
+        "altText": "Ілюстрація світлого класу мовної школи з великою мапою світу на стіні та студентами, які знайомляться й показують свої країни"
+      },
       "callout": {
         "tone": "culture",
-        "title": "Чому іспанці кажуть «de Ucrania», але «español» з малої літери?",
-        "body": "В іспанській назви країн (Ucrania, España, México) пишуться з великої літери, а національності й мови (ucraniano, española, español) — завжди з МАЛОЇ!"
-      }
-    },
-    {
-      "title": "Національність і рід",
-      "notes": [
-        "Назву національності пишемо з малої літери. У багатьох прикметників кінцеве -o змінюється на -a. Після кінцевого приголосного часто додаємо -a. Форму після ser у простій відповіді вживай без артикля.",
-        "Іменник зручно запам’ятовувати разом з артиклем. Закінчення -o та -a дають підказку щодо роду, але мають винятки."
-      ],
-      "examples": [
-        [
-          "Soy ucraniano.",
-          "Я українець.",
-          "сой укранйа́но",
-          "soj ukɾaˈnjano"
-        ],
-        [
-          "Soy ucraniana.",
-          "Я українка.",
-          "сой укранйа́на",
-          "soj ukɾaˈnjana"
-        ],
-        [
-          "Es español.",
-          "Він іспанець.",
-          "ес еспаньо́л",
-          "es espaˈɲol"
-        ],
-        [
-          "Es española.",
-          "Вона іспанка.",
-          "ес еспаньо́ла",
-          "es espaˈɲola"
-        ],
-        [
-          "el país",
-          "країна",
-          "ел паі́с",
-          "el paˈis"
-        ],
-        [
-          "la ciudad",
-          "місто",
-          "ла сйуда́д",
-          "la θjuˈdad"
-        ],
-        [
-          "el mapa",
-          "мапа",
-          "ел ма́па",
-          "el ˈmapa"
-        ],
-        [
-          "la mano",
-          "рука",
-          "ла ма́но",
-          "la ˈmano"
-        ]
-      ]
-    },
-    {
-      "title": "Як знайти наголос",
-      "notes": [
-        "Якщо слово закінчується на голосну, -n або -s, звичайно наголошуємо передостанній склад. Після іншого кінцевого приголосного зазвичай наголошуємо останній. Письмовий знак наголосу вказує склад безпосередньо.",
-        "Зістав «француз» і «француженка». Наголос лишається на тому самому голосному, проте додатковий склад змінює потребу у знаку наголосу."
-      ],
-      "examples": [
-        [
-          "casa",
-          "дім, наголос на першому складі",
-          "ка́са",
-          "ˈkasa"
-        ],
-        [
-          "ciudad",
-          "місто, наголос на останньому складі",
-          "сйуда́д",
-          "θjuˈdad"
-        ],
-        [
-          "francés",
-          "француз",
-          "франсе́с",
-          "fɾanˈθes"
-        ],
-        [
-          "francesa",
-          "француженка",
-          "франсе́са",
-          "fɾanˈθesa"
-        ],
-        [
-          "México",
-          "Мексика, наголос на першому складі",
-          "ме́хіко",
-          "ˈmexiko"
-        ],
-        [
-          "país",
-          "країна, дві окремі голосні у двох складах",
-          "паі́с",
-          "paˈis"
-        ]
-      ]
-    },
-    {
-      "title": "Діалог у мовній школі",
-      "notes": [
-        "Прочитай розмову за двох людей. Потім закрий відповіді й заміни Францію та Україну іншими країнами."
-      ],
-      "examples": [
-        [
-          "¿De dónde eres?",
-          "Звідки ти?",
-          "де до́нде е́рес",
-          "de ˈdonde ˈeɾes"
-        ],
-        [
-          "Soy de Ucrania. ¿Y tú?",
-          "Я з України. А ти?",
-          "сой де укра́нйа і ту",
-          "soj de uˈkɾanja i tu"
-        ],
-        [
-          "Soy de Francia.",
-          "Я з Франції.",
-          "сой де фра́нсйа",
-          "soj de ˈfɾanθja"
-        ],
-        [
-          "¿Eres francesa?",
-          "Ти француженка?",
-          "е́рес франсе́са",
-          "ˈeɾes fɾanˈθesa"
-        ],
-        [
-          "Sí, soy francesa.",
-          "Так, я француженка.",
-          "сі сой франсе́са",
-          "si soj fɾanˈθesa"
-        ]
-      ],
-      "kind": "dialogue",
+        "title": "Intercambio de idiomas у Мадриді",
+        "body": "У Мадриді (особливо в районах Malasaña та Lavapiés) щовечора проходять «intercambios» — дружні зустрічі в кафе, де місцеві й іноземці практикують мови за чашкою кави. Перше речення, яке ти там почуєш, майже гарантовано буде: «¡Hola! ¿De dónde eres?»."
+      },
       "dialogue": [
         {
           "speaker": "Lucía",
-          "target": "¿De dónde eres?",
-          "translation": "Звідки ти?",
-          "note": "де до́нде е́рес"
+          "target": "¡Hola! Bienvenido a la clase. Soy Lucía, ¿y tú cómo te llamas?",
+          "translation": "Привіт! Ласкаво просимо на заняття. Я Люсія, а тебе як звати?",
+          "note": "Bienvenido (ч.р.) / Bienvenida (ж.р.) — привітання гостя"
         },
         {
           "speaker": "Danylo",
-          "target": "Soy de Ucrania. ¿Y tú?",
-          "translation": "Я з України. А ти?",
-          "note": "сой де укра́нйа і ту"
+          "target": "¡Hola, Lucía! Me llamo Danylo. Soy de Ucrania, de Kyiv.",
+          "translation": "Привіт, Люсіє! Мене звати Данило. Я з України, з Києва.",
+          "note": "ser de + країна та місто без артикля"
         },
         {
           "speaker": "Lucía",
-          "target": "Soy de Francia.",
-          "translation": "Я з Франції.",
-          "note": "сой де фра́нсйа"
+          "target": "¡Qué guay! Yo soy de Francia, de Lyon, pero mi padre es español.",
+          "translation": "Як круто! Я з Франції, з Ліона, але мій тато іспанець.",
+          "note": "¡Qué guay! — дуже популярне в Іспанії розмовне «Клас! / Круто!»"
         },
         {
           "speaker": "Danylo",
-          "target": "¿Eres francesa?",
-          "translation": "Ти француженка?",
-          "note": "е́рес франсе́са"
+          "target": "¿Entonces eres francesa y española a la vez? ¡Qué suerte!",
+          "translation": "То ти француженка й іспанка водночас? От пощастило!",
+          "note": "a la vez = водночас; francesa і española з малої літери"
         },
         {
           "speaker": "Lucía",
-          "target": "Sí, soy francesa.",
-          "translation": "Так, я француженка.",
-          "note": "сі сой франсе́са"
-        }
-      ]
-    },
-    {
-      "title": "Твоя черга",
-      "notes": [
-        "Представ двох людей. Спершу назви країну, далі національність. Прочитай вголос обидва варіанти й звір наголос."
-      ],
-      "examples": [
-        [
-          "Ana es de España.",
-          "Ана з Іспанії.",
-          "а́на ес де еспа́ня",
-          "ˈana es de esˈpaɲa"
-        ],
-        [
-          "Ana es española.",
-          "Ана іспанка.",
-          "а́на ес еспаньо́ла",
-          "ˈana es espaˈɲola"
-        ],
-        [
-          "Luis es de Portugal.",
-          "Луїс із Португалії.",
-          "луіс ес де портуґа́л",
-          "lwis es de poɾtuˈɡal"
-        ],
-        [
-          "Luis es portugués.",
-          "Луїс португалець.",
-          "луіс ес портуґе́с",
-          "lwis es poɾtuˈɡes"
-        ]
-      ]
-    }
-  ],
-  "questions": [
-    {
-      "prompt": "Доповни «Soy ___ Ucrania».",
-      "options": [
-        "en",
-        "a",
-        "de"
-      ],
-      "answer": 2,
-      "why": "Походження виражаємо через ser de."
-    },
-    {
-      "prompt": "Як дівчина скаже, що вона іспанка?",
-      "options": [
-        "Soy España.",
-        "Soy española.",
-        "Soy español."
-      ],
-      "answer": 1,
-      "why": "Прикметник узгоджується з людиною та має жіночу форму."
-    },
-    {
-      "prompt": "Який артикль має mapa?",
-      "options": [
-        "el",
-        "la",
-        "las"
-      ],
-      "answer": 0,
-      "why": "Mapa належить до чоловічого роду."
-    },
-    {
-      "prompt": "Де наголос у ciudad?",
-      "options": [
-        "На першому складі",
-        "На обох складах",
-        "На останньому складі"
-      ],
-      "answer": 2,
-      "why": "Слово закінчується на d, тому наголошуємо останній склад."
-    },
-    {
-      "prompt": "Як пишеться назва національності всередині речення?",
-      "options": [
-        "francésa",
-        "francesa",
-        "Francesa"
-      ],
-      "answer": 1,
-      "why": "Назви національностей пишемо з малої літери. У francesa наголос передбачуваний."
-    },
-    {
-      "prompt": "Який артикль потрібен перед словом «mano» (рука)?",
-      "options": [
-        "el mano",
-        "la mano",
-        "los mano",
-        "un mano"
-      ],
-      "answer": 1,
-      "why": "La mano — відомий виняток жіночого роду попри закінчення -o."
-    }
-  ],
-  "mission": {
-    "title": "Анкети для мовного обміну",
-    "prompt": "Уяви двох учасників мовного обміну з різних країн. Запиши для кожного країну, національність і одне речення-знайомство. Прочитай обидві анкети.",
-    "criteria": [
-      "Назва країни починається з великої літери, а національність — з малої.",
-      "Форма прикметника відповідає людині. У кожному багатоскладовому слові можеш показати наголошений склад."
-    ]
-  },
-  "estimatedMinutes": 20,
-  "reviewLists": [
-    {
-      "title": "Головні фрази уроку",
-      "items": [
-        {
-          "term": "Soy de Ucrania.",
-          "meaning": "Я з України."
+          "target": "Sí, más o menos. Oye, ¿ves el mapa grande en la pared? Aquí está nuestro compañero Mateo.",
+          "translation": "Так, приблизно. Слухай, бачиш велику мапу на стіні? Ось наш одногрупник Матео.",
+          "note": "Oye = «Слухай» (привернення уваги на ти); el mapa — чоловічий рід!"
         },
         {
-          "term": "Eres de España.",
-          "meaning": "Ти з Іспанії."
+          "speaker": "Mateo",
+          "target": "¡Buenas! Yo soy italiano, de Bolonia. Siempre digo «la mapa» por error, ¡qué lío con los artículos!",
+          "translation": "Вітаю! Я італієць, із Болоньї. Завжди помилково кажу «la mapa», яка морока з цими артиклями!",
+          "note": "¡qué lío! = яка плутанина / морока; por error = помилково"
         },
         {
-          "term": "Es de México.",
-          "meaning": "Він або вона з Мексики."
+          "speaker": "Danylo",
+          "target": "Tranquilo, Mateo, yo confundo «la mano» con «el mano». ¡Somos un equipo internacional!",
+          "translation": "Спокійно, Матео, я плутаю «la mano» з «el mano». Ми — інтернаціональна команда!",
+          "note": "Tranquilo/a = «Не хвилюйся / спокійно» — улюблене слово підтримки в Іспанії"
         },
         {
-          "term": "Somos de Francia.",
-          "meaning": "Ми з Франції."
-        },
-        {
-          "term": "Son de Portugal.",
-          "meaning": "Вони з Португалії."
-        },
-        {
-          "term": "Soy ucraniano.",
-          "meaning": "Я українець."
-        },
-        {
-          "term": "Soy ucraniana.",
-          "meaning": "Я українка."
-        },
-        {
-          "term": "Es español.",
-          "meaning": "Він іспанець."
+          "speaker": "Lucía",
+          "target": "¡Eso es! Dos europeos del este y del sur, una francesa… ¡Madrid une a todo el mundo!",
+          "translation": "Саме так! Двоє європейців зі сходу й півдня, француженка… Мадрид об'єднує весь світ!",
+          "note": "¡Eso es! = «Саме так!»; todo el mundo = увесь світ / усі люди"
         }
       ]
     }
   ],
   "practice": {
     "words": [
-      "Soy de Ucrania.",
-      "Eres de España.",
-      "Es de México.",
-      "Somos de Francia.",
-      "Son de Portugal.",
-      "Soy ucraniano.",
-      "Soy ucraniana.",
-      "Es español.",
-      "Es española.",
+      "¿De dónde eres?",
+      "Soy de Ucrania",
+      "ucraniano / ucraniana",
+      "español / española",
+      "francés / francesa",
+      "portugués / portuguesa",
+      "alemán / alemana",
+      "italiano / italiana",
+      "mexicano / mexicana",
+      "estadounidense",
       "el país",
       "la ciudad",
-      "el mapa"
+      "el mapa",
+      "el idioma",
+      "la mano",
+      "el problema"
     ],
     "gaps": [
       {
-        "prompt": "Hola, ___ de Ucrania y vivo en Madrid. (ser, yo)",
+        "prompt": "Hola, ___ de Ucrania y estudio español en Madrid. (ser, yo)",
         "solution": "soy"
       },
       {
-        "prompt": "¿De ___ eres tú? (Звідки)",
+        "prompt": "¿De ___ eres tú? ¿De Sevilla o de Valencia? (Звідки)",
         "solution": "dónde"
       },
       {
-        "prompt": "Mi amiga es ___ de nacimiento. (іспанка — ж.р.)",
-        "solution": "española"
+        "prompt": "Mi compañera de clase es ___, nació en París. (француженка — ж.р., без тильди)",
+        "solution": "francesa"
       },
       {
-        "prompt": "___ mapa de España está en la pared. (артикль для mapa — ч.р.!)",
+        "prompt": "___ mapa de América Latina está sobre la mesa. (артикль для mapa — ч.р.!)",
         "solution": "El"
       },
       {
-        "prompt": "Nosotros ___ estudiantes de español. (ser, nosotros)",
+        "prompt": "Nosotros ___ de Polonia, pero vivimos en España. (ser, nosotros)",
         "solution": "somos"
+      },
+      {
+        "prompt": "Por favor, levanta ___ mano si tienes una pregunta. (артикль для mano — ж.р.!)",
+        "solution": "la"
+      },
+      {
+        "prompt": "El español es un ___ muy bonito y útil. (мова — ч.р.)",
+        "solution": "idioma"
+      },
+      {
+        "prompt": "¿Vosotros ___ italianos o portugueses? (ser, vosotros)",
+        "solution": "sois"
       }
     ],
     "translations": [
       {
-        "prompt": "Я з України.",
-        "solution": "Soy de Ucrania."
+        "prompt": "Звідки ти? — Я з України.",
+        "solution": "¿De dónde eres? — Soy de Ucrania."
       },
       {
-        "prompt": "Ти з Іспанії.",
-        "solution": "Eres de España."
+        "prompt": "Моя подруга іспанка, вона з Мадрида.",
+        "solution": "Mi amiga es española, es de Madrid."
       },
       {
-        "prompt": "Він або вона з Мексики.",
-        "solution": "Es de México."
+        "prompt": "Луїс португалець, а Марія француженка.",
+        "solution": "Luis es portugués y María es francesa."
       },
       {
-        "prompt": "Ми з Франції.",
-        "solution": "Somos de Francia."
+        "prompt": "Ми з Польщі, а вони з Мексики.",
+        "solution": "Somos de Polonia y ellos son de México."
       },
       {
-        "prompt": "Вони з Португалії.",
-        "solution": "Son de Portugal."
+        "prompt": "Мапа Іспанії дуже велика.",
+        "solution": "El mapa de España es muy grande."
       },
       {
-        "prompt": "Я українець.",
-        "solution": "Soy ucraniano."
+        "prompt": "Софія бельгійка й вивчає іспанську.",
+        "solution": "Sofía es belga y estudia español."
+      },
+      {
+        "prompt": "Я українка, а мій брат українець.",
+        "solution": "Soy ucraniana y mi hermano es ucraniano."
+      },
+      {
+        "prompt": "Іспанська — дуже мелодійна мова.",
+        "solution": "El español es un idioma muy musical."
       }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Країни, походження та національності",
+      "items": [
+        {
+          "term": "¿De dónde eres? / ¿De dónde es usted?",
+          "meaning": "Звідки ти? / Звідки Ви?"
+        },
+        {
+          "term": "Soy de Ucrania. Soy ucraniano / ucraniana.",
+          "meaning": "Я з України. Я українець / українка."
+        },
+        {
+          "term": "Es de España. Es español / española.",
+          "meaning": "Він/вона з Іспанії. Іспанець / іспанка."
+        },
+        {
+          "term": "Es de Francia. Es francés / francesa.",
+          "meaning": "Він/вона з Франції. Француз / француженка."
+        },
+        {
+          "term": "Es de Portugal. Es portugués / portuguesa.",
+          "meaning": "Він/вона з Португалії. Португалець / португалка."
+        },
+        {
+          "term": "Es de Alemania. Es alemán / alemana.",
+          "meaning": "Він/вона з Німеччини. Німець / німкеня."
+        },
+        {
+          "term": "Somos de Polonia. Somos polacos.",
+          "meaning": "Ми з Польщі. Ми поляки."
+        },
+        {
+          "term": "Son de México. Son mexicanos.",
+          "meaning": "Вони з Мексики. Вони мексиканці."
+        },
+        {
+          "term": "Es belga / estadounidense / marroquí.",
+          "meaning": "Бельгієць(-йка) / американець(-нка) / марокканець(-нка) — незмінний рід."
+        },
+        {
+          "term": "¡Qué guay! / ¡Eso es!",
+          "meaning": "Як круто! / Саме так!"
+        },
+        {
+          "term": "Tranquilo / Tranquila",
+          "meaning": "Спокійно / Не хвилюйся"
+        },
+        {
+          "term": "todo el mundo",
+          "meaning": "увесь світ / усі люди"
+        }
+      ]
+    },
+    {
+      "title": "Слова-бунтівники та правила наголосу",
+      "items": [
+        {
+          "term": "el mapa / el idioma / el problema / el clima",
+          "meaning": "грецькі слова на -ma — ЧОЛОВІЧОГО роду!"
+        },
+        {
+          "term": "el día (buenos días)",
+          "meaning": "день — чоловічого роду попри -a"
+        },
+        {
+          "term": "la mano / la foto / la radio",
+          "meaning": "рука / фото / радіо — ЖІНОЧОГО роду попри -o"
+        },
+        {
+          "term": "la ciudad / la nacionalidad",
+          "meaning": "іменники на -dad завжди жіночого роду"
+        },
+        {
+          "term": "голосна / -n / -s → передостанній склад",
+          "meaning": "casa, idioma, hablan, francesa"
+        },
+        {
+          "term": "інший приголосний → останній склад",
+          "meaning": "ciudad, español, Madrid, Portugal"
+        },
+        {
+          "term": "тильда (´) показує виняток або hiato",
+          "meaning": "México, francés, país (па-і́с)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ти знайомишся з новим другом у Мадриді й хочеш сказати «Я з України». Який варіант правильний?",
+      "options": [
+        "Soy en Ucrania.",
+        "Soy a Ucrania.",
+        "Soy de Ucrania.",
+        "Estoy de Ucrania."
+      ],
+      "answer": 2,
+      "why": "Походження (країну або місто) завжди передаємо конструкцією ser + de, без артикля перед Ucrania."
+    },
+    {
+      "prompt": "Олена розповідає про себе на мовному обміні. Як вона правильно скаже «Я українка»?",
+      "options": [
+        "Soy una ucraniana.",
+        "Soy ucraniana.",
+        "Soy Ucraniana.",
+        "Soy ucraniano."
+      ],
+      "answer": 1,
+      "why": "Після ser національність вживаємо без артикля, з малої літери та в жіночому роді: Soy ucraniana."
+    },
+    {
+      "prompt": "У класі на стіні висить велика мапа. Як правильно сказати «мапа Іспанії»?",
+      "options": [
+        "el mapa de España",
+        "la mapa de España",
+        "las mapa de España",
+        "una mapa de España"
+      ],
+      "answer": 0,
+      "why": "Mapa (як і idioma, problema, clima) має грецьке походження і належить до чоловічого роду: el mapa."
+    },
+    {
+      "prompt": "Куди падає наголос у слові «ciudad» (місто) і чому?",
+      "options": [
+        "На перший склад, бо це двоскладове слово.",
+        "На обидва склади порівну.",
+        "На перший склад, бо там дифтонг iu.",
+        "На останній склад, бо слово закінчується на приголосний d (не n і не s)."
+      ],
+      "answer": 3,
+      "why": "Слова, що закінчуються на приголосний (крім n та s), мають наголос на останньому складі: ciu-DAD."
+    },
+    {
+      "prompt": "Як правильно написати в реченні «Моя одногрупниця — француженка»?",
+      "options": [
+        "Mi compañera es Francesa.",
+        "Mi compañera es francesa.",
+        "Mi compañera es francésa.",
+        "Mi compañera es francés."
+      ],
+      "answer": 1,
+      "why": "Національності пишуться з малої літери, а у жіночій формі francesa наголос падає на передостанній склад (слово на голосну), тому тильда зникає."
+    },
+    {
+      "prompt": "Викладач просить підняти руку. Яке словосполучення правильне?",
+      "options": [
+        "el mano",
+        "un mano",
+        "la mano",
+        "los mano"
+      ],
+      "answer": 2,
+      "why": "La mano — класичний виняток жіночого роду, хоч і закінчується на -o."
+    },
+    {
+      "prompt": "Твій новий знайомий із Бельгії, а його сестра теж бельгійка. Яка пара правильна?",
+      "options": [
+        "Él es belga y ella es belga.",
+        "Él es belgo y ella es belga.",
+        "Él es belga y ella es belgo.",
+        "Él es Belga y ella es Belga."
+      ],
+      "answer": 0,
+      "why": "Національності на -a (як belga, croata) не змінюються за родом і пишуться з малої літери."
+    },
+    {
+      "prompt": "Чому у слові «país» (країна) стоїть графічний наголос над літерою í?",
+      "options": [
+        "Бо всі слова чоловічого роду на -s мають тильду.",
+        "Щоб показати, що це множина.",
+        "Це застаріле написання, тильду можна прибрати.",
+        "Щоб розбити голосні a та i на два склади й наголосити í (па-І́С)."
+      ],
+      "answer": 3,
+      "why": "Без тильди слово читалося б як один склад із дифтонгом (*пайс). Тильда створює зіяння (hiato): pa-ís."
+    },
+    {
+      "prompt": "Ти звертаєшся до двох друзів в Іспанії: «Ви з Італії?». Яка форма дієслова ser потрібна?",
+      "options": [
+        "¿Somos de Italia?",
+        "¿Son de Italia?",
+        "¿Sois de Italia?",
+        "¿Eres de Italia?"
+      ],
+      "answer": 2,
+      "why": "Для неформального «ви» (vosotros/vosotras) в Іспанії використовується форма sois."
+    }
+  ],
+  "mission": {
+    "title": "Speed-dating знайомство у мовному клубі Мадрида",
+    "prompt": "Уяви, що ти потрапив(ла) на вечір intercambio в мадридському кафе й за 2 хвилини маєш представити себе та двох нових друзів із різних країн (наприклад, із Франції, Бельгії чи Мексики). Напиши міні-презентацію (6–8 речень): звідки кожен, якої національності, яку мову вивчає, і додай принаймні два слова-бунтівники (el mapa, el idioma, la mano або el día).",
+    "criteria": [
+      "Назви країн написані з великої літери, а всі національності й мови — з малої та без зайвого артикля після ser.",
+      "Прикметники національності правильно узгоджені за родом і числом (зокрема втрата тильди в francesa/portuguesa, якщо вжито).",
+      "Ужито щонайменше два слова-винятки з правильним артиклем (наприклад, el mapa, el idioma, la mano, el día)."
     ]
   }
 }

@@ -1,422 +1,724 @@
 {
   "number": 15,
   "place": "Burgos, España",
-  "image": "cities/burgos.webp",
+  "heroImage": "/images/cities/burgos.webp",
   "title": "Одяг, погода й власна думка",
-  "intro": "Добери одяг для прогулянки, попроси свій розмір і поясни вибір.",
+  "intro": "Обери гардероб під мінливу погоду Бургоса, впевнено попроси свій розмір у крамниці й аргументовано вислови власну думку про образ.",
+  "estimatedMinutes": 25,
+  "xpReward": 75,
+  "objectives": [
+    "Називати предмети одягу й кольори з правильним узгодженням роду й числа та розрізняти llevar і ponerse",
+    "Описувати погоду й пори року за трьома іспанськими моделями (hace + іменник, está + прикметник, llueve / nieva)",
+    "Висловлювати особисту думку, згоду й незгоду (Para mí, Creo que, Me parece / Me parecen, Estoy de acuerdo) і пояснювати причину через porque",
+    "Спілкуватися в магазині одягу: розрізняти talla (одяг) і número (взуття), просити примірку та оцінювати посадку (Me queda bien)",
+    "Приймати рішення про покупку (Me la llevo) і планувати гардероб для різних сезонів Іспанії"
+  ],
   "blocks": [
     {
-      "title": "Назви речей та кольорів",
+      "kind": "vocabulary",
+      "title": "Гардероб і кольори: «llevar» проти «ponerse» та узгодження",
       "notes": [
-        "Llevar у розмові про одяг означає «носити», ponerse — «надягати». Колір зазвичай стоїть після іменника. Для речей у множині узгодь артикль і прикметник."
+        "Щоб описати, у що людина вдягнена просто зараз, іспанці вживають дієслово «llevar» («носити / бути вдягненим у»): «Hoy llevo una camisa blanca y unos pantalones negros». А сам момент надягання передає зворотне дієслово «ponerse» (у 1-й особі — неправильне «me pongo»!): «Cuando hace frío, me pongo el abrigo».",
+        "Колір в іспанській майже завжди стоїть ПІСЛЯ іменника й узгоджується з ним. Кольори на -o (blanco, negro, rojo, amarillo) мають усі чотири форми (blanco / blanca / blancos / blancas). А кольори на приголосний або -e (azul, verde, marrón, gris) НЕ змінюються за родом — лише додають -s або -es у множині: «unas botas marrones», «unos pantalones azules».",
+        "Увага на парні речі: «los pantalones» (штани), «los zapatos» (туфлі), «las botas» (чоботи), «las gafas» (окуляри) зазвичай вживаються у множині з артиклями «unos / unas» або «los / las»."
       ],
-      "examples": [
-        [
-          "una camisa blanca",
-          "біла сорочка",
-          "у́на камі́са бла́нка",
-          "ˈuna kaˈmisa ˈblanka"
-        ],
-        [
-          "unos pantalones negros",
-          "чорні штани",
-          "у́нос пантало́нес не́ґрос",
-          "ˈunos pantaˈlones ˈneɡɾos"
-        ],
-        [
-          "unas botas marrones",
-          "коричневі чоботи",
-          "у́нас бо́тас марро́нес",
-          "ˈunas ˈbotas maˈrones"
-        ],
-        [
-          "un abrigo azul",
-          "синє пальто",
-          "ун абрі́ґо асу́л",
-          "un aˈbɾiɡo aˈθul"
-        ],
-        [
-          "Llevo una falda verde.",
-          "На мені зелена спідниця.",
-          "йе́бо у́на фа́лда бе́рде",
-          "ˈʝebo ˈuna ˈfalda ˈbeɾde"
-        ],
-        [
-          "Me pongo la chaqueta.",
-          "Я надягаю куртку.",
-          "ме по́нґо ла чаке́та",
-          "me ˈponɡo la tʃaˈketa"
-        ]
-      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "«Llevar» vs «Ponerse» і пастка слова «marrón»",
+        "body": "«Llevo una chaqueta» = «На мені (вже є) куртка». «Me pongo la chaqueta» = «Я (прямо зараз) надягаю куртку». А колір «marrón» не має форми *marróna: правильно «una chaqueta marrón» (одн.) і «unas botas marrones» (мн.)!"
+      },
       "tables": [
         {
           "headers": [
-            "Погода / Шопінг",
-            "Іспанська фраза",
+            "Річ одягу",
+            "Рід і число",
+            "Приклад із кольором",
             "Переклад"
           ],
           "rows": [
             [
-              "Сонце й тепло",
-              "Hace buen tiempo / Hace sol / Hace calor.",
-              "Гарна погода / Сонячно / Спекотно."
+              "la camisa / la camiseta",
+              "жін. одн.",
+              "una camisa blanca",
+              "біла сорочка / футболка"
             ],
             [
-              "Холод і вітер",
-              "Hace frío / Hace viento / Está nublado.",
-              "Холодно / Вітряно / Хмарно."
+              "el abrigo / el jersey",
+              "чол. одн.",
+              "un abrigo azul oscuro",
+              "темно-синє пальто / светр"
             ],
             [
-              "Опади",
-              "Llueve mucho / Nieva en la montaña.",
-              "Йде сильний дощ / У горах сніжить."
+              "la chaqueta / la falda",
+              "жін. одн.",
+              "una falda verde",
+              "куртка / зелена спідниця"
             ],
             [
-              "Примірка",
-              "¿Puedo probármelo? / ¿Tiene una talla más grande?",
-              "Можна приміряти? / Є більший розмір?"
+              "los pantalones / los vaqueros",
+              "чол. мн.",
+              "unos pantalones negros",
+              "чорні штани / джинси"
             ],
             [
-              "Покупка",
-              "Me queda muy bien. Me la llevo.",
-              "Мені дуже пасує. Я її беру."
+              "las botas / los zapatos",
+              "жін. / чол. мн.",
+              "unas botas marrones",
+              "коричневі чоботи / туфлі"
             ]
           ]
         }
       ],
+      "examples": [
+        [
+          "Hoy llevo una camisa blanca y unos pantalones negros.",
+          "Сьогодні на мені біла сорочка та чорні штани.",
+          "ой йе́бо у́на камі́са бла́нка і у́нос пантало́нес не́ґрос",
+          "oj ˈʝeβo ˈuna kaˈmisa ˈβlaŋka i ˈunos pantaˈlones ˈneɣɾos"
+        ],
+        [
+          "Me pongo el abrigo azul porque esta mañana hace mucho frío.",
+          "Я надягаю синє пальто, бо сьогодні вранці дуже холодно.",
+          "ме по́нґо ел абрі́ґо асу́л по́рке е́ста манья́на а́се му́чо фрі́о",
+          "me ˈpoŋɡo el aˈβɾiɣo aˈθul ˈpoɾke ˈesta maˈɲana ˈaθe ˈmutʃo ˈfɾio"
+        ],
+        [
+          "Ella lleva una falda verde y unas botas marrones muy cómodas.",
+          "На ній зелена спідниця і дуже зручні коричневі чоботи.",
+          "е́йа йе́ба у́на фа́лда бе́рде і у́нас бо́тас марро́нес муй ко́модас",
+          "ˈeʝa ˈʝeβa ˈuna ˈfalda ˈβeɾðe i ˈunas ˈβotas maˈrones muj ˈkomoðas"
+        ],
+        [
+          "En otoño siempre llevo una chaqueta ligera en la mochila.",
+          "Восени я завжди ношу із собою легку куртку в рюкзаку.",
+          "ен ото́ньо сйе́мпре йе́бо у́на чаке́та ліхе́ра ен ла мочі́ла",
+          "en oˈtoɲo ˈsjempɾe ˈʝeβo ˈuna tʃaˈketa liˈxeɾa en la moˈtʃila"
+        ],
+        [
+          "Para caminar por la ciudad prefiero unos zapatos grises y cómodos.",
+          "Для прогулянок містом я віддаю перевагу зручним сірим туфлям.",
+          "па́ра каміна́р пор ла сйуда́д префйе́ро у́нос сапа́тос ґрі́сес і ко́модос",
+          "ˈpaɾa kamiˈnaɾ poɾ la θjuˈðað pɾeˈfjeɾo ˈunos θaˈpatos ˈɣɾises i ˈkomoðos"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Іспанська погода і пори року: три прості формули",
+      "notes": [
+        "Не вся Іспанія — це вічний пляж! Кастильський Бургос розташований на високогірному плато Месета: улітку тут сонячно й тепло, а взимку гуляє крижаний вітер і часто падає сніг. Тому саме в Бургосі найзручніше вивчити весь спектр погоди.",
+        "В іспанській погоду описують за трьома чіткими формулами. Перша і найчастіша — дієслово «hace» + іменник («hace sol», «hace calor», «hace frío», «hace viento», «hace buen/mal tiempo»). Друга — «está» + прикметник про стан неба («está nublado» — хмарно, «está despejado» — ясно). Третя — самостійні безособові дієслова опадів: «llueve» (йде дощ, від llover) та «nieva» (йде сніг, від nevar). А пори року вживаємо з «en»: «en primavera, en verano, en otoño, en invierno»."
+      ],
       "callout": {
         "tone": "culture",
-        "title": "Іспанська погода: майже все через «HACE»!",
-        "body": "В Іспанії погоду найчастіше описують дієсловом hacer: hace sol (сонячно), hace calor (спекотно), hace frío (холодно), hace viento (вітряно). Лише для дощу й снігу є власні дієслова: llueve (йде дощ), nieva (йде сніг)."
-      }
-    },
-    {
-      "title": "Погода і пора року",
-      "notes": [
-        "Для температури й вітру вживай hace + іменник, для стану неба — está + прикметник. Дощ і сніг описують безособовими дієсловами. Для пори року обирай en."
+        "title": "Жарт про погоду в Бургосі та правило «HACE»",
+        "body": "Місцеві жителі Бургоса жартують: «En Burgos hay dos estaciones: el invierno y la estación de tren» («У Бургосі є лише дві пори року: зима й залізничний вокзал» — гра слів зі словом estación!). Запам’ятай: із frío, calor, sol, viento завжди працює «hace» (і посилюється через «mucho»: Hace mucho frío!)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Модель погоди",
+            "Іспанські вирази",
+            "Переклад",
+            "Пора року (en ...)"
+          ],
+          "rows": [
+            [
+              "hace + іменник",
+              "Hace sol · Hace calor · Hace buen tiempo",
+              "Сонячно · Спекотно · Гарна погода",
+              "en verano (улітку)"
+            ],
+            [
+              "hace + іменник",
+              "Hace frío · Hace viento · Hace mal tiempo",
+              "Холодно · Вітряно · Погана погода",
+              "en invierno (узимку)"
+            ],
+            [
+              "está + стан неба",
+              "Está nublado · Está despejado",
+              "Хмарно · Ясно (безхмарно)",
+              "en otoño (восени)"
+            ],
+            [
+              "особливі дієслова",
+              "Llueve mucho · Nieva en la montaña",
+              "Йде сильний дощ · У горах сніжить",
+              "en primavera (навесні)"
+            ]
+          ]
+        }
       ],
       "examples": [
         [
-          "Hace frío en invierno.",
-          "Узимку холодно.",
-          "а́се фрі́о ен інбйе́рно",
-          "ˈaθe ˈfɾio en inˈbjeɾno"
+          "En Burgos hace mucho frío en invierno y a veces nieva.",
+          "У Бургосі взимку дуже холодно, а інколи йде сніг.",
+          "ен бу́рґос а́се му́чо фрі́о ен інбйе́рно і а бе́сес нйе́ба",
+          "em ˈbuɾɣos ˈaθe ˈmutʃo ˈfɾio en imˈbjeɾno i a ˈβeθes ˈnjeβa"
         ],
         [
-          "Hace calor en verano.",
-          "Улітку спекотно.",
-          "а́се кало́р ен бера́но",
-          "ˈaθe kaˈloɾ en beˈɾano"
+          "En verano hace calor, pero por la noche hace fresco.",
+          "Улітку спекотно, але вночі прохолодно.",
+          "ен бера́но а́се кало́р пе́ро пор ла но́че а́се фре́ско",
+          "em beˈɾano ˈaθe kaˈloɾ ˈpeɾo poɾ la ˈnotʃe ˈaθe ˈfɾesko"
         ],
         [
-          "Hace viento.",
-          "Вітряно.",
-          "а́се бйе́нто",
-          "ˈaθe ˈbjento"
+          "Hoy está nublado y hace bastante viento.",
+          "Сьогодні хмарно й доволі вітряно.",
+          "ой еста́ нубла́до і а́се баста́нте бйе́нто",
+          "oj esˈta nuˈβlaðo i ˈaθe βasˈtante ˈβjento"
         ],
         [
-          "Está nublado.",
-          "Хмарно.",
-          "еста́ нубла́до",
-          "esˈta nuˈblado"
+          "Lleva un paraguas porque hoy llueve toda la tarde.",
+          "Візьми парасолю, бо сьогодні дощить увесь день після обіду.",
+          "йе́ба ун пара́ґуас по́рке ой йуе́бе то́да ла та́рде",
+          "ˈʝeβa um paˈɾaɣwas ˈpoɾke oj ˈʝweβe ˈtoða la ˈtaɾðe"
         ],
         [
-          "Hoy llueve.",
-          "Сьогодні дощить.",
-          "ой йуе́бе",
-          "oj ˈʝwebe"
-        ],
-        [
-          "En la montaña nieva.",
-          "У горах іде сніг.",
-          "ен ла монта́ня нйе́ба",
-          "en la monˈtaɲa ˈnjeba"
+          "En primavera el tiempo cambia rápido, pero hace buen tiempo para pasear.",
+          "Навесні погода швидко змінюється, але стоїть гарна погода для прогулянок.",
+          "ен прімабе́ра ел тйе́мпо ка́мбйа ра́підо пе́ро а́се буе́н тйе́мпо па́ра пасеа́р",
+          "em pɾimaˈβeɾa el ˈtjempo ˈkambja ˈrapiðo ˈpeɾo ˈaθe ˈβwen ˈtjempo ˈpaɾa paseˈaɾ"
         ]
       ]
     },
     {
-      "title": "Думка й причина",
+      "kind": "grammar-table",
+      "title": "Власна думка і причина: «Para mí», «Creo que» та «Me parece / parecen»",
       "notes": [
-        "Особисту думку почни з para mí або creo que. Me parece + прикметник описує враження. Якщо речей кілька, вживай me parecen і прикметник у множині. Причину вводить porque."
+        "Обираючи одяг із другом, ми постійно обмінюємося думками! В іспанській для цього є три елегантні опори: «Para mí, ...» (Як на мене...), «Creo que ...» (Я думаю, що...) і дієслово враження «parecer» («здаватися»): «Me parece...» / «Me parecen...».",
+        "«Parecer» працює за тією самою логікою, що й «gustar»: якщо йдеться про одну річ, кажемо «Me parece bonita / cara» («Вона здається мені гарною / дорогою»), а якщо про кілька речей (чоботи, штани, дві куртки) — «Me parecen cómodas / caros»! Щоб підтримати чи заперечити думку друга, вживай «Estoy de acuerdo» (Я згоден) або «No estoy de acuerdo» (Я не згоден), а причину вводь словом «porque»."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Узгоджуй «parece / parecen» і прикметник!",
+        "body": "Про одну спідницю: «Esta falda me parece muy bonita» (одн., ж.р.). Про пару чобіт: «Estas botas me parecen muy cómodas» (мн., ж.р.). Про чорні штани: «Estos pantalones me parecen elegantes» (мн.)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Функція",
+            "Іспанська фраза",
+            "Приклад у контексті"
+          ],
+          "rows": [
+            [
+              "Особиста думка",
+              "Para mí, ... / Creo que ...",
+              "Creo que este abrigo es muy caro."
+            ],
+            [
+              "Враження (однина)",
+              "Me parece + прикметник (одн.)",
+              "Esta chaqueta me parece muy práctica."
+            ],
+            [
+              "Враження (множина)",
+              "Me parecen + прикметник (мн.)",
+              "Esas botas me parecen súper cómodas."
+            ],
+            [
+              "Згода / Незгода",
+              "Estoy de acuerdo / No estoy de acuerdo",
+              "No estoy de acuerdo, prefiero el azul."
+            ],
+            [
+              "Причина",
+              "... porque ...",
+              "Elijo el abrigo porque hace viento."
+            ]
+          ]
+        }
       ],
       "examples": [
         [
-          "Para mí, esta falda es bonita.",
-          "Як на мене, ця спідниця гарна.",
-          "па́ра мі е́ста фа́лда ес боні́та",
-          "ˈpaɾa mi ˈesta ˈfalda es boˈnita"
+          "Para mí, esta falda verde es muy bonita y original.",
+          "Як на мене, ця зелена спідниця дуже гарна й оригінальна.",
+          "па́ра мі е́ста фа́лда бе́рде ес муй боні́та і оріхіна́л",
+          "ˈpaɾa mi ˈesta ˈfalda ˈβeɾðe es muj βoˈnita i oɾixiˈnal"
         ],
         [
-          "Creo que es muy cara.",
-          "Думаю, вона дуже дорога.",
-          "кре́о ке ес муй ка́ра",
-          "ˈkɾeo ke es muj ˈkaɾa"
+          "Creo que ese abrigo es demasiado caro para esta calidad.",
+          "Думаю, те пальто занадто дороге для такої якості.",
+          "кре́о ке е́се абрі́ґо ес демасйа́до ка́ро па́ра е́ста каліда́д",
+          "ˈkɾeo ke ˈese aˈβɾiɣo es ðemaˈsjaðo ˈkaɾo ˈpaɾa ˈesta kaliˈðað"
         ],
         [
-          "Me parecen cómodas.",
-          "Мені вони здаються зручними. (про чоботи)",
-          "ме паре́сен ко́модас",
-          "me paˈɾeθen ˈkomodas"
+          "Estas botas marrones me parecen muy cómodas para caminar.",
+          "Ці коричневі чоботи здаються мені дуже зручними для ходьби.",
+          "е́стас бо́тас марро́нес ме паре́сен муй ко́модас па́ра каміна́р",
+          "ˈestas ˈβotas maˈrones me paˈɾeθem muj ˈkomoðas ˈpaɾa kamiˈnaɾ"
         ],
         [
-          "Prefiero el abrigo porque hace frío.",
-          "Я обираю пальто, бо холодно.",
-          "префйе́ро ел абрі́ґо по́рке а́се фрі́о",
-          "pɾeˈfjeɾo el aˈbɾiɡo ˈpoɾke ˈaθe ˈfɾio"
-        ],
-        [
-          "No estoy de acuerdo.",
-          "Я не погоджуюся.",
-          "но есто́й де акуе́рдо",
-          "no esˈtoj de aˈkweɾdo"
+          "No estoy de acuerdo: prefiero la chaqueta porque hoy hace mucho viento.",
+          "Я не згоден: я обираю куртку, бо сьогодні дуже вітряно.",
+          "но есто́й де акуе́рдо префйе́ро ла чаке́та по́рке ой а́се му́чо бйе́нто",
+          "no esˈtoj ðe aˈkweɾðo pɾeˈfjeɾo la tʃaˈketa ˈpoɾke oj ˈaθe ˈmutʃo ˈβjento"
         ]
       ]
     },
     {
-      "title": "Примірювання одягу",
+      "kind": "vocabulary",
+      "title": "У крамниці одягу: розмір, примірка і чарівне «Me queda bien»",
       "notes": [
-        "Talla — розмір одягу, número у контексті взуття — розмір взуття. Quedar bien означає, що річ пасує або добре сидить. Зіграй роль покупця, потім заміни сорочку на штани."
+        "Коли ти заходиш до іспанського магазину одягу, розрізняй два слова для розміру: «la talla» — розмір ОДЯГУ (pequeña / S, mediana / M, grande / L або 38/40), а «el número» — розмір ВЗУТТЯ («Uso el número treinta y nueve»). Якщо просиш інший розмір, кажи: «¿Tiene esta camisa en otra talla?» або «¿Tiene una talla más grande / más pequeña?».",
+        "Приміряти — це зворотне дієслово «probarse»: «¿Me la puedo probar?» (про річ ж.р., як camisa) або «¿Me lo puedo probar?» (про річ ч.р., як abrigo), а місце для примірки називається «el probador». Якщо річ чудово сидить, кажи «Me queda muy bien / perfecta» (про кілька речей — «Me quedan bien»), а якщо ти вирішив її купити, іспанська фраза №1 — «Me la llevo» / «Me lo llevo» («Я її/його беру»)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Три зірки шопінгу: «probarse», «quedar bien» і «llevarse»",
+        "body": "У примірочній: «¿Dónde están los probadores?» (Де примірочні?). Оцінка посадки: «Me queda un poco grande / estrecha» (На мене трохи завелика / завузька) або «Me queda genial» (Сидить ідеально!). На касі: «Me la llevo» (Беру її!)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Етап шопінгу",
+            "Жива фраза іспанською",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Розмір одягу",
+              "¿Qué talla usa? — Uso la mediana (la M).",
+              "Який розмір ви носите? — Середній (M)."
+            ],
+            [
+              "Розмір взуття",
+              "¿Tiene estas botas en el número 39?",
+              "У вас є ці чоботи 39-го розміру?"
+            ],
+            [
+              "Примірка",
+              "¿Me la puedo probar? ¿Dónde está el probador?",
+              "Можна її приміряти? Де примірочна?"
+            ],
+            [
+              "Як сидить",
+              "Me queda bien / un poco grande / pequeña.",
+              "Сидить добре / трохи завелика / замала."
+            ],
+            [
+              "Покупка",
+              "Me queda perfecta. Me la llevo.",
+              "Сидить ідеально. Я її беру."
+            ]
+          ]
+        }
       ],
       "examples": [
         [
-          "¿Tiene esta camisa en otra talla?",
-          "У вас є ця сорочка іншого розміру?",
-          "тйе́не е́ста камі́са ен о́тра та́йа",
-          "ˈtjene ˈesta kaˈmisa en ˈotɾa ˈtaʝa"
+          "Perdone, ¿tiene esta camisa en una talla más grande?",
+          "Перепрошую, у вас є ця сорочка на розмір більша?",
+          "пердо́не тйе́не е́ста камі́са ен у́на та́йа мас ґра́нде",
+          "peɾˈðone ˈtjene ˈesta kaˈmisa en ˈuna ˈtaʝa mas ˈɣɾande"
         ],
         [
-          "¿Qué talla usa?",
-          "Який розмір ви носите?",
-          "ке та́йа у́са",
-          "ke ˈtaʝa ˈusa"
+          "Normalmente uso la talla mediana, pero este jersey parece pequeño.",
+          "Зазвичай я ношу середній розмір, але цей светр здається малуватим.",
+          "нормалме́нте у́со ла та́йа медйа́на пе́ро е́сте херсе́й паре́се пеке́ньо",
+          "noɾmalˈmente ˈuso la ˈtaʝa meˈðjana ˈpeɾo ˈeste xeɾˈsej paˈɾeθe peˈkeɲo"
         ],
         [
-          "Uso la mediana.",
-          "Я ношу середній розмір.",
-          "у́со ла медйа́на",
-          "ˈuso la meˈdjana"
+          "¿Me puedo probar estos pantalones? — Claro, los probadores están al fondo.",
+          "Можна приміряти ці штани? — Звісно, примірочні в глибині залу.",
+          "ме пуе́до проба́р е́стос пантало́нес — кла́ро лос пробадо́рес еста́н ал фо́ндо",
+          "me ˈpweðo pɾoˈβaɾ ˈestos pantaˈlones ˈklaɾo los pɾoβaˈðoɾes esˈtan al ˈfondo"
         ],
         [
-          "¿Me la puedo probar?",
-          "Можна її приміряти?",
-          "ме ла пуе́до проба́р",
-          "me la ˈpwedo pɾoˈbaɾ"
+          "El abrigo me queda un poco grande, ¿tiene la pequeña?",
+          "Пальто на мене трохи завелике, у вас є розмір S?",
+          "ел абрі́ґо ме ке́да ун по́ко ґра́нде тйе́не ла пеке́ня",
+          "el aˈβɾiɣo me ˈkeða um ˈpoko ˈɣɾande ˈtjene la peˈkeɲa"
         ],
         [
-          "Me queda bien. Me la llevo.",
-          "Вона добре сидить. Я її беру.",
-          "ме ке́да бйен ме ла йе́бо",
-          "me ˈkeda bjen me la ˈʝebo"
+          "Esta chaqueta me queda fenomenal y es muy calentita. ¡Me la llevo!",
+          "Ця куртка сидить на мені приголомшливо і вона дуже тепленька. Беру її!",
+          "е́ста чаке́та ме ке́да феномена́л і ес муй каленті́та ме ла йе́бо",
+          "ˈesta tʃaˈketa me ˈkeða fenomeˈnal i es muj kalenˈtita me la ˈʝeβo"
         ]
-      ],
+      ]
+    },
+    {
       "kind": "dialogue",
+      "title": "Діалог у крамниці одягу в Бургосі",
+      "notes": [
+        "Юлія приїхала подивитися готичний собор Бургоса, але раптом подув холодний кастильський вітер! Вона заходить у затишну крамницю одягу, де продавчиня Кармен допомагає їй підібрати теплу сорочку та пальто.",
+        "Зверни увагу на живі займенники «la» (про camisa — ж.р.) і «lo» (про abrigo — ч.р.) у фразах «¿Me la puedo probar?» і «Me la llevo»."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Шопінг в Іспанії: підбираємо кольори, розміри та теплі речі на прохолодну погоду",
+        "altText": "Ілюстрація живого шопінгу в Іспанії біля яток і крамниць із покупцями та продавцями"
+      },
+      "callout": {
+        "tone": "tip",
+        "title": "Що означає «calentito/a» в Іспанії?",
+        "body": "Про теплий, затишний одяг (светр, пальто, шарф) іспанці кажуть не просто «caliente», а лагідно — «calentito / calentita» («Este abrigo es muy calentito» — «Це пальто дуже тепленьке»)."
+      },
       "dialogue": [
         {
-          "speaker": "Dependienta",
-          "target": "¿Tiene esta camisa en otra talla?",
-          "translation": "У вас є ця сорочка іншого розміру?",
-          "note": "тйе́не е́ста камі́са ен о́тра та́йа"
+          "speaker": "Carmen",
+          "target": "¡Hola, buenas tardes! ¿Buscas algo en especial?",
+          "translation": "Привіт, добрий день! Шукаєш щось конкретне?",
+          "note": "у молодіжних і невеликих крамницях Іспанії часто звертаються тепло на tú"
         },
         {
           "speaker": "Yulia",
-          "target": "¿Qué talla usa?",
-          "translation": "Який розмір ви носите?",
-          "note": "ке та́йа у́са"
+          "target": "Hola, sí. Hoy hace mucho viento en Burgos y necesito una camisa cálida o una chaqueta.",
+          "translation": "Привіт, так. Сьогодні в Бургосі дуже вітряно, і мені потрібна тепла сорочка або куртка.",
+          "note": "hace mucho viento — погода через hacer"
         },
         {
-          "speaker": "Dependienta",
-          "target": "Uso la mediana.",
-          "translation": "Я ношу середній розмір.",
-          "note": "у́со ла медйа́на"
+          "speaker": "Carmen",
+          "target": "Aquí hace fresco casi todo el año. Mira esta camisa de algodón y aquel abrigo azul.",
+          "translation": "Тут прохолодно майже цілий рік. Поглянь на цю бавовняну сорочку й он те синє пальто.",
+          "note": "esta camisa (поруч) vs aquel abrigo (далі)"
         },
         {
           "speaker": "Yulia",
-          "target": "¿Me la puedo probar?",
-          "translation": "Можна її приміряти?",
-          "note": "ме ла пуе́до проба́р"
+          "target": "La camisa blanca me parece muy bonita, pero ¿la tiene en otra talla? Esta parece pequeña.",
+          "translation": "Біла сорочка здається мені дуже гарною, але чи є вона іншого розміру? Ця здається малуватою.",
+          "note": "me parece (однина — la camisa); otra talla — інший розмір"
         },
         {
-          "speaker": "Dependienta",
-          "target": "Me queda bien. Me la llevo.",
-          "translation": "Вона добре сидить. Я її беру.",
-          "note": "ме ке́да бйен ме ла йе́бо"
+          "speaker": "Carmen",
+          "target": "¿Qué talla usas normalmente?",
+          "translation": "Який розмір ти зазвичай носиш?",
+          "note": "usar la talla — носити розмір (одягу)"
+        },
+        {
+          "speaker": "Yulia",
+          "target": "Uso la mediana. ¿Me la puedo probar? Y también quiero probarme esas botas marrones en el 38.",
+          "translation": "Я ношу середній (M). Можна її приміряти? І ще хочу приміряти ті коричневі чоботи 38-го розміру.",
+          "note": "talla mediana (одяг) vs número 38 (взуття); botas marrones"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Claro, aquí tienes la M y las botas. Los probadores están a la derecha. ¿Qué tal te queda?",
+          "translation": "Звісно, ось тобі M і чоботи. Примірочні праворуч. Ну як, підійшло?",
+          "note": "¿Qué tal te queda? — Як на тобі сидить?"
+        },
+        {
+          "speaker": "Yulia",
+          "target": "La camisa me queda perfecta y las botas me parecen comodísimas. ¡Me las llevo las dos!",
+          "translation": "Сорочка сидить ідеально, а чоботи здаються надзвичайно зручними. Беру обидві речі!",
+          "note": "me queda (одн.) vs me parecen (мн.); me las llevo = я їх беру"
+        }
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Валіза для подорожі Іспанією: поєднуємо погоду й одяг",
+      "notes": [
+        "Коли пакуєш валізу в Іспанію, завжди дивишся прогноз для кожного міста: у Севільї чи Аліканте знадобляться легкі футболки й сонцезахисні окуляри («gafas de sol»), а на півночі (Більбао, Сантьяго, Бургос) — непромокальна куртка, светр і зручне взуття.",
+        "Потренуйся зв’язувати погоду, вибір одягу та власну думку в одне природне речення зі сполучником «porque»."
+      ],
+      "examples": [
+        [
+          "Meto un jersey y una chaqueta en la maleta porque en el norte llueve.",
+          "Я кладу у валізу светр і куртку, бо на півночі йде дощ.",
+          "ме́то ун херсе́й і у́на чаке́та ен ла мале́та по́рке ен ел но́рте йуе́бе",
+          "ˈmeto uŋ xeɾˈsej i ˈuna tʃaˈketa en la maˈleta ˈpoɾke en el ˈnoɾte ˈʝweβe"
+        ],
+        [
+          "Para Alicante llevo camisetas ligeras porque allí hace sol y calor.",
+          "До Аліканте я беру легкі футболки, бо там сонячно й спекотно.",
+          "па́ра аліка́нте йе́бо камісе́тас ліхе́рас по́рке айі́ а́се сол і кало́р",
+          "ˈpaɾa aliˈkante ˈʝeβo kamiˈsetas liˈxeɾas ˈpoɾke aˈʝi ˈaθe sol i kaˈloɾ"
+        ],
+        [
+          "Creo que es mejor llevar unas zapatillas cómodas para caminar todo el día.",
+          "Думаю, краще взяти зручні кросівки, щоб ходити цілий день.",
+          "кре́о ке ес мехо́р йеба́р у́нас сапаті́йас ко́модас па́ра каміна́р то́до ел ді́а",
+          "ˈkɾeo ke es meˈxoɾ ʝeˈβaɾ ˈunas θapaˈtiʝas ˈkomoðas ˈpaɾa kamiˈnaɾ ˈtoðo el ˈðia"
+        ],
+        [
+          "Si hace frío por la noche, me pongo el abrigo negro y una bufanda.",
+          "Якщо ввечері холодно, я надягаю чорне пальто і шарф.",
+          "сі а́се фрі́о пор ла но́че ме по́нґо ел абрі́ґо не́ґро і у́на буфа́нда",
+          "si ˈaθe ˈfɾio poɾ la ˈnotʃe me ˈpoŋɡo el aˈβɾiɣo ˈneɣɾo i ˈuna βuˈfanda"
+        ]
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "la camisa blanca",
+      "los pantalones negros",
+      "las botas marrones",
+      "el abrigo azul",
+      "la chaqueta",
+      "la falda verde",
+      "llevar",
+      "ponerse",
+      "hace frío",
+      "hace viento",
+      "está nublado",
+      "llueve",
+      "la talla",
+      "el probador",
+      "me parece",
+      "me la llevo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy ___ mucho sol y hace buen tiempo en Burgos. (погода — hacer)",
+        "solution": "hace"
+      },
+      {
+        "prompt": "¿Tiene esta chaqueta en una ___ más pequeña? (розмір одягу)",
+        "solution": "talla"
+      },
+      {
+        "prompt": "Cuando hace frío en invierno, me ___ el abrigo. (надягаю — ponerse)",
+        "solution": "pongo"
+      },
+      {
+        "prompt": "Esta camisa blanca me ___ perfecta, me la llevo. (сидить/пасує — quedar)",
+        "solution": "queda"
+      },
+      {
+        "prompt": "Esas botas marrones me ___ muy cómodas. (здаються — множина)",
+        "solution": "parecen"
+      },
+      {
+        "prompt": "Coge el paraguas porque hoy ___ mucho. (йде дощ — llover)",
+        "solution": "llueve"
+      },
+      {
+        "prompt": "El cielo está gris, hoy ___ muy nublado. (хмарно — estar)",
+        "solution": "está"
+      },
+      {
+        "prompt": "Prefiero el abrigo azul ___ hace mucho viento. (тому що)",
+        "solution": "porque"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні на мені біла сорочка і чорні штани.",
+        "solution": "Hoy llevo una camisa blanca y unos pantalones negros."
+      },
+      {
+        "prompt": "Я надягаю синє пальто, бо холодно.",
+        "solution": "Me pongo el abrigo azul porque hace frío."
+      },
+      {
+        "prompt": "Узимку в Бургосі вітряно, а в горах іде сніг.",
+        "solution": "En invierno en Burgos hace viento y en la montaña nieva."
+      },
+      {
+        "prompt": "Сьогодні хмарно і йде дощ.",
+        "solution": "Hoy está nublado y llueve."
+      },
+      {
+        "prompt": "Як на мене, ці коричневі чоботи дуже зручні.",
+        "solution": "Para mí, estas botas marrones son muy cómodas."
+      },
+      {
+        "prompt": "Я думаю, що ця спідниця дуже дорога.",
+        "solution": "Creo que esta falda es muy cara."
+      },
+      {
+        "prompt": "У вас є ця сорочка середнього розміру? Можна її приміряти?",
+        "solution": "¿Tiene esta camisa en la talla mediana? ¿Me la puedo probar?"
+      },
+      {
+        "prompt": "Вона сидить на мені добре. Я її беру.",
+        "solution": "Me queda bien. Me la llevo."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Одяг, шопінг і власна думка",
+      "items": [
+        {
+          "term": "llevar vs ponerse (me pongo)",
+          "meaning": "носити / бути вдягненим у vs надягати на себе"
+        },
+        {
+          "term": "la camisa / la chaqueta / el abrigo / el jersey",
+          "meaning": "сорочка / куртка / пальто / светр"
+        },
+        {
+          "term": "los pantalones / la falda / las botas",
+          "meaning": "штани / спідниця / чоботи"
+        },
+        {
+          "term": "marrones / azules / verdes / grises",
+          "meaning": "кольори без зміни роду (у множині лише -s/-es)"
+        },
+        {
+          "term": "la talla (S, M, L) vs el número (38, 40)",
+          "meaning": "розмір одягу vs розмір взуття"
+        },
+        {
+          "term": "¿Me la / lo puedo probar?",
+          "meaning": "Можна її / його приміряти?"
+        },
+        {
+          "term": "Me queda bien / grande / pequeña.",
+          "meaning": "На мені сидить добре / завелика / замала."
+        },
+        {
+          "term": "Me la llevo / Me lo llevo.",
+          "meaning": "Я її / його беру (купую)."
+        },
+        {
+          "term": "Para mí, ... / Creo que ...",
+          "meaning": "Як на мене, ... / Я думаю, що ..."
+        },
+        {
+          "term": "Me parece (одн.) / Me parecen (мн.)",
+          "meaning": "Мені здається / Мені здаються"
+        },
+        {
+          "term": "Estoy de acuerdo / No estoy de acuerdo.",
+          "meaning": "Я згоден / Я не згоден."
+        }
+      ]
+    },
+    {
+      "title": "Погода й пори року",
+      "items": [
+        {
+          "term": "Hace sol / calor / buen tiempo.",
+          "meaning": "Сонячно / спекотно / гарна погода."
+        },
+        {
+          "term": "Hace frío / viento / mal tiempo.",
+          "meaning": "Холодно / вітряно / погана погода."
+        },
+        {
+          "term": "Está nublado / despejado.",
+          "meaning": "Хмарно / ясно."
+        },
+        {
+          "term": "Llueve / Nieva.",
+          "meaning": "Йде дощ / Йде сніг."
+        },
+        {
+          "term": "en primavera / en verano",
+          "meaning": "навесні / улітку"
+        },
+        {
+          "term": "en otoño / en invierno",
+          "meaning": "восени / узимку"
         }
       ]
     }
   ],
   "questions": [
     {
-      "prompt": "Як сказати «Вітряно»?",
+      "prompt": "Як іспанською правильно сказати «Сьогодні дуже вітряно і йде дощ»?",
       "options": [
-        "Hace viento.",
-        "Es viento.",
-        "Hace llueve."
+        "Hoy hace mucho viento y llueve.",
+        "Hoy es mucho viento y hace llueve.",
+        "Hoy está viento y hace lluvia.",
+        "Hoy tiene mucho viento y lloviendo."
       ],
       "answer": 0,
-      "why": "Viento — іменник, його вживають із hace."
+      "why": "З іменником «viento» завжди вживаємо «hace» (hace mucho viento), а дощ описує безособове дієслово «llueve»."
     },
     {
-      "prompt": "Обери узгоджену форму.",
+      "prompt": "Обери граматично правильно узгоджену пару одягу й кольору:",
       "options": [
         "unos botas marrón",
         "unas botas marrones",
-        "unas botas marrónas"
+        "unas botas marrónas",
+        "unos botas marrones"
       ],
       "answer": 1,
-      "why": "Botas — жіночий рід множини. Множина marrón — marrones."
+      "why": "«Las botas» — жіночий рід множини (unas botas), а множина від «marrón» — «marrones»."
     },
     {
-      "prompt": "Що означає «Me la llevo» в магазині?",
+      "prompt": "Ти приміряв куртку, вона чудово сидить, і ти кажеш продавчині «Me la llevo». Що це означає?",
       "options": [
-        "Я її перу.",
-        "Я її повертаю.",
-        "Я її беру."
+        "Я хочу її попрати.",
+        "Я хочу повернути її завтра.",
+        "Я її беру (купую).",
+        "Вона на мене замала."
       ],
       "answer": 2,
-      "why": "Покупець повідомляє про рішення купити річ."
+      "why": "«Me la llevo» (від llevarse) у магазині означає рішення купити річ: «Я її беру»."
     },
     {
-      "prompt": "Доповни фразу про дві куртки «Me … bonitas».",
+      "prompt": "Твоя подруга показує дві нові куртки. Як правильно сказати «Вони здаються мені дуже гарними»?",
       "options": [
-        "parecen",
-        "parece",
-        "parezco"
+        "Me parece muy bonita.",
+        "Me parezco muy bonitas.",
+        "Me parecen muy bonito.",
+        "Me parecen muy bonitas."
       ],
-      "answer": 0,
-      "why": "Дієслово узгоджується з кількома куртками."
+      "answer": 3,
+      "why": "Йдеться про дві куртки (ж.р., мн.), тому і дієслово «parecen», і прикметник «bonitas» стоять у множині."
     },
     {
-      "prompt": "Обери дію надягання.",
+      "prompt": "Яке речення описує саме дію НАДЯГАННЯ пальта перед виходом на вулицю?",
       "options": [
         "Me parece el abrigo.",
         "Me pongo el abrigo.",
-        "Hace abrigo."
+        "Hace frío el abrigo.",
+        "Quedo el abrigo."
       ],
       "answer": 1,
-      "why": "Ponerse описує надягання речі."
+      "why": "«Ponerse» (me pongo) позначає дію надягання одягу, а «llevar» — те, що вже на тобі."
     },
     {
-      "prompt": "Як запитати в магазині «Чи можна це приміряти?»",
+      "prompt": "Ти шукаєш інший розмір взуття («unos zapatos»). Що запитаєш у продавця?",
       "options": [
-        "¿Puedo probarlo / probármelo?",
-        "¿Puedo llevarlo?",
-        "¿Puedo hacerlo?",
-        "¿Puedo ponerlo?"
+        "¿Tiene estos zapatos en el número 40?",
+        "¿Tiene estos zapatos en la talla mediana?",
+        "¿Qué hora tienen estos zapatos?",
+        "¿Está nublado en estos zapatos?"
       ],
       "answer": 0,
-      "why": "Probarse (probármelo) означає приміряти одяг чи взуття."
+      "why": "Для одягу вживаємо «la talla» (S, M, L), а для взуття — «el número» (38, 39, 40...)."
+    },
+    {
+      "prompt": "Як ввічливо запитати в крамниці «Чи можна приміряти цю сорочку?»?",
+      "options": [
+        "¿Me la puedo llevar?",
+        "¿Me la puedo quedar?",
+        "¿Me la puedo probar?",
+        "¿Me la puedo hacer?"
+      ],
+      "answer": 2,
+      "why": "«Probarse» означає «приміряти» (сорочка — la camisa → me la puedo probar)."
+    },
+    {
+      "prompt": "Небо затягнуте хмарами, сонця немає. Яка фраза описує такий стан неба?",
+      "options": [
+        "Hace nublado.",
+        "Llueve nublado.",
+        "Es nublado.",
+        "Está nublado."
+      ],
+      "answer": 3,
+      "why": "Стан неба передається через дієслово «estar» + прикметник/дієприкметник: «Está nublado» / «Está despejado»."
+    },
+    {
+      "prompt": "Як сказати «Ця куртка сидить на мені трохи завеликою»?",
+      "options": [
+        "Esta chaqueta me gusta un poco grande.",
+        "Esta chaqueta me queda un poco grande.",
+        "Esta chaqueta me pone un poco grande.",
+        "Esta chaqueta me hace un poco grande."
+      ],
+      "answer": 1,
+      "why": "Про те, як сидить або пасує річ, завжди кажемо через «quedar»: «me queda bien / grande / pequeña»."
     }
   ],
   "mission": {
-    "title": "Валіза для подорожі",
-    "prompt": "Уяви теплий день і дощовий вечір. Обери одяг для кожної ситуації, опиши його колір і поясни свою думку про один комплект.",
+    "title": "Стиліст для поїздки в Бургос",
+    "prompt": "Уяви два контрастні дні в Іспанії: сонячний теплий ранок і вітряний дощовий вечір у Бургосі. Склади два комплекти одягу з кольорами (по 3 речі на кожен), опиши погоду для обох ситуацій і напиши короткий міні-діалог у крамниці (4 репліки), де ти просиш інший розмір і пояснюєш свій вибір через «Creo que / Me parece / porque».",
     "criteria": [
-      "Опис погоди підтримує вибір одягу.",
-      "Твоя думка сформульована цілим реченням і містить причину."
-    ]
-  },
-  "estimatedMinutes": 20,
-  "reviewLists": [
-    {
-      "title": "Головні фрази уроку",
-      "items": [
-        {
-          "term": "una camisa blanca",
-          "meaning": "біла сорочка"
-        },
-        {
-          "term": "unos pantalones negros",
-          "meaning": "чорні штани"
-        },
-        {
-          "term": "unas botas marrones",
-          "meaning": "коричневі чоботи"
-        },
-        {
-          "term": "un abrigo azul",
-          "meaning": "синє пальто"
-        },
-        {
-          "term": "Llevo una falda verde.",
-          "meaning": "На мені зелена спідниця."
-        },
-        {
-          "term": "Me pongo la chaqueta.",
-          "meaning": "Я надягаю куртку."
-        },
-        {
-          "term": "Hace frío en invierno.",
-          "meaning": "Узимку холодно."
-        },
-        {
-          "term": "Hace calor en verano.",
-          "meaning": "Улітку спекотно."
-        }
-      ]
-    }
-  ],
-  "practice": {
-    "words": [
-      "una camisa blanca",
-      "unos pantalones negros",
-      "unas botas marrones",
-      "un abrigo azul",
-      "Llevo una falda verde.",
-      "Me pongo la chaqueta.",
-      "Hace frío en invierno.",
-      "Hace calor en verano.",
-      "Hace viento.",
-      "Está nublado.",
-      "Hoy llueve.",
-      "En la montaña nieva."
-    ],
-    "gaps": [
-      {
-        "prompt": "Hoy ___ mucho sol y hace calor en Burgos. (погода — hacer)",
-        "solution": "hace"
-      },
-      {
-        "prompt": "¿Tiene esta chaqueta en una ___ más pequeña? (розмір)",
-        "solution": "talla"
-      },
-      {
-        "prompt": "Me gustan mucho ___ zapatos marrones. (ці — ч.р., мн.)",
-        "solution": "estos"
-      },
-      {
-        "prompt": "Esta camisa me ___ perfecta, me la llevo. (пасує/сидить — quedar)",
-        "solution": "queda"
-      },
-      {
-        "prompt": "Cuando hace frío, me ___ el abrigo. (одягаю — ponerse)",
-        "solution": "pongo"
-      }
-    ],
-    "translations": [
-      {
-        "prompt": "біла сорочка",
-        "solution": "una camisa blanca"
-      },
-      {
-        "prompt": "чорні штани",
-        "solution": "unos pantalones negros"
-      },
-      {
-        "prompt": "коричневі чоботи",
-        "solution": "unas botas marrones"
-      },
-      {
-        "prompt": "синє пальто",
-        "solution": "un abrigo azul"
-      },
-      {
-        "prompt": "На мені зелена спідниця.",
-        "solution": "Llevo una falda verde."
-      },
-      {
-        "prompt": "Я надягаю куртку.",
-        "solution": "Me pongo la chaqueta."
-      }
+      "Обидва описи погоди коректно використовують різні моделі (hace + іменник, está nublado, llueve / nieva).",
+      "Назви одягу й кольори безпомилково узгоджені в роді й числі, а llevar і ponerse вжито за значенням.",
+      "У тексті є висловлення думки (Para mí / Creo que / Me parece(n)), причина з porque та шопінг-формула (talla/número, probarse, me queda bien, me la llevo)."
     ]
   }
 }
