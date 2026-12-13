@@ -144,18 +144,3 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
         modelBuilder.ConfigureOutboxTables(BillingSchema.Name);
     }
 }
-
-public sealed class BillingDbContextFactory : IDesignTimeDbContextFactory<BillingDbContext>
-{
-    public BillingDbContext CreateDbContext(string[] args)
-    {
-        var optionsBuilder = new DbContextOptionsBuilder<BillingDbContext>();
-        var connectionString = Environment.GetEnvironmentVariable("LANGLAB_CONNECTION_STRING")
-            ?? DatabaseConfiguration.DesignTimeConnectionString;
-
-        optionsBuilder.UseSqlServer(connectionString, sql =>
-            sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name));
-
-        return new BillingDbContext(optionsBuilder.Options);
-    }
-}

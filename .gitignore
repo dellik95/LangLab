@@ -29,6 +29,10 @@ appsettings.Local.json
 appsettings.*.Local.json
 *.pfx
 *.key
+infrastructure/local/secrets/*
+!infrastructure/local/secrets/README.md
+!infrastructure/local/secrets/.gitkeep
+infrastructure/pulumi-docker/Pulumi.local.yaml
 
 # IDE & OS
 .vs/

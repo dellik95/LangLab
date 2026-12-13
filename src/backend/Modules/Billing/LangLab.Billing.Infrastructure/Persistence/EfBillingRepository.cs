@@ -27,6 +27,9 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
     public Task<BillingCustomer?> FindCustomerByUserIdAsync(Guid userId, CancellationToken cancellationToken = default) =>
         dbContext.Customers.FirstOrDefaultAsync(c => c.UserId == userId, cancellationToken);
 
+    public Task<BillingCustomer?> FindCustomerByExternalIdAsync(string externalCustomerId, CancellationToken cancellationToken = default) =>
+        dbContext.Customers.FirstOrDefaultAsync(c => c.ExternalCustomerId == externalCustomerId, cancellationToken);
+
     public Task AddCustomerAsync(BillingCustomer customer, CancellationToken cancellationToken = default)
     {
         dbContext.Customers.Add(customer);
@@ -41,6 +44,9 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
 
     public Task<Subscription?> FindSubscriptionByCheckoutSessionIdAsync(string sessionId, CancellationToken cancellationToken = default) =>
         dbContext.Subscriptions.FirstOrDefaultAsync(s => s.CheckoutSessionId == sessionId, cancellationToken);
+
+    public Task<Subscription?> FindSubscriptionByExternalIdAsync(string externalSubscriptionId, CancellationToken cancellationToken = default) =>
+        dbContext.Subscriptions.FirstOrDefaultAsync(s => s.ExternalSubscriptionId == externalSubscriptionId, cancellationToken);
 
     public Task<Subscription?> FindSubscriptionByIdAsync(Guid subscriptionId, CancellationToken cancellationToken = default) =>
         dbContext.Subscriptions.FirstOrDefaultAsync(s => s.Id == subscriptionId, cancellationToken);
@@ -97,6 +103,11 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
 
     public Task<Invoice?> FindInvoiceByIdAsync(Guid invoiceId, CancellationToken cancellationToken = default) =>
         dbContext.Invoices.FirstOrDefaultAsync(i => i.Id == invoiceId, cancellationToken);
+
+    public Task<Invoice?> FindInvoiceByExternalPaymentIdAsync(string externalPaymentId, CancellationToken cancellationToken = default) =>
+        dbContext.Invoices
+            .OrderByDescending(i => i.IssuedAtUtc)
+            .FirstOrDefaultAsync(i => i.ExternalPaymentId == externalPaymentId, cancellationToken);
 
     public Task<bool> WebhookEventExistsAsync(string provider, string externalEventId, CancellationToken cancellationToken = default) =>
         dbContext.WebhookEvents

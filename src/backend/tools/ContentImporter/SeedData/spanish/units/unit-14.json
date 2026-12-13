@@ -1,51 +1,117 @@
 {
   "number": 14,
   "place": "Bilbao, España",
-  "image": "cities/bilbao.webp",
+  "heroImage": "/images/cities/bilbao.webp",
   "title": "Мистецтво, порівняння та вказівні слова",
-  "intro": "Вибери виставку, порівняй два експонати й покажи співрозмовнику, який саме предмет ти маєш на увазі.",
+  "intro": "Прогуляйся залами музею Гуггенгайма в Більбао: вказуй точно на експонати на різних відстанях, порівнюй враження й аргументуй свій вибір.",
+  "estimatedMinutes": 25,
+  "xpReward": 75,
+  "objectives": [
+    "Називати основні поняття музею й мистецтва (el cuadro, la escultura, la exposición, la visita guiada, la entrada gratuita)",
+    "Точно розрізняти три рівні дистанції вказівних слів (este / ese / aquel) та узгоджувати їх у роді й числі",
+    "Правильно вживати нейтральні форми esto, eso, aquello для невідомих предметів і цілих ситуацій",
+    "Порівнювати якості (más/menos ... que, tan ... como) і кількість (tanto/tanta/tantos/tantas ... como)",
+    "Впевнено застосовувати неправильні ступені порівняння (mejor, peor, mayor, menor) в обговоренні виставок"
+  ],
   "blocks": [
     {
-      "title": "На виставці",
+      "kind": "vocabulary",
+      "title": "У музеї Гуггенгайма в Більбао: мистецтво, зали та виставки",
       "notes": [
-        "У музеї cuadro зазвичай означає картину, exposición — виставку, entrada — квиток або вхід. Завчи артикль кожного іменника: він підкаже форму прикметника та вказівного слова."
+        "Музей — ідеальна декорація, щоб натренувати вказівні слова й порівняння! Тут ти постійно показуєш на різні експонати («ця картина поруч», «та скульптура біля тебе», «он той портрет у глибині зали») і ділишся враженнями.",
+        "Запам’ятай базовий словник відвідувача: «el cuadro» (картина), «la escultura» (скульптура), «la estatua» (статуя), «el dibujo» (малюнок), «el retrato» (портрет), «la exposición» (виставка), «la visita guiada» (екскурсія з гідом) і «la entrada gratuita» (безкоштовний вхід). Уважно вчи артикль кожного слова — саме від нього залежить форма «este / esta» і прикметника!"
       ],
-      "examples": [
-        [
-          "el cuadro antiguo",
-          "стара картина",
-          "ел куа́дро анті́ґуо",
-          "el ˈkwadɾo anˈtiɡwo"
-        ],
-        [
-          "la escultura moderna",
-          "сучасна скульптура",
-          "ла ескулту́ра моде́рна",
-          "la eskulˈtuɾa moˈdeɾna"
-        ],
-        [
-          "una exposición de fotografía",
-          "фотовиставка",
-          "у́на експосісйо́н де фотоґрафі́а",
-          "ˈuna eksposiˈθjon de fotoɡɾaˈfia"
-        ],
-        [
-          "la entrada gratuita",
-          "безкоштовний вхід",
-          "ла ентра́да ґратуі́та",
-          "la enˈtɾada ɡɾaˈtwita"
-        ],
-        [
-          "una visita guiada",
-          "екскурсія з гідом",
-          "у́на бісі́та ґйа́да",
-          "ˈuna biˈsita ˈɡjada"
-        ]
-      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Більбао, титанові хвилі Гуггенгайма і квітковий пес Puppy",
+        "body": "Відкритий у 1997 році музей Гуггенгайма (Museo Guggenheim Bilbao) за проєктом Френка Гері перетворив індустріальне портове місто на світовий центр сучасного мистецтва. Перед входом гостей зустрічає 12-метрова квіткова скульптура «Puppy» — улюблене місце для фото в Більбао!"
+      },
       "tables": [
         {
           "headers": [
-            "Відстань",
+            "Слово з артиклем",
+            "Переклад",
+            "Корисне поєднання"
+          ],
+          "rows": [
+            [
+              "el cuadro / el retrato",
+              "картина / портрет",
+              "un cuadro antiguo · un retrato luminoso"
+            ],
+            [
+              "la escultura / la estatua",
+              "скульптура / статуя",
+              "una escultura moderna · aquella estatua"
+            ],
+            [
+              "el dibujo / la fotografía",
+              "малюнок / фотографія",
+              "una exposición de fotografía"
+            ],
+            [
+              "la sala / el fondo",
+              "зала / глибина зали",
+              "en esta sala · al fondo del museo"
+            ],
+            [
+              "la entrada / la visita guiada",
+              "квиток (вхід) / екскурсія з гідом",
+              "entrada gratuita los domingos"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este cuadro antiguo tiene unos colores impresionantes.",
+          "Ця старовинна картина має вражаючі кольори.",
+          "е́сте куа́дро анті́ґуо тйе́не у́нос коло́рес імпресйона́нтес",
+          "ˈeste ˈkwaðɾo anˈtiɣwo ˈtjene ˈunos koˈloɾes impɾesjoˈnantes"
+        ],
+        [
+          "Me fascina la escultura moderna de la segunda sala.",
+          "Мене зачаровує сучасна скульптура у другій залі.",
+          "ме фассі́на ла ескулту́ра моде́рна де ла сеґу́нда са́ла",
+          "me fasˈθina la eskulˈtuɾa moˈðeɾna ðe la seˈɣunda ˈsala"
+        ],
+        [
+          "Hoy inauguramos una exposición de fotografía contemporánea.",
+          "Сьогодні відкривається виставка сучасної фотографії.",
+          "ой інауґура́мос у́на експосісйо́н де фотоґрафі́а контемпора́неа",
+          "oj inawɣuˈɾamos ˈuna eksposiˈθjon de fotoɣɾaˈfia kontempoˈɾanea"
+        ],
+        [
+          "Los miércoles por la tarde la entrada es gratuita.",
+          "Щосереди після обіду вхід безкоштовний.",
+          "лос мйе́рколес пор ла та́рде ла ентра́да ес ґратуі́та",
+          "los ˈmjeɾkoles poɾ la ˈtaɾðe la enˈtɾaða es ɣɾaˈtwita"
+        ],
+        [
+          "Reservamos una visita guiada en español a las doce.",
+          "Ми бронюємо екскурсію з гідом іспанською на дванадцяту.",
+          "ресерба́мос у́на бісі́та ґйа́да ен еспаньо́л а лас до́се",
+          "reseɾˈβamos ˈuna βiˈsita ˈɣjaða en espaˈɲol a las ˈdoθe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Три дистанції: «este» (тут), «ese» (там) і «aquel» (он там далеко)",
+      "notes": [
+        "Українська мова зазвичай обходиться двома дистанціями («цей» і «той»), а іспанська має чіткий трирівневий радар простору! Якщо предмет поруч із тобою («aquí») — вживай «este / esta / estos / estas». Якщо предмет поруч зі співрозмовником або на середній відстані («ahí») — бери «ese / esa / esos / esas». Якщо ж об’єкт далеко від вас обох («allí», наприклад у глибині зали) — це територія «aquel / aquella / aquellos / aquellas».",
+        "Зверни увагу: якщо зі співрозмовником ви вже розумієте, про що йдеться, сам іменник можна легко опустити: «¿Qué cuadro prefieres? — Prefiero ese» («Я віддаю перевагу тому» — замість ese cuadro).",
+        "Окремий суперкорисний ряд — нейтральні форми «esto», «eso», «aquello». Їх уживають, коли ти ще НЕ знаєш, що це за предмет («¿Qué es esto?»), або коли посилаєшся на цілу думку чи ситуацію («Eso es muy interesante»). Вони НЕ мають множини і НІКОЛИ не ставляться перед іменником!"
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Найчастіша помилка: «este cuadro», а НЕ *«esto cuadro»!",
+        "body": "Чоловічий рід однини закінчується на -e або -l: «este cuadro», «ese dibujo», «aquel retrato»! А форми на -o («esto, eso, aquello») — нейтральні й завжди стоять САМІ, без іменника: «¿Qué es esto?» («Що це?»), але «Este libro es mío»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Дистанція",
             "Чол. одн.",
             "Жін. одн.",
             "Чол. мн.",
@@ -67,315 +133,341 @@
               "esas"
             ],
             [
-              "Далеко (allí — від нас обох)",
+              "Далеко (allí — від обох)",
               "aquel",
               "aquella",
               "aquellos",
               "aquellas"
             ],
             [
-              "Нейтральне (невідомий предмет)",
+              "Нейтральне (без іменника!)",
               "esto",
               "eso",
               "aquello",
-              "(без множини)"
+              "(множини немає)"
             ]
           ]
         }
       ],
+      "examples": [
+        [
+          "Este cuadro de aquí es de un pintor vasco.",
+          "Ось ця картина — роботи баскського художника.",
+          "е́сте куа́дро де акі́ ес де ун пінто́р ба́ско",
+          "ˈeste ˈkwaðɾo ðe aˈki es ðe um pinˈtoɾ ˈβasko"
+        ],
+        [
+          "Esa sala de ahí tiene mucha luz natural.",
+          "Ота зала біля тебе має багато природного світла.",
+          "е́са са́ла де аі́ тйе́не му́ча лус натура́л",
+          "ˈesa ˈsala ðe aˈi ˈtjene ˈmutʃa luθ natuˈɾal"
+        ],
+        [
+          "¿Ves aquellas estatuas de allí al fondo?",
+          "Бачиш он ті статуї там, у глибині?",
+          "бес аке́йас еста́туас де айі́ ал фо́ндо",
+          "bes aˈkeʝas esˈtatwas ðe aˈʝi al ˈfondo"
+        ],
+        [
+          "¿Te gusta este retrato? — Es bonito, pero prefiero aquel.",
+          "Тобі подобається цей портрет? — Гарний, але мені більше до вподоби он той.",
+          "те ґу́ста е́сте ретра́то — ес боні́то пе́ро префйе́ро аке́л",
+          "te ˈɣusta ˈeste reˈtɾato es βoˈnito ˈpeɾo pɾeˈfjeɾo aˈkel"
+        ],
+        [
+          "¿Qué es esto? Parece una instalación de vidrio y metal.",
+          "Що це таке? Схоже на інсталяцію зі скла й металу.",
+          "ке ес е́сто паре́се у́на інсталасйо́н де бі́дрйо і мета́л",
+          "ke es ˈesto paˈɾeθe ˈuna instalaˈθjon de ˈβiðɾjo i meˈtal"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Порівнюємо якості: «más / menos ... que», «tan ... como» і винятки",
+      "notes": [
+        "Щоб порівняти дві картини, зали чи міста, вистачить трьох простих шаблонів! Для переваги беремо «más + прикметник + que» («більш ..., ніж»), для меншого ступеня — «menos + прикметник + que» («менш ..., ніж»), а для рівності — незмінне «tan + прикметник + como» («такий же ..., як»).",
+        "Головний секрет природного мовлення — запам’ятати чотири неправильні порівняльні слова, які ВЖЕ містять у собі «більш/менш»: «mejor» (кращий — від bueno), «peor» (гірший — від malo), «mayor» (старший / більший за масштабом — від grande) і «menor» (молодший / менший — від pequeño). Ніколи не додавай перед ними «más»!"
+      ],
       "callout": {
         "tone": "grammar",
-        "title": "Три дистанції в іспанській: este / ese / aquel",
-        "body": "На відміну від української («цей / той»), іспанська має ТРИ рівні відстані: ESTE (тут, біля мене — aquí), ESE (там, біля тебе — ahí) та AQUEL (далеко від нас обох — allí)!"
-      }
-    },
-    {
-      "title": "Ближче й далі",
-      "notes": [
-        "Este вказує на те, що поруч із мовцем, ese — ближче до слухача або трохи далі, aquel — віддалене від обох. Зміни закінчення за родом і числом. Якщо предмет уже відомий, іменник можна опустити. Esto, eso, aquello називають щось невизначене або цілу ситуацію."
+        "title": "Жодного *«más mejor» чи *«más bueno»!",
+        "body": "В іспанській «кращий» — завжди «mejor» («Esta vista es mejor que aquella»), а «гірший» — «peor». Про розмір приміщення чи речі зазвичай кажуть «más grande / más pequeño» («Esta sala es más grande»), а про вік людини — «mayor / menor» («Mi hermana es mayor que yo»)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Тип порівняння",
+            "Формула",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Вищий ступінь (+)",
+              "más + прикметник + que",
+              "Esta sala es más grande que esa.",
+              "Ця зала більша за ту."
+            ],
+            [
+              "Нижчий ступінь (−)",
+              "menos + прикметник + que",
+              "El dibujo es menos caro que el cuadro.",
+              "Малюнок дешевший за картину."
+            ],
+            [
+              "Рівність (=)",
+              "tan + прикметник + como",
+              "La foto es tan bonita como el dibujo.",
+              "Фото таке ж гарне, як малюнок."
+            ],
+            [
+              "Неправильні форми",
+              "mejor / peor / mayor / menor + que",
+              "Esta vista es mejor que la otra.",
+              "Цей краєвид кращий за інший."
+            ]
+          ]
+        }
       ],
       "examples": [
         [
-          "este cuadro, estos cuadros",
-          "ця картина, ці картини",
-          "е́сте куа́дро е́стос куа́дрос",
-          "ˈeste ˈkwadɾo ˈestos ˈkwadɾos"
+          "Esta sala es más luminosa y más grande que esa.",
+          "Ця зала світліша й більша за ту.",
+          "е́ста са́ла ес мас луміно́са і мас ґра́нде ке е́са",
+          "ˈesta ˈsala es mas lumiˈnosa i mas ˈɣɾande ke ˈesa"
         ],
         [
-          "esa sala, esas salas",
-          "та зала, ті зали",
-          "е́са са́ла е́сас са́лас",
-          "ˈesa ˈsala ˈesas ˈsalas"
+          "El dibujo a lápiz es menos caro que el cuadro al óleo.",
+          "Малюнок олівцем дешевший за картину олією.",
+          "ел дібу́хо а ла́піс ес ме́нос ка́ро ке ел куа́дро ал о́лео",
+          "el diˈβuxo a ˈlapiθ es ˈmenos ˈkaɾo ke el ˈkwaðɾo al ˈoleo"
         ],
         [
-          "aquella estatua, aquellas estatuas",
-          "он та статуя, он ті статуї",
-          "аке́йа еста́туа аке́йас еста́туас",
-          "aˈkeʝa esˈtatwa aˈkeʝas esˈtatwas"
+          "La exposición de fotos es tan interesante como la de escultura.",
+          "Фотовиставка така ж цікава, як виставка скульптури.",
+          "ла експосісйо́н де фо́тос ес тан інтереса́нте ко́мо ла де ескулту́ра",
+          "la eksposiˈθjon de ˈfotos es tan inteɾeˈsante ˈkomo la ðe eskulˈtuɾa"
         ],
         [
-          "Prefiero ese.",
-          "Я віддаю перевагу тому. (про cuadro)",
-          "префйе́ро е́се",
-          "pɾeˈfjeɾo ˈese"
+          "Para mí, esta vista del río Nervión es mejor que la otra.",
+          "Як на мене, цей краєвид на річку Нервіон кращий за інший.",
+          "па́ра мі е́ста бі́ста дел рі́о нербйо́н ес мехо́р ке ла о́тра",
+          "ˈpaɾa mi ˈesta ˈβista ðel ˈrio neɾˈβjon es meˈxoɾ ke la ˈotɾa"
         ],
         [
-          "¿Qué es esto?",
-          "Що це?",
-          "ке ес е́сто",
-          "ke es ˈesto"
-        ],
-        [
-          "aquel retrato, aquellos retratos",
-          "он той портрет, он ті портрети",
-          "аке́л ретра́то аке́йос ретра́тос",
-          "aˈkel reˈtɾato aˈkeʝos reˈtɾatos"
+          "El edificio moderno es más alto, pero el antiguo es más tranquilo.",
+          "Сучасна будівля вища, але старовинна спокійніша.",
+          "ел едіфі́сйо моде́рно ес мас а́лто пе́ро ел анті́ґуо ес мас транкі́ло",
+          "el eðiˈfiθjo moˈðeɾno es mas ˈalto ˈpeɾo el anˈtiɣwo es mas tɾaŋˈkilo"
         ]
       ]
     },
     {
-      "title": "Порівняй враження",
+      "kind": "grammar-table",
+      "title": "Порівнюємо кількість: «tanto / tanta / tantos / tantas ... como»",
       "notes": [
-        "Вищий і нижчий ступені утворюй з más або menos + прикметник + que. Для рівності — tan + прикметник + como. Кількість порівнюй через tanto, tanta, tantos, tantas + іменник + como. Mejor та peor уже виражають порівняння."
+        "Чому в одному реченні ми кажемо «tan bonita como», а в іншому — «tantas fotos como»? Секрет простий: «tan» (коротке й незмінне) стоїть перед ПРИКМЕТНИКОМ чи прислівником. А коли ти порівнюєш кількість ІМЕННИКІВ («стільки ж ..., скільки»), вживаєш «tanto / tanta / tantos / tantas + іменник + como»!",
+        "При цьому форма «tanto» обов’язково узгоджується з іменником у роді й числі: «tanto color» (ч.р. одн.), «tanta luz» (ж.р. одн.), «tantos cuadros» (ч.р. мн.), «tantas esculturas» (ж.р. мн.)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Швидкий тест: «tan» чи «tanto»?",
+        "body": "Подивися на слово одразу після пропуску! Якщо це ознака (grande, bonito, interesante) — став коротке «tan». Якщо це предмет чи явище з родом і числом (luz, cuadros, fotos) — обирай змінне «tanto / tanta / tantos / tantas»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Форма",
+            "Перед яким іменником",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "tanto ... como",
+              "чол. одн. (незліч.)",
+              "Este museo tiene tanto arte como el Prado.",
+              "У цьому музеї стільки ж мистецтва, скільки в Прадо."
+            ],
+            [
+              "tanta ... como",
+              "жін. одн. (незліч.)",
+              "Esta sala tiene tanta luz como la terraza.",
+              "У цій залі стільки ж світла, скільки на терасі."
+            ],
+            [
+              "tantos ... como",
+              "чол. мн.",
+              "Hoy hay tantos turistas como ayer.",
+              "Сьогодні стільки ж туристів, скільки вчора."
+            ],
+            [
+              "tantas ... como",
+              "жін. мн.",
+              "Hay tantas fotos como cuadros.",
+              "Фотографій стільки ж, скільки картин."
+            ]
+          ]
+        }
       ],
       "examples": [
         [
-          "Esta sala es más grande que esa.",
-          "Ця зала більша за ту.",
-          "е́ста са́ла ес мас ґра́нде ке е́са",
-          "ˈesta ˈsala es mas ˈɡɾande ke ˈesa"
+          "En esta galería hay tantas fotos como cuadros.",
+          "У цій галереї стільки ж фотографій, скільки картин.",
+          "ен е́ста ґалері́а ай та́нтас фо́тос ко́мо куа́дрос",
+          "en ˈesta ɣaleˈɾia aj ˈtantas ˈfotos ˈkomo ˈkwaðɾos"
         ],
         [
-          "El dibujo es menos caro que el cuadro.",
-          "Малюнок дешевший за картину.",
-          "ел дібу́хо ес ме́нос ка́ро ке ел куа́дро",
-          "el diˈbuxo es ˈmenos ˈkaɾo ke el ˈkwadɾo"
+          "Bilbao tiene tantos museos interesantes como bares de pintxos.",
+          "У Більбао стільки ж цікавих музеїв, скільки барів із пінчос.",
+          "білба́о тйе́не та́нтос мусе́ос інтереса́нтес ко́мо ба́рес де пі́нчос",
+          "bilˈβao ˈtjene ˈtantos muˈseos inteɾeˈsantes ˈkomo ˈβaɾes ðe ˈpintʃos"
         ],
         [
-          "La foto es tan bonita como el dibujo.",
-          "Фото таке ж гарне, як малюнок.",
-          "ла фо́то ес тан боні́та ко́мо ел дібу́хо",
-          "la ˈfoto es tan boˈnita ˈkomo el diˈbuxo"
+          "La segunda planta no tiene tanta luz como la primera.",
+          "На другому поверсі не так багато світла, як на першому.",
+          "ла сеґу́нда пла́нта но тйе́не та́нта лус ко́мо ла пріме́ра",
+          "la seˈɣunda ˈplanta no ˈtjene ˈtanta luθ ˈkomo la pɾiˈmeɾa"
         ],
         [
-          "Hay tantas fotos como cuadros.",
-          "Фотографій стільки ж, скільки картин.",
-          "ай та́нтас фо́тос ко́мо куа́дрос",
-          "aj ˈtantas ˈfotos ˈkomo ˈkwadɾos"
-        ],
-        [
-          "Esta vista es mejor.",
-          "Цей краєвид кращий.",
-          "е́ста бі́ста ес мехо́р",
-          "ˈesta ˈbista es meˈxoɾ"
+          "Esta escultura me gusta tanto como aquella del patio.",
+          "Ця скульптура мені подобається так само сильно, як он та у дворику.",
+          "е́ста ескулту́ра ме ґу́ста та́нто ко́мо аке́йа дел па́тйо",
+          "ˈesta eskulˈtuɾa me ˈɣusta ˈtanto ˈkomo aˈkeʝa ðel ˈpatjo"
         ]
       ]
     },
     {
-      "title": "Практика біля двох картин",
-      "notes": [
-        "Один відвідувач обирає картину поруч, другий показує на далеку. Зіграйте обидві ролі, потім замініть cuadro на escultura та узгодьте вказівні слова."
-      ],
-      "examples": [
-        [
-          "¿Cuál te gusta más?",
-          "Яка тобі більше подобається?",
-          "куал те ґу́ста мас",
-          "kwal te ˈɡusta mas"
-        ],
-        [
-          "Me gusta más este cuadro.",
-          "Мені більше подобається ця картина.",
-          "ме ґу́ста мас е́сте куа́дро",
-          "me ˈɡusta mas ˈeste ˈkwadɾo"
-        ],
-        [
-          "¿Y aquel del fondo?",
-          "А он та в глибині зали?",
-          "і аке́л дел фо́ндо",
-          "i aˈkel del ˈfondo"
-        ],
-        [
-          "Es bonito, pero este es más alegre.",
-          "Гарна, але ця життєрадісніша.",
-          "ес боні́то пе́ро е́сте ес мас але́ґре",
-          "es boˈnito ˈpeɾo ˈeste es mas aˈleɡɾe"
-        ],
-        [
-          "Prefiero aquella escultura.",
-          "Я віддаю перевагу он тій скульптурі.",
-          "префйе́ро аке́йа ескулту́ра",
-          "pɾeˈfjeɾo aˈkeʝa eskulˈtuɾa"
-        ]
-      ],
       "kind": "dialogue",
+      "title": "Діалог у залах музею Гуггенгайма в Більбао",
+      "notes": [
+        "Анна приїхала в гості до своєї подруги Нереї в Більбао, і вони разом розглядають нову виставку в музеї. Поспостерігай, як у живій бесіді природно чергуються всі три дистанції («este», «esa», «aquel / aquella») і конструкції порівняння.",
+        "Після читання спробуй замінити «cuadro» (ч.р.) на «fotografía» (ж.р.) і простеж, як зміняться всі вказівні слова й прикметники!"
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Культурна прогулянка Іспанією: обговорюємо виставки, архітектуру та враження",
+        "altText": "Ілюстрація живого культурного простору в Іспанії з людьми, що спілкуються на площі"
+      },
+      "callout": {
+        "tone": "tip",
+        "title": "Як запитати «Який тобі подобається більше?»",
+        "body": "Коли вибираєш між конкретними об’єктами, вживай «¿Cuál?» (одн.) або «¿Cuáles?» (мн.): «¿Cuál te gusta más, este o aquel?» («Який тобі подобається більше — цей чи он той?»). Не плутай із «¿Qué es esto?» («Що це таке?»)."
+      },
       "dialogue": [
         {
-          "speaker": "Guía",
-          "target": "¿Cuál te gusta más?",
-          "translation": "Яка тобі більше подобається?",
-          "note": "куал те ґу́ста мас"
+          "speaker": "Nerea",
+          "target": "¡Mira esta sala, Anna! Es mucho más grande que la galería del centro, ¿verdad?",
+          "translation": "Подивися на цю залу, Анно! Вона значно більша за галерею в центрі, правда?",
+          "note": "esta sala (поруч); mucho más grande que (підсилене порівняння)"
         },
         {
           "speaker": "Anna",
-          "target": "Me gusta más este cuadro.",
-          "translation": "Мені більше подобається ця картина.",
-          "note": "ме ґу́ста мас е́сте куа́дро"
+          "target": "¡Sí, es impresionante! Oye, ¿qué es esto que hay aquí al lado? Parece metal líquido.",
+          "translation": "Так, вражає! Слухай, а що це таке ось тут поруч? Схоже на рідкий метал.",
+          "note": "¿qué es esto? — нейтральне «esto» для невідомого об’єкта"
         },
         {
-          "speaker": "Guía",
-          "target": "¿Y aquel del fondo?",
-          "translation": "А он та в глибині зали?",
-          "note": "і аке́л дел фо́ндо"
+          "speaker": "Nerea",
+          "target": "Eso es una escultura moderna de acero. A mí me gusta, pero prefiero aquel cuadro del fondo.",
+          "translation": "То сучасна сталева скульптура. Мені вона подобається, але я віддаю перевагу он тій картині в глибині.",
+          "note": "eso (поруч зі співрозмовницею) vs aquel cuadro (далеко від обох)"
         },
         {
           "speaker": "Anna",
-          "target": "Es bonito, pero este es más alegre.",
-          "translation": "Гарна, але ця життєрадісніша.",
-          "note": "ес боні́то пе́ро е́сте ес мас але́ґре"
+          "target": "¿Aquel retrato oscuro? Es interesante, pero este cuadro de aquí es más alegre y luminoso.",
+          "translation": "Он той темний портрет? Він цікавий, але ось ця картина життєрадісніша й світліша.",
+          "note": "aquel (далеко) vs este (поруч із мовцем); más + adj + que"
         },
         {
-          "speaker": "Guía",
-          "target": "Prefiero aquella escultura.",
-          "translation": "Я віддаю перевагу он тій скульптурі.",
-          "note": "префйе́ро аке́йа ескулту́ра"
+          "speaker": "Nerea",
+          "target": "Tienes razón, este tiene más color. ¿Y qué te parece esa fotografía de ahí a tu derecha?",
+          "translation": "Твоя правда, ця яскравіша. А як тобі ота фотографія там, праворуч від тебе?",
+          "note": "esa fotografía (поруч зі слухачем — зона «ahí»)"
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Me encanta! Esa foto es tan bonita como los cuadros antiguos.",
+          "translation": "Обожнюю її! Та фотографія така ж гарна, як старовинні картини.",
+          "note": "tan + прикметник + como — порівняння рівності"
+        },
+        {
+          "speaker": "Nerea",
+          "target": "Mira, hoy hay tantos visitantes como el domingo pasado. ¿Subimos a la tercera planta?",
+          "translation": "Дивись, сьогодні стільки ж відвідувачів, скільки минулої неділі. Піднімемося на третій поверх?",
+          "note": "tantos visitantes como — узгодження «tantos» із чол. мн."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Sí! Dicen que la exposición de arriba es incluso mejor que esta.",
+          "translation": "Так! Кажуть, виставка нагорі навіть краща за цю.",
+          "note": "mejor que — неправильний ступінь порівняння від bueno (без más!)"
         }
       ]
-    }
-  ],
-  "questions": [
-    {
-      "prompt": "Вкажи на кілька далеких статуй.",
-      "options": [
-        "aquel estatuas",
-        "estos estatuas",
-        "aquellas estatuas"
-      ],
-      "answer": 2,
-      "why": "Estatuas — жіночий рід, множина. Для віддалених предметів підходить aquellas."
     },
     {
-      "prompt": "Доповни «La sala es tan grande … la otra».",
-      "options": [
-        "como",
-        "que",
-        "de"
+      "kind": "vocabulary",
+      "title": "Арт-критик за 30 секунд: формулюємо і захищаємо смак",
+      "notes": [
+        "Щоб легко коментувати будь-які речі — від картин і фільмів до готелів чи міст — поєднуй вказівне слово, порівняння та формулу вибору («Prefiero...», «Me gusta más...», «Para mí, ... es mejor»).",
+        "Потренуйся порівнювати дві реальні речі у своїй кімнаті прямо зараз: одна поруч (este/esta), інша в дальньому кутку (aquel/aquella)."
       ],
-      "answer": 0,
-      "why": "Рівність якості передає tan… como."
-    },
-    {
-      "prompt": "Коли казати «¿Qué es esto?»?",
-      "options": [
-        "Тільки про іменник чоловічого роду.",
-        "Коли предмет ще не ідентифіковано.",
-        "Коли звертаєшся до групи."
-      ],
-      "answer": 1,
-      "why": "Esto — нейтральна форма, зручна під час першого запитання про предмет."
-    },
-    {
-      "prompt": "Обери граматичне порівняння кількості картин.",
-      "options": [
-        "tan cuadros que fotos",
-        "tanta cuadros como fotos",
-        "tantos cuadros como fotos"
-      ],
-      "answer": 2,
-      "why": "Tantos узгоджується з іменником cuadros у чоловічому роді множини."
-    },
-    {
-      "prompt": "Як сказати «Цей краєвид кращий»?",
-      "options": [
-        "Esta vista es mejor.",
-        "Esta vista es más mejor.",
-        "Este vista es mejor."
-      ],
-      "answer": 0,
-      "why": "Mejor уже є порівняльною формою. Vista жіночого роду."
-    },
-    {
-      "prompt": "Як сказати «Ця картина краща за ту»?",
-      "options": [
-        "Este cuadro es más bueno que ese.",
-        "Este cuadro es mejor que ese.",
-        "Esta cuadro es mejor que esa.",
-        "Este cuadro es tan mejor como ese."
-      ],
-      "answer": 1,
-      "why": "Порівняльний ступінь від bueno — неправильна форма mejor (а cuadro — ч.р.)."
-    }
-  ],
-  "mission": {
-    "title": "Обери виставку",
-    "prompt": "Опиши два твори мистецтва, укажи, який поруч, а який далі. Порівняй їх за двома ознаками й поясни свій вибір.",
-    "criteria": [
-      "Вказівне слово узгоджено з іменником у роді й числі.",
-      "Для нерівності та рівності використано різні порівняльні конструкції."
-    ]
-  },
-  "estimatedMinutes": 20,
-  "reviewLists": [
-    {
-      "title": "Головні фрази уроку",
-      "items": [
-        {
-          "term": "el cuadro antiguo",
-          "meaning": "стара картина"
-        },
-        {
-          "term": "la escultura moderna",
-          "meaning": "сучасна скульптура"
-        },
-        {
-          "term": "una exposición de fotografía",
-          "meaning": "фотовиставка"
-        },
-        {
-          "term": "la entrada gratuita",
-          "meaning": "безкоштовний вхід"
-        },
-        {
-          "term": "una visita guiada",
-          "meaning": "екскурсія з гідом"
-        },
-        {
-          "term": "este cuadro, estos cuadros",
-          "meaning": "ця картина, ці картини"
-        },
-        {
-          "term": "esa sala, esas salas",
-          "meaning": "та зала, ті зали"
-        },
-        {
-          "term": "aquella estatua, aquellas estatuas",
-          "meaning": "он та статуя, он ті статуї"
-        }
+      "examples": [
+        [
+          "¿Cuál te gusta más, esta escultura o aquella?",
+          "Яка тобі подобається більше — ця скульптура чи он та?",
+          "куал те ґу́ста мас е́ста ескулту́ра о аке́йа",
+          "kwal te ˈɣusta mas ˈesta eskulˈtuɾa o aˈkeʝa"
+        ],
+        [
+          "Prefiero aquellos dibujos porque son más originales.",
+          "Я віддаю перевагу он тим малюнкам, бо вони оригінальніші.",
+          "префйе́ро аке́йос дібу́хос по́рке сон мас оріхіна́лес",
+          "pɾeˈfjeɾo aˈkeʝos ðiˈβuxos ˈpoɾke son mas oɾixiˈnales"
+        ],
+        [
+          "La visita guiada es mejor que ir solo sin mapa.",
+          "Екскурсія з гідом краща, ніж ходити самому без карти.",
+          "ла бісі́та ґйа́да ес мехо́р ке ір со́ло сін ма́па",
+          "la βiˈsita ˈɣjaða es meˈxoɾ ke iɾ ˈsolo sim ˈmapa"
+        ],
+        [
+          "Ese museo pequeño es tan acogedor como el grande.",
+          "Той маленький музей такий же затишний, як і великий.",
+          "е́се мусе́о пеке́ньо ес тан акохедо́р ко́мо ел ґра́нде",
+          "ˈese muˈseo peˈkeɲo es tan akoxeˈðoɾ ˈkomo el ˈɣɾande"
+        ]
       ]
     }
   ],
   "practice": {
     "words": [
-      "el cuadro antiguo",
-      "la escultura moderna",
-      "una exposición de fotografía",
+      "el cuadro",
+      "la escultura",
+      "la exposición",
       "la entrada gratuita",
-      "una visita guiada",
-      "este cuadro, estos cuadros",
-      "esa sala, esas salas",
-      "aquella estatua, aquellas estatuas",
-      "Prefiero ese.",
-      "¿Qué es esto?",
-      "aquel retrato, aquellos retratos",
-      "Esta sala es más grande que esa."
+      "la visita guiada",
+      "el retrato",
+      "este / esta",
+      "ese / esa",
+      "aquel / aquella",
+      "esto / eso",
+      "más ... que",
+      "menos ... que",
+      "tan ... como",
+      "tantos ... como",
+      "mejor que",
+      "peor que"
     ],
     "gaps": [
       {
-        "prompt": "___ cuadro de aquí es muy luminoso. (цей — поруч зі мною)",
+        "prompt": "___ cuadro de aquí a mi lado es muy luminoso. (цей — поруч зі мною)",
         "solution": "Este"
       },
       {
-        "prompt": "___ esculturas de allí al fondo son modernas. (ті далекі — ж.р., мн.)",
+        "prompt": "___ esculturas de allí al fondo son modernas. (он ті далекі — ж.р., мн.)",
         "solution": "Aquellas"
       },
       {
@@ -387,35 +479,245 @@
         "solution": "como"
       },
       {
-        "prompt": "Para mí, este paisaje es ___ que el otro. (кращий — порівняльна форма)",
+        "prompt": "Para mí, este paisaje es ___ que el otro. (кращий — неправильна форма)",
         "solution": "mejor"
+      },
+      {
+        "prompt": "En la exposición hay ___ fotos como cuadros. (стільки ж — ж.р., мн.)",
+        "solution": "tantas"
+      },
+      {
+        "prompt": "¿Qué es ___? Nunca he visto un objeto así. (це — невідомий предмет)",
+        "solution": "esto"
+      },
+      {
+        "prompt": "El dibujo es ___ caro que la escultura. (менш дорогий)",
+        "solution": "menos"
       }
     ],
     "translations": [
       {
-        "prompt": "стара картина",
-        "solution": "el cuadro antiguo"
+        "prompt": "Ця зала більша й світліша за ту.",
+        "solution": "Esta sala es más grande y más luminosa que esa."
       },
       {
-        "prompt": "сучасна скульптура",
-        "solution": "la escultura moderna"
+        "prompt": "Я віддаю перевагу он тій сучасній скульптурі.",
+        "solution": "Prefiero aquella escultura moderna."
       },
       {
-        "prompt": "фотовиставка",
-        "solution": "una exposición de fotografía"
+        "prompt": "Що це? — То старовинний портрет.",
+        "solution": "¿Qué es esto? — Eso es un retrato antiguo."
       },
       {
-        "prompt": "безкоштовний вхід",
-        "solution": "la entrada gratuita"
+        "prompt": "Фотографія така ж гарна, як малюнок.",
+        "solution": "La fotografía es tan bonita como el dibujo."
       },
       {
-        "prompt": "екскурсія з гідом",
-        "solution": "una visita guiada"
+        "prompt": "У музеї стільки ж фотографій, скільки картин.",
+        "solution": "En el museo hay tantas fotos como cuadros."
       },
       {
-        "prompt": "ця картина, ці картини",
-        "solution": "este cuadro, estos cuadros"
+        "prompt": "Цей краєвид кращий за інший.",
+        "solution": "Esta vista es mejor que la otra."
+      },
+      {
+        "prompt": "Малюнок дешевший за картину.",
+        "solution": "El dibujo es menos caro que el cuadro."
+      },
+      {
+        "prompt": "У неділю вхід на виставку безкоштовний.",
+        "solution": "El domingo la entrada a la exposición es gratuita."
       }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Вказівні слова та мистецтво",
+      "items": [
+        {
+          "term": "este / esta / estos / estas (aquí)",
+          "meaning": "цей / ця / ці (поруч зі мною)"
+        },
+        {
+          "term": "ese / esa / esos / esas (ahí)",
+          "meaning": "той / та / ті (поруч із тобою / недалеко)"
+        },
+        {
+          "term": "aquel / aquella / aquellos / aquellas (allí)",
+          "meaning": "он той / он та / он ті (далеко від обох)"
+        },
+        {
+          "term": "esto / eso / aquello",
+          "meaning": "нейтральні форми (невідомий предмет або ідея, без іменника!)"
+        },
+        {
+          "term": "el cuadro / el retrato / el dibujo",
+          "meaning": "картина / портрет / малюнок"
+        },
+        {
+          "term": "la escultura / la estatua",
+          "meaning": "скульптура / статуя"
+        },
+        {
+          "term": "la exposición de fotografía",
+          "meaning": "фотовиставка"
+        },
+        {
+          "term": "la entrada gratuita",
+          "meaning": "безкоштовний вхід"
+        },
+        {
+          "term": "la visita guiada",
+          "meaning": "екскурсія з гідом"
+        },
+        {
+          "term": "¿Cuál te gusta más?",
+          "meaning": "Який/яка тобі подобається більше?"
+        },
+        {
+          "term": "Prefiero ese / aquella.",
+          "meaning": "Я віддаю перевагу тому / он тій."
+        }
+      ]
+    },
+    {
+      "title": "Формули порівняння і винятки",
+      "items": [
+        {
+          "term": "más / menos + прикметник + que",
+          "meaning": "більш / менш ..., ніж"
+        },
+        {
+          "term": "tan + прикметник + como",
+          "meaning": "такий же ..., як (tan не змінюється!)"
+        },
+        {
+          "term": "tanto / tanta / tantos / tantas + іменник + como",
+          "meaning": "стільки ж ..., скільки (узгоджується з іменником)"
+        },
+        {
+          "term": "mejor que / peor que",
+          "meaning": "кращий ніж / гірший ніж (ніколи *más bueno!)"
+        },
+        {
+          "term": "mayor que / menor que",
+          "meaning": "старший / молодший (про вік і масштаб)"
+        },
+        {
+          "term": "mucho más + прикметник + que",
+          "meaning": "значно більш ..., ніж"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ти показуєш другові на кілька статуй («las estatuas») далеко в кінці площі. Яка форма правильна?",
+      "options": [
+        "aquel estatuas",
+        "estos estatuas",
+        "aquellas estatuas",
+        "esas estatuas de aquí"
+      ],
+      "answer": 2,
+      "why": "«Estatuas» — жіночий рід множини; для далекої дистанції (allí) потрібна форма «aquellas»."
+    },
+    {
+      "prompt": "Як правильно сказати «Ця картина краща за ту»?",
+      "options": [
+        "Este cuadro es mejor que ese.",
+        "Este cuadro es más bueno que ese.",
+        "Esto cuadro es mejor que eso.",
+        "Esta cuadro es más mejor que esa."
+      ],
+      "answer": 0,
+      "why": "Порівняльний ступінь від bueno — «mejor» (без más!), а «el cuadro» — чоловічого роду, тому «este / ese»."
+    },
+    {
+      "prompt": "Доповни порівняння рівності: «La exposición de Bilbao es tan moderna ___ la de Madrid»:",
+      "options": [
+        "que",
+        "como",
+        "de",
+        "más"
+      ],
+      "answer": 1,
+      "why": "Рівність ознаки передає фіксована пара «tan + прикметник + como»."
+    },
+    {
+      "prompt": "Коли правильно вживати нейтральну форму «esto» («¿Qué es esto?»)?",
+      "options": [
+        "Перед будь-яким іменником чоловічого роду (наприклад, *esto cuadro)",
+        "Лише коли говориш про далекий предмет у глибині зали",
+        "Коли звертаєшся до групи людей на vosotros",
+        "Коли предмет ще не ідентифікований або йдеться про цілу ситуацію без іменника"
+      ],
+      "answer": 3,
+      "why": "Нейтральні esto/eso/aquello ніколи не ставляться перед іменником — вони позначають невідомий об’єкт або ідею."
+    },
+    {
+      "prompt": "Обери граматично правильне порівняння кількості картин («los cuadros» — ч.р., мн.):",
+      "options": [
+        "Hay tan cuadros como fotos.",
+        "Hay tantos cuadros como fotos.",
+        "Hay tanta cuadros como fotos.",
+        "Hay tantos cuadros que fotos."
+      ],
+      "answer": 1,
+      "why": "Перед іменником вживаємо змінне «tanto/a/os/as ... como»: з los cuadros узгоджується «tantos»."
+    },
+    {
+      "prompt": "Твоя подруга тримає в руках каталог виставки. Як ти на нього вкажеш зі свого боку стола?",
+      "options": [
+        "ese catálogo",
+        "este catálogo",
+        "aquello catálogo",
+        "eso catálogo"
+      ],
+      "answer": 0,
+      "why": "Предмет поруч зі співрозмовником (зона «ahí») вимагає «ese» (чол. одн.)."
+    },
+    {
+      "prompt": "Яке речення НЕ містить граматичної помилки?",
+      "options": [
+        "Esta vista es más mejor que aquella.",
+        "Este vista es mejor que aquel.",
+        "Esta vista es mejor que aquella.",
+        "Esto vista es tan mejor como aquella."
+      ],
+      "answer": 2,
+      "why": "«La vista» — жіночого роду (esta / aquella), а «mejor» уже є порівняльним ступенем."
+    },
+    {
+      "prompt": "Як сказати «У цій залі стільки ж світла («la luz» — ж.р. одн.), скільки на вулиці»?",
+      "options": [
+        "En esta sala hay tan luz como en la calle.",
+        "En esta sala hay tantos luz como en la calle.",
+        "En esta sala hay tanta luz que en la calle.",
+        "En esta sala hay tanta luz como en la calle."
+      ],
+      "answer": 3,
+      "why": "«La luz» — жіночого роду однини, тому потрібна пара «tanta ... como»."
+    },
+    {
+      "prompt": "Обери правильний переклад: «Малюнок менш дорогий (дешевший) за скульптуру»:",
+      "options": [
+        "El dibujo es menos caro como la escultura.",
+        "El dibujo es menos caro que la escultura.",
+        "El dibujo es tan caro que la escultura.",
+        "El dibujo es peor caro que la escultura."
+      ],
+      "answer": 1,
+      "why": "Нижчий ступінь порівняння завжди будується за схемою «menos + прикметник + que»."
+    }
+  ],
+  "mission": {
+    "title": "Міні-огляд двох виставок для арт-блогу",
+    "prompt": "Уяви, що ти відвідав дві зали музею в Більбао й записуєш короткий відгук (6–8 речень). Опиши три експонати на різних відстанях (поруч, біля співрозмовника й далеко в залі), порівняй їх за яскравістю, розміром і кількістю світла/відвідувачів та назви свого фаворита.",
+    "criteria": [
+      "Вжито всі три рівні вказівних слів (este/esta, ese/esa, aquel/aquella) та хоча б одну нейтральну форму (esto або eso).",
+      "Використано три різні типи порівнянь: нерівність (más/menos ... que), рівність якості (tan ... como) та рівність кількості (tanto/a/os/as ... como).",
+      "Додано щонайменше одну неправильну порівняльну форму (mejor або peor) без помилкового «más»."
     ]
   }
 }

@@ -4,11 +4,19 @@
   "image": "cities/caceres.webp",
   "title": "Haber, estar чи ser?",
   "intro": "Розрізняй наявність, розташування й опис, а також поясни, де відбувається подія.",
+  "objectives": [
+    "Уводити нові й неозначені об’єкти за допомогою незмінного hay (з un/una, числами, кількісними словами або без артикля).",
+    "Описувати місце розташування відомих предметів, будівель і міст, а також поточні стани через estar.",
+    "Вживати ser для характеристики, матеріалу, ідентифікації та місця й часу проведення подій.",
+    "Розрізняти прикметники-хамелеони, значення яких змінюється залежно від ser або estar (listo, aburrido, rico, malo)."
+  ],
   "blocks": [
     {
       "title": "Hay — що є в певному місці",
       "notes": [
-        "Hay називає наявність або вводить предмет уперше. Форма однакова з іменником в однині й множині. Після hay природні un, una, числа, неозначена кількість або іменник без артикля."
+        "Дієслово hay (безособова форма haber у presente) повідомляє про саму наявність або існування чогось у певному місці, коли ми згадуємо об’єкт УПЕРШЕ. Форма hay абсолютно незмінна: вона однакова і для однини («Hay una biblioteca»), і для множини («Hay tres sillas», «No hay entradas»).",
+        "Головний маркер після hay — неозначеність. Після hay природно стоять неозначені артиклі (un, una, unos, unas), числівники (dos, diez), слова кількості (muchos, pocos, bastante, algún) або іменник узагалі без артикля («¿Hay agua?», «No hay pan»). Запитання про вміст також будується з hay: «¿Qué hay en la caja?».",
+        "Типова помилка україномовних — вживати після hay означений артикль el/la або присвійні займенники mi/tu (*Hay la biblioteca en mi calle, *Hay mi hermano aquí) чи намагатися поставити hay у множину (*Han tres sillas). Щойно предмет стає конкретним і відомим («ця бібліотека», «мої ключі»), одразу переходь на estar!"
       ],
       "examples": [
         [
@@ -81,7 +89,9 @@
     {
       "title": "Estar — де предмет і в якому він стані",
       "notes": [
-        "Коли об’єкт уже відомий, для його розташування вживай estar і узгоджуй форму з підметом. Стан також часто передає estar + прикметник. Постійне місце розташування міста теж вимагає estar."
+        "Коли ми вже знаємо, про який саме об’єкт або людину йдеться (стоїть означений артикль el/la/los/las, присвійний mi/tu/su, вказівний este/ese або власна назва), його фізичне розташування завжди називаємо через estar і узгоджуємо дієслово з підметом: «La biblioteca está en mi calle», «Las sillas están junto a la puerta».",
+        "Важливе правило, яке часто ламає стереотип «постійне = ser»: географічне розташування міст, гір, річок і будівель в іспанській — це ЗАВЖДИ estar! Навіть попри те, що Мадрид ніколи не переїде з Іспанії, правильно лише «Madrid está en España», «Cáceres está en Extremadura» (ніколи *Madrid es en España).",
+        "Друга велика функція estar — описувати стан, настрій або результат попередньої дії (відчинене вікно, втома після дороги, порядок у кімнаті): «La ventana está abierta», «Estamos cansados», «El café está caliente»."
       ],
       "examples": [
         [
@@ -114,12 +124,50 @@
           "еста́мос канса́дос",
           "esˈtamos kanˈsados"
         ]
-      ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Що стоїть поруч з іменником",
+            "Обираємо дієслово",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "un / una / dos / muchos / без артикля",
+              "HAY (завжди незмінне)",
+              "Hay una farmacia cerca. / No hay sillas."
+            ],
+            [
+              "el / la / los / las",
+              "ESTAR (узгоджене)",
+              "La farmacia está en la esquina."
+            ],
+            [
+              "mi / tu / su / este / власна назва",
+              "ESTAR (узгоджене)",
+              "Mis llaves están aquí. / Cáceres está en España."
+            ],
+            [
+              "Стан або результат (abierto, cansado)",
+              "ESTAR (узгоджене)",
+              "La tienda está cerrada hoy."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Міста й будівлі на карті — завжди ESTAR!",
+        "body": "Не плутай: «Cáceres es una ciudad histórica» (яке воно → ser), але «Cáceres está en el oeste de España» (де розташоване → estar). Географічні координати завжди вимагають estar."
+      }
     },
     {
       "title": "Ser — що це, яке воно і де подія",
       "notes": [
-        "Ser уживають для ідентифікації, походження, професії, складу, характеристики. Час і місце проведення події теж часто вводить ser. Думай про функцію вислову. Пара es aburrido та está aburrido показує, як змінюється значення."
+        "Дієслово ser визначає суть: хто це або що це («Es una biblioteca pública»), з чого зроблено («La mesa es de madera»), походження, професію та постійні характеристики. Саме через ser ми також називаємо дату, день тижня й час зустрічі: «La cita es a las cuatro».",
+        "Головний нюанс рівня A2 — місце проведення ПОДІЇ (концерт, вечірка, іспит, весілля, виставка, урок, матч). Тут іспанська вживає SER у значенні «відбуватися / проходити»: «El concierto es en la plaza», «La exposición es en el museo». Порівняй: будівля стоїть → «El museo está en el centro», подія проходить → «La exposición es en el museo».",
+        "Ще одна яскрава особливість — прикметники, які змінюють своє значення залежно від того, чи стоять вони після ser, чи після estar. Порівняй: «El libro es aburrido» («Книжка нудна» — риса книжки) проти «El niño está aburrido» («Хлопчику нудно» — його теперішній стан)."
       ],
       "examples": [
         [
@@ -158,12 +206,87 @@
           "ел ні́ньо еста́ абуррі́до",
           "el ˈniɲo esˈta abuˈrido"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прикметник",
+            "Із SER (якість / риса)",
+            "Із ESTAR (стан / смак / готовність)"
+          ],
+          "rows": [
+            [
+              "aburrido / -a",
+              "нудний (про фільм, людину)",
+              "знуджений (комусь зараз нудно)"
+            ],
+            [
+              "listo / -a",
+              "розумний, кмітливий",
+              "готовий (¿Estás listo?)"
+            ],
+            [
+              "rico / -a",
+              "багатий (заможний)",
+              "смачний (¡Esta sopa está rica!)"
+            ],
+            [
+              "malo / -a",
+              "поганий, злий",
+              "хворий / зіпсований (про їжу)"
+            ],
+            [
+              "verde",
+              "зеленого кольору",
+              "незрілий (про фрукт)"
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "title": "Прикметники-хамелеони та контрасти",
+      "notes": [
+        "У повсякденній іспанській фрази з listo, rico та bueno після estar лунають на кожному кроці! Коли друзі збираються виходити на прогулянку, вони питають «¿Estás listo?» («Ти готовий?»), а не «*¿Eres listo?» (що означало б «Ти розумний?»). Коли ти хвалиш вечерю в гостях або ресторані в Касересі, кажи «¡Esta sopa está muy rica!» або «¡Todo está buenísimo!».",
+        "Так само корисно тримати в одній фразі контраст будівлі та події: «El museo está en el centro, y la exposición es en el museo». Якщо ти можеш легко пояснити, чому в першій частині está, а в другій es — ти повністю опанував цю тему рівня A2."
+      ],
+      "examples": [
+        [
+          "¿Estás listo para salir?",
+          "Ти готовий виходити?",
+          "еста́с лі́сто па́ра салі́р",
+          "esˈtas ˈlisto ˈpaɾa saˈliɾ"
+        ],
+        [
+          "Esta sopa está muy rica.",
+          "Цей суп дуже смачний.",
+          "е́ста со́па еста́ муй ррі́ка",
+          "ˈesta ˈsopa esˈta muj ˈrika"
+        ],
+        [
+          "El museo está en el centro, y la exposición es en el museo.",
+          "Музей розташований у центрі, а виставка відбувається в музеї.",
+          "ел мусе́о еста́ ен ел се́нтро і ла експосісйо́н ес ен ел мусе́о",
+          "el muˈseo esˈta en el ˈθentɾo i la eksposiˈθjon es en el muˈseo"
+        ],
+        [
+          "Mi amiga es muy lista.",
+          "Моя подруга дуже розумна.",
+          "мі амі́ґа ес муй лі́ста",
+          "mi aˈmiɡa es muj ˈlista"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Як похвалити страву в Іспанії: estar rico / estar bueno",
+        "body": "В Іспанії смак конкретної страви завжди оцінюють через estar: «¡Qué rica está la paella!», «Este queso está buenísimo». Якщо сказати «ser rico», це означатиме «бути багатим»!"
+      }
     },
     {
       "title": "Одна ситуація — три запитання",
       "notes": [
-        "Уяви районну святкову програму. Запитай спочатку про наявність заходу, потім про місце його проведення й про розташування самої площі. Поміняй concierto на exposición."
+        "Прочитай розмову Олега на рецепції готелю в Касересі. Зверни увагу, як в одному діалозі природно чергуються hay (чи є захід або кав’ярня), es (де й о котрій відбувається концерт і виставка) та está (де розташована площа й музей).",
+        "Після читання заміни concierto на una fiesta або un mercado medieval і сформулюй три власні запитання на рецепції."
       ],
       "examples": [
         [
@@ -189,71 +312,77 @@
           "Вона за ринком.",
           "еста́ детра́с дел мерка́до",
           "esˈta deˈtɾas del meɾˈkado"
-        ],
-        [
-          "¿Hay una exposición mañana?",
-          "Завтра є виставка?",
-          "ай у́на експосісйо́н маня́на",
-          "aj ˈuna eksposiˈθjon maˈɲana"
-        ],
-        [
-          "Sí, es en el museo.",
-          "Так, вона відбудеться в музеї.",
-          "сі ес ен ел мусе́о",
-          "si es en el muˈseo"
         ]
       ],
       "kind": "dialogue",
       "dialogue": [
         {
-          "speaker": "Recepcionista",
-          "target": "¿Hay un concierto hoy?",
-          "translation": "Сьогодні є концерт?",
-          "note": "ай ун консйе́рто ой"
-        },
-        {
           "speaker": "Oleh",
-          "target": "Sí, el concierto es en la plaza.",
-          "translation": "Так, концерт відбудеться на площі.",
-          "note": "сі ел консйе́рто ес ен ла пла́са"
+          "target": "Buenas tardes. Disculpe, ¿hay un concierto hoy en Cáceres?",
+          "translation": "Доброго дня. Перепрошую, сьогодні в Касересі є концерт?",
+          "note": "буе́нас та́рдес діску́лпе ай ун консйе́рто ой ен ка́серес"
         },
         {
           "speaker": "Recepcionista",
-          "target": "¿Dónde está la plaza?",
-          "translation": "Де розташована площа?",
-          "note": "до́нде еста́ ла пла́са"
+          "target": "Sí, hay un concierto de guitarra. Es en la Plaza Mayor a las ocho.",
+          "translation": "Так, є гітарний концерт. Він відбудеться на Пласа-Майор о восьмій.",
+          "note": "сі ай ун консйе́рто де ґіта́рра ес ен ла пла́са майо́р а лас о́чо"
         },
         {
           "speaker": "Oleh",
-          "target": "Está detrás del mercado.",
-          "translation": "Вона за ринком.",
-          "note": "еста́ детра́с дел мерка́до"
+          "target": "¿Dónde está exactamente la plaza?",
+          "translation": "Де саме розташована ця площа?",
+          "note": "до́нде еста́ ексактаме́нте ла пла́са"
         },
         {
           "speaker": "Recepcionista",
-          "target": "¿Hay una exposición mañana?",
-          "translation": "Завтра є виставка?",
-          "note": "ай у́на експосісйо́н маня́на"
+          "target": "Está muy cerca, justo detrás del mercado. Además, la plaza es preciosa por la noche.",
+          "translation": "Вона дуже близько, якраз за ринком. До того ж площа неймовірно гарна ввечері.",
+          "note": "еста́ муй се́рка ху́сто детра́с дел мерка́до адема́с ла пла́са ес пресйо́са пор ла но́че"
         },
         {
           "speaker": "Oleh",
-          "target": "Sí, es en el museo.",
-          "translation": "Так, вона відбудеться в музеї.",
-          "note": "сі ес ен ел мусе́о"
+          "target": "¿Y hay alguna exposición mañana?",
+          "translation": "А завтра є якась виставка?",
+          "note": "і ай алґу́на експосісйо́н маня́на"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sí, hay una exposición de fotografía. Es en el museo histórico, que está abierto hasta las siete.",
+          "translation": "Так, є фотовиставка. Вона проходить в історичному музеї, який відчинений до сьомої.",
+          "note": "сі ай у́на експосісйо́н де фотоґрафі́а ес ен ел мусе́о істо́ріко ке еста́ абйе́рто а́ста лас сйе́те"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "¡Qué bien! ¿Y hay algún restaurante típico cerca del museo?",
+          "translation": "Як чудово! А біля музею є якийсь традиційний ресторан?",
+          "note": "ке бйен і ай алґу́н рестаура́нте ті́піко се́рка дел мусе́о"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sí, hay varios muy buenos. La comida allí está riquísima.",
+          "translation": "Так, є кілька дуже хороших. Їжа там надзвичайно смачна.",
+          "note": "сі ай ба́рйос муй буе́нос ла комі́да айі́ еста́ ррікі́сіма"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Haber, estar чи ser? Орієнтуємося в історичному центрі Касереса без помилок",
+        "altText": "Ілюстрація прогулянки та орієнтування на старовинній іспанській площі"
+      }
     }
   ],
   "questions": [
     {
-      "prompt": "Запитай про наявність місць.",
+      "prompt": "Запитай про наявність вільних місць.",
       "options": [
         "¿Hay sitios libres?",
         "¿Son sitios libres?",
         "¿Están los sitios en casa?"
       ],
       "answer": 0,
-      "why": "Hay вводить вільні місця як нову інформацію."
+      "why": "Hay вводить вільні місця як нову неозначену інформацію."
     },
     {
       "prompt": "Доповни «Las entradas … en mi bolso».",
@@ -263,7 +392,7 @@
         "son"
       ],
       "answer": 1,
-      "why": "Відомі квитки перебувають у певному місці, тому están."
+      "why": "Відомі квитки (las entradas) перебувають у певному місці, тому están."
     },
     {
       "prompt": "Як спитати про місце проведення концерту?",
@@ -273,7 +402,7 @@
         "¿Dónde es el concierto?"
       ],
       "answer": 2,
-      "why": "Для місця проведення події типове ser."
+      "why": "Для місця проведення події (концерту, зустрічі, виставки) вживаємо ser."
     },
     {
       "prompt": "Яка фраза описує теперішню втому?",
@@ -283,7 +412,7 @@
         "Hay cansancio en el texto."
       ],
       "answer": 0,
-      "why": "Estar + cansados передає стан людей."
+      "why": "Estar + cansados передає поточний фізичний стан людей."
     },
     {
       "prompt": "Як сказати, що на столі дві книжки?",
@@ -293,19 +422,60 @@
         "Está dos libros en la mesa."
       ],
       "answer": 1,
-      "why": "Для екзистенційного haber в presente вживай hay і з множиною."
+      "why": "Екзистенційне hay у presente залишається незмінним навіть перед множиною."
+    },
+    {
+      "prompt": "Обери правильне речення про географічне розташування міста.",
+      "options": [
+        "Cáceres es en el oeste de España.",
+        "Cáceres hay en el oeste de España.",
+        "Cáceres está en el oeste de España."
+      ],
+      "answer": 2,
+      "why": "Географічне розташування міст і будівель в іспанській завжди передається через estar."
+    },
+    {
+      "prompt": "Що означає запитання «¿Estás listo?»?",
+      "options": [
+        "Ти готовий?",
+        "Ти розумний?",
+        "Ти багатий?"
+      ],
+      "answer": 0,
+      "why": "Estar listo означає «бути готовим», тоді як ser listo означає «бути розумним / кмітливим»."
+    },
+    {
+      "prompt": "Як правильно похвалити смачний суп у ресторані?",
+      "options": [
+        "Esta sopa es muy rica.",
+        "Esta sopa está muy rica.",
+        "Hay una sopa muy rica en mi boca."
+      ],
+      "answer": 1,
+      "why": "Смак страви передає estar rico/a («смачний»), тоді як ser rico означає «бути багатим»."
+    },
+    {
+      "prompt": "Обери правильну пару: «Музей у центрі, а виставка проходить у музеї».",
+      "options": [
+        "El museo es en el centro, y la exposición está en el museo.",
+        "El museo hay en el centro, y la exposición es en el museo.",
+        "El museo está en el centro, y la exposición es en el museo."
+      ],
+      "answer": 2,
+      "why": "Будівля (el museo) розташована → está; подія (la exposición) відбувається → es."
     }
   ],
   "mission": {
-    "title": "Пояснення про район",
-    "prompt": "Уведи в розмову нову будівлю, поясни, де вона стоїть, і скажи, що це за місце. Потім розкажи, де відбудеться подія.",
+    "title": "Пояснення про район і події",
+    "prompt": "Опиши свій район або улюблене місто в 5 реченнях: уведи новий заклад через hay, поясни, де він розташований (estar), схарактеризуй його (ser), розкажи, де й о котрій відбувається цікава подія (ser), і додай одне речення з прикметником-хамелеоном (aburrido, listo або rico).",
     "criteria": [
-      "Для нового об’єкта використано hay, а для його розташування — estar.",
-      "Назву або характеристику об’єкта й місце проведення події перевірено окремо."
+      "Для нового неозначеного об’єкта використано hay, а для конкретного розташування — estar.",
+      "Місце й час проведення події оформлено через ser.",
+      "Прикметник після ser або estar точно відповідає задуманому значенню."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
+  "estimatedMinutes": 25,
+  "xpReward": 70,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
@@ -315,32 +485,48 @@
           "meaning": "На моїй вулиці є бібліотека."
         },
         {
-          "term": "Hay tres sillas en la sala.",
-          "meaning": "У залі є три стільці."
-        },
-        {
-          "term": "¿Hay agua?",
-          "meaning": "Є вода?"
-        },
-        {
-          "term": "No hay entradas.",
-          "meaning": "Квитків немає."
-        },
-        {
-          "term": "¿Qué hay en la caja?",
-          "meaning": "Що в коробці?"
+          "term": "Hay tres sillas. / No hay entradas.",
+          "meaning": "Є три стільці. / Квитків немає."
         },
         {
           "term": "La biblioteca está en mi calle.",
           "meaning": "Бібліотека розташована на моїй вулиці."
         },
         {
-          "term": "Las sillas están junto a la puerta.",
-          "meaning": "Стільці стоять біля дверей."
-        },
-        {
           "term": "Madrid está en España.",
           "meaning": "Мадрид розташований в Іспанії."
+        },
+        {
+          "term": "La ventana está abierta. / Estamos cansados.",
+          "meaning": "Вікно відчинене. / Ми втомлені."
+        },
+        {
+          "term": "Es una biblioteca pública. / La mesa es de madera.",
+          "meaning": "Це публічна бібліотека. / Стіл дерев’яний."
+        },
+        {
+          "term": "El concierto es en la plaza.",
+          "meaning": "Концерт відбудеться на площі."
+        },
+        {
+          "term": "La cita es a las cuatro.",
+          "meaning": "Зустріч о четвертій."
+        },
+        {
+          "term": "El libro es aburrido. / El niño está aburrido.",
+          "meaning": "Книжка нудна. / Хлопчику нудно."
+        },
+        {
+          "term": "Mi amiga es lista. / ¿Estás listo?",
+          "meaning": "Моя подруга розумна. / Ти готовий?"
+        },
+        {
+          "term": "Esta sopa está muy rica.",
+          "meaning": "Цей суп дуже смачний."
+        },
+        {
+          "term": "¿Dónde está la plaza? — Está detrás del mercado.",
+          "meaning": "Де площа? — Вона за ринком."
         }
       ]
     }
@@ -358,7 +544,11 @@
       "La ventana está abierta.",
       "Estamos cansados.",
       "Es una biblioteca pública.",
-      "La mesa es de madera."
+      "La mesa es de madera.",
+      "El concierto es en la plaza.",
+      "¿Estás listo para salir?",
+      "Esta sopa está muy rica.",
+      "El niño está aburrido."
     ],
     "gaps": [
       {
@@ -380,6 +570,18 @@
       {
         "prompt": "Cáceres ___ una ciudad histórica preciosa. (сутність — ser)",
         "solution": "es"
+      },
+      {
+        "prompt": "Sevilla ___ en el sur de España. (географічне розташування — estar)",
+        "solution": "está"
+      },
+      {
+        "prompt": "¡Mmm, esta tortilla ___ riquísima! (смак їжі — estar)",
+        "solution": "está"
+      },
+      {
+        "prompt": "Ya son las ocho, ¿___ listo para salir? (готовий — estar, tú)",
+        "solution": "estás"
       }
     ],
     "translations": [
@@ -388,25 +590,34 @@
         "solution": "Hay una biblioteca en mi calle."
       },
       {
-        "prompt": "У залі є три стільці.",
-        "solution": "Hay tres sillas en la sala."
-      },
-      {
-        "prompt": "Є вода?",
-        "solution": "¿Hay agua?"
-      },
-      {
         "prompt": "Квитків немає.",
         "solution": "No hay entradas."
       },
       {
-        "prompt": "Що в коробці?",
-        "solution": "¿Qué hay en la caja?"
-      },
-      {
         "prompt": "Бібліотека розташована на моїй вулиці.",
         "solution": "La biblioteca está en mi calle."
+      },
+      {
+        "prompt": "Мадрид розташований в Іспанії.",
+        "solution": "Madrid está en España."
+      },
+      {
+        "prompt": "Концерт відбудеться на площі.",
+        "solution": "El concierto es en la plaza."
+      },
+      {
+        "prompt": "Ти готовий виходити?",
+        "solution": "¿Estás listo para salir?"
+      },
+      {
+        "prompt": "Цей суп дуже смачний.",
+        "solution": "Esta sopa está muy rica."
+      },
+      {
+        "prompt": "Хлопчику нудно.",
+        "solution": "El niño está aburrido."
       }
     ]
-  }
+  },
+  "heroImage": "/images/cities/caceres.webp"
 }

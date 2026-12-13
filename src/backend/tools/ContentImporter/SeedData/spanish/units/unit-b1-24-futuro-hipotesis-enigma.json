@@ -1,0 +1,795 @@
+{
+  "place": "Toledo, España",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 30,
+  "xpReward": 95,
+  "objectives": [
+    "Вільно використовувати Futuro Simple для висловлення гіпотез, здогадів і наближених оцінок про ТЕПЕРІШНІЙ момент («¿Qué hora será?», «Estará en el tráfico»)",
+    "Автоматично застосовувати неправильні основи Futuro Simple (tendrá, habrá, sabrá, podrá, valdrá, dirá, hará) у детективних припущеннях",
+    "Вести захопливе розслідування з живою детективною лексикою (la pista, el sospechoso, la coartada, atar cabos, dar con la clave)",
+    "Звести в єдину карту всю систему часів курсу B1 (Indefinido, Imperfecto, Pluscuamperfecto, Futuro de probabilidad, Condicional, Estilo Indirecto)",
+    "Безпомилково орієнтуватися на фінальній карті Indicativo vs Subjuntivo перед переходом на рівень B2"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Майбутній час про ТЕПЕРІШНЄ: магія «Futuro de probabilidad»",
+      "notes": [
+        "Один із найвишуканіших секретів іспанської мови, який миттєво переводить тебе на рівень вільного B1+: майбутній час (Futuro Simple) в Іспанії щогодини використовують НЕ про майбутнє, а щоб висловити здогад або припущення про ТЕПЕРІШНІЙ момент!",
+        "Коли українець каже «Цікаво, котра зараз година?» або «Мабуть, він застряг у заторі», іспанець просто ставить дієслово у Futuro Simple: «¿Qué hora será?», «Estará atrapado en el tráfico». Жодних додаткових слів на кшталт «quizá» чи «probablemente» навіть не потрібно — сам час несе значення «певно / мабуть / цікаво»!",
+        "Особливо яскраво Futuro de probabilidad працює у запитаннях-роздумах («¿Dónde estarán mis gafas?» — «І де ж це можуть бути мої окуляри?») та при наближеній оцінці часу, віку, кількості й ціни («Serán las ocho», «Tendrá unos treinta años», «No habrá nadie»)."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Миттєвий переклад: Futuro про зараз = «мабуть / певно / цікаво»",
+        "body": "Факт зараз (Presente): «Luis está en casa» (Я точно знаю). Гіпотеза про зараз (Futuro): «Luis estará en casa» (Луїс, певно, зараз удома). Увага: не поєднуй «a lo mejor» із Futuro de probabilidad — обери щось одне!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Факт зараз (Presente)",
+            "Гіпотеза про зараз (Futuro)",
+            "Український переклад гіпотези"
+          ],
+          "rows": [
+            [
+              "¿Qué hora es?",
+              "¿Qué hora será?",
+              "Котра зараз година, цікаво?"
+            ],
+            [
+              "Son las nueve.",
+              "Serán las nueve.",
+              "Мабуть, зараз дев’ята."
+            ],
+            [
+              "Está atrapado en el tráfico.",
+              "Estará atrapado en el tráfico.",
+              "Він, певно, застряг у заторі."
+            ],
+            [
+              "Tiene unos treinta años.",
+              "Tendrá unos treinta años.",
+              "Йому, мабуть, років тридцять."
+            ],
+            [
+              "No hay nadie en el taller.",
+              "No habrá nadie en el taller.",
+              "У майстерні, певно, нікого немає."
+            ],
+            [
+              "¿Quién llama a esta hora?",
+              "¿Quién llamará a estas horas?",
+              "І хто це може дзвонити о такій порі?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dónde estará mi móvil? Hace dos minutos lo tenía en la mano.",
+          "І де ж це мій телефон? Дві хвилини тому я тримав його в руках.",
+          "до́нде естара́ мі мо́біл а́се дос міну́тос ло тені́а ен ла ма́но",
+          "ˈdonde estaˈɾa mi ˈmoβil ˈaθe ðos miˈnutos lo teˈnia en la ˈmano"
+        ],
+        [
+          "Ana no contesta; estará atrapada en el tráfico o en una reunión.",
+          "Ана не відповідає; вона, мабуть, застрягла в заторі або на нараді.",
+          "а́на но конте́ста естара́ атрапа́да ен ел тра́фіко о ен у́на реунйо́н",
+          "ˈana no konˈtesta estaˈɾa atɾaˈpaða en el ˈtɾafiko o en ˈuna rewˈnjon"
+        ],
+        [
+          "¿Qué hora será? Ya está anocheciendo sobre los tejados de Toledo.",
+          "Цікаво, котра зараз година? Над дахами Толедо вже сутеніє.",
+          "ке о́ра сера́ йа еста́ аночесйе́ндо со́бре лос теха́дос де толе́до",
+          "ke ˈoɾa seˈɾa ʝa esˈta anotʃeˈθjendo ˈsoβɾe los teˈxaðos ðe toˈleðo"
+        ],
+        [
+          "A estas horas de la madrugada no habrá nadie por la plaza de Zocodover.",
+          "О такій пізній ночі на площі Сокодовер, певно, вже нікого немає.",
+          "а е́стас о́рас де ла мадруґа́да но абра́ на́дйе пор ла пла́са де сокодобе́р",
+          "a ˈestas ˈoɾas ðe la maðɾuˈɣaða no aˈβɾa ˈnaðje poɾ la ˈplaθa ðe θokoðoˈβeɾ"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Детективний набір: неправильні основи Futuro для точних версій",
+      "notes": [
+        "Щоб твої гіпотези звучали блискавично й невимушено, освіжи в пам’яті ключові неправильні основи Futuro Simple — ті самі, що й у Condicional Simple, але з закінченнями «-é, -ás, -á, -emos, -éis, -án»!",
+        "Три найчастотніші зірки побутових здогадів: «tendrá» (вік, власність, причини: «Tendrá prisa», «Tendrá unos cuarenta años»), «habrá» (кількість людей чи речей: «Habrá unas cien personas», «No habrá sitio») та «valdrá / costará» (приблизна ціна: «Valdrá una fortuna»).",
+        "А ще є крута розмовна репліка для здогадів про чужі мотиви: «¿Qué querrá decir con eso?» (Що б він мав на увазі?), «¡Sabrá Dios!» або «¡Quién sabrá!» (Хтозна!), «Tendrá sus motivos» (Мабуть, у нього є свої причини)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Конструкція з «unos / unas» + Futuro = ідеальна оцінка «на око»",
+        "body": "Поєднуй Futuro Simple з приблизним артиклем «unos/unas»: «Tendrá unos treinta años» (Йому років тридцять), «Habrá unas veinte calles» (Там десь двадцять вуличок), «Medirá unos dos metros» (Він десь два метри заввишки)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Форма Futuro (él/ella)",
+            "Детективна або побутова гіпотеза"
+          ],
+          "rows": [
+            [
+              "tener",
+              "tendrá / tendrán",
+              "Tendrá unos treinta años y tendrá prisa."
+            ],
+            [
+              "haber",
+              "habrá",
+              "No habrá nadie en el archivo ahora."
+            ],
+            [
+              "valer",
+              "valdrá / valdrán",
+              "Esa llave antigua valdrá una fortuna."
+            ],
+            [
+              "saber",
+              "sabrá / sabrán",
+              "El anticuario sabrá de qué siglo es."
+            ],
+            [
+              "poder / querer",
+              "podrá / querrá",
+              "No podrá hablar ahora; querrá llamarnos luego."
+            ],
+            [
+              "hacer / decir / venir",
+              "hará / dirá / vendrá",
+              "¿Qué hará ahí solo? Vendrá en el tren de las ocho."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El nuevo vecino tendrá unos treinta y cinco años y parece muy reservado.",
+          "Новому сусідові, мабуть, років тридцять п’ять, і він здається дуже стриманим.",
+          "ел нуе́бо бесі́но тендра́ у́нос тре́йнта і сі́нко а́ньос і паре́се му́й ресерба́до",
+          "el ˈnweβo βeˈθino tenˈdɾa ˈunos ˈtɾejnta i ˈθiŋko ˈaɲos i paˈɾeθe muj reseɾˈβaðo"
+        ],
+        [
+          "¿Cuánto valdrá esa espada artesanal de Toledo? Seguro que cuesta muchísimo.",
+          "Цікаво, скільки може коштувати той ремісничий толедський меч? Певно, шалені гроші.",
+          "куа́нто балдра́ е́са еспа́да артесана́л де толе́до сеґу́ро ке куе́ста мучі́сімо",
+          "ˈkwanto βalˈdɾa ˈesa esˈpaða aɾtesaˈnal de toˈleðo seˈɣuɾo ke ˈkwesta muˈtʃisimo"
+        ],
+        [
+          "No te preocupes si no vienen todavía; vendrán paseando por los callejones.",
+          "Не хвилюйся, якщо вони ще не прийшли; мабуть, прогулюються вуличками.",
+          "но те преоку́пес сі но бйе́нен тодабі́а бендра́н пасеа́ндо пор лос кальєхо́нес",
+          "no te pɾeˈokupes si no ˈβjenen toðaˈβia βenˈdɾam paseˈando poɾ los kaʎeˈxones"
+        ],
+        [
+          "El conserje sabrá quién tiene la copia de la llave del patio.",
+          "Консьєрж, певно, знає, у кого є дублікат ключа від дворика.",
+          "ел консе́рхе сабра́ кйен тйе́не ла ко́пйа де ла лья́бе дел па́тйо",
+          "el konˈseɾxe saˈβɾa kjen ˈtjene la ˈkopja ðe la ˈʎaβe ðel ˈpatjo"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Детективна справа в Толедо: словник розслідування й інтуїції",
+      "notes": [
+        "Толедо — ідеальна декорація для детективу: лабіринт середньовічних вузьких провулків (callejones), кам’яних арок, антикварних крамниць і двориків, де легко зникнути без сліду! Ось набір слів, із якими ти говоритимеш як справжній іспанський слідчий.",
+        "Особливо полюби ідіоми мислення: «atar cabos» (звести кінці з кінцями, скласти пазл у голові), «dar con la clave» (знайти розгадку), «pasar desapercibido» (залишитися непоміченим) і «sonar raro / oler mal» (звучати підозріло / тут щось нечисто)."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Толедо — «Місто трьох культур»",
+        "body": "Толедо, колишня столиця Іспанії на скелі над річкою Тахо, віками об’єднувало християнську, єврейську та мусульманську спадщину. Місто знамените ковальством, золотою інкрустацією damasquinado та марципаном (mazapán)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Вечірня іспанська площа з ліхтарями — саме тут легко загубити слід або раптово натрапити на розгадку.",
+        "altText": "Вечірня святкова іспанська площа з теплим освітленням"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Детективний вираз",
+            "Український переклад",
+            "Як звучить у справі"
+          ],
+          "rows": [
+            [
+              "la desaparición / el robo",
+              "зникнення / крадіжка",
+              "Investigan la desaparición de una llave."
+            ],
+            [
+              "el sospechoso / el testigo",
+              "підозрюваний / свідок",
+              "El testigo vio una sombra en el patio."
+            ],
+            [
+              "la coartada / la huella",
+              "алібі / слід, відбиток",
+              "Tiene una coartada perfecta."
+            ],
+            [
+              "atar cabos",
+              "скласти пазл, звести факти докупи",
+              "Por fin empiezo a atar cabos."
+            ],
+            [
+              "dar con la clave",
+              "знайти ключ / розгадку",
+              "¡Creo que he dado con la clave!"
+            ],
+            [
+              "pasar desapercibido/a",
+              "залишитися непоміченим",
+              "Salió sin llamar la atención para pasar desapercibido."
+            ],
+            [
+              "sonar raro / aquí hay gato encerrado",
+              "звучати підозріло / тут щось нечисто",
+              "Esta historia suena muy rara; aquí hay gato encerrado."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El principal sospechoso tiene una coartada impecable, así que algo no cuadra.",
+          "Головний підозрюваний має бездоганне алібі, отже щось не сходиться.",
+          "ел прінсіпа́л соспечо́со тйе́не у́на коарта́да імпека́бле асі́ ке а́лґо но куа́дра",
+          "el pɾinθiˈpal sospeˈtʃoso ˈtjene ˈuna koaɾˈtaða impeˈkaβle aˈsi ke ˈalɣo no ˈkwaðɾa"
+        ],
+        [
+          "Si releemos las declaraciones de los testigos, pronto empezaremos a atar cabos.",
+          "Якщо ми перечитаємо свідчення свідків, скоро почнемо складати пазл докупи.",
+          "сі релее́мос лас декларасйо́нес де лос тесті́ґос про́нто емпесаре́мос а ата́р ка́бос",
+          "si releˈemos las deklaɾaˈθjones ðe los tesˈtiɣos ˈpɾonto empeθaˈɾemos a aˈtaɾ ˈkaβos"
+        ],
+        [
+          "Nadie vio salir al anticuario; debió de pasar completamente desapercibido.",
+          "Ніхто не бачив, як виходив антиквар; він, певно, залишився абсолютно непоміченим.",
+          "на́дйе бйо салі́р ал антікуа́рйо дебйо́ де паса́р комплетаме́нте десаперсібі́до",
+          "ˈnaðje βjo saˈliɾ al antikwaˈɾjo ðeˈβjo ðe paˈsaɾ kompletaˈmente ðesapeɾθiˈβiðo"
+        ],
+        [
+          "Esa excusa suena rarísima: aquí hay gato encerrado.",
+          "Те виправдання звучить украй дивно: тут точно щось нечисто.",
+          "е́са екску́са суе́на рарі́сіма акі́ а́й ґа́то енсерра́до",
+          "ˈesa eksˈkusa ˈswena raˈɾisima aˈki aj ˈɣato enθeˈraðo"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Великий фінальний синтез B1 (Частина 1): карта всіх часів",
+      "notes": [
+        "Вітаємо на фінішній прямій курсу B1! Тепер у твоєму арсеналі є цілий оркестр часів іспанського дієслова, де кожен інструмент грає власну партію — від кінематографічного минулого до гіпотез і непрямої мови.",
+        "Поглянь на цю єдину шпаргалку: Indefinido рухає сюжет, Imperfecto малює фон, Pluscuamperfecto показує «минуле до минулого», Condicional Simple створює ввічливі пропозиції й гіпотетичні рішення, Futuro Simple прогнозує майбутнє АБО висловлює здогад про зараз, а Estilo Indirecto акуратно зсуває їх на крок назад!",
+        "Справжня майстерність B1 — не просто знати кожне правило окремо, а легко комбінувати їх в одному живому абзаці: переказати чужі слова, додати гіпотезу в Futuro і запропонувати рішення в Condicional."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Одна історія — п’ять часів B1 у дії",
+        "body": "«Mientras llovía (Imperfecto), el testigo me dijo (Indefinido) que alguien había cogido la llave (Pluscuamperfecto). ¿Dónde estará ahora (Futuro de probabilidad)? Yo revisaría el patio (Condicional).»"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Час / конструкція",
+            "Головна роль на рівні B1",
+            "Ключовий приклад"
+          ],
+          "rows": [
+            [
+              "Imperfecto vs Indefinido",
+              "тло, звичка vs сюжетна подія, хамелеони (supe, conocí)",
+              "Paseábamos cuando de repente oímos un grito."
+            ],
+            [
+              "Pluscuamperfecto",
+              "дія, що відбулася раніше за іншу в минулому",
+              "Cuando llegamos, el tren ya había salido."
+            ],
+            [
+              "Estilo Indirecto (факти)",
+              "зсув назад після dijo que; «si» для закритих питань",
+              "Me preguntó si había visto la llave allí."
+            ],
+            [
+              "Futuro Simple (2 ролі)",
+              "1) майбутній прогноз; 2) гіпотеза про ТЕПЕРІШНЄ",
+              "Estará en el taller; tendrá unos 40 años."
+            ],
+            [
+              "Condicional Simple",
+              "ввічливість, пропозиції, гіпотетичні рішення",
+              "Yo reduciría los gastos; habría que investigar."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Cuando llegamos al taller, el maestro ya había cerrado y no había nadie.",
+          "Коли ми прийшли до майстерні, майстер уже зачинив її й нікого не було.",
+          "куа́ндо льєґа́мос ал тальє́р ел мае́стро йа абі́а серра́до і но абі́а на́дйе",
+          "ˈkwando ʎeˈɣamos al taˈʎeɾ el maˈestɾo ʝa aˈβia θeˈraðo i no aˈβia ˈnaðje"
+        ],
+        [
+          "El testigo nos dijo que el día anterior había visto a un hombre con sombrero.",
+          "Свідок сказав нам, що попереднього дня бачив чоловіка в капелюсі.",
+          "ел тесті́ґо нос ді́хо ке ел ді́а антерйо́р абі́а бі́сто а ун о́мбре кон сомбре́ро",
+          "el tesˈtiɣo nos ˈðixo ke el ˈðia anteˈɾjoɾ aˈβia ˈβisto a un ˈombɾe kon somˈbɾeɾo"
+        ],
+        [
+          "Yo en tu lugar hablaría con la vecina; seguro que recuerda algún detalle.",
+          "Я на твоєму місці поговорив би із сусідкою; певно, вона пам’ятає якусь деталь.",
+          "йо ен ту луґа́р абларі́а кон ла бесі́на сеґу́ро ке рекуе́рда алґу́н детальє",
+          "ʝo en tu luˈɣaɾ aβlaˈɾia kon la βeˈθina seˈɣuɾo ke reˈkweɾða alˈɣun deˈtaʎe"
+        ],
+        [
+          "Mientras buscábamos pistas por el callejón, sonó una campana lejana.",
+          "Поки ми шукали зачіпки в провулку, пролунав далекий дзвін.",
+          "мйе́нтрас буска́бамос пі́стас пор ел кальєхо́н соно́ у́на кампа́на леха́на",
+          "ˈmjentɾas βusˈkaβamos ˈpistas poɾ el kaʎeˈxon soˈno ˈuna kamˈpana leˈxana"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Великий фінальний синтез B1 (Частина 2): карта Indicativo vs Subjuntivo",
+      "notes": [
+        "Найголовніше досягнення рівня B1 — це внутрішній компас між Indicativo (світ заявлених фактів і впевненості) та Subjuntivo (світ бажань, прохань, оцінок, невідомих об’єктів, сумнівів і майбутніх умов).",
+        "Збережи цю фінальну карту з 5 головних островів Subjuntivo та 4 залізних островів Indicativo: вона врятує тебе на будь-якому іспиті DELE B1 і в кожній живій розмові в Іспанії!"
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "4 залізні острови Indicativo (не піддайся спокусі Subjuntivo!)",
+        "body": "1) a lo mejor / igual («A lo mejor viene»). 2) creo / pienso / me parece que у ствердженні («Creo que es verdad»). 3) es evidente / cierto / verdad que у ствердженні («Es cierto que trabaja»). 4) відомий об’єкт у відносному реченні («Tengo un piso que tiene sol»)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Зона значення",
+            "Indicativo (факт / відоме)",
+            "Subjuntivo (воля / оцінка / невідоме)"
+          ],
+          "rows": [
+            [
+              "Непряма мова",
+              "Dice que viene. (факт)",
+              "Me dice / pide que venga. (прохання/наказ)"
+            ],
+            [
+              "Відносні речення",
+              "Tengo una guía que explica todo.",
+              "Busco una guía que explique todo."
+            ],
+            [
+              "Оцінка vs факт",
+              "Es evidente que falta una pieza.",
+              "Es extraño / lógico que falte una pieza."
+            ],
+            [
+              "Думка й імовірність",
+              "Creo que está aquí. / A lo mejor está.",
+              "No creo que esté aquí. / Puede que esté."
+            ],
+            [
+              "Час у майбутньому",
+              "Cuando llego a casa, descanso. (звичка)",
+              "Cuando llegues a Toledo, llámame. (майбутнє)"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Creo que el caso es sencillo, pero puede que haya una sorpresa final.",
+          "Я вважаю, що справа проста, але може бути, що попереду фінальний сюрприз.",
+          "кре́о ке ел ка́со ес сенсі́льо пе́ро пуе́де ке а́йа у́на сорпре́са фіна́л",
+          "ˈkɾeo ke el ˈkaso es senˈθiʎo ˈpeɾo ˈpweðe ke ˈaʝa ˈuna soɾˈpɾesa fiˈnal"
+        ],
+        [
+          "Busco un testigo que haya visto exactamente a qué hora se apagó la luz.",
+          "Я шукаю свідка, який точно бачив би, о котрій годині згасло світло.",
+          "бу́ско ун тесті́ґо ке а́йа бі́сто ексактаме́нте а ке о́ра се апаґо́ ла лус",
+          "ˈbusko un tesˈtiɣo ke ˈaʝa ˈβisto eksaktaˈmente a ke ˈoɾa se apaˈɣo la luθ"
+        ],
+        [
+          "Es muy raro que la puerta estuviera cerrada por dentro si no había nadie.",
+          "Дуже дивно, що двері були зачинені зсередини, якщо нікого не було.",
+          "ес му́й ра́ро ке ла пуе́рта естубйе́ра серра́да пор де́нтро сі но абі́а на́дйе",
+          "es muj ˈraro ke la ˈpweɾta estuˈβjeɾa θeˈraða poɾ ˈðentɾo si no aˈβia ˈnaðje"
+        ],
+        [
+          "Cuando termines el nivel B1, podrás conversar con mucha naturalidad en España.",
+          "Коли ти завершиш рівень B1, ти зможеш дуже природно спілкуватися в Іспанії.",
+          "куа́ндо термі́нес ел нібе́л бе у́но подра́с комберса́р кон му́ча натураліда́д ен еспа́нья",
+          "ˈkwando teɾˈmines el niˈβel βe ˈuno poˈðɾas kombeɾˈsaɾ kom ˈmutʃa natuɾaliˈðað en esˈpaɲa"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: детективна ніч у Толедо — куди зник антикварний ключ?",
+      "notes": [
+        "Фінальна детективна сцена курсу B1! У маленькому приватному музеї дамаскінування в Толедо зник старовинний золотий ключ XVI століття. Інспекторка Люсія та стажер Томас ведуть розслідування просто на місці події.",
+        "Насолоджуйся, як в одному жвавому діалозі сходяться ВСІ інструменти курсу: Futuro de probabilidad, Estilo Indirecto, Relativos, Valoración, Condicional і несподівана розв’язка!"
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Мистецтво «damasquinado» в Толедо",
+        "body": "Дамаскінування (damasquinado) — традиційне толедське ремесло вбивання найтонших золотих і срібних ниток у темну сталь. Справжні антикварні ключі й скриньки з таким орнаментом високо цінуються колекціонерами."
+      },
+      "dialogue": [
+        {
+          "speaker": "Tomás",
+          "target": "Inspectora, ¿qué hora será? Llevamos dos horas revisando el taller y la llave de oro no aparece por ningún lado.",
+          "translation": "Інспекторко, котра зараз година, цікаво? Ми вже дві години оглядаємо майстерню, а золотого ключа ніде немає.",
+          "note": "¿Qué hora será? — Futuro de probabilidad про теперішній час"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Serán casi las once. Oye, ¿dónde estará el dueño? Dijo que vendría en diez minutos.",
+          "translation": "Мабуть, майже одинадцята. Слухай, а де ж це власник? Він казав, що прийде за десять хвилин.",
+          "note": "Serán / estará (Futuro de probabilidad); Dijo que vendría (Estilo Indirecto)"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Estará atrapado en el tráfico cerca del puente de Alcántara… o igual está hablando con los periodistas.",
+          "translation": "Він, певно, застряг у заторі біля мосту Алькантара… або, може, розмовляє з журналістами.",
+          "note": "Estará (Futuro гіпотеза) + igual está (Indicativo!)"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "No creo que haya sido un robo común, Tomás. Fíjate: la vitrina no está rota y el ladrón no dejó ni una huella.",
+          "translation": "Не думаю, що це була звичайна крадіжка, Томасе. Поглянь: вітрина не розбита, і злодій не залишив жодного відбитка.",
+          "note": "No creo que + Subjuntivo (haya sido); fíjate — зверни увагу"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Es rarísimo que nadie oyera nada. El vigilante me aseguró que a las ocho no había nadie en el patio.",
+          "translation": "Надзвичайно дивно, що ніхто нічого не чув. Охоронець запевнив мене, що о восьмій у дворику нікого не було.",
+          "note": "Es rarísimo que + Subj. (оцінка + суперлатив); aseguró que (Estilo Indirecto)"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Espera… ¿cuánto valdrá realmente esa llave? Tendrá unos cuatrocientos años, ¿no?",
+          "translation": "Стривай… скільки ж насправді може коштувати цей ключ? Йому, мабуть, років чотириста, правда?",
+          "note": "valdrá / tendrá unos cuatrocientos años — оцінка ціни й віку через Futuro"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Sí, pero el anticuario de enfrente nos comentó que necesitaba un artesano que supiera reparar un mecanismo antiguo…",
+          "translation": "Так, але антиквар навпроти згадав нам, що йому був потрібен ремісник, який умів би відремонтувати старовинний механізм…",
+          "note": "відносне речення з невідомим об’єктом + Estilo Indirecto"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Acabo de atar cabos! Habría que mirar el buzón del taller de restauración de al lado. Me da que aquí no hay robo.",
+          "translation": "Я щойно склала пазл! Варто було б зазирнути в поштову скриньку сусідньої реставраційної майстерні. Здається мені, тут немає крадіжки.",
+          "note": "atar cabos — звести факти докупи; habría que (Condicional); me da que — чую / здається мені"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¡Mira esta nota pegada detrás de la vitrina! «He llevado la llave al restaurador, vuelvo el lunes». ¡Me quedo de piedra!",
+          "translation": "Дивися на цю записку, приклеєну позаду вітрини! «Я відніс ключ реставраторові, повернуся в понеділок». Я просто закам’янів!",
+          "note": "несподівана розв’язка + quedarse de piedra"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Ja, ja, ¡hemos dado con la clave! Cuando llegue el dueño, pídele por favor que la próxima vez deje la nota por delante.",
+          "translation": "Ха-ха, ми знайшли розгадку! Коли приїде власник, попроси його, будь ласка, наступного разу клеїти записку спереду.",
+          "note": "dar con la clave (гра слів: clave = розгадка / ключ!); Cuando llegue (Subj.); pídele que deje (Estilo Indirecto прохань)"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿qué hora será?",
+      "serán las ocho",
+      "estará en casa",
+      "tendrá unos treinta años",
+      "no habrá nadie",
+      "valdrá mucho",
+      "sabrá",
+      "vendrán",
+      "el sospechoso",
+      "la coartada",
+      "el testigo",
+      "la huella",
+      "atar cabos",
+      "dar con la clave",
+      "pasar desapercibido",
+      "gato encerrado"
+    ],
+    "gaps": [
+      {
+        "prompt": "No tengo reloj. ¿Qué hora ___ ahora mismo? (ser — Futuro de probabilidad)",
+        "solution": "será"
+      },
+      {
+        "prompt": "Mi amigo no coge el teléfono; ___ atrapado en el tráfico. (estar — здогад про зараз)",
+        "solution": "estará"
+      },
+      {
+        "prompt": "No sé su edad exacta, pero ___ unos treinta años. (tener — оцінка віку в Futuro)",
+        "solution": "tendrá"
+      },
+      {
+        "prompt": "Ya es medianoche; no ___ nadie en la biblioteca. (haber — припущення про зараз)",
+        "solution": "habrá"
+      },
+      {
+        "prompt": "¿Cuánto ___ ese reloj antiguo del escaparate? (valer — оцінка ціни в Futuro)",
+        "solution": "valdrá"
+      },
+      {
+        "prompt": "Por fin empiezo a ___ cabos con todas estas pistas. (скласти пазл — інфінітив)",
+        "solution": "atar"
+      },
+      {
+        "prompt": "Cuando ___ el inspector, cuéntale todo lo que viste. (llegar — майбутня дія, Subjuntivo)",
+        "solution": "llegue"
+      },
+      {
+        "prompt": "El testigo me dijo que el día anterior ___ visto una luz en el patio. (haber — Pluscuamperfecto)",
+        "solution": "había"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Цікаво, котра зараз година? — Мабуть, дев’ята.",
+        "solution": "¿Qué hora será? — Serán las nueve."
+      },
+      {
+        "prompt": "Де ж це може бути Карлос? — Він, певно, застряг у заторі.",
+        "solution": "¿Dónde estará Carlos? — Estará atrapado en el tráfico."
+      },
+      {
+        "prompt": "Йому, мабуть, років тридцять п’ять.",
+        "solution": "Tendrá unos treinta y cinco años."
+      },
+      {
+        "prompt": "У музеї зараз, певно, нікого немає.",
+        "solution": "No habrá nadie en el museo ahora."
+      },
+      {
+        "prompt": "Цікаво, скільки коштує цей старовинний ключ?",
+        "solution": "¿Cuánto valdrá esta llave antigua?"
+      },
+      {
+        "prompt": "Свідок сказав нам, що нічого не чув.",
+        "solution": "El testigo nos dijo que no había oído nada."
+      },
+      {
+        "prompt": "Я на твоєму місці поговорив би з власником майстерні.",
+        "solution": "Yo en tu lugar hablaría con el dueño del taller."
+      },
+      {
+        "prompt": "Не думаю, що це була крадіжка; ми скоро знайдемо розгадку.",
+        "solution": "No creo que sea un robo; pronto daremos con la clave."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Велика фінальна шпаргалка курсу B1 (Master Synthesis)",
+      "items": [
+        {
+          "term": "Futuro de probabilidad (¿Qué hora será? / Estará aquí)",
+          "meaning": "гіпотеза, здогад або наближена оцінка про ТЕПЕРІШНІЙ момент"
+        },
+        {
+          "term": "Imperfecto (тло) vs Indefinido (подія)",
+          "meaning": "Mientras caminábamos, empezó a llover; хамелеони supe, conocí, pude, no quise"
+        },
+        {
+          "term": "Pluscuamperfecto (había + participio)",
+          "meaning": "минуле до минулого: Cuando llegué, ya había salido."
+        },
+        {
+          "term": "Estilo Indirecto (факти й питання)",
+          "meaning": "Dijo que estaba allí; Me preguntó si había venido."
+        },
+        {
+          "term": "Estilo Indirecto (прохання й поради)",
+          "meaning": "Me dice / pide / aconseja que + Subjuntivo"
+        },
+        {
+          "term": "Відносні речення: Indicativo vs Subjuntivo",
+          "meaning": "Tengo un piso que tiene luz vs Busco un piso que tenga luz"
+        },
+        {
+          "term": "Оцінка (Subj.) vs Факт (Ind.)",
+          "meaning": "Es lógico / una pena que sea… vs Es evidente / cierto que es…"
+        },
+        {
+          "term": "Шкала ймовірності",
+          "meaning": "A lo mejor / igual + Ind. vs Puede que / Es posible que + Subj."
+        },
+        {
+          "term": "Думка: Creo que (Ind.) vs No creo que (Subj.)",
+          "meaning": "Creo que tiene razón vs No creo que tenga razón"
+        },
+        {
+          "term": "Condicional Simple + Habría que",
+          "meaning": "Yo reduciría…, Habría que mejorar… (пропозиції й гіпотези)"
+        },
+        {
+          "term": "Cuando + Subjuntivo (майбутнє)",
+          "meaning": "Cuando llegues a Toledo, avísame."
+        },
+        {
+          "term": "Нейтральний артикль «lo que / lo de»",
+          "meaning": "Lo que más me gusta… / Lo de la nota fue genial."
+        }
+      ]
+    },
+    {
+      "title": "Детективний набір і Futuro de probabilidad",
+      "items": [
+        {
+          "term": "Tendrá unos… años / Habrá unas… personas",
+          "meaning": "приблизна оцінка віку й кількості «на око»"
+        },
+        {
+          "term": "Valdrá una fortuna / Sabrá la verdad",
+          "meaning": "неправильні основи Futuro у здогадах про зараз"
+        },
+        {
+          "term": "la desaparición / el sospechoso / el testigo",
+          "meaning": "зникнення / підозрюваний / свідок"
+        },
+        {
+          "term": "la coartada / la huella / la pista",
+          "meaning": "алібі / відбиток, слід / зачіпка"
+        },
+        {
+          "term": "atar cabos",
+          "meaning": "скласти пазл, звести факти докупи"
+        },
+        {
+          "term": "dar con la clave",
+          "meaning": "знайти ключ / розгадку"
+        },
+        {
+          "term": "pasar desapercibido/a",
+          "meaning": "залишитися непоміченим"
+        },
+        {
+          "term": "aquí hay gato encerrado",
+          "meaning": "тут щось нечисто / є прихований підступ"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Світло у вікні подруги вимкнене. Як природно сказати іспанською «Вона, мабуть, зараз спить» через Futuro de probabilidad?",
+      "options": [
+        "Ella dormía ahora.",
+        "Ella estará durmiendo ahora.",
+        "Ella duerma ahora.",
+        "A lo mejor dormirá ahora."
+      ],
+      "answer": 1,
+      "why": "Futuro Simple («estará durmiendo» або «dormirá») виражає гіпотезу про теперішній момент без зайвого «a lo mejor»."
+    },
+    {
+      "prompt": "Що означає речення «El director del museo tendrá unos cincuenta años»?",
+      "options": [
+        "Директору музею, мабуть, років п’ятдесят.",
+        "Через рік директору виповниться рівно п’ятдесят.",
+        "Директор працював у музеї п’ятдесят років тому.",
+        "Директор хоче жити п’ятдесят років у Толедо."
+      ],
+      "answer": 0,
+      "why": "«Tendrá unos… años» — класичне вживання Futuro de probabilidad для приблизної оцінки віку людини просто зараз."
+    },
+    {
+      "prompt": "Обери правильний варіант для здогаду «У майстерні зараз, певно, нікого немає»:",
+      "options": [
+        "No haya nadie en el taller ahora.",
+        "No había nadie en el taller ahora.",
+        "No habrá nadie en el taller ahora.",
+        "No hay nadie nunca en el taller ahora."
+      ],
+      "answer": 2,
+      "why": "Безособове «haber» у Futuro Simple — «habrá»: «No habrá nadie» = «Певно, нікого немає»."
+    },
+    {
+      "prompt": "[Синтез B1 — Минулі часи] Обери правильну зв’язку: «Поки ми оглядали площу, охоронець розповів, що ключ уже зник раніше»:",
+      "options": [
+        "Mientras miramos la plaza, el vigilante contaba que la llave desapareció.",
+        "Mientras mirábamos la plaza, el vigilante contó que la llave desaparecía.",
+        "Mientras mirábamos la plaza, el vigilante cuenta que la llave había desaparecido.",
+        "Mientras mirábamos la plaza, el vigilante contó que la llave ya había desaparecido."
+      ],
+      "answer": 3,
+      "why": "Тло — Imperfecto (mirábamos), сюжетна подія — Indefinido (contó), а дія ще раніше в минулому — Pluscuamperfecto (había desaparecido)."
+    },
+    {
+      "prompt": "[Синтез B1 — Estilo Indirecto] Інспекторка сказала стажеру: «¡Revisa la cámara y dime si viste a alguien!». Як правильно переказати це зараз?",
+      "options": [
+        "Me ha pedido que revise la cámara y que le diga si vi a alguien.",
+        "Me ha preguntado que revise la cámara y que le digo si vi a alguien.",
+        "Me ha pedido que reviso la cámara y si veía a alguien.",
+        "Me ha dicho revisar la cámara y le dije si vi a alguien."
+      ],
+      "answer": 0,
+      "why": "Прохання передається через «pedir que + Subjuntivo» (revise, diga), а закрите запитання всередині — через «si» без наголосу."
+    },
+    {
+      "prompt": "[Синтез B1 — Відносні речення] «Ми шукаємо реставратора, який знався б на старовинних замках (ще не знайшли)»:",
+      "options": [
+        "Buscamos un restaurador que conoce cerraduras antiguas.",
+        "Buscamos un restaurador que conozca cerraduras antiguas.",
+        "Tenemos un restaurador que conozca cerraduras antiguas.",
+        "Buscamos un restaurador en el que conozca cerraduras antiguas."
+      ],
+      "answer": 1,
+      "why": "Невідомий, шуканий об’єкт («buscamos un… que») вимагає Subjuntivo — «conozca»."
+    },
+    {
+      "prompt": "[Синтез B1 — Оцінка vs Факт] У якому реченні допущено помилку зі способом дієслова?",
+      "options": [
+        "Es evidente que la vitrina no está rota.",
+        "Es lógico que el dueño esté preocupado.",
+        "Es una pena que la exposición cierra mañana.",
+        "No es verdad que el testigo mienta."
+      ],
+      "answer": 2,
+      "why": "Оцінний вираз «es una pena que» вимагає Subjuntivo: правильно «Es una pena que la exposición cierre mañana»."
+    },
+    {
+      "prompt": "[Синтез B1 — Шкала ймовірності] Яка пара речень повністю граматично ПРАВИЛЬНА?",
+      "options": [
+        "A lo mejor esté en casa. / Puede que está en casa.",
+        "No creo que está en casa. / Creo que esté en casa.",
+        "Igual sea una broma. / Es posible que es una broma.",
+        "A lo mejor está en casa. / Puede que esté en casa."
+      ],
+      "answer": 3,
+      "why": "«A lo mejor» ЗАВЖДИ бере Indicativo (está), а «puede que» ЗАВЖДИ бере Subjuntivo (esté)."
+    },
+    {
+      "prompt": "[Синтез B1 — Condicional і поради] Як найприродніше запропонувати рішення детективної загадки?",
+      "options": [
+        "Yo hablaría con el anticuario y habría que revisar el correo.",
+        "Yo hablo con el anticuario y había que revisar el correo.",
+        "Yo hablaré con el anticuario y habrá que revisemos el correo.",
+        "Yo hablaba con el anticuario y habría que revisamos el correo."
+      ],
+      "answer": 0,
+      "why": "Для гіпотетичних пропозицій і порад ідеально працюють «Yo + Condicional Simple» (hablaría) та безособове «habría que + інфінітив»."
+    },
+    {
+      "prompt": "[Синтез B1 — Час у майбутньому] Доповни фінальну фразу: «Cuando ___ el curso de B1, celebraremos una cena en Toledo» (terminar, tú):",
+      "options": [
+        "terminas",
+        "termines",
+        "terminarás",
+        "terminaste"
+      ],
+      "answer": 1,
+      "why": "«Cuando» + дія в майбутньому ЗАВЖДИ вимагає Presente de Subjuntivo («cuando termines»), ніколи не Futuro!"
+    }
+  ],
+  "mission": {
+    "title": "Фінальна справа інспектора в Толедо: звіт про розслідування",
+    "prompt": "Вітаємо на випускній місії курсу B1! Напиши короткий детективний звіт або монолог слідчого (9–11 речень) про загадкове зникнення старовинного артефакта в Толедо: опиши сцену в минулому, перекажи свідчення одного свідка, висунь дві гіпотези про теперішнє у Futuro de probabilidad, запропонуй план дій у Condicional і додай несподіваний фінал!",
+    "criteria": [
+      "Вжито щонайменше 3 форми Futuro de probabilidad про теперішній момент (наприклад: será, estará, tendrá, habrá, valdrá, sabrá)",
+      "Поєднано ключові теми синтезу B1: минулі часи (Imperfecto + Indefinido/Pluscuamperfecto), Estilo Indirecto, щонайменше два контрасти Indicativo vs Subjuntivo та пропозицію в Condicional Simple",
+      "Використано мінімум 3 детективні вирази уроку (el sospechoso, la coartada, el testigo, atar cabos, dar con la clave, pasar desapercibido, aquí hay gato encerrado)"
+    ]
+  }
+}

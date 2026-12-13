@@ -29,15 +29,24 @@ public sealed class AiGatewayOptions : IAiGatewayOptions
     public bool EnforceEuResidency { get; set; } = true;
     public int DefaultMonthlyTokenLimit { get; set; } = AiLimits.DefaultMonthlyTokenLimit;
     public decimal DefaultMonthlySpendCapUsd { get; set; } = AiLimits.DefaultMonthlySpendCapUsd;
+    public int MinTimeoutSeconds { get; set; }
+    public bool AllowRequestModelOverride { get; set; }
     public string DefaultModel { get; set; } = "gpt-4.1-nano";
     public AzureOpenAiOptions AzureOpenAi { get; set; } = new();
+    public OpenAiCompatibleOptions OpenAiCompatible { get; set; } = new();
+    public EmbeddingOptions Embeddings { get; set; } = new();
+    public AiRetryOptions Retry { get; set; } = new();
     public Dictionary<string, AgentOverrideConfig> Agents { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     string IAiGatewayOptions.Region =>
         !string.IsNullOrWhiteSpace(AzureOpenAi.Region) ? AzureOpenAi.Region : Region;
 
     string IAiGatewayOptions.DefaultModel =>
-        !string.IsNullOrWhiteSpace(AzureOpenAi.DeploymentName) ? AzureOpenAi.DeploymentName : DefaultModel;
+        string.Equals(Provider, "OpenAiCompatible", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(OpenAiCompatible.Model)
+            ? OpenAiCompatible.Model
+            : !string.IsNullOrWhiteSpace(AzureOpenAi.DeploymentName)
+                ? AzureOpenAi.DeploymentName
+                : DefaultModel;
 
     public AgentRuntimeOverride? GetAgentOverride(string agentKey)
     {

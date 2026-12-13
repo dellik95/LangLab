@@ -1,0 +1,746 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 28,
+  "xpReward": 85,
+  "objectives": [
+    "Упевнено розрізняти Indicativo (відомий конкретний об’єкт) та Subjuntivo (пошук невідомого чи бажаного) у відносних реченнях",
+    "Будувати точні відносні речення з прийменниками й артиклем (en el que, con la que, al que, del que) та заміняти «en el que» на «donde»",
+    "Описувати предмети дизайну, винаходи, матеріали, форми й функціональність (de madera, reciclado, ergonómico, plegable)",
+    "Виразно передавати захоплення за допомогою суперлативів (-ísimo / super-) і окличних речень («¡Qué diseño tan práctico!»)",
+    "Розуміти й використовувати іспанські складні іменники-винаходи (el sacacorchos, el abrelatas, el paraguas, el lavavajillas)"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Знаю цей об’єкт (Indicativo) vs шукаю ідеал (Subjuntivo)",
+      "notes": [
+        "Уяви, що ти шукаєш квартиру у Валенсії. Якщо ти кажеш «Tengo un piso que tiene terraza» або «He visto una lámpara que ilumina muy bien», ти говориш про КОНКРЕТНУ річ, яка точно існує й ти її знаєш — тому після «que» стоїть Indicativo.",
+        "А тепер ти тільки мрієш або шукаєш щось, чого ще не знайшов: «Busco un piso que tenga terraza», «Necesito una silla que sea ergonómica». Тут ти не знаєш, чи існує цей ідеальний об’єкт, тому після «que» автоматично вмикається Subjuntivo!",
+        "Той самий принцип працює із запереченням існування та відкритим питанням: «No hay ningún sofá que quepa aquí» (немає жодного дивана, який би сюди вліз) і «¿Conoces a alguien que diseñe muebles?» — уся зона «невідомо / не існує» належить Subjuntivo!"
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Тест на конкретність: «Чи можу я показати на це пальцем?»",
+        "body": "Якщо можеш показати пальцем («Tengo una mesa que se pliega» — ось вона!) → Indicativo. Якщо річ існує лише у твоєму списку вимог («Quiero una mesa que se pliegue» — ще шукаю!) → Subjuntivo."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Відомий об’єкт (Indicativo)",
+            "Пошук / невідомий об’єкт (Subjuntivo)"
+          ],
+          "rows": [
+            [
+              "Квартира",
+              "Tengo un piso que tiene terraza.",
+              "Busco un piso que tenga terraza."
+            ],
+            [
+              "Крісло",
+              "Compré una silla que es ergonómica.",
+              "Necesito una silla que sea ergonómica."
+            ],
+            [
+              "Людина / спеціаліст",
+              "Conozco a una diseñadora que trabaja en Ruzafa.",
+              "¿Conoces a alguien que trabaje en diseño?"
+            ],
+            [
+              "Заперечення",
+              "Hay un invento que ahorra mucha agua.",
+              "No hay nada que me guste más que esto."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Busco un escritorio plegable que ocupe muy poco espacio en el salón.",
+          "Я шукаю складаний письмовий стіл, який займав би дуже мало місця у вітальні.",
+          "бу́ско ун ескріто́рйо плеґа́бле ке оку́пе му́й по́ко еспа́сйо ен ел сало́н",
+          "ˈbusko un eskɾiˈtoɾjo pleˈɣaβle ke oˈkupe muj ˈpoko esˈpaθjo en el saˈlon"
+        ],
+        [
+          "Tengo una botella de acero inoxidable que mantiene el agua fría todo el día.",
+          "У мене є пляшка з нержавіючої сталі, яка тримає воду холодною цілий день.",
+          "те́нґо у́на боте́лья де асе́ро іноксіда́бле ке мантйе́не ел а́ґуа фрі́а то́до ел ді́а",
+          "ˈteŋɡo ˈuna βoˈteʎa ðe aˈθeɾo inoksiˈðaβle ke manˈtjene el ˈaɣwa ˈfɾia ˈtoðo el ˈðia"
+        ],
+        [
+          "¿Hay alguna tienda en Valencia que venda lámparas de papel reciclado?",
+          "Чи є у Валенсії якась крамниця, де продають лампи з переробленого паперу?",
+          "а́й алґу́на тйе́нда ен бале́нсйа ке бе́нда ла́мпарас де папе́л ресікла́до",
+          "aj alˈɣuna ˈtjenda em baˈlenθja ke ˈβenda ˈlampaɾas ðe paˈpel reθiˈklaðo"
+        ],
+        [
+          "No encuentro ningún bolso que sea ligero y resistente a la vez.",
+          "Я не можу знайти жодної сумки, яка була б легкою і міцною водночас.",
+          "но енкуе́нтро нінґу́н бо́лсо ке се́а ліхе́ро і ресісте́нте а ла бес",
+          "no eŋˈkwentɾo niŋˈɡum ˈbolso ke ˈsea liˈxeɾo i resisˈtente a la βeθ"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Відносні речення з прийменниками: «en el que, con la que, al que»",
+      "notes": [
+        "В іспанській мові, коли відносне речення потребує прийменника (у якому, з якою, на який, про який), між прийменником і «que» обов’язково стає означений артикль, що узгоджується в роді й числі з іменником попереду: «la mesa EN LA QUE trabajo», «el bolígrafo CON EL QUE escribo».",
+        "Не забувай про злиття прийменників «a» і «de» з артиклем чоловічого роду однини: «a + el que → al que» («el taller al que voy»), «de + el que → del que» («el diseño del que te hablé»). Для жіночого роду й множини злиття немає: «a la que», «de los que».",
+        "Для місця є зручний розмовний лайфхак: конструкції «en el que / en la que / en los que» можна елегантно замінити на «donde» («el estudio donde trabajo»), але конструкції з «con, a, de, para, por» треба будувати саме з артиклем!"
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Артикль завжди дивиться на іменник ПЕРЕД собою!",
+        "body": "Дивися на рід і число слова, яке ти описуєш: «la herramienta con LA que trabajo» (жіночий рід), «los materiales con LOS que fabrican» (чоловічий рід, множина). А для людей після прийменника також можна вжити «quien / quienes»: «la diseñadora con quien colaboro»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Прийменник + артикль + que",
+            "Рід / число іменника",
+            "Природний приклад"
+          ],
+          "rows": [
+            [
+              "en el que / en la que (= donde)",
+              "el barrio / la casa",
+              "El estudio en el que diseñamos es muy luminoso."
+            ],
+            [
+              "con el que / con la que",
+              "el lápiz / la app",
+              "Esta es la app con la que dibujo bocetos."
+            ],
+            [
+              "al que / a la que",
+              "el museo / la feria",
+              "La feria a la que fuimos era de diseño."
+            ],
+            [
+              "del que / de la que",
+              "el proyecto / la marca",
+              "Ese es el sofá del que te hablé ayer."
+            ],
+            [
+              "con los que / para las que",
+              "los materiales / las tareas",
+              "Son los materiales con los que creamos muebles."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El apartamento en el que vivimos tiene unos ventanales enormes.",
+          "Квартира, в якій ми живемо, має величезні панорамні вікна.",
+          "ел апартаме́нто ен ел ке бібі́мос тйе́не у́нос бентана́лес ено́рмес",
+          "el apaɾtaˈmento en el ke βiˈβimos ˈtjene ˈunos βentaˈnales eˈnoɾmes"
+        ],
+        [
+          "Esta es la herramienta con la que corto la madera sin esfuerzo.",
+          "Ось інструмент, яким я ріжу дерево без зусиль.",
+          "е́ста ес ла еррамйе́нта кон ла ке ко́рто ла маде́ра сін есфуе́рсо",
+          "ˈesta es la eraˈmjenta kon la ke ˈkoɾto la maˈðeɾa sin esˈfweɾθo"
+        ],
+        [
+          "El estudio de Valencia al que envié mi portafolio me ha llamado hoy.",
+          "Валенсійська студія, куди я надіслав своє портфоліо, подзвонила мені сьогодні.",
+          "ел есту́дйо де бале́нсйа ал ке ембйе́ мі портафо́лйо ме а льяма́до о́й",
+          "el esˈtuðjo ðe βaˈlenθja al ke emˈbje mi poɾtaˈfoljo me a ʎaˈmaðo oj"
+        ],
+        [
+          "¿Recuerdas el reloj minimalista del que hablamos en la exposición?",
+          "Пам’ятаєш мінімалістичний годинник, про який ми говорили на виставці?",
+          "рекуе́рдас ел рело́х мінімалі́ста дел ке абла́мос ен ла експосісйо́н",
+          "reˈkweɾðas el reˈlox minimaˈlista ðel ke aˈβlamos en la eksposiˈθjon"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Студія дизайну у Валенсії: матеріали, форми та функціональність",
+      "notes": [
+        "Щоб описати класний предмет інтер’єру чи корисний винахід, тобі потрібні три шари лексики: з ЧОГО він зроблений (de + матеріал без артикля: de madera, de vidrio, de cuero, de acero inoxidable, de plástico reciclado), якої він ФОРМИ (redondo, cuadrado, ovalado, alargado) та чим він ГЕНІАЛЬНИЙ (ergonómico, plegable, portátil, ligero, resistente, sostenible).",
+        "Зверни увагу на граматичну деталь: після прийменника «de» назви матеріалів НЕ мають артикля — кажемо «una mesa de madera», «una taza de cerámica», «unas zapatillas de tela reciclada».",
+        "У сучасному іспанському дизайні величезну роль відіграє екологічність і трансформованість: усе більше брендів у Валенсії поєднують ремісничу кераміку й дерево з переробленими матеріалами (materiales reciclados і biodegradables)."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Валенсія — столиця середземноморського дизайну",
+        "body": "У 2022 році Валенсія носила титул Світової столиці дизайну (World Design Capital). Від авангардних меблів до світлої кераміки та студій у модному кварталі Ruzafa — тут функціональність поєднується зі світлом і гумором."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Світла іспанська квартира з дерев’яними меблями й продуманим ергономічним простором.",
+        "altText": "Інтер’єр сучасної світлої іспанської квартири"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Категорія",
+            "Іспанські слова й вирази",
+            "Український переклад"
+          ],
+          "rows": [
+            [
+              "Матеріали (de + …)",
+              "de madera, de vidrio, de cerámica, de cuero, de acero inoxidable, de bambú",
+              "з дерева, скла, кераміки, шкіри, нержавіючої сталі, бамбука"
+            ],
+            [
+              "Еко-якості",
+              "reciclado/a, reutilizable, biodegradable, sostenible",
+              "перероблений, багаторазовий, біорозкладний, сталий"
+            ],
+            [
+              "Функціональність",
+              "ergonómico/a, plegable, portátil, ligero/a, resistente, impermeable",
+              "ергономічний, складаний, портативний, легкий, міцний, водонепроникний"
+            ],
+            [
+              "Форми й деталі",
+              "redondo, cuadrado, rectangular, minimalista, sirve para + inf.",
+              "круглий, квадратний, прямокутний, мінімалістичний, служить для…"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta mochila impermeable está hecha de plástico reciclado del mar.",
+          "Цей водонепроникний рюкзак зроблений із переробленого морського пластику.",
+          "е́ста мочі́ла імпермеа́бле еста́ е́ча де пла́стіко ресікла́до дел мар",
+          "ˈesta moˈtʃila impeɾmeˈaβle esˈta ˈetʃa ðe ˈplastiko reθiˈklaðo ðel maɾ"
+        ],
+        [
+          "La lámpara de cerámica valenciana tiene una forma redondeada y muy cálida.",
+          "Лампа з валенсійської кераміки має округлу й дуже теплу форму.",
+          "ла ла́мпара де сера́міка баленсйа́на тйе́не у́на фо́рма редондеа́да і му́й ка́ліда",
+          "la ˈlampaɾa ðe θeˈɾamika βalenˈθjana ˈtjene ˈuna ˈfoɾma reðondeˈaða i muj ˈkaliða"
+        ],
+        [
+          "El soporte portátil de bambú sirve para elevar el ordenador y cuidar la espalda.",
+          "Портативна підставка з бамбука служить для того, щоб підняти ноутбук і берегти спину.",
+          "ел сопо́рте порта́тіл де бамбу́ сі́рбе па́ра елеба́р ел орденадо́р і куіда́р ла еспа́лда",
+          "el soˈpoɾte poɾˈtatil de βamˈbu ˈsiɾβe ˈpaɾa eleˈβaɾ el oɾðenaˈðoɾ i kwiˈðaɾ la esˈpalda"
+        ],
+        [
+          "Preferimos muebles sostenibles de madera natural que duren muchos años.",
+          "Ми віддаємо перевагу екологічним меблям із натурального дерева, які слугували б багато років.",
+          "префері́мос муе́блес состені́блес де маде́ра натура́л ке ду́рен му́чос а́ньос",
+          "pɾefeˈɾimos ˈmweβles sosteˈniβles de maˈðeɾa natuˈɾal ke ˈðuɾem ˈmutʃos ˈaɲos"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Суперлативи «-ísimo / super-» та оклики «¡Qué diseño tan práctico!»",
+      "notes": [
+        "Коли бачиш справді геніальну річ, звичайного «muy bonito» замало! Іспанці обожнюють абсолютний суперлатив із суфіксом «-ísimo/-a/-os/-as» (відкидаємо кінцеву голосну прикметника: cómodo → comodísimo, ligero → ligerísimo) або розмовний префікс «super-» (superpráctico, superligero — пишеться разом, без дефіса!).",
+        "А щоб висловити щире захоплення вголос, тримай бездоганну формулу оклику: «¡Qué + іменник + tan / más + прикметник!» — «¡Qué diseño tan práctico!», «¡Qué idea más original!». Не забувай узгоджувати прикметник у роді й числі з іменником!"
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Орфографічні перетворення перед «-ísimo»",
+        "body": "Щоб зберегти правильний звук, деякі літери змінюються: c → qu (práctico → practiquísimo, rico → riquísimo), g → gu (largo → larguísimo), z → c (feliz → felicísimo). А «bueno» має зіркову форму «buenísimo»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Приклад",
+            "Переклад і нюанс"
+          ],
+          "rows": [
+            [
+              "Прикметник + -ísimo/a",
+              "comodísimo, ligerísima, carísimos",
+              "надзвичайно зручний, легенька, шалено дорогі"
+            ],
+            [
+              "Зміна c→qu / g→gu / z→c",
+              "practiquísimo, larguísimo, felicísimo",
+              "зберігаємо твердий звук [k], [g] або [θ]"
+            ],
+            [
+              "super- + прикметник",
+              "superpráctico, superresistente, superútil",
+              "живий сучасний стиль (пишеться разом!)"
+            ],
+            [
+              "¡Qué + прикметник!",
+              "¡Qué original! / ¡Qué cómodo!",
+              "Як оригінально! / Як зручно!"
+            ],
+            [
+              "¡Qué + іменник + tan/más + прикм.!",
+              "¡Qué diseño tan práctico! / ¡Qué silla más chula!",
+              "Який практичний дизайн! / Яке класне крісло!"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Qué diseño tan práctico y qué materiales tan ligeros!",
+          "Який практичний дизайн і які легкі матеріали!",
+          "ке дісе́ньо тан пра́ктіко і ке матерйа́лес тан ліхе́рос",
+          "ke ðiˈseɲo tam ˈpɾaktiko i ke mateˈɾjales tan liˈxeɾos"
+        ],
+        [
+          "Esta bicicleta plegable es practiquísima para moverse por la ciudad.",
+          "Цей складаний велосипед надзвичайно практичний для пересування містом.",
+          "е́ста бісікле́та плеґа́бле ес практікі́сіма па́ра мобе́рсе пор ла сйуда́д",
+          "ˈesta βiθiˈkleta pleˈɣaβle es pɾaktiˈkisima ˈpaɾa moˈβeɾse poɾ la θjuˈðað"
+        ],
+        [
+          "El sillón de ese taller es comodísimo, pero también carísimo.",
+          "Крісло з тієї майстерні шалено зручне, але й страшенно дороге.",
+          "ел сільйо́н де е́се тальє́р ес комоді́сімо пе́ро тамбйе́н карі́сімо",
+          "el siˈʎon de ˈese taˈʎeɾ es komoˈðisimo ˈpeɾo tamˈbjeŋ kaˈɾisimo"
+        ],
+        [
+          "Han creado un cargador solar superligero que cabe en el bolsillo.",
+          "Вони створили суперлегкий сонячний зарядний пристрій, який поміщається в кишені.",
+          "ан креа́до ун карґадо́р сола́р суперліхе́ро ке ка́бе ен ел болсі́льо",
+          "aŋ kɾeˈaðo uŋ kaɾɣaˈðoɾ soˈlaɾ supeɾliˈxeɾo ke ˈkaβe en el βolˈsiʎo"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Іспанські винаходи в одному слові: складні іменники-супергерої",
+      "notes": [
+        "Іспанська мова вміє геніально називати побутові предмети за їхньою дією за формулою «дієслово (3-тя ос. одн.) + іменник у множині»: «saca + corchos → el sacacorchos» (штопор, буквально «витягувач корків»), «para + aguas → el paraguas» (парасолька, «зупиняч вод»), «abre + latas → el abrelatas» (консервний ніж)!",
+        "Головний подарунок цієї групи слів: УСІ вони чоловічого роду (el) і мають однакову форму в однині та множині! Змінюється лише артикль: «el paraguas → los paraguas», «el lavavajillas → los lavavajillas», «el microondas → los microondas»."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Ніколи не додавай зайве «-s» у множині!",
+        "body": "Ці іменники вже закінчуються на «-s» навіть в однині: «un sacacorchos», «un abrelatas», «un lavavajillas». У множині просто міняй артикль: «dos sacacorchos», «tres paraguas»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Складний іменник",
+            "Як складено (дієслово + іменник)",
+            "Український переклад"
+          ],
+          "rows": [
+            [
+              "el sacacorchos",
+              "sacar (витягати) + corchos (корки)",
+              "штопор"
+            ],
+            [
+              "el abrelatas",
+              "abrir (відкривати) + latas (бляшанки)",
+              "консервний ніж"
+            ],
+            [
+              "el paraguas",
+              "parar (зупиняти) + aguas (води)",
+              "парасолька"
+            ],
+            [
+              "el lavavajillas",
+              "lavar (мити) + vajillas (посуд)",
+              "посудомийна машина"
+            ],
+            [
+              "el portavasos / salvamanteles",
+              "portar + vasos / salvar + manteles",
+              "підсклянник / підставка під гаряче"
+            ],
+            [
+              "el rascacielos",
+              "rascar (шкрябати) + cielos (небеса)",
+              "хмарочос"
+            ],
+            [
+              "el tocadiscos",
+              "tocar (грати) + discos (платівки)",
+              "програвач вінілу"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesito un sacacorchos ergonómico que no rompa el corcho al abrir la botella.",
+          "Мені потрібен ергономічний штопор, який не ламав би корок при відкриванні пляшки.",
+          "несесі́то ун сакако́рчос ерґоно́міко ке но ро́мпа ел ко́рчо ал абрі́р ла боте́лья",
+          "neθeˈsito un sakaˈkoɾtʃos eɾɣoˈnomiko ke no ˈrompa el ˈkoɾtʃo al aˈβɾiɾ la βoˈteʎa"
+        ],
+        [
+          "El lavavajillas que compramos el año pasado consume poquísima agua.",
+          "Посудомийна машина, яку ми купили минулого року, споживає мізер води.",
+          "ел лабабахі́льяс ке компра́мос ел а́ньо паса́до консу́ме покі́сіма а́ґуа",
+          "el laβaβaˈxiʎas ke komˈpɾamos el ˈaɲo paˈsaðo konˈsume poˈkisima ˈaɣwa"
+        ],
+        [
+          "Siempre pierdo los paraguas, así que ahora busco uno plegable que quepa en el bolso.",
+          "Я постійно гублю парасольки, тому тепер шукаю складану, яка вмістилася б у сумку.",
+          "сйе́мпре пйе́рдо лос пара́ґуас асі́ ке ао́ра бу́ско у́но плеґа́бле ке ке́па ен ел бо́лсо",
+          "ˈsjempɾe ˈpjeɾðo los paˈɾaɣwas aˈsi ke aˈoɾa ˈβusko ˈuno pleˈɣaβle ke ˈkepa en el ˈβolso"
+        ],
+        [
+          "Este abrelatas de diseño japonés deja el borde completamente liso.",
+          "Цей консервний ніж японського дизайну залишає край ідеально гладким.",
+          "е́сте абрела́тас де дісе́ньо хапоне́с де́ха ел бо́рде комплетаме́нте лі́со",
+          "ˈeste aβɾeˈlatas de ðiˈseɲo xapoˈnes ˈdexa el ˈβoɾðe kompletaˈmente ˈliso"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: у шоурумі дизайну в кварталі Русафа",
+      "notes": [
+        "Зайди разом із Клаудією та Дієго в незалежну студію дизайну у валенсійському кварталі Русафа. Вони шукають меблі для нової квартири й тестують винахідливі дрібниці.",
+        "Помічай контраст Indicativo (відома річ) vs Subjuntivo (пошук ідеалу), прийменникові відносні речення (en la que, con el que, del que) та смачні суперлативи!"
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанські винаходи, які змінили побут світу",
+        "body": "Чи знав ти, що звичайну швабру з віджимом (la fregona) винайшов іспанський інженер Мануель Халон у 1956 році, а льодяник на паличці Chupa Chups створив каталонець Енрік Бернат (а логотип намалював сам Сальвадор Далі!)?"
+      },
+      "dialogue": [
+        {
+          "speaker": "Claudia",
+          "target": "¡Mira este estudio! Esta es la tienda de diseño de la que te hablé ayer.",
+          "translation": "Поглянь на цю студію! Ось та крамниця дизайну, про яку я розповідала тобі вчора.",
+          "note": "de la que — відносне речення з прийменником (жіночий рід: la tienda)"
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Qué espacio tan luminoso! Oye, yo busco una mesa de madera que sea plegable y que tenga un cajón oculto.",
+          "translation": "Який світлий простір! Слухай, я шукаю дерев’яний стіл, який був би складаним і мав би приховану шухляду.",
+          "note": "¡Qué + іменник + tan + прикм.!; busco… que sea / tenga (Subjuntivo — невідомий ідеал)"
+        },
+        {
+          "speaker": "Claudia",
+          "target": "Mira aquella esquina: ahí tienen una mesa de roble reciclado que se abre en dos segundos.",
+          "translation": "Глянь у той куток: там є стіл із переробленого дуба, який розкладається за дві секунди.",
+          "note": "tienen una mesa que se abre — Indicativo, бо вона вже бачить конкретний стіл!"
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Ostras, es practiquísima! Y además es superligera, la puedo mover con una sola mano.",
+          "translation": "Ого, він надзвичайно практичний! І до того ж суперлегкий, я можу пересунути його однією рукою.",
+          "note": "¡Ostras! — іспанський вигук подиву; practiquísima (c→qu); superligera"
+        },
+        {
+          "speaker": "Claudia",
+          "target": "Y fíjate en esta silla: es el modelo ergonómico con el que trabajan en la oficina de mi hermana.",
+          "translation": "А зверни увагу на це крісло: це та сама ергономічна модель, на якій працюють в офісі моєї сестри.",
+          "note": "fíjate en… — зверни увагу на; con el que (el modelo — чоловічий рід)"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Pues es comodísima, aunque seguro que vale un riñón… ¿Hay alguna lámpara aquí que funcione sin cables?",
+          "translation": "Воно справді шалено зручне, хоча, певно, коштує цілий статок… А чи є тут якась лампа, яка б працювала без дротів?",
+          "note": "valer un riñón — коштувати шалених грошей (досл. «нирку»); ¿Hay alguna… que funcione? (Subjuntivo)"
+        },
+        {
+          "speaker": "Claudia",
+          "target": "Sí, mira estas de cerámica valenciana: se cargan por USB y dan una luz cálida buenísima.",
+          "translation": "Так, поглянь на ці з валенсійської кераміки: заряджаються через USB і дають неймовірно тепле світло.",
+          "note": "de cerámica (без артикля); buenísima — суперлатив від buena"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Me encanta. Y para la cocina necesito un sacacorchos que no me obligue a pelearme con la botella.",
+          "translation": "Мені дуже подобається. А на кухню мені потрібен штопор, який не змушував би мене воювати з пляшкою.",
+          "note": "el sacacorchos (складний іменник); necesito… que no me obligue (Subjuntivo)"
+        },
+        {
+          "speaker": "Claudia",
+          "target": "¡Qué excusa más original para inaugurar el piso nuevo con un buen vino valenciano!",
+          "translation": "Який оригінальний привід відсвяткувати новосілля хорошим валенсійським вином!",
+          "note": "¡Qué + іменник + más + прикм.!; inaugurar el piso — відсвяткувати новосілля"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "plegable",
+      "ergonómico",
+      "de madera",
+      "reciclado",
+      "impermeable",
+      "ligero",
+      "resistente",
+      "en el que",
+      "con la que",
+      "del que",
+      "practiquísimo",
+      "comodísimo",
+      "el sacacorchos",
+      "el abrelatas",
+      "el paraguas",
+      "el lavavajillas"
+    ],
+    "gaps": [
+      {
+        "prompt": "Busco un piso en Valencia que ___ mucha luz natural. (tener — невідомий об’єкт, Subjuntivo)",
+        "solution": "tenga"
+      },
+      {
+        "prompt": "Tengo una mochila impermeable que ___ de plástico reciclado. (ser — конкретна річ, Indicativo)",
+        "solution": "es"
+      },
+      {
+        "prompt": "Esta es la herramienta con ___ corto la madera. (артикль + відносне слово, 2 слова)",
+        "solution": "la que"
+      },
+      {
+        "prompt": "El taller ___ que fuimos ayer está en el barrio de Ruzafa. (злиття a + el)",
+        "solution": "al"
+      },
+      {
+        "prompt": "¡___ diseño tan original y sostenible! (окличне слово з наголосом)",
+        "solution": "Qué"
+      },
+      {
+        "prompt": "Esta bicicleta plegable es ___ para llevar en el tren. (práctico → суперлатив -ísimo, жін. рід)",
+        "solution": "practiquísima"
+      },
+      {
+        "prompt": "¿Conoces a alguien que ___ diseñar muebles a medida? (saber — відкритий пошук, Subjuntivo)",
+        "solution": "sepa"
+      },
+      {
+        "prompt": "No hay ningún sofá que ___ en este rincón tan pequeño. (caber — заперечення існування, Subjuntivo)",
+        "solution": "quepa"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я шукаю ергономічне крісло, яке було б дуже зручним.",
+        "solution": "Busco una silla ergonómica que sea muy cómoda."
+      },
+      {
+        "prompt": "У мене є дерев’яний стіл, який легко складається.",
+        "solution": "Tengo una mesa de madera que se pliega fácilmente."
+      },
+      {
+        "prompt": "Ось квартира, у якій ми житимемо у Валенсії.",
+        "solution": "Este es el piso en el que viviremos en Valencia."
+      },
+      {
+        "prompt": "Який практичний дизайн!",
+        "solution": "¡Qué diseño tan práctico!"
+      },
+      {
+        "prompt": "Це той самий проєкт, про який я тобі розповідав.",
+        "solution": "Este es el proyecto del que te hablé."
+      },
+      {
+        "prompt": "Мені потрібен легкий рюкзак, який був би водонепроникним.",
+        "solution": "Necesito una mochila ligera que sea impermeable."
+      },
+      {
+        "prompt": "Ці дві парасольки зроблені з переробленого матеріалу.",
+        "solution": "Estos dos paraguas están hechos de material reciclado."
+      },
+      {
+        "prompt": "Чи є тут хтось, хто вміє користуватися цією програмою?",
+        "solution": "¿Hay alguien aquí que sepa usar este programa?"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Шпаргалка B1: відносні речення, дизайн і суперлативи",
+      "items": [
+        {
+          "term": "Tengo / Veo / Conozco un… que + Indicativo",
+          "meaning": "відомий, конкретний об’єкт («Tengo un piso que tiene terraza»)"
+        },
+        {
+          "term": "Busco / Necesito / Quiero un… que + Subjuntivo",
+          "meaning": "пошук невідомого об’єкта («Busco un piso que tenga terraza»)"
+        },
+        {
+          "term": "¿Hay alguien que…? / No hay nada que… + Subj.",
+          "meaning": "відкрите питання або заперечення існування"
+        },
+        {
+          "term": "en el que / en la que / en los que",
+          "meaning": "у якому / у якій / у яких (можна замінити на «donde»)"
+        },
+        {
+          "term": "con el que / al que / del que",
+          "meaning": "з яким / до якого / про якого (артикль узгоджується з іменником!)"
+        },
+        {
+          "term": "de madera / de vidrio / de acero inoxidable",
+          "meaning": "матеріал після «de» вживається БЕЗ артикля"
+        },
+        {
+          "term": "-ísimo/a (comodísimo, practiquísimo, larguísimo)",
+          "meaning": "абсолютний суперлатив (увага на c→qu, g→gu, z→c)"
+        },
+        {
+          "term": "super- + прикметник (superligero, superútil)",
+          "meaning": "розмовний суперлатив (пишеться разом)"
+        },
+        {
+          "term": "¡Qué + іменник + tan / más + прикметник!",
+          "meaning": "емоційний оклик: «¡Qué diseño tan práctico!»"
+        },
+        {
+          "term": "el / los sacacorchos, abrelatas, paraguas",
+          "meaning": "складні іменники чоловічого роду, незмінні в множині"
+        },
+        {
+          "term": "sirve para + інфінітив",
+          "meaning": "служить для того, щоб… (опис функції винаходу)"
+        }
+      ]
+    },
+    {
+      "title": "Словник студії дизайну",
+      "items": [
+        {
+          "term": "plegable / portátil",
+          "meaning": "складаний / портативний"
+        },
+        {
+          "term": "ergonómico / sostenible",
+          "meaning": "ергономічний / сталий, екологічний"
+        },
+        {
+          "term": "ligero / resistente / impermeable",
+          "meaning": "легкий / міцний / водонепроникний"
+        },
+        {
+          "term": "reciclado / reutilizable",
+          "meaning": "перероблений / багаторазовий"
+        },
+        {
+          "term": "el lavavajillas / el microondas",
+          "meaning": "посудомийна машина / мікрохвильовка"
+        },
+        {
+          "term": "el tocadiscos / el salvamanteles",
+          "meaning": "програвач вінілу / підставка під гаряче"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильний варіант для ситуації: ти ще ТІЛЬКИ ШУКАЄШ квартиру у Валенсії з великою терасою:",
+      "options": [
+        "Busco un piso que tiene una terraza grande.",
+        "Busco un piso que tenga una terraza grande.",
+        "Busco un piso que tenía una terraza grande.",
+        "Busco un piso donde tiene una terraza grande."
+      ],
+      "answer": 1,
+      "why": "Коли описуємо бажаний, але ще не знайдений об’єкт (busco un piso que…), у відносному реченні ставимо Subjuntivo — «tenga»."
+    },
+    {
+      "prompt": "Подруга показує тобі свою нову пляшку-термос і каже: «У мене є пляшка, яка тримає тепло 12 годин». Як це іспанською?",
+      "options": [
+        "Tengo una botella que mantiene el calor doce horas.",
+        "Tengo una botella que mantenga el calor doce horas.",
+        "Tengo una botella que mantuviera el calor doce horas.",
+        "Tengo una botella donde mantiene el calor doce horas."
+      ],
+      "answer": 0,
+      "why": "Пляшка конкретна й уже існує («tengo una botella»), тому після «que» використовуємо Indicativo — «mantiene»."
+    },
+    {
+      "prompt": "Доповни речення правильним відносним зворотом: «Esta es la herramienta ___ corto la cerámica» (інструмент, яким я ріжу):",
+      "options": [
+        "con el que",
+        "en la que",
+        "con la que",
+        "de la que"
+      ],
+      "answer": 2,
+      "why": "Іменник «la herramienta» жіночого роду однини, а значення «чим / за допомогою чого» вимагає «con» → «con la que»."
+    },
+    {
+      "prompt": "Як правильно утворити абсолютний суперлатив на «-ísimo» від прикметника «práctico» (жіночий рід, однина)?",
+      "options": [
+        "practicísima",
+        "prácticoísima",
+        "muy practiquísima",
+        "practiquísima"
+      ],
+      "answer": 3,
+      "why": "Щоб зберегти звук [k] перед «i», буква «c» переходить у «qu»: práctico → practiquísima. (І «muy» із «-ísimo» не поєднується!)"
+    },
+    {
+      "prompt": "Обери граматично правильне окличне речення для «Яке зручне крісло!» (la silla):",
+      "options": [
+        "¡Qué silla tan cómoda!",
+        "¡Qué tan cómoda silla!",
+        "¡Cuál silla tan cómoda!",
+        "¡Qué silla muy cómoda!"
+      ],
+      "answer": 0,
+      "why": "Іспанська формула оклику з іменником і прикметником: «¡Qué + іменник + tan/más + прикметник!» — «¡Qué silla tan cómoda!»."
+    },
+    {
+      "prompt": "Як сказати у множині «три складні парасольки»?",
+      "options": [
+        "tres paraguases plegables",
+        "tres paraguas plegables",
+        "tres paragua plegables",
+        "unas tres paraguas plegables"
+      ],
+      "answer": 1,
+      "why": "Складний іменник «el paraguas» не змінює закінчення в множині (el paraguas → los paraguas), змінюється лише артикль і прикметник."
+    },
+    {
+      "prompt": "Доповни речення: «No conozco ninguna marca que ___ muebles 100 % biodegradables» (fabricar):",
+      "options": [
+        "fabrica",
+        "fabricó",
+        "fabrique",
+        "fabricaba"
+      ],
+      "answer": 2,
+      "why": "Заперечення існування (no conozco ninguna marca que…) вимагає Subjuntivo: від fabricar форма 3-ї особи — «fabrique» (c→qu)."
+    },
+    {
+      "prompt": "У якому реченні правильно вжито прийменник і артикль у відносному реченні?",
+      "options": [
+        "El museo a el que fuimos es espectacular.",
+        "El proyecto de el que te hablé ganó un premio.",
+        "La ciudad en el que vivo es Valencia.",
+        "El estudio al que envié mis bocetos me respondió hoy."
+      ],
+      "answer": 3,
+      "why": "«a + el que» обов’язково зливається в «al que» (а «de + el que» у «del que»), і артикль узгоджується з родом іменника («el estudio»)."
+    },
+    {
+      "prompt": "Що буквально означає іспанський складний іменник «el lavavajillas»?",
+      "options": [
+        "Мийник посуду (посудомийна машина)",
+        "Складна сушарка для одягу",
+        "Консервний ніж із нержавіючої сталі",
+        "Засіб для чищення скла"
+      ],
+      "answer": 0,
+      "why": "Слово складене з «lavar» (мити) + «vajillas» (посуд) → «el lavavajillas» (посудомийна машина)."
+    }
+  ],
+  "mission": {
+    "title": "Пітч геніального гаджета на Valencia Design Week",
+    "prompt": "Вигадай один корисний побутовий предмет або еко-винахід для сучасної квартири (або опиши улюблену річ у своєму домі) у короткій презентації на 7–9 речень. Розкажи, з яких він матеріалів, для чого служить, чим кращий за аналоги, і опиши одну річ, яку ти досі шукаєш для ідеального дому.",
+    "criteria": [
+      "Вжито контраст Indicativo (для твого реального предмета) проти Subjuntivo (для речі, яку ти шукаєш або якої ще не існує)",
+      "Використано щонайменше два відносні речення з прийменниками (en el que, con la que, al que або del que) та лексику матеріалів/функцій (de madera/vidrio, plegable, ergonómico, reciclado)",
+      "Додано принаймні один суперлатив на «-ísimo» або «super-», один оклик «¡Qué … tan/más …!» та один складний іменник (sacacorchos, paraguas, lavavajillas тощо)"
+    ]
+  }
+}

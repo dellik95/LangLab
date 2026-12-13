@@ -1,71 +1,44 @@
 {
   "number": 12,
   "place": "San Sebastián, España",
-  "image": "cities/san-sebastian.webp",
+  "heroImage": "/images/cities/san-sebastian.webp",
   "title": "У ресторані. Страви в меню",
-  "intro": "Пройди шлях від замовлення столика до рахунку. Прочитай меню, уточни склад страви та ввічливо зроби замовлення.",
+  "intro": "Пройди весь шлях у гастрономічній столиці Іспанії — від бронювання столика та читання меню до уточнення інгредієнтів і ввічливого прохання про рахунок.",
+  "estimatedMinutes": 25,
+  "xpReward": 70,
+  "objectives": [
+    "Розрізняти la carta (загальне меню) і el menú del día (комплексний обід) та орієнтуватися в їхніх розділах",
+    "Розуміти способи приготування страв (a la plancha, al horno, frito, a la brasa) і уточнювати склад за допомогою con, sin і llevar",
+    "Ввічливо бронювати столик і замовляти страви природними іспанськими фразами (Para mí, De primero, ¿Me pone...?, ¿Nos trae...?)",
+    "Попереджати офіціанта про алергії чи харчові вподобання (sin gluten, sin lactosa, soy vegetariano/a)",
+    "Просити рахунок (La cuenta, por favor), оплачувати окремо (por separado) і робити щирі компліменти кухні"
+  ],
   "blocks": [
     {
-      "title": "Як читати меню?",
+      "kind": "vocabulary",
+      "title": "Читаємо іспанське меню: «la carta» проти «el menú del día»",
       "notes": [
-        "В Іспанії carta — перелік окремих страв із цінами, а menú del día часто є комплектом із кількох позицій. Уточни, що входить у ціну конкретного закладу. Навчальне меню нижче вигадане."
+        "Зайшовши до іспанського ресторану в будній день в обід, ти часто побачиш на дошці біля входу напис «Menú del día — 14 €». Це справжній скарб іспанської гастрономії! На відміну від «la carta» (повного меню, де кожна страва має окрему ціну), «el menú del día» — це комплексний обід за фіксованою ціною.",
+        "У типовий «menú del día» входять одразу чотири речі: перша страва («primer plato» — зазвичай салат, суп, паста або овочі), друга («segundo plato» — риба, м’ясо або гаряча страва), хліб із напоєм («pan y bebida» — вода, вино або пиво) та десерт чи кава («postre o café»).",
+        "Сан-Себастьян (Доностія) у Країні Басків вважають гастрономічною столицею Європи: тут найбільше зірок Мішлен на квадратний кілометр, а в кожному барі Старого міста на стійках вишикувалися десятки мініатюрних шедеврів — пінчос (pintxos)."
       ],
-      "examples": [
-        [
-          "la carta",
-          "меню з переліком страв",
-          "ла ка́рта",
-          "la ˈkaɾta"
-        ],
-        [
-          "el menú del día",
-          "комплексне меню дня",
-          "ел мену́ дел ді́а",
-          "el meˈnu del ˈdia"
-        ],
-        [
-          "de primero, sopa de verduras",
-          "на перше — овочевий суп",
-          "де пріме́ро со́па де берду́рас",
-          "de pɾiˈmeɾo ˈsopa de beɾˈduɾas"
-        ],
-        [
-          "de segundo, pescado al horno",
-          "на друге — запечена риба",
-          "де сеґу́ндо песка́до ал о́рно",
-          "de seˈɡundo pesˈkado al ˈoɾno"
-        ],
-        [
-          "de postre, flan",
-          "на десерт — карамельний крем",
-          "де по́стре флан",
-          "de ˈpostɾe flan"
-        ],
-        [
-          "para beber, agua sin gas",
-          "з напоїв — негазована вода",
-          "па́ра бебе́р а́ґуа сін ґас",
-          "ˈpaɾa beˈbeɾ ˈaɡwa sin ɡas"
-        ],
-        [
-          "¿Está incluida la bebida?",
-          "Напій входить у ціну?",
-          "еста́ інклуі́да ла бебі́да",
-          "esˈta inˈklwida la beˈbida"
-        ]
-      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Секрет вигідного обіду: «El menú del día»",
+        "body": "В Іспанії «menú del día» подають у будні під час обіду (приблизно з 13:30 до 16:00). Це не «бізнес-ланч зі знижкою», а повноцінний домашній обід із двох страв, хліба, напою та десерту. Завжди сміливо питай: «¿Tienen menú del día?» і «¿Está incluida la bebida?»."
+      },
       "tables": [
         {
           "headers": [
-            "Етап у ресторані",
-            "Що сказати іспанською",
-            "Переклад"
+            "Етап візиту",
+            "Природна фраза іспанською",
+            "Український переклад"
           ],
           "rows": [
             [
               "Столик",
-              "Una mesa para dos, por favor.",
-              "Столик на двох, будь ласка."
+              "Hola, ¿tienen una mesa libre para dos?",
+              "Привіт, у вас є вільний столик на двох?"
             ],
             [
               "Меню",
@@ -78,353 +51,406 @@
               "На перше я хочу... а на друге..."
             ],
             [
-              "Уточнення",
+              "Уточнення складу",
               "¿Este plato lleva frutos secos / gluten?",
               "Ця страва містить горіхи / глютен?"
             ],
             [
               "Напої",
-              "Agua sin gas / con gas, por favor.",
-              "Вода без газу / з газом, будь ласка."
+              "Para beber, agua sin gas / con gas.",
+              "З напоїв — воду без газу / з газом."
             ],
             [
               "Рахунок",
-              "La cuenta, por favor. ¿Puedo pagar con tarjeta?",
-              "Рахунок, будь ласка. Можна карткою?"
+              "La cuenta, por favor. ¿Podemos pagar por separado?",
+              "Рахунок, будь ласка. Можемо заплатити окремо?"
             ]
           ]
         }
       ],
+      "examples": [
+        [
+          "¿Tienen menú del día o solo servicio a la carta?",
+          "У вас є комплексне меню дня чи тільки замовлення за основним меню?",
+          "тйе́нен мену́ дел ді́а о со́ло сербі́сйо а ла ка́рта",
+          "ˈtjenem meˈnu ðel ˈðia o ˈsolo seɾˈβiθjo a la ˈkaɾta"
+        ],
+        [
+          "De primero tomo la sopa de verduras y de segundo, pescado al horno.",
+          "На перше я беру овочевий суп, а на друге — запечену рибу.",
+          "де пріме́ро то́мо ла со́па де берду́рас і де сеґу́ндо песка́до ал о́рно",
+          "de pɾiˈmeɾo ˈtomo la ˈsopa ðe βeɾˈðuɾas i ðe seˈɣundo pesˈkaðo al ˈoɾno"
+        ],
+        [
+          "¿Está incluida la bebida en el menú del día?",
+          "Напій входить у ціну комплексного меню дня?",
+          "еста́ інклуі́да ла бебі́да ен ел мену́ дел ді́а",
+          "esˈta iŋkluˈiða la βeˈβiða en el meˈnu ðel ˈðia"
+        ],
+        [
+          "De postre prefiero flan casero o fruta del tiempo.",
+          "На десерт я оберу домашній карамельний крем або сезонні фрукти.",
+          "де по́стре префйе́ро флан касе́ро о фру́та дел тйе́мпо",
+          "de ˈpostɾe pɾeˈfjeɾo flaŋ kaˈseɾo o ˈfɾuta ðel ˈtjempo"
+        ],
+        [
+          "Para beber, una botella grande de agua sin gas.",
+          "Із напоїв — велику пляшку негазованої води.",
+          "па́ра бебе́р у́на боте́йа ґра́нде де а́ґуа сін ґас",
+          "ˈpaɾa βeˈβeɾ ˈuna βoˈteʝa ˈɣɾande ðe ˈaɣwa siŋ ɡas"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Способи приготування, інгредієнти та питання про алергени",
+      "notes": [
+        "Іспанські назви страв влаштовані прозоро: спочатку йде головний продукт («pollo», «pescado», «arroz», «ensalada»), а далі — спосіб приготування або додатки через «con» (із) чи «sin» (без). Запам’ятай чотири найпопулярніші техніки: «a la plancha» (на плоскій пательні-гриль), «al horno» (запечене в духовці), «frito / frita» (смажене в олії) та «a la brasa» (на вугіллі / мангалі).",
+        "Як запитати, чи є у страві певний інгредієнт? У гастрономії іспанці вживають дієслово «llevar» («містити / мати в складі»): «¿Lleva leche esta salsa?» (Цей соус містить молоко?), «¿Las croquetas llevan carne?» (У крокетах є м’ясо?). Якщо ти вегетаріанець або маєш алергію, прямо скажи: «Soy vegetariano/a» або «Tengo alergia a los frutos secos»."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«Picante» vs «caliente» та гастрономічне «llevar»",
+        "body": "Не плутай «caliente» (гарячий за температурою: «La sopa está muy caliente») і «picante» (гострий від перцю: «¿Esta salsa es picante?»). А дієслово «llevar» у меню завжди означає «містити інгредієнт» — зовсім не «нести»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Спосіб / Уточнення",
+            "Переклад",
+            "Приклад у меню"
+          ],
+          "rows": [
+            [
+              "a la plancha",
+              "на грилі-жаровні (легко підсмажене)",
+              "pollo a la plancha · verduras a la plancha"
+            ],
+            [
+              "al horno",
+              "запечене в духовці",
+              "pescado al horno · patatas al horno"
+            ],
+            [
+              "frito / frita",
+              "смажене у фритюрі / олії",
+              "calamares fritos · patatas fritas"
+            ],
+            [
+              "a la brasa / al vapor",
+              "на вугіллі / на парі",
+              "carne a la brasa · mejillones al vapor"
+            ],
+            [
+              "con / sin",
+              "із / без (інгредієнта)",
+              "ensalada sin cebolla · arroz con verduras"
+            ],
+            [
+              "¿Lleva...?",
+              "Чи містить...?",
+              "¿Este plato lleva gluten, leche o marisco?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero el pollo a la plancha con patatas al horno.",
+          "Я хочу курятину на грилі із запеченою картоплею.",
+          "кйе́ро ел по́йо а ла пла́нча кон пата́тас ал о́рно",
+          "ˈkjeɾo el ˈpoʝo a la ˈplantʃa kom paˈtatas al ˈoɾno"
+        ],
+        [
+          "¿Puede ser la ensalada mixta sin cebolla, por favor?",
+          "Можна салат мікс без цибулі, будь ласка?",
+          "пуе́де сер ла енсала́да мі́кста сін себо́йа пор фабо́р",
+          "ˈpweðe seɾ la ensaˈlaða ˈmiksta siŋ θeˈβoʝa poɾ faˈβoɾ"
+        ],
+        [
+          "Perdone, ¿esta salsa lleva leche o frutos secos?",
+          "Перепрошую, цей соус містить молоко або горіхи?",
+          "пердо́не е́ста са́лса йе́ба ле́че о фру́тос се́кос",
+          "peɾˈðone ˈesta ˈsalsa ˈʝeβa ˈletʃe o ˈfɾutos ˈsekos"
+        ],
+        [
+          "Soy vegetariana: ¿el arroz con verduras lleva carne o caldo de pescado?",
+          "Я вегетаріанка: рис з овочами містить м’ясо чи рибний бульйон?",
+          "сой бехетарйа́на ел арро́с кон берду́рас йе́ба ка́рне о ка́лдо де песка́до",
+          "soj βexetaˈɾjana el aˈroθ kom beɾˈðuɾas ˈʝeβa ˈkaɾne o ˈkalðo ðe pesˈkaðo"
+        ],
+        [
+          "Las croquetas de jamón y las de boletus son la especialidad de la casa.",
+          "Крокети з хамоном і з білими грибами — фірмова страва закладу.",
+          "лас кроке́тас де хамо́н і лас де боле́тус сон ла еспесйаліда́д де ла ка́са",
+          "las kɾoˈketas ðe xaˈmon i las ðe βoˈletus son la espeθjaliˈðað ðe la ˈkasa"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Етикет замовлення: «Para mí», «¿Me pone...?» і «¿Nos trae...?»",
+      "notes": [
+        "Як замовляють самі іспанці? Вони рідко перевантажують фрази довгими конструкціями. Найприродніший варіант — коротко й тепло: «Para mí, la ensalada» («Для мене — салат») або «De primero, la sopa». А коли просиш щось принести чи налити, ідеально працюють дієслова «poner» (дати/налити) і «traer» (принести) на «usted».",
+        "Поміть різницю займенників: якщо просиш тільки для себе, ставиш «me» («¿Me pone un café con leche?», «¿Me trae un vaso de agua?»). Якщо просиш для всього столика, міняєш «me» на «nos» («¿Nos trae la carta?», «¿Nos trae la cuenta, por favor?»). І головне — не забувай усмішку та «por favor»!"
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "«Me» (мені) vs «Nos» (нам) у ресторані",
+        "body": "Дієслова traer і poner стоять у формі 3-ї особи однини (usted — «Ви принесете / дасте»): ¿Me trae...? (Принесете мені...?), ¿Nos trae...? (Принесете нам...?), ¿Me pone...? (Дасте/наллєте мені...?), ¿Nos pone...? (Подасте нам...?)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Мета",
+            "Для себе (me)",
+            "Для компанії (nos)",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Попросити меню",
+              "¿Me trae la carta, por favor?",
+              "¿Nos trae la carta, por favor?",
+              "Принесете мені / нам меню?"
+            ],
+            [
+              "Замовити напій",
+              "¿Me pone agua con gas?",
+              "¿Nos pone dos cañas?",
+              "Дасте мені воду / нам два келихи пива?"
+            ],
+            [
+              "Назвати страву",
+              "Para mí, el pescado al horno.",
+              "Para compartir, unas croquetas.",
+              "Для мене риба. / На всіх — крокети."
+            ],
+            [
+              "Попросити рахунок",
+              "¿Me trae la cuenta, por favor?",
+              "¿Nos trae la cuenta, por favor?",
+              "Принесете мені / нам рахунок?"
+            ],
+            [
+              "Оплата",
+              "¿Puedo pagar con tarjeta?",
+              "¿Podemos pagar por separado?",
+              "Можна карткою? / Можемо окремо?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, una mesa para dos en la terraza, por favor.",
+          "Добрий день, столик на двох на терасі, будь ласка.",
+          "буе́нас та́рдес у́на ме́са па́ра дос ен ла терра́са пор фабо́р",
+          "ˈbwenas ˈtaɾðes ˈuna ˈmesa ˈpaɾa ðos en la teˈrasa poɾ faˈβoɾ"
+        ],
+        [
+          "¿Nos trae la carta y un poco más de pan, por favor?",
+          "Принесете нам меню і ще трохи хліба, будь ласка?",
+          "нос тра́е ла ка́рта і ун по́ко мас де пан пор фабо́р",
+          "nos ˈtɾae la ˈkaɾta i um ˈpoko mas ðe pam poɾ faˈβoɾ"
+        ],
+        [
+          "Para compartir queremos unas croquetas de jamón.",
+          "На всіх (щоб поділитися) ми хочемо крокети з хамоном.",
+          "па́ра компарті́р кере́мос у́нас кроке́тас де хамо́н",
+          "ˈpaɾa kompaɾˈtiɾ keˈɾemos ˈunas kɾoˈketas ðe xaˈmon"
+        ],
+        [
+          "¿Me pone un café con leche y un vaso de agua?",
+          "Дасте мені каву з молоком і склянку води?",
+          "ме по́не ун кафе́ кон ле́че і ун ба́со де а́ґуа",
+          "me ˈpone uŋ kaˈfe kon ˈletʃe i um ˈbaso ðe ˈaɣwa"
+        ],
+        [
+          "Perdone, ¿podemos pagar por separado con tarjeta?",
+          "Перепрошую, ми можемо заплатити окремо карткою?",
+          "пердо́не поде́мос паґа́р пор сепара́до кон тархе́та",
+          "peɾˈðone poˈðemos paˈɣaɾ poɾ sepaˈɾaðo kon taɾˈxeta"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Напої, десерти та щирі компліменти кухні",
+      "notes": [
+        "Завершення обіду в Іспанії — це цілий ритуал «sobremesa» (неспішна бесіда за столом після їжі з кавою). Каву тут замовляють точно: «un café solo» (еспресо), «un cortado» (еспресо з краплею молока), «un café con leche» (кава з молоком) або влітку «un café con hielo» (гарячий еспресо зі склянкою льоду).",
+        "Коли офіціант забирає тарілки і питає «¿Qué tal todo?» («Як вам усе?»), дуже приємно відповісти «¡Está buenísimo!» або «¡Todo riquísimo!» («Усе неймовірно смачно!»). Зауваж: для враження від конкретного смаку страви вживаємо дієслово «estar» («Está delicioso»), а не «ser»!"
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чому «¡Está riquísimo!» саме з «estar»?",
+        "body": "Коли ти куштуєш конкретну страву й оцінюєш її смак прямо зараз, іспанська завжди використовує «estar»: «¡Esta sopa está buenísima!», «¡El pescado está riquísimo!». А чайові (la propina) в Іспанії не обов’язкові: за гарний сервіс зазвичай просто округлюють суму або залишають 1–2 € монетами."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Категорія",
+            "Іспанська фраза",
+            "Значення"
+          ],
+          "rows": [
+            [
+              "Кава",
+              "café solo / cortado / con leche / con hielo",
+              "еспресо / з краплею молока / з молоком / з льодом"
+            ],
+            [
+              "Напої",
+              "una caña / una copa de vino / un zumo natural",
+              "маленьке розливне пиво / келих вина / фреш"
+            ],
+            [
+              "Десерти",
+              "flan / tarta de queso / helado / fruta",
+              "карамельний крем / баскський чизкейк / морозиво / фрукти"
+            ],
+            [
+              "Комплімент",
+              "¡Está riquísimo! / ¡Todo muy bueno!",
+              "Неймовірно смачно! / Усе дуже смачне!"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡El pescado al horno está riquísimo!",
+          "Запечена риба просто неймовірно смачна!",
+          "ел песка́до ал о́рно еста́ рікі́сімо",
+          "el pesˈkaðo al ˈoɾno esˈta riˈkisimo"
+        ],
+        [
+          "De postre queremos probar la tarta de queso de San Sebastián.",
+          "На десерт ми хочемо скуштувати баскський чизкейк із Сан-Себастьяна.",
+          "де по́стре кере́мос проба́р ла та́рта де ке́со де сан себастйа́н",
+          "de ˈpostɾe keˈɾemos pɾoˈβaɾ la ˈtaɾta ðe ˈkeso ðe san seβasˈtjan"
+        ],
+        [
+          "¿Me pone un cortado y una botella de agua sin gas?",
+          "Дасте мені кортадо і пляшку негазованої води?",
+          "ме по́не ун корта́до і у́на боте́йа де а́ґуа сін ґас",
+          "me ˈpone uŋ koɾˈtaðo i ˈuna βoˈteʝa ðe ˈaɣwa siŋ ɡas"
+        ],
+        [
+          "Muchas gracias, estaba todo excelente. Aquí tiene.",
+          "Дуже дякую, усе було чудово. Ось, будь ласка.",
+          "му́час ґра́сйас еста́ба то́до екселе́нте акі́ тйе́не",
+          "ˈmutʃas ˈɣɾaθjas esˈtaβa ˈtoðo eksθeˈlente aˈki ˈtjene"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог за столиком у ресторані Сан-Себастьяна",
+      "notes": [
+        "Оксана зайшла пообідати в затишний ресторанчик у Сан-Себастьяні. Офіціант Ікер допомагає їй обрати комплексне меню дня, перевіряє склад салату та радить знаменитий місцевий десерт.",
+        "Зверни увагу, як природно чергуються короткі репліки без зайвих дієслів («De primero, la sopa», «Agua sin gas») та ввічливі прохання з «por favor»."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Обід у Сан-Себастьяні: меню дня, свіжа риба та баскські закуски біля стійки",
+        "altText": "Ілюстрація затишного іспанського бару-ресторану з тапас, напоями та відвідувачами за столиком"
+      },
       "callout": {
         "tone": "culture",
-        "title": "Секрет іспанських ресторанів: «El menú del día»",
-        "body": "У будні вдень майже кожен іспанський ресторан пропонує «menú del día» за фіксованою вигідною ціною (12–16 €): у нього входить перша страва (primer plato), друга (segundo plato), хліб, напій і десерт (postre) або кава!"
-      }
-    },
-    {
-      "title": "Страви й спосіб приготування",
-      "notes": [
-        "У назві страви шукай основний продукт, потім уточнення про інгредієнт або спосіб приготування. Слова con і sin позначають додавання чи відсутність складника. Якщо склад важливий, окремо запитай персонал."
-      ],
-      "examples": [
-        [
-          "arroz con verduras",
-          "рис з овочами",
-          "арро́с кон берду́рас",
-          "aˈroθ kon beɾˈduɾas"
-        ],
-        [
-          "pollo a la plancha",
-          "курятина, смажена на пласкій жаровні",
-          "по́йо а ла пла́нча",
-          "ˈpoʝo a la ˈplantʃa"
-        ],
-        [
-          "pescado al horno",
-          "риба з духовки",
-          "песка́до ал о́рно",
-          "pesˈkado al ˈoɾno"
-        ],
-        [
-          "ensalada sin cebolla",
-          "салат без цибулі",
-          "енсала́да сін себо́йа",
-          "ensaˈlada sin θeˈboʝa"
-        ],
-        [
-          "croquetas de jamón",
-          "крокети з шинкою",
-          "кроке́тас де хамо́н",
-          "kɾoˈketas de xaˈmon"
-        ],
-        [
-          "¿Lleva leche esta salsa?",
-          "Цей соус містить молоко?",
-          "йе́ба ле́че е́ста са́лса",
-          "ˈʝeba ˈletʃe ˈesta ˈsalsa"
-        ]
-      ]
-    },
-    {
-      "title": "Замовлення й рахунок",
-      "notes": [
-        "Para mí дозволяє назвати вибір без дієслова. Через me pone можна ввічливо попросити їжу чи напій, а через nos trae — попросити щось для кількох людей. Додавай por favor."
-      ],
-      "examples": [
-        [
-          "Una mesa para dos, por favor.",
-          "Столик на двох, будь ласка.",
-          "у́на ме́са па́ра дос пор фабо́р",
-          "ˈuna ˈmesa ˈpaɾa dos poɾ faˈboɾ"
-        ],
-        [
-          "¿Nos trae la carta, por favor?",
-          "Принесете нам меню, будь ласка?",
-          "нос тра́е ла ка́рта пор фабо́р",
-          "nos ˈtɾae la ˈkaɾta poɾ faˈboɾ"
-        ],
-        [
-          "Para mí, la ensalada.",
-          "Для мене салат.",
-          "па́ра мі ла енсала́да",
-          "ˈpaɾa mi la ensaˈlada"
-        ],
-        [
-          "¿Me pone agua con gas, por favor?",
-          "Дайте мені газованої води, будь ласка.",
-          "ме по́не а́ґуа кон ґас пор фабо́р",
-          "me ˈpone ˈaɡwa kon ɡas poɾ faˈboɾ"
-        ],
-        [
-          "La cuenta, por favor.",
-          "Рахунок, будь ласка.",
-          "ла куе́нта пор фабо́р",
-          "la ˈkwenta poɾ faˈboɾ"
-        ],
-        [
-          "¿Podemos pagar por separado?",
-          "Можемо заплатити окремо?",
-          "поде́мос паґа́р пор сепара́до",
-          "poˈdemos paˈɡaɾ poɾ sepaˈɾado"
-        ]
-      ]
-    },
-    {
-      "title": "Діалог за столиком",
-      "notes": [
-        "Офіціантка уточнює вибір відвідувача. Прочитай діалог за ролями, а потім заміни суп салатом і замов інший напій."
-      ],
-      "examples": [
-        [
-          "¿Qué va a tomar?",
-          "Що ви будете замовляти?",
-          "ке ба а тома́р",
-          "ke ba a toˈmaɾ"
-        ],
-        [
-          "De primero, la sopa de verduras.",
-          "На перше овочевий суп.",
-          "де пріме́ро ла со́па де берду́рас",
-          "de pɾiˈmeɾo la ˈsopa de beɾˈduɾas"
-        ],
-        [
-          "¿Y de segundo?",
-          "А на друге?",
-          "і де сеґу́ндо",
-          "i de seˈɡundo"
-        ],
-        [
-          "El pescado al horno, por favor.",
-          "Запечену рибу, будь ласка.",
-          "ел песка́до ал о́рно пор фабо́р",
-          "el pesˈkado al ˈoɾno poɾ faˈboɾ"
-        ],
-        [
-          "¿Y para beber?",
-          "А що питимете?",
-          "і па́ра бебе́р",
-          "i ˈpaɾa beˈbeɾ"
-        ],
-        [
-          "Agua sin gas. ¿Qué hay de postre?",
-          "Негазовану воду. Що є на десерт?",
-          "а́ґуа сін ґас ке ай де по́стре",
-          "ˈaɡwa sin ɡas ke aj de ˈpostɾe"
-        ],
-        [
-          "Tenemos flan y fruta.",
-          "Маємо карамельний крем та фрукти.",
-          "тене́мос флан і фру́та",
-          "teˈnemos flan i ˈfɾuta"
-        ]
-      ],
-      "kind": "dialogue",
+        "title": "«Ir de pintxos» у Старому місті Сан-Себастьяна",
+        "body": "Увечері в Сан-Себастьяні прийнято «ir de pintxos» (ходити від бару до бару): в одному місці береш один-два пінчос (закуски на шпажці) і маленький келих місцевого вина txakoli або пива, а потім ідеш у сусідній бар по іншу фірмову страву!"
+      },
       "dialogue": [
         {
-          "speaker": "Camarero",
-          "target": "¿Qué va a tomar?",
-          "translation": "Що ви будете замовляти?",
-          "note": "ке ба а тома́р"
+          "speaker": "Iker",
+          "target": "Buenas tardes, ¿tienen reserva o buscan mesa para una persona?",
+          "translation": "Добрий день, у вас є бронювання чи шукаєте столик на одну особу?",
+          "note": "tener reserva — мати бронювання"
         },
         {
           "speaker": "Oksana",
-          "target": "De primero, la sopa de verduras.",
-          "translation": "На перше овочевий суп.",
-          "note": "де пріме́ро ла со́па де берду́рас"
+          "target": "No tengo reserva. Una mesa para una persona, por favor. ¿Tienen menú del día?",
+          "translation": "Я не бронювала. Столик на одну особу, будь ласка. У вас є меню дня?",
+          "note": "пряме й природне уточнення про menú del día"
         },
         {
-          "speaker": "Camarero",
-          "target": "¿Y de segundo?",
-          "translation": "А на друге?",
-          "note": "і де сеґу́ндо"
-        },
-        {
-          "speaker": "Oksana",
-          "target": "El pescado al horno, por favor.",
-          "translation": "Запечену рибу, будь ласка.",
-          "note": "ел песка́до ал о́рно пор фабо́р"
-        },
-        {
-          "speaker": "Camarero",
-          "target": "¿Y para beber?",
-          "translation": "А що питимете?",
-          "note": "і па́ра бебе́р"
+          "speaker": "Iker",
+          "target": "Sí, claro, pase por aquí. Son quince euros con pan, bebida y postre. ¿Qué va a tomar?",
+          "translation": "Так, звісно, проходьте сюди. П’ятнадцять євро з хлібом, напоєм і десертом. Що будете замовляти?",
+          "note": "¿Qué va a tomar? — стандартне питання офіціанта («Що замовите?»)"
         },
         {
           "speaker": "Oksana",
-          "target": "Agua sin gas. ¿Qué hay de postre?",
-          "translation": "Негазовану воду. Що є на десерт?",
-          "note": "а́ґуа сін ґас ке ай де по́стре"
+          "target": "Perdone, ¿la ensalada de la casa lleva cebolla o frutos secos?",
+          "translation": "Перепрошую, фірмовий салат містить цибулю або горіхи?",
+          "note": "llevar = містити інгредієнт у страві"
         },
         {
-          "speaker": "Camarero",
-          "target": "Tenemos flan y fruta.",
-          "translation": "Маємо карамельний крем та фрукти.",
-          "note": "тене́мос флан і фру́та"
+          "speaker": "Iker",
+          "target": "Lleva un poco de cebolla, pero se la podemos preparar sin cebolla sin problema.",
+          "translation": "У ньому є трохи цибулі, але ми без проблем приготуємо його без цибулі.",
+          "note": "sin cebolla — без цибулі"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "Genial. Entonces, de primero la ensalada sin cebolla y de segundo el pescado al horno.",
+          "translation": "Чудово. Тоді на перше — салат без цибулі, а на друге — запечену рибу.",
+          "note": "de primero / de segundo — чіткий поділ замовлення"
+        },
+        {
+          "speaker": "Iker",
+          "target": "Perfecto. ¿Y para beber qué le pongo?",
+          "translation": "Ідеально. А що вам принести з напоїв?",
+          "note": "para beber — з напоїв; ¿qué le pongo? — що вам подати?"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "Agua sin gas, por favor. ¿Qué hay hoy de postre?",
+          "translation": "Негазовану воду, будь ласка. А що сьогодні є на десерт?",
+          "note": "agua sin gas (без газу) vs agua con gas (з газом)"
+        },
+        {
+          "speaker": "Iker",
+          "target": "Tenemos flan casero, fruta y nuestra famosa tarta de queso. ¡Se la recomiendo!",
+          "translation": "У нас є домашній флан, фрукти й наш знаменитий чизкейк. Дуже раджу!",
+          "note": "Сан-Себастьян — батьківщина знаменитого запеченого баскського чизкейка!"
         }
       ]
     },
     {
-      "title": "Розіграй власний обід",
+      "kind": "vocabulary",
+      "title": "Розіграй свій візит: від вільного столика до рахунку",
       "notes": [
-        "Попроси меню, уточни склад страви, зроби вибір та попроси рахунок. Після кожного запитання додай коротку відповідь від імені працівника."
+        "Уяви, що ти в новому іспанському закладі з другом. Спершу перевір вільний столик, уточни інгредієнти хоча б однієї страви, замов основне й напій, а наприкінці подякуй за смачну їжу й попроси рахунок.",
+        "Спробуй подумки поміняти ролі: прочитай репліки клієнта вголос і вигадай коротку доброзичливу відповідь офіціанта на кожне запитання."
       ],
       "examples": [
         [
-          "¿Tiene una mesa libre?",
-          "Маєте вільний столик?",
-          "тйе́не у́на ме́са лі́бре",
-          "ˈtjene ˈuna ˈmesa ˈlibɾe"
+          "Perdone, ¿tiene una mesa libre para tres personas?",
+          "Перепрошую, у вас є вільний столик на трьох?",
+          "пердо́не тйе́не у́на ме́са лі́бре па́ра трес персо́нас",
+          "peɾˈðone ˈtjene ˈuna ˈmesa ˈliβɾe ˈpaɾa tɾes peɾˈsonas"
         ],
         [
-          "¿La ensalada lleva queso?",
-          "У салаті є сир?",
-          "ла енсала́да йе́ба ке́со",
-          "la ensaˈlada ˈʝeba ˈkeso"
+          "¿Este pintxo lleva marisco? Es que tengo alergia.",
+          "У цьому пінчо є морепродукти? Річ у тім, що в мене алергія.",
+          "е́сте пі́нчо йе́ба марі́ско ес ке те́нґо але́рхйа",
+          "ˈeste ˈpintʃo ˈʝeβa maˈɾisko es ke ˈteŋɡo aˈleɾxja"
         ],
         [
-          "Entonces, para mí, el arroz con verduras.",
-          "Тоді для мене рис з овочами.",
-          "енто́нсес па́ра мі ел арро́с кон берду́рас",
-          "enˈtonθes ˈpaɾa mi el aˈroθ kon beɾˈduɾas"
+          "Entonces, para mí, el arroz con verduras y una caña.",
+          "Тоді для мене рис з овочами й келих пива.",
+          "енто́нсес па́ра мі ел арро́с кон берду́рас і у́на ка́ня",
+          "enˈtonθes ˈpaɾa mi el aˈroθ kom beɾˈðuɾas i ˈuna ˈkaɲa"
         ],
         [
-          "¿Me trae la cuenta, por favor?",
-          "Принесете мені рахунок, будь ласка?",
-          "ме тра́е ла куе́нта пор фабо́р",
-          "me ˈtɾae la ˈkwenta poɾ faˈboɾ"
+          "Cuando pueda, ¿nos trae la cuenta, por favor?",
+          "Коли матимете хвилинку, принесете нам рахунок, будь ласка?",
+          "куа́ндо пуе́да нос тра́е ла куе́нта пор фабо́р",
+          "ˈkwando ˈpweða nos ˈtɾae la ˈkwenta poɾ faˈβoɾ"
         ]
-      ]
-    }
-  ],
-  "questions": [
-    {
-      "prompt": "Як попросити перелік страв?",
-      "options": [
-        "La cuenta, por favor.",
-        "La mesa, por favor.",
-        "La carta, por favor."
-      ],
-      "answer": 2,
-      "why": "Carta — меню з переліком страв."
-    },
-    {
-      "prompt": "Як замовити воду без газу?",
-      "options": [
-        "agua con hielo",
-        "agua sin gas",
-        "agua con gas"
-      ],
-      "answer": 1,
-      "why": "Sin означає «без», а con — «з»."
-    },
-    {
-      "prompt": "Який опис відповідає pescado al horno?",
-      "options": [
-        "риба з духовки",
-        "риба на парі",
-        "суп з риби"
-      ],
-      "answer": 0,
-      "why": "Al horno позначає приготування в духовці."
-    },
-    {
-      "prompt": "Що відповісти на «¿Y de postre?»?",
-      "options": [
-        "De segundo, pescado.",
-        "La carta está aquí.",
-        "Flan, por favor."
-      ],
-      "answer": 2,
-      "why": "Postre — десерт, тож карамельний крем підходить."
-    },
-    {
-      "prompt": "Що попросити наприкінці, щоб дізнатися суму?",
-      "options": [
-        "¿Qué hay de primero?",
-        "La cuenta, por favor.",
-        "Una mesa para dos."
-      ],
-      "answer": 1,
-      "why": "Рахунок у ресторані називається la cuenta."
-    },
-    {
-      "prompt": "Як уточнити, чи є в страві м’ясо (для вегетаріанця)?",
-      "options": [
-        "¿Este plato lleva carne?",
-        "¿Este plato es carne?",
-        "¿Este plato cuesta carne?",
-        "¿Este plato está carne?"
-      ],
-      "answer": 0,
-      "why": "Дієслово llevar у гастрономії означає «містити інгредієнт»."
-    }
-  ],
-  "mission": {
-    "title": "Обід на двох",
-    "prompt": "Розіграй весь візит до ресторану: попроси меню, вибери страви й напої, уточни склад однієї страви й попроси рахунок. Поміняйся ролями з офіціантом.",
-    "criteria": [
-      "Замовлення містить щонайменше дві різні позиції.",
-      "Запитання про склад і прохання принести рахунок мають різну мету й формулювання."
-    ]
-  },
-  "estimatedMinutes": 22,
-  "reviewLists": [
-    {
-      "title": "Головні фрази уроку",
-      "items": [
-        {
-          "term": "la carta",
-          "meaning": "меню з переліком страв"
-        },
-        {
-          "term": "el menú del día",
-          "meaning": "комплексне меню дня"
-        },
-        {
-          "term": "de primero, sopa de verduras",
-          "meaning": "на перше — овочевий суп"
-        },
-        {
-          "term": "de segundo, pescado al horno",
-          "meaning": "на друге — запечена риба"
-        },
-        {
-          "term": "de postre, flan",
-          "meaning": "на десерт — карамельний крем"
-        },
-        {
-          "term": "para beber, agua sin gas",
-          "meaning": "з напоїв — негазована вода"
-        },
-        {
-          "term": "¿Está incluida la bebida?",
-          "meaning": "Напій входить у ціну?"
-        },
-        {
-          "term": "arroz con verduras",
-          "meaning": "рис з овочами"
-        }
       ]
     }
   ],
@@ -432,20 +458,24 @@
     "words": [
       "la carta",
       "el menú del día",
-      "de primero, sopa de verduras",
-      "de segundo, pescado al horno",
-      "de postre, flan",
-      "para beber, agua sin gas",
-      "¿Está incluida la bebida?",
-      "arroz con verduras",
-      "pollo a la plancha",
-      "pescado al horno",
-      "ensalada sin cebolla",
-      "croquetas de jamón"
+      "de primero",
+      "de segundo",
+      "de postre",
+      "para beber",
+      "a la plancha",
+      "al horno",
+      "sin cebolla",
+      "¿Lleva gluten?",
+      "agua sin gas",
+      "para compartir",
+      "un cortado",
+      "la cuenta",
+      "por separado",
+      "¡Está riquísimo!"
     ],
     "gaps": [
       {
-        "prompt": "¿Nos trae la ___, por favor? (меню)",
+        "prompt": "¿Nos trae la ___, por favor? Queremos ver los platos. (меню)",
         "solution": "carta"
       },
       {
@@ -463,33 +493,247 @@
       {
         "prompt": "La ___, por favor. ¿Aceptan tarjeta? (рахунок)",
         "solution": "cuenta"
+      },
+      {
+        "prompt": "Perdone, ¿esta salsa ___ leche o queso? (містить — llevar)",
+        "solution": "lleva"
+      },
+      {
+        "prompt": "El pescado al horno ___ riquísimo hoy. (є смачним — estar)",
+        "solution": "está"
+      },
+      {
+        "prompt": "¿Podemos pagar por ___? Cada uno paga lo suyo. (окремо)",
+        "solution": "separado"
       }
     ],
     "translations": [
       {
-        "prompt": "меню з переліком страв",
-        "solution": "la carta"
+        "prompt": "Столик на двох на терасі, будь ласка.",
+        "solution": "Una mesa para dos en la terraza, por favor."
       },
       {
-        "prompt": "комплексне меню дня",
-        "solution": "el menú del día"
+        "prompt": "Принесете нам меню, будь ласка?",
+        "solution": "¿Nos trae la carta, por favor?"
       },
       {
-        "prompt": "на перше — овочевий суп",
-        "solution": "de primero, sopa de verduras"
+        "prompt": "На перше — овочевий суп, а на друге — запечена риба.",
+        "solution": "De primero, sopa de verduras y de segundo, pescado al horno."
       },
       {
-        "prompt": "на друге — запечена риба",
-        "solution": "de segundo, pescado al horno"
+        "prompt": "Ця страва містить м’ясо або горіхи?",
+        "solution": "¿Este plato lleva carne o frutos secos?"
       },
       {
-        "prompt": "на десерт — карамельний крем",
-        "solution": "de postre, flan"
+        "prompt": "Для мене салат без цибулі та негазована вода.",
+        "solution": "Para mí, ensalada sin cebolla y agua sin gas."
       },
       {
-        "prompt": "з напоїв — негазована вода",
-        "solution": "para beber, agua sin gas"
+        "prompt": "Напій входить у меню дня?",
+        "solution": "¿Está incluida la bebida en el menú del día?"
+      },
+      {
+        "prompt": "Рахунок, будь ласка. Можемо заплатити окремо?",
+        "solution": "La cuenta, por favor. ¿Podemos pagar por separado?"
+      },
+      {
+        "prompt": "Ця риба неймовірно смачна!",
+        "solution": "¡Este pescado está riquísimo!"
       }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ключові фрази в іспанському ресторані",
+      "items": [
+        {
+          "term": "la carta / el menú del día",
+          "meaning": "основне меню / комплексний обід дня"
+        },
+        {
+          "term": "Una mesa para dos, por favor.",
+          "meaning": "Столик на двох, будь ласка."
+        },
+        {
+          "term": "¿Nos trae la carta, por favor?",
+          "meaning": "Принесете нам меню, будь ласка?"
+        },
+        {
+          "term": "de primero / de segundo / de postre",
+          "meaning": "на перше / на друге / на десерт"
+        },
+        {
+          "term": "para beber / agua sin gas (con gas)",
+          "meaning": "з напоїв / вода без газу (з газом)"
+        },
+        {
+          "term": "¿Está incluida la bebida?",
+          "meaning": "Напій входить у ціну?"
+        },
+        {
+          "term": "Para mí... / Para compartir...",
+          "meaning": "Для мене... / На всіх (поділитися)..."
+        },
+        {
+          "term": "¿Me pone...? / ¿Nos trae...?",
+          "meaning": "Дасте мені...? / Принесете нам...?"
+        },
+        {
+          "term": "La cuenta, por favor.",
+          "meaning": "Рахунок, будь ласка."
+        },
+        {
+          "term": "¿Podemos pagar por separado?",
+          "meaning": "Можемо заплатити окремо?"
+        },
+        {
+          "term": "¡Está riquísimo / buenísimo!",
+          "meaning": "Неймовірно смачно! (завжди з estar)"
+        },
+        {
+          "term": "un café solo / cortado / con leche",
+          "meaning": "еспресо / з краплею молока / з молоком"
+        }
+      ]
+    },
+    {
+      "title": "Приготування та перевірка інгредієнтів",
+      "items": [
+        {
+          "term": "a la plancha",
+          "meaning": "смажене на плоскій жаровні-гриль"
+        },
+        {
+          "term": "al horno",
+          "meaning": "запечене в духовці"
+        },
+        {
+          "term": "frito / a la brasa / al vapor",
+          "meaning": "смажене в олії / на вугіллі / на парі"
+        },
+        {
+          "term": "con ... / sin ...",
+          "meaning": "із ... / без ..."
+        },
+        {
+          "term": "¿Este plato lleva...?",
+          "meaning": "Ця страва містить...? (алергени, м’ясо)"
+        },
+        {
+          "term": "Soy vegetariano/a · Tengo alergia a...",
+          "meaning": "Я вегетаріанець/ка · У мене алергія на..."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ти щойно сів за столик і хочеш переглянути перелік страв із цінами. Що попросиш в офіціанта?",
+      "options": [
+        "La cuenta, por favor.",
+        "La mesa, por favor.",
+        "La carta, por favor.",
+        "La talla, por favor."
+      ],
+      "answer": 2,
+      "why": "«La carta» — меню з переліком страв, а «la cuenta» — рахунок наприкінці обіду."
+    },
+    {
+      "prompt": "Як уточнити в офіціанта, чи є в страві м’ясо (ти вегетаріанець)?",
+      "options": [
+        "¿Este plato lleva carne?",
+        "¿Este plato es carne?",
+        "¿Este plato cuesta carne?",
+        "¿Este plato está carne?"
+      ],
+      "answer": 0,
+      "why": "У гастрономії дієслово «llevar» означає «містити інгредієнт»."
+    },
+    {
+      "prompt": "У меню написано «pescado al horno» і «pollo a la plancha». Як приготовані ці страви?",
+      "options": [
+        "Риба у фритюрі й курятина на парі",
+        "Риба з духовки й курятина на плоскій жаровні-гриль",
+        "Рибний суп і сира курятина",
+        "Холодна риба й курятина в духовці"
+      ],
+      "answer": 1,
+      "why": "«Al horno» — запечене в духовці, «a la plancha» — обсмажене на плоскій жаровні."
+    },
+    {
+      "prompt": "Офіціант запитує: «¿Y de postre?». Яка відповідь логічна?",
+      "options": [
+        "De segundo, pescado al horno.",
+        "Agua sin gas y pan.",
+        "Una mesa para dos.",
+        "Tarta de queso o flan, por favor."
+      ],
+      "answer": 3,
+      "why": "«Postre» означає десерт, тож чизкейк або флан — ідеальна відповідь."
+    },
+    {
+      "prompt": "Ти хочеш похвалити смачний суп, який щойно скуштував. Яка фраза правильна?",
+      "options": [
+        "¡Esta sopa es muy riquísima!",
+        "¡Esta sopa está riquísima!",
+        "¡Esta sopa lleva riquísima!",
+        "¡Esta sopa tiene riquísima!"
+      ],
+      "answer": 1,
+      "why": "Оцінку смаку конкретної страви прямо зараз в іспанській передають через дієслово «estar»: ¡Está riquísima!"
+    },
+    {
+      "prompt": "Ви пообідали утрьох і хочете, щоб кожен заплатив сам за себе. Що скажете офіціанту?",
+      "options": [
+        "¿Nos trae la cuenta? ¿Podemos pagar por separado?",
+        "¿Me trae la carta? ¿Está incluida la bebida?",
+        "¿Qué va a tomar? Agua con gas, por favor.",
+        "¿Podemos compartir la cuenta sin cebolla?"
+      ],
+      "answer": 0,
+      "why": "«Nos trae» — принесете нам; «la cuenta» — рахунок; «pagar por separado» — оплатити окремо."
+    },
+    {
+      "prompt": "Що зазвичай входить в іспанський «el menú del día» у будні в обід?",
+      "options": [
+        "Лише кава з круасаном",
+        "Тільки закуски на шпажках без напоїв",
+        "Перша й друга страви, хліб, напій і десерт або кава за фіксовану ціну",
+        "Окрема ціна за кожну позицію, як у la carta"
+      ],
+      "answer": 2,
+      "why": "«Menú del día» — комплексний обід із 1-ї, 2-ї страви, хліба, напою та десерту/кави за фіксованою ціною."
+    },
+    {
+      "prompt": "Твій друг не любить газовану воду і не їсть цибулю. Як правильно сформулювати його замовлення?",
+      "options": [
+        "Ensalada con cebolla y agua con gas.",
+        "Ensalada de cebolla y agua sin hielo.",
+        "Ensalada sin cebolla y agua con gas.",
+        "Ensalada sin cebolla y agua sin gas."
+      ],
+      "answer": 3,
+      "why": "«Sin» означає «без»: sin cebolla (без цибулі), agua sin gas (негазована вода)."
+    },
+    {
+      "prompt": "Офіціант запитує: «¿Quiere la salsa picante?». Про що він питає?",
+      "options": [
+        "Чи ви хочете гарячий соус",
+        "Чи ви хочете гострий (перчений) соус",
+        "Чи ви хочете солодкий соус",
+        "Чи ви хочете соус окремо"
+      ],
+      "answer": 1,
+      "why": "«Picante» означає «гострий (від спецій/перцю)», а «гарячий» за температурою — це «caliente»."
+    }
+  ],
+  "mission": {
+    "title": "Гастрономічний вечір у Сан-Себастьяні",
+    "prompt": "Склади повний сценарій обіду на двох в іспанському ресторані (8–10 реплік між офіціантом і двома гостями): попросіть столик і меню, уточніть інгредієнти хоча б однієї страви (алергія чи вегетаріанство), замовте страви на перше, друге й напої, похваліть кухню й попросіть рахунок із роздільною оплатою.",
+    "criteria": [
+      "Вжито щонайменше два способи приготування або уточнення con/sin та запитання з дієсловом llevar.",
+      "Замовлення містить природні ресторанні формули (Para mí / De primero / ¿Nos trae...? / ¿Me pone...?).",
+      "У фіналі є комплімент страві через estar (¡Está riquísimo!) та ввічливе прохання про рахунок (La cuenta / por separado)."
     ]
   }
 }
