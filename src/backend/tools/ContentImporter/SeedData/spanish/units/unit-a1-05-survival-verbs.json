@@ -1,12 +1,13 @@
 {
   "place": "Málaga, España",
-  "estimatedMinutes": 24,
-  "xpReward": 60,
+  "estimatedMinutes": 26,
+  "xpReward": 70,
   "objectives": [
     "Упевнено розрізняти ser та estar у реальних ситуаціях",
     "Відмінювати 7 головних неправильних дієслів A1 у теперішньому часі",
     "Вживати сталі вирази з tener (голод, спрага, вік, плани)",
-    "Вільно замовляти каву, пояснювати бажання (querer) і можливості (poder)"
+    "Вільно замовляти каву, пояснювати бажання (querer) і можливості (poder)",
+    "Уникати типових «пасток» зміни значення прикметників із ser vs estar (listo, aburrido, rico, malo)"
   ],
   "blocks": [
     {
@@ -279,6 +280,90 @@
       ]
     },
     {
+      "kind": "grammar-table",
+      "title": "Прикметники-хамелеони: як ser і estar змінюють сенс",
+      "notes": [
+        "Деякі іспанські прикметники докорінно змінюють значення залежно від того, стоять вони з ser чи з estar. Це одна з найцікавіших особливостей іспанської мови, яка миттєво вирізняє живого співрозмовника.",
+        "У ресторані Малаги похвалити смачну страву треба саме через estar: «¡Esta paella está riquísima!». Якщо сказати «es rica», вийде, що паелья заможна й має багато грошей!"
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Швидкий тест для прикметника",
+        "body": "Спитай себе: це постійна риса характеру/сутності (ser) чи тимчасовий стан, настрій, враження зараз (estar)? «Es malo» = погана людина; «Está malo» = захворів або страва зіпсувалась."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Прикметник",
+            "Із SER (сутність)",
+            "Із ESTAR (стан зараз)"
+          ],
+          "readingColumns": [
+            0
+          ],
+          "rows": [
+            [
+              "listo / lista",
+              "розумний, кмітливий",
+              "готовий до дії"
+            ],
+            [
+              "aburrido / -a",
+              "нудний (про людину чи фільм)",
+              "нудьгувати (мені нудно)"
+            ],
+            [
+              "rico / rica",
+              "багатий, заможний",
+              "дуже смачний (про їжу)"
+            ],
+            [
+              "malo / mala",
+              "поганий, злий, шкідливий",
+              "хворий; несмачний / зіпсований"
+            ],
+            [
+              "verde",
+              "зелений (колір)",
+              "незрілий (про фрукти); недосвідчений"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Estás listo? El tren sale en diez minutos.",
+          "Ти готовий? Потяг відправляється за десять хвилин.",
+          "еста́с лі́сто ел трен са́ле ен дйес міну́тос",
+          "esˈtas ˈlisto el tɾen ˈsale en djeθ miˈnutos"
+        ],
+        [
+          "Tu hija es muy lista, aprende rápido.",
+          "Твоя донька дуже кмітлива, швидко вчиться.",
+          "ту і́ха ес муй лі́ста апре́нде ра́підо",
+          "tu ˈixa es muj ˈlista aˈpɾende ˈrapiðo"
+        ],
+        [
+          "¡Este gazpacho está riquísimo!",
+          "Цей гаспачо неймовірно смачний!",
+          "е́сте ґаспа́чо еста́ рікі́сімо",
+          "ˈeste ɣaθˈpatʃo esˈta riˈkisimo"
+        ],
+        [
+          "Hoy no voy a trabajar porque estoy malo.",
+          "Сьогодні я не йду на роботу, бо прихворів.",
+          "ой но бой а трабаха́р по́рке есто́й ма́ло",
+          "oj no βoj a tɾaβaˈxaɾ ˈpoɾke esˈtoj ˈmalo"
+        ],
+        [
+          "La película es aburrida y ya estoy aburrido.",
+          "Фільм нудний, і мені вже нудно.",
+          "ла пелі́кула ес абурі́да і йа есто́й абурі́до",
+          "la peˈlikula es aβuˈriða i ʝa esˈtoj aβuˈriðo"
+        ]
+      ]
+    },
+    {
       "kind": "dialogue",
       "title": "Діалог на терасі в Малазі",
       "notes": [
@@ -325,8 +410,26 @@
           "target": "¡Genial! Yo hago los deberes contigo antes de las cinco.",
           "translation": "Чудово! Я зроблю домашнє завдання разом із тобою до п’ятої.",
           "note": "hacer → hago (yo)"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Perfecto! Y después de clase, ¿tienes ganas de probar unos espetos en la playa?",
+          "translation": "Ідеально! А після заняття маєш бажання скуштувати еспетос на пляжі?",
+          "note": "espetos — знамениті сардини на рожні в Малазі"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "¡Claro que sí! Dicen que aquí están riquísimos.",
+          "translation": "Звісно що так! Кажуть, тут вони неймовірно смачні.",
+          "note": "estar + rico = смачний"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Сім головних дієслів виживання виручать у будь-якій ситуації в Іспанії",
+        "altText": "Ілюстрація спілкування на терасі кав’ярні серед апельсинових дерев"
+      }
     }
   ],
   "practice": {
@@ -342,7 +445,11 @@
       "podemos",
       "tener hambre",
       "tener prisa",
-      "tener que"
+      "tener que",
+      "estar listo",
+      "ser listo",
+      "estar rico",
+      "tener sueño"
     ],
     "gaps": [
       {
@@ -368,6 +475,14 @@
       {
         "prompt": "Hoy ___ que terminar este proyecto. (я мушу — tener que)",
         "solution": "tengo"
+      },
+      {
+        "prompt": "¡Esta tortilla ___ riquísima! (смачна зараз — estar)",
+        "solution": "está"
+      },
+      {
+        "prompt": "¿___ listos para salir al aeropuerto? (ви готові — vosotros)",
+        "solution": "Estáis"
       }
     ],
     "translations": [
@@ -394,6 +509,14 @@
       {
         "prompt": "Вона має працювати завтра.",
         "solution": "Ella tiene que trabajar mañana."
+      },
+      {
+        "prompt": "Ти готовий вийти зараз?",
+        "solution": "¿Estás listo para salir ahora?"
+      },
+      {
+        "prompt": "Ця кава дуже смачна!",
+        "solution": "¡Este café está muy rico!"
       }
     ]
   },
@@ -432,6 +555,35 @@
         {
           "term": "tener ganas de",
           "meaning": "мати бажання щось зробити"
+        }
+      ]
+    },
+    {
+      "title": "Прикметники-хамелеони (ser vs estar)",
+      "items": [
+        {
+          "term": "ser listo / estar listo",
+          "meaning": "бути кмітливим / бути готовим"
+        },
+        {
+          "term": "ser aburrido / estar aburrido",
+          "meaning": "бути нудним / нудьгувати"
+        },
+        {
+          "term": "ser rico / estar rico",
+          "meaning": "бути багатим / бути смачним"
+        },
+        {
+          "term": "ser malo / estar malo",
+          "meaning": "бути поганим / хворіти або бути несмачним"
+        },
+        {
+          "term": "tener sueño / tener prisa",
+          "meaning": "хотіти спати / поспішати"
+        },
+        {
+          "term": "tener razón",
+          "meaning": "мати рацію"
         }
       ]
     }
@@ -513,6 +665,28 @@
       ],
       "answer": 1,
       "why": "Із ser прикметник listo означає постійну рису («кмітливий»), а з estar — стан («готовий»)."
+    },
+    {
+      "prompt": "Ти хочеш похвалити дуже смачну паелью в ресторані Малаги. Що скажеш?",
+      "options": [
+        "¡Esta paella está riquísima!",
+        "¡Esta paella es muy rica de dinero!",
+        "¡Esta paella tiene rica!",
+        "¡Esta paella hace rica!"
+      ],
+      "answer": 0,
+      "why": "Для смаку їжі завжди вживаємо estar + rico/riquísimo."
+    },
+    {
+      "prompt": "Друг каже: «Hoy estoy malo y me quedo en casa». Що з ним сталося?",
+      "options": [
+        "Він став злою людиною",
+        "Він поїхав у відпустку",
+        "Він розбагатів",
+        "Він прихворів і залишається вдома"
+      ],
+      "answer": 3,
+      "why": "Estar malo означає «погано почуватися / хворіти» (на відміну від ser malo — «бути поганим»)."
     }
   ],
   "mission": {
@@ -520,7 +694,9 @@
     "prompt": "Напиши 4–5 речень про себе сьогодні: хто ти (ser), де ти зараз і як почуваєшся (estar), куди йдеш (ir), що маєш зробити (tener que) і що хочеш зробити ввечері (querer).",
     "criteria": [
       "Вжито щонайменше по одному разу ser, estar, tener (або tener que), ir і querer/poder.",
-      "Перевірено узгодження закінчень із yo та відсутність типових помилок на кшталт «soy hambre»."
+      "Перевірено узгодження закінчень із yo та відсутність типових помилок на кшталт «soy hambre».",
+      "Додано щонайменше один прикметник-хамелеон із ser або estar (наприклад, estar listo або estar rico)."
     ]
-  }
+  },
+  "heroImage": "/images/cities/malaga.webp"
 }

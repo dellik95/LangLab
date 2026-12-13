@@ -7,31 +7,6 @@ using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Analytics;
 
-public sealed record AnalyticsKpiDto(
-    string Key,
-    double Value,
-    double PreviousValue,
-    double? DeltaPercent);
-
-public sealed record DailySeriesPointDto(
-    string Date,
-    int Registrations,
-    int ActiveLearners,
-    int CompletedLessons,
-    int CompletedPractice);
-
-public sealed record AdminAnalyticsOverviewDto(
-    string Period,
-    int PeriodDays,
-    string TargetLanguage,
-    int SuppressionThreshold,
-    DateTimeOffset GeneratedAtUtc,
-    IReadOnlyList<AnalyticsKpiDto> Kpis,
-    IReadOnlyList<DailySeriesPointDto> DailySeries,
-    IReadOnlyList<CefrCohortDto> CefrDistribution,
-    IReadOnlyList<TopCourseAnalyticsDto> TopCourses,
-    IReadOnlyList<AiAgentUsageSummaryDto> AiByAgent);
-
 /// <summary>
 /// Cross-module read-only analytics aggregator (#44 [O01]) placed in LangLab.Api
 /// (composition root) to preserve strict module isolation.

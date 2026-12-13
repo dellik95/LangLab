@@ -28,6 +28,40 @@
     </div>
   </header>
 
+  <!-- Personalized Learning Focus Strip (driven by selected Onboarding Goals) -->
+  @if (goalRecommendations().length > 0) {
+    <ll-card>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-2 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)]">
+              {{ 'goals.yourFocusTitle' | t }}
+            </span>
+            @for (goalId of activeGoals(); track goalId) {
+              <ll-badge tone="warm">
+                <ll-icon name="target" [size]="11" />
+                <span>{{ goalLabelKey(goalId) | t }}</span>
+              </ll-badge>
+            }
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            @for (rec of goalRecommendations().slice(0, 3); track rec.goalId) {
+              <ll-link [to]="rec.route" variant="soft" size="sm">
+                <ll-icon name="sparkles" [size]="13" />
+                <span>{{ rec.ctaKey | t }}</span>
+              </ll-link>
+            }
+          </div>
+        </div>
+        <div class="shrink-0 self-end sm:self-center">
+          <ll-link to="/app/onboarding" variant="inline">
+            <span class="text-xs">{{ 'goals.editGoals' | t }}</span>
+          </ll-link>
+        </div>
+      </div>
+    </ll-card>
+  }
+
   <!-- 4 Tactile Bento KPI Stat Cards (2x2 on mobile, 4-col on desktop) -->
   <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
     <ll-stat-card

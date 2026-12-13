@@ -5,7 +5,14 @@ namespace LangLab.Content.Contracts;
 public sealed record PlacementEvidence(string Band, string Kind, string Prompt, string? Context, string? Answer, string? Expected);
 public sealed record PlacementFeedback(string RecommendedLevel, string Summary, string[] Strengths, string[] FocusAreas);
 
-public sealed record PlacementAssessmentContext(Guid Id, Guid UserId, string TargetLanguage, string InstructionLocale, int AssessmentRetries);
+public sealed record PlacementAssessmentContext(
+    Guid Id,
+    Guid UserId,
+    string TargetLanguage,
+    string InstructionLocale,
+    int AssessmentRetries,
+    IReadOnlyList<string>? Goals = null,
+    IReadOnlyList<string>? Interests = null);
 
 public interface IPlacementAssessor
 {

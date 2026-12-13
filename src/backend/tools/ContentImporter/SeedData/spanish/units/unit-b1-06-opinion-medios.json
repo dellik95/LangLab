@@ -1,62 +1,66 @@
 {
   "place": "San Sebastián, España",
-  "estimatedMinutes": 22,
-  "xpReward": 75,
+  "estimatedMinutes": 28,
+  "xpReward": 85,
   "objectives": [
-    "Чітко структурувати аргументи за допомогою конекторів B1 (por un lado, sin embargo, a pesar de, en conclusión)",
-    "Ввічливо погоджуватися й не погоджуватися в дискусії",
-    "Обговорювати сучасні теми: технології, подорожі, медіа та екологію"
+    "Грамотно обирати Indicativo або Subjuntivo у конструкціях думки (Creo que + Ind. vs No creo que + Subj., Me parece que, A mi juicio)",
+    "Висловлювати повну згоду, часткову згоду, позицію «за/проти» й тактовну незгоду в дискусії (Estoy a favor / en contra)",
+    "Структурувати переконливу аргументацію за допомогою конекторів B1 (sin embargo, además, aunque, por lo tanto, en cambio, a pesar de)",
+    "Вільно обговорювати медіа, соцмережі, перевірку фактів і сучасну культуру Іспанії",
+    "Вести живу дискусію, зважуючи аргументи обох сторін і формулюючи логічний висновок"
   ],
   "blocks": [
     {
       "kind": "grammar-table",
-      "title": "Конектори B1: як звучати переконливо й логічно",
+      "title": "Конструкції думки: Creo que + Indicativo vs No creo que + Subjuntivo",
       "notes": [
-        "Рівень B1 вирізняється вмінням будувати зв’язний монолог і бачити тему з кількох сторін. Замість повторювати «y... pero... y...», використовуй конектори аргументації.",
-        "Пам’ятай важливу граматичну пару: «Creo que + Indicativo» (я вважаю, що...), але «No creo que + Subjuntivo» (я не вважаю, що...)."
+        "На рівні B1 важливо не просто висловлювати думку через «Creo que...», а вміти урізноманітнювати мовлення виразами «Me parece que...» (Мені здається, що...), «Opino que...» (Я вважаю, що...), «A mi juicio...» (На мою думку / На мій погляд...), «En mi opinión...» та «Desde mi punto de vista...» (З моєї точки зору...).",
+        "Головне граматичне правило аргументації в іспанській: СТВЕРДНА думка або факт вимагає Indicativo («Creo que este documental es excelente», «Me parece que tienes razón»), а ЗАПЕРЕЧНА думка запускає Subjuntivo («No creo que sea tan sencillo», «No me parece que funcione bien»).",
+        "Зверни увагу на два тонких нюанси: по-перше, після ввідних виразів без дієслова на кшталт «A mi juicio, ...» або «En mi opinión, ...» завжди йде Indicativo — навіть якщо саме речення заперечне («En mi opinión, no es justo»). По-друге, у риторичному запитанні «¿No crees que es mejor?» зазвичай теж зберігається Indicativo, бо мовець фактично стверджує свою думку."
       ],
       "callout": {
         "tone": "grammar",
-        "title": "Чарівна пара дискусії",
-        "body": "«Estoy de acuerdo contigo en parte, sin embargo...» (Я частково згоден із тобою, проте...) — ця фраза миттєво переводить суперечку в інтелігентну європейську дискусію!"
+        "title": "Золота пара: ствердження = Indicativo, заперечення = Subjuntivo",
+        "body": "Порівняй: «Creo que las redes sociales informan rápido» (Indicativo — informan) vs «No creo que las redes sociales sustituyan al periodismo de calidad» (Subjuntivo — sustituyan). Те саме діє для «Pienso que / No pienso que» та «Me parece que / No me parece que»."
       },
       "tables": [
         {
           "headers": [
-            "Функція",
-            "Іспанські конектори",
+            "Конструкція думки",
+            "Спосіб дієслова",
+            "Приклад",
             "Переклад"
           ],
           "rows": [
             [
-              "Висловити думку",
-              "En mi opinión / Desde mi punto de vista",
-              "На мою думку / З моєї точки зору"
+              "Creo / Pienso / Opino que",
+              "Indicativo",
+              "Creo que la prensa local es necesaria.",
+              "Я вважаю, що місцева преса потрібна."
             ],
             [
-              "Дві сторони",
-              "Por un lado... por otro lado...",
-              "З одного боку... з іншого боку..."
+              "Me parece que",
+              "Indicativo",
+              "Me parece que el artículo está muy bien documentado.",
+              "Мені здається, стаття чудово обґрунтована."
             ],
             [
-              "Додати аргумент",
-              "Además / Asimismo / Por lo tanto",
-              "Крім того / Також / Отже"
+              "No creo / No pienso que",
+              "Subjuntivo",
+              "No creo que sea fácil controlar los algoritmos.",
+              "Не думаю, що легко контролювати алгоритми."
             ],
             [
-              "Контраст",
-              "Sin embargo / No obstante / Aunque",
-              "Проте / Тим не менш / Хоча"
+              "No me parece que",
+              "Subjuntivo",
+              "No me parece que tengan suficiente información.",
+              "Мені не здається, що в них достатньо інформації."
             ],
             [
-              "Поступка",
-              "A pesar de (que)",
-              "Попри (те, що)"
-            ],
-            [
-              "Підсумок",
-              "En conclusión / En resumen",
-              "У підсумку / Підсумовуючи"
+              "A mi juicio / Desde mi punto de vista",
+              "Indicativo",
+              "A mi juicio, debemos contrastar cada noticia.",
+              "На мій погляд, ми маємо перевіряти кожну новину."
             ]
           ]
         }
@@ -69,222 +73,679 @@
           "ˈdezðe mi ˈpunto ðe ˈβista la inteliˈxenθja aɾtifiˈθjal aˈora ˈmutʃo ˈtjempo"
         ],
         [
-          "Por un lado es cómodo; por otro lado exige disciplina.",
-          "З одного боку, це зручно; з іншого боку, вимагає дисципліни.",
-          "пор ун ла́до ес ко́модо пор о́тро ла́до ексі́хе дісплі́на",
-          "poɾ un ˈlaðo es ˈkomoðo poɾ ˈotɾo ˈlaðo ekˈsixe ðisθiˈplina"
-        ],
-        [
           "Sin embargo, no creo que sustituya el contacto humano.",
-          "Проте я не думаю, що це замінить живе спілкування.",
+          "Проте я не думаю, що він замінить живе спілкування.",
           "сін емба́рґо но кре́о ке сустіту́йа ел конта́кто ума́но",
           "sin emˈbaɾɣo no ˈkɾeo ke sustiˈtuʝa el konˈtakto uˈmano"
         ],
         [
-          "A pesar de la lluvia, el festival fue un éxito.",
-          "Попри дощ, фестиваль мав величезний успіх.",
-          "а песа́р де ла лью́вйа ел фестіва́л фуе ун е́ксіто",
-          "a peˈsaɾ ðe la ˈʎuβja el festiˈβal fwe un ˈeksito"
+          "Me parece que los jóvenes consumen cada vez más noticias en vídeo.",
+          "Мені здається, що молодь споживає дедалі більше новин у форматі відео.",
+          "ме паре́се ке лос хо́бенес консу́мен ка́да бес мас ноті́сйас ен бі́део",
+          "me paˈɾeθe ke los ˈxoβenes konˈsumen ˈkaða βeθ maz noˈtiθjas em ˈbiðeo"
+        ],
+        [
+          "A mi juicio, el cine español atraviesa uno de sus mejores momentos.",
+          "На мій погляд, іспанське кіно переживає один зі своїх найкращих періодів.",
+          "а мі хуі́сйо ел сі́не еспаньо́л атрабйе́са у́но де сус мехо́рес моме́нтос",
+          "a mi ˈxwiθjo el ˈθine espaˈɲol atɾaˈβjesa ˈuno ðe suz meˈxoɾez moˈmentos"
+        ],
+        [
+          "No pienso que prohibir los móviles en clase resuelva todo el problema.",
+          "Я не думаю, що заборона телефонів на уроках вирішить усю проблему.",
+          "но пйе́нсо ке проібі́р лос мо́білес ен кла́се ресуе́лба то́до ел пробле́ма",
+          "no ˈpjenso ke pɾoiˈβiɾ loz ˈmoβiles eŋ ˈklase reˈswelβa ˈtoðo el pɾoˈβlema"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Згода, часткова згода й інтелігентна незгода в дебатах",
+      "notes": [
+        "Уміння коректно погоджуватися або заперечувати відрізняє впевнений рівень B1 від початкового «Sí / No». Щоб підтримати співрозмовника, кажи: «Estoy totalmente de acuerdo contigo» (Я цілком із тобою згоден), «Tienes toda la razón» (Ти абсолютно маєш рацію) або «Comparto tu opinión» (Я поділяю твою думку).",
+        "Щоб окреслити свою позицію в суперечливому питанні, використовуй конструкцію «estar a favor de...» (бути за...) та «estar en contra de...» (бути проти...). Зверни увагу на дієслово estar (НІКОЛИ ser!) і прийменник de перед іменником або інфінітивом: «Estoy a favor de regular la publicidad».",
+        "Коли ти не погоджуєшся, в іспанських дебатах прийнято спершу пом’якшити заперечення частковою згодою: «Tienes razón en parte, pero...» (Ти частково маєш рацію, але...), «Entiendo tu postura, sin embargo...» (Розумію твою позицію, проте...), або сказати дипломатично: «No lo veo así» (Я бачу це інакше) чи «Discrepo un poco» (Я трохи не погоджуюся)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чарівна фраза для інтелігентної дискусії",
+        "body": "«Estoy de acuerdo contigo en parte; sin embargo, conviene ver la otra cara de la moneda» (Я частково згоден із тобою; проте варто поглянути на інший бік медалі) — ця формула миттєво робить твій виступ переконливим на іспиті DELE B1 і в реальних розмовах."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Позиція в дискусії",
+            "Іспанські вирази",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Повна згода",
+              "Estoy totalmente de acuerdo / Tienes toda la razón / Comparto tu opinión",
+              "Цілком згоден / Ти абсолютно правий / Поділяю твою думку"
+            ],
+            [
+              "Часткова згода",
+              "Tienes razón en parte / Hasta cierto punto sí, pero...",
+              "Ти частково маєш рацію / Певною мірою так, але..."
+            ],
+            [
+              "Позиція «за» / «проти»",
+              "Estoy a favor de... / Estoy en contra de...",
+              "Я за... / Я проти..."
+            ],
+            [
+              "Тактовна незгода",
+              "No lo veo así / No estoy del todo de acuerdo / Discrepo en ese punto",
+              "Я бачу це інакше / Не зовсім згоден / Не погоджуюся в цьому пункті"
+            ],
+            [
+              "Прохання уточнити",
+              "¿Qué quieres decir con eso? / ¿Puedes poner un ejemplo?",
+              "Що ти маєш на увазі? / Можеш навести приклад?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Estoy a favor de financiar el transporte público con impuestos ecológicos.",
+          "Я за те, щоб фінансувати громадський транспорт за рахунок екологічних податків.",
+          "есто́й а фабо́р де фінансйа́р ел транспо́рте пу́бліко кон імпуе́стос еколо́хікос",
+          "esˈtoj a faˈβoɾ ðe finanˈθjaɾ el tɾansˈpoɾte ˈpuβliko kon imˈpwestos ekoˈloxikos"
+        ],
+        [
+          "Estoy en contra de la censura en los medios independientes.",
+          "Я проти цензури в незалежних медіа.",
+          "есто́й ен ко́нтра де ла сенсу́ра ен лос ме́дйос індепендйе́нтес",
+          "esˈtoj eŋ ˈkontɾa ðe la θenˈsuɾa en loz ˈmeðjos indepenˈdjentes"
+        ],
+        [
+          "Entiendo tu postura; sin embargo, yo no lo veo así.",
+          "Я розумію твою позицію; проте я бачу це інакше.",
+          "ентйе́ндо ту посту́ра сін емба́рґо йо но ло бе́о асі́",
+          "enˈtjendo tu posˈtuɾa sin emˈbaɾɣo ʝo no lo ˈβeo aˈsi"
+        ],
+        [
+          "Comparto tu opinión hasta cierto punto, aunque creo que faltan datos.",
+          "Я певною мірою поділяю твою думку, хоча вважаю, що бракує даних.",
+          "компа́рто ту опінйо́н а́ста сйе́рто пу́нто а́унке кре́о ке фа́лтан да́тос",
+          "komˈpaɾto tu opiˈnjon ˈasta ˈθjeɾto ˈpunto ˈauŋke ˈkɾeo ke ˈfaltan ˈdatos"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Конектори дискурсу B1: контраст, додавання, поступка й висновок",
+      "notes": [
+        "Головний маркер рівня B1 у монолозі та есе — логічні зв’язки між реченнями. Замість нескінченних «y... pero... y...» використовуй точні конектори дискурсу: для додавання аргументів — además (крім того) та asimismo (також); для висновку й наслідку — por lo tanto (отже, тому) та así que (тож).",
+        "Для контрасту й зіставлення запам’ятай важливу різницю: sin embargo та no obstante («проте / тим не менш») вводять несподіваний поворот думки, а en cambio («натомість / тоді як») прямо протиставляє два явища чи дві групи людей («Unos leen prensa en papel; otros, en cambio, prefieren pódcasts»).",
+        "Особлива увага — конекторам поступки aunque («хоча») та a pesar de («попри»). Якщо після aunque стоїть реальний відомий факт, ставимо Indicativo («Aunque llueve, salimos»), а якщо гіпотеза на майбутнє («навіть якщо») — Subjuntivo («Aunque llueva mañana, iremos al cine»). А після «a pesar de» іде іменник або інфінітив («a pesar de la lluvia»), тоді як перед повноцінним дієсловом додаємо que («a pesar de que llueve»)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з a pesar de vs a pesar de que!",
+        "body": "Перед іменником НІКОЛИ не додавай que: ✅ «A pesar de las críticas, el festival triunfó» (❌ a pesar de que las críticas). Додавай que лише перед відмінюваним дієсловом: ✅ «A pesar de que hubo críticas, el festival triunfó»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Логічна функція",
+            "Конектори іспанською",
+            "Переклад",
+            "Приклад у контексті"
+          ],
+          "rows": [
+            [
+              "Дві сторони теми",
+              "Por un lado... por otro lado...",
+              "З одного боку... з іншого боку...",
+              "Por un lado es útil; por otro lado quita tiempo."
+            ],
+            [
+              "Додавання аргументу",
+              "Además / Asimismo / Es más",
+              "Крім того / Також / Ба більше",
+              "Además, permite escuchar diferentes voces."
+            ],
+            [
+              "Контраст (поворот)",
+              "Sin embargo / No obstante",
+              "Проте / Тим не менш",
+              "Es gratis; sin embargo, tiene mucha publicidad."
+            ],
+            [
+              "Протиставлення",
+              "En cambio / Mientras que",
+              "Натомість / Тоді як",
+              "Mi padre lee periódicos; yo, en cambio, escucho radio."
+            ],
+            [
+              "Поступка (хоча)",
+              "Aunque (+ Ind. факт / + Subj. гіпотеза)",
+              "Хоча / Навіть якщо",
+              "Aunque tiene fallos, esta aplicación me ayuda."
+            ],
+            [
+              "Поступка (попри)",
+              "A pesar de (+ ім.) / A pesar de que (+ дієсл.)",
+              "Попри / Незважаючи на те, що",
+              "A pesar de la lluvia, la plaza estaba llena."
+            ],
+            [
+              "Наслідок",
+              "Por lo tanto / Por consiguiente / Así que",
+              "Отже / Через це / Тож",
+              "No citan fuentes; por lo tanto, no me fío."
+            ],
+            [
+              "Підсумок",
+              "En conclusión / En resumen / En definitiva",
+              "У підсумку / Підсумовуючи / Зрештою",
+              "En resumen, hace falta espíritu crítico."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Por un lado es cómodo; por otro lado exige mucha disciplina.",
+          "З одного боку, це зручно; з іншого боку, вимагає неабиякої дисципліни.",
+          "пор ун ла́до ес ко́модо пор о́тро ла́до ексі́хе му́ча діссіплі́на",
+          "poɾ un ˈlaðo es ˈkomoðo poɾ ˈotɾo ˈlaðo ekˈsixe ˈmutʃa ðisθiˈplina"
+        ],
+        [
+          "A pesar de la lluvia, el festival de cine de San Sebastián fue un éxito.",
+          "Попри дощ, кінофестиваль у Сан-Себастьяні мав величезний успіх.",
+          "а песа́р де ла лью́вйа ел фестіва́л де сі́не де сан себастйа́н фуе ун е́ксіто",
+          "a peˈsaɾ ðe la ˈʎuβja el festiˈβal de ˈθine ðe san seβasˈtjam fwe un ˈeksito"
+        ],
+        [
+          "La noticia no citaba ninguna fuente oficial; por lo tanto, decidí no compartirla.",
+          "Новина не посилалася на жодне офіційне джерело; отже, я вирішив не ділитися нею.",
+          "ла ноті́сйа но сіта́ба нінґу́на фуе́нте офісйа́л пор ло та́нто десіді́ но компарті́рла",
+          "la noˈtiθja no θiˈtaβa niŋˈɡuna ˈfwente ofiˈθjal poɾ lo ˈtanto ðeθiˈði no kompaɾˈtiɾla"
+        ],
+        [
+          "Antes leíamos la prensa en papel; hoy, en cambio, casi todos consultamos el móvil.",
+          "Раніше ми читали паперову пресу; сьогодні ж, натомість, майже всі заглядаємо в телефон.",
+          "а́нтес леі́амос ла пре́нса ен папе́л ой ен ка́мбйо ка́сі то́дос консулта́мос ел мо́біл",
+          "ˈantez leˈiamoz la ˈpɾensa em paˈpel oj eŋ ˈkambjo ˈkasi ˈtoðos konsulˈtamos el ˈmoβil"
+        ],
+        [
+          "Aunque el titular parezca sorprendente, conviene leer el reportaje completo.",
+          "Навіть якщо заголовок здається сенсаційним, варто прочитати репортаж повністю.",
+          "а́унке ел тітула́р паре́ска сорпренде́нте конбйе́не лее́р ел репорта́хе компле́то",
+          "ˈauŋke el tituˈlaɾ paˈɾeθka soɾpɾenˈdente komˈbjene leˈeɾ el repoɾˈtaxe komˈpleto"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Лексика медіа, соцмереж і сучасної культури Іспанії",
+      "notes": [
+        "Щоб обговорювати новини й культурне життя Іспанії, опануй базовий медіасловник: los medios de comunicación (засоби масової інформації), la prensa (преса), el titular (заголовок), el reportaje (репортаж), el artículo de opinión (колонка / авторська стаття) та el pódcast (подкаст — в іспанській пишеться з наголосом!).",
+        "Надзвичайно актуальна тема в сучасній Іспанії — інформаційна гігієна в соцмережах (las redes sociales): фейкові новини тут зазвичай називають los bulos (або las noticias falsas), клікбейт — el titular sensacionalista, перевірку джерел — contrastar las fuentes (звіряти джерела), а критичне мислення — el pensamiento crítico.",
+        "Іспанія має надзвичайно жваву культуру публічного обговорення: від престижного кінофестивалю в Сан-Себастьяні (Festival de San Sebastián / Zinemaldia) до радіо- і теледебатів, а також славетних дружніх дискусій за кавою чи тапас — las tertulias."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанська «tertulia» — мистецтво живої дискусії",
+        "body": "La tertulia — унікальна іспанська традиція регулярних зустрічей у кафе, на радіо чи телебаченні, де обговорюють культуру, кіно, політику й суспільство. В іспанській розмові емоційність і швидкий обмін репліками — це ознака щирого інтересу до теми, а не агресії."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Іспанське слово / вираз",
+            "Переклад",
+            "Приклад уживання"
+          ],
+          "rows": [
+            [
+              "los medios de comunicación",
+              "засоби масової інформації (медіа)",
+              "Los medios influyen en la opinión pública."
+            ],
+            [
+              "el titular / la noticia",
+              "заголовок / новина",
+              "No te quedes solo con el titular."
+            ],
+            [
+              "el bulo / la desinformación",
+              "фейк (вигадка) / дезінформація",
+              "En redes circulan muchos bulos."
+            ],
+            [
+              "contrastar las fuentes",
+              "перевіряти (звіряти) джерела",
+              "Siempre intento contrastar las fuentes."
+            ],
+            [
+              "las redes sociales / el algoritmo",
+              "соцмережі / алгоритм",
+              "El algoritmo muestra lo que genera polémica."
+            ],
+            [
+              "el pódcast / el programa en directo",
+              "подкаст / передача в прямому ефірі",
+              "Escucho un pódcast de cultura cada mañana."
+            ],
+            [
+              "la libertad de expresión",
+              "свобода слова",
+              "La libertad de expresión es fundamental."
+            ],
+            [
+              "la tertulia / el debate",
+              "дискусійний гурток / дебати",
+              "Me encantan las tertulias de cine en la radio."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En las redes sociales los bulos se difunden mucho más rápido que los datos verificados.",
+          "У соцмережах фейки поширюються значно швидше, ніж перевірені факти.",
+          "ен лас ре́дес сосйа́лес лос бу́лос се діфу́нден му́чо мас ра́підо ке лос да́тос беріфіка́дос",
+          "en laz ˈreðes soˈθjalez loz ˈβulos se ðiˈfundem ˈmutʃo maz ˈrapiðo ke loz ˈðatoz βeɾifiˈkaðos"
+        ],
+        [
+          "Antes de opinar sobre un tema complejo, prefiero contrastar varias fuentes.",
+          "Перш ніж висловлюватися про складну тему, я волію перевірити кілька джерел.",
+          "а́нтес де опіна́р со́бре ун те́ма компле́хо префйе́ро контраста́р ба́рйас фуе́нтес",
+          "ˈantez ðe opiˈnaɾ ˈsoβɾe un ˈtema komˈplexo pɾeˈfjeɾo kontɾasˈtaɾ ˈβaɾjas ˈfwentes"
+        ],
+        [
+          "Los domingos por la mañana escucho una tertulia cultural en la radio pública.",
+          "Щонеділі вранці я слухаю культурну дискусійну програму на суспільному радіо.",
+          "лос домі́нґос пор ла манья́на еску́чо у́на терту́лйа култура́л ен ла ра́дйо пу́бліка",
+          "loz ðoˈmiŋɡos poɾ la maˈɲana esˈkutʃo ˈuna teɾˈtulja kultuˈɾal en la ˈraðjo ˈpuβlika"
+        ],
+        [
+          "El algoritmo premia los titulares llamativos, además de reforzar nuestras propias ideas.",
+          "Алгоритм заохочує гучні заголовки, а крім того, підсилює наші власні переконання.",
+          "ел алґорі́тмо пре́мйа лос тітула́рес яматі́бос адема́с де рефорса́р нуе́страс про́пйас іде́ас",
+          "el alɣoˈɾitmo ˈpɾemja los tituˈlaɾez ʝamaˈtiβos aðeˈmaz ðe refoɾˈθaɾ ˈnwestɾas ˈpɾopjas iˈðeas"
         ]
       ]
     },
     {
       "kind": "dialogue",
-      "title": "Діалог: дискусія про цифрові медіа та подорожі",
+      "title": "Діалог-дискусія: соцмережі, медіа та жива культура в Сан-Себастьяні",
       "notes": [
-        "Зверни увагу, як співрозмовники балансують аргументи «за» і «проти»."
+        "Прочитай живу дискусію Марти й Олега після показу документального фільму на фестивалі в Сан-Себастьяні. Зверни увагу на контраст «Creo que + Ind.» vs «No creo que + Subj.», вирази згоди/незгоди й конектори дискурсу."
       ],
       "dialogue": [
         {
           "speaker": "Marta",
-          "target": "En mi opinión, hoy en día viajamos más rápido pero disfrutamos menos de cada lugar.",
-          "translation": "На мою думку, сьогодні ми подорожуємо швидше, але менше насолоджуємося кожним місцем.",
-          "note": "En mi opinión = висловлення думки"
+          "target": "¿Qué te ha parecido el documental? En mi opinión, hoy en día consumimos demasiada información rápida pero reflexionamos menos.",
+          "translation": "Як тобі документальний фільм? На мою думку, сьогодні ми споживаємо забагато швидкої інформації, але менше осмислюємо її.",
+          "note": "En mi opinión + Indicativo"
         },
         {
           "speaker": "Oleh",
-          "target": "Tienes razón en parte. Por un lado, las redes sociales nos inspiran; por otro lado, todos sacan la misma foto.",
-          "translation": "Ти частково маєш рацію. З одного боку, соцмережі надихають нас; з іншого — усі роблять те саме фото.",
-          "note": "por un lado... por otro lado..."
+          "target": "Tienes razón en parte. Por un lado, las redes sociales nos mantienen informados al instante; por otro lado, muchos se quedan solo con el titular.",
+          "translation": "Ти частково маєш рацію. З одного боку, соцмережі тримають нас у курсі миттєво; з іншого боку, багато хто обмежується лише заголовком.",
+          "note": "Tienes razón en parte + por un lado... por otro lado..."
         },
         {
           "speaker": "Marta",
-          "target": "Exacto. Sin embargo, a pesar de las críticas, Internet facilita muchísimo aprender idiomas y conocer cultura local.",
-          "translation": "Точно. Проте, попри критику, інтернет неймовірно полегшує вивчення мов і знайомство з місцевою культурою.",
-          "note": "sin embargo + a pesar de"
+          "target": "Exacto, y el problema son los bulos. A mi juicio, las plataformas deberían tener más responsabilidad sobre lo que recomiendan sus algoritmos.",
+          "translation": "Точно, і проблема саме у фейках. На мій погляд, платформи мали б нести більше відповідальності за те, що рекомендують їхні алгоритми.",
+          "note": "A mi juicio = на мій погляд; los bulos = фейки"
         },
         {
           "speaker": "Oleh",
-          "target": "Totalmente de acuerdo. En resumen, todo depende de cómo usemos la tecnología.",
-          "translation": "Цілком згоден. Підсумовуючи, усе залежить від того, як ми використовуємо технології.",
-          "note": "En resumen = підсумок"
+          "target": "Estoy totalmente de acuerdo contigo en eso. Además, creo que en los institutos hace falta enseñar educación mediática para contrastar las fuentes.",
+          "translation": "Я повністю з тобою згоден у цьому. Крім того, я вважаю, що у школах потрібно викладати медіаграмотність, щоб перевіряти джерела.",
+          "note": "Además + creo que + Indicativo (hace falta)"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sin embargo, no creo que la solución sea prohibir las redes a los jóvenes, porque eso suele generar el efecto contrario.",
+          "translation": "Проте я не думаю, що рішенням є заборонити соцмережі молоді, бо це зазвичай дає протилежний ефект.",
+          "note": "Sin embargo + no creo que + Subjuntivo (sea)"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Bueno, yo estoy en contra de la prohibición total, pero sí a favor de poner límites de edad claros. Antes la prensa tenía editores; ahora, en cambio, cualquiera puede viralizar una mentira.",
+          "translation": "Ну, я проти повної заборони, але за чіткі вікові обмеження. Раніше в пресі були редактори; зараз же, натомість, будь-хто може зробити брехню вірусною.",
+          "note": "estar en contra de / a favor de + en cambio (протиставлення)"
+        },
+        {
+          "speaker": "Marta",
+          "target": "A pesar de todas esas críticas, Internet también ha democratizado la cultura: mira cuántos pódcasts excelentes y festivales independientes existen hoy.",
+          "translation": "Попри всю цю критику, інтернет також демократизував культуру: поглянь, скільки чудових подкастів і незалежних фестивалів існує сьогодні.",
+          "note": "A pesar de + іменник (todas esas críticas)"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Es verdad, comparto tu opinión. Aunque haya mucho ruido digital, siempre podemos elegir medios serios y tertulias de calidad.",
+          "translation": "Правда, я поділяю твою думку. Навіть попри те, що є багато цифрового шуму, ми завжди можемо обирати серйозні медіа й якісні дискусії.",
+          "note": "Aunque + Subjuntivo (haya) + tertulias"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Por lo tanto, todo depende del espíritu crítico de cada persona. En resumen, la tecnología no es ni buena ni mala por sí sola.",
+          "translation": "Отже, усе залежить від критичного мислення кожної людини. Підсумовуючи, технологія сама по собі не є ні доброю, ні поганою.",
+          "note": "Por lo tanto (наслідок) + En resumen (підсумок)"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Аргументована дискусія, зв’язки sin embargo / a pesar de та обговорення медіа",
+        "altText": "Ілюстрація жвавої дискусії друзів за столиком кав’ярні"
+      }
     }
   ],
   "practice": {
     "words": [
       "en mi opinión",
+      "a mi juicio",
       "desde mi punto de vista",
+      "me parece que",
+      "no creo que",
+      "estoy a favor de",
+      "estoy en contra de",
+      "tienes razón en parte",
       "por un lado",
       "por otro lado",
       "sin embargo",
-      "a pesar de",
+      "en cambio",
       "además",
-      "en resumen",
-      "estoy de acuerdo",
-      "tienes razón"
+      "por lo tanto",
+      "a pesar de",
+      "los bulos",
+      "contrastar las fuentes"
     ],
     "gaps": [
       {
-        "prompt": "___ mi punto de vista, leer prensa en español ayuda muchísimo.",
+        "prompt": "___ mi punto de vista, leer prensa en español mejora mucho el vocabulario.",
         "solution": "Desde"
       },
       {
-        "prompt": "El curso es intenso; sin ___, es muy divertido. (проте)",
+        "prompt": "El debate fue intenso; sin ___, todos mantuvieron el respeto. (проте)",
         "solution": "embargo"
       },
       {
-        "prompt": "Por un lado es barato; por otro ___, está lejos del centro.",
-        "solution": "lado"
+        "prompt": "No creo que esa noticia ___ verdadera; no cita ninguna fuente. (ser — Subjuntivo)",
+        "solution": "sea"
       },
       {
-        "prompt": "A ___ del tráfico, llegamos a tiempo al cine. (попри)",
+        "prompt": "A ___ de la lluvia, asistieron miles de personas al festival. (попри)",
         "solution": "pesar"
       },
       {
-        "prompt": "Estoy totalmente de ___ contigo. (згоден)",
-        "solution": "acuerdo"
+        "prompt": "Estoy totalmente a ___ de proteger la libertad de expresión. (за)",
+        "solution": "favor"
       },
       {
-        "prompt": "En ___, aprender un idioma abre muchas puertas. (підсумовуючи)",
-        "solution": "resumen"
+        "prompt": "Mi hermano prefiere la televisión; yo, en ___, escucho pódcasts. (натомість)",
+        "solution": "cambio"
+      },
+      {
+        "prompt": "No hemos verificado los datos; por lo ___, no publicaremos el artículo hoy. (отже)",
+        "solution": "tanto"
+      },
+      {
+        "prompt": "Antes de compartir una noticia, conviene ___ las fuentes. (перевірити)",
+        "solution": "contrastar"
       }
     ],
     "translations": [
       {
-        "prompt": "На мою думку, це чудова ідея.",
-        "solution": "En mi opinión, es una gran idea."
+        "prompt": "На мій погляд, це дуже актуальна тема.",
+        "solution": "A mi juicio, es un tema muy actual."
       },
       {
-        "prompt": "Я повністю з тобою згоден.",
-        "solution": "Estoy totalmente de acuerdo contigo."
+        "prompt": "Я не думаю, що це буде легко.",
+        "solution": "No creo que sea fácil."
       },
       {
-        "prompt": "Попри дощ, ми пішли гуляти.",
-        "solution": "A pesar de la lluvia, salimos a pasear."
+        "prompt": "Я частково з тобою згоден, проте бачу це інакше.",
+        "solution": "Estoy de acuerdo contigo en parte; sin embargo, no lo veo así."
       },
       {
-        "prompt": "З одного боку це складно, проте дуже цікаво.",
-        "solution": "Por un lado es difícil; sin embargo, es muy interesante."
+        "prompt": "Я за розвиток незалежних медіа.",
+        "solution": "Estoy a favor del desarrollo de los medios independientes."
       },
       {
-        "prompt": "Підсумовуючи, практика щодня працює найкраще.",
-        "solution": "En resumen, practicar cada día funciona mejor."
+        "prompt": "Попри критику, фільм отримав нагороду на фестивалі.",
+        "solution": "A pesar de las críticas, la película ganó un premio en el festival."
+      },
+      {
+        "prompt": "З одного боку соцмережі корисні, з іншого боку в них багато фейків.",
+        "solution": "Por un lado las redes sociales son útiles; por otro lado hay muchos bulos."
+      },
+      {
+        "prompt": "Крім того, важливо завжди перевіряти джерела.",
+        "solution": "Además, es importante contrastar siempre las fuentes."
+      },
+      {
+        "prompt": "Отже, критичне мислення необхідне кожному.",
+        "solution": "Por lo tanto, el pensamiento crítico es necesario para todos."
       }
     ]
   },
   "reviewLists": [
     {
-      "title": "Арсенал аргументації B1",
+      "title": "Арсенал аргументації та конекторів B1",
       "items": [
         {
-          "term": "En mi opinión / Desde mi punto de vista",
-          "meaning": "На мою думку / З моєї точки зору"
+          "term": "Creo / Me parece / Opino que + Indicativo",
+          "meaning": "Я вважаю / Мені здається, що... (ствердження)"
+        },
+        {
+          "term": "No creo / No me parece que + Subjuntivo",
+          "meaning": "Я не вважаю / Мені не здається, що... (заперечення)"
+        },
+        {
+          "term": "A mi juicio / Desde mi punto de vista",
+          "meaning": "На мій погляд / З моєї точки зору (+ Indicativo)"
+        },
+        {
+          "term": "Estoy a favor de... / Estoy en contra de...",
+          "meaning": "Я за... / Я проти..."
+        },
+        {
+          "term": "Estoy de acuerdo contigo en parte",
+          "meaning": "Я частково з тобою згоден"
+        },
+        {
+          "term": "No lo veo así / Discrepo un poco",
+          "meaning": "Я бачу це інакше / Трохи не погоджуюся"
         },
         {
           "term": "Por un lado... por otro lado...",
           "meaning": "З одного боку... з іншого боку..."
         },
         {
-          "term": "Sin embargo / A pesar de",
-          "meaning": "Проте / Попри"
+          "term": "Además / Asimismo",
+          "meaning": "Крім того / Також (додавання аргументу)"
         },
         {
-          "term": "Estoy de acuerdo / Tienes razón",
-          "meaning": "Я згоден / Ти маєш рацію"
+          "term": "Sin embargo / No obstante",
+          "meaning": "Проте / Тим не менш (контраст)"
         },
         {
-          "term": "En conclusión / En resumen",
-          "meaning": "У підсумку / Підсумовуючи"
+          "term": "En cambio",
+          "meaning": "Натомість / У той час як (протиставлення)"
+        },
+        {
+          "term": "Aunque (+ Ind. / + Subj.)",
+          "meaning": "Хоча (факт) / Навіть якщо (гіпотеза)"
+        },
+        {
+          "term": "A pesar de (+ ім.) / A pesar de que (+ дієсл.)",
+          "meaning": "Попри / Незважаючи на те, що"
+        },
+        {
+          "term": "Por lo tanto / En conclusión / En resumen",
+          "meaning": "Отже / У підсумку / Підсумовуючи"
+        }
+      ]
+    },
+    {
+      "title": "Словник медіа, соцмереж і сучасної культури",
+      "items": [
+        {
+          "term": "los medios de comunicación",
+          "meaning": "засоби масової інформації"
+        },
+        {
+          "term": "el titular / el reportaje",
+          "meaning": "заголовок / репортаж"
+        },
+        {
+          "term": "el bulo / la desinformación",
+          "meaning": "фейк / дезінформація"
+        },
+        {
+          "term": "contrastar las fuentes",
+          "meaning": "перевіряти (звіряти) джерела"
+        },
+        {
+          "term": "las redes sociales / el algoritmo",
+          "meaning": "соціальні мережі / алгоритм"
+        },
+        {
+          "term": "el artículo de opinión",
+          "meaning": "авторська колонка / аналітична стаття"
+        },
+        {
+          "term": "la libertad de expresión",
+          "meaning": "свобода слова"
+        },
+        {
+          "term": "la tertulia",
+          "meaning": "жива іспанська дискусія в кафе, на радіо чи ТБ"
         }
       ]
     }
   ],
   "questions": [
     {
-      "prompt": "Який конектор вводить контраст («проте / однак»)?",
+      "prompt": "Обери правильну форму після «No creo que...» (tener):",
       "options": [
-        "Además",
+        "tienen razón",
+        "tengan razón",
+        "tenían razón",
+        "tendrán razón"
+      ],
+      "answer": 1,
+      "why": "Заперечення думки (no creo que) завжди вимагає Subjuntivo: tengan."
+    },
+    {
+      "prompt": "Який конектор найкраще протиставляє дві різні звички («Раніше читали паперові газети; сьогодні, ___, читають зі смартфона»)?",
+      "options": [
+        "por lo tanto",
+        "además",
+        "en cambio",
+        "en resumen"
+      ],
+      "answer": 2,
+      "why": "En cambio («натомість») служить для прямого зіставлення й протиставлення двох явищ або груп."
+    },
+    {
+      "prompt": "Обери граматично правильне речення з «a pesar de»:",
+      "options": [
+        "A pesar de las dificultades, el proyecto salió adelante.",
+        "A pesar de que las dificultades, el proyecto salió adelante.",
+        "A pesar las dificultades, el proyecto salió adelante.",
+        "A pesar por las dificultades, el proyecto salió adelante."
+      ],
+      "answer": 0,
+      "why": "Перед іменником ставиться саме «a pesar de» без que (a pesar de las dificultades)."
+    },
+    {
+      "prompt": "Який конектор вводить логічний наслідок («отже / тому»)?",
+      "options": [
         "Sin embargo",
-        "En resumen",
-        "Por ejemplo"
+        "Aunque",
+        "En cambio",
+        "Por lo tanto"
       ],
-      "answer": 1,
-      "why": "Sin embargo протиставляє дві думки."
+      "answer": 3,
+      "why": "Por lo tanto («отже, через це») поєднує аргумент із його логічним наслідком."
     },
     {
-      "prompt": "Доповни: «A ___ de las dificultades, seguimos adelante»:",
-      "options": [
-        "lado",
-        "pesar",
-        "embargo",
-        "opinión"
-      ],
-      "answer": 1,
-      "why": "Сталий вираз поступки — a pesar de («попри»)."
-    },
-    {
-      "prompt": "Як ввічливо сказати «Я частково з тобою згоден»?",
+      "prompt": "Як іспанською ввічливо сказати «Я частково з тобою згоден»?",
       "options": [
         "Estoy de acuerdo contigo en parte.",
-        "Soy acuerdo contigo.",
-        "Tengo acuerdo.",
-        "Voy de acuerdo."
+        "Soy de acuerdo contigo en parte.",
+        "Tengo acuerdo contigo en parte.",
+        "Voy de acuerdo contigo en parte."
       ],
       "answer": 0,
-      "why": "Згода завжди передається конструкцією estar de acuerdo."
+      "why": "Згода завжди утворюється з дієсловом estar: estar de acuerdo."
     },
     {
-      "prompt": "Яка фраза підсумовує аргументацію?",
+      "prompt": "Що означає слово «un bulo» у контексті медіа та соцмереж?",
       "options": [
-        "Por un lado",
-        "En conclusión",
-        "Sin embargo",
-        "Además"
+        "Аналітичний репортаж",
+        "Фейкова новина, неправдива чутка",
+        "Прямий ефір на телебаченні",
+        "Офіційне джерело інформації"
       ],
       "answer": 1,
-      "why": "En conclusión або En resumen вводять фінальний висновок."
+      "why": "В Іспанії фейкові новини в медіа й соцмережах найчастіше називають los bulos."
     },
     {
-      "prompt": "Доповни пару: «Por un lado... ___ ...»:",
+      "prompt": "Обери правильний варіант після ствердного «Me parece que...» (ser):",
       "options": [
-        "por otro lado",
-        "a pesar de",
-        "en mi opinión",
-        "porque"
+        "sea una buena idea",
+        "fuera una buena idea",
+        "es una buena idea",
+        "fuese una buena idea"
+      ],
+      "answer": 2,
+      "why": "Ствердна конструкція думки (me parece que) вимагає Indicativo: es."
+    },
+    {
+      "prompt": "Доповни вираз позиції в дебатах: «Estoy ___ de prohibir la publicidad engañosa» («Я за...»):",
+      "options": [
+        "en contra",
+        "en parte",
+        "en resumen",
+        "a favor"
+      ],
+      "answer": 3,
+      "why": "Estar a favor de означає «бути за», а estar en contra de — «бути проти»."
+    },
+    {
+      "prompt": "Що означає вираз «contrastar las fuentes»?",
+      "options": [
+        "Перевіряти й звіряти інформацію в різних джерелах",
+        "Видаляти акаунти в соціальних мережах",
+        "Писати гучні заголовки для новин",
+        "Коментувати відео в прямому ефірі"
       ],
       "answer": 0,
-      "why": "Симетрична пара для зважування аргументів: por un lado... por otro lado..."
+      "why": "Contrastar las fuentes — ключовий журналістський вираз, що означає перевірку фактів у кількох джерелах."
     },
     {
-      "prompt": "Обери правильну форму після «No creo que...» (ser):",
+      "prompt": "Обери речення, де «aunque» передає гіпотезу на майбутнє («навіть якщо завтра піде дощ»):",
       "options": [
-        "es fácil",
-        "sea fácil",
-        "era fácil",
-        "será fácil"
+        "Aunque llovió ayer, salimos.",
+        "Aunque llueva mañana, iremos al cine.",
+        "Aunque llueve ahora, salimos.",
+        "Aunque llovía mucho, salimos."
       ],
       "answer": 1,
-      "why": "Заперечення думки (no creo que) вимагає Subjuntivo: sea."
+      "why": "Коли aunque позначає невідому майбутню умову («навіть якщо»), вживається Subjuntivo: aunque llueva."
     }
   ],
   "mission": {
-    "title": "Коротке есе: плюси й мінуси віддаленої роботи",
-    "prompt": "Напиши структуровану думку (6–7 речень) про віддалену роботу або вивчення мов онлайн: почни з «En mi opinión», наведи аргументи «por un lado / por otro lado», додай контраст «sin embargo» і заверши висновком «en resumen».",
+    "title": "Міні-есе для дебатів: соцмережі — користь чи інформаційний шум?",
+    "prompt": "Напиши структурований текст для дебатів (7–8 речень) іспанською про роль соцмереж або штучного інтелекту в сучасних медіа: сформулюй тезу (A mi juicio / Creo que), наведи аргументи «за» і «проти» (por un lado... por otro lado..., estoy a favor/en contra), використай заперечення думки з Subjuntivo (No creo que...) і зроби чіткий висновок (Por lo tanto / En resumen).",
     "criteria": [
-      "Використано щонайменше 4 конектори аргументації з уроку.",
-      "Речення зв’язні й містять чіткий фінальний висновок."
+      "Правильно використано щонайменше 1 ствердну конструкцію думки з Indicativo та 1 заперечну з Subjuntivo (No creo que / No me parece que).",
+      "Ужито мінімум 4 різні конектори дискурсу (наприклад: por un lado / por otro lado, además, sin embargo, en cambio, a pesar de, por lo tanto, en resumen).",
+      "Використано щонайменше 3 медіатерміни з уроку (medios de comunicación, titular, bulos, algoritmo, contrastar las fuentes, redes sociales)."
     ]
-  }
+  },
+  "heroImage": "/images/cities/san-sebastian.webp"
 }

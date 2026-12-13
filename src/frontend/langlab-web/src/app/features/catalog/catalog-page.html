@@ -19,6 +19,12 @@
               {{ 'catalog.modulesCount' | t: { count: totalModules() } }} · {{ 'catalog.lessonsCount' | t: { count: totalLessons() } }}
             </ll-badge>
           }
+          @for (goalId of userGoals(); track goalId) {
+            <ll-badge tone="success">
+              <ll-icon name="target" [size]="11" />
+              <span>{{ goalLabelKey(goalId) | t }}</span>
+            </ll-badge>
+          }
         </div>
 
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">

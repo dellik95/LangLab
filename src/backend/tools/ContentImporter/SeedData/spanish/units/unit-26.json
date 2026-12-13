@@ -4,11 +4,19 @@
   "image": "cities/alcala.webp",
   "title": "Школа в Іспанії",
   "intro": "З’ясуй, як називаються етапи навчання, приміщення й предмети. Наприкінці ти зможеш запитати про розклад і домовитися про зустріч із класним керівником.",
+  "objectives": [
+    "Орієнтуватися в етапах іспанської шкільної системи (Infantil, Primaria, ESO, Bachillerato, FP) та значеннях слова curso.",
+    "Називати шкільних працівників, приміщення й уникати «фальшивих друзів перекладача» (colegio, instituto, notas).",
+    "Читати шкільний розклад, чітко розрізняючи конкретний день (el martes) і регулярність (los lunes).",
+    "Домовлятися про зустріч із класним керівником (tutor/tutora) та ставити практичні запитання в секретаріаті."
+  ],
   "blocks": [
     {
       "title": "Від початкової школи до старших класів",
       "notes": [
-        "Primaria зазвичай охоплює шість навчальних років, приблизно з 6 до 12 років. Далі йде чотирирічна ESO, зазвичай з 12 до 16. Bachillerato — дворічний етап після обов’язкової середньої освіти. Слово curso може означати навчальний рік, клас або курс."
+        "Іспанська шкільна система має чіткі вікові сходинки. До 6 років діти відвідують Educación Infantil (дитячий садок / підготовка, необов’язкова, але майже всі діти ходять із 3 років). Обов’язкова освіта починається з 6 років: шість класів початкової школи — Educación Primaria (6–12 років), а далі чотири роки обов’язкової середньої школи — ESO (Educación Secundaria Obligatoria, 12–16 років).",
+        "Після 16 років підлітки обирають між дворічним Bachillerato (старша школа, що готує до вступу в університет) або професійною освітою FP (Formación Profesional). Назви класів звучать так: «primero de primaria» (1-й клас початкової школи), «segundo de la ESO» (2-й рік середньої школи).",
+        "Україномовним особливо важливо уникати двох «фальшивих друзів перекладача»: el colegio в Іспанії — це звичайна початкова (або повна приватна) школа, а НЕ коледж після 9-го класу; а el instituto — це державна середня школа (ESO + Bachillerato), а НЕ університет чи інститут! Багатозначне слово curso може означати навчальний рік («este curso»), клас («¿en qué curso está?») або окремий навчальний курс."
       ],
       "examples": [
         [
@@ -87,7 +95,9 @@
     {
       "title": "Люди й місця",
       "notes": [
-        "Tutor або tutora у шкільному контексті — педагог, який супроводжує учнів класу. Secretaría допомагає з документами. Для запитання про місце конкретного кабінету вживай dónde está."
+        "У шкільному житті головна контактна особа для батьків — це el tutor або la tutora (класний керівник / керівниця), з яким обговорюють успішність, адаптацію та оцінки дитини. За довідками, зарахуванням і документами звертаються до la secretaría (канцелярія / секретаріат).",
+        "Серед приміщень найчастіше звучать el aula або la clase (кабінет / клас; зверни увагу: el aula — жіночого роду, тому «un aula grande», «las aulas»), el patio (шкільне подвір’я, де діти гуляють на перерві — el recreo), el comedor (їдальня, де багато учнів залишаються на гарячий обід) та la biblioteca.",
+        "Щоб запитати про розташування конкретного кабінету чи приміщення, пам’ятай правило з попереднього уроку: для відомого об’єкта вживаємо estar («¿Dónde está la secretaría?», «¿Dónde está la biblioteca?»), а для запитання про наявність — hay («¿Hay comedor en este colegio?»)."
       ],
       "examples": [
         [
@@ -120,12 +130,55 @@
           "до́нде еста́ ла біблйоте́ка",
           "ˈdonde esˈta la bibljoˈteka"
         ]
-      ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанське слово",
+            "Не плутай із…",
+            "Справжнє значення в Іспанії"
+          ],
+          "rows": [
+            [
+              "el colegio",
+              "коледж (технікум)",
+              "школа (найчастіше Infantil + Primaria)"
+            ],
+            [
+              "el instituto",
+              "інститут / виш",
+              "середня школа (ESO + Bachillerato)"
+            ],
+            [
+              "las notas",
+              "лише музичні ноти",
+              "шкільні оцінки (від 0 до 10)"
+            ],
+            [
+              "la asignatura",
+              "підпис (англійське signature)",
+              "шкільний предмет (історія, математика)"
+            ],
+            [
+              "el curso",
+              "лише тренінг",
+              "навчальний рік, клас або курс"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Оцінки в Іспанії (las notas) — від 0 до 10!",
+        "body": "В іспанських школах діє 10-бальна шкала оцінювання: 5 і вище — це aprobado (зараховано), 9–10 — sobresaliente (відмінно), а нижче 5 — suspenso (незадовільно)."
+      }
     },
     {
       "title": "Як прочитати розклад",
       "notes": [
-        "Предмет називають після tener або tener clase de. Початок уроку вводь прийменником a. Артикль los перед днем тижня означає регулярність, el — конкретний день."
+        "Щоб назвати предмет у розкладі, вживаємо дієслово tener (або tener clase de) БЕЗ артикля перед назвою предмета: «Tengo clase de inglés», «Hoy tenemos matemáticas y educación física». Наявність предмета в певний день також часто передають через hay: «Los lunes hay música».",
+        "Зверни особливу увагу на артикль перед днями тижня — це класична помилка україномовних! В іспанській ми НЕ ставимо прийменник en (*en lunes — помилка), а використовуємо означений артикль: в однині «el lunes / el martes» означає «цього конкретного понеділка / вівторка», а в множині «los lunes / los martes» — «щопонеділка / щовівторка» (регулярний розклад).",
+        "Початок і кінець уроку чи перерви вводь прийменником a: «El recreo empieza a las once», «Las clases terminan a las dos». Назви днів тижня з lunes по viernes у множині не змінюють закінчення (el lunes → los lunes), змінюється лише артикль; а sábado і domingo додають -s (los sábados, los domingos)."
       ],
       "examples": [
         [
@@ -152,12 +205,82 @@
           "тра́е ел куаде́рно",
           "ˈtɾae el kwaˈdeɾno"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція часу",
+            "Значення",
+            "Приклад зі шкільного розкладу"
+          ],
+          "rows": [
+            [
+              "el + день тижня",
+              "конкретного дня (одноразово)",
+              "¿Puede venir el martes a las cuatro?"
+            ],
+            [
+              "los + день тижня",
+              "регулярно (щопонеділка тощо)",
+              "Los lunes tenemos música y los viernes deporte."
+            ],
+            [
+              "a la una / a las + година",
+              "точний час початку або кінця",
+              "El recreo empieza a las once."
+            ],
+            [
+              "antes de / después de",
+              "до / після уроку чи перерви",
+              "Hablamos después de clase."
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "title": "Практичні фрази для батьків і школярів",
+      "notes": [
+        "У реальному житті в Іспанії батькам та учням щодня потрібні кілька дуже конкретних слів: los deberes (домашні завдання — завжди у множині!), la tutoría (індивідуальна зустріч із класним керівником), las notas (оцінки) та el horario (розклад). Зауваж, що домашнє завдання називають los deberes (або las tareas), а дієслово для запису на зустріч — pedir una tutoría.",
+        "Пам’ятай про ввічливий тон у школі: зі співробітниками секретаріату й новими вчителями починай на usted («¿Puede venir…?», «¿Cómo se pide una tutoría?»), хоча багато вчителів в Іспанії швидко пропонують перейти на «ти» («Puedes tutearme»)."
+      ],
+      "examples": [
+        [
+          "¿A qué hora terminan las clases?",
+          "О котрій закінчуються уроки?",
+          "а ке о́ра термі́нан лас кла́сес",
+          "a ke ˈoɾa teɾˈminan las ˈklases"
+        ],
+        [
+          "Mi hijo tiene muchos deberes hoy.",
+          "У мого сина сьогодні багато домашніх завдань.",
+          "мі і́хо тйе́не му́чос дебе́рес ой",
+          "mi ˈixo ˈtjene ˈmutʃos deˈbeɾes oj"
+        ],
+        [
+          "¿Cómo se pide una tutoría?",
+          "Як записатися на зустріч із класним керівником?",
+          "ко́мо се пі́де у́на туторі́а",
+          "ˈkomo se ˈpide ˈuna tutoˈɾia"
+        ],
+        [
+          "Estamos muy contentos con sus notas.",
+          "Ми дуже задоволені її (його) оцінками.",
+          "еста́мос муй конте́нтос кон сус но́тас",
+          "esˈtamos muj konˈtentos kon sus ˈnotas"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Що таке hora de tutoría в іспанській школі?",
+        "body": "У кожного класного керівника (tutor/tutora) у розкладі закладена спеціальна щотижнева година — hora de tutoría — саме для індивідуальних зустрічей із батьками. Достатньо написати через шкільний застосунок або запитати в секретаріаті: «Quería pedir una tutoría»."
+      }
     },
     {
       "title": "Зустріч із класною керівницею",
       "notes": [
-        "Прочитай діалог від імені матері та працівника школи. Потім поміняй день, час і причину зустрічі. За потреби заміни hija на hijo."
+        "Прочитай реалістичний діалог у секретаріаті школи в Алькала-де-Енарес, де мама хоче домовитися про зустріч із класною керівницею своєї доньки та уточнює час закінчення уроків.",
+        "Після читання поміняй ролі, заміни hija на hijo, el martes на el jueves і назви іншу причину зустрічі (наприклад, уточнити розклад їдальні або домашні завдання з іспанської)."
       ],
       "examples": [
         [
@@ -188,129 +311,196 @@
       "kind": "dialogue",
       "dialogue": [
         {
-          "speaker": "Tutora",
-          "target": "Quiero hablar con la tutora.",
-          "translation": "Я хочу поговорити з класною керівницею.",
-          "note": "кйе́ро абла́р кон ла туто́ра"
+          "speaker": "Madre",
+          "target": "Buenos días. Quería hablar con la tutora de tercero de primaria.",
+          "translation": "Доброго дня. Я хотіла б поговорити з класною керівницею третього класу початкової школи.",
+          "note": "буе́нос ді́ас кері́а абла́р кон ла туто́ра де терсе́ро де пріма́рйа"
+        },
+        {
+          "speaker": "Secretaría",
+          "target": "Por supuesto. ¿Es para pedir una tutoría sobre los deberes o las notas?",
+          "translation": "Звісно. Ви хочете записатися на зустріч щодо домашніх завдань чи оцінок?",
+          "note": "пор супуе́сто ес па́ра педі́р у́на туторі́а со́бре лос дебе́рес о лас но́тас"
         },
         {
           "speaker": "Madre",
-          "target": "¿Puede venir el martes?",
-          "translation": "Можете прийти у вівторок?",
-          "note": "пуе́де бені́р ел ма́ртес"
+          "target": "Mi hija es nueva en el colegio y necesita un poco de ayuda con los deberes de lengua.",
+          "translation": "Моя донька новенька в школі, і їй потрібна невелика допомога з домашніми завданнями з іспанської мови.",
+          "note": "мі і́ха ес нуе́ба ен ел коле́хйо і несесі́та ун по́ко де айу́да кон лос дебе́рес де ле́нґуа"
         },
         {
-          "speaker": "Tutora",
-          "target": "Sí, después de clase.",
-          "translation": "Так, після уроків.",
-          "note": "сі деспуе́с де кла́се"
+          "speaker": "Secretaría",
+          "target": "Muy bien. La tutora tiene hora de tutoría los martes. ¿Puede venir el martes a las cuatro?",
+          "translation": "Добре. У класної керівниці прийомні години щовівторка. Можете прийти у вівторок о четвертій?",
+          "note": "муй бйен ла туто́ра тйе́не о́ра де туторі́а лос ма́ртес пуе́де бені́р ел ма́ртес а лас куа́тро"
         },
         {
           "speaker": "Madre",
-          "target": "Mi hija necesita ayuda.",
-          "translation": "Моїй доньці потрібна допомога.",
-          "note": "мі і́ха несесі́та айу́да"
+          "target": "Sí, perfecto, justo después de clase. ¿En qué aula nos vemos?",
+          "translation": "Так, чудово, якраз після уроків. У якому кабінеті ми зустрінемося?",
+          "note": "сі перфе́кто ху́сто деспуе́с де кла́се ен ке а́ула нос бе́мос"
+        },
+        {
+          "speaker": "Secretaría",
+          "target": "En el aula doce, al lado de la biblioteca. También le doy el horario del comedor.",
+          "translation": "У дванадцятому кабінеті, поруч із бібліотекою. Також даю вам розклад їдальні.",
+          "note": "ен ел а́ула до́се ал ла́до де ла біблйоте́ка тамбйе́н ле дой ел ора́рйо дел комедо́р"
+        },
+        {
+          "speaker": "Madre",
+          "target": "Muchas gracias por su ayuda. Hasta el martes.",
+          "translation": "Дуже дякую за вашу допомогу. До вівторка.",
+          "note": "му́час ґра́сйас пор су айу́да а́ста ел ма́ртес"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Університетське місто Алькала-де-Енарес і система освіти в Іспанії",
+        "altText": "Ілюстрація світлої навчальної аудиторії з міжнародними студентами"
+      }
     }
   ],
   "questions": [
     {
-      "prompt": "Скільки навчальних років зазвичай триває primaria?",
+      "prompt": "Скільки навчальних років зазвичай триває Educación Primaria в Іспанії?",
       "options": [
         "Чотири.",
         "Шість.",
         "Два."
       ],
       "answer": 1,
-      "why": "Початкова освіта охоплює шість класів."
+      "why": "Початкова освіта (Primaria) в Іспанії охоплює шість класів — приблизно з 6 до 12 років."
     },
     {
-      "prompt": "До кого звернутися щодо успіхів класу?",
+      "prompt": "До кого в школі звернутися щодо успішності й адаптації дитини?",
       "options": [
-        "La tutora.",
-        "El comedor.",
-        "El patio."
+        "A la tutora.",
+        "Al comedor.",
+        "Al patio."
       ],
       "answer": 0,
-      "why": "Tutora — педагог, який супроводжує клас."
+      "why": "Tutora / tutor — класний керівник, який супроводжує клас і спілкується з батьками."
     },
     {
-      "prompt": "Як сказати «Щопонеділка є музика»?",
+      "prompt": "Як правильно сказати «Щопонеділка є музика»?",
       "options": [
         "El lunes hay música.",
-        "Es lunes.",
+        "En lunes hay música.",
         "Los lunes hay música."
       ],
       "answer": 2,
-      "why": "Множина los lunes позначає регулярну подію."
+      "why": "Множина означеного артикля los lunes (без прийменника en) позначає регулярну подію щотижня."
     },
     {
-      "prompt": "Де учні обідають?",
+      "prompt": "Де учні обідають у школі?",
       "options": [
         "En el comedor.",
         "En el cuaderno.",
         "En el curso."
       ],
       "answer": 0,
-      "why": "Comedor означає їдальню."
+      "why": "Comedor означає шкільну їдальню."
     },
     {
-      "prompt": "Що означає después de clase?",
+      "prompt": "Що означає вираз «después de clase»?",
       "options": [
         "До уроку.",
-        "Після уроку.",
+        "Після уроків.",
         "Під час перерви."
       ],
       "answer": 1,
-      "why": "Después de позначає пізніший момент."
+      "why": "Después de позначає час після певної події."
+    },
+    {
+      "prompt": "Як в Іспанії називають державну середню школу (ESO та Bachillerato)?",
+      "options": [
+        "La universidad.",
+        "El comedor.",
+        "El instituto."
+      ],
+      "answer": 2,
+      "why": "El instituto в Іспанії — це саме заклад середньої освіти (12–18 років), а не університет."
+    },
+    {
+      "prompt": "Що означає фраза «Mi hijo tiene muchos deberes hoy»?",
+      "options": [
+        "У мого сина сьогодні багато домашніх завдань.",
+        "У мого сина сьогодні багато перерв.",
+        "У мого сина сьогодні високі оцінки."
+      ],
+      "answer": 0,
+      "why": "Los deberes у шкільному контексті означає «домашні завдання»."
+    },
+    {
+      "prompt": "Яке речення правильно повідомляє про зустріч ОДНОГО конкретного вівторка?",
+      "options": [
+        "La tutoría es los martes a las cuatro.",
+        "La tutoría es el martes a las cuatro.",
+        "La tutoría es en martes a las cuatro."
+      ],
+      "answer": 1,
+      "why": "Означений артикль в однині (el martes) позначає конкретний день тижня без прийменника en."
     }
   ],
   "mission": {
-    "title": "Запитання в секретаріаті",
-    "prompt": "Склади діалог про нову школу. Дізнайся про клас, розклад і зустріч із класним керівником. Повтори вголос отриману інформацію.",
+    "title": "Запитання в секретаріаті школи",
+    "prompt": "Склади короткий діалог (6–8 реплік) у секретаріаті іспанської школи (colegio або instituto): уточни, у якому класі навчатиметься дитина (primero de primaria / segundo de la ESO), дізнайся про розклад предметів (los lunes…) і час перерви або їдальні, та домовся про зустріч із класним керівником (tutor/tutora) конкретного дня (el martes / el jueves).",
     "criteria": [
-      "Назви навчальних закладів та учасників шкільного життя відповідають контексту.",
-      "Три запитання дають три різні відомості."
+      "Правильно вжито назви іспанських етапів освіти, приміщень і посад (colegio/instituto, tutora, comedor, aula).",
+      "Чітко розрізнено регулярний розклад (los + день) і конкретний день зустрічі (el + день).",
+      "Використано ввічливе звертання в секретаріаті (Quería…, ¿Puede…?, ¿Dónde está…?)."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
+  "estimatedMinutes": 23,
+  "xpReward": 65,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
       "items": [
         {
-          "term": "el colegio",
-          "meaning": "школа, часто початкова"
+          "term": "el colegio / el instituto",
+          "meaning": "школа (початкова) / середня школа (ESO + Bachillerato)"
         },
         {
-          "term": "el instituto",
-          "meaning": "заклад середньої освіти"
+          "term": "Infantil → Primaria → ESO → Bachillerato",
+          "meaning": "етапи шкільної освіти в Іспанії"
         },
         {
-          "term": "primero de primaria",
-          "meaning": "перший клас початкової школи"
+          "term": "la tutora / la secretaría",
+          "meaning": "класна керівниця / канцелярія"
         },
         {
-          "term": "segundo de la ESO",
-          "meaning": "другий рік обов’язкової середньої освіти"
+          "term": "el patio / el comedor / el recreo",
+          "meaning": "подвір’я / їдальня / перерва"
         },
         {
-          "term": "el bachillerato",
-          "meaning": "старша школа перед подальшим навчанням"
+          "term": "las asignaturas / los deberes / las notas",
+          "meaning": "предмети / домашні завдання / оцінки"
         },
         {
-          "term": "la tutora",
-          "meaning": "класна керівниця"
+          "term": "Tengo clase de inglés.",
+          "meaning": "У мене урок англійської."
         },
         {
-          "term": "la secretaría",
-          "meaning": "канцелярія"
+          "term": "Los lunes hay música.",
+          "meaning": "Щопонеділка є музика."
         },
         {
-          "term": "el patio",
-          "meaning": "шкільне подвір’я"
+          "term": "El recreo empieza a las once.",
+          "meaning": "Перерва починається об одинадцятій."
+        },
+        {
+          "term": "¿A qué hora terminan las clases?",
+          "meaning": "О котрій закінчуються уроки?"
+        },
+        {
+          "term": "¿Cómo se pide una tutoría?",
+          "meaning": "Як записатися на зустріч із класним керівником?"
+        },
+        {
+          "term": "¿Puede venir el martes después de clase?",
+          "meaning": "Можете прийти у вівторок після уроків?"
         }
       ]
     }
@@ -328,7 +518,11 @@
       "el comedor",
       "¿Dónde está la biblioteca?",
       "Tengo clase de inglés.",
-      "Los lunes hay música."
+      "Los lunes hay música.",
+      "El recreo empieza a las once.",
+      "¿A qué hora terminan las clases?",
+      "Mi hijo tiene muchos deberes hoy.",
+      "¿Cómo se pide una tutoría?"
     ],
     "gaps": [
       {
@@ -350,6 +544,18 @@
       {
         "prompt": "Nos vemos ___ de clase a las cuatro. (після)",
         "solution": "después"
+      },
+      {
+        "prompt": "Mi hija tiene muchos ___ de matemáticas hoy. (домашні завдання)",
+        "solution": "deberes"
+      },
+      {
+        "prompt": "¿Puede venir ___ martes a las cuatro? (конкретного дня — артикль)",
+        "solution": "el"
+      },
+      {
+        "prompt": "El recreo ___ a las once en punto. (починається — empezar)",
+        "solution": "empieza"
       }
     ],
     "translations": [
@@ -362,21 +568,30 @@
         "solution": "el instituto"
       },
       {
-        "prompt": "перший клас початкової школи",
-        "solution": "primero de primaria"
-      },
-      {
-        "prompt": "другий рік обов’язкової середньої освіти",
-        "solution": "segundo de la ESO"
-      },
-      {
-        "prompt": "старша школа перед подальшим навчанням",
-        "solution": "el bachillerato"
-      },
-      {
         "prompt": "класна керівниця",
         "solution": "la tutora"
+      },
+      {
+        "prompt": "У мене урок англійської.",
+        "solution": "Tengo clase de inglés."
+      },
+      {
+        "prompt": "Щопонеділка є музика.",
+        "solution": "Los lunes hay música."
+      },
+      {
+        "prompt": "Перерва починається об одинадцятій.",
+        "solution": "El recreo empieza a las once."
+      },
+      {
+        "prompt": "О котрій закінчуються уроки?",
+        "solution": "¿A qué hora terminan las clases?"
+      },
+      {
+        "prompt": "У мого сина сьогодні багато домашніх завдань.",
+        "solution": "Mi hijo tiene muchos deberes hoy."
       }
     ]
-  }
+  },
+  "heroImage": "/images/cities/alcala.webp"
 }
