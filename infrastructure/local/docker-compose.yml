@@ -7,11 +7,13 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: "Developer"
-      MSSQL_SA_PASSWORD: "${LANGLAB_SQL_SA_PASSWORD:?LANGLAB_SQL_SA_PASSWORD is required (see .env.example)}"
+      MSSQL_SA_PASSWORD: "${LANGLAB_SQL_SA_PASSWORD:-LangLab_Dev_Pass123!}"
     ports:
       - "${LANGLAB_SQL_PORT:-14333}:1433"
     volumes:
       - langlab-sql-data:/var/opt/mssql
+    networks:
+      - langlab-net
     healthcheck:
       test:
         [
@@ -20,16 +22,24 @@ services:
         ]
       interval: 5s
       timeout: 5s
-      retries: 20
+      retries: 25
       start_period: 15s
 
   azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    container_name: langlab-azurite
     command: azurite-blob --blobHost 0.0.0.0 --location /data
     ports:
-      - "127.0.0.1:10000:10000"
+      - "127.0.0.1:${LANGLAB_AZURITE_PORT:-10000}:10000"
     volumes:
       - langlab-speech-blobs:/data
+    networks:
+      - langlab-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "const net=require('net');const s=net.connect(10000,'127.0.0.1',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   redis:
     image: redis:7-alpine
@@ -39,6 +49,8 @@ services:
       - "${LANGLAB_REDIS_PORT:-63799}:6379"
     volumes:
       - langlab-redis-data:/data
+    networks:
+      - langlab-net
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -51,6 +63,8 @@ services:
     ports:
       - "${LANGLAB_MAILPIT_SMTP_PORT:-1025}:1025"
       - "${LANGLAB_MAILPIT_UI_PORT:-8025}:8025"
+    networks:
+      - langlab-net
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:8025/livez"]
       interval: 5s
@@ -66,6 +80,8 @@ services:
       - "${LANGLAB_TTS_PORT:-5055}:5000"
     volumes:
       - langlab-tts-models:/data
+    networks:
+      - langlab-net
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5000/healthz')\""]
       interval: 10s
@@ -73,11 +89,230 @@ services:
       retries: 10
     restart: unless-stopped
 
+  # Pre-warms Spanish Piper TTS ONNX voice models into persistent volume
+  tts-init:
+    image: curlimages/curl:8.12.1
+    container_name: langlab-tts-init
+    depends_on:
+      tts:
+        condition: service_healthy
+    environment:
+      TTS_API_KEY: "${LANGLAB_TTS_API_KEY:-langlab-local-tts-dev-key}"
+      TTS_VOICES: "${LANGLAB_TTS_PRELOAD_VOICES:-es_ES-davefx-medium es_ES-sharvard-medium}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        for voice in $$TTS_VOICES; do
+          echo "Pre-warming Piper TTS voice model: $$voice..."
+          curl -fsS -X POST http://tts:5000/v1/audio/speech \
+            -H "Authorization: Bearer $$TTS_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"model\":\"$$voice\",\"voice\":\"$$voice\",\"input\":\"Hola\",\"response_format\":\"mp3\"}" \
+            -o /dev/null
+        done
+        echo "All Piper TTS voice models cached."
+    networks:
+      - langlab-net
+    restart: "no"
+
+  # Local LLM + Embedding model server (OpenAI-compatible /v1/chat/completions & /v1/embeddings)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: langlab-ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: "30m"
+    ports:
+      - "${LANGLAB_OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - langlab-ollama-models:/root/.ollama
+    networks:
+      - langlab-net
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  # Automatically pulls local AI chat model + embedding model into persistent volume
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: langlab-ollama-init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: "http://ollama:11434"
+      CHAT_MODEL: "${LANGLAB_OLLAMA_CHAT_MODEL:-hf.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M}"
+      EMBED_MODEL: "${LANGLAB_OLLAMA_EMBEDDING_MODEL:-hf.co/nomic-ai/nomic-embed-text-v1.5-GGUF:Q4_K_M}"
+      NUM_THREAD: "${LANGLAB_OLLAMA_NUM_THREAD:-6}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        echo "Pulling local AI chat model: $$CHAT_MODEL..."
+        ollama pull "$$CHAT_MODEL"
+        printf "FROM %s\nPARAMETER num_thread %s\n" "$$CHAT_MODEL" "$$NUM_THREAD" > /tmp/Modelfile.chat
+        ollama create langlab-chat -f /tmp/Modelfile.chat
+        echo "Pulling local embedding model: $$EMBED_MODEL..."
+        ollama pull "$$EMBED_MODEL"
+        printf "FROM %s\nPARAMETER num_thread %s\n" "$$EMBED_MODEL" "$$NUM_THREAD" > /tmp/Modelfile.embed
+        ollama create langlab-embed -f /tmp/Modelfile.embed
+        echo "All local Ollama models ready:"
+        ollama list
+    networks:
+      - langlab-net
+    restart: "no"
+
+  # Full containerized stack services (start with: docker compose --profile full up -d --build)
+  migrator:
+    profiles: ["full"]
+    build:
+      context: ../..
+      dockerfile: infrastructure/local/Dockerfile.tools
+      target: migrator
+    image: langlab-local-migrator:latest
+    container_name: langlab-migrator
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=LangLab;User Id=sa;Password=${LANGLAB_SQL_SA_PASSWORD:-LangLab_Dev_Pass123!};TrustServerCertificate=True;Encrypt=False;"
+      BootstrapAdmin__Email: "${BootstrapAdmin__Email:-admin@langlab.local}"
+      BootstrapAdmin__Password: "${BootstrapAdmin__Password:-Admin_Dev_Pass123!}"
+      BootstrapAdmin__DisplayName: "${BootstrapAdmin__DisplayName:-LangLab Administrator}"
+    networks:
+      - langlab-net
+    restart: "no"
+
+  content-importer:
+    profiles: ["full"]
+    build:
+      context: ../..
+      dockerfile: infrastructure/local/Dockerfile.tools
+      target: importer
+    image: langlab-local-importer:latest
+    container_name: langlab-content-importer
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=LangLab;User Id=sa;Password=${LANGLAB_SQL_SA_PASSWORD:-LangLab_Dev_Pass123!};TrustServerCertificate=True;Encrypt=False;"
+    networks:
+      - langlab-net
+    restart: "no"
+
+  app:
+    profiles: ["full"]
+    build:
+      context: ../..
+      dockerfile: src/backend/LangLab.Api/Dockerfile
+    image: langlab-local-app:latest
+    container_name: langlab-app
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      azurite:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+      tts-init:
+        condition: service_completed_successfully
+      ollama-init:
+        condition: service_completed_successfully
+      content-importer:
+        condition: service_completed_successfully
+    ports:
+      - "${LANGLAB_API_PORT:-5080}:8080"
+    secrets:
+      - Oidc__Google__ClientId
+      - Oidc__Google__ClientSecret
+      - Translation__Google__Project
+      - Translation__Google__ServiceAccountJson
+      - Billing__Stripe__SecretKey
+      - Billing__Stripe__WebhookSecret
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=LangLab;User Id=sa;Password=${LANGLAB_SQL_SA_PASSWORD:-LangLab_Dev_Pass123!};TrustServerCertificate=True;Encrypt=False;"
+      ConnectionStrings__Redis: "redis:6379"
+      ConnectionStrings__SpeechBlobs: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+      Smtp__Host: "mailpit"
+      Smtp__Port: "1025"
+      Smtp__FromEmail: "${Smtp__FromEmail:-no-reply@langlab.local}"
+      Smtp__FromName: "${Smtp__FromName:-LangLab Local}"
+      Smtp__UseSsl: "false"
+      Jwt__Issuer: "${Jwt__Issuer:-https://api.langlab.local}"
+      Jwt__Audience: "${Jwt__Audience:-langlab-web}"
+      Jwt__SigningKey: "${Jwt__SigningKey:-LangLab_Local_Development_Signing_Key_Must_Be_At_Least_32_Bytes_Long!}"
+      Jwt__AccessTokenMinutes: "${Jwt__AccessTokenMinutes:-15}"
+      Jwt__RefreshTokenDays: "${Jwt__RefreshTokenDays:-14}"
+      PublicApp__BaseUrl: "http://localhost:${LANGLAB_API_PORT:-5080}"
+      # Local Neural TTS (Piper + Azurite audio blob cache)
+      Speech__Provider: "${Speech__Provider:-OpenAiCompatible}"
+      Speech__Endpoint: "http://tts:5000/v1/audio/speech"
+      Speech__ApiKey: "${LANGLAB_TTS_API_KEY:-langlab-local-tts-dev-key}"
+      Speech__DefaultSpanishVoice: "${Speech__DefaultSpanishVoice:-es_ES-davefx-medium}"
+      Speech__PublicBlobBaseUrl: "http://127.0.0.1:${LANGLAB_AZURITE_PORT:-10000}"
+      # Local AI Chat LLM + Decoupled Embedding Provider + VectorStore (Microsoft.Extensions.VectorData)
+      Ai__Provider: "${LANGLAB_AI_PROVIDER:-OpenAiCompatible}"
+      Ai__MinTimeoutSeconds: "${LANGLAB_AI_MIN_TIMEOUT_SECONDS:-120}"
+      Ai__OpenAiCompatible__Endpoint: "http://ollama:11434/v1"
+      Ai__OpenAiCompatible__Model: "langlab-chat"
+      Ai__OpenAiCompatible__ApiKey: "ollama"
+      Ai__Embeddings__Provider: "${LANGLAB_EMBEDDINGS_PROVIDER:-OpenAiCompatible}"
+      Ai__Embeddings__Endpoint: "http://ollama:11434/v1"
+      Ai__Embeddings__Model: "langlab-embed"
+      Ai__Embeddings__ApiKey: "ollama"
+      Ai__Embeddings__Dimensions: "${LANGLAB_EMBEDDING_DIMENSIONS:-768}"
+      Knowledge__Provider: "${LANGLAB_VECTOR_STORE_PROVIDER:-InMemory}"
+      Knowledge__CollectionName: "knowledge"
+      # External Billing provider (auto-activates Stripe when /run/secrets/Billing__Stripe__SecretKey is non-empty; otherwise safely disabled)
+      Billing__Provider: "${Billing__Provider:-Stripe}"
+    networks:
+      - langlab-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health/live HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+
+secrets:
+  Oidc__Google__ClientId:
+    file: ./secrets/Oidc__Google__ClientId
+  Oidc__Google__ClientSecret:
+    file: ./secrets/Oidc__Google__ClientSecret
+  Translation__Google__Project:
+    file: ./secrets/Translation__Google__Project
+  Translation__Google__ServiceAccountJson:
+    file: ./secrets/Translation__Google__ServiceAccountJson
+  Billing__Stripe__SecretKey:
+    file: ./secrets/Billing__Stripe__SecretKey
+  Billing__Stripe__WebhookSecret:
+    file: ./secrets/Billing__Stripe__WebhookSecret
+
+networks:
+  langlab-net:
+    name: langlab-local-net
+
 volumes:
   langlab-speech-blobs:
+    name: langlab-speech-blobs
   langlab-sql-data:
     name: langlab-sql-data
   langlab-redis-data:
     name: langlab-redis-data
   langlab-tts-models:
     name: langlab-tts-models
+  langlab-ollama-models:
+    name: langlab-ollama-models

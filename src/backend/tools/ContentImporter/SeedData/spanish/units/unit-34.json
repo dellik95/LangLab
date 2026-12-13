@@ -4,11 +4,21 @@
   "image": "cities/huesca.webp",
   "title": "Місто чи село?",
   "intro": "Порівняй два місця для життя за транспортом, послугами, тишею і відстанню. Навчися обґрунтовувати особистий вибір.",
+  "objectives": [
+    "Описувати місце життя, район і доступну інфраструктуру (ciudad, pueblo, campo, barrio, afueras).",
+    "Будувати всі типи порівнянь (más/menos... que, tan... como, tanto/-a/-os/-as... como) та неправильні форми (mejor, peor, mayor, menor).",
+    "Повідомляти про відстань і тривалість дороги конструкцією «tardar + час + en + інфінітив».",
+    "Аргументувати власний вибір житла, зважуючи плюси й мінуси через porque, pero, aunque й además."
+  ],
+  "estimatedMinutes": 24,
+  "xpReward": 65,
   "blocks": [
     {
       "title": "Місце, район і послуги",
       "notes": [
-        "Ciudad означає місто, pueblo — село або невелике містечко, campo — сільська місцевість чи поле. Barrio — частина населеного пункту. Щоб сказати, які послуги доступні поблизу, вживай hay."
+        "Щоб точно описати місце проживання, розрізняй чотири базові поняття: «la ciudad» (місто), «el pueblo» (невелике містечко або село — в Іспанії це часто затишне містечко з головною площею, аптекою та барами), «el campo» (сільська місцевість, природа, поле за межами забудови) і «las afueras» (передмістя, околиці).",
+        "Усередині міста чи містечка виділяють «el centro» (центр) і «el barrio» (район, квартал). Для опису інфраструктури в районі вживай «hay» + об’єкти без артикля або з неозначеним артиклем: «En mi barrio hay un mercado, colegios y zonas verdes».",
+        "Зверни увагу на типові прикметники, які характеризують житло й район: «tranquilo / ruidoso» (тихий / галасливий), «bien comunicado / mal comunicado» (зі зручним / незручним транспортним сполученням), «céntrico» (центральний), «seguro» (безпечний), «luminoso» (світлий)."
       ],
       "examples": [
         [
@@ -76,7 +86,9 @@
     {
       "title": "Порівнюємо умови",
       "notes": [
-        "Для прикметника використовуй más/menos + прикметник + que. Для однакової ознаки — tan + прикметник + como. Для однакової кількості — tanto/tanta/tantos/tantas + іменник + como. Прикметник узгоджується з тим, що описуєш."
+        "Для порівняння переваги чи меншої міри використовуй «más / menos + прикметник / прислівник / іменник + que»: «Mi calle es más tranquila que la avenida», «Aquí hay menos tráfico que allí». Прикметник завжди узгоджується з тим предметом, який ми описуємо.",
+        "Для рівності є чіткий поділ між якістю й кількістю. Перед прикметником або прислівником стоїть незмінне «tan... como»: «Es tan verde como mi pueblo». Перед іменником ставимо узгоджуване «tanto / tanta / tantos / tantas... como»: «No hay tanto ruido como antes», «No hay tantas tiendas como antes».",
+        "Чотири популярні прикметники мають особливі форми вищого ступеня, які НЕ вживаються зі словом «más»: «bueno → mejor» (кращий), «malo → peor» (гірший), «grande → mayor» (старший за віком або більший за значенням; для фізичного розміру житла кажуть «más grande»), «pequeño → menor» (молодший; для розміру — «más pequeño»)."
       ],
       "examples": [
         [
@@ -103,12 +115,50 @@
           "но ай та́нтас тйе́ндас ко́мо а́нтес",
           "no aj ˈtantas ˈtjendas ˈkomo ˈantes"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Базова форма",
+            "Вищий ступінь",
+            "Приклад",
+            "Увага!"
+          ],
+          "rows": [
+            [
+              "bueno / bien",
+              "mejor",
+              "El aire aquí es mejor que en el centro.",
+              "Ніколи не кажи «más bueno» про якість"
+            ],
+            [
+              "malo / mal",
+              "peor",
+              "El transporte es peor por la noche.",
+              "Ніколи не кажи «más malo» про якість"
+            ],
+            [
+              "grande",
+              "más grande / mayor",
+              "La casa es más grande que el piso.",
+              "Для розміру житла — más grande!"
+            ],
+            [
+              "pequeño",
+              "más pequeño / menor",
+              "Mi pueblo es más pequeño que Huesca.",
+              "Для віку — mayor / menor"
+            ]
+          ]
+        }
       ]
     },
     {
       "title": "Відстань і щоденна дорога",
       "notes": [
-        "Cerca de та lejos de описують розташування. Для часу в дорозі використовуй tardar + тривалість + en + інфінітив. Поєднуй перевагу і недолік за допомогою pero."
+        "Щоб описати відстань, використовуй пари «cerca de» (поблизу від) і «lejos de» (далеко від) із обов’язковим злиттям «de + el = del»: «Vivo cerca del río», «La estación está lejos de casa». Також дуже зручно називати відстань у хвилинах через «estar a»: «El centro está a diez minutos a pie».",
+        "Для тривалості шляху головним дієсловом є «tardar» (займати часу / витрачати час): «Tardo media hora en llegar». Запам’ятай обов’язковий прийменник «en» перед інфінітивом! Спосіб пересування додавай через «en» («en autobús, en tren, en coche, en bici»), але «пішки» — це виняток: «a pie» або «andando».",
+        "Коли порівнюєш плюси й мінуси місця, уникай «рубаних» коротких речень — поєднуй думки зв’язками: «pero» (але), «aunque» (хоча), «además» (крім того), «porque» (тому що) та «por eso» (тому)."
       ],
       "examples": [
         [
@@ -135,12 +185,88 @@
           "ай аутобу́с пе́ро па́са по́ко",
           "aj autoˈbus ˈpeɾo ˈpasa ˈpoko"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Зв’язка / вираз",
+            "Значення",
+            "Приклад у порівнянні житла"
+          ],
+          "rows": [
+            [
+              "estar a + час + a pie / en...",
+              "бути за ... хвилин пішки / транспортом",
+              "El mercado está a cinco minutos a pie."
+            ],
+            [
+              "porque",
+              "тому що (причина)",
+              "Elijo el barrio porque está bien comunicado."
+            ],
+            [
+              "por eso",
+              "тому, через це (наслідок)",
+              "No tengo coche, por eso vivo cerca del tren."
+            ],
+            [
+              "aunque",
+              "хоча (допуст)",
+              "Aunque el piso es pequeño, tiene mucha luz."
+            ],
+            [
+              "además",
+              "крім того (додатковий плюс)",
+              "Es barato y, además, muy tranquilo."
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "title": "Аргументація вибору й типові помилки",
+      "notes": [
+        "Найчастіша помилка україномовних у порівняннях — плутати «tan» і «tanto». Перевір себе простим тестом: якщо далі стоїть прикметник («tranquilo, caro, verde») — бери коротке «tan»; якщо іменник («tráfico, tiendas, ruido») — узгоджуй «tanto / tanta / tantos / tantas». І ніколи не додавай «que» після «tan / tanto»: у парах рівності завжди стоїть «como»!",
+        "Друга часта помилка — казати «más mejor» (калька з розмовного «більш краще») або «más bueno» про якість життя. Правильно: «La calidad de vida aquí es mejor que antes» (без «más»!).",
+        "Також звертай увагу на різницю між «porque» (разом, без тильди — «тому що») і «¿por qué?» (окремо, з тильдою — «чому?»): «¿Por qué eliges el pueblo? — Porque es más tranquilo»."
+      ],
+      "examples": [
+        [
+          "La calidad de vida aquí es mejor que antes.",
+          "Якість життя тут краща, ніж раніше.",
+          "ла каліда́д де бі́да акі́ ес мехо́р ке а́нтес",
+          "la kaliˈdad de ˈbida aˈki es meˈxoɾ ke ˈantes"
+        ],
+        [
+          "Aunque el piso es pequeño, tiene mucha luz.",
+          "Хоча квартира маленька, у ній багато світла.",
+          "а́унке ел пі́со ес пеке́ньо тйе́не му́ча лус",
+          "ˈawnke el ˈpiso es peˈkeɲo ˈtjene ˈmutʃa luθ"
+        ],
+        [
+          "El centro está a diez minutos a pie.",
+          "Центр розташований за десять хвилин пішки.",
+          "ел се́нтро еста́ а дйес міну́тос а пйе",
+          "el ˈθentɾo esˈta a djeθ miˈnutos a pje"
+        ],
+        [
+          "Me gusta este pueblo porque no hay tanto ruido.",
+          "Мені подобається це містечко, бо тут немає стільки шуму.",
+          "ме ґу́ста е́сте пуе́бло по́рке но ай та́нто руі́до",
+          "me ˈɡusta ˈeste ˈpweblo ˈpoɾke no aj ˈtanto ˈrwido"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три заборонені помилки в порівняннях",
+        "body": "1) Не «tan tiendas», а «tantas tiendas» (іменник → tanto/-a/-os/-as). 2) Не «tan grande que», а «tan grande como» (рівність → como!). 3) Не «más mejor / más bueno», а просто «mejor»!"
+      }
     },
     {
       "title": "Практика: обираємо житло",
       "notes": [
-        "Уяви два оголошення: квартира поруч із метро та будинок за містом. Постав запитання про сполучення, обери один варіант і наведи власну причину. Для пояснення використовуй porque."
+        "Прочитай діалог Ани та Богдана в Уесці: вони обговорюють два оголошення — квартиру в місті та будинок у піренейському містечку. Зверни увагу на порівняння («más tranquilo», «tantas tiendas», «mejor»), вираз часу в дорозі («tardo media hora en llegar») та зв’язки «aunque» і «porque».",
+        "Після читання стань на бік іншого варіанта й сформулюй 3 власні аргументи на користь життя за містом або в центрі."
       ],
       "examples": [
         [
@@ -172,29 +298,59 @@
       "dialogue": [
         {
           "speaker": "Ana",
-          "target": "¿Qué prefieres?",
-          "translation": "Чому віддаєш перевагу?",
-          "note": "ке префйе́рес"
+          "target": "Bohdan, ¿qué prefieres para vivir: Huesca ciudad o un pueblo cerca de la montaña?",
+          "translation": "Богдане, що ти обереш для життя: місто Уеску чи містечко біля гір?",
+          "note": "бо́гдан ке префйе́рес па́ра бібі́р уе́ска сйуда́д о ун пуе́бло се́рка де ла монта́ня"
         },
         {
           "speaker": "Bohdan",
-          "target": "Prefiero vivir en el campo.",
-          "translation": "Волію жити в сільській місцевості.",
-          "note": "префйе́ро бібі́р ен ел ка́мпо"
+          "target": "En realidad prefiero vivir en el campo: el aire es mejor y no hay tanto ruido.",
+          "translation": "Насправді я волію жити в сільській місцевості: повітря краще й немає стільки шуму.",
+          "note": "ен реаліда́д префйе́ро бібі́р ен ел ка́мпо ел а́йре ес мехо́р і но ай та́нто руі́до"
         },
         {
           "speaker": "Ana",
-          "target": "¿Hay transporte público?",
-          "translation": "Чи є громадський транспорт?",
-          "note": "ай транспо́рте пу́бліко"
+          "target": "Es verdad, pero ¿hay transporte público desde ese pueblo?",
+          "translation": "Це правда, але чи є громадський транспорт із того містечка?",
+          "note": "ес берда́д пе́ро ай транспо́рте пу́бліко де́сде е́се пуе́бло"
         },
         {
           "speaker": "Bohdan",
-          "target": "Elijo la ciudad porque trabajo allí.",
-          "translation": "Обираю місто, бо працюю там.",
-          "note": "елі́хо ла сйуда́д по́рке траба́хо айі́"
+          "target": "Hay autobús, pero pasa poco y tardo media hora en llegar a la estación.",
+          "translation": "Автобус є, але ходить рідко, і дорога до вокзалу займає в мене пів години.",
+          "note": "ай аутобу́с пе́ро па́са по́ко і та́рдо ме́дйа о́ра ен йеґа́р а ла естасйо́н"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Además, allí no hay tantas tiendas ni farmacias como en el centro.",
+          "translation": "Крім того, там немає стільки магазинів і аптек, як у центрі.",
+          "note": "адема́с айі́ но ай та́нтас тйе́ндас ні фарма́сйас ко́мо ен ел се́нтро"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Tienes razón. Aunque el piso en la ciudad es más pequeño, está a diez minutos a pie de mi oficina.",
+          "translation": "Твоя правда. Хоча квартира в місті менша, вона за десять хвилин пішки від мого офісу.",
+          "note": "тйе́нес расо́н а́унке ел пі́со ен ла сйуда́д ес мас пеке́ньо еста́ а дйес міну́тос а пйе де мі офісі́на"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Entonces, ¿cuál eliges al final?",
+          "translation": "То що ти обираєш зрештою?",
+          "note": "енто́нсес куа́л елі́хес ал фіна́л"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Elijo la ciudad porque trabajo allí, y los fines de semana voy al campo a caminar.",
+          "translation": "Обираю місто, бо працюю там, а на вихідних їздитиму в село на прогулянки.",
+          "note": "елі́хо ла сйуда́д по́рке траба́хо айі́ і лос фі́нес де сема́на бой ал ка́мпо а каміна́р"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Місто чи затишне містечко? Порівнюємо ритм життя, тишу та інфраструктуру",
+        "altText": "Ілюстрація затишної площі іспанського містечка на заході сонця"
+      }
     }
   ],
   "questions": [
@@ -206,7 +362,7 @@
         "Держава."
       ],
       "answer": 1,
-      "why": "Barrio — частина міста або іншого населеного пункту."
+      "why": "Barrio — район або частина міста чи іншого населеного пункту."
     },
     {
       "prompt": "Обери порівняння однакової ознаки.",
@@ -236,7 +392,7 @@
         "Tengo diez años."
       ],
       "answer": 1,
-      "why": "Tardar передає тривалість дії."
+      "why": "Tardar + тривалість + en + інфінітив передає витрачений час."
     },
     {
       "prompt": "Що підходить для пояснення свого вибору?",
@@ -247,29 +403,54 @@
       ],
       "answer": 0,
       "why": "Porque вводить причину."
+    },
+    {
+      "prompt": "Обери правильне порівняння якості повітря.",
+      "options": [
+        "El aire del campo es más bueno que el de la ciudad.",
+        "El aire del campo es más mejor que el de la ciudad.",
+        "El aire del campo es mejor que el de la ciudad."
+      ],
+      "answer": 2,
+      "why": "Вищий ступінь від bueno (про якість) — mejor, без слова más."
+    },
+    {
+      "prompt": "Як сказати «Ринок розташований за п’ять хвилин пішки»?",
+      "options": [
+        "El mercado está a cinco minutos a pie.",
+        "El mercado es en cinco minutos en pie.",
+        "El mercado hay cinco minutos por pie."
+      ],
+      "answer": 0,
+      "why": "Для відстані вживаємо «estar a + час», а «пішки» — сталий вираз «a pie»."
+    },
+    {
+      "prompt": "Який сполучник правильно поєднає мінус і плюс: «___ el piso es pequeño, es muy luminoso»?",
+      "options": [
+        "Porque",
+        "Aunque",
+        "Por eso"
+      ],
+      "answer": 1,
+      "why": "Aunque («хоча») вводить контрастну умову перед перевагою."
     }
   ],
   "mission": {
-    "title": "Де краще жити?",
-    "prompt": "Порівняй два вигадані оголошення про житло — у місті й у селі. Для кожного назви одну перевагу й один недолік. Обери житло для людини без автомобіля.",
+    "title": "Де краще жити: порівняльний огляд",
+    "prompt": "Порівняй два вигадані оголошення про житло в регіоні Уески: квартиру в центрі міста й будинок у містечку біля гір. Напиши 6–7 речень: використай усі три моделі порівняння (más/menos... que, tan... como, tanto/-a/-os/-as... como), форму «mejor» або «peor», конструкцію «tardar... en» та обґрунтуй вибір для людини без автомобіля.",
     "criteria": [
-      "Порівняння має чітко визначену ознаку: транспорт, шум або доступність послуг.",
-      "Висновок спирається на умови конкретної людини."
+      "У тексті безпомилково вжито порівняння переваги, рівності якості (tan) і рівності кількості (tanto/-a/-os/-as).",
+      "Вказано тривалість дороги (tardar... en) або відстань (estar a... a pie).",
+      "Вибір логічно обґрунтовано через porque, pero або aunque для конкретної людини без авто."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
       "items": [
         {
-          "term": "Vivo en un pueblo.",
-          "meaning": "Я живу в невеликому містечку."
-        },
-        {
-          "term": "Trabajo en la ciudad.",
-          "meaning": "Я працюю в місті."
+          "term": "Vivo en un pueblo. / Trabajo en la ciudad.",
+          "meaning": "Я живу в містечку. / Я працюю в місті."
         },
         {
           "term": "En mi barrio hay un mercado.",
@@ -294,6 +475,26 @@
         {
           "term": "No hay tantas tiendas como antes.",
           "meaning": "Магазинів уже не стільки, як раніше."
+        },
+        {
+          "term": "La calidad de vida es mejor que antes.",
+          "meaning": "Якість життя краща, ніж раніше."
+        },
+        {
+          "term": "Vivo cerca del río. / Está lejos de casa.",
+          "meaning": "Я живу біля річки. / Це далеко від дому."
+        },
+        {
+          "term": "Tardo media hora en llegar.",
+          "meaning": "Дорога займає в мене пів години."
+        },
+        {
+          "term": "El centro está a diez minutos a pie.",
+          "meaning": "Центр за десять хвилин пішки."
+        },
+        {
+          "term": "Aunque el piso es pequeño, tiene mucha luz.",
+          "meaning": "Хоча квартира маленька, у ній багато світла."
         }
       ]
     }
@@ -311,7 +512,11 @@
       "Vivo cerca del río.",
       "La estación está lejos de casa.",
       "Tardo media hora en llegar.",
-      "Hay autobús, pero pasa poco."
+      "Hay autobús, pero pasa poco.",
+      "La calidad de vida aquí es mejor que antes.",
+      "Aunque el piso es pequeño, tiene mucha luz.",
+      "El centro está a diez minutos a pie.",
+      "Elijo la ciudad porque trabajo allí."
     ],
     "gaps": [
       {
@@ -333,6 +538,18 @@
       {
         "prompt": "En la ciudad hay ___ servicios que en el campo. (більше)",
         "solution": "más"
+      },
+      {
+        "prompt": "El aire en la montaña es ___ que en la ciudad. (краще — bueno)",
+        "solution": "mejor"
+      },
+      {
+        "prompt": "La estación está a cinco minutos a ___. (пішки)",
+        "solution": "pie"
+      },
+      {
+        "prompt": "___ el piso es pequeño, está muy bien comunicado. (Хоча)",
+        "solution": "Aunque"
       }
     ],
     "translations": [
@@ -341,16 +558,8 @@
         "solution": "Vivo en un pueblo."
       },
       {
-        "prompt": "Я працюю в місті.",
-        "solution": "Trabajo en la ciudad."
-      },
-      {
         "prompt": "У моєму районі є ринок.",
         "solution": "En mi barrio hay un mercado."
-      },
-      {
-        "prompt": "У сільській місцевості є стежки.",
-        "solution": "En el campo hay senderos."
       },
       {
         "prompt": "Моя вулиця тихіша.",
@@ -359,7 +568,24 @@
       {
         "prompt": "Тут менше транспорту, ніж там.",
         "solution": "Aquí hay menos tráfico que allí."
+      },
+      {
+        "prompt": "Мені потрібно пів години, щоб дістатися.",
+        "solution": "Tardo media hora en llegar."
+      },
+      {
+        "prompt": "Обираю місто, бо працюю там.",
+        "solution": "Elijo la ciudad porque trabajo allí."
+      },
+      {
+        "prompt": "Центр розташований за десять хвилин пішки.",
+        "solution": "El centro está a diez minutos a pie."
+      },
+      {
+        "prompt": "Якість життя тут краща, ніж раніше.",
+        "solution": "La calidad de vida aquí es mejor que antes."
       }
     ]
-  }
+  },
+  "heroImage": "/images/cities/huesca.webp"
 }

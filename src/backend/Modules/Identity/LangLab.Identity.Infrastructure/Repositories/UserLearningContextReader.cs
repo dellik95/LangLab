@@ -1,3 +1,4 @@
+using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Contracts;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -34,7 +35,14 @@ public sealed class UserLearningContextReader(IdentityDbContext dbContext) : IUs
         var languageProfiles = await dbContext.UserLanguageProfiles
             .AsNoTracking()
             .Where(lp => lp.UserId == userId)
-            .Select(lp => new { TargetLanguage = lp.TargetLanguage.Value, lp.DailyMinutes, lp.LevelCode })
+            .Select(lp => new
+            {
+                TargetLanguage = lp.TargetLanguage.Value,
+                lp.DailyMinutes,
+                lp.LevelCode,
+                lp.GoalsJson,
+                lp.InterestsJson
+            })
             .ToListAsync(cancellationToken);
 
         var matched = languageProfiles.FirstOrDefault(lp =>
@@ -48,6 +56,36 @@ public sealed class UserLearningContextReader(IdentityDbContext dbContext) : IUs
             ? matched.LevelCode.Trim().ToUpperInvariant()
             : "A1";
 
-        return new UserLearningContext(timezone, activeLanguage, goalMinutes, levelCode);
+        var goals = ParseStringArray(matched?.GoalsJson);
+        var interests = ParseStringArray(matched?.InterestsJson);
+
+        return new UserLearningContext(timezone, activeLanguage, goalMinutes, levelCode, goals, interests);
+    }
+
+    private static IReadOnlyList<string> ParseStringArray(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return [];
+        }
+
+        try
+        {
+            var items = JsonSerializer.Deserialize<List<string>>(json);
+            if (items is null || items.Count == 0)
+            {
+                return [];
+            }
+
+            return items
+                .Where(s => !string.IsNullOrWhiteSpace(s))
+                .Select(s => s.Trim().ToLowerInvariant())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+        }
+        catch (JsonException)
+        {
+            return [];
+        }
     }
 }

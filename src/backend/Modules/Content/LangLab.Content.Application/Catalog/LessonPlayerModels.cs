@@ -11,14 +11,12 @@ public sealed record LessonProgressDto(
     DateTimeOffset? CompletedAtUtc,
     string? LastSectionId = null,
     int ActiveDurationSec = 0);
-
 public sealed record SaveLessonProgressRequest(
     int ProgressPercent,
     bool IsCompleted,
     string StateJson,
     string? LastSectionId = null,
     bool ResetTrainer = false);
-
 public sealed record CourseProgressSummaryDto(
     Guid CourseId,
     string CourseSlug,
@@ -26,7 +24,6 @@ public sealed record CourseProgressSummaryDto(
     int CompletedLessons,
     int ProgressPercent,
     IReadOnlyList<Guid> CompletedLessonIds);
-
 public sealed record PublishedLessonDto(
     Guid Id,
     Guid CourseId,
@@ -46,21 +43,3 @@ public sealed record PublishedLessonDto(
     IReadOnlyList<PublicSyllabusModuleDto> Syllabus,
     LessonProgressDto? Progress,
     IReadOnlyList<Guid> CompletedLessonIds);
-
-public interface ILessonPlayerRepository
-{
-    Task<Course?> FindPublishedCourseContainingLessonAsync(Guid lessonId, CancellationToken cancellationToken = default);
-    Task<Course?> FindPublishedCourseBySlugAsync(string slug, CancellationToken cancellationToken = default);
-    Task<LessonProgress?> FindLessonProgressAsync(Guid userId, Guid lessonId, CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<Guid>> FindCompletedLessonIdsForCourseAsync(Guid userId, Guid courseId, CancellationToken cancellationToken = default);
-    Task<LessonProgress> UpsertLessonProgressAsync(
-        Guid userId,
-        Guid lessonId,
-        int progressPercent,
-        bool isCompleted,
-        string stateJson,
-        DateTimeOffset nowUtc,
-        string? lastSectionId = null,
-        bool resetTrainer = false,
-        CancellationToken cancellationToken = default);
-}

@@ -24,14 +24,42 @@
       },
       "tables": [
         {
-          "headers": ["Особа", "SER", "Приклад"],
+          "headers": [
+            "Особа",
+            "SER",
+            "Приклад"
+          ],
           "rows": [
-            ["yo", "soy", "Soy estudiante."],
-            ["tú", "eres", "Eres muy amable."],
-            ["él / ella / usted", "es", "Ella es de Zaragoza."],
-            ["nosotros / nosotras", "somos", "Somos amigos."],
-            ["vosotros / vosotras", "sois", "¿Sois hermanos?"],
-            ["ellos / ellas / ustedes", "son", "Ellos son médicos."]
+            [
+              "yo",
+              "soy",
+              "Soy estudiante."
+            ],
+            [
+              "tú",
+              "eres",
+              "Eres muy amable."
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "Ella es de Zaragoza."
+            ],
+            [
+              "nosotros / nosotras",
+              "somos",
+              "Somos amigos."
+            ],
+            [
+              "vosotros / vosotras",
+              "sois",
+              "¿Sois hermanos?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "Ellos son médicos."
+            ]
           ]
         }
       ],
@@ -76,14 +104,42 @@
       },
       "tables": [
         {
-          "headers": ["Літера", "Значення", "Приклад"],
+          "headers": [
+            "Літера",
+            "Значення",
+            "Приклад"
+          ],
           "rows": [
-            ["D — Description", "опис, якості, зовнішність", "Mi gato es negro."],
-            ["O — Occupation", "професія", "Soy programador."],
-            ["C — Characteristic", "характер, риси", "Eres muy simpático."],
-            ["T — Time", "час, дата, день тижня", "Hoy es lunes."],
-            ["O — Origin", "походження, національність", "Somos de Ucrania."],
-            ["R — Relation", "родинні та інші зв’язки", "Es mi hermano."]
+            [
+              "D — Description",
+              "опис, якості, зовнішність",
+              "Mi gato es negro."
+            ],
+            [
+              "O — Occupation",
+              "професія",
+              "Soy programador."
+            ],
+            [
+              "C — Characteristic",
+              "характер, риси",
+              "Eres muy simpático."
+            ],
+            [
+              "T — Time",
+              "час, дата, день тижня",
+              "Hoy es lunes."
+            ],
+            [
+              "O — Origin",
+              "походження, національність",
+              "Somos de Ucrania."
+            ],
+            [
+              "R — Relation",
+              "родинні та інші зв’язки",
+              "Es mi hermano."
+            ]
           ]
         }
       ],
@@ -123,14 +179,56 @@
       ],
       "tables": [
         {
-          "headers": ["Чол. р. одн.", "Жін. р. одн.", "Чол. р. мн.", "Жін. р. мн.", "Значення"],
+          "headers": [
+            "Чол. р. одн.",
+            "Жін. р. одн.",
+            "Чол. р. мн.",
+            "Жін. р. мн.",
+            "Значення"
+          ],
           "rows": [
-            ["alto", "alta", "altos", "altas", "високий"],
-            ["simpático", "simpática", "simpáticos", "simpáticas", "симпатичний, приязний"],
-            ["inteligente", "inteligente", "inteligentes", "inteligentes", "розумний"],
-            ["joven", "joven", "jóvenes", "jóvenes", "молодий"],
-            ["español", "española", "españoles", "españolas", "іспанський"],
-            ["trabajador", "trabajadora", "trabajadores", "trabajadoras", "працьовитий"]
+            [
+              "alto",
+              "alta",
+              "altos",
+              "altas",
+              "високий"
+            ],
+            [
+              "simpático",
+              "simpática",
+              "simpáticos",
+              "simpáticas",
+              "симпатичний, приязний"
+            ],
+            [
+              "inteligente",
+              "inteligente",
+              "inteligentes",
+              "inteligentes",
+              "розумний"
+            ],
+            [
+              "joven",
+              "joven",
+              "jóvenes",
+              "jóvenes",
+              "молодий"
+            ],
+            [
+              "español",
+              "española",
+              "españoles",
+              "españolas",
+              "іспанський"
+            ],
+            [
+              "trabajador",
+              "trabajadora",
+              "trabajadores",
+              "trabajadoras",
+              "працьовитий"
+            ]
           ]
         }
       ],
@@ -175,14 +273,42 @@
       ],
       "tables": [
         {
-          "headers": ["Що виражаємо", "Модель", "Приклад"],
+          "headers": [
+            "Що виражаємо",
+            "Модель",
+            "Приклад"
+          ],
           "rows": [
-            ["Матеріал", "ser de + матеріал", "El anillo es de oro."],
-            ["Належність", "ser de + власник", "La bici es de Pablo."],
-            ["Година (1:00)", "Es la una", "Es la una y diez."],
-            ["Година (2:00–12:00)", "Son las + число", "Son las cinco y media."],
-            ["День тижня", "Es + день", "Hoy es viernes."],
-            ["Загальна ціна", "Son + сума", "Son doce euros."]
+            [
+              "Матеріал",
+              "ser de + матеріал",
+              "El anillo es de oro."
+            ],
+            [
+              "Належність",
+              "ser de + власник",
+              "La bici es de Pablo."
+            ],
+            [
+              "Година (1:00)",
+              "Es la una",
+              "Es la una y diez."
+            ],
+            [
+              "Година (2:00–12:00)",
+              "Son las + число",
+              "Son las cinco y media."
+            ],
+            [
+              "День тижня",
+              "Es + день",
+              "Hoy es viernes."
+            ],
+            [
+              "Загальна ціна",
+              "Son + сума",
+              "Son doce euros."
+            ]
           ]
         }
       ],
@@ -269,7 +395,13 @@
           "target": "¡Vamos! ¿Quién es el profesor?",
           "translation": "Ходімо! А хто викладач?"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Дієслово ser описує хто ми є, звідки приїхали та що нас визначає",
+        "altText": "Ілюстрація студентів, які розповідають про свої країни та професії"
+      }
     }
   ],
   "practice": {
@@ -351,16 +483,46 @@
     {
       "title": "Ser: відміна та вживання",
       "items": [
-        { "term": "soy", "meaning": "я є (yo)" },
-        { "term": "eres", "meaning": "ти є (tú)" },
-        { "term": "es", "meaning": "він / вона є; ви є (usted)" },
-        { "term": "somos", "meaning": "ми є" },
-        { "term": "sois", "meaning": "ви є (vosotros)" },
-        { "term": "son", "meaning": "вони є; ви є (ustedes)" },
-        { "term": "ser de + місто / країна", "meaning": "бути родом з…" },
-        { "term": "ser de + матеріал", "meaning": "бути зробленим з… (es de madera)" },
-        { "term": "ser de + власник", "meaning": "належати комусь (es de Ana)" },
-        { "term": "Son las tres. / Es la una.", "meaning": "Третя година. / Перша година." }
+        {
+          "term": "soy",
+          "meaning": "я є (yo)"
+        },
+        {
+          "term": "eres",
+          "meaning": "ти є (tú)"
+        },
+        {
+          "term": "es",
+          "meaning": "він / вона є; ви є (usted)"
+        },
+        {
+          "term": "somos",
+          "meaning": "ми є"
+        },
+        {
+          "term": "sois",
+          "meaning": "ви є (vosotros)"
+        },
+        {
+          "term": "son",
+          "meaning": "вони є; ви є (ustedes)"
+        },
+        {
+          "term": "ser de + місто / країна",
+          "meaning": "бути родом з…"
+        },
+        {
+          "term": "ser de + матеріал",
+          "meaning": "бути зробленим з… (es de madera)"
+        },
+        {
+          "term": "ser de + власник",
+          "meaning": "належати комусь (es de Ana)"
+        },
+        {
+          "term": "Son las tres. / Es la una.",
+          "meaning": "Третя година. / Перша година."
+        }
       ]
     }
   ],
@@ -473,5 +635,6 @@
       "Прикметники узгоджені з іменниками за родом і числом, професія без артикля.",
       "Є принаймні одне речення з ser de (походження, матеріал або належність) і одне з часом чи днем."
     ]
-  }
+  },
+  "heroImage": "/images/cities/zaragoza.webp"
 }

@@ -1,413 +1,471 @@
 {
   "number": 9,
   "place": "Zaragoza, España",
-  "image": "cities/zaragoza.webp",
+  "heroImage": "/images/cities/zaragoza.webp",
   "title": "Подорожі, транспорт і квитки",
-  "intro": "Знайди потрібний рейс, запитай про час відправлення та прибуття й купи квиток у касі.",
+  "intro": "Обери зручний транспорт, прочитай іспанський розклад, купи квиток у касі вокзалу й упевнено знайди свою платформу.",
+  "estimatedMinutes": 24,
+  "xpReward": 65,
+  "objectives": [
+    "Обирати правильний прийменник для транспорту (en tren / en autobús / en avión) і пам’ятати виняток a pie",
+    "Читати іспанське табло вокзалу: розрізняти origen, destino, salida, llegada, vía та andén",
+    "Повідомляти маршрут і тривалість подорожі за допомогою salir de, llegar a, durar та tardar",
+    "Купувати квиток у касі (solo ida чи ida y vuelta), уточнювати ціну (cuesta / cuestan) та спосіб оплати",
+    "Вести живу розмову на вокзалі в Сарагосі та вирішувати типові дорожні питання перед посадкою"
+  ],
   "blocks": [
     {
-      "title": "Як дістатися?",
+      "kind": "vocabulary",
+      "title": "Як дістатися? Транспорт, «en» і виняток «a pie»",
       "notes": [
-        "Для способу пересування вживай en з назвою транспорту без артикля. Пішки кажемо a pie. Після ir напрямок вводить a, після salir початковий пункт вводить de."
+        "Щоб сказати, яким видом транспорту ти подорожуєш, в іспанській майже завжди працює проста формула: прийменник «en» + назва транспорту БЕЗ артикля (en tren, en autobús, en avión, en metro, en coche, en bicicleta). Українцям часто хочеться додати артикль, але «voy en el tren» означало б конкретний вагон, у якому ти вже сидиш, а не спосіб пересування.",
+        "Єдиний головний виняток, який варто закарбувати в пам’яті, — «пішки»: завжди «a pie» (і ніколи *en pie, бо «estar de pie» означає «стояти»). А коли називаєш напрямок із дієсловом ir, не забудь прийменник «a»: «Voy a Zaragoza en tren».",
+        "Сарагоса — ідеальна локація для цієї теми: її гігантський вокзал Zaragoza-Delicias розташований якраз посередині між Мадридом і Барселоною, звідки швидкісні поїзди розлітаються в усі куточки Іспанії."
       ],
-      "examples": [
-        [
-          "en tren",
-          "поїздом",
-          "ен трен",
-          "en tɾen"
-        ],
-        [
-          "en autobús",
-          "автобусом",
-          "ен аутобу́с",
-          "en awtoˈbus"
-        ],
-        [
-          "en avión",
-          "літаком",
-          "ен абйо́н",
-          "en aˈbjon"
-        ],
-        [
-          "en metro",
-          "метро",
-          "ен ме́тро",
-          "en ˈmetɾo"
-        ],
-        [
-          "en bicicleta",
-          "велосипедом",
-          "ен бісікле́та",
-          "en biθiˈkleta"
-        ],
-        [
-          "a pie",
-          "пішки",
-          "а пйе",
-          "a pje"
-        ],
-        [
-          "Voy a Sevilla en tren.",
-          "Я їду до Севільї поїздом.",
-          "бой а себі́йа ен трен",
-          "boj a seˈbiʝa en tɾen"
-        ]
-      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Подорожі Іспанією поїздами AVE та лайфхак «ida y vuelta»",
+        "body": "Іспанія має одну з найрозвиненіших у світі мереж швидкісних поїздів (AVE, Avlo, Iryo, Ouigo). Шлях із Мадрида до Сарагоси поїздом AVE займає лише 1 годину 15 хвилин! А квиток «de ida y vuelta» (туди й назад) у державній компанії Renfe часто дає знижку до 20%."
+      },
       "tables": [
         {
           "headers": [
             "Транспорт",
-            "Прийменник",
-            "Приклад",
-            "Корисна фраза в касі"
+            "Як сказати «чим?»",
+            "Живий приклад",
+            "Корисна фраза в дорозі"
           ],
           "rows": [
             [
               "el tren / el metro",
-              "en",
-              "Voy en tren a Zaragoza.",
-              "Un billete de ida y vuelta, por favor."
+              "en tren / en metro",
+              "Voy a Zaragoza en tren.",
+              "¿De qué vía sale el tren?"
             ],
             [
-              "el autobús / el avión",
-              "en",
-              "Viajamos en avión.",
-              "¿De qué andén / puerta sale?"
+              "el autobús / el tranvía",
+              "en autobús / en tranvía",
+              "Vamos al centro en tranvía.",
+              "¿Dónde está la parada?"
             ],
             [
-              "el coche / la bici",
-              "en",
-              "Vamos en coche.",
-              "¿A qué hora llega el tren?"
+              "el avión",
+              "en avión",
+              "Viajamos a Palma en avión.",
+              "¿Cuál es la puerta de embarque?"
             ],
             [
-              "пішки",
+              "el coche / la bicicleta",
+              "en coche / en bici",
+              "Mi hermana va al trabajo en bici.",
+              "¿Cuánto se tarda en coche?"
+            ],
+            [
+              "пішки (виняток!)",
               "a pie",
-              "Voy a la estación a pie.",
-              "¿Cuánto cuesta el billete?"
+              "El hotel está cerca, vamos a pie.",
+              "Está a diez minutos a pie."
             ]
           ]
         }
       ],
-      "callout": {
-        "tone": "culture",
-        "title": "Подорожі Іспанією поїздами AVE та «ida y vuelta»",
-        "body": "Іспанія має одну з найкращих у світі мереж швидкісних поїздів (AVE, Iryo, Ouigo). Купуючи квиток «de ida y vuelta» (туди й назад), часто можна зекономити до 20%!"
-      }
-    },
-    {
-      "title": "Читаємо розклад",
-      "notes": [
-        "У розкладі salida позначає відправлення, llegada — прибуття. Для тривалості вживай durar або tardar. Нижче навчальний розклад одного вигаданого рейсу. Визнач тривалість перед читанням останнього рядка."
-      ],
       "examples": [
         [
-          "origen y destino",
-          "пункт відправлення та пункт призначення",
-          "орі́хен і десті́но",
-          "oˈɾixen i desˈtino"
+          "Voy a Sevilla en tren de alta velocidad.",
+          "Я їду до Севільї швидкісним поїздом.",
+          "бой а себі́йа ен трен де а́лта белосіда́д",
+          "boj a seˈβiʝa en tɾen de ˈalta βeloθiˈðað"
         ],
+        [
+          "¿Prefieres viajar en autobús o en avión?",
+          "Ти віддаєш перевагу подорожам автобусом чи літаком?",
+          "префйе́рес бйаха́р ен аутобу́с о ен абйо́н",
+          "pɾeˈfjeɾes βjaˈxaɾ en awtoˈβus o en aˈβjon"
+        ],
+        [
+          "En Madrid me muevo siempre en metro.",
+          "У Мадриді я завжди пересуваюся на метро.",
+          "ен мадрі́д ме муе́бо сйе́мпре ен ме́тро",
+          "em maˈðɾið me ˈmweβo ˈsjempɾe em ˈmetɾo"
+        ],
+        [
+          "Los domingos paseamos por el río en bicicleta.",
+          "Щонеділі ми катаємося вздовж річки на велосипеді.",
+          "лос домі́нґос пасеа́мос пор ел рі́о ен бісікле́та",
+          "los ðoˈmiŋɡos paseˈamos poɾ el ˈrio em biθiˈkleta"
+        ],
+        [
+          "La estación está muy cerca, podemos ir a pie.",
+          "Вокзал дуже близько, можемо піти пішки.",
+          "ла естасйо́н еста́ муй се́рка поде́мос ір а пйе",
+          "la estaˈθjon esˈta muj ˈθeɾka poˈðemos iɾ a pje"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Читаємо табло вокзалу: розклад, платформи і тривалість",
+      "notes": [
+        "На великому електронному табло іспанського вокзалу очі одразу шукають чотири ключові слова: «origen» (пункт відправлення), «destino» (пункт призначення), «salida» (відправлення) і «llegada» (прибуття). Зверни увагу на «vía» (колія) та «andén» (платформа) — на табло часто світиться номер колії, наприклад «Vía 4».",
+        "Із дієсловами руху працюють чіткі пари прийменників: «salir de» — вирушати звідкись («El tren sale de Zaragoza»), а «llegar a» — прибувати кудись («Llega a Barcelona a las once»). Точний час рейсу завжди вводимо через «a la / a las».",
+        "Щоб запитати, скільки часу триває поїздка, іспанці вживають два близькі дієслова: «durar» (тривати — про сам рейс чи подорож: «El viaje dura una hora») і «tardar» (займати часу — часто про транспорт або людину: «El tren tarda cincuenta minutos»)."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Не плутай «salir de» і «llegar a»",
+        "body": "Точка старту завжди йде з «de» (Sale de Córdoba — відправляється з Кордови), а фініш — з «a» (Llega a Sevilla — прибуває до Севільї). Якщо називаєш обидві точки в одному реченні: «El autobús sale de Zaragoza a las ocho y llega a Madrid a las once y media»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Слово на табло",
+            "Переклад",
+            "Дієслово-пара",
+            "Приклад речення"
+          ],
+          "rows": [
+            [
+              "el origen / el destino",
+              "відправлення / призначення",
+              "ir de ... a ...",
+              "Mi destino final es Valencia."
+            ],
+            [
+              "la salida",
+              "відправлення (час)",
+              "salir de",
+              "El tren sale de la vía dos."
+            ],
+            [
+              "la llegada",
+              "прибуття (час)",
+              "llegar a",
+              "La llegada a Sevilla es a las diez."
+            ],
+            [
+              "la vía / el andén",
+              "колія / платформа",
+              "salir de / estar en",
+              "El AVE sale del andén cuatro."
+            ],
+            [
+              "la duración",
+              "тривалість",
+              "durar / tardar",
+              "El viaje dura una hora y media."
+            ]
+          ]
+        }
+      ],
+      "examples": [
         [
           "Salida de Córdoba a las nueve y diez.",
           "Відправлення з Кордови о 9:10.",
           "салі́да де ко́рдоба а лас нуе́бе і дйес",
-          "saˈlida de ˈkoɾdoba a las ˈnwebe i djeθ"
+          "saˈliða ðe ˈkoɾðoβa a las ˈnweβe i ðjeθ"
         ],
         [
           "Llegada a Sevilla a las diez y cinco.",
           "Прибуття до Севільї о 10:05.",
           "йеґа́да а себі́йа а лас дйес і сі́нко",
-          "ʝeˈɡada a seˈbiʝa a las djeθ i ˈθinko"
+          "ʝeˈɣaða a seˈβiʝa a las ðjeθ i ˈθiŋko"
         ],
         [
           "El viaje dura cincuenta y cinco minutos.",
           "Подорож триває п’ятдесят п’ять хвилин.",
           "ел бйа́хе ду́ра сінкуе́нта і сі́нко міну́тос",
-          "el ˈbjaxe ˈduɾa θinˈkwenta i ˈθinko miˈnutos"
+          "el ˈβjaxe ˈðuɾa θiŋˈkwenta i ˈθiŋko miˈnutos"
         ],
         [
-          "La vía dos.",
-          "Друга колія.",
-          "ла бі́а дос",
-          "la ˈbia dos"
+          "¿Cuánto tarda el tren regional a Huesca?",
+          "Скільки часу йде регіональний поїзд до Уески?",
+          "куа́нто та́рда ел трен рехйона́л а уе́ска",
+          "ˈkwanto ˈtaɾða el tɾen rexjoˈnal a ˈweska"
         ],
         [
-          "el andén",
-          "платформа",
-          "ел анде́н",
-          "el anˈden"
+          "Nuestro tren sale de la vía dos, en el andén B.",
+          "Наш поїзд відправляється з другої колії, на платформі B.",
+          "нуе́стро трен са́ле де ла бі́а дос ен ел анде́н бе",
+          "ˈnwestɾo tɾen ˈsale ðe la ˈβia ðos en el anˈdem be"
         ]
       ]
     },
     {
-      "title": "Квиток і вартість",
+      "kind": "grammar-table",
+      "title": "Квиток у касі: «solo ida», «ida y vuelta» та «¿Cuánto cuesta / cuestan?»",
       "notes": [
-        "Визнач, чи їдеш в один бік, чи повертаєшся. Ціну одного квитка питай через cuánto cuesta. Для кількох предметів зміни дієслово на cuestan. У навчальній ціні після con називають центи."
+        "Перше питання, яке ти почуєш від касира на іспанському вокзалі (en la taquilla): «¿Solo ida o ida y vuelta?» (Лише в один бік чи туди й назад?). Запам’ятай ці два терміни як єдині блоки: «un billete de ida» (квиток в один бік) і «un billete de ida y vuelta» (туди й назад).",
+        "Щоб запитати вартість, вживаємо дієслово «costar» (коштувати) — воно має кореневе чергування o → ue, але на практиці тобі потрібні лише дві форми: «cuesta» для одного предмета та «cuestan» для кількох. А в касі ще простіше спитати загальну суму: «¿Cuánto es?» (Скільки з мене?).",
+        "Коли касир називає ціну з центами, між євро та центами звучить прийменник «con»: «Doce euros con cincuenta» (12,50 €), а іноді навіть коротше — «Doce con cincuenta». Для оплати запам’ятай пару «con tarjeta» (карткою) і «en efectivo» (готівкою)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Пастка з «cuesta» і «cuestan»",
+        "body": "Стеж за числом того, про що питаєш! Один квиток — «¿Cuánto cuesta un billete?» (однина). Два квитки — «¿Cuánto cuestan dos billetes?» (множина). Так само у відповіді: «El billete cuesta veinte euros», але «Los dos billetes cuestan cuarenta euros»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Ситуація в касі",
+            "Іспанська формула",
+            "Український переклад",
+            "На що звернути увагу"
+          ],
+          "rows": [
+            [
+              "Квиток в один бік",
+              "Un billete de ida para...",
+              "Квиток в один бік до...",
+              "Напрямок квитка: para + місто"
+            ],
+            [
+              "Туди й назад",
+              "Un billete de ida y vuelta.",
+              "Квиток туди й назад.",
+              "Часто дешевше на 15–20%"
+            ],
+            [
+              "Ціна (однина)",
+              "¿Cuánto cuesta el billete?",
+              "Скільки коштує квиток?",
+              "costar → cuesta (один предмет)"
+            ],
+            [
+              "Ціна (множина)",
+              "¿Cuánto cuestan dos billetes?",
+              "Скільки коштують два квитки?",
+              "costar → cuestan (2+ предмети)"
+            ],
+            [
+              "Загальна сума",
+              "¿Cuánto es? — Son 12,50 €.",
+              "Скільки з мене? — 12 євро 50.",
+              "У відповіді «Son...» для суми > 1 €"
+            ],
+            [
+              "Оплата",
+              "¿Puedo pagar con tarjeta / en efectivo?",
+              "Можна карткою / готівкою?",
+              "con tarjeta · en efectivo"
+            ]
+          ]
+        }
       ],
       "examples": [
         [
-          "un billete de ida",
-          "квиток в один бік",
-          "ун бійе́те де і́да",
-          "un biˈʝete de ˈida"
+          "Quería un billete de ida y vuelta para Barcelona.",
+          "Я хотів би квиток туди й назад до Барселони.",
+          "кері́а ун бійе́те де і́да і буе́лта па́ра барсело́на",
+          "keˈɾia um biˈʝete ðe ˈiða i ˈβwelta ˈpaɾa βaɾθeˈlona"
         ],
         [
-          "un billete de ida y vuelta",
-          "квиток туди й назад",
-          "ун бійе́те де і́да і буе́лта",
-          "un biˈʝete de ˈida i ˈbwelta"
+          "¿Cuánto cuesta un billete en clase turista?",
+          "Скільки коштує квиток у туристичному класі?",
+          "куа́нто куе́ста ун бійе́те ен кла́се турі́ста",
+          "ˈkwanto ˈkwesta um biˈʝete eŋ ˈklase tuˈɾista"
         ],
         [
-          "¿Cuánto cuesta el billete?",
-          "Скільки коштує квиток?",
-          "куа́нто куе́ста ел бійе́те",
-          "ˈkwanto ˈkwesta el biˈʝete"
+          "¿Cuánto cuestan dos billetes para mañana?",
+          "Скільки коштують два квитки на завтра?",
+          "куа́нто куе́стан дос бійе́тес па́ра манья́на",
+          "ˈkwanto ˈkwestan dos βiˈʝetes ˈpaɾa maˈɲana"
         ],
         [
-          "¿Cuánto cuestan dos billetes?",
-          "Скільки коштують два квитки?",
-          "куа́нто куе́стан дос бійе́тес",
-          "ˈkwanto ˈkwestan dos biˈʝetes"
+          "Son doce euros con cincuenta en total.",
+          "Загалом дванадцять євро п’ятдесят центів.",
+          "сон до́се е́урос кон сінкуе́нта ен тота́л",
+          "son ˈdoθe ˈewɾos kon θiŋˈkwenta en toˈtal"
         ],
         [
-          "Doce euros con cincuenta.",
-          "Дванадцять євро п’ятдесят центів.",
-          "до́се е́урос кон сінкуе́нта",
-          "ˈdoθe ˈewɾos kon θinˈkwenta"
-        ],
-        [
-          "¿Puedo pagar con tarjeta?",
-          "Можна заплатити карткою?",
-          "пуе́до паґа́р кон тархе́та",
-          "ˈpwedo paˈɡaɾ kon taɾˈxeta"
+          "¿Puedo pagar con tarjeta o solo en efectivo?",
+          "Можна заплатити карткою чи тільки готівкою?",
+          "пуе́до паґа́р кон тархе́та о со́ло ен ефекті́бо",
+          "ˈpweðo paˈɣaɾ kon taɾˈxeta o ˈsolo en efekˈtiβo"
         ]
       ]
     },
     {
-      "title": "Діалог у касі",
+      "kind": "grammar-table",
+      "title": "Перед посадкою: пересадка, затримка і місце біля вікна",
       "notes": [
-        "Зіграйте пасажира й касирку за навчальним розкладом. Один просить квиток, інша уточнює тип поїздки й ціну."
+        "Купити квиток — це пів справи. Перед посадкою в Іспанії важливо уточнити три речі: чи рейс прямий («¿Es directo?»), чи потрібна пересадка («¿Hay que hacer transbordo?»), і де твоє місце («asiento») — біля вікна («ventanilla») чи біля проходу («pasillo»).",
+        "На швидкісних поїздах в Іспанії перед виходом на перон є контроль багажу (як в аеропорту, тільки швидший — займає 2–3 хвилини), тому приходь хоча б за 15 хвилин до відправлення. Якщо рейс затримується, на табло з’явиться слово «retraso» («El tren lleva diez minutos de retraso»)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Coger el tren» в Іспанії та Латинській Америці",
+        "body": "В Іспанії «coger el tren / el autobús / el metro» — абсолютно нормальна й найпоширеніша фраза зі значенням «сісти на поїзд / автобус». А от у багатьох країнах Латинської Америки замість «coger» кажуть «tomar el tren / el autobús»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Дорожня ситуація",
+            "Що спитати або сказати",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Прямий чи з пересадкою?",
+              "¿Es un tren directo o hay que hacer transbordo?",
+              "Це прямий поїзд чи треба робити пересадку?"
+            ],
+            [
+              "Вибір місця",
+              "Prefiero ventanilla / pasillo, por favor.",
+              "Я віддаю перевагу місцю біля вікна / проходу."
+            ],
+            [
+              "Перевірка маршруту",
+              "Perdone, ¿este tren va a Zaragoza?",
+              "Перепрошую, цей поїзд іде до Сарагоси?"
+            ],
+            [
+              "Затримка рейсу",
+              "El tren tiene quince minutos de retraso.",
+              "Поїзд затримується на п’ятнадцять хвилин."
+            ],
+            [
+              "Валідація / посадка",
+              "¿Dónde está el control de equipaje?",
+              "Де контроль багажу?"
+            ]
+          ]
+        }
       ],
       "examples": [
         [
-          "Un billete para Sevilla, por favor.",
-          "Один квиток до Севільї, будь ласка.",
-          "ун бійе́те па́ра себі́йа пор фабо́р",
-          "un biˈʝete ˈpaɾa seˈbiʝa poɾ faˈboɾ"
+          "¿Este autobús es directo o hay que hacer transbordo?",
+          "Цей автобус прямий чи потрібно робити пересадку?",
+          "е́сте аутобу́с ес діре́кто о ай ке асе́р трансбо́рдо",
+          "ˈeste awtoˈβus es ðiˈɾekto o aj ke aˈθeɾ tɾansˈβoɾðo"
         ],
         [
-          "¿Solo ida o ida y vuelta?",
-          "Лише в один бік чи туди й назад?",
-          "со́ло і́да о і́да і буе́лта",
-          "ˈsolo ˈida o ˈida i ˈbwelta"
+          "Si es posible, prefiero un asiento de ventanilla.",
+          "Якщо можливо, я б хотів місце біля вікна.",
+          "сі ес посі́бле префйе́ро ун асйе́нто де бентані́йа",
+          "si es poˈsiβle pɾeˈfjeɾo un aˈsjento ðe βentaˈniʝa"
         ],
         [
-          "Solo ida. ¿A qué hora sale?",
-          "Лише в один бік. О котрій відправлення?",
-          "со́ло і́да а ке о́ра са́ле",
-          "ˈsolo ˈida a ke ˈoɾa ˈsale"
+          "Perdone, ¿este tren para en Zaragoza?",
+          "Перепрошую, цей поїзд зупиняється в Сарагосі?",
+          "пердо́не е́сте трен па́ра ен сараґо́са",
+          "peɾˈðone ˈeste tɾen ˈpaɾa en θaɾaˈɣoθa"
         ],
         [
-          "Sale a las nueve y diez.",
-          "Відправлення о дев’ятій десять.",
-          "са́ле а лас нуе́бе і дйес",
-          "ˈsale a las ˈnwebe i djeθ"
+          "El vuelo tiene veinte minutos de retraso.",
+          "Рейс затримується на двадцять хвилин.",
+          "ел буе́ло тйе́не бе́йнте міну́тос де ретра́со",
+          "el ˈβwelo ˈtjene ˈβejnte miˈnutos ðe reˈtɾaso"
         ],
         [
-          "¿Cuánto es?",
-          "Скільки з мене?",
-          "куа́нто ес",
-          "ˈkwanto es"
-        ],
-        [
-          "Son doce euros con cincuenta.",
-          "Дванадцять євро п’ятдесят центів.",
-          "сон до́се е́урос кон сінкуе́нта",
-          "son ˈdoθe ˈewɾos kon θinˈkwenta"
+          "Cojo el tren de las ocho y cuarto cada viernes.",
+          "Я сідаю на поїзд о 8:15 щоп’ятниці.",
+          "ко́хо ел трен де лас о́чо і куа́рто ка́да бйе́рнес",
+          "ˈkoxo el tɾen de las ˈotʃo i ˈkwaɾto ˈkaða ˈβjeɾnes"
         ]
-      ],
+      ]
+    },
+    {
       "kind": "dialogue",
+      "title": "Діалог у касі вокзалу Zaragoza-Delicias",
+      "notes": [
+        "Світлана приїхала до Сарагоси по роботі й тепер купує квиток на поїзд до Севільї у касира Хав’єра. Поспостерігай, як природно звучать уточнення про тип квитка, тривалість дороги, колію та оплату карткою.",
+        "Спробуй прочитати діалог уголос за обидві ролі, а потім підстав власне місто призначення (наприклад, Valencia або Málaga) і попроси місце біля проходу (pasillo)."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Перед поїздкою Іспанією: маршрут, табло відправлень і квиток на швидкісний поїзд",
+        "altText": "Ілюстрація подорожі іспанським містом із маршрутом і вказівниками до вокзалу"
+      },
+      "callout": {
+        "tone": "tip",
+        "title": "Ввічливий старт у касі: «Quería...» або «¿Me da...?»",
+        "body": "Замість різкого «Quiero un billete» у касах Іспанії частіше кажуть «Hola, quería un billete para...» («Я хотів би квиток до...») або просто «Un billete para Sevilla, por favor». Обидва варіанти звучать тепло й природно."
+      },
       "dialogue": [
         {
-          "speaker": "Taquillero",
-          "target": "Un billete para Sevilla, por favor.",
-          "translation": "Один квиток до Севільї, будь ласка.",
-          "note": "ун бійе́те па́ра себі́йа пор фабо́р"
+          "speaker": "Javier",
+          "target": "Buenos días, ¿en qué puedo ayudarle?",
+          "translation": "Доброго ранку, чим я можу вам допомогти?",
+          "note": "ввічливе звертання на usted від працівника каси"
         },
         {
           "speaker": "Svitlana",
-          "target": "¿Solo ida o ida y vuelta?",
-          "translation": "Лише в один бік чи туди й назад?",
-          "note": "со́ло і́да о і́да і буе́лта"
+          "target": "Buenos días. Quería un billete de tren para Sevilla, por favor.",
+          "translation": "Доброго ранку. Я хотіла б квиток на поїзд до Севільї, будь ласка.",
+          "note": "Quería — м’яка ввічлива форма («хотіла б»); para + місто призначення"
         },
         {
-          "speaker": "Taquillero",
-          "target": "Solo ida. ¿A qué hora sale?",
-          "translation": "Лише в один бік. О котрій відправлення?",
-          "note": "со́ло і́да а ке о́ра са́ле"
-        },
-        {
-          "speaker": "Svitlana",
-          "target": "Sale a las nueve y diez.",
-          "translation": "Відправлення о дев’ятій десять.",
-          "note": "са́ле а лас нуе́бе і дйес"
-        },
-        {
-          "speaker": "Taquillero",
-          "target": "¿Cuánto es?",
-          "translation": "Скільки з мене?",
-          "note": "куа́нто ес"
+          "speaker": "Javier",
+          "target": "Muy bien. ¿Solo ida o ida y vuelta?",
+          "translation": "Дуже добре. Лише в один бік чи туди й назад?",
+          "note": "стандартне питання в будь-якій іспанській касі"
         },
         {
           "speaker": "Svitlana",
-          "target": "Son doce euros con cincuenta.",
-          "translation": "Дванадцять євро п’ятдесят центів.",
-          "note": "сон до́се е́урос кон сінкуе́нта"
+          "target": "De ida y vuelta, por favor. ¿A qué hora sale el próximo tren directo?",
+          "translation": "Туди й назад, будь ласка. О котрій відправляється найближчий прямий поїзд?",
+          "note": "¿A qué hora sale...? — запитання про час відправлення"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sale a las nueve y diez y llega a la una y cinco. ¿Prefiere ventanilla o pasillo?",
+          "translation": "Він відправляється о 9:10 і прибуває о 13:05. Бажаєте місце біля вікна чи біля проходу?",
+          "note": "a las nueve (мн.) vs a la una (одн. для 1-ї години!)"
+        },
+        {
+          "speaker": "Svitlana",
+          "target": "Ventanilla, gracias. ¿Cuánto cuesta el billete y de qué vía sale?",
+          "translation": "Біля вікна, дякую. Скільки коштує квиток і з якої колії він відправляється?",
+          "note": "cuesta — однина (el billete); ¿de qué vía? — з якої колії?"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Son sesenta y dos euros con cincuenta. Sale de la vía cuatro, en el andén sur.",
+          "translation": "Шістдесят два євро п’ятдесят центів. Відправляється з четвертої колії, південна платформа.",
+          "note": "euros con cincuenta — стандартне читання цін із центами"
+        },
+        {
+          "speaker": "Svitlana",
+          "target": "Perfecto, ¿puedo pagar con tarjeta? ¡Muchas gracias!",
+          "translation": "Чудово, можна оплатити карткою? Дуже дякую!",
+          "note": "pagar con tarjeta (карткою) vs pagar en efectivo (готівкою)"
         }
       ]
     },
     {
-      "title": "Перевір свою поїздку",
+      "kind": "vocabulary",
+      "title": "Перевір свою поїздку: порівнюємо два варіанти",
       "notes": [
-        "Уяви, що розклад змінився. Скажи час відправлення, прибуття та тривалість. Перед посадкою перевір колію."
+        "У реальній подорожі рідко буває лише один варіант: швидкісний поїзд дорожчий, але економить час, тоді як автобус дешевший, проте їде довше. Уміння швидко озвучити час відправлення, прибуття й тривалість допоможе обрати оптимальний рейс.",
+        "Потренуйся проговорювати розклад уголос, змінюючи цифри: уяви, що твій рейс перенесли на годину пізніше, і назови новий час виїзду, прибуття та номер колії."
       ],
       "examples": [
         [
-          "El tren sale a las once.",
-          "Поїзд відправляється об одинадцятій.",
-          "ел трен са́ле а лас о́нсе",
-          "el tɾen ˈsale a las ˈonθe"
+          "El tren rápido sale a las once y llega a las doce y media.",
+          "Швидкий поїзд відправляється об 11:00 і прибуває о 12:30.",
+          "ел трен ра́підо са́ле а лас о́нсе і йе́ґа а лас до́се і ме́дйа",
+          "el tɾen ˈrapiðo ˈsale a las ˈonθe i ˈʝeɣa a las ˈdoθe i ˈmeðja"
         ],
         [
-          "Llega a las doce y media.",
-          "Прибуває о пів на першу.",
-          "йе́ґа а лас до́се і ме́дйа",
-          "ˈʝeɡa a las ˈdoθe i ˈmedja"
+          "El autobús tarda tres horas, pero cuesta la mitad.",
+          "Автобус їде три години, але коштує вдвічі дешевше.",
+          "ел аутобу́с та́рда трес о́рас пе́ро куе́ста ла міта́д",
+          "el awtoˈβus ˈtaɾða tɾes ˈoɾas ˈpeɾo ˈkwesta la miˈtað"
         ],
         [
-          "Tarda una hora y media.",
-          "Дорога займає півтори години.",
-          "та́рда у́на о́ра і ме́дйа",
-          "ˈtaɾda ˈuna ˈoɾa i ˈmedja"
+          "¿A qué hora sale el último tren para Zaragoza?",
+          "О котрій годині відправляється останній поїзд до Сарагоси?",
+          "а ке о́ра са́ле ел у́лтімо трен па́ра сараґо́са",
+          "a ke ˈoɾa ˈsale el ˈultimo tɾem ˈpaɾa θaɾaˈɣoθa"
         ],
         [
-          "¿De qué vía sale el tren?",
-          "З якої колії відправляється поїзд?",
-          "де ке бі́а са́ле ел трен",
-          "de ke ˈbia ˈsale el tɾen"
+          "Tenemos que estar en el andén quince minutos antes.",
+          "Ми маємо бути на платформі за п’ятнадцять хвилин до відправлення.",
+          "тене́мос ке еста́р ен ел анде́н кі́нсе міну́тос а́нтес",
+          "teˈnemos ke esˈtaɾ en el anˈdeŋ ˈkinθe miˈnutos ˈantes"
         ]
-      ]
-    }
-  ],
-  "questions": [
-    {
-      "prompt": "Який квиток попросиш для поїздки з поверненням?",
-      "options": [
-        "solo ida",
-        "de llegada",
-        "de ida y vuelta"
-      ],
-      "answer": 2,
-      "why": "Ida y vuelta охоплює обидва напрямки."
-    },
-    {
-      "prompt": "Що означає llegada?",
-      "options": [
-        "зупинка",
-        "прибуття",
-        "відправлення"
-      ],
-      "answer": 1,
-      "why": "Llegada походить від llegar, тобто «прибувати»."
-    },
-    {
-      "prompt": "Рейс вирушає о 9:10 і прибуває о 10:05. Яка тривалість?",
-      "options": [
-        "cincuenta y cinco minutos",
-        "cuarenta minutos",
-        "una hora y cinco minutos"
-      ],
-      "answer": 0,
-      "why": "Від 9:10 до десятої минає 50 хвилин, потім ще 5."
-    },
-    {
-      "prompt": "Яку форму обрати у «¿Cuánto ___ los billetes?»?",
-      "options": [
-        "cuesta",
-        "cuesto",
-        "cuestan"
-      ],
-      "answer": 2,
-      "why": "Los billetes стоїть у множині."
-    },
-    {
-      "prompt": "Як сказати «пішки»?",
-      "options": [
-        "en pies",
-        "a pie",
-        "en pie"
-      ],
-      "answer": 1,
-      "why": "Усталений вираз способу пересування — a pie."
-    },
-    {
-      "prompt": "Як запитати «Скільки коштує один квиток?»",
-      "options": [
-        "¿Cuánto cuestan un billete?",
-        "¿Cuánto cuesta un billete?",
-        "¿Cuál cuesta un billete?",
-        "¿Cómo cuesta un billete?"
-      ],
-      "answer": 1,
-      "why": "Un billete — однина, тому дієслово costar стоїть у формі cuesta."
-    }
-  ],
-  "mission": {
-    "title": "Квиток у касі",
-    "prompt": "Підготуй розмову з касиром: місце призначення, час відправлення, вартість та один уточнювальний запит. Обери з двох рейсів і підтвердь замовлення.",
-    "criteria": [
-      "Інша людина може виписати з діалогу маршрут, час і ціну.",
-      "Покупець розрізняє квиток в один бік і квиток туди й назад."
-    ]
-  },
-  "estimatedMinutes": 20,
-  "reviewLists": [
-    {
-      "title": "Головні фрази уроку",
-      "items": [
-        {
-          "term": "en tren",
-          "meaning": "поїздом"
-        },
-        {
-          "term": "en autobús",
-          "meaning": "автобусом"
-        },
-        {
-          "term": "en avión",
-          "meaning": "літаком"
-        },
-        {
-          "term": "en metro",
-          "meaning": "метро"
-        },
-        {
-          "term": "en bicicleta",
-          "meaning": "велосипедом"
-        },
-        {
-          "term": "a pie",
-          "meaning": "пішки"
-        },
-        {
-          "term": "Voy a Sevilla en tren.",
-          "meaning": "Я їду до Севільї поїздом."
-        },
-        {
-          "term": "origen y destino",
-          "meaning": "пункт відправлення та пункт призначення"
-        }
       ]
     }
   ],
@@ -419,24 +477,28 @@
       "en metro",
       "en bicicleta",
       "a pie",
-      "Voy a Sevilla en tren.",
-      "origen y destino",
-      "Salida de Córdoba a las nueve y diez.",
-      "Llegada a Sevilla a las diez y cinco.",
-      "El viaje dura cincuenta y cinco minutos.",
-      "La vía dos."
+      "la salida",
+      "la llegada",
+      "el andén",
+      "la vía",
+      "un billete de ida",
+      "ida y vuelta",
+      "hacer transbordo",
+      "el retraso",
+      "ventanilla",
+      "con tarjeta"
     ],
     "gaps": [
       {
-        "prompt": "Viajo a Barcelona ___ tren de alta velocidad. (транспорт)",
+        "prompt": "Viajo de Zaragoza a Barcelona ___ tren de alta velocidad. (транспорт)",
         "solution": "en"
       },
       {
-        "prompt": "El hotel está cerca, podemos ir ___ pie. (пішки)",
+        "prompt": "El centro histórico está cerca, podemos ir ___ pie. (пішки)",
         "solution": "a"
       },
       {
-        "prompt": "Quiero un billete de ida y ___, por favor. (туди й назад)",
+        "prompt": "Quería un billete de ida y ___, por favor. (туди й назад)",
         "solution": "vuelta"
       },
       {
@@ -446,33 +508,247 @@
       {
         "prompt": "¿Cuánto ___ dos billetes para Valencia? (коштують — множина)",
         "solution": "cuestan"
+      },
+      {
+        "prompt": "El autobús ___ de Zaragoza a las ocho y llega a las once. (відправляється — salir)",
+        "solution": "sale"
+      },
+      {
+        "prompt": "El viaje ___ una hora y veinte minutos. (триває — durar)",
+        "solution": "dura"
+      },
+      {
+        "prompt": "¿Puedo pagar ___ tarjeta o solo en efectivo? (карткою)",
+        "solution": "con"
       }
     ],
     "translations": [
       {
-        "prompt": "поїздом",
-        "solution": "en tren"
+        "prompt": "Я їду до Сарагоси поїздом.",
+        "solution": "Voy a Zaragoza en tren."
       },
       {
-        "prompt": "автобусом",
-        "solution": "en autobús"
+        "prompt": "Вокзал близько, ми йдемо пішки.",
+        "solution": "La estación está cerca, vamos a pie."
       },
       {
-        "prompt": "літаком",
-        "solution": "en avión"
+        "prompt": "Один квиток туди й назад до Севільї, будь ласка.",
+        "solution": "Un billete de ida y vuelta para Sevilla, por favor."
       },
       {
-        "prompt": "метро",
-        "solution": "en metro"
+        "prompt": "О котрій годині відправляється поїзд?",
+        "solution": "¿A qué hora sale el tren?"
       },
       {
-        "prompt": "велосипедом",
-        "solution": "en bicicleta"
+        "prompt": "Скільки коштують два квитки?",
+        "solution": "¿Cuánto cuestan dos billetes?"
       },
       {
-        "prompt": "пішки",
-        "solution": "a pie"
+        "prompt": "Подорож триває півтори години.",
+        "solution": "El viaje dura una hora y media."
+      },
+      {
+        "prompt": "З якої колії відправляється автобус?",
+        "solution": "¿De qué vía sale el autobús?"
+      },
+      {
+        "prompt": "Можна заплатити карткою?",
+        "solution": "¿Puedo pagar con tarjeta?"
       }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Головні фрази мандрівника",
+      "items": [
+        {
+          "term": "en tren / en autobús / en avión",
+          "meaning": "поїздом / автобусом / літаком (без артикля!)"
+        },
+        {
+          "term": "a pie",
+          "meaning": "пішки (єдиний виняток із «a»)"
+        },
+        {
+          "term": "la salida / la llegada",
+          "meaning": "відправлення / прибуття"
+        },
+        {
+          "term": "el origen / el destino",
+          "meaning": "пункт відправлення / пункт призначення"
+        },
+        {
+          "term": "la vía / el andén",
+          "meaning": "колія / платформа"
+        },
+        {
+          "term": "salir de ... / llegar a ...",
+          "meaning": "вирушати з ... / прибувати до ..."
+        },
+        {
+          "term": "durar / tardar",
+          "meaning": "тривати / займати часу в дорозі"
+        },
+        {
+          "term": "solo ida / de ida y vuelta",
+          "meaning": "лише в один бік / туди й назад"
+        },
+        {
+          "term": "¿Cuánto cuesta? / ¿Cuánto cuestan?",
+          "meaning": "Скільки коштує (1)? / Скільки коштують (2+)?"
+        },
+        {
+          "term": "con tarjeta / en efectivo",
+          "meaning": "карткою / готівкою"
+        },
+        {
+          "term": "hacer transbordo",
+          "meaning": "робити пересадку"
+        },
+        {
+          "term": "ventanilla / pasillo",
+          "meaning": "місце біля вікна / біля проходу"
+        }
+      ]
+    },
+    {
+      "title": "Міні-шпаргалка для каси вокзалу",
+      "items": [
+        {
+          "term": "Quería un billete para...",
+          "meaning": "Я хотів би квиток до... (ввічливо)"
+        },
+        {
+          "term": "¿Es directo el tren?",
+          "meaning": "Це прямий поїзд?"
+        },
+        {
+          "term": "¿A qué hora sale / llega?",
+          "meaning": "О котрій відправляється / прибуває?"
+        },
+        {
+          "term": "¿De qué vía / andén sale?",
+          "meaning": "З якої колії / платформи відправляється?"
+        },
+        {
+          "term": "Doce euros con cincuenta.",
+          "meaning": "12,50 € (ціна з центами через con)"
+        },
+        {
+          "term": "Tiene diez minutos de retraso.",
+          "meaning": "Затримується на десять хвилин."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ти плануєш поїхати із Сарагоси до Мадрида вранці й повернутися ввечері. Який квиток попросиш у касі?",
+      "options": [
+        "Un billete de solo ida",
+        "Un billete de llegada",
+        "Un billete de ida y vuelta",
+        "Un billete de transbordo"
+      ],
+      "answer": 2,
+      "why": "«De ida y vuelta» означає «туди й назад», що охоплює обидва напрямки й часто дає знижку."
+    },
+    {
+      "prompt": "Як іспанською сказати «Я йду на вокзал пішки»?",
+      "options": [
+        "Voy a la estación en pie.",
+        "Voy a la estación a pie.",
+        "Voy a la estación en los pies.",
+        "Voy a la estación con pie."
+      ],
+      "answer": 1,
+      "why": "Для транспорту вживаємо «en» (en tren, en metro), але для «пішки» — завжди виняток «a pie»."
+    },
+    {
+      "prompt": "На табло вокзалу в колонці «Llegada» вказано 10:05. Що це означає?",
+      "options": [
+        "Час прибуття поїзда",
+        "Номер платформи",
+        "Час відправлення поїзда",
+        "Тривалість затримки"
+      ],
+      "answer": 0,
+      "why": "«Llegada» походить від дієслова llegar («прибувати»), а відправлення — це «salida»."
+    },
+    {
+      "prompt": "Поїзд вирушає о 9:10 і прибуває о 10:05. Як правильно назвати тривалість подорожі?",
+      "options": [
+        "El viaje dura una hora y cinco minutos.",
+        "El viaje dura cuarenta minutos.",
+        "El viaje dura una hora y media.",
+        "El viaje dura cincuenta y cinco minutos."
+      ],
+      "answer": 3,
+      "why": "Від 9:10 до 10:00 минає 50 хвилин, і ще 5 хвилин до 10:05 — разом cincuenta y cinco minutos."
+    },
+    {
+      "prompt": "Ти купуєш квитки для себе й подруги. Як правильно запитати ціну за два квитки?",
+      "options": [
+        "¿Cuánto cuesta dos billetes?",
+        "¿Cuánto cuestan dos billetes?",
+        "¿Cuál cuestan dos billetes?",
+        "¿Cómo cuesta dos billetes?"
+      ],
+      "answer": 1,
+      "why": "«Dos billetes» стоїть у множині, тому дієслово costar бере форму множини — cuestan."
+    },
+    {
+      "prompt": "Обери граматично правильне речення про маршрут поїзда:",
+      "options": [
+        "El tren sale a Zaragoza y llega de Barcelona.",
+        "El tren sale en Zaragoza y llega por Barcelona.",
+        "El tren sale de Zaragoza y llega a Barcelona.",
+        "El tren sale con Zaragoza y llega en Barcelona."
+      ],
+      "answer": 2,
+      "why": "Звідки вирушає — «salir de», куди прибуває — «llegar a»."
+    },
+    {
+      "prompt": "Касир питає: «¿Prefiere ventanilla o pasillo?». Про що йдеться?",
+      "options": [
+        "Місце біля вікна чи біля проходу",
+        "Оплата карткою чи готівкою",
+        "Прямий рейс чи з пересадкою",
+        "Перший чи другий поверх вагона"
+      ],
+      "answer": 0,
+      "why": "«Ventanilla» — місце біля вікна, «pasillo» — місце біля проходу."
+    },
+    {
+      "prompt": "Як іспанською звучить ціна «18,50 €» у касі?",
+      "options": [
+        "Dieciocho euros y cincuenta.",
+        "Dieciocho euros de cincuenta.",
+        "Dieciocho euros a cincuenta.",
+        "Dieciocho euros con cincuenta."
+      ],
+      "answer": 3,
+      "why": "Між євро та центами в Іспанії ставлять прийменник «con»: dieciocho euros con cincuenta."
+    },
+    {
+      "prompt": "Ти хочеш переконатися, що поїзд іде без пересадок. Що запитаєш?",
+      "options": [
+        "¿El tren lleva retraso?",
+        "¿Es un tren directo o hay que hacer transbordo?",
+        "¿Dónde está el andén?",
+        "¿Puedo pagar en efectivo?"
+      ],
+      "answer": 1,
+      "why": "«Directo» — прямий рейс, а «hacer transbordo» — робити пересадку."
+    }
+  ],
+  "mission": {
+    "title": "Квиток на експрес із Сарагоси",
+    "prompt": "Напиши короткий живий діалог у касі вокзалу Zaragoza-Delicias (6–8 реплік): попроси квиток до обраного іспанського міста, порівняй швидкий поїзд і дешевший автобус за часом та ціною, уточни платформу й обери спосіб оплати.",
+    "criteria": [
+      "Вжито щонайменше два різні способи пересування з правильними прийменниками (en tren / en autobús / a pie).",
+      "У діалозі чітко прозвучали тип квитка (solo ida або ida y vuelta), час відправлення/прибуття та ціна з центами через con.",
+      "Пасажир ставить принаймні одне уточнювальне питання перед посадкою (колія, пересадка чи вибір місця)."
     ]
   }
 }

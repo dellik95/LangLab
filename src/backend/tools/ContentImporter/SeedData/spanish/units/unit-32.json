@@ -4,11 +4,21 @@
   "image": "cities/logrono.webp",
   "title": "Їжа, паковання та харчові звички",
   "intro": "Прочитай список покупок, розрізни продукт і тару та розкажи, що й коли зазвичай їси.",
+  "objectives": [
+    "Називати продукти разом із відповідною тарою та пакованням за схемою «тара + de + продукт».",
+    "Вживати одиниці ваги, об’єму та порцій (medio/media, docena, rebanada, loncha, a granel).",
+    "Описувати розпорядок приймання їжі в Іспанії та власні звички за допомогою дієслова «soler + інфінітив».",
+    "Повідомляти, які продукти закінчилися або потрібні, використовуючи «quedar» і «hacer falta»."
+  ],
+  "estimatedMinutes": 24,
+  "xpReward": 65,
   "blocks": [
     {
       "title": "Що в якій тарі",
       "notes": [
-        "Для вмісту тари використовуй схему назва паковання + de + продукт. Артикль і число належать до тари. Одна й та сама їжа може продаватися в різних пакованнях."
+        "Щоб назвати продукт у пакованні, використовуй сталу модель «артикль/числівник + тара + de + продукт без артикля»: «una botella de agua», «un paquete de arroz», «dos latas de atún». Зверни увагу: артикль і число завжди узгоджуються саме з тарою, а не з продуктом усередині!",
+        "Розрізняй типи ємностей у супермаркеті: «una botella» — пляшка (вода, олія, вино), «un cartón / un brick» — картонний пакет (молоко, сік), «una lata» — металева бляшанка (тунець, оливки, газована вода), «un bote / un tarro» — скляна або пластикова банка (нут, варення, мед), «un paquete» — пачка (рис, макарони, кава), «una caja» — коробка (печиво, пластівці).",
+        "Типова помилка україномовних — вставляти означений артикль після «de» (неправильно: «una botella del agua»). Після «de» для позначення вмісту артикль опускається: просто «de agua», «de leche», «de garbanzos»."
       ],
       "examples": [
         [
@@ -87,7 +97,9 @@
     {
       "title": "Міра та порція",
       "notes": [
-        "Для кількості так само вживай de: medio kilo de, un litro de. Media узгоджується з іменником жіночого роду, medio — з чоловічим. Слово granel у виразі a granel означає продаж на вагу або на розсип."
+        "Для ваги, об’єму та порцій діє та сама зв’язка з «de»: «medio kilo de lentejas», «un litro de aceite», «una rebanada de pan». Прикметник «medio / media» узгоджується в роді з одиницею виміру й уживається БЕЗ неозначеного артикля: «medio kilo» (ч.р.), «media docena» (ж.р.) — ніколи не кажи «un medio kilo»!",
+        "В іспанських крамницях і барах важливо знати назви нарізки: «una rebanada» — скибка хліба, «una loncha» — тоненький шматочок шинки чи сиру, «un trozo» — шматок торта або сиру, «una barra de pan» — багет, «un racimo» — гроно винограду, «una cabeza de ajo» — головка часнику.",
+        "Вираз «a granel» (на вагу / без паковання) дедалі частіше трапляється в екокрамницях і на ринках Іспанії — так купують рис, бобові, горіхи, спеції та сухофрукти."
       ],
       "examples": [
         [
@@ -120,12 +132,50 @@
           "арро́с а ґране́л",
           "aˈroθ a ɡɾaˈnel"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Назва порції / нарізки",
+            "Переклад",
+            "Типовий приклад"
+          ],
+          "rows": [
+            [
+              "una loncha de...",
+              "тонка скибочка (нарізка)",
+              "cien gramos de jamón en lonchas"
+            ],
+            [
+              "una rebanada de...",
+              "скибка (хліба)",
+              "una rebanada de pan con tomate"
+            ],
+            [
+              "un trozo / una porción de...",
+              "шматок / порція",
+              "un trozo de queso o de tarta"
+            ],
+            [
+              "una tableta de...",
+              "плитка",
+              "una tableta de chocolate negro"
+            ],
+            [
+              "un puñado de...",
+              "жменя",
+              "un puñado de nueces a granel"
+            ]
+          ]
+        }
       ]
     },
     {
       "title": "Приймання їжі протягом дня",
       "notes": [
-        "Desayunar — снідати, comer у цьому контексті — обідати, merendar — перекушувати між обідом і вечерею, cenar — вечеряти. Розклад різниться від родини до родини. Звичку можна передати soler у теперішньому часі та інфінітивом."
+        "Іспанський день має чіткі дієслова для кожного приймання їжі: «desayunar» (снідати), «almorzar» (перекушувати об 11:00 — в Іспанії це легкий другий сніданок, натомість у Латинській Америці — обід), «comer» (обідати — в Іспанії головне приймання їжі близько 14:00–15:00), «merendar» (полуднувати о 17:30–18:30) і «cenar» (вечеряти зазвичай о 21:00–22:00).",
+        "Для опису регулярних звичок іспанці обожнюють дієслово «soler» (мати звичку, зазвичай щось робити) + інфінітив. Воно має чергування кореневої голосної «o → ue» у всіх формах, крім nosotros і vosotros: «suelo, sueles, suele, solemos, soléis, suelen». Зверни увагу: після «soler» прислівник «normalmente» уже не потрібен, щоб не дублювати зміст.",
+        "У Логроньйо (столиці регіону Ла-Ріоха) вечірня культура «ir de pinchos» (перекусити тапасами на вулиці Laurel) часто замінює звичну вечерю вдома у вихідні."
       ],
       "examples": [
         [
@@ -152,12 +202,93 @@
           "сена́мос темпра́но",
           "θeˈnamos temˈpɾano"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Soler (o → ue)",
+            "Приклад із харчовою звичкою"
+          ],
+          "rows": [
+            [
+              "yo",
+              "suelo",
+              "Suelo tomar café sin azúcar."
+            ],
+            [
+              "tú",
+              "sueles",
+              "¿A qué hora sueles comer?"
+            ],
+            [
+              "él / ella / usted",
+              "suele",
+              "Ella suele merendar yogur con fruta."
+            ],
+            [
+              "nosotros / -as",
+              "solemos",
+              "Solemos comprar verduras en el mercado."
+            ],
+            [
+              "vosotros / -as",
+              "soléis",
+              "¿Soléis cenar en casa o fuera?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "suelen",
+              "Suelen cocinar lentejas los lunes."
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "title": "Запаси на кухні: quedar і hacer falta",
+      "notes": [
+        "Щоб перевірити холодильник і скласти список покупок, потрібні два незамінні дієслова, які працюють за логікою «gustar» (узгоджуються з продуктом!): «quedar» (залишатися) і «hacer falta» (бути потрібним, бракувати).",
+        "Якщо продукт у однині або незлічуваний («leche, pan, aceite»), ставимо 3-тю особу однини: «No queda leche» (Молока не залишилося), «Hace falta aceite» (Потрібна олія). Якщо продукт у множині («dos huevos, tomates»), переходимо на множину: «Quedan dos huevos», «Hacen falta tomates».",
+        "Так само працює й «faltar» («¿Qué nos falta?» — Чого нам бракує?, «Nos faltan naranjas»). А щоб сказати про бажання щось з’їсти прямо зараз, уживай «me apetece + їжа/інфінітив»: «Me apetece algo ligero para cenar»."
+      ],
+      "examples": [
+        [
+          "No queda leche en la nevera.",
+          "У холодильнику не залишилося молока.",
+          "но ке́да ле́че ен ла небе́ра",
+          "no ˈkeda ˈletʃe en la neˈbeɾa"
+        ],
+        [
+          "Nos hacen falta tomates y aceite.",
+          "Нам потрібні помідори та олія.",
+          "нос а́сен фа́лта тома́тес і асе́йте",
+          "nos ˈaθen ˈfalta toˈmates i aˈθejte"
+        ],
+        [
+          "Suelo merendar un bocadillo.",
+          "На полуденок я зазвичай їм бутерброд.",
+          "суе́ло меренда́р ун бокаді́йо",
+          "ˈswelo meɾenˈdaɾ un bokaˈdiʝo"
+        ],
+        [
+          "Me apetece algo ligero para cenar.",
+          "Мені хочеться чогось легкого на вечерю.",
+          "ме апете́се а́лґо ліхе́ро па́ра сена́р",
+          "me apeˈteθe ˈalɡo liˈxeɾo ˈpaɾa θeˈnaɾ"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Узгодження «QUEDA / QUEDAN» і «HACE / HACEN FALTA»",
+        "body": "Дивись на число продукту після дієслова: «Queda pan» (одн.) vs «Quedan dos huevos» (мн.); «Hace falta leche» (одн.) vs «Hacen falta garbanzos» (мн.). Незлічувані продукти (leche, arroz, agua, pan) завжди в однині!"
+      }
     },
     {
       "title": "Практика: збираємо продукти на тиждень",
       "notes": [
-        "Пройди діалог від питання про запаси до списку покупок. Потім заміни яйця молоком. Кількість треба буде виміряти літрами чи пакованнями."
+        "Прочитай діалог на кухні в Логроньйо: Марта й Роман перевіряють запаси в холодильнику та складають список покупок на тиждень. Зверни увагу на «¿Qué nos falta?», «Quedan dos huevos», «No queda leche» та різні види тари.",
+        "Після прочитання уяви, що вдома закінчилися олія, рис, сир і печиво, і сформулюй для кожного продукту відповідну фразу з тарою чи мірою."
       ],
       "examples": [
         [
@@ -188,30 +319,54 @@
       "kind": "dialogue",
       "dialogue": [
         {
-          "speaker": "Vendedora",
-          "target": "¿Qué nos falta?",
-          "translation": "Чого нам бракує?",
-          "note": "ке нос фа́лта"
+          "speaker": "Marta",
+          "target": "Roman, voy al mercado de Logroño. ¿Qué nos falta para la semana?",
+          "translation": "Романе, я йду на ринок у Логроньйо. Чого нам бракує на тиждень?",
+          "note": "рома́н бой ал мерка́до де лоґро́ньо ке нос фа́лта па́ра ла сема́на"
         },
         {
           "speaker": "Roman",
-          "target": "Quedan dos huevos.",
-          "translation": "Залишилося два яйця.",
-          "note": "ке́дан дос уе́бос"
+          "target": "A ver... En la nevera solo quedan dos huevos y no queda leche.",
+          "translation": "Зараз гляну... У холодильнику залишилося лише два яйця й немає молока.",
+          "note": "а бер ен ла небе́ра со́ло ке́дан дос уе́бос і но ке́да ле́че"
         },
         {
-          "speaker": "Vendedora",
-          "target": "Compra una docena.",
-          "translation": "Купи дюжину.",
-          "note": "ко́мпра у́на досе́на"
+          "speaker": "Marta",
+          "target": "Apunto: compro una docena de huevos y dos cartones de leche.",
+          "translation": "Записую: куплю дюжину яєць і два паковання молока.",
+          "note": "апу́нто ко́мпро у́на досе́на де уе́бос і дос карто́нес де ле́че"
         },
         {
           "speaker": "Roman",
-          "target": "También hace falta pan.",
-          "translation": "Ще потрібен хліб.",
-          "note": "тамбйе́н а́се фа́лта пан"
+          "target": "También hace falta pan y un paquete de arroz a granel.",
+          "translation": "Ще потрібен хліб і пачка рису на вагу.",
+          "note": "тамбйе́н а́се фа́лта пан і ун паке́те де арро́с а ґране́л"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Quieres que traiga un bote de garbanzos y una lata de atún?",
+          "translation": "Хочеш, щоб я принесла банку нуту й бляшанку тунця?",
+          "note": "кйе́рес ке тра́йґа ун бо́те де ґарба́нсос і у́на ла́та де ату́н"
+        },
+        {
+          "speaker": "Roman",
+          "target": "¡Sí, genial! Y medio kilo de lentejas, que solemos comerlas los martes.",
+          "translation": "Так, чудово! І пів кіло сочевиці, бо ми зазвичай їмо її по вівторках.",
+          "note": "сі хенйа́л і ме́дйо кі́ло де ленте́хас ке соле́мос коме́рлас лос ма́ртес"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perfecto. Y cojo una barra de pan recién hecho para desayunar mañana.",
+          "translation": "Ідеально. І візьму свіжоспечений багет на завтрашній сніданок.",
+          "note": "перфе́кто і ко́хо у́на ба́рра де пан ресйе́н е́чо па́ра десайуна́р маня́на"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Продукти, паковання та середземноморські харчові звички на іспанській кухні",
+        "altText": "Ілюстрація приготування страв зі свіжих овочів на сонячній іспанській кухні"
+      }
     }
   ],
   "questions": [
@@ -243,17 +398,17 @@
         "Suelo cenar temprano."
       ],
       "answer": 2,
-      "why": "Soler + інфінітив описує звичну дію."
+      "why": "Soler + інфінітив описує звичну, повторювану дію."
     },
     {
       "prompt": "Як попросити пів кілограма сочевиці?",
       "options": [
         "Medio kilo de lentejas.",
         "Media kilo lentejas.",
-        "Mitad lentejas kilo."
+        "Un medio kilo de lentejas."
       ],
       "answer": 0,
-      "why": "Kilo чоловічого роду, а продукт приєднується через de."
+      "why": "Kilo чоловічого роду, перед medio не ставимо артикль un, а продукт приєднується через de."
     },
     {
       "prompt": "Що означає arroz a granel?",
@@ -263,19 +418,48 @@
         "Рис для сніданку."
       ],
       "answer": 1,
-      "why": "A granel описує спосіб продажу без готових порцій."
+      "why": "A granel описує спосіб продажу на вагу без фабричного паковання."
+    },
+    {
+      "prompt": "Доповни речення: «En casa no ___ manzanas, tengo que comprar».",
+      "options": [
+        "queda",
+        "es",
+        "quedan"
+      ],
+      "answer": 2,
+      "why": "Manzanas стоїть у множині, тому дієслово quedar також має бути в множині — quedan."
+    },
+    {
+      "prompt": "Як сказати «Ми зазвичай обідаємо о другій»?",
+      "options": [
+        "Solemos comer a las dos.",
+        "Suelimos comer a las dos.",
+        "Suelo comer a las dos."
+      ],
+      "answer": 0,
+      "why": "У формі nosotros дієслово soler не має чергування o→ue: solemos + інфінітив."
+    },
+    {
+      "prompt": "Як попросити «скибочки шинки» в крамниці?",
+      "options": [
+        "Una botella de jamón.",
+        "Unas lonchas de jamón.",
+        "Un cartón de jamón."
+      ],
+      "answer": 1,
+      "why": "Loncha — тонка скибочка сиру або шинки в нарізці."
     }
   ],
   "mission": {
-    "title": "Продукти на один день",
-    "prompt": "Склади умовний список продуктів для сніданку, обіду та вечері. До кожного додай доречну упаковку або одиницю, потім опиши одну власну звичку.",
+    "title": "Список покупок і мій харчовий день",
+    "prompt": "Склади список із 6 продуктів на тиждень, поєднавши різні види тари й мір (пляшка, бляшанка, банка, пачка, пів кіло, пів дюжини). Додай 2 речення про те, чого вдома бракує (quedar / hacer falta), і 3 речення про власні харчові звички протягом дня за допомогою «soler».",
     "criteria": [
-      "У списку розрізнено ємності, вагу й окремі штуки.",
-      "Опис звички стосується конкретної людини та містить вираз частотності."
+      "У списку коректно вжито схему «тара/міра + de + продукт» без зайвого артикля після de.",
+      "Форми quedar і hacer falta узгоджено за числом із продуктами.",
+      "Вжито щонайменше дві різні форми soler + інфінітив (наприклад, suelo, solemos) для опису розпорядку харчування."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
@@ -306,11 +490,27 @@
         },
         {
           "term": "media docena de huevos",
-          "meaning": "пів дюжини яєць, тобто шість яєць"
+          "meaning": "пів дюжини яєць (6 штук)"
         },
         {
-          "term": "un litro de aceite",
-          "meaning": "літр олії"
+          "term": "una rebanada de pan / una loncha de queso",
+          "meaning": "скибка хліба / тонка скибочка сиру"
+        },
+        {
+          "term": "arroz a granel",
+          "meaning": "рис на вагу"
+        },
+        {
+          "term": "Suelo desayunar en casa.",
+          "meaning": "Я зазвичай снідаю вдома."
+        },
+        {
+          "term": "No queda leche. / Quedan dos huevos.",
+          "meaning": "Не залишилося молока. / Залишилося два яйця."
+        },
+        {
+          "term": "Nos hacen falta tomates.",
+          "meaning": "Нам потрібні помідори."
         }
       ]
     }
@@ -328,7 +528,11 @@
       "una rebanada de pan",
       "arroz a granel",
       "Suelo desayunar en casa.",
-      "Como a las dos."
+      "Como a las dos.",
+      "Meriendo fruta.",
+      "Cenamos temprano.",
+      "No queda leche en la nevera.",
+      "Nos hacen falta tomates y aceite."
     ],
     "gaps": [
       {
@@ -350,6 +554,18 @@
       {
         "prompt": "Compramos una ___ de pan recién hecho. (батон/багет)",
         "solution": "barra"
+      },
+      {
+        "prompt": "En la nevera solo ___ dos huevos. (залишилося — quedar, мн.)",
+        "solution": "quedan"
+      },
+      {
+        "prompt": "Los domingos ___ comer en casa de mis padres. (ми зазвичай — soler)",
+        "solution": "solemos"
+      },
+      {
+        "prompt": "Nos hace ___ un litro de aceite de oliva. (потрібен — hacer falta)",
+        "solution": "falta"
       }
     ],
     "translations": [
@@ -370,13 +586,22 @@
         "solution": "un paquete de arroz"
       },
       {
-        "prompt": "паковання молока",
-        "solution": "un cartón de leche"
-      },
-      {
         "prompt": "пів кілограма сочевиці",
         "solution": "medio kilo de lentejas"
+      },
+      {
+        "prompt": "Я зазвичай снідаю вдома.",
+        "solution": "Suelo desayunar en casa."
+      },
+      {
+        "prompt": "У холодильнику не залишилося молока.",
+        "solution": "No queda leche en la nevera."
+      },
+      {
+        "prompt": "Ще потрібен хліб.",
+        "solution": "También hace falta pan."
       }
     ]
-  }
+  },
+  "heroImage": "/images/cities/logrono.webp"
 }

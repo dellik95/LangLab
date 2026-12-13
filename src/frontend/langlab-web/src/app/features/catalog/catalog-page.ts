@@ -5,7 +5,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { getGoalLabelKey } from '../../core/learning/goal-matching';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
+import { ProfileApiService } from '../../core/profile/profile-api.service';
 import { CourseProgressItemDto } from '../../core/progress/progress.models';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
@@ -96,12 +98,15 @@ const UPCOMING_COURSES: readonly UpcomingCoursePreview[] = [
 })
 export class CatalogPage {
   private readonly api = inject(CatalogApiService);
+  private readonly profileApi = inject(ProfileApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nStore);
   protected readonly session = inject(SessionStore);
   private readonly progressStore = inject(StudentProgressStore);
   protected readonly offlineStorage = inject(OfflineStorageService);
+  protected readonly goalLabelKey = getGoalLabelKey;
+  protected readonly userGoals = signal<readonly string[]>([]);
 
   private readonly queryParamMap = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
@@ -133,6 +138,12 @@ export class CatalogPage {
       const user = this.session.user();
       if (user && !this.isPublicPreview && this.progressStore.activeCourses().length === 0) {
         void this.progressStore.loadDashboard(user.activeTargetLanguage);
+      }
+      if (user && !this.isPublicPreview && this.offlineStorage.isOnline()) {
+        this.profileApi.getProfile().subscribe({
+          next: (p) => this.userGoals.set(p.activeLanguageProfile?.goals ?? []),
+          error: () => this.userGoals.set([]),
+        });
       }
     });
   }

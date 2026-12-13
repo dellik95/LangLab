@@ -4,11 +4,19 @@
   "image": "cities/segovia.webp",
   "title": "Що вже сталося? Pretérito perfecto compuesto",
   "intro": "Розкажи про завершені справи цього тижня та обміняйся враженнями від подорожей.",
+  "objectives": [
+    "Утворювати Pretérito perfecto compuesto з формами haber і правильними та неправильними дієприкметниками.",
+    "Правильно ставити заперечення no і ненаголошені займенники (lo, la, me, se) перед haber.",
+    "Розрізняти незавершений часовий проміжок (hoy, esta semana) і завершене минуле (ayer, el año pasado).",
+    "Обговорювати життєвий досвід і недавні події за допомогою ya, todavía no, alguna vez та nunca."
+  ],
   "blocks": [
     {
       "title": "Допоміжне haber для шести осіб",
       "notes": [
-        "Утвори складений час із теперішньої форми haber і дієприкметника. Особу показує haber. Дієприкметник після нього зберігає форму на -o незалежно від числа й роду підмета."
+        "Pretérito perfecto compuesto складається з двох обов’язкових частин: теперішньої форми допоміжного дієслова haber (he, has, ha, hemos, habéis, han) та дієприкметника (participio). Саме haber показує особу й число виконавця дії, тому його форму потрібно вивчити до автоматизму. Буква h у всіх формах haber не читається.",
+        "Головне правило узгодження: дієприкметник у складі цього часу ЗАВЖДИ незмінний і закінчується на -o, незалежно від того, хто виконує дію — чоловік, жінка чи група людей. Тому кажемо «Ella ha llegado» і «Nosotros hemos llegado», але ніколи не змінюємо закінчення на -a або -os.",
+        "Типова помилка україномовних — перекладати конструкцію «я маю зроблено» через дієслово tener або додавати закінчення множини до дієприкметника (*han llegados). Запам’ятай: допоміжним дієсловом для минулого часу слугує виключно haber, а дієприкметник після нього «заморожений» у формі на -o."
       ],
       "examples": [
         [
@@ -105,7 +113,9 @@
     {
       "title": "Як утворити дієприкметник",
       "notes": [
-        "Відкинь -ar і додай -ado. Для -er, -ir додай -ido. Деякі форми треба запам’ятати цілими. Заперечення й ненаголошений займенник став перед haber."
+        "Для правильних дієслів усе просто: відкинь закінчення -ar і додай -ado (comprar → comprado), а для дієслів на -er та -ir додай -ido (comer → comido, salir → salido). Якщо основа дієслова на -er або -ir закінчується на сильний голосний (a, e, o), над i обов’язково ставиться графічний наголос: leer → leído, oír → oído, traer → traído, caer → caído.",
+        "Близько десятка найчастотніших дієслів мають неправильні дієприкметники, які варто вивчити парами: hacer → hecho, decir → dicho, ver → visto, escribir → escrito, abrir → abierto, volver → vuelto, poner → puesto, romper → roto. Похідні від них успадковують ту саму форму: devolver → devuelto, describir → descrito, proponer → propuesto.",
+        "Особливу увагу зверни на порядок слів: заперечення no та всі ненаголошені займенники (lo, la, me, te, se, nos) ставимо ПЕРЕД допоміжним haber. Між haber і дієприкметником в іспанській мові не вставляють жодних слів — ані займенників, ані прислівників ya чи siempre."
       ],
       "examples": [
         [
@@ -150,12 +160,55 @@
           "ас абйе́рто ла бента́на",
           "as aˈbjeɾto la benˈtana"
         ]
-      ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель утворення",
+            "Правило / Особливість",
+            "Приклади у реченні"
+          ],
+          "rows": [
+            [
+              "Правильні -ar",
+              "основа + -ado",
+              "He comprado pan. / Hemos viajado."
+            ],
+            [
+              "Правильні -er / -ir",
+              "основа + -ido",
+              "Hemos comido. / ¿Has salido hoy?"
+            ],
+            [
+              "Голосний + -ído",
+              "наголос на í після a, e, o",
+              "leer → leído · traer → traído · oír → oído"
+            ],
+            [
+              "Неправильні (вчимо парами)",
+              "особлива форма на -to / -cho",
+              "hecho, dicho, visto, escrito, puesto, vuelto"
+            ],
+            [
+              "Порядок із no та займенником",
+              "no + займенник + haber + дієприкметник",
+              "No lo he visto. / Ya me he levantado."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не розривай зв’язку haber + дієприкметник!",
+        "body": "В українській ми легко кажемо «Я вже поїв» або «Я його не бачив». В іспанській слова ya, nunca, lo чи me ніколи не стають між haber і дієприкметником: правильно «Ya he comido» і «No lo he visto», а НЕ «*He ya comido» чи «*No he lo visto»."
+      }
     },
     {
       "title": "Досвід і зв’язок із теперішнім",
       "notes": [
-        "У значній частині Іспанії цей час уживають для подій у ще актуальному періоді (hoy, esta semana), результату та життєвого досвіду. Ayer зазвичай задає завершений часовий відтинок і веде до indefinido. Уживання залежить від регіону. Ya — вже, todavía no — ще ні."
+        "У більшій частині Іспанії Pretérito perfecto compuesto обирають тоді, коли часовий відрізок ще триває (hoy, esta mañana, esta semana, este mes, este año, últimamente) або коли нам важливий результат у теперішньому: «Hoy he perdido las llaves» означає, що ключів немає саме зараз.",
+        "Другий великий сценарій — життєвий досвід без прив’язки до конкретної дати в минулому. Тут працюють маркери alguna vez («коли-небудь»), nunca («ніколи»), ya («вже»), todavía no («ще ні»), muchas veces («багато разів»). Якщо ж маркер вказує на повністю завершений проміжок (ayer, anoche, el lunes pasado, en 2022), в Іспанії переходять на Pretérito indefinido: «Ayer perdí las llaves».",
+        "Корисно знати про регіональну різницю: у більшості країн Латинської Америки, а також на Канарських островах і в Галісії часто використовують indefinido навіть із маркером hoy («Hoy perdí las llaves»). У цьому курсі ми орієнтуємося на стандартну норму материкової Іспанії, проте розуміти варто обидва варіанти."
       ],
       "examples": [
         [
@@ -188,78 +241,165 @@
           "айе́р перді́ лас йа́бес",
           "aˈʝeɾ peɾˈdi las ˈʝabes"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Часовий маркер",
+            "Переклад",
+            "Який час обрати в Іспанії"
+          ],
+          "rows": [
+            [
+              "hoy / esta mañana / esta tarde",
+              "сьогодні / цього ранку / сьогодні по обіді",
+              "Perfecto compuesto (період ще триває)"
+            ],
+            [
+              "esta semana / este mes / este año",
+              "цього тижня / місяця / року",
+              "Perfecto compuesto (незавершений період)"
+            ],
+            [
+              "ya / todavía no / aún no",
+              "вже / ще ні",
+              "Perfecto compuesto (зв’язок із теперішнім)"
+            ],
+            [
+              "alguna vez / nunca / dos veces",
+              "коли-небудь / ніколи / двічі",
+              "Perfecto compuesto (життєвий досвід)"
+            ],
+            [
+              "ayer / anoche / la semana pasada",
+              "учора / минулої ночі / минулого тижня",
+              "Indefinido (період повністю завершений)"
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "title": "Типові помилки й контрасти",
+      "notes": [
+        "Україномовні часто вагаються, як будувати складений минулий зі зворотними дієсловами (levantarse, ducharse, irse) і запереченням nunca. У зворотних дієсловах займенник завжди виноситься перед haber: «¿Ya te has levantado?», «Nos hemos levantado pronto». Якщо nunca стоїть на початку речення, частку no не додаємо («Nunca he estado en Segovia»), а якщо після дієслова — no обов’язкове («No he estado nunca en Segovia»).",
+        "Ще одна підступна пастка — дієслова на кшталт leer, poner, volver, які не підкоряються шаблону -ido без змін. Порівняй правильне «he leído» (з наголосом і роздільною вимовою), «hemos puesto» (не *ponido) та «has vuelto» (не *volvido). Повторюй ці форми вголос у готових фразах, а не ізольовано."
+      ],
+      "examples": [
+        [
+          "¿Has leído este libro?",
+          "Ти читав цю книжку?",
+          "ас леї́до е́сте лі́бро",
+          "as leˈido ˈeste ˈlibɾo"
+        ],
+        [
+          "Nunca he estado en Segovia.",
+          "Я ніколи не був у Сеговії.",
+          "ну́нка е еста́до ен сеґо́бйа",
+          "ˈnunka e esˈtado en seˈɡobja"
+        ],
+        [
+          "¿Ya te has levantado?",
+          "Ти вже встав?",
+          "йа те ас лебанта́до",
+          "ʝa te as lebanˈtado"
+        ],
+        [
+          "Hemos puesto la mesa.",
+          "Ми накрили на стіл.",
+          "е́мос пуе́сто ла ме́са",
+          "ˈemos ˈpwesto la ˈmesa"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанія та Латинська Америка: два погляди на «сьогодні»",
+        "body": "У Мадриді чи Сеговії о п’ятій вечора природно сказати «Esta mañana he tomado un café en la plaza». У Мехіко чи Буенос-Айресі в тій самій ситуації зазвичай скажуть «Esta mañana tomé un café». Обидва варіанти грамотні — головне знати, який домінує там, де ти спілкуєшся."
+      }
     },
     {
       "title": "Поговори про поїздку",
       "notes": [
-        "Розіграй діалог після повернення. Запитай про подію, дай коротку відповідь із ya або todavía no і запропонуй продовження. Потім заміни місце та заняття."
+        "Розіграй діалог після повернення з поїздки до Кадіса. Зверни увагу, як співрозмовники поєднують ya, todavía no, неправильний дієприкметник vuelto та часовий маркер esta mañana.",
+        "Прочитай діалог уголос у ролях, а потім заміни Cádiz на Segovia і підстав інші заняття: ver el acueducto, probar el cochinillo, hacer muchas fotos."
       ],
       "examples": [
         [
           "¿Ya has vuelto de Cádiz?",
-          "Ти вже повернулася з Кадіса?",
+          "Ти вже повернувся з Кадіса?",
           "йа ас буе́лто де ка́діс",
           "ʝa as ˈbwelto de ˈkadiθ"
         ],
         [
           "Sí, he vuelto esta mañana.",
-          "Так, я повернулася сьогодні вранці.",
+          "Так, я повернувся сьогодні вранці.",
           "сі е буе́лто е́ста маня́на",
           "si e ˈbwelto ˈesta maˈɲana"
         ],
         [
           "¿Has probado el pescado?",
-          "Ти куштувала рибу?",
+          "Ти куштував рибу?",
           "ас проба́до ел песка́до",
           "as pɾoˈbado el pesˈkado"
         ],
         [
           "Sí, pero no he visitado el puerto.",
-          "Так, але я не відвідала порт.",
+          "Так, але я не відвідав порт.",
           "сі пе́ро но е бісіта́до ел пуе́рто",
           "si ˈpeɾo no e bisiˈtado el ˈpweɾto"
-        ],
-        [
-          "Podemos ir juntos otro día.",
-          "Іншим разом можемо поїхати разом.",
-          "поде́мос ір ху́нтос о́тро ді́а",
-          "poˈdemos iɾ ˈxuntos ˈotɾo ˈdia"
         ]
       ],
       "kind": "dialogue",
       "dialogue": [
         {
           "speaker": "Clara",
-          "target": "¿Ya has vuelto de Cádiz?",
-          "translation": "Ти вже повернулася з Кадіса?",
-          "note": "йа ас буе́лто де ка́діс"
+          "target": "¡Hola, Taras! ¿Ya has vuelto de Cádiz?",
+          "translation": "Привіт, Тарасе! Ти вже повернувся з Кадіса?",
+          "note": "о́ла тара́с йа ас буе́лто де ка́діс"
         },
         {
           "speaker": "Taras",
-          "target": "Sí, he vuelto esta mañana.",
-          "translation": "Так, я повернулася сьогодні вранці.",
-          "note": "сі е буе́лто е́ста маня́на"
+          "target": "Sí, he vuelto esta mañana en tren.",
+          "translation": "Так, я повернувся сьогодні вранці поїздом.",
+          "note": "сі е буе́лто е́ста маня́на ен трен"
         },
         {
           "speaker": "Clara",
-          "target": "¿Has probado el pescado?",
-          "translation": "Ти куштувала рибу?",
-          "note": "ас проба́до ел песка́до"
+          "target": "¿Qué tal el viaje? ¿Has probado el pescado?",
+          "translation": "Як поїздка? Ти куштував рибу?",
+          "note": "ке тал ел бйа́хе ас проба́до ел песка́до"
         },
         {
           "speaker": "Taras",
-          "target": "Sí, pero no he visitado el puerto.",
-          "translation": "Так, але я не відвідала порт.",
-          "note": "сі пе́ро но е бісіта́до ел пуе́рто"
+          "target": "¡Buenísimo! Sí, pero todavía no he visitado el puerto.",
+          "translation": "Надзвичайно смачно! Так, але я ще не відвідав порт.",
+          "note": "буені́сімо сі пе́ро тодабі́а но е бісіта́до ел пуе́рто"
         },
         {
           "speaker": "Clara",
-          "target": "Podemos ir juntos otro día.",
-          "translation": "Іншим разом можемо поїхати разом.",
-          "note": "поде́мос ір ху́нтос о́тро ді́а"
+          "target": "¿Y has hecho muchas fotos de la playa?",
+          "translation": "А ти зробив багато фотографій пляжу?",
+          "note": "і ас е́чо му́час фо́тос де ла пла́йа"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Sí, te las enseño luego. Todavía no las he pasado al ordenador.",
+          "translation": "Так, покажу тобі згодом. Я ще не переніс їх на комп’ютер.",
+          "note": "сі те лас енсе́ньо луе́ґо тодабі́а но лас е паса́до ал орденадо́р"
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Genial! Podemos ir juntos a Cádiz otro día.",
+          "translation": "Чудово! Іншим разом можемо поїхати до Кадіса разом.",
+          "note": "хенйа́л поде́мос ір ху́нтос а ка́діс о́тро ді́а"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Обговорення свіжих новин і вражень цього тижня за чашкою кави в Сеговії",
+        "altText": "Ілюстрація дружньої розмови на сонячній терасі іспанської кав’ярні"
+      }
     }
   ],
   "questions": [
@@ -291,7 +431,7 @@
         "Todavía no lo soy visto."
       ],
       "answer": 1,
-      "why": "Займенник lo стоїть перед допоміжним he, заперечення — перед lo."
+      "why": "Займенник lo стоїть перед допоміжним he, а заперечення no — перед lo."
     },
     {
       "prompt": "Яке питання стосується життєвого досвіду?",
@@ -301,7 +441,7 @@
         "¿Has estado alguna vez en Cádiz?"
       ],
       "answer": 2,
-      "why": "Alguna vez разом із perfecto питає про досвід до теперішнього моменту."
+      "why": "Alguna vez разом із perfecto compuesto питає про досвід до теперішнього моменту."
     },
     {
       "prompt": "Який дієприкметник від hacer?",
@@ -312,45 +452,66 @@
       ],
       "answer": 0,
       "why": "Hecho утворює складений минулий час. Haciendo — герундій."
+    },
+    {
+      "prompt": "Який часовий маркер в Іспанії зазвичай поєднується з Pretérito perfecto compuesto?",
+      "options": [
+        "ayer",
+        "esta semana",
+        "el año pasado"
+      ],
+      "answer": 1,
+      "why": "Esta semana — незавершений проміжок часу, який ще триває, тому в Іспанії обирають perfecto compuesto."
+    },
+    {
+      "prompt": "Як правильно запитати «Ти вже прокинувся/встав?» (levantarse)?",
+      "options": [
+        "¿Ya has te levantado?",
+        "¿Ya has levantádote?",
+        "¿Ya te has levantado?"
+      ],
+      "answer": 2,
+      "why": "Зворотний займенник te завжди стоїть безпосередньо перед допоміжним haber."
+    },
+    {
+      "prompt": "Обери правильний дієприкметник від дієслова leer.",
+      "options": [
+        "leído",
+        "leido",
+        "leidoo"
+      ],
+      "answer": 0,
+      "why": "Після сильного голосного e наголошене i у закінченні -ido обов’язково бере графічний наголос: leído."
+    },
+    {
+      "prompt": "Яке речення з poner граматично правильне?",
+      "options": [
+        "Hemos ponido las maletas aquí.",
+        "Hemos puesto las maletas aquí.",
+        "Hemos puestas las maletas aquí."
+      ],
+      "answer": 1,
+      "why": "Poner має неправильний дієприкметник puesto, і після haber він не змінюється за родом чи числом."
     }
   ],
   "mission": {
     "title": "Що вже зроблено цього тижня",
-    "prompt": "Переліч три справи, які ти вже зробив або зробила цього тижня, та одну, яку ще плануєш. Запитай партнера, чи він уже виконав одну з них.",
+    "prompt": "Склади коротке голосове або письмове повідомлення другу: переліч три справи, які ти вже зробив або зробила цього тижня (використай хоча б один неправильний дієприкметник), одну справу, яку ще не встиг(ла) із todavía no, і запитай співрозмовника про його життєвий досвід з alguna vez.",
     "criteria": [
-      "Допоміжне haber змінено за особою.",
-      "Дієприкметник залишається незмінним. Часовий контекст пов’язаний із теперішнім."
+      "Допоміжне haber правильно змінено за особою, а дієприкметник залишається у незмінній формі на -o.",
+      "Заперечення no та займенники (lo, me, te) стоять перед haber, не розриваючи конструкцію.",
+      "Ужито доречні часові маркери (esta semana, hoy, ya, todavía no, alguna vez)."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
+  "estimatedMinutes": 25,
+  "xpReward": 70,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
       "items": [
         {
-          "term": "Yo he llegado.",
-          "meaning": "Я прибув або прибула."
-        },
-        {
-          "term": "Tú has llegado.",
-          "meaning": "Ти прибув або прибула."
-        },
-        {
-          "term": "Ella ha llegado.",
-          "meaning": "Вона прибула."
-        },
-        {
-          "term": "Hemos llegado.",
-          "meaning": "Ми прибули."
-        },
-        {
-          "term": "Habéis llegado.",
-          "meaning": "Ви прибули. (до групи на «ти»)"
-        },
-        {
-          "term": "Han llegado.",
-          "meaning": "Вони прибули."
+          "term": "he, has, ha, hemos, habéis, han",
+          "meaning": "шість форм допоміжного haber"
         },
         {
           "term": "He comprado pan.",
@@ -359,6 +520,42 @@
         {
           "term": "Hemos comido juntos.",
           "meaning": "Ми поїли разом."
+        },
+        {
+          "term": "¿Has salido hoy?",
+          "meaning": "Ти сьогодні виходив?"
+        },
+        {
+          "term": "No lo he visto.",
+          "meaning": "Я цього не бачив."
+        },
+        {
+          "term": "Ha escrito una carta.",
+          "meaning": "Вона написала листа."
+        },
+        {
+          "term": "Han hecho la compra.",
+          "meaning": "Вони скупилися."
+        },
+        {
+          "term": "Has abierto la ventana.",
+          "meaning": "Ти відчинив вікно."
+        },
+        {
+          "term": "¿Has estado alguna vez en Sevilla?",
+          "meaning": "Ти коли-небудь був у Севільї?"
+        },
+        {
+          "term": "Todavía no he terminado.",
+          "meaning": "Я ще не закінчив."
+        },
+        {
+          "term": "¿Has leído este libro?",
+          "meaning": "Ти читав цю книжку?"
+        },
+        {
+          "term": "Hemos puesto la mesa.",
+          "meaning": "Ми накрили на стіл."
         }
       ]
     }
@@ -376,7 +573,11 @@
       "¿Has salido hoy?",
       "No lo he visto.",
       "Ha escrito una carta.",
-      "Han hecho la compra."
+      "Han hecho la compra.",
+      "Has abierto la ventana.",
+      "Todavía no he terminado.",
+      "¿Has leído este libro?",
+      "Hemos puesto la mesa."
     ],
     "gaps": [
       {
@@ -398,6 +599,18 @@
       {
         "prompt": "Mis amigos han ___ un mensaje muy bonito. (escribir — дієприкметник)",
         "solution": "escrito"
+      },
+      {
+        "prompt": "¿Has ___ el artículo sobre Segovia? (leer — дієприкметник)",
+        "solution": "leído"
+      },
+      {
+        "prompt": "Ya he ___ de mi viaje a Cádiz. (volver — дієприкметник)",
+        "solution": "vuelto"
+      },
+      {
+        "prompt": "Todavía ___ he terminado el informe. (заперечення)",
+        "solution": "no"
       }
     ],
     "translations": [
@@ -406,25 +619,34 @@
         "solution": "Yo he llegado."
       },
       {
-        "prompt": "Ти прибув або прибула.",
-        "solution": "Tú has llegado."
-      },
-      {
-        "prompt": "Вона прибула.",
-        "solution": "Ella ha llegado."
-      },
-      {
         "prompt": "Ми прибули.",
         "solution": "Hemos llegado."
       },
       {
-        "prompt": "Ви прибули. (до групи на «ти»)",
-        "solution": "Habéis llegado."
+        "prompt": "Я цього не бачив.",
+        "solution": "No lo he visto."
       },
       {
-        "prompt": "Вони прибули.",
-        "solution": "Han llegado."
+        "prompt": "Вона написала листа.",
+        "solution": "Ha escrito una carta."
+      },
+      {
+        "prompt": "Вони скупилися.",
+        "solution": "Han hecho la compra."
+      },
+      {
+        "prompt": "Я ще не закінчив.",
+        "solution": "Todavía no he terminado."
+      },
+      {
+        "prompt": "Ти коли-небудь був у Севільї?",
+        "solution": "¿Has estado alguna vez en Sevilla?"
+      },
+      {
+        "prompt": "Ти вже встав?",
+        "solution": "¿Ya te has levantado?"
       }
     ]
-  }
+  },
+  "heroImage": "/images/cities/segovia.webp"
 }

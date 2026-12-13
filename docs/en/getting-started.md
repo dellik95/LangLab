@@ -104,9 +104,9 @@ dotnet run --project src/backend/tools/ContentImporter/LangLab.ContentImporter.c
 ```
 
 Populates and publishes 3 full courses with dedicated programs:
-- **A1 (`spanish-starter-a1`)** — *"Повна базова програма"* (8 modules, 39 lessons, demo preview + final A1 exam)
-- **A2 (`spanish-everyday-a2`)** — *"Життя та подорожі"* (5 modules, 19 lessons)
-- **B1 (`spanish-fluency-b1`)** — *"Кар’єра та вільне спілкування"* (3 modules, 6 lessons)
+- **A1 (`spanish-starter-a1`)** — *"Повна базова програма"* (8 modules, 39 illustrated lessons, demo preview + final A1 exam)
+- **A2 (`spanish-everyday-a2`)** — *"Життя та подорожі"* (8 modules, 30 illustrated lessons)
+- **B1 (`spanish-fluency-b1`)** — *"Кар’єра та вільне спілкування"* (8 modules, 24 illustrated lessons)
 
 ### Step 5. Start the Backend API (`.NET 11`)
 

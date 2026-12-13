@@ -129,6 +129,10 @@ export class UiLessonHandbook {
   }
 
   protected readonly heroImage = computed(() => {
+    const custom = this.handbook().heroImageUrl?.trim();
+    if (custom) {
+      return resolveThemeImageUrl(custom, this.themeService.isDark());
+    }
     const id = this.lessonId();
     let hash = 0;
     for (let i = 0; i < id.length; i++) {

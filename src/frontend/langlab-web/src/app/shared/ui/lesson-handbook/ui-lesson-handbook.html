@@ -322,6 +322,8 @@
                       <img
                         [src]="media.url"
                         [alt]="media.altText || media.caption || block.title"
+                        loading="lazy"
+                        decoding="async"
                         class="w-full max-h-80 object-cover"
                       />
                     } @else if (media.mediaKind === 'audio') {
