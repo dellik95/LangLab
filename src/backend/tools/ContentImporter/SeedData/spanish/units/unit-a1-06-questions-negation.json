@@ -1,12 +1,13 @@
 {
   "place": "Madrid, España",
-  "estimatedMinutes": 22,
-  "xpReward": 60,
+  "estimatedMinutes": 25,
+  "xpReward": 70,
   "objectives": [
     "Ставити будь-які запитання за допомогою 8 іспанських питальних слів",
     "Безпомилково розрізняти ¿qué? vs ¿cuál? та ¿por qué? vs porque",
     "Будувати заперечення (no, nunca, nada, nadie, tampoco) та погоджуватися (también)",
-    "З’єднувати прості речення у зв’язну мову через y, o, pero, porque, además"
+    "З’єднувати прості речення у зв’язну мову через y, o, pero, porque, además",
+    "Природно ставити уточнювальні запитання з прийменниками (¿con quién?, ¿para qué?, ¿a qué hora?)"
   ],
   "blocks": [
     {
@@ -206,6 +207,131 @@
           "адема́с практі́ко дйес міну́тос ка́да ді́а",
           "aðeˈmas pɾakˈtiko ðjeθ miˈnutos ˈkaða ˈðia"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сполучник",
+            "Значення",
+            "Приклад у живій мові"
+          ],
+          "readingColumns": [
+            0,
+            2
+          ],
+          "rows": [
+            [
+              "y (e перед i-/hi-)",
+              "і, та",
+              "Hablo español e inglés."
+            ],
+            [
+              "o (u перед o-/ho-)",
+              "або, чи",
+              "¿Prefieres té o café? / Siete u ocho."
+            ],
+            [
+              "pero",
+              "але",
+              "Es caro, pero merece la pena."
+            ],
+            [
+              "porque",
+              "тому що",
+              "Estudio porque vivo en Madrid."
+            ],
+            [
+              "además",
+              "крім того, ще й",
+              "Es barato y, además, está cerca."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Питання з прийменниками: ¿con quién?, ¿a dónde?, ¿para qué?",
+      "notes": [
+        "В іспанській мові прийменник у питанні НІКОЛИ не залишається в кінці речення (як в англійській «Who do you live with?»). Він завжди виноситься на самий початок перед питальним словом: «¿Con quién vives?».",
+        "Так само працюють «¿De dónde eres?» (Звідки ти?), «¿A qué hora empiezas?» (О котрій годині починаєш?) та «¿Para qué sirve esto?» (Для чого це служить?)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Пастка «¿Qué? vs ¿Cuál?» перед іменником і перед дієсловом",
+        "body": "Перед іменником у стандартній іспанській Іспанії майже завжди стоїть ¿QUÉ?: «¿Qué libro lees?», «¿Qué color prefieres?». А перед дієсловом SER для вибору даних (ім’я, телефон, столиця, улюблена страва) — ¿CUÁL?: «¿Cuál es tu dirección?»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Питання з прийменником",
+            "Переклад",
+            "Природна відповідь"
+          ],
+          "readingColumns": [
+            0,
+            2
+          ],
+          "rows": [
+            [
+              "¿Con quién vives?",
+              "З ким ти живеш?",
+              "Vivo con mi pareja y un gato."
+            ],
+            [
+              "¿De qué trabajas?",
+              "Ким ти працюєш?",
+              "Trabajo de programador."
+            ],
+            [
+              "¿A qué hora quedamos?",
+              "О котрій зустрінемось?",
+              "Quedamos a las siete y media."
+            ],
+            [
+              "¿Hasta cuándo te quedas?",
+              "Доки ти залишаєшся?",
+              "Me quedo hasta el domingo."
+            ],
+            [
+              "¿Para quién es este regalo?",
+              "Для кого цей подарунок?",
+              "Es para mi madre."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Con quién vas al concierto el sábado?",
+          "З ким ти йдеш на концерт у суботу?",
+          "кон кйен бас ал консйе́рто ел са́бадо",
+          "koŋ kjem bas al konˈθjeɾto el ˈsaβaðo"
+        ],
+        [
+          "¿A qué hora abre la biblioteca?",
+          "О котрій годині відкривається бібліотека?",
+          "а ке о́ра а́бре ла біблйоте́ка",
+          "a ke ˈoɾa ˈaβɾe la βiβljoˈteka"
+        ],
+        [
+          "¿Qué película quieres ver hoy?",
+          "Який фільм ти хочеш подивитися сьогодні?",
+          "ке пелі́кула кйе́рес бер ой",
+          "ke peˈlikula ˈkjeɾes βeɾ oj"
+        ],
+        [
+          "No salgo nunca sin paraguas cuando llueve.",
+          "Я ніколи не виходжу без парасолі, коли йде дощ.",
+          "но са́лґо ну́нка сін пара́ґуас куа́ндо льйуе́ве",
+          "no ˈsalɣo ˈnuŋka sim paˈɾaɣwas ˈkwando ˈʎweβe"
+        ],
+        [
+          "Ni café ni té: prefiero agua con gas.",
+          "Ні кави, ні чаю: я віддаю перевагу газованій воді.",
+          "ні кафе́ ні те префйе́ро а́ґуа кон ґас",
+          "ni kaˈfe ni te pɾeˈfjeɾo ˈaɣwa koŋ ɡas"
+        ]
       ]
     },
     {
@@ -250,8 +376,26 @@
           "target": "No es nada difícil. ¿Cuándo nos vemos otra vez?",
           "translation": "Це зовсім не складно. Коли побачимось знову?",
           "note": "no ... nada = зовсім ні"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Qué tal el jueves por la tarde? ¿Con quién vienes normalmente?",
+          "translation": "Як щодо четверга по обіді? З ким ти зазвичай приходиш?",
+          "note": "прийменник con стоїть перед quién"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Vengo solo o con un compañero de piso. ¡Nos vemos el jueves a las siete!",
+          "translation": "Приходжу сам або із сусідом по квартирі. Побачимось у четвер о сьомій!",
+          "note": "живе завершення домовленості"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Влучні запитання та природні заперечення перетворюють монолог на справжній діалог",
+        "altText": "Ілюстрація жвавої бесіди друзів за столиком кав’ярні"
+      }
     }
   ],
   "practice": {
@@ -269,7 +413,9 @@
       "nunca",
       "tampoco",
       "pero",
-      "además"
+      "además",
+      "¿con quién?",
+      "¿a qué hora?"
     ],
     "gaps": [
       {
@@ -295,6 +441,14 @@
       {
         "prompt": "Hablo ucraniano, español ___ inglés. (сполучник перед i-)",
         "solution": "e"
+      },
+      {
+        "prompt": "¿___ quién vives en Madrid? (З ким?)",
+        "solution": "Con"
+      },
+      {
+        "prompt": "¿___ película prefieres ver esta noche? (перед іменником)",
+        "solution": "Qué"
       }
     ],
     "translations": [
@@ -321,6 +475,14 @@
       {
         "prompt": "Мені теж не подобається дощ.",
         "solution": "A mí tampoco me gusta la lluvia."
+      },
+      {
+        "prompt": "З ким ти йдеш на вечерю?",
+        "solution": "¿Con quién vas a cenar?"
+      },
+      {
+        "prompt": "О котрій годині ми зустрінемось?",
+        "solution": "¿A qué hora quedamos?"
       }
     ]
   },
@@ -355,6 +517,47 @@
         {
           "term": "español e inglés",
           "meaning": "«y» → «e» перед словами на i- / hi-"
+        },
+        {
+          "term": "¿Con quién? / ¿A qué hora?",
+          "meaning": "з ким? / о котрій годині? (прийменник завжди попереду)"
+        },
+        {
+          "term": "ni ... ni ...",
+          "meaning": "ні ... ні ... (подвійне заперечення)"
+        },
+        {
+          "term": "siete u ocho",
+          "meaning": "«o» → «u» перед словами на o- / ho-"
+        }
+      ]
+    },
+    {
+      "title": "Містки для зв’язної мови",
+      "items": [
+        {
+          "term": "y / e",
+          "meaning": "і (e перед i-/hi-)"
+        },
+        {
+          "term": "o / u",
+          "meaning": "або (u перед o-/ho-)"
+        },
+        {
+          "term": "pero",
+          "meaning": "але"
+        },
+        {
+          "term": "porque",
+          "meaning": "тому що"
+        },
+        {
+          "term": "además",
+          "meaning": "крім того"
+        },
+        {
+          "term": "todavía no",
+          "meaning": "ще ні"
         }
       ]
     }
@@ -363,12 +566,12 @@
     {
       "prompt": "Яке запитання правильне, щоб дізнатися номер телефону?",
       "options": [
-        "¿Qué es tu número?",
         "¿Cuál es tu número?",
+        "¿Qué es tu número?",
         "¿Quién es tu número?",
         "¿Cuánto es tu número?"
       ],
-      "answer": 1,
+      "answer": 0,
       "why": "Перед ser для запитання про конкретні дані (телефон, адреса, ім’я, улюблена страва) вживаємо ¿Cuál?."
     },
     {
@@ -386,11 +589,11 @@
       "prompt": "Як погодитися зі словами друга «No como carne»?",
       "options": [
         "Yo también.",
-        "Yo tampoco.",
         "Yo nunca.",
+        "Yo tampoco.",
         "Yo nada."
       ],
-      "answer": 1,
+      "answer": 2,
       "why": "Для згоди із заперечним реченням завжди використовуємо tampoco."
     },
     {
@@ -398,21 +601,21 @@
       "options": [
         "algo",
         "nadie",
-        "nada",
-        "nunca"
+        "nunca",
+        "nada"
       ],
-      "answer": 2,
+      "answer": 3,
       "why": "Для неістот у запереченні вживається nada («нічого»)."
     },
     {
       "prompt": "Яка форма потрібна в питанні «¿___ idiomas hablas?» (idioma — ч.р.):",
       "options": [
-        "Cuánto",
-        "Cuánta",
         "Cuántos",
+        "Cuánta",
+        "Cuánto",
         "Cuántas"
       ],
-      "answer": 2,
+      "answer": 0,
       "why": "Idioma — іменник чоловічого роду (el idioma), тому в множині cuántos."
     },
     {
@@ -430,12 +633,34 @@
       "prompt": "Обери граматично правильне подвійне заперечення:",
       "options": [
         "Veo nadie.",
+        "Nadie no veo.",
         "No veo a nadie.",
-        "No veo a alguien.",
-        "Nadie no veo."
+        "No veo a alguien."
       ],
-      "answer": 1,
+      "answer": 2,
       "why": "Якщо nadie стоїть після дієслова, перед дієсловом обов’язкове no (+ особове a перед людиною)."
+    },
+    {
+      "prompt": "Як правильно запитати іспанською «З ким ти живеш?»?",
+      "options": [
+        "¿Quién vives con?",
+        "¿Vives con quién?",
+        "¿Qué con vives?",
+        "¿Con quién vives?"
+      ],
+      "answer": 3,
+      "why": "В іспанській прийменник завжди стоїть на самому початку запитання перед питальним словом: ¿Con quién vives?."
+    },
+    {
+      "prompt": "Як сказати «сім чи вісім» з урахуванням милозвучності?",
+      "options": [
+        "siete u ocho",
+        "siete o ocho",
+        "siete e ocho",
+        "siete y ocho"
+      ],
+      "answer": 0,
+      "why": "Перед словом, що починається зі звука [o] (ocho, hotel), сполучник «o» змінюється на «u»."
     }
   ],
   "mission": {
@@ -443,7 +668,9 @@
     "prompt": "Склади 5 запитань новому знайомому з Іспанії (використай різні питальні слова) і напиши коротку відповідь про себе з «pero» або «porque».",
     "criteria": [
       "Використано щонайменше 4 різні питальні слова з відкритим знаком «¿» та наголосом.",
-      "Додано щонайменше одне заперечення (no... nada/nunca або tampoco) та сполучник porque/pero."
+      "Додано щонайменше одне заперечення (no... nada/nunca або tampoco) та сполучник porque/pero.",
+      "Додано щонайменше одне запитання з прийменником на початку (¿Con quién...?, ¿A qué hora...? тощо)."
     ]
-  }
+  },
+  "heroImage": "/images/cities/madrid.webp"
 }

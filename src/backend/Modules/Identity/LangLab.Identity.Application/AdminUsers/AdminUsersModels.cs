@@ -11,7 +11,6 @@ public sealed record AdminUsersQuery(
     UserStatus? Status = null,
     int Page = IdentityApplicationConstants.MinPageNumber,
     int PageSize = IdentityApplicationConstants.DefaultPageSize);
-
 public sealed record AdminUserSummaryDto(
     Guid Id,
     string Email,
@@ -22,20 +21,17 @@ public sealed record AdminUserSummaryDto(
     int CredentialsVersion,
     DateTimeOffset CreatedAtUtc,
     string PlanCode = PlanCodes.Free);
-
 public sealed record PagedUsersResponse(
     IReadOnlyList<AdminUserSummaryDto> Items,
     int Page,
     int PageSize,
     int TotalCount,
     int TotalPages);
-
 public sealed record UpdateAdminUserRequest(
     string? Role,
     UserStatus? Status,
     int ExpectedCredentialsVersion,
     string? PlanCode = null);
-
 public sealed record AdminUserLanguageProfileDto(
     string TargetLanguage,
     string LevelScale,
@@ -43,7 +39,6 @@ public sealed record AdminUserLanguageProfileDto(
     string OnboardingStep,
     int DailyMinutes,
     DateTimeOffset? CompletedAtUtc);
-
 public sealed record AdminUserSessionItemDto(
     Guid SessionId,
     string DeviceSummary,
@@ -52,7 +47,6 @@ public sealed record AdminUserSessionItemDto(
     DateTimeOffset LastActiveAtUtc,
     DateTimeOffset ExpiresAtUtc,
     bool IsRevoked);
-
 public sealed record AuditLogEntryDto(
     Guid Id,
     Guid? ActorId,
@@ -63,14 +57,12 @@ public sealed record AuditLogEntryDto(
     string? NewValueJson,
     string TraceId,
     DateTimeOffset CreatedAtUtc);
-
 public sealed record PagedAuditLogsResponse(
     IReadOnlyList<AuditLogEntryDto> Items,
     int Page,
     int PageSize,
     int TotalCount,
     int TotalPages);
-
 public sealed record AdminUserDetailDto(
     Guid Id,
     string Email,
@@ -87,12 +79,10 @@ public sealed record AdminUserDetailDto(
     IReadOnlyList<AdminUserLanguageProfileDto> LanguageProfiles,
     IReadOnlyList<AdminUserSessionItemDto> ActiveSessions,
     IReadOnlyList<AuditLogEntryDto> RecentAuditLogs);
-
 public sealed record RoleDefinitionDto(
     Guid Id,
     string Code,
     string Name);
-
 public sealed record AdminRoleAssignmentOverviewDto(
     Guid AssignmentId,
     Guid UserId,
@@ -103,28 +93,10 @@ public sealed record AdminRoleAssignmentOverviewDto(
     string ScopeType,
     string? ScopeId,
     DateTimeOffset GrantedAtUtc);
-
 public sealed record AdminRolesOverviewDto(
     IReadOnlyList<RoleDefinitionDto> Roles,
     IReadOnlyList<AdminRoleAssignmentOverviewDto> Assignments);
-
 public sealed record GrantScopedRoleRequest(
     string RoleCode,
     RoleScopeType ScopeType = RoleScopeType.Global,
     string? ScopeId = null);
-
-public interface IAdminUserRepository
-{
-    Task<PagedUsersResponse> SearchUsersAsync(AdminUsersQuery query, CancellationToken cancellationToken = default);
-    Task<User?> FindUserWithRolesAsync(Guid userId, CancellationToken cancellationToken = default);
-    Task<User?> FindUserFullDetailAsync(Guid userId, CancellationToken cancellationToken = default);
-    Task<int> CountActiveAdministratorsAsync(CancellationToken cancellationToken = default);
-    Task<int> RevokeAllActiveSessionsAsync(Guid userId, DateTimeOffset nowUtc, CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<Role>> GetAllRolesAsync(CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<AdminRoleAssignmentOverviewDto>> GetAllRoleAssignmentsAsync(string? roleCode = null, CancellationToken cancellationToken = default);
-    Task<PagedAuditLogsResponse> SearchAuditLogsAsync(string? action, Guid? targetUserId, int page, int pageSize, CancellationToken cancellationToken = default);
-    Task AddRoleAssignmentAsync(RoleAssignment assignment, CancellationToken cancellationToken = default);
-    void RemoveRoleAssignment(RoleAssignment assignment);
-    Task AddAuditEntryAsync(AuditEntry entry, CancellationToken cancellationToken = default);
-    Task SaveChangesAsync(CancellationToken cancellationToken = default);
-}

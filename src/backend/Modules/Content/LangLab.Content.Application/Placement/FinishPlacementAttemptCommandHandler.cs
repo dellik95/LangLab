@@ -18,7 +18,9 @@ public sealed class FinishPlacementAttemptCommandHandler(
         Guid userId,
         Guid attemptId,
         FinishPlacementAttemptRequest? request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        IReadOnlyList<string>? userGoals = null,
+        IReadOnlyList<string>? userInterests = null)
     {
         var attempt = await repository.FindByIdWithAnswersAsync(attemptId, cancellationToken);
         if (attempt is null)
@@ -33,14 +35,15 @@ public sealed class FinishPlacementAttemptCommandHandler(
 
         if (attempt.Status == PlacementAttemptStatus.Completed)
         {
-            return MapDto(attempt);
+            return MapDto(attempt, userGoals);
         }
 
-        if (attempt.Status != PlacementAttemptStatus.InProgress || !MapDto(attempt).ReadyToFinish)
+        if (attempt.Status != PlacementAttemptStatus.InProgress || !MapDto(attempt, userGoals).ReadyToFinish)
             return (DomainFailure)new ConflictFailure(ContentErrorCodes.PlacementAlreadyCompleted, "Complete all questions before evaluation.");
 
-        var answers = attempt.Answers.Where(a => !attempt.UsesMixedTest ||
-            MixedBank.Any(q => q.Id == a.QuestionId && q.Kind is not ("phrase" or "writing"))).ToArray();
+        var answers = attempt.Answers
+            .Where(a => FindQuestion(a.QuestionId) is { } q && !IsOpenProduction(q))
+            .ToArray();
         var total = Math.Max(1, answers.Length);
         var correct = answers.Count(a => a.IsCorrect);
         var scorePercent = (int)Math.Round(correct * 100.0 / total);
@@ -48,13 +51,13 @@ public sealed class FinishPlacementAttemptCommandHandler(
         var breakdown = OrderedBands
             .Select(band =>
             {
-                var inBand = answers.Where(a => a.LevelBand == band).ToArray();
+                var inBand = answers.Where(a => a.LevelBand.Equals(band, StringComparison.OrdinalIgnoreCase)).ToArray();
                 return new AdaptivePlacementBandScoreDto(band, inBand.Count(a => a.IsCorrect), inBand.Length);
             })
             .Where(b => b.Total > 0)
             .ToArray();
 
-        var recommendedLevel = DetermineRecommendedLevel(breakdown, correct, total, !string.IsNullOrWhiteSpace(request?.SelfNote));
+        var recommendedLevel = DetermineObjectiveCefrLevel(breakdown, correct, total);
         var isEn = string.Equals(attempt.InstructionLocale, "en", StringComparison.OrdinalIgnoreCase);
 
         var summary = isEn
@@ -62,10 +65,11 @@ public sealed class FinishPlacementAttemptCommandHandler(
             : $"Ви дали {correct} правильних відповідей із {answers.Length} адаптивних запитань ({scorePercent}%). Рекомендований стартовий рівень: {recommendedLevel}.";
 
         var strengths = breakdown
-            .Where(b => b.Total > 0 && b.Correct == b.Total)
+            .Where(b => b.Total > 0 && b.Correct * 100.0 / b.Total >= 65)
             .Select(b => isEn
                 ? $"Strong mastery at CEFR {b.LevelCode} ({b.Correct}/{b.Total})."
                 : $"Впевнене володіння матеріалом рівня {b.LevelCode} ({b.Correct}/{b.Total}).")
+            .Take(3)
             .ToArray();
         if (strengths.Length == 0)
         {
@@ -96,18 +100,40 @@ public sealed class FinishPlacementAttemptCommandHandler(
 
         if (attempt.UsesMixedTest)
         {
-            var responses = MixedBank.Select(q =>
-            {
-                var answer = attempt.Answers.Single(a => a.QuestionId == q.Id);
-                return new PlacementEvidence(q.LevelBand, q.Kind, isEn ? q.PromptEn : q.PromptUk, q.Context,
-                    answer.ResponseText ?? (answer.SelectedOptionIndex >= 0 ? q.Options[answer.SelectedOptionIndex] : null),
-                    q.Options.Count > 0 ? q.Options[q.CorrectIndex] : q.Expected);
-            }).ToArray();
+            var responses = attempt.Answers
+                .OrderBy(a => a.AnsweredAtUtc)
+                .Select(answer =>
+                {
+                    var q = FindQuestion(answer.QuestionId);
+                    if (q is null) return null;
+                    return new PlacementEvidence(
+                        q.LevelBand,
+                        q.Kind,
+                        isEn ? q.PromptEn : q.PromptUk,
+                        q.Context,
+                        answer.ResponseText ?? (answer.SelectedOptionIndex >= 0 && answer.SelectedOptionIndex < q.Options.Count ? q.Options[answer.SelectedOptionIndex] : null),
+                        q.Options.Count > 0 && q.CorrectIndex >= 0 ? q.Options[q.CorrectIndex] : q.Expected);
+                })
+                .OfType<PlacementEvidence>()
+                .ToArray();
+
             if (request is not null && !request.HasValidNote())
                 return (DomainFailure)ValidationFailure.ForField("selfNote", "Maximum length is 500 characters.");
-            var evaluation = await assessor.AssessAsync(new(attempt.Id, attempt.UserId, attempt.TargetLanguage.Value,
-                attempt.InstructionLocale, attempt.AssessmentRetries), recommendedLevel, responses,
-                request?.SelfNote?.Trim(), cancellationToken);
+
+            var evaluation = await assessor.AssessAsync(
+                new PlacementAssessmentContext(
+                    attempt.Id,
+                    attempt.UserId,
+                    attempt.TargetLanguage.Value,
+                    attempt.InstructionLocale,
+                    attempt.AssessmentRetries,
+                    userGoals,
+                    userInterests),
+                recommendedLevel,
+                responses,
+                request?.SelfNote?.Trim(),
+                cancellationToken);
+
             if (evaluation.Value is DomainFailure failure)
             {
                 if (failure.Value is not ConflictFailure)
@@ -117,6 +143,7 @@ public sealed class FinishPlacementAttemptCommandHandler(
                 }
                 return failure;
             }
+
             var feedback = (PlacementFeedback)evaluation.Value;
             recommendedLevel = feedback.RecommendedLevel;
             summary = feedback.Summary;
@@ -135,28 +162,6 @@ public sealed class FinishPlacementAttemptCommandHandler(
             _timeProvider.GetUtcNow());
 
         await repository.SaveChangesAsync(cancellationToken);
-        return MapDto(attempt);
-    }
-
-    private static string DetermineRecommendedLevel(
-        IReadOnlyList<AdaptivePlacementBandScoreDto> breakdown,
-        int correct,
-        int total,
-        bool hasSelfNote)
-    {
-        var byBand = breakdown.ToDictionary(b => b.LevelCode, StringComparer.OrdinalIgnoreCase);
-
-        if (byBand.TryGetValue("C1", out var c1) && c1.Correct >= 2 && correct >= total - 1 && hasSelfNote)
-            return "C2";
-        if (byBand.TryGetValue("C1", out c1) && c1.Correct >= 1 && correct * 100 / Math.Max(1, total) >= 75)
-            return "C1";
-        if (byBand.TryGetValue("B2", out var b2) && b2.Correct >= 1 && correct * 100 / Math.Max(1, total) >= 62)
-            return "B2";
-        if (byBand.TryGetValue("B1", out var b1) && b1.Correct >= 1 && correct * 100 / Math.Max(1, total) >= 50)
-            return "B1";
-        if (byBand.TryGetValue("A2", out var a2) && a2.Correct >= 1 && correct * 100 / Math.Max(1, total) >= 35)
-            return "A2";
-
-        return "A1";
+        return MapDto(attempt, userGoals);
     }
 }

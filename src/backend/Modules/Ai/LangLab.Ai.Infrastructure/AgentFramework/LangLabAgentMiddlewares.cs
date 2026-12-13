@@ -12,11 +12,20 @@ public sealed record LangLabAgentMiddlewareContext(
     string ModelName,
     string CorrelationId,
     string InstructionLocale,
-    Func<CancellationToken, Task<bool>>? QuotaPreCheck = null);
+    Func<CancellationToken, Task<bool>>? QuotaPreCheck = null)
+{
+    private int _toolInvoked;
+
+    public bool HasInvokedTool => Volatile.Read(ref _toolInvoked) == 1;
+
+    public void MarkToolInvoked() => Interlocked.Exchange(ref _toolInvoked, 1);
+
+    public void ResetAttemptState() => Interlocked.Exchange(ref _toolInvoked, 0);
+}
 
 /// <summary>
 /// Agent Framework middleware for safe, privacy-preserving execution logging (model, duration, tokens, traceId;
-/// never logs raw student text) + OpenTelemetry wrapping with sensitive data disabled.
+/// never logs prompts, completions, or tool arguments/results).
 /// </summary>
 public sealed class LangLabTelemetryAgentMiddleware(
     AIAgent innerAgent,
@@ -35,12 +44,13 @@ public sealed class LangLabTelemetryAgentMiddleware(
             var response = await InnerAgent.RunAsync(messages, session, options, cancellationToken);
             sw.Stop();
             logger.LogInformation(
-                "AgentFramework run completed: agent={AgentKey} model={Model} durationMs={DurationMs} inputTokens={InputTokens} outputTokens={OutputTokens} traceId={TraceId}",
+                "AgentFramework run completed: agent={AgentKey} model={Model} durationMs={DurationMs} inputTokens={InputTokens} outputTokens={OutputTokens} finishReason={FinishReason} traceId={TraceId}",
                 context.AgentKey,
                 context.ModelName,
                 (int)sw.ElapsedMilliseconds,
                 response.Usage?.InputTokenCount ?? 0,
                 response.Usage?.OutputTokenCount ?? 0,
+                response.FinishReason?.Value ?? "none",
                 context.CorrelationId);
             return response;
         }
@@ -60,7 +70,7 @@ public sealed class LangLabTelemetryAgentMiddleware(
 }
 
 /// <summary>
-/// Agent Framework middleware enforcing quota pre-check before model invocation.
+/// Agent Framework middleware enforcing quota pre-check strictly before model and tool invocation.
 /// </summary>
 public sealed class LangLabQuotaAgentMiddleware(
     AIAgent innerAgent,
@@ -77,7 +87,8 @@ public sealed class LangLabQuotaAgentMiddleware(
             throw new AiProviderException(
                 AiProviderErrorKind.RateLimited,
                 "AI quota check rejected invocation in Agent Framework middleware.",
-                retryAfterSeconds: 60);
+                retryAfterSeconds: 60,
+                detailCategory: "quota_middleware_rejected");
         }
 
         return await InnerAgent.RunAsync(messages, session, options, cancellationToken);
@@ -85,7 +96,9 @@ public sealed class LangLabQuotaAgentMiddleware(
 }
 
 /// <summary>
-/// Agent Framework middleware enforcing input/output moderation and system-prompt leak protection.
+/// Agent Framework middleware enforcing input moderation before model invocation and
+/// output moderation + system-prompt leak protection after model invocation.
+/// Throws <see cref="AiProviderException"/> (<see cref="AiProviderErrorKind.Refused"/>) on safety violations.
 /// </summary>
 public sealed class LangLabSafetyAgentMiddleware(
     AIAgent innerAgent,
@@ -104,7 +117,10 @@ public sealed class LangLabSafetyAgentMiddleware(
         var inputDecision = await moderator.ModerateInputAsync(userCombined, context.InstructionLocale, cancellationToken);
         if (!inputDecision.IsAllowed)
         {
-            throw new InvalidOperationException(inputDecision.UserFriendlyMessage ?? "Blocked by Agent Framework input safety middleware.");
+            throw new AiProviderException(
+                AiProviderErrorKind.Refused,
+                inputDecision.UserFriendlyMessage ?? "Blocked by Agent Framework input safety middleware.",
+                detailCategory: "safety_input_blocked");
         }
 
         var response = await InnerAgent.RunAsync(messageList, session, options, cancellationToken);
@@ -112,13 +128,19 @@ public sealed class LangLabSafetyAgentMiddleware(
 
         if (PromptInjectionGuard.ContainsSystemPromptLeak(outputText))
         {
-            throw new InvalidOperationException("Blocked by Agent Framework system-prompt leak guard.");
+            throw new AiProviderException(
+                AiProviderErrorKind.Refused,
+                "Blocked by Agent Framework system-prompt leak guard.",
+                detailCategory: "safety_prompt_leak_blocked");
         }
 
         var outputDecision = await moderator.ModerateOutputAsync(outputText, context.InstructionLocale, cancellationToken);
         if (!outputDecision.IsAllowed)
         {
-            throw new InvalidOperationException(outputDecision.UserFriendlyMessage ?? "Blocked by Agent Framework output safety middleware.");
+            throw new AiProviderException(
+                AiProviderErrorKind.Refused,
+                outputDecision.UserFriendlyMessage ?? "Blocked by Agent Framework output safety middleware.",
+                detailCategory: "safety_output_blocked");
         }
 
         return response;

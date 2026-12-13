@@ -1,0 +1,4 @@
+name: langlab-local-docker
+runtime: dotnet
+main: src/LangLab.Infrastructure.Docker
+description: LangLab local full-stack Docker environment provisioned via Pulumi

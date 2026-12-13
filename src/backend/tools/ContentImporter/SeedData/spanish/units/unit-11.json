@@ -1,443 +1,502 @@
 {
   "number": 11,
   "place": "Alicante, España",
-  "image": "cities/alicante.webp",
+  "heroImage": "/images/cities/alicante.webp",
   "title": "Іспанська кухня, супермаркет і рецепти",
-  "intro": "Сплануй приймання їжі, купи продукти і приготуй холодний томатний суп за коротким рецептом.",
+  "intro": "Опануй іспанський розклад трапез, скупися на яскравому ринку Аліканте за списком і приготуй освіжаючий літній гаспачо за коротким рецептом.",
+  "estimatedMinutes": 25,
+  "xpReward": 70,
+  "objectives": [
+    "Називати приймання їжі в Іспанії та вживати відповідні дієслова (desayunar, comer, merendar, cenar)",
+    "Називати продукти з точними мірами й упаковками через прийменник de (medio kilo de, un litro de, una barra de)",
+    "Узгоджувати питальне слово ¿Cuánto / Cuánta / Cuántos / Cuántas? із родом і числом продуктів",
+    "Упевнено робити покупки біля овочевого прилавка й відповідати на типові фрази продавця",
+    "Розуміти й формулювати прості рецепти в наказовому способі на tú (lava, corta, añade, tritura, sirve)"
+  ],
   "blocks": [
     {
-      "title": "Приймання їжі",
+      "kind": "vocabulary",
+      "title": "Розклад іспанського столу: від «desayuno» до пізньої «cena»",
       "notes": [
-        "Зістав назву приймання їжі з відповідним дієсловом. Comida має ширше значення «їжа», а в розкладі дня часто позначає основну денну трапезу."
+        "В Іспанії ритм дня суттєво відрізняється від звичного нам: легкий сніданок («el desayuno» — кава з молоком і тост із тертим помідором та оливковою олією) зазвичай буває о 8:00, а о 11:00 у Валенсії та Аліканте обожнюють другий перекус — «el almuerzo».",
+        "Головна трапеза дня — «la comida» (обід) — триває між 14:00 та 15:30. Слово «comida» означає і «їжа взагалі», і конкретно «обід». О 17:30–18:30 настає час «la merienda» (підвечірок — фрукти, йогурт або невеликий бутерброд), а вечеря («la cena») починається пізно, о 21:00–22:00!",
+        "Велика зручність для учня: майже кожне приймання їжі має своє парне дієслово — «desayunar», «comer», «merendar» (e → ie: meriendo), «cenar». Із ними не треба казати *«їсти на сніданок» — просто кажи «Desayuno tostadas» («Снідаю тостами»)."
       ],
-      "examples": [
-        [
-          "el desayuno, desayunar",
-          "сніданок, снідати",
-          "ел десайу́но десайуна́р",
-          "el desaˈʝuno desaʝuˈnaɾ"
-        ],
-        [
-          "la comida, comer",
-          "обід, обідати або їсти",
-          "ла комі́да коме́р",
-          "la koˈmida koˈmeɾ"
-        ],
-        [
-          "la merienda, merendar",
-          "підвечірок, підвечіркувати",
-          "ла мерйе́нда меренда́р",
-          "la meˈɾjenda meɾenˈdaɾ"
-        ],
-        [
-          "la cena, cenar",
-          "вечеря, вечеряти",
-          "ла се́на сена́р",
-          "la ˈθena θeˈnaɾ"
-        ],
-        [
-          "Desayuno pan con tomate.",
-          "На сніданок я їм хліб з помідором.",
-          "десайу́но пан кон тома́те",
-          "desaˈʝuno pan kon toˈmate"
-        ],
-        [
-          "Cenamos una tortilla de patatas.",
-          "На вечерю ми їмо іспанський картопляний омлет.",
-          "сена́мос у́на торті́йа де пата́тас",
-          "θeˈnamos ˈuna toɾˈtiʝa de paˈtatas"
-        ]
-      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Центральний ринок Аліканте (Mercado Central)",
+        "body": "В Аліканте, як і по всій Іспанії, свіжі овочі, фрукти, рибу та сири найчастіше купують не лише в супермаркеті, а на міському ринку («el mercado») або в маленьких спеціалізованих крамницях: «la frutería» (фрукти й овочі), «la panadería» (пекарня), «la pescadería» (риба)."
+      },
       "tables": [
         {
           "headers": [
-            "Категорія",
-            "Ключові продукти",
-            "Типова міра в магазині"
+            "Приймання їжі",
+            "Дієслово",
+            "Звичний час в Іспанії",
+            "Типовий приклад"
           ],
           "rows": [
             [
-              "Овочі (verduras)",
-              "tomate, pepino, pimiento, cebolla, ajo",
-              "un kilo / medio kilo de..."
+              "el desayuno (сніданок)",
+              "desayunar",
+              "07:30 – 09:00",
+              "Desayuno pan con tomate y café."
             ],
             [
-              "Фрукти (frutas)",
-              "naranja, manzana, plátano, fresa",
-              "una bolsa / unos gramos de..."
+              "la comida (обід)",
+              "comer",
+              "14:00 – 15:30",
+              "Comemos arroz o ensalada."
             ],
             [
-              "Молочне й хліб",
-              "leche, queso, yogur, pan, barra de pan",
-              "un litro / una barra de..."
+              "la merienda (підвечірок)",
+              "merendar (ie)",
+              "17:30 – 18:30",
+              "Meriendo fruta y un yogur."
             ],
             [
-              "Бакалія",
-              "aceite de oliva, arroz, pasta, sal",
-              "una botella / un paquete de..."
+              "la cena (вечеря)",
+              "cenar",
+              "21:00 – 22:00",
+              "Cenamos tortilla de patatas."
             ]
           ]
         }
       ],
+      "examples": [
+        [
+          "Desayuno pan con tomate y un zumo de naranja.",
+          "На сніданок я їм хліб із помідором і п’ю апельсиновий сік.",
+          "десайу́но пан кон тома́те і ун су́мо де нара́нха",
+          "desaˈʝuno paŋ kon toˈmate i un ˈθumo ðe naˈɾaŋxa"
+        ],
+        [
+          "En España mucha gente come a las dos y media.",
+          "В Іспанії багато людей обідають о пів на третю.",
+          "ен еспа́ня му́ча хе́нте ко́ме а лас дос і ме́дйа",
+          "en esˈpaɲa ˈmutʃa ˈxente ˈkome a las ðos i ˈmeðja"
+        ],
+        [
+          "Por la tarde meriendo un plátano y unas almendras.",
+          "Увечері на підвечірок я їм банан і трохи мигдалю.",
+          "пор ла та́рде мерйе́ндо ун пла́тано і у́нас алме́ндрас",
+          "poɾ la ˈtaɾðe meˈɾjendo um ˈplatano i ˈunas alˈmendɾas"
+        ],
+        [
+          "Hoy cenamos una tortilla de patatas con ensalada.",
+          "Сьогодні на вечерю в нас іспанський картопляний омлет із салатом.",
+          "ой сена́мос у́на торті́йа де пата́тас кон енсала́да",
+          "oj θeˈnamos ˈuna toɾˈtiʝa ðe paˈtatas kon ensaˈlaða"
+        ],
+        [
+          "¿A qué hora sueles cenar los fines de semana?",
+          "О котрій годині ти зазвичай вечеряєш на вихідних?",
+          "а ке о́ра суе́лес сена́р лос фі́нес де сема́на",
+          "a ke ˈoɾa ˈsweles θeˈnaɾ los ˈfines ðe seˈmana"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Покупки за списком: міри, упаковки та магія прийменника «de»",
+      "notes": [
+        "Щоб купити продукти точно, запам’ятай залізне правило: після будь-якої одиниці ваги, об’єму чи упаковки перед продуктом ставимо «de» БЕЗ артикля! Наприклад: «medio kilo de tomates» (пів кілограма помідорів), «un litro de leche» (літр молока), «una botella de aceite de oliva» (пляшка оливкової олії), «doscientos gramos de queso» (200 г сиру).",
+        "Якщо купуєш овочі чи фрукти поштучно, «de» не потрібне — просто назви кількість: «un pepino» (один огірок), «dos pimientos verdes» (два зелені перці), «tres manzanas» (три яблука).",
+        "Зверни увагу на дуже іспанську упаковку для хліба: у пекарні просять «una barra de pan» (один багет / батон), а для яєць — «una docena de huevos» (дюжина яєць) або «media docena» (пів дюжини, тобто 6 штук)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«Medio kilo», але «media docena»!",
+        "body": "Слово «medio / media» («половина») узгоджується в роді з одиницею виміру! Оскільки «el kilo» і «el litro» — чоловічого роду, кажемо «medio kilo de tomates», «medio litro de agua». А «la docena» — жіночого роду, тому «media docena de huevos»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Категорія продуктів",
+            "Ключові слова",
+            "Типова міра або упаковка",
+            "Готовий приклад"
+          ],
+          "rows": [
+            [
+              "Овочі (las verduras)",
+              "tomate, pepino, pimiento, cebolla, ajo",
+              "un kilo / medio kilo de...",
+              "Medio kilo de tomates maduros"
+            ],
+            [
+              "Фрукти (las frutas)",
+              "naranja, manzana, plátano, fresa, limón",
+              "un kilo / una bolsa de...",
+              "Un kilo de naranjas de Alicante"
+            ],
+            [
+              "Молочне й хліб",
+              "leche, queso, yogur, pan, huevos",
+              "un litro / una barra / una docena de...",
+              "Una barra de pan y doscientos gramos de queso"
+            ],
+            [
+              "Бакалія й олія",
+              "aceite de oliva, arroz, pasta, sal, vinagre",
+              "una botella / un paquete de...",
+              "Una botella de aceite de oliva"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero medio kilo de tomates maduros para el gazpacho.",
+          "Я хочу пів кілограма стиглих помідорів для гаспачо.",
+          "кйе́ро ме́дйо кі́ло де тома́тес маду́рос па́ра ел ґаспа́чо",
+          "ˈkjeɾo ˈmeðjo ˈkilo ðe toˈmates maˈðuɾos ˈpaɾa el ɣaθˈpatʃo"
+        ],
+        [
+          "Necesito una botella de aceite de oliva virgen extra.",
+          "Мені потрібна пляшка оливкової олії першого віджиму.",
+          "несесі́то у́на боте́йа де асе́йте де олі́ба бі́рхен е́кстра",
+          "neθeˈsito ˈuna βoˈteʝa ðe aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa"
+        ],
+        [
+          "Póngame doscientos gramos de queso curado, por favor.",
+          "Зважте мені двісті грамів витриманого сиру, будь ласка.",
+          "по́нґаме доссйе́нтос ґра́мос де ке́со кура́до пор фабо́р",
+          "ˈpoŋɡame ðosˈθjentos ˈɣɾamos ðe ˈkeso kuˈɾaðo poɾ faˈβoɾ"
+        ],
+        [
+          "Compro un litro de leche y media docena de huevos.",
+          "Я купую літр молока і пів дюжини яєць.",
+          "ко́мпро ун лі́тро де ле́че і ме́дйа досе́на де уе́бос",
+          "ˈkompɾo un ˈlitɾo ðe ˈletʃe i ˈmeðja ðoˈθena ðe ˈweβos"
+        ],
+        [
+          "Dame un pepino grande y un pimiento verde.",
+          "Дай мені один великий огірок і один зелений перець.",
+          "да́ме ун пепі́но ґра́нде і ун пімйе́нто бе́рде",
+          "ˈdame um peˈpino ˈɣɾande i um piˈmjento ˈβeɾðe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Скільки потрібно? Узгоджуємо «cuánto / cuánta / cuántos / cuántas»",
+      "notes": [
+        "Коли ти перевіряєш список перед виходом у супермаркет, питальне слово «скільки?» змінює закінчення залежно від того, чи можна продукт порахувати поштучно і якого він роду.",
+        "Для незлічуваних речовин (олія, вода, сіль, молоко, рис) вживаємо однину — «¿Cuánto...?» (ч.р.) або «¿Cuánta...?» (ж.р.). Для злічуваних продуктів (помідори, яблука, перці, апельсини) — множину: «¿Cuántos...?» (ч.р.) або «¿Cuántas...?» (ж.р.)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Лайфхак із «un poco de» для рецептів",
+        "body": "Коли не треба точної ваги, рятує вираз «un poco de» («трохи») + незлічуваний іменник без артикля: «un poco de sal» (трохи солі), «un poco de aceite» (трохи олії), «un poco de agua fría» (трохи холодної води). Зверни увагу: «un poco de» НЕ змінюється в роді!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Форма cuánto",
+            "Рід і число",
+            "Коли вживати",
+            "Приклад питання"
+          ],
+          "rows": [
+            [
+              "¿Cuánto?",
+              "чол. одн.",
+              "незлічувані ч.р. (aceite, pan, queso)",
+              "¿Cuánto aceite lleva la receta?"
+            ],
+            [
+              "¿Cuánta?",
+              "жін. одн.",
+              "незлічувані ж.р. (leche, sal, agua)",
+              "¿Cuánta sal ponemos?"
+            ],
+            [
+              "¿Cuántos?",
+              "чол. мн.",
+              "злічувані ч.р. (tomates, huevos)",
+              "¿Cuántos tomates necesitas?"
+            ],
+            [
+              "¿Cuántas?",
+              "жін. мн.",
+              "злічувані ж.р. (naranjas, cebollas)",
+              "¿Cuántas naranjas compramos?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuántos tomates necesitas para la ensalada?",
+          "Скільки помідорів тобі потрібно для салату?",
+          "куа́нтос тома́тес несесі́тас па́ра ла енсала́да",
+          "ˈkwantos toˈmates neθeˈsitas ˈpaɾa la ensaˈlaða"
+        ],
+        [
+          "¿Cuánta leche queda en la nevera?",
+          "Скільки молока залишилося в холодильнику?",
+          "куа́нта ле́че ке́да ен ла небе́ра",
+          "ˈkwanta ˈletʃe ˈkeða en la neˈβeɾa"
+        ],
+        [
+          "¿Cuánto cuesta el kilo de fresas hoy?",
+          "Скільки сьогодні коштує кілограм полуниці?",
+          "куа́нто куе́ста ел кі́ло де фре́сас ой",
+          "ˈkwanto ˈkwesta el ˈkilo ðe ˈfɾesas oj"
+        ],
+        [
+          "¿Cuántas barras de pan compramos para la cena?",
+          "Скільки багетів ми купимо на вечерю?",
+          "куа́нтас ба́ррас де пан компра́мос па́ра ла се́на",
+          "ˈkwantas ˈβaras ðe paŋ komˈpɾamos ˈpaɾa la ˈθena"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Готуємо гаспачо: кулінарні команди на «tú» та порядок кроків",
+      "notes": [
+        "В іспанських кулінарних блогах і рецептах інструкції зазвичай звертаються до читача дружньо, на «tú». Утворити ствердну команду для правильних дієслів надзвичайно просто — вона збігається з формою «él / ella» теперішнього часу! Для -ar це закінчення -a (lavar → lava, cortar → corta, triturar → tritura, enfriar → enfría), а для -er / -ir — -e (añadir → añade, servir → sirve з чергуванням e → i).",
+        "Щоб твій рецепт читався як чіткий алгоритм, а не хаос дій, зв’язуй кроки маркерами послідовності: «Primero...» (Спочатку...), «Después / Luego...» (Потім...), «A continuación...» (Далі...) та «Finalmente / Por último...» (Нарешті / Наостанок...)."
+      ],
       "callout": {
         "tone": "culture",
-        "title": "Гаспачо — смак іспанського літа",
-        "body": "Справжній андалуський gazpacho — це холодний овочевий суп із стиглих помідорів, огірка, зеленого перцю, часнику, оливкової олії першого віджиму (aceite de oliva virgen extra) та краплі винного оцту. В Іспанії його часто п’ють навіть зі склянки!"
-      }
-    },
-    {
-      "title": "Покупки за списком",
-      "notes": [
-        "Після міри, ваги чи упаковки перед продуктом уживай de. Якщо купуєш окремі предмети, одразу назви їх кількість. Після cuánto у питанні про кількість вибирай рід і число іменника."
+        "title": "Гаспачо — рідкий салат і смак іспанського літа",
+        "body": "Справжній іспанський gazpacho — це холодний овочевий суп із найстигліших літніх помідорів, огірка, зеленого перцю, зубчика часнику, оливкової олії першого віджиму та краплі винного оцту. В Іспанії його часто наливають навіть у склянки й п’ють охолодженим у спеку!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "Команда на «tú»",
+            "Переклад",
+            "Крок у рецепті гаспачо"
+          ],
+          "rows": [
+            [
+              "lavar",
+              "lava",
+              "помий",
+              "Primero, lava bien todas las verduras."
+            ],
+            [
+              "cortar",
+              "corta",
+              "наріж",
+              "Corta los tomates, el pepino y el pimiento."
+            ],
+            [
+              "añadir",
+              "añade",
+              "додай",
+              "Añade aceite de oliva, vinagre y un poco de sal."
+            ],
+            [
+              "triturar",
+              "tritura",
+              "подрібни",
+              "Tritura todo con la batidora."
+            ],
+            [
+              "enfriar",
+              "enfría",
+              "охолоди",
+              "Enfría el gazpacho dos horas en la nevera."
+            ],
+            [
+              "servir (e→i)",
+              "sirve",
+              "подай",
+              "Finalmente, sirve el gazpacho muy frío."
+            ]
+          ]
+        }
       ],
       "examples": [
         [
-          "medio kilo de tomates",
-          "пів кілограма помідорів",
-          "ме́дйо кі́ло де тома́тес",
-          "ˈmedjo ˈkilo de toˈmates"
+          "Primero, lava los tomates, el pepino y el pimiento.",
+          "Спершу помий помідори, огірок і перець.",
+          "пріме́ро ла́ба лос тома́тес ел пепі́но і ел пімйе́нто",
+          "pɾiˈmeɾo ˈlaβa los toˈmates el peˈpino i el piˈmjento"
         ],
         [
-          "un pepino",
-          "один огірок",
-          "ун пепі́но",
-          "un peˈpino"
+          "Después, corta las verduras en trozos pequeños.",
+          "Потім наріж овочі невеликими шматочками.",
+          "деспуе́с ко́рта лас берду́рас ен тро́сос пеке́ньос",
+          "desˈpwes ˈkoɾta las βeɾˈðuɾas en ˈtɾoθos peˈkeɲos"
         ],
         [
-          "un pimiento verde",
-          "один зелений перець",
-          "ун пімйе́нто бе́рде",
-          "un piˈmjento ˈbeɾde"
+          "Añade aceite de oliva, un poco de sal y un diente de ajo.",
+          "Додай оливкову олію, трохи солі й зубчик часнику.",
+          "аня́де асе́йте де олі́ба ун по́ко де сал і ун дйе́нте де а́хо",
+          "aˈɲaðe aˈθejte ðe oˈliβa um ˈpoko ðe sal i un ˈdjente ðe ˈaxo"
         ],
         [
-          "una botella de aceite de oliva",
-          "пляшка оливкової олії",
-          "у́на боте́йа де асе́йте де олі́ба",
-          "ˈuna boˈteʝa de aˈθejte de oˈliba"
+          "Tritura todo con la batidora hasta obtener una crema suave.",
+          "Подрібни все блендером до однорідного ніжного крему.",
+          "тріту́ра то́до кон ла батідо́ра а́ста обтене́р у́на кре́ма суа́бе",
+          "tɾiˈtuɾa ˈtoðo kon la βatiˈðoɾa ˈasta oβteˈneɾ ˈuna ˈkɾema ˈswaβe"
         ],
         [
-          "un litro de leche",
-          "літр молока",
-          "ун лі́тро де ле́че",
-          "un ˈlitɾo de ˈletʃe"
-        ],
-        [
-          "doscientos gramos de queso",
-          "двісті грамів сиру",
-          "доссйе́нтос ґра́мос де ке́со",
-          "dosˈθjentos ˈɡɾamos de ˈkeso"
-        ],
-        [
-          "¿Cuántos tomates necesitas?",
-          "Скільки помідорів тобі потрібно?",
-          "куа́нтос тома́тес несесі́тас",
-          "ˈkwantos toˈmates neθeˈsitas"
+          "Enfría el gazpacho en la nevera y sírvelo muy frío.",
+          "Охолоди гаспачо в холодильнику і подай його дуже холодним.",
+          "енфрі́а ел ґаспа́чо ен ла небе́ра і сі́рбело муй фрі́о",
+          "eɱˈfɾia el ɣaθˈpatʃo en la neˈβeɾa i ˈsiɾβelo muj ˈfɾio"
         ]
       ]
     },
     {
-      "title": "Діалог біля овочевого прилавка",
-      "notes": [
-        "Покупець просить овочі для гаспачо. Заміни кількість помідорів на один кілограм, а до огірка додай перець."
-      ],
-      "examples": [
-        [
-          "¿Qué le pongo?",
-          "Що вам дати?",
-          "ке ле по́нґо",
-          "ke le ˈponɡo"
-        ],
-        [
-          "Medio kilo de tomates, por favor.",
-          "Пів кілограма помідорів, будь ласка.",
-          "ме́дйо кі́ло де тома́тес пор фабо́р",
-          "ˈmedjo ˈkilo de toˈmates poɾ faˈboɾ"
-        ],
-        [
-          "¿Algo más?",
-          "Щось іще?",
-          "а́лґо мас",
-          "ˈalɡo mas"
-        ],
-        [
-          "Un pepino y un pimiento verde.",
-          "Один огірок та один зелений перець.",
-          "ун пепі́но і ун пімйе́нто бе́рде",
-          "un peˈpino i un piˈmjento ˈbeɾde"
-        ],
-        [
-          "¿Quiere una bolsa?",
-          "Вам потрібен пакет?",
-          "кйе́ре у́на бо́лса",
-          "ˈkjeɾe ˈuna ˈbolsa"
-        ],
-        [
-          "No, gracias. Llevo una.",
-          "Ні, дякую. Я маю свій.",
-          "но ґра́сйас йе́бо у́на",
-          "no ˈɡɾaθjas ˈʝebo ˈuna"
-        ]
-      ],
       "kind": "dialogue",
+      "title": "Діалог біля овочевого прилавка в Аліканте",
+      "notes": [
+        "Тетяна прийшла на ринок в Аліканте, щоб купити свіжі овочі для домашнього гаспачо й солодкі місцеві апельсини. Продавець Пако зустрічає її класичною іспанською фразою «¿Qué le pongo?» (буквально «Що вам покласти / зважити?»).",
+        "Прочитай розмову, звертаючи увагу на ритм покупок: продавець завжди перепитує «¿Algo más?» («Щось іще?»), поки покупець не скаже «Nada más, gracias» («Більше нічого, дякую»)."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Смаки іспанського столу: свіжі помідори, оливкова олія та холодні закуски",
+        "altText": "Ілюстрація іспанської гастрономічної сцени з овочами, оливками та традиційними закусками"
+      },
+      "callout": {
+        "tone": "tip",
+        "title": "«¿Quién da la vez?» — секретний пароль іспанських ринків",
+        "body": "На іспанських ринках черги часто не стоять у рівну лінію, а розходяться біля вітрини. Підійшовши, скажи «¿Quién es el último?» або «¿Quién da la vez?» («Хто крайній?»), і тобі відгукнеться людина, за якою твоя черга!"
+      },
       "dialogue": [
         {
-          "speaker": "Frutero",
-          "target": "¿Qué le pongo?",
-          "translation": "Що вам дати?",
-          "note": "ке ле по́нґо"
+          "speaker": "Paco",
+          "target": "¡Hola, buenos días! ¿Qué le pongo hoy?",
+          "translation": "Привіт, доброго ранку! Що вам сьогодні зважити?",
+          "note": "¿Qué le pongo? — головне вітання продавця на ринку (usted)"
         },
         {
           "speaker": "Tetiana",
-          "target": "Medio kilo de tomates, por favor.",
-          "translation": "Пів кілограма помідорів, будь ласка.",
-          "note": "ме́дйо кі́ло де тома́тес пор фабо́р"
+          "target": "Buenos días. Quería medio kilo de tomates maduros, son para hacer gazpacho.",
+          "translation": "Доброго ранку. Я хотіла б пів кілограма стиглих помідорів, це для гаспачо.",
+          "note": "medio kilo de — «de» без артикля після міри ваги"
         },
         {
-          "speaker": "Frutero",
-          "target": "¿Algo más?",
-          "translation": "Щось іще?",
-          "note": "а́лґо мас"
-        },
-        {
-          "speaker": "Tetiana",
-          "target": "Un pepino y un pimiento verde.",
-          "translation": "Один огірок та один зелений перець.",
-          "note": "ун пепі́но і ун пімйе́нто бе́рде"
-        },
-        {
-          "speaker": "Frutero",
-          "target": "¿Quiere una bolsa?",
-          "translation": "Вам потрібен пакет?",
-          "note": "кйе́ре у́на бо́лса"
+          "speaker": "Paco",
+          "target": "¡Qué ricos están hoy estos tomates de pera! Aquí tiene. ¿Algo más?",
+          "translation": "Які смачні сьогодні ці сливовидні помідори! Ось, будь ласка. Щось іще?",
+          "note": "están ricos — смак їжі описуємо через estar; ¿Algo más? = Щось іще?"
         },
         {
           "speaker": "Tetiana",
-          "target": "No, gracias. Llevo una.",
-          "translation": "Ні, дякую. Я маю свій.",
-          "note": "но ґра́сйас йе́бо у́на"
+          "target": "Sí, póngame también un pepino grande, un pimiento verde y una cabeza de ajos.",
+          "translation": "Так, дайте мені ще один великий огірок, один зелений перець і головку часнику.",
+          "note": "póngame (usted від poner + me) — дуже природна ринкова форма"
+        },
+        {
+          "speaker": "Paco",
+          "target": "Perfecto. ¿Cuánto cuestan? Ah, las naranjas de hoy están dulcísimas, a dos euros el kilo.",
+          "translation": "Чудово. А сьогоднішні апельсини неймовірно солодкі — по два євро за кілограм!",
+          "note": "a + ціна + el kilo — як називають ціну за кілограм на ринку"
+        },
+        {
+          "speaker": "Tetiana",
+          "target": "Pues me llevo también un kilo de naranjas para el zumo. Nada más, gracias.",
+          "translation": "Тоді я візьму ще кілограм апельсинів на сік. Більше нічого, дякую.",
+          "note": "Me llevo... — «Я беру...»; Nada más — сигнал завершення замовлення"
+        },
+        {
+          "speaker": "Paco",
+          "target": "Muy bien, son cinco euros con cuarenta. ¿Quiere una bolsa?",
+          "translation": "Добре, з вас п’ять євро сорок центів. Вам потрібен пакет?",
+          "note": "la bolsa — пакет; в Іспанії пластикові пакети платні"
+        },
+        {
+          "speaker": "Tetiana",
+          "target": "No, gracias, llevo mi bolsa de tela. Aquí tiene, pago con tarjeta.",
+          "translation": "Ні, дякую, у мене є своя тканинна торбинка. Ось, я оплачу карткою.",
+          "note": "llevo una / mi bolsa — «я маю із собою (свій пакет)»"
         }
       ]
     },
     {
-      "title": "Готуємо гаспачо",
+      "kind": "vocabulary",
+      "title": "Від списку покупок до готової страви",
       "notes": [
-        "Для нашої простої версії візьми помідори, огірок, перець, оливкову олію та сіль. Рецепт звертається до однієї людини на tú. У правильних дієслів на -ar ствердні команди закінчуються на -a. Дієслово añadir дає añade.",
-        "Щоб переказати послідовність, почни з primero, продовж через después і закінчи словом finalmente."
+        "Перед тим як іти в магазин, перевір холодильник («la nevera») і комору: що вдома вже є («Tengo aceite y sal en casa»), а що треба докупити («Me faltan tomates» або «Necesito dos pepinos»).",
+        "Спробуй подумки скласти список на просту іспанську вечерю — наприклад, салат із тунцем або картопляний омлет — і сформулюй три короткі кулінарні кроки на «tú»."
       ],
       "examples": [
         [
-          "Lava los tomates, el pepino y el pimiento.",
-          "Помий помідори, огірок та перець.",
-          "ла́ба лос тома́тес ел пепі́но і ел пімйе́нто",
-          "ˈlaba los toˈmates el peˈpino i el piˈmjento"
+          "Tengo aceite de oliva y sal en casa, pero necesito tomates.",
+          "Удома в мене є оливкова олія й сіль, але мені потрібні помідори.",
+          "те́нґо асе́йте де олі́ба і сал ен ка́са пе́ро несесі́то тома́тес",
+          "ˈteŋɡo aˈθejte ðe oˈliβa i sal eŋ ˈkasa ˈpeɾo neθeˈsito toˈmates"
         ],
         [
-          "Corta las verduras en trozos.",
-          "Наріж овочі шматочками.",
-          "ко́рта лас берду́рас ен тро́сос",
-          "ˈkoɾta las beɾˈduɾas en ˈtɾoθos"
+          "Me faltan dos huevos y una cebolla para la tortilla.",
+          "Мені бракує двох яєць і однієї цибулини для тортільї.",
+          "ме фа́лтан дос уе́бос і у́на себо́йа па́ра ла торті́йа",
+          "me ˈfaltan dos ˈweβos i ˈuna θeˈβoʝa ˈpaɾa la toɾˈtiʝa"
         ],
         [
-          "Añade aceite de oliva y un poco de sal.",
-          "Додай оливкову олію та трохи солі.",
-          "аня́де асе́йте де олі́ба і ун по́ко де сал",
-          "aˈɲade aˈθejte de oˈliba i un ˈpoko de sal"
+          "Mezcla la lechuga, el tomate y el queso fresco en un bol.",
+          "Змішай листя салату, помідор і свіжий сир у мисці.",
+          "ме́скла ла лечу́ґа ел тома́те і ел ке́со фре́ско ен ун бол",
+          "ˈmeθkla la leˈtʃuɣa el toˈmate i el ˈkeso ˈfɾesko en um bol"
         ],
         [
-          "Tritura todo con la batidora.",
-          "Подрібни все блендером.",
-          "тріту́ра то́до кон ла батідо́ра",
-          "tɾiˈtuɾa ˈtodo kon la batiˈdoɾa"
-        ],
-        [
-          "Enfría el gazpacho en la nevera.",
-          "Охолоди гаспачо в холодильнику.",
-          "енфрі́а ел ґаспа́чо ен ла небе́ра",
-          "enˈfɾia el ɡaθˈpatʃo en la neˈbeɾa"
-        ],
-        [
-          "Sirve el gazpacho frío.",
-          "Подай гаспачо холодним.",
-          "сі́рбе ел ґаспа́чо фрі́о",
-          "ˈsiɾbe el ɡaθˈpatʃo ˈfɾio"
+          "Finalmente, añade un poco de aceite y sirve enseguida.",
+          "Нарешті додай трохи олії й одразу подавай.",
+          "фіналме́нте аня́де ун по́ко де асе́йте і сі́рбе енсеґі́да",
+          "finalˈmente aˈɲaðe um ˈpoko ðe aˈθejte i ˈsiɾβe enseˈɣiða"
         ]
-      ]
-    },
-    {
-      "title": "Від списку до тарілки",
-      "notes": [
-        "Склади окремий список для салату. Спершу назви продукти та кількість, потім дай дві команди людині, яка готуватиме."
-      ],
-      "examples": [
-        [
-          "Necesito dos tomates y un pepino.",
-          "Мені потрібні два помідори й один огірок.",
-          "несесі́то дос тома́тес і ун пепі́но",
-          "neθeˈsito dos toˈmates i un peˈpino"
-        ],
-        [
-          "Tengo aceite y sal en casa.",
-          "Удома в мене є олія та сіль.",
-          "те́нґо асе́йте і сал ен ка́са",
-          "ˈtenɡo aˈθejte i sal en ˈkasa"
-        ],
-        [
-          "Primero, lava las verduras.",
-          "Спершу помий овочі.",
-          "пріме́ро ла́ба лас берду́рас",
-          "pɾiˈmeɾo ˈlaba las beɾˈduɾas"
-        ],
-        [
-          "Después, corta los tomates.",
-          "Потім наріж помідори.",
-          "деспуе́с ко́рта лос тома́тес",
-          "desˈpwes ˈkoɾta los toˈmates"
-        ]
-      ]
-    }
-  ],
-  "questions": [
-    {
-      "prompt": "Що означає la merienda?",
-      "options": [
-        "вечеря",
-        "сніданок",
-        "підвечірок"
-      ],
-      "answer": 2,
-      "why": "Так називають перекус у другій половині дня."
-    },
-    {
-      "prompt": "Доповни «un litro ___ leche».",
-      "options": [
-        "en",
-        "de",
-        "a"
-      ],
-      "answer": 1,
-      "why": "Після одиниці міри продукт приєднується через de."
-    },
-    {
-      "prompt": "Яка фраза просить пів кілограма помідорів?",
-      "options": [
-        "Medio kilo de tomates.",
-        "Un kilo de tomates.",
-        "Dos tomates."
-      ],
-      "answer": 0,
-      "why": "Medio kilo — половина кілограма."
-    },
-    {
-      "prompt": "Яку дію позначає corta?",
-      "options": [
-        "охолоди",
-        "помий",
-        "наріж"
-      ],
-      "answer": 2,
-      "why": "Corta — команда від cortar."
-    },
-    {
-      "prompt": "Яким подають гаспачо в рецепті?",
-      "options": [
-        "Запеченим",
-        "Холодним",
-        "Гарячим"
-      ],
-      "answer": 1,
-      "why": "Остання вказівка містить слово frío, а перед подачею суп охолоджують."
-    },
-    {
-      "prompt": "Як попросити пів кілограма помідорів?",
-      "options": [
-        "Medio kilo de tomates.",
-        "Media kilo de tomates.",
-        "Mitad tomates.",
-        "Un kilo menos tomates."
-      ],
-      "answer": 0,
-      "why": "El kilo — чоловічого роду, тому medio kilo de tomates."
-    }
-  ],
-  "mission": {
-    "title": "Від списку покупок до рецепта",
-    "prompt": "Обери просту страву з трьох інгредієнтів. Склади список покупок із кількостями, потім напиши три кроки приготування й скажи, коли їси цю страву.",
-    "criteria": [
-      "Кожну позицію зі списку можна замовити за вагою, об’ємом чи кількістю.",
-      "Дії в рецепті йдуть у зрозумілому порядку."
-    ]
-  },
-  "estimatedMinutes": 20,
-  "reviewLists": [
-    {
-      "title": "Головні фрази уроку",
-      "items": [
-        {
-          "term": "el desayuno, desayunar",
-          "meaning": "сніданок, снідати"
-        },
-        {
-          "term": "la comida, comer",
-          "meaning": "обід, обідати або їсти"
-        },
-        {
-          "term": "la merienda, merendar",
-          "meaning": "підвечірок, підвечіркувати"
-        },
-        {
-          "term": "la cena, cenar",
-          "meaning": "вечеря, вечеряти"
-        },
-        {
-          "term": "Desayuno pan con tomate.",
-          "meaning": "На сніданок я їм хліб з помідором."
-        },
-        {
-          "term": "Cenamos una tortilla de patatas.",
-          "meaning": "На вечерю ми їмо іспанський картопляний омлет."
-        },
-        {
-          "term": "medio kilo de tomates",
-          "meaning": "пів кілограма помідорів"
-        },
-        {
-          "term": "un pepino",
-          "meaning": "один огірок"
-        }
       ]
     }
   ],
   "practice": {
     "words": [
-      "el desayuno, desayunar",
-      "la comida, comer",
-      "la merienda, merendar",
-      "la cena, cenar",
-      "Desayuno pan con tomate.",
-      "Cenamos una tortilla de patatas.",
-      "medio kilo de tomates",
-      "un pepino",
-      "un pimiento verde",
-      "una botella de aceite de oliva",
-      "un litro de leche",
-      "doscientos gramos de queso"
+      "el desayuno",
+      "la comida",
+      "la merienda",
+      "la cena",
+      "medio kilo de",
+      "un litro de",
+      "una botella de",
+      "una barra de pan",
+      "el tomate",
+      "el pepino",
+      "el pimiento verde",
+      "el aceite de oliva",
+      "la bolsa",
+      "lava",
+      "corta",
+      "añade"
     ],
     "gaps": [
       {
-        "prompt": "Quiero medio ___ de tomates maduros, por favor. (пів кілограма)",
+        "prompt": "Quiero medio ___ de tomates maduros, por favor. (кілограм)",
         "solution": "kilo"
       },
       {
-        "prompt": "Necesito una ___ de aceite de oliva. (пляшка)",
+        "prompt": "Necesito una ___ de aceite de oliva virgen extra. (пляшка)",
         "solution": "botella"
       },
       {
-        "prompt": "Para el gazpacho, ___ los tomates y el pepino. (наріж — cortar)",
+        "prompt": "Para el gazpacho, ___ los tomates y el pepino en trozos. (наріж — cortar)",
         "solution": "corta"
       },
       {
-        "prompt": "¿Cuánto ___ las naranjas hoy? (коштують — множина)",
+        "prompt": "¿Cuánto ___ las naranjas de Alicante hoy? (коштують — множина)",
         "solution": "cuestan"
+      },
+      {
+        "prompt": "En la panadería siempre compro una ___ de pan. (багет)",
+        "solution": "barra"
+      },
+      {
+        "prompt": "¿___ huevos necesitamos para la tortilla? (Скільки — ч.р., мн.)",
+        "solution": "Cuántos"
+      },
+      {
+        "prompt": "___ un poco de sal y tritura todo con la batidora. (Додай — añadir)",
+        "solution": "Añade"
       },
       {
         "prompt": "El gazpacho se sirve muy ___. (холодним)",
@@ -446,29 +505,231 @@
     ],
     "translations": [
       {
-        "prompt": "сніданок, снідати",
-        "solution": "el desayuno, desayunar"
-      },
-      {
-        "prompt": "обід, обідати або їсти",
-        "solution": "la comida, comer"
-      },
-      {
-        "prompt": "підвечірок, підвечіркувати",
-        "solution": "la merienda, merendar"
-      },
-      {
-        "prompt": "вечеря, вечеряти",
-        "solution": "la cena, cenar"
-      },
-      {
-        "prompt": "На сніданок я їм хліб з помідором.",
+        "prompt": "На сніданок я їм хліб із помідором.",
         "solution": "Desayuno pan con tomate."
       },
       {
-        "prompt": "На вечерю ми їмо іспанський картопляний омлет.",
+        "prompt": "На вечерю ми їмо картопляний омлет.",
         "solution": "Cenamos una tortilla de patatas."
+      },
+      {
+        "prompt": "Пів кілограма помідорів і один огірок, будь ласка.",
+        "solution": "Medio kilo de tomates y un pepino, por favor."
+      },
+      {
+        "prompt": "Мені потрібен літр молока і двісті грамів сиру.",
+        "solution": "Necesito un litro de leche y doscientos gramos de queso."
+      },
+      {
+        "prompt": "Скільки помідорів тобі потрібно?",
+        "solution": "¿Cuántos tomates necesitas?"
+      },
+      {
+        "prompt": "Ні, дякую, я маю свій пакет.",
+        "solution": "No, gracias, llevo una bolsa."
+      },
+      {
+        "prompt": "Спочатку помий овочі, потім наріж їх шматочками.",
+        "solution": "Primero lava las verduras, después córtalas en trozos."
+      },
+      {
+        "prompt": "Додай оливкову олію та трохи солі.",
+        "solution": "Añade aceite de oliva y un poco de sal."
       }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Трапези, продукти й упаковки",
+      "items": [
+        {
+          "term": "el desayuno / desayunar",
+          "meaning": "сніданок / снідати"
+        },
+        {
+          "term": "la comida / comer",
+          "meaning": "обід (їжа) / обідати (їсти)"
+        },
+        {
+          "term": "la merienda / merendar",
+          "meaning": "підвечірок / підвечіркувати"
+        },
+        {
+          "term": "la cena / cenar",
+          "meaning": "вечеря / вечеряти"
+        },
+        {
+          "term": "medio kilo de tomates",
+          "meaning": "пів кілограма помідорів"
+        },
+        {
+          "term": "doscientos gramos de queso",
+          "meaning": "200 грамів сиру"
+        },
+        {
+          "term": "una botella de aceite de oliva",
+          "meaning": "пляшка оливкової олії"
+        },
+        {
+          "term": "un litro de leche",
+          "meaning": "літр молока"
+        },
+        {
+          "term": "una barra de pan",
+          "meaning": "багет / батон хліба"
+        },
+        {
+          "term": "media docena de huevos",
+          "meaning": "пів дюжини (6) яєць"
+        },
+        {
+          "term": "¿Qué le pongo? / ¿Algo más?",
+          "meaning": "Що вам зважити? / Щось іще?"
+        },
+        {
+          "term": "un poco de sal",
+          "meaning": "трохи солі"
+        }
+      ]
+    },
+    {
+      "title": "Кулінарні команди (tú) і кроки рецепта",
+      "items": [
+        {
+          "term": "lava / corta",
+          "meaning": "помий / наріж"
+        },
+        {
+          "term": "añade / mezcla",
+          "meaning": "додай / змішай"
+        },
+        {
+          "term": "tritura / enfría",
+          "meaning": "подрібни (блендером) / охолоди"
+        },
+        {
+          "term": "sirve (від servir)",
+          "meaning": "подай на стіл"
+        },
+        {
+          "term": "primero / después / finalmente",
+          "meaning": "спочатку / потім / нарешті"
+        },
+        {
+          "term": "¿Cuánto / Cuánta / Cuántos / Cuántas?",
+          "meaning": "скільки? (узгоджується в роді й числі)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "В Іспанії зараз 18:00, і діти після школи їдять фрукти з йогуртом. Як називається ця трапеза?",
+      "options": [
+        "la cena",
+        "el desayuno",
+        "la merienda",
+        "la comida"
+      ],
+      "answer": 2,
+      "why": "«La merienda» — традиційний іспанський підвечірок між обідом (14:30) і пізньою вечерею (21:00)."
+    },
+    {
+      "prompt": "Як правильно попросити на ринку пів кілограма помідорів і літр молока?",
+      "options": [
+        "Medio kilo de tomates y un litro de leche.",
+        "Media kilo de tomates y un litro en leche.",
+        "Medio kilo los tomates y un litro a leche.",
+        "Mitad kilo de tomates y un litro de leche."
+      ],
+      "answer": 0,
+      "why": "El kilo — чоловічого роду (medio kilo), а після міри ваги чи об’єму продукт приєднується через «de» без артикля."
+    },
+    {
+      "prompt": "Продавець в овочевій крамниці вітається: «¡Hola! ¿Qué le pongo?». Що він має на увазі?",
+      "options": [
+        "Де ви живете?",
+        "Що вам покласти / зважити?",
+        "Ви платите карткою?",
+        "Коли ви обідаєте?"
+      ],
+      "answer": 1,
+      "why": "«¿Qué le pongo?» — класичне привітання іспанського продавця («Що вам дати/зважити?»)."
+    },
+    {
+      "prompt": "Обери правильне запитання про кількість яєць («los huevos» — ч.р., мн.) для рецепта:",
+      "options": [
+        "¿Cuánto huevos necesitas?",
+        "¿Cuánta huevos necesitas?",
+        "¿Cuántas huevos necesitas?",
+        "¿Cuántos huevos necesitas?"
+      ],
+      "answer": 3,
+      "why": "Питальне слово «cuánto» узгоджується з іменником у роді й числі: los huevos → ¿Cuántos huevos?"
+    },
+    {
+      "prompt": "У рецепті написано: «Corta los tomates y añade un poco de sal». Що треба зробити?",
+      "options": [
+        "Помий помідори й постав у холодильник",
+        "Наріж помідори й додай трохи солі",
+        "Подрібни помідори й подай гарячими",
+        "Купи помідори й зваж сіль"
+      ],
+      "answer": 1,
+      "why": "Corta — команда від cortar (нарізати), añade — команда від añadir (додати), un poco de sal — трохи солі."
+    },
+    {
+      "prompt": "Тобі пропонують пакет на касі («¿Quiere una bolsa?»), але ти маєш власну торбинку. Як ввічливо відмовитися?",
+      "options": [
+        "No, gracias, llevo una bolsa.",
+        "Sí, medio kilo de bolsas.",
+        "No, gracias, meriendo ahora.",
+        "No, gracias, está frío."
+      ],
+      "answer": 0,
+      "why": "«Llevo una / mi bolsa» означає «я маю із собою (свій пакет/торбинку)»."
+    },
+    {
+      "prompt": "Який варіант правильно описує «пів дюжини яєць» («la docena» — ж.р.)?",
+      "options": [
+        "medio docena de huevos",
+        "media docena los huevos",
+        "media docena de huevos",
+        "un medio de huevos"
+      ],
+      "answer": 2,
+      "why": "«La docena» — жіночого роду, тому «media docena», а далі обов’язкове «de» без артикля."
+    },
+    {
+      "prompt": "Як за традиційним рецептом подають андалуський гаспачо?",
+      "options": [
+        "Гарячим прямо з духовки",
+        "Запеченим із сиром",
+        "Тільки на сніданок із кавою",
+        "Добре охолодженим у холодильнику (muy frío)"
+      ],
+      "answer": 3,
+      "why": "Останні кроки рецепта: «Enfría el gazpacho en la nevera y sirve el gazpacho frío»."
+    },
+    {
+      "prompt": "Як іспанською в пекарні попросити один багет (батон хліба)?",
+      "options": [
+        "Un litro de pan",
+        "Una barra de pan",
+        "Una botella de pan",
+        "Un paquete de pan"
+      ],
+      "answer": 1,
+      "why": "Стандартний іспанський багет називається «una barra de pan»."
+    }
+  ],
+  "mission": {
+    "title": "Шеф-кухар ринку Аліканте",
+    "prompt": "Обери свою улюблену просту страву з 4–5 інгредієнтів (наприклад, салат, паста чи літній суп). Напиши короткий список покупок із точними мірами й упаковками, склади міні-діалог біля прилавка (4 репліки) і запиши рецепт у 4 кроки на «tú» зі словами primero, después, finalmente.",
+    "criteria": [
+      "У списку покупок є щонайменше три різні одиниці виміру/упаковки з «de» (medio kilo de, una botella de, una barra de тощо).",
+      "У міні-діалозі вжито живі ринкові формули (¿Qué le pongo? / Póngame... / ¿Algo más? / Nada más).",
+      "Рецепт містить щонайменше чотири кулінарні команди на tú (lava, corta, añade, mezcla, sirve тощо) і маркери послідовності."
     ]
   }
 }

@@ -12,7 +12,12 @@ using LangLab.Billing.Application.Payments;
 
 namespace LangLab.Billing.Application.Webhooks;
 
-public sealed class PaymentWebhookHandler(IBillingRepository repository, IPaymentGateway paymentGateway, IClock clock, IUserBillingPlanSync planSync, PaymentSettlement settlement)
+public sealed class PaymentWebhookHandler(
+    IBillingRepository repository,
+    IPaymentGateway paymentGateway,
+    IClock clock,
+    IUserBillingPlanSync planSync,
+    PaymentSettlement settlement)
 {
     public async Task<Outcome<WebhookHandleResultDto>> HandleAsync(
         string provider,
@@ -38,8 +43,8 @@ public sealed class PaymentWebhookHandler(IBillingRepository repository, IPaymen
         using (doc)
         {
             var root = doc.RootElement;
-            var eventId = root.TryGetProperty("id", out var idEl) ? idEl.GetString() : null;
-            var eventType = root.TryGetProperty("type", out var typeEl) ? typeEl.GetString() : null;
+            var eventId = TryGetString(root, "id");
+            var eventType = TryGetString(root, "type");
             if (string.IsNullOrWhiteSpace(eventId) || string.IsNullOrWhiteSpace(eventType))
             {
                 return (DomainFailure)ValidationFailure.ForField("payload", "Webhook must include 'id' and 'type'.");
@@ -59,44 +64,93 @@ public sealed class PaymentWebhookHandler(IBillingRepository repository, IPaymen
             {
                 case "checkout.session.completed":
                 {
-                    var sessionId = dataObj.TryGetProperty("id", out var sidEl) ? sidEl.GetString() : null;
+                    var sessionId = TryGetString(dataObj, "id");
+                    var externalSubId = TryGetString(dataObj, "subscription");
+                    var externalCustId = TryGetString(dataObj, "customer");
+                    var paymentRef = TryGetString(dataObj, "payment_intent") ?? TryGetString(dataObj, "invoice") ?? eventId;
+
                     if (!string.IsNullOrWhiteSpace(sessionId))
                     {
                         var sub = await repository.FindSubscriptionByCheckoutSessionIdAsync(sessionId, cancellationToken);
                         if (sub is not null && sub.Status != SubscriptionStatus.Active)
                         {
-                            await settlement.ActivateSubscriptionAndIssueInvoiceAsync(sub, eventId, cancellationToken);
+                            await settlement.ActivateSubscriptionAndIssueInvoiceAsync(
+                                sub,
+                                paymentRef,
+                                cancellationToken,
+                                externalSubscriptionId: externalSubId,
+                                externalCustomerId: externalCustId);
                         }
+                    }
+                    break;
+                }
+                case "invoice.paid":
+                {
+                    var sub = await ResolveSubscriptionAsync(dataObj, cancellationToken);
+                    if (sub is not null)
+                    {
+                        var periodEnd = TryExtractInvoicePeriodEnd(dataObj)
+                            ?? (sub.BillingCycle == BillingCycle.Annual ? nowUtc.AddYears(1) : nowUtc.AddMonths(1));
+                        var externalSubId = TryGetString(dataObj, "subscription") ?? sub.ExternalSubscriptionId;
+                        sub.Activate(externalSubId, nowUtc, periodEnd, nowUtc);
+                        await planSync.SyncUserPlanAsync(sub.UserId, sub.PlanCode, cancellationToken);
                     }
                     break;
                 }
                 case "invoice.payment_failed":
                 {
-                    if (dataObj.TryGetProperty("subscriptionId", out var subIdEl) && Guid.TryParse(subIdEl.GetString(), out var subId))
+                    var sub = await ResolveSubscriptionAsync(dataObj, cancellationToken);
+                    sub?.MarkPastDue(nowUtc.AddDays(5), nowUtc);
+                    break;
+                }
+                case "customer.subscription.updated":
+                {
+                    var sub = await ResolveSubscriptionAsync(dataObj, cancellationToken);
+                    if (sub is not null)
                     {
-                        var sub = await repository.FindSubscriptionByIdAsync(subId, cancellationToken);
-                        sub?.MarkPastDue(nowUtc.AddDays(5), nowUtc);
+                        var status = TryGetString(dataObj, "status")?.ToLowerInvariant();
+                        var cancelAtPeriodEnd = dataObj.TryGetProperty("cancel_at_period_end", out var capEl)
+                            && capEl.ValueKind == JsonValueKind.True;
+
+                        if (status == "past_due" || status == "unpaid")
+                        {
+                            sub.MarkPastDue(nowUtc.AddDays(5), nowUtc);
+                        }
+                        else if (status == "canceled")
+                        {
+                            sub.CancelImmediately(nowUtc);
+                            await planSync.SyncUserPlanAsync(sub.UserId, PlanCodes.Free, cancellationToken);
+                        }
+                        else if (cancelAtPeriodEnd)
+                        {
+                            sub.ScheduleCancelAtPeriodEnd(nowUtc);
+                        }
+                        else if (status == "active")
+                        {
+                            var periodStart = TryGetUnixTimestamp(dataObj, "current_period_start") ?? sub.CurrentPeriodStartUtc;
+                            var periodEnd = TryGetUnixTimestamp(dataObj, "current_period_end") ?? sub.CurrentPeriodEndUtc;
+                            sub.Activate(TryGetString(dataObj, "id") ?? sub.ExternalSubscriptionId, periodStart, periodEnd, nowUtc);
+                            await planSync.SyncUserPlanAsync(sub.UserId, sub.PlanCode, cancellationToken);
+                        }
                     }
                     break;
                 }
                 case "customer.subscription.deleted":
                 {
-                    if (dataObj.TryGetProperty("subscriptionId", out var subIdEl) && Guid.TryParse(subIdEl.GetString(), out var subId))
+                    var sub = await ResolveSubscriptionAsync(dataObj, cancellationToken);
+                    if (sub is not null)
                     {
-                        var sub = await repository.FindSubscriptionByIdAsync(subId, cancellationToken);
-                        if (sub is not null)
-                        {
-                            sub.CancelImmediately(nowUtc);
-                            await planSync.SyncUserPlanAsync(sub.UserId, PlanCodes.Free, cancellationToken);
-                        }
+                        sub.CancelImmediately(nowUtc);
+                        await planSync.SyncUserPlanAsync(sub.UserId, PlanCodes.Free, cancellationToken);
                     }
                     break;
                 }
                 case "charge.refunded":
                 {
-                    if (dataObj.TryGetProperty("invoiceId", out var invIdEl) && Guid.TryParse(invIdEl.GetString(), out var invId))
+                    var invoiceId = await ResolveInvoiceIdForRefundAsync(dataObj, cancellationToken);
+                    if (invoiceId.HasValue)
                     {
-                        await settlement.IssueRefundAsync(invId, cancellationToken);
+                        await settlement.IssueRefundAsync(invoiceId.Value, cancellationToken);
                     }
                     break;
                 }
@@ -111,4 +165,111 @@ public sealed class PaymentWebhookHandler(IBillingRepository repository, IPaymen
             return new WebhookHandleResultDto("Processed", eventType, AlreadyProcessed: false);
         }
     }
+
+    private async Task<Subscription?> ResolveSubscriptionAsync(JsonElement dataObj, CancellationToken ct)
+    {
+        // 1. Internal Guid subscriptionId (backwards-compatible with internal/test payloads)
+        if (Guid.TryParse(TryGetString(dataObj, "subscriptionId"), out var internalSubId))
+        {
+            var byId = await repository.FindSubscriptionByIdAsync(internalSubId, ct);
+            if (byId is not null) return byId;
+        }
+
+        // 2. Real Stripe Subscription ID: `subscription` (on invoice events) or `id` (on customer.subscription.* events)
+        var stripeSubId = TryGetString(dataObj, "subscription");
+        if (string.IsNullOrWhiteSpace(stripeSubId))
+        {
+            var objId = TryGetString(dataObj, "id");
+            if (!string.IsNullOrWhiteSpace(objId) && objId.StartsWith("sub_", StringComparison.Ordinal))
+            {
+                stripeSubId = objId;
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(stripeSubId))
+        {
+            var byExternal = await repository.FindSubscriptionByExternalIdAsync(stripeSubId, ct);
+            if (byExternal is not null) return byExternal;
+        }
+
+        // 3. Real Stripe Customer ID (`cus_...`) -> UserId -> Latest Subscription
+        var stripeCustId = TryGetString(dataObj, "customer");
+        if (!string.IsNullOrWhiteSpace(stripeCustId))
+        {
+            var customer = await repository.FindCustomerByExternalIdAsync(stripeCustId, ct);
+            if (customer is not null)
+            {
+                return await repository.FindLatestSubscriptionForUserAsync(customer.UserId, ct);
+            }
+        }
+
+        // 4. Stripe metadata.userId fallback
+        if (dataObj.TryGetProperty("metadata", out var meta)
+            && Guid.TryParse(TryGetString(meta, "userId"), out var metaUserId))
+        {
+            return await repository.FindLatestSubscriptionForUserAsync(metaUserId, ct);
+        }
+
+        return null;
+    }
+
+    private async Task<Guid?> ResolveInvoiceIdForRefundAsync(JsonElement dataObj, CancellationToken ct)
+    {
+        if (Guid.TryParse(TryGetString(dataObj, "invoiceId"), out var internalInvId))
+        {
+            return internalInvId;
+        }
+
+        foreach (var key in new[] { "payment_intent", "invoice", "id" })
+        {
+            var refVal = TryGetString(dataObj, key);
+            if (!string.IsNullOrWhiteSpace(refVal))
+            {
+                var inv = await repository.FindInvoiceByExternalPaymentIdAsync(refVal, ct);
+                if (inv is not null) return inv.Id;
+            }
+        }
+
+        var stripeCustId = TryGetString(dataObj, "customer");
+        if (!string.IsNullOrWhiteSpace(stripeCustId))
+        {
+            var customer = await repository.FindCustomerByExternalIdAsync(stripeCustId, ct);
+            if (customer is not null)
+            {
+                var invoices = await repository.GetInvoicesForUserAsync(customer.UserId, ct);
+                return invoices.FirstOrDefault(i => i.Kind == InvoiceKind.Invoice && i.Status == InvoiceStatus.Paid)?.Id;
+            }
+        }
+
+        return null;
+    }
+
+    private static DateTimeOffset? TryExtractInvoicePeriodEnd(JsonElement invoiceObj)
+    {
+        if (invoiceObj.TryGetProperty("lines", out var lines)
+            && lines.TryGetProperty("data", out var data)
+            && data.ValueKind == JsonValueKind.Array
+            && data.GetArrayLength() > 0)
+        {
+            var first = data[0];
+            if (first.TryGetProperty("period", out var period))
+            {
+                return TryGetUnixTimestamp(period, "end");
+            }
+        }
+
+        return null;
+    }
+
+    private static DateTimeOffset? TryGetUnixTimestamp(JsonElement obj, string property) =>
+        obj.TryGetProperty(property, out var el) && el.ValueKind == JsonValueKind.Number && el.TryGetInt64(out var ts) && ts > 0
+            ? DateTimeOffset.FromUnixTimeSeconds(ts)
+            : null;
+
+    private static string? TryGetString(JsonElement obj, string property) =>
+        obj.ValueKind == JsonValueKind.Object
+        && obj.TryGetProperty(property, out var el)
+        && el.ValueKind == JsonValueKind.String
+            ? el.GetString()
+            : null;
 }

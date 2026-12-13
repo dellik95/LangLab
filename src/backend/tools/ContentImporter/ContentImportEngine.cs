@@ -61,6 +61,8 @@ public sealed class ContentImportEngine(
         var skippedLessons = 0;
         var conflicts = 0;
 
+        var pendingModuleRepositions = new List<(CourseModule Module, int TargetPosition)>();
+
         foreach (var courseInput in courses)
         {
             var (course, courseCreated) = await EnsureCourseAsync(courseInput, dryRun, now, errors);
@@ -76,7 +78,8 @@ public sealed class ContentImportEngine(
 
             foreach (var moduleInput in courseInput.Modules.OrderBy(m => m.Position))
             {
-                var (module, moduleCreated) = await EnsureModuleAsync(course.Id, moduleInput, dryRun, publishImported, now, errors);
+                var (module, moduleCreated) = await EnsureModuleAsync(
+                    course.Id, moduleInput, dryRun, publishImported, now, errors, pendingModuleRepositions);
                 if (moduleCreated)
                 {
                     createdModules++;
@@ -126,6 +129,22 @@ public sealed class ContentImportEngine(
 
         if (!dryRun && errors.Count == 0)
         {
+            if (pendingModuleRepositions.Count > 0)
+            {
+                // Two-phase reorder avoids EF Core unique-index (CourseId, Position) cycles when modules swap positions.
+                for (var i = 0; i < pendingModuleRepositions.Count; i++)
+                {
+                    pendingModuleRepositions[i].Module.SetPosition(10_000 + i);
+                }
+
+                await repository.SaveChangesAsync(cancellationToken);
+
+                foreach (var (module, targetPosition) in pendingModuleRepositions)
+                {
+                    module.SetPosition(targetPosition);
+                }
+            }
+
             await repository.SaveChangesAsync(cancellationToken);
         }
 
@@ -212,7 +231,8 @@ public sealed class ContentImportEngine(
         bool dryRun,
         bool publishImported,
         DateTimeOffset now,
-        List<string> errors)
+        List<string> errors,
+        List<(CourseModule Module, int TargetPosition)> pendingModuleRepositions)
     {
         var existingMap = await repository.FindImportMapAsync(input.SourceKey);
         if (existingMap is not null)
@@ -232,7 +252,7 @@ public sealed class ContentImportEngine(
                     }
                     if (existing.Position != input.Position)
                     {
-                        existing.SetPosition(input.Position);
+                        pendingModuleRepositions.Add((existing, input.Position));
                     }
                     var modHash = ComputeHash($"{input.Title}|{input.Summary}|{input.Position}");
                     if (!string.Equals(existingMap.SourceHash, modHash, StringComparison.Ordinal))

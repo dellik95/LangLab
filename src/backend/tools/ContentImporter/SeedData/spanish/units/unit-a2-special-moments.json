@@ -1,0 +1,756 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 26,
+  "xpReward": 80,
+  "objectives": [
+    "Утворювати конструкцію estar в Imperfecto + gerundio для опису дії в самому розпалі в минулому",
+    "Поєднувати фоновий опис (Imperfecto / estaba + gerundio) із раптовою подією (Indefinido) в анекдотах і життєвих історіях",
+    "Зв’язувати розповідь природними конекторами: mientras, de repente, entonces, luego, al final",
+    "Відрізняти ситуації для estaba + gerundio від звичайного Imperfecto (погода, вік, час, стани)",
+    "Жваво реагувати на чужі історії по-іспанськи (¡No me digas!, ¡Qué fuerte!, ¡Menos mal!)"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дія в самому розпалі: «estaba + gerundio»",
+      "notes": [
+        "Уяви класичну ситуацію: ти саме намилив голову під душем — і тут дзвонить телефон! В іспанській для дії, яка тривала буквально в ту саму секунду в минулому, обожнюють конструкцію «estar в Imperfecto + герундій»: estaba duchándome, estábamos cenando, estaban buscando las llaves.",
+        "Герундій утворюється дуже просто: для -AR додаємо -ando (hablando, caminando), а для -ER та -IR — -iendo (comiendo, saliendo). Є жменька вживаних винятків, які варто знати в обличчя: leer → leyendo, oír → oyendo, dormir → durmiendo, pedir → pidiendo, decir → diciendo.",
+        "Зворотний займенник (me, te, se, nos, os) дає свободу вибору: його можна поставити ПЕРЕД estar («Me estaba duchando») або приклеїти В КІНЕЦЬ герундія («Estaba duchándome»). Обидва варіанти 100% правильні — головне, приклеюючи, постав графічний наголос!"
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Куди подіти займенник «me / te / se»?",
+        "body": "Обери, що звучить легше: «Me estaba duchando» (без додаткового наголосу) або «Estaba duchándome» (додаємо наголос на á/é, щоб зберегти ритм слова). Але НЕ став займенник посередині (*Estaba me duchando — помилка!)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "estar (Imperfecto)",
+            "Правильний герундій",
+            "Популярні винятки"
+          ],
+          "rows": [
+            [
+              "yo",
+              "estaba",
+              "caminando (-AR)",
+              "leyendo (leer)"
+            ],
+            [
+              "tú",
+              "estabas",
+              "comiendo (-ER)",
+              "durmiendo (dormir)"
+            ],
+            [
+              "él / ella / usted",
+              "estaba",
+              "escribiendo (-IR)",
+              "pidiendo (pedir)"
+            ],
+            [
+              "nosotros/as",
+              "estábamos",
+              "cenando (-AR)",
+              "diciendo (decir)"
+            ],
+            [
+              "vosotros/as",
+              "estabais",
+              "viendo (ver)",
+              "oyendo (oír)"
+            ],
+            [
+              "ellos / ellas",
+              "estaban",
+              "duchándose (ducharse)",
+              "yendo (ir)"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Estaba duchándome cuando sonó el teléfono.",
+          "Я саме приймав душ, коли задзвонив телефон.",
+          "еста́ба дуча́ндоме куа́ндо соно́ ел теле́фоно",
+          "esˈtaβa ðuˈtʃandome ˈkwando soˈno el teˈlefono"
+        ],
+        [
+          "Estábamos cenando en la terraza cuando se fue la luz.",
+          "Ми саме вечеряли на терасі, коли зникло світло.",
+          "еста́бамос сена́ндо ен ла терра́са куа́ндо се фуе́ ла лус",
+          "esˈtaβamos θeˈnando en la teˈraθa ˈkwando se ˈfwe la luθ"
+        ],
+        [
+          "Mi hermano estaba durmiendo tranquilamente en el sofá.",
+          "Мій брат спокійно спав на дивані.",
+          "мі ерма́но еста́ба дурмйе́ндо транкіламе́нте ен ел софа́",
+          "mi eɾˈmano esˈtaβa ðuɾˈmjendo tɾaŋkilaˈmente en el soˈfa"
+        ],
+        [
+          "¿Qué estabas haciendo ayer a las ocho de la tarde?",
+          "Що ти саме робив учора о восьмій вечора?",
+          "ке еста́бас асйе́ндо ає́р а лас о́чо де ла та́рде",
+          "ke esˈtaβas aˈθjendo aˈʝeɾ a las ˈotʃo ðe la ˈtaɾðe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Формула курйозів: «Тло + Раптова подія»",
+      "notes": [
+        "Хороший анекдот або міська легенда завжди тримається на контрасті двох часів. Спочатку ми розставляємо сцену: де ми були, яка стояла погода і чим саме займалися — це царство Imperfecto або estaba + gerundio.",
+        "А потім — БАЦ! — трапляється те, заради чого взагалі варто розповідати історію: розлилася кава, зачинилися двері, підійшов незнайомець, вискочив кіт. Цей раптовий поворот завжди ставимо в Pretérito Indefinido!",
+        "Порядок частин можна змінювати як завгодно: «Estaba bajando del autobús cuando perdí el zapato» або «Cuando estaba bajando del autobús, perdí el zapato». Після cuando перед раптовою подією — Indefinido; після mientras перед фоновим процесом — Imperfecto."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Прийом «Панорама + Спалах»",
+        "body": "Уяви себе оператором: довга лінія (Imperfecto / estaba + gerundio) — камера плавно веде героя вулицею; різкий спалах (Indefinido) — щось несподівано перериває сцену й запускає сюжет!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Схема",
+            "Приклад",
+            "Роль у розповіді"
+          ],
+          "rows": [
+            [
+              "Estaba + gerundio + cuando + Indefinido",
+              "Estaba cocinando cuando llegó mi jefe.",
+              "Раптове переривання дії в розпалі"
+            ],
+            [
+              "Mientras + Imperfecto, Indefinido",
+              "Mientras paseábamos por Granada, empezó a nevar.",
+              "Несподівана подія на тлі процесу"
+            ],
+            [
+              "Imperfecto (атмосфера) + Indefinido (дія)",
+              "Hacía mucho viento y de repente voló mi sombrero.",
+              "Декорації + головний курйоз"
+            ],
+            [
+              "Indefinido, Indefinido y al final Indefinido",
+              "Entré, miré a la gente y salí corriendo.",
+              "Швидкий фінал із ланцюжком дій"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mientras buscábamos el restaurante, nos perdimos por el Albaicín.",
+          "Поки ми шукали ресторан, ми заблукали в Альбайсіні.",
+          "мйе́нтрас буска́бамос ел рестаура́нте нос перді́мос пор ел албайсі́н",
+          "ˈmjentɾas βusˈkaβamos el restauˈɾante nos peɾˈðimos poɾ el alβajˈθin"
+        ],
+        [
+          "Estaba leyendo un mensaje y choqué con una farola.",
+          "Я саме читав повідомлення і врізався в ліхтарний стовп.",
+          "еста́ба леє́ндо ун менса́хе і чоке́ кон у́на фаро́ла",
+          "esˈtaβa leˈʝendo um menˈsaxe i tʃoˈke kon ˈuna faˈɾola"
+        ],
+        [
+          "Llovía muchísimo cuando salimos del teatro.",
+          "Ішов страшенний дощ, коли ми вийшли з театру.",
+          "льйобі́а мучі́сімо куа́ндо салі́мос дел теа́тро",
+          "ʎoˈβia muˈtʃisimo ˈkwando saˈlimos ðel teˈatɾo"
+        ],
+        [
+          "Estaban celebrando una boda en la plaza cuando pasamos por allí.",
+          "На площі саме святкували весілля, коли ми проходили повз.",
+          "еста́бан селебра́ндо у́на бо́да ен ла пла́са куа́ндо паса́мос пор альї́",
+          "esˈtaβan θeleˈβɾando ˈuna ˈβoða en la ˈplaθa ˈkwando paˈsamos poɾ aˈʎi"
+        ],
+        [
+          "Eran las dos de la madrugada cuando oímos un ruido extraño.",
+          "Була друга ночі, коли ми почули дивний шум.",
+          "е́ран лас дос де ла мадруґа́да куа́ндо оі́мос ун руі́до екстра́ньо",
+          "ˈeɾan las ðos ðe la maðɾuˈɣaða ˈkwando oˈimos un ˈrwiðo eksˈtɾaɲo"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Живі конектори для анекдотів і міських легенд",
+      "notes": [
+        "Без конекторів навіть найсмішніша пригода звучить як сухий поліцейський протокол. Слова mientras, entonces, de repente, luego та al final задають темп, інтригу й паузи перед головним жартом.",
+        "Особливо яскраві в іспанських історіях емоційні містки: por suerte (на щастя), menos mal que (добре хоч, що...), y resulta que... (і виявляється, що...) — останнє просто безцінне для несподіваної розв’язки!"
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Кожна стара фотографія чи поштова листівка ховає свою неймовірну історію",
+        "altText": "Старовинні речі та пам’ятні фотографії для розповідей про особливі моменти"
+      },
+      "callout": {
+        "tone": "culture",
+        "title": "Легенди старого Альбайсіна в Гранаді",
+        "body": "У Гранаді кажуть, що в лабіринті білих вуличок кварталу Альбайсін неможливо не заблукати бодай раз — але саме так туристи випадково знаходять найкращі панорами Альгамбри та затишні андалуські дворики."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Етап історії",
+            "Іспанські конектори",
+            "Значення українською"
+          ],
+          "rows": [
+            [
+              "Зав’язка",
+              "un día, una vez, aquella noche, al principio",
+              "одного дня, якось раз, тієї ночі, спочатку"
+            ],
+            [
+              "Паралельна дія",
+              "mientras, mientras tanto",
+              "поки, тим часом"
+            ],
+            [
+              "Різкий поворот",
+              "de repente, de pronto, sin querer",
+              "раптом, зненацька, ненавмисно"
+            ],
+            [
+              "Наслідок і хід",
+              "entonces, luego, después, y resulta que...",
+              "тоді, потім, після того, і виявляється, що..."
+            ],
+            [
+              "Розв’язка",
+              "al final, por fin, por suerte, menos mal que",
+              "врешті-решт, нарешті, на щастя, добре хоч що"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Al principio no entendía nada, pero entonces vi el cartel.",
+          "Спочатку я нічого не розумів, але тоді побачив табличку.",
+          "ал прінсі́пйо но ентенді́а на́да пе́ро енто́нсес бі ел карте́л",
+          "al pɾinˈθipjo no entenˈdia ˈnaða ˈpeɾo enˈtonθes ˈβi el kaɾˈtel"
+        ],
+        [
+          "De repente empezó a sonar música en todo el vagón del metro.",
+          "Раптом у всьому вагоні метро почала грати музика.",
+          "де репе́нте емпесо́ а сона́р му́сіка ен то́до ел баґо́н дел ме́тро",
+          "de reˈpente empeˈθo a soˈnaɾ ˈmusika en ˈtoðo el βaˈɣon del ˈmetɾo"
+        ],
+        [
+          "Y resulta que el señor del ascensor era el director de la empresa.",
+          "І виявляється, що той чоловік у ліфті був директором компанії.",
+          "і ресу́лта ке ел сеньйо́р дел ассенсо́р е́ра ел діректо́р де ла емпре́са",
+          "i reˈsulta ke el seˈɲoɾ ðel asθenˈsoɾ ˈeɾa el diɾekˈtoɾ ðe la emˈpɾesa"
+        ],
+        [
+          "Al final encontramos las llaves dentro de la nevera.",
+          "Врешті-решт ми знайшли ключі всередині холодильника.",
+          "ал фіна́л енконтра́мос лас льйа́бес де́нтро де ла небе́ра",
+          "al fiˈnal eŋkonˈtɾamos las ˈʎaβes ˈdentɾo ðe la neˈβeɾa"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Коли звичайний Imperfecto, а коли «estaba + gerundio»?",
+      "notes": [
+        "Учні часто запитують: «Якщо обидві форми малюють фон, то навіщо вибирати?». Секрет простий: «estaba + gerundio» — це наче збільшувальне скло, яке фокусує слухача на самій активній дії в момент переривання («estaba cruzando la calle», «estaba abriendo la puerta»).",
+        "Натомість дієслова стану, опису, почуттів і володіння (ser, estar, tener, saber, querer, llevar, haber, hacer calor) у герундій майже ніколи не ставлять — вони чудово працюють у простому Imperfecto: «Tenía prisa y llevaba un paraguas azul»."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не «перегрівай» герундій!",
+        "body": "Іспанці НЕ кажуть *«Estaba teniendo hambre» або *«Estaba sabiendo la respuesta». Для станів, зовнішності, погоди й часу доби завжди бери чистий Imperfecto: «Tenía hambre», «Sabía la respuesta», «Hacía frío»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Що описуємо",
+            "Що обрати",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "Активна дія в саму мить переривання",
+              "estaba + gerundio",
+              "Estaba pagando la cuenta cuando vi a Marta."
+            ],
+            [
+              "Погода, час доби, вік",
+              "Imperfecto",
+              "Eran las once y hacía una noche preciosa."
+            ],
+            [
+              "Стан, емоція, одяг, зовнішність",
+              "Imperfecto",
+              "Estaba muy nervioso y llevaba camisa blanca."
+            ],
+            [
+              "Фоновий процес із «mientras»",
+              "Imperfecto або estaba + gerundio",
+              "Mientras esperaba / estaba esperando, leí un capítulo."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tenía mucha prisa y llevaba los zapatos distintos sin darme cuenta.",
+          "Я дуже поспішав і взув різні черевики, навіть не помітивши цього.",
+          "тені́а му́ча прі́са і льєба́ба лос сапа́тос дісті́нтос сін да́рме куе́нта",
+          "teˈnia ˈmutʃa ˈpɾisa i ʎeˈβaβa los θaˈpatos disˈtintos sin ˈdaɾme ˈkwenta"
+        ],
+        [
+          "Estábamos entrando en el museo cuando empezó la tormenta.",
+          "Ми саме заходили до музею, коли почалася гроза.",
+          "еста́бамос ентра́ндо ен ел мусе́о куа́ндо емпесо́ ла торме́нта",
+          "esˈtaβamos enˈtɾando en el muˈseo ˈkwando empeˈθo la toɾˈmenta"
+        ],
+        [
+          "No sabía dónde estaba mi pasaporte y me puse muy nerviosa.",
+          "Я не знала, де мій паспорт, і дуже розхвилювалася.",
+          "но сабі́а до́нде еста́ба мі пасапо́рте і ме пу́се му́й нербйо́са",
+          "no saˈβia ˈdonde esˈtaβa mi pasaˈpoɾte i me ˈpuse muj neɾˈβjosa"
+        ],
+        [
+          "Hacía un sol increíble, así que decidimos subir al mirador.",
+          "Світило неймовірне сонце, тож ми вирішили піднятися на оглядовий майданчик.",
+          "асі́а ун сол інкреі́бле асі́ ке десіді́мос субі́р ал мірадо́р",
+          "aˈθia un sol iŋkɾeˈiβle aˈsi ke ðeθiˈðimos suˈβiɾ al miɾaˈðoɾ"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Живі реакції слухача: як підтримати історію по-іспанськи",
+      "notes": [
+        "В Іспанії слухач ніколи не сидить із кам’яним обличчям! Якщо хтось розповідає курйоз, його постійно підтримують короткими вигуками здивування, співчуття чи сміху — без них співрозмовник подумає, що тобі нудно.",
+        "Запам’ятай конструкцію «¡Qué + іменник/прикметник!» — вона миттєво перетворює будь-яку емоцію на природну іспанську реакцію: ¡Qué vergüenza! (Який сором!), ¡Qué susto! (Який переляк!), ¡Qué risa! (От сміхота!), ¡Qué fuerte! (Оце так жесть / неймовірно!)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Секрет «¡No me digas!»",
+        "body": "Буквально це «Не кажи мені!», але насправді іспанці так вигукують «Та ти що! / Не може бути!». Додай здивовану інтонацію — і звучатимеш як корінний андалусець!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Реакція іспанською",
+            "Український відповідник",
+            "Коли доречно сказати"
+          ],
+          "rows": [
+            [
+              "¡No me digas! / ¿En serio?",
+              "Та ти що! / Серйозно?",
+              "Здивування від несподіваного повороту"
+            ],
+            [
+              "¡Qué fuerte! / ¡Madre mía!",
+              "Неймовірно! / Оце так!",
+              "Шок або дуже яскрава історія"
+            ],
+            [
+              "¡Qué vergüenza! / ¡Qué risa!",
+              "Який сором! / От сміхота!",
+              "Курйозна чи кумедна незручність"
+            ],
+            [
+              "¡Qué susto! / ¡Pobre!",
+              "От переляк! / Бідолаха!",
+              "Співчуття, коли хтось злякався чи потрапив у халепу"
+            ],
+            [
+              "¡Menos mal! / ¡Qué suerte!",
+              "Добре хоч так! / От пощастило!",
+              "Полегшення після щасливого фіналу"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡No me digas! ¿Y qué hiciste cuando te diste cuenta?",
+          "Та ти що! І що ти зробив, коли зрозумів це?",
+          "но ме ді́ґас і ке ісі́сте куа́ндо те ді́сте куе́нта",
+          "no me ˈðiɣas i ke iˈθiste ˈkwando te ˈðiste ˈkwenta"
+        ],
+        [
+          "¡Qué vergüenza pasé aquel día en la boda!",
+          "Якого ж сорому я натерпівся того дня на весіллі!",
+          "ке берґуе́нса пасе́ аке́л ді́а ен ла бо́да",
+          "ke βeɾˈɣwenθa paˈse aˈkel ˈðia en la ˈβoða"
+        ],
+        [
+          "¡Qué susto! Menos mal que el perro solo quería jugar.",
+          "От переляк! Добре хоч, що пес просто хотів погратися.",
+          "ке су́сто ме́нос мал ке ел пе́рро со́ло кері́а хуґа́р",
+          "ke ˈsusto ˈmenos mal ke el ˈpero ˈsolo keˈɾia xuˈɣaɾ"
+        ],
+        [
+          "¡Qué fuerte! Esa historia parece sacada de una película.",
+          "Оце так! Ця історія наче з фільму.",
+          "ке фуе́рте е́са істо́рйа паре́се сака́да де у́на пелі́кула",
+          "ke ˈfweɾte ˈesa isˈtoɾja paˈɾeθe saˈkaða ðe ˈuna peˈlikula"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Як Дієго в Гранаді потрапив не на те весілля",
+      "notes": [
+        "Прочитай курйозну історію, яку Дієго розповідає Лусії на терасі в Гранаді. Поспостерігай, як працюють estaba + gerundio, Imperfecto, Indefinido, живі конектори та експресивні реакції слухачки."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Mirador de San Nicolás і весілля в Гранаді",
+        "body": "Біля оглядового майданчика Сан-Ніколас у Гранаді десятки історичних вілл із садами (cármenes), де влітку щосуботи святкують весілля. Переплутати двері в сусідньому провулку там справді простіше, ніж здається!"
+      },
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "Oye, Diego, ¿qué te pasó el sábado en la boda de tu primo? Me dijeron que fue de película.",
+          "translation": "Слухай, Дієго, що з тобою сталося в суботу на весіллі твого кузена? Мені сказали, що це було як у кіно.",
+          "note": "ser de película = бути «як у кіно», неймовірним"
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡No te lo vas a creer! Llegué tarde a Granada, hacía un calor terrible y yo estaba buscando la casa en el Albaicín con el móvil sin batería.",
+          "translation": "Ти не повіриш! Я спізнився до Гранади, стояла страшна спека, і я саме шукав будинок в Альбайсіні з розрядженим телефоном.",
+          "note": "llegué (Indefinido) + hacía (Imperfecto) + estaba buscando (дія в розпалі)"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Madre mía! ¿Y qué hiciste entonces?",
+          "translation": "Ой лишенько! І що ти тоді зробив?",
+          "note": "¡Madre mía! + entonces (конектор розвитку сюжету)"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Mientras subía una cuesta, oí música y vi un jardín lleno de gente elegante. Entré, cogí una copa y me puse a charlar.",
+          "translation": "Поки я підіймався вгору вулицею, я почув музику й побачив сад, повний ошатних людей. Я зайшов, узяв келих і почав базікати.",
+          "note": "mientras subía (фон) + oí, vi, entré, cogí, me puse (ланцюжок дій)"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Espera, no me digas que...",
+          "translation": "Зачекай, не кажи мені, що...",
+          "note": "no me digas que... = здогадка слухачки"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí... Estaba felicitando a la novia cuando de repente me miró raro y me preguntó quién era yo.",
+          "translation": "Так... Я саме вітав наречену, коли раптом вона дивно на мене подивилася й запитала, хто я такий.",
+          "note": "estaba felicitando + cuando de repente miró y preguntó"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué vergüenza! ¡Qué risa! ¿Y resulta que era otra boda?",
+          "translation": "Який сором! От сміхота! І виявляється, це було інше весілля?",
+          "note": "¡Qué vergüenza! / y resulta que = і виявляється, що..."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Exacto, ¡la de mi primo estaba dos puertas más arriba! Al final me reí muchísimo con ellos y hasta me invitaron a una foto.",
+          "translation": "Точно, весілля мого кузена було двома дверима вище! Врешті-решт я страшенно насміявся з ними, і вони навіть покликали мене на фото.",
+          "note": "estaba (розташування) + al final (розв’язка)"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Menos mal que tenían buen sentido del humor! Eso sí que es un recuerdo inolvidable.",
+          "translation": "Добре хоч, що в них було гарне почуття гумору! Оце справді незабутній спогад.",
+          "note": "¡Menos mal que...! = Добре хоч, що...!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "estaba duchándome",
+      "estábamos cenando",
+      "leyendo",
+      "durmiendo",
+      "pidiendo",
+      "diciendo",
+      "mientras",
+      "de repente",
+      "entonces",
+      "al final",
+      "y resulta que",
+      "sin querer",
+      "darse cuenta",
+      "¡No me digas!",
+      "¡Qué vergüenza!",
+      "¡Menos mal!"
+    ],
+    "gaps": [
+      {
+        "prompt": "Estaba ___ en la ducha cuando sonó el timbre. (cantar — герундій)",
+        "solution": "cantando"
+      },
+      {
+        "prompt": "Mi amigo estaba ___ un libro cuando empezó la lluvia. (leer — неправильний герундій)",
+        "solution": "leyendo"
+      },
+      {
+        "prompt": "Mientras yo ___ la cena, mi gato tiró el plato al suelo. (preparar — Imperfecto)",
+        "solution": "preparaba"
+      },
+      {
+        "prompt": "Caminábamos tranquilos por el parque y ___ apareció un perro enorme. (раптом)",
+        "solution": "de repente"
+      },
+      {
+        "prompt": "Estaba ___ el café cuando vi a mi antigua profesora. (pedir — неправильний герундій)",
+        "solution": "pidiendo"
+      },
+      {
+        "prompt": "No llevaba paraguas, pero ___ dejó de llover en cinco minutos. (на щастя / добре хоч)",
+        "solution": "menos mal"
+      },
+      {
+        "prompt": "Me equivoqué de aula, ___ pedí perdón y salí muy rápido. (тоді)",
+        "solution": "entonces"
+      },
+      {
+        "prompt": "Estábamos buscando el hotel durante una hora, pero ___ lo encontramos. (врешті-решт)",
+        "solution": "al final"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я саме приймав душ, коли задзвонив телефон.",
+        "solution": "Estaba duchándome cuando sonó el teléfono."
+      },
+      {
+        "prompt": "Ми саме вечеряли, коли зникло світло.",
+        "solution": "Estábamos cenando cuando se fue la luz."
+      },
+      {
+        "prompt": "Поки ми гуляли Гранадою, почався дощ.",
+        "solution": "Mientras paseábamos por Granada, empezó a llover."
+      },
+      {
+        "prompt": "Раптом я зрозумів, що забув ключі вдома.",
+        "solution": "De repente me di cuenta de que olvidé las llaves en casa."
+      },
+      {
+        "prompt": "Мій брат саме спав на дивані, коли прийшли гості.",
+        "solution": "Mi hermano estaba durmiendo en el sofá cuando llegaron los invitados."
+      },
+      {
+        "prompt": "Була десята вечора, і дув холодний вітер.",
+        "solution": "Eran las diez de la noche y hacía viento frío."
+      },
+      {
+        "prompt": "Та ти що! Який сором!",
+        "solution": "¡No me digas! ¡Qué vergüenza!"
+      },
+      {
+        "prompt": "Врешті-решт ми всі сміялися з цієї історії.",
+        "solution": "Al final todos nos reímos de esta historia."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Шпаргалка A2: Анекдоти та перервана дія в минулому",
+      "items": [
+        {
+          "term": "estaba / estabas / estábamos + gerundio",
+          "meaning": "дія в самому розпалі в конкретну мить минулого"
+        },
+        {
+          "term": "-AR → -ando; -ER / -IR → -iendo",
+          "meaning": "утворення правильного герундія"
+        },
+        {
+          "term": "leyendo / oyendo / yendo",
+          "meaning": "герундії зі зміною i → y між голосними"
+        },
+        {
+          "term": "durmiendo / pidiendo / diciendo / viniendo",
+          "meaning": "герундії зі зміною голосної o→u, e→i"
+        },
+        {
+          "term": "me estaba duchando = estaba duchándome",
+          "meaning": "дві правильні позиції зворотного займенника"
+        },
+        {
+          "term": "Estaba + gerundio + cuando + Indefinido",
+          "meaning": "класична формула переривання дії"
+        },
+        {
+          "term": "Mientras + Imperfecto, Indefinido",
+          "meaning": "поки тривав фон, трапилася раптова подія"
+        },
+        {
+          "term": "Imperfecto (без герундія!)",
+          "meaning": "погода, вік, час, одяг, емоції, стани (tenía, hacía, era)"
+        },
+        {
+          "term": "de repente / de pronto",
+          "meaning": "раптом, зненацька (маркер Indefinido)"
+        },
+        {
+          "term": "entonces / luego / después",
+          "meaning": "тоді / потім / після того"
+        },
+        {
+          "term": "y resulta que...",
+          "meaning": "і виявляється, що... (кульмінація анекдота)"
+        },
+        {
+          "term": "al final / menos mal que",
+          "meaning": "врешті-решт / добре хоч, що..."
+        }
+      ]
+    },
+    {
+      "title": "Реакції на цікаву історію",
+      "items": [
+        {
+          "term": "¡No me digas! / ¿En serio?",
+          "meaning": "Та ти що! / Серйозно?"
+        },
+        {
+          "term": "¡Qué vergüenza!",
+          "meaning": "Який сором! / От незручність!"
+        },
+        {
+          "term": "¡Qué susto!",
+          "meaning": "Який переляк!"
+        },
+        {
+          "term": "¡Qué fuerte!",
+          "meaning": "Оце так! / Неймовірно!"
+        },
+        {
+          "term": "¡Qué risa!",
+          "meaning": "От сміхота!"
+        },
+        {
+          "term": "¡Menos mal!",
+          "meaning": "Добре хоч так! / Слава богу!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно утворити герундій від дієслова «dormir»?",
+      "options": [
+        "dormiendo",
+        "durmiendo",
+        "dormando",
+        "durmando"
+      ],
+      "answer": 1,
+      "why": "У герундії від dormir голосна o переходить в u: durmiendo."
+    },
+    {
+      "prompt": "Обери правильний варіант для «Я саме виходив із дому, коли почався дощ»:",
+      "options": [
+        "Salí de casa cuando empezaba a llover.",
+        "Estaba saliendo de casa cuando empezaba a llover.",
+        "Estaba saliendo de casa cuando empezó a llover.",
+        "Salía de casa cuando empieza a llover."
+      ],
+      "answer": 2,
+      "why": "Дія в самому розпалі — estaba saliendo; раптова подія, що її перервала, — empezó (Indefinido)."
+    },
+    {
+      "prompt": "У якому реченні зворотний займенник із «estaba + gerundio» поставлено ПРАВИЛЬНО?",
+      "options": [
+        "Estaba duchándome cuando me llamaste.",
+        "Estaba me duchando cuando me llamaste.",
+        "Estaba duchandome me cuando me llamaste.",
+        "Me duchando estaba cuando me llamaste."
+      ],
+      "answer": 0,
+      "why": "Займенник ставиться або перед estar (me estaba duchando), або в кінець герундія з наголосом (estaba duchándome)."
+    },
+    {
+      "prompt": "Який варіант звучить природно іспанською для опису стану «Я був дуже голодний»?",
+      "options": [
+        "Estaba teniendo mucha hambre.",
+        "Estuve teniendo mucha hambre.",
+        "Tengo mucha hambre ayer.",
+        "Tenía mucha hambre."
+      ],
+      "answer": 3,
+      "why": "Дієслова стану й володіння (tener, ser, saber, haber) описують фон простим Imperfecto, без estaba + gerundio."
+    },
+    {
+      "prompt": "Обери правильний герундій для дієслова «leer»:",
+      "options": [
+        "leiendo",
+        "leyendo",
+        "leando",
+        "liendo"
+      ],
+      "answer": 1,
+      "why": "Коли ненаголошене i опиняється між голосними, воно перетворюється на y: leer → leyendo, oír → oyendo."
+    },
+    {
+      "prompt": "Який конектор найкраще підходить перед кульмінацією курйозу «...і виявилося, що це був не мій потяг»?",
+      "options": [
+        "y resulta que era otro tren",
+        "mientras era otro tren",
+        "al principio era otro tren",
+        "antes era otro tren"
+      ],
+      "answer": 0,
+      "why": "«Y resulta que...» («і виявляється, що...») — найживіший іспанський місток для несподіваного повороту."
+    },
+    {
+      "prompt": "Доповни речення: «___ caminábamos por el centro, de repente nos encontramos con Sofía»:",
+      "options": [
+        "Al final",
+        "Entonces",
+        "Mientras",
+        "Luego"
+      ],
+      "answer": 2,
+      "why": "Mientras («поки») поєднує тривалий фоновий процес (caminábamos) із раптовою подією (nos encontramos)."
+    },
+    {
+      "prompt": "Твій друг розповідає, що випадково помахав незнайомцю, бо переплутав його з колегою. Яка реакція найдоречніша?",
+      "options": [
+        "¡Mucho gusto!",
+        "¡Buen provecho!",
+        "¡Bienvenido!",
+        "¡Qué vergüenza! ¡Qué risa!"
+      ],
+      "answer": 3,
+      "why": "«¡Qué vergüenza!» (Який сором!) і «¡Qué risa!» (От сміхота!) ідеально реагують на кумедну незручність."
+    },
+    {
+      "prompt": "Що означає вигук «¡Menos mal que encontré las llaves!»?",
+      "options": [
+        "Як погано, що я знайшов ключі!",
+        "Добре хоч, що я знайшов ключі!",
+        "Я більше не шукаю ключі!",
+        "Я зовсім не знайшов ключі!"
+      ],
+      "answer": 1,
+      "why": "«¡Menos mal que...!» — це вигук полегшення, український відповідник «Добре хоч, що... / На щастя...»."
+    }
+  ],
+  "mission": {
+    "title": "Мій найкращий курйоз або міська легенда",
+    "prompt": "Розкажи в 7–9 реченнях смішну, незручну або несподівану пригоду з власного життя (або вигадану міську легенду про подорож). Опиши обставини й дію в розпалі, покажи момент несподіванки та заверши яскравою розв’язкою.",
+    "criteria": [
+      "Вжито щонайменше 2 конструкції estaba/estábamos + gerundio (зокрема одну зі зворотним дієсловом або неправильним герундієм)",
+      "Поєднано фоновий Imperfecto та раптову подію в Indefinido із конекторами mientras, de repente, entonces та al final",
+      "Додано щонайменше 1 емоційну реакцію або оцінку (наприклад, ¡Qué vergüenza!, y resulta que... або menos mal que...)"
+    ]
+  }
+}

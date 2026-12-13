@@ -28,15 +28,15 @@ public sealed class StartOrResumePlacementAttemptCommandHandler(
             }
             else
             {
-                return MapDto(existing);
+                return MapDto(existing, request.Goals);
             }
         }
 
-        var attempt = PlacementAttempt.Create(userId, lang, locale, totalPlannedQuestions: MixedBank.Length, nowUtc);
+        var attempt = PlacementAttempt.Create(userId, lang, locale, totalPlannedQuestions: AdaptiveTotalQuestions, nowUtc);
         await repository.AddAsync(attempt, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
 
-        return MapDto(attempt);
+        return MapDto(attempt, request.Goals);
     }
 
     private static string NormalizeLocale(string? locale) =>

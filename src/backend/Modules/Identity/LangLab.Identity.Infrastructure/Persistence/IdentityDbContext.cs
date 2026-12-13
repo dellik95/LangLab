@@ -321,18 +321,3 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
         modelBuilder.ConfigureOutboxTables(IdentitySchema.Name);
     }
 }
-
-public sealed class IdentityDbContextFactory : IDesignTimeDbContextFactory<IdentityDbContext>
-{
-    public IdentityDbContext CreateDbContext(string[] args)
-    {
-        var optionsBuilder = new DbContextOptionsBuilder<IdentityDbContext>();
-        var connectionString = Environment.GetEnvironmentVariable("LANGLAB_CONNECTION_STRING")
-            ?? DatabaseConfiguration.DesignTimeConnectionString;
-
-        optionsBuilder.UseSqlServer(connectionString, sql =>
-            sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name));
-
-        return new IdentityDbContext(optionsBuilder.Options);
-    }
-}
