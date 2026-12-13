@@ -1,0 +1,714 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 28,
+  "xpReward": 85,
+  "objectives": [
+    "Точно розрізняти маркери часу desde (+ дата/момент), desde hace (+ тривалість) і desde que (+ речення)",
+    "Не плутати «hace + час + que + Presente» (дія триває досі) з «Indefinido + hace + час» (дія завершилася «...тому»)",
+    "Вільно ставити питання про тривалість та окреслювати періоди досвіду (de... a..., entre... y..., hasta)",
+    "Писати живу, структуровану й переконливу іспанську carta de presentación без канцеляриту",
+    "Орієнтуватися в культурі пошуку роботи в Іспанії: тон звертання, prácticas, ключові дієслова дії та сильне завершення листа"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Тріо точної навігації: desde, desde hace, desde que",
+      "notes": [
+        "Одна з найчастіших помилок на рівні B1 — плутати, яке саме слово поставити після «desde». На щастя, система іспанської працює як швейцарський годинник і залежить лише від того, ЩО стоїть одразу після прийменника: точка в часі, відрізок тривалості чи ціле речення з дієсловом.",
+        "Якщо ти називаєш конкретну точку старту (рік, місяць, день тижня, дату або етап життя — 2021, enero, el lunes, mi infancia), бери чисте «desde». Якщо називаєш кількість часу (tres años, dos semanas, mucho tiempo) — обов’язково додай «hace»: «desde hace tres años». А якщо після нього йде дієслово («відколи я переїхав», «відтоді як закінчив універ») — потрібна зв’язка «desde que».",
+        "Головний фокус, який збиває українців: якщо дія почалася в минулому і ДОСІ ТРИВАЄ, головне дієслово в іспанській стоїть у Presente! «Vivo en Madrid desde 2023» (Я живу в Мадриді з 2023 року), «Trabajo en diseño desde hace cuatro años». А ось усередині підрядного речення після «desde que» зазвичай стоїть Indefinido (момент старту): «Trabajo aquí desde que terminé el máster»."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не став «desde» перед кількістю часу!",
+        "body": "Ніколи не кажи «*Vivo aquí desde tres años»! Тривалість завжди вимагає «hace»: «Vivo aquí desde hace tres años». Запам’ятай просту формулу: точка = desde; кількість часу = desde hace; речення з дієсловом = desde que."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Маркер",
+            "Що йде після нього",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "desde",
+              "дата, рік, місяць, момент",
+              "Colaboro con esta ONG desde septiembre.",
+              "Я співпрацюю з цією ГО з вересня."
+            ],
+            [
+              "desde hace",
+              "відрізок часу (кількість)",
+              "Estudio diseño UX desde hace dos años.",
+              "Я вивчаю UX-дизайн уже два роки."
+            ],
+            [
+              "desde que",
+              "підрядне речення з дієсловом",
+              "Hablo español todos los días desde que vivo en Madrid.",
+              "Я щодня говорю іспанською, відколи живу в Мадриді."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Trabajo en el sector tecnológico desde 2021 y me apasiona el diseño de producto.",
+          "Я працюю в технологічному секторі з 2021 року і захоплююся продуктовим дизайном.",
+          "траба́хо ен ел секто́р текноло́хіко де́сде дос міл бейнтіу́но і ме апасйо́на ел дісе́ньо де проду́кто",
+          "tɾaˈβaxo en el sekˈtoɾ teknoˈloxiko ˈðezðe ðoz mil βejntiˈuno i me apaˈsjona el diˈseɲo ðe pɾoˈðukto"
+        ],
+        [
+          "Busco prácticas en comunicación desde hace dos meses.",
+          "Я шукаю стажування в комунікаціях уже два місяці.",
+          "бу́ско пра́ктікас ен комунікасйо́н де́сде а́се дос ме́сес",
+          "ˈβusko ˈpɾaktikas eŋ komunikaˈθjon ˈdezðe ˈaθe ðoz ˈmeses"
+        ],
+        [
+          "Desde que me mudé a Madrid, voy en metro a todas partes.",
+          "Відколи я переїхала до Мадрида, я їжджу на метро всюди.",
+          "де́сде ке ме муде́ а мадрі́д бой ен ме́тро а то́дас па́ртес",
+          "ˈdezðe ke me muˈðe a maˈðɾið βoj em ˈmetɾo a ˈtoðas ˈpaɾtes"
+        ],
+        [
+          "Conozco vuestra agencia desde que ganasteis el premio en 2024.",
+          "Я знаю вашу агенцію відтоді, як ви виграли премію у 2024 році.",
+          "коно́ско буе́стра ахе́нсйа де́сде ке ґана́стейс ел пре́мйо ен дос міл бейнтікуа́тро",
+          "koˈnoθko ˈβwestɾa aˈxenθja ˈðezðe ke ɣaˈnastejs el ˈpɾemjo en doz mil βejntiˈkwatɾo"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Два обличчя «hace»: «уже триває» vs «завершилося ...тому»",
+      "notes": [
+        "Слово «hace» в іспанській — справжній актор із двома різними ролями. У першій ролі воно працює в парі з «que» та теперішнім часом («Hace + час + que + Presente») і означає, що дія почалася в минулому й ДОСІ триває: «Hace cinco años que vivo en España» (= Vivo en España desde hace cinco años).",
+        "У другій ролі «hace + час» стоїть БЕЗ «que» поруч із Pretérito Indefinido (зазвичай у кінці або на початку речення) і означає українське «...тому» — завершений факт у минулому! Порівняй: «Terminé la carrera hace tres años» (Я закінчив університет три роки тому — це вже в минулому) vs «Hace tres años que estudio arquitectura» (Я вже три роки вивчаю архітектуру — і досі вчуся).",
+        "Для повної картини додай до арсеналу ще два маркери: «durante + час» окреслює тривалість уже ЗАВЕРШЕНОГО періоду в минулому («Trabajé en Valencia durante un año»), а «dentro de + час» дивиться в майбутнє й означає «через» («Empiezo el máster dentro de dos semanas»)."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Швидкий тест: є «que» + Presente чи Indefinido?",
+        "body": "«Hace dos años que trabajo aquí» = я ДОСІ тут працюю. «Empecé aquí hace dos años» = я ПОЧАВ тут два роки тому (Indefinido, без «que»). Один маленький «que» і вибір часу повністю змінюють сенс!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Формула",
+            "Час дієслова",
+            "Приклад",
+            "Значення"
+          ],
+          "rows": [
+            [
+              "Hace + час + que + дієсл.",
+              "Presente (триває досі)",
+              "Hace tres meses que vivo en Malasaña.",
+              "Я вже три місяці живу в Маласаньї."
+            ],
+            [
+              "Дієсл. + hace + час",
+              "Indefinido (завершено)",
+              "Me gradué en Económicas hace cuatro años.",
+              "Я закінчив економічний чотири роки тому."
+            ],
+            [
+              "durante + час",
+              "Indefinido (блок часу)",
+              "Hice unas prácticas durante seis meses.",
+              "Я проходив стажування протягом шести місяців."
+            ],
+            [
+              "dentro de + час",
+              "Presente / Futuro",
+              "Estaré disponible dentro de dos semanas.",
+              "Я буду доступний(а) через два тижні."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hace cuatro años que coordino proyectos internacionales en remoto.",
+          "Я вже чотири роки координую міжнародні проєкти віддалено.",
+          "а́се куа́тро а́ньос ке коорді́но проє́ктос інтернасйона́лес ен ремо́то",
+          "ˈaθe ˈkwatɾo ˈaɲos ke kooɾˈðino pɾoˈʝektos inteɾnaθjoˈnales en reˈmoto"
+        ],
+        [
+          "Envié mi currículum hace una semana y ayer me llamaron para la entrevista.",
+          "Я надіслала своє резюме тиждень тому, і вчора мені подзвонили щодо співбесіди.",
+          "ембйе́ мі куррі́кулум а́се у́на сема́на і ає́р ме льама́рон па́ра ла ентребі́ста",
+          "emˈbje mi kuˈrikulum ˈaθe ˈuna seˈmana i aˈʝeɾ me ʎaˈmaɾom ˈpaɾa la entɾeˈβista"
+        ],
+        [
+          "Viví en Salamanca durante un año mientras estudiaba el posgrado.",
+          "Я прожив у Саламанці протягом року, поки навчався на магістратурі.",
+          "бібі́ ен салама́нка дура́нте ун а́ньо мйе́нтрас естудйа́ба ел посґра́до",
+          "biˈβi en salaˈmaŋka ðuˈɾante un ˈaɲo ˈmjentɾas estuˈðjaβa el pozˈɣɾaðo"
+        ],
+        [
+          "Dentro de un mes termino mi contrato actual y puedo incorporarme.",
+          "Через місяць завершується мій поточний контракт, і я зможу долучитися до команди.",
+          "де́нтро де ун мес термі́но мі контра́то актуа́л і пуе́до інкорпора́рме",
+          "ˈdentɾo ðe um mes teɾˈmino mi konˈtɾato akˈtwal i ˈpweðo iŋkoɾpoˈɾaɾme"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Питання про досвід і рамки періодів для резюме та співбесіди",
+      "notes": [
+        "На співбесіді в Мадриді рекрутер точно запитає про вашу траєкторію, і важливо миттєво впізнати різницю між питаннями. «¿Desde cuándo...?» просить дату чи точку старту («Desde 2022»), а «¿Cuánto tiempo hace que...?» або «¿Desde hace cuánto tiempo...?» просить тривалість («Hace tres años» / «Desde hace tres años»).",
+        "А щоб акуратно оформити попередні місця роботи в резюме чи в усній розповіді про кар’єру, тримай під рукою пари-дужки: «de [початок] a [кінець]» («De 2020 a 2023 trabajé en Kiev»), «desde [початок] hasta [кінець]» («Desde enero hasta junio»), та «entre [рік] y [рік]» («Entre 2019 y 2021 estudié marketing»). І жодного артикля перед роками після прийменників!"
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Три ідеальні способи сказати те саме про свій досвід",
+        "body": "На співбесіді уникай повторів — чергуй три синоніми: 1) «Trabajo en marketing desde hace tres años», 2) «Hace tres años que trabajo en marketing», 3) «Llevo tres años trabajando en marketing». Усі три бездоганні!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Питання / рамка",
+            "Типова відповідь",
+            "Коли використовувати"
+          ],
+          "rows": [
+            [
+              "¿Desde cuándo vives en Madrid?",
+              "Desde octubre de 2023.",
+              "Коли потрібна точка старту"
+            ],
+            [
+              "¿Cuánto tiempo hace que trabajas en UX?",
+              "Hace cuatro años / Desde hace cuatro años.",
+              "Коли потрібна тривалість"
+            ],
+            [
+              "de + дата + a + дата",
+              "De 2020 a 2023 trabajé en una agencia.",
+              "Чіткий період у минулому (CV)"
+            ],
+            [
+              "entre + рік + y + рік",
+              "Entre 2018 y 2022 estudié Filología.",
+              "Період навчання або проєкту"
+            ],
+            [
+              "desde + дата + hasta + дата",
+              "Desde marzo hasta julio estuve en prácticas.",
+              "Наголос на межах відрізка"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Desde cuándo hablas español? — Desde que empecé la universidad en 2019.",
+          "З якого часу ти говориш іспанською? — Відколи пішла в університет у 2019 році.",
+          "де́сде куа́ндо а́блас еспаньо́л — де́сде ке емпесе́ ла уніберсіда́д ен дос міл дйесінуе́бе",
+          "ˈdezðe ˈkwando ˈaβlas espaˈɲol ˈdezðe ke empeˈθe la uniβeɾsiˈðað en doz mil djeθiˈnweβe"
+        ],
+        [
+          "De 2021 a 2024 lideré el equipo de contenidos en una startup.",
+          "З 2021 по 2024 рік я очолювала контент-команду в стартапі.",
+          "де дос міл бейнтіу́но а дос міл бейнтікуа́тро лідере́ ел екі́по де контені́дос ен у́на ста́ртап",
+          "de ðoz mil βejntiˈuno a ðoz mil βejntiˈkwatɾo liðeˈɾe el eˈkipo ðe konteˈniðos en ˈuna esˈtaɾtap"
+        ],
+        [
+          "¿Cuánto tiempo hace que colaboras con clientes hispanohablantes?",
+          "Скільки часу ти вже співпрацюєш з іспаномовними клієнтами?",
+          "куа́нто тйе́мпо а́се ке колабо́рас кон клйе́нтес іспаноабла́нтес",
+          "ˈkwanto ˈtjempo ˈaθe ke kolaˈβoɾas koŋ kliˈentes ispanoaˈβlantes"
+        ],
+        [
+          "Entre abril y octubre participé en un programa de intercambio en Valencia.",
+          "Між квітнем і жовтнем я брала участь у програмі обміну у Валенсії.",
+          "е́нтре абрі́л і окту́бре партісіпе́ ен ун проґра́ма де інтерка́мбйо ен бале́нсйа",
+          "ˈentɾe aˈβɾil i okˈtuβɾe paɾtiθiˈpe en um pɾoˈɣɾama ðe inteɾˈkambjo em baˈlenθja"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Жива carta de presentación: структура листа, який читають до кінця",
+      "notes": [
+        "В Іспанії супровідний лист (*carta de presentación*) — це не сухий переказ резюме, а короткий місток на 3–4 абзаци між тим, хто ви є, і тим, яку задачу компанії можете вирішити. Забудьте про архаїчне «Muy señor mío» з підручників 1990-х! Сьогодні навіть у серйозних мадридських компаніях пишуть живо, поважно і конкретно.",
+        "Сильна формула листа має 4 кроки: 1) привітання («Estimado equipo de selección:» або «Hola, Laura:» для стартапів); 2) гачок — чому саме ця компанія і яка вакансія («Me pongo en contacto con ustedes para presentar mi candidatura al puesto de...»); 3) ваша цінність через конкретні дієслова дії та факти часу («Desde hace tres años impulso campañas...», «En mi etapa anterior logré optimizar...»); 4) теплий заклик до розмови й прощання («Estaré encantada de ampliar esta información en una entrevista. Un cordial saludo,»)."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Від навчання до кар’єри в Іспанії: добре структурована carta de presentación відкриває двері до співбесіди.",
+        "altText": "Сучасний навчально-робочий простір із картою світу та ноутбуками"
+      },
+      "callout": {
+        "tone": "tip",
+        "title": "Заміни пасивне «hice» на сильні дієслова дії!",
+        "body": "У резюме й листах слово «hacer» звучить блідо. Використовуй точні дієслова, які показують результат: liderar (очолювати), impulsar (просувати), optimizar (оптимізувати), coordinar (координувати), gestionar (управляти), aportar valor (приносити цінність)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Етап листа",
+            "Живі формули іспанською",
+            "Рівень формальності"
+          ],
+          "rows": [
+            [
+              "Привітання",
+              "Estimado equipo de selección: / Estimada Sra. Ruiz: / Hola, Pablo:",
+              "Офіційно / Ввічливо / Стартап"
+            ],
+            [
+              "Мета листа",
+              "Les escribo con gran interés por la vacante de... / Me gustaría presentar mi candidatura a...",
+              "Сучасно й природно"
+            ],
+            [
+              "Досвід і цінність",
+              "Desde hace X años gestiono... / Creo que puedo aportar mi experiencia en...",
+              "Фокус на результаті"
+            ],
+            [
+              "Заклик до зустрічі",
+              "Estaré encantado/a de conversar en una entrevista. / Quedo a su disposición.",
+              "Енергійно / Класично"
+            ],
+            [
+              "Прощання",
+              "Un cordial saludo, / Muchas gracias por su tiempo y atención. Atentamente,",
+              "Ідеально для Іспанії"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me pongo en contacto con ustedes para presentar mi candidatura al puesto de diseñadora UX.",
+          "Звертаюся до вас, щоб подати свою кандидатуру на посаду UX-дизайнерки.",
+          "ме по́нґо ен конта́кто кон усте́дес па́ра презента́р мі кандідату́ра ал пуе́сто де дісеньадо́ра у-е́кіс",
+          "me ˈpoŋɡo eŋ konˈtakto kon usˈteðes ˈpaɾa pɾesenˈtaɾ mi kandidaˈtuɾa al ˈpwesto ðe ðiseɲaˈðoɾa uˈekis"
+        ],
+        [
+          "Creo que puedo aportar mi experiencia en mercados internacionales y mi iniciativa.",
+          "Вважаю, що можу принести свій досвід на міжнародних ринках та ініціативність.",
+          "кре́о ке пуе́до апорта́р мі експере́нсйа ен мерка́дос інтернасйона́лес і мі інісйаті́ба",
+          "ˈkɾeo ke ˈpweðo apoɾˈtaɾ mi ekspeˈɾjenθja em meɾˈkaðos inteɾnaθjoˈnales i mi iniθjaˈtiβa"
+        ],
+        [
+          "Adjunto mi currículum y mi porfolio con los proyectos más recientes.",
+          "Додаю своє резюме та портфоліо з найсвіжішими проєктами.",
+          "адху́нто мі куррі́кулум і мі порфо́лйо кон лос проє́ктос мас ресйе́нтес",
+          "aðˈxunto mi kuˈrikulum i mi poɾˈfoljo kon los pɾoˈʝektos mas reˈθjentes"
+        ],
+        [
+          "Quedo a su entera disposición para concertar una entrevista cuando les convenga.",
+          "Залишаюся у вашому повному розпорядженні, щоб узгодити співбесіду в зручний для вас час.",
+          "ке́до а су енте́ра діспозісйо́н па́ра консерта́р у́на ентребі́ста куа́ндо лес комбе́нґа",
+          "ˈkeðo a su enˈteɾa ðisposiˈθjom ˈpaɾa konθeɾˈtaɾ ˈuna entɾeˈβista ˈkwando les komˈbeŋɡa"
+        ]
+      ]
+    },
+    {
+      "kind": "culture",
+      "title": "Ринок праці в Іспанії: usted чи tú, prácticas і секрети рекрутерів",
+      "notes": [
+        "Українців часто дивує стиль ділового спілкування в Мадриді та Барселоні: у технологічних компаніях, дизайн-студіях і медіа вас майже одразу попросять перейти на «ти» (*tuteo*), і сама вакансія буде написана на «tú» («¿Te apasiona el diseño? ¡Únete!»). Якщо ж це банк, юридична фірма чи університет — у першому листі краще тримати ввічливе «usted / ustedes» («Estimado equipo... me dirijo a ustedes...»).",
+        "Ще одна корисна реалія — іспанська термінологія контрактів і пошуку роботи: «prácticas remuneradas» (оплачуване стажування), «contrato indefinido» (безстроковий контракт — мрія багатьох кандидатів), «jornada completa / media jornada» (повний/неповний день), «modalidad híbrida» (гібридний формат) та «perfil multidisciplinar» (універсальний фахівець).",
+        "Головна порада іспанських рекрутерів: не бійтеся показати людяність і мотивацію саме до ЇХНЬОЇ компанії. Два щирі речення про те, що ви стежите за їхнім продуктом уже рік («Sigo vuestro proyecto desde hace un año»), працюють у десять разів краще за шаблонну фразу «Soy una persona responsable y trabajadora»."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Мадридський дзеркальний тест формальності",
+        "body": "Як зрозуміти, писати на «tú/vosotros» чи «usted/ustedes»? Подивися на текст самої вакансії! Якщо компанія звертається до тебе «Buscamos a alguien como tú», сміливо відповідай на «vosotros» («Me encantaría formar parte de vuestro equipo»). Якщо вакансія формальна — відповідай на «ustedes»."
+      },
+      "examples": [
+        [
+          "Sigo vuestro proyecto desde que lanzasteis la aplicación el año pasado.",
+          "Я стежу за вашим проєктом відтоді, як ви запустили застосунок минулого року.",
+          "сі́ґо буе́стро проє́кто де́сде ке ланса́стейс ла аплікасйо́н ел а́ньо паса́до",
+          "ˈsiɣo ˈβwestɾo pɾoˈʝekto ˈðezðe ke lanˈθastejs la aplikaˈθjon el ˈaɲo paˈsaðo"
+        ],
+        [
+          "Ofrecemos un contrato indefinido en modalidad híbrida en el centro de Madrid.",
+          "Ми пропонуємо безстроковий контракт у гібридному форматі в центрі Мадрида.",
+          "офресе́мос ун контра́то індефіні́до ен модаліда́д і́бріда ен ел се́нтро де мадрі́д",
+          "ofɾeˈθemos uŋ konˈtɾato indefiˈniðo em moðaliˈðað ˈiβɾiða en el ˈθentɾo ðe maˈðɾið"
+        ],
+        [
+          "Busco unas prácticas remuneradas para dar mis primeros pasos en el sector.",
+          "Я шукаю оплачуване стажування, щоб зробити перші кроки в галузі.",
+          "бу́ско у́нас пра́ктікас ремунера́дас па́ра дар міс пріме́рос па́сос ен ел секто́р",
+          "ˈβusko ˈunas ˈpɾaktikas remuneˈɾaðas ˈpaɾa ðaɾ mis pɾiˈmeɾos ˈpasos en el sekˈtoɾ"
+        ],
+        [
+          "Mi punto fuerte es la capacidad de adaptarme rápido a equipos multiculturales.",
+          "Моєю сильною стороною є здатність швидко адаптуватися до мультикультурних команд.",
+          "мі пу́нто фуе́рте ес ла капасіда́д де адапта́рме ра́підо а екі́пос мултікултура́лес",
+          "mi ˈpunto ˈfweɾte ez la kapaθiˈðað ðe aðapˈtaɾme ˈrapiðo a eˈkipoz multikultuˈɾales"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: рятуємо carta de presentación у коворкінгу в Мадриді",
+      "notes": [
+        "Українська UX-дизайнерка Софія показує чернетку свого супровідного листа другу-рекрутеру Пабло в коворкінгу в Маласаньї. Зверни увагу, як вони виправляють пастки з desde/hace і перетворюють сухий текст на живий лист!"
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Malasaña — стартап-район Мадрида",
+        "body": "Маласанья (Malasaña) — богемний і водночас технологічний квартал у центрі Мадрида, де поруч із вінтажними книгарнями та спешелті-кав’ярнями працюють десятки дизайн-студій і коворкінгів."
+      },
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "Pablo, gracias por echarle un vistazo a mi carta. Llevo dos días dándole vueltas y no sé si suena demasiado rígida.",
+          "translation": "Пабло, дякую, що поглянеш на мій лист. Я вже два дні над ним ламаю голову і не знаю, чи не звучить він занадто сухо.",
+          "note": "echar un vistazo = глянути; darle vueltas = довго обдумувати, ламати голову"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "A ver... ¡Uy! Empiezas con «Muy señores míos». Sofía, es una startup de Malasaña, no un ministerio del siglo XIX.",
+          "translation": "Нумо подивимося... Ой! Ти починаєш із «Вельмишановні панове». Софіє, це стартап у Маласаньї, а не міністерство XIX століття.",
+          "note": "Muy señores míos = занадто застаріле звертання для сучасних компаній"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Jaja, vale, lo cambio ya mismo. ¿Mejor «Hola, equipo de diseño» o «Estimado equipo de selección»?",
+          "translation": "Ха-ха, добре, зараз же зміню. Краще «Привіт, командо дизайну» чи «Шановна командо підбору персоналу»?",
+          "note": "ya mismo = негайно, прямо зараз"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Como la oferta está escrita de tú, pon «Hola, equipo:» y sigue en vosotros. Oye, aquí hay un detalle gramatical: pones «Trabajo en diseño desde tres años».",
+          "translation": "Оскільки вакансія написана на «ти», пиши «Hola, equipo:» і продовжуй на vosotros. Слухай, тут є граматичний нюанс: ти пишеш «desde tres años».",
+          "note": "estar escrita de tú = бути написаною на «ти»; виправлення типової помилки з desde"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Ay, es verdad! «Desde hace tres años», ¿no? O «Hace tres años que trabajo en diseño».",
+          "translation": "Ой, точно! «Desde hace tres años», правда? Або «Hace tres años que trabajo en diseño».",
+          "note": "відрізок часу вимагає desde hace або hace + час + que + Presente"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Exacto! Y mira el siguiente párrafo: «Terminé el máster desde hace dos años». Ahí no va «desde», porque el máster ya acabó: pon simplemente «hace dos años».",
+          "translation": "Точно! І подивися на наступний абзац: «Terminé el máster desde hace dos años». Тут «desde» не потрібне, бо магістратура вже завершилася: напиши просто «hace dos años».",
+          "note": "Indefinido + hace + час = «...тому» (завершена подія в минулому)"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Qué buen ojo tienes. ¿Y qué te parece si añado que sigo vuestra app desde que la lanzasteis en 2024?",
+          "translation": "Яке в тебе пильне око. А як тобі ідея додати, що я стежу за їхнім застосунком відтоді, як вони його запустили у 2024 році?",
+          "note": "tener buen ojo = мати пильне око; desde que + Indefinido"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Brutal! Eso demuestra interés real. Y en vez de «hice prototipos», pon «diseñé y optimicé prototipos». Verás cómo te llaman dentro de pocos días.",
+          "translation": "Супер! Це показує справжній інтерес. І замість «робила прототипи» напиши «спроєктувала й оптимізувала прототипи». Ось побачиш, вони подзвонять через кілька днів.",
+          "note": "¡Brutal! = круто! (розмовна Іспанія); dentro de + час = через (у майбутньому)"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Mil gracias, Pablo. Si consigo la entrevista, ¡te invito al mejor café de la plaza!",
+          "translation": "Тисяча подяк, Пабло. Якщо отримаю співбесіду, пригощаю тебе найкращою кавою на площі!",
+          "note": "invitar a algo = пригостити, заплатити за когось"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "desde",
+      "desde hace",
+      "desde que",
+      "hace... que",
+      "hace + tiempo",
+      "durante",
+      "dentro de",
+      "de... a...",
+      "carta de presentación",
+      "presentar mi candidatura",
+      "prácticas remuneradas",
+      "contrato indefinido",
+      "aportar valor",
+      "adjunto",
+      "quedo a su disposición",
+      "un cordial saludo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Vivo en Madrid ___ octubre de 2023. (точка в часі)",
+        "solution": "desde"
+      },
+      {
+        "prompt": "Estudio español ___ cuatro años y ya leo novelas. (тривалість досі)",
+        "solution": "desde hace"
+      },
+      {
+        "prompt": "___ terminé la carrera, trabajo en diseño digital. (відколи + речення)",
+        "solution": "Desde que"
+      },
+      {
+        "prompt": "Me mudé a España ___ seis meses. (...тому, завершена дія)",
+        "solution": "hace"
+      },
+      {
+        "prompt": "Hace dos años ___ coordino este equipo internacional. (зв’язка для дії, що триває)",
+        "solution": "que"
+      },
+      {
+        "prompt": "Trabajé en esa agencia ___ un año y aprendí muchísimo. (протягом завершеного періоду)",
+        "solution": "durante"
+      },
+      {
+        "prompt": "Puedo incorporarme a la empresa ___ dos semanas. (через, у майбутньому)",
+        "solution": "dentro de"
+      },
+      {
+        "prompt": "Les escribo para presentar mi ___ al puesto de analista. (кандидатура)",
+        "solution": "candidatura"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я живу в Мадриді з 2022 року.",
+        "solution": "Vivo en Madrid desde 2022."
+      },
+      {
+        "prompt": "Я вже три роки працюю в маркетингу.",
+        "solution": "Trabajo en marketing desde hace tres años."
+      },
+      {
+        "prompt": "Я закінчив університет два роки тому.",
+        "solution": "Terminé la universidad hace dos años."
+      },
+      {
+        "prompt": "Відколи я почав вивчати іспанську, я дивлюся іспанське кіно.",
+        "solution": "Desde que empecé a estudiar español, veo cine español."
+      },
+      {
+        "prompt": "З 2020 по 2023 рік я працювала у міжнародній компанії.",
+        "solution": "De 2020 a 2023 trabajé en una empresa internacional."
+      },
+      {
+        "prompt": "Через місяць я завершую стажування.",
+        "solution": "Dentro de un mes termino las prácticas."
+      },
+      {
+        "prompt": "Додаю своє резюме та портфоліо.",
+        "solution": "Adjunto mi currículum y mi porfolio."
+      },
+      {
+        "prompt": "Я буду радий обговорити деталі на співбесіді.",
+        "solution": "Estaré encantado de comentar los detalles en una entrevista."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Навігація в часі: desde, hace, durante, dentro de",
+      "items": [
+        {
+          "term": "desde + дата / момент",
+          "meaning": "з певної точки часу (desde 2022, desde mayo)"
+        },
+        {
+          "term": "desde hace + тривалість",
+          "meaning": "вже протягом [часу] досі (desde hace dos años)"
+        },
+        {
+          "term": "desde que + речення",
+          "meaning": "відколи / відтоді як (desde que vivo aquí)"
+        },
+        {
+          "term": "Hace + час + que + Presente",
+          "meaning": "вже [скількись часу], дія триває досі"
+        },
+        {
+          "term": "Indefinido + hace + час",
+          "meaning": "[скількись часу] тому (завершена подія, без que!)"
+        },
+        {
+          "term": "durante + тривалість",
+          "meaning": "протягом завершеного відрізка (durante seis meses)"
+        },
+        {
+          "term": "dentro de + час",
+          "meaning": "через [стількись часу] у майбутньому"
+        },
+        {
+          "term": "de [дата] a [дата]",
+          "meaning": "з ... по ... (De 2021 a 2024)"
+        },
+        {
+          "term": "entre [рік] y [рік]",
+          "meaning": "між ... і ... (Entre 2019 y 2022)"
+        },
+        {
+          "term": "¿Desde cuándo...?",
+          "meaning": "З якого часу / відколи? (відповідь: дата)"
+        },
+        {
+          "term": "¿Cuánto tiempo hace que...?",
+          "meaning": "Скільки вже часу? (відповідь: тривалість)"
+        }
+      ]
+    },
+    {
+      "title": "Конструктор живої carta de presentación",
+      "items": [
+        {
+          "term": "Estimado equipo de selección:",
+          "meaning": "ввічливе сучасне звертання до HR-команди"
+        },
+        {
+          "term": "presentar mi candidatura al puesto de...",
+          "meaning": "подати свою кандидатуру на посаду..."
+        },
+        {
+          "term": "liderar / impulsar / optimizar / coordinar",
+          "meaning": "сильні дієслова дії замість блідого «hacer»"
+        },
+        {
+          "term": "aportar valor / experiencia",
+          "meaning": "принести цінність / досвід команді"
+        },
+        {
+          "term": "Adjunto mi currículum y mi porfolio.",
+          "meaning": "Додаю своє резюме та портфоліо."
+        },
+        {
+          "term": "Quedo a su disposición / Un cordial saludo,",
+          "meaning": "професійне й тепле завершення листа"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильний варіант для «Я живу в Мадриді вже два роки (і досі живу)»:",
+      "options": [
+        "Vivo en Madrid desde dos años.",
+        "Viví en Madrid hace dos años.",
+        "Vivo en Madrid desde hace dos años.",
+        "Vivo en Madrid durante dos años."
+      ],
+      "answer": 2,
+      "why": "Для тривалості дії, що триває досі, після «desde» обов’язково потрібне «hace», а дієслово стоїть у Presente."
+    },
+    {
+      "prompt": "Як правильно перекласти «Я надіслав резюме три дні тому»?",
+      "options": [
+        "Envié el currículum hace tres días.",
+        "Envié el currículum desde hace tres días.",
+        "Hace tres días que envío el currículum.",
+        "Envío el currículum dentro de tres días."
+      ],
+      "answer": 0,
+      "why": "Завершена подія в минулому («...тому») передається через Indefinido + hace + час, без «desde» і без «que»."
+    },
+    {
+      "prompt": "Доповни речення: «___ empecé a trabajar aquí, he aprendido muchísimo»:",
+      "options": [
+        "Desde",
+        "Desde hace",
+        "Hace",
+        "Desde que"
+      ],
+      "answer": 3,
+      "why": "Перед підрядним реченням із відмінюваним дієсловом (empecé) завжди ставимо «desde que»."
+    },
+    {
+      "prompt": "У чому різниця між «Hace un año que estudio español» та «Empecé a estudiar español hace un año»?",
+      "options": [
+        "Перше означає, що ти вже кинув навчання, а друге — що досі вчишся.",
+        "Обидва передають ту саму ситуацію, але перше акцентує тривалість у Presente, а друге — момент старту в минулому (Indefinido).",
+        "Друге речення граматично неправильне без «que».",
+        "Перше речення стосується майбутнього часу."
+      ],
+      "answer": 1,
+      "why": "«Hace + час + que + Presente» підкреслює тривалість до сьогодні, а «Indefinido + hace + час» фіксує точку старту «рік тому»."
+    },
+    {
+      "prompt": "На яке питання логічно відповісти «Desde septiembre de 2024»?",
+      "options": [
+        "¿Cuánto tiempo hace que vives aquí?",
+        "¿Durante cuánto tiempo viviste aquí?",
+        "¿Desde cuándo vives aquí?",
+        "¿Dentro de cuánto tiempo te mudas?"
+      ],
+      "answer": 2,
+      "why": "«¿Desde cuándo...?» питає про конкретну точку старту (дату, місяць, рік)."
+    },
+    {
+      "prompt": "Ти можеш вийти на нову роботу через два тижні. Як сказати це іспанською?",
+      "options": [
+        "Puedo incorporarme hace dos semanas.",
+        "Puedo incorporarme dentro de dos semanas.",
+        "Puedo incorporarme desde dos semanas.",
+        "Puedo incorporarme durante dos semanas."
+      ],
+      "answer": 1,
+      "why": "«Через [стількись часу]» у майбутньому в іспанській — це «dentro de + час»."
+    },
+    {
+      "prompt": "Ти подаєшся в сучасний мадридський стартап, де текст вакансії написаний на «tú». Яке звертання підійде найкраще?",
+      "options": [
+        "Hola, equipo de diseño:",
+        "Muy señores míos y excelentísimos directores:",
+        "Oye, tú:",
+        "A quien corresponda de la oficina:"
+      ],
+      "answer": 0,
+      "why": "У сучасних стартапах, які самі звертаються на «tú», тепле й професійне «Hola, equipo de diseño:» звучить природно й живо."
+    },
+    {
+      "prompt": "Яке речення найкраще підійде для опису досягнення в carta de presentación?",
+      "options": [
+        "Hice muchas cosas buenas en mi trabajo anterior.",
+        "Soy una persona normal y busco cualquier trabajo.",
+        "Durante dos años hice algo de marketing.",
+        "En mi etapa anterior impulsé y optimicé tres campañas internacionales."
+      ],
+      "answer": 3,
+      "why": "Конкретні дієслова дії (impulsar, optimizar) і вимірюваний результат справляють значно сильніше враження, ніж загальне «hacer cosas»."
+    },
+    {
+      "prompt": "Обери правильний варіант для оформлення періоду в CV: «З 2020 по 2023 рік я працював у Києві»:",
+      "options": [
+        "Desde el 2020 a 2023 trabajaba en Kiev.",
+        "De 2020 a 2023 trabajé en Kiev.",
+        "Hace 2020 hasta 2023 trabajé en Kiev.",
+        "Entre 2020 a 2023 trabajé en Kiev."
+      ],
+      "answer": 1,
+      "why": "Правильні парні зв’язки: «de ... a ...», «desde ... hasta ...», «entre ... y ...» — не змішуй їх між собою!"
+    },
+    {
+      "prompt": "Що означає фраза «Quedo a su disposición para concertar una entrevista»?",
+      "options": [
+        "Я відмовляюся проходити співбесіду.",
+        "Я вже підписав контракт з іншою компанією.",
+        "Я залишаюся у вашому розпорядженні, щоб узгодити співбесіду.",
+        "Я прошу надіслати мені зарплату наперед."
+      ],
+      "answer": 2,
+      "why": "Це стандартна й дуже ввічлива формула завершення іспанського супровідного листа."
+    }
+  ],
+  "mission": {
+    "title": "Жива carta de presentación для омріяної вакансії в Іспанії",
+    "prompt": "Обери реальну або омріяну вакансію/стажування в іспанській компанії (у твоїй сфері або у вигаданому стартапі в Мадриді) і напиши переконливу carta de presentación на 120–160 слів: живий вступ про мотивацію, коротка хронологія досвіду/навчання з точними маркерами часу, твоя цінність для команди й ввічливе завершення.",
+    "criteria": [
+      "Граматично точно використано щонайменше 3 різні часові маркери з уроку (desde, desde hace, desde que, hace + час, durante або dentro de).",
+      "Витримано єдиний регістр звертання (tú/vosotros для стартапу або usted/ustedes для класичної компанії) і структуру з 4 логічних частин.",
+      "Замість шаблонного «hacer» вжито мінімум 2 сильні дієслова дії (liderar, impulsar, coordinar, optimizar, gestionar, aportar)."
+    ]
+  }
+}

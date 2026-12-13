@@ -183,6 +183,7 @@ export class OnboardingPage implements OnInit {
           targetLanguage: this.activeTargetLanguage(),
           instructionLocale: this.i18n.locale(),
           forceRestart,
+          goals: this.selectedGoals(),
         }),
       );
       this.adaptiveAttempt.set(attempt);

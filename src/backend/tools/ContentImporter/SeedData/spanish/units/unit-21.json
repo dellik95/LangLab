@@ -4,11 +4,19 @@
   "image": "cities/valladolid.webp",
   "title": "Неправильні дієслова в presente",
   "intro": "Навчися передбачати зміну основи, розрізняти особливу форму yo та вживати найчастотніші неправильні дієслова.",
+  "objectives": [
+    "Відмінювати дієслова зі зміною кореневої голосної (e→ie, o→ue, e→i, u→ue) за правилом «черевика».",
+    "Утворювати особливі форми 1-ї особи однини yo (-go, -zco, -oy) і гібридні дієслова (tener, venir, decir).",
+    "Упевнено вживати чотири ключові неправильні дієслова (ser, estar, ir, saber) і розрізняти saber та conocer.",
+    "Узгоджувати робочі та особисті плани в діалозі, змінюючи підмет між yo, tú, nosotros та ellos."
+  ],
   "blocks": [
     {
       "title": "Зміна основи під наголосом",
       "notes": [
-        "У багатьох дієсловах e переходить в ie, o в ue, а в частини дієслів на -ir e переходить в i. Для цих моделей у presente основа nosotros та vosotros зберігає початкову голосну. У рядах форми йдуть у порядку yo, tú, él, nosotros, vosotros, ellos."
+        "Велика частина іспанських неправильних дієслів насправді підпорядковується чітким моделям! Найпоширеніші три чергування кореневої голосної під наголосом: e → ie (querer, pensar, empezar, preferir, cerrar), o → ue (poder, volver, dormir, encontrar, costar; а також u → ue в єдиному дієслові jugar → juego) та e → i у частині дієслів на -ir (pedir, seguir, servir, repetir, vestir).",
+        "Головний секрет — правило «черевика» (verbo bota): голосна змінюється ЛИШЕ тоді, коли наголос падає на основу, тобто в особах yo, tú, él/ella/usted і ellos/ellas/ustedes. У формах nosotros і vosotros наголос переходить на закінчення (-emos, -imos, -éis, -ís), тому основа повертається до початкової голосної інфінітива: queremos, podemos, dormimos, pedimos, jugamos.",
+        "Найчастіша помилка україномовних — переносити дифтонг у форму nosotros (*puedemos, *quieremos, *duermimos). Запам’ятай простий тест: подивися на інфінітив (poder → pod- + -emos = podemos) — у nosotros і vosotros основа завжди «спокійна»."
       ],
       "examples": [
         [
@@ -56,8 +64,8 @@
               "quiero, quieres, quiere, queremos, quieren"
             ],
             [
-              "o → ue",
-              "poder, volver, dormir, encontrar",
+              "o → ue (u → ue)",
+              "poder, volver, dormir, jugar",
               "puedo, puedes, puede, podemos, pueden"
             ],
             [
@@ -72,8 +80,8 @@
             ],
             [
               "Особливе yo (-zco / -oy)",
-              "conocer, saber, dar, ir",
-              "conozco, sé, doy, voy"
+              "conocer, traducir, dar, ir",
+              "conozco, traduzco, doy, voy"
             ]
           ]
         }
@@ -87,7 +95,9 @@
     {
       "title": "Особлива форма yo",
       "notes": [
-        "Вчи інфінітив разом із першою особою. Порівнюй її з третьою, щоб помітити, що саме змінилося. У tener і venir неправильна форма yo поєднується зі зміною основи в інших особах."
+        "Ще одна велика група — дієслова з «хитрою» 1-ю особою однини yo, тоді як усі інші п’ять осіб поводяться повністю правильно. Найчастіші закінчення в yo — це -go (hacer → hago, poner → pongo, salir → salgo, traer → traigo) та -zco у дієслів на голосний + -cer/-cir (conocer → conozco, conducir → conduzco, traducir → traduzco, parecer → parezco).",
+        "Особливо важливо помічати «гібридні» дієслова, які поєднують ОБИДВА правила: у формі yo вони беруть -go, а в формах tú, él/ella, ellos ще й змінюють кореневу голосну! Це tener (tengo — tienes — tiene — tenemos — tienen), venir (vengo — vienes — viene — venimos — vienen) та decir (digo — dices — dice — decimos — dicen).",
+        "Практична порада: ніколи не вчи неправильне дієслово лише в інфінітиві. Запам’ятовуй коротку трійку «інфінітив — yo — él/ella» (наприклад, hacer · hago · hace; venir · vengo · viene), і ти миттєво зможеш утворити всі шість форм."
       ],
       "examples": [
         [
@@ -132,12 +142,67 @@
           "десі́р ді́ґо ді́се",
           "deˈθiɾ ˈdiɡo ˈdiθe"
         ]
-      ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "yo",
+            "tú / él",
+            "nosotros",
+            "ellos"
+          ],
+          "rows": [
+            [
+              "tener (мати)",
+              "tengo",
+              "tienes / tiene",
+              "tenemos",
+              "tienen"
+            ],
+            [
+              "venir (приходити)",
+              "vengo",
+              "vienes / viene",
+              "venimos",
+              "vienen"
+            ],
+            [
+              "decir (казати)",
+              "digo",
+              "dices / dice",
+              "decimos",
+              "dicen"
+            ],
+            [
+              "oír (чути)",
+              "oigo",
+              "oyes / oye",
+              "oímos",
+              "oyen"
+            ],
+            [
+              "salir (виходити)",
+              "salgo",
+              "sales / sale",
+              "salimos",
+              "salen"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Подвійна пастка: tener, venir і decir!",
+        "body": "Часто учні кажуть «*tiengo» або «*tienes → teno». Запам’ятай: у формі yo немає дифтонга (tengo, vengo, digo), зате в tú, él та ellos з’являється зміна голосної (tienes, vienes, dices), а в nosotros основа знову чиста (tenemos, venimos, decimos)."
+      }
     },
     {
       "title": "Чотири ряди для запам’ятовування",
       "notes": [
-        "Форми ir і ser доведеться вивчити окремо. У формах дієслова estar зверни увагу на наголос. Форму sé («я знаю») пишуть зі знаком наголосу, щоб відрізнити її від займенника se."
+        "Дієслова ser, ir, estar та saber трапляються ледь не в кожній другій фразі, тому їхні парадигми варто знати без роздумів. У формах дієслова estar звертай увагу на графічний наголос у чотирьох особах: estás, está, estáis, están (але estoy та estamos — без знака наголосу!).",
+        "Форма 1-ї особи від saber — sé («я знаю / вмію») — завжди пишеться зі знаком наголосу, щоб на письмі відрізнити її від зворотного займенника se («себе / -ся»). Усі інші п’ять форм saber абсолютно правильні: sabes, sabe, sabemos, sabéis, saben.",
+        "Україномовним особливо важливо розрізняти saber і conocer, адже обидва перекладаються як «знати». Saber вживаємо для фактів, інформації та навичок (+ інфінітив): «Sé la respuesta», «Sé nadar». Conocer — для знайомства з людьми, містами й творами культури: «Conozco a Marta», «Conozco Valladolid»."
       ],
       "examples": [
         [
@@ -164,12 +229,82 @@
           "се са́бес са́бе сабе́мос сабе́йс са́бен",
           "se ˈsabes ˈsabe saˈbemos saˈbejs ˈsaben"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Коли вживати",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "saber (sé)",
+              "знати факт або інформацію",
+              "Sé dónde está la estación."
+            ],
+            [
+              "saber + інфінітив",
+              "уміти щось робити (навичка)",
+              "¿Sabes conducir / cocinar?"
+            ],
+            [
+              "conocer (conozco)",
+              "бути знайомим із людиною (+ a) або місцем",
+              "Conozco a Ana. / No conozco Valladolid."
+            ],
+            [
+              "dar (doy) / ir (voy)",
+              "особливе yo на -oy",
+              "Te doy mi número. / Voy en tren."
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "title": "Контрасти й живі моделі в мовленні",
+      "notes": [
+        "Щоб закріпити неправильні форми без механічного зазубрювання, тренуй їх у контрастних парах: «yo проти nosotros» («Juego al tenis, pero jugamos al fútbol», «Vuelvo tarde, pero volvemos temprano») та «saber проти conocer» («Sé hablar español, pero no conozco Valladolid»).",
+        "Звертай увагу на прийменники, які «прив’язані» до цих дієслів: jugar + a + спорт (jugar al fútbol), volver + a + місце (volver a casa), salir + de + місце (salir de casa), ir + a + місце (ir al trabajo). Знання дієслова разом із його прийменником одразу робить мовлення природним."
+      ],
+      "examples": [
+        [
+          "Juego al tenis, pero jugamos al fútbol.",
+          "Я граю в теніс, а ми граємо у футбол.",
+          "хуе́ґо ал те́ніс пе́ро хуґа́мос ал фу́тбол",
+          "ˈxweɡo al ˈtenis ˈpeɾo xuˈɡamos al ˈfutbol"
+        ],
+        [
+          "Sé hablar español, pero no conozco Valladolid.",
+          "Я вмію говорити іспанською, але не знаю Вальядоліда.",
+          "се абла́р еспаньо́л пе́ро но коно́ско байадолі́д",
+          "se aˈblaɾ espaˈɲol ˈpeɾo no koˈnoθko baʝadoˈlid"
+        ],
+        [
+          "¿Cuándo vuelves a casa?",
+          "Коли ти повертаєшся додому?",
+          "куа́ндо буе́лбес а ка́са",
+          "ˈkwando ˈbwelbes a ˈkasa"
+        ],
+        [
+          "Te digo la verdad.",
+          "Я кажу тобі правду.",
+          "те ді́ґо ла берда́д",
+          "te ˈdiɡo la beɾˈdad"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Формула «2+1» для швидкого запам’ятовування",
+        "body": "Коли бачиш нове неправильне дієслово, проговори три форми вголос: yo + él + nosotros (наприклад: pongo · pone · ponemos; pido · pide · pedimos; vengo · viene · venimos). Це миттєво фіксує в пам’яті і виняток у yo, і «черевик», і чисту основу nosotros."
+      }
     },
     {
       "title": "Практика в робочому чаті",
       "notes": [
-        "Попроси колегу допомогти: сформулюй запитання з poder, відповідь з tener та наступну дію з salir. Потім зміни підмет на nosotros й перебудуй дієслова."
+        "Прочитай короткий робочий чат між Матео та Іриною, які домовляються про зустріч у Вальядоліді. Знайди всі неправильні форми: puedes, venir, tengo, sales, salgo, podemos, tenemos, empiezo, conozco.",
+        "Потренуйся переказати цей діалог у 3-й особі про обох колег («Mateo e Iryna pueden venir juntos, tienen tiempo y salen pronto»)."
       ],
       "examples": [
         [
@@ -185,12 +320,6 @@
           "si ˈtenɡo ˈtjempo"
         ],
         [
-          "¿A qué hora sales?",
-          "О котрій ти виходиш?",
-          "а ке о́ра са́лес",
-          "a ke ˈoɾa ˈsales"
-        ],
-        [
           "Salgo a las ocho.",
           "Я виходжу о восьмій.",
           "са́лґо а лас о́чо",
@@ -201,53 +330,59 @@
           "Ми можемо прийти разом.",
           "поде́мос бені́р ху́нтос",
           "poˈdemos beˈniɾ ˈxuntos"
-        ],
-        [
-          "Tenemos tiempo y salimos pronto.",
-          "У нас є час, і ми рано виходимо.",
-          "тене́мос тйе́мпо і салі́мос про́нто",
-          "teˈnemos ˈtjempo i saˈlimos ˈpɾonto"
         ]
       ],
       "kind": "dialogue",
       "dialogue": [
         {
           "speaker": "Mateo",
-          "target": "¿Puedes venir mañana?",
-          "translation": "Ти можеш прийти завтра?",
-          "note": "пуе́дес бені́р маня́на"
+          "target": "¡Hola, Iryna! ¿Puedes venir mañana a la oficina de Valladolid?",
+          "translation": "Привіт, Ірино! Ти можеш прийти завтра в офіс у Вальядоліді?",
+          "note": "о́ла ірі́на пуе́дес бені́р маня́на а ла офісі́на де байадолі́д"
         },
         {
           "speaker": "Iryna",
-          "target": "Sí, tengo tiempo.",
-          "translation": "Так, у мене є час.",
-          "note": "сі те́нґо тйе́мпо"
+          "target": "Sí, tengo tiempo por la mañana. ¿A qué hora empieza la reunión?",
+          "translation": "Так, у мене є час уранці. О котрій починається зустріч?",
+          "note": "сі те́нґо тйе́мпо пор ла маня́на а ке о́ра емпйе́са ла реунйо́н"
         },
         {
           "speaker": "Mateo",
-          "target": "¿A qué hora sales?",
-          "translation": "О котрій ти виходиш?",
-          "note": "а ке о́ра са́лес"
+          "target": "Empieza a las nueve. ¿A qué hora sales de casa?",
+          "translation": "Вона починається о дев’ятій. О котрій ти виходиш із дому?",
+          "note": "емпйе́са а лас нуе́бе а ке о́ра са́лес де ка́са"
         },
         {
           "speaker": "Iryna",
-          "target": "Salgo a las ocho.",
-          "translation": "Я виходжу о восьмій.",
-          "note": "са́лґо а лас о́чо"
+          "target": "Salgo a las ocho, porque todavía no conozco bien el camino.",
+          "translation": "Я виходжу о восьмій, бо ще погано знаю дорогу.",
+          "note": "са́лґо а лас о́чо по́рке тодабі́а но коно́ско бйен ел камі́но"
         },
         {
           "speaker": "Mateo",
-          "target": "Podemos venir juntos.",
-          "translation": "Ми можемо прийти разом.",
-          "note": "поде́мос бені́р ху́нтос"
+          "target": "Si quieres, podemos venir juntos en autobús. Yo sé exactamente dónde parar.",
+          "translation": "Якщо хочеш, ми можемо поїхати разом автобусом. Я точно знаю, де виходити.",
+          "note": "сі кйе́рес поде́мос бені́р ху́нтос ен аутобу́с йо се ексактаме́нте до́нде пара́р"
         },
         {
           "speaker": "Iryna",
-          "target": "Tenemos tiempo y salimos pronto.",
-          "translation": "У нас є час, і ми рано виходимо.",
-          "note": "тене́мос тйе́мпо і салі́мос про́нто"
+          "target": "¡Genial! Tenemos tiempo y salimos pronto. ¿Quedamos en la parada a las ocho?",
+          "translation": "Чудово! У нас є час, і ми рано виходимо. Зустрінемося на зупинці о восьмій?",
+          "note": "хенйа́л тене́мос тйе́мпо і салі́мос про́нто кеда́мос ен ла пара́да а лас о́чо"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Hecho. Llevo el café y te digo las últimas novedades en el camino.",
+          "translation": "Домовилися. Я візьму каву й розкажу тобі останні новини дорогою.",
+          "note": "е́чо йе́бо ел кафе́ і те ді́ґо лас у́лтімас нобеда́дес ен ел камі́но"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Система неправильних дієслів у presente стає зрозумілою завдяки чітким групам",
+        "altText": "Ілюстрація затишної кав’ярні-книгарні для впевненої практики граматики"
+      }
     }
   ],
   "questions": [
@@ -259,7 +394,7 @@
         "podimos"
       ],
       "answer": 0,
-      "why": "У nosotros форма зберігає o."
+      "why": "За правилом «черевика» у формі nosotros голосна основи o не змінюється: podemos."
     },
     {
       "prompt": "Доповни «Yo … la respuesta» від saber.",
@@ -269,7 +404,7 @@
         "se"
       ],
       "answer": 1,
-      "why": "Перша особа saber — sé, з графічним наголосом."
+      "why": "Перша особа saber — sé, обов’язково з графічним наголосом."
     },
     {
       "prompt": "Яка форма poner відповідає yo?",
@@ -279,7 +414,7 @@
         "pongo"
       ],
       "answer": 2,
-      "why": "Pongo — особлива перша особа однини."
+      "why": "Poner належить до групи -go: yo pongo."
     },
     {
       "prompt": "Як замовляють кілька людей «Ellos … agua»?",
@@ -289,7 +424,7 @@
         "pedís"
       ],
       "answer": 0,
-      "why": "У pedir голосна змінюється з e на i у формі ellos."
+      "why": "У pedir голосна змінюється з e на i у формі ellos: piden."
     },
     {
       "prompt": "Який ряд містить форми одного дієслова?",
@@ -299,54 +434,111 @@
         "hago, salgo, pongo"
       ],
       "answer": 1,
-      "why": "Voy, va та van — форми ir для різних осіб."
+      "why": "Voy, va та van — форми одного дієслова ir для різних осіб."
+    },
+    {
+      "prompt": "Обери правильний варіант фрази «Я ще не знаю це місто (не був тут)».",
+      "options": [
+        "Todavía no sé esta ciudad.",
+        "Todavía no conocio esta ciudad.",
+        "Todavía no conozco esta ciudad."
+      ],
+      "answer": 2,
+      "why": "Для знайомства з місцями чи людьми вживаємо conocer, форма yo — conozco."
+    },
+    {
+      "prompt": "Доповни діалог: «¿A qué hora … (venir, tú) mañana? — … (venir, yo) a las diez».",
+      "options": [
+        "vienes / vengo",
+        "venis / viengo",
+        "vengas / veno"
+      ],
+      "answer": 0,
+      "why": "Venir — гібридне дієслово: yo vengo (-go), tú vienes (e→ie)."
+    },
+    {
+      "prompt": "Як правильно сказати «Ми щосуботи граємо у футбол»?",
+      "options": [
+        "Los sábados juegamos al fútbol.",
+        "Los sábados jugamos al fútbol.",
+        "Los sábados jugamos fútbol."
+      ],
+      "answer": 1,
+      "why": "У формі nosotros jugar зберігає u (jugamos) і вимагає прийменника a (al fútbol)."
+    },
+    {
+      "prompt": "Яка форма дієслова decir відповідає yo?",
+      "options": [
+        "deco",
+        "dieco",
+        "digo"
+      ],
+      "answer": 2,
+      "why": "Decir має особливу форму yo — digo (а далі dices, dice, decimos, decís, dicen)."
     }
   ],
   "mission": {
     "title": "Розклад із винятками",
-    "prompt": "Опиши типовий ранок трьома неправильними дієсловами. Перепиши ті самі дії спочатку для друга, потім для групи, до якої належиш ти.",
+    "prompt": "Опиши свій типовий будній ранок трьома неправильними дієсловами (наприклад, salir, tener, poder, hacer, volver або decir). Потім перепиши ті самі дії для друга (él/ella) і для групи, до якої належиш ти (nosotros), щоб наочно побачити правило «черевика» й особливу форму yo.",
     "criteria": [
-      "Для кожного дієслова перевірено форму першої особи однини.",
-      "У формах nosotros окремо перевірено, чи зберігається чергування голосної."
+      "Для кожного дієслова правильно утворено форму yo (-go / -zco / дифтонг).",
+      "У формах nosotros основа повертається до початкової голосної інфінітива.",
+      "Додано одне речення з контрастом saber (уміти/факт) або conocer (людина/місто)."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
+  "estimatedMinutes": 26,
+  "xpReward": 70,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
       "items": [
         {
           "term": "quiero, quieres, quiere, queremos, queréis, quieren",
-          "meaning": "хотіти, шість форм presente"
+          "meaning": "хотіти (e→ie)"
         },
         {
           "term": "puedo, puedes, puede, podemos, podéis, pueden",
-          "meaning": "могти, шість форм presente"
+          "meaning": "могти (o→ue)"
         },
         {
           "term": "pido, pides, pide, pedimos, pedís, piden",
-          "meaning": "просити або замовляти, шість форм presente"
+          "meaning": "просити / замовляти (e→i)"
         },
         {
-          "term": "Prefiero el té.",
-          "meaning": "Я віддаю перевагу чаю."
+          "term": "hacer → hago · poner → pongo · salir → salgo",
+          "meaning": "особлива форма yo на -go"
         },
         {
-          "term": "Dormimos ocho horas.",
-          "meaning": "Ми спимо вісім годин."
+          "term": "tener → tengo, tienes · venir → vengo, vienes",
+          "meaning": "гібридні дієслова (-go + e→ie)"
         },
         {
-          "term": "hacer, hago, hace",
-          "meaning": "робити, я роблю, він робить"
+          "term": "decir → digo, dices, dice, decimos",
+          "meaning": "казати (-go + e→i)"
         },
         {
-          "term": "salir, salgo, sale",
-          "meaning": "виходити, я виходжу, вона виходить"
+          "term": "conocer → conozco · saber → sé",
+          "meaning": "бути знайомим / знати факт або вміти"
         },
         {
-          "term": "poner, pongo, pone",
-          "meaning": "класти, я кладу, вона кладе"
+          "term": "soy, eres, es, somos, sois, son",
+          "meaning": "форми ser"
+        },
+        {
+          "term": "voy, vas, va, vamos, vais, van",
+          "meaning": "форми ir"
+        },
+        {
+          "term": "estoy, estás, está, estamos, estáis, están",
+          "meaning": "форми estar"
+        },
+        {
+          "term": "Juego al tenis / Jugamos al fútbol.",
+          "meaning": "Я граю в теніс / Ми граємо у футбол."
+        },
+        {
+          "term": "¿Cuándo vuelves a casa?",
+          "meaning": "Коли ти повертаєшся додому?"
         }
       ]
     }
@@ -364,7 +556,11 @@
       "conocer, conozco, conoce",
       "tener, tengo, tiene",
       "venir, vengo, viene",
-      "decir, digo, dice"
+      "decir, digo, dice",
+      "sé, sabes, sabe, sabemos, sabéis, saben",
+      "Juego al tenis, pero jugamos al fútbol.",
+      "¿Cuándo vuelves a casa?",
+      "Te digo la verdad."
     ],
     "gaps": [
       {
@@ -386,21 +582,21 @@
       {
         "prompt": "¿A qué hora ___ el concierto? (empezar — e→ie)",
         "solution": "empieza"
+      },
+      {
+        "prompt": "Todavía no ___ bien el centro de Valladolid. (conocer — yo)",
+        "solution": "conozco"
+      },
+      {
+        "prompt": "Yo siempre ___ la verdad a mis amigos. (decir — yo)",
+        "solution": "digo"
+      },
+      {
+        "prompt": "¿A qué hora ___ tú a casa hoy? (volver — o→ue)",
+        "solution": "vuelves"
       }
     ],
     "translations": [
-      {
-        "prompt": "хотіти, шість форм presente",
-        "solution": "quiero, quieres, quiere, queremos, queréis, quieren"
-      },
-      {
-        "prompt": "могти, шість форм presente",
-        "solution": "puedo, puedes, puede, podemos, podéis, pueden"
-      },
-      {
-        "prompt": "просити або замовляти, шість форм presente",
-        "solution": "pido, pides, pide, pedimos, pedís, piden"
-      },
       {
         "prompt": "Я віддаю перевагу чаю.",
         "solution": "Prefiero el té."
@@ -410,9 +606,30 @@
         "solution": "Dormimos ocho horas."
       },
       {
-        "prompt": "робити, я роблю, він робить",
-        "solution": "hacer, hago, hace"
+        "prompt": "Ти можеш прийти завтра?",
+        "solution": "¿Puedes venir mañana?"
+      },
+      {
+        "prompt": "Я виходжу о восьмій.",
+        "solution": "Salgo a las ocho."
+      },
+      {
+        "prompt": "Ми можемо прийти разом.",
+        "solution": "Podemos venir juntos."
+      },
+      {
+        "prompt": "Коли ти повертаєшся додому?",
+        "solution": "¿Cuándo vuelves a casa?"
+      },
+      {
+        "prompt": "Я кажу тобі правду.",
+        "solution": "Te digo la verdad."
+      },
+      {
+        "prompt": "Я граю в теніс, а ми граємо у футбол.",
+        "solution": "Juego al tenis, pero jugamos al fútbol."
       }
     ]
-  }
+  },
+  "heroImage": "/images/cities/valladolid.webp"
 }

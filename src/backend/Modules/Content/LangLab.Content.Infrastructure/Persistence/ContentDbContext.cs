@@ -713,6 +713,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.Entity<MediaAsset>(entity =>
         {
             entity.ToTable("MediaAssets");
+            entity.Property(x => x.ImageBase64).IsUnicode(false);
             entity.HasKey(x => x.Id);
             entity.Property(x => x.StorageKey).HasMaxLength(512).IsRequired();
             entity.Property(x => x.PublicUrl).HasMaxLength(512).IsRequired();
@@ -897,20 +898,5 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
 
         modelBuilder.Entity<DeletionReceipt>().ToTable("DeletionReceipts").HasKey(x => x.Id);
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);
-    }
-}
-
-public sealed class ContentDbContextFactory : IDesignTimeDbContextFactory<ContentDbContext>
-{
-    public ContentDbContext CreateDbContext(string[] args)
-    {
-        var optionsBuilder = new DbContextOptionsBuilder<ContentDbContext>();
-        var connectionString = Environment.GetEnvironmentVariable("LANGLAB_CONNECTION_STRING")
-            ?? DatabaseConfiguration.DesignTimeConnectionString;
-
-        optionsBuilder.UseSqlServer(connectionString, sql =>
-            sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name));
-
-        return new ContentDbContext(optionsBuilder.Options);
     }
 }

@@ -32,8 +32,8 @@ public sealed class AzureSpeechBlobStore(IConfiguration configuration) : ISpeech
 
     public async Task UploadAsync(string hash, byte[] audio, CancellationToken ct)
     {
-        // Pulumi provisions Azure containers. Azurite initializes its private container on first use.
-        if (service.Value.Uri.IsLoopback)
+        // Pulumi provisions Azure containers. Azurite (localhost or Docker http://azurite:10000) initializes on first use.
+        if (service.Value.Uri.IsLoopback || string.Equals(service.Value.Uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase))
             await Container.CreateIfNotExistsAsync(cancellationToken: ct);
         await Blob(hash).UploadAsync(BinaryData.FromBytes(audio), new BlobUploadOptions
         {
@@ -51,7 +51,7 @@ public sealed class AzureSpeechBlobStore(IConfiguration configuration) : ISpeech
         {
             BlobContainerName = Container.Name, BlobName = blob.Name, Resource = "b"
         };
-        if (blob.CanGenerateSasUri) return new(blob.GenerateSasUri(sas), expires);
+        if (blob.CanGenerateSasUri) return new(RewritePublicBlobUri(blob.GenerateSasUri(sas)), expires);
         await keyLock.WaitAsync(ct);
         try
         {
@@ -62,5 +62,22 @@ public sealed class AzureSpeechBlobStore(IConfiguration configuration) : ISpeech
             return new(url.ToUri(), expires);
         }
         finally { keyLock.Release(); }
+    }
+
+    private Uri RewritePublicBlobUri(Uri sasUri)
+    {
+        var publicBase = configuration["Speech:PublicBlobBaseUrl"];
+        if (string.IsNullOrWhiteSpace(publicBase) || !Uri.TryCreate(publicBase.Trim(), UriKind.Absolute, out var baseUri))
+        {
+            return sasUri;
+        }
+
+        var builder = new UriBuilder(sasUri)
+        {
+            Scheme = baseUri.Scheme,
+            Host = baseUri.Host,
+            Port = baseUri.Port
+        };
+        return builder.Uri;
     }
 }

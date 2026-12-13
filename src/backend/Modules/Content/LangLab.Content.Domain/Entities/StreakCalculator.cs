@@ -2,12 +2,6 @@ using LangLab.Content.Domain.Constants;
 
 namespace LangLab.Content.Domain.Entities;
 
-public sealed record StreakCalculationResult(
-    int CurrentStreak,
-    int LongestStreak,
-    DateOnly LastActivityLocalDate,
-    int StreakFreezes);
-
 /// <summary>
 /// Pure timezone-aware streak calculator supporting DST transitions, same-day idempotency,
 /// and Streak Freeze protection (earned at 5/7 weekly active days, max 2 banked).

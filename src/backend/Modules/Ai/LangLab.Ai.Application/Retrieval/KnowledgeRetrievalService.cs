@@ -2,40 +2,28 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Entities;
 using LangLab.BuildingBlocks.Application.Abstractions;
 
 namespace LangLab.Ai.Application.Retrieval;
 
-public sealed record KnowledgeIndexStatsDto(
-    int TotalActiveChunks,
-    int TotalInactiveChunks,
-    int DistinctLessons,
-    DateTimeOffset? LastIndexedAtUtc);
-
-public interface IKnowledgeRepository
-{
-    Task<IReadOnlyList<KnowledgeChunk>> GetActiveChunksByLessonAsync(Guid lessonId, CancellationToken ct = default);
-    Task AddChunksAsync(IEnumerable<KnowledgeChunk> chunks, CancellationToken ct = default);
-    Task<KnowledgeIndexStatsDto> GetStatsAsync(CancellationToken ct = default);
-    Task AddWorkflowRunAsync(AgentWorkflowRun run, CancellationToken ct = default);
-    Task<IReadOnlyList<AgentWorkflowRun>> GetRecentWorkflowRunsAsync(Guid userId, int limit, CancellationToken ct = default);
-    Task SaveChangesAsync(CancellationToken ct = default);
-}
-
 /// <summary>
-/// Indexes published lesson revisions into deduplicated, language-isolated KnowledgeChunks
-/// and retrieves current lessons through full-text or vector search.
+/// Indexes published lesson revisions into deduplicated, boundary-aware, language-isolated KnowledgeChunks
+/// and retrieves grounded lessons through Hybrid Search (VectorStore + Full-Text with Reciprocal Rank Fusion).
 /// </summary>
 public sealed partial class KnowledgeRetrievalService(
     IKnowledgeRepository repository,
     IClock clock,
     IKnowledgeSearchReader searchReader,
-    IKnowledgeVectorIndex? vectorIndex = null) : IKnowledgeIndexSynchronizer
+    IKnowledgeVectorIndex? vectorIndex = null,
+    ITokenCounter? tokenCounter = null) : IKnowledgeIndexSynchronizer
 {
-    private const int ChunkSizeChars = 650;
-    private const int ChunkOverlapChars = 100;
+    private const int MaxChunkTokens = 220;
+    private const int OverlapTokens = 30;
+    private const int MaxChunksPerLesson = 24;
+    private const double RrfK = 60.0;
 
     public async Task<int> UpsertLessonAsync(KnowledgeIndexDocument document, CancellationToken cancellationToken = default)
     {
@@ -122,34 +110,202 @@ public sealed partial class KnowledgeRetrievalService(
 
         var lang = string.IsNullOrWhiteSpace(targetLanguage) ? "es" : targetLanguage.Trim().ToLowerInvariant();
         topK = Math.Clamp(topK, 1, 12);
+
+        IReadOnlyList<KnowledgeSearchHitDto> vectorHits = [];
         if (useVectors && vectorIndex is not null)
         {
-            var ids = await vectorIndex.SearchAsync(cleanQuery, lang, includePremium, topK, cancellationToken);
-            var hits = await searchReader.ResolveAsync(ids, lang, includePremium, topK, cancellationToken);
-            if (hits.Count > 0) return hits;
+            var candidateLimit = Math.Min(20, topK * 2);
+            var ids = await vectorIndex.SearchAsync(cleanQuery, lang, includePremium, candidateLimit, cancellationToken);
+            if (ids.Count > 0)
+            {
+                vectorHits = await searchReader.ResolveAsync(ids, lang, includePremium, candidateLimit, cancellationToken);
+            }
         }
-        return await searchReader.FullTextAsync(cleanQuery, lang, includePremium, topK, cancellationToken);
+
+        var lexicalHits = await searchReader.FullTextAsync(cleanQuery, lang, includePremium, Math.Min(20, topK * 2), cancellationToken);
+
+        if (vectorHits.Count == 0)
+        {
+            return lexicalHits.Take(topK).ToArray();
+        }
+
+        if (lexicalHits.Count == 0)
+        {
+            return vectorHits.Take(topK).ToArray();
+        }
+
+        return FuseWithReciprocalRank(vectorHits, lexicalHits, topK);
     }
 
     public Task<KnowledgeIndexStatsDto> GetStatsAsync(CancellationToken ct = default) => repository.GetStatsAsync(ct);
 
-    private static List<string> SplitIntoChunks(string text)
+    /// <summary>
+    /// Combines semantic vector hits and lexical full-text hits using Reciprocal Rank Fusion (RRF),
+    /// preserving deduplication by ChunkId and boosting chunks found by both retrievers.
+    /// </summary>
+    private static IReadOnlyList<KnowledgeSearchHitDto> FuseWithReciprocalRank(
+        IReadOnlyList<KnowledgeSearchHitDto> vectorHits,
+        IReadOnlyList<KnowledgeSearchHitDto> lexicalHits,
+        int topK)
     {
-        var clean = MultiWhitespaceRegex().Replace((text ?? string.Empty).Trim(), " ");
-        if (clean.Length < 10) return [];
-        if (clean.Length <= ChunkSizeChars) return [clean];
+        var scores = new Dictionary<Guid, double>();
+        var items = new Dictionary<Guid, KnowledgeSearchHitDto>();
 
-        var chunks = new List<string>();
-        var pos = 0;
-        while (pos < clean.Length && chunks.Count < 16)
+        for (var i = 0; i < vectorHits.Count; i++)
         {
-            var len = Math.Min(ChunkSizeChars, clean.Length - pos);
-            chunks.Add(clean.Substring(pos, len).Trim());
-            if (pos + len >= clean.Length) break;
-            pos += ChunkSizeChars - ChunkOverlapChars;
+            var hit = vectorHits[i];
+            items[hit.ChunkId] = hit;
+            scores[hit.ChunkId] = scores.GetValueOrDefault(hit.ChunkId) + (1.0 / (RrfK + i + 1));
         }
+
+        for (var i = 0; i < lexicalHits.Count; i++)
+        {
+            var hit = lexicalHits[i];
+            items.TryAdd(hit.ChunkId, hit);
+            scores[hit.ChunkId] = scores.GetValueOrDefault(hit.ChunkId) + (1.0 / (RrfK + i + 1));
+        }
+
+        return scores
+            .OrderByDescending(kv => kv.Value)
+            .Take(topK)
+            .Select(kv => items[kv.Key] with { Score = Math.Round(kv.Value, 6) })
+            .ToArray();
+    }
+
+    /// <summary>
+    /// Splits lesson content on paragraph/section boundaries first, then sentence boundaries,
+    /// capping each chunk at <see cref="MaxChunkTokens"/> with clean trailing sentence/word overlap.
+    /// </summary>
+    private List<string> SplitIntoChunks(string text)
+    {
+        var raw = (text ?? string.Empty).Replace("\r\n", "\n", StringComparison.Ordinal).Trim();
+        if (raw.Length < 10)
+        {
+            return [];
+        }
+
+        if (CountTokens(raw) <= MaxChunkTokens)
+        {
+            return [MultiWhitespaceRegex().Replace(raw, " ")];
+        }
+
+        // 1. Split into paragraphs, then subdivide overly long paragraphs into sentences
+        var units = new List<string>();
+        foreach (var paragraph in ParagraphSplitRegex().Split(raw))
+        {
+            var cleaned = MultiWhitespaceRegex().Replace(paragraph.Trim(), " ");
+            if (string.IsNullOrWhiteSpace(cleaned))
+            {
+                continue;
+            }
+
+            if (CountTokens(cleaned) <= MaxChunkTokens)
+            {
+                units.Add(cleaned);
+                continue;
+            }
+
+            foreach (var sentence in SentenceSplitRegex().Split(cleaned))
+            {
+                var trimmedSentence = sentence.Trim();
+                if (string.IsNullOrWhiteSpace(trimmedSentence))
+                {
+                    continue;
+                }
+
+                if (CountTokens(trimmedSentence) <= MaxChunkTokens)
+                {
+                    units.Add(trimmedSentence);
+                }
+                else
+                {
+                    units.AddRange(SplitOversizedUnitByWords(trimmedSentence));
+                }
+            }
+        }
+
+        if (units.Count == 0)
+        {
+            return [];
+        }
+
+        // 2. Pack units into token-capped chunks with clean boundary overlap
+        var chunks = new List<string>();
+        var current = new List<string>();
+        var currentTokens = 0;
+
+        foreach (var unit in units)
+        {
+            var unitTokens = CountTokens(unit);
+            if (current.Count > 0 && currentTokens + unitTokens > MaxChunkTokens)
+            {
+                chunks.Add(string.Join(" ", current));
+                if (chunks.Count >= MaxChunksPerLesson)
+                {
+                    break;
+                }
+
+                // Retain trailing units within OverlapTokens for cross-boundary continuity
+                var overlap = new List<string>();
+                var overlapCount = 0;
+                for (var i = current.Count - 1; i >= 0; i--)
+                {
+                    var t = CountTokens(current[i]);
+                    if (overlapCount + t > OverlapTokens)
+                    {
+                        break;
+                    }
+                    overlap.Insert(0, current[i]);
+                    overlapCount += t;
+                }
+
+                current = overlap;
+                currentTokens = overlapCount;
+            }
+
+            current.Add(unit);
+            currentTokens += unitTokens;
+        }
+
+        if (current.Count > 0 && chunks.Count < MaxChunksPerLesson)
+        {
+            var finalChunk = string.Join(" ", current);
+            if (chunks.Count == 0 || !string.Equals(chunks[^1], finalChunk, StringComparison.Ordinal))
+            {
+                chunks.Add(finalChunk);
+            }
+        }
+
         return chunks;
     }
+
+    private IEnumerable<string> SplitOversizedUnitByWords(string text)
+    {
+        var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var buf = new List<string>();
+        var tokens = 0;
+        foreach (var word in words)
+        {
+            var wt = Math.Max(1, CountTokens(word));
+            if (buf.Count > 0 && tokens + wt > MaxChunkTokens)
+            {
+                yield return string.Join(" ", buf);
+                buf.Clear();
+                tokens = 0;
+            }
+            buf.Add(word);
+            tokens += wt;
+        }
+        if (buf.Count > 0)
+        {
+            yield return string.Join(" ", buf);
+        }
+    }
+
+    private int CountTokens(string text) =>
+        tokenCounter is not null
+            ? tokenCounter.CountTokens(text)
+            : Math.Max(1, (text.Length + 3) / 4);
 
     private static List<string> Tokenize(string text) =>
         WordRegex()
@@ -167,4 +323,10 @@ public sealed partial class KnowledgeRetrievalService(
 
     [GeneratedRegex(@"\s+", RegexOptions.CultureInvariant)]
     private static partial Regex MultiWhitespaceRegex();
+
+    [GeneratedRegex(@"\n{2,}", RegexOptions.CultureInvariant)]
+    private static partial Regex ParagraphSplitRegex();
+
+    [GeneratedRegex(@"(?<=[\.\!\?])\s+", RegexOptions.CultureInvariant)]
+    private static partial Regex SentenceSplitRegex();
 }

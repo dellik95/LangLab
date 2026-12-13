@@ -3,35 +3,6 @@ using LangLab.Content.Domain.Entities;
 
 namespace LangLab.Content.Application.Mistakes;
 
-public interface IMistakeRepository
-{
-    Task<UserMistake?> FindAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        MistakeSourceType sourceType,
-        Guid sourceId,
-        CancellationToken cancellationToken = default);
-
-    Task<IReadOnlyList<UserMistake>> GetActiveByUserAndLanguageAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        int limit,
-        CancellationToken cancellationToken = default);
-
-    Task<int> CountActiveAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        CancellationToken cancellationToken = default);
-
-    Task<int> CountMasteredAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        CancellationToken cancellationToken = default);
-
-    Task AddAsync(UserMistake mistake, CancellationToken cancellationToken = default);
-    Task SaveChangesAsync(CancellationToken cancellationToken = default);
-}
-
 public sealed record UserMistakeDto(
     Guid Id,
     string TargetLanguage,
@@ -44,7 +15,6 @@ public sealed record UserMistakeDto(
     int ConsecutiveCorrectCount,
     int RequiredCorrectCount,
     DateTimeOffset LastMistakeAtUtc);
-
 public sealed record MistakesQueueDto(
     string TargetLanguage,
     int ActiveCount,
@@ -53,7 +23,6 @@ public sealed record MistakesQueueDto(
     int MasteredCount,
     bool RecommendMicroSession,
     IReadOnlyList<UserMistakeDto> Items);
-
 public sealed record StartMistakesSessionRequest(
     string? TargetLanguage = null,
     int? MaxItems = null);

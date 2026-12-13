@@ -37,8 +37,16 @@ public sealed class UploadMediaCommandHandler(
         var ext = ExtensionForMime(scan.DetectedMimeType);
         var storageKey = $"{clock.UtcNow:yyyy/MM}/{id:N}{ext}";
 
-        await using var ms = new MemoryStream(fileBytes, writable: false);
-        await storage.SaveAsync(storageKey, ms, scan.DetectedMimeType, cancellationToken);
+        string? imageBase64 = null;
+        if (scan.Kind == MediaAssetKind.Image)
+        {
+            imageBase64 = Convert.ToBase64String(fileBytes);
+        }
+        else
+        {
+            using var stream = new MemoryStream(fileBytes, writable: false);
+            await storage.SaveAsync(storageKey, stream, scan.DetectedMimeType, cancellationToken);
+        }
 
         var asset = MediaAsset.Create(
             id: id,
@@ -55,7 +63,8 @@ public sealed class UploadMediaCommandHandler(
             subtitlesVtt: subtitlesVtt,
             scanStatus: MediaScanStatus.Clean,
             uploadedBy: uploadedBy,
-            createdAtUtc: clock.UtcNow);
+            createdAtUtc: clock.UtcNow,
+            imageBase64: imageBase64);
 
         await repository.AddMediaAssetAsync(asset, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);

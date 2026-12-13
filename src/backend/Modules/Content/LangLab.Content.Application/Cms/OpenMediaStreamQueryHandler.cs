@@ -19,6 +19,11 @@ public sealed class OpenMediaStreamQueryHandler(
             return (DomainFailure)new NotFoundFailure(ContentErrorCodes.MediaAssetNotFound, "Media asset not found.");
         }
 
+        if (asset.ImageBase64 is { } imageBase64)
+        {
+            return (asset, new MemoryStream(Convert.FromBase64String(imageBase64), writable: false));
+        }
+
         var stream = await storage.OpenReadAsync(asset.StorageKey, cancellationToken);
         if (stream is null)
         {

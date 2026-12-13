@@ -1,24 +1,27 @@
 {
   "place": "Valencia, España",
-  "estimatedMinutes": 22,
-  "xpReward": 70,
+  "estimatedMinutes": 28,
+  "xpReward": 80,
   "objectives": [
-    "Утворювати Futuro Simple та Condicional Simple, додаючи закінчення прямо до інфінітива",
-    "Використовувати Condicional для елегантних прохань і порад (¿Podrías...?, Yo en tu lugar...)",
-    "Знати спільну групу неправильних основ (tendr-, podr-, har-, sabr-, vendr-)"
+    "Утворювати Futuro Simple та Condicional Simple від правильних і всіх 12 неправильних дієслів (tendr-, podr-, har-, dir-, sabr-, querr- тощо)",
+    "Виражати припущення та гіпотези про теперішній момент за допомогою Futuro de probabilidad (¿Qué hora será?)",
+    "Будувати ввічливі прохання, мрії та поради через Condicional Simple (¿Podrías...?, Me gustaría..., Yo en tu lugar...)",
+    "Складати реальні умовні речення 1-го типу (Si + Presente de Indicativo, Futuro / Imperativo)",
+    "Упевнено обговорювати плани на майбутнє, прогнози й життєві рішення іспанською"
   ],
   "blocks": [
     {
       "kind": "grammar-table",
-      "title": "Найзручніші часи іспанської: Futuro та Condicional",
+      "title": "Утворення Futuro Simple та Condicional Simple: спільна логіка",
       "notes": [
-        "Чудова новина: у Futuro Simple і Condicional Simple НЕ треба відкидати -ar, -er чи -ir! Закінчення однакові для всіх трьох дієвідмін і приєднуються прямо до повного інфінітива.",
-        "Ще краще: 12 неправильних основ (tendr-, podr-, har-, dir-, saldr-, vendr-, sabr-, querr-) абсолютно ОДНАКОВІ для обох часів!"
+        "Чудова новина для рівня B1: у Futuro Simple (майбутній простий) і Condicional Simple (умовний спосіб) НЕ потрібно відкидати закінчення -ar, -er чи -ir! Усі закінчення однакові для всіх трьох дієвідмін і приєднуються прямо до повного інфінітива.",
+        "У Futuro Simple майже всі закінчення мають графічний наголос (tilde): -é, -ás, -á, -éis, -án, і лише форма nosotros (-emos) пишеться без наголосу. У Condicional Simple кожна форма без винятку має наголошену літеру í (-ía, -ías, -ía, -íamos, -íais, -ían), що збігається із закінченнями Imperfecto дієслів на -er/-ir.",
+        "Типові маркери Futuro Simple: mañana (завтра), pronto (скоро), el año que viene / el próximo año (наступного року), dentro de dos meses (через два місяці), algún día (колись). Якщо йдеться про вже ухвалений найближчий план, іспанці частіше кажуть «ir a + інфінітив» (Voy a viajar en julio), а для прогнозів, обіцянок і спонтанних рішень — Futuro Simple (Viajaré por el norte)."
       ],
       "callout": {
         "tone": "tip",
-        "title": "Ввічливість рівня B1",
-        "body": "Замість прямого «Dame el menú» або «¿Puedes ayudarme?» у Condicional звучить значно м’якше й елегантніше: «¿Podría traerme la carta?» та «Me gustaría reservar una mesa»."
+        "title": "Futuro Simple чи «ir a + інфінітив»?",
+        "body": "Порівняй: «Este verano voy a visitar Valencia» (конкретний план, уже куплені квитки) vs «Algún día viviré cerca del mar» (мрія, далекий прогноз) або «No te preocupes, te ayudaré ahora mismo» (спонтанна обіцянка в момент розмови)."
       },
       "tables": [
         {
@@ -26,44 +29,44 @@
             "Особа",
             "Futuro Simple (інфінітив + ...)",
             "Condicional Simple (інфінітив + ...)",
-            "Приклад (hablar / tener)"
+            "Приклад (hablar / vivir)"
           ],
           "rows": [
             [
               "yo",
               "-é",
               "-ía",
-              "hablaré / tendría"
+              "hablaré / viviría"
             ],
             [
               "tú",
               "-ás",
               "-ías",
-              "hablarás / tendrías"
+              "hablarás / vivirías"
             ],
             [
               "él / ella / ud.",
               "-á",
               "-ía",
-              "hablará / tendría"
+              "hablará / viviría"
             ],
             [
               "nosotros / -as",
               "-emos",
               "-íamos",
-              "hablaremos / tendríamos"
+              "hablaremos / viviríamos"
             ],
             [
               "vosotros / -as",
               "-éis",
               "-íais",
-              "hablaréis / tendríais"
+              "hablaréis / viviríais"
             ],
             [
               "ellos / ellas / uds.",
               "-án",
               "-ían",
-              "hablarán / tendrían"
+              "hablarán / vivirían"
             ]
           ]
         }
@@ -82,51 +85,469 @@
           "me ɣustaˈɾia βiˈβiɾ ˈθeɾka ðel maɾ em baˈlenθja"
         ],
         [
+          "Dentro de tres meses terminaremos este proyecto.",
+          "Через три місяці ми завершимо цей проєкт.",
+          "де́нтро де трес ме́сес термінаре́мос е́сте проє́кто",
+          "ˈdentɾo ðe tɾes ˈmeses teɾminaˈɾemos ˈeste pɾoˈʝekto"
+        ],
+        [
+          "No te preocupes, te llamaré en cuanto llegue a casa.",
+          "Не хвилюйся, я зателефоную тобі, щойно дістануся дому.",
+          "но те преоку́пес те ямаре́ ен куа́нто є́ґе а ка́са",
+          "no te pɾeoˈkupes te ʝamaˈɾe eŋ ˈkwanto ˈʝeɣe a ˈkasa"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "12 спільних неправильних основ: одна таблиця для двох часів",
+      "notes": [
+        "Найприємніша особливість іспанської граматики: 12 неправильних дієслів мають АБСОЛЮТНО ОДНАКОВУ змінену основу і для Futuro Simple, і для Condicional Simple. Закінчення при цьому залишаються цілком стандартними (-é, -ás... / -ía, -ías...).",
+        "Щоб легко запам’ятати всі 12 основ, поділи їх на три фонетичні групи: (1) випадає голосна -e- перед r: caber → cabr-, haber → habr-, poder → podr-, querer → querr-, saber → sabr-; (2) голосна -e- або -i- перетворюється на дзвінке -d-: poner → pondr-, salir → saldr-, tener → tendr-, valer → valdr-, venir → vendr-; (3) скорочена основа: decir → dir-, hacer → har-.",
+        "Те саме правило працює і для всіх похідних дієслів із префіксами: mantener → mantendré (підтримуватиму), suponer → supondría (припускав би), deshacer → deshará (розробить/скасує), obtener → obtendremos (отримаємо). А безособове haber уживається лише в 3-й особі однини: habrá (буде / будуть), habría (було б / були б)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три часті помилки в неправильних основах",
+        "body": "1) У querer обов’язкове подвійне rr: querré / querría (не queré!). 2) Безособове habrá / habría НІКОЛИ не ставиться у множині: «Habrá mucha gente» і «Habrá problemas» (НЕ habrán!). 3) Від decir основа dir- (diré, diría), а не deciré."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "Спільна основа",
+            "Futuro (yo / él)",
+            "Condicional (yo / él)",
+            "Значення"
+          ],
+          "rows": [
+            [
+              "tener",
+              "tendr-",
+              "tendré / tendrá",
+              "tendría / tendría",
+              "мати"
+            ],
+            [
+              "poder",
+              "podr-",
+              "podré / podrá",
+              "podría / podría",
+              "могти"
+            ],
+            [
+              "poner",
+              "pondr-",
+              "pondré / pondrá",
+              "pondría / pondría",
+              "класти, ставити"
+            ],
+            [
+              "salir",
+              "saldr-",
+              "saldré / saldrá",
+              "saldría / saldría",
+              "виходити, вирушати"
+            ],
+            [
+              "venir",
+              "vendr-",
+              "vendré / vendrá",
+              "vendría / vendría",
+              "приходити, приїжджати"
+            ],
+            [
+              "valer",
+              "valdr-",
+              "valdré / valdrá",
+              "valdría / valdría",
+              "коштувати, бути вартим"
+            ],
+            [
+              "hacer",
+              "har-",
+              "haré / hará",
+              "haría / haría",
+              "робити"
+            ],
+            [
+              "decir",
+              "dir-",
+              "diré / dirá",
+              "diría / diría",
+              "казати, говорити"
+            ],
+            [
+              "saber",
+              "sabr-",
+              "sabré / sabrá",
+              "sabría / sabría",
+              "знати, дізнатися"
+            ],
+            [
+              "querer",
+              "querr-",
+              "querré / querrá",
+              "querría / querría",
+              "хотіти"
+            ],
+            [
+              "haber",
+              "habr-",
+              "— / habrá",
+              "— / habría",
+              "існувати, бути (безособове)"
+            ],
+            [
+              "caber",
+              "cabr-",
+              "cabré / cabrá",
+              "cabría / cabría",
+              "вміщатися"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mañana habrá mucho tráfico en la entrada de Valencia.",
+          "Завтра на в’їзді до Валенсії буде сильний затор.",
+          "манья́на абра́ му́чо тра́фіко ен ла ентра́да де вале́нсйа",
+          "maˈɲana aˈβɾa ˈmutʃo ˈtɾafiko en la enˈtɾaða ðe βaˈlenθja"
+        ],
+        [
+          "Saldremos temprano y pondremos las maletas en el coche.",
+          "Ми вирушимо рано й покладемо валізи в машину.",
+          "салдре́мос темпра́но і пондре́мос лас мале́тас ен ел ко́че",
+          "salˈdɾemos temˈpɾano i ponˈdɾemos las maˈletas en el ˈkotʃe"
+        ],
+        [
+          "No sé si todas estas cajas cabrán en el trastero.",
+          "Я не знаю, чи всі ці коробки вмістяться в коморі.",
+          "но се сі то́дас е́стас ка́хас кабра́н ен ел трасте́ро",
+          "no se si ˈtoðas ˈestas ˈkaxas kaˈβɾan en el tɾasˈteɾo"
+        ],
+        [
+          "Seguro que ese esfuerzo valdrá la pena al final.",
+          "Упевнений, що ці зусилля зрештою будуть того варті.",
+          "сеґу́ро ке е́се есфуе́рсо балдра́ ла пе́на ал фіна́л",
+          "seˈɣuɾo ke ˈese esˈfweɾθo βalˈdɾa la ˈpena al fiˈnal"
+        ],
+        [
+          "Te diré la verdad en cuanto sepamos los resultados.",
+          "Я скажу тобі правду, щойно ми дізнаємося результати.",
+          "те діре́ ла берда́д ен куа́нто сепа́мос лос ресулта́дос",
+          "te ðiˈɾe la βeɾˈðað eŋ ˈkwanto seˈpamos los resulˈtaðos"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Гіпотези та припущення в теперішньому: Futuro de probabilidad",
+      "notes": [
+        "Одна з найяскравіших рис живої іспанської рівня B1: Futuro Simple часто позначає НЕ майбутнє, а припущення, здогадку або подив щодо ТЕПЕРІШНЬОГО моменту. Українською це перекладається словами «мабуть», «певно», «напевно», «цікаво, чи...».",
+        "Наприклад, коли ти дивишся на годинник без стрілок або гадаєш у темній кімнаті, ти питаєш: «¿Qué hora será?» (Цікаво, котра зараз година?). Коли колега не бере слухавку, іспанець каже: «Estará en una reunión» (Він, мабуть, зараз на нараді). Коли оцінюємо вік або ціну приблизно: «Tendrá unos treinta años» (Йому, певно, років тридцять).",
+        "За тією самою логікою працює і Condicional de probabilidad — але для припущень про МИНУЛЕ: «¿Qué hora sería cuando llegó Marta? Serían las once» (Цікаво, котра була година, коли прийшла Марта? Мабуть, одинадцята). Ця конструкція миттєво робить твоє мовлення природним, як у носіїв."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Як іспанці здогадуються без слова «probablemente»",
+        "body": "Замість важких вступних слів на кшталт «Probablemente está cansado» носії в Іспанії майже завжди обирають короткий Futuro: «Estará cansado». А у відповідь на дивну поведінку часто звучить риторичне «¿Qué le pasará hoy?» (І що це з ним сьогодні коїться?)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Факт у теперішньому",
+            "Гіпотеза (Futuro de probabilidad)",
+            "Український відтінок"
+          ],
+          "rows": [
+            [
+              "¿Qué hora es?",
+              "¿Qué hora será?",
+              "Цікаво, котра зараз година?"
+            ],
+            [
+              "Laura está en el gimnasio.",
+              "Laura estará en el gimnasio.",
+              "Лаура, мабуть, у спортзалі."
+            ],
+            [
+              "Ese piso cuesta mucho.",
+              "Ese piso costará un dineral.",
+              "Ця квартира, певно, коштує купу грошей."
+            ],
+            [
+              "Tiene treinta años.",
+              "Tendrá unos treinta años.",
+              "Йому, напевно, близько тридцяти."
+            ],
+            [
+              "No contesta: duerme.",
+              "No contesta: estará durmiendo.",
+              "Не відповідає: мабуть, зараз спить."
+            ],
+            [
+              "Eran las diez. (минуле)",
+              "Serían las diez. (Condicional)",
+              "Була, мабуть, десята (у минулому)."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué hora será? Ya está oscureciendo.",
+          "Цікаво, котра зараз година? Вже темніє.",
+          "ке о́ра сера́ я еста́ оскуресйе́ндо",
+          "ˈke ˈoɾa seˈɾa ʝa esˈta oskuɾeˈθjendo"
+        ],
+        [
+          "Carlos no responde al teléfono; estará conduciendo.",
+          "Карлос не відповідає на телефон; він, мабуть, за кермом.",
+          "ка́рлос но респо́нде ал теле́фоно естара́ кондусйе́ндо",
+          "ˈkaɾlos no resˈponde al teˈlefono estaˈɾa konduˈθjendo"
+        ],
+        [
+          "¿Quién llamará a la puerta a estas horas?",
+          "Хто це може дзвонити у двері в таку пізню годину?",
+          "кйен ямара́ а ла пуе́рта а е́стас о́рас",
+          "ˈkjen ʝamaˈɾa a la ˈpweɾta a ˈestas ˈoɾas"
+        ],
+        [
+          "No recuerdo bien el precio, pero serían unos cuarenta euros.",
+          "Не дуже пам’ятаю ціну, але це було, мабуть, близько сорока євро.",
+          "но рекуе́рдо бйен ел пре́сйо пе́ро сері́ан у́нос куаре́нта еу́рос",
+          "no reˈkweɾðo βjen el ˈpɾeθjo ˈpeɾo seˈɾian ˈunos kwaˈɾenta ˈeuɾos"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Condicional Simple: ввічливі прохання, поради та мрії",
+      "notes": [
+        "У щоденному спілкуванні Condicional Simple — це твій головний інструмент дипломатичності. Замість різкого наказу «Dame...» чи прямого «¿Puedes...?» використовуй «¿Podrías...?» (на «ти») або «¿Podría...?» (на «Ви»), «¿Te importaría + інфінітив?» (Чи не заперечував би ти...?), «Querría...» (Я хотів би...) та «Me gustaría...» (Мені б хотілося...).",
+        "Друга надважлива функція Condicional — давати тактовні поради. Найуживаніші формули іспанців: «Yo en tu lugar + Condicional» (На твоєму місці я б...), «Yo que tú + Condicional» (Був би я на твоєму місці, я б...), «Deberías + інфінітив» (Тобі варто було б...) та «Tendrías que + інфінітив» (Тобі слід було б...).",
+        "Також Condicional передає мрії, гіпотетичні бажання й обережні оцінки: «Me encantaría recorrer el Camino de Santiago» (Я б із задоволенням пройшов Шлях святого Якова), «Sería una oportunidad increíble» (Це була б неймовірна можливість)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Ввічливість рівня B1 у ресторані та офісі",
+        "body": "Замість прямого «Dame el menú» або «¿Puedes ayudarme?» у Condicional звучить значно м’якше й елегантніше: «¿Podría traerme la carta, por favor?», «Me gustaría reservar una mesa para cuatro» та «¿Te importaría revisar este correo antes de enviarlo?»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Комунікативна функція",
+            "Формула з Condicional",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Ввічливе прохання",
+              "¿Podrías / Podría + inf.?",
+              "¿Podrías enviarme el enlace hoy?",
+              "Чи не міг би ти надіслати мені посилання сьогодні?"
+            ],
+            [
+              "Дуже делікатне прохання",
+              "¿Te importaría + inf.?",
+              "¿Te importaría cerrar la ventana?",
+              "Ти не проти зачинити вікно?"
+            ],
+            [
+              "Бажання, замовлення",
+              "Me gustaría / Querría + inf.",
+              "Querría pedir un café con hielo.",
+              "Я хотів би замовити каву з льодом."
+            ],
+            [
+              "Порада (позиція)",
+              "Yo en tu lugar / Yo que tú + Cond.",
+              "Yo en tu lugar aceptaría la oferta.",
+              "На твоєму місці я б прийняв пропозицію."
+            ],
+            [
+              "Рекомендація",
+              "Deberías / Tendrías que + inf.",
+              "Deberías descansar antes del examen.",
+              "Тобі варто було б відпочити перед іспитом."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
           "¿Podrías enviarme el enlace hoy?",
           "Чи не міг би ти надіслати мені посилання сьогодні?",
           "подрі́ас енбйа́рме ел енла́се ой",
           "poˈðɾias emˈbjaɾme el enˈlaθe oj"
         ],
         [
-          "Yo en tu lugar aceptaría la oferta.",
-          "На твоєму місці я б прийняв цю пропозицію.",
-          "йо ен ту луґа́р асептарі́а ла офе́рта",
-          "ʝo en tu luˈɣaɾ aθeptaˈɾia la oˈfeɾta"
+          "Yo en tu lugar aceptaría la oferta sin dudarlo.",
+          "На твоєму місці я б прийняв цю пропозицію без вагань.",
+          "йо ен ту луґа́р асептарі́а ла офе́рта сін дуда́рло",
+          "ʝo en tu luˈɣaɾ aθeptaˈɾia la oˈfeɾta sin duˈðaɾlo"
+        ],
+        [
+          "¿Te importaría hablar un poco más despacio, por favor?",
+          "Чи не заперечував би ти говорити трохи повільніше, будь ласка?",
+          "те імпортарі́а абла́р ун по́ко мас деспа́сйо пор фабо́р",
+          "te impoɾtaˈɾia aˈβlaɾ um ˈpoko maz ðesˈpaθjo poɾ faˈβoɾ"
+        ],
+        [
+          "Yo que tú estudiaría un poco cada día y no dejaría todo para el final.",
+          "Був би я на твоєму місці, я б учився потроху щодня і не залишав би все наостанок.",
+          "йо ке ту естудйарі́а ун по́ко ка́да ді́а і но дехарі́а то́до па́ра ел фіна́л",
+          "ʝo ke tu estuðjaˈɾia um ˈpoko ˈkaða ˈðia i no ðexaˈɾia ˈtoðo ˈpaɾa el fiˈnal"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Реальні умовні речення 1-го типу: Si + Presente, Futuro",
+      "notes": [
+        "Умовні речення 1-го типу (oraciones condicionales reales) описують цілком реальну, імовірну умову в теперішньому або майбутньому. Наприклад: якщо завтра буде гарна погода, ми поїдемо на пляж.",
+        "Головна пастка для україномовних: українською ми вживаємо два майбутні часи («Якщо я **матиму** час, я **прийду**»), але в іспанській після сполучника si («якщо») НІКОЛИ не ставиться Futuro Simple! У частині з умовою завжди стоїть Presente de Indicativo: «Si tengo tiempo, vendré».",
+        "У головній частині (наслідок) найчастіше вживається Futuro Simple (обіцянка чи прогноз), але також можна використати Imperativo (інструкція чи порада: «Si llegas tarde, avísame»), конструкцію ir a + inf. (конкретний план) або Presente (загальна закономірність). Єдиний випадок, коли після si можливий Futuro, — це непряме запитання зі значенням «чи»: «No sé si vendrá mañana» (Не знаю, чи він прийде завтра)."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Залізне правило: після SI (якщо) — жодного Futuro!",
+        "body": "Запам’ятай контраст: ❌ «Si tendré tiempo, iré al concierto» → ✅ «Si tengo tiempo, iré al concierto». Але в непрямому питанні («чи») Futuro дозволений: ✅ «No sé si tendré tiempo mañana»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Умова (Si + Presente)",
+            "Наслідок (головна частина)",
+            "Приклад",
+            "Коли вживати"
+          ],
+          "rows": [
+            [
+              "Si + Presente",
+              "Futuro Simple",
+              "Si hace sol, iremos a la playa.",
+              "Прогноз, обіцянка в майбутньому"
+            ],
+            [
+              "Si + Presente",
+              "Imperativo",
+              "Si necesitas ayuda, llámame.",
+              "Інструкція, дружня порада"
+            ],
+            [
+              "Si + Presente",
+              "Ir a + infinitivo",
+              "Si ahorro bastante, voy a cambiar de portátil.",
+              "Конкретний запланований намір"
+            ],
+            [
+              "Si + Presente",
+              "Presente de Indicativo",
+              "Si calientas hielo, se derrite.",
+              "Загальне правило, звичка"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si hace buen tiempo este fin de semana, iremos a la playa de la Malvarrosa.",
+          "Якщо цими вихідними буде гарна погода, ми поїдемо на пляж Мальварроса.",
+          "сі а́се буе́н тйе́мпо е́сте фін де сема́на іре́мос а ла пла́я де ла малварро́са",
+          "si ˈaθe βwen ˈtjempo ˈeste fin de seˈmana iˈɾemos a la ˈplaʝa ðe la malβaˈrosa"
+        ],
+        [
+          "Si reservas los billetes hoy, te saldrán mucho más baratos.",
+          "Якщо забронюєш квитки сьогодні, вони обійдуться тобі значно дешевше.",
+          "сі ресе́рбас лос більє́тес ой те салдра́н му́чо мас бара́тос",
+          "si reˈseɾβaz loz βiˈʎetes oj te salˈdɾam ˈmutʃo maz βaˈɾatos"
+        ],
+        [
+          "Si ves a Lucía en la universidad, dile que la llamo luego.",
+          "Якщо побачиш Лусію в університеті, передай їй, що я зателефоную пізніше.",
+          "сі бес а лусі́а ен ла уніберсіда́д ді́ле ке ла я́мо луе́ґо",
+          "si ˈβes a luˈθia en la uniβeɾsiˈðað ˈdile ke la ˈʝamo ˈlweɣo"
+        ],
+        [
+          "Todavía no sé si podré asistir a la cena del viernes.",
+          "Я ще не знаю, чи зможу прийти на вечерю в п’ятницю.",
+          "тодабі́а но се сі подре́ асісті́р а ла се́на дел бйе́рнес",
+          "toðaˈβia no se si poˈðɾe asisˈtiɾ a la ˈθena ðel ˈβjeɾnes"
         ]
       ]
     },
     {
       "kind": "dialogue",
-      "title": "Діалог: плани на майбутній рік у Валенсії",
+      "title": "Діалог: плани на рік, гіпотези й поради у Валенсії",
       "notes": [
-        "Послухай, як поєднуються прогнози у Futuro та мрії/поради в Condicional."
+        "Прочитай живу розмову Пабло й Вікторії в кафе біля парку Турія у Валенсії. Зверни увагу, як природно поєднуються Futuro Simple (плани та припущення), Condicional (мрії, прохання й поради) та умовні речення 1-го типу."
       ],
       "dialogue": [
         {
           "speaker": "Pablo",
-          "target": "¿Qué harás cuando termines el curso de español?",
-          "translation": "Що ти робитимеш, коли закінчиш курс іспанської?",
-          "note": "harás = Futuro від hacer"
+          "target": "¿Qué hora será? Llevamos aquí casi dos horas hablando y ni me he dado cuenta.",
+          "translation": "Цікаво, котра зараз година? Ми вже майже дві години тут говоримо, а я й не помітив.",
+          "note": "¿Qué hora será? = Futuro de probabilidad (припущення про теперішнє)"
         },
         {
           "speaker": "Viktoria",
-          "target": "Me gustaría hacer un máster en Valencia y viajaré por todo el norte de España.",
-          "translation": "Я б хотіла пройти магістратуру у Валенсії і поїду подорожувати всією північчю Іспанії.",
+          "target": "Serán las siete y media, más o menos. Oye, ¿qué harás cuando termines el curso de español?",
+          "translation": "Мабуть, пів на восьму, плюс-мінус. Слухай, а що ти робитимеш, коли закінчиш курс іспанської?",
+          "note": "Serán (припущення) + harás (Futuro від hacer)"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Si apruebo el examen B1 en junio, buscaré trabajo en una empresa internacional aquí en Valencia.",
+          "translation": "Якщо я складу іспит B1 у червні, шукатиму роботу в міжнародній компанії тут, у Валенсії.",
+          "note": "Si + Presente (apruebo), Futuro (buscaré) — 1-й тип умови"
+        },
+        {
+          "speaker": "Viktoria",
+          "target": "¡Seguro que lo aprobarás! A mí me gustaría hacer un máster aquí y después viajaré por todo el norte de España.",
+          "translation": "Упевнена, що ти його складеш! А я б хотіла пройти тут магістратуру, а потім поїду подорожувати всією північчю Іспанії.",
           "note": "me gustaría (Condicional) + viajaré (Futuro)"
         },
         {
           "speaker": "Pablo",
-          "target": "¡Qué planazo! ¿Podrías darme algún consejo para aprender idiomas tan rápido?",
-          "translation": "Який крутий план! Чи могла б ти дати мені пораду, як так швидко вчити мови?",
-          "note": "¿Podrías...? = ввічливе прохання"
+          "target": "¡Qué planazo! ¿Podrías darme algún consejo para aprender idiomas tan rápido como tú?",
+          "translation": "Який крутий план! Чи могла б ти дати мені пораду, як вчити мови так швидко, як ти?",
+          "note": "¿Podrías...? = ввічливе прохання у Condicional"
         },
         {
           "speaker": "Viktoria",
-          "target": "Yo en tu lugar leería diez minutos al día y hablaría sin miedo a equivocarme.",
-          "translation": "На твоєму місці я б читала 10 хвилин на день і говорила без страху помилитися.",
-          "note": "Yo en tu lugar + Condicional = порада"
+          "target": "Yo en tu lugar leería diez minutos al día, escucharía pódcasts y hablaría sin miedo a equivocarme.",
+          "translation": "На твоєму місці я б читала десять хвилин на день, слухала б подкасти й говорила б без страху помилитися.",
+          "note": "Yo en tu lugar + Condicional = тактовна порада"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Tienes razón. También debería ver series en versión original sin subtítulos en ucraniano.",
+          "translation": "Ти маєш рацію. Мені також варто було б дивитися серіали в оригіналі без українських субтитрів.",
+          "note": "debería + infinitivo = рекомендація"
+        },
+        {
+          "speaker": "Viktoria",
+          "target": "Claro, si lo haces cada semana, notarás la diferencia en un mes. ¿Te importaría pedir la cuenta? Me voy ya que si no perderé el metro.",
+          "translation": "Звісно, якщо робитимеш це щотижня, помітиш різницю вже за місяць. Ти не проти попросити рахунок? Я вже біжу, бо інакше запізнюся на метро.",
+          "note": "¿Te importaría + inf.? + si + Presente, Futuro"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Por supuesto! Ahora mismo llamo al camarero. Si mañana tienes tiempo libre, saldremos a tomar una horchata.",
+          "translation": "Звичайно! Зараз покличу офіціанта. Якщо завтра матимеш вільний час, вийдемо випити орчати.",
+          "note": "saldremos = Futuro від salir; horchata — традиційний напій Валенсії"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Сміливі прогнози у Futuro Simple та елегантна ввічливість у Condicional",
+        "altText": "Ілюстрація сонячного екологічного міста майбутнього зі швидкісним потягом"
+      }
     }
   ],
   "practice": {
@@ -134,14 +555,20 @@
       "hablaré",
       "tendré",
       "podré",
+      "pondré",
+      "saldré",
+      "vendré",
       "haré",
+      "diré",
       "sabré",
+      "querría",
+      "habrá",
+      "valdrá la pena",
       "me gustaría",
       "¿podrías?",
+      "¿te importaría?",
       "yo en tu lugar",
-      "deberías",
-      "pronto",
-      "el año que viene"
+      "¿qué hora será?"
     ],
     "gaps": [
       {
@@ -157,8 +584,8 @@
         "solution": "Podrías"
       },
       {
-        "prompt": "El año que viene nosotros ___ un coche eléctrico. (comprar — Futuro)",
-        "solution": "compraremos"
+        "prompt": "No te preocupes, en el concierto ___ espacio para todos. (haber — Futuro)",
+        "solution": "habrá"
       },
       {
         "prompt": "Yo en tu lugar ___ más tiempo para descansar. (tomar — Condicional)",
@@ -167,6 +594,14 @@
       {
         "prompt": "Ellos ___ la respuesta mañana por la mañana. (saber — Futuro)",
         "solution": "sabrán"
+      },
+      {
+        "prompt": "Si ___ buen tiempo el domingo, iremos a la montaña. (hacer — Presente, 1-й тип умови)",
+        "solution": "hace"
+      },
+      {
+        "prompt": "Ana no contesta al móvil; ___ en una reunión ahora mismo. (estar — Futuro de probabilidad)",
+        "solution": "estará"
       }
     ],
     "translations": [
@@ -179,46 +614,119 @@
         "solution": "¿Podrías hablar un poco más despacio?"
       },
       {
-        "prompt": "Завтра ми поїдемо до Валенсії.",
-        "solution": "Mañana iremos a Valencia."
+        "prompt": "Завтра ми поїдемо до Валенсії і вийдемо рано.",
+        "solution": "Mañana iremos a Valencia y saldremos temprano."
       },
       {
-        "prompt": "На твоєму місці я б вивчив іспанську.",
-        "solution": "Yo en tu lugar estudiaría español."
+        "prompt": "На твоєму місці я б прийняв цю пропозицію.",
+        "solution": "Yo en tu lugar aceptaría esta oferta."
       },
       {
         "prompt": "Наступного тижня я матиму більше часу.",
         "solution": "La próxima semana tendré más tiempo."
+      },
+      {
+        "prompt": "Цікаво, котра зараз година?",
+        "solution": "¿Qué hora será?"
+      },
+      {
+        "prompt": "Якщо завтра буде сонячно, ми підемо на пляж.",
+        "solution": "Si mañana hace sol, iremos a la playa."
+      },
+      {
+        "prompt": "Ти не проти зачинити вікно, будь ласка?",
+        "solution": "¿Te importaría cerrar la ventana, por favor?"
       }
     ]
   },
   "reviewLists": [
     {
-      "title": "Спільні неправильні основи Futuro & Condicional",
+      "title": "Усі 12 спільних неправильних основ Futuro & Condicional",
       "items": [
         {
           "term": "tener → tendr-",
-          "meaning": "tendré / tendría"
+          "meaning": "tendré / tendría (матиму / мав би)"
         },
         {
           "term": "poder → podr-",
-          "meaning": "podré / podría"
+          "meaning": "podré / podría (зможу / міг би)"
+        },
+        {
+          "term": "poner → pondr-",
+          "meaning": "pondré / pondría (покладу / поклав би)"
+        },
+        {
+          "term": "salir → saldr-",
+          "meaning": "saldré / saldría (вийду / вийшов би)"
+        },
+        {
+          "term": "venir → vendr-",
+          "meaning": "vendré / vendría (прийду / прийшов би)"
+        },
+        {
+          "term": "valer → valdr-",
+          "meaning": "valdrá / valdría (коштуватиме / було б варте)"
         },
         {
           "term": "hacer → har-",
-          "meaning": "haré / haría"
+          "meaning": "haré / haría (зроблю / зробив би)"
+        },
+        {
+          "term": "decir → dir-",
+          "meaning": "diré / diría (скажу / сказав би)"
         },
         {
           "term": "saber → sabr-",
-          "meaning": "sabré / sabría"
+          "meaning": "sabré / sabría (дізнаюся / знав би)"
         },
         {
-          "term": "venir / salir → vendr- / saldr-",
-          "meaning": "vendré, saldré / vendría, saldría"
+          "term": "querer → querr-",
+          "meaning": "querré / querría (захочу / хотів би)"
         },
         {
-          "term": "Yo en tu lugar + Condicional",
-          "meaning": "На твоєму місці я б..."
+          "term": "haber → habr-",
+          "meaning": "habrá / habría (буде / було б — лише однина!)"
+        },
+        {
+          "term": "caber → cabr-",
+          "meaning": "cabrá / cabría (вміститься / вмістилося б)"
+        }
+      ]
+    },
+    {
+      "title": "Комунікативні формули Futuro та Condicional",
+      "items": [
+        {
+          "term": "¿Qué hora será? / Estará en casa.",
+          "meaning": "Гіпотеза про теперішнє (Futuro de probabilidad)"
+        },
+        {
+          "term": "Serían las diez.",
+          "meaning": "Гіпотеза про минуле (Condicional de probabilidad)"
+        },
+        {
+          "term": "¿Podrías / Podría + inf.?",
+          "meaning": "Ввічливе прохання (Чи не міг би ти / Ви...?)"
+        },
+        {
+          "term": "¿Te importaría + inf.?",
+          "meaning": "Делікатне прохання (Чи не заперечував би ти...?)"
+        },
+        {
+          "term": "Yo en tu lugar / Yo que tú + Condicional",
+          "meaning": "Порада (На твоєму місці я б...)"
+        },
+        {
+          "term": "Deberías / Tendrías que + inf.",
+          "meaning": "М’яка рекомендація (Тобі варто було б...)"
+        },
+        {
+          "term": "Si + Presente, Futuro / Imperativo",
+          "meaning": "Реальна умова 1-го типу (ніколи не Futuro після si!)"
+        },
+        {
+          "term": "No sé si + Futuro",
+          "meaning": "Непряме запитання зі значенням «чи»"
         }
       ]
     }
@@ -233,21 +741,65 @@
         "hecharé"
       ],
       "answer": 2,
-      "why": "Неправильна основа hacer у Futuro та Condicional — har-."
+      "why": "Неправильна основа hacer у Futuro та Condicional — har-, отже yo haré."
     },
     {
-      "prompt": "Обери найввічливіший спосіб попросити про допомогу:",
+      "prompt": "Обери граматично правильне умовне речення 1-го типу:",
       "options": [
-        "Ayúdame ahora.",
-        "¿Podría ayudarme, por favor?",
-        "Me ayudas.",
-        "Ayudarás."
+        "Si tendré tiempo mañana, te llamaré.",
+        "Si tengo tiempo mañana, te llamaré.",
+        "Si tendría tiempo mañana, te llamaré.",
+        "Si tuve tiempo mañana, te llamaré."
       ],
       "answer": 1,
-      "why": "Condicional (¿Podría...?) робить звертання максимально ввічливим."
+      "why": "Після сполучника si («якщо») ніколи не вживається Futuro Simple — завжди Presente de Indicativo (tengo)."
     },
     {
-      "prompt": "Доповни пораду: «Yo en tu lugar ___ con el profesor» (hablar):",
+      "prompt": "Що означає репліка «Luis no contesta; estará en el trabajo»?",
+      "options": [
+        "Луїс, мабуть, зараз на роботі.",
+        "Луїс точно піде на роботу завтра.",
+        "Луїс був на роботі вчора.",
+        "Луїс хотів би працювати."
+      ],
+      "answer": 0,
+      "why": "Тут ужито Futuro de probabilidad — припущення про теперішній момент."
+    },
+    {
+      "prompt": "Обери правильний варіант безособового haber у майбутньому: «Mañana ___ muchas actividades en la plaza»:",
+      "options": [
+        "habrán",
+        "habremos",
+        "haberá",
+        "habrá"
+      ],
+      "answer": 3,
+      "why": "Безособове haber (існувати, бути) завжди має форму 3-ї особи однини: habrá, навіть перед іменником у множині."
+    },
+    {
+      "prompt": "Доповни ввічливе прохання: «¿Te ___ bajar un poco la música?»:",
+      "options": [
+        "importaría",
+        "importarás",
+        "importaste",
+        "importaba"
+      ],
+      "answer": 0,
+      "why": "Конструкція «¿Te importaría + інфінітив?» (Чи не заперечував би ти...?) будується в Condicional Simple."
+    },
+    {
+      "prompt": "Яка правильна основа дієслова querer у Futuro та Condicional?",
+      "options": [
+        "quer-",
+        "quier-",
+        "querr-",
+        "querd-"
+      ],
+      "answer": 2,
+      "why": "У querer випадає -e-, тому з’являється подвійне rr: querré, querría."
+    },
+    {
+      "prompt": "Доповни пораду: «Yo en tu lugar ___ con el profesor antes del examen» (hablar):",
       "options": [
         "hablaré",
         "hablaría",
@@ -255,48 +807,50 @@
         "hablo"
       ],
       "answer": 1,
-      "why": "Поради після «Yo en tu lugar» будуються у Condicional Simple."
+      "why": "Поради після «Yo en tu lugar» або «Yo que tú» завжди стоять у Condicional Simple."
     },
     {
       "prompt": "Яке закінчення має Condicional Simple для nosotros?",
       "options": [
         "-emos",
-        "-íamos",
         "-amos",
-        "-imos"
+        "-imos",
+        "-íamos"
       ],
-      "answer": 1,
+      "answer": 3,
       "why": "Усі форми Condicional мають наголошене í: -ía, -ías, -ía, -íamos, -íais, -ían."
     },
     {
-      "prompt": "Доповни: «Creo que mañana no ___ venir a clase» (poder, yo):",
+      "prompt": "Доповни речення: «No te preocupes, todas las maletas ___ en el maletero» (caber — Futuro):",
       "options": [
-        "poderé",
-        "podré",
-        "puedo ayer",
-        "podría mañana"
+        "cabrán",
+        "caberán",
+        "cabdrán",
+        "cupondrán"
       ],
-      "answer": 1,
-      "why": "Основа poder у Futuro — podr-: yo podré."
+      "answer": 0,
+      "why": "Дієслово caber (вміщатися) належить до неправильної групи з випадінням -e-: cabr- → cabrán."
     },
     {
-      "prompt": "Що означає «Me gustaría mucho»?",
+      "prompt": "Обери правильний варіант із непрямим запитанням: «No sé si Marta ___ a la cena» (venir):",
       "options": [
-        "Мені це не подобається",
-        "Мені б це дуже хотілося",
-        "Я це зробив учора",
-        "Я маю це зробити"
+        "venirá",
+        "venderá",
+        "vendrá",
+        "viendrá"
       ],
-      "answer": 1,
-      "why": "Me gustaría — стандартна ввічлива форма для бажань і мрій."
+      "answer": 2,
+      "why": "У непрямому питанні («чи») після si вживається Futuro, а правильна основа venir — vendr- (vendrá)."
     }
   ],
   "mission": {
-    "title": "Мій лист у майбутнє через 3 роки",
-    "prompt": "Напиши 5–6 речень про те, де ти будеш і що робитимеш через 3 роки (Futuro Simple), а також 2 мрії чи поради собі сьогоднішньому (Condicional).",
+    "title": "Мій лист у майбутнє через 3 роки та поради собі",
+    "prompt": "Напиши короткий текст (7–8 речень) іспанською: розкажи, де ти будеш і що робитимеш через 3 роки (Futuro Simple), додай 1 реальну умову свого успіху (Si + Presente, Futuro), 1 гіпотезу про своє майбутнє оточення та 2 мрії або поради собі сьогоднішньому (Condicional).",
     "criteria": [
-      "Використано щонайменше 3 форми Futuro (включно з 1 неправильною: tendré/haré/podré).",
-      "Використано щонайменше 2 форми Condicional (me gustaría / yo en tu lugar)."
+      "Використано щонайменше 4 форми Futuro Simple, серед яких мінімум 2 неправильні основи (наприклад: tendré, haré, podré, saldré, habrá).",
+      "Є принаймні 1 граматично правильне умовне речення 1-го типу (Si + Presente, Futuro) без майбутнього часу після si.",
+      "Використано щонайменше 2 конструкції Condicional Simple (me gustaría / yo en tu lugar / debería / ¿podrías?)."
     ]
-  }
+  },
+  "heroImage": "/images/lessons/a2-future-train-city.webp"
 }

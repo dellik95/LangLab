@@ -64,6 +64,7 @@ public static class LangLabTelemetryExtensions
                     .AddMeter("LangLab.Api.Http")
                     .AddMeter("LangLab.Translation")
                     .AddMeter("LangLab.Ai.Gateway")
+                    .AddMeter("LangLab.Ai.AgentFramework")
                     .AddMeter("LangLab.Privacy.Retention");
 
                 if (!string.IsNullOrWhiteSpace(otlpEndpoint))

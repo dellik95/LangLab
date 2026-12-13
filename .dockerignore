@@ -1,0 +1,30 @@
+# Git & IDE metadata
+.git
+.github
+.vs
+.vscode
+.idea
+*.user
+*.suo
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Build outputs & dependencies
+**/bin/
+**/obj/
+**/node_modules/
+src/frontend/langlab-web/dist/
+src/frontend/langlab-web/.angular/
+infrastructure/pulumi/node_modules/
+infrastructure/pulumi-docker/**/bin/
+infrastructure/pulumi-docker/**/obj/
+
+# Non-runtime docs, tests & media templates
+docs/
+tests/
+img-templates/
+**/*.md
+!README.md

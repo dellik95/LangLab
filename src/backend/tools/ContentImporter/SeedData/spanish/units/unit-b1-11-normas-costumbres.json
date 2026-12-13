@@ -1,0 +1,750 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 27,
+  "xpReward": 85,
+  "objectives": [
+    "Чітко виражати заборони, дозволи, обов’язки й рекомендації (está prohibido, se prohíbe, se permite, es obligatorio / recomendable + інфінітив)",
+    "Грамотно вживати особисті конструкції дозволу й примусу (dejar + inf. vs obligar a + inf.) і не плутати dejar + inf. із dejar de + inf.",
+    "Природно говорити про типові звички в теперішньому й минулому через дієслово soler + інфінітив (o → ue)",
+    "Уникати грубих узагальнень у дискусіях завдяки точним квантифікаторам (todo el mundo, la mayoría de la gente, muchos, pocos, casi nadie)",
+    "Аргументовано обговорювати міські й офісні правила співжиття (самокати, коворкінги, тиша, дрескод, міський простір)"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Заборони, дозволи й рекомендації: табличка vs жива мова",
+      "notes": [
+        "В іспанських містах — від трамвая в Сарагосі до парків і коворкінгів — правила говорять трьома різними голосами. Перший голос — офіційна табличка або закон: «Se prohíbe circular por la acera» (Забороняється їздити тротуаром), «Se permite acceder con perros pequeños», «Está prohibido fumar». Зверни увагу: якщо правило стосується ВСІХ загалом, після цих конструкцій завжди йде чистий ІНФІНІТИВ (без «que» і без Subjuntivo!).",
+        "Другий голос — повсякденна розмова з другом чи колегою: замість суворого «Se prohíbe» іспанці зазвичай кажуть м’якше й природніше «Aquí no se puede aparcar» (Тут не можна паркуватися) або «En esta sala se puede comer» (У цій кімнаті можна їсти).",
+        "Третій голос — ступінь суворості: між жорстким обов’язком («Es obligatorio llevar casco») і дружньою порадою («Es recomendable / conveniente reservar mesa») лежить величезна різниця. Запам’ятай також: якщо після «está prohibido» або «se prohíbe» йде іменник у множині, узгоджуй число («Están prohibidos los patinetes» / «Se prohíben las fotos con flash»), а з інфінітивом завжди ОДНИНА («Está prohibido hacer fotos»)."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Інфінітив = загальне правило для всіх!",
+        "body": "На рівні B1 це твій рятівний жилет: коли говориш про загальну норму без конкретної особи, став інфінітив! «Está prohibido aparcar aquí», «Es obligatorio validar el billete», «Es recomendable llegar diez minutos antes»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Функція",
+            "Конструкція + інфінітив",
+            "Приклад",
+            "Стиль"
+          ],
+          "rows": [
+            [
+              "Заборона",
+              "Está prohibido / Se prohíbe + inf.",
+              "Está prohibido circular en patinete por la acera.",
+              "Офіційний / чіткий"
+            ],
+            [
+              "Розмовна заборона",
+              "No se puede + inf.",
+              "En el tranvía no se puede comer ni beber.",
+              "Живий, повсякденний"
+            ],
+            [
+              "Дозвіл",
+              "Está permitido / Se permite / Se puede + inf.",
+              "En este coworking se permite traer mascotas.",
+              "Нейтральний / офіційний"
+            ],
+            [
+              "Обов’язок",
+              "Es obligatorio / Hay que + inf.",
+              "Es obligatorio usar el carril bici en el centro.",
+              "Суворий / практичний"
+            ],
+            [
+              "Порада",
+              "Es recomendable / aconsejable + inf.",
+              "Es recomendable apagar el móvil en la biblioteca.",
+              "Ввічливий / м’який"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En el centro histórico está prohibido circular en patinete por las zonas peatonales.",
+          "В історичному центрі заборонено їздити на електросамокаті пішохідними зонами.",
+          "ен ел се́нтро істо́ріко еста́ проібі́до сіркула́р ен патіне́те пор лас со́нас пеатона́лес",
+          "en el ˈθentɾo isˈtoɾiko esˈta pɾoiˈβiðo θiɾkuˈlaɾ em patiˈnete poɾ las ˈθonas peatonaˈles"
+        ],
+        [
+          "En nuestra oficina se permite llevar ropa informal todos los días.",
+          "У нашому офісі дозволяється носити повсякденний одяг щодня.",
+          "ен нуе́стра офісі́на се пермі́те льєба́р ро́па інформа́л то́дос лос ді́ас",
+          "en ˈnwestɾa ofiˈθina se peɾˈmite ʎeˈβaɾ ˈropa infoɾˈmal ˈtoðoz loz ˈðias"
+        ],
+        [
+          "A partir de las once de la noche no se puede hacer ruido en el edificio.",
+          "Після одинадцятої вечора в будинку не можна шуміти.",
+          "а парті́р де лас о́нсе де ла но́че но се пуе́де асе́р руі́до ен ел едіфі́сйо",
+          "a paɾˈtiɾ ðe las ˈonθe ðe la ˈnotʃe no se ˈpweðe aˈθeɾ ˈrwiðo en el eðiˈfiθjo"
+        ],
+        [
+          "Es obligatorio llevar casco y luces por la noche, aunque mucha gente lo olvida.",
+          "Обов’язково носити шолом і мати ліхтарики ввечері, хоча багато хто про це забуває.",
+          "ес обліґато́рйо льєба́р ка́ско і лу́сес пор ла но́че ау́нке му́ча хе́нте ло олбі́да",
+          "es oβliɣaˈtoɾjo ʎeˈβaɾ ˈkasko i ˈluθes poɾ la ˈnotʃe ˈauŋke ˈmutʃa ˈxente lo olˈβiða"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Хто кому дозволяє або змушує: dejar + inf. vs obligar a + inf.",
+      "notes": [
+        "А як сказати не про табличку, а про конкретне керівництво, університет чи сусідів, які НАМ щось дозволяють або змушують робити? Тут на сцену виходять дієслова з непрямим додатком (me, te, le, nos, os, les): «dejar + інфінітив» (дозволяти) та «obligar a + інфінітив» (змушувати).",
+        "Зверни увагу на крихітну, але критичну різницю в прийменниках! «Dejar» і «permitir» НЕ мають прийменника перед інфінітивом: «En mi empresa nos dejan teletrabajar dos días» (У моїй компанії нам дозволяють працювати віддалено два дні). Натомість «obligar» ЗАВЖДИ вимагає прийменника «a»: «Nos obligan a fichar al entrar» (Нас змушують відмічатися на вході).",
+        "І пильнуй, щоб не переплутати двох «братів» із Unit 7 та Unit 11: «dejar DE + інфінітив» означає «перестати щось робити» («Dejé de fumar»), а «dejar + інфінітив» (без прийменника, із me/te/nos...) означає «дозволяти комусь щось робити» («No me dejan fumar en el balcón»)!"
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Пастка прийменника: dejar + inf. vs dejar de + inf.",
+        "body": "Порівняй два речення, де один прийменник перевертає сенс: «Mi jefe no nos deja salir antes» (Мій керівник не дозволяє нам виходити раніше) vs «Mi jefe dejó de venir los viernes» (Мій керівник перестав приходити по п’ятницях)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Прийменник",
+            "Значення",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "(nos) dejan + inf.",
+              "БЕЗ прийменника",
+              "дозволяти (живе, часте)",
+              "Nos dejan elegir el horario de entrada."
+            ],
+            [
+              "(nos) permiten + inf.",
+              "БЕЗ прийменника",
+              "дозволяти (трохи формальніше)",
+              "La normativa nos permite aparcar gratis."
+            ],
+            [
+              "(nos) obligan a + inf.",
+              "обов’язково «a»!",
+              "змушувати, зобов’язувати",
+              "Les obligan a llevar uniforme en tienda."
+            ],
+            [
+              "(nos) prohíben + inf.",
+              "БЕЗ прийменника",
+              "забороняти комусь",
+              "Nos prohíben usar el móvil en clase."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En mi nueva empresa en Zaragoza nos dejan teletrabajar los lunes y los viernes.",
+          "У моїй новій компанії в Сарагосі нам дозволяють працювати віддалено в понеділок і п’ятницю.",
+          "ен мі нуе́ба емпре́са ен сараґо́са нос де́хан телетрабаха́р лос лу́нес і лос бйе́рнес",
+          "em mi ˈnweβa emˈpɾesa en θaɾaˈɣoθa noz ˈðexan teletɾaβaˈxaɾ loz ˈlunes i loz ˈβjeɾnes"
+        ],
+        [
+          "En algunos bancos todavía obligan a los empleados a llevar corbata.",
+          "У деяких банках досі змушують працівників носити краватку.",
+          "ен алґу́нос ба́нкос тодабі́а облі́ґан а лос емплеа́дос а льєба́р корба́та",
+          "en alˈɣunoz ˈβaŋkos toðaˈβia oˈβliɣan a los empleˈaðos a ʎeˈβaɾ koɾˈβata"
+        ],
+        [
+          "El casero no nos deja colgar cuadros haciendo agujeros en la pared.",
+          "Власник квартири не дозволяє нам вішати картини, роблячи дірки у стіні.",
+          "ел касе́ро но нос де́ха колґа́р куа́дрос асйе́ндо аґухе́рос ен ла паре́д",
+          "el kaˈseɾo no noz ˈðexa kolˈɣaɾ ˈkwaðɾos aˈθjendo aɣuˈxeɾos en la paˈɾeð"
+        ],
+        [
+          "La ley obliga a las empresas a registrar la jornada laboral cada día.",
+          "Закон зобов’язує компанії щодня фіксувати робочий час.",
+          "ла ле́й облі́ґа а лас емпре́сас а рехістра́р ла хорна́да лабора́л ка́да ді́а",
+          "la ˈlej oˈβliɣa a las emˈpɾesas a rexisˈtɾaɾ la xoɾˈnaða laβoˈɾal ˈkaða ˈðia"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Дієслово звичок soler + інфінітив: «зазвичай» по-іспанськи",
+      "notes": [
+        "Замість того щоб у кожному реченні казати довге «normalmente», носії іспанської використовують елегантне дієслово-перифразу «soler + інфінітив» (мати звичку щось робити / зазвичай робити). Воно має чергування o → ue в Presente: suelo, sueles, suele, solemos, soléis, suelen.",
+        "У минулому «soler» працює в Imperfecto («solía, solías, solía, solíamos, solíais, solían») і звучить неймовірно тепло, коли порівнюєш старі й нові порядки: «Antes la gente solía fumar dentro de los bares; hoy está totalmente prohibido».",
+        "Цікава особливість «soler»: це так зване дефективне дієслово — воно вживається ТІЛЬКИ в Presente та Imperfecto (рідше в Presente de Subjuntivo)! Оскільки воно описує регулярну звичку, його НЕ ставлять у Pretérito Indefinido, Futuro чи наказовий спосіб — і не додають до нього «normalmente» чи «siempre», бо це масло масляне!"
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Сховай «normalmente» в кишеню, коли вживаєш «soler»!",
+        "body": "Кажи просто «En Zaragoza solemos cenar sobre las nueve y media» (а не «*Normalmente solemos cenar...»). Значення «зазвичай» уже вшите всередині «solemos»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Presente (зазвичай)",
+            "Imperfecto (раніше зазвичай)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "yo",
+              "suelo",
+              "solía",
+              "Suelo ir en tranvía al trabajo."
+            ],
+            [
+              "tú",
+              "sueles",
+              "solías",
+              "¿Dónde sueles comer entre semana?"
+            ],
+            [
+              "él / ella / usted",
+              "suele",
+              "solía",
+              "Aquí la gente suele respetar el semáforo."
+            ],
+            [
+              "nosotros/as",
+              "solemos",
+              "solíamos",
+              "Los viernes solemos salir de tapas por El Tubo."
+            ],
+            [
+              "vosotros/as",
+              "soléis",
+              "solíais",
+              "¿Soléis desconectar el correo en vacaciones?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "suelen",
+              "solían",
+              "Antes solían cerrar todas las tiendas al mediodía."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Los vecinos de este bloque suelen respetar mucho las horas de descanso.",
+          "Мешканці цього під’їзду зазвичай дуже поважають години тиші.",
+          "лос бесі́нос де е́сте бло́ке суе́лен респета́р му́чо лас о́рас де деска́нсо",
+          "loz βeˈθinoz ðe ˈeste ˈβloke ˈswelen respeˈtaɾ ˈmutʃo las ˈoɾaz ðe ðesˈkanso"
+        ],
+        [
+          "Antes solía trabajar diez horas seguidas, pero ahora pongo límites claros.",
+          "Раніше я зазвичай працював по десять годин поспіль, але тепер ставлю чіткі межі.",
+          "а́нтес солі́а трабаха́р дйес о́рас сеґі́дас пе́ро ао́ра по́нґо лі́мітес кла́рос",
+          "ˈantes soˈlia tɾaβaˈxaɾ ðjeθ ˈoɾas seˈɣiðas ˈpeɾo aˈoɾa ˈpoŋɡo ˈlimites ˈklaɾos"
+        ],
+        [
+          "En mi ciudad se suele reciclar el vidrio y el papel en contenedores de colores.",
+          "У моєму місті зазвичай сортують скло й папір у різнокольорові контейнери.",
+          "ен мі сйуда́д се суе́ле ресікла́р ел бі́дрйо і ел папе́л ен контенедо́рес де коло́рес",
+          "em mi θjuˈðað se ˈswele reθiˈklaɾ el ˈβiðɾjo i el paˈpel eŋ konteneˈðoɾez ðe koˈloɾes"
+        ],
+        [
+          "¿A qué hora soléis hacer la pausa del café en vuestra oficina?",
+          "О котрій годині ви зазвичай робите перерву на каву у вашому офісі?",
+          "а ке о́ра соле́йс асе́р ла па́уса дел кафе́ ен буе́стра офісі́на",
+          "a ke ˈoɾa soˈlejs aˈθeɾ la ˈpausa ðel kaˈfe em ˈbwestɾa ofiˈθina"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Шкала точності: квантифікатори від «todo el mundo» до «casi nadie»",
+      "notes": [
+        "У дискусіях про правила міста, звички суспільства чи офісну культуру категоричне «Усі так роблять» або «Ніхто цього не дотримується» звучить поверхово. На рівні B1 ти можеш дозувати узагальнення з хірургічною точністю за допомогою шкали квантифікаторів: від 100% («todo el mundo») через «la mayoría de la gente» і «muchos / bastantes» до «pocos» і «casi nadie / nadie».",
+        "Головна граматична пастка всієї шкали — узгодження дієслова! Запам’ятай: «todo el mundo», «la mayoría de la gente», «casi todo el mundo» та «(casi) nadie» — граматично ОДНИНА! Отже, кажемо «Todo el mundo sabe esa norma» (а не *saben) і «La mayoría de la gente prefiere el teletrabajo» (а не *prefieren). А ось якщо після «la mayoría de» йде іменник у множині («la mayoría de los jóvenes»), тоді сміливо ставимо множину: «La mayoría de los ciclistas respetan el semáforo»."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "За ранковою кавою на терасі іспанці залюбки сперечаються про нові міські правила, самокати й робочий графік.",
+        "altText": "Друзі спілкуються за столиком у затишній іспанській кав’ярні"
+      },
+      "callout": {
+        "tone": "warning",
+        "title": "Подвійне заперечення з nadie та casi nadie!",
+        "body": "Якщо «nadie» або «casi nadie» стоїть ПЕРЕД дієсловом — «no» не потрібне: «Casi nadie lleva corbata hoy». Якщо ПІСЛЯ дієслова — «no» обов’язкове: «Aquí no lleva corbata casi nadie»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Частка",
+            "Квантифікатор",
+            "Число дієслова",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "~100%",
+              "Todo el mundo / Casi todo el mundo",
+              "ОДНИНА!",
+              "Todo el mundo conoce la plaza del Pilar."
+            ],
+            [
+              "~70–80%",
+              "La mayoría de la gente",
+              "ОДНИНА!",
+              "La mayoría de la gente cumple las normas."
+            ],
+            [
+              "~70–80%",
+              "La mayoría de los / las + іменник",
+              "МНОЖИНА",
+              "La mayoría de los empleados prefieren horario flexible."
+            ],
+            [
+              "~40–60%",
+              "Mucha gente / Muchos / Bastantes",
+              "Одн. / Множ.",
+              "Bastantes vecinos se quejan del ruido nocturno."
+            ],
+            [
+              "~10–20%",
+              "Algunos / Pocos / Poca gente",
+              "Множ. / Одн.",
+              "Poca gente lee las ordenanzas municipales."
+            ],
+            [
+              "~0–5%",
+              "Casi nadie / Nadie",
+              "ОДНИНА!",
+              "Casi nadie viene a la oficina en agosto."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Todo el mundo opina que hacen falta más carriles bici en la ciudad.",
+          "Усі вважають, що в місті бракує велодоріжок.",
+          "то́до ел му́ндо опі́на ке а́сен фа́лта мас каррі́лес бі́сі ен ла сйуда́д",
+          "ˈtoðo el ˈmundo oˈpina ke ˈaθen ˈfalta mas kaˈriles ˈβiθi en la θjuˈðað"
+        ],
+        [
+          "La mayoría de la gente prefiere un horario flexible antes que una oficina lujosa.",
+          "Більшість людей обирає гнучкий графік замість розкішного офісу.",
+          "ла майорі́а де ла хе́нте префйе́ре ун ора́рйо флексі́бле а́нтес ке у́на офісі́на лухо́са",
+          "la maʝoˈɾia ðe la ˈxente pɾeˈfjeɾe un oˈɾaɾjo flekˈsiβle ˈantes ke ˈuna ofiˈθina luˈxosa"
+        ],
+        [
+          "En nuestra empresa casi nadie contesta mensajes de trabajo después de las siete.",
+          "У нашій компанії майже ніхто не відповідає на робочі повідомлення після сьомої.",
+          "ен нуе́стра емпре́са ка́сі на́дйе конте́ста менса́хес де траба́хо деспуе́с де лас сйе́те",
+          "en ˈnwestɾa emˈpɾesa ˈkasi ˈnaðje konˈtesta menˈsaxes ðe tɾaˈβaxo ðesˈpwes ðe las ˈsjete"
+        ],
+        [
+          "Algunos ayuntamientos prohíben los patinetes en el metro, mientras que otros los permiten.",
+          "Деякі мерії забороняють самокати в метро, тоді як інші їх дозволяють.",
+          "алґу́нос айунтамйе́нтос проі́бен лос патіне́тес ен ел ме́тро мйе́нтрас ке о́трос лос пермі́тен",
+          "alˈɣunos aʝuntaˈmjentos pɾoˈiβen los patiˈnetes en el ˈmetɾo ˈmjentɾas ke ˈotɾoz los peɾˈmiten"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Місто і робота: словник правил співжиття та здорового глузду",
+      "notes": [
+        "Сьогодні в Сарагосі, Мадриді чи Валенсії найгарячіші суперечки на каві стосуються «la convivencia» (комфортного співжиття в місті): де мають їздити електросамокати (*el patinete eléctrico*), які штрафи (*la multa*) загрожують за порушення міських правил (*la normativa municipal*), як поважати відпочинок сусідів (*respetar el descanso vecinal*) і чи діє право на «цифровий відпочинок» (*el derecho a la desconexión digital* — в Іспанії це офіційно закріплено законом!).",
+        "Культурний парадокс, зафіксований у гаслі «Prohibido prohibir»: іспанці водночас люблять чіткі права в місті й не терплять абсурдних, занадто жорстких заборон, тому часто апелюють до «el sentido común» (здорового глузду) — мовляв, менше табличок, більше взаємної поваги!"
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Право на «desconexión digital» в Іспанії",
+        "body": "В Іспанії законодавчо визнано право працівників не відповідати на робочі дзвінки та месенджери поза робочим часом і у відпустці. А в самій Сарагосі діє одна з найзручніших систем сучасного трамвая й пішохідних зон навколо площі Пілар (Plaza del Pilar)."
+      },
+      "examples": [
+        [
+          "Si aparcas el patinete en medio de la acera, te pueden poner una multa.",
+          "Якщо припаркуєш самокат посеред тротуару, тобі можуть виписати штраф.",
+          "сі апа́ркас ел патіне́те ен ме́дйо де ла асе́ра те пуе́ден поне́р у́на му́лта",
+          "si aˈpaɾkas el patiˈnete em ˈmeðjo ðe la aˈθeɾa te ˈpweðem poˈneɾ ˈuna ˈmulta"
+        ],
+        [
+          "Más que nuevas prohibiciones, lo que hace falta es un poco de sentido común.",
+          "Більше ніж нових заборон, нам бракує трохи здорового глузду.",
+          "мас ке нуе́бас проібісйо́нес ло ке а́се фа́лта ес ун по́ко де сенті́до кому́н",
+          "mas ke ˈnweβas pɾoiβiˈθjones lo ke ˈaθe ˈfalta es um ˈpoko ðe senˈtiðo koˈmun"
+        ],
+        [
+          "La normativa municipal regula el horario de las terrazas para proteger el descanso vecinal.",
+          "Міські правила регулюють графік терас, щоб захистити відпочинок сусідів.",
+          "ла норматі́ба мунісіпа́л реґу́ла ел ора́рйо де лас терра́сас па́ра протехе́р ел деска́нсо бесіна́л",
+          "la noɾmaˈtiβa muniθiˈpal reˈɣula el oˈɾaɾjo ðe las teˈraθas ˈpaɾa pɾoteˈxeɾ el desˈkanso βeθiˈnal"
+        ],
+        [
+          "Aquí el código de vestimenta es muy relajado: nadie te obliga a llevar traje.",
+          "Тут дрескод дуже розслаблений: ніхто не змушує тебе носити костюм.",
+          "акі́ ел ко́діґо де бестіме́нта ес му́й релаха́до на́дйе те облі́ґа а льєба́р тра́хе",
+          "aˈki el ˈkoðiɣo ðe βestiˈmenta ez ˈmuj relaˈxaðo ˈnaðje te oˈβliɣa a ʎeˈβaɾ ˈtɾaxe"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: кава біля площі Пілар і дебати про правила в Сарагосі",
+      "notes": [
+        "Олексій щойно вийшов на нову роботу в Сарагосі й обговорює за кавою з колегою Беатріс міські правила для самокатів, офісний дрескод і тишу в сусідньому будинку. Лови soler, dejar/obligar a і точні квантифікатори!"
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "El Tubo і Plaza del Pilar у Сарагосі",
+        "body": "Площа Пілар (Plaza del Pilar) — одна з найбільших пішохідних площ Європи, а за п’ять хвилин пішки ховається El Tubo — вузенький лабіринт легендарних тапас-барів, де місцеві зазвичай збираються після роботи."
+      },
+      "dialogue": [
+        {
+          "speaker": "Oleksii",
+          "target": "Beatriz, ¡menudo susto! Casi me choco con un patinete al cruzar la plaza del Pilar. ¿Aquí se permite ir en patinete por la acera?",
+          "translation": "Беатріс, оце так переляк! Я мало не зіткнувся із самокатом, коли переходив площу Пілар. Тут дозволено їздити самокатом тротуаром?",
+          "note": "¡menudo susto! = оце так переляк!; se permite + inf. = дозволяється"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Qué va, está terminantemente prohibido circular por las aceras y zonas peatonales. Es obligatorio usar el carril bici o la calzada.",
+          "translation": "Та де там, категорично заборонено їздити тротуарами й пішохідними зонами. Обов’язково користуватися велодоріжкою або проїжджою частиною.",
+          "note": "terminantemente prohibido = категорично заборонено; es obligatorio + inf."
+        },
+        {
+          "speaker": "Oleksii",
+          "target": "Pues parece que poca gente lee la normativa, porque hoy ya he visto tres.",
+          "translation": "То, схоже, мало хто читає правила, бо сьогодні я вже бачив трьох.",
+          "note": "poca gente + дієслово в однині (lee)"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Bueno, tampoco exageres: la mayoría de la gente respeta las normas, pero siempre hay cuatro despistados. Eso sí, ahora ponen multas bastante serias.",
+          "translation": "Ну не перебільшуй: більшість людей дотримується правил, але завжди знайдуться кілька неуважних. Проте зараз виписують досить серйозні штрафи.",
+          "note": "la mayoría de la gente + однина (respeta); cuatro despistados = жменька неуважних (ідіоматичне «cuatro»)"
+        },
+        {
+          "speaker": "Oleksii",
+          "target": "Menos mal. Oye, cambiando de tema, mañana es mi primer día presencial en la oficina: ¿me obligan a llevar camisa o el ambiente es relajado?",
+          "translation": "Добре, що хоч так. Слухай, змінюючи тему, завтра мій перший день в офісі наживо: мене змусять носити сорочку чи атмосфера розслаблена?",
+          "note": "obligar a + inf. (з прийменником «a»!); presencial = очний / в офісі"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Tranquilo, casi nadie viene con camisa ni traje. Aquí nos dejan vestir como queramos, mientras sea cómodo y presentable.",
+          "translation": "Спокійно, майже ніхто не приходить у сорочці чи костюмі. Тут нам дозволяють одягатися як хочемо, аби було зручно й охайно.",
+          "note": "casi nadie + однина (viene); nos dejan + inf. (БЕЗ прийменника!)"
+        },
+        {
+          "speaker": "Oleksii",
+          "target": "¡Genial! ¿Y a qué hora soléis salir a tomar café o a comer?",
+          "translation": "Супер! А о котрій годині ви зазвичай виходите на каву чи обідати?",
+          "note": "soléis + inf. = зазвичай робите"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Solemos hacer una pausa rápida a las once, y los viernes todo el mundo termina a las tres y nos vamos de tapas por El Tubo.",
+          "translation": "Ми зазвичай робимо коротку перерву об одинадцятій, а по п’ятницях усі закінчують о третій, і ми йдемо на тапас в Ель-Тубо.",
+          "note": "todo el mundo + однина (termina); jornada intensiva по п’ятницях — улюблена традиція іспанських офісів!"
+        },
+        {
+          "speaker": "Oleksii",
+          "target": "Esa es una norma que sí pienso cumplir al cien por cien. ¡Cuenta conmigo el viernes!",
+          "translation": "Ось це правило я точно збираюся виконувати на сто відсотків. Розраховуй на мене в п’ятницю!",
+          "note": "cumplir una norma = дотримуватися правила; ¡cuenta conmigo! = розраховуй на мене!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "está prohibido",
+      "se prohíbe",
+      "se permite",
+      "no se puede",
+      "es obligatorio",
+      "es recomendable",
+      "dejar + inf.",
+      "obligar a + inf.",
+      "soler + inf.",
+      "todo el mundo",
+      "la mayoría de la gente",
+      "casi nadie",
+      "la multa",
+      "el carril bici",
+      "el sentido común",
+      "cumplir las normas"
+    ],
+    "gaps": [
+      {
+        "prompt": "Está ___ aparcar bicicletas en la entrada del portal. (заборонено)",
+        "solution": "prohibido"
+      },
+      {
+        "prompt": "En esta empresa nos ___ teletrabajar tres días a la semana. (dejar — Presente, ellos)",
+        "solution": "dejan"
+      },
+      {
+        "prompt": "En mi antiguo trabajo me obligaban ___ llevar corbata todos los días. (прийменник)",
+        "solution": "a"
+      },
+      {
+        "prompt": "Los domingos ___ desayunar churros con mi familia. (soler — Presente, yo)",
+        "solution": "suelo"
+      },
+      {
+        "prompt": "Antes la gente ___ fumar en los restaurantes, pero ya no. (soler — Imperfecto)",
+        "solution": "solía"
+      },
+      {
+        "prompt": "Todo el mundo ___ que hacen falta más parques en el barrio. (opinar — Presente)",
+        "solution": "opina"
+      },
+      {
+        "prompt": "La mayoría de la gente ___ el transporte público para ir al centro. (usar — Presente)",
+        "solution": "usa"
+      },
+      {
+        "prompt": "En agosto casi ___ trabaja por la tarde en esta oficina. (ніхто)",
+        "solution": "nadie"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Тут заборонено їздити на самокаті тротуаром.",
+        "solution": "Aquí está prohibido circular en patinete por la acera."
+      },
+      {
+        "prompt": "У нашому офісі нам дозволяють приходити в джинсах.",
+        "solution": "En nuestra oficina nos dejan venir en vaqueros."
+      },
+      {
+        "prompt": "У цьому музеї не можна фотографувати зі спалахом.",
+        "solution": "En este museo no se puede hacer fotos con flash."
+      },
+      {
+        "prompt": "Обов’язково носити шолом на велодоріжці.",
+        "solution": "Es obligatorio llevar casco en el carril bici."
+      },
+      {
+        "prompt": "По п’ятницях ми зазвичай закінчуємо роботу о третій.",
+        "solution": "Los viernes solemos terminar de trabajar a las tres."
+      },
+      {
+        "prompt": "Усі знають, що вночі не можна шуміти.",
+        "solution": "Todo el mundo sabe que por la noche no se puede hacer ruido."
+      },
+      {
+        "prompt": "Більшість людей віддає перевагу гнучкому графіку.",
+        "solution": "La mayoría de la gente prefiere un horario flexible."
+      },
+      {
+        "prompt": "У цій компанії майже ніхто не носить костюм.",
+        "solution": "En esta empresa casi nadie lleva traje."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Правила, дозволи, звички та квантифікатори",
+      "items": [
+        {
+          "term": "Está prohibido / Se prohíbe + inf.",
+          "meaning": "заборонено / забороняється (загальне правило)"
+        },
+        {
+          "term": "Está permitido / Se permite / Se puede + inf.",
+          "meaning": "дозволено / можна (для всіх)"
+        },
+        {
+          "term": "Es obligatorio / recomendable + inf.",
+          "meaning": "обов’язково / рекомендовано"
+        },
+        {
+          "term": "dejar / permitir + inf. (БЕЗ «a»)",
+          "meaning": "дозволяти комусь (Nos dejan teletrabajar)"
+        },
+        {
+          "term": "obligar a + inf. (З «a»!)",
+          "meaning": "змушувати когось (Nos obligan a fichar)"
+        },
+        {
+          "term": "dejar + inf. vs dejar de + inf.",
+          "meaning": "дозволяти робити vs перестати робити"
+        },
+        {
+          "term": "soler + inf. (suelo, sueles, suele / solía)",
+          "meaning": "зазвичай робити (без зайвого «normalmente»!)"
+        },
+        {
+          "term": "Todo el mundo + ОДНИНА",
+          "meaning": "усі (Todo el mundo sabe / piensa)"
+        },
+        {
+          "term": "La mayoría de la gente + ОДНИНА",
+          "meaning": "більшість людей (La mayoría de la gente prefiere)"
+        },
+        {
+          "term": "La mayoría de los + іменник + МНОЖИНА",
+          "meaning": "більшість [когось] (La mayoría de los vecinos respetan)"
+        },
+        {
+          "term": "Casi nadie / Nadie + ОДНИНА",
+          "meaning": "майже ніхто / ніхто (Casi nadie lleva traje)"
+        }
+      ]
+    },
+    {
+      "title": "Словник співжиття в місті й офісі",
+      "items": [
+        {
+          "term": "la convivencia / la normativa municipal",
+          "meaning": "співжиття / міські правила"
+        },
+        {
+          "term": "el patinete eléctrico / el carril bici",
+          "meaning": "електросамокат / велодоріжка"
+        },
+        {
+          "term": "poner una multa / cumplir las normas",
+          "meaning": "виписати штраф / дотримуватися правил"
+        },
+        {
+          "term": "respetar el descanso vecinal",
+          "meaning": "поважати тишу й відпочинок сусідів"
+        },
+        {
+          "term": "el código de vestimenta / el teletrabajo",
+          "meaning": "дрескод / віддалена робота"
+        },
+        {
+          "term": "el sentido común / la desconexión digital",
+          "meaning": "здоровий глузд / право на цифровий відпочинок"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери граматично правильне речення з «todo el mundo»:",
+      "options": [
+        "Todo el mundo respetan el semáforo aquí.",
+        "Todo el mundo respeta el semáforo aquí.",
+        "Todos el mundo respetan el semáforo aquí.",
+        "Todo el mundo respetar el semáforo aquí."
+      ],
+      "answer": 1,
+      "why": "«Todo el mundo» завжди узгоджується з дієсловом у 3-й особі ОДНИНИ: respeta."
+    },
+    {
+      "prompt": "У якому реченні правильно вжито прийменники після «dejar» і «obligar»?",
+      "options": [
+        "Nos dejan a teletrabajar, pero nos obligan fichar.",
+        "Nos dejan de teletrabajar, pero nos obligan a fichar.",
+        "Nos dejan teletrabajar, pero nos obligan a fichar.",
+        "Nos dejan teletrabajar, pero nos obligan fichar."
+      ],
+      "answer": 2,
+      "why": "«Dejar» у значенні «дозволяти» вживається без прийменника (dejan teletrabajar), а «obligar» завжди вимагає «a» (obligan a fichar)."
+    },
+    {
+      "prompt": "Обери правильний варіант із дієсловом «soler»:",
+      "options": [
+        "En verano solemos cenar en la terraza.",
+        "Mañana soleré ir al gimnasio temprano.",
+        "Ayer solí comer en El Tubo.",
+        "Normalmente suelo siempre cenar a las diez."
+      ],
+      "answer": 0,
+      "why": "«Soler» описує регулярні звички лише в Presente та Imperfecto (не в Futuro чи Indefinido) і не потребує дублювання словами «normalmente/siempre»."
+    },
+    {
+      "prompt": "Як правильно узгодити дієслово в реченні «La mayoría de la gente ___ que el ruido nocturno es un problema»?",
+      "options": [
+        "creen",
+        "creer",
+        "creemos",
+        "cree"
+      ],
+      "answer": 3,
+      "why": "Іменник «la gente» стоїть в однині, тому «la mayoría de la gente» вимагає дієслова в ОДНИНІ: cree."
+    },
+    {
+      "prompt": "Знайди правильне речення із заперечним квантифікатором «casi nadie»:",
+      "options": [
+        "Casi nadie no viene a la oficina los viernes por la tarde.",
+        "Casi nadie viene a la oficina los viernes por la tarde.",
+        "Casi nadie vienen a la oficina los viernes por la tarde.",
+        "Aquí viene casi nadie los viernes por la tarde."
+      ],
+      "answer": 1,
+      "why": "Коли «casi nadie» стоїть перед дієсловом, «no» не ставиться, а дієслово вживається в 3-й особі однини: viene."
+    },
+    {
+      "prompt": "У чому різниця між «Mi jefe no nos deja fumar aquí» та «Mi jefe dejó de fumar»?",
+      "options": [
+        "Перше — керівник забороняє нам курити тут; друге — керівник сам кинув курити.",
+        "Обидва означають, що керівник кинув курити.",
+        "Перше стосується минулого, а друге — майбутнього.",
+        "Друге означає, що керівник дозволяє курити лише в п’ятницю."
+      ],
+      "answer": 0,
+      "why": "«Dejar + inf.» (без «de») = дозволяти комусь; «dejar de + inf.» = перестати/кинути робити щось."
+    },
+    {
+      "prompt": "Ти хочеш написати ввічливу табличку для коворкінгу, що користуватися навушниками під час дзвінків — обов’язково. Обери найкращий варіант:",
+      "options": [
+        "Es obligatorio usas auriculares en las llamadas.",
+        "Se prohíbe usar auriculares en las llamadas.",
+        "Es obligatorio usar auriculares durante las llamadas.",
+        "Es recomendable no usar auriculares nunca."
+      ],
+      "answer": 2,
+      "why": "Для загального правила без конкретної особи після «es obligatorio» ставимо інфінітив: Es obligatorio usar."
+    },
+    {
+      "prompt": "Обери речення з правильним узгодженням для «la mayoría de los + іменник у множині»:",
+      "options": [
+        "La mayoría de los vecinos prefiere el silencio.",
+        "La mayoría de los vecinos prefieren las zonas peatonales.",
+        "La mayoría de la vecinos prefieren el tranvía.",
+        "La mayoría de los vecino respetan el horario."
+      ],
+      "answer": 1,
+      "why": "Коли після «la mayoría de» йде іменник у множині («los vecinos»), дієслово природно ставиться в множині: prefieren."
+    },
+    {
+      "prompt": "Що означає вираз «el derecho a la desconexión digital» в Іспанії?",
+      "options": [
+        "Заборона користуватися інтернетом у метро.",
+        "Обов’язок вимикати Wi-Fi у кав’ярнях.",
+        "Штраф за користування телефоном на велосипеді.",
+        "Право працівників не відповідати на робочі повідомлення в неробочий час."
+      ],
+      "answer": 3,
+      "why": "В Іспанії це закріплене законом право відпочивати без робочих листів і дзвінків після завершення робочого дня."
+    },
+    {
+      "prompt": "Як передати «Раніше в Іспанії майже всі магазини зачинялися на обідню перерву»?",
+      "options": [
+        "Antes en España casi todas las tiendas solían cerrar al mediodía.",
+        "Antes en España casi todas las tiendas solieron cerrar al mediodía.",
+        "Antes en España casi todas las tiendas suelen cerrar al mediodía.",
+        "Antes en España casi nadie solía cerrar al mediodía."
+      ],
+      "answer": 0,
+      "why": "Регулярна звичка в минулому передається через soler в Imperfecto: solían cerrar."
+    }
+  ],
+  "mission": {
+    "title": "Маніфест ідеального коворкінгу або району: «Prohibido prohibir»",
+    "prompt": "Уяви, що ти відкриваєш сучасний коворкінг у Сарагосі або пропонуєш статут співжиття для свого житлового комплексу. Напиши «Decálogo de convivencia» (8–10 речень): 3 чіткі правила (що заборонено, що дозволено, що рекомендовано), короткий коментар про те, що в нас дозволяють/не змушують робити, і 3 спостереження про те, як люди зазвичай поводяться сьогодні.",
+    "criteria": [
+      "Вжито щонайменше 3 різні конструкції норм (está prohibido / se permite / es obligatorio / es recomendable + inf. та dejar / obligar a + inf.).",
+      "Використано дієслово soler + інфінітив (у Presente або Imperfecto) без зайвого «normalmente».",
+      "Застосовано мінімум 3 різні квантифікатори з правильним узгодженням числа (todo el mundo, la mayoría de la gente, muchos, pocos або casi nadie)."
+    ]
+  }
+}

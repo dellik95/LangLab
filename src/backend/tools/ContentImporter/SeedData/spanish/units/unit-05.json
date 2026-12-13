@@ -1,59 +1,230 @@
 {
   "number": 5,
   "place": "Córdoba, España",
-  "image": "cities/cordoba.webp",
+  "heroImage": "/images/cities/cordoba.webp",
   "title": "Зовнішність, характер і моя родина",
-  "intro": "Опиши людину на сімейній світлині та поясни, кому вона доводиться родичем. Узгодь прикметники й присвійні форми.",
+  "intro": "Роздивляйся сімейні світлини за вечерею в квітучому патіо Кордови: представ своїх родичів, намалюй яскравий портрет людини та подружися з присвійними формами.",
+  "estimatedMinutes": 24,
+  "xpReward": 70,
+  "objectives": [
+    "Називати членів родини та розуміти збірну чоловічу множину (mis padres, mis hermanos, mis abuelos)",
+    "Описувати зовнішність і характер, правильно розподіляючи дієслова ser, tener і llevar",
+    "Ставити прикметники після іменника та узгоджувати їх за родом і числом",
+    "Упевнено вживати короткі присвійні (mi, tu, su, nuestro, vuestro) та уточнювати su через конструкцію з de",
+    "Використовувати наголошені присвійні форми (mío, tuyo, suyo, nuestro) у відповідях на «Чиє це?»"
+  ],
   "blocks": [
     {
-      "title": "Хто є хто у родині?",
+      "kind": "vocabulary",
+      "title": "Хто є хто за сімейним столом у Кордові?",
       "notes": [
-        "Іменники для родичів вивчай парами. Множина чоловічого роду може називати змішану групу. Так, padres часто означає обох батьків."
+        "Іспанські слова для родичів найзручніше запам'ятовувати парами: el padre / la madre (тато / мама), el hermano / la hermana (брат / сестра), el abuelo / la abuela (дідусь / бабуся), el hijo / la hija (син / донька), el tío / la tía (дядько / тітка), el primo / la prima (двоюрідний брат / сестра).",
+        "А тепер важлива «суперсила» іспанської множини: якщо в групі є хоча б один чоловік (або хлопчик), множина ЧОЛОВІЧОГО роду автоматично об'єднує обох! Тому «mis padres» — це «мої батьки» (мама й тато), «mis abuelos» — «дідусь і бабуся», «mis hermanos» — «брати й сестри», а «mis tíos» — «дядько й тітка».",
+        "Зверни увагу на живий регістр: коли розповідаєш про родину іншим, зазвичай кажуть «mi padre / mi madre», а звертаючись до них напряму (або дуже тепло в розмові з друзями) — «papá» і «mamá» (з тильдою на останньому складі, і без артикля!)."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанські недільні обіди та два прізвища!",
+        "body": "В Іспанії родинні зв'язки настільки важливі, що кожна людина офіційно носить ДВА прізвища (dos apellidos) — перше від одного з батьків і друге від іншого! А після одруження жінки в Іспанії традиційно залишають свої дівочі прізвища."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Чоловік (ч.р.)",
+            "Жінка (ж.р.)",
+            "Збірна множина",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "el padre (papá)",
+              "la madre (mamá)",
+              "los padres",
+              "тато / мама / батьки"
+            ],
+            [
+              "el hermano",
+              "la hermana",
+              "los hermanos",
+              "брат / сестра / брати й сестри"
+            ],
+            [
+              "el abuelo",
+              "la abuela",
+              "los abuelos",
+              "дідусь / бабуся / дідусь і бабуся"
+            ],
+            [
+              "el hijo",
+              "la hija",
+              "los hijos",
+              "син / донька / діти"
+            ],
+            [
+              "el tío",
+              "la tía",
+              "los tíos",
+              "дядько / тітка / дядько й тітка"
+            ],
+            [
+              "el primo",
+              "la prima",
+              "los primos",
+              "двоюрідний брат / сестра / кузени"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
       ],
       "examples": [
         [
-          "mi madre y mi padre",
-          "моя мама і мій тато",
-          "мі ма́дре і мі па́дре",
-          "mi ˈmadɾe i mi ˈpadɾe"
+          "Mis padres viven en una casa con patio en Córdoba.",
+          "Мої батьки живуть у будинку з внутрішнім двориком у Кордові.",
+          "міс па́дрес бі́бен ен у́на ка́са кон па́тйо ен ко́рдоба",
+          "mis ˈpaðɾez ˈβiβen en ˈuna ˈkasa kom ˈpatjo eŋ ˈkoɾðoβa"
         ],
         [
-          "mis padres",
-          "мої батьки",
-          "міс па́дрес",
-          "mis ˈpadɾes"
+          "Tengo un hermano mayor y una hermana menor.",
+          "У мене є старший брат і молодша сестра.",
+          "те́нґо ун ерма́но майо́р і у́на ерма́на мено́р",
+          "ˈteŋɡo un eɾˈmano maˈʝoɾ i ˈuna eɾˈmana meˈnoɾ"
         ],
         [
-          "mi hermana y mi hermano",
-          "моя сестра і мій брат",
-          "мі ерма́на і мі ерма́но",
-          "mi eɾˈmana i mi eɾˈmano"
+          "Los domingos comemos todos en casa de mis abuelos.",
+          "Щонеділі ми всі обідаємо вдома у моїх бабусі й дідуся.",
+          "лос домі́нґос коме́мос то́дос ен ка́са де міс абуе́лос",
+          "loz ðoˈmiŋɡos koˈmemos ˈtoðos eŋ ˈkasa ðe mis aˈβwelos"
         ],
         [
-          "mis abuelos",
-          "мої бабуся й дідусь або мої дідусі",
-          "міс абуе́лос",
-          "mis aˈbwelos"
+          "Mi tía Elena tiene dos hijos: un niño y una niña.",
+          "Моя тітка Елена має двох дітей: хлопчика й дівчинку.",
+          "мі ті́а еле́на тйе́не дос і́хос ун ні́ньо і у́на ні́нья",
+          "mi ˈtia eˈlena ˈtjene ðos ˈixos un ˈniɲo i ˈuna ˈniɲa"
         ],
         [
-          "mi hija y mi hijo",
-          "моя донька і мій син",
-          "мі і́ха і мі і́хо",
-          "mi ˈixa i mi ˈixo"
+          "Mis primos son muy divertidos y siempre cuentan chistes.",
+          "Мої двоюрідні брати й сестри дуже веселі й завжди розповідають жарти.",
+          "міс прі́мос сон муй діберті́дос і сйе́мпре куе́нтан чі́стес",
+          "mis ˈpɾimos som muj ðiβeɾˈtiðos i ˈsjempɾe ˈkwentan ˈtʃistes"
         ],
         [
-          "mi tía y mi primo",
-          "моя тітка і мій двоюрідний брат",
-          "мі ті́а і мі прі́мо",
-          "mi ˈtia i mi ˈpɾimo"
+          "¿Tienes hermanos? — No, soy hijo único.",
+          "У тебе є брати чи сестри? — Ні, я єдина дитина в сім'ї (син).",
+          "тйе́нес ерма́нос — но сой і́хо у́ніко",
+          "ˈtjenes eɾˈmanos no soj ˈixo ˈuniko"
         ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Портрет людини: три чарівні дієслова — SER, TENER і LLEVAR",
+      "notes": [
+        "Щоб описати людину живо й природно, в іспанській є чіткий розподіл ролей між трьома дієсловами. SER відповідає за загальний портрет і характер: зріст, статура, колір волосся загалом («білявка/брюнет») і вдачу — «Mi hermano es alto, moreno y tranquilo», «Mi madre es amable y alegre».",
+        "TENER використовуємо для конкретних деталей зовнішності — волосся (el pelo) та очей (los ojos): «Tiene los ojos verdes», «Tiene el pelo corto y rizado». А LLEVAR («носити») ідеально описує те, що людина носить на обличчі чи на собі: окуляри (lleva gafas), бороду (lleva barba) або вуса (lleva bigote).",
+        "Зверни увагу на порядок слів: іспанський прикметник майже завжди стоїть ПІСЛЯ іменника і строго узгоджується з ним у роді й числі! Кажемо «los ojos verdes» (множина), «el pelo oscuro» (однина ч.р.), «una persona simpática» (однина ж.р.). До речі, прикметники на -e (amable, alegre, inteligente, verde) однакові для обох родів!"
       ],
+      "callout": {
+        "tone": "tip",
+        "title": "Шпаргалка «Тріо портрета»: SER / TENER / LLEVAR",
+        "body": "ES alto, rubia, simpático, alegre (зріст і характер) · TIENE el pelo largo/corto, los ojos azules/marrones (волосся й очі) · LLEVA gafas, barba, bigote (окуляри, борода, вуса). З цими трьома дієсловами ти опишеш будь-кого за 15 секунд!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Що описуємо",
+            "Типові фрази"
+          ],
+          "rows": [
+            [
+              "SER (es / son)",
+              "Зріст, статура, тип зовнішності",
+              "alto/a, bajo/a, joven, mayor, rubio/a, moreno/a"
+            ],
+            [
+              "SER (es / son)",
+              "Характер і вдача",
+              "simpático/a, tranquilo/a, amable, alegre, divertido/a"
+            ],
+            [
+              "TENER (tiene / tienen)",
+              "Волосся (el pelo) та очі (los ojos)",
+              "tiene el pelo corto y oscuro; tiene los ojos verdes / azules"
+            ],
+            [
+              "LLEVAR (lleva / llevan)",
+              "Окуляри, борода, аксесуари",
+              "lleva gafas, lleva barba, lleva bigote"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi hermano es alto, delgado y bastante tranquilo.",
+          "Мій брат високий, стрункий і досить спокійний.",
+          "мі ерма́но ес а́лто делґа́до і баста́нте транкі́ло",
+          "mi eɾˈmano es ˈalto ðelˈɣaðo i βasˈtante tɾaŋˈkilo"
+        ],
+        [
+          "Mi hermana es baja, morena y muy simpática.",
+          "Моя сестра невисока, темноволоса й дуже приємна.",
+          "мі ерма́на ес ба́ха море́на і муй сімпа́тіка",
+          "mi eɾˈmana ez ˈβaxa moˈɾena i muj simˈpatika"
+        ],
+        [
+          "Mi abuela es muy alegre y tiene los ojos azules.",
+          "Моя бабуся дуже весела й має блакитні очі.",
+          "мі абуе́ла ес муй але́ґре і тйе́не лос о́хос асу́лес",
+          "mi aˈβwela ez muj aˈleɣɾe i ˈtjene los ˈoxos aˈθules"
+        ],
+        [
+          "Mi padre tiene el pelo corto y oscuro y lleva gafas.",
+          "У мого тата коротке темне волосся, і він носить окуляри.",
+          "мі па́дре тйе́не ел пе́ло ко́рто і оску́ро і йе́ба ґа́фас",
+          "mi ˈpaðɾe ˈtjene el ˈpelo ˈkoɾto i osˈkuɾo i ˈʝeβa ˈɣafas"
+        ],
+        [
+          "Mi madre es amable, paciente y tiene los ojos verdes.",
+          "Моя мама привітна, терпляча й має зелені очі.",
+          "мі ма́дре ес ама́бле пасйе́нте і тйе́не лос о́хос бе́рдес",
+          "mi ˈmaðɾe es aˈmaβle paˈθjente i ˈtjene los ˈoxoz ˈβeɾðes"
+        ],
+        [
+          "Mi tío Carlos lleva barba y siempre cuenta historias geniales.",
+          "Мій дядько Карлос носить бороду й завжди розповідає класні історії.",
+          "мі ті́о ка́рлос йе́ба ба́рба і сйе́мпре куе́нта істо́рйас хенйа́лес",
+          "mi ˈtio ˈkaɾlos ˈʝeβa ˈβaɾβa i ˈsjempɾe ˈkwenta isˈtoɾjas xeˈnjales"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Чий? Короткі присвійні форми перед іменником",
+      "notes": [
+        "Короткі присвійні слова (mi, tu, su, nuestro, vuestro) стоять прямо ПЕРЕД іменником і замінюють артикль — тому ніколи не кажемо *la mi madre, лише «mi madre»! Вони узгоджуються НЕ з власником, а з тим предметом чи родичем, про якого йдеться: одна сестра — «mi hermana», дві сестри — «mis hermanas».",
+        "Більшість присвійних (mi/mis, tu/tus, su/sus) НЕ змінюються за родом: і «мій тато», і «моя мама» — це mi («mi padre», «mi madre»). Лише «наш» (nuestro) та «ваш» (vuestro) змінюються ще й за родом: «nuestro hijo», «nuestra hija», «nuestros padres», «vuestras fotos».",
+        "Займенник su / sus — справжній рекордсмен багатозначності: він може означати «його», «її», ввічливе «Ваш» і «їхній»! Якщо з контексту незрозуміло, чий саме брат чи книга мається на увазі, іспанці просто уточнюють власника через прийменник de: «el hermano de Ana», «la casa de mis abuelos»."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не плутай «tu» (твій) і «tú» (ти)!",
+        "body": "Графічний наголос тут змінює значення: без тильди «tu» — це присвійне «твій/твоя» («¿Cómo es tu abuela?»), а з тильдою «tú» — особовий займенник «ти» («¿Tú eres de Córdoba?»). Те саме з «mi» (мій) і «mí» (мені: a mí)."
+      },
       "tables": [
         {
           "headers": [
             "Власник",
-            "Однина (мій / моя)",
-            "Множина (мої)",
+            "Однина (1 річ / людина)",
+            "Множина (2+ речей / людей)",
             "Приклад"
           ],
           "rows": [
@@ -61,19 +232,19 @@
               "yo",
               "mi",
               "mis",
-              "mi hermano / mis hermanas"
+              "mi madre / mis padres"
             ],
             [
               "tú",
               "tu",
               "tus",
-              "tu madre / tus padres"
+              "tu hermano / tus primos"
             ],
             [
-              "él / ella / ud.",
+              "él / ella / usted",
               "su",
               "sus",
-              "su primo / sus abuelos"
+              "su hija / sus abuelos"
             ],
             [
               "nosotros / -as",
@@ -85,407 +256,504 @@
               "vosotros / -as",
               "vuestro / vuestra",
               "vuestros / vuestras",
-              "vuestro perro / vuestras fotos"
+              "vuestro patio / vuestras fotos"
             ],
             [
-              "ellos / ellas / uds.",
+              "ellos / ellas / ustedes",
               "su",
               "sus",
               "su casa / sus amigos"
             ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
           ]
         }
       ],
+      "examples": [
+        [
+          "Mi casa es pequeña, pero mis vecinos son estupendos.",
+          "Мій дім невеликий, але мої сусіди чудові.",
+          "мі ка́са ес пеке́нья пе́ро міс бесі́нос сон еступе́ндос",
+          "mi ˈkasa es peˈkeɲa ˈpeɾo miz βeˈθinos son estuˈpendos"
+        ],
+        [
+          "¿Dónde están tus llaves y tu mochila?",
+          "Де твої ключі та твій рюкзак?",
+          "до́нде еста́н тус йа́бес і ту мочі́ла",
+          "ˈdonde esˈtan tus ˈʝaβes i tu moˈtʃila"
+        ],
+        [
+          "Nuestra hija estudia medicina y nuestro hijo es músico.",
+          "Наша донька вивчає медицину, а наш син — музикант.",
+          "нуе́стра і́ха есту́дйа медісі́на і нуе́стро і́хо ес му́сіко",
+          "ˈnwestɾa ˈixa esˈtuðja meðiˈθina i ˈnwestɾo ˈixo ez ˈmusiko"
+        ],
+        [
+          "¿Cómo se llaman vuestros tíos y vuestras tías?",
+          "Як звати ваших дядьків і ваших тіток?",
+          "ко́мо се йа́ман буе́строс ті́ос і буе́страс ті́ас",
+          "ˈkomo se ˈʝamam ˈbwestɾos ˈtios i ˈβwestɾas ˈtias"
+        ],
+        [
+          "Su familia es muy grande: tiene seis primos.",
+          "Його / її родина дуже велика: у нього / неї шестеро кузенів.",
+          "су фамі́лйа ес муй ґра́нде тйе́не сейс прі́мос",
+          "su faˈmilja ez muj ˈɣɾande ˈtjene sejs ˈpɾimos"
+        ],
+        [
+          "Esta es la hermana de Ana, no la hermana de Luis.",
+          "Це сестра Ани, а не сестра Луїса.",
+          "е́ста ес ла ерма́на де а́на но ла ерма́на де луі́с",
+          "ˈesta ez la eɾˈmana ðe ˈana no la eɾˈmana ðe ˈlwis"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Чия це фотографія? Наголошені присвійні (mío, tuyo, suyo)",
+      "notes": [
+        "Уяви, що на столі лежить сімейна фотографія, і хтось питає: «¿De quién es esta foto?» («Чиє це фото?»). Тут коротке «mi» не спрацює, бо іменник уже позаду! Для таких ситуацій існують наголошені присвійні: mío, tuyo, suyo, nuestro, vuestro — і всі вони змінюються за родом і числом того предмета, про який ідеться.",
+        "Запам'ятай дві суперкорисні конструкції. Перша — після дієслова ser для позначення власності (БЕЗ артикля): «Esta foto es mía» («Це фото моє»), «Estas llaves son tuyas» («Ці ключі твої»). Друга — коли ми взагалі опускаємо повторюваний іменник, ставимо артикль + наголошену форму: «Mi álbum es azul; el tuyo es verde» («Мій альбом синій; твій — зелений»).",
+        "А ще наголошене mío/mía часто ставлять після іменника з неозначеним артиклем у значенні «один мій…»: «un amigo mío» («один мій друг»), «una prima mía» («моя двоюрідна сестра»). Це звучить надзвичайно природно!"
+      ],
       "callout": {
-        "tone": "tip",
-        "title": "Порядок прикметників та «очі» через tener",
-        "body": "В іспанській прикметник зазвичай стоїть ПІСЛЯ іменника: «una persona simpática», «ojos verdes». А зовнішність описуємо так: зріст і характер — SER (es alto y amable), волосся й очі — TENER (tiene el pelo corto)."
-      }
-    },
-    {
-      "title": "Опис людини",
-      "notes": [
-        "Для характеру та загальної зовнішності вживай ser із прикметником. Для очей і волосся зручно вжити tener та іменник із означенням. Прикметник узгоджується з тим іменником, який описує."
+        "tone": "grammar",
+        "title": "Просте правило для mío / el mío",
+        "body": "«¿De quién es?» → без артикля: «Es mía» (Це моє). Порівняння без повтору іменника → з артиклем: «Tu familia es grande; la mía es pequeña» (Твоя родина велика; моя — маленька)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Власник",
+            "Чол. одн. / мн.",
+            "Жін. одн. / мн.",
+            "Живий приклад"
+          ],
+          "rows": [
+            [
+              "yo",
+              "mío / míos",
+              "mía / mías",
+              "Esta foto es mía. / Es un amigo mío."
+            ],
+            [
+              "tú",
+              "tuyo / tuyos",
+              "tuya / tuyas",
+              "Mi álbum es azul; el tuyo es verde."
+            ],
+            [
+              "él / ella / usted / ellos",
+              "suyo / suyos",
+              "suya / suyas",
+              "Estas gafas son suyas."
+            ],
+            [
+              "nosotros / -as",
+              "nuestro / nuestros",
+              "nuestra / nuestras",
+              "La nuestra es más pequeña."
+            ],
+            [
+              "vosotros / -as",
+              "vuestro / vuestros",
+              "vuestra / vuestras",
+              "¿Son vuestros estos cuadernos?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
       ],
       "examples": [
         [
-          "Mi hermano es alto.",
-          "Мій брат високий.",
-          "мі ерма́но ес а́лто",
-          "mi eɾˈmano es ˈalto"
+          "¿De quién es esta fotografía antigua? — Es mía.",
+          "Чия це старовинна фотографія? — Моя.",
+          "де кйен ес е́ста фотоґрафі́а анті́ґуа — ес мі́а",
+          "de kjen es ˈesta fotoɣɾaˈfia anˈtiɣwa ez ˈmia"
         ],
         [
-          "Mi hermana es baja.",
-          "Моя сестра невисока.",
-          "мі ерма́на ес ба́ха",
-          "mi eɾˈmana es ˈbaxa"
+          "Mi álbum es azul, pero el tuyo es verde.",
+          "Мій альбом синій, а твій зелений.",
+          "мі а́лбум ес асу́л пе́ро ел ту́йо ес бе́рде",
+          "mi ˈalβum es aˈθul ˈpeɾo el ˈtuʝo ez ˈβeɾðe"
         ],
         [
-          "Mi padre es tranquilo.",
-          "Мій батько спокійний.",
-          "мі па́дре ес транкі́ло",
-          "mi ˈpadɾe es tɾanˈkilo"
+          "¿Estas gafas son tuyas o son suyas?",
+          "Ці окуляри твої чи його/її?",
+          "е́стас ґа́фас сон ту́йас о сон су́йас",
+          "ˈestaz ˈɣafas son ˈtuʝas o son ˈsuʝas"
         ],
         [
-          "Mi madre es amable.",
-          "Моя мама привітна.",
-          "мі ма́дре ес ама́бле",
-          "mi ˈmadɾe es aˈmable"
+          "Vuestra casa es grande; la nuestra es más pequeña.",
+          "Ваш дім великий; наш менший.",
+          "буе́стра ка́са ес ґра́нде ла нуе́стра ес мас пеке́нья",
+          "ˈbwestɾa ˈkasa ez ˈɣɾande la ˈnwestɾa ez mas peˈkeɲa"
         ],
         [
-          "Tiene los ojos verdes.",
-          "У нього / неї зелені очі.",
-          "тйе́не лос о́хос бе́рдес",
-          "ˈtjene los ˈoxos ˈbeɾdes"
-        ],
-        [
-          "Tiene el pelo corto y oscuro.",
-          "У нього / неї коротке темне волосся.",
-          "тйе́не ел пе́ло ко́рто і оску́ро",
-          "ˈtjene el ˈpelo ˈkoɾto i osˈkuɾo"
-        ],
-        [
-          "Mis primas son simpáticas.",
-          "Мої двоюрідні сестри приємні у спілкуванні.",
-          "міс прі́мас сон сімпа́тікас",
-          "mis ˈpɾimas son simˈpatikas"
+          "Hoy viene a cenar una prima mía de Valencia.",
+          "Сьогодні на вечерю приходить одна моя двоюрідна сестра з Валенсії.",
+          "ой бйе́не а сена́р у́на прі́ма мі́а де бале́нсйа",
+          "oj ˈβjene a θeˈnaɾ ˈuna ˈpɾima ˈmia ðe βaˈlenθja"
         ]
       ]
     },
     {
-      "title": "Чий? Присвійні форми перед іменником",
-      "notes": [
-        "Вибери власника, а потім подивися на кількість предметів чи людей. Один брат — mi hermano, кілька братів — mis hermanos. Форми nuestro і vuestro узгоджуються також за родом.",
-        "Su може означати «його», «її», ввічливе «Ваш» або «їхній». Для уточнення власника використай зворот з de."
-      ],
-      "examples": [
-        [
-          "mi casa, mis llaves",
-          "мій дім, мої ключі",
-          "мі ка́са міс йа́бес",
-          "mi ˈkasa mis ˈʝabes"
-        ],
-        [
-          "tu libro, tus libros",
-          "твоя книжка, твої книжки",
-          "ту лі́бро тус лі́брос",
-          "tu ˈlibɾo tus ˈlibɾos"
-        ],
-        [
-          "su familia, sus amigos",
-          "його / її родина, його / її друзі",
-          "су фамі́лйа сус амі́ґос",
-          "su faˈmilja sus aˈmiɡos"
-        ],
-        [
-          "nuestro hijo, nuestra hija",
-          "наш син, наша донька",
-          "нуе́стро і́хо нуе́стра і́ха",
-          "ˈnwestɾo ˈixo ˈnwestɾa ˈixa"
-        ],
-        [
-          "vuestros tíos, vuestras tías",
-          "ваші дядьки, ваші тітки",
-          "буе́строс ті́ос буе́страс ті́ас",
-          "ˈbwestɾos ˈtios ˈbwestɾas ˈtias"
-        ],
-        [
-          "la hermana de Ana",
-          "сестра Ани",
-          "ла ерма́на де а́на",
-          "la eɾˈmana de ˈana"
-        ]
-      ]
-    },
-    {
-      "title": "Чия це фотографія?",
-      "notes": [
-        "Коли назву предмета вже знають, її можна замінити наголошеною присвійною формою з артиклем. Після ser у значенні належності часто вживаємо наголошену форму без артикля. Усі ці форми узгоджуються з предметом."
-      ],
-      "examples": [
-        [
-          "Esta foto es mía.",
-          "Ця фотографія моя.",
-          "е́ста фо́то ес мі́а",
-          "ˈesta ˈfoto es ˈmia"
-        ],
-        [
-          "Mi álbum es azul. El tuyo es verde.",
-          "Мій альбом синій. Твій зелений.",
-          "мі а́лбум ес асу́л ел ту́йо ес бе́рде",
-          "mi ˈalbum es aˈθul el ˈtuʝo es ˈbeɾde"
-        ],
-        [
-          "Estas fotos son suyas.",
-          "Ці фотографії його / її / їхні.",
-          "е́стас фо́тос сон су́йас",
-          "ˈestas ˈfotos son ˈsuʝas"
-        ],
-        [
-          "La nuestra es más pequeña.",
-          "Наша менша.",
-          "ла нуе́стра ес мас пеке́ня",
-          "la ˈnwestɾa es mas peˈkeɲa"
-        ]
-      ]
-    },
-    {
-      "title": "Діалог біля сімейної світлини",
-      "notes": [
-        "Одна людина показує родинне фото, інша ставить запитання. Закрий український текст і спробуй самостійно замінити бабусю батьком та описати інший колір очей."
-      ],
-      "examples": [
-        [
-          "¿Quién es esta mujer?",
-          "Хто ця жінка?",
-          "кйен ес е́ста мухе́р",
-          "kjen es ˈesta muˈxeɾ"
-        ],
-        [
-          "Es mi abuela.",
-          "Це моя бабуся.",
-          "ес мі абуе́ла",
-          "es mi aˈbwela"
-        ],
-        [
-          "¿Cómo es tu abuela?",
-          "Яка твоя бабуся?",
-          "ко́мо ес ту абуе́ла",
-          "ˈkomo es tu aˈbwela"
-        ],
-        [
-          "Es alegre y tiene los ojos azules.",
-          "Вона весела і має блакитні очі.",
-          "ес але́ґре і тйе́не лос о́хос асу́лес",
-          "es aˈleɡɾe i ˈtjene los ˈoxos aˈθules"
-        ],
-        [
-          "¿Y estos niños?",
-          "А ці діти?",
-          "і е́стос ні́ньос",
-          "i ˈestos ˈniɲos"
-        ],
-        [
-          "Son mis primos.",
-          "Це мої двоюрідні брати або брати й сестри.",
-          "сон міс прі́мос",
-          "son mis ˈpɾimos"
-        ]
-      ],
       "kind": "dialogue",
+      "title": "Діалог: сімейний альбом за вечерею в патіо Кордови",
+      "notes": [
+        "Ігор прийшов у гості на сімейну вечерю до своєї подруги Марти в Кордові й показує їй старий фотоальбом своєї родини. Подивися, як у живій розмові переплітаються ser, tener, llevar та обидва типи присвійних.",
+        "Зверни увагу на реалістичні коментарі Марти («¡No me digas!», «¡Qué maja!») — саме такі компліменти роблять іспанську розмову теплою й невимушеною."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-family-dinner.webp",
+        "caption": "Сімейна вечеря та перегляд старих світлин у теплому дворику Кордови.",
+        "altText": "Ілюстрація великої дружної родини за спільним столом на вечері в затишному іспанському дворику"
+      },
+      "callout": {
+        "tone": "culture",
+        "title": "Комплімент «¡Qué majo / qué maja!»",
+        "body": "В Іспанії слово «majo / maja» — абсолютний чемпіон серед компліментів! Воно означає водночас «симпатичний, душевний, приємний, милий». Сказати про чиюсь бабусю «¡Qué maja es tu abuela!» — найкращий спосіб потішити співрозмовника."
+      },
       "dialogue": [
         {
           "speaker": "Marta",
-          "target": "¿Quién es esta mujer?",
-          "translation": "Хто ця жінка?",
-          "note": "кйен ес е́ста мухе́р"
+          "target": "¡Qué álbum tan bonito, Ihor! ¿Esta foto en blanco y negro es tuya?",
+          "translation": "Який гарний альбом, Ігоре! Це чорно-біле фото твоє?",
+          "note": "en blanco y negro = чорно-біле; tuya — наголошена форма (ж.р., бо foto)"
         },
         {
           "speaker": "Ihor",
-          "target": "Es mi abuela.",
-          "translation": "Це моя бабуся.",
-          "note": "ес мі абуе́ла"
+          "target": "Sí, es mía. Mira, esta mujer con gafas es mi abuela Oksana.",
+          "translation": "Так, моє. Дивись, ось ця жінка в окулярах — моя бабуся Оксана.",
+          "note": "con gafas = в окулярах; es mía (без артикля після ser)"
         },
         {
           "speaker": "Marta",
-          "target": "¿Cómo es tu abuela?",
-          "translation": "Яка твоя бабуся?",
-          "note": "ко́мо ес ту абуе́ла"
+          "target": "¡Qué maja! ¿Cómo es tu abuela?",
+          "translation": "Яка мила! Яка твоя бабуся (за характером/зовнішністю)?",
+          "note": "¿Cómo es...? = запитання про зовнішність і характер (із ser)"
         },
         {
           "speaker": "Ihor",
-          "target": "Es alegre y tiene los ojos azules.",
-          "translation": "Вона весела і має блакитні очі.",
-          "note": "ес але́ґре і тйе́не лос о́хос асу́лес"
+          "target": "Es muy alegre y activa. Tiene los ojos azules, el pelo corto y siempre gana a las cartas.",
+          "translation": "Вона дуже весела й активна. У неї блакитні очі, коротке волосся, і вона завжди виграє в карти.",
+          "note": "ser (alegre) + tener (ojos, pelo) в одному портреті!"
         },
         {
           "speaker": "Marta",
-          "target": "¿Y estos niños?",
-          "translation": "А ці діти?",
-          "note": "і е́стос ні́ньос"
+          "target": "¡No me digas! Igual que la mía, mi abuela también es campeona de cartas. ¿Y este chico alto con barba?",
+          "translation": "Та ну! Точнісінько як моя, моя бабуся теж чемпіонка з карт. А цей високий хлопець із бородою?",
+          "note": "¡No me digas! = Та невже! / Не може бути!; la mía = моя (бабуся)"
         },
         {
           "speaker": "Ihor",
-          "target": "Son mis primos.",
-          "translation": "Це мої двоюрідні брати або брати й сестри.",
-          "note": "сон міс прі́мос"
-        }
-      ]
-    }
-  ],
-  "questions": [
-    {
-      "prompt": "Доповни «___ hermanas» словами «мої сестри».",
-      "options": [
-        "mi",
-        "mías",
-        "mis"
-      ],
-      "answer": 2,
-      "why": "Перед іменником у множині вживаємо коротку форму mis."
-    },
-    {
-      "prompt": "Скажи «наша донька».",
-      "options": [
-        "nuestras hija",
-        "nuestra hija",
-        "nuestro hija"
-      ],
-      "answer": 1,
-      "why": "Жіноча форма однини узгоджується з hija."
-    },
-    {
-      "prompt": "Як сказати «У неї зелені очі»?",
-      "options": [
-        "Tiene los ojos verdes.",
-        "Es los ojos verdes.",
-        "Tiene los ojos verde."
-      ],
-      "answer": 0,
-      "why": "Ojos у множині потребує verdes, а для опису очей уживаємо tener."
-    },
-    {
-      "prompt": "Чиє фото у фразі «Esta foto es mía»?",
-      "options": [
-        "Твоє",
-        "Їхнє",
-        "Моє"
-      ],
-      "answer": 2,
-      "why": "Mía — наголошена присвійна форма першої особи однини."
-    },
-    {
-      "prompt": "Як однозначно сказати «брат Ани»?",
-      "options": [
-        "mis hermanos",
-        "el hermano de Ana",
-        "su hermano"
-      ],
-      "answer": 1,
-      "why": "Зворот de Ana прямо називає власницю родинного зв’язку."
-    },
-    {
-      "prompt": "Як сказати «У нього коротке волосся»?",
-      "options": [
-        "Es el pelo corto.",
-        "Tiene el pelo corto.",
-        "Está el pelo corto.",
-        "Hace el pelo corto."
-      ],
-      "answer": 1,
-      "why": "Для волосся, очей та бороди завжди використовуємо дієслово tener."
-    }
-  ],
-  "mission": {
-    "title": "Знайомство з родиною",
-    "prompt": "Намалюй родинне дерево з чотирьох вигаданих людей. Представ двох родичів, окремо опиши зовнішність і характер. Перекажи те саме від імені одного з них.",
-    "criteria": [
-      "Присвійне слово відповідає числу того, чим володіють.",
-      "Описуючи людину, узгоджуй прикметник із нею. Для волосся та очей добери відповідну конструкцію."
-    ]
-  },
-  "estimatedMinutes": 20,
-  "reviewLists": [
-    {
-      "title": "Головні фрази уроку",
-      "items": [
-        {
-          "term": "mi madre y mi padre",
-          "meaning": "моя мама і мій тато"
+          "target": "Es mi hermano mayor, Tarás. Es tranquilo, lleva gafas en el trabajo y tiene el pelo oscuro.",
+          "translation": "Це мій старший брат Тарас. Він спокійний, носить окуляри на роботі й має темне волосся.",
+          "note": "lleva gafas = носить окуляри"
         },
         {
-          "term": "mis padres",
-          "meaning": "мої батьки"
+          "speaker": "Marta",
+          "target": "¿Y estos niños tan graciosos de la derecha? ¿Son tus sobrinos?",
+          "translation": "А ці такі кумедні діти праворуч? Це твої племінники?",
+          "note": "gracioso = кумедний, смішний; de la derecha = праворуч"
         },
         {
-          "term": "mi hermana y mi hermano",
-          "meaning": "моя сестра і мій брат"
-        },
-        {
-          "term": "mis abuelos",
-          "meaning": "мої бабуся й дідусь або мої дідусі"
-        },
-        {
-          "term": "mi hija y mi hijo",
-          "meaning": "моя донька і мій син"
-        },
-        {
-          "term": "mi tía y mi primo",
-          "meaning": "моя тітка і мій двоюрідний брат"
-        },
-        {
-          "term": "Mi hermano es alto.",
-          "meaning": "Мій брат високий."
-        },
-        {
-          "term": "Mi hermana es baja.",
-          "meaning": "Моя сестра невисока."
+          "speaker": "Ihor",
+          "target": "No, son mis primos, los hijos de mi tía. ¡Nuestra familia nunca se aburre!",
+          "translation": "Ні, це мої двоюрідні брат і сестра, діти моєї тітки. Нашій родині ніколи не буває нудно!",
+          "note": "mis primos = збірна множина (хлопчик і дівчинка); nuestra familia (ж.р.)"
         }
       ]
     }
   ],
   "practice": {
     "words": [
-      "mi madre y mi padre",
       "mis padres",
-      "mi hermana y mi hermano",
       "mis abuelos",
-      "mi hija y mi hijo",
-      "mi tía y mi primo",
-      "Mi hermano es alto.",
-      "Mi hermana es baja.",
-      "Mi padre es tranquilo.",
-      "Mi madre es amable.",
-      "Tiene los ojos verdes.",
-      "Tiene el pelo corto y oscuro."
+      "mi hermano mayor",
+      "mi hermana menor",
+      "mi tía y mi tío",
+      "mis primos",
+      "alto / baja",
+      "rubio / morena",
+      "simpático / amable",
+      "alegre / tranquilo",
+      "tiene los ojos verdes",
+      "tiene el pelo corto",
+      "lleva gafas",
+      "lleva barba",
+      "nuestra familia",
+      "es mía / el tuyo"
     ],
     "gaps": [
       {
-        "prompt": "___ padres viven en Córdoba. (Мої — множина)",
+        "prompt": "___ padres viven en un barrio muy tranquilo de Córdoba. (Мої — множина)",
         "solution": "Mis"
       },
       {
-        "prompt": "Ella ___ los ojos marrones y el pelo largo. (мати — tener)",
+        "prompt": "Ella ___ los ojos marrones y el pelo largo. (мати — tener, ella)",
         "solution": "tiene"
       },
       {
-        "prompt": "Mi abuelo es muy ___ y paciente. (добрий — simpático)",
-        "solution": "simpático"
+        "prompt": "Mi abuelo es muy ___ y siempre cuenta chistes. (веселий — alegre)",
+        "solution": "alegre"
       },
       {
-        "prompt": "___ hermana menor estudia medicina. (Наша)",
+        "prompt": "___ hermana menor estudia arte en Madrid. (Наша — ж.р.)",
         "solution": "Nuestra"
       },
       {
-        "prompt": "Esta fotografía antigua es ___. (моя — наголошена форма)",
+        "prompt": "Esta fotografía antigua de la familia es ___. (моя — наголошена форма)",
         "solution": "mía"
+      },
+      {
+        "prompt": "Mi tío ___ gafas y barba corta. (носить — llevar, él)",
+        "solution": "lleva"
+      },
+      {
+        "prompt": "Tu álbum es rojo, pero el ___ es azul. (мій — із артиклем)",
+        "solution": "mío"
+      },
+      {
+        "prompt": "No es mi primo, es el hermano ___ Ana. (уточнення власника)",
+        "solution": "de"
       }
     ],
     "translations": [
       {
-        "prompt": "моя мама і мій тато",
-        "solution": "mi madre y mi padre"
+        "prompt": "Мої батьки живуть у Кордові.",
+        "solution": "Mis padres viven en Córdoba."
       },
       {
-        "prompt": "мої батьки",
-        "solution": "mis padres"
+        "prompt": "Мій брат високий, спокійний і носить окуляри.",
+        "solution": "Mi hermano es alto, tranquilo y lleva gafas."
       },
       {
-        "prompt": "моя сестра і мій брат",
-        "solution": "mi hermana y mi hermano"
+        "prompt": "Моя бабуся дуже весела й має блакитні очі.",
+        "solution": "Mi abuela es muy alegre y tiene los ojos azules."
       },
       {
-        "prompt": "мої бабуся й дідусь або мої дідусі",
-        "solution": "mis abuelos"
+        "prompt": "У моєї сестри коротке темне волосся.",
+        "solution": "Mi hermana tiene el pelo corto y oscuro."
       },
       {
-        "prompt": "моя донька і мій син",
-        "solution": "mi hija y mi hijo"
+        "prompt": "Наша донька привітна, а наш син дуже кумедний.",
+        "solution": "Nuestra hija es amable y nuestro hijo es muy gracioso."
       },
       {
-        "prompt": "моя тітка і мій двоюрідний брат",
-        "solution": "mi tía y mi primo"
+        "prompt": "Ця фотографія моя, а ті книжки твої.",
+        "solution": "Esta foto es mía y esos libros son tuyos."
+      },
+      {
+        "prompt": "Мій альбом синій, а твій зелений.",
+        "solution": "Mi álbum es azul y el tuyo es verde."
+      },
+      {
+        "prompt": "Це двоюрідні брати й сестри Ани.",
+        "solution": "Son los primos de Ana."
       }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Родина та опис зовнішності й характеру",
+      "items": [
+        {
+          "term": "el padre / la madre → los padres",
+          "meaning": "тато / мама → батьки (обоє)"
+        },
+        {
+          "term": "el hermano / la hermana → los hermanos",
+          "meaning": "брат / сестра → брати й сестри"
+        },
+        {
+          "term": "el abuelo / la abuela → los abuelos",
+          "meaning": "дідусь / бабуся → дідусь і бабуся"
+        },
+        {
+          "term": "el tío / la tía / el primo / la prima",
+          "meaning": "дядько / тітка / двоюрідний брат / сестра"
+        },
+        {
+          "term": "¿Cómo es tu abuela?",
+          "meaning": "Яка твоя бабуся? (зовнішність і характер)"
+        },
+        {
+          "term": "Es alto/a, bajo/a, rubio/a, moreno/a",
+          "meaning": "Він/вона високий, невисокий, білявий, темноволосий"
+        },
+        {
+          "term": "Es simpático/a, amable, alegre, tranquilo/a",
+          "meaning": "Він/вона приємний, привітний, веселий, спокійний"
+        },
+        {
+          "term": "Tiene los ojos verdes / azules / marrones",
+          "meaning": "У нього/неї зелені / блакитні / карі очі"
+        },
+        {
+          "term": "Tiene el pelo corto / largo / oscuro / rizado",
+          "meaning": "У нього/неї коротке / довге / темне / кучеряве волосся"
+        },
+        {
+          "term": "Lleva gafas / barba / bigote",
+          "meaning": "Він/вона носить окуляри / бороду / вуса"
+        },
+        {
+          "term": "¡Qué majo / qué maja!",
+          "meaning": "Який симпатичний / яка мила людина!"
+        },
+        {
+          "term": "¡No me digas!",
+          "meaning": "Та невже! / Не може бути!"
+        }
+      ]
+    },
+    {
+      "title": "Присвійні займенники: короткі vs наголошені",
+      "items": [
+        {
+          "term": "mi / mis · tu / tus · su / sus",
+          "meaning": "перед іменником, без артикля, не змінюються за родом"
+        },
+        {
+          "term": "nuestro/a/os/as · vuestro/a/os/as",
+          "meaning": "узгоджуються з іменником і в роді, і в числі"
+        },
+        {
+          "term": "el hermano de Ana (уточнення su)",
+          "meaning": "однозначно називає власника замість багатозначного su"
+        },
+        {
+          "term": "mío/a · tuyo/a · suyo/a (після ser)",
+          "meaning": "Esta foto es mía. / Estas gafas son tuyas."
+        },
+        {
+          "term": "el mío / la tuya / la nuestra (заміна іменника)",
+          "meaning": "Mi álbum es azul; el tuyo es verde."
+        },
+        {
+          "term": "un amigo mío / una prima mía",
+          "meaning": "один мій друг / одна моя кузина"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ти показуєш фото двох своїх сестер і хочеш сказати «мої сестри». Яке слово підходить?",
+      "options": [
+        "mi hermanas",
+        "mías hermanas",
+        "mis hermanas",
+        "las mis hermanas"
+      ],
+      "answer": 2,
+      "why": "Перед іменником у множині вживаємо коротку форму mis без артикля: mis hermanas."
+    },
+    {
+      "prompt": "Як батьки правильно скажуть «наша донька»?",
+      "options": [
+        "nuestras hija",
+        "nuestra hija",
+        "nuestro hija",
+        "la nuestra hija"
+      ],
+      "answer": 1,
+      "why": "Nuestro/nuestra узгоджується з іменником за родом і числом; hija — однина жіночого роду, отже nuestra hija."
+    },
+    {
+      "prompt": "Обери правильний переклад речення «У неї зелені очі»:",
+      "options": [
+        "Tiene los ojos verdes.",
+        "Es los ojos verdes.",
+        "Tiene los ojos verde.",
+        "Lleva los ojos verdes."
+      ],
+      "answer": 0,
+      "why": "Для очей і волосся вживаємо дієслово tener, а прикметник verdes ставимо в множину після ojos."
+    },
+    {
+      "prompt": "Хтось бере зі столу фотографію, а ти кажеш «Esta foto es mía». Чия це фотографія?",
+      "options": [
+        "Твоя",
+        "Їхня",
+        "Її",
+        "Моя"
+      ],
+      "answer": 3,
+      "why": "Mía — наголошена присвійна форма 1-ї особи однини (ж.р., узгоджена зі словом la foto)."
+    },
+    {
+      "prompt": "У кімнаті є Анна, Луїс і твій друг. Як ОДНОЗНАЧНО сказати «брат Ани», щоб уникнути плутанини з su?",
+      "options": [
+        "mis hermanos",
+        "el hermano de Ana",
+        "su hermano",
+        "el suyo hermano"
+      ],
+      "answer": 1,
+      "why": "Su може означати «його, її, Ваш або їхній», тому для точності використовуємо конструкцію з de: el hermano de Ana."
+    },
+    {
+      "prompt": "Як правильно описати дядька: «Він високий, має коротке волосся і носить окуляри»?",
+      "options": [
+        "Es alto, es el pelo corto y tiene gafas.",
+        "Tiene alto, lleva el pelo corto y es gafas.",
+        "Es alto, tiene el pelo corto y lleva gafas.",
+        "Está alto, tiene pelo cortos y lleva gafas."
+      ],
+      "answer": 2,
+      "why": "Зріст — ser (es alto), волосся — tener (tiene el pelo corto), окуляри — llevar (lleva gafas)."
+    },
+    {
+      "prompt": "Твій друг каже: «En la foto están mis abuelos y mis hermanos». Хто може бути на фото?",
+      "options": [
+        "Дідусь і бабуся, а також брати й сестри (або брати).",
+        "Тільки чоловіки — дідусі й брати, жінок там точно немає.",
+        "Тільки батьки й дядьки.",
+        "Тільки племінники."
+      ],
+      "answer": 0,
+      "why": "В іспанській чоловіча множина для родичів є збірною: mis abuelos = дідусь і бабуся, mis hermanos = брати й сестри."
+    },
+    {
+      "prompt": "Доповни діалог, не повторюючи слово familia: «Tu familia es muy grande; ___ es pequeña» (моя):",
+      "options": [
+        "mi",
+        "mía",
+        "el mío",
+        "la mía"
+      ],
+      "answer": 3,
+      "why": "Щоб замінити іменник жіночого роду (la familia), беремо означений артикль + наголошене присвійне: la mía."
+    },
+    {
+      "prompt": "У якому реченні правильно розрізнено «tu» (твій) та «tú» (ти)?",
+      "options": [
+        "¿Tu eres amiga de tú prima?",
+        "¿Tú eres amiga de tu prima?",
+        "¿Tu eres amiga de tu prima?",
+        "¿Tú eres amiga de tú prima?"
+      ],
+      "answer": 1,
+      "why": "Особовий займенник «ти» пишеться з тильдою (tú), а присвійне «твоя» — без тильди (tu prima)."
+    }
+  ],
+  "mission": {
+    "title": "Сімейний альбом для друзів у Кордові",
+    "prompt": "Уяви, що ти сидиш за сімейною вечерею у дворику в Кордові й показуєш новим іспанським друзям 3 фотографії на телефоні. Напиши живу розповідь (7–9 речень) про трьох родичів (справжніх або вигаданих): хто ким тобі доводиться, як кожен виглядає й який має характер, а наприкінці порівняй свою родину з родиною друга, використавши наголошену присвійну форму (el mío / la mía / la tuya / es mía).",
+    "criteria": [
+      "Вжито всі три дієслова портрета за правилами: ser (зріст/характер), tener (волосся/очі) та llevar (окуляри чи борода).",
+      "Короткі присвійні правильно узгоджені за числом і родом (включно з nuestro/nuestra або збірною множиною родичів).",
+      "Є щонайменше одне коректне вживання наголошеної присвійної форми (mío/mía/tuyo/tuya) та прикметники стоять після іменників."
     ]
   }
 }

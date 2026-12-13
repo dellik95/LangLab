@@ -3,8 +3,6 @@ using LangLab.Content.Contracts;
 
 namespace LangLab.Ai.Application.Retrieval;
 
-public sealed record ReindexResult(int IndexedLessons, int IndexedChunks, int ArchivedLessons);
-
 public sealed class KnowledgeReindexHandler(ILessonIndexSource catalog, IKnowledgeIndexSynchronizer synchronizer)
 {
     public async Task<ReindexResult> HandleAsync(CancellationToken ct)
