@@ -16,6 +16,7 @@ public static class BillingErrorCodes
     public const string InvoiceNotFound = "billing.invoice_not_found";
     public const string InvoiceAlreadyRefunded = "billing.invoice_already_refunded";
     public const string InvalidWebhookSignature = "billing.invalid_webhook_signature";
+    public const string WebhookConflict = "billing.webhook_conflict";
     public const string InvalidCheckoutSession = "billing.invalid_checkout_session";
     public const string GatewayError = "billing.gateway_error";
 }

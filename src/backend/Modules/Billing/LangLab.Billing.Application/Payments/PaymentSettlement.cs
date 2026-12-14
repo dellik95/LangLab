@@ -9,7 +9,7 @@ namespace LangLab.Billing.Application.Payments;
 
 public sealed class PaymentSettlement(IBillingRepository repository, IUserBillingPlanSync planSync, IClock clock)
 {
-    internal async Task ActivateSubscriptionAndIssueInvoiceAsync(
+    internal async Task StageActivationAsync(
         Subscription subscription,
         string externalPaymentRef,
         CancellationToken cancellationToken,
@@ -70,20 +70,10 @@ public sealed class PaymentSettlement(IBillingRepository repository, IUserBillin
             issuedAtUtc: nowUtc);
 
         await repository.AddInvoiceAsync(invoice, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
-
-        // Immediately grant entitlements & invalidate cache (#100, #101)
-        await planSync.SyncUserPlanAsync(subscription.UserId, subscription.PlanCode, cancellationToken);
     }
 
-    internal async Task<Invoice?> IssueRefundAsync(Guid invoiceId, CancellationToken cancellationToken)
+    internal async Task<Invoice> StageFullRefundAsync(Invoice invoice, Subscription? subscription, CancellationToken cancellationToken)
     {
-        var invoice = await repository.FindInvoiceByIdAsync(invoiceId, cancellationToken);
-        if (invoice is null || invoice.Kind != InvoiceKind.Invoice || invoice.Status == InvoiceStatus.Refunded)
-        {
-            return null;
-        }
-
         var nowUtc = clock.UtcNow;
         invoice.MarkRefunded();
 
@@ -91,14 +81,20 @@ public sealed class PaymentSettlement(IBillingRepository repository, IUserBillin
         var creditNote = Invoice.CreateCreditNote(creditNoteNum, invoice, nowUtc);
         await repository.AddInvoiceAsync(creditNote, cancellationToken);
 
-        if (invoice.SubscriptionId.HasValue)
-        {
-            var sub = await repository.FindSubscriptionByIdAsync(invoice.SubscriptionId.Value, cancellationToken);
-            sub?.MarkRefunded(nowUtc);
-        }
-
-        // Immediately revoke paid entitlements on refund (#120)
-        await planSync.SyncUserPlanAsync(invoice.UserId, PlanCodes.Free, cancellationToken);
+        subscription?.MarkRefunded(nowUtc);
         return creditNote;
+    }
+
+    internal async Task SyncPlanAsync(Subscription subscription, CancellationToken cancellationToken)
+    {
+        if (subscription.Status == SubscriptionStatus.Active)
+        {
+            await planSync.SyncUserPlanAsync(subscription.UserId, subscription.PlanCode, cancellationToken);
+        }
+        else if (subscription.Status is SubscriptionStatus.Canceled or SubscriptionStatus.Refunded
+            && !await repository.HasOtherActiveSubscriptionAsync(subscription.UserId, subscription.Id, cancellationToken))
+        {
+            await planSync.SyncUserPlanAsync(subscription.UserId, PlanCodes.Free, cancellationToken);
+        }
     }
 }

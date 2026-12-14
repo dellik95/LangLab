@@ -57,6 +57,22 @@ public sealed class Subscription : Entity<Guid>
         UpdatedAtUtc = nowUtc;
     }
 
+    public bool TryRecordPayment(DateTimeOffset periodEnd, DateTimeOffset nowUtc)
+    {
+        // An invoice confirms payment, but does not revoke a scheduled cancellation.
+        // Never manufacture another billing period from the time of delivery.
+        if (Status is not (SubscriptionStatus.Active or SubscriptionStatus.PastDue or SubscriptionStatus.Trialing)
+            || periodEnd < CurrentPeriodEndUtc || periodEnd <= nowUtc
+            || CancelAtPeriodEnd && periodEnd > CurrentPeriodEndUtc) return false;
+
+        if (periodEnd > CurrentPeriodEndUtc) CurrentPeriodStartUtc = CurrentPeriodEndUtc;
+        CurrentPeriodEndUtc = periodEnd;
+        Status = SubscriptionStatus.Active;
+        GracePeriodEndUtc = null;
+        UpdatedAtUtc = nowUtc;
+        return true;
+    }
+
     public void MarkPastDue(DateTimeOffset graceEndUtc, DateTimeOffset nowUtc)
     {
         Status = SubscriptionStatus.PastDue;

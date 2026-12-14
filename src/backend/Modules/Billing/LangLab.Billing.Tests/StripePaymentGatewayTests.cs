@@ -178,7 +178,7 @@ public sealed class StripePaymentGatewayTests
             }));
 
         var settlement = new PaymentSettlement(repo, planSync, clock);
-        var handler = new PaymentWebhookHandler(repo, gateway, clock, planSync, settlement);
+        var handler = new PaymentWebhookHandler(repo, gateway, clock, settlement);
         var ts = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
         // 1. checkout.session.completed links real cus_... and sub_..., syncs Stripe customer_details, and activates subscription
@@ -188,7 +188,7 @@ public sealed class StripePaymentGatewayTests
         var res1 = await handler.HandleAsync("stripe", completedPayload, ComputeStripeHeader(ts, completedPayload, webhookSecret));
         Assert.IsType<WebhookHandleResultDto>(res1.Value);
 
-        var activeSub = await repo.FindSubscriptionByExternalIdAsync("sub_real_999");
+        var activeSub = await repo.FindSubscriptionByExternalIdAsync("stripe", "sub_real_999");
         Assert.NotNull(activeSub);
         Assert.Equal(SubscriptionStatus.Active, activeSub!.Status);
         var linkedCustomer = await repo.FindCustomerByExternalIdAsync("cus_real_999");
@@ -203,26 +203,26 @@ public sealed class StripePaymentGatewayTests
             {"id":"evt_stripe_2","type":"invoice.payment_failed","data":{"object":{"id":"in_1","subscription":"sub_real_999","customer":"cus_real_999"}}}
             """;
         await handler.HandleAsync("stripe", failPayload, ComputeStripeHeader(ts, failPayload, webhookSecret));
-        Assert.Equal(SubscriptionStatus.PastDue, (await repo.FindSubscriptionByExternalIdAsync("sub_real_999"))!.Status);
+        Assert.Equal(SubscriptionStatus.PastDue, (await repo.FindSubscriptionByExternalIdAsync("stripe", "sub_real_999"))!.Status);
 
         // 3. customer.subscription.updated (cancel_at_period_end=true)
         var updatePayload = """
             {"id":"evt_stripe_3","type":"customer.subscription.updated","data":{"object":{"id":"sub_real_999","customer":"cus_real_999","status":"active","cancel_at_period_end":true}}}
             """;
         await handler.HandleAsync("stripe", updatePayload, ComputeStripeHeader(ts, updatePayload, webhookSecret));
-        Assert.True((await repo.FindSubscriptionByExternalIdAsync("sub_real_999"))!.CancelAtPeriodEnd);
+        Assert.True((await repo.FindSubscriptionByExternalIdAsync("stripe", "sub_real_999"))!.CancelAtPeriodEnd);
 
         // 4. customer.subscription.deleted cancels immediately & syncs back to free
         var delPayload = """
             {"id":"evt_stripe_4","type":"customer.subscription.deleted","data":{"object":{"id":"sub_real_999","customer":"cus_real_999","status":"canceled"}}}
             """;
         await handler.HandleAsync("stripe", delPayload, ComputeStripeHeader(ts, delPayload, webhookSecret));
-        Assert.Equal(SubscriptionStatus.Canceled, (await repo.FindSubscriptionByExternalIdAsync("sub_real_999"))!.Status);
+        Assert.Equal(SubscriptionStatus.Canceled, (await repo.FindSubscriptionByExternalIdAsync("stripe", "sub_real_999"))!.Status);
         Assert.Equal("free", planSync.LastPlanCode);
 
         // 5. charge.refunded matches pi_real_999 -> refunds invoice and issues credit note
         var refundPayload = """
-            {"id":"evt_stripe_5","type":"charge.refunded","data":{"object":{"id":"ch_1","payment_intent":"pi_real_999","customer":"cus_real_999"}}}
+            {"id":"evt_stripe_5","type":"charge.refunded","data":{"object":{"id":"ch_1","payment_intent":"pi_real_999","customer":"cus_real_999","amount_refunded":999,"currency":"eur","refunded":true}}}
             """;
         await handler.HandleAsync("stripe", refundPayload, ComputeStripeHeader(ts, refundPayload, webhookSecret));
         var invoices = await repo.GetInvoicesForUserAsync(userId);

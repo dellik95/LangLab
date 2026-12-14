@@ -16,7 +16,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208215034_RecordDeletionReceipts";
+    public override string LastMigrationId => "20261214110411_ReconcileBillingWebhooks";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -197,6 +197,9 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(64)
                     .HasColumnType("nvarchar(64)");
 
+                b.Property<Guid?>("PendingPlanSubscriptionId")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<DateTimeOffset>("ProcessedAtUtc")
                     .HasColumnType("datetimeoffset");
 
@@ -206,6 +209,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(32)");
 
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
@@ -277,6 +281,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -302,6 +307,9 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("ExternalPaymentId")
+                    .HasFilter("[ExternalPaymentId] IS NOT NULL AND [Kind] = N'Invoice'");
+
                 b.HasIndex("InvoiceNumber")
                     .IsUnique();
 
@@ -322,6 +330,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(24)");
 
                 b.Property<bool>("CancelAtPeriodEnd")
+                    .IsConcurrencyToken()
                     .HasColumnType("bit");
 
                 b.Property<DateTimeOffset?>("CanceledAtUtc")
@@ -335,12 +344,14 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetimeoffset");
 
                 b.Property<DateTimeOffset>("CurrentPeriodEndUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<DateTimeOffset>("CurrentPeriodStartUtc")
                     .HasColumnType("datetimeoffset");
 
                 b.Property<string>("ExternalSubscriptionId")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
@@ -359,6 +370,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(32)");
 
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -371,7 +383,12 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("CheckoutSessionId");
+                b.HasIndex("Provider", "CheckoutSessionId")
+                    .IsUnique()
+                    .HasFilter("[CheckoutSessionId] IS NOT NULL");
+
+                b.HasIndex("Provider", "ExternalSubscriptionId")
+                    .IsUnique();
 
                 b.HasIndex("UserId", "CreatedAtUtc");
 

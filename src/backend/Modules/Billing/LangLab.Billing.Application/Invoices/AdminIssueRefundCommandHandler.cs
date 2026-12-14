@@ -1,4 +1,5 @@
 using LangLab.Billing.Domain.Constants;
+using LangLab.Billing.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Billing.Application.Payments;
 using static LangLab.Billing.Application.BillingProjections;
@@ -13,15 +14,33 @@ public sealed class AdminIssueRefundCommandHandler(
         Guid invoiceId,
         CancellationToken cancellationToken = default)
     {
-        var creditNote = await settlement.IssueRefundAsync(invoiceId, cancellationToken);
-        if (creditNote is null)
+        var invoice = await repository.FindInvoiceByIdAsync(invoiceId, cancellationToken);
+        if (invoice is not { Kind: InvoiceKind.Invoice, Status: InvoiceStatus.Paid })
         {
             return (DomainFailure)new ConflictFailure(
                 BillingErrorCodes.InvoiceAlreadyRefunded,
                 "Invoice not found, already refunded, or is a credit note.");
         }
 
-        await repository.SaveChangesAsync(cancellationToken);
+        var subscription = invoice.SubscriptionId is { } id
+            ? await repository.FindSubscriptionByIdAsync(id, cancellationToken)
+            : null;
+        if (invoice.SubscriptionId.HasValue && subscription?.UserId != invoice.UserId)
+        {
+            return (DomainFailure)new ConflictFailure(BillingErrorCodes.SubscriptionNotFound, "Invoice subscription could not be verified.");
+        }
+
+        var creditNote = await settlement.StageFullRefundAsync(invoice, subscription, cancellationToken);
+        if (!await repository.TrySaveSettlementAsync(cancellationToken))
+        {
+            return (DomainFailure)new ConflictFailure(BillingErrorCodes.InvoiceAlreadyRefunded, "Invoice or subscription changed. Review before retrying.");
+        }
+
+        if (subscription is not null)
+        {
+            await settlement.SyncPlanAsync(subscription, cancellationToken);
+        }
+
         return MapInvoice(creditNote);
     }
 }

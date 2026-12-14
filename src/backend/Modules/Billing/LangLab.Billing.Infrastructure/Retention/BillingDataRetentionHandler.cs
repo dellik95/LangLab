@@ -1,4 +1,5 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +18,7 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
         // Retain tax invoices for 10 years per EU VAT law; purge old webhook event logs > 180 days
         var webhookCutoff = nowUtc.AddDays(-180);
         var oldEvents = await dbContext.WebhookEvents
-            .Where(w => w.ProcessedAtUtc < webhookCutoff)
+            .Where(w => w.Status == BillingWebhookEvent.Processed && w.ProcessedAtUtc < webhookCutoff)
             .OrderBy(w => w.ProcessedAtUtc)
             .Take(Math.Clamp(policy.BatchSize, 50, 2000))
             .ToListAsync(cancellationToken);

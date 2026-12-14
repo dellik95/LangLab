@@ -12,8 +12,9 @@ public interface IBillingRepository
     Task AddCustomerAsync(BillingCustomer customer, CancellationToken cancellationToken = default);
 
     Task<Subscription?> FindLatestSubscriptionForUserAsync(Guid userId, CancellationToken cancellationToken = default);
-    Task<Subscription?> FindSubscriptionByCheckoutSessionIdAsync(string sessionId, CancellationToken cancellationToken = default);
-    Task<Subscription?> FindSubscriptionByExternalIdAsync(string externalSubscriptionId, CancellationToken cancellationToken = default);
+    Task<Subscription?> FindSubscriptionByCheckoutSessionIdAsync(string provider, string sessionId, CancellationToken cancellationToken = default);
+    Task<Subscription?> FindSubscriptionByExternalIdAsync(string provider, string externalSubscriptionId, CancellationToken cancellationToken = default);
+    Task<bool> HasOtherActiveSubscriptionAsync(Guid userId, Guid excludedId, CancellationToken cancellationToken = default);
     Task<Subscription?> FindSubscriptionByIdAsync(Guid subscriptionId, CancellationToken cancellationToken = default);
     Task AddSubscriptionAsync(Subscription subscription, CancellationToken cancellationToken = default);
 
@@ -23,10 +24,11 @@ public interface IBillingRepository
     Task AddInvoiceAsync(Invoice invoice, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<Invoice>> GetInvoicesForUserAsync(Guid userId, CancellationToken cancellationToken = default);
     Task<Invoice?> FindInvoiceByIdAsync(Guid invoiceId, CancellationToken cancellationToken = default);
-    Task<Invoice?> FindInvoiceByExternalPaymentIdAsync(string externalPaymentId, CancellationToken cancellationToken = default);
+    Task<Invoice?> FindOriginalInvoiceAsync(string[] paymentReferences, CancellationToken cancellationToken = default);
 
-    Task<bool> WebhookEventExistsAsync(string provider, string externalEventId, CancellationToken cancellationToken = default);
+    Task<BillingWebhookEvent?> FindWebhookEventAsync(string provider, string externalEventId, CancellationToken cancellationToken = default);
     Task AddWebhookEventAsync(BillingWebhookEvent webhookEvent, CancellationToken cancellationToken = default);
+    Task<bool> TrySaveSettlementAsync(CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<Subscription>> GetRecentSubscriptionsAsync(int limit, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<Invoice>> GetRecentInvoicesAsync(int limit, CancellationToken cancellationToken = default);

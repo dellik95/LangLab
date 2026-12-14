@@ -28,18 +28,26 @@ public sealed class CompleteDevCheckoutCommandHandler(
             return (DomainFailure)ValidationFailure.ForField("sessionId", "Checkout session ID is required.", BillingErrorCodes.InvalidCheckoutSession);
         }
 
-        var subscription = await repository.FindSubscriptionByCheckoutSessionIdAsync(sessionId.Trim(), cancellationToken);
+        var subscription = await repository.FindSubscriptionByCheckoutSessionIdAsync(paymentGateway.ProviderName, sessionId.Trim(), cancellationToken);
         if (subscription is null || subscription.UserId != userId)
         {
             return (DomainFailure)new NotFoundFailure(BillingErrorCodes.InvalidCheckoutSession, "Checkout session not found.");
         }
 
-        if (subscription.Status == SubscriptionStatus.Active)
+        if (subscription.Status == SubscriptionStatus.Incomplete)
         {
-            return MapSubscription(subscription);
+            await settlement.StageActivationAsync(subscription, $"evt_dev_{sessionId}", cancellationToken);
+            if (!await repository.TrySaveSettlementAsync(cancellationToken))
+            {
+                return (DomainFailure)new ConflictFailure(BillingErrorCodes.InvalidCheckoutSession, "Checkout changed. Retry the request.");
+            }
         }
 
-        await settlement.ActivateSubscriptionAndIssueInvoiceAsync(subscription, $"evt_dev_{sessionId}", cancellationToken);
+        if (subscription.Status == SubscriptionStatus.Active)
+        {
+            await settlement.SyncPlanAsync(subscription, cancellationToken);
+        }
+
         return MapSubscription(subscription);
     }
 }

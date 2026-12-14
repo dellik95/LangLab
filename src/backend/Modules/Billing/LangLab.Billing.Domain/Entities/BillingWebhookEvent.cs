@@ -1,15 +1,19 @@
-using LangLab.Billing.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
 namespace LangLab.Billing.Domain.Entities;
 
 public sealed class BillingWebhookEvent : Entity<Guid>
 {
+    public const string PendingReconciliation = "PendingReconciliation";
+    public const string PendingPlanSync = "PendingPlanSync";
+    public const string Processed = "Processed";
+
     public string Provider { get; private set; } = "stripe";
     public string ExternalEventId { get; private set; } = string.Empty;
     public string EventType { get; private set; } = string.Empty;
     public string PayloadHash { get; private set; } = string.Empty;
-    public string Status { get; private set; } = "Processed";
+    public string Status { get; private set; } = PendingReconciliation;
+    public Guid? PendingPlanSubscriptionId { get; private set; }
     public DateTimeOffset ProcessedAtUtc { get; private set; }
 
     private BillingWebhookEvent() { }
@@ -19,7 +23,6 @@ public sealed class BillingWebhookEvent : Entity<Guid>
         string externalEventId,
         string eventType,
         string payloadHash,
-        string status,
         DateTimeOffset processedAtUtc) => new()
     {
         Id = Guid.CreateVersion7(),
@@ -27,7 +30,19 @@ public sealed class BillingWebhookEvent : Entity<Guid>
         ExternalEventId = externalEventId.Trim(),
         EventType = eventType.Trim(),
         PayloadHash = payloadHash.Trim(),
-        Status = status.Trim(),
         ProcessedAtUtc = processedAtUtc
     };
+
+    public void AwaitPlanSync(Guid subscriptionId)
+    {
+        PendingPlanSubscriptionId = subscriptionId;
+        Status = PendingPlanSync;
+    }
+
+    public void MarkProcessed(DateTimeOffset nowUtc)
+    {
+        PendingPlanSubscriptionId = null;
+        Status = Processed;
+        ProcessedAtUtc = nowUtc;
+    }
 }
