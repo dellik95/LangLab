@@ -34,7 +34,7 @@ flowchart TB
     Media[("Media Storage\nLocal App_Data / Azure Blob")]
     ExtAI["Azure OpenAI (swedencentral)\nабо MockLlmProvider у Dev"]
     ExtTTS["Piper Neural TTS (Dev)\nабо Azure AI Speech (Prod)"]
-    Stripe["Stripe API / Webhooks\nабо DevPaymentGateway"]
+    Stripe["Stripe API / Webhooks"]
     SMTP["SMTP / Mailpit (Dev)"]
     OTel["OpenTelemetry -> Application Insights / OTLP"]
 

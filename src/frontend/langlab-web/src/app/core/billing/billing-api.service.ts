@@ -6,7 +6,6 @@ import { API_BASE_URL, buildApiUrl } from '../api/api-config';
 export interface BillingStatusDto {
   readonly provider: string;
   readonly paymentsEnabled: boolean;
-  readonly isDevMode: boolean;
 }
 
 export interface BillingPlanDto {
@@ -41,15 +40,25 @@ export interface CheckoutSessionResponseDto {
   readonly provider: string;
   readonly sessionId: string;
   readonly checkoutUrl: string;
-  readonly isDevMode: boolean;
   readonly vatBreakdown: VatBreakdownDto;
 }
+
+export const SUBSCRIPTION_STATUS = {
+  incomplete: 'Incomplete',
+  active: 'Active',
+  trialing: 'Trialing',
+  pastDue: 'PastDue',
+  canceled: 'Canceled',
+  refunded: 'Refunded',
+} as const;
+
+export type SubscriptionStatus = typeof SUBSCRIPTION_STATUS[keyof typeof SUBSCRIPTION_STATUS];
 
 export interface SubscriptionDto {
   readonly id: string;
   readonly planCode: string;
   readonly billingCycle: string;
-  readonly status: string;
+  readonly status: SubscriptionStatus;
   readonly provider: string;
   readonly currentPeriodStartUtc: string;
   readonly currentPeriodEndUtc: string;
@@ -159,24 +168,12 @@ export class BillingApiService {
     return this.http.post<CheckoutSessionResponseDto>(this.url('/api/billing/checkout'), request);
   }
 
-  completeDevCheckout(sessionId: string): Observable<SubscriptionDto> {
-    return this.http.post<SubscriptionDto>(this.url('/api/billing/checkout/dev-complete'), { sessionId });
-  }
-
   createPortalSession(): Observable<{ url: string; provider: string }> {
     return this.http.post<{ url: string; provider: string }>(this.url('/api/billing/portal'), {});
   }
 
   getMySubscription(): Observable<SubscriptionDto | null> {
     return this.http.get<SubscriptionDto | null>(this.url('/api/me/subscription'));
-  }
-
-  cancelMySubscription(): Observable<SubscriptionDto> {
-    return this.http.post<SubscriptionDto>(this.url('/api/me/subscription/cancel'), {});
-  }
-
-  resumeMySubscription(): Observable<SubscriptionDto> {
-    return this.http.post<SubscriptionDto>(this.url('/api/me/subscription/resume'), {});
   }
 
   getMyInvoices(): Observable<readonly InvoiceDto[]> {

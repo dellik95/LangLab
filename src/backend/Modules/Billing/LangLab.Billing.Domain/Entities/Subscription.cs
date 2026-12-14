@@ -10,7 +10,7 @@ public sealed class Subscription : Entity<Guid>
     public string PlanCode { get; private set; } = "free";
     public BillingCycle BillingCycle { get; private set; } = BillingCycle.Monthly;
     public SubscriptionStatus Status { get; private set; } = SubscriptionStatus.Incomplete;
-    public string Provider { get; private set; } = BillingProviders.Development;
+    public string Provider { get; private set; } = string.Empty;
     public string ExternalSubscriptionId { get; private set; } = string.Empty;
     public string? CheckoutSessionId { get; private set; }
     public DateTimeOffset CurrentPeriodStartUtc { get; private set; }
@@ -41,7 +41,7 @@ public sealed class Subscription : Entity<Guid>
         BillingCycle = cycle,
         Status = SubscriptionStatus.Incomplete,
         Provider = provider.Trim().ToLowerInvariant(),
-        ExternalSubscriptionId = $"sub_pending_{Guid.NewGuid():N}"[..28],
+        ExternalSubscriptionId = $"pending_{Guid.CreateVersion7():N}",
         CheckoutSessionId = checkoutSessionId,
         CurrentPeriodStartUtc = nowUtc,
         CurrentPeriodEndUtc = cycle == BillingCycle.Annual ? nowUtc.AddYears(1) : nowUtc.AddMonths(1),
@@ -101,12 +101,6 @@ public sealed class Subscription : Entity<Guid>
     public void RequestCancellationForDeletion(Guid requestId, DateTimeOffset now)
     {
         if (Status == SubscriptionStatus.Canceled || CancellationRequestId is not null) return;
-        if (Provider == BillingProviders.Development)
-        {
-            CancelImmediately(now);
-            return;
-        }
-
         CancellationRequestId = requestId;
         NextCancellationAttemptUtc = Status == SubscriptionStatus.Incomplete ? null : now;
         UpdatedAtUtc = now;
@@ -123,17 +117,6 @@ public sealed class Subscription : Entity<Guid>
     {
         CancelAtPeriodEnd = true;
         CanceledAtUtc = nowUtc;
-        UpdatedAtUtc = nowUtc;
-    }
-
-    public void Resume(DateTimeOffset nowUtc)
-    {
-        CancelAtPeriodEnd = false;
-        CanceledAtUtc = null;
-        if (Status == SubscriptionStatus.Canceled && CurrentPeriodEndUtc > nowUtc)
-        {
-            Status = SubscriptionStatus.Active;
-        }
         UpdatedAtUtc = nowUtc;
     }
 

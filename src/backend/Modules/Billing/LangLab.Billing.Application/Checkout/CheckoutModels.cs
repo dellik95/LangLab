@@ -2,8 +2,7 @@ namespace LangLab.Billing.Application;
 
 public sealed record BillingStatusDto(
     string Provider,
-    bool PaymentsEnabled,
-    bool IsDevMode);
+    bool PaymentsEnabled);
 
 public sealed record VatBreakdownDto(
     string CountryCode,
@@ -26,7 +25,4 @@ public sealed record CheckoutSessionResponseDto(
     string Provider,
     string SessionId,
     string CheckoutUrl,
-    bool IsDevMode,
     VatBreakdownDto VatBreakdown);
-
-public sealed record CompleteDevCheckoutRequest(string SessionId);

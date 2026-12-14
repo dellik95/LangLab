@@ -68,7 +68,7 @@ public sealed class PaymentWebhookHandler(
             if (receipt.Status == BillingWebhookEvent.PendingReconciliation)
             {
                 var data = root.TryGetProperty(WebhookFields.Data, out var envelope) ? envelope.Child(WebhookFields.Object) : root;
-                var processor = new PaymentWebhookProcessor(repository, settlement, clock.UtcNow, paymentGateway.IsDevMode);
+                var processor = new PaymentWebhookProcessor(repository, settlement, clock.UtcNow);
                 await processor.ApplyAsync(receipt, data, cancellationToken);
 
                 // Use the receipt ID as the durable message ID, including on redelivery.

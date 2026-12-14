@@ -2,7 +2,7 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { BillingApiService, InvoiceDto } from '../../../core/billing/billing-api.service';
+import { BillingApiService, InvoiceDto, SUBSCRIPTION_STATUS } from '../../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SessionStore } from '../../../core/session/session.store';
 import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
@@ -12,8 +12,8 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
   imports: [DatePipe, DecimalPipe, RouterLink, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon],
   template: `
     <div class="space-y-5">
-      @if (feedback(); as fb) {
-        <ll-alert [tone]="feedbackTone()" [message]="fb" />
+      @if (portalError()) {
+        <ll-alert tone="error" [message]="'billing.portalError' | t" />
       }
 
       <ll-card>
@@ -27,7 +27,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
               <ll-badge tone="primary">{{ session.planCode().toUpperCase() }}</ll-badge>
             </div>
             @if (subscription(); as sub) {
-              @if (sub.status === 'Active' || sub.status === 'Trialing') {
+              @if (canManageSubscription()) {
                 <p class="text-xs text-[var(--color-text-secondary)]">
                   {{ sub.status }} · {{ sub.billingCycle }} · {{ 'billing.periodUntil' | t }}
                   <strong>{{ sub.currentPeriodEndUtc | date: 'mediumDate' }}</strong>
@@ -63,16 +63,10 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
               <ll-icon name="sparkles" [size]="14" />
               {{ 'billing.changePlanBtn' | t }}
             </a>
-            @if (subscription(); as sub) {
-              @if (sub.status === 'Active' && !sub.cancelAtPeriodEnd) {
-                <ll-button size="sm" variant="danger" [loading]="busy()" (clicked)="cancelSubscription()">
-                  {{ 'billing.cancelSubBtn' | t }}
-                </ll-button>
-              } @else if (sub.status === 'Active' && sub.cancelAtPeriodEnd) {
-                <ll-button size="sm" variant="secondary" [loading]="busy()" (clicked)="resumeSubscription()">
-                  {{ 'billing.resumeSubBtn' | t }}
-                </ll-button>
-              }
+            @if (canManageSubscription()) {
+              <ll-button size="sm" variant="secondary" [loading]="busy()" (clicked)="openBillingPortal()">
+                {{ 'billing.manageSubscription' | t }}
+              </ll-button>
             }
           </div>
         </div>
@@ -142,8 +136,7 @@ export class ProfileBillingTab {
   protected readonly session = inject(SessionStore);
 
   protected readonly busy = signal(false);
-  protected readonly feedback = signal<string | null>(null);
-  protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
+  protected readonly portalError = signal(false);
 
   private readonly subResource = resource({
     loader: () => firstValueFrom(this.billingApi.getMySubscription()),
@@ -156,28 +149,28 @@ export class ProfileBillingTab {
   protected readonly subscription = computed(() => this.subResource.value() ?? null);
   protected readonly invoices = computed(() => this.invoicesResource.value() ?? []);
 
-  protected async cancelSubscription(): Promise<void> {
+  protected readonly canManageSubscription = computed(() => {
+    const status = this.subscription()?.status;
+    return status === SUBSCRIPTION_STATUS.active || status === SUBSCRIPTION_STATUS.trialing
+      || status === SUBSCRIPTION_STATUS.pastDue;
+  });
+
+  protected async openBillingPortal(): Promise<void> {
+    if (this.busy() || !this.canManageSubscription()) return;
     this.busy.set(true);
+    this.portalError.set(false);
     try {
-      await firstValueFrom(this.billingApi.cancelMySubscription());
-      this.feedbackTone.set('info');
-      this.feedback.set('Підписку буде скасовано в кінці оплаченого періоду.');
-      this.subResource.reload();
+      const session = await firstValueFrom(this.billingApi.createPortalSession());
+      this.redirectToPortal(session.url);
+    } catch {
+      this.portalError.set(true);
     } finally {
       this.busy.set(false);
     }
   }
 
-  protected async resumeSubscription(): Promise<void> {
-    this.busy.set(true);
-    try {
-      await firstValueFrom(this.billingApi.resumeMySubscription());
-      this.feedbackTone.set('success');
-      this.feedback.set('Автоматичне поновлення підписки відновлено.');
-      this.subResource.reload();
-    } finally {
-      this.busy.set(false);
-    }
+  protected redirectToPortal(url: string): void {
+    window.location.assign(url);
   }
 
   protected async downloadPdf(inv: InvoiceDto): Promise<void> {

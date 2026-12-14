@@ -3,6 +3,10 @@ using System.Security.Cryptography;
 using System.Text;
 using LangLab.Billing.Application;
 using LangLab.Billing.Application.Payments;
+using LangLab.Billing.Application.Subscriptions;
+using LangLab.Billing.Domain.Constants;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.TestFixtures;
 using LangLab.Billing.Application.Webhooks;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
@@ -23,6 +27,37 @@ namespace LangLab.Billing.Tests;
 
 public sealed class StripePaymentGatewayTests
 {
+    [Theory]
+    [InlineData("absent")]
+    [InlineData("pending")]
+    [InlineData("legacy")]
+    [InlineData("anonymized")]
+    public async Task Portal_never_sends_unlinked_customers_to_Stripe(string scenario)
+    {
+        var userId = Guid.NewGuid();
+        await using var db = new BillingDbContext(new DbContextOptionsBuilder<BillingDbContext>()
+            .UseInMemoryDatabase(userId.ToString()).Options);
+        if (scenario != "absent")
+        {
+            var reference = scenario switch
+            {
+                "pending" => BillingCustomer.PendingReference(userId),
+                "legacy" => $"cus_{userId:N}"[..20],
+                _ => "cus_linked"
+            };
+            var customer = BillingCustomer.Create(userId, BillingProviders.Stripe, reference, "ES", null,
+                "User", "user@example.org", DateTimeOffset.UtcNow);
+            if (scenario == "anonymized") customer.AnonymizePii(DateTimeOffset.UtcNow);
+            db.Customers.Add(customer);
+            await db.SaveChangesAsync();
+        }
+
+        var handler = new CreatePortalSessionCommandHandler(new EfBillingRepository(db), StripeFixture.Gateway());
+        var result = await handler.HandleAsync(userId, "https://app.example.org");
+        var failure = Assert.IsType<DomainFailure>(result.Value);
+        Assert.Equal(BillingErrorCodes.CustomerNotLinked, Assert.IsType<ConflictFailure>(failure.Value).Code);
+    }
+
     [Fact]
     public async Task CreateCheckoutSession_OmitsAutomaticTaxByDefault_AndIncludesItWhenConfigured()
     {
@@ -119,36 +154,28 @@ public sealed class StripePaymentGatewayTests
         Assert.False(gateway.VerifyWebhookSignature(payload, ComputeStripeHeader(oldTs, payload, secret)));
     }
 
-    [Fact]
-    public void AddBillingModule_ActivatesStripeOnlyWhenProviderIsStripeAndSecretKeyPresent()
+    [Theory]
+    [InlineData("Stripe", "sk_test_offline", "whsec_offline", typeof(StripePaymentGateway))]
+    [InlineData("stripe", "sk_test_offline", " ", typeof(DisabledPaymentGateway))]
+    [InlineData("stripe", null, "whsec_offline", typeof(DisabledPaymentGateway))]
+    [InlineData("unsupported", "sk_test_offline", "whsec_offline", typeof(DisabledPaymentGateway))]
+    public void Billing_requires_Stripe_credentials_and_a_webhook_secret(
+        string provider, string? secretKey, string webhookSecret, Type expectedGateway)
     {
-        var configWithKey = new ConfigurationBuilder()
+        var config = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["ConnectionStrings:DefaultConnection"] = "Server=localhost;Database=LangLab_Test;Trusted_Connection=True;",
-                ["Billing:Provider"] = "Stripe",
-                ["Billing:Stripe:SecretKey"] = "sk_test_valid_placeholder"
+                ["Billing:Provider"] = provider,
+                ["Billing:Stripe:SecretKey"] = secretKey,
+                ["Billing:Stripe:WebhookSecret"] = webhookSecret
             })
             .Build();
 
-        var servicesWithKey = new ServiceCollection();
-        servicesWithKey.AddBillingModule(configWithKey);
-        var stripeReg = servicesWithKey.First(d => d.ServiceType == typeof(IPaymentGateway));
-        Assert.Equal(typeof(StripePaymentGateway), stripeReg.ImplementationType);
-
-        var configEmptyKey = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?>
-            {
-                ["ConnectionStrings:DefaultConnection"] = "Server=localhost;Database=LangLab_Test;Trusted_Connection=True;",
-                ["Billing:Provider"] = "Stripe",
-                ["Billing:Stripe:SecretKey"] = ""
-            })
-            .Build();
-
-        var servicesEmptyKey = new ServiceCollection();
-        servicesEmptyKey.AddBillingModule(configEmptyKey);
-        var disabledReg = servicesEmptyKey.First(d => d.ServiceType == typeof(IPaymentGateway));
-        Assert.Equal(typeof(DisabledPaymentGateway), disabledReg.ImplementationType);
+        var services = new ServiceCollection();
+        services.AddBillingModule(config);
+        var registration = Assert.Single(services, d => d.ServiceType == typeof(IPaymentGateway));
+        Assert.Equal(expectedGateway, registration.ImplementationType);
     }
 
     [Fact]
@@ -166,7 +193,7 @@ public sealed class StripePaymentGatewayTests
         var repo = new EfBillingRepository(db);
 
         var userId = Guid.NewGuid();
-        await repo.AddCustomerAsync(BillingCustomer.Create(userId, "stripe", "cus_pending_1", "ES", null, "Maria", "maria@langlab.local", now));
+        await repo.AddCustomerAsync(BillingCustomer.Create(userId, "stripe", BillingCustomer.PendingReference(userId), "ES", null, "Maria", "maria@langlab.local", now));
         var pendingSub = Subscription.CreatePending(userId, "premium", BillingCycle.Monthly, "stripe", "cs_test_life_1", now);
         await repo.AddSubscriptionAsync(pendingSub);
         await repo.SaveChangesAsync();
@@ -186,7 +213,7 @@ public sealed class StripePaymentGatewayTests
 
         // 1. checkout.session.completed links real cus_... and sub_..., syncs Stripe customer_details, and activates subscription
         var completedPayload = """
-            {"id":"evt_stripe_1","type":"checkout.session.completed","data":{"object":{"id":"cs_test_life_1","customer":"cus_real_999","subscription":"sub_real_999","payment_intent":"pi_real_999","customer_details":{"name":"Maria Garcia","email":"maria.garcia@langlab.local","address":{"country":"DE"},"tax_ids":[{"type":"eu_vat","value":"DE123456789"}]}}}}
+            {"id":"evt_stripe_1","type":"checkout.session.completed","data":{"object":{"id":"cs_test_life_1","payment_status":"paid","amount_total":999,"currency":"eur","customer":"cus_real_999","subscription":"sub_real_999","payment_intent":"pi_real_999","customer_details":{"name":"Maria Garcia","email":"maria.garcia@langlab.local","address":{"country":"DE"},"tax_ids":[{"type":"eu_vat","value":"DE123456789"}]}}}}
             """;
         var res1 = await handler.HandleAsync("stripe", completedPayload, ComputeStripeHeader(ts, completedPayload, webhookSecret));
         Assert.IsType<WebhookHandleResultDto>(res1.Value);

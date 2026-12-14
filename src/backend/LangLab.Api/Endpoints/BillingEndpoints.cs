@@ -17,7 +17,6 @@ public static class BillingEndpoints
     public const string PlansRoute = "/api/billing/plans";
     public const string StatusRoute = "/api/billing/status";
     public const string CheckoutRoute = "/api/billing/checkout";
-    public const string CompleteDevCheckoutRoute = "/api/billing/checkout/dev-complete";
     public const string PortalRoute = "/api/billing/portal";
     public const string WebhooksRoute = "/api/billing/webhooks/{provider}";
     public const string MySubscriptionRoute = "/api/me/subscription";
@@ -67,31 +66,17 @@ public static class BillingEndpoints
         .WithName("CreateBillingCheckoutSession")
         .WithTags(ApiTags.Billing);
 
-        app.MapPost(CompleteDevCheckoutRoute, async (
-            CompleteDevCheckoutRequest request,
-            ICurrentUser currentUser,
-            CompleteDevCheckoutCommandHandler handler,
-            HttpContext httpContext,
-            CancellationToken ct) =>
-        {
-            if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var outcome = await handler.HandleAsync(userId, request.SessionId, ct);
-            return outcome.ToHttpResult(httpContext, Results.Ok);
-        })
-        .RequireAuthorization()
-        .WithName("CompleteDevBillingCheckout")
-        .WithTags(ApiTags.Billing);
-
         app.MapPost(PortalRoute, async (
             ICurrentUser currentUser,
             CreatePortalSessionCommandHandler handler,
+            HttpContext httpContext,
             IConfiguration configuration,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var baseUrl = configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200";
             var portal = await handler.HandleAsync(userId, baseUrl, ct);
-            return Results.Ok(portal);
+            return portal.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
         .WithName("CreateBillingPortalSession")

@@ -1,3 +1,7 @@
+using LangLab.TestFixtures;
+using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Domain.Enums;
+using System.Text.Json;
 using LangLab.Billing.Application.Checkout;
 using LangLab.Billing.Application.Invoices;
 using LangLab.Billing.Application.Payments;
@@ -72,11 +76,12 @@ public sealed class Wave9BillingTests
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 6, 16, 0, 0, TimeSpan.Zero));
         var dispatcher = new BillingPlanDispatcher(db, planSync, clock, NullLogger<BillingPlanDispatcher>.Instance);
         var settlement = new PaymentSettlement(repo, dispatcher, clock);
-        var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DevPaymentGateway(), clock);
-        var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DevPaymentGateway(), settlement);
+        var gateway = StripeFixture.Gateway();
+        var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, gateway, clock);
+        var webhook = new PaymentWebhookHandler(repo, gateway, clock, settlement);
         var getMyInvoicesQuery = new GetMyInvoicesQueryHandler(repo);
         var downloadInvoicePdfQuery = new DownloadInvoicePdfQueryHandler(repo, new InvoicePdfRenderer());
-        var adminIssueRefundCommand = new AdminIssueRefundCommandHandler(repo, settlement);
+        var adminIssueRefundCommand = new AdminIssueRefundCommandHandler(repo);
         var userId = Guid.NewGuid();
 
         // 1. Rejects checkout without EU withdrawal waiver
@@ -94,12 +99,19 @@ public sealed class Wave9BillingTests
                 userId, "student@langlab.local", "Olena",
                 new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: true),
                 "127.0.0.0", "http://localhost:4200")).Value);
-        Assert.True(checkout.IsDevMode);
+        Assert.Equal(BillingProviders.Stripe, checkout.Provider);
         Assert.Equal(19m, checkout.VatBreakdown.VatRatePercent);
 
-        // 3. Complete dev checkout -> activates subscription, syncs user plan to premium, issues invoice
-        var sub = Assert.IsType<SubscriptionDto>((await completeDevCheckoutCommand.HandleAsync(userId, checkout.SessionId)).Value);
-        Assert.Equal("Active", sub.Status);
+        var subscription = await db.Subscriptions.SingleAsync();
+        Assert.Equal(SubscriptionStatus.Incomplete, subscription.Status);
+        Assert.Empty(planSync.Plans);
+        var completed = JsonSerializer.Serialize(new
+        {
+            id = "evt_checkout", type = "checkout.session.completed",
+            data = new { @object = new { id = checkout.SessionId, payment_status = "paid", amount_total = 999, currency = "eur", subscription = "sub_fixture", payment_intent = "pi_fixture" } }
+        });
+        await webhook.HandleAsync(StripeFixture.Provider, completed, StripeFixture.Sign(completed));
+        Assert.Equal(SubscriptionStatus.Active, subscription.Status);
         Assert.Equal("premium", planSync.Plans[userId]);
 
         var invoices = await getMyInvoicesQuery.HandleAsync(userId);
@@ -113,8 +125,16 @@ public sealed class Wave9BillingTests
         Assert.EndsWith(".pdf", pdf.FileName);
         Assert.StartsWith("%PDF-1.4", Encoding.ASCII.GetString(pdf.PdfBytes, 0, 8));
 
-        // 5. Admin Refund -> revokes plan to free and issues CreditNote
-        var creditNote = Assert.IsType<InvoiceDto>((await adminIssueRefundCommand.HandleAsync(invoice.Id)).Value);
+        var unconfirmed = await adminIssueRefundCommand.HandleAsync(invoice.Id);
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(unconfirmed.Value).Value);
+        Assert.Single(await getMyInvoicesQuery.HandleAsync(userId));
+        var refund = JsonSerializer.Serialize(new
+        {
+            id = "evt_refund", type = "charge.refunded",
+            data = new { @object = new { payment_intent = "pi_fixture", amount_refunded = invoice.TotalCents, currency = invoice.Currency } }
+        });
+        await webhook.HandleAsync(StripeFixture.Provider, refund, StripeFixture.Sign(refund));
+        var creditNote = Assert.Single(await getMyInvoicesQuery.HandleAsync(userId), x => x.Kind == "CreditNote");
         Assert.Equal("CreditNote", creditNote.Kind);
         Assert.Equal(-invoice.TotalCents, creditNote.TotalCents);
         Assert.Equal("free", planSync.Plans[userId]);
@@ -148,7 +168,7 @@ public sealed class Wave9BillingTests
     }
 
     [Fact]
-    public async Task DisabledPaymentGateway_BlocksCheckoutAndDevUpgradeByDefault()
+    public async Task DisabledPaymentGateway_BlocksCheckoutAndRejectsCallbacks()
     {
         var opts = new DbContextOptionsBuilder<BillingDbContext>()
             .UseInMemoryDatabase($"billing-disabled-{Guid.NewGuid():N}")
@@ -159,13 +179,11 @@ public sealed class Wave9BillingTests
         var clock = new FixedClock(DateTimeOffset.UtcNow);
         var getBillingStatusQuery = new GetBillingStatusQueryHandler(new DisabledPaymentGateway());
         var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DisabledPaymentGateway(), clock);
-        var dispatcher = new BillingPlanDispatcher(db, planSync, clock, NullLogger<BillingPlanDispatcher>.Instance);
-        var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DisabledPaymentGateway(), new PaymentSettlement(repo, dispatcher, clock));
         var userId = Guid.CreateVersion7();
 
         var status = await getBillingStatusQuery.HandleAsync();
         Assert.False(status.PaymentsEnabled);
-        Assert.False(status.IsDevMode);
+        Assert.False(new DisabledPaymentGateway().VerifyWebhookSignature("{}", StripeFixture.Sign("{}")));
 
         var checkoutOutcome = await createCheckoutSessionCommand.HandleAsync(
             userId, "u@x.com", "User",
@@ -173,8 +191,6 @@ public sealed class Wave9BillingTests
             "127.0.0.0", "http://localhost:4200");
         Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(checkoutOutcome.Value).Value);
 
-        var devCompleteOutcome = await completeDevCheckoutCommand.HandleAsync(userId, "cs_dev_fake");
-        Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(devCompleteOutcome.Value).Value);
         Assert.Empty(planSync.Plans);
     }
 }

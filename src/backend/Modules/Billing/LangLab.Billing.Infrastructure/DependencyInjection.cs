@@ -36,7 +36,6 @@ public static class DependencyInjection
         services.AddScoped<IBillingAccountReader>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IBillingReports>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IInvoiceReader>(sp => sp.GetRequiredService<IBillingRepository>());
-        services.AddScoped<IBillingChanges>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<ISubscriptionStore>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<ICheckoutStore>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IPaymentStore>(sp => sp.GetRequiredService<IBillingRepository>());
@@ -46,16 +45,13 @@ public static class DependencyInjection
 
         var configured = new BillingOptions();
         configuration.GetSection(BillingOptions.SectionName).Bind(configured);
-        var useStripe = string.Equals(configured.Provider, "Stripe", StringComparison.OrdinalIgnoreCase)
-            && !string.IsNullOrWhiteSpace(configured.Stripe.SecretKey);
+        var useStripe = string.Equals(configured.Provider, BillingProviders.Stripe, StringComparison.OrdinalIgnoreCase)
+            && !string.IsNullOrWhiteSpace(configured.Stripe.SecretKey)
+            && !string.IsNullOrWhiteSpace(configured.Stripe.WebhookSecret);
 
         if (useStripe)
         {
             services.AddScoped<IPaymentGateway, StripePaymentGateway>();
-        }
-        else if (configured.AllowDevPayments)
-        {
-            services.AddSingleton<IPaymentGateway, DevPaymentGateway>();
         }
         else
         {

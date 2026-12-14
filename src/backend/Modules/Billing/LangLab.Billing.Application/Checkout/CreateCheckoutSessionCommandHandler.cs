@@ -24,7 +24,7 @@ public sealed class CreateCheckoutSessionCommandHandler(
         if (!paymentGateway.IsEnabled)
         {
             return (DomainFailure)new ForbiddenFailure(
-                "BILLING_PAYMENTS_DISABLED",
+                BillingErrorCodes.PaymentsDisabled,
                 "Online payments are disabled on this environment. Configure Stripe credentials to accept subscriptions.");
         }
 
@@ -44,7 +44,7 @@ public sealed class CreateCheckoutSessionCommandHandler(
             return (DomainFailure)new NotFoundFailure(BillingErrorCodes.PlanNotFound, $"Billing plan '{planCode}' not found.");
         }
 
-        var cycle = string.Equals(request.BillingCycle, "annual", StringComparison.OrdinalIgnoreCase)
+        var cycle = string.Equals(request.BillingCycle, nameof(BillingCycle.Annual), StringComparison.OrdinalIgnoreCase)
             ? BillingCycle.Annual
             : BillingCycle.Monthly;
         var grossCents = plan.GetAmountCents(cycle);
@@ -63,21 +63,13 @@ public sealed class CreateCheckoutSessionCommandHandler(
         var vat = EuVatCalculator.CalculateFromGrossCents(grossCents, resolvedCountry, request.VatNumber);
         var nowUtc = clock.UtcNow;
 
-        var placeholderCustomerId = $"cus_{userId:N}"[..20];
-        var existingExternalCustomerId =
-            customer is not null
-            && string.Equals(customer.Provider, paymentGateway.ProviderName, StringComparison.OrdinalIgnoreCase)
-            && customer.ExternalCustomerId.StartsWith("cus_", StringComparison.Ordinal)
-            && !string.Equals(customer.ExternalCustomerId, placeholderCustomerId, StringComparison.Ordinal)
-                ? customer.ExternalCustomerId
-                : null;
-
+        var existingExternalCustomerId = customer?.LinkedCustomerId(paymentGateway.ProviderName);
         if (customer is null)
         {
             customer = BillingCustomer.Create(
                 userId,
                 paymentGateway.ProviderName,
-                placeholderCustomerId,
+                BillingCustomer.PendingReference(userId),
                 vat.CountryCode,
                 request.VatNumber,
                 string.IsNullOrWhiteSpace(userDisplayName) ? userEmail : userDisplayName,
@@ -139,7 +131,6 @@ public sealed class CreateCheckoutSessionCommandHandler(
             gatewayResult.Provider,
             gatewayResult.SessionId,
             gatewayResult.CheckoutUrl,
-            gatewayResult.IsDevMode,
             new VatBreakdownDto(vat.CountryCode, vat.VatRatePercent, vat.SubtotalCents, vat.VatAmountCents,
                 vat.TotalCents, vat.ReverseChargeApplied));
     }

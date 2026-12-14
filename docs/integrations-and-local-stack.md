@@ -99,23 +99,26 @@ LangLab використовує **Stripe Hosted Checkout** (`StripePaymentGatew
 3. Запусти локальний форвардинг webhook-ів:
    ```powershell
    stripe listen `
-     --events checkout.session.completed,invoice.paid,invoice.payment_failed,customer.subscription.updated,customer.subscription.deleted,charge.refunded `
+     --events checkout.session.completed,checkout.session.async_payment_succeeded,invoice.paid,invoice.payment_failed,customer.subscription.updated,customer.subscription.deleted,charge.refunded `
      --forward-to http://localhost:5080/api/billing/webhooks/stripe
    ```
 4. Перевірка:
-   - `GET http://localhost:5080/api/billing/status` → `{"provider":"stripe","paymentsEnabled":true,"isDevMode":false}`
+   - `GET http://localhost:5080/api/billing/status` → `{"provider":"stripe","paymentsEnabled":true}`
    - `stripe trigger checkout.session.completed` → у логах `stripe listen` має бути `[200] POST http://localhost:5080/api/billing/webhooks/stripe`.
 
 #### У хмарі (Azure Dev / Staging / Prod через Pulumi)
 ```powershell
 .\infrastructure\scripts\configure-deployment-secrets.ps1 -Environment dev -SkipGitHub -SkipGoogle
 ```
-Скрипт автоматично створює Stripe Webhook Endpoint на `https://<ca-fqdn>/api/billing/webhooks/stripe` (для всіх 6 подій життєвого циклу підписки) і зберігає `stripeSecretKey` + `stripeWebhookSecret` у зашифрованих Pulumi-секретах → Azure Key Vault.
+Скрипт автоматично створює Stripe Webhook Endpoint на `https://<ca-fqdn>/api/billing/webhooks/stripe` (для всіх 7 подій життєвого циклу підписки) і зберігає `stripeSecretKey` + `stripeWebhookSecret` у зашифрованих Pulumi-секретах → Azure Key Vault.
+
+Для приймання оплат потрібні обидва секрети `Billing:Stripe:SecretKey` і `Billing:Stripe:WebhookSecret`. За відсутності одного з них API повертає `paymentsEnabled=false`. Для наявних webhook endpoints перевірте підписку на всі перелічені події. Зміни у скрипті створення діють лише для нових endpoints. Для наскрізної перевірки оформіть підписку через сторінку тарифів у Stripe Sandbox. Подія з `stripe trigger` не пов’язана з локальною сесією.
 
 ### 2.4. Підтримувані події Stripe Webhooks (`PaymentWebhookHandler`)
 | Подія Stripe | Дія в LangLab |
 | --- | --- |
-| `checkout.session.completed` | Прив'язує `cus_...` і `sub_...`, активує підписку, формує EU VAT інвойс, миттєво видає платні права доступу |
+| `checkout.session.completed` | За підтвердженої оплати або нульової суми без необхідності оплати пов’язує угоду й рахунок та ставить оновлення доступу в Outbox. За статусу `unpaid` очікує наступної події. |
+| `checkout.session.async_payment_succeeded` | Підтверджує [відкладений платіж](https://docs.stripe.com/api/events/types). Повторна подія для вже активованої сесії не дублює рахунок. |
 | `invoice.paid` | Оновлює період активної підписки після рекурентного списання |
 | `invoice.payment_failed` | Переводить підписку у `PastDue` з 5-денним grace period |
 | `customer.subscription.updated` | Синхронізує `cancel_at_period_end`, статус (`active`/`past_due`/`canceled`) та дати періоду |
