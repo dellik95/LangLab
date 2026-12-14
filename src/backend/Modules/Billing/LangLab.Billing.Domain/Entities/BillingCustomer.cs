@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
@@ -6,7 +7,7 @@ namespace LangLab.Billing.Domain.Entities;
 public sealed class BillingCustomer : Entity<Guid>
 {
     public Guid UserId { get; private set; }
-    public string Provider { get; private set; } = "dev";
+    public string Provider { get; private set; } = BillingProviders.Development;
     public string ExternalCustomerId { get; private set; } = string.Empty;
     public string CountryCode { get; private set; } = "UA";
     public string? VatNumber { get; private set; }

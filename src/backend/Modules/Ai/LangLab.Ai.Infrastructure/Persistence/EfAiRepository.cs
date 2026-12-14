@@ -1,3 +1,5 @@
+using LangLab.Ai.Domain.Constants;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Domain.Entities;
@@ -49,7 +51,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
             await dbContext.SaveChangesAsync(cancellationToken);
             return created;
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
         {
             dbContext.Entry(created).State = EntityState.Detached;
             return await dbContext.AiQuotas
@@ -75,8 +77,8 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
     {
         var normalizedKey = agentKey.Trim().ToLowerInvariant();
         requestId = requestId.Trim();
-        estimatedCostUsd = decimal.Ceiling(estimatedCostUsd * 1_000_000m) / 1_000_000m;
-        await ReleaseExpiredAsync(nowUtc, userId, 20, cancellationToken);
+        estimatedCostUsd = decimal.Ceiling(estimatedCostUsd * AiLimits.MicroDollarsPerDollar) / AiLimits.MicroDollarsPerDollar;
+        await ReleaseExpiredAsync(nowUtc, userId, AiLimits.ReservationCleanupBatch, cancellationToken);
 
         for (var attempt = 0; attempt < MaxAttempts; attempt++)
         {
@@ -98,9 +100,9 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
             var quota = await GetOrCreateQuotaAsync(userId, normalizedKey, periodKey, defaultTokenLimit,
                 defaultSpendCapUsd, nowUtc, cancellationToken);
             if (quota.IsSpendCapReached(estimatedCostUsd))
-                return new(BudgetReservationStatus.SpendCapExceeded, null, null, RetryAfterSeconds: 3600);
+                return new(BudgetReservationStatus.SpendCapExceeded, null, null, RetryAfterSeconds: AiLimits.SpendCapRetrySeconds);
             if (!quota.CanReserve(estimatedTokens, estimatedCostUsd))
-                return new(BudgetReservationStatus.TokenQuotaExceeded, null, null, RetryAfterSeconds: 60);
+                return new(BudgetReservationStatus.TokenQuotaExceeded, null, null, RetryAfterSeconds: AiLimits.TokenLimitRetrySeconds);
 
             quota.Reserve(estimatedTokens, estimatedCostUsd, nowUtc);
             var reservation = UsageReservation.Create(userId, requestId, normalizedKey, periodKey,
@@ -131,7 +133,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
 
     internal async Task ReleaseExpiredAsync(DateTimeOffset now, Guid? userId, int limit, CancellationToken ct)
     {
-        var cutoff = now.AddHours(-1);
+        var cutoff = now - AiLimits.ReservationLifetime;
         var expired = await dbContext.UsageReservations.AsNoTracking()
             .Where(r => r.State == ReservationState.Reserved && r.UpdatedAtUtc < cutoff &&
                 (userId == null || r.UserId == userId))
@@ -186,7 +188,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
             return true;
         }
         catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
-            ex.InnerException is SqlException { Number: 2601 or 2627 })
+            ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
         {
             dbContext.Entry(quota).State = EntityState.Detached;
             dbContext.Entry(reservation).State = EntityState.Detached;

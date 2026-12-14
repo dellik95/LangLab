@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Gateways;
 using System.Diagnostics;
@@ -16,6 +17,7 @@ namespace LangLab.Billing.Infrastructure.Outbox;
 public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<BillingPlanWorker> logger) : BackgroundService
 {
     private const int BatchSize = 32;
+    private const int CancellationBatchSize = 4;
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(10);
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -56,7 +58,7 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
             foreach (var id in expired) await ExpireGraceAsync(id, now, ct);
             cancellations = await db.Subscriptions.AsNoTracking()
                 .Where(s => s.CancellationRequestId != null && s.NextCancellationAttemptUtc <= now)
-                .OrderBy(s => s.NextCancellationAttemptUtc).Select(s => s.Id).Take(4).ToListAsync(ct);
+                .OrderBy(s => s.NextCancellationAttemptUtc).Select(s => s.Id).Take(CancellationBatchSize).ToListAsync(ct);
             pending = await db.OutboxMessages.AsNoTracking()
                 .Where(m => m.Type == BillingPlanMessages.Type && m.ProcessedAtUtc == null
                     && !EF.Property<bool>(m, BillingPlanMessages.Review)
@@ -130,7 +132,7 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
         sub.ScheduleCancellationRetry(now);
         if (!await repository.TrySaveSettlementAsync(ct)) return;
         var customer = await repository.FindCustomerByUserIdAsync(sub.UserId, ct);
-        if (sub.Provider == "stripe" && customer is { Provider: "stripe", ExternalCustomerId: { } customerId } &&
+        if (sub.Provider == BillingProviders.Stripe && customer is { Provider: BillingProviders.Stripe, ExternalCustomerId: { } customerId } &&
             services.GetRequiredService<IPaymentGateway>() is StripePaymentGateway stripe &&
             await stripe.ConfirmDeletionCancellationAsync(sub.ExternalSubscriptionId, customerId, ct))
         {

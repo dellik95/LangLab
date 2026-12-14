@@ -1,5 +1,4 @@
-using System.Security.Cryptography;
-using System.Text;
+using LangLab.BuildingBlocks.Domain.Helpers;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Enums;
@@ -42,8 +41,8 @@ public sealed class StartPrivateSessionCommandHandler(
             return (DomainFailure)ValidationFailure.ForField("startRequestKey", "Start request key is too long.");
 
         // Content owns the session. Replaying a lost response must address the same record.
-        var key = Encoding.UTF8.GetBytes($"private-practice:v1:{userId:N}:{jobId:N}:{startRequestKey}");
-        var stableId = new Guid(SHA256.HashData(key).AsSpan(0, 16));
+        var key = $"private-practice:v1:{userId:N}:{jobId:N}:{startRequestKey}";
+        var stableId = HashingHelpers.StableId(key);
         if (job.StartedSessionId.HasValue &&
             string.Equals(job.StartRequestKey, startRequestKey, StringComparison.Ordinal))
         {

@@ -10,6 +10,7 @@ public sealed class StudentRewards(
     IStudentProgressRepository repository,
     TimeProvider? timeProvider = null)
 {
+    internal const int SecondsPerMinute = (int)TimeSpan.SecondsPerMinute;
     internal readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
 
     internal async Task<(int XpAwarded, int DailyGoalBonusXp, int TotalXp, int CurrentStreak)> RecordRewardedActivityAsync(
@@ -131,7 +132,7 @@ public sealed class StudentRewards(
             cancellationToken);
 
         var dailyGoalEventKey = $"daily-goal:{targetLanguage.Value}:{todayLocalDate:yyyy-MM-dd}";
-        var dailyGoalMetToday = todaySeconds >= dailyGoalMinutes * 60 ||
+        var dailyGoalMetToday = todaySeconds >= dailyGoalMinutes * SecondsPerMinute ||
             await repository.HasXpTransactionAsync(userId, dailyGoalEventKey, cancellationToken);
 
         var effectiveStreak = stats is null
@@ -157,11 +158,11 @@ public sealed class StudentRewards(
             ContentLimits.MaxStreakFreezes,
             weeklyActiveDates.Count,
             ContentLimits.WeeklyDaysForFreezeReward,
-            todaySeconds / 60,
+            todaySeconds / SecondsPerMinute,
             dailyGoalMinutes,
             dailyGoalMetToday,
             completedLessonsCount,
-            (stats?.TotalStudySeconds ?? 0) / 60);
+            (stats?.TotalStudySeconds ?? 0) / SecondsPerMinute);
     }
 
     internal async Task<UserLanguageStats> GetOrCreateStatsAsync(
@@ -211,7 +212,7 @@ public sealed class StudentRewards(
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken)
     {
-        if (totalTodaySeconds < dailyGoalMinutes * 60)
+        if (totalTodaySeconds < dailyGoalMinutes * SecondsPerMinute)
         {
             return 0;
         }
@@ -366,8 +367,8 @@ public sealed class StudentRewards(
             activityByDate.TryGetValue(date, out var dayStats);
             xpByDate.TryGetValue(date, out var xp);
 
-            var studyMinutes = dayStats.StudySeconds / 60;
-            var goalMet = dayStats.HasGoalMetEvent || dayStats.StudySeconds >= dailyGoalMinutes * 60;
+            var studyMinutes = dayStats.StudySeconds / SecondsPerMinute;
+            var goalMet = dayStats.HasGoalMetEvent || dayStats.StudySeconds >= dailyGoalMinutes * SecondsPerMinute;
 
             series.Add(new WeeklyActivityDayDto(
                 date,
@@ -408,7 +409,7 @@ public sealed class StudentRewards(
                 meta?.LessonTitle ?? string.Empty,
                 meta?.CourseTitle ?? string.Empty,
                 a.Kind.ToString(),
-                Math.Max(a.DurationSec > 0 ? 1 : 0, a.DurationSec / 60),
+                Math.Max(a.DurationSec > 0 ? 1 : 0, a.DurationSec / SecondsPerMinute),
                 xpDelta,
                 a.OccurredAtUtc);
         }).ToArray();

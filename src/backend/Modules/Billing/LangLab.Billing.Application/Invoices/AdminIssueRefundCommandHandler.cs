@@ -30,8 +30,8 @@ public sealed class AdminIssueRefundCommandHandler(
             return (DomainFailure)new ConflictFailure(BillingErrorCodes.SubscriptionNotFound, "Invoice subscription could not be verified.");
         }
 
-        if (subscription is not { Provider: "dev" })
-            return (DomainFailure)new ConflictFailure("billing.provider_confirmation_required",
+        if (subscription is not { Provider: BillingProviders.Development })
+            return (DomainFailure)new ConflictFailure(BillingErrorCodes.ProviderConfirmationRequired,
                 "Issue the refund at the payment provider. The signed webhook confirms the adjustment.");
 
         var creditNote = await settlement.StageRefundAsync(invoice, subscription, invoice.TotalCents, cancellationToken);

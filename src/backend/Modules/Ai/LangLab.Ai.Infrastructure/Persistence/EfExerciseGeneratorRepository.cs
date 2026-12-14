@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
 using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Tutor;
@@ -52,7 +53,7 @@ public sealed class EfExerciseGeneratorRepository(AiDbContext dbContext) : IExer
             await dbContext.SaveChangesAsync(cancellationToken);
             return true;
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
         {
             dbContext.Entry(job).State = EntityState.Detached;
             return false;

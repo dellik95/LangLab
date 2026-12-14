@@ -109,10 +109,10 @@ public sealed class GenerateExerciseSetCommandHandler(
             if (existing is null || existing.Topic != topic || existing.RequestedCount != count ||
                 existing.LevelCode != levelCode || existing.TargetLanguage != targetLang ||
                 existing.InstructionLocale != instructionLocale || existing.ExerciseType != requestedType)
-                return (DomainFailure)new ConflictFailure("ai.request_conflict", "This request id has different inputs.");
+                return (DomainFailure)new ConflictFailure(AiErrorCodes.RequestConflict, "This request id has different inputs.");
 
             if (existing.Status == GenerationJobStatus.Completed) return MapDetail(existing);
-            return (DomainFailure)new ConflictFailure("ai.generation_exists",
+            return (DomainFailure)new ConflictFailure(AiErrorCodes.GenerationExists,
                 $"Generation is {existing.Status}. Use a new request id for a new attempt.");
         }
 
@@ -162,8 +162,8 @@ public sealed class GenerateExerciseSetCommandHandler(
                 UserInputLabel: "EXERCISE_TOPIC",
                 UntrustedUserText: topic,
                 ExtraPromptMetadata: metadata,
-                EstimatedTokens: 1200 + (count * 250),
-                MaxOutputTokens: 2000),
+                EstimatedTokens: AiLimits.GenerationPromptTokens + (count * AiLimits.GenerationTokensPerExercise),
+                MaxOutputTokens: AiLimits.GenerationMaxOutputTokens),
             schemaValidator: output => ValidateGeneratedSet(output, count, requestedType),
             cancellationToken);
 

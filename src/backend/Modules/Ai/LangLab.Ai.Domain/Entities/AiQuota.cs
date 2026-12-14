@@ -1,4 +1,4 @@
-using LangLab.Ai.Domain.Enums;
+using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
 namespace LangLab.Ai.Domain.Entities;
@@ -63,7 +63,7 @@ public sealed class AiQuota : Entity<Guid>
     {
         Release(reservedTokens, reservedUsd, nowUtc);
         UsedTokens += Math.Max(0, actualTokens);
-        SpentUsd = Math.Round(SpentUsd + Math.Max(0m, actualCostUsd), 6, MidpointRounding.AwayFromZero);
+        SpentUsd = Math.Round(SpentUsd + Math.Max(0m, actualCostUsd), AiLimits.CostDecimalPlaces, MidpointRounding.AwayFromZero);
         UpdatedAtUtc = nowUtc;
     }
 

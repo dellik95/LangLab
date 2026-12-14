@@ -9,8 +9,24 @@ public static class BillingSchema
     public const string InvoiceNumberSequence = "InvoiceNumberSeq";
 }
 
+public static class BillingProviders
+{
+    public const string Development = "dev";
+    public const string Stripe = "stripe";
+}
+
+public static class BillingLimits
+{
+    public const int ExternalIdMaxLength = 128;
+    public const int WebhookEventTypeMaxLength = 100;
+    public const int MaxCancellationAttempts = 8;
+    public static readonly TimeSpan PaymentGracePeriod = TimeSpan.FromDays(5);
+}
+
 public static class BillingErrorCodes
 {
+    public const string ProviderConfirmationRequired = "billing.provider_confirmation_required";
+    public const string PortalRequired = "billing.portal_required";
     public const string PlanNotFound = "billing.plan_not_found";
     public const string PlanNotBillable = "billing.plan_not_billable";
     public const string WithdrawalConsentRequired = "billing.withdrawal_consent_required";

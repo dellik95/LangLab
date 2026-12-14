@@ -144,7 +144,9 @@ public sealed class AgentRunner(
                 : effectiveMetadata);
 
         // 6. Atomic budget reservation & idempotency check (#38)
-        var estimatedCost = agent.CalculateCostUsd(request.EstimatedTokens / 2, request.EstimatedTokens - request.EstimatedTokens / 2);
+        const int tokenEstimateParts = 2;
+        var estimatedInputTokens = request.EstimatedTokens / tokenEstimateParts;
+        var estimatedCost = agent.CalculateCostUsd(estimatedInputTokens, request.EstimatedTokens - estimatedInputTokens);
         var hash = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new
         {
             agent.AgentKey, agent.Version, agent.PromptVersion, effectiveModel, effectiveTools, effectiveTemperature,
@@ -177,7 +179,7 @@ public sealed class AgentRunner(
                     }
                     catch (JsonException)
                     {
-                        return (DomainFailure)new ConflictFailure("ai.cache_invalid", "Stored response cannot be replayed.");
+                        return (DomainFailure)new ConflictFailure(AiErrorCodes.InvalidCachedResult, "Stored response cannot be replayed.");
                     }
 
                     if (cached is not null && schemaValidator(cached))
@@ -195,15 +197,15 @@ public sealed class AgentRunner(
                             reservationResult.Reservation?.TraceId ?? traceId,
                             FromIdempotentCache: true);
                     }
-                    return (DomainFailure)new ConflictFailure("ai.cache_invalid", "Stored response cannot be replayed.");
+                    return (DomainFailure)new ConflictFailure(AiErrorCodes.InvalidCachedResult, "Stored response cannot be replayed.");
                 }
 
             case BudgetReservationStatus.RequestConflict:
-                return (DomainFailure)new ConflictFailure("ai.request_conflict", "This request id has different inputs.");
+                return (DomainFailure)new ConflictFailure(AiErrorCodes.RequestConflict, "This request id has different inputs.");
             case BudgetReservationStatus.TerminalFailure:
-                return (DomainFailure)new ConflictFailure("ai.request_closed", "This attempt ended. Start a new attempt with a new request id.");
+                return (DomainFailure)new ConflictFailure(AiErrorCodes.RequestClosed, "This attempt ended. Start a new attempt with a new request id.");
             case BudgetReservationStatus.ConcurrentUpdate:
-                return (DomainFailure)new ConflictFailure("ai.concurrent", "Quota changed. Retry with the same request id.");
+                return (DomainFailure)new ConflictFailure(AiErrorCodes.ConcurrentQuotaUpdate, "Quota changed. Retry with the same request id.");
             case BudgetReservationStatus.InProgressDuplicate:
                 return new DomainFailure(new ConflictFailure(
                     AiErrorCodes.ProviderRateLimited,
@@ -290,7 +292,7 @@ public sealed class AgentRunner(
                 renderedPrompt.Parameters.InstructionLocale == "uk"
                     ? "AI-сервіс тимчасово перевантажений. Повторіть спробу за кілька секунд."
                     : "AI service is temporarily rate-limited. Please retry shortly.",
-                ex.RetryAfterSeconds ?? 30));
+                ex.RetryAfterSeconds ?? AiLimits.ProviderRetrySeconds));
         }
         catch (AiProviderException ex) when (ex.Kind == AiProviderErrorKind.Refused)
         {
@@ -436,7 +438,7 @@ public sealed class AgentRunner(
         // 10. Commit usage & cache serialized result for idempotency (#38)
         var canonicalJson = JsonSerializer.Serialize(parsed, JsonOptions);
         if (!await repository.CommitReservationAsync(reservation.Id, actualTokens, actualCost, canonicalJson, clock.UtcNow, CancellationToken.None))
-            return (DomainFailure)new ConflictFailure("ai.reservation_expired", "Reservation is no longer active.");
+            return (DomainFailure)new ConflictFailure(AiErrorCodes.ReservationExpired, "Reservation is no longer active.");
         await LogExecutionAsync(
             request, agent, renderedPrompt.Parameters, providerResponse.InputTokens, providerResponse.OutputTokens,
             actualCost, (int)stopwatch.ElapsedMilliseconds, AiExecutionStatus.Succeeded,

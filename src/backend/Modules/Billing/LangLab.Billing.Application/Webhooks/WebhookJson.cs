@@ -11,7 +11,7 @@ internal static class WebhookJson
         obj.Child(key) is { ValueKind: JsonValueKind.String } value ? value.GetString() : null;
 
     internal static string? Reference(this JsonElement obj, string key) =>
-        obj.Child(key) is { ValueKind: JsonValueKind.Object } expanded ? expanded.Text("id") : obj.Text(key);
+        obj.Child(key) is { ValueKind: JsonValueKind.Object } expanded ? expanded.Text(WebhookFields.Id) : obj.Text(key);
 
     internal static int? Amount(this JsonElement obj, string key) =>
         obj.Child(key) is { ValueKind: JsonValueKind.Number } value && value.TryGetInt32(out var cents) ? cents : null;

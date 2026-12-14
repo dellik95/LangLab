@@ -1,3 +1,4 @@
+using LangLab.Identity.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
 namespace LangLab.Identity.Domain.Entities;
@@ -9,7 +10,7 @@ public sealed class SystemJobRun : Entity<Guid>
     public string JobType { get; private set; } = string.Empty;
     public string BusinessKey { get; private set; } = string.Empty;
     public string Queue { get; private set; } = "default";
-    public string Status { get; private set; } = "Succeeded"; // Queued | Running | Succeeded | Failed
+    public string Status { get; private set; } = nameof(SystemJobStatus.Succeeded); // Queued | Running | Succeeded | Failed
     public int Attempt { get; private set; } = 1;
     public string? ErrorMessage { get; private set; }
     public string TraceId { get; private set; } = string.Empty;
@@ -43,27 +44,29 @@ public sealed class SystemJobRun : Entity<Guid>
         };
     }
 
+    public const string NotificationQueue = "notifications";
+    public static string EmailBusinessKey(Guid id) => $"email:{id:N}";
     public const string EmailDelivery = "IdentityEmailDelivery";
 
     public void QueueRetry(string traceId)
     {
-        if (Status != "Failed" || JobType != EmailDelivery) throw new InvalidOperationException();
+        if (Status != nameof(SystemJobStatus.Failed) || JobType != EmailDelivery) throw new InvalidOperationException();
         Attempt++;
-        Status = "Queued";
+        Status = nameof(SystemJobStatus.Queued);
         TraceId = traceId;
         CompletedAtUtc = null;
     }
 
     public void Start(DateTimeOffset now)
     {
-        Status = "Running";
+        Status = nameof(SystemJobStatus.Running);
         StartedAtUtc = now;
         CompletedAtUtc = null;
     }
 
     public void Finish(DateTimeOffset now, string? failure)
     {
-        Status = failure is null ? "Succeeded" : "Failed";
+        Status = failure is null ? nameof(SystemJobStatus.Succeeded) : nameof(SystemJobStatus.Failed);
         ErrorMessage = failure;
         CompletedAtUtc = now;
     }

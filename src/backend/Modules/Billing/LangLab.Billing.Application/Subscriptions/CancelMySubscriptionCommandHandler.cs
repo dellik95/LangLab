@@ -18,8 +18,8 @@ public sealed class CancelMySubscriptionCommandHandler(
             return (DomainFailure)new NotFoundFailure(BillingErrorCodes.SubscriptionNotFound, "No active subscription found.");
         }
 
-        if (sub.Provider != "dev")
-            return (DomainFailure)new ConflictFailure("billing.portal_required",
+        if (sub.Provider != BillingProviders.Development)
+            return (DomainFailure)new ConflictFailure(BillingErrorCodes.PortalRequired,
                 "Manage this subscription through the payment provider portal.");
 
         sub.ScheduleCancelAtPeriodEnd(clock.UtcNow);

@@ -18,10 +18,12 @@ public sealed record LessonWriteResult(
 
 public sealed class LessonProgressWriter(IStudentProgressRepository repository, StudentRewards rewards)
 {
+    private static readonly TimeSpan AllowedClockSkew = TimeSpan.FromMinutes(2);
+
     public async Task<Outcome<LessonWriteResult>> SaveAsync(
         Guid userId, LessonChange change, StudentLearningPreferences preferences, CancellationToken ct)
     {
-        for (var attempt = 0; attempt < 4; attempt++)
+        for (var attempt = 0; attempt < ContentLimits.ProgressWriteAttempts; attempt++)
         {
             var result = await StageAsync(userId, change, preferences, ct);
             if (result.Value is DomainFailure || await repository.TrySaveProgressAsync(ct))
@@ -30,7 +32,7 @@ public sealed class LessonProgressWriter(IStudentProgressRepository repository, 
             }
         }
 
-        return (DomainFailure)new ConflictFailure("progress.concurrent", "Progress changed. Retry with the same event id.");
+        return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressConcurrent, "Progress changed. Retry with the same event id.");
     }
 
     // Offline sync adds its receipt to this unit of work before committing.
@@ -65,13 +67,13 @@ public sealed class LessonProgressWriter(IStudentProgressRepository repository, 
         if (prior is not null && (prior.LessonId != lessonId || progress is null ||
             (prior.PayloadHash is null ? prior.DurationSec != seconds : prior.PayloadHash != hash)))
         {
-            return (DomainFailure)new ConflictFailure("progress.event_reused", "Event id already used for a different action.");
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressEventReused, "Event id already used for a different action.");
         }
 
         if (prior is null && change.OccurredAtUtc is { } timestamp &&
-            (timestamp > now.AddMinutes(2) || timestamp <= (progress?.LastActionAtUtc ?? progress?.UpdatedAtUtc)))
+            (timestamp > now + AllowedClockSkew || timestamp <= (progress?.LastActionAtUtc ?? progress?.UpdatedAtUtc)))
         {
-            return (DomainFailure)new ConflictFailure("progress.stale", "Action is stale or dated in the future.");
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressStale, "Action is stale or dated in the future.");
         }
 
         var newlyCompleted = false;
@@ -137,7 +139,7 @@ public sealed class LessonProgressWriter(IStudentProgressRepository repository, 
         var streak = stats is null ? 0 : StreakCalculator.ComputeEffectiveStreak(
             stats.LastActivityLocalDate, stats.CurrentStreak, stats.StreakFreezes, day);
         var position = new LessonPositionResultDto(lessonId, progress!.ProgressPercent, progress.IsCompleted,
-            progress.LastSectionId, progress.ActiveDurationSec, today / 60, today >= goal * 60, bonus, progress.UpdatedAtUtc);
+            progress.LastSectionId, progress.ActiveDurationSec, today / SecondsPerMinute, today >= goal * SecondsPerMinute, bonus, progress.UpdatedAtUtc);
         var completion = new LessonCompletionResultDto(lessonId, progress.ProgressPercent, progress.IsCompleted,
             newlyCompleted || xp > 0, xp, bonus, stats?.TotalXp ?? 0, streak, stats?.LongestStreak ?? 0,
             stats?.StreakFreezes ?? 0, progress.UpdatedAtUtc, progress.CompletedAtUtc);

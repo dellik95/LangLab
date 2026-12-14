@@ -1,5 +1,5 @@
-using System.Security.Cryptography;
-using System.Text;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Domain.Helpers;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Identity.Application.Constants;
@@ -112,7 +112,7 @@ public sealed class RemindersRepository(IdentityDbContext dbContext) : IReminder
     {
         var date = localDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
         var key = $"study:{userId:N}:{date}";
-        var id = new Guid(SHA256.HashData(Encoding.UTF8.GetBytes(key)).AsSpan(0, 16));
+        var id = HashingHelpers.StableId(key);
         if (await dbContext.OutboxMessages.AnyAsync(m => m.Id == id, ct) ||
             await dbContext.ReminderDeliveries.AnyAsync(d => d.UserId == userId &&
                 d.ReminderType == "DailyStudy" && d.LocalDate == date, ct)) return;
@@ -129,7 +129,7 @@ public sealed class RemindersRepository(IdentityDbContext dbContext) : IReminder
         {
             await dbContext.SaveChangesAsync(ct);
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
         {
             dbContext.Entry(message).State = EntityState.Detached;
             if (!await dbContext.OutboxMessages.AnyAsync(m => m.Id == id, ct)) throw;

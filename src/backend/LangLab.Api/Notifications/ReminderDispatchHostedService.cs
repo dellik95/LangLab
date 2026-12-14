@@ -7,11 +7,9 @@ public sealed class ReminderDispatchHostedService(
     IServiceScopeFactory scopeFactory,
     ILogger<ReminderDispatchHostedService> logger) : BackgroundService
 {
-    private static readonly TimeSpan Interval = TimeSpan.FromMinutes(15);
-
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        using var timer = new PeriodicTimer(Interval);
+        using var timer = new PeriodicTimer(ReminderSchedule.DispatchWindow);
         while (!stoppingToken.IsCancellationRequested)
         {
             try

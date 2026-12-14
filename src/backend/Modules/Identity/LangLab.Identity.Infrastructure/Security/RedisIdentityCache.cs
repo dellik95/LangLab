@@ -8,6 +8,13 @@ namespace LangLab.Identity.Infrastructure.Security;
 /// <summary>Redis holds opaque generations only. Each replica keeps its own short-lived snapshots.</summary>
 public sealed class RedisIdentityCache : IAsyncDisposable
 {
+    private const string DefaultPrefix = "langlab:identity:v1";
+    private const string PrefixSetting = "IdentityCache:Prefix";
+    private const string ConnectionName = "Redis";
+    private const int ConnectRetryCount = 1;
+    private const int ConnectTimeoutMilliseconds = 1_500;
+    private const int CommandTimeoutMilliseconds = 750;
+    internal static readonly TimeSpan SnapshotLifetime = TimeSpan.FromSeconds(30);
     private static readonly Meter Meter = new("LangLab.Identity.Cache");
     private static readonly Counter<long> Failures = Meter.CreateCounter<long>("identity.cache.redis.failures");
     private static readonly TimeSpan GenerationLifetime = TimeSpan.FromMinutes(10);
@@ -18,16 +25,16 @@ public sealed class RedisIdentityCache : IAsyncDisposable
     public RedisIdentityCache(IConfiguration configuration, ILogger<RedisIdentityCache> logger)
     {
         this.logger = logger;
-        prefix = configuration["IdentityCache:Prefix"] ?? "langlab:identity:v1";
-        var value = configuration.GetConnectionString("Redis");
+        prefix = configuration[PrefixSetting] ?? DefaultPrefix;
+        var value = configuration.GetConnectionString(ConnectionName);
         if (string.IsNullOrWhiteSpace(value)) return;
 
         var options = ConfigurationOptions.Parse(value);
         options.AbortOnConnectFail = false;
         options.BacklogPolicy = BacklogPolicy.FailFast;
-        options.ConnectRetry = 1;
-        options.ConnectTimeout = 1500;
-        options.AsyncTimeout = 750;
+        options.ConnectRetry = ConnectRetryCount;
+        options.ConnectTimeout = ConnectTimeoutMilliseconds;
+        options.AsyncTimeout = CommandTimeoutMilliseconds;
         connection = ConnectionMultiplexer.ConnectAsync(options);
     }
 

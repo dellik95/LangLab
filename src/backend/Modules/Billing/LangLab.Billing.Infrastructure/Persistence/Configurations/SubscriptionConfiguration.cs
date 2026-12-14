@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
@@ -12,8 +13,6 @@ internal sealed class SubscriptionConfiguration : IEntityTypeConfiguration<Subsc
     private const int BillingCycleMaxLength = 24;
     private const int StatusMaxLength = 24;
     private const int ProviderMaxLength = 32;
-    private const int ExternalSubscriptionIdMaxLength = 128;
-    private const int CheckoutSessionIdMaxLength = 128;
     private const string TableName = "Subscriptions";
 
     public void Configure(EntityTypeBuilder<Subscription> entity)
@@ -29,7 +28,7 @@ internal sealed class SubscriptionConfiguration : IEntityTypeConfiguration<Subsc
             .HasSentinel((SubscriptionStatus)DatabaseConfiguration.UnsetEnumValue)
             .IsRequired();
         entity.Property(x => x.Provider).HasMaxLength(ProviderMaxLength).IsRequired();
-        entity.Property(x => x.ExternalSubscriptionId).HasMaxLength(ExternalSubscriptionIdMaxLength).IsRequired().IsConcurrencyToken();
+        entity.Property(x => x.ExternalSubscriptionId).HasMaxLength(BillingLimits.ExternalIdMaxLength).IsRequired().IsConcurrencyToken();
         entity.Property(x => x.CurrentPeriodEndUtc).IsConcurrencyToken();
         entity.Property(x => x.GracePeriodEndUtc).IsConcurrencyToken();
         entity.Property(x => x.GraceExpiredAtUtc).IsConcurrencyToken();
@@ -38,7 +37,7 @@ internal sealed class SubscriptionConfiguration : IEntityTypeConfiguration<Subsc
         entity.HasIndex(x => x.NextCancellationAttemptUtc);
         entity.HasIndex(x => new { x.Status, x.GracePeriodEndUtc });
         entity.Property(x => x.CancelAtPeriodEnd).IsConcurrencyToken();
-        entity.Property(x => x.CheckoutSessionId).HasMaxLength(CheckoutSessionIdMaxLength);
+        entity.Property(x => x.CheckoutSessionId).HasMaxLength(BillingLimits.ExternalIdMaxLength);
         entity.HasIndex(x => new { x.UserId, x.CreatedAtUtc });
         entity.HasIndex(x => new { x.Provider, x.CheckoutSessionId }).IsUnique();
         entity.HasIndex(x => new { x.Provider, x.ExternalSubscriptionId }).IsUnique();
