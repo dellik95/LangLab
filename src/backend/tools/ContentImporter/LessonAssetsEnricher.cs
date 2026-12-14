@@ -207,7 +207,13 @@ public sealed partial class LessonAssetsEnricher(ContentDbContext dbContext)
 
                     var sourceKey = Truncate($"{lessonKey}:gap:{gIdx + 1}", ContentLimits.SourceKeyMaxLength);
                     var prompt = Truncate($"Заповніть пропуск (урок «{lesson.Title}»):", ExerciseLimits.PromptMaxLength);
-                    var explanation = Truncate($"Правильне слово для пропуску: «{solution}».", ExerciseLimits.ExplanationMaxLength);
+                    var hint = string.IsNullOrWhiteSpace(gap.Hint) ? null : Truncate(gap.Hint.Trim(), ExerciseLimits.HintMaxLength);
+                    var explanation = Truncate(
+                        !string.IsNullOrWhiteSpace(gap.Explanation)
+                            ? gap.Explanation.Trim()
+                            : $"Правильне слово для пропуску: «{solution}».",
+                        ExerciseLimits.ExplanationMaxLength);
+                    var acceptedGapVariants = BuildAcceptedVariants(solution, gap.Accepted, stripTrailingPunct: false);
 
                     var (exId, wasCreated) = EnsureExercise(
                         sourceKey,
@@ -221,10 +227,10 @@ public sealed partial class LessonAssetsEnricher(ContentDbContext dbContext)
                             AccentPolicy.Lenient,
                             topic,
                             prompt,
-                            null,
+                            hint,
                             explanation,
                             JsonSerializer.Serialize(new { sentence, blankCount = 1 }, WriteJsonOptions),
-                            JsonSerializer.Serialize(new { acceptedAnswers = new[] { new[] { solution } } }, WriteJsonOptions),
+                            JsonSerializer.Serialize(new { acceptedAnswers = new[] { acceptedGapVariants } }, WriteJsonOptions),
                             PublicationStatus.Published,
                             null,
                             sourceKey));
@@ -253,11 +259,13 @@ public sealed partial class LessonAssetsEnricher(ContentDbContext dbContext)
 
                     var sourceKey = Truncate($"{lessonKey}:tr:{tIdx + 1}", ContentLimits.SourceKeyMaxLength);
                     var prompt = Truncate($"Перекладіть іспанською (тема «{lesson.Title}»):", ExerciseLimits.PromptMaxLength);
-                    var explanation = Truncate($"Правильний переклад: «{solution}».", ExerciseLimits.ExplanationMaxLength);
-                    var trimmedNoPunct = solution.TrimEnd('.', '!', '?');
-                    var accepted = string.Equals(trimmedNoPunct, solution, StringComparison.Ordinal)
-                        ? new[] { solution }
-                        : new[] { solution, trimmedNoPunct };
+                    var hint = string.IsNullOrWhiteSpace(tr.Hint) ? null : Truncate(tr.Hint.Trim(), ExerciseLimits.HintMaxLength);
+                    var explanation = Truncate(
+                        !string.IsNullOrWhiteSpace(tr.Explanation)
+                            ? tr.Explanation.Trim()
+                            : $"Правильний переклад: «{solution}».",
+                        ExerciseLimits.ExplanationMaxLength);
+                    var accepted = BuildAcceptedVariants(solution, tr.Accepted, stripTrailingPunct: true);
 
                     var (exId, wasCreated) = EnsureExercise(
                         sourceKey,
@@ -271,7 +279,7 @@ public sealed partial class LessonAssetsEnricher(ContentDbContext dbContext)
                             AccentPolicy.Lenient,
                             topic,
                             prompt,
-                            null,
+                            hint,
                             explanation,
                             JsonSerializer.Serialize(new { sourceText, direction = TranslationDirection.InstructionToTarget.ToString() }, WriteJsonOptions),
                             JsonSerializer.Serialize(new { acceptedAnswers = accepted }, WriteJsonOptions),
@@ -288,8 +296,24 @@ public sealed partial class LessonAssetsEnricher(ContentDbContext dbContext)
                 }
             }
 
-            // 4. Vocabulary lexemes extracted from reviewLists, examples, and alphabet letters
+            // 4. Vocabulary lexemes extracted from reviewLists, examples, and alphabet letters (+ localized translations)
             var candidates = ExtractLexemeCandidates(handbook);
+            var localizedLexemeMap = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+            if (handbook.Localizations is { Count: > 0 })
+            {
+                foreach (var (locKey, locDoc) in handbook.Localizations)
+                {
+                    var normLoc = locKey.Trim().ToLowerInvariant();
+                    if (string.IsNullOrWhiteSpace(normLoc)) continue;
+                    var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (var lc in ExtractLexemeCandidates(locDoc))
+                    {
+                        map.TryAdd(lc.Lemma, lc.Translation);
+                    }
+                    localizedLexemeMap[normLoc] = map;
+                }
+            }
+
             var lexPos = 100;
             foreach (var candidate in candidates.Take(MaxLexemesPerLesson))
             {
@@ -325,6 +349,14 @@ public sealed partial class LessonAssetsEnricher(ContentDbContext dbContext)
                         Truncate(candidate.Translation, VocabularyLimits.TranslationMaxLength),
                         string.IsNullOrWhiteSpace(candidate.Notes) ? null : Truncate(candidate.Notes, VocabularyLimits.NotesMaxLength));
 
+                    foreach (var (locCode, trMap) in localizedLexemeMap)
+                    {
+                        if (trMap.TryGetValue(candidate.Lemma, out var locTr) && !string.IsNullOrWhiteSpace(locTr))
+                        {
+                            lexeme.UpsertTranslation(locCode, Truncate(locTr, VocabularyLimits.TranslationMaxLength));
+                        }
+                    }
+
                     dbContext.Lexemes.Add(lexeme);
                     existingLexemesByKey[key] = lexeme.Id;
                     lexemeId = lexeme.Id;
@@ -336,6 +368,165 @@ public sealed partial class LessonAssetsEnricher(ContentDbContext dbContext)
                     var example = Truncate(candidate.ContextExample, VocabularyLimits.ExampleMaxLength);
                     dbContext.LessonLexemes.Add(LessonLexeme.Create(lesson.Id, lexemeId, lexPos++, example));
                     linkedLexemes++;
+                }
+            }
+
+            // 5. Enrich localized Practice Center exercises (e.g. "en") from handbook.Localizations
+            if (handbook.Localizations is { Count: > 0 })
+            {
+                foreach (var (rawLoc, locDoc) in handbook.Localizations)
+                {
+                    var locCode = rawLoc.Trim().ToLowerInvariant();
+                    if (string.IsNullOrWhiteSpace(locCode) || string.Equals(locCode, lesson.InstructionLocale, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    var locTopic = Truncate(
+                        locDoc.Sections?.FirstOrDefault()?.Blocks?.FirstOrDefault()?.Examples?.FirstOrDefault()?.Translation ?? lesson.Title,
+                        ExerciseLimits.TopicMaxLength);
+                    if (string.IsNullOrWhiteSpace(locTopic)) locTopic = topic;
+
+                    if (locDoc.Quiz is { Count: > 0 })
+                    {
+                        for (var qIdx = 0; qIdx < locDoc.Quiz.Count; qIdx++)
+                        {
+                            var q = locDoc.Quiz[qIdx];
+                            var prompt = Truncate(q.Prompt?.Trim() ?? string.Empty, ExerciseLimits.PromptMaxLength);
+                            var options = (q.Options ?? [])
+                                .Select(o => Truncate(o.Trim(), ExerciseLimits.OptionTextMaxLength))
+                                .Where(o => o.Length > 0)
+                                .Take(ExerciseLimits.MaxOptionsCount)
+                                .ToArray();
+                            if (string.IsNullOrWhiteSpace(prompt) || options.Length < ExerciseLimits.MinOptionsCount) continue;
+
+                            var correctIdx = Math.Clamp(q.Answer, 0, options.Length - 1);
+                            var sourceKey = Truncate($"{lessonKey}:{locCode}:quiz:{qIdx + 1}", ContentLimits.SourceKeyMaxLength);
+                            var explanation = Truncate(
+                                string.IsNullOrWhiteSpace(q.Why) ? $"Correct answer: \"{options[correctIdx]}\"." : q.Why.Trim(),
+                                ExerciseLimits.ExplanationMaxLength);
+
+                            var (exId, wasCreated) = EnsureExercise(
+                                sourceKey,
+                                existingExercisesBySourceKey,
+                                () => Exercise.Create(
+                                    langCode,
+                                    locCode,
+                                    level,
+                                    ExerciseType.MultipleChoice,
+                                    difficulty,
+                                    AccentPolicy.Lenient,
+                                    topic,
+                                    prompt,
+                                    null,
+                                    explanation,
+                                    JsonSerializer.Serialize(new { options }, WriteJsonOptions),
+                                    JsonSerializer.Serialize(new { correctIndex = correctIdx, correctText = options[correctIdx] }, WriteJsonOptions),
+                                    PublicationStatus.Published,
+                                    null,
+                                    sourceKey,
+                                    options));
+
+                            if (wasCreated) createdExercises++;
+                            if (exId.HasValue && existingLessonExercisePairs.Add((lesson.Id, exId.Value)))
+                            {
+                                dbContext.LessonExercises.Add(LessonExercise.Create(lesson.Id, exId.Value, exercisePos++));
+                                linkedExercises++;
+                            }
+                        }
+                    }
+
+                    if (locDoc.Practice?.Gaps is { Count: > 0 })
+                    {
+                        for (var gIdx = 0; gIdx < locDoc.Practice.Gaps.Count; gIdx++)
+                        {
+                            var gap = locDoc.Practice.Gaps[gIdx];
+                            var sentence = gap.Prompt?.Trim() ?? string.Empty;
+                            var solution = gap.Solution?.Trim() ?? string.Empty;
+                            if (string.IsNullOrWhiteSpace(sentence) || string.IsNullOrWhiteSpace(solution) || !sentence.Contains("___", StringComparison.Ordinal)) continue;
+
+                            var sourceKey = Truncate($"{lessonKey}:{locCode}:gap:{gIdx + 1}", ContentLimits.SourceKeyMaxLength);
+                            var prompt = Truncate("Fill in the blank:", ExerciseLimits.PromptMaxLength);
+                            var hint = string.IsNullOrWhiteSpace(gap.Hint) ? null : Truncate(gap.Hint.Trim(), ExerciseLimits.HintMaxLength);
+                            var explanation = Truncate(
+                                !string.IsNullOrWhiteSpace(gap.Explanation) ? gap.Explanation.Trim() : $"Correct answer: \"{solution}\".",
+                                ExerciseLimits.ExplanationMaxLength);
+                            var acceptedGap = BuildAcceptedVariants(solution, gap.Accepted, stripTrailingPunct: false);
+
+                            var (exId, wasCreated) = EnsureExercise(
+                                sourceKey,
+                                existingExercisesBySourceKey,
+                                () => Exercise.Create(
+                                    langCode,
+                                    locCode,
+                                    level,
+                                    ExerciseType.FillInBlank,
+                                    difficulty,
+                                    AccentPolicy.Lenient,
+                                    topic,
+                                    prompt,
+                                    hint,
+                                    explanation,
+                                    JsonSerializer.Serialize(new { sentence, blankCount = 1 }, WriteJsonOptions),
+                                    JsonSerializer.Serialize(new { acceptedAnswers = new[] { acceptedGap } }, WriteJsonOptions),
+                                    PublicationStatus.Published,
+                                    null,
+                                    sourceKey));
+
+                            if (wasCreated) createdExercises++;
+                            if (exId.HasValue && existingLessonExercisePairs.Add((lesson.Id, exId.Value)))
+                            {
+                                dbContext.LessonExercises.Add(LessonExercise.Create(lesson.Id, exId.Value, exercisePos++));
+                                linkedExercises++;
+                            }
+                        }
+                    }
+
+                    if (locDoc.Practice?.Translations is { Count: > 0 })
+                    {
+                        for (var tIdx = 0; tIdx < locDoc.Practice.Translations.Count; tIdx++)
+                        {
+                            var tr = locDoc.Practice.Translations[tIdx];
+                            var sourceText = tr.Prompt?.Trim() ?? string.Empty;
+                            var solution = tr.Solution?.Trim() ?? string.Empty;
+                            if (string.IsNullOrWhiteSpace(sourceText) || string.IsNullOrWhiteSpace(solution)) continue;
+
+                            var sourceKey = Truncate($"{lessonKey}:{locCode}:tr:{tIdx + 1}", ContentLimits.SourceKeyMaxLength);
+                            var prompt = Truncate("Translate into Spanish:", ExerciseLimits.PromptMaxLength);
+                            var hint = string.IsNullOrWhiteSpace(tr.Hint) ? null : Truncate(tr.Hint.Trim(), ExerciseLimits.HintMaxLength);
+                            var explanation = Truncate(
+                                !string.IsNullOrWhiteSpace(tr.Explanation) ? tr.Explanation.Trim() : $"Correct translation: \"{solution}\".",
+                                ExerciseLimits.ExplanationMaxLength);
+                            var accepted = BuildAcceptedVariants(solution, tr.Accepted, stripTrailingPunct: true);
+
+                            var (exId, wasCreated) = EnsureExercise(
+                                sourceKey,
+                                existingExercisesBySourceKey,
+                                () => Exercise.Create(
+                                    langCode,
+                                    locCode,
+                                    level,
+                                    ExerciseType.Translation,
+                                    difficulty,
+                                    AccentPolicy.Lenient,
+                                    topic,
+                                    prompt,
+                                    hint,
+                                    explanation,
+                                    JsonSerializer.Serialize(new { sourceText, direction = TranslationDirection.InstructionToTarget.ToString() }, WriteJsonOptions),
+                                    JsonSerializer.Serialize(new { acceptedAnswers = accepted }, WriteJsonOptions),
+                                    PublicationStatus.Published,
+                                    TranslationDirection.InstructionToTarget,
+                                    sourceKey));
+
+                            if (wasCreated) createdExercises++;
+                            if (exId.HasValue && existingLessonExercisePairs.Add((lesson.Id, exId.Value)))
+                            {
+                                dbContext.LessonExercises.Add(LessonExercise.Create(lesson.Id, exId.Value, exercisePos++));
+                                linkedExercises++;
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -462,6 +653,42 @@ public sealed partial class LessonAssetsEnricher(ContentDbContext dbContext)
         }
 
         return "phrase";
+    }
+
+    private static string[] BuildAcceptedVariants(string primary, List<string>? extraAccepted, bool stripTrailingPunct)
+    {
+        var list = new List<string> { primary };
+        if (stripTrailingPunct)
+        {
+            var trimmed = primary.TrimEnd('.', '!', '?');
+            if (!string.Equals(trimmed, primary, StringComparison.Ordinal))
+            {
+                list.Add(trimmed);
+            }
+        }
+
+        if (extraAccepted is { Count: > 0 })
+        {
+            foreach (var alt in extraAccepted)
+            {
+                var clean = (alt ?? string.Empty).Trim();
+                if (clean.Length > 0 && !list.Contains(clean, StringComparer.OrdinalIgnoreCase))
+                {
+                    list.Add(clean);
+                    if (stripTrailingPunct)
+                    {
+                        var trimmedAlt = clean.TrimEnd('.', '!', '?');
+                        if (!string.Equals(trimmedAlt, clean, StringComparison.Ordinal) &&
+                            !list.Contains(trimmedAlt, StringComparer.OrdinalIgnoreCase))
+                        {
+                            list.Add(trimmedAlt);
+                        }
+                    }
+                }
+            }
+        }
+
+        return list.ToArray();
     }
 
     private static string Truncate(string value, int maxLength) =>

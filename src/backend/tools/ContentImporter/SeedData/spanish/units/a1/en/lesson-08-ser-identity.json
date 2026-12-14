@@ -1,0 +1,688 @@
+{
+  "place": "Madrid, Spain",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 70,
+  "objectives": [
+    "Conjugate the verb 'ser' accurately across all 6 slots (soy, eres, es, somos, sois, son)",
+    "Use 'ser' for its 7 core functions: identity, origin (ser de), nationality, profession, inherent traits, material, and possession",
+    "Use countries, lowercase gender-matched nationalities, and professions WITHOUT an unnecessary indefinite article",
+    "Build a complete self-introduction and profile for real-life conversations in Madrid"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Full 'ser' Conjugation & Its 7 Core Uses",
+      "notes": [
+        "'Ser' (to be) is the backbone of Spanish sentences. All 6 forms are irregular, short, and ultra-frequent: 'yo soy, tú eres, él/ella/usted es, nosotros/as somos, vosotros/as sois, ellos/ellas/ustedes son'. Make sure you drill Spain's plural 'vosotros sois' right alongside the rest!",
+        "Memorize the 7 core jobs of 'ser': (1) Identity ('Soy Ana'), (2) Origin ('Soy de Ucrania'), (3) Nationality ('Somos ucranianos'), (4) Profession ('Eres médico'), (5) Inherent/defining traits ('Madrid es grande'), (6) Material ('La mesa es de madera'), and (7) Possession ('El móvil es de Pablo').",
+        "Notice how 'ser + de' replaces English apostrophe-'s for possession! Spanish has NO *Pablo's phone — instead, you say 'El móvil es de Pablo' (literally 'The phone is of Pablo')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "Form of ser",
+            "Example & Function"
+          ],
+          "rows": [
+            [
+              "yo",
+              "soy",
+              "Soy Olena. Soy de Kiev. (identity, origin)"
+            ],
+            [
+              "tú",
+              "eres",
+              "Eres muy simpático. (inherent trait)"
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "La mesa es de madera. El libro es de Ana. (material, possession)"
+            ],
+            [
+              "nosotros / nosotras",
+              "somos",
+              "Somos estudiantes en Madrid. (profession / role)"
+            ],
+            [
+              "vosotros / vosotras",
+              "sois",
+              "¿Sois españoles? (nationality — friends in Spain)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "Son médicos. Son de Valencia. (profession, origin)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy de Ucrania, pero ahora soy estudiante en Madrid.",
+          "I am from Ukraine, and now I am a student in Madrid.",
+          "soy deh oo-KRAH-nyah PEH-ro ah-O-rah soy ehs-too-DYAHN-teh ehn mah-DREED",
+          "soj ðe uˈkɾanja ˈpeɾo aˈoɾa soj estuˈðjante em maˈðɾið"
+        ],
+        [
+          "¿De dónde sois vosotros?",
+          "Where are you guys from?",
+          "deh DOHN-deh soys bo-SO-trohs",
+          "de ˈðonde sojz βoˈsotɾos"
+        ],
+        [
+          "La puerta es de metal.",
+          "The door is made of metal.",
+          "lah PWEHR-tah ehs deh meh-TAHL",
+          "la ˈpweɾta ez ðe meˈtal"
+        ],
+        [
+          "El coche rojo es de Carlos.",
+          "The red car is Carlos's.",
+          "ehl KO-cheh RO-ho ehs deh KAHR-lohs",
+          "el ˈkotʃe ˈroxo ez ðe ˈkaɾlos"
+        ],
+        [
+          "Usted es el profesor de español.",
+          "You are the Spanish teacher.",
+          "oos-TEHD ehs ehl pro-feh-SOR deh ehs-pah-NYOHL",
+          "usˈteð es el pɾofeˈsoɾ ðe espaˈɲol"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Three Superpowers of 'ser de…'",
+        "body": "Tiny 'ser + de' expresses three essential ideas: (1) Origin ('Soy de Lviv' = from Lviv), (2) Material ('La mesa es de madera' = made of wood), and (3) Possession ('Las gafas son de Lucía' = belong to Lucía)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Meeting new people in Madrid: talking about origin, nationality, and professions with ser",
+        "altText": "Illustration of a café conversation in Madrid"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Countries & Nationalities: Gender, Plurals & Lowercase!",
+      "notes": [
+        "Huge spelling difference from English: in Spanish, country names are capitalized ('España, Ucrania, Francia, Alemania, Italia, Portugal'), but nationalities and languages are ALWAYS LOWERCASE ('español, ucraniano, francés, alemán, italiano, inglés')!",
+        "Watch how nationalities form their feminine and plural! Those ending in '-o' ('ucraniano, italiano') follow the standard 4-form pattern ('ucraniano/a/os/as'). Nationalities ending in a consonant ('español, francés, inglés, alemán, portugués') ADD '-a' for feminine — and DROP any written accent mark ('francés → francesa, franceses'; 'alemán → alemana, alemanes')!",
+        "Nationalities ending in '-e' or '-í' ('estadounidense' = American/US citizen, 'canadiense' = Canadian) have the SAME form for masculine and feminine: 'un amigo estadounidense / una amiga estadounidense'."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Country",
+            "Masc. / Fem. Singular",
+            "Masc. / Fem. Plural"
+          ],
+          "rows": [
+            [
+              "España",
+              "español / española",
+              "españoles / españolas"
+            ],
+            [
+              "Ucrania",
+              "ucraniano / ucraniana",
+              "ucranianos / ucranianas"
+            ],
+            [
+              "Francia",
+              "francés / francesa",
+              "franceses / francesas"
+            ],
+            [
+              "Alemania",
+              "alemán / alemana",
+              "alemanes / alemanas"
+            ],
+            [
+              "Italia",
+              "italiano / italiana",
+              "italianos / italianas"
+            ],
+            [
+              "Inglaterra / Reino Unido",
+              "inglés / inglesa",
+              "ingleses / inglesas"
+            ],
+            [
+              "Portugal",
+              "portugués / portuguesa",
+              "portugueses / portuguesas"
+            ],
+            [
+              "Estados Unidos",
+              "estadounidense",
+              "estadounidenses"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ucraniano y mi amiga es española.",
+          "I am Ukrainian and my friend is Spanish.",
+          "soy oo-krah-NYAH-no ee mee ah-MEE-gah ehs ehs-pah-NYO-lah",
+          "soj ukɾaˈnjano j mi aˈmiɣa es espaˈɲola"
+        ],
+        [
+          "¿Vosotras sois francesas?",
+          "Are you (women) French?",
+          "bo-SO-trahs soys frahn-THEH-sahs",
+          "boˈsotɾas sojs fɾanˈθesas"
+        ],
+        [
+          "Ellos son alemanes.",
+          "They are German.",
+          "EH-yohs sohn ah-leh-MAH-nehs",
+          "ˈeʝos son aleˈmanes"
+        ],
+        [
+          "El profesor es inglés.",
+          "The teacher is English.",
+          "ehl pro-feh-SOR ehs een-GLEHS",
+          "el pɾofeˈsoɾ es iŋˈɡles"
+        ],
+        [
+          "Ella es estadounidense.",
+          "She is American.",
+          "EH-yah ehs ehs-tah-do-oo-nee-DEHN-seh",
+          "ˈeʝa es estaðouniˈðense"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Accent Drop in 'francés, inglés, alemán, portugués'",
+        "body": "The masculine singular needs a tilde ('francés, inglés, alemán'), but feminine and plural forms DROP it ('francesa, franceses, inglesa, alemanes') because the stress becomes regular on the second-to-last syllable!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Professions with 'ser': The Zero-Article Rule",
+      "notes": [
+        "Here is the #1 English-to-Spanish interference trap: English says 'I am A doctor' and 'She is A teacher', so English learners constantly want to add 'un / una'. In Spanish, OMIT 'un / una' before an unmodified profession after 'ser': 'Soy médico', 'Ella es profesora', 'Somos programadores'!",
+        "When DOES 'un / una' return? ONLY when you modify the profession with an adjective: 'Soy médico' (plain fact), vs 'Soy un buen médico' / 'Es una profesora excelente' (describing what kind of doctor/teacher!).",
+        "Notice profession gender patterns: '-o/-a' ('médico/a, ingeniero/a, arquitecto/a, camarero/a, abogado/a, enfermero/a'), '-or/-ora' ('profesor/profesora, programador/programadora'), and invariant '-e/-ista' ('estudiante, periodista, dentista')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Profession (Masc. / Fem.)",
+            "English",
+            "Example with ser"
+          ],
+          "rows": [
+            [
+              "médico / médica",
+              "doctor",
+              "Soy médico. / Ella es médica."
+            ],
+            [
+              "profesor / profesora",
+              "teacher / professor",
+              "Usted es profesora."
+            ],
+            [
+              "estudiante (both)",
+              "student",
+              "Somos estudiantes."
+            ],
+            [
+              "ingeniero / ingeniera",
+              "engineer",
+              "Él es ingeniero."
+            ],
+            [
+              "programador / programadora",
+              "programmer / developer",
+              "Soy programadora."
+            ],
+            [
+              "arquitecto / arquitecta",
+              "architect",
+              "Sois arquitectos."
+            ],
+            [
+              "camarero / camarera",
+              "waiter / waitress (Spain)",
+              "Pablo es camarero."
+            ],
+            [
+              "abogado / abogada",
+              "lawyer",
+              "Ellas son abogadas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy programador y ella es arquitecta.",
+          "I am a programmer and she is an architect.",
+          "soy pro-grah-mah-DOR ee EH-yah ehs ahr-kee-TEHK-tah",
+          "soj pɾoɣɾamaˈðoɾ j ˈeʝa es aɾkiˈtekta"
+        ],
+        [
+          "Somos estudiantes de español.",
+          "We are Spanish students.",
+          "SO-mohs ehs-too-DYAHN-tehs deh ehs-pah-NYOHL",
+          "ˈsomos estuˈðjantez ðe espaˈɲol"
+        ],
+        [
+          "Carlos es un buen profesor.",
+          "Carlos is a good teacher.",
+          "KAHR-lohs ehs oon bwehn pro-feh-SOR",
+          "ˈkaɾlos es um bwem pɾofeˈsoɾ"
+        ],
+        [
+          "¿Eres camarero aquí en Madrid?",
+          "Are you a waiter here in Madrid?",
+          "EH-rehs kah-mah-REH-ro ah-KEE ehn mah-DREED",
+          "ˈeɾes kamaˈɾeɾo aˈki em maˈðɾið"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "English Trap: Never Say *Soy un médico!",
+        "body": "Drop 'un / una' with plain professions: 'Soy ingeniero', 'Eres médica', 'Es camarero'. Add 'un / una' ONLY when an adjective modifies the profession: 'Es un ingeniero muy bueno'."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Live Dialogue: International Language Exchange in Madrid",
+      "notes": [
+        "Read this conversation at a Madrid language meetup. Spot all 6 forms of 'ser', lowercase nationalities, zero-article professions, and 'ser de'."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola! Soy Andriy. Soy de Ucrania, de Lviv.",
+          "translation": "Hi! I'm Andriy. I'm from Ukraine, from Lviv.",
+          "note": "Identity and origin with 'soy' and 'soy de'."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "¡Encantada! Yo soy Beatriz, soy madrileña. ¿Eres estudiante?",
+          "translation": "Pleased to meet you! I'm Beatriz, I'm from Madrid. Are you a student?",
+          "note": "'¿Eres estudiante?' — no article before 'estudiante'!"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "No, soy programador. ¿Y tú? ¿Eres profesora?",
+          "translation": "No, I'm a programmer. And you? Are you a teacher?",
+          "note": "'soy programador', 'eres profesora' — zero article."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, soy profesora de inglés. Mira, ellos son Lucas y Clara.",
+          "translation": "Yes, I'm an English teacher. Look, they are Lucas and Clara.",
+          "note": "'ellos son' — 3rd-person plural."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "¡Hola, Andriy! Somos arquitectos. Yo soy español y Clara es francesa.",
+          "translation": "Hi, Andriy! We're architects. I'm Spanish and Clara is French.",
+          "note": "'francesa' drops the accent mark in the feminine!"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Qué interesante! ¿Vosotros sois de Madrid también?",
+          "translation": "How interesting! Are you two from Madrid too?",
+          "note": "Spain's informal plural 'vosotros sois'!"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Lucas es de Madrid, pero yo soy de París. Perdón, ¿este móvil es de Beatriz?",
+          "translation": "Lucas is from Madrid, while I'm from Paris. Excuse me, is this phone Beatriz's?",
+          "note": "'es de Beatriz' — possession with 'ser de'."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "¡Sí, es mío! Muchas gracias, Clara. ¡Eres una gran amiga!",
+          "translation": "Yes, it's mine! Thank you so much, Clara. You're a great friend!",
+          "note": "With adjective 'gran', the article 'una' comes back!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "soy",
+      "eres",
+      "es",
+      "somos",
+      "sois",
+      "son",
+      "español / española",
+      "ucraniano / ucraniana",
+      "francés / francesa",
+      "alemán / alemana",
+      "médico / médica",
+      "profesor / profesora",
+      "estudiante",
+      "ingeniero / ingeniera",
+      "programador / programadora",
+      "camarero / camarera"
+    ],
+    "gaps": [
+      {
+        "prompt": "Form of 'ser' for 'vosotros' (friends in Spain): ¿Vosotros ___ españoles?",
+        "solution": "sois",
+        "hint": "Short form ending in -ois.",
+        "explanation": "'Vosotros / vosotras' takes 'sois'."
+      },
+      {
+        "prompt": "Feminine form of 'francés' (drop the accent!): Clara es ___.",
+        "solution": "francesa",
+        "hint": "Add -a and remove the accent.",
+        "explanation": "'-és' nationalities become '-esa' in the feminine without an accent: 'francés → francesa'."
+      },
+      {
+        "prompt": "Profession with NO article ('I am a doctor'): ___ médico.",
+        "solution": "Soy",
+        "accepted": [
+          "soy",
+          "Yo soy",
+          "yo soy"
+        ],
+        "hint": "1st-person singular of ser (do not add 'un'!).",
+        "explanation": "Omit 'un/una' before unmodified professions after 'ser': 'Soy médico'."
+      },
+      {
+        "prompt": "Preposition for origin, material & possession: La mesa es ___ madera.",
+        "solution": "de",
+        "hint": "Same preposition as in 'Soy ___ Ucrania'.",
+        "explanation": "'Ser + de + material' expresses what something is made of."
+      },
+      {
+        "prompt": "Form of 'ser' for 'nosotros': Nosotros ___ estudiantes en Madrid.",
+        "solution": "somos",
+        "hint": "1st-person plural of ser.",
+        "explanation": "'Nosotros / nosotras' takes 'somos'."
+      },
+      {
+        "prompt": "Feminine plural of 'ucraniano' (lowercase!): Olena y Marta son ___.",
+        "solution": "ucranianas",
+        "hint": "Feminine plural ending -as, lowercase.",
+        "explanation": "Nationalities match gender/number and are never capitalized in Spanish."
+      },
+      {
+        "prompt": "Masculine plural of 'alemán' (drop the accent!): Ellos son ___.",
+        "solution": "alemanes",
+        "hint": "Add -es and remove the accent.",
+        "explanation": "'Alemán → alemanes' drops the accent because the stress becomes regular."
+      },
+      {
+        "prompt": "Form of 'ser' for polite singular 'usted': ¿Usted ___ la doctora Ruiz?",
+        "solution": "es",
+        "hint": "'Usted' uses 3rd-person singular.",
+        "explanation": "'Usted' always takes 3rd-person singular 'es'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am Ukrainian.",
+        "solution": "Soy ucraniano.",
+        "accepted": [
+          "Soy ucraniana.",
+          "Yo soy ucraniano.",
+          "Yo soy ucraniana.",
+          "Soy ucraniano",
+          "Soy ucraniana"
+        ],
+        "hint": "Lowercase nationality, no article.",
+        "explanation": "'Soy ucraniano / ucraniana' naturally drops 'yo'."
+      },
+      {
+        "prompt": "She is a Spanish teacher.",
+        "solution": "Ella es profesora de español.",
+        "accepted": [
+          "Es profesora de español.",
+          "Ella es profesora de español",
+          "Es profesora de español"
+        ],
+        "hint": "Do NOT add 'una' before 'profesora'!",
+        "explanation": "Unmodified professions after 'ser' take no indefinite article."
+      },
+      {
+        "prompt": "We are from Kyiv.",
+        "solution": "Somos de Kiev.",
+        "accepted": [
+          "Nosotros somos de Kiev.",
+          "Nosotras somos de Kiev.",
+          "Somos de Kiev"
+        ],
+        "hint": "ser (nosotros) + de + city.",
+        "explanation": "Origin always uses 'ser de'."
+      },
+      {
+        "prompt": "Are you guys architects? (informal plural, Spain)",
+        "solution": "¿Sois arquitectos?",
+        "accepted": [
+          "¿Vosotros sois arquitectos?",
+          "¿Vosotras sois arquitectas?",
+          "Sois arquitectos?"
+        ],
+        "hint": "The vosotros form of ser is 'sois'.",
+        "explanation": "'¿(Vosotros) sois arquitectos?' — zero article before profession."
+      },
+      {
+        "prompt": "The table is made of wood.",
+        "solution": "La mesa es de madera.",
+        "accepted": [
+          "La mesa es de madera"
+        ],
+        "hint": "Material = es de + madera.",
+        "explanation": "'Ser de' expresses the material an object is made from."
+      },
+      {
+        "prompt": "The mobile phone is Pablo's.",
+        "solution": "El móvil es de Pablo.",
+        "accepted": [
+          "El móvil es de Pablo",
+          "El movil es de Pablo."
+        ],
+        "hint": "Possession = es de + owner (no apostrophe-s!).",
+        "explanation": "Spanish expresses possession with 'ser de': 'El móvil es de Pablo'."
+      },
+      {
+        "prompt": "They are programmers from Spain.",
+        "solution": "Son programadores de España.",
+        "accepted": [
+          "Ellos son programadores de España.",
+          "Son programadores de España",
+          "Ellos son programadores de España"
+        ],
+        "hint": "programador → programadores; no article.",
+        "explanation": "'(Ellos) son programadores de España'."
+      },
+      {
+        "prompt": "Carlos is a good doctor.",
+        "solution": "Carlos es un buen médico.",
+        "accepted": [
+          "Carlos es un buen medico.",
+          "Carlos es un médico bueno."
+        ],
+        "hint": "Because 'buen' modifies 'médico', include 'un'!",
+        "explanation": "When an adjective modifies a profession, Spanish brings back 'un/una': 'un buen médico'."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "The Verb SER & Its 7 Functions",
+      "items": [
+        {
+          "term": "soy / eres / es",
+          "meaning": "I am / you are / he, she, you (usted) is"
+        },
+        {
+          "term": "somos / sois / son",
+          "meaning": "we are / you all (vosotros) are / they, you all (ustedes) are"
+        },
+        {
+          "term": "Soy Ana. (identity)",
+          "meaning": "identifying who or what someone/something is"
+        },
+        {
+          "term": "Soy de Ucrania. (origin)",
+          "meaning": "where someone or something is from"
+        },
+        {
+          "term": "Soy médico. (zero article)",
+          "meaning": "plain profession takes NO un/una (but: un buen médico)"
+        },
+        {
+          "term": "Es de madera / Es de Pablo",
+          "meaning": "material / possession via 'ser de'"
+        }
+      ]
+    },
+    {
+      "title": "Nationalities & Professions",
+      "items": [
+        {
+          "term": "español/a, ucraniano/a, italiano/a",
+          "meaning": "Spanish, Ukrainian, Italian (always lowercase!)"
+        },
+        {
+          "term": "francés/francesa, inglés/inglesa, alemán/alemana",
+          "meaning": "French, English, German (accent drops in fem./pl.)"
+        },
+        {
+          "term": "estadounidense",
+          "meaning": "American (same form for masc. & fem.)"
+        },
+        {
+          "term": "médico/a, enfermero/a, abogado/a",
+          "meaning": "doctor, nurse, lawyer"
+        },
+        {
+          "term": "profesor/a, programador/a, ingeniero/a",
+          "meaning": "teacher, programmer, engineer"
+        },
+        {
+          "term": "camarero/a, arquitecto/a, estudiante",
+          "meaning": "waiter (Spain), architect, student"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence stating a profession is grammatically CORRECT?",
+      "options": [
+        "Soy un médico.",
+        "Soy médico.",
+        "Yo eres médico.",
+        "Soy un profesora."
+      ],
+      "answer": 1,
+      "why": "Drop 'un / una' before an unmodified profession after 'ser': 'Soy médico'."
+    },
+    {
+      "prompt": "Choose the CORRECT Spanish for 'María is French':",
+      "options": [
+        "María es Francés.",
+        "María es francesa.",
+        "María es francésa.",
+        "María es francés."
+      ],
+      "answer": 1,
+      "why": "Nationalities are lowercase, and 'francés' becomes 'francesa' without an accent in the feminine."
+    },
+    {
+      "prompt": "Which form of 'ser' matches 'vosotros' in Spain?",
+      "options": [
+        "somos",
+        "sois",
+        "son",
+        "eres"
+      ],
+      "answer": 1,
+      "why": "'Vosotros / vosotras' always takes 'sois' ('¿Sois de Madrid?')."
+    },
+    {
+      "prompt": "How do you say 'The computer is Olena's'?",
+      "options": [
+        "El ordenador es a Olena.",
+        "El ordenador es de Olena.",
+        "El ordenador son de Olena.",
+        "El ordenador es Olena."
+      ],
+      "answer": 1,
+      "why": "Spanish expresses possession with 'ser + de + owner': 'El ordenador es de Olena'."
+    },
+    {
+      "prompt": "When SHOULD you include 'un / una' before a profession after 'ser'?",
+      "options": [
+        "Always",
+        "When an adjective modifies the profession (e.g., 'un buen profesor')",
+        "Only in the plural",
+        "Only with 'vosotros'"
+      ],
+      "answer": 1,
+      "why": "Plain fact: 'Es profesor'. With an adjective: 'Es un buen profesor'."
+    },
+    {
+      "prompt": "What is the correct plural of 'inglés'?",
+      "options": [
+        "ingléses",
+        "ingleses",
+        "inglés",
+        "inglesos"
+      ],
+      "answer": 1,
+      "why": "Add '-es' and drop the accent mark: 'inglés → ingleses'."
+    },
+    {
+      "prompt": "What does 'La casa es de piedra' mean?",
+      "options": [
+        "The house belongs to Piedra",
+        "The house is made of stone",
+        "The house is in Piedra",
+        "The house is very old"
+      ],
+      "answer": 1,
+      "why": "'Ser de + material' indicates what something is made of ('piedra' = stone)."
+    },
+    {
+      "prompt": "Which word means 'waiter' in Spain?",
+      "options": [
+        "el abogado",
+        "el camarero",
+        "el ingeniero",
+        "el enfermero"
+      ],
+      "answer": 1,
+      "why": "In Spain, a waiter is 'el camarero / la camarera' (Latin America often uses 'mesero' or 'mozo')."
+    }
+  ],
+  "mission": {
+    "title": "Your Madrid Language-Exchange Bio",
+    "prompt": "Write a short 5–6 sentence profile about yourself and two acquaintances for a Madrid meetup: include names, origin ('ser de'), lowercase nationalities with correct gender agreement, professions (using the zero-article rule, plus one with an adjective + un/una), and one sentence about material or possession using 'es de'.",
+    "criteria": [
+      "Accurately uses at least 3 distinct forms of 'ser' (e.g., soy, es, somos/son).",
+      "Writes all nationalities in lowercase with accurate gender and number agreement.",
+      "Follows the zero-article rule for unmodified professions and uses 'ser de' for origin, material, or possession."
+    ]
+  }
+}

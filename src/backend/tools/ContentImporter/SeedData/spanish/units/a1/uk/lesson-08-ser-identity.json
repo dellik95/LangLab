@@ -1,0 +1,688 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 70,
+  "objectives": [
+    "Безпомилково відмінювати дієслово «ser» у всіх 6 особах (soy, eres, es, somos, sois, son)",
+    "Використовувати «ser» для 7 базових функцій: ідентичність, походження (ser de), національність, професія, постійні риси, матеріал і належність",
+    "Правильно називати країни, національності (з малої літери й узгоджені за родом!) та професії БЕЗ зайвого артикля",
+    "Складати повноцінну розповідь про себе, друзів і речі в ситуації знайомства в Мадриді"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Повна парадигма «ser» і 7 ключових значень",
+      "notes": [
+        "Дієслово «ser» (бути) — головний будівельний блок іспанської мови! Зверни увагу на важливу різницю з українською: в українській у теперішньому часі ми часто пропускаємо «є» («Я лікар», «Вона з Києва», «Стіл дерев’яний»), а в іспанській дієслово «ser» НЕ МОЖНА опускати — воно є в кожному такому реченні!",
+        "Усі 6 форм «ser» неправильні, але вони суперкороткі й зустрічаються щохвилини: «yo soy, tú eres, él/ella/usted es, nosotros/as somos, vosotros/as sois, ellos/ellas/ustedes son». Особливо запам’ятай іспанську форму множини «vosotros sois»!",
+        "Запам’ятай 7 головних ситуацій, де працює «ser»: 1) Ідентичність («Soy Ana»); 2) Походження («Soy de Ucrania»); 3) Національність («Somos ucranianos»); 4) Професія («Eres médico»); 5) Постійні риси («Madrid es grande»); 6) Матеріал («La mesa es de madera»); 7) Належність («El móvil es de Pablo»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Форма ser",
+            "Приклад і функція"
+          ],
+          "rows": [
+            [
+              "yo",
+              "soy",
+              "Soy Olena. Soy de Kiev. (ідентичність, походження)"
+            ],
+            [
+              "tú",
+              "eres",
+              "Eres muy simpático. (постійна риса)"
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "La mesa es de madera. El libro es de Ana. (матеріал, належність)"
+            ],
+            [
+              "nosotros / nosotras",
+              "somos",
+              "Somos estudiantes en Madrid. (професія / роль)"
+            ],
+            [
+              "vosotros / vosotras",
+              "sois",
+              "¿Sois españoles? (національність — друзі в Іспанії)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "Son médicos. Son de Valencia. (професія, походження)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy de Ucrania, pero ahora soy estudiante en Madrid.",
+          "Я з України, але зараз я студент/ка в Мадриді.",
+          "сой де укра́нія пе́ро ао́ра сой естудья́нте ен мадрі́д",
+          "soj ðe uˈkɾanja ˈpeɾo aˈoɾa soj estuˈðjante em maˈðɾið"
+        ],
+        [
+          "¿De dónde sois vosotros?",
+          "Звідки ви (друзі)?",
+          "де до́нде сойс босо́трос",
+          "de ˈðonde sojz βoˈsotɾos"
+        ],
+        [
+          "La puerta es de metal.",
+          "Двері з металу.",
+          "ла пуе́рта ес де мета́ль",
+          "la ˈpweɾta ez ðe meˈtal"
+        ],
+        [
+          "El coche rojo es de Carlos.",
+          "Червоне авто — Карлоса.",
+          "ель ко́че ро́хо ес де ка́рлос",
+          "el ˈkotʃe ˈroxo ez ðe ˈkaɾlos"
+        ],
+        [
+          "Usted es el profesor de español.",
+          "Ви — викладач іспанської.",
+          "усте́д ес ель професо́р де еспаньо́ль",
+          "usˈteð es el pɾofeˈsoɾ ðe espaˈɲol"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Три сили конструкції «ser de…»",
+        "body": "Маленьке «ser + de» виражає одразу три значення: 1) походження («Soy de Lviv» — я зі Львова), 2) матеріал («La mesa es de madera» — стіл із дерева), 3) належність («Las gafas son de Lucía» — окуляри належать Лусії)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Знайомство в Мадриді: розповідаємо про походження, національність і професію з дієсловом ser",
+        "altText": "Ілюстрація бесіди в мадридській кав’ярні"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Країни та національності: рід, множина й мала літера",
+      "notes": [
+        "Правило правопису, як в українській: назви країн пишуться з ВЕЛИКОЇ літери («España, Ucrania, Francia, Alemania, Italia, Portugal»), а національності — завжди з МАЛОЇ («español, ucraniano, francés, alemán, italiano, portugués»)!",
+        "Увага на закінчення національностей! Ті, що закінчуються на «-o» («ucraniano, italiano, polaco, mexicano»), мають 4 стандартні форми: «ucraniano / ucraniana / ucranianos / ucranianas». А національності на приголосний («español, francés, inglés, alemán, portugués») УТВОРЮЮТЬ жіночий рід, додаючи «-a» (і втрачаючи тильду, якщо вона була!): «español → española», «francés → francesa», «inglés → inglesa», «alemán → alemana»!",
+        "А от національності на «-e» чи «-í» («estadounidense» — американець/ка, «canadiense» — канадець/ка) мають однакову форму для чоловіків і жінок: «un amigo estadounidense / una amiga estadounidense»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Країна",
+            "Чол. / Жін. однина",
+            "Чол. / Жін. множина"
+          ],
+          "rows": [
+            [
+              "España",
+              "español / española",
+              "españoles / españolas"
+            ],
+            [
+              "Ucrania",
+              "ucraniano / ucraniana",
+              "ucranianos / ucranianas"
+            ],
+            [
+              "Francia",
+              "francés / francesa",
+              "franceses / francesas"
+            ],
+            [
+              "Alemania",
+              "alemán / alemana",
+              "alemanes / alemanas"
+            ],
+            [
+              "Italia",
+              "italiano / italiana",
+              "italianos / italianas"
+            ],
+            [
+              "Inglaterra / Reino Unido",
+              "inglés / inglesa",
+              "ingleses / inglesas"
+            ],
+            [
+              "Portugal",
+              "portugués / portuguesa",
+              "portugueses / portuguesas"
+            ],
+            [
+              "Estados Unidos",
+              "estadounidense",
+              "estadounidenses"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ucraniano y mi amiga es española.",
+          "Я українець, а моя подруга — іспанка.",
+          "сой укранья́но і мі амі́ґа ес еспаньо́ла",
+          "soj ukɾaˈnjano j mi aˈmiɣa es espaˈɲola"
+        ],
+        [
+          "¿Vosotras sois francesas?",
+          "Ви (дівчата) француженки?",
+          "босо́трас сойс франсе́сас",
+          "boˈsotɾas sojs fɾanˈθesas"
+        ],
+        [
+          "Ellos son alemanes.",
+          "Вони німці.",
+          "е́йос сон алема́нес",
+          "ˈeʝos son aleˈmanes"
+        ],
+        [
+          "El profesor es inglés.",
+          "Викладач — англієць.",
+          "ель професо́р ес інґле́с",
+          "el pɾofeˈsoɾ es iŋˈɡles"
+        ],
+        [
+          "Ella es estadounidense.",
+          "Вона американка.",
+          "е́я ес естадоуніде́нсе",
+          "ˈeʝa es estaðouniˈðense"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Тильда в «francés, inglés, alemán, portugués»",
+        "body": "У чоловічій однині тильда потрібна («francés, inglés, alemán»), але в жіночому роді та множині вона ЗНИКАЄ («francesa, franceses, inglesa, alemanes»), бо наголос стає регулярним на передостанньому складі!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Професії з «ser»: золоте правило нульового артикля",
+      "notes": [
+        "Щоб назвати свою або чиюсь професію, використовуй «ser» БЕЗ неозначеного артикля «un / una»! Правильно: «Soy médico» (Я лікар), «Ella es profesora» (Вона викладачка), «Somos programadores» (Ми програмісти). Для україномовних це легко, а от знання англійської («I am a doctor») часто збиває й підштовхує до помилки *Soy un médico!",
+        "Єдиний виняток, коли артикль «un / una» ПОТРІБЕН перед професією — коли ти додаєш оцінний прикметник: «Soy médico» (просто факт), але «Soy un buen médico» / «Es una profesora excelente» (який саме лікар / викладачка!).",
+        "Зверни увагу на роди професій: більшість змінюється («médico/a, ingeniero/a, arquitecto/a, camarero/a, abogado/a, enfermero/a», «profesor/profesora, programador/programadora»), а слова на «-e» чи «-ista» однакові для обох родів — рід показує контекст або артикль («estudiante, periodista, dentista»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Професія (чол. / жін.)",
+            "Переклад",
+            "Приклад із ser"
+          ],
+          "rows": [
+            [
+              "médico / médica",
+              "лікар / лікарка",
+              "Soy médico. / Ella es médica."
+            ],
+            [
+              "profesor / profesora",
+              "викладач / викладачка",
+              "Usted es profesora."
+            ],
+            [
+              "estudiante (чол. і жін.)",
+              "студент / студентка",
+              "Somos estudiantes."
+            ],
+            [
+              "ingeniero / ingeniera",
+              "інженер / інженерка",
+              "Él es ingeniero."
+            ],
+            [
+              "programador / programadora",
+              "програміст / програмістка",
+              "Soy programadora."
+            ],
+            [
+              "arquitecto / arquitecta",
+              "архітектор / архітекторка",
+              "Sois arquitectos."
+            ],
+            [
+              "camarero / camarera",
+              "офіціант / офіціантка (Іспанія)",
+              "Pablo es camarero."
+            ],
+            [
+              "abogado / abogada",
+              "адвокат / адвокатка",
+              "Ellas son abogadas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy programador y ella es arquitecta.",
+          "Я програміст, а вона архітекторка.",
+          "сой проґрамадо́р і е́я ес аркіте́кта",
+          "soj pɾoɣɾamaˈðoɾ j ˈeʝa es aɾkiˈtekta"
+        ],
+        [
+          "Somos estudiantes de español.",
+          "Ми студенти іспанської.",
+          "со́мос естудья́нтес де еспаньо́ль",
+          "ˈsomos estuˈðjantez ðe espaˈɲol"
+        ],
+        [
+          "Carlos es un buen profesor.",
+          "Карлос — хороший викладач.",
+          "ка́рлос ес ун буе́н професо́р",
+          "ˈkaɾlos es um bwem pɾofeˈsoɾ"
+        ],
+        [
+          "¿Eres camarero aquí en Madrid?",
+          "Ти офіціант тут, у Мадриді?",
+          "е́рес камаре́ро акі́ ен мадрі́д",
+          "ˈeɾes kamaˈɾeɾo aˈki em maˈðɾið"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Професія без прикметника = БЕЗ «un / una»!",
+        "body": "Кажи «Soy ingeniero», «Eres médica», «Es camarero» — без «un / una». Артикль повертається лише з прикметником: «Es un ingeniero muy bueno»."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: міжнародна зустріч у Мадриді",
+      "notes": [
+        "Прочитай розмову на мовному обміні в Мадриді. Зверни увагу на всі 6 форм «ser», національності, професії без артикля та «ser de»."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola! Soy Andriy. Soy de Ucrania, de Lviv.",
+          "translation": "Привіт! Я Андрій. Я з України, зі Львова.",
+          "note": "Ідентичність і походження через «soy» і «soy de»."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "¡Encantada! Yo soy Beatriz, soy madrileña. ¿Eres estudiante?",
+          "translation": "Приємно! Я Беатріс, я мадридка. Ти студент?",
+          "note": "«¿Eres estudiante?» — професія/роль без артикля!"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "No, soy programador. ¿Y tú? ¿Eres profesora?",
+          "translation": "Ні, я програміст. А ти? Ти викладачка?",
+          "note": "«soy programador», «eres profesora» — без un/una."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, soy profesora de inglés. Mira, ellos son Lucas y Clara.",
+          "translation": "Так, я викладачка англійської. Дивись, вони — Лукас і Клара.",
+          "note": "«ellos son» — 3-тя особа множини."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "¡Hola, Andriy! Somos arquitectos. Yo soy español y Clara es francesa.",
+          "translation": "Привіт, Андрію! Ми архітектори. Я іспанець, а Клара француженка.",
+          "note": "«francesa» без тильди в жіночому роді!"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Qué interesante! ¿Vosotros sois de Madrid también?",
+          "translation": "Як цікаво! Ви (обоє) теж із Мадрида?",
+          "note": "Іспанська форма «vosotros sois»!"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Lucas es de Madrid, pero yo soy de París. Perdón, ¿este móvil es de Beatriz?",
+          "translation": "Лукас із Мадрида, а я з Парижа. Перепрошую, цей телефон — Беатріс?",
+          "note": "«es de Beatriz» — належність через «ser de»."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "¡Sí, es mío! Muchas gracias, Clara. ¡Eres una gran amiga!",
+          "translation": "Так, мій! Щиро дякую, Кларо. Ти чудова подруга!",
+          "note": "Із прикметником «gran» артикль «una» повертається!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "soy",
+      "eres",
+      "es",
+      "somos",
+      "sois",
+      "son",
+      "español / española",
+      "ucraniano / ucraniana",
+      "francés / francesa",
+      "alemán / alemana",
+      "médico / médica",
+      "profesor / profesora",
+      "estudiante",
+      "ingeniero / ingeniera",
+      "programador / programadora",
+      "camarero / camarera"
+    ],
+    "gaps": [
+      {
+        "prompt": "Форма «ser» для «vosotros» (друзі в Іспанії): ¿Vosotros ___ españoles?",
+        "solution": "sois",
+        "hint": "Коротка форма на -ois.",
+        "explanation": "Для «vosotros / vosotras» дієслово «ser» має форму «sois»."
+      },
+      {
+        "prompt": "Жіноча форма національності «francés» (без тильди!): Clara es ___.",
+        "solution": "francesa",
+        "hint": "Додай -a і прибери тильду.",
+        "explanation": "Національності на «-és» у жіночому роді стають «-esa» без тильди: «francés → francesa»."
+      },
+      {
+        "prompt": "Професія БЕЗ артикля («Я лікар»): ___ médico.",
+        "solution": "Soy",
+        "accepted": [
+          "soy",
+          "Yo soy",
+          "yo soy"
+        ],
+        "hint": "1-ша особа однини від ser (не додавай «un»!).",
+        "explanation": "Перед назвою професії без прикметника артикль не ставимо: «Soy médico»."
+      },
+      {
+        "prompt": "Походження та матеріал через прийменник: La mesa es ___ madera.",
+        "solution": "de",
+        "hint": "Той самий прийменник, що й у «Soy ___ Ucrania».",
+        "explanation": "«Ser + de + матеріал» означає «бути зробленим із…»."
+      },
+      {
+        "prompt": "Форма «ser» для «nosotros»: Nosotros ___ estudiantes en Madrid.",
+        "solution": "somos",
+        "hint": "1-ша особа множини від ser.",
+        "explanation": "Для «nosotros / nosotras» форма «ser» — «somos»."
+      },
+      {
+        "prompt": "Жіноча множина від «ucraniano»: Olena y Marta son ___.",
+        "solution": "ucranianas",
+        "hint": "Жіночий рід множини з малої літери: -as.",
+        "explanation": "Національності узгоджуються за родом і числом та пишуться з малої літери: «ucranianas»."
+      },
+      {
+        "prompt": "Чоловіча множина від «alemán» (без тильди!): Ellos son ___.",
+        "solution": "alemanes",
+        "hint": "Додай -es і прибери тильду.",
+        "explanation": "«Alemán → alemanes» (тильда зникає, бо наголос тепер на передостанньому складі)."
+      },
+      {
+        "prompt": "Форма «ser» для ввічливого «usted»: ¿Usted ___ la doctora Ruiz?",
+        "solution": "es",
+        "hint": "«Usted» бере форму 3-ї особи однини.",
+        "explanation": "З «usted» завжди вживаємо «es»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я українець (або українка).",
+        "solution": "Soy ucraniano.",
+        "accepted": [
+          "Soy ucraniana.",
+          "Yo soy ucraniano.",
+          "Yo soy ucraniana.",
+          "Soy ucraniano",
+          "Soy ucraniana"
+        ],
+        "hint": "Національність пишеться з малої літери, без артикля.",
+        "explanation": "«Soy ucraniano / ucraniana» — коротко й природно без зайвого «yo»."
+      },
+      {
+        "prompt": "Вона викладачка іспанської.",
+        "solution": "Ella es profesora de español.",
+        "accepted": [
+          "Es profesora de español.",
+          "Ella es profesora de español",
+          "Es profesora de español"
+        ],
+        "hint": "Без артикля «una» перед «profesora»!",
+        "explanation": "Після «ser» перед професією без прикметника артикль опускаємо."
+      },
+      {
+        "prompt": "Ми з Києва.",
+        "solution": "Somos de Kiev.",
+        "accepted": [
+          "Nosotros somos de Kiev.",
+          "Nosotras somos de Kiev.",
+          "Somos de Kiev"
+        ],
+        "hint": "ser (nosotros) + de + місто.",
+        "explanation": "Походження завжди виражається через «ser de»."
+      },
+      {
+        "prompt": "Ви (друзі в Іспанії) архітектори?",
+        "solution": "¿Sois arquitectos?",
+        "accepted": [
+          "¿Vosotros sois arquitectos?",
+          "¿Vosotras sois arquitectas?",
+          "Sois arquitectos?"
+        ],
+        "hint": "Форма vosotros від ser — «sois».",
+        "explanation": "«¿(Vosotros) sois arquitectos?» — без артикля перед професією."
+      },
+      {
+        "prompt": "Стіл із дерева.",
+        "solution": "La mesa es de madera.",
+        "accepted": [
+          "La mesa es de madera"
+        ],
+        "hint": "Матеріал: es de + madera.",
+        "explanation": "«Ser de» описує матеріал, із якого зроблено предмет."
+      },
+      {
+        "prompt": "Мобільний телефон — Пабло (належить Пабло).",
+        "solution": "El móvil es de Pablo.",
+        "accepted": [
+          "El móvil es de Pablo",
+          "El movil es de Pablo."
+        ],
+        "hint": "Належність: es de + ім’я власника.",
+        "explanation": "«El móvil es de Pablo» — конструкція «ser de» для належності."
+      },
+      {
+        "prompt": "Вони (чоловіки/зміш.) — програмісти з Іспанії.",
+        "solution": "Son programadores de España.",
+        "accepted": [
+          "Ellos son programadores de España.",
+          "Son programadores de España",
+          "Ellos son programadores de España"
+        ],
+        "hint": "programador → programadores; без артикля.",
+        "explanation": "«(Ellos) son programadores de España»."
+      },
+      {
+        "prompt": "Карлос — хороший лікар.",
+        "solution": "Carlos es un buen médico.",
+        "accepted": [
+          "Carlos es un buen medico.",
+          "Carlos es un médico bueno."
+        ],
+        "hint": "Оскільки є прикметник «buen», додаємо «un»!",
+        "explanation": "Коли професію уточнює прикметник, артикль повертається: «un buen médico»."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Дієслово SER і його 7 функцій",
+      "items": [
+        {
+          "term": "soy / eres / es",
+          "meaning": "я є / ти є / він, вона, Ви (usted) є"
+        },
+        {
+          "term": "somos / sois / son",
+          "meaning": "ми є / ви (vosotros) є / вони, Ви (ustedes) є"
+        },
+        {
+          "term": "Soy Ana. (ідентичність)",
+          "meaning": "називаємо, хто це або що це"
+        },
+        {
+          "term": "Soy de Ucrania. (походження)",
+          "meaning": "з якої країни чи міста"
+        },
+        {
+          "term": "Soy médico. (професія без артикля)",
+          "meaning": "але з прикметником: Soy un buen médico"
+        },
+        {
+          "term": "Es de madera / Es de Pablo",
+          "meaning": "матеріал / належність через «ser de»"
+        }
+      ]
+    },
+    {
+      "title": "Національності та професії",
+      "items": [
+        {
+          "term": "español/a, ucraniano/a, italiano/a",
+          "meaning": "іспанець/ка, українець/ка, італієць/ка (з малої!)"
+        },
+        {
+          "term": "francés/francesa, inglés/inglesa, alemán/alemana",
+          "meaning": "француз, англієць, німець (тильда зникає в жін./мн.)"
+        },
+        {
+          "term": "estadounidense",
+          "meaning": "американець / американка (однакова форма)"
+        },
+        {
+          "term": "médico/a, enfermero/a, abogado/a",
+          "meaning": "лікар, медбрат/медсестра, адвокат"
+        },
+        {
+          "term": "profesor/a, programador/a, ingeniero/a",
+          "meaning": "викладач, програміст, інженер"
+        },
+        {
+          "term": "camarero/a, arquitecto/a, estudiante",
+          "meaning": "офіціант (Іспанія), архітектор, студент"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення про професію граматично ПРАВИЛЬНЕ?",
+      "options": [
+        "Soy un médico.",
+        "Soy médico.",
+        "Yo eres médico.",
+        "Soy el médico (нейтрально про фах)."
+      ],
+      "answer": 1,
+      "why": "Перед назвою професії без прикметника після «ser» артикль НЕ вживається: «Soy médico»."
+    },
+    {
+      "prompt": "Обери правильний варіант для «Марія — француженка»:",
+      "options": [
+        "María es Francés.",
+        "María es francesa.",
+        "María es francésa.",
+        "María es francés."
+      ],
+      "answer": 1,
+      "why": "Національності пишуться з малої літери, а «francés» у жіночому роді стає «francesa» без тильди."
+    },
+    {
+      "prompt": "Яка форма «ser» відповідає займеннику «vosotros» в Іспанії?",
+      "options": [
+        "somos",
+        "sois",
+        "son",
+        "eres"
+      ],
+      "answer": 1,
+      "why": "«Vosotros / vosotras» бере форму «sois» (наприклад, «¿Sois de Madrid?»)."
+    },
+    {
+      "prompt": "Як сказати «Цей комп’ютер належить Олені»?",
+      "options": [
+        "El ordenador es a Olena.",
+        "El ordenador es de Olena.",
+        "El ordenador son de Olena.",
+        "El ordenador es Olena."
+      ],
+      "answer": 1,
+      "why": "Належність в іспанській виражається через «ser + de + власник»: «es de Olena»."
+    },
+    {
+      "prompt": "Коли перед професією після «ser» ПОТРІБНО поставити «un / una»?",
+      "options": [
+        "Завжди",
+        "Коли є оцінний прикметник (наприклад, «un buen profesor»)",
+        "Лише у множині",
+        "Лише з «vosotros»"
+      ],
+      "answer": 1,
+      "why": "«Es profesor» (факт), але «Es un buen profesor» / «Es una médica excelente» (із прикметником)."
+    },
+    {
+      "prompt": "Яка правильна множина від «inglés» (англійці)?",
+      "options": [
+        "ingléses",
+        "ingleses",
+        "inglés",
+        "inglesos"
+      ],
+      "answer": 1,
+      "why": "Додаємо «-es» і прибираємо тильду: «inglés → ingleses»."
+    },
+    {
+      "prompt": "Що означає речення «La casa es de piedra»?",
+      "options": [
+        "Будинок належить П’єдра",
+        "Будинок із каменю",
+        "Будинок у місті П’єдра",
+        "Будинок дуже старий"
+      ],
+      "answer": 1,
+      "why": "«Ser de + матеріал» описує, із чого зроблено річ («piedra» = камінь)."
+    },
+    {
+      "prompt": "Яке слово означає «офіціант» в Іспанії?",
+      "options": [
+        "el abogado",
+        "el camarero",
+        "el ingeniero",
+        "el enfermero"
+      ],
+      "answer": 1,
+      "why": "В Іспанії офіціант — «el camarero / la camarera» (у Латинській Америці часто «mesero» або «mozo»)."
+    }
+  ],
+  "mission": {
+    "title": "Твоя візитівка для мовного обміну в Мадриді",
+    "prompt": "Напиши короткий профіль (5–6 речень) про себе та двох своїх знайомих для мовного клубу в Мадриді: вкажи імена, звідки ви («ser de»), національності (з малої літери!), професії (без артикля або з прикметником + un/una) та опиши одну річ (матеріал або належність через «es de»).",
+    "criteria": [
+      "Правильно вжито щонайменше 3 різні форми «ser» (наприклад, soy, es, somos/son).",
+      "Національності написано з малої літери й правильно узгоджено за родом і числом.",
+      "Дотримано правила нульового артикля для професій та використано «ser de» для походження, матеріалу або належності."
+    ]
+  }
+}

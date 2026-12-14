@@ -1,0 +1,614 @@
+{
+  "place": "Santiago de Compostela, Spain",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 75,
+  "objectives": [
+    "Use the core Spanish prepositions a, de, en, con, and sin accurately (including personal 'a' and contractions al / del)",
+    "Express time and space ranges accurately with 'desde ... hasta ...' vs 'de ... a ...'",
+    "Distinguish core A1 uses of 'para' (recipient, goal, deadline) vs 'por' (cause, time of day, approximate area, price)",
+    "Avoid the most common English-to-Spanish preposition traps"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Core Trio: a, de, en + con / sin",
+      "notes": [
+        "Prepositions are the glue holding Spanish sentences together. Let's organize 'a', 'de', 'en', and 'con / sin' into one crisp mental map.\n• 'A' expresses DIRECTION/MOVEMENT ('Voy a Santiago', 'Llegamos al hotel' — remember 'a + el = al'!), CLOCK TIME ('a las nueve'), and the 'personal a' before a specific person as a direct object: 'Conozco a Marta', 'Visito a mis padres' (never before things or places: 'Conozco Galicia'!).",
+        "• 'DE' expresses ORIGIN ('Soy de Galicia'), POSSESSION ('la mochila de Pablo'), MATERIAL/TYPE ('una mesa de madera', 'zumo de naranja'), and contracts with 'el' → 'del' ('la puerta del museo').\n• 'EN' covers LOCATION (both English 'in' and 'on'!: 'Vivo en España', 'El libro está en la mesa') and TRANSPORT ('en tren, en metro, en coche, en avión' — sole exception: 'a pie' = on foot!).",
+        "• 'CON' (with) and 'SIN' (without) are straightforward: 'café con leche', 'sin azúcar' (without sugar), 'con mis amigos', 'sin prisa' (without rushing) — plus 'conmigo / contigo' from Lesson 25!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Preposition",
+            "Core A1 Functions",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "a (+ el = al)",
+              "direction, clock time, personal 'a' before people",
+              "Voy a Santiago. A las ocho. Visito a mi tía."
+            ],
+            [
+              "de (+ el = del)",
+              "origin, possession, material / type",
+              "Soy de León. La casa de Ana. Café de Colombia."
+            ],
+            [
+              "en",
+              "location (in / on / at), transport (except a pie!)",
+              "Estoy en Galicia. Viajamos en tren."
+            ],
+            [
+              "con / sin",
+              "with / without",
+              "Un té con limón, sin azúcar, por favor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mañana vamos a Santiago en tren.",
+          "Tomorrow we're going to Santiago by train.",
+          "mah-NYAH-nah BAH-mohs ah sahn-TYAH-go ehn trehn",
+          "maˈɲana ˈβamos a sanˈtjaɣo en tɾen"
+        ],
+        [
+          "Conozco a un guía muy simpático en Galicia.",
+          "I know a very friendly guide in Galicia.",
+          "ko-NOHTH-ko ah oon GEE-ah mwee seem-PAH-tee-ko ehn gah-LEE-thyah",
+          "koˈnoθko a uŋ ˈɡia muj simˈpatiko eŋ ɡaˈliθja"
+        ],
+        [
+          "La catedral de Santiago está en el centro.",
+          "Santiago's cathedral is in the center.",
+          "lah kah-teh-DRAHL deh sahn-TYAH-go ehs-TAH ehn ehl THEHN-tro",
+          "la kateˈðɾal de sanˈtjaɣo esˈta en el ˈθentɾo"
+        ],
+        [
+          "Prefiero el café con leche y sin azúcar.",
+          "I prefer coffee with milk and without sugar.",
+          "preh-FYEH-ro ehl kah-FEH kohn LEH-cheh ee seen ah-THOO-kahr",
+          "pɾeˈfjeɾo el kaˈfe kon ˈletʃe j sin aˈθukaɾ"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "'En' Covers BOTH 'in' and 'on' — Never Use It for Movement!",
+        "body": "Say 'El libro está en la mesa' (on) and 'Estoy en Madrid' (in), but for movement ALWAYS use 'a': 'Voy a Madrid' (never *Voy en Madrid!)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Time & Space Ranges: 'desde ... hasta ...' vs 'de ... a ...'",
+      "notes": [
+        "To express 'from ... to ...' in time or space, Spanish offers two clean pairs: 'de ... a ...' and 'desde ... hasta ...'. They mean essentially the same thing, with one key article rule for clock times!",
+        "1) With 'de ... a ...', drop the article before clock hours: 'La oficina abre de nueve a dos' (The office is open from 9 to 2), 'Trabajo de lunes a viernes' (I work Monday to Friday), 'De Madrid a Santiago' (From Madrid to Santiago).\n2) With 'desde ... hasta ...', ALWAYS KEEP the article 'la / las' before clock hours: 'La tienda abre desde las nueve hasta las dos', 'Caminamos desde Sarria hasta Santiago' (We walk from Sarria to Santiago).",
+        "Also, 'desde' (from/since) and 'hasta' (until/up to) work great ON THEIR OWN: 'Desde aquí se ve la catedral' (From here you can see the cathedral), '¡Hasta mañana!' (Until tomorrow!), 'No abrimos hasta las diez' (We don't open until ten)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pair",
+            "Clock-Hour Rule",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "de ... a ...",
+              "NO article before clock hours!",
+              "Trabajo de nueve a cinco. De lunes a viernes."
+            ],
+            [
+              "desde ... hasta ...",
+              "WITH article 'la / las' before clock hours!",
+              "Abrimos desde las nueve hasta las dos."
+            ],
+            [
+              "desde",
+              "solo: starting point (from / since)",
+              "Desde mi casa hay diez minutos a pie."
+            ],
+            [
+              "hasta",
+              "solo: endpoint (until / up to)",
+              "Caminamos hasta la plaza del Obradoiro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El museo abre de diez a siete.",
+          "The museum is open from ten to seven.",
+          "ehl moo-SEH-o AH-breh deh dyehth ah SYEH-teh",
+          "el muˈseo ˈaβɾe ðe ˈðjeθ a ˈsjete"
+        ],
+        [
+          "Estudiamos desde las nueve hasta la una.",
+          "We study from nine until one.",
+          "ehs-too-DYAH-mohs DEHS-deh lahs NWEH-beh AHS-tah lah OO-nah",
+          "estuˈðjamos ˈdezðe laz ˈnweβe ˈasta la ˈuna"
+        ],
+        [
+          "¿Camináis desde Sarria hasta Santiago?",
+          "Are you guys walking from Sarria to Santiago?",
+          "kah-mee-NAH-ees DEHS-deh SAH-ryah AHS-tah sahn-TYAH-go",
+          "kamiˈnajs ˈdezðe ˈsarja ˈasta sanˈtjaɣo"
+        ],
+        [
+          "Desde aquí la estación está muy cerca.",
+          "From here the station is very close.",
+          "DEHS-deh ah-KEE lah ehs-tah-THYOHN ehs-TAH mwee THEHR-kah",
+          "ˈdezðe aˈki la estaˈθjon esˈta muj ˈθeɾka"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Article Check: 'de 9 a 5' vs 'desde las 9 hasta las 5'",
+        "body": "Short pair 'de ... a ...' = no article ('de nueve a cinco'). Long pair 'desde ... hasta ...' = always include 'la/las' ('desde las nueve hasta las cinco'). Don't mix them!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Clear A1 Intro to 'para' vs 'por'",
+      "notes": [
+        "English translates BOTH 'para' and 'por' as 'for', which is why they confuse beginners. At A1, memorize 4 rock-solid uses for each — that handles 90% of real conversations!",
+        "'PARA' points FORWARD (target, recipient, goal, deadline): 1) Recipient: 'Un regalo para ti' (a gift for you). 2) Goal/purpose (+ infinitive): 'Estudio español para viajar a España' (in order to travel). 3) Deadline: 'La tarea es para mañana / para el lunes' (due tomorrow). 4) Destination: 'El tren sale para Vigo' (heads for Vigo).",
+        "'POR' covers CAUSE, PATH, TIME OF DAY, and EXCHANGE: 1) Cause / thanks: 'Gracias por tu ayuda' (Thanks for your help — NEVER *Gracias para!). 2) Part of the day: 'por la mañana / por la tarde / por la noche' (in the morning/afternoon/at night — NEVER *en la mañana!). 3) Approximate place / moving through: 'Paseamos por el centro' (stroll through the center), '¿Hay un bar por aquí?' (around here?). 4) Price / exchange: 'Compro la guía por diez euros' (for ten euros)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "PARA Use",
+            "PARA Example",
+            "POR Use",
+            "POR Example"
+          ],
+          "rows": [
+            [
+              "Recipient",
+              "Este café es para mí.",
+              "Cause / thanks",
+              "¡Muchas gracias por todo!"
+            ],
+            [
+              "Goal (+ inf.)",
+              "Camino para descansar.",
+              "Time of day",
+              "Estudio por la mañana."
+            ],
+            [
+              "Deadline",
+              "Necesito el billete para mañana.",
+              "Through / around",
+              "Paseamos por el casco antiguo."
+            ],
+            [
+              "Destination",
+              "Salimos para Santiago ahora.",
+              "Price / exchange",
+              "Un menú por doce euros."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Estudio español para trabajar en España.",
+          "I study Spanish in order to work in Spain.",
+          "ehs-TOO-dyo ehs-pah-NYOHL PAH-rah trah-bah-HAHR ehn ehs-PAH-nyah",
+          "esˈtuðjo espaˈɲol ˈpaɾa tɾaβaˈxaɾ en esˈpaɲa"
+        ],
+        [
+          "¡Muchas gracias por vuestra ayuda!",
+          "Thank you very much for your help!",
+          "MOO-chahs GRAH-thyahs por BWEHS-trah ah-YOO-dah",
+          "ˈmutʃaz ˈɣɾaθjas poɾ ˈβwestɾa aˈʝuða"
+        ],
+        [
+          "Por la tarde paseamos por el centro histórico.",
+          "In the afternoon we stroll through the historic center.",
+          "por lah TAHR-deh pah-seh-AH-mohs por ehl THEHN-tro ees-TO-ree-ko",
+          "poɾ la ˈtaɾðe paseˈamos poɾ el ˈθentɾo isˈtoɾiko"
+        ],
+        [
+          "Necesito las reservas para el viernes.",
+          "I need the bookings by Friday.",
+          "neh-theh-SEE-to lahs reh-SEHR-bahs PAH-rah ehl BYEHR-nehs",
+          "neθeˈsito laz reˈseɾβas ˈpaɾa el ˈβjeɾnes"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Top 3 English-Speaker Preposition Traps",
+        "body": "1) Say 'por la mañana / tarde / noche' (NEVER *en la mañana!). 2) Say 'gracias por...' (NEVER *gracias para!). 3) Say 'a pie' (on foot), even though vehicles take 'en' ('en tren, en coche')."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Praza do Obradoiro in Santiago de Compostela — the finish line of the Camino",
+        "altText": "Illustration of a historic Spanish square"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Live Dialogue: Finishing the Camino in Santiago de Compostela",
+      "notes": [
+        "Daniel greets his friends Lucía and Óscar in Santiago after their Camino walk. Notice 'desde... hasta...', 'de... a...', 'a pie', 'en tren', 'para', and 'por'."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daniel",
+          "target": "¡Hola, chicos! ¡Por fin estáis en Santiago! ¿Venís desde Sarria a pie?",
+          "translation": "Hi guys! You're finally in Santiago! Are you walking from Sarria on foot?",
+          "note": "en Santiago (location); desde Sarria a pie (on foot!)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Sí! Caminamos desde las ocho hasta la una todos los días.",
+          "translation": "Yes! We walk from eight until one every day.",
+          "note": "desde las... hasta la... (with articles!)."
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Hoy queremos visitar la catedral. ¿Sabes el horario?",
+          "translation": "Today we want to visit the cathedral. Do you know the opening hours?",
+          "note": "el horario = schedule/hours."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Abre todos los días de siete de la mañana a nueve de la noche.",
+          "translation": "It's open every day from seven in the morning to nine at night.",
+          "note": "de siete a nueve (no article!)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Genial! Y por la tarde podemos pasear por el casco antiguo y comprar recuerdos para nuestra familia.",
+          "translation": "Great! And in the afternoon we can stroll through the old town and buy souvenirs for our family.",
+          "note": "por la tarde (time of day); por el casco antiguo (through); para nuestra familia (recipient)."
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Mira, he comprado este mapa de Galicia por cinco euros.",
+          "translation": "Look, I bought this map of Galicia for five euros.",
+          "note": "por cinco euros (price / exchange)."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "¿Y cuándo volvéis a Madrid? ¿En avión o en tren?",
+          "translation": "And when are you heading back to Madrid? By plane or by train?",
+          "note": "a Madrid (direction); en avión / en tren (transport)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Salimos para Madrid mañana en tren. ¡Muchas gracias por recibirnos aquí, Daniel! ¡Vale, vamos a comer!",
+          "translation": "We leave for Madrid tomorrow by train. Thank you so much for welcoming us here, Daniel! Okay, let's go eat!",
+          "note": "para Madrid (destination); gracias por...; ¡Vale!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "ir a",
+      "estar en",
+      "de / del",
+      "a / al",
+      "con / sin",
+      "en tren",
+      "a pie",
+      "de ... a ...",
+      "desde ... hasta ...",
+      "para ti",
+      "para viajar",
+      "para mañana",
+      "gracias por",
+      "por la mañana",
+      "por el centro",
+      "por diez euros"
+    ],
+    "gaps": [
+      {
+        "prompt": "Tomorrow we go to Santiago (direction!): Mañana vamos ___ Santiago.",
+        "solution": "a",
+        "hint": "Direction of movement — NOT 'en'!",
+        "explanation": "Verbs of motion ('ir, viajar, llegar') always take 'a'."
+      },
+      {
+        "prompt": "I live in Galicia (static location): Vivo ___ Galicia.",
+        "solution": "en",
+        "hint": "Location ('in') takes...",
+        "explanation": "Static location uses 'en'."
+      },
+      {
+        "prompt": "We go to the center on foot: Vamos al centro ___ pie.",
+        "solution": "a",
+        "hint": "The one transport exception: 'on foot' = ___ pie.",
+        "explanation": "Vehicles take 'en' ('en tren, en metro'), but 'on foot' is always 'a pie'."
+      },
+      {
+        "prompt": "I work from nine to five (no articles): Trabajo ___ nueve a cinco.",
+        "solution": "de",
+        "hint": "Short pair '___ ... a ...'.",
+        "explanation": "'De nueve a cinco' omits articles before clock hours."
+      },
+      {
+        "prompt": "The shop is open from ten to eight (with articles): La tienda abre ___ las diez hasta las ocho.",
+        "solution": "desde",
+        "hint": "Long pair '___ las... hasta las...'.",
+        "explanation": "'Desde las diez hasta las ocho' always includes articles."
+      },
+      {
+        "prompt": "Thank you very much for your help!: ¡Muchas gracias ___ tu ayuda!",
+        "solution": "por",
+        "hint": "Cause and thanks take 'por', NEVER 'para'!",
+        "explanation": "Always say 'gracias por...': 'gracias por tu ayuda'."
+      },
+      {
+        "prompt": "I study Spanish in order to travel: Estudio español ___ viajar.",
+        "solution": "para",
+        "hint": "Goal/purpose (+ infinitive) takes...",
+        "explanation": "'Para + infinitive' expresses goal ('in order to...')."
+      },
+      {
+        "prompt": "In the morning I have a coffee: ___ la mañana tomo un café.",
+        "solution": "Por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Part of the day — NOT 'en'!",
+        "explanation": "Parts of the day use 'por': 'por la mañana / por la tarde / por la noche'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "We go to Madrid by train.",
+        "solution": "Vamos a Madrid en tren.",
+        "accepted": [
+          "Nosotros vamos a Madrid en tren"
+        ],
+        "hint": "Direction → a; transport → en.",
+        "explanation": "'Ir a + place' + 'en + transport'."
+      },
+      {
+        "prompt": "I know your sister.",
+        "solution": "Conozco a tu hermana.",
+        "accepted": [
+          "Yo conozco a tu hermana"
+        ],
+        "hint": "Include personal 'a' before a specific person!",
+        "explanation": "A specific person as direct object requires personal 'a'."
+      },
+      {
+        "prompt": "A coffee with milk and without sugar, please.",
+        "solution": "Un café con leche y sin azúcar, por favor.",
+        "accepted": [
+          "Café con leche y sin azúcar, por favor",
+          "Un cafe con leche y sin azucar, por favor"
+        ],
+        "hint": "con = with, sin = without.",
+        "explanation": "'Con leche y sin azúcar' is a classic Spanish café order."
+      },
+      {
+        "prompt": "I work from Monday to Friday.",
+        "solution": "Trabajo de lunes a viernes.",
+        "accepted": [
+          "Yo trabajo de lunes a viernes"
+        ],
+        "hint": "Use 'de ... a ...'.",
+        "explanation": "'De lunes a viernes' is the standard weekday range."
+      },
+      {
+        "prompt": "This gift is for you.",
+        "solution": "Este regalo es para ti.",
+        "accepted": [
+          "Este regalo es para ti"
+        ],
+        "hint": "Recipient → para ti.",
+        "explanation": "Recipients always take 'para'."
+      },
+      {
+        "prompt": "Thanks for everything!",
+        "solution": "¡Gracias por todo!",
+        "accepted": [
+          "Gracias por todo"
+        ],
+        "hint": "Thanks → gracias por.",
+        "explanation": "'Gracias' is always followed by 'por'."
+      },
+      {
+        "prompt": "In the afternoon we walk through the center.",
+        "solution": "Por la tarde paseamos por el centro.",
+        "accepted": [
+          "Paseamos por el centro por la tarde"
+        ],
+        "hint": "Both 'in the afternoon' and 'through the center' take 'por'!",
+        "explanation": "'Por la tarde' (time of day) + 'por el centro' (through/around)."
+      },
+      {
+        "prompt": "The homework is for tomorrow (deadline).",
+        "solution": "La tarea es para mañana.",
+        "accepted": [
+          "La tarea es para manana"
+        ],
+        "hint": "Deadline → para.",
+        "explanation": "Deadlines always take 'para': 'para mañana'."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "a, de, en, con/sin, desde/hasta",
+      "items": [
+        {
+          "term": "ir a + place / a las + time / conocer a + person",
+          "meaning": "movement to / at (hour) / personal 'a'"
+        },
+        {
+          "term": "ser de / la casa de / mesa de madera",
+          "meaning": "origin / possession / material"
+        },
+        {
+          "term": "estar en / en tren, en metro, en coche",
+          "meaning": "location (in/on) / by transport"
+        },
+        {
+          "term": "a pie",
+          "meaning": "on foot (exception — not en!)"
+        },
+        {
+          "term": "de nueve a cinco (no article)",
+          "meaning": "from 9 to 5"
+        },
+        {
+          "term": "desde las nueve hasta las cinco (with article)",
+          "meaning": "from 9 until 5"
+        }
+      ]
+    },
+    {
+      "title": "para vs por (A1 Essentials)",
+      "items": [
+        {
+          "term": "para ti / para mi madre",
+          "meaning": "for you / for my mom (recipient)"
+        },
+        {
+          "term": "para + infinitive (para viajar)",
+          "meaning": "in order to travel (goal)"
+        },
+        {
+          "term": "para mañana / para el lunes",
+          "meaning": "by tomorrow / for Monday (deadline)"
+        },
+        {
+          "term": "gracias por...",
+          "meaning": "thanks for... (cause)"
+        },
+        {
+          "term": "por la mañana / tarde / noche",
+          "meaning": "in the morning / afternoon / at night"
+        },
+        {
+          "term": "pasear por el centro / por diez euros",
+          "meaning": "stroll through downtown / for €10"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence correctly means 'Tomorrow I'm going to Barcelona'?",
+      "options": [
+        "Mañana voy en Barcelona.",
+        "Mañana voy a Barcelona.",
+        "Mañana estoy a Barcelona.",
+        "Mañana voy de Barcelona."
+      ],
+      "answer": 1,
+      "why": "Movement with 'ir' always takes 'a': 'voy a Barcelona'."
+    },
+    {
+      "prompt": "Which sentence requires the personal 'a'?",
+      "options": [
+        "Conozco ___ España.",
+        "Visito ___ mis abuelos.",
+        "Compro ___ un libro.",
+        "Tengo ___ un coche."
+      ],
+      "answer": 1,
+      "why": "Personal 'a' appears before a specific person as a direct object ('Visito a mis abuelos'), not with 'tener' or places/objects."
+    },
+    {
+      "prompt": "Choose the correctly formed range for 'We work from 9 to 6':",
+      "options": [
+        "Trabajamos de las nueve a las seis.",
+        "Trabajamos desde nueve hasta seis.",
+        "Trabajamos de nueve a seis.",
+        "Trabajamos desde las nueve a seis."
+      ],
+      "answer": 2,
+      "why": "Use 'de nueve a seis' (no articles) or 'desde las nueve hasta las seis' (with articles)."
+    },
+    {
+      "prompt": "How do you say 'Thanks for your gift'?",
+      "options": [
+        "Gracias para tu regalo.",
+        "Gracias por tu regalo.",
+        "Gracias de tu regalo.",
+        "Gracias en tu regalo."
+      ],
+      "answer": 1,
+      "why": "Cause and gratitude always take 'por': 'Gracias por...'."
+    },
+    {
+      "prompt": "Which sentence correctly translates 'In the morning I run in the park'?",
+      "options": [
+        "En la mañana corro en el parque.",
+        "Para la mañana corro en el parque.",
+        "Por la mañana corro en el parque.",
+        "A la mañana corro por el parque."
+      ],
+      "answer": 2,
+      "why": "Parts of the day take 'por': 'por la mañana / por la tarde / por la noche'."
+    },
+    {
+      "prompt": "Which preposition expresses goal in 'Estudio español ___ vivir en Valencia'?",
+      "options": [
+        "por",
+        "para",
+        "en",
+        "de"
+      ],
+      "answer": 1,
+      "why": "Goal ('in order to...') before an infinitive always uses 'para'."
+    },
+    {
+      "prompt": "Which transport pair is CORRECT?",
+      "options": [
+        "en tren y en pie",
+        "a tren y a pie",
+        "en tren y a pie",
+        "por tren y en pie"
+      ],
+      "answer": 2,
+      "why": "Vehicles take 'en' ('en tren'), while 'on foot' is the exception 'a pie'."
+    },
+    {
+      "prompt": "Choose the right preposition for price: 'Compro estas gafas ___ veinte euros.'",
+      "options": [
+        "para",
+        "por",
+        "de",
+        "en"
+      ],
+      "answer": 1,
+      "why": "Price and exchange always take 'por': 'por veinte euros'."
+    }
+  ],
+  "mission": {
+    "title": "Your Itinerary & Day Plan in Santiago",
+    "prompt": "Write a short trip plan (5–6 sentences) to a Spanish city: include a destination (a), transport (en / a pie), opening hours or schedule (de... a... or desde... hasta...), a goal (para + infinitive), and a time of day or thank-you (por).",
+    "criteria": [
+      "Accurately contrasts movement (ir a) vs location (estar en) plus transport (en ... / a pie).",
+      "Correctly uses a time or distance range (de... a... or desde las... hasta las...).",
+      "Accurately uses both para (goal/recipient/deadline) and por (time of day/cause/area/price)."
+    ]
+  }
+}

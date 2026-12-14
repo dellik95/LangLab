@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, effect, inject, linkedSignal, resource, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { matchesAnyGoal } from '../../core/learning/goal-matching';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
@@ -24,6 +25,7 @@ export class CourseDetailPage {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(CatalogApiService);
   private readonly profileApi = inject(ProfileApiService);
+  private readonly i18n = inject(I18nStore);
   protected readonly session = inject(SessionStore);
   protected readonly offlineStorage = inject(OfflineStorageService);
 
@@ -32,7 +34,7 @@ export class CourseDetailPage {
   protected readonly loadedFromOfflineCache = signal(false);
 
   protected readonly courseResource = resource({
-    params: () => ({ slug: this.slug(), isOnline: this.offlineStorage.isOnline() }),
+    params: () => ({ slug: this.slug(), locale: this.i18n.locale(), isOnline: this.offlineStorage.isOnline() }),
     loader: async ({ params }) => {
       const loadOffline = async () => {
         const userId = this.session.user()?.id;
