@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
@@ -6,12 +7,15 @@ using static LangLab.Content.Application.Catalog.LessonPlayerMapping;
 
 namespace LangLab.Content.Application.Catalog;
 
-public sealed class GetPublishedLessonQueryHandler(ILessonPlayerRepository repository)
+public sealed class GetPublishedLessonQueryHandler(
+    ILessonPlayerRepository repository,
+    IUserSessionAccessor? userSession = null)
 {
     public async Task<Outcome<PublishedLessonDto>> HandleAsync(
         Guid lessonId,
         Guid? userId = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        string? locale = null)
     {
         var course = await repository.FindPublishedCourseContainingLessonAsync(lessonId, cancellationToken);
         if (course is null || course.Status != PublicationStatus.Published)
@@ -23,6 +27,33 @@ public sealed class GetPublishedLessonQueryHandler(ILessonPlayerRepository repos
             .Where(m => m.Status == PublicationStatus.Published)
             .OrderBy(m => m.Position)
             .ToArray();
+
+        var normalizedLocale = !string.IsNullOrWhiteSpace(locale)
+            ? locale.Trim().ToLowerInvariant()
+            : userSession?.Current.UiLocale;
+        IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string> locMap =
+            new Dictionary<(string EntityType, Guid EntityId, string Field), string>();
+
+        if (normalizedLocale is not null &&
+            !string.Equals(normalizedLocale, course.InstructionLocale, StringComparison.OrdinalIgnoreCase))
+        {
+            var entityIds = new List<Guid> { course.Id };
+            foreach (var mod in publishedModules)
+            {
+                entityIds.Add(mod.Id);
+                foreach (var les in mod.Lessons.Where(l => l.Status == PublicationStatus.Published))
+                {
+                    entityIds.Add(les.Id);
+                }
+            }
+
+            locMap = await repository.FindLocalizedTextsAsync(entityIds, normalizedLocale, cancellationToken);
+        }
+
+        string Resolve(string entityType, Guid entityId, string field, string fallback) =>
+            locMap.TryGetValue((entityType, entityId, field), out var value) && !string.IsNullOrWhiteSpace(value)
+                ? value
+                : fallback;
 
         var orderedVisibleLessons = new List<(CourseModule Module, Lesson Lesson)>();
         var syllabus = new List<PublicSyllabusModuleDto>();
@@ -46,14 +77,14 @@ public sealed class GetPublishedLessonQueryHandler(ILessonPlayerRepository repos
 
             syllabus.Add(new PublicSyllabusModuleDto(
                 module.Id,
-                module.Title,
-                module.Summary,
+                Resolve("Module", module.Id, "title", module.Title),
+                Resolve("Module", module.Id, "summary", module.Summary),
                 module.Position,
                 visibleLessons.Select(l => new PublicSyllabusLessonDto(
                     l.Id,
                     l.Slug,
-                    l.Title,
-                    l.Summary,
+                    Resolve("Lesson", l.Id, "title", l.Title),
+                    Resolve("Lesson", l.Id, "summary", l.Summary),
                     l.Position)).ToArray()));
         }
 
@@ -87,13 +118,13 @@ public sealed class GetPublishedLessonQueryHandler(ILessonPlayerRepository repos
             currentLesson.Id,
             course.Id,
             course.Slug,
-            course.Title,
+            Resolve("Course", course.Id, "title", course.Title),
             course.TargetLanguage.Value,
             currentModule.Id,
-            currentModule.Title,
+            Resolve("Module", currentModule.Id, "title", currentModule.Title),
             currentLesson.Slug,
-            currentLesson.Title,
-            currentLesson.Summary,
+            Resolve("Lesson", currentLesson.Id, "title", currentLesson.Title),
+            Resolve("Lesson", currentLesson.Id, "summary", currentLesson.Summary),
             currentLesson.TheoryText,
             currentLesson.ExamplesText,
             currentLesson.ContentJson,

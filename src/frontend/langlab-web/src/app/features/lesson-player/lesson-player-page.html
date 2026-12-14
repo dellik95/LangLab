@@ -180,7 +180,7 @@
               </div>
               <div class="grid gap-3 sm:grid-cols-3">
                 <ll-field [label]="'lesson.reportCategoryLabel' | t" fieldId="issue-cat">
-                  <ll-select inputId="issue-cat" [options]="issueCategoryOptions" [(value)]="issueCategory" />
+                  <ll-select inputId="issue-cat" [options]="issueCategoryOptions()" [(value)]="issueCategory" />
                 </ll-field>
                 <div class="sm:col-span-2">
                   <ll-field [label]="'lesson.reportDescLabel' | t" fieldId="issue-desc">

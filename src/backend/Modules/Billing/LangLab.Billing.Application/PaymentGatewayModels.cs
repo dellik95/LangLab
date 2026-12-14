@@ -14,7 +14,8 @@ public sealed record PaymentGatewayCheckoutRequest(
     string CountryCode,
     string SuccessUrl,
     string CancelUrl,
-    string? StripePriceId);
+    string? StripePriceId,
+    string? ExistingExternalCustomerId = null);
 public sealed record PaymentGatewayCheckoutResult(
     string Provider,
     string SessionId,

@@ -68,6 +68,7 @@ public sealed class PaymentWebhookHandler(
                     var externalSubId = TryGetString(dataObj, "subscription");
                     var externalCustId = TryGetString(dataObj, "customer");
                     var paymentRef = TryGetString(dataObj, "payment_intent") ?? TryGetString(dataObj, "invoice") ?? eventId;
+                    var (customerCountry, customerVat, customerName, customerEmail) = TryExtractCustomerDetails(dataObj);
 
                     if (!string.IsNullOrWhiteSpace(sessionId))
                     {
@@ -79,7 +80,11 @@ public sealed class PaymentWebhookHandler(
                                 paymentRef,
                                 cancellationToken,
                                 externalSubscriptionId: externalSubId,
-                                externalCustomerId: externalCustId);
+                                externalCustomerId: externalCustId,
+                                customerCountryCode: customerCountry,
+                                customerVatNumber: customerVat,
+                                customerName: customerName,
+                                customerEmail: customerEmail);
                         }
                     }
                     break;
@@ -242,6 +247,34 @@ public sealed class PaymentWebhookHandler(
         }
 
         return null;
+    }
+
+    private static (string? Country, string? VatNumber, string? Name, string? Email) TryExtractCustomerDetails(JsonElement sessionObj)
+    {
+        if (sessionObj.ValueKind != JsonValueKind.Object
+            || !sessionObj.TryGetProperty("customer_details", out var details)
+            || details.ValueKind != JsonValueKind.Object)
+        {
+            return (null, null, null, null);
+        }
+
+        string? country = null;
+        if (details.TryGetProperty("address", out var address) && address.ValueKind == JsonValueKind.Object)
+        {
+            country = TryGetString(address, "country");
+        }
+
+        string? vatNumber = null;
+        if (details.TryGetProperty("tax_ids", out var taxIds)
+            && taxIds.ValueKind == JsonValueKind.Array
+            && taxIds.GetArrayLength() > 0)
+        {
+            vatNumber = TryGetString(taxIds[0], "value");
+        }
+
+        var name = TryGetString(details, "name");
+        var email = TryGetString(details, "email");
+        return (country, vatNumber, name, email);
     }
 
     private static DateTimeOffset? TryExtractInvoicePeriodEnd(JsonElement invoiceObj)
