@@ -3,7 +3,7 @@ using static LangLab.Billing.Application.BillingProjections;
 namespace LangLab.Billing.Application.Reporting;
 
 public sealed class GetAdminOverviewQueryHandler(
-    IBillingRepository repository,
+    IBillingReports repository,
     IPaymentGateway paymentGateway)
 {
     public async Task<AdminBillingOverviewDto> HandleAsync(CancellationToken cancellationToken = default)

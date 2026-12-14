@@ -10,7 +10,7 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 namespace LangLab.Billing.Application.Webhooks;
 
 public sealed class PaymentWebhookHandler(
-    IBillingRepository repository,
+    IPaymentStore repository,
     IPaymentGateway paymentGateway,
     IClock clock,
     PaymentSettlement settlement)

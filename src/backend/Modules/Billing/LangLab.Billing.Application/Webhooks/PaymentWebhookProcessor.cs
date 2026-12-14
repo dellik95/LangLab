@@ -9,7 +9,7 @@ namespace LangLab.Billing.Application.Webhooks;
 // Stage only local changes. An unresolved event stays pending, so receiving the same
 // signed body after the missing link is established can safely re-evaluate it.
 internal sealed class PaymentWebhookProcessor(
-    IBillingRepository repository,
+    IPaymentStore repository,
     PaymentSettlement settlement,
     DateTimeOffset now,
     bool isDevMode)

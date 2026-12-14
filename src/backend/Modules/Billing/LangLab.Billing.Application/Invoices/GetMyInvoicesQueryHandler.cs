@@ -2,7 +2,7 @@ using static LangLab.Billing.Application.BillingProjections;
 
 namespace LangLab.Billing.Application.Invoices;
 
-public sealed class GetMyInvoicesQueryHandler(IBillingRepository repository)
+public sealed class GetMyInvoicesQueryHandler(IInvoiceReader repository)
 {
     public async Task<IReadOnlyList<InvoiceDto>> HandleAsync(Guid userId, CancellationToken cancellationToken = default)
     {

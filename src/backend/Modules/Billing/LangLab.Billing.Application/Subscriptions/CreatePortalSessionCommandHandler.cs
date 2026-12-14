@@ -2,7 +2,7 @@
 namespace LangLab.Billing.Application.Subscriptions;
 
 public sealed class CreatePortalSessionCommandHandler(
-    IBillingRepository repository,
+    IBillingAccountReader repository,
     IPaymentGateway paymentGateway)
 {
     public async Task<PortalSessionDto> HandleAsync(

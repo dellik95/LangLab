@@ -4,7 +4,7 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 namespace LangLab.Billing.Application.Invoices;
 
 public sealed class DownloadInvoicePdfQueryHandler(
-    IBillingRepository repository,
+    IInvoiceReader repository,
     IInvoicePdfRenderer pdfRenderer)
 {
     public async Task<Outcome<(string FileName, byte[] PdfBytes)>> HandleAsync(

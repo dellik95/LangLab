@@ -5,7 +5,7 @@ using LangLab.BuildingBlocks.Application.Abstractions;
 
 namespace LangLab.Billing.Application.Payments;
 
-public sealed class PaymentSettlement(IBillingRepository repository, IBillingPlanDispatcher dispatcher, IClock clock)
+public sealed class PaymentSettlement(IPaymentStore repository, IBillingPlanDispatcher dispatcher, IClock clock)
 {
     internal async Task StageActivationAsync(
         Subscription subscription,
