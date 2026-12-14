@@ -1,0 +1,706 @@
+{
+  "place": "Burgos, Spain",
+  "heroImage": "/images/cities/burgos.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 75,
+  "objectives": [
+    "Master the 'boot verb' rule (el verbo bota): why nosotros and vosotros NEVER change their stem vowel",
+    "Conjugate high-frequency e→ie verbs (querer, preferir, empezar, pensar, entender, cerrar)",
+    "Conjugate o→ue verbs (poder, volver, dormir, encontrar, costar) plus Spain's unique u→ue verb (jugar)",
+    "Conjugate e→i verbs (pedir, repetir, servir, seguir) and order smoothly in a Spanish tapas bar"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The 'Boot Verb' Pattern (el verbo bota) & e → ie",
+      "notes": [
+        "A huge group of everyday Spanish verbs changes a vowel inside the stem in the present tense. The relief: their ENDINGS are 100% regular (-o, -as/-es, -a/-e, -amos/-emos/-imos, -áis/-éis/-ís, -an/-en)! Even better, the stem change follows pure sound logic: the vowel only splits when it carries the spoken stress!",
+        "In yo, tú, él/ella/usted, and ellos/ellas/ustedes, stress lands on the stem — so e splits into ie (quIEro, quIEres, quIEre, quIEren). In nosotros and vosotros, stress jumps onto the ENDING (queREmos, queRÉis) — so the stem stays UNCHANGED! Draw a line around the four changed forms in a two-column chart and you get a boot ('el verbo bota').",
+        "Our first big group shifts e → ie: querer (to want), preferir (to prefer), empezar (to begin), pensar (to think), entender (to understand), cerrar (to close). If a stem has two 'e's (preferir, empezar), ALWAYS change the LAST 'e' before the ending: prefIEro, empIEzo — but preferimos, preferís!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "querer (-er)",
+            "empezar (-ar)",
+            "preferir (-ir)",
+            "Boot Position"
+          ],
+          "rows": [
+            [
+              "yo",
+              "quiero",
+              "empiezo",
+              "prefiero",
+              "inside boot (changes)"
+            ],
+            [
+              "tú",
+              "quieres",
+              "empiezas",
+              "prefieres",
+              "inside boot (changes)"
+            ],
+            [
+              "él / ella / usted",
+              "quiere",
+              "empieza",
+              "prefiere",
+              "inside boot (changes)"
+            ],
+            [
+              "nosotros / nosotras",
+              "queremos",
+              "empezamos",
+              "preferimos",
+              "OUTSIDE boot (no change!)"
+            ],
+            [
+              "vosotros / vosotras",
+              "queréis",
+              "empezáis",
+              "preferís",
+              "OUTSIDE boot (no change!)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "quieren",
+              "empiezan",
+              "prefieren",
+              "inside boot (changes)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Queréis un café o preferís un zumo?",
+          "Do you guys want a coffee or do you prefer juice?",
+          "keh-RAY-ees oon kah-FEH oh preh-feh-REES oon THOO-moh",
+          "keˈɾejs uŋ kaˈfe o pɾefeˈɾis un ˈθumo"
+        ],
+        [
+          "La clase empieza a las diez en punto.",
+          "Class starts at ten sharp.",
+          "lah KLAH-seh ehm-PYEH-thah ah lahs dyehth ehn POON-toh",
+          "la ˈklase emˈpjeθa a laz ˈðjeθ em ˈpunto"
+        ],
+        [
+          "No entiendo esta palabra, perdón.",
+          "I don't understand this word, sorry.",
+          "noh ehn-TYEHN-doh EHS-tah pah-LAH-brah pehr-DOHN",
+          "no enˈtjendo ˈesta paˈlaβɾa peɾˈðon"
+        ],
+        [
+          "Las tiendas cierran a las dos en Burgos.",
+          "The shops close at two in Burgos.",
+          "lahs TYEHN-dahs THYEH-rrahn ah lahs dohs ehn BOOR-gohs",
+          "las ˈtjendas ˈθjeran a laz ˈðos em ˈbuɾɣos"
+        ],
+        [
+          "Pensamos en viajar a España en mayo.",
+          "We are thinking about traveling to Spain in May.",
+          "pehn-SAH-mohs ehn byah-HAHR ah ehs-PAH-nyah ehn MAH-yoh",
+          "penˈsamos em bjaˈxaɾ a esˈpaɲa em ˈmaʝo"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Iron Rule of the Boot",
+        "body": "NEVER change the stem in nosotros or vosotros! Always say 'queremos / queréis' (never *quieremos!), 'empezamos / empezáis' (never *empiezáis!), 'entendemos / entendéis'!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Mastering the visual 'boot' pattern unlocks dozens of everyday verbs across Spain",
+        "altText": "Illustration of a Spanish plaza for grammar learning"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The o → ue Group (poder, volver, dormir, costar) + u → ue (jugar)",
+      "notes": [
+        "Our second major boot family shifts stressed o → ue: poder (to be able / can), volver (to return), dormir (to sleep), encontrar (to find), costar (to cost), almorzar (to have a mid-morning snack/lunch). Check the boot again: pUEdo, pUEdes, pUEde, pUEden — but pOdemos, pOdéis! Now you also see why Lesson 15's price phrase is '¿Cuánto cUEsta? / cUEstan?' — it's an o→ue boot verb!",
+        "Joining this family is the ONLY u → ue verb in the entire Spanish language: jugar ('to play' sports/games) → jUEgo, jUEgas, jUEga, jUgamos, jUgáis, jUEgan! In Spain, follow jugar with 'a + definite article' for sports: 'jugar al fútbol', 'jugar al tenis', 'jugar al baloncesto'.",
+        "Watch a classic English-speaker trap: English uses 'play' for both sports and instruments, but Spanish uses 'jugar' ONLY for sports and games! For musical instruments, use regular 'tocar' ('tocar la guitarra', 'tocar el piano')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "poder (o→ue)",
+            "dormir (o→ue)",
+            "jugar (u→ue)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "puedo",
+              "duermo",
+              "juego"
+            ],
+            [
+              "tú",
+              "puedes",
+              "duermes",
+              "juegas"
+            ],
+            [
+              "él / ella / usted",
+              "puede",
+              "duerme",
+              "juega"
+            ],
+            [
+              "nosotros / nosotras",
+              "podemos",
+              "dormimos",
+              "jugamos"
+            ],
+            [
+              "vosotros / vosotras",
+              "podéis",
+              "dormís",
+              "jugáis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "pueden",
+              "duermen",
+              "juegan"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Podéis volver a casa antes de las ocho?",
+          "Can you guys come back home before eight?",
+          "poh-DAY-ees bohl-BEHR ah KAH-sah AHN-tehs deh lahs OH-choh",
+          "poˈðejz βolˈβeɾ a ˈkasa ˈantez ðe las ˈotʃo"
+        ],
+        [
+          "Normalmente duermo ocho horas todos los días.",
+          "Normally I sleep eight hours every day.",
+          "nor-mahl-MEHN-teh DWEHR-moh OH-choh OH-rahs TOH-dohs lohs DEE-ahs",
+          "noɾmalˈmente ˈðweɾmo ˈotʃo ˈoɾas ˈtoðoz loz ˈðias"
+        ],
+        [
+          "No encuentro mi móvil ni mis gafas.",
+          "I can't find my mobile or my glasses.",
+          "noh ehn-KWEHN-troh mee MOH-beel nee mees GAH-fahs",
+          "no eŋˈkwentɾo mi ˈmoβil ni miz ˈɣafas"
+        ],
+        [
+          "Los sábados jugamos al fútbol en el parque.",
+          "On Saturdays we play football in the park.",
+          "lohs SAH-bah-dohs hoo-GAH-mohs ahl FOOT-bohl ehn ehl PAHR-keh",
+          "los ˈsaβaðos xuˈɣamos al ˈfutβol en el ˈpaɾke"
+        ],
+        [
+          "¿Cuánto cuestan estos billetes?",
+          "How much do these tickets cost?",
+          "KWAHN-toh KWEHS-tahn EHS-tohs bee-YEH-tehs",
+          "ˈkwanto ˈkwestan ˈestoz βiˈʝetes"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Jugar + al (a + el) for Sports",
+        "body": "In Spain, pair jugar with 'a + definite article' for sports: 'juego al tenis', 'jugáis al fútbol' (remembering the contraction a + el = al!)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The e → i Group: Strictly -ir Verbs (pedir, repetir, servir, seguir)",
+      "notes": [
+        "Our third boot family changes stressed e → i — and here is a huge shortcut: EVERY e→i verb ends in -ir! There are ZERO -ar or -er verbs with an e→i change.",
+        "Master the core four right away: pedir (to order food/drinks, to ask for), repetir (to repeat), servir (to serve), seguir (to continue / go straight). Inside the boot: pido, pides, pide, piden; outside the boot: pedimos, pedís (with a tilde on í!).",
+        "Spot one small spelling fix in 'seguir' (e→i): in the yo form, drop the 'u' before 'o' to keep the hard /g/ sound — write 'sigo' (never *siguo!), then sigues, sigue, seguimos, seguís, siguen! In Spanish cafés, 'pedir' is your best friend: '¿Qué pedís?' (What are you all ordering?), 'Pido un café con leche'."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "pedir (to order)",
+            "repetir (to repeat)",
+            "seguir (to continue)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "pido",
+              "repito",
+              "sigo"
+            ],
+            [
+              "tú",
+              "pides",
+              "repites",
+              "sigues"
+            ],
+            [
+              "él / ella / usted",
+              "pide",
+              "repite",
+              "sigue"
+            ],
+            [
+              "nosotros / nosotras",
+              "pedimos",
+              "repetimos",
+              "seguimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "pedís",
+              "repetís",
+              "seguís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "piden",
+              "repiten",
+              "siguen"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdón, ¿puedes repetir la pregunta, por favor?",
+          "Excuse me, can you repeat the question, please?",
+          "pehr-DOHN PWEH-dehs reh-peh-TEER lah preh-GOON-tah por fah-BOR",
+          "peɾˈðom ˈpweðez repeˈtiɾ la pɾeˈɣunta poɾ faˈβoɾ"
+        ],
+        [
+          "En este bar sirven unas tapas muy buenas.",
+          "In this bar they serve very good tapas.",
+          "ehn EHS-teh bahr SEER-behn OO-nahs TAH-pahs mwee BWEH-nahs",
+          "en ˈeste βaɾ ˈsiɾβen ˈunas ˈtapaz muj ˈβwenas"
+        ],
+        [
+          "¿Qué pedís para beber, chicos?",
+          "What are you guys ordering to drink?",
+          "keh peh-DEES PAH-rah beh-BEHR CHEE-kohs",
+          "ke peˈðis ˈpaɾa βeˈβeɾ ˈtʃikos"
+        ],
+        [
+          "Yo pido una tortilla y sigo con un zumo de naranja.",
+          "I'm ordering a Spanish omelette and following with an orange juice.",
+          "yoh PEE-doh OO-nah tor-TEE-yah ee SEE-goh kohn oon THOO-moh deh nah-RAHN-hah",
+          "ʝo ˈpiðo ˈuna toɾˈtiʝa i ˈsiɣo kon un ˈθumo ðe naˈɾaŋxa"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Preferir (e→ie) vs Pedir (e→i)",
+        "body": "Both end in -ir, but belong to different boot families: preferir → prefiero / prefieres (e→ie), whereas pedir → pido / pides (e→i). In vosotros, both keep 'e': 'preferís' and 'pedís'!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Live Dialogue: Lunch at a Burgos Tapas Bar",
+      "notes": [
+        "Read this conversation at a tapas bar near Burgos Cathedral. Spot all three boot families: e→ie (querer, preferir, cerrar), o→ue (poder, costar, volver), and e→i (pedir, servir, repetir)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas tardes! ¿Queréis una mesa dentro o preferís la terraza?",
+          "translation": "Good afternoon! Do you guys want a table inside or do you prefer the terrace?",
+          "note": "queréis / preferís = vosotros with NO stem change!"
+        },
+        {
+          "speaker": "Nadia",
+          "target": "Preferimos la terraza, si podemos. ¿A qué hora cierra la cocina?",
+          "translation": "We prefer the terrace, if we can. What time does the kitchen close?",
+          "note": "preferimos / podemos (outside boot); cierra (e→ie)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Cierra a las cuatro en punto. Hoy servimos menú del día muy rico. ¿Qué pedís?",
+          "translation": "It closes at four sharp. Today we're serving a delicious daily set menu. What are you ordering?",
+          "note": "servimos / pedís = outside the boot!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perdón, no entiendo el segundo plato. ¿Puede repetir, por favor?",
+          "translation": "Excuse me, I don't understand the main course. Can you repeat, please?",
+          "note": "entiendo (e→ie); puede (o→ue)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Claro: patatas bravas, ensalada y pollo asado. El menú cuesta catorce euros.",
+          "translation": "Sure: patatas bravas, salad, and roast chicken. The set menu costs 14 euros.",
+          "note": "cuesta (o→ue from costar)."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Genial! Yo pido ensalada y agua, y Mateo pide patatas bravas y un zumo.",
+          "translation": "Awesome! I'm ordering salad and water, and Mateo is ordering patatas bravas and a juice.",
+          "note": "pido / pide (e→i inside the boot)."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Y después volvemos al hotel porque a las cinco empieza nuestra visita a la catedral.",
+          "translation": "And afterwards we're returning to the hotel because our cathedral tour starts at five.",
+          "note": "volvemos (outside boot!); empieza (e→ie)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Vale, chicos! Ahora mismo sirvo las bebidas.",
+          "translation": "Sure thing, guys! I'll bring the drinks right away.",
+          "note": "sirvo (e→i from servir)."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "querer (e→ie)",
+      "preferir (e→ie)",
+      "empezar (e→ie)",
+      "pensar (e→ie)",
+      "entender (e→ie)",
+      "cerrar (e→ie)",
+      "poder (o→ue)",
+      "volver (o→ue)",
+      "dormir (o→ue)",
+      "encontrar (o→ue)",
+      "costar (o→ue)",
+      "jugar (u→ue)",
+      "pedir (e→i)",
+      "repetir (e→i)",
+      "servir (e→i)",
+      "seguir (e→i)"
+    ],
+    "gaps": [
+      {
+        "prompt": "I want a coffee with milk (querer, yo): ___ un café con leche.",
+        "solution": "Quiero",
+        "accepted": [
+          "quiero"
+        ],
+        "hint": "e→ie group, yo form inside the boot.",
+        "explanation": "Querer (e→ie): yo → 'quiero'."
+      },
+      {
+        "prompt": "We want to visit Burgos (querer, nosotros — outside the boot!): ___ visitar Burgos.",
+        "solution": "Queremos",
+        "accepted": [
+          "queremos"
+        ],
+        "hint": "Nosotros NEVER changes the stem vowel!",
+        "explanation": "Nosotros is outside the boot → 'queremos' (never *quieremos!)."
+      },
+      {
+        "prompt": "The shop closes at eight (cerrar, él/ella): La tienda ___ a las ocho.",
+        "solution": "cierra",
+        "hint": "e→ie group, 3rd person singular.",
+        "explanation": "Cerrar (e→ie): la tienda → 'cierra'."
+      },
+      {
+        "prompt": "Can you guys help? (poder, vosotros in Spain): ¿___ ayudar, chicos?",
+        "solution": "Podéis",
+        "accepted": [
+          "podéis",
+          "podeis",
+          "Podeis"
+        ],
+        "hint": "Vosotros is outside the boot (keep 'o'!) with a tilde on é.",
+        "explanation": "Vosotros of poder is 'podéis' (never *puedéis!)."
+      },
+      {
+        "prompt": "I sleep eight hours every night (dormir, yo): ___ ocho horas cada noche.",
+        "solution": "Duermo",
+        "accepted": [
+          "duermo"
+        ],
+        "hint": "o→ue group, yo form.",
+        "explanation": "Dormir (o→ue): yo → 'duermo'."
+      },
+      {
+        "prompt": "On Saturdays they play football (jugar, ellos): Los sábados ___ al fútbol.",
+        "solution": "juegan",
+        "hint": "Unique u→ue verb, 3rd person plural.",
+        "explanation": "Jugar (u→ue): ellos → 'juegan'."
+      },
+      {
+        "prompt": "I'm ordering an orange juice (pedir, yo): ___ un zumo de naranja.",
+        "solution": "Pido",
+        "accepted": [
+          "pido"
+        ],
+        "hint": "e→i group, yo form.",
+        "explanation": "Pedir (e→i): yo → 'pido'."
+      },
+      {
+        "prompt": "What are you guys ordering? (pedir, vosotros in Spain): ¿Qué ___ vosotros?",
+        "solution": "pedís",
+        "accepted": [
+          "pedis"
+        ],
+        "hint": "Vosotros is outside the boot: stem ped- + -ís.",
+        "explanation": "Vosotros of pedir is 'pedís' (stem 'e' does not change)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I don't understand this sentence.",
+        "solution": "No entiendo esta frase.",
+        "accepted": [
+          "Yo no entiendo esta frase"
+        ],
+        "hint": "entender (e→ie) → entiendo.",
+        "explanation": "Entender shifts e→ie in yo: 'No entiendo esta frase'."
+      },
+      {
+        "prompt": "Class starts at nine.",
+        "solution": "La clase empieza a las nueve.",
+        "accepted": [
+          "La clase empieza a las nueve en punto"
+        ],
+        "hint": "empezar (e→ie) → empieza.",
+        "explanation": "Empezar (e→ie): 'La clase empieza a las nueve'."
+      },
+      {
+        "prompt": "We can come tomorrow.",
+        "solution": "Podemos venir mañana.",
+        "accepted": [
+          "Nosotros podemos venir mañana",
+          "Podemos venir manana"
+        ],
+        "hint": "poder (nosotros) keeps 'o': podemos.",
+        "explanation": "Nosotros is outside the boot → 'podemos'."
+      },
+      {
+        "prompt": "I can't find my mobile phone.",
+        "solution": "No encuentro mi móvil.",
+        "accepted": [
+          "No encuentro mi movil",
+          "Yo no encuentro mi móvil"
+        ],
+        "hint": "encontrar (o→ue) → encuentro; Spain: móvil.",
+        "explanation": "Encontrar (o→ue): 'No encuentro mi móvil'."
+      },
+      {
+        "prompt": "Do you guys want a coffee? (vosotros in Spain)",
+        "solution": "¿Queréis un café?",
+        "accepted": [
+          "Quereis un cafe",
+          "¿Queréis café?"
+        ],
+        "hint": "querer (vosotros) → queréis.",
+        "explanation": "Vosotros keeps the original stem: '¿Queréis un café?'."
+      },
+      {
+        "prompt": "He plays tennis on Sundays.",
+        "solution": "Él juega al tenis los domingos.",
+        "accepted": [
+          "Juega al tenis los domingos",
+          "El juega al tenis los domingos"
+        ],
+        "hint": "jugar (u→ue) → juega + al tenis.",
+        "explanation": "Jugar (u→ue) takes 'al' with masculine sports: 'juega al tenis'."
+      },
+      {
+        "prompt": "The waiter serves good tapas.",
+        "solution": "El camarero sirve tapas buenas.",
+        "accepted": [
+          "El camarero sirve buenas tapas",
+          "El camarero sirve tapas muy buenas"
+        ],
+        "hint": "servir (e→i) → sirve; Spain: el camarero.",
+        "explanation": "Servir (e→i): él → 'sirve'."
+      },
+      {
+        "prompt": "We return home at eight.",
+        "solution": "Volvemos a casa a las ocho.",
+        "accepted": [
+          "Nosotros volvemos a casa a las ocho"
+        ],
+        "hint": "volver (nosotros) is outside the boot → volvemos.",
+        "explanation": "In nosotros, 'o' stays 'o': 'Volvemos a casa a las ocho'."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Boot Verbs: e→ie and o/u→ue",
+      "items": [
+        {
+          "term": "querer → quiero / queremos / queréis",
+          "meaning": "to want (e→ie)"
+        },
+        {
+          "term": "preferir → prefiero / preferimos / preferís",
+          "meaning": "to prefer (e→ie)"
+        },
+        {
+          "term": "empezar / cerrar / pensar / entender",
+          "meaning": "to start / close / think / understand (e→ie)"
+        },
+        {
+          "term": "poder → puedo / podemos / podéis",
+          "meaning": "can / to be able to (o→ue)"
+        },
+        {
+          "term": "volver / dormir / encontrar / costar",
+          "meaning": "to return / sleep / find / cost (o→ue)"
+        },
+        {
+          "term": "jugar → juego / jugamos / jugáis",
+          "meaning": "to play sports/games (u→ue, unique!)"
+        }
+      ]
+    },
+    {
+      "title": "Boot Verbs: e→i (-ir Only)",
+      "items": [
+        {
+          "term": "pedir → pido / pedimos / pedís",
+          "meaning": "to order, ask for"
+        },
+        {
+          "term": "repetir → repito / repetimos / repetís",
+          "meaning": "to repeat"
+        },
+        {
+          "term": "servir → sirvo / servimos / servís",
+          "meaning": "to serve"
+        },
+        {
+          "term": "seguir → sigo / sigues / seguimos / seguís",
+          "meaning": "to continue, go straight (yo drops u!)"
+        },
+        {
+          "term": "jugar al fútbol / al tenis",
+          "meaning": "to play football / tennis"
+        },
+        {
+          "term": "el verbo bota",
+          "meaning": "boot verb (nosotros/vosotros unchanged)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Why do nosotros and vosotros NEVER stem-change in boot verbs?",
+      "options": [
+        "Because they are plural",
+        "Because spoken stress shifts onto the ending instead of the stem vowel",
+        "Because the rule only applies to -ar verbs",
+        "Actually, vosotros does stem-change"
+      ],
+      "answer": 1,
+      "why": "Stem vowels only change when stressed; in nosotros/vosotros, stress falls on the ending (querEmos, querÉis)."
+    },
+    {
+      "prompt": "Which row shows ALL correct forms of poder?",
+      "options": [
+        "puedo, puedes, puede, puedemos, podís, pueden",
+        "puedo, puedes, puede, podemos, podéis, pueden",
+        "podo, puedes, puede, podemos, podéis, podan",
+        "puedo, podas, puede, podemos, puedéis, pueden"
+      ],
+      "answer": 1,
+      "why": "Poder (o→ue): puedo/puedes/puede/pueden inside the boot; podemos/podéis outside."
+    },
+    {
+      "prompt": "Which is the ONLY u → ue stem-changing verb in Spanish?",
+      "options": [
+        "dormir",
+        "volver",
+        "jugar",
+        "costar"
+      ],
+      "answer": 2,
+      "why": "Jugar (juego, juegas, juega, jugamos, jugáis, juegan) is uniquely u→ue."
+    },
+    {
+      "prompt": "Which infinitive ending do ALL e → i verbs share (pedir, servir, repetir, seguir)?",
+      "options": [
+        "-ar only",
+        "-er only",
+        "-ir only",
+        "All three endings equally"
+      ],
+      "answer": 2,
+      "why": "The e→i stem change occurs exclusively in -ir verbs."
+    },
+    {
+      "prompt": "What is the correct yo form of seguir (e→i)?",
+      "options": [
+        "seguo",
+        "siguo",
+        "sigo",
+        "sego"
+      ],
+      "answer": 2,
+      "why": "Before -o, drop the 'u' to preserve the hard /g/ sound: 'sigo' (then sigues, sigue…)."
+    },
+    {
+      "prompt": "How do you ask friends in Spain 'Do you all prefer tea or coffee?' (vosotros)",
+      "options": [
+        "¿Prefierís té o café?",
+        "¿Preferís té o café?",
+        "¿Preferéis té o café?",
+        "¿Prefieres té o café?"
+      ],
+      "answer": 1,
+      "why": "Preferir is an -ir verb and vosotros keeps the original stem: 'preferís'."
+    },
+    {
+      "prompt": "Which sentence is grammatically CORRECT?",
+      "options": [
+        "Los bancos cerran a las dos.",
+        "Los bancos cierran a las dos.",
+        "Nosotros cierremos la puerta.",
+        "Vosotros cierráis la tienda."
+      ],
+      "answer": 1,
+      "why": "Cerrar (e→ie): ellos ('los bancos') is inside the boot → 'cierran'."
+    },
+    {
+      "prompt": "How do you say 'I order water and my friends order juice'?",
+      "options": [
+        "Pedo agua y mis amigos peden zumo.",
+        "Piedo agua y mis amigos pieden zumo.",
+        "Pido agua y mis amigos piden zumo.",
+        "Pido agua y mis amigos pedís zumo."
+      ],
+      "answer": 2,
+      "why": "Pedir is e→i: yo → 'pido', ellos ('mis amigos') → 'piden'."
+    }
+  ],
+  "mission": {
+    "title": "Your Order & Day Plan in Burgos",
+    "prompt": "Write 5–6 sentences about a day in Burgos using at least one verb from each boot family: e→ie (querer/preferir/empezar/cerrar), o→ue (poder/volver/dormir/costar), u→ue (jugar), and e→i (pedir/servir/repetir) — and include at least one nosotros or vosotros form outside the boot!",
+    "criteria": [
+      "Accurately conjugates verbs from the e→ie, o/u→ue, and e→i groups.",
+      "Includes at least one unchanged nosotros or vosotros form (e.g., queremos, podemos, pedís).",
+      "Builds a coherent everyday Spain scenario."
+    ]
+  }
+}

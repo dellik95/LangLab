@@ -62,11 +62,24 @@ LangLab використовує **Stripe Hosted Checkout** (`StripePaymentGatew
      -d "apple_pay[display_preference][preference]=on" `
      -d "google_pay[display_preference][preference]=on"
    ```
-3. **Примітки щодо гаманців:**
-   - На `checkout.stripe.com` Apple Pay і Google Pay працюють **без реєстрації власного домену**.
-   - **Apple Pay** відображається в Safari на macOS/iOS з доданою карткою в Wallet.
-   - **Google Pay** відображається в Chrome/Edge із залогіненим Google-акаунтом і збереженою карткою.
-   - **Stripe Tax:** за замовчуванням `Billing:Stripe:AutomaticTaxEnabled = false` (щоб Sandbox-акаунти без налаштованого `head_office` не падали з `HTTP 400`). Для продакшну після налаштування Stripe Tax додай `Billing__Stripe__AutomaticTaxEnabled=true`.
+3. **Прямий перехід і конфігурація сторінки оплати через Stripe Dashboard (мінімум полів):**
+   - Кнопка тарифу на `/pricing` **одразу перенаправляє користувача на Stripe Hosted Checkout (`checkout.stripe.com`)** без проміжних форм країни/VAT у LangLab.
+   - `StripePaymentGateway` навмисно **не хардкодить `payment_method_types`**, передає `billing_address_collection=auto` та `locale=auto`, тому зовнішній вигляд і методи оплати повністю керуються зі **Stripe Dashboard** без деплою коду:
+     - **Методи оплати:** **Settings → Payments → Payment methods** (вмикай/вимикай Card, Apple Pay, Google Pay, Link, BLIK, SEPA, Przelewy24, iDEAL тощо — зміни одразу з'являться на сторінці оплати).
+     - **Брендинг сторінки:** **Settings → Branding** (логотип, іконка, кольори бренду й кнопок, шрифт, заокруглення).
+     - **Промокоди:** **Product catalog → Coupons / Promotion codes** (`Billing:Stripe:AllowPromotionCodes=true` за замовчуванням).
+     - **Додаткові поля (опційно через конфіг, за замовчуванням вимкнені для мінімального UX):**
+       - `Billing:Stripe:PaymentMethodConfigurationId` — ID кастомної конфігурації `pmc_...` (порожньо = дефолтна з Dashboard).
+       - `Billing:Stripe:BillingAddressCollection` — `auto` (за замовчуванням, мінімум полів) або `required`.
+       - `Billing:Stripe:AutomaticTaxEnabled` — `false` за замовчуванням (`true` після налаштування Stripe Tax `head_office`).
+       - `Billing:Stripe:TaxIdCollectionEnabled` — `false` за замовчуванням (`true` додає чекбокс «Купую як бізнес / VAT ID» прямо на сторінці Stripe).
+       - `Billing:Stripe:PhoneNumberCollectionEnabled` — `false` за замовчуванням.
+       - `Billing:Stripe:RequireTermsOfServiceConsent` — `false` за замовчуванням (`true` вмикає чекбокс умов Stripe після вказання Terms URL у **Settings → Checkout and Payment Links**).
+   - **Примітки щодо гаманців:**
+     - На `checkout.stripe.com` Apple Pay і Google Pay працюють **без реєстрації власного домену**.
+     - **Apple Pay** відображається в Safari на macOS/iOS з доданою карткою в Wallet.
+     - **Google Pay** відображається в Chrome/Edge із залогіненим Google-акаунтом і збереженою карткою.
+   - Після завершення оплати `checkout.session.completed` автоматично підтягує `customer_details` (`country`, `name`, `email`, `tax_ids`) зі Stripe в `BillingCustomer` і формує інвойс.
 
 ### 2.2. Налаштування Customer Portal
 У **Stripe Dashboard → Settings → Billing → Customer portal** увімкни й збережи налаштування порталу (дозвіл на перегляд інвойсів, оновлення картки, скасування підписки).

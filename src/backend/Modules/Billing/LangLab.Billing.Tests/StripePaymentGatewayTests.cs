@@ -181,9 +181,9 @@ public sealed class StripePaymentGatewayTests
         var handler = new PaymentWebhookHandler(repo, gateway, clock, planSync, settlement);
         var ts = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
-        // 1. checkout.session.completed links real cus_... and sub_... and activates subscription
+        // 1. checkout.session.completed links real cus_... and sub_..., syncs Stripe customer_details, and activates subscription
         var completedPayload = """
-            {"id":"evt_stripe_1","type":"checkout.session.completed","data":{"object":{"id":"cs_test_life_1","customer":"cus_real_999","subscription":"sub_real_999","payment_intent":"pi_real_999"}}}
+            {"id":"evt_stripe_1","type":"checkout.session.completed","data":{"object":{"id":"cs_test_life_1","customer":"cus_real_999","subscription":"sub_real_999","payment_intent":"pi_real_999","customer_details":{"name":"Maria Garcia","email":"maria.garcia@langlab.local","address":{"country":"DE"},"tax_ids":[{"type":"eu_vat","value":"DE123456789"}]}}}}
             """;
         var res1 = await handler.HandleAsync("stripe", completedPayload, ComputeStripeHeader(ts, completedPayload, webhookSecret));
         Assert.IsType<WebhookHandleResultDto>(res1.Value);
@@ -193,6 +193,9 @@ public sealed class StripePaymentGatewayTests
         Assert.Equal(SubscriptionStatus.Active, activeSub!.Status);
         var linkedCustomer = await repo.FindCustomerByExternalIdAsync("cus_real_999");
         Assert.NotNull(linkedCustomer);
+        Assert.Equal("DE", linkedCustomer!.CountryCode);
+        Assert.Equal("DE123456789", linkedCustomer.VatNumber);
+        Assert.Equal("Maria Garcia", linkedCustomer.BillingName);
         Assert.Equal("premium", planSync.LastPlanCode);
 
         // 2. invoice.payment_failed matches sub_real_999 -> marks PastDue
@@ -225,6 +228,70 @@ public sealed class StripePaymentGatewayTests
         var invoices = await repo.GetInvoicesForUserAsync(userId);
         Assert.Contains(invoices, i => i.Kind == InvoiceKind.CreditNote);
         Assert.Contains(invoices, i => i.Kind == InvoiceKind.Invoice && i.Status == InvoiceStatus.Refunded);
+    }
+
+    [Fact]
+    public async Task CreateCheckoutSession_UsesMinimalDashboardDrivenDefaults_AndSupportsOptionalOverrides()
+    {
+        var handler = new CapturingHttpHandler("""{"id":"cs_test_dash","url":"https://checkout.stripe.com/c/pay/cs_test_dash"}""");
+        var factory = new SingleClientFactory(handler);
+
+        // 1. Default minimal UX: no hardcoded payment_method_types (Stripe Dashboard controls all methods),
+        // billing_address_collection=auto, locale=auto, promo codes enabled, no VAT/phone/ToS clutter
+        var defaultGateway = new StripePaymentGateway(
+            factory,
+            Options.Create(new BillingOptions
+            {
+                Provider = "Stripe",
+                Stripe = new StripeGatewayOptions { SecretKey = "sk_test_fake" }
+            }));
+
+        await defaultGateway.CreateCheckoutSessionAsync(new PaymentGatewayCheckoutRequest(
+            Guid.NewGuid(), "buyer@langlab.local", "Buyer", "premium", "Premium",
+            "monthly", 999, "EUR", "UA", "http://localhost:5080/pricing/success", "http://localhost:5080/pricing/cancel", null));
+
+        var defaultBody = handler.LastBody ?? string.Empty;
+        Assert.DoesNotContain("payment_method_types", defaultBody);
+        Assert.DoesNotContain("payment_method_configuration", defaultBody);
+        Assert.Contains("billing_address_collection=auto", defaultBody);
+        Assert.Contains("locale=auto", defaultBody);
+        Assert.Contains("allow_promotion_codes=true", defaultBody);
+        Assert.Contains("customer_email=buyer%40langlab.local", defaultBody);
+        Assert.DoesNotContain("tax_id_collection", defaultBody);
+        Assert.DoesNotContain("phone_number_collection", defaultBody);
+        Assert.DoesNotContain("consent_collection", defaultBody);
+
+        // 2. Returning customer + explicit PMC & optional Stripe Dashboard flags
+        var customGateway = new StripePaymentGateway(
+            factory,
+            Options.Create(new BillingOptions
+            {
+                Provider = "Stripe",
+                Stripe = new StripeGatewayOptions
+                {
+                    SecretKey = "sk_test_fake",
+                    PaymentMethodConfigurationId = "pmc_1UktcBHVdd7C1BoEjFUL4X4Y",
+                    AutomaticTaxEnabled = true,
+                    TaxIdCollectionEnabled = true,
+                    PhoneNumberCollectionEnabled = true,
+                    RequireTermsOfServiceConsent = true
+                }
+            }));
+
+        await customGateway.CreateCheckoutSessionAsync(new PaymentGatewayCheckoutRequest(
+            Guid.NewGuid(), "buyer@langlab.local", "Buyer", "premium", "Premium",
+            "monthly", 999, "EUR", "ES", "http://localhost:5080/pricing/success", "http://localhost:5080/pricing/cancel",
+            null, ExistingExternalCustomerId: "cus_real_existing"));
+
+        var customBody = handler.LastBody ?? string.Empty;
+        Assert.Contains("customer=cus_real_existing", customBody);
+        Assert.DoesNotContain("customer_email=", customBody);
+        Assert.Contains("payment_method_configuration=pmc_1UktcBHVdd7C1BoEjFUL4X4Y", customBody);
+        Assert.Contains("customer_update%5Baddress%5D=auto", customBody);
+        Assert.Contains("customer_update%5Bname%5D=auto", customBody);
+        Assert.Contains("tax_id_collection%5Benabled%5D=true", customBody);
+        Assert.Contains("phone_number_collection%5Benabled%5D=true", customBody);
+        Assert.Contains("consent_collection%5Bterms_of_service%5D=required", customBody);
     }
 
     private sealed class FixedBillingClock(DateTimeOffset utcNow) : IClock

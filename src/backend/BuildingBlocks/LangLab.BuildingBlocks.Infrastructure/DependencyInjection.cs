@@ -21,6 +21,9 @@ public static class DependencyInjection
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<ILocalizationService, JsonResourceLocalizationService>();
         services.AddScoped<ICurrentUser, HttpContextCurrentUser>();
+        services.AddScoped<ScopedUserSessionAccessor>();
+        services.AddScoped<IUserSessionAccessor>(sp => sp.GetRequiredService<ScopedUserSessionAccessor>());
+        services.AddScoped<IUserSessionContextInitializer>(sp => sp.GetRequiredService<ScopedUserSessionAccessor>());
 
         services.AddScoped<AuditingSaveChangesInterceptor>();
         services.AddScoped<SoftDeleteSaveChangesInterceptor>();

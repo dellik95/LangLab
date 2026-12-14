@@ -1,4 +1,5 @@
 using System.Reflection;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
@@ -88,6 +89,45 @@ public sealed class LessonPlayerHandlerTests
         Assert.Equal(0, Assert.IsType<CourseProgressSummaryDto>(updatedCourse.Value).CompletedLessons);
     }
 
+    [Fact]
+    public async Task GetPublishedLessonAsync_AppliesLocalizedMetadataForRequestedLocale()
+    {
+        var course = BuildCourseGraph(out var lesson1, out _, out var lesson2);
+        var module1 = course.Modules.First();
+        var repo = new SingleCourseRepository(course, new Dictionary<(string, Guid, string), string>
+        {
+            [("Course", course.Id, "title")] = "Spanish A1",
+            [("Module", module1.Id, "title")] = "Module 1",
+            [("Lesson", lesson1.Id, "title")] = "Lesson 1",
+            [("Lesson", lesson1.Id, "summary")] = "English summary"
+        });
+        var handler = new GetPublishedLessonQueryHandler(repo);
+
+        var enOutcome = await handler.HandleAsync(lesson1.Id, userId: null, cancellationToken: default, locale: "en");
+        var enDto = Assert.IsType<PublishedLessonDto>(enOutcome.Value);
+        Assert.Equal("Spanish A1", enDto.CourseTitle);
+        Assert.Equal("Module 1", enDto.ModuleTitle);
+        Assert.Equal("Lesson 1", enDto.Title);
+        Assert.Equal("English summary", enDto.Summary);
+        Assert.Equal("Module 1", enDto.Syllabus[0].Title);
+        Assert.Equal("Lesson 1", enDto.Syllabus[0].Lessons[0].Title);
+        // Unlocalized lesson 2 falls back cleanly to base text
+        Assert.Equal(lesson2.Title, enDto.Syllabus[1].Lessons[0].Title);
+
+        // Ambient IUserSessionAccessor resolves locale automatically without passing locale parameter
+        var ambientSession = new FixedSessionAccessor(UserSessionContext.AnonymousDefault with { UiLocale = "en" });
+        var ambientHandler = new GetPublishedLessonQueryHandler(repo, ambientSession);
+        var ambientOutcome = await ambientHandler.HandleAsync(lesson1.Id);
+        var ambientDto = Assert.IsType<PublishedLessonDto>(ambientOutcome.Value);
+        Assert.Equal("Spanish A1", ambientDto.CourseTitle);
+        Assert.Equal("Lesson 1", ambientDto.Title);
+    }
+
+    private sealed class FixedSessionAccessor(UserSessionContext current) : IUserSessionAccessor
+    {
+        public UserSessionContext Current => current;
+    }
+
     private static Course BuildCourseGraph(out Lesson lesson1, out Lesson draftLesson, out Lesson lesson2InModule2)
     {
         var course = (Course)Course.Create(
@@ -123,9 +163,17 @@ public sealed class LessonPlayerHandlerTests
         return course;
     }
 
-    private sealed class SingleCourseRepository(Course course) : ILessonPlayerRepository
+    private sealed class SingleCourseRepository(
+        Course course,
+        IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>? localizedTexts = null) : ILessonPlayerRepository
     {
         private readonly Dictionary<(Guid UserId, Guid LessonId), LessonProgress> _progress = new();
+
+        public Task<IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>> FindLocalizedTextsAsync(
+            IReadOnlyCollection<Guid> entityIds,
+            string locale,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(localizedTexts ?? new Dictionary<(string EntityType, Guid EntityId, string Field), string>());
 
         public Task<Course?> FindPublishedCourseContainingLessonAsync(Guid lessonId, CancellationToken cancellationToken = default) =>
             Task.FromResult<Course?>(course);

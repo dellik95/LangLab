@@ -1,0 +1,671 @@
+{
+  "place": "Cuenca, España",
+  "heroImage": "/images/cities/cuenca.webp",
+  "estimatedMinutes": 26,
+  "xpReward": 75,
+  "objectives": [
+    "Впевнено застосовувати 3-кроковий алгоритм відмінювання будь-якого дієслова теперішнього часу (регулярного, чобітка, неправильного yo та базових неправильних)",
+    "Безпомилково будувати всі форми vosotros (-áis / -éis / -ís та короткі sois, vais, dais, veis) у живій мові Іспанії",
+    "Без вагань обирати правильне дієслово в головних парах рівня A1: ser / estar / hay / tener та saber / conocer",
+    "Виявляти й миттєво виправляти 6 найтиповіших помилок початківців у теперішньому часі та модальних конструкціях"
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "3-кроковий алгоритм теперішнього часу і майстерність vosotros",
+      "notes": [
+        "Вітаємо! Позаду вже 5 модулів, і ти знаєш усю базову систему теперішнього часу (Presente de Indicativo) — регулярні -ar/-er/-ir, ser/estar/hay/tener/ir, дієслова-чобітки, неправильні yo, saber/conocer і модальні конструкції! Щоб ніколи не губитися в розмові, користуйся простим 3-кроковим алгоритмом: КРОК 1 — визнач тип дієслова (регулярне, чобіток e→ie / o→ue / u→ue / e→i, неправильний yo -go/-zco чи повний виняток ser/estar/ir/tener). КРОК 2 — обери особу й перевір, чи вона всередині «чобітка» (yo, tú, él, ellos) чи ПОЗА ним (nosotros, vosotros). КРОК 3 — додай правильне закінчення й перевір тильду!",
+        "Окремий фокус для Іспанії — форма vosotros! Насправді вона одна з НАЙЛЕГШИХ і найрегулярніших у всій мові: у vosotros НІКОЛИ немає зміни кореня і НІКОЛИ немає -go чи -zco! Просто відкинь -r від інфінітива й додай -is із тильдою (крім -ir → -ís): hablar → habláis, comer → coméis, vivir → vivís, querer → queréis, poder → podéis, pedir → pedís, tener → tenéis, hacer → hacéis, saber → sabéis, conocer → conocéis!",
+        "У всій іспанській мові існує лише ЧОТИРИ односкладові форми vosotros без тильди, які легко запам’ятати одним рядком: ser → sois, ir → vais, dar → dais, ver → veis (плюс estar → estáis із тильдою). Усе! Знаючи це правило, ти бездоганно говориш до групи друзів у будь-якому місті Іспанії."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип дієслова",
+            "yo",
+            "tú / él",
+            "nosotros",
+            "vosotros (Іспанія!)"
+          ],
+          "rows": [
+            [
+              "Регулярні (-ar / -er / -ir)",
+              "hablo / como / vivo",
+              "hablas / comes / vives",
+              "hablamos / comemos / vivimos",
+              "habláis / coméis / vivís"
+            ],
+            [
+              "Чобітки (e→ie / o→ue / e→i)",
+              "quiero / puedo / pido",
+              "quieres / puedes / pides",
+              "queremos / podemos / pedimos",
+              "queréis / podéis / pedís"
+            ],
+            [
+              "Неправильний yo (-go / -zco)",
+              "hago / salgo / conozco",
+              "haces / sales / conoces",
+              "hacemos / salimos / conocemos",
+              "hacéis / salís / conocéis"
+            ],
+            [
+              "Гібриди (venir / decir / tener)",
+              "vengo / digo / tengo",
+              "vienes / dices / tienes",
+              "venimos / decimos / tenemos",
+              "venís / decís / tenéis"
+            ],
+            [
+              "Повні винятки (ser / estar / ir)",
+              "soy / estoy / voy",
+              "eres / estás / vas",
+              "somos / estamos / vamos",
+              "sois / estáis / vais"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A qué hora salís de casa y adónde vais hoy?",
+          "О котрій ви виходите з дому й куди їдете сьогодні?",
+          "а ке о́ра салі́с де ка́са і адо́нде ба́йс ой",
+          "a ke ˈoɾa saˈliz ðe ˈkasa i aˈðonde ˈβajs oj"
+        ],
+        [
+          "Queremos conocer Cuenca y hacemos el viaje en tren.",
+          "Ми хочемо пізнати Куенку й їдемо потягом.",
+          "кере́мос коноθе́р куе́нка і аθе́мос ель б’я́хе ен трен",
+          "keˈɾemos konoˈθeɾ ˈkweŋka i aˈθemos el ˈβjaxe en tɾen"
+        ],
+        [
+          "¿Sabéis dónde está la plaza y podéis venir con nosotros?",
+          "Ви знаєте, де площа, і можете піти з нами?",
+          "сабе́йс до́нде еста́ ла пла́θа і поде́йс бені́р кон носо́трос",
+          "saˈβejz ˈðonde esˈta la ˈplaθa i poˈðejz βeˈniɾ kon noˈsotɾos"
+        ],
+        [
+          "En Cuenca pido comida local y veo las Casas Colgadas.",
+          "У Куенці я замовляю місцеву їжу й дивлюся на Висячі будинки.",
+          "ен куе́нка пі́до комі́да лока́ль і бе́о лас ка́сас кольґа́дас",
+          "eŋ ˈkweŋka ˈpiðo koˈmiða loˈkal i ˈβeo las ˈkasas kolˈɣaðas"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Суперсила vosotros: нуль змін кореня!",
+        "body": "Сумніваєшся у формі vosotros? Просто бери чисту основу інфінітива + -áis / -éis / -ís (queréis, podéis, pedís, tenéis, venís, decís, conocéis). Єдині короткі винятки без тильди — sois, vais, dais, veis!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Системний огляд усього теперішнього часу A1 на тлі іспанської архітектури",
+        "altText": "Ілюстрація систематизації іспанської граматики"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Велика матриця вибору: ser / estar / hay / tener і saber / conocer",
+      "notes": [
+        "Найголовніший навик рівня A1 — не просто знати форми дієслів, а миттєво обирати правильне дієслово для конкретної думки. Подивися на «Велику четвірку» разом: SER відповідає на питання «хто/що це за суттю, який характер, котра година, коли дата»; ESTAR — «де розташоване щось конкретне (el/la) і в якому тимчасовому стані зараз»; HAY — «чи існує щось невизначене (un/una/muchos)»; TENER — «що я маю, скільки років і які фізичні відчуття (hambre, sed, frío, calor, prisa)».",
+        "Поруч із ними тримай пару SABER vs CONOCER: SABER — факти, інформація, питання (dónde, cuándo, cuánto) та вміння (+ інфінітив); CONOCER — особисте знайомство з місцем, книгою/фільмом або людиною (обов’язково + особове «a»!).",
+        "Порівняй чотири речення про одне й те саме місто — Куенку: «Cuenca ES una ciudad histórica» (сутність), «Cuenca ESTÁ en Castilla-La Mancha» (розташування), «En Cuenca HAY un museo de arte abstracto» (існування + un), «Cuenca TIENE casas muy famosas» (володіння). Жодної плутанини!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Головна функція",
+            "Сигнальні слова",
+            "Еталонний приклад"
+          ],
+          "rows": [
+            [
+              "ser",
+              "сутність, професія, час, дата",
+              "de España, inteligente, las dos",
+              "Cuenca es muy bonita. Son las diez."
+            ],
+            [
+              "estar",
+              "розташування + стан",
+              "el/la, en, cerca de, cansado, abierto",
+              "El museo está cerca del puente."
+            ],
+            [
+              "hay",
+              "існування (незмінне!)",
+              "un/una, dos, muchos, без артикля",
+              "Aquí hay una cafetería muy buena."
+            ],
+            [
+              "tener",
+              "володіння, вік, відчуття, обов’язок",
+              "años, hambre, calor, prisa, que + inf.",
+              "Tengo veintiocho años y tengo sed."
+            ],
+            [
+              "saber",
+              "факти, інформація, вміння",
+              "que, dónde, cuánto, + інфінітив",
+              "Sé conducir y sé dónde está el hotel."
+            ],
+            [
+              "conocer",
+              "знайомство з місцем / людиною",
+              "місто/книга; + a + людина",
+              "Conozco Cuenca y conozco a Pablo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Cuenca es tranquila y está a una hora de Madrid en tren.",
+          "Куенка спокійна й розташована за годину від Мадрида потягом.",
+          "куе́нка ес транкі́ла і еста́ а у́на о́ра де мадрі́д ен трен",
+          "ˈkweŋka es tɾaŋˈkila i esˈta a ˈuna ˈoɾa ðe maˈðɾið en tɾen"
+        ],
+        [
+          "En el casco antiguo hay muchos bares y las calles son estrechas.",
+          "У старому місті є багато барів, а вулиці вузькі.",
+          "ен ель ка́ско анті́ґуо ай му́чос ба́рес і лас ка́єс сон естре́час",
+          "en el ˈkasko anˈtiɣwo aj ˈmutʃoz ˈβaɾes i las ˈkaʝes son esˈtɾetʃas"
+        ],
+        [
+          "Tenemos mucha hambre porque ya son las tres de la tarde.",
+          "Ми дуже голодні, бо вже третя година дня.",
+          "тене́мос му́ча а́мбре по́рке я сон лас трес де ла та́рде",
+          "teˈnemos ˈmutʃa ˈambɾe ˈpoɾke ˈʝa son las tɾez ðe la ˈtaɾðe"
+        ],
+        [
+          "¿Conoces a Marta? Ella sabe hablar cuatro idiomas.",
+          "Ти знаєш Марту? Вона вміє говорити чотирма мовами.",
+          "коно́θес а ма́рта е́я са́бе абла́р куа́тро ідьо́мас",
+          "koˈnoθes a ˈmaɾta ˈeʝa ˈsaβe aˈβlaɾ ˈkwatɾo iˈðjomas"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Швидкий тест на вибір дієслова",
+        "body": "Перед тим як сказати речення, постав собі 1 питання: Хто/що це? → ser. Де конкретно / у якому стані? → estar. Чи є там щось? → hay. Вік / холод / голод / володіння? → tener. Факт чи вміння? → saber. Людина чи місто? → conocer."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Топ-6 помилок рівня A1 у теперішньому часі — і як їх миттєво виправити",
+      "notes": [
+        "Перед переходом до наступного модуля зробимо «техогляд» шести найтиповіших пасток, у які потрапляють студенти після вивчення всіх дієслівних груп. Якщо ти ловиш ці 6 помилок автоматично, твоя граматика A1 — на рівні впевненого користувача!",
+        "Перевір першу трійку: 1) Зміна кореня в nosotros/vosotros (*puedemos, *quieréis → ПРАВИЛЬНО: podemos, queréis). 2) Подвійне відмінювання в модальних конструкціях (*quiero voy, *puedo hablo → ПРАВИЛЬНО: quiero ir, puedo hablar). 3) Пропущені місточки «a» і «que» (*voy estudiar, *tengo trabajar → ПРАВИЛЬНО: voy a estudiar, tengo que trabajar).",
+        "Перевір другу трійку: 4) Плутанина hay vs estar з артиклями (*¿Dónde hay el museo? → ПРАВИЛЬНО: ¿Dónde está el museo? / ¿Hay un museo?). 5) Використання ser/estar замість tener для віку й відчуттів (*Soy 25 años, *Estoy hambre → ПРАВИЛЬНО: Tengo 25 años, Tengo hambre). 6) Забуте особове «a» після conocer із людьми (*Conozco María → ПРАВИЛЬНО: Conozco a María)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Типова помилка (НЕ кажи так)",
+            "Правильний варіант",
+            "Чому саме так"
+          ],
+          "rows": [
+            [
+              "*Nosotros puedemos / *Vosotros quieréis",
+              "Nosotros podemos / Vosotros queréis",
+              "Nosotros і vosotros завжди поза чобітком"
+            ],
+            [
+              "*Puedo hablo español / *Quiero compro pan",
+              "Puedo hablar español / Quiero comprar pan",
+              "Відмінюємо лише перше дієслово"
+            ],
+            [
+              "*Voy visitar Cuenca / *Tengo estudiar",
+              "Voy a visitar Cuenca / Tengo que estudiar",
+              "Не губимо «a» (ir a) і «que» (tener que)"
+            ],
+            [
+              "*¿Dónde hay la estación?",
+              "¿Dónde está la estación?",
+              "Із означеним la — тільки estar"
+            ],
+            [
+              "*Estoy 24 años / *Estoy muy calor",
+              "Tengo veinticuatro años / Tengo mucho calor",
+              "Вік і відчуття — tener (+ mucho)"
+            ],
+            [
+              "*Conozco Ana / *Sé Madrid muy bien",
+              "Conozco a Ana / Conozco Madrid muy bien",
+              "Людина → conocer a; місто → conocer"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Podemos salir a las nueve y vamos a llegar a tiempo.",
+          "Ми можемо вийти о дев’ятій і прибудемо вчасно.",
+          "поде́мос салі́р а лас нуе́бе і ба́мос а єґа́р а тьє́мпо",
+          "poˈðemos saˈliɾ a laz ˈnweβe i ˈβamos a ʝeˈɣaɾ a ˈtjempo"
+        ],
+        [
+          "Tengo que comprar un billete, pero no sé dónde está la taquilla.",
+          "Мені треба купити квиток, але я не знаю, де каса.",
+          "те́нґо ке компра́р ун біє́те пе́ро но се до́нде еста́ ла такі́я",
+          "ˈteŋɡo ke komˈpɾaɾ um biˈʝete ˈpeɾo no ˈse ˈðonde esˈta la taˈkiʝa"
+        ],
+        [
+          "¿Conocéis a mi amigo Carlos? Él vive en Cuenca.",
+          "Ви знаєте мого друга Карлоса? Він живе в Куенці.",
+          "коноθе́йс а мі амі́ґо ка́рлос ель бі́бе ен куе́нка",
+          "konoˈθejs a mi aˈmiɣo ˈkaɾlos el ˈβiβe eŋ ˈkweŋka"
+        ],
+        [
+          "No tengo frío, pero tengo mucha hambre ahora.",
+          "Мені не холодно, але зараз я дуже голодний.",
+          "но те́нґо фрі́о пе́ро те́нґо му́ча а́мбре ао́ра",
+          "no ˈteŋɡo ˈfɾio ˈpeɾo ˈteŋɡo ˈmutʃa ˈambɾe aˈoɾa"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевірка перед діалогом",
+        "body": "Зупиняйся на секунду перед кожним другим дієсловом і кожним «nosotros/vosotros»: одне відмінювання + чиста основа без зміни кореня — і ти уникаєш 80% помилок рівня A1!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: великий день у Куенці (інтеграція Модулів 1–5)",
+      "notes": [
+        "Прочитай фінальний діалог у Куенці, який органічно поєднує ВСЮ граматику Модулів 1–5: регулярні дієслова, ser/estar/hay/tener/ir, чобітки, неправильні yo, saber/conocer, модальні конструкції, час і vosotros!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Paula",
+          "target": "¡Buenos días, chicos! ¿Estáis listos? El tren a Cuenca sale a las diez menos cuarto.",
+          "translation": "Доброго ранку, друзі! Ви готові? Потяг до Куенки відправляється о 9:45.",
+          "note": "estáis listos (estar); sale (salir); menos cuarto."
+        },
+        {
+          "speaker": "Roman",
+          "target": "Sí, yo ya tengo los billetes y traigo agua porque hoy hace calor.",
+          "translation": "Так, у мене вже є квитки, і я беру воду, бо сьогодні спекотно.",
+          "note": "tengo, traigo (-go)."
+        },
+        {
+          "speaker": "Inés",
+          "target": "¿Conocéis Cuenca? Yo nunca visito esta ciudad y tengo muchas ganas.",
+          "translation": "Ви знаєте Куенку? Я ще не бувала в цьому місті й маю велике бажання.",
+          "note": "conocéis (місто, vosotros); tener ganas."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Sí, conozco bien el centro y conozco a un amigo que trabaja allí. En el casco antiguo hay calles muy bonitas.",
+          "translation": "Так, я добре знаю центр і знайома з другом, який там працює. У старому місті є дуже гарні вулиці.",
+          "note": "conozco el centro vs conozco a un amigo; hay + calles."
+        },
+        {
+          "speaker": "Roman",
+          "target": "¿Qué vamos a hacer primero? ¿Podemos ver las Casas Colgadas y el puente?",
+          "translation": "Що ми збираємося робити спершу? Можемо подивитися Висячі будинки й міст?",
+          "note": "ir a + inf.; podemos + inf."
+        },
+        {
+          "speaker": "Paula",
+          "target": "¡Claro! Vamos a pie desde la plaza. Pero hay que comprar las entradas del museo antes de la una.",
+          "translation": "Звісно! Ідемо пішки від площі. Але квитки до музею треба купити до першої години.",
+          "note": "ir a pie; hay que + inf.; antes de la una."
+        },
+        {
+          "speaker": "Inés",
+          "target": "Perfecto. ¿Sabéis dónde podemos comer bien? A las dos siempre tengo mucha hambre.",
+          "translation": "Чудово. Ви знаєте, де ми можемо смачно пообідати? О другій я завжди дуже голодна.",
+          "note": "sabéis dónde (факт); podemos comer; tengo mucha hambre."
+        },
+        {
+          "speaker": "Roman",
+          "target": "Sí, cerca de la catedral hay un restaurante genial. Yo pido menú del día y hago mil fotos.",
+          "translation": "Так, біля собору є чудовий ресторан. Я замовляю комплексний обід і роблю тисячу фото.",
+          "note": "hay + un restaurante; pido (e→i); hago (-go)."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "habláis / coméis / vivís",
+      "soy / estoy / hay / tengo / voy",
+      "estáis / tenéis / vais",
+      "queréis / podéis / pedís",
+      "hacéis / sabéis / conocéis",
+      "hago / salgo / pongo / vengo",
+      "conozco / traduzco",
+      "sé / doy / veo",
+      "ser vs estar",
+      "hay vs estar",
+      "saber vs conocer",
+      "tener que + infinitivo",
+      "hay que + infinitivo",
+      "ir a + infinitivo",
+      "se puede / no se puede",
+      "a pie / en tren"
+    ],
+    "gaps": [
+      {
+        "prompt": "Ви (друзі в Іспанії) можете говорити повільніше? (poder, vosotros): ¿___ hablar más despacio?",
+        "solution": "Podéis",
+        "accepted": [
+          "podéis",
+          "podeis",
+          "Podeis"
+        ],
+        "hint": "Vosotros поза чобітком: чиста основа pod- + -éis.",
+        "explanation": "У vosotros ніколи не змінюємо корінь: «podéis»."
+      },
+      {
+        "prompt": "Я роблю домашнє завдання й виходжу о шостій (hacer, yo): ___ los deberes y salgo a las seis.",
+        "solution": "Hago",
+        "accepted": [
+          "hago"
+        ],
+        "hint": "Неправильна форма yo від hacer.",
+        "explanation": "Hacer (yo) → «hago»."
+      },
+      {
+        "prompt": "Де розташований музей? (конкретне місце → la/el): ¿Dónde ___ el museo?",
+        "solution": "está",
+        "accepted": [
+          "esta"
+        ],
+        "hint": "Конкретне місце з «el» потребує estar, а не hay.",
+        "explanation": "Із означеним артиклем «el museo» вживаємо «está»."
+      },
+      {
+        "prompt": "Мені треба вчитися сьогодні ввечері (особистий обов’язок): Tengo ___ estudiar esta tarde.",
+        "solution": "que",
+        "hint": "Слово-місточок у конструкції tener … + інфінітив.",
+        "explanation": "Особистий обов’язок: «tener que + інфінітив»."
+      },
+      {
+        "prompt": "Завтра ми збираємося відвідати Куенку: Mañana vamos ___ visitar Cuenca.",
+        "solution": "a",
+        "hint": "Обов’язковий прийменник у «ir … + інфінітив».",
+        "explanation": "Найближче майбутнє: «vamos a visitar»."
+      },
+      {
+        "prompt": "Я знаю твою сестру з університету (conocer + людина): Conozco ___ tu hermana.",
+        "solution": "a",
+        "hint": "Особовий прийменник перед конкретною людиною.",
+        "explanation": "Після conocer перед людиною обов’язково ставимо «a»."
+      },
+      {
+        "prompt": "Я не вмію водити машину (saber, yo — з тильдою!): No ___ conducir.",
+        "solution": "sé",
+        "accepted": [
+          "se"
+        ],
+        "hint": "Уміння (+ інфінітив) передається через saber.",
+        "explanation": "«No sé conducir» (тильда в «sé» обов’язкова!)."
+      },
+      {
+        "prompt": "Що ви (друзі в Іспанії) замовляєте в барі? (pedir, vosotros): ¿Qué ___ en el bar?",
+        "solution": "pedís",
+        "accepted": [
+          "pedis"
+        ],
+        "hint": "Vosotros від pedir не змінює e→i!",
+        "explanation": "Vosotros від pedir — «pedís» (корінь залишається ped-)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Куди ви їдете завтра? (до друзів в Іспанії)",
+        "solution": "¿Adónde vais mañana?",
+        "accepted": [
+          "Adonde vais manana",
+          "¿A dónde vais mañana?"
+        ],
+        "hint": "vosotros від ir — vais (без тильди).",
+        "explanation": "«¿Adónde vais mañana?» — форма vosotros в Іспанії."
+      },
+      {
+        "prompt": "Ми хочемо подивитися музей.",
+        "solution": "Queremos ver el museo.",
+        "accepted": [
+          "Nosotros queremos ver el museo"
+        ],
+        "hint": "queremos (без зміни кореня!) + інфінітив ver.",
+        "explanation": "«Queremos ver el museo» (одне відмінювання, поза чобітком)."
+      },
+      {
+        "prompt": "У Куенці є багато старих вулиць.",
+        "solution": "En Cuenca hay muchas calles antiguas.",
+        "accepted": [
+          "En Cuenca hay muchas calles viejas",
+          "Hay muchas calles antiguas en Cuenca"
+        ],
+        "hint": "Невизначена кількість (muchas) → hay.",
+        "explanation": "Незмінне «hay» вживається з «muchas»."
+      },
+      {
+        "prompt": "Я виходжу з дому о восьмій.",
+        "solution": "Salgo de casa a las ocho.",
+        "accepted": [
+          "Yo salgo de casa a las ocho"
+        ],
+        "hint": "salir (yo) → salgo.",
+        "explanation": "«Salgo de casa a las ocho»."
+      },
+      {
+        "prompt": "Ти знаєш, о котрій відкривається кафе?",
+        "solution": "¿Sabes a qué hora abre la cafetería?",
+        "accepted": [
+          "Sabes a que hora abre la cafeteria",
+          "¿Sabes a qué hora abre el café?"
+        ],
+        "hint": "Факт / інформація → saber.",
+        "explanation": "Питання про інформацію потребує «saber»: «¿Sabes a qué hora abre…?»."
+      },
+      {
+        "prompt": "Мені двадцять шість років і я живу в Іспанії.",
+        "solution": "Tengo veintiséis años y vivo en España.",
+        "accepted": [
+          "Tengo veintiseis anos y vivo en Espana"
+        ],
+        "hint": "Вік — через tener; 26 пишеться разом із тильдою на é.",
+        "explanation": "«Tengo veintiséis años y vivo en España»."
+      },
+      {
+        "prompt": "Тут не можна говорити голосно.",
+        "solution": "Aquí no se puede hablar alto.",
+        "accepted": [
+          "Aqui no se puede hablar alto",
+          "No se puede hablar alto aquí"
+        ],
+        "hint": "Заборона = no se puede + інфінітив.",
+        "explanation": "«Aquí no se puede hablar alto»."
+      },
+      {
+        "prompt": "Я добре знаю Мадрид і знаю твого брата.",
+        "solution": "Conozco bien Madrid y conozco a tu hermano.",
+        "accepted": [
+          "Conozco Madrid bien y conozco a tu hermano"
+        ],
+        "hint": "Місто без «a», людина з особовим «a»!",
+        "explanation": "«Conozco bien Madrid» (без a) vs «conozco a tu hermano» (з a!)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Шпаргалка форм vosotros (Іспанія)",
+      "items": [
+        {
+          "term": "habláis / coméis / vivís",
+          "meaning": "регулярні -ar / -er / -ir"
+        },
+        {
+          "term": "queréis / podéis / pedís",
+          "meaning": "чобітки — ЗАВЖДИ без зміни кореня!"
+        },
+        {
+          "term": "hacéis / salís / tenéis / venís / decís",
+          "meaning": "дієслова з -go у yo — регулярні у vosotros"
+        },
+        {
+          "term": "sabéis / conocéis / traducís",
+          "meaning": "знаєте / знайомі / перекладаєте"
+        },
+        {
+          "term": "estáis (з тильдою!)",
+          "meaning": "ви перебуваєте / почуваєтеся"
+        },
+        {
+          "term": "sois / vais / dais / veis (без тильди!)",
+          "meaning": "4 односкладові форми без графічного наголосу"
+        }
+      ]
+    },
+    {
+      "title": "Контрольний список вибору дієслів A1",
+      "items": [
+        {
+          "term": "ser vs estar",
+          "meaning": "сутність, час, дата vs розташування, стан"
+        },
+        {
+          "term": "hay + un/muchos vs estar + el/la",
+          "meaning": "існування невизначеного vs місце конкретного"
+        },
+        {
+          "term": "tener (вік, hambre, calor, prisa)",
+          "meaning": "володіння, вік, фізичні стани (+ mucho/a)"
+        },
+        {
+          "term": "saber (факт, inf.) vs conocer (місто, a + людина)",
+          "meaning": "інформація/уміння vs особисте знайомство"
+        },
+        {
+          "term": "querer/poder/deber + inf. (без a/que)",
+          "meaning": "відмінюємо тільки перше дієслово"
+        },
+        {
+          "term": "tener que / hay que / ir a + inf.",
+          "meaning": "особистий обов’язок / загальне правило / майбутні плани"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "У якому рядку ВСІ форми vosotros написані БЕЗ ЖОДНОЇ ПОМИЛКИ?",
+      "options": [
+        "quieréis, podéis, pedís, váis",
+        "queréis, podéis, pedís, vais",
+        "queréis, puedéis, pidís, vais",
+        "quereis, podeis, pedis, vais"
+      ],
+      "answer": 1,
+      "why": "Чобітки не змінюють корінь у vosotros (queréis, podéis, pedís), а односкладове «vais» пишеться без тильди."
+    },
+    {
+      "prompt": "Знайди речення, в якому НЕМАЄ жодної граматичної помилки.",
+      "options": [
+        "Quiero compro un billete para Cuenca.",
+        "Mañana voy visitar el museo.",
+        "Mañana voy a visitar el museo.",
+        "Mañana tengo visitar el museo."
+      ],
+      "answer": 2,
+      "why": "«Ir a + інфінітив» потребує прийменника «a» і невідмінюваного другого дієслова: «voy a visitar»."
+    },
+    {
+      "prompt": "Обери правильний варіант для «Тут є аптека, і вона розташована на розі».",
+      "options": [
+        "Aquí está una farmacia y hay en la esquina.",
+        "Aquí hay una farmacia y está en la esquina.",
+        "Aquí es una farmacia y está en la esquina.",
+        "Aquí hay una farmacia y es en la esquina."
+      ],
+      "answer": 1,
+      "why": "Вперше згадуємо (una farmacia) → «hay»; уточнюємо розташування вже названої → «está»."
+    },
+    {
+      "prompt": "Яке речення ПРАВИЛЬНО використовує saber і conocer?",
+      "options": [
+        "Conozco nadar y sé a tu hermano.",
+        "Sé Madrid y conozco dónde está el tren.",
+        "Sé nadar y conozco a tu hermano.",
+        "Conozco a Madrid y sé tu hermano."
+      ],
+      "answer": 2,
+      "why": "Уміння + інфінітив = «sé nadar»; знайомство з людиною = «conozco a tu hermano»."
+    },
+    {
+      "prompt": "Виправ помилку в реченні *«Nosotros puedemos salir ahora»*.",
+      "options": [
+        "Nosotros podemos salimos ahora.",
+        "Nosotros podemos salir ahora.",
+        "Nosotros puedo salir ahora.",
+        "Nosotros podéis salir ahora."
+      ],
+      "answer": 1,
+      "why": "Nosotros поза чобітком («podemos»), а друге дієслово залишається в інфінітиві («salir»)."
+    },
+    {
+      "prompt": "Яке речення правильно виражає вік і фізичний стан?",
+      "options": [
+        "Soy treinta años y estoy mucha sed.",
+        "Tengo treinta años y tengo muy sed.",
+        "Tengo treinta años y tengo mucha sed.",
+        "Estoy treinta años y tengo mucha sed."
+      ],
+      "answer": 2,
+      "why": "І вік, і спрага передаються через «tener», а перед іменником «sed» (жін. р.) ставимо «mucha»."
+    },
+    {
+      "prompt": "Обери правильний переклад для «У бібліотеці треба говорити тихо, але ми можемо читати тут».",
+      "options": [
+        "En la biblioteca hay que hablar bajo, pero podemos leer aquí.",
+        "En la biblioteca hay hablar bajo, pero puedemos leer aquí.",
+        "En la biblioteca tenemos hablar bajo, pero podemos leemos aquí.",
+        "En la biblioteca se puede hablar bajo, pero debemos leer aquí."
+      ],
+      "answer": 0,
+      "why": "Загальне правило = «hay que hablar»; «ми можемо читати» = «podemos leer»."
+    },
+    {
+      "prompt": "У якому рядку правильно поєднано форми yo від hacer, traer, venir, decir, saber?",
+      "options": [
+        "hago, trago, vengo, digo, se",
+        "hago, traigo, vengo, digo, sé",
+        "haco, traigo, vieno, dico, sé",
+        "hago, traigo, vengo, deco, sabo"
+      ],
+      "answer": 1,
+      "why": "Правильні форми yo: hago, traigo, vengo, digo, sé (із тильдою!)."
+    }
+  ],
+  "mission": {
+    "title": "Фінальна листівка з Куенки (підсумок Модулів 1–5)",
+    "prompt": "Напиши зв’язний текст (7–8 речень) другові про свій день у Куенці або твоєму улюбленому місті Іспанії: поєднай ser, estar, hay, tener, ir, мінімум 1 дієслово-чобіток, 1 неправильне yo, 1 пару saber або conocer та 2 модальні конструкції (ir a / tener que / querer / poder + інфінітив) — і постав 1 запитання друзям на vosotros!",
+    "criteria": [
+      "Безпомилково використано щонайменше чотири різні дієслівні типи (регулярне, чобіток, неправильний yo, ser/estar/hay/tener/ir).",
+      "Містить дві правильні модальні конструкції («дієслово + інфінітив») без подвійного відмінювання.",
+      "Містить коректну форму vosotros і чіткий вибір між ser/estar/hay/tener або saber/conocer."
+    ]
+  }
+}

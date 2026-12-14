@@ -1,0 +1,678 @@
+{
+  "place": "Toledo, Spain",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 26,
+  "xpReward": 75,
+  "objectives": [
+    "Conjugate irregular-yo verbs: -go verbs (hago, pongo, salgo, traigo, vengo, digo), -zco verbs (conozco, traduzco), and short irregulars (doy, veo, sé)",
+    "Master fully irregular ir (voy, vas, va, vamos, vais, van) with destinations (ir a / al) and transport (en tren / a pie)",
+    "Clearly separate English 'to know' into saber (facts, info, skills + infinitive) vs conocer (people, places, things)",
+    "Apply the mandatory personal 'a' after conocer before people (Conozco a María)"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Irregular yo Verbs: -go, -zco & Short Forms",
+      "notes": [
+        "Many super-common Spanish verbs are friendly: ONLY their yo form is irregular, while tú, él, nosotros, vosotros, and ellos follow familiar rules! First up are the '-go' verbs: hacer → hago (to do/make), poner → pongo (to put), salir → salgo (to leave/go out), traer → traigo (to bring). Two 'hybrid' verbs have -go in yo PLUS a boot change: venir → vengo, vienes, viene, venimos, venís, vienen (to come) and decir → digo, dices, dice, decimos, decís, dicen (to say/tell).",
+        "Next are verbs ending in vowel + -cer / -cir, which add -zco ONLY in yo: conocer → conozco (to know/be familiar with), traducir → traduzco (to translate), conducir → conduzco (to drive). Every other form is completely regular: conoces, conoce, conocemos, conocéis, conocen!",
+        "Finally, memorize three ultra-short yo forms: dar → doy (to give; das, da, damos, dais, dan — no accent on one-syllable 'dais'!), ver → veo (to see; ves, ve, vemos, veis, ven — no accent on 'veis'!), and saber → sé (to know — mandatory tilde on é to distinguish it from 'se'!; sabes, sabe, sabemos, sabéis, saben)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive",
+            "yo (irregular!)",
+            "tú / él",
+            "nosotros / vosotros",
+            "English"
+          ],
+          "rows": [
+            [
+              "hacer",
+              "hago",
+              "haces / hace",
+              "hacemos / hacéis",
+              "to do / make"
+            ],
+            [
+              "poner / salir",
+              "pongo / salgo",
+              "pones / sales",
+              "ponemos / salís",
+              "to put / go out"
+            ],
+            [
+              "traer",
+              "traigo",
+              "traes / trae",
+              "traemos / traéis",
+              "to bring"
+            ],
+            [
+              "venir / decir",
+              "vengo / digo",
+              "vienes / dices",
+              "venimos / decís",
+              "to come / say"
+            ],
+            [
+              "conocer / traducir",
+              "conozco / traduzco",
+              "conoces / traduces",
+              "conocéis / traducís",
+              "to know / translate"
+            ],
+            [
+              "dar / ver / saber",
+              "doy / veo / sé",
+              "das / ves / sabes",
+              "dais / veis / sabéis",
+              "to give / see / know"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hago muchas fotos en Toledo y salgo del hotel a las nueve.",
+          "I take many photos in Toledo and leave the hotel at nine.",
+          "AH-goh MOO-chahs FOH-tohs ehn toh-LEH-doh ee SAHL-goh dehl oh-TEHL ah lahs NWEH-beh",
+          "ˈaɣo ˈmutʃas ˈfotos en toˈleðo i ˈsalɣo ðel oˈtel a laz ˈnweβe"
+        ],
+        [
+          "¿Qué hacéis vosotros este fin de semana?",
+          "What are you guys doing this weekend?",
+          "keh ah-THAY-ees boh-SOH-trohs EHS-teh feen deh seh-MAH-nah",
+          "ke aˈθejz βoˈsotɾos ˈeste fin de seˈmana"
+        ],
+        [
+          "Traigo el mapa y pongo las llaves en el bolso.",
+          "I bring the map and put the keys in the bag.",
+          "TRAY-goh ehl MAH-pah ee POHN-goh lahs YAH-behs ehn ehl BOHL-soh",
+          "ˈtɾajɣo el ˈmapa i ˈpoŋɡo laz ˈʝaβes en el ˈβolso"
+        ],
+        [
+          "Siempre digo la verdad y vengo a clase puntual.",
+          "I always tell the truth and come to class on time.",
+          "SYEHM-preh DEE-goh lah behr-DAHD ee BEHN-goh ah KLAH-seh poon-TWAHL",
+          "ˈsjempɾe ˈðiɣo la βeɾˈðað i ˈβeŋɡo a ˈklase punˈtwal"
+        ],
+        [
+          "Veo la catedral desde la ventana y no sé su nombre.",
+          "I see the cathedral from the window and don't know its name.",
+          "BEH-oh lah kah-teh-DRAHL DEHS-deh lah behn-TAH-nah ee noh seh soo NOHM-breh",
+          "ˈbeo la kateˈðɾal ˈdezðe la βenˈtana i no ˈse su ˈnombɾe"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Why Do 'dais' and 'veis' Have No Accent?",
+        "body": "Under Spanish spelling rules, one-syllable words (dais, veis, vais, sois) take NO written accent, unlike multi-syllable vosotros forms (hacéis, sabéis, conocéis, venís). Meanwhile 'sé' (I know) always needs its tilde!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Fully Irregular ir (to go): Destinations & Transport",
+      "notes": [
+        "The verb 'ir' (to go) is completely irregular, yet super easy to chant because all six forms start with v-: voy, vas, va, vamos, vais, van (notice one-syllable 'vais' has no accent!).",
+        "Whenever you name a destination, follow ir with 'a' ('to'): 'Voy a Toledo', 'Vamos a la estación'. Remember the contraction a + el = al: 'Voy al centro' (never *a el centro!), '¿Vais al museo?'. To ask 'Where are you going?', use '¿Adónde vas?' (or '¿A dónde vas?').",
+        "For means of transport, Spanish uses 'en' (with NO article!) — 'voy en tren' (by train), 'en metro' (by metro), 'en coche' (by car), 'en autobús' (by bus), 'en avión' (by plane). The one exception is walking: 'ir a pie' (on foot)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "Form of ir",
+            "Example",
+            "English"
+          ],
+          "rows": [
+            [
+              "yo",
+              "voy",
+              "Voy a Toledo en tren.",
+              "I'm going to Toledo by train."
+            ],
+            [
+              "tú",
+              "vas",
+              "¿Adónde vas ahora?",
+              "Where are you going now?"
+            ],
+            [
+              "él / ella / usted",
+              "va",
+              "Ana va al trabajo en metro.",
+              "Ana goes to work by metro."
+            ],
+            [
+              "nosotros / nosotras",
+              "vamos",
+              "Vamos al centro a pie.",
+              "We go to the center on foot."
+            ],
+            [
+              "vosotros / vosotras",
+              "vais",
+              "¿Vais en coche o en autobús?",
+              "Are you guys going by car or bus?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "van",
+              "Mis amigos van a la plaza.",
+              "My friends are going to the square."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Adónde vais este sábado? — Vamos a Toledo en tren.",
+          "Where are you guys going this Saturday? — We're going to Toledo by train.",
+          "ah-DOHN-deh bays EHS-teh SAH-bah-doh — BAH-mohs ah toh-LEH-doh ehn trehn",
+          "aˈðonde ˈβajs ˈeste ˈsaβaðo ˈbamos a toˈleðo en tɾen"
+        ],
+        [
+          "Voy al supermercado a pie porque está cerca.",
+          "I'm walking to the supermarket because it's close.",
+          "boy ahl soo-pehr-mehr-KAH-doh ah pyeh POR-keh ehs-TAH THEHR-kah",
+          "ˈboj al supeɾmeɾˈkaðo a ˈpje ˈpoɾke esˈta ˈθeɾka"
+        ],
+        [
+          "Mi hermana va a la universidad en autobús.",
+          "My sister goes to university by bus.",
+          "mee ehr-MAH-nah bah ah lah oo-nee-behr-see-DAHD ehn ow-toh-BOOS",
+          "mi eɾˈmana ˈβa a la uniβeɾsiˈðað en awtoˈβus"
+        ],
+        [
+          "¡Vamos! Ya son las diez.",
+          "Let's go! It's already ten o'clock.",
+          "BAH-mohs yah sohn lahs dyehth",
+          "ˈbamos ˈʝa son laz ˈðjeθ"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Transport Shortcut: EN coche, but A pie!",
+        "body": "Every vehicle takes 'en' (en tren, en metro, en coche, en autobús, en bici). Only walking takes 'a': 'ir a pie'!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Exploring Toledo's historic center: ir al centro, ir en tren, ir a pie",
+        "altText": "Illustration of walking routes in a Spanish city"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Essential Contrast: saber vs conocer (+ Personal 'a')",
+      "notes": [
+        "English uses one verb ('to know'), whereas Spanish strictly divides it into SABER and CONOCER! SABER is for facts, stored information, and learned skills ('know how to'). So saber pairs with facts ('Sé tu dirección'), question words ('¿Sabes dónde está el museo?'), 'que' clauses, or an INFINITIVE ('Sé nadar' = I know how to swim, '¿Sabéis hablar español?').",
+        "CONOCER is for personal acquaintance or familiarity with a PERSON, a PLACE, or a cultural WORK (city, restaurant, book, movie, country): 'Conozco Toledo muy bien' (I know Toledo well — I've been there!), '¿Conocéis este restaurante?' (Do you know this restaurant?).",
+        "Crucial rule: whenever the direct object of conocer (or ver!) is a specific PERSON, you MUST insert the personal 'a' (la 'a' personal)! Say 'Conozco a Lucía' (never *Conozco Lucía!), '¿Conoces al profesor?' (a + el = al!). Never add 'a' before cities or things: 'Conozco Madrid' (no 'a'!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "When to Use",
+            "Examples",
+            "English"
+          ],
+          "rows": [
+            [
+              "saber (sé, sabes… sabéis)",
+              "facts, data, answers",
+              "Sé el número de teléfono.",
+              "I know the phone number."
+            ],
+            [
+              "saber + que / dónde / cuándo",
+              "knowing information",
+              "¿Sabes dónde está la estación?",
+              "Do you know where the station is?"
+            ],
+            [
+              "saber + infinitive",
+              "knowing how to do a skill",
+              "Sé hablar español y conducir.",
+              "I know how to speak Spanish and drive."
+            ],
+            [
+              "conocer + place / thing",
+              "being familiar with a place/work",
+              "Conozco bien Toledo.",
+              "I know Toledo well."
+            ],
+            [
+              "conocer + a + person",
+              "knowing / being acquainted with a person",
+              "Conozco a tu hermano.",
+              "I know your brother."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Sabes a qué hora sale el tren a Toledo?",
+          "Do you know what time the train to Toledo leaves?",
+          "SAH-behs ah keh OH-rah SAH-leh ehl trehn ah toh-LEH-doh",
+          "ˈsaβes a ke ˈoɾa ˈsale el tɾen a toˈleðo"
+        ],
+        [
+          "No sé conducir, pero sé montar en bici.",
+          "I don't know how to drive, but I know how to ride a bike.",
+          "noh seh kohn-doo-THEER PEH-roh seh mohn-TAHR ehn BEE-thee",
+          "no ˈse konduˈθiɾ ˈpeɾo ˈse monˈtaɾ em ˈbiθi"
+        ],
+        [
+          "Conozco a un guía muy simpático en Toledo.",
+          "I know a very friendly guide in Toledo.",
+          "koh-NOHTH-koh ah oon GEE-ah mwee seem-PAH-tee-koh ehn toh-LEH-doh",
+          "koˈnoθko a uŋ ˈɡia muj simˈpatiko en toˈleðo"
+        ],
+        [
+          "¿Conocéis este restaurante cerca del río?",
+          "Do you guys know this restaurant near the river?",
+          "koh-noh-THAY-ees EHS-teh rehs-tow-RAHN-teh THEHR-kah dehl RREE-oh",
+          "konoˈθejs ˈeste restawˈɾante ˈθeɾka ðel ˈrio"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Personal 'a': Conozco A María, but Conozco Madrid!",
+        "body": "Before a specific person after conocer (and ver!), Spanish requires 'a': 'Conozco a Carlos', 'Veo a Ana'. Before a city or object, NEVER use 'a': 'Conozco Toledo', 'Veo la catedral'."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Live Dialogue: A Weekend Trip to Toledo",
+      "notes": [
+        "Read this conversation about a Sunday trip to Toledo. Spot the -go verbs (hago, salgo, traigo, vengo), forms of 'ir' (voy, vamos, vais), and the 'saber' vs 'conocer (+ a)' contrast."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Elena",
+          "target": "¡Hola, chicos! ¿Adónde vais este domingo?",
+          "translation": "Hi guys! Where are you all going this Sunday?",
+          "note": "¿Adónde vais? = vosotros form of ir."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Vamos a Toledo en tren. Yo salgo de Madrid a las nueve en punto.",
+          "translation": "We're going to Toledo by train. I leave Madrid at nine sharp.",
+          "note": "ir en tren; salgo (-go from salir)."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Qué plan! ¿Conocéis ya la ciudad?",
+          "translation": "What a great plan! Do you guys already know the city?",
+          "note": "Familiarity with a city → conocer (no 'a'!)."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí, yo conozco Toledo muy bien y también conozco a una guía local fantástica.",
+          "translation": "Yes, I know Toledo very well and I also know a fantastic local guide.",
+          "note": "conozco Toledo (place) vs conozco a una guía (person!)."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¿Sabéis cuánto cuesta el billete de tren?",
+          "translation": "Do you guys know how much the train ticket costs?",
+          "note": "Fact / info → saber (vosotros: sabéis)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "No sé exactamente, pero creo que unos catorce euros. Yo traigo la cámara y hago muchas fotos.",
+          "translation": "I don't know exactly, maybe around 14 euros. I'm bringing my camera and taking lots of photos.",
+          "note": "sé (with accent!), traigo, hago."
+        },
+        {
+          "speaker": "Diego",
+          "target": "En Toledo siempre vamos a pie por el casco antiguo. ¿Vienes con nosotros, Elena?",
+          "translation": "In Toledo we always walk around the old town. Are you coming with us, Elena?",
+          "note": "ir a pie; vienes (venir: e→ie)."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Vale, vengo con vosotros! Digo que sí sin dudar.",
+          "translation": "Okay, I'm coming with you guys! I say yes without hesitating.",
+          "note": "vengo, digo (-go in yo)."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "hacer → hago",
+      "poner → pongo",
+      "salir → salgo",
+      "traer → traigo",
+      "venir → vengo",
+      "decir → digo",
+      "conocer → conozco",
+      "traducir → traduzco",
+      "dar → doy",
+      "ver → veo",
+      "saber → sé",
+      "ir → voy / vais",
+      "ir a + lugar",
+      "ir en tren / a pie",
+      "¿Adónde vas?",
+      "conocer a alguien"
+    ],
+    "gaps": [
+      {
+        "prompt": "In the morning I do many things (hacer, yo): Por la mañana ___ muchas cosas.",
+        "solution": "hago",
+        "hint": "Irregular -go yo form of hacer.",
+        "explanation": "Hacer → yo 'hago' (all other forms are regular: haces, hace, hacemos, hacéis, hacen)."
+      },
+      {
+        "prompt": "I leave home at eight (salir, yo): ___ de casa a las ocho.",
+        "solution": "Salgo",
+        "accepted": [
+          "salgo"
+        ],
+        "hint": "-go yo form of salir.",
+        "explanation": "Salir → yo 'salgo'."
+      },
+      {
+        "prompt": "Where are you guys going today? (ir, vosotros in Spain): ¿Adónde ___ hoy?",
+        "solution": "vais",
+        "hint": "One-syllable vosotros form of ir — no written accent!",
+        "explanation": "Vosotros of ir is 'vais' (no tilde)."
+      },
+      {
+        "prompt": "We go to the center on foot (exception to 'en'!): Vamos al centro ___ pie.",
+        "solution": "a",
+        "hint": "Vehicles take 'en', but walking takes a different preposition.",
+        "explanation": "'Ir a pie' means 'to go on foot' (unlike 'en tren / en coche')."
+      },
+      {
+        "prompt": "I don't know where the station is (saber, yo — with accent!): No ___ dónde está la estación.",
+        "solution": "sé",
+        "accepted": [
+          "se"
+        ],
+        "hint": "Info/fact → saber in yo (remember the tilde!).",
+        "explanation": "Use 'saber' for facts/locations-as-info: yo → 'sé'."
+      },
+      {
+        "prompt": "I know Madrid very well (conocer, yo): ___ muy bien Madrid.",
+        "solution": "Conozco",
+        "accepted": [
+          "conozco"
+        ],
+        "hint": "Familiarity with a city → conocer; yo ends in -zco.",
+        "explanation": "Conocer → yo 'conozco' (no 'a' before a city)."
+      },
+      {
+        "prompt": "I know your friend (personal 'a' before a person!): Conozco ___ tu amigo.",
+        "solution": "a",
+        "hint": "Mandatory preposition before a specific person after conocer.",
+        "explanation": "Always insert personal 'a' before people: 'Conozco a tu amigo'."
+      },
+      {
+        "prompt": "I bring the bread and you put the water on the table (traer, yo): Yo ___ el pan y tú pones el agua.",
+        "solution": "traigo",
+        "hint": "Yo form of traer ends in -igo.",
+        "explanation": "Traer → yo 'traigo' (never *trago!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am going to Toledo by train.",
+        "solution": "Voy a Toledo en tren.",
+        "accepted": [
+          "Yo voy a Toledo en tren"
+        ],
+        "hint": "ir a + place + en tren.",
+        "explanation": "Destination 'a Toledo', transport 'en tren': 'Voy a Toledo en tren'."
+      },
+      {
+        "prompt": "I don't know what time it is.",
+        "solution": "No sé qué hora es.",
+        "accepted": [
+          "No se que hora es",
+          "Yo no sé qué hora es"
+        ],
+        "hint": "Information → saber (yo = sé with accent).",
+        "explanation": "Facts take saber: 'No sé qué hora es'."
+      },
+      {
+        "prompt": "Do you know how to drive?",
+        "solution": "¿Sabes conducir?",
+        "accepted": [
+          "Sabes conducir"
+        ],
+        "hint": "Knowing how to do a skill = saber + infinitive (no 'cómo' needed!).",
+        "explanation": "Skills always use 'saber + infinitive': '¿Sabes conducir?'."
+      },
+      {
+        "prompt": "I know your sister.",
+        "solution": "Conozco a tu hermana.",
+        "accepted": [
+          "Yo conozco a tu hermana"
+        ],
+        "hint": "Knowing a person = conocer + a + person.",
+        "explanation": "Remember personal 'a' before a person: 'Conozco a tu hermana'."
+      },
+      {
+        "prompt": "What are you guys doing today? (vosotros in Spain)",
+        "solution": "¿Qué hacéis hoy?",
+        "accepted": [
+          "Que haceis hoy",
+          "¿Qué hacéis vosotros hoy?"
+        ],
+        "hint": "hacer (vosotros) → hacéis.",
+        "explanation": "Vosotros of hacer is regular: 'hacéis'."
+      },
+      {
+        "prompt": "We go to the museum on foot.",
+        "solution": "Vamos al museo a pie.",
+        "accepted": [
+          "Nosotros vamos al museo a pie"
+        ],
+        "hint": "a + el = al; on foot = a pie.",
+        "explanation": "'Vamos al museo a pie'."
+      },
+      {
+        "prompt": "I put the keys on the table.",
+        "solution": "Pongo las llaves en la mesa.",
+        "accepted": [
+          "Yo pongo las llaves en la mesa"
+        ],
+        "hint": "poner (yo) → pongo.",
+        "explanation": "Poner has -go in yo: 'Pongo las llaves en la mesa'."
+      },
+      {
+        "prompt": "I translate the text into Spanish.",
+        "solution": "Traduzco el texto al español.",
+        "accepted": [
+          "Yo traduzco el texto al español",
+          "Traduzco el texto al espanol"
+        ],
+        "hint": "traducir (yo) → traduzco.",
+        "explanation": "Verbs in -ducir take -zco in yo: 'traduzco'."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Irregular yo Verbs & ir",
+      "items": [
+        {
+          "term": "hacer → hago / hacéis",
+          "meaning": "to do / make"
+        },
+        {
+          "term": "poner → pongo / salir → salgo / traer → traigo",
+          "meaning": "to put / go out / bring"
+        },
+        {
+          "term": "venir → vengo (vienes) / decir → digo (dices)",
+          "meaning": "to come / say"
+        },
+        {
+          "term": "conocer → conozco / traducir → traduzco",
+          "meaning": "to know (familiarity) / translate"
+        },
+        {
+          "term": "dar → doy (dais) / ver → veo (veis)",
+          "meaning": "to give / see"
+        },
+        {
+          "term": "ir → voy, vas, va, vamos, vais, van",
+          "meaning": "to go (a + place; en tren / a pie)"
+        }
+      ]
+    },
+    {
+      "title": "Saber vs Conocer",
+      "items": [
+        {
+          "term": "saber → sé, sabes, sabe, sabemos, sabéis, saben",
+          "meaning": "to know facts, information"
+        },
+        {
+          "term": "saber + infinitive (sé nadar / conducir)",
+          "meaning": "to know how to do something"
+        },
+        {
+          "term": "conocer + city / country / book",
+          "meaning": "to be familiar with a place/work (no 'a'!)"
+        },
+        {
+          "term": "conocer a + person (Conozco a Ana)",
+          "meaning": "to know a person (personal 'a'!)"
+        },
+        {
+          "term": "¿Adónde vas? / Voy al centro",
+          "meaning": "Where are you going? / Going downtown (a+el=al)"
+        },
+        {
+          "term": "ir en metro / en coche / a pie",
+          "meaning": "by metro / by car / on foot"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct yo forms for hacer, salir, traer, conocer.",
+      "options": [
+        "haco, salo, trao, conoco",
+        "hago, salgo, trago, conozco",
+        "hago, salgo, traigo, conozco",
+        "hago, saligo, traigo, conozo"
+      ],
+      "answer": 2,
+      "why": "Correct yo forms: hacer → hago, salir → salgo, traer → traigo, conocer → conozco."
+    },
+    {
+      "prompt": "What is the CORRECT vosotros form of ir in Spain?",
+      "options": [
+        "iréis",
+        "váis",
+        "vais",
+        "van"
+      ],
+      "answer": 2,
+      "why": "The six forms of ir are voy, vas, va, vamos, vais, van. One-syllable 'vais' takes no accent."
+    },
+    {
+      "prompt": "How do you say 'I know how to cook paella'?",
+      "options": [
+        "Conozco cocinar paella.",
+        "Sé cocinar paella.",
+        "Se cocinar paella.",
+        "Conozco a cocinar paella."
+      ],
+      "answer": 1,
+      "why": "Learned skills (+ infinitive) always use 'saber', and yo 'sé' requires a written accent."
+    },
+    {
+      "prompt": "Which sentence with conocer is grammatically CORRECT?",
+      "options": [
+        "Conozco tu profesora.",
+        "Conozco a Toledo muy bien.",
+        "Conozco a tu profesora.",
+        "Sé a tu profesora."
+      ],
+      "answer": 2,
+      "why": "Use personal 'a' before a specific person ('Conozco a tu profesora'), and NO 'a' before a city ('Conozco Toledo')."
+    },
+    {
+      "prompt": "Choose the right translation for 'We go downtown by metro and then go on foot'.",
+      "options": [
+        "Vamos a el centro en metro y después vamos en pie.",
+        "Vamos al centro en metro y después vamos a pie.",
+        "Vamos al centro a metro y después vamos a pie.",
+        "Vamos en el centro en metro y después vamos por pie."
+      ],
+      "answer": 1,
+      "why": "a + el = al, vehicles use 'en' (en metro), and walking is 'a pie'."
+    },
+    {
+      "prompt": "How is decir conjugated in yo, tú, vosotros?",
+      "options": [
+        "deco, deces, decís",
+        "digo, dices, decís",
+        "digo, deces, dicís",
+        "digo, dices, dicís"
+      ],
+      "answer": 1,
+      "why": "Decir has -go in yo (digo), e→i inside the boot (dices, dice, dicen), and unchanged 'decís' in vosotros."
+    },
+    {
+      "prompt": "How do you ask friends in Spain 'Do you all know where there is a good restaurant?' (vosotros)",
+      "options": [
+        "¿Conocéis dónde hay un buen restaurante?",
+        "¿Sabéis dónde hay un buen restaurante?",
+        "¿Sabéis a un buen restaurante?",
+        "¿Saben dónde está un buen restaurante?"
+      ],
+      "answer": 1,
+      "why": "Knowing the answer to 'where…?' is information → 'saber' (vosotros: sabéis)."
+    },
+    {
+      "prompt": "Choose the right sentence for 'She comes at five' (venir).",
+      "options": [
+        "Ella vene a las cinco.",
+        "Ella venga a las cinco.",
+        "Ella viene a las cinco.",
+        "Ella vengo a las cinco."
+      ],
+      "answer": 2,
+      "why": "Venir takes -go only in yo (vengo), and shifts e→ie in tú/él/ellos: vienes, viene, vienen."
+    }
+  ],
+  "mission": {
+    "title": "Weekend Itinerary in Toledo",
+    "prompt": "Write 5–6 sentences about a weekend trip to Toledo or another Spanish city: say where you are going and by what transport (ir a/al + en… / a pie), use at least 3 irregular-yo verbs (hago, salgo, traigo, vengo, veo, etc.), and include one 'saber' (fact/skill) and one 'conocer' (city or person with personal 'a').",
+    "criteria": [
+      "Accurately uses ir with destination (a/al) and transport (en… or a pie).",
+      "Includes at least three correct irregular-yo verbs (-go, -zco, or dar/ver).",
+      "Clearly distinguishes saber and conocer (including personal 'a' if referring to a person)."
+    ]
+  }
+}

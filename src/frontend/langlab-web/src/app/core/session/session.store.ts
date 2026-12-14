@@ -215,6 +215,13 @@ export const SessionStore = signalStore(
     updateUser(user: AuthenticatedUserDto): void {
       patchState(store, { user });
     },
+    patchUserUiLocale(uiLocale: string): void {
+      const current = store.user();
+      if (!current || current.uiLocale === uiLocale) {
+        return;
+      }
+      patchState(store, { user: { ...current, uiLocale } });
+    },
     clearSession(): void {
       patchState(store, {
         accessToken: null,
