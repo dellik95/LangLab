@@ -9,7 +9,8 @@ public sealed record CatalogCoursesQuery(
     string? LevelCode = null,
     int Page = ContentPaginationDefaults.DefaultPage,
     int PageSize = ContentPaginationDefaults.DefaultPageSize,
-    string? Program = null);
+    string? Program = null,
+    string? Locale = null);
 public sealed record PublicCourseCardDto(
     Guid Id,
     string Slug,

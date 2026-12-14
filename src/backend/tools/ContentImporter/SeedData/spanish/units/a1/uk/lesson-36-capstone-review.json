@@ -1,0 +1,818 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 28,
+  "xpReward": 100,
+  "objectives": [
+    "Систематизувати всю граматичну карту рівня CEFR A1: займенники (з vosotros), артиклі, рід, прикметники й часи теперішньої групи",
+    "Упевнено розрізняти ser / estar / hay / tener, зворотні дієслова, модальні конструкції та ir a + infinitivo",
+    "Безпомилково поєднувати gustar / doler, присвійні, вказівні займенники, прийменники й базові порівняння",
+    "Вільно розв’язувати 5 ключових життєвих сценаріїв в Іспанії: кафе, транспорт, житло, аптека й плани з друзями",
+    "Скласти підсумковий іспит CEFR A1 і виконати випускну місію в Сантьяго-де-Компостела"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Карта A1 (I): займенники, vosotros, артиклі, рід і прикметники",
+      "notes": [
+        "Вітаємо на фінішній прямій курсу A1 у Сантьяго-де-Компостела — точці завершення легендарного Шляху святого Якова! Цей блок збирає фундамент іменникової групи: особові займенники з обов’язковим піренейським «vosotros / vosotras» (ви, друзі в Іспанії) проти офіційного «ustedes».",
+        "Пам’ятай головне правило узгодження: артикль («el/la/los/las», «un/una/unos/unas») і прикметник завжди підлаштовуються під рід і число іменника («una plaza bonita», «unos pisos modernos»). Стережися класичних винятків: «el día», «el mapa», «el problema», «el paraguas» (чол. р.) та «la mano», «la foto», «la radio» (жін. р.).",
+        "І не плутай «muy» з «mucho»: «muy» стоїть перед прикметниками й прислівниками («muy cansado», «muy bien»), а «mucho/a/os/as» — з дієсловами («trabajo mucho») та іменниками («hace mucho calor», «muchas gracias»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тема A1",
+            "Форми",
+            "Опорний приклад"
+          ],
+          "rows": [
+            [
+              "Займенники",
+              "yo, tú, él/ella/usted, nosotros/as, vosotros/as, ellos/ellas/ustedes",
+              "Vosotros habláis muy bien español."
+            ],
+            [
+              "Визначені артиклі",
+              "el / la / los / las",
+              "el día, la mano, los pies, las calles"
+            ],
+            [
+              "Невизначені артиклі",
+              "un / una / unos / unas",
+              "un piso, una barra de pan, unos amigos"
+            ],
+            [
+              "Множина іменників",
+              "-s (після голосної), -es (після приголосної), -z → -ces",
+              "café → cafés; ciudad → ciudades; vez → veces"
+            ],
+            [
+              "Прикметники",
+              "після іменника, узгодження в роді й числі",
+              "un vino tinto, unas zapatillas blancas"
+            ],
+            [
+              "muy vs mucho",
+              "muy + прикм./присл.; mucho + дієсл./іменник",
+              "Estoy muy contento y camino mucho."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vosotros sois unos amigos increíbles.",
+          "Ви неймовірні друзі. (vosotros)",
+          "босо́трос сойс у́нос амі́ґос інкреі́блес",
+          "boˈsotɾos sojs ˈunos aˈmiɣos iŋkɾeˈiβles"
+        ],
+        [
+          "El día es muy bonito y hace mucho sol.",
+          "День дуже гарний, і дуже сонячно.",
+          "ель ді́а ес муй боні́то і а́θе му́чо соль",
+          "el ˈdia ez muj βoˈnito i ˈaθe ˈmutʃo sol"
+        ],
+        [
+          "En Santiago hay muchas plazas antiguas y calles estrechas.",
+          "У Сантьяго є багато старовинних площ і вузьких вулиць.",
+          "ен сантья́ґо ай му́час пла́θас анті́ґуас і ка́єс естре́час",
+          "en sanˈtjaɣo aj ˈmutʃas ˈplaθas anˈtiɣwas i ˈkaʝes esˈtɾetʃas"
+        ],
+        [
+          "Tengo un problema pequeño con la mano derecha.",
+          "У мене невеличка проблема з правою рукою.",
+          "те́нґо ун пробле́ма пекеньйо кон ла ма́но дере́ча",
+          "ˈteŋɡo um pɾoˈβlema peˈkeɲo kon la ˈmano ðeˈɾetʃa"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золоте правило іспанської Іспанії: vosotros vs ustedes",
+        "body": "В Іспанії до друзів, колег і сім’ї у множині завжди звертаються на «vosotros/as» (-áis, -éis, -ís: habláis, tenéis, vais, estáis). «Ustedes» бережемо лише для офіційних звертань!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Карта A1 (II): ser / estar / hay / tener, Presente, зворотні й модальні",
+      "notes": [
+        "Четвірка опорних дієслів тримає весь рівень A1: «ser» — хто/що, професія, походження, час, риси («Soy ucraniano, son las cinco»); «estar» — місце розташування, тимчасовий стан і смак їжі («La catedral está aquí, estoy cansado, está riquísimo»); «hay» — наявність нового/невизначеного («Hay un bar cerca»); «tener» — володіння, вік і відчуття («Tengo 28 años, tengo hambre/frío/fiebre»).",
+        "У теперішньому часі (Presente) ти володієш усіма типами дієслів: правильними (-ar/-er/-ir), із чергуванням голосних («querer → quiero», «poder → puedo», «pedir → pido»), із неправильним «yo» («hago, pongo, salgo, sé, conozco, traigo»), повністю неправильним «ir» («voy, vas, va, vamos, vais, van») та зворотними («me levanto, te duchas, se llama, nos acostamos, os ponéis»).",
+        "Для обов’язку, можливості й найближчих планів ти маєш ідеальний набір конструкцій A1 + інфінітив: «querer + inf.», «poder + inf.», «deber + inf.», «tener que + inf.» (особистий обов’язок), «hay que + inf.» (загальне правило) та «ir a + inf.» (плани на майбутнє)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція / Група",
+            "Модель / Ключові форми",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "ser vs estar vs hay",
+              "сутність / місце й стан / наявність",
+              "Santiago es precioso, está en Galicia y hay mucha historia."
+            ],
+            [
+              "Presente (-ar / -er / -ir)",
+              "hablo–habláis / como–coméis / vivo–vivís",
+              "Estudiamos español y vivimos en España."
+            ],
+            [
+              "Чергування (e→ie, o→ue, e→i)",
+              "quiero (queremos), puedo (podemos), pido (pedimos)",
+              "Quieren cenar aquí y piden una ración."
+            ],
+            [
+              "Неправильне «yo» та «saber / conocer»",
+              "hago, pongo, salgo, sé (уміння/факт), conozco (місце/людина)",
+              "Sé hablar español y conozco bien Madrid."
+            ],
+            [
+              "Зворотні дієслова",
+              "me / te / se / nos / os / se + дієслово",
+              "Me levanto a las ocho y me pongo la chaqueta."
+            ],
+            [
+              "Модальні й плани",
+              "tener que / hay que / poder / querer / ir a + inf.",
+              "Hay que reservar; mañana vamos a visitar la catedral."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Sé llegar a la estación y conozco un café muy bueno cerca.",
+          "Я знаю, як дістатися до вокзалу, і знаю дуже хорошу кав’ярню поруч.",
+          "се єґа́р а ла естаθ’йо́н і коно́θко ун кафе́ муй буе́но θе́рка",
+          "se ʝeˈɣaɾ a la estaˈθjon i koˈnoθko uŋ kaˈfe muj ˈβweno ˈθeɾka"
+        ],
+        [
+          "Hoy tengo que comprar billetes, pero mañana voy a descansar.",
+          "Сьогодні мені треба купити квитки, але завтра я збираюся відпочити.",
+          "ой те́нґо ке компра́р біє́тес пе́ро манья́на бой а десканса́р",
+          "oj ˈteŋɡo ke komˈpɾaɾ βiˈʝetes ˈpeɾo maˈɲana βoj a ðeskanˈsaɾ"
+        ],
+        [
+          "Para viajar en tren hay que llegar diez minutos antes.",
+          "Щоб подорожувати поїздом, потрібно прийти за десять хвилин до відправлення.",
+          "па́ра б’яха́р ен трен ай ке єґа́р д’єθ міну́тос а́нтес",
+          "ˈpaɾa βjaˈxaɾ en tɾen aj ke ʝeˈɣaɾ ðjeθ miˈnutos ˈantes"
+        ],
+        [
+          "¿A qué hora os levantáis los domingos?",
+          "О котрій годині ви встаєте щонеділі? (vosotros)",
+          "а ке о́ра ос лебанта́йс лос домі́нґос",
+          "a ke ˈoɾa oz leβanˈtajs loz ðoˈmiŋɡos"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевірка за 3 секунди: «saber» vs «conocer»",
+        "body": "Факт або вміння (+ інфінітив) → «saber» («Sé cocinar», «No sé dónde está»). Людина або місто/місце (знайомство) → «conocer» («Conozco Sevilla», «Conozco a Lucía»)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Карта A1 (III): gustar / doler, присвійні, вказівні, прийменники й порівняння",
+      "notes": [
+        "Усі дієслова моделі «gustar» («gustar, encantar, apetecer, doler, quedar, parecer») узгоджуються з ТИМ, що подобається/болить/пасує: однина або інфінітив → 3-тя ос. одн. («Me encanta viajar», «Me duele la espalda»); множина → 3-тя ос. мн. («Me gustan las tapas», «Me duelen los pies»). А «conmigo / contigo» та «a mí también / a mí tampoco» роблять твої реакції бездоганними!",
+        "Триступінчаста система вказівних займенників показує дистанцію: «este/a/os/as» (тут, біля мене), «ese/a/os/as» (там, біля тебе), «aquel/aquella/aquellos/aquellas» (он там, далеко від обох) + нейтральне «esto / eso / aquello». У присвійних не забувай про «vuestro/a/os/as» (ваш/ваша — для vosotros!).",
+        "Прийменники на рівні A1 мають чітку логіку: «a» (напрямок / час), «de» (походження / належність / міра), «en» (місце всередині / транспорт), «con / sin» (з / без), «desde... hasta» (від... до), «por» (причина / маршрут / частина доби: por la mañana) та «para» (мета / адресат / дедлайн: para estudiar, para ti, para mañana)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тема A1",
+            "Ключові форми",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "gustar / encantar / doler",
+              "me/te/le/nos/os/les + одн. / мн.",
+              "Nos encantan los pintxos; me duelen los pies."
+            ],
+            [
+              "Прийменникові займенники",
+              "a mí / a ti / conmigo / contigo / también / tampoco",
+              "¿Vienes conmigo? — ¡A mí también me gusta!"
+            ],
+            [
+              "Присвійні",
+              "mi, tu, su, nuestro/a, vuestro/a, su (+s)",
+              "Vuestro hotel está muy cerca de nuestra calle."
+            ],
+            [
+              "Вказівні",
+              "este / ese / aquel (+ a/os/as); esto",
+              "Quiero este queso y aquellas naranjas."
+            ],
+            [
+              "Прийменники",
+              "a, de, en, con, sin, desde... hasta, por, para",
+              "Trabajo desde las nueve hasta las cinco; estudio para viajar."
+            ],
+            [
+              "Порівняння A1",
+              "más/menos ... que; tan ... como; mejor / peor que",
+              "El tren es más cómodo y mejor que el autobús."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "A mí me encanta el Camino de Santiago. — ¡A mí también!",
+          "Я обожнюю Шлях святого Якова. — І я теж!",
+          "а мі ме енка́нта ель камі́но де сантья́ґо — а мі тамб’є́н",
+          "a mi me eŋˈkanta el kaˈmino ðe sanˈtjaɣo a mi tamˈbjen"
+        ],
+        [
+          "Vuestro piso es tan luminoso como el nuestro.",
+          "Ваша квартира така ж світла, як наша. (vosotros)",
+          "буе́стро пі́со ес тан луміно́со ко́мо ель нуе́стро",
+          "ˈbwestɾo ˈpiso es tan lumiˈnoso ˈkomo el ˈnwestɾo"
+        ],
+        [
+          "Estudio español para vivir en España y por amor a su cultura.",
+          "Я вчу іспанську, щоб жити в Іспанії, і через любов до її культури.",
+          "есту́дьйо еспаньо́ль па́ра бібі́р ен еспа́нья і пор амо́р а су культу́ра",
+          "esˈtuðjo espaˈɲol ˈpaɾa βiˈβiɾ en esˈpaɲa i poɾ aˈmoɾ a su kulˈtuɾa"
+        ],
+        [
+          "Este restaurante es mejor que aquel y menos caro.",
+          "Цей ресторан кращий за он той і менш дорогий.",
+          "е́сте рестаура́нте ес мехо́р ке аке́ль і ме́нос ка́ро",
+          "ˈeste restawˈɾante ez meˈxoɾ ke aˈkel i ˈmenos ˈkaɾo"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Швидкий чек: «A mí también» vs «A mí tampoco»",
+        "body": "Погоджуєшся з ствердженням («Me gusta el café») → «¡A mí también!» (І мені теж!). Погоджуєшся із запереченням («No me gusta el frío») → «¡A mí tampoco!» (І мені теж ні!)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Практичний набір мандрівника в Іспанії: 5 головних сценаріїв",
+      "notes": [
+        "Рівень CEFR A1 — це не теорія на папері, а реальна самостійність у щоденній Іспанії! Перевір себе за п’ятьма ключовими сценаріями, які ти вже впевнено проходиш від привітання до прощання.",
+        "У кожному сценарії пам’ятай головні риси живої іспанської Іспанії: привітання за місцевим годинником («Buenos días» до ~14:00), природне «¿Me pone...?» у барі, точний напрямок («todo recto, a la izquierda»), аптеку без паніки («¿Tiene algo para...?» та 112) і теплі фрази для друзів («¿Quedamos...?», «¡Vale!», «¡Invito yo!»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сценарій",
+            "Ключові фрази A1 в Іспанії",
+            "Головна навичка"
+          ],
+          "rows": [
+            [
+              "1. Кафе й ресторан",
+              "¿Tenéis menú del día? / ¿Me pone un cortado? / Soy alérgico/a a... / ¿Nos trae la cuenta?",
+              "Замовлення, дієта, оплата"
+            ],
+            [
+              "2. Місто й транспорт",
+              "Perdón, ¿dónde está el metro? / Todo recto y a la derecha / Un billete de ida y vuelta",
+              "Орієнтація та квитки"
+            ],
+            [
+              "3. Готель і квартира",
+              "Tengo una reserva / ¿El desayuno está incluido? / El piso tiene dos habitaciones y balcón",
+              "Поселення й опис житла"
+            ],
+            [
+              "4. Аптека й здоров’я",
+              "Me duele la garganta / Tengo fiebre / ¿Tiene algo para la tos sin receta? / 112",
+              "Симптоми та ліки"
+            ],
+            [
+              "5. Плани й етикет",
+              "¿Qué vais a hacer? / ¿Quedamos? / Lo siento, es que... / ¡Qué bien! / Pagamos a medias",
+              "Дружнє спілкування в Іспанії"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdón, ¿sabe dónde está la estación de tren? — Todo recto y a la izquierda.",
+          "Перепрошую, Ви знаєте, де залізничний вокзал? — Прямо й ліворуч.",
+          "пердо́н са́бе до́нде еста́ ла естаθ’йо́н де трен — то́до ре́кто і а ла іθк’є́рда",
+          "peɾˈðon ˈsaβe ˈdonde esˈta la estaˈθjon de tɾen ˈtoðo ˈrekto i a la iθˈkjeɾða"
+        ],
+        [
+          "Tengo una reserva a nombre de Dmytro para tres noches.",
+          "У мене бронювання на ім’я Дмитра на три ночі.",
+          "те́нґо у́на ресе́рба а но́мбре де дмі́тро па́ра трес но́чес",
+          "ˈteŋɡo ˈuna reˈseɾβa a ˈnombɾe ðe ðˈmitɾo ˈpaɾa tɾez ˈnotʃes"
+        ],
+        [
+          "Me duelen los pies, necesito una farmacia cerca de aquí.",
+          "У мене болять стопи, мені потрібна аптека неподалік.",
+          "ме дуе́лен лос п’єс неθесі́то у́на фарма́θья θе́рка де акі́",
+          "me ˈðwelen los pjes neθeˈsito ˈuna faɾˈmaθja ˈθeɾka ðe aˈki"
+        ],
+        [
+          "¡Enhorabuena! Ahora puedes comunicarte en español en toda España.",
+          "Вітаємо! Тепер ти можеш спілкуватися іспанською по всій Іспанії.",
+          "енорабуе́на ао́ра пуе́дес комуніка́рте ен еспаньо́ль ен то́да еспа́нья",
+          "enoɾaˈβwena aˈoɾa ˈpweðes komuniˈkaɾte en espaˈɲol en ˈtoða esˈpaɲa"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "¡Enhorabuena! Ти на площі Обрадойро!",
+        "body": "«¡Enhorabuena!» — найщиріше іспанське «Вітаю з досягненням!» (на відміну від «¡Felicidades!» на день народження). Ти пройшов усі 36 уроків курсу A1 — і готовий до реального спілкування в Іспанії та рівня A2!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Упевнене спілкування та орієнтація в іспанських містах на рівні A1",
+        "altText": "Ілюстрація прогулянки та орієнтації в іспанському місті"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Випускний діалог: святкування в Сантьяго-де-Компостела",
+      "notes": [
+        "Прочитай підсумковий діалог Софії, Матео й Дмитра біля собору в Сантьяго-де-Компостела — у ньому поєднано всю граматику й живу лексику курсу A1!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Madre mía, por fin estamos en Santiago de Compostela! ¿Cómo estáis, chicos?",
+          "translation": "Ой лишенько, ми нарешті в Сантьяго-де-Компостела! Як ви, друзі?",
+          "note": "estar (місце/стан) + vosotros (estáis)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Muy contento, pero me duelen mucho los pies después de caminar tanto!",
+          "translation": "Дуже задоволений, але в мене страшенно болять стопи після такої прогулянки!",
+          "note": "estar contento + me duelen los pies (мн. + артикль)."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "¡A mí también! Hay una farmacia cerca de nuestro hotel para comprar tiritas, ¿vale?",
+          "translation": "І в мене теж! Поруч із нашим готелем є аптека, щоб купити пластирі, гаразд?",
+          "note": "¡A mí también! + hay + para + inf. + ¡vale!"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Claro! Oye, hoy hace un poco de fresco y está nublado. Me pongo la chaqueta.",
+          "translation": "Звісно! Слухайте, сьогодні трохи прохолодно й хмарно. Я вдягаю куртку.",
+          "note": "hace fresco + está nublado + ponerse."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Mirad, conozco un bar muy bonito en esa calle. ¿Os apetece tomar unas tapas para celebrar?",
+          "translation": "Дивіться, я знаю дуже гарний бар на тій вулиці. Вам хочеться з’їсти тапас, щоб відсвяткувати?",
+          "note": "conocer (місце) + ese/esa + ¿Os apetece...?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "¡Qué buena idea! Creo que la comida gallega es tan buena como la de San Sebastián.",
+          "translation": "Яка чудова ідея! Думаю, галісійська кухня така ж смачна, як у Сан-Себастьяні.",
+          "note": "Creo que + tan... como."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas tardes! ¿Qué os pongo de beber? Hoy tenemos pulpo y tortilla riquísimos.",
+          "translation": "Доброго дня! Що вам принести випити? Сьогодні маємо неймовірно смачних восьминога й тортилью.",
+          "note": "¿Qué os pongo? (vosotros) + riquísimos."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Para mí un vino blanco, dos cañas para ellos y dos raciones para compartir, por favor.",
+          "translation": "Мені біле вино, два маленькі пива для них і дві великі порції на всіх, будь ласка.",
+          "note": "Para mí + cañas + raciones para compartir."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Hoy invito yo y mañana vamos a volver a Madrid en tren! ¡Enhorabuena, equipo!",
+          "translation": "Сьогодні пригощаю я, а завтра ми повернемося в Мадрид поїздом! Вітаю, командо!",
+          "note": "¡Invito yo! + ir a + inf. + ¡Enhorabuena!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "vosotros / vosotras",
+      "ser / estar / hay",
+      "tener que + inf.",
+      "hay que + inf.",
+      "ir a + infinitivo",
+      "me gusta / me encanta",
+      "me duele / me duelen",
+      "este / ese / aquel",
+      "vuestro / vuestra",
+      "por / para",
+      "más ... que / mejor que",
+      "¿Me pone...?",
+      "¿Dónde está...?",
+      "¿Tiene algo para...?",
+      "¿Quedamos...?",
+      "¡Vale! / ¡Enhorabuena!"
+    ],
+    "gaps": [
+      {
+        "prompt": "В Іспанії до кількох друзів питаємо про походження: ¿De dónde ___ vosotros?",
+        "solution": "sois",
+        "hint": "Форма vosotros від дієслова ser.",
+        "explanation": "Походження передає «ser»; форма для vosotros — «sois»."
+      },
+      {
+        "prompt": "Де розташований собор? ¿Dónde ___ la catedral?",
+        "solution": "está",
+        "accepted": [
+          "esta"
+        ],
+        "hint": "Місце розташування конкретного об’єкта → estar.",
+        "explanation": "Розташування конкретних місць завжди передає «estar» (не *es і не *hay)."
+      },
+      {
+        "prompt": "Неподалік готелю є аптека: Cerca del hotel ___ una farmacia.",
+        "solution": "hay",
+        "hint": "Наявність невизначеного об’єкта (una farmacia).",
+        "explanation": "З невизначеним артиклем «una» для наявності завжди вживаємо «hay»."
+      },
+      {
+        "prompt": "Я вмію трохи говорити іспанською: ___ hablar un poco de español.",
+        "solution": "Sé",
+        "accepted": [
+          "Se"
+        ],
+        "hint": "Форма yo від saber (із тильдою на é).",
+        "explanation": "Перед інфінітивом (уміння) вживаємо «saber» → «Sé hablar»."
+      },
+      {
+        "prompt": "Завтра ми поїдемо в Мадрид поїздом: Mañana vamos ___ ir a Madrid en tren.",
+        "solution": "a",
+        "hint": "Обов’язковий прийменник у конструкції «ir + ___ + inf.».",
+        "explanation": "Близьке майбутнє завжди має формулу «ir + a + інфінітив»."
+      },
+      {
+        "prompt": "У мене болять ноги після прогулянки: Me ___ las piernas.",
+        "solution": "duelen",
+        "hint": "Множина від doler (o→ue).",
+        "explanation": "«Las piernas» у множині → «Me duelen las piernas»."
+      },
+      {
+        "prompt": "Погоджуємося із запереченням («No me gusta el frío»): ¡A mí ___!",
+        "solution": "tampoco",
+        "hint": "Заперечна пара до también.",
+        "explanation": "На заперечне речення відповідаємо «A mí tampoco» (не *también!)."
+      },
+      {
+        "prompt": "Я вчу іспанську, щоб працювати в Іспанії (мета): Estudio español ___ trabajar en España.",
+        "solution": "para",
+        "hint": "Прийменник мети перед інфінітивом.",
+        "explanation": "Мету перед інфінітивом завжди передає «para»."
+      },
+      {
+        "prompt": "Ваша квартира (vosotros) дуже світла: ___ piso es muy luminoso.",
+        "solution": "Vuestro",
+        "hint": "Присвійний займенник для vosotros, чол. одн.",
+        "explanation": "«El piso» чоловічого роду, тому для vosotros вживаємо «vuestro piso»."
+      },
+      {
+        "prompt": "Поїзд кращий за автобус (неправильне порівняння): El tren es ___ que el autobús.",
+        "solution": "mejor",
+        "hint": "Неправильна форма від bueno.",
+        "explanation": "Завжди кажемо «mejor que» (ніколи не *más bueno que!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Де залізничний вокзал?",
+        "solution": "¿Dónde está la estación de tren?",
+        "accepted": [
+          "Donde esta la estacion de tren"
+        ],
+        "hint": "Конкретне місце → está.",
+        "explanation": "Місце розташування конкретного об’єкта вимагає «estar»."
+      },
+      {
+        "prompt": "У центрі є багато хороших ресторанів.",
+        "solution": "En el centro hay muchos restaurantes buenos.",
+        "accepted": [
+          "Hay muchos buenos restaurantes en el centro.",
+          "En el centro hay muchos buenos restaurantes."
+        ],
+        "hint": "Наявність → hay + muchos.",
+        "explanation": "«Hay» вводить наявність без визначеного артикля."
+      },
+      {
+        "prompt": "Я знаю Мадрид і вмію говорити іспанською.",
+        "solution": "Conozco Madrid y sé hablar español.",
+        "accepted": [
+          "Conozco Madrid y se hablar espanol"
+        ],
+        "hint": "Місто → conozco; вміння → sé.",
+        "explanation": "Ідеальний контраст «conocer» (знати місто) та «saber» (уміти)."
+      },
+      {
+        "prompt": "Мені треба купити квиток на поїзд.",
+        "solution": "Tengo que comprar un billete de tren.",
+        "accepted": [
+          "Tengo que comprar un billete de tren"
+        ],
+        "hint": "Особистий обов’язок → tener que + inf.",
+        "explanation": "«Tener que + інфінітив» передає особисту необхідність."
+      },
+      {
+        "prompt": "У неділю ми збираємося відвідати музей.",
+        "solution": "El domingo vamos a visitar un museo.",
+        "accepted": [
+          "El domingo vamos a visitar el museo."
+        ],
+        "hint": "День тижня з «el» + vamos a + inf.",
+        "explanation": "З днями тижня не ставимо «en», а плани будуємо через «ir a + inf.»."
+      },
+      {
+        "prompt": "У мене болить горло і є температура.",
+        "solution": "Me duele la garganta y tengo fiebre.",
+        "accepted": [
+          "Me duele la garganta y tengo fiebre"
+        ],
+        "hint": "«Me duele» + артикль «la» + «tengo fiebre».",
+        "explanation": "Поєднуємо модель «doler» (з артиклем!) та симптом із «tener»."
+      },
+      {
+        "prompt": "Принесете нам рахунок, будь ласка?",
+        "solution": "¿Nos trae la cuenta, por favor?",
+        "accepted": [
+          "Nos trae la cuenta por favor"
+        ],
+        "hint": "Ввічливе прохання в ресторані.",
+        "explanation": "Незамінна фраза для завершення обіду чи вечері в Іспанії."
+      },
+      {
+        "prompt": "Що ви плануєте робити? (vosotros)",
+        "solution": "¿Qué vais a hacer?",
+        "accepted": [
+          "Que vais a hacer"
+        ],
+        "hint": "Форма vosotros від ir → vais.",
+        "explanation": "«¿Qué vais a hacer?» — живе піренейське питання до друзів."
+      },
+      {
+        "prompt": "Цей готель кращий за той.",
+        "solution": "Este hotel es mejor que ese.",
+        "accepted": [
+          "Este hotel es mejor que aquel."
+        ],
+        "hint": "Вказівний займенник + mejor que.",
+        "explanation": "Правильне порівняння без *más bueno."
+      },
+      {
+        "prompt": "Сьогодні пригощаю я! До зустрічі!",
+        "solution": "¡Hoy invito yo! ¡Hasta luego!",
+        "accepted": [
+          "Hoy invito yo, hasta luego"
+        ],
+        "hint": "Іспанська гостинність + щоденне прощання.",
+        "explanation": "Фраза справжнього випускника A1 в Іспанії!"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматичний компас A1",
+      "items": [
+        {
+          "term": "ser / estar / hay / tener",
+          "meaning": "сутність / місце й стан / наявність / володіння й відчуття"
+        },
+        {
+          "term": "vosotros: -áis / -éis / -ís (sois, estáis, tenéis, vais)",
+          "meaning": "дружня множина «ви» в Іспанії"
+        },
+        {
+          "term": "saber (факт/уміння) vs conocer (людина/місце)",
+          "meaning": "знати / уміти vs бути знайомим із"
+        },
+        {
+          "term": "tener que / hay que / ir a + inf.",
+          "meaning": "мусити / треба (загалом) / збиратися щось зробити"
+        },
+        {
+          "term": "me gusta(n) / me duele(n) + артикль",
+          "meaning": "мені подобається / болить (без mi!)"
+        },
+        {
+          "term": "este / ese / aquel + vuestro/a",
+          "meaning": "цей / той / он той + ваш (vosotros)"
+        },
+        {
+          "term": "por (причина/час доби) vs para (мета/адресат)",
+          "meaning": "через, уранці vs щоб, для"
+        },
+        {
+          "term": "más/menos ... que / tan ... como / mejor / peor",
+          "meaning": "базові порівняння A1"
+        }
+      ]
+    },
+    {
+      "title": "Виживання в Іспанії: золоті фрази",
+      "items": [
+        {
+          "term": "¡Buenos días / Buenas tardes / Hasta luego!",
+          "meaning": "Привітання за іспанським часом і прощання"
+        },
+        {
+          "term": "¿Me pone...? / Para mí... / ¿Nos trae la cuenta?",
+          "meaning": "Замовлення й рахунок у кафе/ресторані"
+        },
+        {
+          "term": "Perdón, ¿dónde está...? / Todo recto y a la derecha",
+          "meaning": "Орієнтація в місті"
+        },
+        {
+          "term": "Tengo una reserva / ¿Cuánto es todo? / Con tarjeta",
+          "meaning": "Готель, покупки та оплата"
+        },
+        {
+          "term": "Me duele... / ¿Tiene algo para... sin receta? / 112",
+          "meaning": "Здоров’я, аптека та екстрений номер"
+        },
+        {
+          "term": "¿Quedamos? / ¿Os apetece...? / Lo siento, es que...",
+          "meaning": "Запрошення, плани та ввічлива відмова"
+        },
+        {
+          "term": "¡Vale! / ¡Claro! / ¡Qué bien! / ¡Invito yo!",
+          "meaning": "Живі реакції та іспанський етикет"
+        },
+        {
+          "term": "¡Enhorabuena!",
+          "meaning": "Вітаю з досягненням!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "1. Обери правильну форму для звертання до двох друзів в Іспанії (vosotros):",
+      "options": [
+        "¿Dónde vivís y qué hacéis?",
+        "¿Dónde viven y qué hacen?",
+        "¿Dónde vives y qué haces?",
+        "¿Dónde vivimos y qué hacemos?"
+      ],
+      "answer": 0,
+      "why": "В Іспанії для друзів у множині вживається vosotros: «vivís» і «hacéis»."
+    },
+    {
+      "prompt": "2. Заповни пропуски правильно: «Santiago ___ en Galicia y ___ una catedral famosa».",
+      "options": [
+        "es / está",
+        "está / hay",
+        "hay / está",
+        "es / hay"
+      ],
+      "answer": 1,
+      "why": "Географічне розташування міста → «está»; наявність невизначеного об’єкта («una catedral») → «hay»."
+    },
+    {
+      "prompt": "3. Яке речення ПРАВИЛЬНО вживає «muy» і «mucho»?",
+      "options": [
+        "Hace muy calor y estoy mucho cansado.",
+        "Hace mucho calor y estoy muy cansado.",
+        "Hace mucho calor y estoy mucho cansado.",
+        "Hace muy calor y estoy muy cansado."
+      ],
+      "answer": 1,
+      "why": "«Calor» — іменник (→ mucho calor), а «cansado» — прикметник (→ muy cansado)."
+    },
+    {
+      "prompt": "4. Обери правильну пару «saber / conocer»: «___ hablar español, pero no ___ Sevilla».",
+      "options": [
+        "Conozco / sé",
+        "Sé / conozco",
+        "Sé / sé",
+        "Conozco / conozco"
+      ],
+      "answer": 1,
+      "why": "Уміння (+ інфінітив) → «sé hablar»; знайомство з містом → «conozco Sevilla»."
+    },
+    {
+      "prompt": "5. Як правильно сказати «У мене болять очі й болить спина»?",
+      "options": [
+        "Me duele mis ojos y me duele mi espalda.",
+        "Me duelen los ojos y me duele la espalda.",
+        "Me duele los ojos y me duelen la espalda.",
+        "Yo duelen los ojos y la espalda."
+      ],
+      "answer": 1,
+      "why": "«Los ojos» (мн.) → duelen; «la espalda» (одн.) → duele; і завжди визначений артикль, без присвійних!"
+    },
+    {
+      "prompt": "6. Твій друг каже: «No me gusta el café solo». Ти теж його не любиш. Як відповіси?",
+      "options": [
+        "¡A mí también!",
+        "¡A mí tampoco!",
+        "¡A mí sí!",
+        "¡Yo también!"
+      ],
+      "answer": 1,
+      "why": "Згода із запереченням — завжди «A mí tampoco»."
+    },
+    {
+      "prompt": "7. Обери правильний варіант із «por / para»: «Estudio español ___ viajar y trabajo ___ la mañana».",
+      "options": [
+        "por / para",
+        "para / por",
+        "por / por",
+        "para / para"
+      ],
+      "answer": 1,
+      "why": "Мета перед інфінітивом → «para viajar»; частина доби → «por la mañana»."
+    },
+    {
+      "prompt": "8. Яка фраза передає безособове загальне правило («У музеї треба говорити тихо»)?",
+      "options": [
+        "Tengo que hablar bajo en el museo.",
+        "Hay que hablar bajo en el museo.",
+        "Voy a hablar bajo en el museo.",
+        "Soy hablar bajo en el museo."
+      ],
+      "answer": 1,
+      "why": "«Hay que + інфінітив» виражає загальне правило для всіх, а «tener que» — особистий обов’язок."
+    },
+    {
+      "prompt": "9. У барі в Іспанії ти замовляєш еспресо з краплею молока та багет у пекарні. Що це?",
+      "options": [
+        "un café solo y una carta",
+        "un café cortado y una barra de pan",
+        "una caña y un probador",
+        "un jarabe y una cuenta"
+      ],
+      "answer": 1,
+      "why": "«Un café cortado» — еспресо з краплею молока; «una barra de pan» — багет."
+    },
+    {
+      "prompt": "10. Обери правильне порівняння:",
+      "options": [
+        "El tren es más bueno que el autobús y tan rápido que el coche.",
+        "El tren es mejor que el autobús y tan rápido como el coche.",
+        "El tren es mejor como el autobús y más rápido como el coche.",
+        "El tren es bueno que el autobús."
+      ],
+      "answer": 1,
+      "why": "Неправильна форма — «mejor que», а порівняння рівності — «tan + прикметник + como»."
+    },
+    {
+      "prompt": "11. Як ввічливо відмовити другові на запрошення «¿Quedamos esta noche?»?",
+      "options": [
+        "No quiero nada más.",
+        "Lo siento, no puedo. Es que tengo que trabajar mañana.",
+        "¿Quién es el último?",
+        "Me queda un poco grande."
+      ],
+      "answer": 1,
+      "why": "«Lo siento, no puedo. Es que...» — найтепліша й найприродніша відмова в Іспанії."
+    },
+    {
+      "prompt": "12. Які три факти про культуру Іспанії ПРАВДИВІ?",
+      "options": [
+        "Обід о 12:00, номер 911, подарунки лише 1 січня",
+        "Головний обід близько 14:00, екстрений номер 112, традиція la sobremesa",
+        "Чайові 20% обов’язкові, у барах завжди говорять usted, сік називається jugo",
+        "Усі магазини працюють цілодобово, а «el puente» — це вид сніданку"
+      ],
+      "answer": 1,
+      "why": "В Іспанії обідають близько 14:00, єдиний екстрений номер — 112, а «la sobremesa» — улюблена традиція спілкування після їжі!"
+    }
+  ],
+  "mission": {
+    "title": "Випускна місія CEFR A1: один день у Сантьяго-де-Компостела",
+    "prompt": "Напиши зв’язну історію або серію з 5 коротких мікросцен свого дня в Сантьяго-де-Компостела (8–10 речень загалом): (1) представ себе й друзів, (2) спитай дорогу або транспорт до центру, (3) замов їжу й напій у барі/ресторані (згадавши вподобання чи дієту), (4) поясни легкий симптом в аптеці («me duele...» або «tengo...»), (5) запропонуй план на вихідні через «ir a + inf.» із думкою та порівнянням!",
+    "criteria": [
+      "Охоплено всі 5 сценаріїв (знайомство, орієнтація/транспорт, кафе/ресторан, аптека, плани й порівняння).",
+      "Грамотно розрізнено ser / estar / hay / tener, узгоджено рід і число та вжито щонайменше одну форму vosotros.",
+      "Правильно використано «me duele / me duelen» (з артиклем!), «ir a + infinitivo» та порівняння (más/menos... que, tan... como або mejor/peor que).",
+      "Природно вплетено живу іспанську лексику й реакції Іспанії (¡Vale!, ¿Me pone...?, ¡Qué bien!, ¡Invito yo! тощо)."
+    ]
+  }
+}

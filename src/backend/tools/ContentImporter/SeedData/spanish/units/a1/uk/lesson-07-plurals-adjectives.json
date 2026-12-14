@@ -1,0 +1,644 @@
+{
+  "place": "Segovia, España",
+  "heroImage": "/images/cities/segovia.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 65,
+  "objectives": [
+    "Утворювати множину всіх іспанських іменників (-s, -es, -z → -ces і незмінні слова на -s)",
+    "Узгоджувати прикметники 4-х форм (-o/-a/-os/-as), 2-х форм (-e/приголосний) та на -or/-ón за родом і числом",
+    "Ставити прикметники на правильне місце після іменника та вживати короткі форми buen, mal, gran перед іменником",
+    "Описувати предмети, житло й людей за допомогою базових кольорів і повсякденних прикметників"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Множина іменників: 4 прості правила",
+      "notes": [
+        "Утворити множину в іспанській значно простіше, ніж в українській! Головне — подивитися на останню літеру слова. Якщо іменник закінчується на голосну (a, e, i, o, u), просто додай «-s»: «el coche → los coches», «el piso → los pisos», «la casa → las casas».",
+        "Якщо слово закінчується на приголосну (r, l, n, d, s із наголосом на останній склад), додай «-es»: «el ordenador → los ordenadores», «la ciudad → las ciudades», «el móvil → los móviles». Зверни увагу на «-z»: перед «e» літера «z» змінюється на «c» → «-ces»: «el lápiz → los lápices», «la luz → las luces»!",
+        "Четверте правило-сюрприз: слова, які вже закінчуються на ненаголошене «-s» (наприклад, дні тижня «el lunes», «el martes», або «el paraguas» — парасолька), у множині НЕ змінюються — змінюється лише артикль: «el lunes → los lunes»! А ще слово «las gafas» (окуляри в Іспанії) завжди у множині. І не забудь: якщо в однині була тильда на останньому «-n» чи «-s» («la estación», «el autobús»), у множині вона зникає: «las estaciones», «los autobuses»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Закінчення в однині",
+            "Правило множини",
+            "Однина → Множина"
+          ],
+          "rows": [
+            [
+              "Голосна (-a, -e, -o…)",
+              "+ s",
+              "el coche → los coches; la mesa → las mesas"
+            ],
+            [
+              "Приголосна (-r, -l, -d, -n)",
+              "+ es",
+              "el ordenador → los ordenadores; la ciudad → las ciudades"
+            ],
+            [
+              "Закінчення на -z",
+              "-z → -ces",
+              "el lápiz → los lápices; la luz → las luces"
+            ],
+            [
+              "Ненаголошене -s",
+              "не змінюється!",
+              "el lunes → los lunes; el paraguas → los paraguas"
+            ],
+            [
+              "Наголошене -ón / -és",
+              "+ es (тильда зникає)",
+              "la estación → las estaciones; el autobús → los autobuses"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Los pisos en Segovia son bonitos.",
+          "Квартири в Сеговії гарні.",
+          "лос пі́сос ен сеґо́бія сон боні́тос",
+          "los ˈpisos en seˈɣoβja som boˈnitos"
+        ],
+        [
+          "Los lápices son amarillos.",
+          "Олівці жовті.",
+          "лос ла́пісес сон амарі́льйос",
+          "loz ˈlapiθes son amaˈɾiʎos"
+        ],
+        [
+          "Las ciudades de España son interesantes.",
+          "Міста Іспанії цікаві.",
+          "лас сіуда́дес де еспа́нья сон інтереса́нтес",
+          "las θjuˈðaðez ðe esˈpaɲa son inteɾeˈsantes"
+        ],
+        [
+          "Las gafas son negras.",
+          "Окуляри чорні.",
+          "лас ґа́фас сон не́ґрас",
+          "laz ˈɣafas son ˈneɣɾas"
+        ],
+        [
+          "Los lunes son largos.",
+          "Понеділки довгі.",
+          "лос лу́нес сон ла́рґос",
+          "loz ˈlunes son ˈlaɾɣos"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Чому «lápiz → lápices», а «estación → estaciones»?",
+        "body": "В іспанській орфографії «z» ніколи не пишеться перед «e» чи «i», тому «z» автоматично стає «c» («lápices, luces, veces»). А в «estaciones» наголос лишається на передостанньому складі (стандартне правило для слів на -s), тому тильда більше не потрібна!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Затишна квартира в Сеговії — тренуємо множину та описові прикметники",
+        "altText": "Ілюстрація іспанської квартири для опису предметів"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Узгодження прикметників: 4 форми, 2 форми та -or/-ón",
+      "notes": [
+        "Як і в українській, іспанські прикметники завжди узгоджуються з іменником у роді й числі! Найбільша група — прикметники на «-o», які мають 4 форми: «rojo / roja / rojos / rojas» (червоний/а/і), «nuevo / nueva / nuevos / nuevas» (новий/а/і), «bonito, caro, barato, pequeño, blanco, negro, amarillo».",
+        "Друга велика група — прикметники на «-e» або на приголосний («grande, verde, interesante, azul, fácil, difícil, gris, marrón, joven»). Вони мають лише 2 форми (однина і множина) і НЕ змінюються за родом! Кажемо і «un piso grande», і «una casa grande»; і «un coche azul», і «una mochila azul» (множина: «azules, fáciles, grises, marrones»).",
+        "Важливий виняток серед слів на приголосний: прикметники на «-or, -ón, -án» (наприклад, «trabajador» — працьовитий, «hablador» — балакучий) ДОДАЮТЬ «-a» в жіночому роді: «un amigo trabajador → una amiga trabajadora», «unas amigas trabajadoras»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип прикметника",
+            "Чол. одн. / Жін. одн.",
+            "Чол. мн. / Жін. мн.",
+            "Приклади"
+          ],
+          "rows": [
+            [
+              "4 форми (-o)",
+              "rojo / roja",
+              "rojos / rojas",
+              "nuevo, viejo, bonito, pequeño, caro, barato, blanco, negro"
+            ],
+            [
+              "2 форми (-e)",
+              "grande / grande",
+              "grandes / grandes",
+              "grande, verde, interesante, inteligente, amable"
+            ],
+            [
+              "2 форми (пригол.)",
+              "azul / azul",
+              "azules / azules",
+              "azul, fácil, difícil, gris, marrón, joven (jóvenes)"
+            ],
+            [
+              "4 форми (-or / -ón)",
+              "trabajador / trabajadora",
+              "trabajadores / trabajadoras",
+              "trabajador/a, hablador/a, encantador/a"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La casa es blanca y grande.",
+          "Будинок білий і великий.",
+          "ла ка́са ес бла́нка і ґра́нде",
+          "la ˈkasa ez ˈβlaŋka j ˈɣɾande"
+        ],
+        [
+          "El ejercicio es fácil.",
+          "Вправа легка.",
+          "ель ехерсі́сіо ес фа́сіль",
+          "el exeɾˈθiθjo es ˈfaθil"
+        ],
+        [
+          "Las mochilas son azules.",
+          "Рюкзаки сині.",
+          "лас мочі́лас сон асу́лес",
+          "laz moˈtʃilas son aˈθules"
+        ],
+        [
+          "Elena es muy trabajadora.",
+          "Олена дуже працьовита.",
+          "еле́на ес муй трабахадо́ра",
+          "eˈlena ez muj tɾaβaxaˈðoɾa"
+        ],
+        [
+          "Los coches son caros.",
+          "Автомобілі дорогі.",
+          "лос ко́чес сон ка́рос",
+          "los ˈkotʃes soŋ ˈkaɾos"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не вигадуй *granda чи *azula!",
+        "body": "В українській кожен прикметник змінюється за родом («великий / велика», «синій / синя»), тому україномовні часто помилково кажуть *una casa granda або *una mesa azula. Запам’ятай: «grande, verde, interesante, azul, fácil, difícil, gris» НЕ мають закінчення -a!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Де стоїть прикметник? Порядок слів і короткі форми buen, mal, gran",
+      "notes": [
+        "Головна відмінність від української та англійської: в іспанській описові прикметники (колір, розмір, форма, якість) зазвичай стоять ПІСЛЯ іменника! Замість «червоне авто» іспанець каже «авто червоне» — «un coche rojo»; замість «нова квартира» — «un piso nuevo»; замість «цікава книга» — «un libro interesante».",
+        "Але кілька найпоширеніших оцінних прикметників часто стоять ПЕРЕД іменником і при цьому скорочуються (це називається апокопа): «bueno → buen» та «malo → mal» ПЕРЕД іменником ЧОЛОВІЧОГО роду однини («un buen amigo», «un mal día», але «una buena amiga», «un amigo bueno»!).",
+        "Особливий випадок — «grande → gran»: він скорочується перед іменником ОДНИНИ БУДЬ-ЯКОГО роду (і чоловічого, і жіночого!), причому змінює відтінок значення: «una ciudad grande» = велике (за площею) місто, а «una gran ciudad» = видатне, чудове місто! Так само «un gran amigo» = чудовий друг."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Позиція / Форма",
+            "Іспанською",
+            "Переклад і нюанс"
+          ],
+          "rows": [
+            [
+              "Стандартно ПІСЛЯ іменника",
+              "un coche rojo / un piso nuevo",
+              "червоне авто / нова квартира"
+            ],
+            [
+              "bueno → buen (перед чол. одн.)",
+              "un buen día / un buen piso",
+              "гарний день / гарна квартира"
+            ],
+            [
+              "malo → mal (перед чол. одн.)",
+              "un mal problema / un mal café",
+              "погана проблема / погана кава"
+            ],
+            [
+              "buena / mala (перед жін. одн.)",
+              "una buena amiga / una mala foto",
+              "жіночий рід НЕ скорочується!"
+            ],
+            [
+              "grande → gran (перед БУДЬ-ЯКОЮ одн.)",
+              "un gran amigo / una gran ciudad",
+              "чудовий друг / видатне місто"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Es un coche rojo y rápido.",
+          "Це червоне й швидке авто.",
+          "ес ун ко́че ро́хо і ра́підо",
+          "es uŋ ˈkotʃe ˈroxo j ˈrapiðo"
+        ],
+        [
+          "Hoy es un buen día.",
+          "Сьогодні гарний день.",
+          "ой ес ун буе́н ді́я",
+          "oj es um bwen ˈdia"
+        ],
+        [
+          "Segovia es una gran ciudad.",
+          "Сеговія — чудове/видатне місто.",
+          "сеґо́бія ес у́на ґран сіуда́д",
+          "seˈɣoβja es ˈuna ɣɾan θjuˈðað"
+        ],
+        [
+          "Es un piso pequeño pero barato.",
+          "Це маленька, але недорога квартира.",
+          "ес ун пі́со пекеньйо пе́ро бара́то",
+          "es um ˈpiso peˈkeɲo ˈpeɾo βaˈɾato"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Швидкий тест для «buen / mal / gran»",
+        "body": "Перед іменником: «buen» і «mal» — тільки з чоловічим родом однини («un buen libro», але «una buena casa»). А «gran» працює і з чоловічим, і з жіночим родом однини («un gran amigo», «una gran idea»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: оглядаємо квартиру в Сеговії",
+      "notes": [
+        "Прочитай розмову друзів про нову квартиру в Сеговії. Зверни увагу на порядок «іменник + прикметник», множину («las ventanas, los lápices, las luces») та короткі форми «buen» і «gran»."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nadia",
+          "target": "¡Hola, Javier! ¡Qué piso tan bonito! Es un gran piso.",
+          "translation": "Привіт, Хав’єре! Яка гарна квартира! Це чудова квартира.",
+          "note": "«un gran piso» — чудова квартира (gran перед одниною)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Gracias, Nadia! Es un piso pequeño, pero es nuevo y barato.",
+          "translation": "Дякую, Надіє! Квартира маленька, але нова й недорога.",
+          "note": "Усі прикметники узгоджені з «piso» (чол. одн.)."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "Las ventanas son grandes y las paredes son blancas.",
+          "translation": "Вікна великі, а стіни білі.",
+          "note": "«grandes» (2 форми), «blancas» (4 форми, жін. мн.)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, y las luces del salón son modernas.",
+          "translation": "Так, і світильники у вітальні сучасні.",
+          "note": "«la luz → las luces» (-z → -ces) + «del salón»."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "La mesa verde es muy original. ¿Y esas gafas azules?",
+          "translation": "Зелений стіл дуже оригінальний. А ті сині окуляри?",
+          "note": "«la mesa verde» (після іменника); «las gafas azules»."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Son de mi amiga Laura. Ella es una buena amiga y es muy trabajadora.",
+          "translation": "Вони моєї подруги Лаури. Вона хороша подруга і дуже працьовита.",
+          "note": "«una buena amiga» (жін. р. не скорочується); «trabajadora» (-or → -ora)."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "Segovia es una ciudad vieja pero muy interesante.",
+          "translation": "Сеговія — старе, але дуже цікаве місто.",
+          "note": "«ciudad» (жін. р.) → «vieja», «interesante»."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Totalmente! Hoy es un buen día para un café. ¿Vale?",
+          "translation": "Цілком! Сьогодні гарний день для кави. Гаразд?",
+          "note": "«un buen día» — buen перед чол. одн. «día»!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "los coches",
+      "las ciudades",
+      "los lápices",
+      "las luces",
+      "los lunes",
+      "las gafas",
+      "rojo / roja",
+      "azul / azules",
+      "verde",
+      "blanco / blanca",
+      "negro / negra",
+      "grande / gran",
+      "pequeño / nueva",
+      "caro / barato",
+      "fácil / difícil",
+      "buen / mal"
+    ],
+    "gaps": [
+      {
+        "prompt": "Множина від «el lápiz» (-z → -ces): Los ___ son amarillos.",
+        "solution": "lápices",
+        "accepted": [
+          "lapices"
+        ],
+        "hint": "Зміни -z на -ces і збережи тильду на á.",
+        "explanation": "Іменники на «-z» у множині змінюють «z» на «c» і додають «-es»: «el lápiz → los lápices»."
+      },
+      {
+        "prompt": "Узгодь колір «blanco» з «las casas» (жін. мн.): Las casas son ___.",
+        "solution": "blancas",
+        "hint": "Жіночий рід множини: закінчення -as.",
+        "explanation": "«Blanco» має 4 форми; із «las casas» (жін. мн.) потрібна форма «blancas»."
+      },
+      {
+        "prompt": "Прикметник 2-х форм «azul» із «las mochilas» (жін. мн.): Las mochilas son ___.",
+        "solution": "azules",
+        "hint": "«Azul» не змінюється за родом; у множині додай -es.",
+        "explanation": "Прикметники на приголосний («azul, fácil, gris») додають «-es» у множині обох родів."
+      },
+      {
+        "prompt": "Прикметник на -or у жіночому роді: Sofía es muy ___ (trabajador).",
+        "solution": "trabajadora",
+        "hint": "Прикметники на -or додають -a в жіночому роді.",
+        "explanation": "«Trabajador» у жіночому роді стає «trabajadora»."
+      },
+      {
+        "prompt": "Коротка форма від «bueno» перед чоловічим однини: Hoy es un ___ día.",
+        "solution": "buen",
+        "hint": "Перед чоловічим іменником однини «bueno» втрачає -o.",
+        "explanation": "«Bueno → buen» перед іменником чоловічого роду однини («el día» — чол. р.)."
+      },
+      {
+        "prompt": "Незмінна множина на -s: El lunes → Los ___.",
+        "solution": "lunes",
+        "hint": "Слово закінчується на ненаголошене -s, тож форма не змінюється.",
+        "explanation": "Слова на ненаголошене «-s» у множині зберігають ту саму форму: «el lunes → los lunes»."
+      },
+      {
+        "prompt": "Множина від «la ciudad» (приголосний -d): Las ___ de España son bonitas.",
+        "solution": "ciudades",
+        "hint": "До приголосного додаємо -es.",
+        "explanation": "Іменники на приголосний утворюють множину через «-es»: «la ciudad → las ciudades»."
+      },
+      {
+        "prompt": "Коротка форма від «grande» перед іменником однини (чудове місто): Segovia es una ___ ciudad.",
+        "solution": "gran",
+        "hint": "«Grande» перед іменником однини (навіть жіночого роду!) скорочується до 4 літер.",
+        "explanation": "«Grande → gran» перед іменником однини будь-якого роду у значенні «видатний/чудовий»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Червоне авто.",
+        "solution": "Un coche rojo.",
+        "accepted": [
+          "El coche rojo.",
+          "Un coche rojo",
+          "El coche rojo"
+        ],
+        "hint": "Прикметник кольору ставимо ПІСЛЯ іменника!",
+        "explanation": "В іспанській описовий прикметник стоїть після іменника: «un coche rojo»."
+      },
+      {
+        "prompt": "Квартира велика і нова.",
+        "solution": "El piso es grande y nuevo.",
+        "accepted": [
+          "El piso es grande y nuevo"
+        ],
+        "hint": "«El piso» — чол. рід; «grande» не має -o.",
+        "explanation": "«El piso» (чол. одн.) → «grande» (2 форми) + «nuevo» (4 форми)."
+      },
+      {
+        "prompt": "Олівці жовті.",
+        "solution": "Los lápices son amarillos.",
+        "accepted": [
+          "Los lapices son amarillos.",
+          "Los lápices son amarillos"
+        ],
+        "hint": "el lápiz → los lápices; amarillo → amarillos.",
+        "explanation": "«-z → -ces» для «lápices» і чоловіча множина «amarillos»."
+      },
+      {
+        "prompt": "Окуляри чорні.",
+        "solution": "Las gafas son negras.",
+        "accepted": [
+          "Las gafas son negras"
+        ],
+        "hint": "«Las gafas» — жіночий рід множини!",
+        "explanation": "В Іспанії «окуляри» — «las gafas» (жін. мн.), тому «negras»."
+      },
+      {
+        "prompt": "Це гарний день.",
+        "solution": "Es un buen día.",
+        "accepted": [
+          "Es un buen dia.",
+          "Es un buen día"
+        ],
+        "hint": "Використай коротку форму «buen» перед «día».",
+        "explanation": "«El día» — чоловічого роду, тому перед ним «bueno» скорочується до «buen»."
+      },
+      {
+        "prompt": "Вона хороша подруга.",
+        "solution": "Ella es una buena amiga.",
+        "accepted": [
+          "Es una buena amiga.",
+          "Ella es una buena amiga",
+          "Es una buena amiga"
+        ],
+        "hint": "У жіночому роді «buena» НЕ скорочується!",
+        "explanation": "«Buena» зберігає повну форму перед жіночим іменником «amiga»."
+      },
+      {
+        "prompt": "Міста Іспанії цікаві.",
+        "solution": "Las ciudades de España son interesantes.",
+        "accepted": [
+          "Las ciudades de España son interesantes"
+        ],
+        "hint": "la ciudad → las ciudades; interesante → interesantes.",
+        "explanation": "«Las ciudades» (жін. мн.) + «son interesantes» (2-формний прикметник)."
+      },
+      {
+        "prompt": "Сеговія — чудове (видатне) місто.",
+        "solution": "Segovia es una gran ciudad.",
+        "accepted": [
+          "Segovia es una gran ciudad"
+        ],
+        "hint": "«Gran» перед іменником однини означає «видатне/чудове».",
+        "explanation": "«Grande» перед іменником однини скорочується до «gran» для обох родів."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Множина іменників та узгодження",
+      "items": [
+        {
+          "term": "голосна + s",
+          "meaning": "el coche → los coches, la casa → las casas"
+        },
+        {
+          "term": "приголосна + es",
+          "meaning": "la ciudad → las ciudades, el ordenador → los ordenadores"
+        },
+        {
+          "term": "-z → -ces",
+          "meaning": "el lápiz → los lápices, la luz → las luces"
+        },
+        {
+          "term": "ненаголошене -s",
+          "meaning": "el lunes → los lunes (форма не змінюється)"
+        },
+        {
+          "term": "buen / mal (перед чол. одн.)",
+          "meaning": "un buen día, un mal problema (але una buena amiga)"
+        },
+        {
+          "term": "gran (перед будь-якою одн.)",
+          "meaning": "un gran amigo, una gran ciudad (видатний/чудовий)"
+        }
+      ]
+    },
+    {
+      "title": "Кольори та повсякденні прикметники",
+      "items": [
+        {
+          "term": "rojo/a, blanco/a, negro/a, amarillo/a",
+          "meaning": "червоний, білий, чорний, жовтий (4 форми)"
+        },
+        {
+          "term": "azul, verde, gris, marrón",
+          "meaning": "синій, зелений, сірий, коричневий (2 форми)"
+        },
+        {
+          "term": "grande / pequeño/a",
+          "meaning": "великий / маленький"
+        },
+        {
+          "term": "nuevo/a / viejo/a",
+          "meaning": "новий / старий"
+        },
+        {
+          "term": "caro/a / barato/a",
+          "meaning": "дорогий / дешевий"
+        },
+        {
+          "term": "fácil / difícil",
+          "meaning": "легкий / складний (2 форми)"
+        },
+        {
+          "term": "trabajador/a, bonito/a, interesante",
+          "meaning": "працьовитий, гарний, цікавий"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка правильна множина від «el lápiz» (олівець)?",
+      "options": [
+        "los lápizs",
+        "los lápizes",
+        "los lápices",
+        "las lápices"
+      ],
+      "answer": 2,
+      "why": "Кінцеве «-z» у множині змінюється на «-ces»: «el lápiz → los lápices»."
+    },
+    {
+      "prompt": "Обери ПРАВИЛЬНИЙ переклад фрази «синя книга та зелений будинок»:",
+      "options": [
+        "un azul libro y una verde casa",
+        "un libro azul y una casa verde",
+        "un libro azulo y una casa verda",
+        "una libro azul y un casa verde"
+      ],
+      "answer": 1,
+      "why": "Кольори ставимо після іменника, а «azul» і «verde» не змінюються за родом."
+    },
+    {
+      "prompt": "Який варіант ПРАВИЛЬНИЙ для «понеділки» (множина від «el lunes»)?",
+      "options": [
+        "los luneses",
+        "los lunes",
+        "las lunes",
+        "los luneces"
+      ],
+      "answer": 1,
+      "why": "Слова на ненаголошене «-s» у множині не змінюють форму — змінюється лише артикль: «los lunes»."
+    },
+    {
+      "prompt": "Як сказати «чудове (видатне) місто» з прикметником «grande» перед «ciudad»?",
+      "options": [
+        "una grande ciudad",
+        "una gran ciudad",
+        "una granda ciudad",
+        "un gran ciudad"
+      ],
+      "answer": 1,
+      "why": "Перед іменником однини будь-якого роду «grande» скорочується до «gran»."
+    },
+    {
+      "prompt": "Обери граматично ПРАВИЛЬНЕ речення:",
+      "options": [
+        "Marta es muy trabajador.",
+        "Marta es muy trabajadora.",
+        "Marta es muy trabajadoras.",
+        "Marta es un buen amiga."
+      ],
+      "answer": 1,
+      "why": "Прикметники на «-or» додають «-a» у жіночому роді: «trabajador → trabajadora»."
+    },
+    {
+      "prompt": "У якому словосполученні «bueno» ПРАВИЛЬНО скорочено?",
+      "options": [
+        "una buen casa",
+        "un buen día",
+        "unos buen amigos",
+        "un día buen"
+      ],
+      "answer": 1,
+      "why": "«Bueno → buen» скорочується ЛИШЕ перед іменником чоловічого роду однини («un buen día»)."
+    },
+    {
+      "prompt": "Яка правильна множина від «la estación»?",
+      "options": [
+        "las estaciónes",
+        "las estaciones",
+        "las estacións",
+        "los estaciones"
+      ],
+      "answer": 1,
+      "why": "Додаємо «-es», а тильда зникає, бо слово тепер закінчується на -s із наголосом на передостанньому складі."
+    },
+    {
+      "prompt": "Як сказати «чорні окуляри» в іспанській Іспанії?",
+      "options": [
+        "los gafas negros",
+        "las gafas negras",
+        "la gafa negra",
+        "las gafas negros"
+      ],
+      "answer": 1,
+      "why": "«Las gafas» — жіночого роду множини, тому прикметник також у жіночій множині: «las gafas negras»."
+    }
+  ],
+  "mission": {
+    "title": "Опиши квартиру мрії в Сеговії",
+    "prompt": "Напиши 4–5 речень іспанською про квартиру або кімнату: використай щонайменше 3 іменники в множині (включно з одним на -es або -ces), 3 кольори, прикметник після іменника та одну коротку форму («buen», «mal» або «gran»).",
+    "criteria": [
+      "Безпомилково утворено щонайменше 3 іменники у множині з правильними артиклями.",
+      "Усі прикметники правильно узгоджено за родом і числом та поставлено після іменника (де потрібно).",
+      "Коректно використано щонайменше одну коротку форму («buen», «mal» або «gran»)."
+    ]
+  }
+}

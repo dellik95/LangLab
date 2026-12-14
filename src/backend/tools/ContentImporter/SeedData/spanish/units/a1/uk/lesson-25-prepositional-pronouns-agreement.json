@@ -1,0 +1,655 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 23,
+  "xpReward": 70,
+  "objectives": [
+    "Правильно вживати займенники після прийменників (para mí, de ti, con él/ella/nosotros/vosotros) та особливі форми conmigo / contigo",
+    "Підсилювати й уточнювати конструкції з gustar через «a mí me..., a ti te..., a él/ella/usted le..., a vosotros os...»",
+    "Безпомилково реагувати на думки співрозмовника за компасом згоди (A mí también / A mí tampoco / A mí sí / A mí no)",
+    "Розрізняти реакції з gustar (A mí también) і зі звичайними дієсловами (Yo también)"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Займенники після прийменників + особливі форми conmigo / contigo",
+      "notes": [
+        "В українській після прийменників («для мене, без тебе, з ним, про нас») ми змінюємо займенник за відмінками. В іспанській усе НАБАГАТО ПРОСТІШЕ: після будь-якого прийменника («para, de, a, por, sin, sobre, con») змінюються ЛИШЕ ДВІ форми — 1-ша особа «yo → mí» (ОБОВ’ЯЗКОВО з тильдою, щоб відрізнити від присвійного «mi»!) і 2-га особа «tú → ti» (БЕЗ тильди — ніколи *tí!). Усі решта форм («él, ella, usted, nosotros/as, vosotros/as, ellos/as, ustedes») залишаються точно такими ж, як особові займенники!",
+        "Єдиний виняток, який треба вивчити напам’ять — прийменник «con» (з) із «mí» та «ti». Вони зливаються в одне особливе слово: «conmigo» (зі мною) та «contigo» (з тобою). Ніколи не кажи *con mí чи *con ti! А для всіх інших осіб «con» працює звичайно: «con él, con ella, con usted, con nosotros, con vosotros, con ellos».",
+        "Подивися, як часто це трапляється в живій мові щодня: «Este regalo es para ti» (Цей подарунок для тебе), «¿Vienes conmigo a la playa?» (Підеш зі мною на пляж?), «Hablan de nosotros» (Вони говорять про нас), «Salgo con vosotros esta noche» (Я йду гуляти з вами сьогодні ввечері)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особовий",
+            "Після para / de / a / sin (mí — з тильдою, ti — без!)",
+            "Після con (з)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "yo",
+              "mí",
+              "conmigo",
+              "Es para mí. / ¿Vienes conmigo?"
+            ],
+            [
+              "tú",
+              "ti",
+              "contigo",
+              "Pienso en ti. / Voy contigo."
+            ],
+            [
+              "él / ella / usted",
+              "él / ella / usted",
+              "con él / ella / usted",
+              "Este café es para usted."
+            ],
+            [
+              "nosotros / nosotras",
+              "nosotros / nosotras",
+              "con nosotros / as",
+              "Viven cerca de nosotros."
+            ],
+            [
+              "vosotros / vosotras",
+              "vosotros / vosotras",
+              "con vosotros / as",
+              "Vamos con vosotros a Cádiz."
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "ellos / ellas / ustedes",
+              "con ellos / as / ustedes",
+              "No salgo sin ellos."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este libro es para ti, no es para mí.",
+          "Ця книжка для тебе, не для мене.",
+          "е́сте лі́бро ес па́ра ті но ес па́ра мі",
+          "ˈeste ˈliβɾo es ˈpaɾa ti no es ˈpaɾa mi"
+        ],
+        [
+          "¿Quieres venir conmigo al concierto?",
+          "Хочеш піти зі мною на концерт?",
+          "к’є́рес бені́р конмі́ґо аль консьє́рто",
+          "ˈkjeɾez βeˈniɾ komˈmiɣo al konˈθjeɾto"
+        ],
+        [
+          "Siempre lo paso muy bien contigo.",
+          "Я завжди чудово проводжу час із тобою.",
+          "сьє́мпре ло па́со муй б’єн конті́ґо",
+          "ˈsjempɾe lo ˈpaso muj βjeŋ konˈtiɣo"
+        ],
+        [
+          "¿Podemos ir con vosotros en coche?",
+          "Ми можемо поїхати з вами машиною?",
+          "поде́мос ір кон босо́трос ен ко́че",
+          "poˈðemos iɾ kom boˈsotɾos eŋ ˈkotʃe"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Тильда в «mí» — і жодної тильди в «ti»!",
+        "body": "«Mí» (мене/мені після прийменника) пишеться З тильдою, щоб відрізнятися від «mi» (мій). А для «ti» пари без тильди не існує, тому в іспанській «ti» НІКОЛИ не має тильди!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Підсилення й уточнення з «gustar»: «A mí me..., A vosotros os...»",
+      "notes": [
+        "Тепер з’єднай прийменник «a» + прийменниковий займенник із дієсловом «gustar» з попереднього уроку! Так виникає надзвичайно вживана структура: «A mí me gusta...», «A ti te gusta...», «A él / A ella / A usted le gusta...», «A nosotros nos gusta...», «A vosotros os gusta...», «A ellos / A ellas / A ustedes les gusta...».",
+        "Навіщо додавати «a mí / a él / a Marta», якщо вже є «me / le»? Є ДВІ причини: 1) УТОЧНЕННЯ для «le» та «les», бо «Le gusta el mar» може означати «Йому / Їй / Вам подобається море»! Додаєш «A Marta le gusta el mar» або «A ella le gusta el mar» — і все кристально ясно! 2) КОНТРАСТ або НАГОЛОС: «A mí me gusta la playa, pero a ti te gusta la montaña» (Мені подобається пляж, а тобі — гори).",
+        "ЗАЛІЗНЕ ПРАВИЛО: частина «a mí / a ti / a Carlos» — ДОДАТКОВА (її можна опустити), а короткий займенник «me / te / le / nos / os / les» — ОБОВ’ЯЗКОВИЙ завжди! Тому «A mí me gusta» і «Me gusta» обидва правильні, а *A mí gusta або *A Carlos gusta — груба помилка!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Підсилення / уточнення (опційно)",
+            "Обов’язковий займенник",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "A mí",
+              "me",
+              "A mí me encanta el mar."
+            ],
+            [
+              "A ti",
+              "te",
+              "¿A ti te gusta el pescado?"
+            ],
+            [
+              "A él / A ella / A usted / A Ana",
+              "le",
+              "A Ana le gustan las playas de Cádiz."
+            ],
+            [
+              "A nosotros / A nosotras",
+              "nos",
+              "A nosotros nos interesa la música."
+            ],
+            [
+              "A vosotros / A vosotras",
+              "os",
+              "¿A vosotros os apetece un café?"
+            ],
+            [
+              "A ellos / A ellas / A ustedes",
+              "les",
+              "A mis padres les gusta viajar."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "A mí me gusta el verano, pero a mi hermano le gusta el invierno.",
+          "Мені подобається літо, а моєму братові подобається зима.",
+          "а мі ме ґу́ста ель бера́но пе́ро а мі ерма́но ле ґу́ста ель інб’є́рно",
+          "a mi me ˈɣusta el βeˈɾano ˈpeɾo a mi eɾˈmano le ˈɣusta el imˈbjeɾno"
+        ],
+        [
+          "A Lucía le encantan los atardeceres de Cádiz.",
+          "Лусія в захваті від заходів сонця в Кадісі.",
+          "а лусі́я ле енка́нтан лос атардесе́рес де ка́діс",
+          "a luˈθia le eŋˈkantan los ataɾðeˈθeɾez ðe ˈkaðiθ"
+        ],
+        [
+          "¿A vosotros os gusta el marisco?",
+          "А вам подобаються морепродукти?",
+          "а босо́трос ос ґу́ста ель марі́ско",
+          "a βoˈsotɾos oz ˈɣusta el maˈɾisko"
+        ],
+        [
+          "A mis amigos les apetece ir a la playa.",
+          "Моїм друзям хочеться піти на пляж.",
+          "а міс амі́ґос лес апете́се ір а ла пла́я",
+          "a mis aˈmiɣos les apeˈteθe iɾ a la ˈplaʝa"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Ніколи не викидай «me / le / les»!",
+        "body": "Навіть якщо ти вже назвав людину на ім’я («A Pablo...»), обов’язково дублюй «le» або «les»: «A Pablo LE gusta el tenis» (НЕ *A Pablo gusta el tenis!)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Компас згоди та незгоди: «A mí también / tampoco / sí / no» vs «Yo también»",
+      "notes": [
+        "Один із головних маркерів живого іспанського мовлення — вміти миттєво підтримати або заперечити співрозмовника! Запам’ятай 4-секторний компас для «gustar / encantar / interesar / apetecer» (завжди починаємо з «A mí...»):",
+        "• Співрозмовник каже «+» (ствердження): «Me gusta el mar.» → Погоджуєшся: «¡A mí también!» (Мені теж!). Не погоджуєшся: «Pues a mí no.» (А мені ні.).\n• Співрозмовник каже «−» (заперечення): «No me gusta el frío.» → Погоджуєшся з запереченням: «A mí tampoco.» (Мені теж ні — НІКОЛИ *A mí también у відповідь на «no»!). Не погоджуєшся: «Pues a mí sí.» (А мені — так!).",
+        "І суперважливий контраст! Якщо співрозмовник ужив ЗВИЧАЙНЕ дієслово (де підмет «я»: «Vivo en Cádiz», «Trabajo aquí», «No como carne»), то реагуємо через «YO» (а не «A mí»!): «Vivo en Cádiz.» → «¡Yo también!» / «Pues yo no.»; «No como carne.» → «Yo tampoco.» / «Pues yo sí.»"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип репліки",
+            "Репліка співрозмовника",
+            "Згода (так само)",
+            "Незгода (навпаки)"
+          ],
+          "rows": [
+            [
+              "+, gustar",
+              "Me gusta la playa.",
+              "¡A mí también!",
+              "Pues a mí no."
+            ],
+            [
+              "−, gustar",
+              "No me gusta el calor.",
+              "A mí tampoco.",
+              "Pues a mí sí."
+            ],
+            [
+              "+, звичайне дієслово",
+              "Vivo en España.",
+              "¡Yo también!",
+              "Pues yo no."
+            ],
+            [
+              "−, звичайне дієслово",
+              "No bebo café.",
+              "Yo tampoco.",
+              "Pues yo sí."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encanta Cádiz. — ¡A mí también!",
+          "Я в захваті від Кадіса. — І я теж!",
+          "ме енка́нта ка́діс — а мі тамб’є́н",
+          "me eŋˈkanta ˈkaðiθ a mi tamˈbjen"
+        ],
+        [
+          "No me gusta nada el frío. — A mí tampoco.",
+          "Мені зовсім не подобається холод. — Мені теж ні.",
+          "но ме ґу́ста на́да ель фрі́о — а мі тампо́ко",
+          "no me ˈɣusta ˈnaða el ˈfɾio a mi tamˈpoko"
+        ],
+        [
+          "No me gusta el pescado. — Pues a mí sí, me encanta.",
+          "Мені не подобається риба. — А мені так, я її обожнюю.",
+          "но ме ґу́ста ель песка́до — пуе́с а мі сі ме енка́нта",
+          "no me ˈɣusta el pesˈkaðo pwes a mi si me eŋˈkanta"
+        ],
+        [
+          "Estudio español todos los días. — ¡Yo también!",
+          "Я вчу іспанську щодня. — І я теж!",
+          "есту́дйо еспаньо́ль то́дос лос ді́ас — йо тамб’є́н",
+          "esˈtuðjo espaˈɲol ˈtoðoz loz ˈðias ʝo tamˈbjen"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Найпоширеніша помилка україномовних: «tambíen» замість «tampoco»",
+        "body": "В українській ми часто кажемо «Мені теж не подобається» зі словом «теж». В іспанській для згоди з ЗАПЕРЕЧЕННЯМ «también» заборонене — вживаємо ЛИШЕ «tampoco»: «No me gusta el café.» → «A mí tampoco.» (НІКОЛИ *A mí también!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Сонячна площа в Кадісі — жвавий обмін смаками та реакціями іспанською",
+        "altText": "Ілюстрація сонячної іспанської площі для діалогу"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: смаки й плани на узбережжі Кадіса",
+      "notes": [
+        "Маркос, Клара й Олена п’ють каву біля пляжу Ла-Калета в Кадісі. Зверни увагу на «para ti», «conmigo / contigo», «a vosotros os...» і всі 4 реакції компаса згоди!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marcos",
+          "target": "Mira, Clara, este zumo de naranja es para ti y el café solo es para mí.",
+          "translation": "Дивись, Кларо, цей апельсиновий сік для тебе, а еспресо для мене.",
+          "note": "para ti (без тильди) vs para mí (з тильдою)."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Gracias! Oye, Olena, a mí me encanta el mar de Cádiz. ¿Y a ti?",
+          "translation": "Дякую! Слухай, Олено, я в захваті від моря в Кадісі. А ти?",
+          "note": "A mí me encanta... ¿Y a ti?"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡A mí también! Vivo cerca del mar en verano y me hace muy feliz.",
+          "translation": "І мені теж! Влітку я живу біля моря, і це робить мене дуже щасливою.",
+          "note": "Згода з «+» (gustar) → ¡A mí también!"
+        },
+        {
+          "speaker": "Marcos",
+          "target": "¡Yo también! Pero a mí no me gusta nada el viento fuerte.",
+          "translation": "І я теж! Але мені зовсім не подобається сильний вітер.",
+          "note": "Згода зі звичайним дієсловом (vivo) → ¡Yo también!"
+        },
+        {
+          "speaker": "Clara",
+          "target": "A mí tampoco. En cambio, a mis padres les gusta mucho hacer surf con viento.",
+          "translation": "Мені теж ні. Натомість моїм батькам дуже подобається серфити у вітер.",
+          "note": "Згода з «−» → A mí tampoco; a mis padres les gusta."
+        },
+        {
+          "speaker": "Olena",
+          "target": "A mí no me gusta el surf, prefiero nadar tranquila.",
+          "translation": "Мені не подобається серфінг, я волію спокійно плавати.",
+          "note": "Незгода / контраст: A mí no me gusta."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "Pues a mí sí me apetece probarlo algún día. Chicas, ¿venís conmigo al centro luego?",
+          "translation": "А мені так, хочеться колись спробувати. Дівчата, підете зі мною в центр пізніше?",
+          "note": "Незгода з «−» → Pues a mí sí; conmigo!"
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Claro! Siempre vamos contigo encantadas. ¡Vale, pagamos y salimos!",
+          "translation": "Звісно! Ми завжди з радістю йдемо з тобою. Гаразд, платимо й виходимо!",
+          "note": "contigo (з тобою) + ¡Vale!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "para mí",
+      "para ti",
+      "conmigo",
+      "contigo",
+      "con nosotros",
+      "con vosotros",
+      "a mí me",
+      "a ti te",
+      "a él / ella le",
+      "a vosotros os",
+      "A mí también",
+      "A mí tampoco",
+      "Pues a mí sí",
+      "Pues a mí no",
+      "Yo también",
+      "Yo tampoco"
+    ],
+    "gaps": [
+      {
+        "prompt": "Цей подарунок для мене: Este regalo es para ___.",
+        "solution": "mí",
+        "accepted": [
+          "mi"
+        ],
+        "hint": "«Yo» після прийменника пишеться з тильдою!",
+        "explanation": "Після прийменника «yo» перетворюється на «mí» (з тильдою)."
+      },
+      {
+        "prompt": "Хочеш піти зі мною на пляж?: ¿Quieres venir ___ a la playa?",
+        "solution": "conmigo",
+        "hint": "Особлива злита форма від «con + mí».",
+        "explanation": "«Con + mí» завжди утворює одне слово «conmigo» (ніколи *con mí)."
+      },
+      {
+        "prompt": "Я йду з тобою в кіно: Voy ___ al cine.",
+        "solution": "contigo",
+        "hint": "Особлива злита форма від «con + ti».",
+        "explanation": "«Con + ti» завжди утворює «contigo» (ніколи *con ti)."
+      },
+      {
+        "prompt": "Карлосу подобається джаз: A Carlos ___ gusta el jazz.",
+        "solution": "le",
+        "hint": "Обов’язковий непрямий займенник для 3-ї особи однини.",
+        "explanation": "Навіть після «A Carlos» обов’язково дублюємо «le»: «A Carlos le gusta»."
+      },
+      {
+        "prompt": "«Me encanta el café.» — Погодься (Мені теж!): ¡A mí ___!",
+        "solution": "también",
+        "accepted": [
+          "tambien"
+        ],
+        "hint": "Згода зі ствердженням.",
+        "explanation": "Згода з позитивним реченням із gustar/encantar → «¡A mí también!»."
+      },
+      {
+        "prompt": "«No me gusta el frío.» — Погодься (Мені теж ні): A mí ___.",
+        "solution": "tampoco",
+        "hint": "Згода із запереченням — НЕ «también»!",
+        "explanation": "Згода з негативним реченням завжди потребує «tampoco»: «A mí tampoco»."
+      },
+      {
+        "prompt": "«No me gusta el pescado.» — Запереч (А мені так!): Pues a mí ___.",
+        "solution": "sí",
+        "accepted": [
+          "si"
+        ],
+        "hint": "Незгода із запереченням («так» із тильдою).",
+        "explanation": "Протиставлення запереченню → «Pues a mí sí»."
+      },
+      {
+        "prompt": "«Vivo en Cádiz.» — Погодься зі звичайним дієсловом (І я теж!): ¡___ también!",
+        "solution": "Yo",
+        "accepted": [
+          "yo"
+        ],
+        "hint": "Для звичайного дієслова (не gustar!) використовуємо особовий займенник.",
+        "explanation": "Зі звичайними дієсловами (vivo, estudio, trabajo) кажемо «Yo también»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ця кава для тебе.",
+        "solution": "Este café es para ti.",
+        "accepted": [
+          "Este cafe es para ti"
+        ],
+        "hint": "«Ti» пишеться без тильди.",
+        "explanation": "Після прийменника «para» ставимо «ti» (без тильди)."
+      },
+      {
+        "prompt": "Підеш зі мною?",
+        "solution": "¿Vienes conmigo?",
+        "accepted": [
+          "Vienes conmigo",
+          "¿Vas conmigo?"
+        ],
+        "hint": "«Зі мною» = conmigo.",
+        "explanation": "«Con + mí» = «conmigo»."
+      },
+      {
+        "prompt": "Мені подобається море (з наголосом на «мені»).",
+        "solution": "A mí me gusta el mar.",
+        "accepted": [
+          "A mi me gusta el mar"
+        ],
+        "hint": "Підсилення → «A mí» + обов’язкове «me».",
+        "explanation": "«A mí me gusta el mar» підкреслює саме твою думку."
+      },
+      {
+        "prompt": "А вам (друзі — vosotros) подобається Кадіс?",
+        "solution": "¿A vosotros os gusta Cádiz?",
+        "accepted": [
+          "A vosotros os gusta Cadiz"
+        ],
+        "hint": "«A vosotros» + обов’язкове «os».",
+        "explanation": "В Іспанії для контрасту на vosotros: «¿A vosotros os gusta...?»."
+      },
+      {
+        "prompt": "І мені теж! (у відповідь на «Me gusta»)",
+        "solution": "¡A mí también!",
+        "accepted": [
+          "A mi tambien",
+          "A mí también"
+        ],
+        "hint": "Реакція на gustar починається з «A mí...».",
+        "explanation": "Згода зі ствердженням із gustar → «¡A mí también!»."
+      },
+      {
+        "prompt": "Мені теж ні. (у відповідь на «No me gusta»)",
+        "solution": "A mí tampoco.",
+        "accepted": [
+          "A mi tampoco"
+        ],
+        "hint": "Згода з запереченням → tampoco.",
+        "explanation": "Із запереченням завжди «A mí tampoco»."
+      },
+      {
+        "prompt": "А мені так! (у відповідь на «No me gusta»)",
+        "solution": "Pues a mí sí.",
+        "accepted": [
+          "A mí sí",
+          "Pues a mi si"
+        ],
+        "hint": "Незгода із запереченням → (Pues) a mí sí.",
+        "explanation": "«Pues a mí sí» — природна іспанська реакція протиставлення."
+      },
+      {
+        "prompt": "Я їду з вами (vosotros).",
+        "solution": "Voy con vosotros.",
+        "accepted": [
+          "Yo voy con vosotros"
+        ],
+        "hint": "«З вами» = con vosotros.",
+        "explanation": "Після «con» форма «vosotros» не змінюється."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Займенники після прийменників",
+      "items": [
+        {
+          "term": "para mí / de mí",
+          "meaning": "для мене / про мене (З тильдою!)"
+        },
+        {
+          "term": "para ti / sin ti",
+          "meaning": "для тебе / без тебе (БЕЗ тильди!)"
+        },
+        {
+          "term": "conmigo / contigo",
+          "meaning": "зі мною / з тобою (особливі форми!)"
+        },
+        {
+          "term": "con él / ella / usted",
+          "meaning": "з ним / з нею / з Вами"
+        },
+        {
+          "term": "con nosotros / con vosotros",
+          "meaning": "з нами / з вами (друзі в Іспанії)"
+        },
+        {
+          "term": "a mí me / a ti te / a él le / a vosotros os",
+          "meaning": "підсилення та уточнення з gustar"
+        }
+      ]
+    },
+    {
+      "title": "Компас згоди та незгоди",
+      "items": [
+        {
+          "term": "Me gusta... → ¡A mí también!",
+          "meaning": "Мені подобається... → І мені теж!"
+        },
+        {
+          "term": "Me gusta... → Pues a mí no.",
+          "meaning": "Мені подобається... → А мені ні."
+        },
+        {
+          "term": "No me gusta... → A mí tampoco.",
+          "meaning": "Мені не подобається... → Мені теж ні."
+        },
+        {
+          "term": "No me gusta... → Pues a mí sí.",
+          "meaning": "Мені не подобається... → А мені так."
+        },
+        {
+          "term": "Vivo aquí. → ¡Yo también! / Pues yo no.",
+          "meaning": "Звичайне дієслово (+) → Yo también / Yo no."
+        },
+        {
+          "term": "No como carne. → Yo tampoco. / Pues yo sí.",
+          "meaning": "Звичайне дієслово (−) → Yo tampoco / Yo sí."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно сказати «Підеш зі мною?»?",
+      "options": [
+        "¿Vienes con mí?",
+        "¿Vienes conmigo?",
+        "¿Vienes con yo?",
+        "¿Vienes con me?"
+      ],
+      "answer": 1,
+      "why": "«Con + mí» завжди зливається в особливе слово «conmigo»."
+    },
+    {
+      "prompt": "Який варіант ПРАВИЛЬНИЙ орфографічно?",
+      "options": [
+        "para mi y para tí",
+        "para mí y para tí",
+        "para mí y para ti",
+        "para yo y para tú"
+      ],
+      "answer": 2,
+      "why": "«Mí» пишеться З тильдою (щоб відрізнити від «mi» = мій), а «ti» — завжди БЕЗ тильди."
+    },
+    {
+      "prompt": "Яке речення граматично ПРАВИЛЬНЕ?",
+      "options": [
+        "A Marta gusta mucho el cine.",
+        "A Marta le gusta mucho el cine.",
+        "Marta le gusta mucho el cine.",
+        "A ella gusta el cine."
+      ],
+      "answer": 1,
+      "why": "Обов’язкові і «A» перед іменем, і дублюючий займенник «le»: «A Marta le gusta...»."
+    },
+    {
+      "prompt": "Друг каже: «No me gusta el calor.» Ти теж не любиш спеку. Як відповісти?",
+      "options": [
+        "¡A mí también!",
+        "A mí tampoco.",
+        "Yo tampoco.",
+        "Pues a mí sí."
+      ],
+      "answer": 1,
+      "why": "Згода із запереченням при «gustar» — «A mí tampoco»."
+    },
+    {
+      "prompt": "Подруга каже: «No me gusta nada el café.» А ти дуже любиш каву! Як відповісти?",
+      "options": [
+        "A mí también.",
+        "A mí tampoco.",
+        "Pues a mí sí.",
+        "Pues yo sí."
+      ],
+      "answer": 2,
+      "why": "Незгода із запереченням при «gustar» → «Pues a mí sí»."
+    },
+    {
+      "prompt": "Колега каже: «Trabajo en Madrid.» Ти також працюєш у Мадриді. Яка відповідь найправильніша?",
+      "options": [
+        "¡A mí también!",
+        "¡Yo también!",
+        "A mí tampoco.",
+        "Yo tampoco."
+      ],
+      "answer": 1,
+      "why": "«Trabajar» — звичайне дієслово (підмет — «yo»), тому погоджуємося через «¡Yo también!»."
+    },
+    {
+      "prompt": "Як сказати «з тобою»?",
+      "options": [
+        "con ti",
+        "con tú",
+        "contigo",
+        "con te"
+      ],
+      "answer": 2,
+      "why": "«Con + ti» завжди утворює єдине слово «contigo»."
+    },
+    {
+      "prompt": "Для чого додають «A ella» у реченні «A ella le gusta viajar»?",
+      "options": [
+        "Це обов’язково в кожному реченні",
+        "Щоб уточнити, кому саме («їй», а не «йому» чи «Вам»), або зробити наголос",
+        "Щоб замінити «le»",
+        "Лише в запитаннях"
+      ],
+      "answer": 1,
+      "why": "«Le» може означати «йому/їй/Вам», тому «A ella» знімає двозначність і додає акценту."
+    }
+  ],
+  "mission": {
+    "title": "Діалог порівняння смаків із другом",
+    "prompt": "Напиши короткий діалог (6 реплік) між собою і другом у Кадісі: обговоріть 2–3 вподобання (gustar / encantar) і 1 звичайну звичку, використавши всі 4 реакції (A mí también, A mí tampoco, Pues a mí sí/no, Yo también) та conmigo або contigo.",
+    "criteria": [
+      "Вжито щонайменше два прийменникові займенники, зокрема conmigo/contigo або para mí/ti.",
+      "Правильно використано уточнення з gustar (A mí me..., A ti te...).",
+      "Коректно розмежовано A mí también / tampoco / sí / no та Yo también / tampoco."
+    ]
+  }
+}

@@ -1,0 +1,678 @@
+{
+  "place": "Toledo, España",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 26,
+  "xpReward": 75,
+  "objectives": [
+    "Відмінювати дієслова з неправильною формою yo: група -go (hago, pongo, salgo, traigo, vengo, digo), -zco (conozco, traduzco) та короткі форми (doy, veo, sé)",
+    "Безпомилково відмінювати повністю неправильне дієслово ir (voy, vas, va, vamos, vais, van) і поєднувати його з напрямками (ir a / al) та транспортом (en tren / a pie)",
+    "Чітко розрізняти saber (факти, інформація, вміння + інфінітив) і conocer (знайомство з людьми, місцями, культурою)",
+    "Обов’язково вживати особовий прийменник «a» після conocer перед людьми (Conozco a María)"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Неправильна форма yo: -go, -zco та короткі винятки",
+      "notes": [
+        "Чимало надважливих іспанських дієслів поводяться дуже дружньо: неправильною в них є ЛИШЕ форма yo (я), а всі інші особи (tú, él, nosotros, vosotros, ellos) відмінюються за знайомими правилами! Перша підгрупа — дієслова на -go: hacer → hago (робити), poner → pongo (класти/ставити), salir → salgo (виходити), traer → traigo (приносити). Двоє «гібридів» мають -go у yo ПЛЮС зміну кореня в чобітку: venir → vengo, vienes, viene, venimos, venís, vienen (приходити) та decir → digo, dices, dice, decimos, decís, dicen (казати/говорити).",
+        "Друга підгрупа — дієслова на -cer / -cir після голосного, які у формі yo додають -zco: conocer → conozco (знати/бути знайомим), traducir → traduzco (перекладати), conducir → conduzco (керувати авто). В усіх інших особах вони цілком регулярні: conoces, conoce, conocemos, conocéis, conocen!",
+        "Третя підгрупа — три коротенькі дієслова, які треба запам’ятати напам’ять: dar → doy (давати; далі das, da, damos, dais, dan — у «dais» тильди немає, бо слово односкладове!), ver → veo (бачити; далі ves, ve, vemos, veis, ven — теж без тильди у «veis»!) і saber → sé (знати — обов’язкова тильда на é, щоб відрізнити від «se»!; далі sabes, sabe, sabemos, sabéis, saben)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "yo (особлива!)",
+            "tú / él",
+            "nosotros / vosotros",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "hacer",
+              "hago",
+              "haces / hace",
+              "hacemos / hacéis",
+              "робити"
+            ],
+            [
+              "poner / salir",
+              "pongo / salgo",
+              "pones / sales",
+              "ponemos / salís",
+              "класти / виходити"
+            ],
+            [
+              "traer",
+              "traigo",
+              "traes / trae",
+              "traemos / traéis",
+              "приносити"
+            ],
+            [
+              "venir / decir",
+              "vengo / digo",
+              "vienes / dices",
+              "venimos / decís",
+              "приходити / казати"
+            ],
+            [
+              "conocer / traducir",
+              "conozco / traduzco",
+              "conoces / traduces",
+              "conocéis / traducís",
+              "бути знайомим / перекладати"
+            ],
+            [
+              "dar / ver / saber",
+              "doy / veo / sé",
+              "das / ves / sabes",
+              "dais / veis / sabéis",
+              "давати / бачити / знати"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hago muchas fotos en Toledo y salgo del hotel a las nueve.",
+          "Я роблю багато фото в Толедо й виходжу з готелю о дев’ятій.",
+          "а́ґо му́час фо́тос ен толе́до і са́льґо дель оте́ль а лас нуе́бе",
+          "ˈaɣo ˈmutʃas ˈfotos en toˈleðo i ˈsalɣo ðel oˈtel a laz ˈnweβe"
+        ],
+        [
+          "¿Qué hacéis vosotros este fin de semana?",
+          "Що ви (друзі) робите на цих вихідних?",
+          "ке аθе́йс босо́трос е́сте фін де сема́на",
+          "ke aˈθejz βoˈsotɾos ˈeste fin de seˈmana"
+        ],
+        [
+          "Traigo el mapa y pongo las llaves en el bolso.",
+          "Я приношу карту і кладу ключі в сумку.",
+          "тра́йґо ель ма́па і по́нґо лас я́бес ен ель бо́льсо",
+          "ˈtɾajɣo el ˈmapa i ˈpoŋɡo laz ˈʝaβes en el ˈβolso"
+        ],
+        [
+          "Siempre digo la verdad y vengo a clase puntual.",
+          "Я завжди кажу правду й приходжу на урок вчасно.",
+          "с’є́мпре ді́ґо ла берда́д і бе́нґо а кла́се пунтуа́ль",
+          "ˈsjempɾe ˈðiɣo la βeɾˈðað i ˈβeŋɡo a ˈklase punˈtwal"
+        ],
+        [
+          "Veo la catedral desde la ventana y no sé su nombre.",
+          "Я бачу собор із вікна й не знаю його назви.",
+          "бе́о ла катедра́ль де́сде ла бента́на і но се су но́мбре",
+          "ˈbeo la kateˈðɾal ˈdezðe la βenˈtana i no ˈse su ˈnombɾe"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Чому «dais» і «veis» без тильди?",
+        "body": "В іспанській орфографії односкладові слова (dais, veis, vais, sois) НЕ отримують графічного наголосу, на відміну від двоскладових (hacéis, sabéis, conocéis, venís). А от у «sé» (я знаю) тильда обов’язкова!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Повністю неправильне ir (іти / їхати): напрямок і транспорт",
+      "notes": [
+        "Дієслово ir покриває водночас і українське «йти пішки», і «їхати транспортом»! Воно повністю неправильне, але дуже коротке й ритмічне — усі шість форм починаються на v-: voy, vas, va, vamos, vais, van (у vosotros «vais» — теж без тильди!).",
+        "Для напрямку руху після ir ЗАВЖДИ стоїть прийменник «a» (куди?): «Voy a Toledo», «Vamos a la estación». Не забудь про злиття a + el = al: «Voy al centro» (не *a el centro!), «¿Vais al museo?». Питання «Куди ти йдеш/їдеш?» звучить «¿Adónde vas?» (або «¿A dónde vas?»).",
+        "Як назвати вид транспорту? З усім механічним транспортом вживаємо прийменник «en» (без артикля!): «voy en tren» (поїздом), «en metro» (на метро), «en coche» (машиною), «en autobús» (автобусом), «en avión» (літаком). І єдиний виняток — пішки: «ir a pie» (йти пішки)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Форма ir",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "yo",
+              "voy",
+              "Voy a Toledo en tren.",
+              "Я їду в Толедо потягом."
+            ],
+            [
+              "tú",
+              "vas",
+              "¿Adónde vas ahora?",
+              "Куди ти зараз ідеш?"
+            ],
+            [
+              "él / ella / usted",
+              "va",
+              "Ana va al trabajo en metro.",
+              "Ана їде на роботу на метро."
+            ],
+            [
+              "nosotros / nosotras",
+              "vamos",
+              "Vamos al centro a pie.",
+              "Ми йдемо в центр пішки."
+            ],
+            [
+              "vosotros / vosotras",
+              "vais",
+              "¿Vais en coche o en autobús?",
+              "Ви їдете машиною чи автобусом?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "van",
+              "Mis amigos van a la plaza.",
+              "Мої друзі йдуть на площу."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Adónde vais este sábado? — Vamos a Toledo en tren.",
+          "Куди ви їдете цієї суботи? — Їдемо в Толедо потягом.",
+          "адо́нде ба́йс е́сте са́бадо — ба́мос а толе́до ен трен",
+          "aˈðonde ˈβajs ˈeste ˈsaβaðo ˈbamos a toˈleðo en tɾen"
+        ],
+        [
+          "Voy al supermercado a pie porque está cerca.",
+          "Я йду в супермаркет пішки, бо він близько.",
+          "бой аль супермерка́до а п’є по́рке еста́ θе́рка",
+          "ˈboj al supeɾmeɾˈkaðo a ˈpje ˈpoɾke esˈta ˈθeɾka"
+        ],
+        [
+          "Mi hermana va a la universidad en autobús.",
+          "Моя сестра їздить в університет автобусом.",
+          "мі ерма́на ба а ла уніберсіда́д ен аутобу́с",
+          "mi eɾˈmana ˈβa a la uniβeɾsiˈðað en awtoˈβus"
+        ],
+        [
+          "¡Vamos! Ya son las diez.",
+          "Ходімо! Вже десята година.",
+          "ба́мос я сон лас дьєθ",
+          "ˈbamos ˈʝa son laz ˈðjeθ"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Транспорт: EN coche, але A pie!",
+        "body": "Усе, в чому ти сидиш (en tren, en metro, en coche, en autobús, en bici), бере прийменник «en». І тільки на власних ногах — «a pie» (пішки)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Маршрути старовинними вуличками Толедо: ir al centro, ir en tren, ir a pie",
+        "altText": "Ілюстрація прогулянки та маршруту іспанським містом"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Великий контраст: saber vs conocer (+ особове «a»)",
+      "notes": [
+        "В українській ми часто перекладаємо обидва слова як «знати», але в іспанській saber і conocer ніколи не взаємозамінні! Легко запам’ятати різницю так: SABER — це факти, інформація в голові та вміння (щось робити). Тому після saber стоять факти («Sé tu dirección»), питальні слова («¿Sabes dónde está el museo?»), сполучник «que» або ІНФІНІТИВ дієслова для навички («Sé nadar» = Я вмію плавати, «¿Sabéis hablar español?»).",
+        "CONOCER — це особисте знайомство або досвід контакту з ЛЮДИНОЮ, МІСЦЕМ чи ТВОРОМ КУЛЬТУРИ (місто, ресторан, книга, фільм, країна): «Conozco Toledo muy bien» (Я добре знаю Толедо — бував там!), «¿Conocéis este restaurante?» (Ви знаєте цей ресторан?).",
+        "Критичне правило іспанської граматики: коли після conocer іде конкретна ЛЮДИНА, ОБОВ’ЯЗКОВО ставимо особовий прийменник «a» (la «a» personal)! Кажемо «Conozco a Lucía» (не *Conozco Lucía!), «¿Conoces al profesor?» (a + el = al!). А з містами й речами «a» НЕ ставиться: «Conozco Madrid» (без a!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Коли вживати",
+            "Приклади",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "saber (sé, sabes… sabéis)",
+              "факти, дані, відповіді",
+              "Sé el número de teléfono.",
+              "Я знаю номер телефону."
+            ],
+            [
+              "saber + que / dónde / cuándo",
+              "знати інформацію про щось",
+              "¿Sabes dónde está la estación?",
+              "Ти знаєш, де вокзал?"
+            ],
+            [
+              "saber + інфінітив",
+              "вміти щось робити (навичка)",
+              "Sé hablar español y conducir.",
+              "Я вмію говорити іспанською і водити авто."
+            ],
+            [
+              "conocer + місце / річ",
+              "бувати в місці, знати заклад/книгу",
+              "Conozco bien Toledo.",
+              "Я добре знаю Толедо."
+            ],
+            [
+              "conocer + a + людина",
+              "бути знайомим із людиною",
+              "Conozco a tu hermano.",
+              "Я знайомий із твоїм братом."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Sabes a qué hora sale el tren a Toledo?",
+          "Ти знаєш, о котрій відправляється потяг до Толедо?",
+          "са́бес а ке о́ра са́ле ель трен а толе́до",
+          "ˈsaβes a ke ˈoɾa ˈsale el tɾen a toˈleðo"
+        ],
+        [
+          "No sé conducir, pero sé montar en bici.",
+          "Я не вмію водити авто, але вмію їздити на велосипеді.",
+          "но се кондуθі́р пе́ро се монта́р ен бі́θі",
+          "no ˈse konduˈθiɾ ˈpeɾo ˈse monˈtaɾ em ˈbiθi"
+        ],
+        [
+          "Conozco a un guía muy simpático en Toledo.",
+          "Я знаю дуже приємного гіда в Толедо.",
+          "коно́θко а ун ґі́я муй сімпа́тіко ен толе́до",
+          "koˈnoθko a uŋ ˈɡia muj simˈpatiko en toˈleðo"
+        ],
+        [
+          "¿Conocéis este restaurante cerca del río?",
+          "Ви знаєте цей ресторан біля річки?",
+          "коноθе́йс е́сте рестаура́нте θе́рка дель рі́о",
+          "konoˈθejs ˈeste restawˈɾante ˈθeɾka ðel ˈrio"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Особове «a»: Conozco A María, але Conozco Madrid!",
+        "body": "Перед конкретною людиною після conocer (і ver!) завжди став «a»: «Conozco a Carlos», «Veo a Ana». Перед містом чи предметом «a» ставити НЕ МОЖНА: «Conozco Toledo», «Veo la catedral»."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: поїздка на вихідні в Толедо",
+      "notes": [
+        "Прочитай розмову друзів про подорож до Толедо. Знайди дієслова на -go (hago, salgo, traigo, vengo), форми «ir» (voy, vamos, vais) та контраст «saber» vs «conocer (+ a)»."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Elena",
+          "target": "¡Hola, chicos! ¿Adónde vais este domingo?",
+          "translation": "Привіт, друзі! Куди ви їдете цієї неділі?",
+          "note": "¿Adónde vais? — форма vosotros від ir."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Vamos a Toledo en tren. Yo salgo de Madrid a las nueve en punto.",
+          "translation": "Ми їдемо до Толедо потягом. Я виїжджаю з Мадрида рівно о дев’ятій.",
+          "note": "ir en tren; salgo (-go від salir)."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Qué plan! ¿Conocéis ya la ciudad?",
+          "translation": "Який план! Ви вже знаєте місто (бували там)?",
+          "note": "Знати місто → conocer (без «a»!)."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí, yo conozco Toledo muy bien y también conozco a una guía local fantástica.",
+          "translation": "Так, я дуже добре знаю Толедо, і також знайомий із чудовою місцевою гідкою.",
+          "note": "conozco Toledo (місто) vs conozco a una guía (людина!)."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¿Sabéis cuánto cuesta el billete de tren?",
+          "translation": "Ви знаєте, скільки коштує квиток на потяг?",
+          "note": "Факт / інформація → saber (vosotros: sabéis)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "No sé exactamente, pero creo que unos catorce euros. Yo traigo la cámara y hago muchas fotos.",
+          "translation": "Я точно не знаю, але думаю, близько 14 євро. Я беру камеру і роблю багато фото.",
+          "note": "sé (з тильдою!), traigo, hago."
+        },
+        {
+          "speaker": "Diego",
+          "target": "En Toledo siempre vamos a pie por el casco antiguo. ¿Vienes con nosotros, Elena?",
+          "translation": "У Толедо ми завжди ходимо пішки старим містом. Поїдеш із нами, Елено?",
+          "note": "ir a pie; vienes (venir: e→ie)."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Vale, vengo con vosotros! Digo que sí sin dudar.",
+          "translation": "Гаразд, їду з вами! Кажу «так» без вагань.",
+          "note": "vengo, digo (-go у формі yo)."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "hacer → hago",
+      "poner → pongo",
+      "salir → salgo",
+      "traer → traigo",
+      "venir → vengo",
+      "decir → digo",
+      "conocer → conozco",
+      "traducir → traduzco",
+      "dar → doy",
+      "ver → veo",
+      "saber → sé",
+      "ir → voy / vais",
+      "ir a + lugar",
+      "ir en tren / a pie",
+      "¿Adónde vas?",
+      "conocer a alguien"
+    ],
+    "gaps": [
+      {
+        "prompt": "Вранці я роблю багато справ (hacer, yo): Por la mañana ___ muchas cosas.",
+        "solution": "hago",
+        "hint": "Неправильна форма yo на -go від hacer.",
+        "explanation": "Hacer → yo «hago» (інші особи регулярні: haces, hace, hacemos, hacéis, hacen)."
+      },
+      {
+        "prompt": "Я виходжу з дому о восьмій (salir, yo): ___ de casa a las ocho.",
+        "solution": "Salgo",
+        "accepted": [
+          "salgo"
+        ],
+        "hint": "Форма yo на -go від salir.",
+        "explanation": "Salir → yo «salgo»."
+      },
+      {
+        "prompt": "Куди ви (друзі в Іспанії) їдете сьогодні? (ir, vosotros): ¿Adónde ___ hoy?",
+        "solution": "vais",
+        "hint": "Односкладова форма vosotros від ir — без тильди!",
+        "explanation": "Ir для vosotros — «vais» (без графічного наголосу)."
+      },
+      {
+        "prompt": "Ми йдемо в центр пішки (виняток серед способів пересування!): Vamos al centro ___ pie.",
+        "solution": "a",
+        "hint": "Для транспорту вживаємо «en», а для «пішки» — інший прийменник.",
+        "explanation": "«Ir a pie» означає «йти пішки» (на відміну від «en tren / en coche»)."
+      },
+      {
+        "prompt": "Я не знаю, де розташований вокзал (saber, yo — з тильдою!): No ___ dónde está la estación.",
+        "solution": "sé",
+        "accepted": [
+          "se"
+        ],
+        "hint": "Інформація / факт → saber у формі yo (не забудь тильду!).",
+        "explanation": "Для факту чи питання «де…» вживаємо «saber»: yo → «sé»."
+      },
+      {
+        "prompt": "Я дуже добре знаю Мадрид (conocer, yo): ___ muy bien Madrid.",
+        "solution": "Conozco",
+        "accepted": [
+          "conozco"
+        ],
+        "hint": "Знати місто → conocer; форма yo закінчується на -zco.",
+        "explanation": "Conocer → yo «conozco» (перед містом «a» не ставимо)."
+      },
+      {
+        "prompt": "Я знайомий із твоїм другом (особовий прийменник перед людиною!): Conozco ___ tu amigo.",
+        "solution": "a",
+        "hint": "Обов’язковий прийменник перед конкретною людиною після conocer.",
+        "explanation": "З людьми після conocer обов’язково ставимо особове «a»: «Conozco a tu amigo»."
+      },
+      {
+        "prompt": "Я приношу хліб, а ти ставиш воду на стіл (traer, yo): Yo ___ el pan y tú pones el agua.",
+        "solution": "traigo",
+        "hint": "Форма yo від traer має -igo.",
+        "explanation": "Traer → yo «traigo» (не *trago!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я їду в Толедо потягом.",
+        "solution": "Voy a Toledo en tren.",
+        "accepted": [
+          "Yo voy a Toledo en tren"
+        ],
+        "hint": "ir a + місце + en tren.",
+        "explanation": "Напрямок «a Toledo», транспорт «en tren»: «Voy a Toledo en tren»."
+      },
+      {
+        "prompt": "Я не знаю, котра година.",
+        "solution": "No sé qué hora es.",
+        "accepted": [
+          "No se que hora es",
+          "Yo no sé qué hora es"
+        ],
+        "hint": "Факт → saber (yo = sé з тильдою).",
+        "explanation": "Інформація потребує saber: «No sé qué hora es»."
+      },
+      {
+        "prompt": "Ти вмієш водити машину?",
+        "solution": "¿Sabes conducir?",
+        "accepted": [
+          "Sabes conducir"
+        ],
+        "hint": "Вміння + інфінітив = saber + інфінітив.",
+        "explanation": "Для навичок завжди використовуємо «saber + інфінітив»: «¿Sabes conducir?»."
+      },
+      {
+        "prompt": "Я знаю твою сестру.",
+        "solution": "Conozco a tu hermana.",
+        "accepted": [
+          "Yo conozco a tu hermana"
+        ],
+        "hint": "Знати людину = conocer + a + людина.",
+        "explanation": "Не забувай особове «a» перед людиною: «Conozco a tu hermana»."
+      },
+      {
+        "prompt": "Що ви робите сьогодні? (до друзів в Іспанії)",
+        "solution": "¿Qué hacéis hoy?",
+        "accepted": [
+          "Que haceis hoy",
+          "¿Qué hacéis vosotros hoy?"
+        ],
+        "hint": "hacer для vosotros → hacéis.",
+        "explanation": "Форма vosotros від hacer регулярна: «hacéis»."
+      },
+      {
+        "prompt": "Ми йдемо в музей пішки.",
+        "solution": "Vamos al museo a pie.",
+        "accepted": [
+          "Nosotros vamos al museo a pie"
+        ],
+        "hint": "a + el = al; пішки = a pie.",
+        "explanation": "«Vamos al museo a pie»."
+      },
+      {
+        "prompt": "Я кладу ключі на стіл.",
+        "solution": "Pongo las llaves en la mesa.",
+        "accepted": [
+          "Yo pongo las llaves en la mesa"
+        ],
+        "hint": "poner (yo) → pongo.",
+        "explanation": "Poner має -go у формі yo: «Pongo las llaves en la mesa»."
+      },
+      {
+        "prompt": "Я перекладаю текст іспанською.",
+        "solution": "Traduzco el texto al español.",
+        "accepted": [
+          "Yo traduzco el texto al español",
+          "Traduzco el texto al espanol"
+        ],
+        "hint": "traducir (yo) → traduzco.",
+        "explanation": "Дієслова на -ducir у формі yo отримують -zco: «traduzco»."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Неправильні yo та дієслово ir",
+      "items": [
+        {
+          "term": "hacer → hago / hacéis",
+          "meaning": "робити"
+        },
+        {
+          "term": "poner → pongo / salir → salgo / traer → traigo",
+          "meaning": "класти / виходити / приносити"
+        },
+        {
+          "term": "venir → vengo (vienes) / decir → digo (dices)",
+          "meaning": "приходити / казати"
+        },
+        {
+          "term": "conocer → conozco / traducir → traduzco",
+          "meaning": "знати (бути знайомим) / перекладати"
+        },
+        {
+          "term": "dar → doy (dais) / ver → veo (veis)",
+          "meaning": "давати / бачити"
+        },
+        {
+          "term": "ir → voy, vas, va, vamos, vais, van",
+          "meaning": "іти, їхати (a + місце; en tren / a pie)"
+        }
+      ]
+    },
+    {
+      "title": "Saber vs Conocer",
+      "items": [
+        {
+          "term": "saber → sé, sabes, sabe, sabemos, sabéis, saben",
+          "meaning": "знати факти, інформацію"
+        },
+        {
+          "term": "saber + інфінітив (sé nadar / conducir)",
+          "meaning": "вміти щось робити"
+        },
+        {
+          "term": "conocer + місто / країна / фільм",
+          "meaning": "знати місце / твір (без «a»!)"
+        },
+        {
+          "term": "conocer a + людина (Conozco a Ana)",
+          "meaning": "бути знайомим із людиною (особове «a»!)"
+        },
+        {
+          "term": "¿Adónde vas? / Voy al centro",
+          "meaning": "Куди ти йдеш? / Йду в центр (a+el=al)"
+        },
+        {
+          "term": "ir en metro / en coche / a pie",
+          "meaning": "їхати на метро / машиною / іти пішки"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильний рядок форм yo для hacer, salir, traer, conocer.",
+      "options": [
+        "haco, salo, trao, conoco",
+        "hago, salgo, trago, conozco",
+        "hago, salgo, traigo, conozco",
+        "hago, saligo, traigo, conozo"
+      ],
+      "answer": 2,
+      "why": "Правильні форми yo: hacer → hago, salir → salgo, traer → traigo, conocer → conozco."
+    },
+    {
+      "prompt": "Яка форма vosotros від дієслова ir є ПРАВИЛЬНОЮ?",
+      "options": [
+        "iréis",
+        "váis",
+        "vais",
+        "van"
+      ],
+      "answer": 2,
+      "why": "Усі шість форм ir: voy, vas, va, vamos, vais, van. Односкладове «vais» пишеться без тильди."
+    },
+    {
+      "prompt": "Обери правильне речення для «Я вмію готувати паелью».",
+      "options": [
+        "Conozco cocinar paella.",
+        "Sé cocinar paella.",
+        "Se cocinar paella.",
+        "Conozco a cocinar paella."
+      ],
+      "answer": 1,
+      "why": "Уміння (+ інфінітив) завжди передається через «saber», а форма yo «sé» має обов’язкову тильду."
+    },
+    {
+      "prompt": "Яке речення з conocer є граматично ПРАВИЛЬНИМ?",
+      "options": [
+        "Conozco tu profesora.",
+        "Conozco a Toledo muy bien.",
+        "Conozco a tu profesora.",
+        "Sé a tu profesora."
+      ],
+      "answer": 2,
+      "why": "Перед людиною після conocer обов’язкове особове «a» («Conozco a tu profesora»), а перед містом — без «a» («Conozco Toledo»)."
+    },
+    {
+      "prompt": "Як правильно перекласти «Ми їдемо до центру на метро, а потім ідемо пішки»?",
+      "options": [
+        "Vamos a el centro en metro y después vamos en pie.",
+        "Vamos al centro en metro y después vamos a pie.",
+        "Vamos al centro a metro y después vamos a pie.",
+        "Vamos en el centro en metro y después vamos por pie."
+      ],
+      "answer": 1,
+      "why": "«a + el = al», транспорт бере «en» (en metro), а «пішки» — завжди «a pie»."
+    },
+    {
+      "prompt": "Як відмінюється дієслово decir у формах yo, tú, vosotros?",
+      "options": [
+        "deco, deces, decís",
+        "digo, dices, decís",
+        "digo, deces, dicís",
+        "digo, dices, dicís"
+      ],
+      "answer": 1,
+      "why": "Decir має -go у yo (digo), зміну e→i в чобітку (dices, dice, dicen) і незмінну основу в vosotros (decís)."
+    },
+    {
+      "prompt": "Яке речення перекладається «Ви знаєте, де є гарний ресторан?» (vosotros)?",
+      "options": [
+        "¿Conocéis dónde hay un buen restaurante?",
+        "¿Sabéis dónde hay un buen restaurante?",
+        "¿Sabéis a un buen restaurante?",
+        "¿Saben dónde está un buen restaurante?"
+      ],
+      "answer": 1,
+      "why": "Знати відповідь на питання «де…?» — це завжди інформація → «saber» (vosotros: sabéis)."
+    },
+    {
+      "prompt": "Обери правильний варіант для «Вона приходить о п’ятій» (venir).",
+      "options": [
+        "Ella vene a las cinco.",
+        "Ella venga a las cinco.",
+        "Ella viene a las cinco.",
+        "Ella vengo a las cinco."
+      ],
+      "answer": 2,
+      "why": "Venir має -go тільки в yo (vengo), а в tú/él/ellos — зміну e→ie: vienes, viene, vienen."
+    }
+  ],
+  "mission": {
+    "title": "Маршрут вихідного дня в Толедо",
+    "prompt": "Напиши 5–6 речень про поїздку до Толедо або іншого іспанського міста: розкажи, куди й яким транспортом ти їдеш (ir a/al + en… / a pie), використай мінімум 3 дієслова з неправильною формою yo (hago, salgo, traigo, vengo, veo тощо) та додай по одному прикладу «saber» (факт/уміння) і «conocer» (місто або людина з особовим «a»).",
+    "criteria": [
+      "Правильно вжито дієслово ir із напрямком (a/al) та транспортом (en… або a pie).",
+      "Використано мінімум три правильні форми дієслів із неправильним yo (-go, -zco або dar/ver).",
+      "Чітко й безпомилково протиставлено saber і conocer (з особовим «a» перед людиною, якщо згадується особа)."
+    ]
+  }
+}

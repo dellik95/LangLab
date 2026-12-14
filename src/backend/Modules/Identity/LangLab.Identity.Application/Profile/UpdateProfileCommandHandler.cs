@@ -4,6 +4,7 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Contracts;
 using LangLab.Identity.Application.Constants;
+using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Entities;
 using static LangLab.Identity.Application.Profile.ProfileMapping;
 
@@ -12,7 +13,8 @@ namespace LangLab.Identity.Application.Profile;
 public sealed class UpdateProfileCommandHandler(
     IProfileRepository repository,
     ILanguageRegistryReader languageRegistry,
-    IClock clock)
+    IClock clock,
+    IUserSessionProfileReader? sessionProfileReader = null)
 {
     public async Task<Outcome<UserProfileDto>> HandleAsync(
         Guid userId,
@@ -78,6 +80,7 @@ public sealed class UpdateProfileCommandHandler(
             clock.UtcNow);
 
         await repository.SaveChangesAsync(cancellationToken);
+        sessionProfileReader?.InvalidateCache(userId);
 
         return MapDto(user, user.Profile, langProfile);
     }

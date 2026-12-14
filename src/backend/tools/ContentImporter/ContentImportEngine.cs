@@ -76,6 +76,14 @@ public sealed class ContentImportEngine(
                 continue;
             }
 
+            if (!dryRun)
+            {
+                await SyncLocalizationsAsync("Course", course.Id, courseInput.Localizations, now, cancellationToken);
+            }
+
+            var activeModuleIds = new HashSet<Guid>();
+            var activeLessonIds = new HashSet<Guid>();
+
             foreach (var moduleInput in courseInput.Modules.OrderBy(m => m.Position))
             {
                 var (module, moduleCreated) = await EnsureModuleAsync(
@@ -90,9 +98,15 @@ public sealed class ContentImportEngine(
                     continue;
                 }
 
+                activeModuleIds.Add(module.Id);
+                if (!dryRun)
+                {
+                    await SyncLocalizationsAsync("Module", module.Id, moduleInput.Localizations, now, cancellationToken);
+                }
+
                 foreach (var lessonInput in moduleInput.Lessons.OrderBy(l => l.Position))
                 {
-                    var action = await SyncLessonAsync(
+                    var (action, lessonId) = await SyncLessonAsync(
                         module.Id,
                         lessonInput,
                         dryRun,
@@ -101,6 +115,11 @@ public sealed class ContentImportEngine(
                         warnings,
                         errors,
                         cancellationToken);
+
+                    if (lessonId.HasValue)
+                    {
+                        activeLessonIds.Add(lessonId.Value);
+                    }
 
                     switch (action)
                     {
@@ -118,6 +137,16 @@ public sealed class ContentImportEngine(
                             break;
                     }
                 }
+            }
+
+            if (!dryRun)
+            {
+                await ArchiveObsoleteSourceManagedEntitiesAsync(
+                    course.Id,
+                    activeModuleIds,
+                    activeLessonIds,
+                    pendingModuleRepositions,
+                    cancellationToken);
             }
 
             if (publishImported && !dryRun && course.Status != PublicationStatus.Published)
@@ -291,7 +320,7 @@ public sealed class ContentImportEngine(
         return (module, true);
     }
 
-    private async Task<LessonSyncAction> SyncLessonAsync(
+    private async Task<(LessonSyncAction Action, Guid? LessonId)> SyncLessonAsync(
         Guid moduleId,
         ImportedLessonInput input,
         bool dryRun,
@@ -301,7 +330,8 @@ public sealed class ContentImportEngine(
         List<string> errors,
         CancellationToken cancellationToken)
     {
-        var sourceHash = ComputeHash($"{moduleId:N}|{input.Title}|{input.Summary}|{input.TheoryText}|{input.ExamplesText}|{input.ContentJson ?? string.Empty}|{input.Position}|{input.IsDemoPreview}");
+        var locHashPart = BuildLocalizationsHashPart(input.Localizations);
+        var sourceHash = ComputeHash($"{moduleId:N}|{input.Title}|{input.Summary}|{input.TheoryText}|{input.ExamplesText}|{input.ContentJson ?? string.Empty}|{input.Position}|{input.IsDemoPreview}|{locHashPart}");
         var existingMap = await repository.FindImportMapAsync(input.SourceKey, cancellationToken);
 
         if (existingMap is not null)
@@ -312,12 +342,12 @@ public sealed class ContentImportEngine(
                 if (existingMap.HasManualEdits || !existingLesson.SourceManaged)
                 {
                     warnings.Add($"Skipped manually edited lesson '{input.SourceKey}' (conflict preserved).");
-                    return LessonSyncAction.Conflict;
+                    return (LessonSyncAction.Conflict, existingLesson.Id);
                 }
 
                 if (string.Equals(existingMap.SourceHash, sourceHash, StringComparison.Ordinal))
                 {
-                    return LessonSyncAction.Skipped;
+                    return (LessonSyncAction.Skipped, existingLesson.Id);
                 }
 
                 if (!dryRun)
@@ -353,10 +383,11 @@ public sealed class ContentImportEngine(
                             markManuallyEdited: false);
                     }
 
+                    await SyncLocalizationsAsync("Lesson", existingLesson.Id, input.Localizations, now, cancellationToken);
                     existingMap.RecordReimport(sourceHash, now);
                 }
 
-                return LessonSyncAction.Updated;
+                return (LessonSyncAction.Updated, existingLesson.Id);
             }
         }
 
@@ -364,7 +395,7 @@ public sealed class ContentImportEngine(
         if (slugOutcome.Value is DomainFailure slugFailure)
         {
             errors.Add($"Invalid lesson slug '{input.Slug}' for '{input.SourceKey}': {slugFailure}");
-            return LessonSyncAction.Error;
+            return (LessonSyncAction.Error, null);
         }
 
         var lessonOutcome = Lesson.Create(
@@ -382,7 +413,7 @@ public sealed class ContentImportEngine(
         if (lessonOutcome.Value is DomainFailure failure)
         {
             errors.Add($"Failed to create lesson '{input.SourceKey}': {failure}");
-            return LessonSyncAction.Error;
+            return (LessonSyncAction.Error, null);
         }
 
         var lesson = (Lesson)lessonOutcome.Value!;
@@ -409,9 +440,127 @@ public sealed class ContentImportEngine(
             await repository.AddImportMapAsync(
                 ImportMap.Create(input.SourceKey, sourceHash, lesson.Id, ImportEntityType.Lesson, now),
                 cancellationToken);
+            await SyncLocalizationsAsync("Lesson", lesson.Id, input.Localizations, now, cancellationToken);
         }
 
-        return LessonSyncAction.Created;
+        return (LessonSyncAction.Created, lesson.Id);
+    }
+
+    private async Task SyncLocalizationsAsync(
+        string entityType,
+        Guid entityId,
+        IReadOnlyDictionary<string, LocalizedMetadataInput>? localizations,
+        DateTimeOffset now,
+        CancellationToken cancellationToken)
+    {
+        if (localizations is null || localizations.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var (locale, meta) in localizations)
+        {
+            if (string.IsNullOrWhiteSpace(locale))
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrWhiteSpace(meta.Title))
+            {
+                await repository.UpsertLocalizedTextAsync(entityType, entityId, "title", locale, meta.Title, now, cancellationToken);
+            }
+
+            if (!string.IsNullOrWhiteSpace(meta.Summary))
+            {
+                await repository.UpsertLocalizedTextAsync(entityType, entityId, "summary", locale, meta.Summary, now, cancellationToken);
+            }
+
+            if (!string.IsNullOrWhiteSpace(meta.Program) && string.Equals(entityType, "Course", StringComparison.OrdinalIgnoreCase))
+            {
+                await repository.UpsertLocalizedTextAsync(entityType, entityId, "program", locale, meta.Program, now, cancellationToken);
+            }
+        }
+    }
+
+    private async Task ArchiveObsoleteSourceManagedEntitiesAsync(
+        Guid courseId,
+        HashSet<Guid> activeModuleIds,
+        HashSet<Guid> activeLessonIds,
+        List<(CourseModule Module, int TargetPosition)> pendingModuleRepositions,
+        CancellationToken cancellationToken)
+    {
+        var existingLessons = await repository.FindLessonsByCourseIdAsync(courseId, cancellationToken);
+        var obsoleteLessons = existingLessons
+            .Where(l => l.SourceManaged && !activeLessonIds.Contains(l.Id) && l.Status != PublicationStatus.Archived)
+            .ToList();
+
+        if (obsoleteLessons.Count > 0)
+        {
+            var maps = await repository.FindImportMapsByTargetIdsAsync(
+                obsoleteLessons.Select(l => l.Id).ToArray(),
+                cancellationToken);
+
+            foreach (var lesson in obsoleteLessons)
+            {
+                if (maps.TryGetValue(lesson.Id, out var map) && map.HasManualEdits)
+                {
+                    continue;
+                }
+
+                if (lesson.IsDemoPreview)
+                {
+                    lesson.SetDemoPreview(false);
+                }
+
+                lesson.Update(
+                    lesson.Title,
+                    lesson.Summary,
+                    lesson.TheoryText,
+                    lesson.ExamplesText,
+                    lesson.Position,
+                    PublicationStatus.Archived,
+                    lesson.Version,
+                    markManuallyEdited: false);
+            }
+        }
+
+        var existingModules = await repository.FindModulesByCourseIdAsync(courseId, cancellationToken);
+        var obsoleteModules = existingModules
+            .Where(m => !activeModuleIds.Contains(m.Id) && m.Status != PublicationStatus.Archived)
+            .ToList();
+
+        if (obsoleteModules.Count > 0)
+        {
+            var maps = await repository.FindImportMapsByTargetIdsAsync(
+                obsoleteModules.Select(m => m.Id).ToArray(),
+                cancellationToken);
+
+            var archivePos = 20_000;
+            foreach (var mod in obsoleteModules)
+            {
+                if (!maps.ContainsKey(mod.Id) || maps[mod.Id].HasManualEdits)
+                {
+                    continue;
+                }
+
+                mod.Update(mod.Title, mod.Summary, PublicationStatus.Archived, mod.Version);
+                pendingModuleRepositions.Add((mod, archivePos++));
+            }
+        }
+    }
+
+    private static string BuildLocalizationsHashPart(IReadOnlyDictionary<string, LocalizedMetadataInput>? localizations)
+    {
+        if (localizations is null || localizations.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        return string.Join(
+            ';',
+            localizations
+                .OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase)
+                .Select(kv => $"{kv.Key}:{kv.Value.Title}|{kv.Value.Summary}|{kv.Value.Program}"));
     }
 
     private static void SyncCourseMetadataIfChanged(

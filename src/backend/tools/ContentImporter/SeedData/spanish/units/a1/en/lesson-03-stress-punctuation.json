@@ -1,0 +1,623 @@
+{
+  "place": "Córdoba, Spain",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Predict the stressed syllable of any Spanish word using two golden rules",
+    "Understand why written accents (la tilde) appear and how they help you read",
+    "Distinguish key pairs where a tilde changes meaning (tú/tu, él/el, sí/si, té/te, qué/que)",
+    "Use Spanish inverted question (¿?) and exclamation (¡!) marks accurately"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Two Golden Rules of Natural Stress",
+      "notes": [
+        "Unlike English, where word stress often feels unpredictable, Spanish stress follows just TWO simple rules! Whenever a word has NO written accent mark (tilde), look at its LAST letter.",
+        "Rule #1: If a word ends in a vowel (a, e, i, o, u), N, or S — stress falls on the SECOND-TO-LAST syllable: CA-sa, a-MI-go, HA-blan, LI-bros. Why N and S? Because -s (plurals/verbs) and -n (verbs) are the most common endings, so words keep the same beat when you conjugate or pluralize them!",
+        "Rule #2: If a word ends in ANY OTHER consonant (r, l, d, z, j...) — stress falls on the LAST syllable: ha-BLAR, es-pa-ÑOL, ciu-DAD, Ma-DRID, fe-LIZ."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Last Letter",
+            "Stressed Syllable",
+            "Examples",
+            "Sound Guide"
+          ],
+          "rows": [
+            [
+              "vowel (a, e, i, o, u), -n, -s",
+              "Second-to-last",
+              "casa, amigo, hablan, lunes",
+              "KAH-sah, ah-MEE-go, AH-blahn, LOO-nehs"
+            ],
+            [
+              "other consonant (-r, -l, -d, -z...)",
+              "Last syllable",
+              "hablar, hotel, ciudad, feliz",
+              "ah-BLAHR, o-TEHL, thyoo-DAHD, feh-LEETH"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "amigo",
+          "friend (ends in vowel → 2nd-to-last)",
+          "ah-MEE-go",
+          "aˈmiɣo"
+        ],
+        [
+          "hablan",
+          "they speak (ends in -n → 2nd-to-last)",
+          "AH-blahn",
+          "ˈaβlan"
+        ],
+        [
+          "ciudad",
+          "city (ends in -d → last)",
+          "thyoo-DAHD",
+          "θjuˈðað"
+        ],
+        [
+          "español",
+          "Spanish (ends in -l → last)",
+          "ehs-pah-NYOHL",
+          "espaˈɲol"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Memory Shortcut",
+        "body": "Remember: 'Vowel, N, or S → second-to-last. Anything else → last.' That single rule predicts the stress of 85% of Spanish words on sight!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The Written Accent (la tilde): Your Built-In Guide",
+      "notes": [
+        "What if a word BREAKS the two golden rules? Spanish doesn't leave you guessing — it puts a written accent mark (la tilde: á, é, í, ó, ú) right on the stressed vowel! A written accent always overrides the default rule.",
+        "For example: 'café' ends in a vowel, so by Rule #1 it would be *CA-fe — because the real stress is on the last syllable, it carries a tilde: ca-FÉ. 'Árbol' ends in -l, yet stress is second-to-last → ÁR-bol. And ANY word stressed on the 3rd-to-last syllable ALWAYS carries a tilde: MÚ-si-ca, te-LÉ-fo-no, CÓR-do-ba.",
+        "A tilde also splits a diphthong when stress falls on a weak vowel (i, u) next to a strong vowel (a, e, o): DÍ-a (two syllables!), pa-ÍS, Ma-RÍ-a."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Words",
+            "Why Does It Have a Tilde?",
+            "Pronunciation"
+          ],
+          "rows": [
+            [
+              "café, sofá, estación",
+              "Ends in vowel/-n, but stress is LAST",
+              "ca-FÉ, so-FÁ, es-ta-CIÓN"
+            ],
+            [
+              "fácil, árbol, lápiz",
+              "Ends in -l/-z, but stress is 2ND-TO-LAST",
+              "FÁ-cil, ÁR-bol, LÁ-piz"
+            ],
+            [
+              "música, teléfono, médico",
+              "Stressed on 3rd-to-last syllable (ALWAYS accented!)",
+              "MÚ-si-ca, te-LÉ-fo-no, MÉ-di-co"
+            ],
+            [
+              "día, país, María",
+              "Stressed weak vowel i next to strong vowel",
+              "DÍ-a, pa-ÍS, Ma-RÍ-a"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "café",
+          "coffee",
+          "kah-FEH",
+          "kaˈfe"
+        ],
+        [
+          "teléfono",
+          "telephone",
+          "teh-LEH-fo-no",
+          "teˈlefono"
+        ],
+        [
+          "fácil",
+          "easy",
+          "FAH-theel",
+          "ˈfaθil"
+        ],
+        [
+          "país",
+          "country",
+          "pah-EES",
+          "paˈis"
+        ],
+        [
+          "estación",
+          "station",
+          "ehs-tah-THYOHN",
+          "estaˈθjon"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The 3rd-to-Last Rule (esdrújulas)",
+        "body": "Every Spanish word stressed three syllables from the end (música, sábado, número, práctico, Córdoba) ALWAYS takes a written accent — zero exceptions!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Meaning-Changing Tildes (tilde diacrítica) & ¿? ¡!",
+      "notes": [
+        "In short one-syllable words and question words, the tilde has a second job: distinguishing look-alike words with different meanings! For instance: 'tú' (you) vs 'tu' (your), 'sí' (yes) vs 'si' (if), 'él' (he) vs 'el' (the), 'té' (tea) vs 'te' (you/to you).",
+        "Also remember: ALL question and exclamation words (¿qué?, ¿cómo?, ¿dónde?, ¿cuándo?, ¿quién?) ALWAYS take a written accent!",
+        "Finally, Spanish uses paired inverted punctuation: ¿ ... ? and ¡ ... !. Because Spanish questions often have the exact same word order as statements ('Hablas español.' vs '¿Hablas español?'), the opening ¿ warns you from the very first word to use question intonation."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "With Tilde",
+            "Meaning",
+            "Without Tilde",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "tú",
+              "you (subject)",
+              "tu",
+              "your"
+            ],
+            [
+              "él",
+              "he",
+              "el",
+              "the (masculine)"
+            ],
+            [
+              "sí",
+              "yes",
+              "si",
+              "if"
+            ],
+            [
+              "té",
+              "tea",
+              "te",
+              "you / to you (object)"
+            ],
+            [
+              "mí",
+              "me (after preposition)",
+              "mi",
+              "my"
+            ],
+            [
+              "¿qué?",
+              "what? (question)",
+              "que",
+              "that / which"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tú tomas té?",
+          "Do you drink tea?",
+          "too TO-mahs teh",
+          "tu ˈtomas te"
+        ],
+        [
+          "Sí, gracias.",
+          "Yes, thank you.",
+          "see GRAH-thyahs",
+          "si ˈɡɾaθjas"
+        ],
+        [
+          "¿Hablas español?",
+          "Do you speak Spanish?",
+          "AH-blahs ehs-pah-NYOHL",
+          "ˈaβlas espaˈɲol"
+        ],
+        [
+          "¡Qué fácil!",
+          "How easy!",
+          "keh FAH-theel",
+          "ke ˈfaθil"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Beginner Mistake: Skipping Accents",
+        "body": "Accents are not optional! Missing a tilde can turn 'papá' (dad) into 'papa' (potato / the Pope), or 'está' (is located) into 'esta' (this)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Language classroom in Córdoba — unlocking the logic of Spanish stress",
+        "altText": "Illustration of a sunny Spanish classroom"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Live Dialogue: Phonetics Class in Córdoba",
+      "notes": [
+        "Read this classroom exchange aloud and notice every written accent and every paired ¿? and ¡!."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Profesora",
+          "target": "¡Buenos días! Hoy practicamos el acento en español.",
+          "translation": "Good morning! Today we are practicing Spanish stress.",
+          "note": "acento = stress; días takes an accent on í."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¿Por qué «Córdoba» lleva tilde?",
+          "translation": "Why does 'Córdoba' have an accent mark?",
+          "note": "¿Por qué? (why?) is two words with an accent on é."
+        },
+        {
+          "speaker": "Profesora",
+          "target": "Porque el acento está en la tercera sílaba desde el final: CÓR-do-ba.",
+          "translation": "Because the stress is on the third syllable from the end: CÓR-do-ba.",
+          "note": "porque (because) is one word with NO accent!"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Ah, como «música» y «teléfono»! ¡Qué lógico!",
+          "translation": "Oh, like 'música' and 'teléfono'! How logical!",
+          "note": "Every 3rd-to-last stressed word takes a tilde."
+        },
+        {
+          "speaker": "Profesora",
+          "target": "¡Exacto! ¿Y dónde está el acento en «ciudad»?",
+          "translation": "Exactly! And where is the stress in 'ciudad'?",
+          "note": "¿dónde? = where? (question word → accented)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Termina en «d», así que en la última sílaba: ciu-DAD.",
+          "translation": "It ends in 'd', so on the last syllable: ciu-DAD.",
+          "note": "Rule #2 in action!"
+        },
+        {
+          "speaker": "Profesora",
+          "target": "¡Muy bien! Y recuerda: «té» con tilde es la bebida, «sí» con tilde es afirmación.",
+          "translation": "Very good! And remember: 'té' with a tilde is the drink, 'sí' with a tilde means yes.",
+          "note": "Diacritic tildes distinguish meaning."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "amigo",
+      "ciudad",
+      "español",
+      "café",
+      "música",
+      "teléfono",
+      "fácil",
+      "árbol",
+      "país",
+      "día",
+      "estación",
+      "sábado",
+      "Córdoba",
+      "lógico"
+    ],
+    "gaps": [
+      {
+        "prompt": "The drink 'tea' (needs a tilde to distinguish it from 'te'): ___.",
+        "solution": "té",
+        "hint": "One syllable with an accent on é.",
+        "explanation": "'Té' (tea) always carries a tilde, unlike the pronoun 'te'."
+      },
+      {
+        "prompt": "'Yes' in Spanish (with tilde): ___.",
+        "solution": "sí",
+        "hint": "Without a tilde, 'si' means 'if'.",
+        "explanation": "'Sí' (with tilde) = yes; 'si' (no tilde) = if."
+      },
+      {
+        "prompt": "'Coffee' (stressed on the final syllable): caf___.",
+        "solution": "é",
+        "hint": "Ends in a vowel yet stressed on the last syllable → needs a tilde.",
+        "explanation": "'Café' breaks Rule #1, so it requires an accent on é."
+      },
+      {
+        "prompt": "'Music' (stressed 3rd from the end): m___sica.",
+        "solution": "ú",
+        "hint": "All 3rd-to-last stressed words take a tilde.",
+        "explanation": "'Música' (MÚ-si-ca) always takes ú."
+      },
+      {
+        "prompt": "Subject pronoun 'you' (with tilde, unlike 'tu' = your): ___.",
+        "solution": "tú",
+        "hint": "Add an accent over u.",
+        "explanation": "'Tú' = you; 'tu' = your."
+      },
+      {
+        "prompt": "'Day' (tilde breaks the diphthong): d___a.",
+        "solution": "í",
+        "hint": "Stress falls on the weak vowel i.",
+        "explanation": "'Día' has two syllables (DÍ-a) thanks to the accent on í."
+      },
+      {
+        "prompt": "'Country' (stressed weak vowel i): pa___s.",
+        "solution": "í",
+        "hint": "Like 'día', stressed weak i requires a tilde.",
+        "explanation": "'País' (pa-ÍS) carries a tilde on í to break the diphthong."
+      },
+      {
+        "prompt": "Add the opening question mark: ___Hablas español?",
+        "solution": "¿",
+        "hint": "Use the inverted question mark from the character toolbar.",
+        "explanation": "Every Spanish question opens with ¿."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Do you drink tea?",
+        "solution": "¿Tú tomas té?",
+        "accepted": [
+          "¿Tomas té?",
+          "Tu tomas te"
+        ],
+        "hint": "Both 'tú' and 'té' carry written accents!",
+        "explanation": "'Tú' (you) and 'té' (tea) take diacritic accents, plus opening ¿."
+      },
+      {
+        "prompt": "Yes, thank you.",
+        "solution": "Sí, gracias.",
+        "accepted": [
+          "Si, gracias"
+        ],
+        "hint": "'Yes' requires a tilde: sí.",
+        "explanation": "'Sí' with tilde = yes."
+      },
+      {
+        "prompt": "How easy!",
+        "solution": "¡Qué fácil!",
+        "accepted": [
+          "Que facil"
+        ],
+        "hint": "Exclamatory 'qué' and 'fácil' both need tildes, plus ¡ !.",
+        "explanation": "Both exclamatory 'qué' and 'fácil' (ends in -l, stressed 2nd-to-last) require accents."
+      },
+      {
+        "prompt": "Do you speak Spanish?",
+        "solution": "¿Hablas español?",
+        "accepted": [
+          "¿Tú hablas español?",
+          "Hablas español"
+        ],
+        "hint": "Include opening ¿ and ñ in español.",
+        "explanation": "Spanish needs no auxiliary 'do' — just intonation and ¿ ?."
+      },
+      {
+        "prompt": "A coffee and a tea, please.",
+        "solution": "Un café y un té, por favor.",
+        "accepted": [
+          "Café y té, por favor",
+          "Cafe y te, por favor"
+        ],
+        "hint": "Both drinks take a tilde: café, té.",
+        "explanation": "'Café' (final stress on a vowel) and 'té' (diacritic tilde)."
+      },
+      {
+        "prompt": "Music and telephone.",
+        "solution": "Música y teléfono.",
+        "accepted": [
+          "La música y el teléfono"
+        ],
+        "hint": "Both are stressed on the 3rd syllable from the end.",
+        "explanation": "'Música' and 'teléfono' are esdrújulas (3rd-to-last stress) → always accented."
+      },
+      {
+        "prompt": "Good morning!",
+        "solution": "¡Buenos días!",
+        "accepted": [
+          "Buenos días",
+          "Buenos dias"
+        ],
+        "hint": "Remember the tilde in días and ¡ !.",
+        "explanation": "'Días' carries an accent on í (DÍ-as)."
+      },
+      {
+        "prompt": "How logical!",
+        "solution": "¡Qué lógico!",
+        "accepted": [
+          "Que logico"
+        ],
+        "hint": "Exclamatory qué + lógico (3rd-to-last stress).",
+        "explanation": "Both 'qué' and 'lógico' (LÓ-gi-co) require written accents."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "High-Frequency Accented Words",
+      "items": [
+        {
+          "term": "el café",
+          "meaning": "coffee"
+        },
+        {
+          "term": "el teléfono",
+          "meaning": "telephone"
+        },
+        {
+          "term": "la música",
+          "meaning": "music"
+        },
+        {
+          "term": "el país",
+          "meaning": "country"
+        },
+        {
+          "term": "el día",
+          "meaning": "day"
+        },
+        {
+          "term": "la estación",
+          "meaning": "station"
+        },
+        {
+          "term": "fácil / difícil",
+          "meaning": "easy / difficult"
+        },
+        {
+          "term": "el sábado",
+          "meaning": "Saturday"
+        }
+      ]
+    },
+    {
+      "title": "Meaning-Changing Tilde Pairs",
+      "items": [
+        {
+          "term": "tú / tu",
+          "meaning": "you / your"
+        },
+        {
+          "term": "él / el",
+          "meaning": "he / the"
+        },
+        {
+          "term": "sí / si",
+          "meaning": "yes / if"
+        },
+        {
+          "term": "té / te",
+          "meaning": "tea / you (object)"
+        },
+        {
+          "term": "¿qué? / que",
+          "meaning": "what? / that"
+        },
+        {
+          "term": "¿por qué? / porque",
+          "meaning": "why? / because"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which syllable is stressed in 'amigo'?",
+      "options": [
+        "First (A-mi-go)",
+        "Second-to-last (a-MI-go)",
+        "Last (a-mi-GO)",
+        "It varies by region"
+      ],
+      "answer": 1,
+      "why": "It ends in a vowel (-o), so Rule #1 places stress on the second-to-last syllable: a-MI-go."
+    },
+    {
+      "prompt": "Which syllable is stressed in 'español'?",
+      "options": [
+        "First (ES-pa-ñol)",
+        "Second (es-PA-ñol)",
+        "Last (es-pa-ÑOL)",
+        "No rule applies"
+      ],
+      "answer": 2,
+      "why": "It ends in -l (a consonant other than n or s), so Rule #2 places stress on the last syllable."
+    },
+    {
+      "prompt": "Why is 'hablan' (they speak) stressed on the first syllable (HA-blan)?",
+      "options": [
+        "It is an exception",
+        "Words ending in -n follow Rule #1 (second-to-last syllable)",
+        "Silent h shifts stress",
+        "Actually it is stressed on the last syllable"
+      ],
+      "answer": 1,
+      "why": "Rule #1 covers vowels, -n, and -s: 'hablan' ends in -n → second-to-last syllable."
+    },
+    {
+      "prompt": "Why does 'música' require a written accent?",
+      "options": [
+        "Because it ends in -a",
+        "Because stress falls on the 3rd syllable from the end",
+        "To separate it from a look-alike word",
+        "It is optional"
+      ],
+      "answer": 1,
+      "why": "All Spanish words stressed on the 3rd-to-last syllable (esdrújulas) ALWAYS carry a tilde."
+    },
+    {
+      "prompt": "What does 'si' WITHOUT a tilde mean?",
+      "options": [
+        "yes",
+        "if",
+        "you",
+        "he"
+      ],
+      "answer": 1,
+      "why": "'Sí' (with tilde) = yes; 'si' (without tilde) = if."
+    },
+    {
+      "prompt": "Choose the correctly written Spanish sentence for 'Do you drink tea?':",
+      "options": [
+        "¿Tu tomas te?",
+        "¿Tú tomas té?",
+        "Tú tomas té?",
+        "¿Tú tomas te?"
+      ],
+      "answer": 1,
+      "why": "Needs paired ¿ ?, accented 'tú' (you), and accented 'té' (tea)."
+    },
+    {
+      "prompt": "Why does 'fácil' carry an accent on á?",
+      "options": [
+        "It ends in -l, yet stress is on the 2nd-to-last syllable (breaking Rule #2)",
+        "All adjectives take a tilde",
+        "It is stressed 3rd from the end",
+        "Every word with c takes a tilde"
+      ],
+      "answer": 0,
+      "why": "Words ending in -l normally stress the last syllable; because 'fácil' stresses the 2nd-to-last (FÁ-cil), it needs a tilde."
+    },
+    {
+      "prompt": "Why does Spanish place an inverted '¿' at the start of a question?",
+      "options": [
+        "Purely decorative",
+        "So the reader knows to use question intonation from the very first word",
+        "Only in formal writing",
+        "Only with question words"
+      ],
+      "answer": 1,
+      "why": "Because Spanish questions often have the same word order as statements, opening ¿ signals question intonation early."
+    }
+  ],
+  "mission": {
+    "title": "Stress & Punctuation Check",
+    "prompt": "Write 4 short lines in Spanish: (1) a question with ¿...?, (2) an exclamation with ¡...!, (3) a sentence using a 3rd-to-last stressed word (música, teléfono, or Córdoba), and (4) a sentence using 'sí' or 'té'.",
+    "criteria": [
+      "Uses paired ¿? and ¡! punctuation properly.",
+      "Accented words (café, té, sí, música, teléfono, etc.) include their tildes.",
+      "Sentences are clear and accurate."
+    ]
+  }
+}

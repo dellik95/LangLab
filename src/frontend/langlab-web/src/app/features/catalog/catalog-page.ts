@@ -221,6 +221,7 @@ export class CatalogPage {
       instructionLocale: null,
       levelCode: this.selectedLevel().trim() || null,
       program: this.selectedProgram().trim() || null,
+      locale: this.i18n.locale(),
       page: this.page(),
       pageSize: CATALOG_PAGE_SIZE,
       isOnline: this.offlineStorage.isOnline(),

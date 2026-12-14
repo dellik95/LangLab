@@ -1,0 +1,678 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 70,
+  "objectives": [
+    "Відмінювати правильні дієслова на -er (-o, -es, -e, -emos, -éis, -en) та на -ir (-o, -es, -e, -imos, -ís, -en)",
+    "Порівнювати всі три дієвідміни (-ar, -er, -ir) і бачити, що -er та -ir різняться ЛИШЕ в nosotros і vosotros",
+    "Уживати 13 ключових дієслів (comer, beber, aprender, leer, comprender, vender, correr, vivir, escribir, abrir, recibir, subir, compartir)",
+    "Говорити про місце проживання (vivir en) та ділитися їжею й напоями в тапас-барі в Логроньйо"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслова на -er і на -ir: неймовірна схожість!",
+      "notes": [
+        "Готуйся до приємного сюрпризу: ти вже знаєш «-ar», а дві інші дієвідміни («-er» та «-ir») збігаються в 4 із 6 осіб! І там, і там закінчення для «yo, tú, él/ella/usted, ellos/ellas/ustedes» ОДНАКОВІ: «-o, -es, -e, -en».",
+        "Де ж ЄДИНА різниця між «-er» і «-ir»? Лише у формах «nosotros» та «vosotros»! У дієслів на «-er» зберігається голосна «e» («comemos, coméis»), а в дієслів на «-ir» — голосна «i» («vivimos, vivís»)! Зверни увагу на тильди у «vosotros»: «-éis» і «-ís» («coméis, bebéis, vivís, escribís»).",
+        "Вивчи одразу найчастотніші «-er» дієслова: «comer» (їсти), «beber» (пити), «aprender» (вчитися / засвоювати), «leer» (читати), «comprender» (розуміти), «vender» (продавати), «correr» (бігати). І «-ir» дієслова: «vivir» (жити), «escribir» (писати), «abrir» (відчиняти), «recibir» (отримувати), «subir» (підніматися), «compartir» (ділитися)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "-er (comer — їсти)",
+            "-ir (vivir — жити)",
+            "Збігаються?"
+          ],
+          "rows": [
+            [
+              "yo",
+              "como (-o)",
+              "vivo (-o)",
+              "Так (-o)"
+            ],
+            [
+              "tú",
+              "comes (-es)",
+              "vives (-es)",
+              "Так (-es)"
+            ],
+            [
+              "él / ella / usted",
+              "come (-e)",
+              "vive (-e)",
+              "Так (-e)"
+            ],
+            [
+              "nosotros / nosotras",
+              "comemos (-emos)",
+              "vivimos (-imos)",
+              "Ні! (-emos vs -imos)"
+            ],
+            [
+              "vosotros / vosotras",
+              "coméis (-éis)",
+              "vivís (-ís)",
+              "Ні! (-éis vs -ís)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "comen (-en)",
+              "viven (-en)",
+              "Так (-en)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vivo en Logroño y aprendo español.",
+          "Я живу в Логроньйо і вчу іспанську.",
+          "бі́бо ен лоґро́ньйо і апре́ндо еспаньо́ль",
+          "ˈbiβo en loˈɣɾoɲo j aˈpɾendo espaˈɲol"
+        ],
+        [
+          "¿Comprendes este texto?",
+          "Ти розумієш цей текст?",
+          "компре́ндес е́сте те́ксто",
+          "komˈpɾendes ˈeste ˈteksto"
+        ],
+        [
+          "Nosotros comemos pintxos y bebemos agua.",
+          "Ми їмо пінчос і п’ємо воду.",
+          "носо́трос коме́мос пі́нчос і бебе́мос а́ґуа",
+          "noˈsotɾos koˈmemos ˈpintʃos i βeˈβemos ˈaɣwa"
+        ],
+        [
+          "¿Vosotros vivís en el centro?",
+          "Ви (друзі) живете в центрі?",
+          "босо́трос бібі́с ен ель се́нтро",
+          "boˈsotɾoz βiˈβis en el ˈθentɾo"
+        ],
+        [
+          "Ellas leen muchos libros y escriben correos.",
+          "Вони (жінки) читають багато книжок і пишуть листи.",
+          "е́яс ле́єн му́чос лі́брос і ескрі́бен корре́ос",
+          "ˈeʝaz ˈleem ˈmutʃoz ˈliβɾos j esˈkɾiβeŋ koˈreos"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "«Vosotros» у -ir: «vivís» (один склад на кінці, але тильда є!)",
+        "body": "У «vivís, escribís, abrís, compartís» закінчення «-ís» завжди пишеться з тильдою над «í», щоб чітко наголосити останній склад (на відміну від слова на -s із наголосом на передостанній)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Знаменита вулиця Лаурель у Логроньйо — ідеальне місце для «comer, beber y compartir»",
+        "altText": "Ілюстрація іспанського тапас-бару"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Усі три дієвідміни поруч: -ar vs -er vs -ir",
+      "notes": [
+        "Подивися на всю систему теперішнього часу правильних дієслів на одному екрані! Головна підказка — «тематична голосна» інфінітива: у дієслів на «-ar» домінує «a» (-as, -a, -amos, -áis, -an), а в «-er / -ir» — «e» (-es, -e, -en), і лише в «nosotros / vosotros» проявляється «i» у групі «-ir».",
+        "Зверни увагу на «yo»: в УСІХ трьох групах 1-ша особа однини закінчується просто на «-o» («hablo, como, vivo»)! Це найлегша форма всієї іспанської граматики.",
+        "Запам’ятай також важливу пару «vivir en + місце» (жити в місті/країні/квартирі): «Vivo en España», «Vivimos en un piso pequeño en Logroño». На відміну від української, тут не потрібен ніякий відмінок — просто прийменник «en»!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "-ar (hablar)",
+            "-er (beber)",
+            "-ir (escribir)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-o (hablo)",
+              "-o (bebo)",
+              "-o (escribo)"
+            ],
+            [
+              "tú",
+              "-as (hablas)",
+              "-es (bebes)",
+              "-es (escribes)"
+            ],
+            [
+              "él / ella / usted",
+              "-a (habla)",
+              "-e (bebe)",
+              "-e (escribe)"
+            ],
+            [
+              "nosotros / nosotras",
+              "-amos (hablamos)",
+              "-emos (bebemos)",
+              "-imos (escribimos)"
+            ],
+            [
+              "vosotros / vosotras",
+              "-áis (habláis)",
+              "-éis (bebéis)",
+              "-ís (escribís)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-an (hablan)",
+              "-en (beben)",
+              "-en (escriben)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hablo español, leo periódicos y escribo mensajes.",
+          "Я говорю іспанською, читаю газети й пишу повідомлення.",
+          "а́бло еспаньо́ль ле́о перьо́дікос і ескрі́бо менса́хес",
+          "ˈaβlo espaˈɲol ˈleo peˈɾjoðikos j esˈkɾiβo menˈsaxes"
+        ],
+        [
+          "¿Qué bebéis vosotros?",
+          "Що ви (друзі) п’єте?",
+          "ке бебе́йс босо́трос",
+          "ke βeˈβejz βoˈsotɾos"
+        ],
+        [
+          "Compartimos las patatas y el pan.",
+          "Ми ділимо картоплю і хліб.",
+          "компарті́мос лас пата́тас і ель пан",
+          "kompaɾˈtimos las paˈtatas j el pan"
+        ],
+        [
+          "Abren la tienda todos los días.",
+          "Вони відчиняють магазин щодня.",
+          "а́брен ла тьє́нда то́дос лос ді́ас",
+          "ˈaβɾen la ˈtjenda ˈtoðoz loz ˈðias"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Типова помилка: не плутай «-as» і «-es»!",
+        "body": "Після 9-го уроку рука сама тягнеться писати *comas або *vivas замість «comes» і «vives». Завжди перевіряй інфінітив: «hablAR → hablAs», але «comER → comEs», «vivIR → vivEs»!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "13 ключових дієслів на -er та -ir і культура «compartir»",
+      "notes": [
+        "В Іспанії, особливо в Логроньйо (столиці регіону Ла-Ріоха, знаменитого на всю країну тапас-вулицею Calle Laurel!), ключове культурне дієслово — «compartir» (ділитися). Іспанці майже ніколи не їдять тапас чи пінчос поодинці — вони замовляють страви «para compartir» (на всіх) і діляться ними за одним столом!",
+        "Зверни увагу на «leer» (читати): основа тут «le-», тому у формах виникають дві «e» поспіль — це абсолютно нормально й обидві голосні вимовляються чітко: «leo, lees, lee, leemos, leéis, leen»!",
+        "А ще порівняй «estudiar» (вивчати предмет у школі/університеті) та «aprender» (вчитися, засвоювати навичку): «Estudio español y aprendo muchas palabras nuevas»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово (-er / -ir)",
+            "Переклад",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "comer / beber",
+              "їсти / пити",
+              "Comemos tapas y bebemos zumo."
+            ],
+            [
+              "aprender / comprender",
+              "вчитися / розуміти",
+              "Aprendo rápido y comprendo bien."
+            ],
+            [
+              "leer / escribir",
+              "читати / писати",
+              "Lees un libro y escribes notas."
+            ],
+            [
+              "vender / abrir",
+              "продавати / відчиняти",
+              "Venden fruta y abren temprano."
+            ],
+            [
+              "correr / subir",
+              "бігати / підніматися",
+              "Corro en el parque y subo al piso."
+            ],
+            [
+              "vivir / recibir / compartir",
+              "жити / отримувати / ділитися",
+              "Vivimos en Logroño y compartimos todo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Recibo muchos mensajes cada día.",
+          "Я отримую багато повідомлень щодня.",
+          "ресі́бо му́чос менса́хес ка́да ді́я",
+          "reˈθiβo ˈmutʃoz menˈsaxes ˈkaða ˈðia"
+        ],
+        [
+          "Subimos al piso a pie.",
+          "Ми піднімаємося у квартиру пішки.",
+          "субі́мос аль пі́со а п’є",
+          "suˈβimos al ˈpiso a pje"
+        ],
+        [
+          "Esta tienda vende café muy bueno.",
+          "Ця крамниця продає дуже добру каву.",
+          "е́ста тьє́нда бе́нде кафе́ муй буе́но",
+          "ˈesta ˈtjenda ˈβende kaˈfe muj ˈβweno"
+        ],
+        [
+          "Corres muy rápido.",
+          "Ти бігаєш дуже швидко.",
+          "ко́ррес муй ра́підо",
+          "ˈkorez muj ˈrapiðo"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Логроньйо та вулиця Calle Laurel",
+        "body": "Вулиця Calle Laurel у Логроньйо налічує понад 60 барів, де кожен заклад спеціалізується на одному-двох фірмових «pintxos» (міні-закусках). Іспанці ходять із бару в бар, їдять, п’ють і «comparten» — діляться кожною тарілкою!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: вечір пінчос на Calle Laurel у Логроньйо",
+      "notes": [
+        "Прочитай живу розмову в тапас-барі в Логроньйо. Зверни увагу на «vivir en», «comer, beber, compartir, leer, comprender» та іспанські форми «vosotros» («vivís, coméis, bebéis»)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dmytro",
+          "target": "¡Buenas noches, Raquel! ¡Qué ambiente en Calle Laurel!",
+          "translation": "Доброго вечора, Ракель! Яка атмосфера на вулиці Лаурель!",
+          "note": "Вечірнє привітання в Іспанії."
+        },
+        {
+          "speaker": "Raquel",
+          "target": "¡Hola, Dmytro! Bienvenido a Logroño. Mira, aquí venden unos pintxos increíbles.",
+          "translation": "Привіт, Дмитре! Ласкаво просимо до Логроньйо. Дивись, тут продають неймовірні пінчос.",
+          "note": "«venden» — 3-тя особа множини від vender."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Leo la carta… ¡Comprendo casi todo! ¿Vosotros vivís cerca de aquí?",
+          "translation": "Читаю меню… Я розумію майже все! Ви (друзі) живете неподалік звідси?",
+          "note": "«leo», «comprendo», «vivís» (vosotros на -ís!)."
+        },
+        {
+          "speaker": "Raquel",
+          "target": "Sí, mi hermano Marcos y yo vivimos en un piso pequeño en el centro.",
+          "translation": "Так, мій брат Маркос і я живемо в маленькій квартирі в центрі.",
+          "note": "«vivimos en» — 1-ша особа множини (-imos)."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "¡Hola! ¿Qué coméis y qué bebéis? Aquí siempre compartimos las tapas.",
+          "translation": "Привіт! Що ви їсте й що п’єте? Тут ми завжди ділимося тапас.",
+          "note": "«coméis, bebéis» (-éis); «compartimos» (-imos)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Genial! Yo como de todo y bebo un zumo o agua fría.",
+          "translation": "Чудово! Я їм усе і п’ю сік або холодну воду.",
+          "note": "«como», «bebo» (-o) + «agua fría»."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas! Aquí abrimos a las ocho. ¿Compartís unas patatas bravas y dos pintxos?",
+          "translation": "Привіт! Тут ми відчиняємося о восьмій. Поділитеся пататас бравас і двома пінчос?",
+          "note": "«abrimos» (-imos); «compartís» (vosotros на -ís!)."
+        },
+        {
+          "speaker": "Raquel",
+          "target": "¡Vale, perfecto! Dmytro aprende muy rápido las costumbres de España.",
+          "translation": "Гаразд, чудово! Дмитро дуже швидко засвоює іспанські звичаї.",
+          "note": "«aprende» — 3-тя особа однини від aprender."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "comer",
+      "beber",
+      "aprender",
+      "leer",
+      "comprender",
+      "vender",
+      "correr",
+      "vivir",
+      "escribir",
+      "abrir",
+      "recibir",
+      "subir",
+      "compartir",
+      "vivir en",
+      "coméis",
+      "vivís"
+    ],
+    "gaps": [
+      {
+        "prompt": "Форма «nosotros» від «vivir» (-ir → -imos!): Nosotros ___ en Logroño.",
+        "solution": "vivimos",
+        "hint": "Основа viv- + закінчення -imos.",
+        "explanation": "У дієслів на «-ir» форма «nosotros» має «-imos»: «vivir → vivimos»."
+      },
+      {
+        "prompt": "Форма «vosotros» від «comer» (-er → -éis!): ¿Qué ___ vosotros?",
+        "solution": "coméis",
+        "accepted": [
+          "comeis"
+        ],
+        "hint": "Основа com- + закінчення -éis (з тильдою!).",
+        "explanation": "У дієслів на «-er» форма «vosotros» закінчується на «-éis»: «coméis»."
+      },
+      {
+        "prompt": "Форма «vosotros» від «vivir» (-ir → -ís!): ¿Vosotros ___ en España?",
+        "solution": "vivís",
+        "accepted": [
+          "vivis"
+        ],
+        "hint": "Основа viv- + закінчення -ís (з тильдою!).",
+        "explanation": "У дієслів на «-ir» форма «vosotros» закінчується на «-ís»: «vivís»."
+      },
+      {
+        "prompt": "Форма «nosotros» від «beber» (-er → -emos!): Nosotros ___ agua fría.",
+        "solution": "bebemos",
+        "hint": "Основа beb- + закінчення -emos.",
+        "explanation": "У дієслів на «-er» форма «nosotros» має «-emos»: «beber → bebemos»."
+      },
+      {
+        "prompt": "Форма «tú» від «comprender»: ¿___ bien español?",
+        "solution": "Comprendes",
+        "accepted": [
+          "comprendes"
+        ],
+        "hint": "Для -er/-ir форма «tú» бере -es (не -as!).",
+        "explanation": "«Comprender» — дієслово на «-er», тому для «tú» буде «comprendes»."
+      },
+      {
+        "prompt": "Форма «ellos» від «escribir»: Ellos ___ muchos correos.",
+        "solution": "escriben",
+        "hint": "Основа escrib- + закінчення -en.",
+        "explanation": "Для «ellos» у групах «-er» та «-ir» однакове закінчення «-en»: «escriben»."
+      },
+      {
+        "prompt": "Форма «él / ella» від «leer» (дві літери e!): Sofía ___ un libro interesante.",
+        "solution": "lee",
+        "hint": "Основа le- + закінчення -e.",
+        "explanation": "«Leer» правильне: основа «le-» + «-e» = «lee»."
+      },
+      {
+        "prompt": "Форма «nosotros» від «compartir»: Siempre ___ las patatas.",
+        "solution": "compartimos",
+        "hint": "Основа compart- + закінчення -imos.",
+        "explanation": "«Compartir» закінчується на «-ir», тому для «nosotros» бере «-imos»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я живу в Іспанії і вчу іспанську.",
+        "solution": "Vivo en España y aprendo español.",
+        "accepted": [
+          "Yo vivo en España y aprendo español.",
+          "Vivo en España y estudio español.",
+          "Vivo en España y aprendo español"
+        ],
+        "hint": "vivir → vivo en; aprender → aprendo.",
+        "explanation": "«Vivo en España y aprendo español» — обидва дієслова у формі «yo» (-o)."
+      },
+      {
+        "prompt": "Ми їмо пінчос і п’ємо сік.",
+        "solution": "Comemos pintxos y bebemos zumo.",
+        "accepted": [
+          "Nosotros comemos pintxos y bebemos zumo.",
+          "Comemos pintxos y bebemos un zumo."
+        ],
+        "hint": "comer → comemos; beber → bebemos.",
+        "explanation": "Обидва дієслова на «-er» у формі «nosotros» беруть «-emos»."
+      },
+      {
+        "prompt": "Ви (друзі в Іспанії) живете в центрі?",
+        "solution": "¿Vivís en el centro?",
+        "accepted": [
+          "¿Vosotros vivís en el centro?",
+          "¿Vosotras vivís en el centro?",
+          "¿Vivis en el centro?"
+        ],
+        "hint": "vivir (vosotros) → vivís.",
+        "explanation": "Форма «vosotros» для «-ir» завжди закінчується на «-ís»: «¿(Vosotros) vivís en el centro?»."
+      },
+      {
+        "prompt": "Ти читаєш книгу і пишеш повідомлення.",
+        "solution": "Lees un libro y escribes mensajes.",
+        "accepted": [
+          "Tú lees un libro y escribes mensajes.",
+          "Lees un libro y escribes un mensaje."
+        ],
+        "hint": "leer → lees; escribir → escribes.",
+        "explanation": "І «-er», і «-ir» у формі «tú» мають закінчення «-es»."
+      },
+      {
+        "prompt": "Ви (друзі в Іспанії) розумієте іспанську?",
+        "solution": "¿Comprendéis español?",
+        "accepted": [
+          "¿Vosotros comprendéis español?",
+          "¿Vosotras comprendéis español?",
+          "¿Comprendeis español?"
+        ],
+        "hint": "comprender (vosotros) → comprendéis.",
+        "explanation": "«Comprender» — дієслово на «-er», тому для «vosotros» бере «-éis»."
+      },
+      {
+        "prompt": "Вони відчиняють магазин і продають хліб.",
+        "solution": "Abren la tienda y venden pan.",
+        "accepted": [
+          "Ellos abren la tienda y venden pan.",
+          "Abren la tienda y venden el pan."
+        ],
+        "hint": "abrir → abren; vender → venden.",
+        "explanation": "Обидва дієслова в 3-й особі множини мають закінчення «-en»."
+      },
+      {
+        "prompt": "Ми ділимося їжею в барі.",
+        "solution": "Compartimos la comida en el bar.",
+        "accepted": [
+          "Nosotros compartimos la comida en el bar.",
+          "Compartimos comida en el bar."
+        ],
+        "hint": "compartir (nosotros) → compartimos.",
+        "explanation": "«Compartir» — дієслово на «-ir», тому «nosotros» → «compartimos»."
+      },
+      {
+        "prompt": "Він бігає в парку щодня.",
+        "solution": "Él corre en el parque todos los días.",
+        "accepted": [
+          "Corre en el parque todos los días.",
+          "Él corre en el parque cada día."
+        ],
+        "hint": "correr (él) → corre.",
+        "explanation": "Для «él» дієслова на «-er» мають закінчення «-e»: «corre»."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Закінчення -er та -ir (Presente)",
+      "items": [
+        {
+          "term": "yo → -o / -o",
+          "meaning": "como / vivo (однаково для всіх трьох груп!)"
+        },
+        {
+          "term": "tú → -es / -es",
+          "meaning": "comes / vives (однаково для -er та -ir)"
+        },
+        {
+          "term": "él, ella, usted → -e / -e",
+          "meaning": "come / vive (однаково для -er та -ir)"
+        },
+        {
+          "term": "nosotros/as → -emos vs -imos",
+          "meaning": "comemos vs vivimos (РІЗНИЦЯ!)"
+        },
+        {
+          "term": "vosotros/as → -éis vs -ís",
+          "meaning": "coméis vs vivís (РІЗНИЦЯ + тильда!)"
+        },
+        {
+          "term": "ellos, ellas, ustedes → -en / -en",
+          "meaning": "comen / viven (однаково для -er та -ir)"
+        }
+      ]
+    },
+    {
+      "title": "13 базових дієслів на -er та -ir",
+      "items": [
+        {
+          "term": "comer / beber",
+          "meaning": "їсти / пити"
+        },
+        {
+          "term": "aprender / comprender",
+          "meaning": "вчитися (засвоювати) / розуміти"
+        },
+        {
+          "term": "leer / escribir",
+          "meaning": "читати / писати"
+        },
+        {
+          "term": "vender / correr",
+          "meaning": "продавати / бігати"
+        },
+        {
+          "term": "vivir (en) / subir",
+          "meaning": "жити (в) / підніматися"
+        },
+        {
+          "term": "abrir / recibir / compartir",
+          "meaning": "відчиняти / отримувати / ділитися"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "У яких ДВОХ особах відрізняються закінчення правильних дієслів на «-er» і на «-ir»?",
+      "options": [
+        "yo і tú",
+        "nosotros і vosotros",
+        "él і ellos",
+        "tú і vosotros"
+      ],
+      "answer": 1,
+      "why": "Дієслова на «-er» і «-ir» різняться ЛИШЕ в «nosotros» (-emos vs -imos) та «vosotros» (-éis vs -ís)."
+    },
+    {
+      "prompt": "Яка правильна форма «vosotros» від «escribir» в Іспанії?",
+      "options": [
+        "escribéis",
+        "escribís",
+        "escribáis",
+        "escribimos"
+      ],
+      "answer": 1,
+      "why": "«Escribir» — дієслово на «-ir», тому форма «vosotros» закінчується на «-ís»: «escribís»."
+    },
+    {
+      "prompt": "Обери ПРАВИЛЬНУ форму «nosotros» від «aprender»:",
+      "options": [
+        "aprendimos",
+        "aprendemos",
+        "aprendamos",
+        "aprendéis"
+      ],
+      "answer": 1,
+      "why": "«Aprender» належить до групи «-er», тому для «nosotros» має закінчення «-emos»: «aprendemos»."
+    },
+    {
+      "prompt": "Яка правильна форма «él / ella» від «leer»?",
+      "options": [
+        "le",
+        "lee",
+        "lea",
+        "leas"
+      ],
+      "answer": 1,
+      "why": "Основа «le-» + закінчення 3-ї особи «-e» дає «lee» (обидві голосні вимовляються)."
+    },
+    {
+      "prompt": "Обери граматично ПРАВИЛЬНЕ речення:",
+      "options": [
+        "¿Vivas en Logroño?",
+        "¿Vives en Logroño?",
+        "¿Vivis en Logroño? (про tú)",
+        "¿Viven en Logroño? (про tú)"
+      ],
+      "answer": 1,
+      "why": "Для «tú» дієслова на «-ir» беруть «-es»: «¿Vives en Logroño?»."
+    },
+    {
+      "prompt": "Яка форма «vosotros» від «beber»?",
+      "options": [
+        "bebís",
+        "bebéis",
+        "bebáis",
+        "bebemos"
+      ],
+      "answer": 1,
+      "why": "«Beber» — дієслово на «-er», тому «vosotros» закінчується на «-éis»: «bebéis»."
+    },
+    {
+      "prompt": "Що означає дієслово «compartir»?",
+      "options": [
+        "купувати",
+        "ділитися",
+        "розуміти",
+        "підніматися"
+      ],
+      "answer": 1,
+      "why": "«Compartir» означає «ділитися» — ключове слово іспанської культури тапас."
+    },
+    {
+      "prompt": "У якому рядку УСІ три форми для «nosotros» (-ar, -er, -ir) правильні?",
+      "options": [
+        "hablamos, comimos, vivemos",
+        "hablamos, comemos, vivimos",
+        "hablemos, comemos, vivimos",
+        "hablamos, comamos, vivimos"
+      ],
+      "answer": 1,
+      "why": "Правильна трійка для «nosotros»: «-amos» (hablamos), «-emos» (comemos), «-imos» (vivimos)."
+    }
+  ],
+  "mission": {
+    "title": "Вечір у Логроньйо: їмо, п’ємо й ділимося",
+    "prompt": "Напиши 5–6 речень іспанською про те, де ти живеш, що вивчаєш/читаєш/пишеш, і що ти та твої друзі їсте, п’єте й ділите в іспанському барі. Використай щонайменше по 2 дієслова на «-er» і «-ir» та хоча б одну форму «nosotros» і «vosotros».",
+    "criteria": [
+      "Безпомилково провідміняно щонайменше два дієслова на «-er» і два на «-ir».",
+      "Правильно розрізнено «-emos / -imos» (nosotros) або «-éis / -ís» (vosotros) зі збереженням тильд.",
+      "Ужито природну конструкцію «vivir en» і лексику уроку без помилок у закінченнях."
+    ]
+  }
+}

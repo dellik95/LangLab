@@ -27,6 +27,9 @@ public sealed partial class LessonAssetsEnricher
 
         [JsonPropertyName("reviewLists")]
         public List<HandbookReview>? ReviewLists { get; init; }
+
+        [JsonPropertyName("localizations")]
+        public Dictionary<string, HandbookDoc>? Localizations { get; init; }
     }
 
     private sealed class HandbookSec
@@ -87,6 +90,15 @@ public sealed partial class LessonAssetsEnricher
 
         [JsonPropertyName("solution")]
         public string? Solution { get; init; }
+
+        [JsonPropertyName("hint")]
+        public string? Hint { get; init; }
+
+        [JsonPropertyName("explanation")]
+        public string? Explanation { get; init; }
+
+        [JsonPropertyName("accepted")]
+        public List<string>? Accepted { get; init; }
     }
 
     private sealed class HandbookQuiz

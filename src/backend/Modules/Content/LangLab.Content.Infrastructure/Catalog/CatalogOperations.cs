@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Persistence;
@@ -6,7 +7,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Content.Infrastructure.Catalog;
 
-public sealed class CatalogOperations(ContentDbContext contentDb) : IPublicDemoReader, ICatalogStatistics, ILessonIndexSource
+public sealed class CatalogOperations(
+    ContentDbContext contentDb,
+    IUserSessionAccessor? userSession = null) : IPublicDemoReader, ICatalogStatistics, ILessonIndexSource
 {
     public async Task<(int Courses, int Lessons)> GetCountsAsync(CancellationToken ct) =>
         (await contentDb.Courses.CountAsync(ct), await contentDb.Lessons.CountAsync(ct));
@@ -30,7 +33,7 @@ public sealed class CatalogOperations(ContentDbContext contentDb) : IPublicDemoR
         }
     }
 
-    public async Task<PublicLanguageDemoResponse?> GetDemoAsync(string code, CancellationToken ct)
+    public async Task<PublicLanguageDemoResponse?> GetDemoAsync(string code, CancellationToken ct, string? locale = null)
     {
         var normalized = NormalizeLanguageSlugOrCode(code);
         var languages = await contentDb.Languages.AsNoTracking().Where(l => l.IsEnabled).ToListAsync(ct);
@@ -70,7 +73,9 @@ public sealed class CatalogOperations(ContentDbContext contentDb) : IPublicDemoR
             select new
             {
                 l.Id,
+                CourseId = c.Id,
                 CourseTitle = c.Title,
+                c.InstructionLocale,
                 c.LevelCode,
                 l.Title,
                 l.Summary,
@@ -84,17 +89,45 @@ public sealed class CatalogOperations(ContentDbContext contentDb) : IPublicDemoR
             ?? await baseLessonsQuery.FirstOrDefaultAsync(x => x.ContentJson != null && x.ContentJson != "", ct)
             ?? await baseLessonsQuery.FirstOrDefaultAsync(ct);
 
-        var demoLesson = picked is null
-            ? null
-            : new PublicDemoLessonDto(
+        PublicDemoLessonDto? demoLesson = null;
+        if (picked is not null)
+        {
+            var courseTitle = picked.CourseTitle;
+            var lessonTitle = picked.Title;
+            var lessonSummary = picked.Summary;
+
+            var normalizedLocale = !string.IsNullOrWhiteSpace(locale)
+                ? locale.Trim().ToLowerInvariant()
+                : userSession?.Current.UiLocale;
+            if (normalizedLocale is not null &&
+                !string.Equals(normalizedLocale, picked.InstructionLocale, StringComparison.OrdinalIgnoreCase))
+            {
+                var ids = new[] { picked.CourseId, picked.Id };
+                var locRows = await contentDb.LocalizedTexts
+                    .AsNoTracking()
+                    .Where(t => t.Locale == normalizedLocale && ids.Contains(t.EntityId))
+                    .Select(t => new { t.EntityType, t.EntityId, t.Field, t.Value })
+                    .ToListAsync(ct);
+
+                var courseTitleLoc = locRows.FirstOrDefault(r => r.EntityType == "Course" && r.EntityId == picked.CourseId && r.Field == "title")?.Value;
+                var lessonTitleLoc = locRows.FirstOrDefault(r => r.EntityType == "Lesson" && r.EntityId == picked.Id && r.Field == "title")?.Value;
+                var lessonSummaryLoc = locRows.FirstOrDefault(r => r.EntityType == "Lesson" && r.EntityId == picked.Id && r.Field == "summary")?.Value;
+
+                if (!string.IsNullOrWhiteSpace(courseTitleLoc)) courseTitle = courseTitleLoc;
+                if (!string.IsNullOrWhiteSpace(lessonTitleLoc)) lessonTitle = lessonTitleLoc;
+                if (!string.IsNullOrWhiteSpace(lessonSummaryLoc)) lessonSummary = lessonSummaryLoc;
+            }
+
+            demoLesson = new PublicDemoLessonDto(
                 picked.Id,
-                picked.CourseTitle,
+                courseTitle,
                 picked.LevelCode,
-                picked.Title,
-                picked.Summary,
+                lessonTitle,
+                lessonSummary,
                 picked.TheoryText,
                 picked.ExamplesText,
                 picked.ContentJson);
+        }
 
         return new PublicLanguageDemoResponse(
             Code: language.Code.Value,

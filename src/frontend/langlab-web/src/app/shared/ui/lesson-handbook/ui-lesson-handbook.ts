@@ -10,7 +10,6 @@ import { UiButton } from '../button/ui-button';
 import { UiCheckbox } from '../checkbox/ui-checkbox';
 import { CharPaletteInput } from '../char-palette-input/char-palette-input';
 import { UiFlashcardDeck } from '../flashcard-deck/ui-flashcard-deck';
-import { UiHint } from '../hint/ui-hint';
 import { UiIcon, UiIconName } from '../icon/ui-icon';
 import { UiLink } from '../link/ui-link';
 import { UiProgressRing } from '../progress-ring/ui-progress-ring';
@@ -24,6 +23,7 @@ import {
   handbookFlashcards,
   HandbookAlphabetLetter,
   HandbookDocument,
+  HandbookPromptExercise,
   HandbookTable,
   LessonProgressChangeEvent,
   LessonProgressState,
@@ -55,7 +55,6 @@ type PracticeTab = 'reading' | 'gaps' | 'translations';
     UiButton,
     UiCheckbox,
     UiFlashcardDeck,
-    UiHint,
     UiIcon,
     UiInteractiveText,
     UiLink,
@@ -93,6 +92,7 @@ export class UiLessonHandbook {
   protected readonly activePracticeTab = signal<PracticeTab>('reading');
   protected readonly revealedTranslations = signal<ReadonlySet<number>>(new Set());
   protected readonly revealedGaps = signal<ReadonlySet<number>>(new Set());
+  protected readonly activeGapIndex = signal<number | null>(null);
   protected readonly activeTranslationIndex = signal<number | null>(null);
   protected readonly specialChars = SPANISH_SPECIAL_CHARS;
   protected readonly speechSupported = this.speech.supported;
@@ -377,7 +377,7 @@ export class UiLessonHandbook {
     } else {
       // Older imports omitted the author's reading columns.
       const header = table.headers[column]?.trim() ?? '';
-      if (/^(Використання|Вимова|Голосна|День|Звук|Знак|Значення|Комбінація|Літери|Наголос|Переклад|Правило|Практика|Символ|Тема|Тип|Українська|Хто говорить)$/iu.test(header)) return '';
+      if (/^(Використання|Вимова|Голосна|День|Звук|Знак|Значення|Комбінація|Літери|Наголос|Особа|Переклад|Правило|Практика|Символ|Ситуація|Тема|Тип|Українська|Хто говорить|Category|Combination|Day|English|Function|Letter|Letters|Meaning|Note|Notes|Person|Practice|Pronunciation|Rule|Sign|Situation|Sound|Speaker|Stress|Symbol|Topic|Translation|Type|Ukrainian|Usage|Vowel)$/iu.test(header)) return '';
     }
     const term = cell.split(/\s+[—–-]\s+(?=[^—–]*\p{Script=Cyrillic})/u, 1)[0].trim();
     if (!term || /^\[.*\]$|^\/.*\/$/u.test(term)) return '';
@@ -405,6 +405,18 @@ export class UiLessonHandbook {
     );
   }
 
+  protected insertCharIntoActiveGap(ch: string): void {
+    const idx = this.activeGapIndex() ?? 0;
+    const current = this.gapInputValue(idx);
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        gapInputs: { ...prev.gapInputs, [String(idx)]: `${current}${ch}` },
+      }),
+      'handbook-practice',
+    );
+  }
+
   protected isGapSolved(index: number): boolean {
     return this.state().gapSolved.includes(index);
   }
@@ -413,10 +425,15 @@ export class UiLessonHandbook {
     return this.revealedGaps().has(index);
   }
 
-  protected checkGap(index: number, solution: string): void {
-    const current = normalizeAnswer(this.gapInputValue(index));
-    const expected = normalizeAnswer(solution);
-    if (current.length > 0 && current === expected) {
+  private matchesPromptAnswer(input: string, item: HandbookPromptExercise): boolean {
+    const current = normalizeAnswer(input);
+    if (current.length === 0) return false;
+    if (current === normalizeAnswer(item.solution)) return true;
+    return (item.accepted ?? []).some((alt) => normalizeAnswer(alt) === current);
+  }
+
+  protected checkGap(index: number, gap: HandbookPromptExercise): void {
+    if (this.matchesPromptAnswer(this.gapInputValue(index), gap)) {
       this.updateState(
         (prev) => ({
           ...prev,
@@ -477,10 +494,8 @@ export class UiLessonHandbook {
     return this.revealedTranslations().has(index);
   }
 
-  protected checkTranslation(index: number, solution: string): void {
-    const current = normalizeAnswer(this.translationInputValue(index));
-    const expected = normalizeAnswer(solution);
-    if (current.length > 0 && current === expected) {
+  protected checkTranslation(index: number, tr: HandbookPromptExercise): void {
+    if (this.matchesPromptAnswer(this.translationInputValue(index), tr)) {
       this.updateState(
         (prev) => ({
           ...prev,

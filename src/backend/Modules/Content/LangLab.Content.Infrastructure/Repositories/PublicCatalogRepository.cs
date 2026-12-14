@@ -28,7 +28,7 @@ public sealed class PublicCatalogRepository(
             return await ExecuteSearchPublishedAsync(query, cancellationToken);
         }
 
-        var cacheKey = $"langlab:content:catalog:list:{query.TargetLanguage ?? ""}:{query.InstructionLocale ?? ""}:{query.LevelCode ?? ""}:{query.Program ?? ""}:{query.Page}:{query.PageSize}";
+        var cacheKey = $"langlab:content:catalog:list:{query.TargetLanguage ?? ""}:{query.InstructionLocale ?? ""}:{query.LevelCode ?? ""}:{query.Program ?? ""}:{query.Locale ?? ""}:{query.Page}:{query.PageSize}";
 
         return await cache.GetOrCreateAsync(
             cacheKey,
@@ -108,6 +108,14 @@ public sealed class PublicCatalogRepository(
             })
             .ToListAsync(ct);
 
+        var courseIds = rows.Select(r => r.Id).ToArray();
+        var locMap = !string.IsNullOrWhiteSpace(query.Locale) && courseIds.Length > 0
+            ? await FindLocalizedTextsAsync(courseIds, query.Locale, ct)
+            : new Dictionary<(string EntityType, Guid EntityId, string Field), string>();
+
+        string ResolveCourse(Guid id, string field, string fallback) =>
+            locMap.TryGetValue(("Course", id, field), out var val) && !string.IsNullOrWhiteSpace(val) ? val : fallback;
+
         var items = rows.Select(c => new PublicCourseCardDto(
             c.Id,
             c.Slug,
@@ -115,21 +123,23 @@ public sealed class PublicCatalogRepository(
             c.InstructionLocale,
             c.LevelScale,
             c.LevelCode,
-            c.Title,
-            c.Summary,
+            ResolveCourse(c.Id, "title", c.Title),
+            ResolveCourse(c.Id, "summary", c.Summary),
             c.CoverUrl,
             c.ModulesCount,
             c.LessonsCount,
-            c.Program)).ToArray();
+            c.Program is null ? null : ResolveCourse(c.Id, "program", c.Program))).ToArray();
 
         return new PagedPublicCatalogResponse(items, query.Page, query.PageSize, totalCount, totalPages);
     }
 
     public async Task<PublicCourseDetailDto?> FindPublishedBySlugAsync(
         string slug,
+        string? locale = null,
         CancellationToken cancellationToken = default)
     {
-        var cacheKey = $"langlab:content:catalog:slug:{slug}";
+        var normalizedLocale = string.IsNullOrWhiteSpace(locale) ? null : locale.Trim().ToLowerInvariant();
+        var cacheKey = $"langlab:content:catalog:slug:{slug}:{normalizedLocale ?? ""}";
 
         return await cache.GetOrCreateAsync(
             cacheKey,
@@ -147,13 +157,31 @@ public sealed class PublicCatalogRepository(
                     return null;
                 }
 
+                IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string> locMap =
+                    new Dictionary<(string EntityType, Guid EntityId, string Field), string>();
+                if (normalizedLocale is not null &&
+                    !string.Equals(normalizedLocale, course.InstructionLocale, StringComparison.OrdinalIgnoreCase))
+                {
+                    var ids = new List<Guid> { course.Id };
+                    foreach (var m in course.Modules.Where(x => x.Status == PublicationStatus.Published))
+                    {
+                        ids.Add(m.Id);
+                        ids.AddRange(m.Lessons.Where(l => l.Status == PublicationStatus.Published).Select(l => l.Id));
+                    }
+
+                    locMap = await FindLocalizedTextsAsync(ids, normalizedLocale, ct);
+                }
+
+                string Resolve(string entityType, Guid id, string field, string fallback) =>
+                    locMap.TryGetValue((entityType, id, field), out var val) && !string.IsNullOrWhiteSpace(val) ? val : fallback;
+
                 var modules = course.Modules
                     .Where(m => m.Status == PublicationStatus.Published)
                     .OrderBy(m => m.Position)
                     .Select(m => new PublicSyllabusModuleDto(
                         m.Id,
-                        m.Title,
-                        m.Summary,
+                        Resolve("Module", m.Id, "title", m.Title),
+                        Resolve("Module", m.Id, "summary", m.Summary),
                         m.Position,
                         m.Lessons
                             .Where(l => l.Status == PublicationStatus.Published)
@@ -161,8 +189,8 @@ public sealed class PublicCatalogRepository(
                             .Select(l => new PublicSyllabusLessonDto(
                                 l.Id,
                                 l.Slug,
-                                l.Title,
-                                l.Summary,
+                                Resolve("Lesson", l.Id, "title", l.Title),
+                                Resolve("Lesson", l.Id, "summary", l.Summary),
                                 l.Position))
                             .ToArray()))
                     .Where(m => m.Lessons.Count > 0)
@@ -175,11 +203,11 @@ public sealed class PublicCatalogRepository(
                     course.InstructionLocale,
                     course.LevelScale,
                     course.LevelCode,
-                    course.Title,
-                    course.Summary,
+                    Resolve("Course", course.Id, "title", course.Title),
+                    Resolve("Course", course.Id, "summary", course.Summary),
                     course.CoverUrl,
                     modules,
-                    course.Program);
+                    course.Program is null ? null : Resolve("Course", course.Id, "program", course.Program));
             },
             CatalogCacheOptions,
             tags: [ContentCacheKeys.CatalogTag],
@@ -278,5 +306,31 @@ public sealed class PublicCatalogRepository(
         existing.Update(progressPercent, isCompleted, stateJson, nowUtc, lastSectionId, resetTrainer: resetTrainer);
         await dbContext.SaveChangesAsync(cancellationToken);
         return existing;
+    }
+
+    public async Task<IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>> FindLocalizedTextsAsync(
+        IReadOnlyCollection<Guid> entityIds,
+        string locale,
+        CancellationToken cancellationToken = default)
+    {
+        if (entityIds.Count == 0 || string.IsNullOrWhiteSpace(locale))
+        {
+            return new Dictionary<(string EntityType, Guid EntityId, string Field), string>();
+        }
+
+        var normalizedLocale = locale.Trim().ToLowerInvariant();
+        var rows = await dbContext.LocalizedTexts
+            .AsNoTracking()
+            .Where(t => t.Locale == normalizedLocale && entityIds.Contains(t.EntityId))
+            .Select(t => new { t.EntityType, t.EntityId, t.Field, t.Value })
+            .ToListAsync(cancellationToken);
+
+        var map = new Dictionary<(string EntityType, Guid EntityId, string Field), string>(rows.Count);
+        foreach (var row in rows)
+        {
+            map[(row.EntityType, row.EntityId, row.Field)] = row.Value;
+        }
+
+        return map;
     }
 }

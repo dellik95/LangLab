@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { SpeechService } from '../../../core/speech/speech.service';
+import { parseHandbookJson } from './handbook.models';
 import { UiLessonHandbook } from './ui-lesson-handbook';
 
 describe('lesson table audio and word menus', () => {
@@ -78,5 +79,77 @@ describe('lesson table audio and word menus', () => {
     expect(figureImg?.getAttribute('src')).toBe('/images/lessons/a1-tapas-bar.webp');
     expect(figureImg?.getAttribute('alt')).toBe('Ілюстрація іспанського тапас-бару');
     expect(host.querySelector('figcaption')?.textContent?.trim()).toBe('Тапас-бар у севільському районі Тріана');
+  });
+
+  it('renders all theory note paragraphs inline and resolves localized handbook content', () => {
+    const raw = JSON.stringify({
+      schema: 'langlab.handbook.v1',
+      location: 'Madrid, España',
+      estimatedMinutes: 20,
+      xpReward: 60,
+      objectives: ['Мета 1'],
+      sections: [{
+        id: 'sec-1',
+        label: 'Правило',
+        title: 'Правило',
+        description: '',
+        blocks: [{
+          title: 'Правило',
+          notes: ['Перший абзац теорії.', 'Другий абзац теорії, який більше не сховано.'],
+        }],
+      }],
+      practice: {
+        words: ['hola'],
+        gaps: [{ prompt: 'Yo ___ español.', solution: 'hablo', accepted: ['yo hablo'], hint: 'Закінчення -o.', explanation: '1-ша особа однини.' }],
+        translations: [],
+      },
+      quiz: [],
+      reviewLists: [],
+      localizations: {
+        en: {
+          location: 'Madrid, Spain',
+          objectives: ['Objective 1'],
+          sections: [{
+            id: 'sec-1',
+            label: 'Rule',
+            title: 'Rule',
+            description: '',
+            blocks: [{
+              title: 'Rule',
+              notes: ['First theory paragraph.', 'Second theory paragraph rendered inline.'],
+            }],
+          }],
+          practice: {
+            words: ['hola'],
+            gaps: [{ prompt: 'Yo ___ español.', solution: 'hablo', accepted: ['yo hablo'], hint: 'Use -o ending.', explanation: 'First person singular.' }],
+            translations: [],
+          },
+          quiz: [],
+          reviewLists: [],
+        },
+      },
+    });
+
+    const ukDoc = parseHandbookJson(raw, 'uk');
+    const enDoc = parseHandbookJson(raw, 'en');
+    expect(ukDoc?.objectives).toEqual(['Мета 1']);
+    expect(enDoc?.objectives).toEqual(['Objective 1']);
+    expect(enDoc?.location).toBe('Madrid, Spain');
+
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), { provide: SpeechService, useValue: {
+        supported: signal(true), isSpeaking: signal(false), isSpeakingText: () => false,
+        speak: () => {}, stop: () => {},
+      } }],
+    });
+    const fixture = TestBed.createComponent(UiLessonHandbook);
+    fixture.componentRef.setInput('lessonId', 'lesson-en');
+    fixture.componentRef.setInput('title', 'Regular verbs');
+    fixture.componentRef.setInput('handbook', enDoc!);
+    fixture.detectChanges();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('First theory paragraph.');
+    expect(text).toContain('Second theory paragraph rendered inline.');
   });
 });
