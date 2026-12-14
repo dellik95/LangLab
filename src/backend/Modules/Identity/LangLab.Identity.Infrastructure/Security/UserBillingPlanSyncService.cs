@@ -20,7 +20,7 @@ public sealed class UserBillingPlanSyncService(
         if (await AlreadyProcessedAsync(update.MessageId, cancellationToken))
         {
             // A previous attempt could have committed and then failed during invalidation.
-            entitlementChecker.InvalidateCache(update.UserId);
+            await entitlementChecker.InvalidateCacheAsync(update.UserId);
             return BillingPlanResult.AlreadyHandled;
         }
 
@@ -44,11 +44,11 @@ public sealed class UserBillingPlanSyncService(
         {
             dbContext.ChangeTracker.Clear();
             if (!await AlreadyProcessedAsync(update.MessageId, cancellationToken)) throw;
-            entitlementChecker.InvalidateCache(update.UserId);
+            await entitlementChecker.InvalidateCacheAsync(update.UserId);
             return BillingPlanResult.AlreadyHandled;
         }
 
-        entitlementChecker.InvalidateCache(update.UserId);
+        await entitlementChecker.InvalidateCacheAsync(update.UserId);
         return applied ? BillingPlanResult.Applied : BillingPlanResult.Superseded;
     }
 

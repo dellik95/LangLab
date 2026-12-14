@@ -9,20 +9,29 @@ namespace LangLab.Identity.Infrastructure.Security;
 
 public sealed class UserEntitlementChecker(
     IdentityDbContext dbContext,
-    IMemoryCache cache) : IEntitlementChecker
+    IMemoryCache cache,
+    RedisIdentityCache? generations = null) : IEntitlementChecker
 {
-    private static readonly TimeSpan CacheTtl = TimeSpan.FromMinutes(5);
+    private const string Scope = "entitlements";
+    private static readonly TimeSpan CacheTtl = TimeSpan.FromSeconds(30);
 
     public async Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(
         Guid userId,
         CancellationToken cancellationToken = default)
     {
-        var cacheKey = BuildCacheKey(userId);
-        if (cache.TryGetValue(cacheKey, out UserEntitlementSnapshot? cached) && cached is not null)
+        var cacheKey = generations is null ? null : await generations.SnapshotKeyAsync(Scope, userId, cancellationToken);
+        if (cacheKey is not null && cache.TryGetValue(cacheKey, out UserEntitlementSnapshot? cached) && cached is not null)
         {
             return cached;
         }
 
+        var snapshot = await ReadCurrentAsync(userId, cancellationToken);
+        if (cacheKey is not null) cache.Set(cacheKey, snapshot, CacheTtl);
+        return snapshot;
+    }
+
+    private async Task<UserEntitlementSnapshot> ReadCurrentAsync(Guid userId, CancellationToken cancellationToken)
+    {
         var userState = await dbContext.Users
             .AsNoTracking()
             .Where(u => u.Id == userId)
@@ -42,7 +51,6 @@ public sealed class UserEntitlementChecker(
             PlanCodes.GetDisplayName(planCode),
             entitlements);
 
-        cache.Set(cacheKey, snapshot, CacheTtl);
         return snapshot;
     }
 
@@ -51,7 +59,8 @@ public sealed class UserEntitlementChecker(
         string entitlementKey,
         CancellationToken cancellationToken = default)
     {
-        var snapshot = await GetUserEntitlementsAsync(userId, cancellationToken);
+        // A paid operation must see committed revocations even when the Redis writer is offline.
+        var snapshot = await ReadCurrentAsync(userId, cancellationToken);
         var isAllowed = snapshot.Entitlements.TryGetValue(entitlementKey, out var granted) && granted;
         var requiredPlan = PlanEntitlementMatrix.GetRequiredPlanDisplayName(entitlementKey);
 
@@ -63,7 +72,6 @@ public sealed class UserEntitlementChecker(
             requiredPlan);
     }
 
-    public void InvalidateCache(Guid userId) => cache.Remove(BuildCacheKey(userId));
-
-    private static string BuildCacheKey(Guid userId) => $"entitlements:v1:{userId:N}";
+    public Task InvalidateCacheAsync(Guid userId) =>
+        generations?.InvalidateAsync(Scope, userId) ?? Task.CompletedTask;
 }

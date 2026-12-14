@@ -24,7 +24,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
         public Task<EntitlementCheckResult> CheckAsync(Guid userId, string entitlementKey, CancellationToken cancellationToken = default) =>
             Task.FromResult(new EntitlementCheckResult(true, "test", "test", entitlementKey, "test"));
         public Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(Guid userId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public void InvalidateCache(Guid userId) { }
+        public Task InvalidateCacheAsync(Guid userId) => Task.CompletedTask;
     }
 
     [GeneratedRegex(@"[\u0400-\u04FF]")]

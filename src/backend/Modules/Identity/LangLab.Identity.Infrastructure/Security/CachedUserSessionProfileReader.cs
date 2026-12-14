@@ -9,16 +9,18 @@ namespace LangLab.Identity.Infrastructure.Security;
 
 public sealed class CachedUserSessionProfileReader(
     IdentityDbContext dbContext,
-    IMemoryCache cache) : IUserSessionProfileReader
+    IMemoryCache cache,
+    RedisIdentityCache? generations = null) : IUserSessionProfileReader
 {
-    private static readonly TimeSpan CacheTtl = TimeSpan.FromMinutes(5);
+    private const string Scope = "session-profile";
+    private static readonly TimeSpan CacheTtl = TimeSpan.FromSeconds(30);
 
     public async Task<UserSessionProfileSnapshot?> GetAsync(
         Guid userId,
         CancellationToken cancellationToken = default)
     {
-        var cacheKey = BuildCacheKey(userId);
-        if (cache.TryGetValue(cacheKey, out UserSessionProfileSnapshot? cached) && cached is not null)
+        var cacheKey = generations is null ? null : await generations.SnapshotKeyAsync(Scope, userId, cancellationToken);
+        if (cacheKey is not null && cache.TryGetValue(cacheKey, out UserSessionProfileSnapshot? cached) && cached is not null)
         {
             return cached;
         }
@@ -39,13 +41,12 @@ public sealed class CachedUserSessionProfileReader(
             string.IsNullOrWhiteSpace(row.ActiveTargetLanguage) ? DefaultLocales.Spanish : row.ActiveTargetLanguage.Trim().ToLowerInvariant(),
             string.IsNullOrWhiteSpace(row.Timezone) ? OnboardingConstants.DefaultTimezone : row.Timezone.Trim());
 
-        cache.Set(cacheKey, snapshot, CacheTtl);
+        if (cacheKey is not null) cache.Set(cacheKey, snapshot, CacheTtl);
         return snapshot;
     }
 
-    public void InvalidateCache(Guid userId) => cache.Remove(BuildCacheKey(userId));
-
-    private static string BuildCacheKey(Guid userId) => $"user-session-profile:v1:{userId:N}";
+    public Task InvalidateCacheAsync(Guid userId) =>
+        generations?.InvalidateAsync(Scope, userId) ?? Task.CompletedTask;
 
     private static string NormalizeLocale(string? locale) =>
         string.Equals(locale?.Trim(), DefaultLocales.English, StringComparison.OrdinalIgnoreCase)
