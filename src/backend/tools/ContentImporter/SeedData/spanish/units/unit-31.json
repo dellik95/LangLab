@@ -4,11 +4,21 @@
   "image": "cities/ronda.webp",
   "title": "Наказовий спосіб",
   "intro": "Дай інструкцію другові, групі або незнайомій людині. Навчися змінювати форму в запереченні та правильно ставити займенники.",
+  "objectives": [
+    "Утворювати ствердні накази для tú, vosotros, usted, ustedes і nosotros, включно з 8 короткими неправильними формами tú.",
+    "Утворювати заперечні накази через «no + Presente de Subjuntivo» для всіх адресатів.",
+    "Правильно розміщувати прямі, непрямі та зворотні займенники у ствердному (злито в кінці) і заперечному (перед дієсловом) наказі.",
+    "Обирати доречний рівень ввічливості в інструкціях і проханнях (tú vs usted, por favor)."
+  ],
+  "estimatedMinutes": 26,
+  "xpReward": 70,
   "blocks": [
     {
       "title": "Ствердні накази та звертання",
       "notes": [
-        "Для tú правильна ствердна форма збігається з él/ella теперішнього часу. Для vosotros заміни кінцеву -r інфінітива на -d. Для usted, ustedes та спонукального nosotros використовуються форми теперішнього субхунтива. Окремого наказу для yo немає."
+        "Іспанський наказовий спосіб (imperativo) має окремі форми для п’яти адресатів: «tú» (ти — друг, ровесник), «usted» (Ви ввічливо до однієї особи), «nosotros» (давай / нумо разом), «vosotros» (ви — група друзів в Іспанії) та «ustedes» (Ви ввічливо до групи в Іспанії, або будь-яка група в Латинській Америці). Окремого наказу для «yo» не існує.",
+        "Правильний ствердний наказ для «tú» надзвичайно простий — він збігається з формою 3-ї особи однини теперішнього часу (él/ella): «hablar → habla», «comer → come», «escribir → escribe». Зберігається навіть чергування голосних у корені: «cerrar → cierra», «volver → vuelve», «pedir → pide»!",
+        "Для «vosotros» достатньо замінити кінцеву «-r» інфінітива на «-d» — і тут узагалі немає винятків («hablad», «comed», «id», «venid»). А форми для «usted», «ustedes» і «nosotros» беруться з теперішнього субхунтива (дієслова на -ar отримують голосну -e-, а на -er/-ir — голосну -a-)."
       ],
       "examples": [
         [
@@ -93,7 +103,9 @@
     {
       "title": "Вісім поширених коротких форм tú",
       "notes": [
-        "Запам’ятай пари інфінітива й наказу: decir — di, hacer — haz, ir — ve, poner — pon, salir — sal, ser — sé, tener — ten, venir — ven. Письмовий акцент у sé відрізняє наказ від займенника se."
+        "Лише вісім дуже частотних дієслів мають усічений, односкладовий ствердний наказ на «tú»: «decir → di», «hacer → haz», «ir → ve», «poner → pon», «salir → sal», «ser → sé», «tener → ten», «venir → ven». Зручна мнемоніка: «Ven Di Sal Haz Ten Ve Pon Sé».",
+        "Зверни увагу на графічний наголос у «sé» (від ser — «будь»): він відрізняє наказову форму від зворотного займенника «se». А форма «ve» від «ir» («іди») збігається з формою від «ver» («дивися»), тож значення підказує контекст («Ve al mercado» — іди на ринок).",
+        "Ці короткі форми працюють лише у ствердному наказі на «tú»! Щойно ти переходиш до «usted», «ustedes» або заперечення («no…»), повертається повна основа субхунтива: «ven → venga / no vengas», «haz → haga / no hagas», «pon → ponga / no pongas»."
       ],
       "examples": [
         [
@@ -120,12 +132,62 @@
           "тен пасйе́нсйа бен акі́",
           "ten paˈθjenθja ben aˈki"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Адресат",
+            "-ar (hablar)",
+            "-er (comer)",
+            "-ir (abrir)"
+          ],
+          "rows": [
+            [
+              "tú (+)",
+              "habla",
+              "come",
+              "abre"
+            ],
+            [
+              "tú (−)",
+              "no hables",
+              "no comas",
+              "no abras"
+            ],
+            [
+              "usted (+ / −)",
+              "(no) hable",
+              "(no) coma",
+              "(no) abra"
+            ],
+            [
+              "vosotros (+)",
+              "hablad",
+              "comed",
+              "abrid"
+            ],
+            [
+              "vosotros (−)",
+              "no habléis",
+              "no comáis",
+              "no abráis"
+            ],
+            [
+              "ustedes (+ / −)",
+              "(no) hablen",
+              "(no) coman",
+              "(no) abran"
+            ]
+          ]
+        }
       ]
     },
     {
       "title": "Як заборонити дію",
       "notes": [
-        "Після no для всіх адресатів уживають теперішній субхунтив. Для правильних -ar закінчення tú/usted/nosotros/vosotros/ustedes — -es, -e, -emos, -éis, -en. Для -er/-ir — -as, -a, -amos, -áis, -an. Неправильні основи треба вивчати з дієсловом."
+        "Для заборони («не роби!») іспанська ЗАВЖДИ використовує «no» + теперішній субхунтив (Presente de Subjuntivo) — для всіх осіб без винятку. Для україномовних це найбільший сюрприз: не можна просто додати «no» перед ствердним наказом «habla» чи «ven»! Замість «No habla» треба казати «No hables», замість «No ven» — «No vengas».",
+        "Щоб легко утворити заперечний наказ, візьми форму 1-ї особи однини теперішнього часу («yo»), відкинь «-o» і додай «протилежне» закінчення: для -ar це «-es, -e, -emos, -éis, -en», а для -er/-ir — «-as, -a, -amos, -áis, -an». Саме тому «tengo → no tengas», «digo → no digas», «salgo → no salgas», «hago → no hagas».",
+        "Декілька дієслів мають особливу основу в субхунтиві, яку варто запам’ятати парою: «ir → no vayas / no vaya», «ser → no seas / no sea», «dar → no des / no dé», «estar → no estés / no esté», «saber → no sepas / no sepa»."
       ],
       "examples": [
         [
@@ -152,12 +214,88 @@
           "но ба́йас со́ло",
           "no ˈbaʝas ˈsolo"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип дієслова / додатка",
+            "Ствердний наказ (ЗЛИТО в кінці)",
+            "Заперечний наказ (ПЕРЕД дієсловом)"
+          ],
+          "rows": [
+            [
+              "1 займенник (tú)",
+              "Tómalo. / Dame el mapa.",
+              "No lo tomes. / No me des el mapa."
+            ],
+            [
+              "2 займенники (tú)",
+              "Dámelas. / Explícaselo.",
+              "No me las des. / No se lo expliques."
+            ],
+            [
+              "Зворотне дієслово (tú)",
+              "Siéntate. / Levántate.",
+              "No te sientes. / No te levantes."
+            ],
+            [
+              "Зворотне дієслово (usted)",
+              "Siéntese. / Cálmese.",
+              "No se siente. / No se calme."
+            ],
+            [
+              "Зворотне (vosotros: -d зникає!)",
+              "Sentaos. / Levantaos.",
+              "No os sentéis. / No os levantéis."
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "title": "Займенники, зворотні дієслова й ввічливість",
+      "notes": [
+        "Позиція займенників у наказі залежить від одного простого перемикача: у ствердному наказі займенники (me, te, se, lo, la, los, las, nos, os) приєднуються до кінця дієслова в одне слово («Siéntate», «Dígame», «Dámelas»), а в заперечному — стоять окремо між «no» і дієсловом («No te preocupes», «No me las des»).",
+        "У ствердному наказі для «vosotros» зі зворотним «os» кінцева літера «-d» випадає: «sentad + os → sentaos» (сідайте), «levantad + os → levantaos» (вставайте). Єдиний виняток — дієслово «irse»: «idos» (ідіть звідси).",
+        "В Іспанії наказовий спосіб звучить дуже природно й не вважається грубим, особливо в дружній інтонації чи ввічливих формулах гостинності: «Pasa, pasa» (Проходь!), «Siéntate» (Сідай!), «Dígame» (Слухаю Вас — по телефону або в установі). Щоб ще більше пом’якшити прохання, додай «por favor»."
+      ],
+      "examples": [
+        [
+          "Siéntate aquí, por favor.",
+          "Сідай тут, будь ласка.",
+          "сйе́нтате акі́ пор фабо́р",
+          "ˈsjentate aˈki poɾ faˈboɾ"
+        ],
+        [
+          "No te preocupes, todo está bien.",
+          "Не хвилюйся, усе гаразд.",
+          "но те преоку́пес то́до еста́ бйен",
+          "no te pɾeoˈkupes ˈtodo esˈta bjen"
+        ],
+        [
+          "Dígame su nombre, por favor.",
+          "Назвіть Ваше ім’я, будь ласка (usted).",
+          "ді́ґаме су но́мбре пор фабо́р",
+          "ˈdiɡame su ˈnombɾe poɾ faˈboɾ"
+        ],
+        [
+          "Pasa, estás en tu casa.",
+          "Заходь, почувайся як удома.",
+          "па́са еста́с ен ту ка́са",
+          "ˈpasa esˈtas en tu ˈkasa"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Головна пастка заборони: ніколи не кажи «No habla» чи «No ven»!",
+        "body": "В українській ми просто ставимо «не» перед наказом (говори → не говори). В іспанській форма дієслова змінюється: «Habla → No hables», «Ven → No vengas», «Ve → No vayas», «Haz → No hagas»!"
+      }
     },
     {
       "title": "Практика: попроси про ключі",
       "notes": [
-        "У ствердному наказі приєднуй займенники до кінця та зберігай початковий наголос: da → dame → dámelo. У заперечному став їх між no і дієсловом. Перетвори прохання про ключі на заборону й поясни порядок me та las."
+        "Прочитай діалог у Ронді: сусідка просить друга допомогти з ключами й валізою перед від’їздом. Зверни увагу, як змінюється місце займенників «me» і «las» між ствердним наказом («Dámelas», «Guárdalas») і заперечним («No me las des», «No las pierdas»).",
+        "Після читання спробуй перетворити всі репліки сусідки на ввічливе звертання «usted» («Deme las llaves», «Démelas», «No me las dé todavía», «Guárdelas aquí»)."
       ],
       "examples": [
         [
@@ -189,29 +327,53 @@
       "dialogue": [
         {
           "speaker": "Vecina",
-          "target": "Dame las llaves.",
-          "translation": "Дай мені ключі.",
-          "note": "да́ме лас йа́бес"
+          "target": "Ven un momento, por favor. Dame las llaves del portal.",
+          "translation": "Підійди на хвилинку, будь ласка. Дай мені ключі від під’їзду.",
+          "note": "бен ун моме́нто пор фабо́р да́ме лас йа́бес дел порта́л"
         },
         {
           "speaker": "Amigo",
-          "target": "Dámelas, por favor.",
-          "translation": "Дай їх мені, будь ласка.",
-          "note": "да́мелас пор фабо́р"
+          "target": "Espera, las tengo en el bolso. ¿Te las doy ya?",
+          "translation": "Зачекай, вони в мене в сумці. Уже давати їх тобі?",
+          "note": "еспе́ра лас те́нґо ен ел бо́лсо те лас дой йа"
         },
         {
           "speaker": "Vecina",
-          "target": "No me las des todavía.",
-          "translation": "Поки що не давай їх мені.",
-          "note": "но ме лас дес тодабі́а"
+          "target": "No me las des todavía, tengo las manos ocupadas.",
+          "translation": "Поки що не давай їх мені, у мене руки зайняті.",
+          "note": "но ме лас дес тодабі́а те́нґо лас ма́нос окупа́дас"
         },
         {
           "speaker": "Amigo",
-          "target": "Guárdalas aquí.",
-          "translation": "Поклади їх тут на зберігання.",
-          "note": "ґуа́рдалас акі́"
+          "target": "Vale, dime dónde las pongo.",
+          "translation": "Гаразд, скажи мені, куди їх покласти.",
+          "note": "ба́ле ді́ме до́нде лас по́нґо"
+        },
+        {
+          "speaker": "Vecina",
+          "target": "Guárdalas aquí, encima de la mesa, y cierra bien la puerta.",
+          "translation": "Поклади їх тут, на столі, і добре зачини двері.",
+          "note": "ґуа́рдалас акі́ енсі́ма де ла ме́са і сйе́рра бйен ла пуе́рта"
+        },
+        {
+          "speaker": "Amigo",
+          "target": "Hecho. ¿Necesitas algo más antes de salir hacia Ronda?",
+          "translation": "Зроблено. Тобі потрібно ще щось перед виходом у Ронду?",
+          "note": "е́чо несесі́тас а́лґо мас а́нтес де салі́р а́сйа ро́нда"
+        },
+        {
+          "speaker": "Vecina",
+          "target": "No te preocupes, ya está todo. ¡Ten buen día y no llegues tarde!",
+          "translation": "Не хвилюйся, усе вже готово. Гарного дня і не запізнюйся!",
+          "note": "но те преоку́пес йа еста́ то́до тен буе́н ді́а і но йе́ґес та́рде"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Наказовий спосіб (Imperativo): інструкції, поради й ввічливі прохання в Ронді",
+        "altText": "Ілюстрація місцевого мешканця, який пояснює маршрут на іспанській площі"
+      }
     }
   ],
   "questions": [
@@ -223,7 +385,7 @@
         "Venga."
       ],
       "answer": 1,
-      "why": "Ven — неправильна ствердна форма tú."
+      "why": "Ven — коротка неправильна ствердна форма tú."
     },
     {
       "prompt": "Вибери ввічливе прохання до однієї людини.",
@@ -263,54 +425,95 @@
         "Hablad."
       ],
       "answer": 2,
-      "why": "У ствердній формі vosotros кінцева -r переходить у -d."
+      "why": "У ствердній формі vosotros кінцева -r інфінітива переходить у -d."
+    },
+    {
+      "prompt": "Як сказати другові «Не хвилюйся!» (preocuparse)?",
+      "options": [
+        "No te preocupes.",
+        "No preocúpate.",
+        "No te preocupa."
+      ],
+      "answer": 0,
+      "why": "У заперечному наказі займенник te стоїть перед дієсловом у субхунтиві (preocupes)."
+    },
+    {
+      "prompt": "Яка правильна форма «Сідайте!» до групи друзів (vosotros, sentarse)?",
+      "options": [
+        "Sentados.",
+        "Sentaos.",
+        "Sentad os."
+      ],
+      "answer": 1,
+      "why": "У ствердному наказі vosotros перед зворотним займенником os кінцева -d випадає: sentaos."
+    },
+    {
+      "prompt": "Ти кажеш незнайомцю (usted): «Скажіть мені Ваше ім’я». Обери правильний варіант.",
+      "options": [
+        "Dime su nombre.",
+        "Di me su nombre.",
+        "Dígame su nombre."
+      ],
+      "answer": 2,
+      "why": "Наказ на usted від decir — diga; приєднуємо me і ставимо тильду для збереження наголосу: Dígame."
     }
   ],
   "mission": {
     "title": "Інструкція для двох адресатів",
-    "prompt": "Напиши три короткі інструкції другові, включно з однією забороною. Перероби їх для ввічливого звертання до незнайомої людини.",
+    "prompt": "Уяви, що ти залишаєш квартиру в Ронді другу на вихідні: напиши 4 короткі інструкції на «tú» (2 ствердні, включно з неправильною формою або займенником, і 2 заборони). Потім повністю перепиши цю саму пам’ятку у ввічливій формі на «usted» для нового гостя.",
     "criteria": [
-      "Стверджувальна та заперечна форми перевірені окремо.",
-      "Якщо в інструкції є займенник, його місце відповідає формі наказу."
+      "У ствердних формах tú та usted використано правильні основи (включно з короткими формами типу pon/haz/cierra).",
+      "У всіх заборонах ужито «no + субхунтив», а не «no + ствердний наказ».",
+      "Займенники правильно приєднані у ствердних формах (із тильдою за потреби) і винесені перед дієсловом у заперечних."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
       "items": [
         {
-          "term": "Habla más despacio.",
-          "meaning": "Говори повільніше, tú."
-        },
-        {
-          "term": "Hable más despacio.",
-          "meaning": "Говоріть повільніше, usted."
+          "term": "Habla / Hable / Hablad / Hablen.",
+          "meaning": "Говори (tú) / Говоріть (usted / vosotros / ustedes)."
         },
         {
           "term": "Hablemos despacio.",
-          "meaning": "Говорімо повільно, nosotros."
+          "meaning": "Говорімо повільно (nosotros)."
         },
         {
-          "term": "Hablad despacio.",
-          "meaning": "Говоріть повільно, vosotros."
+          "term": "Di / Haz / Ve / Pon.",
+          "meaning": "Скажи / Зроби / Іди / Поклади (tú)."
         },
         {
-          "term": "Hablen despacio.",
-          "meaning": "Говоріть повільно, ustedes."
+          "term": "Sal / Sé / Ten / Ven.",
+          "meaning": "Вийди / Будь / Май / Прийди (tú)."
         },
         {
-          "term": "Di la verdad. Haz la cama.",
-          "meaning": "Скажи правду. Застели ліжко."
+          "term": "No hables tan rápido.",
+          "meaning": "Не говори так швидко (заборона tú)."
         },
         {
-          "term": "Ve al mercado. Pon la mesa.",
-          "meaning": "Іди на ринок. Накрий на стіл."
+          "term": "No vayas solo.",
+          "meaning": "Не йди сам."
         },
         {
-          "term": "Sal de casa. Sé amable.",
-          "meaning": "Вийди з дому. Будь привітним."
+          "term": "No abra la puerta.",
+          "meaning": "Не відчиняйте двері (usted)."
+        },
+        {
+          "term": "Dámelas, por favor.",
+          "meaning": "Дай їх мені, будь ласка."
+        },
+        {
+          "term": "No me las des todavía.",
+          "meaning": "Поки що не давай їх мені."
+        },
+        {
+          "term": "Siéntate. / No te preocupes.",
+          "meaning": "Сідай. / Не хвилюйся."
+        },
+        {
+          "term": "Dígame su nombre.",
+          "meaning": "Назвіть Ваше ім’я (usted)."
         }
       ]
     }
@@ -328,7 +531,11 @@
       "Ten paciencia. Ven aquí.",
       "No hables tan rápido.",
       "No comáis aquí.",
-      "No abra la puerta."
+      "No abra la puerta.",
+      "Dámelas, por favor.",
+      "No me las des todavía.",
+      "Siéntate aquí, por favor.",
+      "No te preocupes."
     ],
     "gaps": [
       {
@@ -350,6 +557,18 @@
       {
         "prompt": "___ un poco de paciencia, todo saldrá bien. (май — tener, tú)",
         "solution": "Ten"
+      },
+      {
+        "prompt": "No te ___, ya lo resolvemos juntos. (не хвилюйся — preocuparse, tú)",
+        "solution": "preocupes"
+      },
+      {
+        "prompt": "___ la puerta antes de salir, por favor. (зачини — cerrar, tú)",
+        "solution": "Cierra"
+      },
+      {
+        "prompt": "___ aquí, por favor, señor García. (сідайте — sentarse, usted)",
+        "solution": "Siéntese"
       }
     ],
     "translations": [
@@ -362,21 +581,30 @@
         "solution": "Hable más despacio."
       },
       {
-        "prompt": "Говорімо повільно, nosotros.",
-        "solution": "Hablemos despacio."
-      },
-      {
-        "prompt": "Говоріть повільно, vosotros.",
-        "solution": "Hablad despacio."
-      },
-      {
-        "prompt": "Говоріть повільно, ustedes.",
-        "solution": "Hablen despacio."
-      },
-      {
         "prompt": "Скажи правду. Застели ліжко.",
         "solution": "Di la verdad. Haz la cama."
+      },
+      {
+        "prompt": "Не говори так швидко.",
+        "solution": "No hables tan rápido."
+      },
+      {
+        "prompt": "Не йди сам.",
+        "solution": "No vayas solo."
+      },
+      {
+        "prompt": "Дай їх мені, будь ласка.",
+        "solution": "Dámelas, por favor."
+      },
+      {
+        "prompt": "Сідай тут, будь ласка.",
+        "solution": "Siéntate aquí, por favor."
+      },
+      {
+        "prompt": "Не хвилюйся, усе гаразд.",
+        "solution": "No te preocupes, todo está bien."
       }
     ]
-  }
+  },
+  "heroImage": "/images/cities/ronda.webp"
 }

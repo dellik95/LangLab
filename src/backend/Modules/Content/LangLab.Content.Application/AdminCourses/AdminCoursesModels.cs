@@ -9,7 +9,6 @@ public static class ContentPaginationDefaults
     public const int DefaultPageSize = 20;
     public const int MaxPageSize = 100;
 }
-
 public sealed record AdminCoursesQuery(
     string? Search = null,
     string? TargetLanguage = null,
@@ -18,7 +17,6 @@ public sealed record AdminCoursesQuery(
     int Page = ContentPaginationDefaults.DefaultPage,
     int PageSize = ContentPaginationDefaults.DefaultPageSize,
     string? Program = null);
-
 public sealed record AdminCourseSummaryDto(
     Guid Id,
     string Slug,
@@ -35,7 +33,6 @@ public sealed record AdminCourseSummaryDto(
     int LessonCount,
     DateTimeOffset CreatedAtUtc,
     string? Program = null);
-
 public sealed record AdminLessonDetailDto(
     Guid Id,
     Guid ModuleId,
@@ -51,7 +48,6 @@ public sealed record AdminLessonDetailDto(
     LessonReviewStatus ReviewStatus = LessonReviewStatus.Draft,
     string? ReviewComment = null,
     bool IsDemoPreview = false);
-
 public sealed record AdminModuleDetailDto(
     Guid Id,
     Guid CourseId,
@@ -61,7 +57,6 @@ public sealed record AdminModuleDetailDto(
     PublicationStatus Status,
     int Version,
     IReadOnlyList<AdminLessonDetailDto> Lessons);
-
 public sealed record AdminCourseDetailDto(
     Guid Id,
     string Slug,
@@ -76,14 +71,12 @@ public sealed record AdminCourseDetailDto(
     int Version,
     IReadOnlyList<AdminModuleDetailDto> Modules,
     string? Program = null);
-
 public sealed record PagedCoursesResponse(
     IReadOnlyList<AdminCourseSummaryDto> Items,
     int Page,
     int PageSize,
     int TotalCount,
     int TotalPages);
-
 public sealed record CreateCourseRequest(
     string Slug,
     string TargetLanguage,
@@ -94,7 +87,6 @@ public sealed record CreateCourseRequest(
     string Summary,
     string? CoverUrl = null,
     string? Program = null);
-
 public sealed record UpdateCourseRequest(
     string Title,
     string Summary,
@@ -104,29 +96,4 @@ public sealed record UpdateCourseRequest(
     string? CoverUrl,
     int ExpectedVersion,
     string? Program = null);
-
 public sealed record ChangeCourseStatusRequest(PublicationStatus TargetStatus, int ExpectedVersion);
-
-public interface IAdminContentRepository
-{
-    Task<PagedCoursesResponse> SearchCoursesAsync(AdminCoursesQuery query, CancellationToken cancellationToken = default);
-    Task<Course?> FindCourseWithTreeAsync(Guid courseId, CancellationToken cancellationToken = default);
-    Task<Course?> FindCourseByIdAsync(Guid courseId, CancellationToken cancellationToken = default);
-    Task<bool> CourseSlugExistsAsync(string slug, CancellationToken cancellationToken = default);
-    Task<bool> HasPublishedVisibleLessonAsync(Guid courseId, CancellationToken cancellationToken = default);
-    Task AddCourseAsync(Course course, CancellationToken cancellationToken = default);
-    Task<CourseModule?> FindModuleWithLessonsAsync(Guid moduleId, CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<CourseModule>> GetCourseModulesOrderedAsync(Guid courseId, CancellationToken cancellationToken = default);
-    Task AddModuleAsync(CourseModule module, CancellationToken cancellationToken = default);
-    Task RemoveModuleAsync(CourseModule module, CancellationToken cancellationToken = default);
-    Task ReorderModulesAsync(IReadOnlyList<CourseModule> orderedModules, CancellationToken cancellationToken = default);
-    Task<Lesson?> FindLessonByIdAsync(Guid lessonId, CancellationToken cancellationToken = default);
-    Task<bool> LessonSlugExistsInModuleAsync(Guid moduleId, string slug, Guid? excludeLessonId, CancellationToken cancellationToken = default);
-    Task<int> GetNextLessonPositionAsync(Guid moduleId, CancellationToken cancellationToken = default);
-    Task AddLessonAsync(Lesson lesson, CancellationToken cancellationToken = default);
-    Task RemoveLessonAsync(Lesson lesson, CancellationToken cancellationToken = default);
-    Task<AdminLessonPreviewDto?> FindLessonPreviewAsync(Guid lessonId, CancellationToken cancellationToken = default);
-    Task MarkImportManuallyEditedAsync(Guid targetId, CancellationToken cancellationToken = default);
-    Task SaveChangesAsync(CancellationToken cancellationToken = default);
-    Task InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default);
-}

@@ -6,7 +6,17 @@ namespace LangLab.Ai.Infrastructure.AgentFramework;
 
 internal static class AzureStructuredOutputSchema<T>
 {
-    public static readonly BinaryData Json = BinaryData.FromString(Build());
+    private static readonly string RawJson = Build();
+
+    public static readonly BinaryData Json = BinaryData.FromString(RawJson);
+    public static readonly JsonElement Element = ParseElement(RawJson);
+    public static readonly IReadOnlyDictionary<string, HashSet<JsonValueKind>> ExpectedPropertyKinds = ExtractPropertyKinds(Element);
+
+    private static JsonElement ParseElement(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.Clone();
+    }
 
     private static string Build()
     {
@@ -41,6 +51,76 @@ internal static class AzureStructuredOutputSchema<T>
         }
         if (definitions.Count > 0) schema["$defs"] = definitions;
         return schema.ToJsonString();
+    }
+
+    private static IReadOnlyDictionary<string, HashSet<JsonValueKind>> ExtractPropertyKinds(JsonElement root)
+    {
+        var map = new Dictionary<string, HashSet<JsonValueKind>>(StringComparer.OrdinalIgnoreCase);
+        if (!root.TryGetProperty("properties", out var props) || props.ValueKind != JsonValueKind.Object)
+        {
+            return map;
+        }
+
+        foreach (var prop in props.EnumerateObject())
+        {
+            var kinds = new HashSet<JsonValueKind>();
+            if (prop.Value.TryGetProperty("type", out var typeProp))
+            {
+                AddJsonTypes(typeProp, kinds);
+            }
+
+            if (kinds.Count > 0)
+            {
+                map[prop.Name] = kinds;
+            }
+        }
+
+        return map;
+    }
+
+    private static void AddJsonTypes(JsonElement typeProp, HashSet<JsonValueKind> kinds)
+    {
+        if (typeProp.ValueKind == JsonValueKind.String)
+        {
+            AddSingleType(typeProp.GetString(), kinds);
+        }
+        else if (typeProp.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in typeProp.EnumerateArray())
+            {
+                if (item.ValueKind == JsonValueKind.String)
+                {
+                    AddSingleType(item.GetString(), kinds);
+                }
+            }
+        }
+    }
+
+    private static void AddSingleType(string? jsonType, HashSet<JsonValueKind> kinds)
+    {
+        switch (jsonType)
+        {
+            case "string":
+                kinds.Add(JsonValueKind.String);
+                break;
+            case "integer":
+            case "number":
+                kinds.Add(JsonValueKind.Number);
+                break;
+            case "boolean":
+                kinds.Add(JsonValueKind.True);
+                kinds.Add(JsonValueKind.False);
+                break;
+            case "array":
+                kinds.Add(JsonValueKind.Array);
+                break;
+            case "object":
+                kinds.Add(JsonValueKind.Object);
+                break;
+            case "null":
+                kinds.Add(JsonValueKind.Null);
+                break;
+        }
     }
 
     private static IEnumerable<JsonObject> FindReferences(JsonNode node)

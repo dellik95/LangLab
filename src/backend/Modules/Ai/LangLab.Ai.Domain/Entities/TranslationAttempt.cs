@@ -1,0 +1,12 @@
+namespace LangLab.Ai.Domain.Entities;
+
+public sealed class TranslationAttempt
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required string Provider { get; init; }
+    public DateTimeOffset StartedAtUtc { get; init; }
+    public int Characters { get; init; }
+    public string Status { get; set; } = "pending";
+    public decimal CostUsd { get; set; }
+    public int DurationMs { get; set; }
+}

@@ -2,6 +2,7 @@ using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Application.Placement;
 using LangLab.Content.Infrastructure.Persistence;
+using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -26,6 +27,8 @@ public sealed class OnboardingPlacementTests
         PlacementAttemptDto attempt;
         using (var scope = app.Services.CreateScope())
         {
+            var identity = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
+            await identity.Database.MigrateAsync();
             var content = scope.ServiceProvider.GetRequiredService<ContentDbContext>();
             await content.Database.MigrateAsync();
             Assert.False(content.Database.HasPendingModelChanges());

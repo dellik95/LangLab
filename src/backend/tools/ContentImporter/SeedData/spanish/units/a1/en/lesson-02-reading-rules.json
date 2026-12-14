@@ -1,0 +1,616 @@
+{
+  "place": "Seville, Spain",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Read C and Z using European Spanish distinción (/θ/ before e, i vs /k/ before a, o, u)",
+    "Distinguish G before a/o/u, before e/i, and inside gue, gui, güe, güi",
+    "Pronounce silent H, strong J, B/V, QU, Ñ, and digraphs CH, LL, and RR accurately",
+    "Read real Spanish menus and street signs aloud with confidence"
+  ],
+  "blocks": [
+    {
+      "kind": "pronunciation",
+      "title": "C and Z: Spain's Signature Distinción (/θ/ vs /k/)",
+      "notes": [
+        "In mainland Spain, Z (always) and C before E or I (ce, ci) are pronounced /θ/ — place the tip of your tongue lightly between your teeth, exactly like 'th' in English 'think'. Linguists call this distinción, and it is the hallmark sound of European Spanish.",
+        "Before A, O, U, or a consonant, C is a crisp hard /k/: casa, coche, cultura, clase. Notice 'coche' (Spain's word for car!) vs 'cero' (zero) — the vowel right after C tells you which sound to make.",
+        "Quick regional note: in Latin America and parts of southern Spain (Andalusia), /θ/ merges into /s/ (seseo). Both are mutually intelligible, and in this course we train standard Peninsular Spanish."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Combination",
+            "Spain Sound",
+            "Examples",
+            "Translation"
+          ],
+          "rows": [
+            [
+              "ca, co, cu",
+              "/k/ (hard 'k')",
+              "casa, coche, cultura",
+              "house, car, culture"
+            ],
+            [
+              "ce, ci",
+              "/θ/ ('th' in think)",
+              "cena, cine, cinco",
+              "dinner, cinema, five"
+            ],
+            [
+              "za, zo, zu",
+              "/θ/ ('th' in think)",
+              "zapato, zona, zumo",
+              "shoe, zone, juice"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "cena",
+          "dinner",
+          "THEH-nah",
+          "ˈθena"
+        ],
+        [
+          "cine",
+          "cinema",
+          "THEE-neh",
+          "ˈθine"
+        ],
+        [
+          "zumo de naranja",
+          "orange juice",
+          "THOO-mo deh nah-RAHN-khah",
+          "ˈθumo ðe naˈɾaŋxa"
+        ],
+        [
+          "coche",
+          "car (Spain)",
+          "KO-cheh",
+          "ˈkotʃe"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain Vocabulary: zumo & coche",
+        "body": "In Spain, juice is 'el zumo' (not 'jugo') and car is 'el coche' (not 'carro'). Both everyday words reinforce today's reading rules!"
+      }
+    },
+    {
+      "kind": "pronunciation",
+      "title": "G, J, QU, and Silent H",
+      "notes": [
+        "G follows the exact same two-way pattern as C: before A, O, U it is hard /g/ (gato, goma, gusto), while before E or I it becomes a strong throat /x/ — identical to Spanish J (gente, gimnasio, jamón, rojo).",
+        "So how do you spell a hard /g/ before E or I? Spanish inserts a silent U: 'gue' = /ge/ (guerra), 'gui' = /gi/ (guitarra). Q works the exact same way: 'que' = /ke/ (queso), 'qui' = /ki/ (quince) — the U is silent!",
+        "When you actually DO need to pronounce the U in gue/gui, Spanish adds two dots (la diéresis): pingüino [peen-GWEE-no], bilingüe [bee-LEEN-gweh]. Meanwhile, H on its own is always completely silent, even in the middle of a word: hotel [o-TEHL], ahora [ah-O-rah]."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Combination",
+            "Sound",
+            "Examples",
+            "Translation"
+          ],
+          "rows": [
+            [
+              "ga, go, gu",
+              "/g/ (hard 'g')",
+              "gato, goma, gusto",
+              "cat, eraser, taste"
+            ],
+            [
+              "ge, gi / j",
+              "/x/ (strong 'kh')",
+              "gente, jamón, rojo",
+              "people, cured ham, red"
+            ],
+            [
+              "gue, gui",
+              "/ge/, /gi/ (u is silent!)",
+              "guitarra, Miguel",
+              "guitar, Miguel"
+            ],
+            [
+              "güe, güi",
+              "/gwe/, /gwi/ (u is spoken)",
+              "pingüino, vergüenza",
+              "penguin, embarrassment"
+            ],
+            [
+              "que, qui",
+              "/ke/, /ki/ (u is silent!)",
+              "queso, quince, aquí",
+              "cheese, fifteen, here"
+            ],
+            [
+              "h (alone)",
+              "silent",
+              "hola, hotel, ahora",
+              "hello, hotel, now"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "guitarra",
+          "guitar",
+          "gee-TAH-rrah",
+          "ɡiˈtara"
+        ],
+        [
+          "queso",
+          "cheese",
+          "KEH-so",
+          "ˈkeso"
+        ],
+        [
+          "jamón",
+          "cured ham",
+          "khah-MOHN",
+          "xaˈmon"
+        ],
+        [
+          "hotel",
+          "hotel",
+          "o-TEHL",
+          "oˈtel"
+        ],
+        [
+          "pingüino",
+          "penguin",
+          "peen-GWEE-no",
+          "piŋˈɡwino"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Common English-Speaker Mistake: Reading U in 'queso' & 'guitarra'",
+        "body": "Never say 'KWEH-so' or 'gwee-TAH-rrah'! Unless you see two dots (ü), the U in que/qui and gue/gui is purely a silent spelling helper."
+      }
+    },
+    {
+      "kind": "pronunciation",
+      "title": "Digraphs CH, LL, R vs RR, and B/V",
+      "notes": [
+        "Two-letter combinations (digraphs) are completely regular: CH is always 'ch' as in 'church' (chico, noche, leche). LL in most of Spain sounds like a crisp 'y' (/ʝ/), just like Y before a vowel (calle [KAH-yeh], paella [pah-EH-yah]).",
+        "Watch the contrast between single tap R (/ɾ/ — like the quick 'tt' in American English 'butter') and rolled RR (/r/): between vowels they change word meaning! 'Pero' (but) vs 'perro' (dog), 'caro' (expensive) vs 'carro' (cart). Single R is also ALWAYS rolled at the start of a word (rojo, restaurante) and after l, n, s (Enrique).",
+        "Finally, remember B and V sound identical in Spanish: firm /b/ at the start of a phrase or after m/n (barco, vino, también), and a soft airy /β/ between vowels (cabeza, Sevilla)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Single Tap /ɾ/",
+            "Rolled Trill /r/",
+            "Meaning Contrast"
+          ],
+          "rows": [
+            [
+              "pero",
+              "perro",
+              "but / dog"
+            ],
+            [
+              "caro",
+              "carro",
+              "expensive / cart"
+            ],
+            [
+              "coro",
+              "corro",
+              "choir / I run"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "paella",
+          "paella",
+          "pah-EH-yah",
+          "paˈeʝa"
+        ],
+        [
+          "calle",
+          "street",
+          "KAH-yeh",
+          "ˈkaʝe"
+        ],
+        [
+          "perro",
+          "dog",
+          "PEH-rro",
+          "ˈpero"
+        ],
+        [
+          "noche",
+          "night / evening",
+          "NO-cheh",
+          "ˈnotʃe"
+        ],
+        [
+          "Sevilla",
+          "Seville",
+          "seh-BEE-yah",
+          "seˈβiʝa"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "When Does a Single R Roll Like RR?",
+        "body": "At the start of a word (rosa, rápido, restaurante) and right after l, n, or s (Enrique, alrededor), Spanish writes ONE r — but you always roll it like rr!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Spanish bar signs and menus are the best real-world reading gym",
+        "altText": "Illustration of a Spanish tapas bar"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Live Dialogue: Reading a Menu in a Seville Bar",
+      "notes": [
+        "Read this short dialogue aloud, listening carefully for /θ/ (zumo, cerveza, gracias), /x/ (jamón, naranja), silent H (hola, ahora), QU (queso), and LL (tortilla, Sevilla)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Hola! Buenas tardes. ¿Qué desean?",
+          "translation": "Hello! Good afternoon. What would you like?",
+          "note": "Silent h in 'hola'; 'que' is /ke/."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Buenas tardes. Un zumo de naranja y una tortilla, por favor.",
+          "translation": "Good afternoon. An orange juice and a Spanish omelette, please.",
+          "note": "zumo [/θ/], naranja [/x/], tortilla [ll = /ʝ/]."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¿Y para usted?",
+          "translation": "And for you?",
+          "note": "Polite service register with 'usted'."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Para mí, queso, jamón y una cerveza sin alcohol.",
+          "translation": "For me, cheese, cured ham, and an alcohol-free beer.",
+          "note": "queso [KEH-so], jamón [khah-MOHN], cerveza [/θ/]."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¿Quieren pan con tomate también?",
+          "translation": "Would you also like bread with tomato?",
+          "note": "quieren [KYEH-rehn] — silent u!"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, ¡perfecto! Qué rica es la comida de Sevilla.",
+          "translation": "Yes, perfect! The food in Seville is so delicious.",
+          "note": "Initial r in 'rica' is rolled!"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Ahora mismo lo traigo.",
+          "translation": "I'll bring it right away.",
+          "note": "ahora [ah-O-rah] — medial h is silent too!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "cena",
+      "cine",
+      "zumo",
+      "coche",
+      "gente",
+      "jamón",
+      "guitarra",
+      "queso",
+      "aquí",
+      "hotel",
+      "ahora",
+      "paella",
+      "calle",
+      "perro",
+      "noche",
+      "cerveza"
+    ],
+    "gaps": [
+      {
+        "prompt": "Orange juice in Spain: ___ de naranja.",
+        "solution": "zumo",
+        "hint": "Starts with z (/θ/).",
+        "explanation": "In Spain, juice is 'el zumo' (pronounced with /θ/)."
+      },
+      {
+        "prompt": "Cheese (with silent u after q): ___.",
+        "solution": "queso",
+        "hint": "Uses the combination que- = /ke/.",
+        "explanation": "In 'queso', the u is silent: [KEH-so]."
+      },
+      {
+        "prompt": "Guitar (with silent u after g): ___.",
+        "solution": "guitarra",
+        "hint": "Starts with gui- and has double rr.",
+        "explanation": "'Guitarra' combines silent-u 'gui' (/gi/) and rolled 'rr'."
+      },
+      {
+        "prompt": "Dog (with rolled rr, unlike 'pero' = but): ___.",
+        "solution": "perro",
+        "hint": "Double r between vowels.",
+        "explanation": "'Perro' (dog) has rolled rr; 'pero' (but) has a single tap r."
+      },
+      {
+        "prompt": "Hotel (starts with a silent letter): ___.",
+        "solution": "hotel",
+        "hint": "Starts with silent h.",
+        "explanation": "'Hotel' is spelled with an initial silent h: [o-TEHL]."
+      },
+      {
+        "prompt": "Street (with the digraph ll): ___.",
+        "solution": "calle",
+        "hint": "Ends in -lle.",
+        "explanation": "'Calle' [KAH-yeh] is one of the most common city words."
+      },
+      {
+        "prompt": "Car in Spain (with the digraph ch): ___.",
+        "solution": "coche",
+        "hint": "Hard c before o + ch.",
+        "explanation": "In Spain, car is 'el coche' [KO-cheh]."
+      },
+      {
+        "prompt": "Penguin (needs diaeresis so u is pronounced): ping___ino.",
+        "solution": "ü",
+        "hint": "Insert ü from the character toolbar.",
+        "explanation": "The two dots (ü) in 'pingüino' signal that the u is pronounced: [peen-GWEE-no]."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "An orange juice, please.",
+        "solution": "Un zumo de naranja, por favor.",
+        "accepted": [
+          "Zumo de naranja, por favor"
+        ],
+        "hint": "Use Spain's word 'zumo' + 'de naranja'.",
+        "explanation": "'Un zumo de naranja, por favor' is a classic Spanish breakfast order."
+      },
+      {
+        "prompt": "Cheese and cured ham.",
+        "solution": "Queso y jamón.",
+        "accepted": [
+          "Queso y jamon"
+        ],
+        "hint": "Remember que- in queso and j in jamón.",
+        "explanation": "'Queso' [KEH-so] and 'jamón' [khah-MOHN]."
+      },
+      {
+        "prompt": "Dog and street.",
+        "solution": "Perro y calle.",
+        "accepted": [
+          "El perro y la calle"
+        ],
+        "hint": "Dog = perro (rr), street = calle (ll).",
+        "explanation": "'Perro' (rolled rr) and 'calle' (ll = /ʝ/)."
+      },
+      {
+        "prompt": "Dinner and cinema.",
+        "solution": "Cena y cine.",
+        "hint": "Both words practice c before e/i (/θ/).",
+        "explanation": "'Cena' (dinner) and 'cine' (cinema) both use distinción /θ/ in Spain."
+      },
+      {
+        "prompt": "Guitar and Seville.",
+        "solution": "Guitarra y Sevilla.",
+        "hint": "Watch gui + rr and v + ll.",
+        "explanation": "'Guitarra' [gee-TAH-rrah] and 'Sevilla' [seh-BEE-yah]."
+      },
+      {
+        "prompt": "Car and hotel.",
+        "solution": "Coche y hotel.",
+        "hint": "Spain's word 'coche' + silent-h 'hotel'.",
+        "explanation": "'Coche' [KO-cheh] and 'hotel' [o-TEHL]."
+      },
+      {
+        "prompt": "Bread with tomato.",
+        "solution": "Pan con tomate.",
+        "hint": "'With' = con.",
+        "explanation": "'Pan con tomate' is a staple Spanish breakfast and tapa."
+      },
+      {
+        "prompt": "Good afternoon!",
+        "solution": "¡Buenas tardes!",
+        "accepted": [
+          "Buenas tardes"
+        ],
+        "hint": "Greeting from the start of the bar dialogue.",
+        "explanation": "'¡Buenas tardes!' is used in Spain from lunch (~2 PM) until dark."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Key Reading-Rule Words",
+      "items": [
+        {
+          "term": "la cena / el cine",
+          "meaning": "dinner / cinema (/θ/)"
+        },
+        {
+          "term": "el zumo",
+          "meaning": "juice (Spain, /θ/)"
+        },
+        {
+          "term": "el coche",
+          "meaning": "car (Spain)"
+        },
+        {
+          "term": "la gente / el jamón",
+          "meaning": "people / cured ham (/x/)"
+        },
+        {
+          "term": "la guitarra / el queso",
+          "meaning": "guitar / cheese (silent u)"
+        },
+        {
+          "term": "el hotel / ahora",
+          "meaning": "hotel / now (silent h)"
+        },
+        {
+          "term": "el perro / pero",
+          "meaning": "dog / but (rr vs r)"
+        },
+        {
+          "term": "la calle / la paella",
+          "meaning": "street / paella (ll)"
+        }
+      ]
+    },
+    {
+      "title": "Spain Sound Cheat Sheet",
+      "items": [
+        {
+          "term": "ce, ci, z → /θ/",
+          "meaning": "'th' as in 'think' (distinción)"
+        },
+        {
+          "term": "ca, co, cu, que, qui → /k/",
+          "meaning": "hard 'k'"
+        },
+        {
+          "term": "ge, gi, j → /x/",
+          "meaning": "strong throat 'kh'"
+        },
+        {
+          "term": "ga, go, gu, gue, gui → /g/",
+          "meaning": "hard 'g'"
+        },
+        {
+          "term": "güe, güi → /gw/",
+          "meaning": "u is spoken thanks to ü"
+        },
+        {
+          "term": "b = v",
+          "meaning": "identical bilabial sound"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How is 'cine' pronounced in standard European Spanish?",
+      "options": [
+        "[KEE-neh]",
+        "[THEE-neh] with /θ/",
+        "[CHEE-neh]",
+        "[ZEE-neh]"
+      ],
+      "answer": 1,
+      "why": "Before e and i, C is pronounced /θ/ ('th' in 'think') in mainland Spain."
+    },
+    {
+      "prompt": "In which word is G pronounced like strong /x/ ('kh')?",
+      "options": [
+        "gato",
+        "guitarra",
+        "gente",
+        "goma"
+      ],
+      "answer": 2,
+      "why": "G before e or i sounds like /x/ ('gente'). In 'guitarra', silent u keeps G hard (/g/)."
+    },
+    {
+      "prompt": "How is 'queso' pronounced?",
+      "options": [
+        "[KWEH-so]",
+        "[KEH-so]",
+        "[CHEH-so]",
+        "[THEH-so]"
+      ],
+      "answer": 1,
+      "why": "In 'que' and 'qui', the u is always silent: /ke/, /ki/."
+    },
+    {
+      "prompt": "Why does 'pingüino' have two dots over the ü?",
+      "options": [
+        "To mark word stress",
+        "To show that the u IS pronounced (/gw/)",
+        "To make g sound like /x/",
+        "It is optional"
+      ],
+      "answer": 1,
+      "why": "Without dots, 'gui' would be /gi/. The diaeresis (ü) turns the u sound back on."
+    },
+    {
+      "prompt": "How is 'ahora' (now) pronounced?",
+      "options": [
+        "[ah-HO-rah]",
+        "[ah-O-rah]",
+        "[ah-GO-rah]",
+        "[ha-O-rah]"
+      ],
+      "answer": 1,
+      "why": "Spanish H is completely silent both at the start and in the middle of words."
+    },
+    {
+      "prompt": "Which pair shows a meaning change between single r and double rr?",
+      "options": [
+        "casa / caza",
+        "pero / perro",
+        "hola / ola",
+        "vino / bino"
+      ],
+      "answer": 1,
+      "why": "'Pero' (/ɾ/) = but; 'perro' (/r/) = dog."
+    },
+    {
+      "prompt": "In which word is a single R rolled strongly like RR?",
+      "options": [
+        "caro",
+        "hora",
+        "restaurante",
+        "pera"
+      ],
+      "answer": 2,
+      "why": "Word-initial R is always trilled strongly (/r/): 'restaurante'."
+    },
+    {
+      "prompt": "Which word for 'juice' is standard in Spain?",
+      "options": [
+        "jugo",
+        "zumo",
+        "agua",
+        "leche"
+      ],
+      "answer": 1,
+      "why": "In Spain, juice is 'el zumo' ('zumo de naranja'). 'Jugo' is used in Latin America."
+    }
+  ],
+  "mission": {
+    "title": "Create a Seville Tapas Board",
+    "prompt": "Write a 4-item chalkboard menu for a Spanish tapas bar including at least one word for each rule: (1) c/z (/θ/), (2) j or ge/gi (/x/), (3) que/qui or gue/gui, and (4) silent h or ll.",
+    "criteria": [
+      "Includes a /θ/ word (e.g., zumo, cerveza).",
+      "Includes a /x/ word (e.g., jamón, naranja) and a que/qui word (e.g., queso).",
+      "All Spanish words are spelled accurately."
+    ]
+  }
+}

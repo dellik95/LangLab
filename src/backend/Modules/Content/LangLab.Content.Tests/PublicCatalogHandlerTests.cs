@@ -84,6 +84,7 @@ public sealed class PublicCatalogHandlerTests
 
         public Task<PublicCourseDetailDto?> FindPublishedBySlugAsync(
             string slug,
+            string? locale = null,
             CancellationToken cancellationToken = default)
         {
             if (slug != "spanish-a1")

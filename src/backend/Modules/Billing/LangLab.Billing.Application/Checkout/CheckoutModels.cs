@@ -16,9 +16,9 @@ public sealed record VatBreakdownDto(
 public sealed record CreateCheckoutRequest(
     string PlanCode,
     string BillingCycle,
-    string CountryCode,
-    string? VatNumber,
-    bool WithdrawalWaiverAccepted,
+    string? CountryCode = null,
+    string? VatNumber = null,
+    bool WithdrawalWaiverAccepted = true,
     string? SuccessUrl = null,
     string? CancelUrl = null);
 

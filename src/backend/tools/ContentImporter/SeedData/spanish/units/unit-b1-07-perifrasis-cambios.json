@@ -1,0 +1,766 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 28,
+  "xpReward": 85,
+  "objectives": [
+    "Вільно використовувати дієслівні перифрази початку, завершення, повторення і щойно виконаної дії (empezar a, dejar de, volver a, acabar de + інфінітив)",
+    "Описувати тривалі процеси, незмінні звички та те, що досі не сталося (seguir + gerundio vs seguir sin + інфінітив)",
+    "Точно рахувати тривалість дій і пауз за допомогою суто іспанських конструкцій llevar + час + gerundio / sin + інфінітив",
+    "Правильно розміщувати займенники в перифразах і поєднувати перифрази з минулими часами у живій розповіді",
+    "Розповідати захопливі історії про переїзд, зміну кар’єри, нові звички та особисті перезапуски"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Перемикачі життя: empezar a, dejar de, volver a, acabar de",
+      "notes": [
+        "Іспанська мова обожнює дієслівні перифрази (perífrasis verbales) — це зв’язки з двох дієслів, які працюють як один точний механізм. Перше дієслово відмінюється за особою і часом, а друге (інфінітив або герундій) несе головний зміст. Разом вони передають фазу дії набагато точніше, ніж просто слова «знову» чи «щойно».",
+        "Четвірка «перемикачів» ідеально описує життєві повороти: empezar a + інфінітив запускає нову звичку («почав бігати»), dejar de + інфінітив ставить крапку на старій («кинув курити» або «перестав працювати в офісі»), volver a + інфінітив перезапускає дію («знову почав малювати»), а acabar de + інфінітив фіксує дію, що сталася буквально щойно («щойно прилетів до Більбао»).",
+        "Головний секрет природності: коли ви кажете «He vuelto a estudiar piano», слово «otra vez» НЕ потрібне — значення «знову» вже вшите всередину «volver a». А з «acabar de» будьте уважні до часу: у Presente воно означає «щойно» («Acabo de llegar»), а в Imperfecto — «щойно перед іншою подією в минулому» («Acababa de mudarme cuando conocí a Marta»)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не додавай зайвого до volver a і не плутай acabar de!",
+        "body": "Кажи просто «Volví a vivir en el norte» (а не «*Volví a vivir otra vez»). І пам’ятай: «Acabar de + inf» для «щойно» працює лише в Presente та Imperfecto! В Indefinido («Acabé de leer el libro») це вже просто «я закінчив читати книжку»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Перифраза",
+            "Значення",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "empezar a + inf.",
+              "почати щось робити (старт)",
+              "El mes pasado empecé a hacer surf en Sopela.",
+              "Минулого місяця я почав займатися серфінгом у Сопелі."
+            ],
+            [
+              "dejar de + inf.",
+              "перестати / кинути щось робити",
+              "Hace dos años dejé de trabajar en un banco.",
+              "Два роки тому я перестав працювати в банку."
+            ],
+            [
+              "volver a + inf.",
+              "зробити щось знову (перезапуск)",
+              "Después de la lesión, ha vuelto a correr.",
+              "Після травми він знову почав бігати."
+            ],
+            [
+              "acabar de + inf.",
+              "щойно щось зробити (Presente / Imperfecto)",
+              "Acabamos de alquilar un piso en el Casco Viejo.",
+              "Ми щойно зняли квартиру в Старому місті."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "A los treinta años decidí cambiar de vida y empecé a estudiar cerámica.",
+          "У тридцять років я вирішила змінити життя і почала вивчати кераміку.",
+          "а лос тре́йнта а́ньос десіді́ камбйа́р де бі́да і емпесе́ а естудйа́р сера́міка",
+          "a los ˈtɾejnta ˈaɲos deθiˈði kamˈbjaɾ ðe ˈβiða i empeˈθe a estuˈðjaɾ θeˈɾamika"
+        ],
+        [
+          "Dejó de beber café por la tarde y ahora duerme mucho mejor.",
+          "Він перестав пити каву після обіду і тепер спить значно краще.",
+          "дехо́ де бебе́р кафе́ пор ла та́рде і ао́ра дуе́рме му́чо мехо́р",
+          "deˈxo ðe βeˈβeɾ kaˈfe poɾ la ˈtaɾðe i aˈoɾa ˈdweɾme ˈmutʃo meˈxoɾ"
+        ],
+        [
+          "Si te caes de la tabla, te levantas y vuelves a intentarlo.",
+          "Якщо падаєш із дошки, підводишся і пробуєш знову.",
+          "сі те ка́ес де ла та́бла те леба́нтас і буе́лбес а інтента́рло",
+          "si te ˈkaes ðe la ˈtaβla te leˈβantas i ˈbwelβes a intenˈtaɾlo"
+        ],
+        [
+          "Perdona el desorden, acabamos de mudarnos a Bilbao esta semana.",
+          "Вибач за безлад, ми щойно переїхали до Більбао цього тижня.",
+          "пердо́на ел десо́рден акаба́мос де муда́рнос а білба́о е́ста сема́на",
+          "peɾˈðona el deˈsoɾðen akaˈβamos ðe muˈðaɾnos a βilˈβao ˈesta seˈmana"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Тривалість і пауза: seguir + gerundio vs seguir sin + інфінітив",
+      "notes": [
+        "Щоб сказати, що звичка або процес триває досі («все ще роблю», «продовжую робити»), в іспанській майже не перекладають дослівно «todavía» щоразу — натомість беруть перифразу «seguir + gerundio» (або більш офіційний синонім «continuar + gerundio»). Звучить живо й максимально по-іспанськи: «Sigo viviendo en el mismo barrio».",
+        "А як сказати про те, що досі НЕ сталося або від чого людина досі утримується? У жодному разі не ставте «no» перед герундієм (*seguir no fumando — це груба помилка)! Іспанська мова має елегантну пару: «seguir sin + інфінітив». Порівняйте: «Sigue lloviendo» (досі йде дощ) vs «Sigue sin salir el sol» (сонце досі не вийшло).",
+        "Перевірте свої герундії-непосиди, які постійно спливають у розповідях про звички: leer → leyendo, dormir → durmiendo, pedir → pidiendo, seguir → siguiendo, ir → yendo, traer → trayendo. Дієслово seguir саме має чергування e → i в Presente: sigo, sigues, sigue, seguimos, seguís, siguen."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Магічна заміна: НЕ «seguir no + gerundio», а «seguir sin + inf.»",
+        "body": "В іспанській герундій не дружить із запереченням у цій конструкції. Якщо хочеш сказати «Я досі не знайшов житло» — кажи «Sigo sin encontrar piso». «Вона все ще не їсть цукру» — «Sigue sin comer azúcar»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Функція",
+            "Приклад",
+            "Український відповідник"
+          ],
+          "rows": [
+            [
+              "seguir + gerundio",
+              "дія триває досі (ствердження)",
+              "Sigo practicando euskera todos los días.",
+              "Я досі практикую баскську щодня."
+            ],
+            [
+              "seguir sin + inf.",
+              "дія досі не почалася / не сталася",
+              "Sigo sin entender el horario de los trenes.",
+              "Я все ще не розумію розклад потягів."
+            ],
+            [
+              "continuar + gerundio",
+              "трохи офіційніший синонім seguir",
+              "La ciudad continúa transformándose cada año.",
+              "Місто продовжує змінюватися щороку."
+            ],
+            [
+              "seguir + місце / прикм.",
+              "стан без другого дієслова",
+              "¿Sigues en Bilbao o ya te fuiste?",
+              "Ти все ще в Більбао чи вже поїхав?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aunque teletrabajo desde casa, sigo levantándome a las siete.",
+          "Хоча я працюю віддалено з дому, я все ще прокидаюся о сьомій.",
+          "ау́нке телетраба́хо де́сде ка́са сі́ґо лебанта́ндоме а лас сйе́те",
+          "ˈauŋke teletɾaˈβaxo ˈðezðe ˈkasa ˈsiɣo leβanˈtandome a las ˈsjete"
+        ],
+        [
+          "Seguimos sin encontrar un piso con terraza cerca de la ría.",
+          "Ми досі не знайшли квартиру з терасою біля річки.",
+          "сеґі́мос сін енконтра́р ун пі́со кон терра́са се́рка де ла рі́а",
+          "seˈɣimos sin eŋkonˈtɾaɾ um ˈpiso kon teˈraθa ˈθeɾka ðe la ˈria"
+        ],
+        [
+          "Mi abuelo tiene ochenta años y sigue leyendo dos periódicos al día.",
+          "Моєму дідусю вісімдесят років, а він досі читає дві газети на день.",
+          "мі абуе́ло тйе́не оче́нта а́ньос і сі́ґе льєє́ндо дос перйо́дікос ал ді́а",
+          "mi aˈβwelo ˈtjene oˈtʃenta ˈaɲos i ˈsiɣe ʎeˈʝendo ðos peˈɾjoðikos al ˈðia"
+        ],
+        [
+          "Después de tres semanas aquí, sigo sin acostumbrarme a la lluvia fina.",
+          "Після трьох тижнів тут я все ще не звик до дрібного дощу.",
+          "деспуе́с де трес сема́нас акі́ сі́ґо сін акостумбра́рме а ла льу́бйа фі́на",
+          "desˈpwes ðe tɾes seˈmanas aˈki ˈsiɣo sin akostumˈbɾaɾme a la ˈʎuβja ˈfina"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Лічильник часу: llevar + час + gerundio / sin + інфінітив",
+      "notes": [
+        "Якщо хочеш звучати як носій іспанської на впевненому B1+, закохайся в перифразу «llevar + відрізок часу + gerundio». Вона буквально «рахує», скільки часу ти вже щось робиш до теперішнього моменту: «Llevo dos años viviendo en Bilbao» = «Я вже два роки живу в Більбао».",
+        "Для підрахунку пауз, стримувань чи довгого очікування працює її дзеркальна пара: «llevar + відрізок часу + sin + інфінітив». Наприклад: «Llevo seis meses sin fumar» (Я вже пів року не курю) або «Llevamos tres días sin ver el sol» (Ми вже три дні не бачимо сонця). Тут теж ніколи не ставлять «no»!",
+        "Величезний бонус: із місцями, станами або прикметниками герундій можна просто опустити! «Llevo un año en esta empresa» (Я вже рік у цій компанії), «Lleva dos horas cansado» — і це ще коротше й природніше. А питання до цієї конструкції звучить просто: «¿Cuánto tiempo llevas + gerundio / sin + inf.?»"
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Коли llevar НЕ працює",
+        "body": "Конструкція «llevar + час + gerundio» вимагає ТРИВАЛОСТІ (dos horas, tres meses, mucho tiempo), а не конкретної дати! Не кажи «*Llevo desde 2022 viviendo aquí» — для дати використовуй «Vivo aquí desde 2022» або «Llevo cuatro años viviendo aquí»."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Що рахує",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "llevar + час + gerundio",
+              "скільки вже триває дія",
+              "Llevo cinco años aprendiendo español.",
+              "Я вже п’ять років вивчаю іспанську."
+            ],
+            [
+              "llevar + час + sin + inf.",
+              "скільки вже НЕ роблю щось",
+              "Lleva cuatro meses sin usar Instagram.",
+              "Вона вже чотири місяці не користується інстаграмом."
+            ],
+            [
+              "llevar + час + місце/прикм.",
+              "скільки вже перебуваю десь",
+              "Llevamos diez días en el País Vasco.",
+              "Ми вже десять днів у Країні Басків."
+            ],
+            [
+              "¿Cuánto tiempo llevas...?",
+              "питання про тривалість",
+              "¿Cuánto tiempo llevas trabajando aquí?",
+              "Скільки часу ти вже тут працюєш?"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Llevo más de un año ahorrando para abrir mi propia cafetería.",
+          "Я вже понад рік відкладаю гроші, щоб відкрити власну кав’ярню.",
+          "льє́бо мас де ун а́ньо аорра́ндо па́ра абрі́р мі про́пйа кафетері́а",
+          "ˈʎeβo mas ðe un ˈaɲo aoˈrando ˈpaɾa aˈβɾiɾ mi ˈpɾopja kafeteˈɾia"
+        ],
+        [
+          "¿Cuánto tiempo llevas sin comer carne? — Casi dos años ya.",
+          "Скільки часу ти вже не їси м’ясо? — Уже майже два роки.",
+          "куа́нто тйе́мпо льє́бас сін коме́р ка́рне — ка́сі дос а́ньос йа",
+          "ˈkwanto ˈtjempo ˈʎeβas siŋ koˈmeɾ ˈkaɾne ˈkasi ðos ˈaɲos ʝa"
+        ],
+        [
+          "Llevaban media hora esperando el metro cuando anunciaron la avería.",
+          "Вони вже пів години чекали на метро, коли оголосили про поломку.",
+          "льєба́бан ме́дйа о́ра еспера́ндо ел ме́тро куа́ндо анунсйа́рон ла абері́а",
+          "ʎeˈβaβam ˈmeðja ˈoɾa espeˈɾando el ˈmetɾo ˈkwando anunˈθjaɾon la aβeˈɾia"
+        ],
+        [
+          "Llevo toda la mañana buscando mis llaves y estaban en la mochila.",
+          "Я цілий ранок шукаю свої ключі, а вони лежали в рюкзаку.",
+          "льє́бо то́да ла манья́на буска́ндо міс льа́бес і еста́бан ен ла мочі́ла",
+          "ˈʎeβo ˈtoða la maˈɲana βusˈkando miz ˈʎaβes i esˈtaβan en la moˈtʃila"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Історії великих поворотів: лексика змін і феномен Більбао",
+      "notes": [
+        "Щоб історія про переїзд чи зміну професії звучала яскраво, одних дієслів мало — потрібні живі іспанські вирази про зміни. Наприклад, «dar un giro de 180 grados» (розвернути життя на 180 градусів), «cambiar de aires» (змінити обстановку), «dejarlo todo» (кинути все) або «reciclarse profesionalmente» (перекваліфікуватися).",
+        "А коли адаптація вдалася, іспанці кажуть «cogerle el gusto a algo» (розсмакувати щось, полюбити нову звичку) та «echar raíces» (пустити коріння на новому місці). Ідеальним символом «volver a empezar» в Іспанії є саме Більбао: ще у 1980-х це було сіре промислове місто верфей і металургії, але після відкриття титанового Музею Ґуґґенгайма 1997 року воно повністю перезавантажилося у світову столицю архітектури, дизайну та гастрономії."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Нове місто, нові звички й розмови на площі — типовий початок розділу «volver a empezar» в Іспанії.",
+        "altText": "Іспанська міська площа з людьми, які спілкуються просто неба"
+      },
+      "callout": {
+        "tone": "culture",
+        "title": "El efecto Guggenheim у Більбао",
+        "body": "В урбаністиці термін «ефект Ґуґґенгайма» народився саме в Більбао. Старі індустріальні доки вздовж річки Нервіон перетворилися на прогулянкові набережні, сучасний трамвай і бари з легендарними пінчос (pintxos). Місцеві жартують: «Якщо навіть Більбао змогло почати з нуля — зможеш і ти!»"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Вираз іспанською",
+            "Буквальний образ",
+            "Живий переклад"
+          ],
+          "rows": [
+            [
+              "dar un giro de 180 grados",
+              "зробити розворот на 180°",
+              "кардинально змінити життя"
+            ],
+            [
+              "cambiar de aires",
+              "змінити повітря",
+              "змінити обстановку / переїхати"
+            ],
+            [
+              "salir de la zona de confort",
+              "вийти із зони комфорту",
+              "наважитися на новий виклик"
+            ],
+            [
+              "reciclarse profesionalmente",
+              "переробити себе професійно",
+              "змінити фах / перекваліфікуватися"
+            ],
+            [
+              "cogerle el gusto a algo",
+              "спіймати смак до чогось",
+              "втягнутися й полюбити звичку"
+            ],
+            [
+              "echar raíces",
+              "пустити коріння",
+              "осісти й відчути себе вдома"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesitaba cambiar de aires, así que lo dejó todo y se vino al norte.",
+          "Їй потрібно було змінити обстановку, тому вона все кинула й приїхала на північ.",
+          "несесіта́ба камбйа́р де а́йрес асі́ ке ло дехо́ то́до і се бі́но ал но́рте",
+          "neθesiˈtaβa kamˈbjaɾ ðe ˈajɾes aˈsi ke lo ðeˈxo ˈtoðo i se ˈβino al ˈnoɾte"
+        ],
+        [
+          "Al principio me costaba madrugar, pero ya le he cogido el gusto.",
+          "Спочатку мені було важко рано вставати, але я вже втягнувся.",
+          "ал прінсі́пйо ме коста́ба мадруґа́р пе́ро йа ле е кохі́до ел ґу́сто",
+          "al pɾinˈθipjo me kosˈtaβa maðɾuˈɣaɾ ˈpeɾo ʝa le e koˈxiðo el ˈɣusto"
+        ],
+        [
+          "A los cuarenta decidió reciclarse y ahora diseña videojuegos.",
+          "У сорок років він вирішив змінити професію і тепер створює відеоігри.",
+          "а лос куаре́нта десідйо́ ресікла́рсе і ао́ра дісе́нья бідеохуе́ґос",
+          "a los kwaˈɾenta ðeθiˈðjo reθiˈklaɾse i aˈoɾa ðiˈseɲa βiðeoˈxweɣos"
+        ],
+        [
+          "Su vida dio un giro de ciento ochenta grados tras montar su taller.",
+          "Його життя розвернулося на сто вісімдесят градусів після відкриття майстерні.",
+          "су бі́да дйо ун хі́ро де сйе́нто оче́нта ґра́дос трас монта́р су тальє́р",
+          "su ˈβiða ðjo uŋ ˈxiɾo ðe ˈθjento oˈtʃenta ˈɣɾaðos tɾaz monˈtaɾ su taˈʎeɾ"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Куди подіти займенники (me, se, lo, la) у перифразах?",
+      "notes": [
+        "У більшості перифраз із інфінітивом або герундієм у вас є свобода вибору: займенник можна поставити ПЕРЕД відмінюваним дієсловом або ПРИКЛЕЇТИ в кінець до інфінітива/герундія. Обидва варіанти абсолютно правильні: «Lo volví a leer» = «Volví a leerlo»; «Me estoy acostumbrando» = «Estoy acostumbrándome» (зверни увагу на графічний наголос при приклеюванні до герундія!).",
+        "Проте є одне важливе обмеження для конструкцій із «sin» («seguir sin + inf.», «llevar + час + sin + inf.»): займенник у них НЕ виноситься вперед через прийменник «sin» — його завжди приклеюють до інфінітива! Кажіть «Llevo dos meses sin verlo» або «Sigo sin entenderlo», а не «*Lo llevo dos meses sin ver».",
+        "Так само обережно з «llevar + час + gerundio»: хоча в усному мовленні інколи чути винесення вперед, найчистіший і найбільш природний варіант — приклеїти займенник до герундія в кінці: «Llevo media hora buscándolo»."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Правило «клею» з sin і наголосом на герундії",
+        "body": "Запам’ятай дві дрібниці, які одразу видають високий рівень: 1) після «sin» займенник завжди в кінці («sin llamarlo», «sin hacerlo»); 2) коли приклеюєш займенник до герундія, став знак наголосу на голосну перед -ndo («buscándolo», «levantándome», «leyéndolo»)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Перифраза",
+            "Займенник попереду",
+            "Займенник приклеєний у кінці",
+            "Примітка"
+          ],
+          "rows": [
+            [
+              "volver a + inf.",
+              "Lo volví a intentar.",
+              "Volví a intentarlo.",
+              "Обидва варіанти рівноцінні"
+            ],
+            [
+              "acabar de + inf.",
+              "Me acabo de mudar.",
+              "Acabo de mudarme.",
+              "Обидва варіанти рівноцінні"
+            ],
+            [
+              "seguir + gerundio",
+              "La sigo viendo mucho.",
+              "Sigo viéndola mucho.",
+              "З наголосом на герундії!"
+            ],
+            [
+              "llevar + час + sin + inf.",
+              "— (не ставиться вперед)",
+              "Llevo meses sin verlo.",
+              "Тільки приклеєний до інфінітива!"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encanta esta novela: acabo de terminarla y ya quiero volver a leerla.",
+          "Обожнюю цей роман: щойно його дочитав і вже хочу перечитати його знову.",
+          "ме енка́нта е́ста нобе́ла ака́бо де терміна́рла і йа кйе́ро болбе́р а лее́рла",
+          "me eŋˈkanta ˈesta noˈβela aˈkaβo ðe teɾmiˈnaɾla i ʝa ˈkjeɾo βolˈβeɾ a leˈeɾla"
+        ],
+        [
+          "Llevo tres meses sin llamarlo porque estamos los dos liadísimos.",
+          "Я вже три місяці йому не дзвоню, бо ми обоє страшенно зайняті.",
+          "льє́бо трес ме́сес сін льама́рло по́рке еста́мос лос дос лйаді́сімос",
+          "ˈʎeβo tɾez ˈmeses sin ʎaˈmaɾlo ˈpoɾke esˈtamos loz ðoz ljaˈðisimos"
+        ],
+        [
+          "Dejé de seguirlo en redes y me siento mucho más tranquilo.",
+          "Я перестав стежити за ним у соцмережах і почуваюся значно спокійніше.",
+          "дехе́ де сеґі́рло ен ре́дес і ме сйе́нто му́чо мас транкі́ло",
+          "deˈxe ðe seˈɣiɾlo en ˈreðes i me ˈsjento ˈmutʃo mas tɾaŋˈkilo"
+        ],
+        [
+          "Llevamos una hora esperándote en la puerta del museo.",
+          "Ми вже годину чекаємо на тебе біля входу в музей.",
+          "льєба́мос у́на о́ра еспера́ндоте ен ла пуе́рта дел мусе́о",
+          "ʎeˈβamos ˈuna ˈoɾa espeˈɾandote en la ˈpweɾta ðel muˈseo"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: пінчос і великий перезапуск у Старому місті Більбао",
+      "notes": [
+        "Прочитай розмову у барі пінчос у Casco Viejo Більбао між Мартою, яка проміняла мадридський офіс на власну книгарню-кав’ярню, та Тимуром з України, який щойно переїхав у Країну Басків. Лови кожну перифразу змін і тривалості в живій мові!"
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ir de pintxos — ритуал Більбао",
+        "body": "У Країні Басків не сидять цілий вечір в одному барі: компанії переходять із бару в бар (ir de poteo / de pintxos), замовляючи по одному маленькому кулінарному шедевру — pintxo — та келиху місцевого білого вина txakoli чи безалкогольного mosto."
+      },
+      "dialogue": [
+        {
+          "speaker": "Tymur",
+          "target": "¡Marta, qué alegría verte! Oye, acabo de llegar a Bilbao y ya me tiene enamorado este barrio.",
+          "translation": "Марто, яка радість тебе бачити! Слухай, я щойно приїхав до Більбао, і цей квартал мене вже закохав у себе.",
+          "note": "acabo de llegar = щойно приїхав; tener enamorado = зачарувати, закохати"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Ongi etorri, bienvenido! Pide un pintxo de tortilla y cuéntame: ¿cuánto tiempo llevas aquí exactamente?",
+          "translation": "Ongi etorri, ласкаво просимо! Бери пінчо з тортильєю і розповідай: скільки точно часу ти вже тут?",
+          "note": "Ongi etorri = «ласкаво просимо» баскською (euskera); ¿cuánto tiempo llevas...? = скільки вже..."
+        },
+        {
+          "speaker": "Tymur",
+          "target": "Llevo solo diez días viviendo en el Casco Viejo, pero siento que he dado un giro de 180 grados.",
+          "translation": "Я живу в Старому місті лише десять днів, але відчуваю, ніби розвернув життя на 180 градусів.",
+          "note": "llevar + час + gerundio; dar un giro de 180 grados = кардинально змінити життя"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Te entiendo perfectamente. Yo hace tres años dejé de trabajar en finanzas en Madrid y monté mi librería-cafetería aquí.",
+          "translation": "Чудово тебе розумію. Я три роки тому кинула роботу у фінансах у Мадриді й відкрила тут свою книгарню-кав’ярню.",
+          "note": "dejar de trabajar = перестати працювати; montar = відкрити, заснувати бізнес"
+        },
+        {
+          "speaker": "Tymur",
+          "target": "¡Qué valiente! ¿Y no echas de menos el ritmo loco de Madrid?",
+          "translation": "Яка смілива! А ти не сумуєш за шаленим ритмом Мадрида?",
+          "note": "echar de menos = сумувати за чимось/кимось"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Qué va, al revés: empecé a dormir ocho horas, volví a pintar acuarelas y llevo más de un año sin mirar el correo los domingos.",
+          "translation": "Та де там, навпаки: я почала спати по вісім годин, знову почала малювати аквареллю і вже понад рік не зазираю в пошту по неділях.",
+          "note": "empecé a + inf., volví a + inf., llevo + час + sin + inf. — одразу три перифрази в одній фразі!"
+        },
+        {
+          "speaker": "Tymur",
+          "target": "Eso suena a paraíso. Yo sigo trabajando en remoto, pero ayer empecé a dar clases de surf en la playa de Sopela.",
+          "translation": "Звучить як рай. Я все ще працюю віддалено, але вчора почав брати уроки серфінгу на пляжі Сопела.",
+          "note": "seguir + gerundio (все ще працюю); dar clases de = ходити на уроки (або викладати, за контекстом)"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿En serio? Pues ya verás cómo le coges el gusto enseguida. ¿Y qué tal con el paraguas?",
+          "translation": "Серйозно? Ось побачиш, як швидко ти втягнешся. А як справи з парасолькою?",
+          "note": "cogerle el gusto = полюбити, втягнутися; натяк на дощову погоду Більбао"
+        },
+        {
+          "speaker": "Tymur",
+          "target": "Jaja, sigo sin acostumbrarme al sirimiri, pero llevo una semana sin quejarme del clima, ¡todo un récord!",
+          "translation": "Ха-ха, я все ще не звик до сірімірі, зате вже тиждень не скаржуся на погоду — справжній рекорд!",
+          "note": "sirimiri = характерний дрібний баскський дощик; seguir sin + inf. / llevar + час + sin + inf."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "empezar a",
+      "dejar de",
+      "volver a",
+      "acabar de",
+      "seguir + gerundio",
+      "seguir sin",
+      "llevar + tiempo + gerundio",
+      "llevar + tiempo + sin",
+      "cambiar de aires",
+      "echar raíces",
+      "dar un giro",
+      "reciclarse",
+      "cogerle el gusto",
+      "echar de menos",
+      "montar un negocio",
+      "leyendo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hace un año ___ estudiar español y ahora ya veo series sin subtítulos. (empezar — Indefinido, yo)",
+        "solution": "empecé a"
+      },
+      {
+        "prompt": "Mi hermano ___ fumar el mes pasado y se siente con mucha más energía. (dejar — Indefinido, él)",
+        "solution": "dejó de"
+      },
+      {
+        "prompt": "Lo siento, ahora no puedo hablar: ___ llegar a casa del aeropuerto. (acabar — щойно, yo)",
+        "solution": "acabo de"
+      },
+      {
+        "prompt": "Después de cinco años en París, Laura ___ vivir en Bilbao. (volver — Indefinido, ella)",
+        "solution": "volvió a"
+      },
+      {
+        "prompt": "Aunque llueve mucho, ellos ___ saliendo a correr cada mañana. (seguir — Presente)",
+        "solution": "siguen"
+      },
+      {
+        "prompt": "Buscamos desde mayo, pero seguimos ___ encontrar un piso luminoso. (прийменник для «досі не»)",
+        "solution": "sin"
+      },
+      {
+        "prompt": "___ tres años trabajando en esta agencia creativa. (llevar — Presente, yo)",
+        "solution": "Llevo"
+      },
+      {
+        "prompt": "Llevamos dos semanas sin ___ noticias de nuestro amigo. (tener — інфінітив)",
+        "solution": "tener"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ми щойно переїхали в нову квартиру в центрі Більбао.",
+        "solution": "Acabamos de mudarnos a un piso nuevo en el centro de Bilbao."
+      },
+      {
+        "prompt": "Я вже три роки живу в Іспанії.",
+        "solution": "Llevo tres años viviendo en España."
+      },
+      {
+        "prompt": "Вона перестала пити каву ввечері.",
+        "solution": "Dejó de beber café por la noche."
+      },
+      {
+        "prompt": "Я все ще не розумію це правило.",
+        "solution": "Sigo sin entender esta regla."
+      },
+      {
+        "prompt": "Після довгої перерви він знову почав грати на гітарі.",
+        "solution": "Después de una larga pausa, volvió a tocar la guitarra."
+      },
+      {
+        "prompt": "Скільки часу ти вже вивчаєш іспанську?",
+        "solution": "¿Cuánto tiempo llevas estudiando español?"
+      },
+      {
+        "prompt": "Я вже місяць не користуюся соцмережами.",
+        "solution": "Llevo un mes sin usar las redes sociales."
+      },
+      {
+        "prompt": "Спочатку було важко, але я вже втягнувся у новий графік.",
+        "solution": "Al principio costaba, pero ya le he cogido el gusto al nuevo horario."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Перифрази змін і тривалості (шпаргалка B1)",
+      "items": [
+        {
+          "term": "empezar a + inf.",
+          "meaning": "почати щось робити (запуск нової дії)"
+        },
+        {
+          "term": "dejar de + inf.",
+          "meaning": "перестати / кинути звичку"
+        },
+        {
+          "term": "volver a + inf.",
+          "meaning": "зробити знову (без зайвого «otra vez»)"
+        },
+        {
+          "term": "acabar de + inf.",
+          "meaning": "щойно зробити (у Presente та Imperfecto)"
+        },
+        {
+          "term": "seguir + gerundio",
+          "meaning": "досі робити, продовжувати дію"
+        },
+        {
+          "term": "seguir sin + inf.",
+          "meaning": "досі НЕ зробити (ніколи *seguir no!)"
+        },
+        {
+          "term": "llevar + час + gerundio",
+          "meaning": "вже [скількись часу] робити щось"
+        },
+        {
+          "term": "llevar + час + sin + inf.",
+          "meaning": "вже [скількись часу] НЕ робити щось"
+        },
+        {
+          "term": "llevar + час + місце/прикм.",
+          "meaning": "вже [скількись часу] бути десь (Llevo un año aquí)"
+        },
+        {
+          "term": "¿Cuánto tiempo llevas + ger.?",
+          "meaning": "Скільки часу ти вже цим займаєшся?"
+        },
+        {
+          "term": "sin + inf. + займенник",
+          "meaning": "займенник завжди в кінці: Llevo meses sin verlo"
+        },
+        {
+          "term": "gerundio + займенник із наголосом",
+          "meaning": "buscándolo, levantándome, leyéndolo"
+        }
+      ]
+    },
+    {
+      "title": "Ідіоми про нове життя та звички",
+      "items": [
+        {
+          "term": "dar un giro de 180 grados",
+          "meaning": "кардинально змінити своє життя"
+        },
+        {
+          "term": "cambiar de aires",
+          "meaning": "змінити обстановку, переїхати"
+        },
+        {
+          "term": "dejarlo todo",
+          "meaning": "кинути все заради нового старту"
+        },
+        {
+          "term": "reciclarse profesionalmente",
+          "meaning": "перекваліфікуватися, опанувати нову професію"
+        },
+        {
+          "term": "cogerle el gusto a algo",
+          "meaning": "розсмакувати, полюбити нову звичку"
+        },
+        {
+          "term": "echar raíces",
+          "meaning": "пустити коріння, осісти на новому місці"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно сказати «Я вже пів року не їм солодкого»?",
+      "options": [
+        "Llevo seis meses no comiendo dulces.",
+        "Llevo seis meses sin comer dulces.",
+        "Llevo desde seis meses sin comer dulces.",
+        "Sigo seis meses no comer dulces."
+      ],
+      "answer": 1,
+      "why": "Для тривалої паузи вживаємо «llevar + час + sin + інфінітив»: Llevo seis meses sin comer dulces."
+    },
+    {
+      "prompt": "Яке речення звучить найприродніше і граматично правильно для «Він знову почав бігати»?",
+      "options": [
+        "Volvió a correr otra vez de nuevo.",
+        "Volvió correr.",
+        "Volvió a correr.",
+        "Se volvió corriendo."
+      ],
+      "answer": 2,
+      "why": "Перифраза «volver a + інфінітив» сама означає повторення дії, тому прийменник «a» обов’язковий, а зайві «otra vez» не потрібні."
+    },
+    {
+      "prompt": "Обери правильний переклад речення «Ми все ще не отримали відповідь із університету»:",
+      "options": [
+        "Seguimos sin recibir respuesta de la universidad.",
+        "Seguimos no recibiendo respuesta de la universidad.",
+        "Dejamos de recibir respuesta de la universidad.",
+        "Acabamos de no recibir respuesta de la universidad."
+      ],
+      "answer": 0,
+      "why": "«Досі не...» передається виключно конструкцією «seguir sin + інфінітив», без заперечення «no»."
+    },
+    {
+      "prompt": "Ти щойно вийшов із потяга і дзвониш другу. Що скажеш?",
+      "options": [
+        "Acabé de bajar del tren.",
+        "Llevo bajando del tren.",
+        "Vuelvo a bajar del tren.",
+        "Acabo de bajar del tren."
+      ],
+      "answer": 3,
+      "why": "Для дії, що щойно завершилася, використовують «acabar de + inf.» у Presente: Acabo de bajar."
+    },
+    {
+      "prompt": "У якому реченні займенник «lo» стоїть ПРАВИЛЬНО?",
+      "options": [
+        "Lo llevo dos meses sin ver.",
+        "Llevo dos meses sin verlo.",
+        "Llevo sin lo ver dos meses.",
+        "Llevo dos meses lo sin ver."
+      ],
+      "answer": 1,
+      "why": "У конструкції «llevar + час + sin + інфінітив» займенник не виноситься перед «sin» — він приклеюється в кінці інфінітива: sin verlo."
+    },
+    {
+      "prompt": "Що означає речення «Acababa de mudarme a Bilbao cuando conocí a mi socio»?",
+      "options": [
+        "Я щойно переїхав до Більбао, коли познайомився зі своїм партнером.",
+        "Я перестав жити в Більбао, бо познайомився з партнером.",
+        "Я знову переїжджаю до Більбао наступного місяця.",
+        "Я вже давно живу в Більбао зі своїм партнером."
+      ],
+      "answer": 0,
+      "why": "«Acabar de + inf.» в Imperfecto (acababa de) позначає дію, що щойно відбулася перед іншою минулою подією."
+    },
+    {
+      "prompt": "Знайди речення з помилкою у використанні «llevar»:",
+      "options": [
+        "Llevo cuatro años viviendo en el norte.",
+        "Llevo una semana en Bilbao.",
+        "Llevo desde 2021 trabajando en esta empresa.",
+        "¿Cuánto tiempo llevas estudiando euskera?"
+      ],
+      "answer": 2,
+      "why": "Із «llevar» називають лише відрізок тривалості (cuatro años, una semana), але НЕ дату з «desde» (для дати: Trabajo aquí desde 2021)."
+    },
+    {
+      "prompt": "Як сказати «Я вже годину читаю цю статтю» з правильним герундієм?",
+      "options": [
+        "Llevo una hora leendo este artículo.",
+        "Llevo una hora leiendo este artículo.",
+        "Llevo una hora leer este artículo.",
+        "Llevo una hora leyendo este artículo."
+      ],
+      "answer": 3,
+      "why": "Дієслово leer має неправильний орфографічний герундій leyendo (i між голосними переходить у y)."
+    },
+    {
+      "prompt": "Що означає вираз «cogerle el gusto a madrugar»?",
+      "options": [
+        "Полюбити, втягнутися у звичку рано прокидатися.",
+        "Категорично перестати рано прокидатися.",
+        "Забути поставити будильник на ранок.",
+        "Поскаржитися на занадто ранній графік."
+      ],
+      "answer": 0,
+      "why": "Ідіома «cogerle el gusto a algo» означає розсмакувати нову справу й почати отримувати від неї задоволення."
+    },
+    {
+      "prompt": "Обери правильний варіант написання герундія із приклеєним займенником:",
+      "options": [
+        "Sigo acordandome de aquel viaje.",
+        "Sigo acordándome de aquel viaje.",
+        "Sigo acordandóme de aquel viaje.",
+        "Sigo acórdandome de aquel viaje."
+      ],
+      "answer": 1,
+      "why": "При додаванні займенника до герундія слово стає esdrújula, тому обов’язково ставимо графічний наголос на -ándo/-iéndo: acordándome."
+    }
+  ],
+  "mission": {
+    "title": "Подкаст «Volver a empezar»: інтерв’ю про велику зміну",
+    "prompt": "Уяви, що тебе запросили в іспанський подкаст про людей, які змінили своє життя або звички. Напиши короткий монолог-історію (8–10 речень) від свого імені або вигаданого героя, який переїхав чи змінив професію: що ти кинув(ла), що почав(ла) робити, до чого повернувся(лася), скільки часу це вже триває і до чого ти все ще звикаєш.",
+    "criteria": [
+      "Вжито щонайменше 3 різні фазові перифрази (empezar a, dejar de, volver a або acabar de + інфінітив).",
+      "Використано мінімум одну конструкцію тривалості (seguir + gerundio / llevar + час + gerundio) і одну заперечну з «sin» (seguir sin / llevar + час + sin + інфінітив).",
+      "Додано щонайменше 2 живі вирази про зміни (напр., cambiar de aires, dar un giro, cogerle el gusto, echar raíces) і коректно розміщено займенники."
+    ]
+  }
+}

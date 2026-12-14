@@ -1,4 +1,5 @@
 using LangLab.Content.Domain.Entities;
+using LangLab.Content.Domain.Taxonomy;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,6 +44,74 @@ public sealed class EfContentImportRepository(ContentDbContext dbContext) : ICon
     {
         dbContext.ImportMaps.Add(map);
         return Task.CompletedTask;
+    }
+
+    public async Task UpsertLocalizedTextAsync(
+        string entityType,
+        Guid entityId,
+        string field,
+        string locale,
+        string value,
+        DateTimeOffset nowUtc,
+        CancellationToken cancellationToken = default)
+    {
+        var normType = ContentTagLink.NormalizeEntityType(entityType);
+        var normField = LocalizedText.NormalizeField(field);
+        var normLocale = LocalizedText.NormalizeLocale(locale);
+        var cleanValue = (value ?? string.Empty).Trim();
+
+        var existing = await dbContext.LocalizedTexts.FirstOrDefaultAsync(
+            t => t.EntityType == normType && t.EntityId == entityId && t.Field == normField && t.Locale == normLocale,
+            cancellationToken);
+
+        if (string.IsNullOrWhiteSpace(cleanValue))
+        {
+            if (existing is not null)
+            {
+                dbContext.LocalizedTexts.Remove(existing);
+            }
+
+            return;
+        }
+
+        if (existing is null)
+        {
+            dbContext.LocalizedTexts.Add(LocalizedText.Create(normType, entityId, normField, normLocale, cleanValue, nowUtc));
+        }
+        else if (!string.Equals(existing.Value, cleanValue, StringComparison.Ordinal))
+        {
+            existing.UpdateValue(cleanValue, nowUtc);
+        }
+    }
+
+    public async Task<IReadOnlyList<CourseModule>> FindModulesByCourseIdAsync(
+        Guid courseId,
+        CancellationToken cancellationToken = default) =>
+        await dbContext.Modules.Where(m => m.CourseId == courseId).ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<Lesson>> FindLessonsByCourseIdAsync(
+        Guid courseId,
+        CancellationToken cancellationToken = default) =>
+        await (
+            from l in dbContext.Lessons
+            join m in dbContext.Modules on l.ModuleId equals m.Id
+            where m.CourseId == courseId
+            select l).ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyDictionary<Guid, ImportMap>> FindImportMapsByTargetIdsAsync(
+        IReadOnlyCollection<Guid> targetIds,
+        CancellationToken cancellationToken = default)
+    {
+        if (targetIds.Count == 0)
+        {
+            return new Dictionary<Guid, ImportMap>();
+        }
+
+        var maps = await dbContext.ImportMaps
+            .Where(m => targetIds.Contains(m.TargetId))
+            .ToListAsync(cancellationToken);
+
+        return maps.GroupBy(m => m.TargetId).ToDictionary(g => g.Key, g => g.First());
     }
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>

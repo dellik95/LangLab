@@ -78,6 +78,9 @@ export interface HandbookSection {
 export interface HandbookPromptExercise {
   readonly prompt: string;
   readonly solution: string;
+  readonly hint?: string | null;
+  readonly explanation?: string | null;
+  readonly accepted?: readonly string[] | null;
 }
 
 export interface HandbookPractice {
@@ -109,9 +112,20 @@ export interface HandbookMission {
   readonly criteria: readonly string[];
 }
 
+export interface HandbookLocalizedDocument {
+  readonly location?: string | null;
+  readonly objectives?: readonly string[];
+  readonly sections?: readonly HandbookSection[];
+  readonly practice?: HandbookPractice | null;
+  readonly quiz?: readonly HandbookQuizQuestion[];
+  readonly reviewLists?: readonly HandbookReviewList[];
+  readonly mission?: HandbookMission | null;
+}
+
 export interface HandbookDocument {
   readonly schema: string;
   readonly location: string;
+  readonly heroImageUrl?: string | null;
   readonly estimatedMinutes: number;
   readonly xpReward: number;
   readonly objectives: readonly string[];
@@ -120,6 +134,7 @@ export interface HandbookDocument {
   readonly quiz: readonly HandbookQuizQuestion[];
   readonly reviewLists: readonly HandbookReviewList[];
   readonly mission?: HandbookMission | null;
+  readonly localizations?: Readonly<Record<string, HandbookLocalizedDocument>> | null;
 }
 
 export function handbookFlashcards(hb: HandbookDocument): readonly HandbookExample[] {
@@ -223,7 +238,10 @@ export const EMPTY_PROGRESS_STATE: LessonProgressState = {
   lastAnchorId: null,
 };
 
-export function parseHandbookJson(raw: string | null | undefined): HandbookDocument | null {
+export function parseHandbookJson(
+  raw: string | null | undefined,
+  locale?: string | null,
+): HandbookDocument | null {
   if (!raw || raw.trim().length === 0) {
     return null;
   }
@@ -232,17 +250,29 @@ export function parseHandbookJson(raw: string | null | undefined): HandbookDocum
     if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.sections)) {
       return null;
     }
+
+    const normalizedLocale = locale?.trim().toLowerCase() ?? '';
+    const overlay =
+      normalizedLocale && parsed.localizations && typeof parsed.localizations === 'object'
+        ? parsed.localizations[normalizedLocale]
+        : undefined;
+
     return {
       schema: parsed.schema ?? 'langlab.handbook.v1',
-      location: parsed.location ?? '',
+      location: overlay?.location ?? parsed.location ?? '',
+      heroImageUrl:
+        typeof parsed.heroImageUrl === 'string' && parsed.heroImageUrl.trim().length > 0
+          ? parsed.heroImageUrl.trim()
+          : null,
       estimatedMinutes: parsed.estimatedMinutes ?? 15,
       xpReward: parsed.xpReward ?? 50,
-      objectives: parsed.objectives ?? [],
-      sections: parsed.sections ?? [],
-      practice: parsed.practice ?? null,
-      quiz: parsed.quiz ?? [],
-      reviewLists: parsed.reviewLists ?? [],
-      mission: parsed.mission ?? null,
+      objectives: Array.isArray(overlay?.objectives) ? overlay.objectives : (parsed.objectives ?? []),
+      sections: Array.isArray(overlay?.sections) && overlay.sections.length > 0 ? overlay.sections : (parsed.sections ?? []),
+      practice: overlay?.practice !== undefined ? overlay.practice : (parsed.practice ?? null),
+      quiz: Array.isArray(overlay?.quiz) ? overlay.quiz : (parsed.quiz ?? []),
+      reviewLists: Array.isArray(overlay?.reviewLists) ? overlay.reviewLists : (parsed.reviewLists ?? []),
+      mission: overlay?.mission !== undefined ? overlay.mission : (parsed.mission ?? null),
+      localizations: parsed.localizations ?? null,
     };
   } catch {
     return null;

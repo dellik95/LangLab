@@ -11,17 +11,15 @@ public sealed record AdaptivePlacementQuestionDto(
     string Prompt,
     string? Context,
     IReadOnlyList<string> Options, string Kind = "choice", bool CanSkip = false);
-
 public sealed record AdaptivePlacementBandScoreDto(
     string LevelCode,
     int Correct,
     int Total);
-
 public sealed record StartPlacementAttemptRequest(
     string? TargetLanguage = null,
     string? InstructionLocale = null,
-    bool ForceRestart = false);
-
+    bool ForceRestart = false,
+    IReadOnlyList<string>? Goals = null);
 public sealed record SubmitPlacementAnswerRequest(
     string QuestionId,
     int? SelectedOptionIndex = null, string? ResponseText = null, bool Skipped = false)
@@ -35,13 +33,11 @@ public sealed record SubmitPlacementAnswerRequest(
         return index == -1 && text is { Length: > 0 and <= 1200 };
     }
 }
-
 public sealed record FinishPlacementAttemptRequest(
     string? SelfNote = null)
 {
     public bool HasValidNote() => SelfNote is null or { Length: <= 500 };
 }
-
 public sealed record PlacementAttemptDto(
     Guid AttemptId,
     string TargetLanguage,
@@ -61,12 +57,3 @@ public sealed record PlacementAttemptDto(
     IReadOnlyList<AdaptivePlacementBandScoreDto> Breakdown,
     DateTimeOffset StartedAtUtc,
     DateTimeOffset? CompletedAtUtc, bool UsedAiEvaluation);
-
-public interface IPlacementRepository
-{
-    Task<PlacementAttempt?> FindByIdWithAnswersAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<PlacementAttempt?> FindLatestActiveAsync(Guid userId, LanguageCode targetLanguage, CancellationToken cancellationToken = default);
-    Task<PlacementAttempt?> FindLatestAsync(Guid userId, LanguageCode targetLanguage, CancellationToken cancellationToken = default);
-    Task AddAsync(PlacementAttempt attempt, CancellationToken cancellationToken = default);
-    Task SaveChangesAsync(CancellationToken cancellationToken = default);
-}

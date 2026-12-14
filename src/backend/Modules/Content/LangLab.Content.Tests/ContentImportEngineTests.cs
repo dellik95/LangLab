@@ -112,17 +112,55 @@ public sealed class ContentImportEngineTests : IDisposable
 
         Assert.Empty(report.Errors);
         Assert.Equal(3, report.CreatedCourses);
-        Assert.Equal(13, report.CreatedModules);
-        Assert.Equal(45, report.CreatedLessons);
+        Assert.Equal(25, report.CreatedModules);
+        Assert.Equal(90, report.CreatedLessons);
 
         var a1 = Assert.Single(repo.Courses, c => c.Slug == ImportConstants.DefaultStarterCourseSlug);
         Assert.Equal("A1", a1.LevelCode);
         Assert.Equal(PublicationStatus.Published, a1.Status);
         var a1Modules = repo.Modules.Where(m => m.CourseId == a1.Id).ToList();
-        Assert.Equal(5, a1Modules.Count);
+        Assert.Equal(9, a1Modules.Count);
         var a1Lessons = repo.Lessons.Where(l => a1Modules.Any(m => m.Id == l.ModuleId)).ToList();
-        Assert.Equal(20, a1Lessons.Count);
+        Assert.Equal(36, a1Lessons.Count);
         Assert.Contains(a1Lessons, l => l.IsDemoPreview);
+
+        // Verify complete bilingual (uk + en) A1 localization across metadata and handbook ContentJson
+        Assert.True(repo.LocalizedTexts.ContainsKey(("Course", a1.Id, "title", "en")));
+        Assert.True(repo.LocalizedTexts.ContainsKey(("Course", a1.Id, "summary", "en")));
+        Assert.True(repo.LocalizedTexts.ContainsKey(("Course", a1.Id, "program", "en")));
+        Assert.All(a1Modules, m =>
+        {
+            Assert.True(repo.LocalizedTexts.ContainsKey(("Module", m.Id, "title", "en")), $"Missing en title for module '{m.Title}'");
+            Assert.True(repo.LocalizedTexts.ContainsKey(("Module", m.Id, "summary", "en")), $"Missing en summary for module '{m.Title}'");
+        });
+        Assert.All(a1Lessons, l =>
+        {
+            Assert.True(repo.LocalizedTexts.ContainsKey(("Lesson", l.Id, "title", "en")), $"Missing en title for lesson '{l.Slug}'");
+            Assert.True(repo.LocalizedTexts.ContainsKey(("Lesson", l.Id, "summary", "en")), $"Missing en summary for lesson '{l.Slug}'");
+            Assert.Contains("\"localizations\":{\"en\":", l.ContentJson);
+            Assert.Contains("\"hint\":", l.ContentJson);
+            Assert.Contains("\"explanation\":", l.ContentJson);
+        });
+
+        var demoLesson = Assert.Single(a1Lessons, l => l.IsDemoPreview);
+        Assert.Contains("\"letters\":", demoLesson.ContentJson);
+
+        var a2 = Assert.Single(repo.Courses, c => c.Slug == ImportConstants.DefaultEverydayCourseSlug);
+        Assert.Equal("A2", a2.LevelCode);
+        var a2Modules = repo.Modules.Where(m => m.CourseId == a2.Id).ToList();
+        Assert.Equal(8, a2Modules.Count);
+        var a2Lessons = repo.Lessons.Where(l => a2Modules.Any(m => m.Id == l.ModuleId)).ToList();
+        Assert.Equal(30, a2Lessons.Count);
+
+        var b1 = Assert.Single(repo.Courses, c => c.Slug == "spanish-fluency-b1");
+        Assert.Equal("B1", b1.LevelCode);
+        var b1Modules = repo.Modules.Where(m => m.CourseId == b1.Id).ToList();
+        Assert.Equal(8, b1Modules.Count);
+        var b1Lessons = repo.Lessons.Where(l => b1Modules.Any(m => m.Id == l.ModuleId)).ToList();
+        Assert.Equal(24, b1Lessons.Count);
+
+        Assert.All(repo.Lessons, l => Assert.Contains("\"heroImageUrl\":", l.ContentJson));
+        Assert.All(repo.Lessons, l => Assert.Contains("\"media\":", l.ContentJson));
 
         // Second run must be 100% idempotent
         var rerun = await engine.RunAsync(adapter, seedPath, DefaultLocales.Spanish, dryRun: false, publishImported: true);
@@ -131,7 +169,7 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal(0, rerun.CreatedModules);
         Assert.Equal(0, rerun.CreatedLessons);
         Assert.Equal(0, rerun.UpdatedLessons);
-        Assert.Equal(45, rerun.SkippedLessons);
+        Assert.Equal(90, rerun.SkippedLessons);
     }
 
     private static string FindCanonicalSpanishSeedDir()
@@ -210,6 +248,7 @@ public sealed class ContentImportEngineTests : IDisposable
         public List<CourseModule> Modules { get; } = [];
         public List<Lesson> Lessons { get; } = [];
         public List<ImportMap> ImportMaps { get; } = [];
+        public Dictionary<(string EntityType, Guid EntityId, string Field, string Locale), string> LocalizedTexts { get; } = new();
 
         public Task<ImportMap?> FindImportMapAsync(string sourceKey, CancellationToken cancellationToken = default) =>
             Task.FromResult(ImportMaps.SingleOrDefault(m => m.SourceKey == sourceKey));
@@ -249,6 +288,34 @@ public sealed class ContentImportEngineTests : IDisposable
             ImportMaps.Add(map);
             return Task.CompletedTask;
         }
+
+        public Task UpsertLocalizedTextAsync(
+            string entityType,
+            Guid entityId,
+            string field,
+            string locale,
+            string value,
+            DateTimeOffset nowUtc,
+            CancellationToken cancellationToken = default)
+        {
+            LocalizedTexts[(entityType, entityId, field.ToLowerInvariant(), locale.ToLowerInvariant())] = value.Trim();
+            return Task.CompletedTask;
+        }
+
+        public Task<IReadOnlyList<CourseModule>> FindModulesByCourseIdAsync(Guid courseId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<CourseModule>>(Modules.Where(m => m.CourseId == courseId).ToList());
+
+        public Task<IReadOnlyList<Lesson>> FindLessonsByCourseIdAsync(Guid courseId, CancellationToken cancellationToken = default)
+        {
+            var modIds = Modules.Where(m => m.CourseId == courseId).Select(m => m.Id).ToHashSet();
+            return Task.FromResult<IReadOnlyList<Lesson>>(Lessons.Where(l => modIds.Contains(l.ModuleId)).ToList());
+        }
+
+        public Task<IReadOnlyDictionary<Guid, ImportMap>> FindImportMapsByTargetIdsAsync(
+            IReadOnlyCollection<Guid> targetIds,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyDictionary<Guid, ImportMap>>(
+                ImportMaps.Where(m => targetIds.Contains(m.TargetId)).GroupBy(m => m.TargetId).ToDictionary(g => g.Key, g => g.First()));
 
         public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
     }

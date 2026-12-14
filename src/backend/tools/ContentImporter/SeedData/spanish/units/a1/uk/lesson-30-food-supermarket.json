@@ -1,0 +1,711 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 80,
+  "objectives": [
+    "Орієнтуватися в розкладі п’яти прийомів їжі в Іспанії (від desayuno до cena)",
+    "Називати базові продукти харчування у піренейському варіанті іспанської",
+    "Просити потрібну вагу й упаковку продуктів на ринку та в супермаркеті",
+    "Ставити запитання з ¿Cuánto/a/os/as? і впевнено розраховуватися карткою чи готівкою"
+  ],
+  "blocks": [
+    {
+      "kind": "vocabulary",
+      "title": "Розклад харчування та продукти в Іспанії",
+      "notes": [
+        "Іспанський день обертається навколо п’яти прийомів їжі. Головний прийом — пізній обід «la comida» (14:00–15:30), а вечеря «la cena» часто починається аж о 21:00–22:00! Між ними є легкий перекус «el almuerzo» (~11:00) та полуденок «la merienda» (~18:00).",
+        "Запам’ятай справжню піренейську лексику Іспанії: сік — «el zumo» (а не *jugo), картопля — «las patatas» (а не *papas), а на кожному столі стоїть «el aceite de oliva» (оливкова олія). У Латинській Америці частіше кажуть «el jugo» та «las papas», але в Аліканте, Мадриді чи Барселоні звучать саме «zumo» й «patatas».",
+        "Зверни увагу на артиклі з продуктами: узагальнені категорії часто стоять у множині («las verduras» — овочі, «los huevos» — яйця), а «la fruta» (фрукти як збірне поняття) — в однині, на відміну від української множини «фрукти»!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Переклад",
+            "Коли / Примітка"
+          ],
+          "rows": [
+            [
+              "el desayuno",
+              "сніданок",
+              "7:30–9:00 (кава, тост, сік)"
+            ],
+            [
+              "el almuerzo",
+              "другий сніданок / перекус",
+              "10:30–11:30 (бутерброд, кава)"
+            ],
+            [
+              "la comida",
+              "обід (головний прийом їжі)",
+              "14:00–15:30"
+            ],
+            [
+              "la merienda",
+              "полуденок",
+              "17:30–19:00 (фрукт, йогурт, випічка)"
+            ],
+            [
+              "la cena",
+              "вечеря (легка й пізня)",
+              "21:00–22:30"
+            ],
+            [
+              "el zumo de naranja",
+              "апельсиновий сік",
+              "Іспанія (не *jugo)"
+            ],
+            [
+              "las patatas / la tortilla de patatas",
+              "картопля / картопляний омлет",
+              "Класика Іспанії"
+            ],
+            [
+              "el jamón serrano / el queso",
+              "хамон серрано / сир",
+              "Часто нарізають тонкими скибками"
+            ],
+            [
+              "el aceite de oliva / el pan",
+              "оливкова олія / хліб",
+              "Основа середземноморської кухні"
+            ],
+            [
+              "la fruta / las verduras",
+              "фрукти / овочі",
+              "la fruta — в однині!"
+            ],
+            [
+              "el pescado / la carne / los huevos",
+              "риба / м’ясо / яйця",
+              "Основні продукти щоденного кошика"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España desayunamos café con leche y zumo de naranja.",
+          "В Іспанії ми снідаємо кавою з молоком і апельсиновим соком.",
+          "ен еспа́нья десаюна́мос кафе́ кон ле́че і θу́мо де нара́нха",
+          "en esˈpaɲa ðesaʝuˈnamos kaˈfe kon ˈletʃe i ˈθumo ðe naˈɾaŋxa"
+        ],
+        [
+          "La comida es a las dos y la cena es a las nueve.",
+          "Обід о другій, а вечеря о дев’ятій.",
+          "ла комі́да ес а лас дос і ла θе́на ес а лас нуе́бе",
+          "la koˈmiða es a laz ˈðos i la ˈθena es a laz ˈnweβe"
+        ],
+        [
+          "Compro fruta fresca y verduras en el mercado.",
+          "Я купую свіжі фрукти й овочі на ринку.",
+          "ко́мпро фру́та фре́ска і берду́рас ен ель мерка́до",
+          "ˈkompɾo ˈfɾuta ˈfɾeska i βeɾˈðuɾas en el meɾˈkaðo"
+        ],
+        [
+          "¿Queréis tortilla de patatas para cenar?",
+          "Хочете тортилью з картоплею на вечерю? (vosotros)",
+          "кере́йс торті́я де пата́тас па́ра θена́р",
+          "keˈɾejs toɾˈtiʝa ðe paˈtatas ˈpaɾa θeˈnaɾ"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чому «la fruta» в однині?",
+        "body": "В українській ми кажемо «фрукти» (множина), але в іспанській для позначення фруктів загалом уживають однину: «Me gusta la fruta» (Я люблю фрукти). А от овочі зазвичай у множині: «las verduras»."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Вага, міри та пакування на ринку й у супермаркеті",
+      "notes": [
+        "Коли ти купуєш продукти на вагу або в упаковці, між мірою та назвою продукту завжди стоїть прийменник «de» БЕЗ артикля: «un kilo de tomates» (кілограм помідорів), «una botella de aceite» (пляшка олії), «una barra de pan» (багет / буханець хліба).",
+        "Зверни увагу на слово «medio / media» (половина): воно узгоджується в роді з іменником — «medio kilo» (півкілограма, чол. р.), «media docena» (півдюжини, жін. р.). А в іспанській пекарні хліб найчастіше просять саме як «una barra de pan».",
+        "У супермаркеті на касі майже завжди спитають «¿Quiere bolsa?» або «¿Queréis bolsa?» (Вам потрібен пакет?), адже пакети в Іспанії платні — багато місцевих приходять зі своєю сумкою («mi bolsa»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Кількість / Упаковка",
+            "Переклад",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "un kilo de...",
+              "кілограм...",
+              "un kilo de naranjas"
+            ],
+            [
+              "medio kilo de...",
+              "півкілограма...",
+              "medio kilo de patatas"
+            ],
+            [
+              "un cuarto de (kilo) / cien gramos de...",
+              "чверть кілограма / 100 грамів...",
+              "cien gramos de jamón serrano"
+            ],
+            [
+              "una barra de pan",
+              "багет / буханець хліба",
+              "Dos barras de pan, por favor."
+            ],
+            [
+              "una botella de...",
+              "пляшка...",
+              "una botella de agua / aceite"
+            ],
+            [
+              "un litro de...",
+              "літр...",
+              "un litro de leche"
+            ],
+            [
+              "una caja de...",
+              "коробка...",
+              "una caja de galletas"
+            ],
+            [
+              "un paquete de...",
+              "пачка / упаковка...",
+              "un paquete de arroz / pasta"
+            ],
+            [
+              "una docena de...",
+              "дюжина (12 штук)...",
+              "una docena de huevos"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero medio kilo de tomates y un kilo de patatas.",
+          "Я хочу півкілограма помідорів і кілограм картоплі.",
+          "к’є́ро ме́дьйо кі́ло де тома́тес і ун кі́ло де пата́тас",
+          "ˈkjeɾo ˈmeðjo ˈkilo ðe toˈmates i uŋ ˈkilo ðe paˈtatas"
+        ],
+        [
+          "¿Me pone doscientos gramos de queso manchego?",
+          "Дасте мені двісті грамів сиру манчего?",
+          "ме по́не досθ’є́нтос ґра́мос де ке́со манче́ґо",
+          "me ˈpone ðosˈθjentoz ˈɣɾamoz ðe ˈkeso manˈtʃeɣo"
+        ],
+        [
+          "Necesitamos una barra de pan y una botella de aceite.",
+          "Нам потрібен багет і пляшка олії.",
+          "неθесіта́мос у́на ба́рра де пан і у́на боте́я де аθе́йте",
+          "neθesiˈtamos ˈuna ˈbara ðe pan i ˈuna βoˈteʝa ðe aˈθejte"
+        ],
+        [
+          "Llevo un paquete de arroz y una caja de galletas.",
+          "Я беру пачку рису й коробку печива.",
+          "є́бо ун паке́те де арро́θ і у́на ка́ха де ґає́тас",
+          "ˈʝeβo um paˈkete ðe aˈroθ i ˈuna ˈkaxa ðe ɣaˈʝetas"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Формула «міра + de + продукт» без артикля",
+        "body": "Після слів міри й упаковки ставимо «de» без артикля: «un kilo de manzanas» (не *un kilo de las manzanas), «una botella de leche» (не *una botella de la leche)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Свіжі фрукти, овочі й місцеві продукти на іспанському ринку",
+        "altText": "Ілюстрація іспанського продуктового ринку"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Запитання ¿Cuánto/a/os/as? і фрази на ринку та касі",
+      "notes": [
+        "Питальне слово «скільки?» змінюється за родом і числом іменника, до якого належить: «¿Cuánto pan?» (чол. одн.), «¿Cuánta leche?» (жін. одн.), «¿Cuántos huevos?» (чол. мн.), «¿Cuántas naranjas?» (жін. мн.). Коли ж ти питаєш про ціну без іменника, завжди звучить незмінне «¿Cuánto?» — «¿Cuánto es todo?» (Скільки всього?) або «¿Cuánto cuesta?» (Скільки коштує?).",
+        "На традиційному іспанському ринку немає рівної черги — люди стоять вільно біля прилавка. Щоб зайняти чергу, голосно й привітно питають: «¿Quién es el último?» (Хто останній? — або «¿Quién es la última?», якщо навколо жінки). Хтось відповість «Yo» — ти просто запам’ятовуєш цю людину!",
+        "У продавця в Іспанії ти часто почуєш «¿Qué le pongo?» (на usted), «¿Qué te pongo?» (на tú) або до кількох покупців «¿Qué os pongo?» (на vosotros!). Це природне «Що вам покласти/зважити?» у звичайному теперішньому часі."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Форма / Фраза",
+            "Коли вживати",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "¿Cuánto + чол. одн.?",
+              "незлічуваний іменник чол. р.",
+              "Скільки...? (¿Cuánto queso?)"
+            ],
+            [
+              "¿Cuánta + жін. одн.?",
+              "незлічуваний іменник жін. р.",
+              "Скільки...? (¿Cuánta fruta?)"
+            ],
+            [
+              "¿Cuántos + чол. мн.?",
+              "злічувані іменники чол. р.",
+              "Скільки...? (¿Cuántos tomates?)"
+            ],
+            [
+              "¿Cuántas + жін. мн.?",
+              "злічувані іменники жін. р.",
+              "Скільки...? (¿Cuántas botellas?)"
+            ],
+            [
+              "¿Quién es el último?",
+              "щоб зайняти чергу на ринку",
+              "Хто останній?"
+            ],
+            [
+              "¿Qué os pongo? / ¿Qué te pongo?",
+              "питання продавця",
+              "Що вам / тобі покласти?"
+            ],
+            [
+              "¿Algo más? — Nada más, gracias.",
+              "завершення покупки",
+              "Щось ще? — Більше нічого, дякую."
+            ],
+            [
+              "¿Cuánto es todo?",
+              "підсумок ціни",
+              "Скільки з мене всього?"
+            ],
+            [
+              "¿Con tarjeta o en efectivo?",
+              "спосіб оплати на касі",
+              "Карткою чи готівкою?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuántas naranjas quieres? — Seis, por favor.",
+          "Скільки апельсинів ти хочеш? — Шість, будь ласка.",
+          "куа́нтас нара́нхас к’є́рес — сейс пор фабо́р",
+          "ˈkwantaz naˈɾaŋxas ˈkjeɾes sejs poɾ faˈβoɾ"
+        ],
+        [
+          "Hola, ¿quién es el último?",
+          "Добрий день, хто останній?",
+          "о́ла к’єн ес ель у́льтімо",
+          "ˈola kjen es el ˈultimo"
+        ],
+        [
+          "¿Algo más? — No, nada más. ¿Cuánto es todo?",
+          "Щось ще? — Ні, більше нічого. Скільки всього?",
+          "а́льґо мас — но на́да мас куа́нто ес то́до",
+          "ˈalɣo mas no ˈnaða mas ˈkwanto es ˈtoðo"
+        ],
+        [
+          "Son doce euros con cincuenta. ¿Pagáis con tarjeta o en efectivo?",
+          "Дванадцять євро п’ятдесят. Ви платите карткою чи готівкою?",
+          "сон до́θе е́урос кон θінкуе́нта паґа́йс кон тархе́та о ен ефекті́бо",
+          "son ˈdoθe ˈewɾos kon θiŋˈkwenta paˈɣajs kon taɾˈxeta o en efekˈtiβo"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не плутай: «con tarjeta» vs «en efectivo»",
+        "body": "В іспанській різні прийменники для оплати: карткою — «CON tarjeta», але готівкою — «EN efectivo»! Ніколи не кажи *con efectivo."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: на Центральному ринку Аліканте",
+      "notes": [
+        "Прочитай розмову Олени й Андрія з продавчинею Кармен на ринку Mercado Central в Аліканте. Зверни увагу на «vosotros» («¿Qué os pongo?», «¿Queréis...?»), вагу й оплату."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, buenos días! ¿Quién es el último?",
+          "translation": "Доброго ранку! Хто останній?",
+          "note": "Класичне питання, щоб зайняти чергу на іспанському ринку."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Hola, chicos! Os toca. ¿Qué os pongo hoy?",
+          "translation": "Привіт, друзі! Ваша черга. Що вам сьогодні покласти?",
+          "note": "Os toca = ваша черга; os pongo = форма vosotros."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Queremos un kilo de naranjas y medio kilo de tomates, por favor.",
+          "translation": "Ми хочемо кілограм апельсинів і півкілограма помідорів, будь ласка.",
+          "note": "un kilo de / medio kilo de без артикля."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Vale! Las naranjas de Valencia están muy ricas. ¿Algo más?",
+          "translation": "Гаразд! Валенсійські апельсини дуже смачні. Щось ще?",
+          "note": "estar rico/a = бути смачним."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, ¿me pone cien gramos de jamón serrano y un cuarto de queso?",
+          "translation": "Так, дасте мені сто грамів хамону серрано і чверть кілограма сиру?",
+          "note": "¿Me pone...? — найприродніша форма замовлення в Іспанії."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Claro que sí. ¿Queréis también una barra de pan o aceite de oliva?",
+          "translation": "Звісно. Хочете також багет чи оливкову олію?",
+          "note": "Queréis — звертання на vosotros."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, nada más, gracias. ¿Cuánto es todo?",
+          "translation": "Ні, більше нічого, дякую. Скільки всього?",
+          "note": "Підсумок покупки."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Son trece euros con cuarenta. ¿Pagáis con tarjeta o en efectivo?",
+          "translation": "Тринадцять євро сорок. Платите карткою чи готівкою?",
+          "note": "con tarjeta / en efectivo."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Con tarjeta, por favor. Y traemos nuestra bolsa. ¡Hasta luego!",
+          "translation": "Карткою, будь ласка. І ми принесли свою сумку. До зустрічі!",
+          "note": "Природне прощання на ринку."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "el desayuno",
+      "la comida",
+      "la cena",
+      "el zumo de naranja",
+      "las patatas",
+      "el jamón serrano",
+      "el aceite de oliva",
+      "la tortilla de patatas",
+      "un kilo de",
+      "medio kilo de",
+      "una barra de pan",
+      "una botella de",
+      "¿Qué os pongo?",
+      "¿Algo más?",
+      "¿Cuánto es todo?",
+      "con tarjeta"
+    ],
+    "gaps": [
+      {
+        "prompt": "В Іспанії головний обід о 14:00 називається la ___.",
+        "solution": "comida",
+        "hint": "Починається на c-, не *almuerzo.",
+        "explanation": "В Іспанії «la comida» — це головний обід (~14:00), а «el almuerzo» — ранковий перекус (~11:00)."
+      },
+      {
+        "prompt": "Вранці я п’ю апельсиновий сік (Іспанія): un ___ de naranja.",
+        "solution": "zumo",
+        "hint": "Піренейське слово для «соку», починається на z-.",
+        "explanation": "В Іспанії кажуть «el zumo» (а не «el jugo»)."
+      },
+      {
+        "prompt": "Мені потрібно півкілограма помідорів: ___ kilo de tomates.",
+        "solution": "medio",
+        "hint": "«Kilo» чоловічого роду, тож закінчення -o.",
+        "explanation": "Перед іменником чоловічого роду вживаємо «medio»: medio kilo."
+      },
+      {
+        "prompt": "У пекарні просимо багет: una ___ de pan, por favor.",
+        "solution": "barra",
+        "hint": "Іспанське слово для багета/батона з подвійним rr.",
+        "explanation": "«Una barra de pan» — стандартна назва хліба-багета в Іспанії."
+      },
+      {
+        "prompt": "Скільки яблук ти хочеш? ¿___ manzanas quieres?",
+        "solution": "Cuántas",
+        "accepted": [
+          "Cuantas"
+        ],
+        "hint": "«Manzanas» — жіночий рід, множина.",
+        "explanation": "Узгоджуємо питальне слово з іменником жін. р. мн.: «¿Cuántas manzanas?»."
+      },
+      {
+        "prompt": "Скільки всього коштує покупка? ¿___ es todo?",
+        "solution": "Cuánto",
+        "accepted": [
+          "Cuanto"
+        ],
+        "hint": "Незмінна форма без іменника.",
+        "explanation": "Коли питаємо про загальну суму, завжди кажемо «¿Cuánto es todo?»."
+      },
+      {
+        "prompt": "Продавець звертається до двох друзів в Іспанії: ¿Qué ___ pongo?",
+        "solution": "os",
+        "hint": "Займенник для vosotros.",
+        "explanation": "До групи друзів в Іспанії звертаються на vosotros: «¿Qué os pongo?»."
+      },
+      {
+        "prompt": "Я плачу готівкою: Pago ___ efectivo.",
+        "solution": "en",
+        "hint": "Короткий прийменник з двох літер (не con!).",
+        "explanation": "Запам’ятай пару: «con tarjeta» (карткою), але «en efectivo» (готівкою)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу кілограм картоплі.",
+        "solution": "Quiero un kilo de patatas.",
+        "accepted": [
+          "Quiero un kilo de patatas"
+        ],
+        "hint": "Використай піренейське слово «patatas» і «de» без артикля.",
+        "explanation": "«Quiero un kilo de patatas» — чітка й природна фраза в Іспанії."
+      },
+      {
+        "prompt": "Багет, будь ласка.",
+        "solution": "Una barra de pan, por favor.",
+        "accepted": [
+          "Una barra de pan por favor"
+        ],
+        "hint": "Хліб-багет = una barra de pan.",
+        "explanation": "В іспанській пекарні стандартно замовляють «una barra de pan»."
+      },
+      {
+        "prompt": "Скільки це все коштує?",
+        "solution": "¿Cuánto es todo?",
+        "accepted": [
+          "Cuanto es todo"
+        ],
+        "hint": "Коротке питання на касі.",
+        "explanation": "«¿Cuánto es todo?» — найчастіша фраза наприкінці покупки."
+      },
+      {
+        "prompt": "Ні, більше нічого, дякую.",
+        "solution": "No, nada más, gracias.",
+        "accepted": [
+          "No, nada mas, gracias",
+          "Nada más, gracias."
+        ],
+        "hint": "«Більше нічого» = nada más.",
+        "explanation": "Стандартна відповідь на запитання продавця «¿Algo más?»."
+      },
+      {
+        "prompt": "Я плачу карткою.",
+        "solution": "Pago con tarjeta.",
+        "accepted": [
+          "Pago con tarjeta",
+          "Con tarjeta."
+        ],
+        "hint": "Зі словом tarjeta вживається прийменник con.",
+        "explanation": "«Pago con tarjeta» (карткою) на противагу «Pago en efectivo» (готівкою)."
+      },
+      {
+        "prompt": "Нам потрібна пляшка оливкової олії.",
+        "solution": "Necesitamos una botella de aceite de oliva.",
+        "accepted": [
+          "Necesitamos una botella de aceite de oliva"
+        ],
+        "hint": "Пляшка = una botella de...",
+        "explanation": "«Necesitamos una botella de aceite de oliva» точно передає кількість і продукт."
+      },
+      {
+        "prompt": "Скільки яєць ви купуєте? (vosotros)",
+        "solution": "¿Cuántos huevos compráis?",
+        "accepted": [
+          "Cuantos huevos comprais"
+        ],
+        "hint": "«Huevos» — чол. р. мн. → cuántos; форма vosotros від comprar → compráis.",
+        "explanation": "Узгоджуємо і питальне слово (cuántos), і дієслово для vosotros (compráis)."
+      },
+      {
+        "prompt": "Добрий день, хто останній?",
+        "solution": "Hola, ¿quién es el último?",
+        "accepted": [
+          "Buenos días, ¿quién es el último?",
+          "Hola, quien es el ultimo"
+        ],
+        "hint": "Класична фраза в черзі на іспанському ринку.",
+        "explanation": "«¿Quién es el último?» допомагає ввічливо зайняти чергу біля прилавка."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Їжа та розклад дня в Іспанії",
+      "items": [
+        {
+          "term": "el desayuno / el almuerzo",
+          "meaning": "сніданок / другий сніданок (~11:00)"
+        },
+        {
+          "term": "la comida / la merienda / la cena",
+          "meaning": "обід (~14:00) / полуденок / вечеря (~21:00)"
+        },
+        {
+          "term": "el zumo de naranja",
+          "meaning": "апельсиновий сік (Іспанія)"
+        },
+        {
+          "term": "las patatas / la tortilla de patatas",
+          "meaning": "картопля / картопляний омлет"
+        },
+        {
+          "term": "el jamón serrano / el queso",
+          "meaning": "хамон серрано / сир"
+        },
+        {
+          "term": "el aceite de oliva",
+          "meaning": "оливкова олія"
+        },
+        {
+          "term": "la fruta / las verduras",
+          "meaning": "фрукти (одн.!) / овочі"
+        }
+      ]
+    },
+    {
+      "title": "На ринку та в супермаркеті",
+      "items": [
+        {
+          "term": "un kilo / medio kilo / un cuarto de...",
+          "meaning": "кілограм / півкіло / чверть кіло..."
+        },
+        {
+          "term": "una barra de pan",
+          "meaning": "багет / буханець хліба"
+        },
+        {
+          "term": "una botella / una caja / un paquete de...",
+          "meaning": "пляшка / коробка / пачка..."
+        },
+        {
+          "term": "¿Quién es el último?",
+          "meaning": "Хто останній у черзі?"
+        },
+        {
+          "term": "¿Qué os pongo? / ¿Algo más?",
+          "meaning": "Що вам покласти? / Щось ще?"
+        },
+        {
+          "term": "¿Cuánto es todo?",
+          "meaning": "Скільки всього?"
+        },
+        {
+          "term": "con tarjeta / en efectivo",
+          "meaning": "карткою / готівкою"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "О котрій годині в Іспанії зазвичай їдять головний прийом їжі (la comida)?",
+      "options": [
+        "О 11:00",
+        "Між 14:00 та 15:30",
+        "О 18:00",
+        "О 22:00"
+      ],
+      "answer": 1,
+      "why": "В Іспанії головний прийом їжі — пізній обід «la comida» близько 14:00–15:30."
+    },
+    {
+      "prompt": "Які два слова ти почуєш саме в Іспанії (а не в Латинській Америці)?",
+      "options": [
+        "el jugo y las papas",
+        "el zumo y las patatas",
+        "el agua y el pan",
+        "la carne y la leche"
+      ],
+      "answer": 1,
+      "why": "У піренейській іспанській сік — «el zumo», а картопля — «las patatas»."
+    },
+    {
+      "prompt": "Обери граматично ПРАВИЛЬНИЙ варіант:",
+      "options": [
+        "un kilo de las naranjas",
+        "un kilo naranjas",
+        "un kilo de naranjas",
+        "una kilo de naranjas"
+      ],
+      "answer": 2,
+      "why": "Після мір ваги й упаковки ставимо «de» без артикля: «un kilo de naranjas»."
+    },
+    {
+      "prompt": "Яке питальне слово підходить до «___ botellas de agua necesitamos?»",
+      "options": [
+        "Cuánto",
+        "Cuánta",
+        "Cuántos",
+        "Cuántas"
+      ],
+      "answer": 3,
+      "why": "«Botellas» — іменник жіночого роду у множині, тому «Cuántas»."
+    },
+    {
+      "prompt": "Ти підходиш до прилавка на ринку в Аліканте й хочеш зайняти чергу. Що спитаєш?",
+      "options": [
+        "¿Cuánto cuesta el mercado?",
+        "¿Quién es el último?",
+        "¿Dónde está la cena?",
+        "¿Pagáis en efectivo?"
+      ],
+      "answer": 1,
+      "why": "«¿Quién es el último?» — стандартне питання на іспанському ринку, щоб дізнатися, за ким твоя черга."
+    },
+    {
+      "prompt": "Обери правильні прийменники для оплати:",
+      "options": [
+        "en tarjeta / con efectivo",
+        "con tarjeta / en efectivo",
+        "por tarjeta / de efectivo",
+        "a tarjeta / a efectivo"
+      ],
+      "answer": 1,
+      "why": "Правильна пара в іспанській: «con tarjeta» (карткою) та «en efectivo» (готівкою)."
+    },
+    {
+      "prompt": "Що означає запитання продавця «¿Qué os pongo?»",
+      "options": [
+        "Куди ви йдете?",
+        "Що вам покласти / зважити? (до кількох друзів)",
+        "Скільки вам років?",
+        "Ви вже пообідали?"
+      ],
+      "answer": 1,
+      "why": "«¿Qué os pongo?» — ввічливе й природне звертання продавця на vosotros в Іспанії."
+    },
+    {
+      "prompt": "Який варіант правильно перекладає «Я люблю свіжі фрукти»?",
+      "options": [
+        "Me gustan las fruta fresca.",
+        "Me gusta la fruta fresca.",
+        "Me gusta los frutas frescas.",
+        "Me gusto la fruta fresca."
+      ],
+      "answer": 1,
+      "why": "«La fruta» в іспанській вживається в однині, тому й дієслово «gusta» стоїть в однині."
+    }
+  ],
+  "mission": {
+    "title": "Закупи на ринку Аліканте",
+    "prompt": "Напиши список із 4 продуктів із точною вагою чи упаковкою (un kilo de, medio kilo de, una barra de, una botella de) та короткий діалог із продавцем (4–5 реплік): займи чергу, попроси 2 продукти, відповідай на «¿Algo más?», запитай «¿Cuánto es todo?» і скажи, як платиш.",
+    "criteria": [
+      "Список містить 4 продукти з правильними мірами та «de» без артикля.",
+      "У діалозі використано піренейську лексику (zumo, patatas, barra de pan тощо) та фразу «¿Me pone...?» або «Quiero...».",
+      "Є підсумок покупки («Nada más, gracias», «¿Cuánto es todo?») і спосіб оплати («con tarjeta» / «en efectivo»)."
+    ]
+  }
+}

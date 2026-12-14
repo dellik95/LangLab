@@ -1,0 +1,651 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 75,
+  "objectives": [
+    "Орієнтуватися в готельній лексиці Іспанії (habitación individual/doble, desayuno incluido, ascensor, tarjeta, aire acondicionado)",
+    "Впевнено проходити реєстрацію (check-in) у готелі в Іспанії («Tengo una reserva a nombre de...», DNI / pasaporte, поверхи)",
+    "Чітко повідомляти про побутові проблеми в номері («No funciona...», «Falta / Faltan...», «No hay...», «Está roto/a»)",
+    "Формулювати ввічливі прохання на рецепції через готові формули «¿Puede / Podría...?»"
+  ],
+  "blocks": [
+    {
+      "kind": "vocabulary",
+      "title": "У готелі: типи номерів та зручності",
+      "notes": [
+        "Під час бронювання й заселення в готель у Севільї (або будь-де в Іспанії) ти миттєво почуватимешся впевнено з цією лексикою. Типи номерів: «la habitación individual» (одномісний), «la habitación doble» (двомісний — зазвичай із «cama de matrimonio» = двоспальним ліжком) або «habitación doble con dos camas» (двомісний із двома окремими ліжками), «con balcón / con vistas» (з балконом / з краєвидом).",
+        "Харчування в готелях Іспанії: «desayuno incluido» (сніданок включено), «media pensión» (напівпансіон — сніданок + вечеря або обід), «pensión completa» (повний пансіон). А щоденні зручності: «la recepción» (рецепція), «el / la recepcionista» (адміністратор/ка), «el ascensor» (ліфт), «las escaleras» (сходи), «la llave / la tarjeta» (ключ / картка від номера), «la toalla» (рушник), «la almohada» (подушка), «la ducha» (душ), «el aire acondicionado» (кондиціонер — у спекотній Севільї без нього ніяк!), «la calefacción» (опалення), «la contraseña del wifi» (пароль від вайфаю).",
+        "Зверни увагу на нумерацію поверхів в Іспанії: вхід із вулиці — це «la planta baja» (нульовий поверх, PB або 0 у ліфті!), а «la primera planta» — це вже один поверх угору (як наш 2-й поверх)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Переклад",
+            "Де почуєш"
+          ],
+          "rows": [
+            [
+              "la habitación individual / doble",
+              "одномісний / двомісний номер",
+              "При бронюванні й check-in"
+            ],
+            [
+              "con cama de matrimonio / con dos camas",
+              "з двоспальним / двома окремими ліжками",
+              "Уточнення типу ліжка"
+            ],
+            [
+              "desayuno incluido / media pensión",
+              "сніданок включено / напівпансіон",
+              "Умови проживання"
+            ],
+            [
+              "la recepción / el ascensor / la planta baja",
+              "рецепція / ліфт / 1-й (нульовий) поверх",
+              "Навігація в готелі"
+            ],
+            [
+              "la llave / la tarjeta",
+              "ключ / ключ-картка",
+              "На стійці рецепції"
+            ],
+            [
+              "la toalla / la almohada / la ducha",
+              "рушник / подушка / душ",
+              "У ванній і спальні номера"
+            ],
+            [
+              "el aire acondicionado / la contraseña del wifi",
+              "кондиціонер / пароль від wifi",
+              "Найчастіші питання туристів"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Queremos una habitación doble con dos camas y balcón.",
+          "Ми хочемо двомісний номер із двома ліжками й балконом.",
+          "кере́мос у́на абітасьо́н до́бле кон дос ка́мас і балько́н",
+          "keˈɾemos ˈuna aβitaˈθjon ˈdoβle kon dos ˈkamas i βalˈkon"
+        ],
+        [
+          "¿El desayuno está incluido en el precio?",
+          "Сніданок включено у вартість?",
+          "ель десаю́но еста́ інклуї́до ен ель пре́сьо",
+          "el desaˈʝuno esˈta iŋkluˈiðo en el ˈpɾeθjo"
+        ],
+        [
+          "Vuestra habitación está en la tercera planta.",
+          "Ваш номер на третьому поверсі (четвертому по-нашому).",
+          "буе́стра абітасьо́н еста́ ен ла терсе́ра пла́нта",
+          "ˈbwestɾa aβitaˈθjon esˈta en la teɾˈθeɾa ˈplanta"
+        ],
+        [
+          "El ascensor está a la derecha de la recepción.",
+          "Ліфт праворуч від рецепції.",
+          "ель асенсо́р еста́ а ла дере́ча де ла ресепсьо́н",
+          "el asθenˈsoɾ esˈta a la ðeˈɾetʃa ðe la reθepˈθjon"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанський ліфт: PB = Planta Baja!",
+        "body": "В іспанських готелях кнопка «0» або «PB» (Planta Baja) — це поверх рецепції на рівні вулиці. Тож якщо твій номер «204» — їдь на «segunda planta» (кнопка 2)!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Заселення (el check-in) на рецепції",
+      "notes": [
+        "Заселення в готель в Іспанії проходить за дуже чітким сценарієм. Ти починаєш фразою: «Buenas tardes, tengo una reserva a nombre de...» (Доброго дня, у мене є бронювання на ім’я...) або «Tenemos una reserva para tres noches» (У нас бронювання на три ночі).",
+        "За законом Іспанії готель ОБОВ’ЯЗКОВО реєструє документи всіх гостей, тому адміністратор завжди скаже: «¿Puedo ver su pasaporte o DNI, por favor?» (Чи можу я побачити ваш паспорт або DNI? — DNI = Documento Nacional de Identidad, іспанська ID-картка). Потім тобі видадуть картку: «Aquí tiene la tarjeta de su habitación» (Ось картка від вашого номера).",
+        "Обов’язкові запитання, які варто поставити одразу на рецепції: «¿A qué hora es el desayuno?» (О котрій сніданок?), «¿Cuál es la contraseña del wifi?» (Який пароль від wifi?), «¿A qué hora hay que dejar la habitación?» (О котрій треба звільнити номер — check-out?), «¿Podemos dejar las maletas aquí?» (Можна залишити тут валізи?)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап check-in",
+            "Фраза іспанською",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Назвати бронювання",
+              "Tengo una reserva a nombre de...",
+              "У мене бронювання на ім’я..."
+            ],
+            [
+              "Документи (рецепція)",
+              "¿Puedo ver su pasaporte o DNI, por favor?",
+              "Можу побачити ваш паспорт / ID?"
+            ],
+            [
+              "Сніданок",
+              "¿Está incluido el desayuno? ¿A qué hora es?",
+              "Сніданок включено? О котрій він?"
+            ],
+            [
+              "Wifi",
+              "¿Cuál es la contraseña del wifi?",
+              "Який пароль від вайфаю?"
+            ],
+            [
+              "Виїзд і багаж",
+              "¿A qué hora es la salida? ¿Podemos dejar las maletas?",
+              "О котрій виїзд? Можна залишити валізи?"
+            ],
+            [
+              "Отримати ключ",
+              "Aquí tiene la llave / la tarjeta. Habitación 305.",
+              "Ось ваш ключ / картка. Номер 305."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, tengo una reserva a nombre de Kovalenko.",
+          "Доброго дня, у мене бронювання на ім’я Коваленко.",
+          "буе́нас та́рдес те́нґо у́на ресе́рба а но́мбре де кобале́нко",
+          "ˈbwenas ˈtaɾðes ˈteŋɡo ˈuna reˈseɾβa a ˈnombɾe ðe koβaˈleŋko"
+        ],
+        [
+          "¿Puedo ver vuestros pasaportes, por favor?",
+          "Чи можу я побачити ваші паспорти, будь ласка?",
+          "пуе́до бер буе́строс пасапо́ртес пор фабо́р",
+          "ˈpweðo βeɾ ˈβwestɾos pasaˈpoɾtes poɾ faˈβoɾ"
+        ],
+        [
+          "El desayuno es de siete y media a diez y media.",
+          "Сніданок із сьомої тридцять до десятої тридцять.",
+          "ель десаю́но ес де сьє́те і ме́дья а дьєс і ме́дья",
+          "el desaˈʝuno ez ðe ˈsjete j ˈmeðja a ˈðjeθ i ˈmeðja"
+        ],
+        [
+          "¿Podemos dejar las maletas en recepción hasta las cinco?",
+          "Ми можемо залишити валізи на рецепції до п’ятої?",
+          "поде́мос деха́р лас мале́тас ен ресепсьо́н а́ста лас сі́нко",
+          "poˈðemos deˈxaɾ laz maˈletas en reθepˈθjon ˈasta las ˈθiŋko"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«A nombre de...» — без артикля!",
+        "body": "Запам’ятай сталу формулу «a nombre de + прізвище» («бронювання на ім’я...»): «Tengo una reserva a nombre de Marta López» — працює і в готелі, і в ресторані!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Проблеми в номері та ввічливі прохання («¿Puede / Podría...?»)",
+      "notes": [
+        "Що робити, якщо в номері щось не працює або чогось бракує? На рівні A1 тобі вистачить 4 надзвичайно чітких моделей! 1) «No funciona...» / «No funcionan...» (Не працює / Не працюють...): «No funciona el wifi», «No funciona el aire acondicionado», «No funciona la ducha», «No funciona la tarjeta».",
+        "2) «Falta...» / «Faltan...» (Бракує / Не вистачає...): «Falta una toalla» (Бракує одного рушника), «Faltan almohadas» (Бракує подушок). 3) «No hay...» (Немає...): «No hay agua caliente» (Немає гарячої води), «No hay jabón» (Немає мила). 4) «Está roto / rota» (Зламаний / зламана): «La lámpara está rota», «El grifo está roto» (Кран зламаний).",
+        "Щоб попросити про допомогу максимально ввічливо, додай готову формулу «¿Puede + інфінітив?» (Чи можете Ви...?) або ще делікатніше «¿Podría + інфінітив?» (Чи не могли б Ви...? — просто запам’ятай «Podría» як золоту фразу ввічливості!): «¿Podría subir otra toalla, por favor?» (Не могли б Ви принести ще один рушник?), «¿Podría cambiar de habitación?» (Не могли б ми змінити номер?), «¿Puede enviar a un técnico?» (Можете прислати майстра?)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип проблеми / прохання",
+            "Готова формула іспанською",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Щось не працює",
+              "No funciona el wifi / la ducha / el aire acondicionado.",
+              "Не працює wifi / душ / кондиціонер."
+            ],
+            [
+              "Чогось бракує",
+              "Falta una toalla. / Faltan dos almohadas.",
+              "Бракує рушника. / Бракує двох подушок."
+            ],
+            [
+              "Чогось немає",
+              "No hay agua caliente / papel higiénico.",
+              "Немає гарячої води / туалетного паперу."
+            ],
+            [
+              "Щось зламано",
+              "La tarjeta / La lámpara está rota.",
+              "Картка / Лампа зламана."
+            ],
+            [
+              "Ввічливе прохання",
+              "¿Puede / Podría traer otra toalla, por favor?",
+              "Чи можете / Не могли б принести ще рушник?"
+            ],
+            [
+              "Змінити номер",
+              "Perdone, ¿podríamos cambiar de habitación?",
+              "Перепрошую, ми могли б змінити номер?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, no funciona el aire acondicionado en la 305.",
+          "Перепрошую, у 305-му номері не працює кондиціонер.",
+          "пердо́не но фунсьо́на ель а́йре акондісьона́до ен ла трессьє́нтос сі́нко",
+          "peɾˈðone no funˈθjona el ˈajɾe akondiθjoˈnaðo en la tɾesˈθjentos ˈθiŋko"
+        ],
+        [
+          "Falta una toalla en el baño.",
+          "У ванній не вистачає одного рушника.",
+          "фа́льта у́на тоа́я ен ель ба́ньо",
+          "ˈfalta ˈuna toˈaʝa en el ˈβaɲo"
+        ],
+        [
+          "Disculpe, no hay agua caliente en la ducha.",
+          "Вибачте, у душі немає гарячої води.",
+          "діску́льпе но ай а́ґуа кальє́нте ен ла ду́ча",
+          "disˈkulpe no aj ˈaɣwa kaˈljente en la ˈðutʃa"
+        ],
+        [
+          "¿Podría darme la contraseña del wifi, por favor?",
+          "Чи не могли б Ви дати мені пароль від wifi, будь ласка?",
+          "подрі́я да́рме ла контрасе́нья дель ві́фі пор фабо́р",
+          "poˈðɾia ˈðaɾme la kontɾaˈseɲa ðel ˈwifi poɾ faˈβoɾ"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Узгоджуй «funciona / funcionan» і «falta / faltan»!",
+        "body": "Як і в «gustar», число залежить від предмета: однина → «No funciona la luz», «Falta una toalla»; множина → «No funcionan las luces», «Faltan toallas»!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Затишний бутик-готель у центрі Севільї з балконом і кондиціонером",
+        "altText": "Ілюстрація світлого номера в іспанському готелі"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: заселення й маленька проблема в готелі Севільї",
+      "notes": [
+        "Андрій та Ірина заселяються в готель у центрі Севільї, а за пів години телефонують на рецепцію. Зверни увагу на «reserva a nombre de», «vuestros pasaportes», «desayuno incluido», «no funciona» та «¿Podría...?»."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes! Bienvenidos al Hotel Triana. ¿En qué puedo ayudaros?",
+          "translation": "Доброго дня! Ласкаво просимо до готелю «Тріана». Чим можу вам допомогти?",
+          "note": "ayudaros — приязне звертання на vosotros!"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Buenas tardes. Tenemos una reserva a nombre de Andrii Melnyk para tres noches.",
+          "translation": "Доброго дня. У нас бронювання на ім’я Андрія Мельника на три ночі.",
+          "note": "reserva a nombre de..."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto, habitación doble con balcón y desayuno incluido. ¿Puedo ver vuestros pasaportes, por favor?",
+          "translation": "Чудово, двомісний номер із балконом і сніданком. Чи можу побачити ваші паспорти, будь ласка?",
+          "note": "desayuno incluido; vuestros pasaportes."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Claro, aquí tiene. ¿A qué hora es el desayuno y cuál es la contraseña del wifi?",
+          "translation": "Звісно, ось будь ласка. О котрій сніданок і який пароль від вайфаю?",
+          "note": "Aquí tiene = Ось, візьміть (ввічливо)."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El desayuno es de ocho a diez y media. Aquí tenéis las tarjetas y el wifi está escrito aquí. Tercera planta, el ascensor está a la derecha.",
+          "translation": "Сніданок із восьмої до десятої тридцять. Ось ваші картки, а wifi написаний тут. Третій поверх, ліфт праворуч.",
+          "note": "Aquí tenéis (vosotros); tercera planta."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Perdone, llamo de la habitación 302. No funciona el aire acondicionado y falta una toalla.",
+          "translation": "(Пізніше телефоном) Перепрошую, дзвоню з 302-го номера. Не працює кондиціонер і бракує одного рушника.",
+          "note": "Дзвінок пізніше з номера: no funciona + falta una toalla."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Lo siento mucho! Ahora mismo sube un técnico con otra toalla.",
+          "translation": "Мені дуже шкода! Зараз же підніметься майстер із ще одним рушником.",
+          "note": "Ahora mismo = просто зараз / негайно."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Podría también decirnos a qué hora es la salida el domingo? — Hasta las doce. ¡Vale, muchas gracias!",
+          "translation": "Чи не могли б Ви також сказати нам, о котрій виїзд у неділю? — До дванадцятої. Гаразд, щиро дякуємо!",
+          "note": "¿Podría...? + ¡Vale!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "la recepción",
+      "la reserva",
+      "habitación individual",
+      "habitación doble",
+      "con dos camas",
+      "desayuno incluido",
+      "el ascensor",
+      "la planta baja",
+      "la llave / la tarjeta",
+      "el aire acondicionado",
+      "la ducha",
+      "la toalla",
+      "la contraseña del wifi",
+      "no funciona",
+      "falta / faltan",
+      "¿Podría...?"
+    ],
+    "gaps": [
+      {
+        "prompt": "У мене бронювання на ім’я Марти: Tengo una reserva a ___ de Marta.",
+        "solution": "nombre",
+        "hint": "Стала формула «на ім’я» = a ___ de.",
+        "explanation": "«Una reserva a nombre de...» — стандартна фраза для готелів і ресторанів."
+      },
+      {
+        "prompt": "Чи можу я побачити ваш паспорт?: ¿___ ver su pasaporte, por favor?",
+        "solution": "Puedo",
+        "accepted": [
+          "puedo"
+        ],
+        "hint": "Дієслово «poder» у 1-й особі однини.",
+        "explanation": "«¿Puedo ver su pasaporte / DNI?» — стандартна фраза на рецепції."
+      },
+      {
+        "prompt": "Сніданок включено у вартість?: ¿Está ___ el desayuno?",
+        "solution": "incluido",
+        "hint": "«Включено» (чол. р. одн., бо el desayuno).",
+        "explanation": "«El desayuno está incluido» = сніданок включено."
+      },
+      {
+        "prompt": "Не працює кондиціонер: No ___ el aire acondicionado.",
+        "solution": "funciona",
+        "hint": "Дієслово «працювати (про техніку)» в однині.",
+        "explanation": "Для техніки й пристроїв вживаємо «funcionar» (не trabajar!): «No funciona»."
+      },
+      {
+        "prompt": "У ванній не вистачає рушника: ___ una toalla en el baño.",
+        "solution": "Falta",
+        "accepted": [
+          "falta"
+        ],
+        "hint": "«Бракує» в однині (una toalla).",
+        "explanation": "«Falta + однина» («Falta una toalla»), «Faltan + множина» («Faltan toallas»)."
+      },
+      {
+        "prompt": "У душі немає гарячої води: No ___ agua caliente en la ducha.",
+        "solution": "hay",
+        "hint": "Відсутність чогось → no ___.",
+        "explanation": "«No hay agua caliente» = немає гарячої води."
+      },
+      {
+        "prompt": "Чи не могли б Ви дати мені пароль від wifi?: ¿___ darme la contraseña del wifi?",
+        "solution": "Podría",
+        "accepted": [
+          "Podria",
+          "podría",
+          "podria",
+          "Puede",
+          "puede"
+        ],
+        "hint": "Найввічливіша формула прохання на «P-».",
+        "explanation": "«¿Podría + інфінітив?» — максимально ввічливе прохання на рецепції."
+      },
+      {
+        "prompt": "Рецепція розташована на нульовому поверсі: La recepción está en la ___ baja.",
+        "solution": "planta",
+        "hint": "«Поверх» (жіночого роду: la ___ baja).",
+        "explanation": "«La planta baja» (PB) — це нульовий поверх на рівні вулиці в Іспанії."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене бронювання на ім’я Анни.",
+        "solution": "Tengo una reserva a nombre de Ana.",
+        "accepted": [
+          "Tengo una reserva a nombre de Anna"
+        ],
+        "hint": "reserva a nombre de...",
+        "explanation": "«Tengo una reserva a nombre de...» — ідеальний старт check-in."
+      },
+      {
+        "prompt": "Ми хочемо двомісний номер на дві ночі.",
+        "solution": "Queremos una habitación doble para dos noches.",
+        "accepted": [
+          "Queremos una habitacion doble para dos noches"
+        ],
+        "hint": "habitación doble + para dos noches.",
+        "explanation": "Тривалість бронювання вводиться прийменником «para»: «para dos noches»."
+      },
+      {
+        "prompt": "Сніданок включено?",
+        "solution": "¿Está incluido el desayuno?",
+        "accepted": [
+          "¿El desayuno está incluido?",
+          "Esta incluido el desayuno"
+        ],
+        "hint": "estar + incluido.",
+        "explanation": "«¿Está incluido el desayuno?» — коротко й природно."
+      },
+      {
+        "prompt": "Який пароль від вайфаю?",
+        "solution": "¿Cuál es la contraseña del wifi?",
+        "accepted": [
+          "Cual es la contrasena del wifi"
+        ],
+        "hint": "Не забудь «¿Cuál es...?» (не ¿Qué es?) і «ñ» у contraseña!",
+        "explanation": "Запит конкретних даних (пароль, номер, адреса) завжди починається з «¿Cuál es...?»."
+      },
+      {
+        "prompt": "Не працює вайфай.",
+        "solution": "No funciona el wifi.",
+        "accepted": [
+          "El wifi no funciona"
+        ],
+        "hint": "«Не працює» (про техніку) = no funciona.",
+        "explanation": "«No funciona el wifi» — найчастіша фраза в готелях!"
+      },
+      {
+        "prompt": "Не працює душ.",
+        "solution": "No funciona la ducha.",
+        "accepted": [
+          "La ducha no funciona"
+        ],
+        "hint": "«Душ» = la ducha.",
+        "explanation": "«No funciona la ducha» — чітко й одразу зрозуміло."
+      },
+      {
+        "prompt": "Бракує двох рушників.",
+        "solution": "Faltan dos toallas.",
+        "accepted": [
+          "Faltan dos toallas en el baño"
+        ],
+        "hint": "Множина («dos toallas») → faltan!",
+        "explanation": "З множиною дієслово «faltar» набуває форми «faltan»."
+      },
+      {
+        "prompt": "Де ліфт?",
+        "solution": "¿Dónde está el ascensor?",
+        "accepted": [
+          "Donde esta el ascensor"
+        ],
+        "hint": "«Ліфт» = el ascensor.",
+        "explanation": "Конкретний об’єкт → «¿Dónde está el ascensor?»."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Готель, номери й check-in",
+      "items": [
+        {
+          "term": "la habitación individual / doble / con dos camas",
+          "meaning": "одномісний / двомісний / з двома ліжками"
+        },
+        {
+          "term": "desayuno incluido / media pensión",
+          "meaning": "сніданок включено / напівпансіон"
+        },
+        {
+          "term": "la recepción / el ascensor / la planta baja",
+          "meaning": "рецепція / ліфт / нульовий поверх (PB)"
+        },
+        {
+          "term": "la llave / la tarjeta / la contraseña del wifi",
+          "meaning": "ключ / картка / пароль від wifi"
+        },
+        {
+          "term": "Tengo una reserva a nombre de...",
+          "meaning": "У мене бронювання на ім’я..."
+        },
+        {
+          "term": "¿Puedo ver su pasaporte / DNI?",
+          "meaning": "Можу побачити ваш паспорт / ID?"
+        }
+      ]
+    },
+    {
+      "title": "Проблеми в номері й прохання",
+      "items": [
+        {
+          "term": "No funciona el wifi / la ducha / el aire acondicionado",
+          "meaning": "Не працює wifi / душ / кондиціонер"
+        },
+        {
+          "term": "Falta una toalla / Faltan almohadas",
+          "meaning": "Бракує рушника / Бракує подушок"
+        },
+        {
+          "term": "No hay agua caliente",
+          "meaning": "Немає гарячої води"
+        },
+        {
+          "term": "La lámpara está rota",
+          "meaning": "Лампа зламана"
+        },
+        {
+          "term": "¿Puede / Podría subir otra toalla?",
+          "meaning": "Можете / Не могли б принести ще рушник?"
+        },
+        {
+          "term": "¿Podríamos cambiar de habitación?",
+          "meaning": "Чи могли б ми змінити номер?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно сказати «У мене бронювання на ім’я Лусії»?",
+      "options": [
+        "Tengo una reserva en nombre de Lucía.",
+        "Tengo una reserva a nombre de Lucía.",
+        "Tengo una reserva por nombre de Lucía.",
+        "Tengo una reserva con nombre de Lucía."
+      ],
+      "answer": 1,
+      "why": "Стала іспанська формула бронювання — «a nombre de...»."
+    },
+    {
+      "prompt": "У номері не працює кондиціонер. Яке речення правильне?",
+      "options": [
+        "No trabaja el aire acondicionado.",
+        "No funciona el aire acondicionado.",
+        "No hace el aire acondicionado.",
+        "No es el aire acondicionado."
+      ],
+      "answer": 1,
+      "why": "Про техніку й прилади в іспанській завжди кажуть «funcionar» (ніколи «trabajar»!)."
+    },
+    {
+      "prompt": "Обери правильний варіант для «Бракує двох подушок»:",
+      "options": [
+        "Falta dos almohadas.",
+        "Faltan dos almohadas.",
+        "No funciona dos almohadas.",
+        "Está rota dos almohadas."
+      ],
+      "answer": 1,
+      "why": "«Dos almohadas» у множині → «Faltan dos almohadas»."
+    },
+    {
+      "prompt": "Що таке «DNI», про яке іноді питають у готелях Іспанії?",
+      "options": [
+        "Номер бронювання",
+        "Іспанське посвідчення особи (ID-картка)",
+        "Пароль від wifi",
+        "Час сніданку"
+      ],
+      "answer": 1,
+      "why": "DNI (Documento Nacional de Identidad) — національна ID-картка громадян Іспанії; іноземці показують «pasaporte»."
+    },
+    {
+      "prompt": "В іспанському готелі рецепція позначена в ліфті літерами «PB». Що це означає?",
+      "options": [
+        "Parking Bajo",
+        "Planta Baja (нульовий поверх на рівні вулиці)",
+        "Piso Blanco",
+        "Piscina y Bar"
+      ],
+      "answer": 1,
+      "why": "«Planta Baja» (PB або 0) — поверх на рівні землі."
+    },
+    {
+      "prompt": "Як найввічливіше попросити принести ще один рушник?",
+      "options": [
+        "Quiero toalla ahora.",
+        "¿Podría subir otra toalla, por favor?",
+        "Faltan toalla.",
+        "No trabaja toalla."
+      ],
+      "answer": 1,
+      "why": "«¿Podría + інфінітив, por favor?» — зразково ввічливе прохання на рецепції."
+    },
+    {
+      "prompt": "Що означає «habitación doble con dos camas»?",
+      "options": [
+        "Номер для двох із двома окремими ліжками",
+        "Номер із двома кімнатами",
+        "Одномісний номер",
+        "Номер із двома балконами"
+      ],
+      "answer": 0,
+      "why": "«Con dos camas» = два окремі ліжка (twin), на відміну від «cama de matrimonio» (одне двоспальне)."
+    },
+    {
+      "prompt": "Яке питальне слово потрібне у фразі «___ es la contraseña del wifi?»?",
+      "options": [
+        "Dónde",
+        "Cuál",
+        "Quién",
+        "Cuándo"
+      ],
+      "answer": 1,
+      "why": "Запитуючи конкретні дані (пароль, ім’я, номер), вживаємо «¿Cuál es...?»."
+    }
+  ],
+  "mission": {
+    "title": "Check-in та дзвінок на рецепцію в Севільї",
+    "prompt": "Напиши короткий двочастинний діалог (6–7 реплік) у готелі Севільї: спершу пройди check-in (бронювання a nombre de, тип номера, запитання про сніданок або wifi), а потім повідом на рецепцію про 1–2 проблеми в номері (No funciona... / Falta...) і ввічливо попроси допомоги (¿Puede / Podría...?).",
+    "criteria": [
+      "Використано формули check-in (reserva a nombre de, habitación doble/individual, desayuno incluido / contraseña del wifi).",
+      "Чітко повідомлено про проблему через No funciona... або Falta/Faltan... / No hay...",
+      "Додано ввічливе прохання (¿Puede / Podría...?, por favor, muchas gracias)."
+    ]
+  }
+}

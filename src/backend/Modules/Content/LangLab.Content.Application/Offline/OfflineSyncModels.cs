@@ -15,7 +15,6 @@ public sealed record OfflineLessonPackageDto(
     string ExamplesText,
     string? ContentJson,
     int RevisionNumber);
-
 public sealed record OfflineCourseManifestDto(
     Guid CourseId,
     string CourseSlug,
@@ -31,7 +30,6 @@ public sealed record OfflineCourseManifestDto(
     string InstructionLocale = "uk",
     string LevelScale = "CEFR",
     string? Program = null);
-
 public sealed record OfflineSyncActionItem(
     string ClientEventId,
     Guid LessonId,
@@ -44,22 +42,18 @@ public sealed record OfflineSyncActionItem(
     string? StateJson = null,
     string? LastSectionId = null,
     bool ResetTrainer = false);
-
 public sealed record OfflineSyncBatchRequest(
     IReadOnlyList<OfflineSyncActionItem> Actions);
-
 public sealed record OfflineSyncItemResultDto(
     string ClientEventId,
     Guid LessonId,
     string Status, // Applied | Duplicate | RevokedAccess | StaleRevision | Invalid
     string? Reason);
-
 public sealed record OfflineSyncBatchResponse(
     int AppliedCount,
     int DuplicateCount,
     int RejectedCount,
     IReadOnlyList<OfflineSyncItemResultDto> Results);
-
 public sealed record OfflineCourseSourceData(
     Guid CourseId,
     string Slug,
@@ -73,20 +67,9 @@ public sealed record OfflineCourseSourceData(
     string InstructionLocale = "uk",
     string LevelScale = "CEFR",
     string? Program = null);
-
 public sealed record OfflineLessonCheckInfo(
     Guid LessonId,
     Guid CourseId,
     string CourseLevelCode,
     bool IsPublished,
     int CurrentRevisionNumber);
-
-public interface IOfflineSyncRepository
-{
-    Task<OfflineCourseSourceData?> LoadCourseForManifestAsync(Guid courseId, CancellationToken ct);
-    Task<OfflineSyncEvent?> FindSyncEventAsync(Guid userId, string clientEventId, CancellationToken ct);
-    Task<OfflineLessonCheckInfo?> GetLessonCheckInfoAsync(Guid lessonId, CancellationToken ct);
-    Task ApplyLessonProgressAsync(Guid userId, Guid lessonId, int progressPercent, bool isCompleted, int activeDurationSec, DateTimeOffset nowUtc, string? stateJson, string? lastSectionId, bool resetTrainer, CancellationToken ct);
-    Task AddSyncEventAsync(OfflineSyncEvent syncEvent, CancellationToken ct);
-    Task SaveChangesAsync(CancellationToken ct);
-}

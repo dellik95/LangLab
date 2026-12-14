@@ -28,11 +28,12 @@ public static class PlacementEndpoints
             }
 
             var req = request ?? new StartPlacementAttemptRequest();
-            if (string.IsNullOrWhiteSpace(req.TargetLanguage))
+            var ctx = await contextReader.GetAsync(userId, req.TargetLanguage, ct);
+            req = req with
             {
-                var ctx = await contextReader.GetAsync(userId, null, ct);
-                req = req with { TargetLanguage = ctx.ActiveTargetLanguage };
-            }
+                TargetLanguage = string.IsNullOrWhiteSpace(req.TargetLanguage) ? ctx.ActiveTargetLanguage : req.TargetLanguage,
+                Goals = req.Goals is { Count: > 0 } ? req.Goals : ctx.Goals
+            };
 
             var dto = await handler.HandleAsync(userId, req, ct);
             return Results.Ok(dto);
@@ -46,6 +47,7 @@ public static class PlacementEndpoints
             Guid id,
             SubmitPlacementAnswerRequest request,
             ICurrentUser currentUser,
+            IUserLearningContextReader contextReader,
             SubmitPlacementAnswerCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -55,7 +57,8 @@ public static class PlacementEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.HandleAsync(userId, id, request, ct);
+            var ctx = await contextReader.GetAsync(userId, null, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct, ctx.Goals);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -71,6 +74,7 @@ public static class PlacementEndpoints
             Guid id,
             FinishPlacementAttemptRequest? request,
             ICurrentUser currentUser,
+            IUserLearningContextReader contextReader,
             FinishPlacementAttemptCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -80,7 +84,8 @@ public static class PlacementEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.HandleAsync(userId, id, request, ct);
+            var ctx = await contextReader.GetAsync(userId, null, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct, ctx.Goals, ctx.Interests);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

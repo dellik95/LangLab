@@ -17,7 +17,10 @@ public sealed class DeleteMediaCommandHandler(
             return (DomainFailure)new NotFoundFailure(ContentErrorCodes.MediaAssetNotFound, "Media asset not found.");
         }
 
-        await storage.DeleteAsync(asset.StorageKey, cancellationToken);
+        if (asset.ImageBase64 is null)
+        {
+            await storage.DeleteAsync(asset.StorageKey, cancellationToken);
+        }
         await repository.RemoveMediaAssetAsync(asset, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
 

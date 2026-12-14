@@ -4,11 +4,21 @@
   "image": "cities/malaga.webp",
   "title": "Покупки на іспанському ринку",
   "intro": "Пройди шлях покупця від черги до оплати: назви потрібну кількість, уточни ціну за кілограм і перевір суму покупки.",
+  "objectives": [
+    "Займати чергу та ввічливо замовляти продукти біля прилавка за допомогою «¿Me pone...?», «Póngame...» і «Para mí...».",
+    "Називати точну й приблизну вагу та кількість (gramos, un cuarto de kilo, medio kilo, unos/unas) і розпитувати про стиглість продуктів.",
+    "Уточнювати ціну за кілограм («¿A cuánto está el kilo?») і загальну суму («¿Cuánto es en total?») та розраховуватися.",
+    "Впевнено реагувати на типові запитання іспанських продавців на ринку (стиглість на сьогодні, пакет, решта)."
+  ],
+  "estimatedMinutes": 24,
+  "xpReward": 70,
   "blocks": [
     {
       "title": "Біля прилавка",
       "notes": [
-        "Puesto — торгове місце або ятка. Запитай, хто останній, а коли підійде черга, привітайся і назви продукт. Para mí — короткий спосіб зробити замовлення."
+        "Традиційний ринок (el mercado de abastos) в Іспанії складається з окремих яток (los puestos): «la frutería» (фрукти й овочі), «la pescadería» (риба), «la carnicería» (м’ясо), «la charcutería» (сири й хамон). Щойно підійдеш до ятки, де стоять люди, запитай «¿Quién es el último?» або «¿Quién da la vez?» (Хто останній?), щоб зайняти свою чергу.",
+        "Коли продавець звернеться до тебе («¿Qué le pongo? / ¿A quién le toca?»), привітайся і зроби замовлення. В Іспанії для покупок і замовлення їжі найприроднішим дієсловом є «poner» (дослівно «покласти/накласти»), а не лише «querer»: «¿Me pone tomates, por favor?», «Póngame medio kilo de fresas» або коротко «Para mí, unas naranjas».",
+        "Типова помилка україномовних — звертатися до незнайомого продавця різким «Dame tomates» (на «ти» без «por favor»). Краще вживати ввічливі формули «¿Me pone...?», «¿Me da...?» (usted) або м’яке «Quería medio kilo de...»."
       ],
       "examples": [
         [
@@ -81,7 +91,9 @@
     {
       "title": "Вага, кількість і стиглість",
       "notes": [
-        "Для приблизної кількості вживай unos або unas. Вага приєднує продукт через de. Для поточного стану фруктів використовуй estar, а прикметник узгоджуй із множиною."
+        "В Іспанії на ринку продукти замовляють або на грами й частки кілограма («cien gramos», «un cuarto de kilo» = 250 г, «medio kilo» = 500 г, «tres cuartos de kilo» = 750 г, «un kilo»), або поштучно («cuatro plátanos», «dos aguacates»). Щоб назвати приблизну кількість, став перед числівником «unos / unas»: «unas seis manzanas» (приблизно шість яблук).",
+        "Щоб запитати про поточний стан, свіжість або смак конкретних фруктів і овочів на прилавку, обов’язково вживай дієслово «estar» (бо це стан конкретної партії!) і узгоджуй прикметник за родом і числом: «¿Están maduras las peras?», «¿Están dulces los tomates?».",
+        "Запам’ятай ключові антоніми якості: «maduro / verde» (стиглий / недозрілий, зелений), «dulce / ácido» (солодкий / кислий), «fresco / de temporada» (свіжий / сезонний), «tierno / duro» (ніжний, м’який / твердий)."
       ],
       "examples": [
         [
@@ -108,12 +120,50 @@
           "еста́н маду́рас лас пе́рас",
           "esˈtan maˈduɾas las ˈpeɾas"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Стан / якість (з estar)",
+            "Переклад",
+            "Приклад питання на ринку"
+          ],
+          "rows": [
+            [
+              "maduro / -a / -os / -as",
+              "стиглий",
+              "¿Están maduros estos aguacates?"
+            ],
+            [
+              "verde / -s",
+              "недозрілий (твердий)",
+              "Los prefiero un poco verdes, para el viernes."
+            ],
+            [
+              "dulce / -s",
+              "солодкий",
+              "¿Están dulces las naranjas hoy?"
+            ],
+            [
+              "fresco / -a / -os / -as",
+              "свіжий",
+              "¿Es fresco este pescado de Málaga?"
+            ],
+            [
+              "de temporada",
+              "сезонний",
+              "¿Qué fruta de temporada recomienda?"
+            ]
+          ]
+        }
       ]
     },
     {
       "title": "Ціна за одиницю й загальна сума",
       "notes": [
-        "A cuánto está…? запитує про поточну ціну продукту. Слова el kilo уточнюють одиницю продажу. Cuánto es en total? стосується всієї покупки. У чеку 2,50 € — два євро п’ятдесят центів."
+        "На ринку ціни на сезонні продукти постійно змінюються, тому для питання «По чому кілограм?» іспанці вживають конструкцію з «estar»: «¿A cuánto está el kilo de tomates?» (або «¿A cómo están las naranjas?»). Відповідь починається з прийменника «a»: «A tres euros el kilo».",
+        "Наприкінці покупки запитують підсумкову суму через «ser»: «¿Cuánto es en total?» (Скільки разом?). Продавець називає суму в однині для 1 євро («Es un euro con cincuenta») і в множині від 2 євро («Son seis euros con veinte» — або просто «Son seis veinte»).",
+        "Для оплати потрібна коротка пара виразів: «pagar con tarjeta» (оплатити карткою) і «pagar en efectivo» (оплатити готівкою). Решту на ринку найчастіше називають «la vuelta» або «el cambio»: «Aquí tiene la vuelta»."
       ],
       "examples": [
         [
@@ -140,12 +190,88 @@
           "пуе́до паґа́р кон тархе́та",
           "ˈpwedo paˈɡaɾ kon taɾˈxeta"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Питання покупця",
+            "Типова відповідь продавця"
+          ],
+          "rows": [
+            [
+              "Ціна за 1 кг",
+              "¿A cuánto está el kilo de fresas?",
+              "A cuatro euros con cincuenta el kilo."
+            ],
+            [
+              "Ціна за штуку",
+              "¿Cuánto cuesta cada aguacate?",
+              "Dos euros la unidad / el aguacate."
+            ],
+            [
+              "Загальна сума",
+              "¿Cuánto es en total?",
+              "Son siete euros con veinte."
+            ],
+            [
+              "Спосіб оплати",
+              "¿Puedo pagar con tarjeta o solo en efectivo?",
+              "Sí, aceptamos tarjeta. / Mejor en efectivo."
+            ],
+            [
+              "Решта і чек",
+              "¿Me da el tique, por favor?",
+              "Claro, aquí tiene el tique y la vuelta."
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "title": "Живі запитання продавців і ввічливі відповіді",
+      "notes": [
+        "На справжньому іспанському ринку продавець обов’язково поставить тобі два-три короткі побутові запитання, які варто впізнавати з півслова. Перше — «¿Qué le pongo hoy?» (Що Вам сьогодні покласти?) або «¿Algo más?» (Щось іще?). Якщо покупка завершена, відповідай «Nada más, gracias» або «Eso es todo, gracias».",
+        "Друге надзвичайно часте питання біля фруктової ятки — «¿Los quiere para hoy o para más adelante?» (Вам на сьогодні чи на потім?). Річ у тім, що продавець сам відбирає фрукти: для сьогоднішнього салату дасть максимально стиглі («maduros»), а на кілька днів уперед — трохи твердіші («un poco verdes»).",
+        "Третє питання стосується пакета: «¿Quiere una bolsa?» (Вам потрібен пакет?). Якщо ти прийшов зі своєю торбинкою, скажи «No hace falta bolsa, llevo la mía» (Пакет не потрібен, у мене є своя)."
+      ],
+      "examples": [
+        [
+          "¿Qué le pongo hoy?",
+          "Що Вам сьогодні покласти?",
+          "ке ле по́нґо ой",
+          "ke le ˈponɡo oj"
+        ],
+        [
+          "¿Para hoy o para más adelante?",
+          "На сьогодні чи на пізніше?",
+          "па́ра ой о па́ра мас адела́нте",
+          "ˈpaɾa oj o ˈpaɾa mas adeˈlante"
+        ],
+        [
+          "¿Quiere una bolsa?",
+          "Вам потрібен пакет?",
+          "кйе́ре у́на бо́лса",
+          "ˈkjeɾe ˈuna ˈbolsa"
+        ],
+        [
+          "No hace falta bolsa, llevo la mía.",
+          "Пакет не потрібен, я маю свою сумку.",
+          "но а́се фа́лта бо́лса йе́бо ла мі́а",
+          "no ˈaθe ˈfalta ˈbolsa ˈʝebo la ˈmia"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Секрет іспанських ринків: не бери фрукти сам без дозволу!",
+        "body": "На багатьох традиційних прилавках Іспанії фрукти й овочі відбирає сам продавець. Просто скажи «Para hoy» (щоб їсти сьогодні) або «Para dentro de dos días» (через два дні) — і отримаєш ідеальну стиглість!"
+      }
     },
     {
       "title": "Практика: від замовлення до решти",
       "notes": [
-        "Пів кілограма помідорів за ціною три євро за кілограм коштує півтора євро. Прочитай діалог за дві ролі. Потім замов два кілограми й назви нову суму. За оплату десятьма євро порахуй решту."
+        "Прочитай діалог на знаменитому ринку Атарасанас у Малазі: Світлана купує помідори й авокадо, уточнює ціну за кілограм, стиглість на сьогодні та перевіряє суму й решту.",
+        "Після прочитання уяви, що ти купуєш два кілограми помідорів (по 3 € за кг) і чверть кіло сиру (по 16 € за кг), порахуй загальну суму й розіграй оплату купюрою 20 €."
       ],
       "examples": [
         [
@@ -183,35 +309,65 @@
       "dialogue": [
         {
           "speaker": "Vendedor",
-          "target": "Medio kilo de tomates, por favor.",
-          "translation": "Пів кілограма помідорів, будь ласка.",
-          "note": "ме́дйо кі́ло де тома́тес пор фабо́р"
+          "target": "¡Buenos días! ¿Qué le pongo hoy?",
+          "translation": "Доброго ранку! Що Вам сьогодні покласти?",
+          "note": "буе́нос ді́ас ке ле по́нґо ой"
         },
         {
           "speaker": "Svitlana",
-          "target": "¿Algo más?",
-          "translation": "Щось іще?",
-          "note": "а́лґо мас"
+          "target": "Buenos días. ¿A cuánto está el kilo de tomates de Málaga?",
+          "translation": "Доброго ранку. По чому кілограм малагських помідорів?",
+          "note": "буе́нос ді́ас а куа́нто еста́ ел кі́ло де тома́тес де ма́лаґа"
         },
         {
           "speaker": "Vendedor",
-          "target": "Nada más, gracias.",
-          "translation": "Це все, дякую.",
-          "note": "на́да мас ґра́сйас"
+          "target": "A tres euros el kilo, están muy dulces. ¿Los quiere para hoy?",
+          "translation": "По три євро за кілограм, вони дуже солодкі. Вам на сьогодні?",
+          "note": "а трес е́урос ел кі́ло еста́н муй ду́лсес лос кйе́ре па́ра ой"
         },
         {
           "speaker": "Svitlana",
+          "target": "Sí, para hoy. Medio kilo de tomates, por favor.",
+          "translation": "Так, на сьогодні. Пів кілограма помідорів, будь ласка.",
+          "note": "сі па́ра ой ме́дйо кі́ло де тома́тес пор фабо́р"
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Muy bien, aquí tiene. ¿Algo más?",
+          "translation": "Дуже добре, ось тримайте. Щось іще?",
+          "note": "муй бйен акі́ тйе́не а́лґо мас"
+        },
+        {
+          "speaker": "Svitlana",
+          "target": "Nada más, gracias. No hace falta bolsa, llevo la mía. ¿Cuánto es en total?",
+          "translation": "Це все, дякую. Пакет не потрібен, я маю свою сумку. Скільки разом?",
+          "note": "на́да мас ґра́сйас но а́се фа́лта бо́лса йе́бо ла мі́а куа́нто ес ен тота́л"
+        },
+        {
+          "speaker": "Vendedor",
           "target": "Es un euro con cincuenta.",
           "translation": "З вас євро п’ятдесят.",
           "note": "ес ун е́уро кон сінкуе́нта"
         },
         {
+          "speaker": "Svitlana",
+          "target": "Aquí tiene cinco euros.",
+          "translation": "Ось п’ять євро.",
+          "note": "акі́ тйе́не сі́нко е́урос"
+        },
+        {
           "speaker": "Vendedor",
-          "target": "Aquí tiene la vuelta.",
-          "translation": "Ось ваша решта.",
-          "note": "акі́ тйе́не ла буе́лта"
+          "target": "Perfecto, aquí tiene la vuelta: tres euros con cincuenta. ¡Hasta luego!",
+          "translation": "Чудово, ось ваша решта: три євро п’ятдесят. До побачення!",
+          "note": "перфе́кто акі́ тйе́не ла буе́лта трес е́урос кон сінкуе́нта а́ста луе́ґо"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Атмосфера справжнього іспанського ринку: черги, свіжі фрукти й жвавий торг",
+        "altText": "Ілюстрація колоритного іспанського ринку з апельсинами, сиром і продавцем"
+      }
     }
   ],
   "questions": [
@@ -223,7 +379,7 @@
         "¿Qué hora es?"
       ],
       "answer": 0,
-      "why": "Питання допомагає знайти останню людину в черзі."
+      "why": "Питання «¿Quién es el último?» (або «¿Quién da la vez?») допомагає знайти останню людину в черзі."
     },
     {
       "prompt": "Як сказати «чверть кілограма сиру»?",
@@ -233,7 +389,7 @@
         "Un kilo y cuarto de queso."
       ],
       "answer": 1,
-      "why": "Un cuarto означає одну четверту частину."
+      "why": "Un cuarto de kilo означає 250 грамів, тобто одну четверту частину кілограма."
     },
     {
       "prompt": "Яка фраза уточнює, чи стиглі груші?",
@@ -243,7 +399,7 @@
         "¿Están maduras las peras?"
       ],
       "answer": 2,
-      "why": "Estar описує теперішній стан, maduras узгоджується з peras."
+      "why": "Estar описує теперішній стан фруктів, а maduras узгоджується з las peras."
     },
     {
       "prompt": "Два кілограми по три євро. Що скаже продавець?",
@@ -253,7 +409,7 @@
         "Es un euro con cincuenta."
       ],
       "answer": 0,
-      "why": "Два помножити на три — шість."
+      "why": "Два помножити на три — шість євро, а для сум від 2 євро вживаємо множину «Son»."
     },
     {
       "prompt": "Яке запитання стосується всієї покупки?",
@@ -264,24 +420,53 @@
       ],
       "answer": 1,
       "why": "En total прямо вказує на підсумкову суму."
+    },
+    {
+      "prompt": "Продавець питає: «¿Quiere una bolsa?» — а ти маєш свою сумку. Як ввічливо відповісти?",
+      "options": [
+        "Sí, a tres euros el kilo.",
+        "Un cuarto de bolsa, por favor.",
+        "No hace falta, llevo la mía."
+      ],
+      "answer": 2,
+      "why": "«No hace falta, llevo la mía» — природна фраза, що означає «Не потрібно, у мене є своя»."
+    },
+    {
+      "prompt": "Що має на увазі продавець, запитуючи «¿Para hoy o para más adelante?»?",
+      "options": [
+        "Чи ти хочеш стиглі фрукти на сьогодні, чи твердіші на кілька днів уперед.",
+        "Чи ти будеш платити сьогодні, чи наступного тижня.",
+        "О котрій годині зачиняється ринок."
+      ],
+      "answer": 0,
+      "why": "На іспанських ринках продавці добирають ступінь стиглості фруктів під те, коли ти плануєш їх їсти."
+    },
+    {
+      "prompt": "Як ввічливо замовити на ринку пів кіло полуниці?",
+      "options": [
+        "Pon medio kilo fresas.",
+        "¿Me pone medio kilo de fresas, por favor?",
+        "Estoy medio kilo de fresas."
+      ],
+      "answer": 1,
+      "why": "«¿Me pone + кількість + de + продукт, por favor?» — найприродніша ввічлива формула замовлення."
     }
   ],
   "mission": {
-    "title": "Покупки на ринку",
-    "prompt": "Розіграй покупку двох продуктів. Запитай ціну за кілограм, попроси різну кількість, уточни підсумок і попрощайся.",
+    "title": "Покупки на ринку Атарасанас у Малазі",
+    "prompt": "Розіграй повний діалог на ринку (8–10 реплік) із покупкою двох різних продуктів (наприклад, фруктів і сиру). Почни з питання про чергу, уточни ціну за кілограм і стиглість, попроси різну кількість (наприклад, un cuarto de kilo та medio kilo), відмовся від пакета, перевір загальну суму й заверши покупку ввічливим прощанням.",
     "criteria": [
-      "Одиниці та кількість дають продавцю змогу виконати замовлення.",
-      "Покупець перевіряє підсумкову суму й завершує розмову ввічливо."
+      "Вжито природні ринкові формули («¿Quién es el último?», «¿Me pone...?», «¿A cuánto está...?», «¿Cuánto es en total?»).",
+      "Одиниці ваги й прикметники стану (maduro/dulce з estar) узгоджено граматично правильно.",
+      "Підсумкова сума відповідає названим цінам і кількості, а розмова завершується ввічливо."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
       "items": [
         {
-          "term": "¿Quién es el último?",
+          "term": "¿Quién es el último? / ¿Quién da la vez?",
           "meaning": "Хто останній у черзі?"
         },
         {
@@ -301,8 +486,8 @@
           "meaning": "триста грамів сиру"
         },
         {
-          "term": "un cuarto de kilo",
-          "meaning": "чверть кілограма"
+          "term": "un cuarto de kilo / medio kilo",
+          "meaning": "чверть кілограма (250 г) / пів кілограма (500 г)"
         },
         {
           "term": "unas seis manzanas",
@@ -311,6 +496,22 @@
         {
           "term": "¿Están maduras las peras?",
           "meaning": "Груші стиглі?"
+        },
+        {
+          "term": "¿A cuánto está el kilo? — A tres euros.",
+          "meaning": "По чому кілограм? — По три євро."
+        },
+        {
+          "term": "¿Cuánto es en total?",
+          "meaning": "Скільки разом?"
+        },
+        {
+          "term": "¿Puedo pagar con tarjeta / en efectivo?",
+          "meaning": "Можна оплатити карткою / готівкою?"
+        },
+        {
+          "term": "No hace falta bolsa, llevo la mía.",
+          "meaning": "Пакет не потрібен, у мене є своя сумка."
         }
       ]
     }
@@ -328,7 +529,11 @@
       "¿A cuánto está el kilo?",
       "A tres euros el kilo.",
       "¿Cuánto es en total?",
-      "¿Puedo pagar con tarjeta?"
+      "¿Puedo pagar con tarjeta?",
+      "¿Para hoy o para más adelante?",
+      "No hace falta bolsa, llevo la mía.",
+      "Es un euro con cincuenta.",
+      "Aquí tiene la vuelta."
     ],
     "gaps": [
       {
@@ -350,20 +555,24 @@
       {
         "prompt": "Dos kilos a tres euros ___ seis euros. (сума — ser, мн.)",
         "solution": "son"
+      },
+      {
+        "prompt": "¿Me ___ medio kilo de fresas, por favor? (Дайте / покладіть — poner, usted)",
+        "solution": "pone"
+      },
+      {
+        "prompt": "¿A ___ está hoy el kilo de naranjas? (По чому)",
+        "solution": "cuánto"
+      },
+      {
+        "prompt": "No hace falta bolsa, ___ la mía. (я маю з собою — llevar, yo)",
+        "solution": "llevo"
       }
     ],
     "translations": [
       {
         "prompt": "Хто останній у черзі?",
         "solution": "¿Quién es el último?"
-      },
-      {
-        "prompt": "Ятка з фруктами.",
-        "solution": "Un puesto de fruta."
-      },
-      {
-        "prompt": "Мені апельсинів.",
-        "solution": "Para mí, unas naranjas."
       },
       {
         "prompt": "Дайте мені помідорів, будь ласка.",
@@ -374,9 +583,26 @@
         "solution": "trescientos gramos de queso"
       },
       {
-        "prompt": "чверть кілограма",
-        "solution": "un cuarto de kilo"
+        "prompt": "Груші стиглі?",
+        "solution": "¿Están maduras las peras?"
+      },
+      {
+        "prompt": "Скільки коштує кілограм?",
+        "solution": "¿A cuánto está el kilo?"
+      },
+      {
+        "prompt": "Чи можна розрахуватися карткою?",
+        "solution": "¿Puedo pagar con tarjeta?"
+      },
+      {
+        "prompt": "Пакет не потрібен, я маю свою сумку.",
+        "solution": "No hace falta bolsa, llevo la mía."
+      },
+      {
+        "prompt": "Ось ваша решта.",
+        "solution": "Aquí tiene la vuelta."
       }
     ]
-  }
+  },
+  "heroImage": "/images/lessons/a2-market-spain.webp"
 }

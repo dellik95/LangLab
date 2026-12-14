@@ -142,7 +142,12 @@
                       {{ mod.position }}
                     </span>
                     <div class="min-w-0 flex-1">
-                      <div class="text-sm font-semibold truncate">{{ mod.title }}</div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-sm font-semibold truncate">{{ mod.title }}</span>
+                        @if (isModuleGoalMatch(mod)) {
+                          <ll-icon name="target" [size]="13" class="shrink-0 text-[var(--color-primary)]" [attr.title]="'goals.matchesYourGoal' | t" />
+                        }
+                      </div>
                       <div class="text-xs text-[var(--color-text-secondary)]">
                         {{ 'catalog.lessonsCount' | t: { count: mod.lessons.length } }}
                       </div>
@@ -170,8 +175,8 @@
 
               <ol class="space-y-3">
                 @for (lesson of mod.lessons; track lesson.id) {
-                  <li class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 flex flex-wrap items-center justify-between gap-4 hover:border-[var(--color-primary)] transition-colors">
-                    <div class="flex items-center gap-3.5 min-w-0">
+                  <li class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[var(--color-primary)] transition-colors">
+                    <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
                       <span
                         class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold"
                         [class.bg-[var(--color-success-soft)]]="isLessonCompleted(lesson.id)"
@@ -181,33 +186,44 @@
                       >
                         {{ isLessonCompleted(lesson.id) ? '✓' : lesson.position }}
                       </span>
-                      <div class="min-w-0">
-                        <div class="font-bold text-sm text-[var(--color-text-primary)]">
-                          {{ lesson.title }}
+                      <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="font-bold text-sm text-[var(--color-text-primary)]">
+                            {{ lesson.title }}
+                          </span>
+                          @if (isLessonGoalMatch(lesson, mod)) {
+                            <ll-badge tone="warm">
+                              <ll-icon name="target" [size]="11" />
+                              <span>{{ 'goals.matchesYourGoal' | t }}</span>
+                            </ll-badge>
+                          }
                         </div>
                         @if (lesson.summary) {
-                          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5">
+                          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">
                             {{ lesson.summary }}
                           </div>
                         }
                       </div>
                     </div>
 
-                    @if (session.isAuthenticated()) {
-                      <ll-link [to]="['/app/lessons', lesson.id]" variant="primary" size="sm">
-                        <span>{{ 'catalog.openLesson' | t }}</span>
-                        <span aria-hidden="true">→</span>
-                      </ll-link>
-                    } @else {
-                      <ll-link
-                        to="/auth/login"
-                        [queryParams]="{ returnUrl: '/app/lessons/' + lesson.id }"
-                        variant="secondary"
-                        size="sm"
-                      >
-                        {{ 'catalog.signInToRead' | t }}
-                      </ll-link>
-                    }
+                    <div class="shrink-0 self-end sm:self-center">
+                      @if (session.isAuthenticated()) {
+                        <ll-link [to]="['/app/lessons', lesson.id]" variant="primary" size="sm" class="whitespace-nowrap">
+                          <span>{{ 'catalog.openLesson' | t }}</span>
+                          <span aria-hidden="true">→</span>
+                        </ll-link>
+                      } @else {
+                        <ll-link
+                          to="/auth/login"
+                          [queryParams]="{ returnUrl: '/app/lessons/' + lesson.id }"
+                          variant="secondary"
+                          size="sm"
+                          class="whitespace-nowrap"
+                        >
+                          {{ 'catalog.signInToRead' | t }}
+                        </ll-link>
+                      }
+                    </div>
                   </li>
                 }
               </ol>

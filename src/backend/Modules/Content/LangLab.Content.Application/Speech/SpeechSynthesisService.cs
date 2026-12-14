@@ -4,57 +4,6 @@ using Microsoft.Extensions.Options;
 
 namespace LangLab.Content.Application.Speech;
 
-public interface ISpeechAudioProvider
-{
-    Task<byte[]> GenerateAsync(SpeechOptions options, string locale, string voice, string text, CancellationToken ct);
-}
-
-public enum SpeechProviderKind
-{
-    Disabled = 0,
-    OpenAiCompatible = 1,
-    AzureSpeech = 2
-}
-
-public sealed class SpeechOptions
-{
-    public const string SectionName = "Speech";
-    public const int MaxInputLength = 400;
-    public const string DefaultPiperSpanishVoice = "es_ES-davefx-medium";
-    public const string SecondaryPiperSpanishVoice = "es_ES-sharvard-medium";
-    public const string DefaultAzureSpanishVoice = "es-ES-ElviraNeural";
-    public const string SecondaryAzureSpanishVoice = "es-ES-AlvaroNeural";
-
-    public SpeechProviderKind Provider { get; set; } = SpeechProviderKind.Disabled;
-    public string? Endpoint { get; set; }
-    public string? ApiKey { get; set; }
-    public string? AzureRegion { get; set; }
-    public string? AzureKey { get; set; }
-    public string DefaultSpanishVoice { get; set; } = DefaultPiperSpanishVoice;
-}
-
-public sealed record SpeechVoiceOptionDto(string Id, string Label, string Language);
-
-public sealed record SpeechVoicesResponseDto(
-    bool Enabled,
-    string Provider,
-    string DefaultVoice,
-    IReadOnlyList<SpeechVoiceOptionDto> Voices);
-
-public sealed record SynthesizeSpeechRequest(
-    string Text,
-    string? Language = null,
-    string? Voice = null)
-{
-    public bool HasText() => !string.IsNullOrWhiteSpace(Text);
-}
-
-public sealed record SpeechPrewarmResultDto(
-    int TotalTexts,
-    int AlreadyCached,
-    int Synthesized,
-    int Failed);
-
 /// <summary>
 /// Resolves private, content-addressed MP3s and signs a fresh playback URL.
 /// </summary>

@@ -9,8 +9,8 @@ public sealed record CatalogCoursesQuery(
     string? LevelCode = null,
     int Page = ContentPaginationDefaults.DefaultPage,
     int PageSize = ContentPaginationDefaults.DefaultPageSize,
-    string? Program = null);
-
+    string? Program = null,
+    string? Locale = null);
 public sealed record PublicCourseCardDto(
     Guid Id,
     string Slug,
@@ -24,28 +24,24 @@ public sealed record PublicCourseCardDto(
     int ModuleCount,
     int LessonCount,
     string? Program = null);
-
 public sealed record PagedPublicCatalogResponse(
     IReadOnlyList<PublicCourseCardDto> Items,
     int Page,
     int PageSize,
     int TotalCount,
     int TotalPages);
-
 public sealed record PublicSyllabusLessonDto(
     Guid Id,
     string Slug,
     string Title,
     string Summary,
     int Position);
-
 public sealed record PublicSyllabusModuleDto(
     Guid Id,
     string Title,
     string Summary,
     int Position,
     IReadOnlyList<PublicSyllabusLessonDto> Lessons);
-
 public sealed record PublicCourseDetailDto(
     Guid Id,
     string Slug,
@@ -58,14 +54,3 @@ public sealed record PublicCourseDetailDto(
     string? CoverUrl,
     IReadOnlyList<PublicSyllabusModuleDto> Modules,
     string? Program = null);
-
-public interface IPublicCatalogRepository
-{
-    Task<PagedPublicCatalogResponse> SearchPublishedAsync(
-        CatalogCoursesQuery query,
-        CancellationToken cancellationToken = default);
-
-    Task<PublicCourseDetailDto?> FindPublishedBySlugAsync(
-        string slug,
-        CancellationToken cancellationToken = default);
-}

@@ -12,14 +12,43 @@ public sealed class PaymentSettlement(IBillingRepository repository, IUserBillin
     internal async Task ActivateSubscriptionAndIssueInvoiceAsync(
         Subscription subscription,
         string externalPaymentRef,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? externalSubscriptionId = null,
+        string? externalCustomerId = null,
+        string? customerCountryCode = null,
+        string? customerVatNumber = null,
+        string? customerName = null,
+        string? customerEmail = null)
     {
         var nowUtc = clock.UtcNow;
         var periodEnd = subscription.BillingCycle == BillingCycle.Annual ? nowUtc.AddYears(1) : nowUtc.AddMonths(1);
-        subscription.Activate($"sub_{subscription.Id:N}"[..24], nowUtc, periodEnd, nowUtc);
+        var resolvedSubId = !string.IsNullOrWhiteSpace(externalSubscriptionId)
+            ? externalSubscriptionId.Trim()
+            : $"sub_{subscription.Id:N}"[..24];
+        subscription.Activate(resolvedSubId, nowUtc, periodEnd, nowUtc);
 
         var plan = await repository.FindPlanByCodeAsync(subscription.PlanCode, cancellationToken);
         var customer = await repository.FindCustomerByUserIdAsync(subscription.UserId, cancellationToken);
+        if (customer is not null)
+        {
+            if (!string.IsNullOrWhiteSpace(externalCustomerId))
+            {
+                customer.LinkExternalCustomer(subscription.Provider, externalCustomerId, nowUtc);
+            }
+
+            if (!string.IsNullOrWhiteSpace(customerCountryCode)
+                || !string.IsNullOrWhiteSpace(customerVatNumber)
+                || !string.IsNullOrWhiteSpace(customerName)
+                || !string.IsNullOrWhiteSpace(customerEmail))
+            {
+                customer.UpdateTaxProfile(
+                    customerCountryCode ?? customer.CountryCode,
+                    customerVatNumber ?? customer.VatNumber,
+                    customerName ?? customer.BillingName,
+                    customerEmail ?? customer.BillingEmail,
+                    nowUtc);
+            }
+        }
         var grossCents = plan?.GetAmountCents(subscription.BillingCycle) ?? 999;
         var vat = EuVatCalculator.CalculateFromGrossCents(grossCents, customer?.CountryCode, customer?.VatNumber);
         var invNum = await repository.NextInvoiceNumberAsync(nowUtc.Year, cancellationToken);

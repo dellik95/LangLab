@@ -136,6 +136,7 @@ public static class DependencyInjection
         services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();
         services.AddScoped<IScopedAuthorizationService, ScopedAuthorizationService>();
         services.AddScoped<IEntitlementChecker, UserEntitlementChecker>();
+        services.AddScoped<IUserSessionProfileReader, CachedUserSessionProfileReader>();
         services.AddScoped<IIdentityOutboxProcessor, IdentityOutboxProcessor>();
         services.AddScoped<IDataRetentionHandler, IdentityDataRetentionHandler>();
         services.AddScoped<DataRetentionCoordinator>();

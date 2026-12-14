@@ -5,7 +5,9 @@ import { firstValueFrom } from 'rxjs';
 import { AiApiService } from '../../core/ai/ai-api.service';
 import { StudyPlanDto, StudyPlanItemDto } from '../../core/ai/ai.models';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { getGoalLabelKey, getGoalRecommendations } from '../../core/learning/goal-matching';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
+import { ProfileApiService } from '../../core/profile/profile-api.service';
 import { WeeklyActivityDayDto } from '../../core/progress/progress.models';
 import { formatXpCount, StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
@@ -35,9 +37,13 @@ export class StudentDashboardPage implements OnInit {
   protected readonly progressStore = inject(StudentProgressStore);
   protected readonly offlineStorage = inject(OfflineStorageService);
   private readonly aiApi = inject(AiApiService);
+  private readonly profileApi = inject(ProfileApiService);
 
   protected readonly activeStudyPlan = signal<StudyPlanDto | null>(null);
   protected readonly togglingPlanItemId = signal<string | null>(null);
+  protected readonly activeGoals = signal<readonly string[]>([]);
+  protected readonly goalRecommendations = computed(() => getGoalRecommendations(this.activeGoals()));
+  protected readonly goalLabelKey = getGoalLabelKey;
 
   protected readonly todayStudyPlanItems = computed<readonly StudyPlanItemDto[]>(() => {
     const plan = this.activeStudyPlan();
@@ -91,6 +97,17 @@ export class StudentDashboardPage implements OnInit {
   ngOnInit(): void {
     void this.progressStore.loadDashboard(this.activeLanguage());
     void this.loadActiveStudyPlan();
+    void this.loadActiveGoals();
+  }
+
+  private async loadActiveGoals(): Promise<void> {
+    if (!this.session.isAuthenticated()) return;
+    try {
+      const profile = await firstValueFrom(this.profileApi.getProfile());
+      this.activeGoals.set(profile.activeLanguageProfile?.goals ?? []);
+    } catch {
+      this.activeGoals.set([]);
+    }
   }
 
   private async loadActiveStudyPlan(): Promise<void> {

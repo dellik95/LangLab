@@ -4,11 +4,19 @@
   "image": "cities/murcia.webp",
   "title": "На прийомі у лікаря",
   "intro": "Запишись на прийом, назви симптом і тривалість та перепитай, якщо не зрозумів пояснення.",
+  "objectives": [
+    "Ввічливо записуватися на прийом (pedir cita) та орієнтуватися в основних словах поліклініки.",
+    "Описувати симптоми за трьома моделями: doler, tener + іменник та estar + прикметник.",
+    "Чітко називати початок і тривалість симптому (desde проти desde hace) та його регулярність.",
+    "Розуміти базові рекомендації лікаря й чемно перепитувати, коли бракує слів."
+  ],
   "blocks": [
     {
       "title": "Запис і реєстрація",
       "notes": [
-        "Pedir cita означає «записатися на прийом». Особисті дані підтверджуй лише коли про них питають. Centro de salud — медичний центр, tarjeta sanitaria — медична картка. Тут вивчаємо мову розмови з фахівцем."
+        "Словосполучення pedir cita (або pedir cita previa) означає «записатися на прийом». Щоб прохання звучало м’яко й ввічливо в реєстратурі чи телефоном, іспанці зазвичай кажуть «Quería pedir cita» («Я хотів би записатися») замість прямого «Quiero pedir cita».",
+        "В Іспанії первинну допомогу надають у державному медичному центрі — centro de salud, де приймає сімейний лікар (médico / médica de cabecera). Для реєстрації часто просять показати медичну картку — tarjeta sanitaria — або підтвердити прізвище (apellido) та дату народження.",
+        "Зверни увагу на ввічливу форму звертання usted у кабінеті лікаря й реєстратурі: «Aquí tiene mi tarjeta» («Ось ваша / ось моя картка, тримайте»), «¿Cómo se escribe su apellido?». Називай особисті дані спокійно й по складах, якщо просять продиктувати прізвище."
       ],
       "examples": [
         [
@@ -81,13 +89,15 @@
       "callout": {
         "tone": "culture",
         "title": "Запис до лікаря в Іспанії (pedir cita previa)",
-        "body": "У державних поліклініках (centro de salud) і приватних клініках Іспанії прийом відбувається за попереднім записом (cita previa). Фраза «Me duele desde hace tres días» точно пояснить лікарю тривалість симптому."
+        "body": "У державних поліклініках (centro de salud) і приватних клініках Іспанії прийом відбувається за попереднім записом (cita previa). Для термінових випадків у кожному місті працює відділення невідкладної допомоги — Urgencias."
       }
     },
     {
       "title": "Симптом і частина тіла",
       "notes": [
-        "Doler узгоджується з тим, що болить: одна частина — duele, кілька — duelen. Людину позначає me, te, le тощо. З частиною тіла зазвичай уживають означений артикль. Для стану підійдуть tengo + іменник та estoy + прикметник."
+        "Дієслово doler (боліти, зміна o → ue) працює так само, як gustar: воно узгоджується не з людиною, а з тим, що болить. Якщо болить одна частина тіла або дія — вживаємо duele («Me duele la cabeza», «Me duele al caminar»); якщо дві чи більше — duelen («Me duelen las piernas»). Людину показує займенник me, te, le, nos, os, les.",
+        "Окрім doler, у медичному кабінеті потрібні ще дві моделі. Для конкретних симптомів-іменників використовуємо tener БЕЗ артикля: tengo tos (кашель), tengo fiebre (температура), tengo dolor de garganta (біль у горлі), tengo alergia. Для загального самопочуття — estar + прикметник, який змінюється за родом: estoy mareado / mareada (паморочиться голова), estoy resfriado / resfriada (застуджений/а), estoy muy cansado / cansada.",
+        "Типова помилка україномовних — ставити присвійний займенник перед частиною тіла (*Me duele mi cabeza) або забувати про означений артикль (*Me duele cabeza). В іспанській займенник me вже вказує, чия це голова, тому перед частиною тіла ставимо означений артикль: el, la, los, las."
       ],
       "examples": [
         [
@@ -126,12 +136,50 @@
           "ме дуе́ле ал каміна́р",
           "me ˈdwele al kamiˈnaɾ"
         ]
-      ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Граматичне правило",
+            "Типові приклади"
+          ],
+          "rows": [
+            [
+              "doler (duele / duelen)",
+              "me/te/le + duele(n) + el/la/los/las + частина тіла",
+              "Me duele la garganta. / Me duelen los oídos."
+            ],
+            [
+              "tener + іменник",
+              "без артикля для назв симптомів",
+              "Tengo fiebre. / Tengo tos. / Tengo escalofríos."
+            ],
+            [
+              "estar + прикметник",
+              "узгодження в роді й числі з пацієнтом",
+              "Estoy mareado/a. / Estoy resfriado/a."
+            ],
+            [
+              "doler + al + інфінітив",
+              "біль під час певної дії",
+              "Me duele al tragar. / Me duele al caminar."
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Частини тіла — з означеним артиклем, а не з mi!",
+        "body": "Кажи «Me duele la espalda» і «Me duelen los ojos», а НЕ «*Me duele mi espalda». Слово me вже показує, що йдеться саме про твоє тіло."
+      }
     },
     {
       "title": "Відколи і як часто?",
       "notes": [
-        "Desde + момент називає початок. Desde hace + тривалість показує, скільки триває стан. Якщо він триває дотепер, природним буде presente. Розрізняй siempre, a veces та solo por la noche."
+        "Лікар обов’язково запитає «¿Desde cuándo?» («Відколи?»). Тут важливо чітко розрізняти два прийменникові блоки: desde + конкретна точка початку (desde ayer, desde el lunes, desde esta mañana) та desde hace + кількість часу (desde hace dos días, desde hace una semana).",
+        "Зверни увагу на час дієслова: якщо симптом почався в минулому й досі триває, в іспанській вживаємо теперішній час (presente), а не минулий! «Tengo tos desde hace tres días» буквально означає «Я маю кашель від три дні тому», тобто «Я кашляю вже три дні».",
+        "Щоб описати характер болю або режим прийому ліків, додавай маркери частоти: siempre (завжди), a veces (іноді), solo por la noche (лише вночі), cada ocho horas (кожні вісім годин), después de comer (після їжі)."
       ],
       "examples": [
         [
@@ -164,12 +212,82 @@
           "де́сде куа́ндо тйе́не фйе́бре",
           "ˈdesde ˈkwando ˈtjene ˈfjebɾe"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція часу",
+            "Коли вживати",
+            "Приклад у кабінеті лікаря"
+          ],
+          "rows": [
+            [
+              "desde + момент",
+              "називаємо точний початок",
+              "Tengo fiebre desde ayer por la tarde."
+            ],
+            [
+              "desde hace + тривалість",
+              "називаємо скільки часу минуло",
+              "Me duele la espalda desde hace tres días."
+            ],
+            [
+              "cada + інтервал",
+              "графік прийому ліків",
+              "Tome una pastilla cada ocho horas."
+            ],
+            [
+              "a veces / por la noche",
+              "періодичність симптому",
+              "Solo me duele por la noche."
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "title": "Рекомендації лікаря й перепитування",
+      "notes": [
+        "Під час прийому важливо не лише описати проблему, а й зрозуміти призначення. Лікар зазвичай звертається на usted у ввічливому наказовому способі: «Tome este jarabe» (приймайте цей сироп), «Descanse dos días» (відпочиньте два дні), «Beba mucha agua» (пийте багато води). Якщо маєш алергію на ліки, обов’язково попередь: «Soy alérgico / alérgica a…».",
+        "Не соромся зупинити лікаря, якщо прозвучало незнайоме медичне слово. Готові формули перепитування з ввічливим puede + інфінітив («¿Puede repetirlo más despacio?», «¿Puede escribirlo, por favor?», «¿Qué significa esta palabra?») допомагають уникнути помилок у дозуванні й одразу показують впевнене володіння мовою."
+      ],
+      "examples": [
+        [
+          "Tome una pastilla cada ocho horas.",
+          "Приймайте по одній таблетці кожні вісім годин.",
+          "то́ме у́на пасті́йа ка́да о́чо о́рас",
+          "ˈtome ˈuna pasˈtiʝa ˈkada ˈotʃo ˈoɾas"
+        ],
+        [
+          "Soy alérgico a la penicilina.",
+          "У мене алергія на пеніцилін. (говорить чоловік)",
+          "сой але́рхіко а ла пенісілі́на",
+          "soj aˈleɾxiko a la peniθiˈlina"
+        ],
+        [
+          "¿Necesito receta para este jarabe?",
+          "Мені потрібен рецепт на цей сироп?",
+          "несесі́то ресе́та па́ра е́сте хара́бе",
+          "neθeˈsito reˈθeta ˈpaɾa ˈeste xaˈɾabe"
+        ],
+        [
+          "¿Qué significa esta palabra?",
+          "Що означає це слово?",
+          "ке сіґніфі́ка е́ста пала́бра",
+          "ke siɡniˈfika ˈesta paˈlabɾa"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Словничок аптеки (farmacia) поруч із поліклінікою",
+        "body": "Рецепт в Іспанії часто електронний (receta electrónica) — його прив’язують прямо до твоєї tarjeta sanitaria. В аптеці (farmacia, зелений хрест) достатньо показати картку й запитати, як приймати ліки: «¿Antes o después de comer?»."
+      }
     },
     {
       "title": "Діалог і перепитування",
       "notes": [
-        "Прочитай роль пацієнта. Назви один симптом і час появи, потім попроси повторити інформацію. Заміни cabeza на pies і зміни форму doler."
+        "Прочитай реалістичний діалог між лікаркою та пацієнткою Оленою. Зверни увагу на ввічливе звертання на usted з обох боків, вживання desde, опис симптомів і впевнене перепитування наприкінці.",
+        "Потренуйся змінити сценарій: замість болю в голові й гарячки назви біль у ногах (me duelen los pies) або кашель із понеділка (tengo tos desde el lunes) і попроси лікаря записати назву ліків."
       ],
       "examples": [
         [
@@ -177,18 +295,6 @@
           "Що вас турбує?",
           "ке ле па́са",
           "ke le ˈpasa"
-        ],
-        [
-          "Me duele la cabeza.",
-          "У мене болить голова.",
-          "ме дуе́ле ла кабе́са",
-          "me ˈdwele la kaˈbeθa"
-        ],
-        [
-          "¿Desde cuándo?",
-          "Відколи?",
-          "де́сде куа́ндо",
-          "ˈdesde ˈkwando"
         ],
         [
           "Desde ayer por la tarde.",
@@ -213,41 +319,59 @@
       "dialogue": [
         {
           "speaker": "Doctora",
-          "target": "¿Qué le pasa?",
-          "translation": "Що вас турбує?",
-          "note": "ке ле па́са"
+          "target": "Buenos días, Olena. Pase y siéntese. ¿Qué le pasa?",
+          "translation": "Доброго дня, Олено. Заходьте й сідайте. Що вас турбує?",
+          "note": "буе́нос ді́ас оле́на па́се і сйе́нтесе ке ле па́са"
         },
         {
           "speaker": "Olena",
-          "target": "Me duele la cabeza.",
-          "translation": "У мене болить голова.",
-          "note": "ме дуе́ле ла кабе́са"
+          "target": "Me duele mucho la cabeza y también tengo tos.",
+          "translation": "У мене дуже болить голова, а також є кашель.",
+          "note": "ме дуе́ле му́чо ла кабе́са і тамбйе́н те́нґо тос"
         },
         {
           "speaker": "Doctora",
-          "target": "¿Desde cuándo?",
-          "translation": "Відколи?",
-          "note": "де́сде куа́ндо"
+          "target": "¿Desde cuándo se encuentra así? ¿Tiene fiebre?",
+          "translation": "Відколи ви так почуваєтеся? У вас є температура?",
+          "note": "де́сде куа́ндо се енкуе́нтра асі́ тйе́не фйе́бре"
         },
         {
           "speaker": "Olena",
-          "target": "Desde ayer por la tarde.",
-          "translation": "З учорашнього дня після обіду.",
-          "note": "де́сде айе́р пор ла та́рде"
+          "target": "Desde ayer por la tarde. Anoche tuve un poco de fiebre.",
+          "translation": "З учорашнього дня після обіду. Уночі була невелика температура.",
+          "note": "де́сде айе́р пор ла та́рде ано́че ту́бе ун по́ко де фйе́бре"
         },
         {
           "speaker": "Doctora",
-          "target": "¿Puede repetirlo más despacio?",
-          "translation": "Можете повторити повільніше?",
-          "note": "пуе́де репеті́рло мас деспа́сйо"
+          "target": "Parece un resfriado. Tome este jarabe cada ocho horas después de comer y descanse.",
+          "translation": "Схоже на застуду. Приймайте цей сироп кожні вісім годин після їжі та відпочивайте.",
+          "note": "паре́се ун ресфрйа́до то́ме е́сте хара́бе ка́да о́чо о́рас деспуе́с де коме́р і деска́нсе"
         },
         {
           "speaker": "Olena",
-          "target": "¿Puede escribirlo, por favor?",
-          "translation": "Можете це записати, будь ласка?",
-          "note": "пуе́де ескрібі́рло пор фабо́р"
+          "target": "Perdone, ¿puede repetirlo más despacio?",
+          "translation": "Перепрошую, можете повторити повільніше?",
+          "note": "пердо́не пуе́де репеті́рло мас деспа́сйо"
+        },
+        {
+          "speaker": "Doctora",
+          "target": "Claro: una cucharada de jarabe cada ocho horas, siempre después de comer.",
+          "translation": "Звісно: одна ложка сиропу кожні вісім годин, завжди після їжі.",
+          "note": "кла́ро у́на кучара́да де хара́бе ка́да о́чо о́рас сйе́мпре деспуе́с де коме́р"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Muchas gracias. ¿Puede escribirlo en un papel, por favor?",
+          "translation": "Дуже дякую. Можете записати це на папірці, будь ласка?",
+          "note": "му́час ґра́сйас пуе́де ескрібі́рло ен ун папе́л пор фабо́р"
         }
-      ]
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Детальний прийом у лікаря в Мурсії: симптоми, тривалість і поради",
+        "altText": "Ілюстрація прийому у світлому іспанському медичному кабінеті"
+      }
     }
   ],
   "questions": [
@@ -259,7 +383,7 @@
         "Soy dolor de piernas."
       ],
       "answer": 0,
-      "why": "Las piernas у множині, тому duelen."
+      "why": "Las piernas у множині, тому дієслово doler бере форму множини duelen."
     },
     {
       "prompt": "Доповни «Tengo tos … tres días» зі значенням тривалості.",
@@ -269,7 +393,7 @@
         "ayer"
       ],
       "answer": 1,
-      "why": "Desde hace вводить кількість часу від початку стану."
+      "why": "Desde hace вводить кількість часу від початку стану до теперішнього моменту."
     },
     {
       "prompt": "Як попросити запис на прийом?",
@@ -279,7 +403,7 @@
         "Quería pedir cita."
       ],
       "answer": 2,
-      "why": "Pedir cita — домовитися про конкретний час прийому."
+      "why": "Pedir cita означає домовитися про конкретний час прийому."
     },
     {
       "prompt": "Яке питання про початок симптому?",
@@ -300,18 +424,49 @@
       ],
       "answer": 1,
       "why": "Más despacio означає «повільніше»."
+    },
+    {
+      "prompt": "Обери граматично природний варіант фрази «У мене болить спина».",
+      "options": [
+        "Me duele mi espalda.",
+        "Me duelen la espalda.",
+        "Me duele la espalda."
+      ],
+      "answer": 2,
+      "why": "З частинами тіла після doler ставимо означений артикль (la espalda), а не присвійний займенник mi."
+    },
+    {
+      "prompt": "Яка конструкція правильно передає «Я кашляю з понеділка»?",
+      "options": [
+        "Tengo tos desde el lunes.",
+        "Tengo tos desde hace el lunes.",
+        "Estoy tos desde el lunes."
+      ],
+      "answer": 0,
+      "why": "Перед конкретною точкою початку (el lunes) ставимо desde без hace, а для симптому tos вживаємо tener."
+    },
+    {
+      "prompt": "Що означає фраза лікаря «Tome una pastilla cada ocho horas»?",
+      "options": [
+        "Не приймайте таблеток вісім годин.",
+        "Приймайте по одній таблетці кожні вісім годин.",
+        "Купіть вісім таблеток в аптеці."
+      ],
+      "answer": 1,
+      "why": "Tome — ввічливий наказ від tomar (приймати), cada ocho horas — кожні вісім годин."
     }
   ],
   "mission": {
     "title": "Запис і розмова на прийомі",
-    "prompt": "Розіграй розмову для вигаданого пацієнта. Домовся про прийом, назви симптом і його тривалість, а наприкінці попроси пояснити незнайоме слово.",
+    "prompt": "Розіграй короткий діалог для вигаданого пацієнта у centro de salud: запишись на прийом, опиши два симптоми (один із doler, один із tener або estar), назви їхню тривалість через desde або desde hace, а наприкінці попроси лікаря повторити або записати рекомендацію.",
     "criteria": [
-      "За твоїм описом зрозуміло, де болить і відколи.",
-      "Форма doler відповідає числу названої частини тіла."
+      "Форма doler узгоджена з числом частини тіла, а перед частиною тіла стоїть означений артикль.",
+      "Чітко розрізнено desde (момент початку) або desde hace (тривалість).",
+      "Використано ввічливі формули звертання на usted (Quería pedir cita, ¿Puede repetirlo...?)."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
+  "estimatedMinutes": 24,
+  "xpReward": 65,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
@@ -321,20 +476,8 @@
           "meaning": "Я хотів би записатися на прийом."
         },
         {
-          "term": "¿Hay alguna hora libre?",
-          "meaning": "Є вільний час?"
-        },
-        {
-          "term": "Tengo cita con la doctora.",
-          "meaning": "У мене прийом у лікарки."
-        },
-        {
           "term": "Aquí tiene mi tarjeta sanitaria.",
           "meaning": "Ось моя медична картка."
-        },
-        {
-          "term": "¿Cómo se escribe su apellido?",
-          "meaning": "Як пишеться ваше прізвище?"
         },
         {
           "term": "Me duele la cabeza.",
@@ -345,8 +488,32 @@
           "meaning": "У мене болять ноги."
         },
         {
-          "term": "Tengo tos.",
-          "meaning": "У мене кашель."
+          "term": "Tengo tos / Tengo fiebre.",
+          "meaning": "У мене кашель / У мене гарячка."
+        },
+        {
+          "term": "Estoy mareado / mareada.",
+          "meaning": "У мене паморочиться голова."
+        },
+        {
+          "term": "Tengo tos desde el lunes.",
+          "meaning": "Я кашляю з понеділка."
+        },
+        {
+          "term": "Me duele desde hace dos días.",
+          "meaning": "Мені болить уже два дні."
+        },
+        {
+          "term": "Tome una pastilla cada ocho horas.",
+          "meaning": "Приймайте по одній таблетці кожні вісім годин."
+        },
+        {
+          "term": "¿Puede repetirlo más despacio?",
+          "meaning": "Можете повторити повільніше?"
+        },
+        {
+          "term": "¿Puede escribirlo, por favor?",
+          "meaning": "Можете це записати, будь ласка?"
         }
       ]
     }
@@ -364,7 +531,11 @@
       "Tengo fiebre.",
       "Estoy mareada.",
       "Me duele al caminar.",
-      "Tengo tos desde el lunes."
+      "Tengo tos desde el lunes.",
+      "Me duele desde hace dos días.",
+      "Tome una pastilla cada ocho horas.",
+      "¿Puede repetirlo más despacio?",
+      "¿Puede escribirlo, por favor?"
     ],
     "gaps": [
       {
@@ -386,6 +557,18 @@
       {
         "prompt": "¿Puede hablar un poco más ___, por favor? (повільніше)",
         "solution": "despacio"
+      },
+      {
+        "prompt": "Me duele ___ espalda desde ayer. (означений артикль)",
+        "solution": "la"
+      },
+      {
+        "prompt": "Tome una pastilla ___ ocho horas. (кожні)",
+        "solution": "cada"
+      },
+      {
+        "prompt": "No me siento bien, ___ muy mareada. (стан — estar, yo)",
+        "solution": "estoy"
       }
     ],
     "translations": [
@@ -398,21 +581,30 @@
         "solution": "¿Hay alguna hora libre?"
       },
       {
-        "prompt": "У мене прийом у лікарки.",
-        "solution": "Tengo cita con la doctora."
-      },
-      {
         "prompt": "Ось моя медична картка.",
         "solution": "Aquí tiene mi tarjeta sanitaria."
       },
       {
-        "prompt": "Як пишеться ваше прізвище?",
-        "solution": "¿Cómo se escribe su apellido?"
-      },
-      {
         "prompt": "У мене болить голова.",
         "solution": "Me duele la cabeza."
+      },
+      {
+        "prompt": "У мене болять ноги.",
+        "solution": "Me duelen las piernas."
+      },
+      {
+        "prompt": "Я кашляю з понеділка.",
+        "solution": "Tengo tos desde el lunes."
+      },
+      {
+        "prompt": "Мені болить уже два дні.",
+        "solution": "Me duele desde hace dos días."
+      },
+      {
+        "prompt": "Можете повторити повільніше?",
+        "solution": "¿Puede repetirlo más despacio?"
       }
     ]
-  }
+  },
+  "heroImage": "/images/lessons/a2-doctor-pharmacy.webp"
 }

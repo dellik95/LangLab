@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.RegularExpressions;
 using LangLab.Ai.Domain;
 using LangLab.Billing.Domain.Entities;
 using LangLab.BuildingBlocks.Domain.Primitives;
@@ -311,6 +312,158 @@ public sealed class ModularMonolithArchitectureTests
         Assert.Contains(
             result.FailingTypeNames ?? [],
             name => name.Contains(nameof(FakeDomainTypeReferencingInfrastructure), StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void DomainEntityFiles_ShouldContainOneTopLevelTypePerFile()
+    {
+        var modulesRoot = FindModulesDirectory();
+        var violations = new List<string>();
+
+        foreach (var file in EnumerateModuleSourceFiles(modulesRoot))
+        {
+            var dirName = Path.GetFileName(Path.GetDirectoryName(file)!);
+            if (!string.Equals(dirName, "Entities", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            var types = ExtractTopLevelTypes(File.ReadAllText(file));
+            if (types.Count > 1)
+            {
+                violations.Add($"{Path.GetRelativePath(modulesRoot, file)} -> [{string.Join(", ", types)}]");
+            }
+        }
+
+        Assert.True(violations.Count == 0, $"Multi-entity domain files detected:{Environment.NewLine}{string.Join(Environment.NewLine, violations)}");
+    }
+
+    [Fact]
+    public void RepositoryInterfaces_ShouldResideInDedicatedFiles()
+    {
+        var modulesRoot = FindModulesDirectory();
+        var violations = new List<string>();
+
+        foreach (var file in EnumerateModuleSourceFiles(modulesRoot))
+        {
+            var types = ExtractTopLevelTypes(File.ReadAllText(file));
+            if (types.Count <= 1)
+            {
+                continue;
+            }
+
+            if (types.Any(t => t.Kind == "interface" && t.Name.StartsWith("I", StringComparison.Ordinal) && t.Name.EndsWith("Repository", StringComparison.Ordinal)))
+            {
+                violations.Add($"{Path.GetRelativePath(modulesRoot, file)} -> [{string.Join(", ", types.Select(t => t.Name))}]");
+            }
+        }
+
+        Assert.True(violations.Count == 0, $"Repository interfaces must live in dedicated files:{Environment.NewLine}{string.Join(Environment.NewLine, violations)}");
+    }
+
+    [Fact]
+    public void HandlersServicesRepositoriesAndGateways_ShouldNotShareFileWithOtherTypes()
+    {
+        var modulesRoot = FindModulesDirectory();
+        string[] dedicatedSuffixes = ["Handler", "Service", "Gateway", "BackgroundService"];
+        var violations = new List<string>();
+
+        foreach (var file in EnumerateModuleSourceFiles(modulesRoot))
+        {
+            var types = ExtractTopLevelTypes(File.ReadAllText(file));
+            if (types.Count <= 1)
+            {
+                continue;
+            }
+
+            var hasDedicatedClass = types.Any(t =>
+                t.Kind == "class" &&
+                (dedicatedSuffixes.Any(s => t.Name.EndsWith(s, StringComparison.Ordinal)) ||
+                 t.Name.EndsWith("Repository", StringComparison.Ordinal)));
+
+            if (hasDedicatedClass)
+            {
+                violations.Add($"{Path.GetRelativePath(modulesRoot, file)} -> [{string.Join(", ", types.Select(t => t.Name))}]");
+            }
+        }
+
+        Assert.True(violations.Count == 0, $"Overloaded files mixing handlers/services/repositories/gateways with other types:{Environment.NewLine}{string.Join(Environment.NewLine, violations)}");
+    }
+
+    private static string FindModulesDirectory()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root is not null && !Directory.Exists(Path.Combine(root.FullName, "src", "backend", "Modules")))
+        {
+            root = root.Parent;
+        }
+
+        Assert.NotNull(root);
+        return Path.Combine(root!.FullName, "src", "backend", "Modules");
+    }
+
+    private static IEnumerable<string> EnumerateModuleSourceFiles(string modulesRoot)
+    {
+        foreach (var file in Directory.EnumerateFiles(modulesRoot, "*.cs", SearchOption.AllDirectories))
+        {
+            var normalized = file.Replace('\\', '/');
+            if (normalized.Contains("/bin/", StringComparison.OrdinalIgnoreCase) ||
+                normalized.Contains("/obj/", StringComparison.OrdinalIgnoreCase) ||
+                normalized.Contains("/Migrations/", StringComparison.OrdinalIgnoreCase) ||
+                normalized.Contains(".Tests/", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            yield return file;
+        }
+    }
+
+    private static List<(string Kind, string Name)> ExtractTopLevelTypes(string source)
+    {
+        var result = new List<(string Kind, string Name)>();
+        var depth = 0;
+        var inBlockComment = false;
+        var declRegex = new Regex(
+            @"^(?:public|internal|private|protected)?\s*(?:(?:sealed|static|abstract|partial|readonly|ref)\s+)*(class|record|interface|enum|struct)\s+([A-Za-z_][A-Za-z0-9_]*)",
+            RegexOptions.Compiled);
+
+        foreach (var rawLine in source.Split('\n'))
+        {
+            var trimmed = rawLine.Trim();
+            if (depth == 0 && !inBlockComment)
+            {
+                var match = declRegex.Match(trimmed);
+                if (match.Success)
+                {
+                    result.Add((match.Groups[1].Value, match.Groups[2].Value));
+                }
+            }
+
+            var inString = false;
+            var inChar = false;
+            for (var i = 0; i < rawLine.Length; i++)
+            {
+                var ch = rawLine[i];
+                var next = i + 1 < rawLine.Length ? rawLine[i + 1] : '\0';
+
+                if (inBlockComment)
+                {
+                    if (ch == '*' && next == '/') { inBlockComment = false; i++; }
+                    continue;
+                }
+                if (!inString && !inChar && ch == '/' && next == '/') break;
+                if (!inString && !inChar && ch == '/' && next == '*') { inBlockComment = true; i++; continue; }
+                if (!inChar && ch == '"' && (i == 0 || rawLine[i - 1] != '\\')) { inString = !inString; continue; }
+                if (!inString && ch == '\'' && (i == 0 || rawLine[i - 1] != '\\')) { inChar = !inChar; continue; }
+                if (inString || inChar) continue;
+
+                if (ch == '{') depth++;
+                else if (ch == '}') depth--;
+            }
+        }
+
+        return result;
     }
 
     private static void AssertNoDependencies(

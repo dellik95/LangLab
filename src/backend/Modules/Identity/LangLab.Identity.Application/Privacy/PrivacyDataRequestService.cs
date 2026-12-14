@@ -12,28 +12,6 @@ using Microsoft.Extensions.Logging;
 
 namespace LangLab.Identity.Application.Privacy;
 
-public enum PrivacyResultKind { Completed, Created, Missing, Invalid, Expired, Forbidden, Accepted }
-
-public sealed record CreateDataRequestInput(
-    DataRequestType Type,
-    string? CurrentPassword = null);
-
-public sealed record DataRequestDto(
-    Guid Id,
-    string Type,
-    string Status,
-    DateTimeOffset ExpiresAtUtc,
-    DateTimeOffset? CompletedAtUtc,
-    DateTimeOffset CreatedAtUtc,
-    string? DownloadUrl,
-    bool IsExpired);
-
-public sealed record DataRequestDownloadResult(
-    PrivacyResultKind Kind,
-    string? PayloadJson = null,
-    string? FileName = null,
-    string? ErrorMessage = null);
-
 public sealed class PrivacyDataRequestService(
     IPrivacyRequestRepository requests,
     IEnumerable<IDataRetentionHandler> retentionHandlers,

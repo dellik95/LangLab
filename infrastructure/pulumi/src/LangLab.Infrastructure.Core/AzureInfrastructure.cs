@@ -569,6 +569,71 @@ Value = "365",
                 Value = sharedTranslator?.Region ?? location,
             });
         }
+        var googleOidcClientId = config.Get("googleOidcClientId");
+        var googleOidcClientSecret = config.GetSecret("googleOidcClientSecret");
+        if (googleOidcClientId is not null || googleOidcClientSecret is not null)
+        {
+            if (string.IsNullOrWhiteSpace(googleOidcClientId) || googleOidcClientSecret is null)
+                throw new InvalidOperationException("Set both langlab:googleOidcClientId and langlab:googleOidcClientSecret to enable Google sign-in.");
+
+            const string secretName = "google-oidc-secret";
+            var secret = new KeyVault.Secret("kv-secret-google-oidc", new KeyVault.SecretArgs
+            {
+                ResourceGroupName = resourceGroup.Name,
+                VaultName = keyVault.Name,
+                SecretName = secretName,
+                Properties = new KeyVault.Inputs.SecretPropertiesArgs { Value = googleOidcClientSecret },
+            });
+            apiSecrets.Add(new App.Inputs.SecretArgs
+            {
+                Name = secretName,
+                KeyVaultUrl = secret.Properties.Apply(p => p.SecretUriWithVersion!),
+                Identity = appIdentity.Id,
+            });
+            apiEnv.Add(new App.Inputs.EnvironmentVarArgs { Name = "Oidc__Google__ClientId", Value = googleOidcClientId });
+            apiEnv.Add(new App.Inputs.EnvironmentVarArgs { Name = "Oidc__Google__ClientSecret", SecretRef = secretName });
+        }
+        var stripeSecretKey = config.GetSecret("stripeSecretKey");
+        var stripeWebhookSecret = config.GetSecret("stripeWebhookSecret");
+        if (stripeSecretKey is not null || stripeWebhookSecret is not null)
+        {
+            if (stripeSecretKey is null || stripeWebhookSecret is null)
+                throw new InvalidOperationException("Set both langlab:stripeSecretKey and langlab:stripeWebhookSecret to enable Stripe billing.");
+
+            const string secretKeyName = "stripe-secret-key";
+            var kvStripeSecretKey = new KeyVault.Secret("kv-secret-stripe-secret-key", new KeyVault.SecretArgs
+            {
+                ResourceGroupName = resourceGroup.Name,
+                VaultName = keyVault.Name,
+                SecretName = secretKeyName,
+                Properties = new KeyVault.Inputs.SecretPropertiesArgs { Value = stripeSecretKey },
+            });
+            apiSecrets.Add(new App.Inputs.SecretArgs
+            {
+                Name = secretKeyName,
+                KeyVaultUrl = kvStripeSecretKey.Properties.Apply(p => p.SecretUriWithVersion!),
+                Identity = appIdentity.Id,
+            });
+
+            const string webhookSecretName = "stripe-webhook-secret";
+            var kvStripeWebhookSecret = new KeyVault.Secret("kv-secret-stripe-webhook-secret", new KeyVault.SecretArgs
+            {
+                ResourceGroupName = resourceGroup.Name,
+                VaultName = keyVault.Name,
+                SecretName = webhookSecretName,
+                Properties = new KeyVault.Inputs.SecretPropertiesArgs { Value = stripeWebhookSecret },
+            });
+            apiSecrets.Add(new App.Inputs.SecretArgs
+            {
+                Name = webhookSecretName,
+                KeyVaultUrl = kvStripeWebhookSecret.Properties.Apply(p => p.SecretUriWithVersion!),
+                Identity = appIdentity.Id,
+            });
+
+            apiEnv.Add(new App.Inputs.EnvironmentVarArgs { Name = "Billing__Provider", Value = "Stripe" });
+            apiEnv.Add(new App.Inputs.EnvironmentVarArgs { Name = "Billing__Stripe__SecretKey", SecretRef = secretKeyName });
+            apiEnv.Add(new App.Inputs.EnvironmentVarArgs { Name = "Billing__Stripe__WebhookSecret", SecretRef = webhookSecretName });
+        }
         var googleProject = config.Get("googleTranslationProject");
         if (!string.IsNullOrEmpty(googleProject))
         {

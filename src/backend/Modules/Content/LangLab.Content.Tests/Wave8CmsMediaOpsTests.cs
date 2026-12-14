@@ -231,7 +231,8 @@ public sealed class Wave8CmsMediaOpsTests
     public async Task MediaLibrary_AcceptsValidPngAndRejectsSvgScript()
     {
         var repo = new FakeCmsRepository();
-        var handler = new UploadMediaCommandHandler(repo, new InMemoryMediaStorage(), new TestClock(DateTimeOffset.UtcNow));
+        var storage = new InMemoryMediaStorage();
+        var handler = new UploadMediaCommandHandler(repo, storage, new TestClock(DateTimeOffset.UtcNow));
 
         var svgBytes = System.Text.Encoding.UTF8.GetBytes("<svg onload='alert(1)'></svg>");
         var svgOutcome = await handler.HandleAsync(svgBytes, "evil.svg", "image/svg+xml", "bad", "es", null, null, Guid.NewGuid());
@@ -243,6 +244,17 @@ public sealed class Wave8CmsMediaOpsTests
         Assert.Equal("image/png", asset.MimeType);
         Assert.Equal("Clean", asset.ScanStatus);
         Assert.StartsWith("/api/media/", asset.PublicUrl);
+
+        var stored = Assert.Single(repo.MediaAssets);
+        Assert.Equal(Convert.ToBase64String(pngBytes), stored.ImageBase64);
+        Assert.Null(await storage.OpenReadAsync(stored.StorageKey));
+
+        var download = await new OpenMediaStreamQueryHandler(repo, storage).HandleAsync(stored.Id);
+        var payload = Assert.IsType<ValueTuple<MediaAsset, Stream>>(download.Value);
+        await using var stream = payload.Item2;
+        using var buffer = new MemoryStream();
+        await stream.CopyToAsync(buffer);
+        Assert.Equal(pngBytes, buffer.ToArray());
     }
 
     [Fact]
