@@ -1,3 +1,4 @@
+using LangLab.Content.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Domain.Entities;
@@ -128,10 +129,18 @@ public sealed class AdminContentRepository(
         return Task.CompletedTask;
     }
 
-    public Task RemoveModuleAsync(CourseModule module, CancellationToken cancellationToken = default)
+    public async Task RemoveModuleAsync(CourseModule module, CancellationToken cancellationToken = default)
     {
+        var lessonIds = module.Lessons.Select(l => l.Id).ToArray();
+        if (module.Status != PublicationStatus.Draft ||
+            module.Lessons.Any(l => l.Status != PublicationStatus.Draft || l.PublishedRevisionId.HasValue) ||
+            await dbContext.LessonProgresses.AnyAsync(p => lessonIds.Contains(p.LessonId), cancellationToken))
+        {
+            module.Archive();
+            return;
+        }
+
         dbContext.Modules.Remove(module);
-        return Task.CompletedTask;
     }
 
     public async Task ReorderModulesAsync(
@@ -196,7 +205,7 @@ public sealed class AdminContentRepository(
 
     public async Task RemoveLessonAsync(Lesson lesson, CancellationToken cancellationToken = default)
     {
-        if (lesson.Status != LangLab.Content.Domain.Enums.PublicationStatus.Draft
+        if (lesson.Status != PublicationStatus.Draft
             || lesson.PublishedRevisionId.HasValue
             || await dbContext.LessonProgresses.AnyAsync(p => p.LessonId == lesson.Id, cancellationToken))
             lesson.Archive();

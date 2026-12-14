@@ -1,3 +1,5 @@
+using LangLab.Ai.Application.Abstractions;
+using LangLab.Content.Contracts;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LangLab.Ai.Application.Retrieval;
@@ -7,8 +9,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Ai.Infrastructure.Persistence;
 
-public sealed class KnowledgeSearchReader(AiDbContext db) : IKnowledgeSearchReader
+public sealed class KnowledgeSearchReader(AiDbContext db, ILessonIndexSource catalog, ITokenCounter? tokenCounter = null) : IKnowledgeSearchReader
 {
+    private const int MaxQueryWords = 100;
+    private const int PreviewLength = 260;
+    private const string PublicVisibility = "Public";
+    private readonly KnowledgeChunker chunker = new(tokenCounter);
+
     public async Task<IReadOnlyList<KnowledgeSearchHitDto>> FullTextAsync(string query, string language, bool premium, int limit, CancellationToken ct)
     {
         var indexed = await db.Database.SqlQuery<int>($"""
@@ -21,7 +28,7 @@ public sealed class KnowledgeSearchReader(AiDbContext db) : IKnowledgeSearchRead
                 SELECT TOP ({limit}) c.Id, ft.[RANK] AS Score
                 FROM FREETEXTTABLE(ai.KnowledgeChunks, (Title, ContentText), {query}) ft
                 JOIN ai.KnowledgeChunks c ON c.Id = ft.[KEY]
-                WHERE c.IsActive = 1 AND c.TargetLanguage = {language} AND ({premium} = 1 OR c.Visibility = 'Public')
+                WHERE c.IsActive = 1 AND c.TargetLanguage = {language} AND ({premium} = 1 OR c.Visibility = {PublicVisibility})
                 ORDER BY ft.[RANK] DESC, c.Id
                 """).ToListAsync(ct);
         }
@@ -29,13 +36,13 @@ public sealed class KnowledgeSearchReader(AiDbContext db) : IKnowledgeSearchRead
         {
             // SQL Server editions without the optional full-text engine use the persisted word tokens.
             var words = Regex.Matches(query.ToLowerInvariant(), @"[\p{L}\p{N}]{2,}")
-                .Select(m => m.Value).Distinct().Take(100);
+                .Select(m => m.Value).Distinct().Take(MaxQueryWords);
             var tokens = JsonSerializer.Serialize(words);
             ranked = await db.Database.SqlQuery<RankedChunk>($"""
                 SELECT TOP ({limit}) c.Id, COUNT(*) AS Score
                 FROM ai.KnowledgeChunks c CROSS APPLY OPENJSON(c.TokensJson) t
                 JOIN OPENJSON({tokens}) q ON t.value = q.value
-                WHERE c.IsActive = 1 AND c.TargetLanguage = {language} AND ({premium} = 1 OR c.Visibility = 'Public')
+                WHERE c.IsActive = 1 AND c.TargetLanguage = {language} AND ({premium} = 1 OR c.Visibility = {PublicVisibility})
                 GROUP BY c.Id ORDER BY COUNT(*) DESC, c.Id
                 """).ToListAsync(ct);
         }
@@ -48,12 +55,32 @@ public sealed class KnowledgeSearchReader(AiDbContext db) : IKnowledgeSearchRead
     {
         if (rankedIds.Count == 0) return [];
         var chunks = await db.KnowledgeChunks.AsNoTracking().Where(c => rankedIds.Contains(c.Id) &&
-            c.IsActive && c.TargetLanguage == language && (premium || c.Visibility == "Public")).ToDictionaryAsync(c => c.Id, ct);
-        return rankedIds.Where(chunks.ContainsKey).Take(limit).Select((id, rank) =>
+            c.IsActive && c.TargetLanguage == language && (premium || c.Visibility == PublicVisibility)).ToDictionaryAsync(c => c.Id, ct);
+        // Full text and vector results are candidates. Revalidate only these lessons against
+        // Content, including edits that did not create a new revision, before returning text.
+        if (chunks.Count == 0) return [];
+        var candidates = chunks.Values.ToLookup(c => c.LessonId);
+        var allowed = new HashSet<Guid>();
+        await foreach (var lesson in catalog.ReadCandidateLessonsAsync(candidates.Select(g => g.Key).ToArray(), ct))
+        {
+            if (!lesson.Published || lesson.Language != language || !premium && lesson.Visibility != PublicVisibility) continue;
+            var hashes = chunker.SplitIntoChunks(lesson.Text)
+                .Select(part => KnowledgeChunker.Fingerprint(lesson.Language, lesson.Title, part))
+                .ToHashSet(StringComparer.Ordinal);
+            foreach (var chunk in candidates[lesson.LessonId])
+            {
+                if (chunk.CourseId == lesson.CourseId && chunk.RevisionId == lesson.RevisionId &&
+                    chunk.LevelCode == lesson.Level && chunk.InstructionLocale == lesson.Locale &&
+                    chunk.Visibility == lesson.Visibility && hashes.Contains(chunk.TextHash))
+                    allowed.Add(chunk.Id);
+            }
+        }
+
+        return rankedIds.Where(allowed.Contains).Take(limit).Select((id, rank) =>
         {
             var c = chunks[id];
             return new KnowledgeSearchHitDto(c.Id, c.CourseId, c.LessonId, c.RevisionId, c.TargetLanguage,
-                c.LevelCode, c.Title, c.ContentText.Length > 260 ? c.ContentText[..260] + "..." : c.ContentText, 1d / (rank + 1));
+                c.LevelCode, c.Title, c.ContentText.Length > PreviewLength ? c.ContentText[..PreviewLength] + "..." : c.ContentText, 1d / (rank + 1));
         }).ToArray();
     }
 

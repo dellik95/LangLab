@@ -1,3 +1,5 @@
+using LangLab.Ai.Application.Retrieval;
+using LangLab.Content.Infrastructure.Catalog;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Identity.Infrastructure.Email;
@@ -180,7 +182,7 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
                 sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options;
         await using var check = new IdentityDbContext(options);
         await check.Database.MigrateAsync();
-        var clock = new TestEmailClock();
+        var clock = new TestClock();
         var sender = new TestEmailSender();
         var user = User.Register(Email.FromTrusted("test@example.org"), "hash", "Test", "uk", "es");
         check.Users.Add(user);
@@ -211,7 +213,7 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
         Assert.Equal(1, await check.ReminderDeliveries.CountAsync());
     }
 
-    private sealed class TestEmailClock : IClock
+    private sealed class TestClock : IClock
     {
         public DateTimeOffset UtcNow { get; } = DateTimeOffset.UtcNow;
     }
@@ -279,5 +281,35 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
         Assert.Equal(2, stats.CompletedLessonsCount);
         Assert.Equal(2 * XpRulesV1.LessonCompletedXp + XpRulesV1.DailyGoalMetXp, stats.TotalXp);
         Assert.Equal(3, await check.XpTransactions.CountAsync(x => x.UserId == userId));
+        await VerifySearchVisibilityAsync(check, lessons[0].Id);
+    }
+
+    private static async Task VerifySearchVisibilityAsync(ContentDbContext content, Guid lessonId)
+    {
+        var connection = content.Database.GetConnectionString()!;
+        await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options);
+        await ai.Database.MigrateAsync();
+        var catalog = new CatalogOperations(content);
+        var search = new KnowledgeSearchReader(ai, catalog);
+        var knowledge = new EfKnowledgeRepository(ai);
+        var synchronizer = new KnowledgeRetrievalService(knowledge, new TestClock(), search);
+        var reindex = new KnowledgeReindexHandler(catalog, synchronizer, knowledge);
+        await reindex.HandleAsync(default);
+        var chunk = await ai.KnowledgeChunks.SingleAsync(c => c.LessonId == lessonId && c.IsActive);
+        Assert.Single(await search.ResolveAsync([chunk.Id], chunk.TargetLanguage, false, 1, default));
+        var lesson = await content.Lessons.SingleAsync(l => l.Id == lessonId);
+        lesson.Update("Lesson", "", "Updated theory", "Example", lesson.Position, PublicationStatus.Published, lesson.Version);
+        await content.SaveChangesAsync();
+        Assert.Empty(await search.ResolveAsync([chunk.Id], chunk.TargetLanguage, false, 1, default));
+        await reindex.HandleAsync(default);
+        Assert.NotEmpty(await search.FullTextAsync("theory", chunk.TargetLanguage, false, 10, default));
+        var module = await content.Modules.SingleAsync(m => m.Id == lesson.ModuleId);
+        module.Archive();
+        await content.SaveChangesAsync();
+        Assert.Empty(await search.FullTextAsync("theory", chunk.TargetLanguage, false, 10, default));
+        Assert.Equal(2, await content.LessonProgresses.CountAsync());
+        await reindex.HandleAsync(default);
+        Assert.False(await ai.KnowledgeChunks.AnyAsync(c => c.IsActive));
     }
 }
