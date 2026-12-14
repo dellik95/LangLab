@@ -67,6 +67,7 @@ builder.Services.AddLangLabRateLimiting(builder.Configuration);
 builder.Services.AddLangLabTelemetry(builder.Configuration);
 builder.Services.AddScoped<AdminAnalyticsService>();
 builder.Services.AddScoped<SystemOperationsReader>();
+builder.Services.AddScoped<OptionalDependencyChecks>();
 
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseReadinessHealthCheck>(

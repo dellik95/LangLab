@@ -34,6 +34,8 @@ public sealed partial class BillingWebhookSqlTests
         await using var replica = database.OpenIdentity();
         await using var first = new RedisIdentityCache(config, NullLogger<RedisIdentityCache>.Instance);
         await using var second = new RedisIdentityCache(config, NullLogger<RedisIdentityCache>.Instance);
+        Assert.True(first.IsConfigured);
+        Assert.True(await first.PingAsync(default));
         await using var observer = await ConnectionMultiplexer.ConnectAsync(address);
         var key = $"langlab:identity:v1:entitlements:{user:N}";
         var writer = new UserEntitlementChecker(source, a, first);
@@ -79,6 +81,7 @@ public sealed partial class BillingWebhookSqlTests
         clock.UtcNow = expiresAt;
         Assert.Equal(PlanCodes.Free, (await reader.GetUserEntitlementsAsync(user)).PlanCode);
         await redis.StopAsync();
+        Assert.False(await first.PingAsync(default));
         Assert.Equal(PlanCodes.Free, (await reader.GetUserEntitlementsAsync(user)).PlanCode);
     }
 }

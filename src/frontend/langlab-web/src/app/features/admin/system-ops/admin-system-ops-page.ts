@@ -3,8 +3,9 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { SystemOperationsApiService, FeatureFlagDto, SystemJobRunDto, SystemSettingDto } from '../../../core/admin/system-operations-api.service';
+import { DependencyStatus, SystemOperationsApiService, FeatureFlagDto, SystemJobRunDto, SystemSettingDto } from '../../../core/admin/system-operations-api.service';
 import {
+  type BadgeTone,
   UiAlert,
   UiBadge,
   UiButton,
@@ -63,7 +64,7 @@ import {
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-extrabold text-sm text-[var(--color-text-primary)]">{{ dep.name }}</span>
                     <ll-badge
-                      [tone]="dep.status === 'Healthy' ? 'success' : dep.status === 'Degraded' ? 'warning' : 'danger'"
+                      [tone]="healthTones[dep.status]"
                       [dot]="true"
                     >
                       {{ dep.status }}
@@ -206,7 +207,7 @@ import {
             </ll-stat-card>
           </div>
           <p class="text-xs text-[var(--color-text-muted)]">
-            Media files: {{ s.mediaFilesCount }} · Courses: {{ s.coursesCount }} · Lessons: {{ s.lessonsCount }} · Checked: {{ health()?.checkedAtUtc | date: 'medium' }}
+            Media files: {{ s.mediaFilesCount }} · Courses: {{ s.coursesCount }} · Lessons: {{ s.lessonsCount }} · Checked: {{ s.checkedAtUtc | date: 'medium' }}
           </p>
         }
       }
@@ -267,6 +268,14 @@ import {
 export class AdminSystemOpsPage {
   private readonly systemOperationsApi = inject(SystemOperationsApiService);
 
+  protected readonly healthTones: Readonly<Record<DependencyStatus, BadgeTone>> = {
+    Healthy: 'success',
+    Degraded: 'warning',
+    Unavailable: 'danger',
+    Disabled: 'neutral',
+    Unconfigured: 'warning',
+    Configured: 'sky',
+  };
   protected readonly activeTab = signal('health');
   protected readonly auditTraceFilter = signal('');
   protected readonly busy = signal(false);

@@ -4,9 +4,13 @@ import { Observable } from 'rxjs';
 import { injectApiUrl } from '../api/api-config';
 import { API_ROUTES } from '../constants/app.constants';
 
+export type DependencyStatus =
+  | 'Healthy' | 'Degraded' | 'Unavailable'
+  | 'Disabled' | 'Unconfigured' | 'Configured';
+
 export interface DependencyHealthDto {
   readonly name: string;
-  readonly status: 'Healthy' | 'Degraded' | 'Unavailable';
+  readonly status: DependencyStatus;
   readonly latencyMs: number;
   readonly detail: string;
 }
@@ -18,6 +22,7 @@ export interface SystemHealthSnapshotDto {
 }
 
 export interface SystemStorageSnapshotDto {
+  readonly checkedAtUtc: string;
   readonly mediaBytes: number;
   readonly mediaFilesCount: number;
   readonly usersCount: number;

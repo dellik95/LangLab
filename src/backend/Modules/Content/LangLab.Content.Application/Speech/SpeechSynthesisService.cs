@@ -35,7 +35,7 @@ public sealed class SpeechSynthesisService(
         CancellationToken cancellationToken = default)
     {
         var opts = options.Value;
-        var enabled = IsConfigured(opts);
+        var enabled = opts.IsConfigured;
         var activeLanguages = await languageRegistry.GetActiveLanguagesAsync(cancellationToken);
 
         var normalizedLang = string.IsNullOrWhiteSpace(language)
@@ -98,7 +98,7 @@ public sealed class SpeechSynthesisService(
         CancellationToken cancellationToken = default)
     {
         var opts = options.Value;
-        if (!IsConfigured(opts))
+        if (!opts.IsConfigured)
         {
             return null;
         }
@@ -206,7 +206,7 @@ public sealed class SpeechSynthesisService(
             .Distinct(StringComparer.Ordinal)
             .ToArray();
 
-        if (cleanedList.Length == 0 || !IsConfigured(opts))
+        if (cleanedList.Length == 0 || !opts.IsConfigured)
         {
             return new SpeechPrewarmResultDto(cleanedList.Length, 0, 0, 0);
         }
@@ -276,15 +276,6 @@ public sealed class SpeechSynthesisService(
             cancellationToken);
         return (playback, NotFound: false);
     }
-
-    private static bool IsConfigured(SpeechOptions opts) =>
-        opts.Provider switch
-        {
-            SpeechProviderKind.OpenAiCompatible => !string.IsNullOrWhiteSpace(opts.Endpoint),
-            SpeechProviderKind.AzureSpeech =>
-                !string.IsNullOrWhiteSpace(opts.AzureRegion) && !string.IsNullOrWhiteSpace(opts.AzureKey),
-            _ => false
-        };
 
     private static string ResolveVoice(
         SpeechOptions opts,
