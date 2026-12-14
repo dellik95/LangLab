@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json.Serialization;
 using LangLab.Ai.Infrastructure;
 using LangLab.Api.Analytics;
+using LangLab.Api.Configuration;
 using LangLab.Api.Constants;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
@@ -19,6 +20,7 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddDockerSecrets();
 
 var jwtSigningKey = builder.Configuration[$"{JwtOptions.SectionName}:SigningKey"];
 if (!builder.Environment.IsDevelopment()
@@ -97,6 +99,7 @@ if (hasSpaAssets)
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<UserSessionMiddleware>();
 
 if (app.Environment.IsDevelopment()
     || app.Environment.IsEnvironment("Testing")

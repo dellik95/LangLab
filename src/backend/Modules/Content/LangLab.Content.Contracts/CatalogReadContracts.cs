@@ -25,7 +25,7 @@ public sealed record IndexableLesson(Guid CourseId, Guid LessonId, Guid? Revisio
 
 public interface IPublicDemoReader
 {
-    Task<PublicLanguageDemoResponse?> GetDemoAsync(string code, CancellationToken ct);
+    Task<PublicLanguageDemoResponse?> GetDemoAsync(string code, CancellationToken ct, string? locale = null);
 }
 
 public interface ICatalogStatistics

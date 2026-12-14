@@ -47,7 +47,9 @@ public static partial class AiEndpoints
                 ctx.DailyMinutes,
                 ctx.ActiveTargetLanguage,
                 traceId,
-                ct);
+                ct,
+                ctx.Goals,
+                ctx.Interests);
             return outcome.ToHttpResult(httpContext, dto => Results.Created(CurrentStudyPlanRoute, dto));
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)

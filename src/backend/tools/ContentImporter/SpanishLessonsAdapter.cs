@@ -10,7 +10,7 @@ namespace LangLab.ContentImporter;
 /// One-off adapter that maps an external Spanish-Lessons JSON folder (catalog.json, course.json, units/unit-*.json)
 /// into LangLab's thematic Course → Module → Interactive Lesson Handbook model (langlab.handbook.v1).
 /// </summary>
-public sealed class SpanishLessonsAdapter : IContentSourceAdapter
+public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
 {
     private const string CoursesManifestFileName = "courses.json";
     private const string CatalogFileName = "catalog.json";
@@ -160,7 +160,8 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                         Id = lDef.Id,
                         Title = lDef.Title,
                         Intro = lDef.Summary,
-                        Place = lDef.Place
+                        Place = lDef.Place,
+                        HeroImage = lDef.HeroImage
                     };
 
                     var built = await BuildInteractiveLessonFromManifestAsync(lDef, entry, unitsDir, courseDocsById, cancellationToken);
@@ -169,7 +170,8 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                         SourceKey = string.IsNullOrWhiteSpace(lDef.SourceKey) ? built.SourceKey : lDef.SourceKey.Trim(),
                         Slug = string.IsNullOrWhiteSpace(lDef.Slug) ? built.Slug : lDef.Slug.Trim(),
                         Position = lesPos++,
-                        IsDemoPreview = lDef.IsDemoPreview
+                        IsDemoPreview = lDef.IsDemoPreview,
+                        Localizations = MapManifestLocalizations(lDef.Localizations)
                     });
                 }
 
@@ -183,7 +185,8 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                         Truncate(NormalizeNfc(mDef.Title), ValidationLimits.TitleMaxLength),
                         Truncate(NormalizeNfc(mDef.Summary), ValidationLimits.SummaryMaxLength),
                         mDef.Position ?? modPos++,
-                        lessons));
+                        lessons,
+                        MapManifestLocalizations(mDef.Localizations)));
                 }
             }
 
@@ -203,7 +206,8 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                     Truncate(NormalizeNfc(cDef.Summary), ValidationLimits.SummaryMaxLength),
                     modules,
                     cDef.CoverUrl,
-                    string.IsNullOrWhiteSpace(cDef.Program) ? null : NormalizeNfc(cDef.Program)));
+                    string.IsNullOrWhiteSpace(cDef.Program) ? null : NormalizeNfc(cDef.Program),
+                    MapManifestLocalizations(cDef.Localizations)));
             }
         }
 
@@ -232,7 +236,8 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                 var unitData = JsonSerializer.Deserialize<UnitDetailDocument>(unitJson, ReadJsonOptions);
                 if (unitData is not null)
                 {
-                    return BuildFromUnitDocument(entry, unitData);
+                    var localizedOverlays = await LoadLocalizedUnitOverlaysAsync(lDef.LocalizedFiles, entry, unitsDir, cancellationToken);
+                    return BuildFromUnitDocument(entry, unitData, localizedOverlays);
                 }
             }
         }
@@ -433,6 +438,11 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                 "Перевір іспанські знаки (¿, ¡, ñ, наголоси) за допомогою палітри нижче."
             ]);
 
+        var heroImageUrl = NormalizeMediaUrl(
+            !string.IsNullOrWhiteSpace(doc.HeroImage) ? doc.HeroImage
+            : !string.IsNullOrWhiteSpace(entry.HeroImage) ? entry.HeroImage
+            : doc.Image);
+
         var handbook = new HandbookDocument(
             ImportConstants.HandbookSchemaVersion,
             NormalizeNfc(entry.Place),
@@ -443,7 +453,8 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
             practice,
             quiz,
             reviewLists,
-            mission);
+            mission,
+            heroImageUrl);
 
         return new ImportedLessonInput(
             $"{AdapterName}:handbook:unit-{entry.Number:00}",
@@ -456,12 +467,99 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
             JsonSerializer.Serialize(handbook, WriteJsonOptions));
     }
 
-    private ImportedLessonInput BuildFromUnitDocument(CatalogUnitEntry entry, UnitDetailDocument unitData)
+    private ImportedLessonInput BuildFromUnitDocument(
+        CatalogUnitEntry entry,
+        UnitDetailDocument unitData,
+        IReadOnlyDictionary<string, HandbookLocalizedDocument>? localizations = null)
     {
         var theoryFallback = new List<string>();
         var examplesFallback = new List<string>();
+        var localized = BuildLocalizedUnitParts(entry, unitData, theoryFallback, examplesFallback);
+
+        var heroImageUrl = NormalizeMediaUrl(
+            !string.IsNullOrWhiteSpace(unitData.HeroImage) ? unitData.HeroImage
+            : !string.IsNullOrWhiteSpace(entry.HeroImage) ? entry.HeroImage
+            : unitData.Image);
+
+        var handbook = new HandbookDocument(
+            ImportConstants.HandbookSchemaVersion,
+            localized.Location,
+            unitData.EstimatedMinutes is > 0 ? unitData.EstimatedMinutes.Value : DefaultUnitMinutes,
+            unitData.XpReward is > 0 ? unitData.XpReward.Value : ImportConstants.DefaultLessonXpReward,
+            localized.Objectives,
+            localized.Sections,
+            localized.Practice,
+            localized.Quiz,
+            localized.ReviewLists,
+            localized.Mission,
+            heroImageUrl,
+            localizations is { Count: > 0 } ? localizations : null);
+
+        return new ImportedLessonInput(
+            $"{AdapterName}:handbook:unit-{entry.Number:00}",
+            $"lesson-{entry.Number:00}",
+            Truncate(NormalizeNfc(entry.Title), ValidationLimits.TitleMaxLength),
+            Truncate(NormalizeNfc(entry.Intro ?? entry.Place ?? string.Empty), ValidationLimits.SummaryMaxLength),
+            string.Join("\n\n", theoryFallback.Take(10)),
+            string.Join("\n", examplesFallback.Take(20)),
+            entry.Number,
+            JsonSerializer.Serialize(handbook, WriteJsonOptions));
+    }
+
+    private async Task<IReadOnlyDictionary<string, HandbookLocalizedDocument>?> LoadLocalizedUnitOverlaysAsync(
+        Dictionary<string, string>? localizedFiles,
+        CatalogUnitEntry entry,
+        string unitsDir,
+        CancellationToken cancellationToken)
+    {
+        if (localizedFiles is null || localizedFiles.Count == 0)
+        {
+            return null;
+        }
+
+        var result = new Dictionary<string, HandbookLocalizedDocument>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (rawLocale, rawFile) in localizedFiles)
+        {
+            var locale = rawLocale?.Trim().ToLowerInvariant();
+            if (string.IsNullOrWhiteSpace(locale) || string.IsNullOrWhiteSpace(rawFile))
+            {
+                continue;
+            }
+
+            var path = Path.Combine(unitsDir, rawFile.Trim());
+            if (!File.Exists(path))
+            {
+                throw new FileNotFoundException($"Localized unit file for locale '{locale}' not found at '{path}'.", path);
+            }
+
+            var json = await File.ReadAllTextAsync(path, Encoding.UTF8, cancellationToken);
+            var unitData = JsonSerializer.Deserialize<UnitDetailDocument>(json, ReadJsonOptions)
+                ?? throw new InvalidOperationException($"Failed to deserialize localized unit file '{path}'.");
+
+            result[locale] = BuildLocalizedUnitParts(entry, unitData, [], []);
+        }
+
+        return result.Count > 0 ? result : null;
+    }
+
+    private static HandbookLocalizedDocument BuildLocalizedUnitParts(
+        CatalogUnitEntry entry,
+        UnitDetailDocument unitData,
+        List<string> theoryFallback,
+        List<string> examplesFallback)
+    {
         var sections = new List<HandbookSection>();
         var allExamples = new List<HandbookExample>();
+
+        var letters = (unitData.Letters ?? [])
+            .Where(l => !string.IsNullOrWhiteSpace(l.Letter))
+            .Select(l => new HandbookAlphabetLetter(
+                NormalizeNfc(l.Letter),
+                NormalizeNfc(l.Name),
+                NormalizeNfc(l.Word),
+                NormalizeNfc(l.Translation),
+                NormalizeNfc(l.Note)))
+            .ToList();
 
         var idx = 1;
         foreach (var block in unitData.Blocks ?? [])
@@ -481,13 +579,14 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                 }
             }
 
+            var attachLetters = idx == 1 && letters.Count > 0 ? letters : null;
             sections.Add(new HandbookSection(
                 $"sec-{idx++}",
                 blockTitle,
                 blockTitle,
                 string.Empty,
                 mappedBlocks,
-                null));
+                attachLetters));
         }
 
         var quiz = (unitData.Questions ?? [])
@@ -518,27 +617,43 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
             ? unitData.Objectives.Select(NormalizeNfc).Where(o => !string.IsNullOrWhiteSpace(o)).Take(6).ToList()
             : sections.Select(s => s.Title).Take(4).ToList();
 
-        var handbook = new HandbookDocument(
-            ImportConstants.HandbookSchemaVersion,
+        return new HandbookLocalizedDocument(
             NormalizeNfc(!string.IsNullOrWhiteSpace(unitData.Place) ? unitData.Place : entry.Place),
-            unitData.EstimatedMinutes is > 0 ? unitData.EstimatedMinutes.Value : DefaultUnitMinutes,
-            unitData.XpReward is > 0 ? unitData.XpReward.Value : ImportConstants.DefaultLessonXpReward,
             objectives,
             sections,
             practice,
             quiz,
             reviewLists,
             mission);
+    }
 
-        return new ImportedLessonInput(
-            $"{AdapterName}:handbook:unit-{entry.Number:00}",
-            $"lesson-{entry.Number:00}",
-            Truncate(NormalizeNfc(entry.Title), ValidationLimits.TitleMaxLength),
-            Truncate(NormalizeNfc(entry.Intro ?? entry.Place ?? string.Empty), ValidationLimits.SummaryMaxLength),
-            string.Join("\n\n", theoryFallback.Take(10)),
-            string.Join("\n", examplesFallback.Take(20)),
-            entry.Number,
-            JsonSerializer.Serialize(handbook, WriteJsonOptions));
+    private static IReadOnlyDictionary<string, LocalizedMetadataInput>? MapManifestLocalizations(
+        Dictionary<string, ManifestLocalizationEntry>? raw)
+    {
+        if (raw is null || raw.Count == 0)
+        {
+            return null;
+        }
+
+        var mapped = new Dictionary<string, LocalizedMetadataInput>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (locale, item) in raw)
+        {
+            var normLocale = locale?.Trim().ToLowerInvariant();
+            if (string.IsNullOrWhiteSpace(normLocale) || item is null)
+            {
+                continue;
+            }
+
+            var title = string.IsNullOrWhiteSpace(item.Title) ? null : Truncate(NormalizeNfc(item.Title), ValidationLimits.TitleMaxLength);
+            var summary = string.IsNullOrWhiteSpace(item.Summary) ? null : Truncate(NormalizeNfc(item.Summary), ValidationLimits.SummaryMaxLength);
+            var program = string.IsNullOrWhiteSpace(item.Program) ? null : NormalizeNfc(item.Program);
+            if (title is not null || summary is not null || program is not null)
+            {
+                mapped[normLocale] = new LocalizedMetadataInput(title, summary, program);
+            }
+        }
+
+        return mapped.Count > 0 ? mapped : null;
     }
 
     private static HandbookPractice? BuildExplicitOrFallbackPractice(
@@ -557,15 +672,17 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
 
         var translations = explicitPractice.Translations is { Count: > 0 }
             ? explicitPractice.Translations
-                .Select(t => new HandbookPromptExercise(NormalizeNfc(t.Prompt), NormalizeNfc(t.Solution)))
-                .Where(t => !string.IsNullOrWhiteSpace(t.Prompt) && !string.IsNullOrWhiteSpace(t.Solution))
+                .Select(MapPromptExercise)
+                .Where(t => t is not null)
+                .Cast<HandbookPromptExercise>()
                 .ToList()
             : fallback?.Translations.ToList() ?? [];
 
         var gaps = explicitPractice.Gaps is { Count: > 0 }
             ? explicitPractice.Gaps
-                .Select(g => new HandbookPromptExercise(NormalizeNfc(g.Prompt), NormalizeNfc(g.Solution)))
-                .Where(g => !string.IsNullOrWhiteSpace(g.Prompt) && !string.IsNullOrWhiteSpace(g.Solution))
+                .Select(MapPromptExercise)
+                .Where(g => g is not null)
+                .Cast<HandbookPromptExercise>()
                 .ToList()
             : fallback?.Gaps.ToList() ?? [];
 
@@ -575,6 +692,31 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
         }
 
         return new HandbookPractice(words, translations, gaps);
+    }
+
+    private static HandbookPromptExercise? MapPromptExercise(PromptSolutionEntry entry)
+    {
+        var prompt = NormalizeNfc(entry.Prompt);
+        var solution = NormalizeNfc(entry.Solution);
+        if (string.IsNullOrWhiteSpace(prompt) || string.IsNullOrWhiteSpace(solution))
+        {
+            return null;
+        }
+
+        var hint = string.IsNullOrWhiteSpace(entry.Hint) ? null : NormalizeNfc(entry.Hint);
+        var explanation = string.IsNullOrWhiteSpace(entry.Explanation) ? null : NormalizeNfc(entry.Explanation);
+        var accepted = (entry.Accepted ?? [])
+            .Select(NormalizeNfc)
+            .Where(a => !string.IsNullOrWhiteSpace(a))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        return new HandbookPromptExercise(
+            prompt,
+            solution,
+            hint,
+            explanation,
+            accepted.Count > 0 ? accepted : null);
     }
 
     private static HandbookPractice? BuildPracticeFromExamples(List<HandbookExample> examples)
@@ -719,6 +861,25 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                 callout = new HandbookCallout(tone, NormalizeNfc(block.Callout.Title), NormalizeNfc(block.Callout.Body));
             }
 
+            HandbookMedia? media = null;
+            if (block.Media is not null && !string.IsNullOrWhiteSpace(block.Media.Url))
+            {
+                var mediaUrl = NormalizeMediaUrl(block.Media.Url);
+                if (!string.IsNullOrWhiteSpace(mediaUrl))
+                {
+                    var mediaKind = (block.Media.MediaKind ?? "image").Trim().ToLowerInvariant() switch
+                    {
+                        "audio" or "video" => block.Media.MediaKind!.Trim().ToLowerInvariant(),
+                        _ => "image"
+                    };
+                    media = new HandbookMedia(
+                        mediaKind,
+                        mediaUrl,
+                        string.IsNullOrWhiteSpace(block.Media.Caption) ? null : NormalizeNfc(block.Media.Caption),
+                        string.IsNullOrWhiteSpace(block.Media.AltText) ? null : NormalizeNfc(block.Media.AltText));
+                }
+            }
+
             if (notes.Count > 0)
             {
                 theoryFallback.Add(string.IsNullOrWhiteSpace(title)
@@ -733,10 +894,30 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
                 tables.Count > 0 ? tables : null,
                 examples.Count > 0 ? examples : null,
                 dialogue.Count > 0 ? dialogue : null,
-                callout));
+                callout,
+                media));
         }
 
         return mapped;
+    }
+
+    private static string? NormalizeMediaUrl(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return null;
+        }
+
+        var trimmed = raw.Trim();
+        if (trimmed.StartsWith('/') ||
+            trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+        {
+            return trimmed;
+        }
+
+        return $"/images/{trimmed.TrimStart('/')}";
     }
 
     private static HandbookQuizQuestion? MapQuestion(QuizQuestionEntry q)
@@ -822,418 +1003,4 @@ public sealed class SpanishLessonsAdapter : IContentSourceAdapter
 
     private static string Truncate(string value, int maxLength) =>
         value.Length <= maxLength ? value : value[..maxLength].TrimEnd();
-
-    private sealed record ModuleGrouping(string Key, int Position, string Title, string Summary, int StartUnit, int EndUnit);
-
-    // Output schema: langlab.handbook.v1
-    private sealed record HandbookDocument(
-        string Schema,
-        string Location,
-        int EstimatedMinutes,
-        int XpReward,
-        IReadOnlyList<string> Objectives,
-        IReadOnlyList<HandbookSection> Sections,
-        HandbookPractice? Practice,
-        IReadOnlyList<HandbookQuizQuestion> Quiz,
-        IReadOnlyList<HandbookReviewList> ReviewLists,
-        HandbookMission? Mission);
-
-    private sealed record HandbookSection(
-        string Id,
-        string Label,
-        string Title,
-        string Description,
-        IReadOnlyList<HandbookBlock> Blocks,
-        IReadOnlyList<HandbookAlphabetLetter>? Letters);
-
-    private sealed record HandbookBlock(
-        string? Kind,
-        string Title,
-        IReadOnlyList<string> Notes,
-        IReadOnlyList<HandbookTable>? Tables,
-        IReadOnlyList<HandbookExample>? Examples,
-        IReadOnlyList<HandbookDialogueLine>? Dialogue,
-        HandbookCallout? Callout);
-
-    private sealed record HandbookDialogueLine(
-        string Speaker,
-        string Target,
-        string Translation,
-        string? Note);
-
-    private sealed record HandbookCallout(
-        string Tone,
-        string Title,
-        string Body);
-
-    private sealed record HandbookTable(
-        IReadOnlyList<string> Headers,
-        IReadOnlyList<IReadOnlyList<string>> Rows,
-        IReadOnlyList<int>? ReadingColumns);
-
-    private sealed record HandbookExample(
-        string Target,
-        string Translation,
-        string? Phonetics,
-        string? Ipa);
-
-    private sealed record HandbookAlphabetLetter(
-        string Letter,
-        string Name,
-        string Word,
-        string Translation,
-        string Note);
-
-    private sealed record HandbookPractice(
-        IReadOnlyList<string> Words,
-        IReadOnlyList<HandbookPromptExercise> Translations,
-        IReadOnlyList<HandbookPromptExercise> Gaps);
-
-    private sealed record HandbookPromptExercise(string Prompt, string Solution);
-
-    private sealed record HandbookQuizQuestion(
-        string Prompt,
-        IReadOnlyList<string> Options,
-        int Answer,
-        string Why);
-
-    private sealed record HandbookReviewList(string Title, IReadOnlyList<HandbookChecklistItem> Items);
-
-    private sealed record HandbookChecklistItem(string Term, string Meaning);
-
-    private sealed record HandbookMission(string Title, string Prompt, IReadOnlyList<string> Criteria);
-
-    // Input JSON contracts for Spanish-Lessons source files
-    private sealed class CatalogUnitEntry
-    {
-        [JsonPropertyName("number")]
-        public int Number { get; init; }
-
-        [JsonPropertyName("id")]
-        public string? Id { get; init; }
-
-        [JsonPropertyName("title")]
-        public string Title { get; init; } = string.Empty;
-
-        [JsonPropertyName("intro")]
-        public string? Intro { get; init; }
-
-        [JsonPropertyName("place")]
-        public string? Place { get; init; }
-    }
-
-    private sealed class CourseUnitDocument
-    {
-        [JsonPropertyName("id")]
-        public string? Id { get; init; }
-
-        [JsonPropertyName("sections")]
-        public List<CourseSectionEntry>? Sections { get; init; }
-    }
-
-    private sealed class CourseSectionEntry
-    {
-        [JsonPropertyName("id")]
-        public string? Id { get; init; }
-
-        [JsonPropertyName("label")]
-        public string? Label { get; init; }
-
-        [JsonPropertyName("title")]
-        public string? Title { get; init; }
-
-        [JsonPropertyName("description")]
-        public string? Description { get; init; }
-
-        [JsonPropertyName("blocks")]
-        public List<UnitBlockEntry>? Blocks { get; init; }
-
-        [JsonPropertyName("letters")]
-        public List<AlphabetLetterEntry>? Letters { get; init; }
-
-        [JsonPropertyName("words")]
-        public List<string>? Words { get; init; }
-
-        [JsonPropertyName("translations")]
-        public List<PromptSolutionEntry>? Translations { get; init; }
-
-        [JsonPropertyName("gaps")]
-        public List<PromptSolutionEntry>? Gaps { get; init; }
-
-        [JsonPropertyName("lists")]
-        public List<ReviewListEntry>? Lists { get; init; }
-
-        [JsonPropertyName("questions")]
-        public List<QuizQuestionEntry>? Questions { get; init; }
-    }
-
-    private sealed class AlphabetLetterEntry
-    {
-        [JsonPropertyName("letter")]
-        public string? Letter { get; init; }
-
-        [JsonPropertyName("name")]
-        public string? Name { get; init; }
-
-        [JsonPropertyName("word")]
-        public string? Word { get; init; }
-
-        [JsonPropertyName("translation")]
-        public string? Translation { get; init; }
-
-        [JsonPropertyName("note")]
-        public string? Note { get; init; }
-    }
-
-    private sealed class PromptSolutionEntry
-    {
-        [JsonPropertyName("prompt")]
-        public string? Prompt { get; init; }
-
-        [JsonPropertyName("solution")]
-        public string? Solution { get; init; }
-    }
-
-    private sealed class ReviewListEntry
-    {
-        [JsonPropertyName("title")]
-        public string? Title { get; init; }
-
-        [JsonPropertyName("items")]
-        public List<ReviewListItemEntry>? Items { get; init; }
-    }
-
-    private sealed class ReviewListItemEntry
-    {
-        [JsonPropertyName("term")]
-        public string? Term { get; init; }
-
-        [JsonPropertyName("meaning")]
-        public string? Meaning { get; init; }
-    }
-
-    private sealed class UnitDetailDocument
-    {
-        [JsonPropertyName("place")]
-        public string? Place { get; init; }
-
-        [JsonPropertyName("estimatedMinutes")]
-        public int? EstimatedMinutes { get; init; }
-
-        [JsonPropertyName("xpReward")]
-        public int? XpReward { get; init; }
-
-        [JsonPropertyName("objectives")]
-        public List<string>? Objectives { get; init; }
-
-        [JsonPropertyName("blocks")]
-        public List<UnitBlockEntry>? Blocks { get; init; }
-
-        [JsonPropertyName("practice")]
-        public UnitPracticeEntry? Practice { get; init; }
-
-        [JsonPropertyName("reviewLists")]
-        public List<ReviewListEntry>? ReviewLists { get; init; }
-
-        [JsonPropertyName("questions")]
-        public List<QuizQuestionEntry>? Questions { get; init; }
-
-        [JsonPropertyName("mission")]
-        public UnitMissionEntry? Mission { get; init; }
-    }
-
-    private sealed class UnitPracticeEntry
-    {
-        [JsonPropertyName("words")]
-        public List<string>? Words { get; init; }
-
-        [JsonPropertyName("translations")]
-        public List<PromptSolutionEntry>? Translations { get; init; }
-
-        [JsonPropertyName("gaps")]
-        public List<PromptSolutionEntry>? Gaps { get; init; }
-    }
-
-    private sealed class UnitBlockEntry
-    {
-        [JsonPropertyName("kind")]
-        public string? Kind { get; init; }
-
-        [JsonPropertyName("title")]
-        public string Title { get; init; } = string.Empty;
-
-        [JsonPropertyName("notes")]
-        public List<string>? Notes { get; init; }
-
-        [JsonPropertyName("tables")]
-        public List<BlockTableEntry>? Tables { get; init; }
-
-        [JsonPropertyName("examples")]
-        public List<List<string>>? Examples { get; init; }
-
-        [JsonPropertyName("dialogue")]
-        public List<DialogueLineEntry>? Dialogue { get; init; }
-
-        [JsonPropertyName("callout")]
-        public CalloutEntry? Callout { get; init; }
-    }
-
-    private sealed class DialogueLineEntry
-    {
-        [JsonPropertyName("speaker")]
-        public string? Speaker { get; init; }
-
-        [JsonPropertyName("target")]
-        public string? Target { get; init; }
-
-        [JsonPropertyName("translation")]
-        public string? Translation { get; init; }
-
-        [JsonPropertyName("note")]
-        public string? Note { get; init; }
-    }
-
-    private sealed class CalloutEntry
-    {
-        [JsonPropertyName("tone")]
-        public string? Tone { get; init; }
-
-        [JsonPropertyName("title")]
-        public string? Title { get; init; }
-
-        [JsonPropertyName("body")]
-        public string? Body { get; init; }
-    }
-
-    private sealed class CoursesManifestDocument
-    {
-        [JsonPropertyName("courses")]
-        public List<ManifestCourseEntry>? Courses { get; init; }
-    }
-
-    private sealed class ManifestCourseEntry
-    {
-        [JsonPropertyName("sourceKey")]
-        public string? SourceKey { get; init; }
-
-        [JsonPropertyName("slug")]
-        public string Slug { get; init; } = string.Empty;
-
-        [JsonPropertyName("levelCode")]
-        public string LevelCode { get; init; } = "A1";
-
-        [JsonPropertyName("levelScale")]
-        public string? LevelScale { get; init; }
-
-        [JsonPropertyName("instructionLocale")]
-        public string? InstructionLocale { get; init; }
-
-        [JsonPropertyName("title")]
-        public string Title { get; init; } = string.Empty;
-
-        [JsonPropertyName("summary")]
-        public string Summary { get; init; } = string.Empty;
-
-        [JsonPropertyName("coverUrl")]
-        public string? CoverUrl { get; init; }
-
-        [JsonPropertyName("program")]
-        public string? Program { get; init; }
-
-        [JsonPropertyName("modules")]
-        public List<ManifestModuleEntry>? Modules { get; init; }
-    }
-
-    private sealed class ManifestModuleEntry
-    {
-        [JsonPropertyName("key")]
-        public string Key { get; init; } = string.Empty;
-
-        [JsonPropertyName("sourceKey")]
-        public string? SourceKey { get; init; }
-
-        [JsonPropertyName("position")]
-        public int? Position { get; init; }
-
-        [JsonPropertyName("title")]
-        public string Title { get; init; } = string.Empty;
-
-        [JsonPropertyName("summary")]
-        public string Summary { get; init; } = string.Empty;
-
-        [JsonPropertyName("lessons")]
-        public List<ManifestLessonEntry>? Lessons { get; init; }
-    }
-
-    private sealed class ManifestLessonEntry
-    {
-        [JsonPropertyName("number")]
-        public int? Number { get; init; }
-
-        [JsonPropertyName("id")]
-        public string? Id { get; init; }
-
-        [JsonPropertyName("sourceKey")]
-        public string? SourceKey { get; init; }
-
-        [JsonPropertyName("slug")]
-        public string? Slug { get; init; }
-
-        [JsonPropertyName("courseDocId")]
-        public string? CourseDocId { get; init; }
-
-        [JsonPropertyName("file")]
-        public string? File { get; init; }
-
-        [JsonPropertyName("title")]
-        public string Title { get; init; } = string.Empty;
-
-        [JsonPropertyName("summary")]
-        public string? Summary { get; init; }
-
-        [JsonPropertyName("place")]
-        public string? Place { get; init; }
-
-        [JsonPropertyName("isDemoPreview")]
-        public bool IsDemoPreview { get; init; }
-    }
-
-    private sealed class BlockTableEntry
-    {
-        [JsonPropertyName("headers")]
-        public List<string>? Headers { get; init; }
-
-        [JsonPropertyName("rows")]
-        public List<List<string>>? Rows { get; init; }
-
-        [JsonPropertyName("readingColumns")]
-        public List<int>? ReadingColumns { get; init; }
-    }
-
-    private sealed class QuizQuestionEntry
-    {
-        [JsonPropertyName("prompt")]
-        public string? Prompt { get; init; }
-
-        [JsonPropertyName("options")]
-        public List<string>? Options { get; init; }
-
-        [JsonPropertyName("answer")]
-        public int Answer { get; init; }
-
-        [JsonPropertyName("why")]
-        public string? Why { get; init; }
-    }
-
-    private sealed class UnitMissionEntry
-    {
-        [JsonPropertyName("title")]
-        public string? Title { get; init; }
-
-        [JsonPropertyName("prompt")]
-        public string? Prompt { get; init; }
-
-        [JsonPropertyName("criteria")]
-        public List<string>? Criteria { get; init; }
-    }
 }

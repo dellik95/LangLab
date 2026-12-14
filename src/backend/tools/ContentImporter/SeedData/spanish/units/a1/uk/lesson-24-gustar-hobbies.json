@@ -1,0 +1,644 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 75,
+  "objectives": [
+    "Розуміти граматичну логіку дієслова gustar (gusta з одниною/інфінітивом, gustan із множиною) та вживати всі 6 непрямих займенників (me, te, le, nos, os, les)",
+    "Вільно користуватися спорідненими дієсловами encantar, interesar і типовим іспанським apetecer",
+    "Безпомилково розрізняти muy (із прикметниками/прислівниками) та mucho/a/os/as (із дієсловами та іменниками)",
+    "Розповідати про хобі й дозвілля, розрізняючи jugar a (спорт/ігри) і tocar (музичні інструменти)"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Логіка «gustar» + encantar, interesar і apetecer",
+      "notes": [
+        "Для україномовних конструкція «Me gusta el café» надзвичайно близька й логічна, бо працює ТОЧНО так само, як українське «Мені подобається кава»! Граматичний підмет тут — НЕ людина, а ТЕ, ЩО подобається. Тому на рівні A1 у «gustar» потрібні лише ДВІ форми: «gusta» (коли далі однина АБО інфінітив, навіть кілька інфінітивів: «Me gusta el cine», «Me gusta leer y viajar») та «gustan» (коли далі іменник у множині: «Me gustan las tapas»).",
+        "Обов’язково став непрямий займенник перед дієсловом для всіх 6 осіб: «me» (мені), «te» (тобі), «le» (йому/їй/Вам), «nos» (нам), «os» (вам — друзям в Іспанії!), «les» (їм/Вам мн.). Запам’ятай важливу деталь: перед іменниками після «gustar» майже завжди потрібен ОЗНАЧЕНИЙ артикль («Me gusta EL café», «Me gustan LAS tapas» — не *Me gusta café!).",
+        "За тією самою схемою працюють три суперкорисні дієслова: «encantar» (дуже подобатися / бути в захваті: «Me encanta Granada», «Me encantan los museos»), «interesar» (цікавити: «Me interesa la historia») і фірмове дієслово сучасної Іспанії — «apetecer» (хотітися в даний момент: «¿Te apetece un café?» — Хочеш кави? / «¿Os apetece pasear?» — Хочете прогулятися?)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник",
+            "З одниною / інфінітивом",
+            "З множиною"
+          ],
+          "rows": [
+            [
+              "я (мені)",
+              "me",
+              "me gusta el cine / viajar",
+              "me gustan las tapas"
+            ],
+            [
+              "ти (тобі)",
+              "te",
+              "te gusta la música",
+              "te gustan los libros"
+            ],
+            [
+              "він / вона / Ви",
+              "le",
+              "le encanta Granada",
+              "le encantan las fotos"
+            ],
+            [
+              "ми (нам)",
+              "nos",
+              "nos interesa el arte",
+              "nos interesan los idiomas"
+            ],
+            [
+              "ви, друзі (Іспанія)",
+              "os",
+              "os apetece un café",
+              "os gustan los deportes"
+            ],
+            [
+              "вони / Ви (мн.)",
+              "les",
+              "les gusta cocinar",
+              "les gustan las playas"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gusta mucho el cine español.",
+          "Мені дуже подобається іспанське кіно.",
+          "ме ґу́ста му́чо ель сі́не еспаньо́ль",
+          "me ˈɣusta ˈmutʃo el ˈθine espaˈɲol"
+        ],
+        [
+          "¿Os gustan las tapas de Granada?",
+          "Вам подобаються тапас у Гранаді?",
+          "ос ґу́стан лас та́пас де ґрана́да",
+          "oz ˈɣustan las ˈtapaz ðe ɣɾaˈnaða"
+        ],
+        [
+          "Nos encanta pasear y escuchar música.",
+          "Ми в захваті від прогулянок і слухання музики.",
+          "нос енка́нта пасеа́р і ескуча́р му́сіка",
+          "nos eŋˈkanta paseˈaɾ j eskuˈtʃaɾ ˈmusika"
+        ],
+        [
+          "¿Te apetece tomar algo en esta terraza?",
+          "Хочеш випити чогось на цій терасі?",
+          "те апете́се тома́р а́льґо ен е́ста терра́са",
+          "te apeˈteθe toˈmaɾ ˈalɣo en ˈesta teˈraθa"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Два інфінітиви = усе одно «gusta»!",
+        "body": "Навіть якщо перелічуєш кілька дій поспіль, дієслово залишається в однині: «Me gusta leer, cocinar y viajar» (НЕ *Me gustan leer y viajar!). «Gustan» вживається ТІЛЬКИ з іменниками у множині."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Шкала вподобань і ЗОЛОТЕ ПРАВИЛО «muy» vs «mucho»",
+      "notes": [
+        "Щоб передати відтінки емоцій, вивчи шкалу інтенсивності: «me encanta / me encantan» (я в захваті — уже максимальний ступінь, тому НІКОЛИ не кажи *me encanta mucho!) → «me gusta mucho» (дуже подобається) → «me gusta bastante» (досить подобається) → «me gusta un poco» (трохи подобається) → «no me gusta mucho» (не дуже подобається) → «no me gusta nada» (зовсім не подобається).",
+        "А тепер — ОДНЕ З НАЙВАЖЛИВІШИХ ПРАВИЛ усієї іспанської граматики: «muy» vs «mucho»! В українській ми кажемо «дуже» і в «дуже гарний», і в «дуже подобається», але в іспанській це два різні слова з чіткими зонами відповідальності:",
+        "1) «MUY» (незмінне!) стоїть ЛИШЕ перед прикметником або прислівником: «muy bonito» (дуже гарний), «muy bien» (дуже добре), «muy rápido» (дуже швидко). 2) «MUCHO» стоїть ПІСЛЯ дієслова (незмінне: «Me gusta mucho», «Trabajo mucho», «Llueve mucho») АБО перед іменником — тоді воно узгоджується в роді й числі («mucho / mucha / muchos / muchas» = «багато»): «mucho tiempo, mucha música, muchos amigos, muchas tapas»!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Слово",
+            "З чим поєднується",
+            "Змінюється?",
+            "Правильний приклад"
+          ],
+          "rows": [
+            [
+              "muy",
+              "+ прикметник / прислівник",
+              "Ні (завжди muy)",
+              "Granada es muy bonita. Hablas muy bien."
+            ],
+            [
+              "mucho",
+              "дієслово + mucho",
+              "Ні (завжди mucho)",
+              "Me gusta mucho viajar. Estudiamos mucho."
+            ],
+            [
+              "mucho / mucha",
+              "+ незлічуваний іменник (одн.)",
+              "Так (рід)",
+              "Tengo mucho tiempo y mucha paciencia."
+            ],
+            [
+              "muchos / muchas",
+              "+ іменник у множині",
+              "Так (рід і число)",
+              "Hay muchos museos y muchas tapas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gusta mucho leer, pero no me gusta nada madrugar.",
+          "Мені дуже подобається читати, але зовсім не подобається рано вставати.",
+          "ме ґу́ста му́чо лее́р пе́ро но ме ґу́ста на́да мадруґа́р",
+          "me ˈɣusta ˈmutʃo leˈeɾ ˈpeɾo no me ˈɣusta ˈnaða maðɾuˈɣaɾ"
+        ],
+        [
+          "La Alhambra es muy famosa y recibe muchos turistas.",
+          "Альгамбра дуже відома і приймає багато туристів.",
+          "ла аля́мбра ес муй фамо́са і ресі́бе му́чос турі́стас",
+          "la aˈlambɾa ez muj faˈmosa j reˈθiβe ˈmutʃos tuˈɾistas"
+        ],
+        [
+          "Este libro es muy interesante.",
+          "Ця книжка дуже цікава.",
+          "е́сте лі́бро ес муй інтереса́нте",
+          "ˈeste ˈliβɾo ez muj inteɾeˈsante"
+        ],
+        [
+          "No tenemos mucho tiempo hoy.",
+          "У нас сьогодні небагато часу.",
+          "но тене́мос му́чо тьє́мпо ой",
+          "no teˈnemos ˈmutʃo ˈtjempo oj"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три заборонені помилки з muy і mucho",
+        "body": "Запам’ятай назавжди: 1) НЕ *muy gusta → правильно «me gusta mucho». 2) НЕ *mucho grande → правильно «muy grande». 3) НЕ *me encanta mucho → правильно просто «me encanta» (воно вже означає «обожнюю»!)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Хобі та вільний час: «jugar a» (ігри/спорт) vs «tocar» (музика)",
+      "notes": [
+        "В українській ми кажемо «грати у футбол» і «грати на гітарі» одним дієсловом «грати». В іспанській це ДВА РІЗНІ ДІЄСЛОВА! 1) «JUGAR A» (u→ue: juego, juegas, juega, jugamos, jugáis, juegan) — для спорту та ігор! Обов’язково з прийменником «a» + артикль («a + el = al»): «jugar al fútbol» (грати у футбол), «jugar al tenis» (у теніс), «jugar al baloncesto» (у баскетбол), «jugar al ajedrez» (у шахи), «jugar a las cartas» (у карти), «jugar a los videojuegos» (у відеоігри).",
+        "2) «TOCAR» (регулярне дієслово: toco, tocas, toca...) — для музичних інструментів (БЕЗ прийменника «a», з означеним артиклем): «tocar la guitarra» (грати на гітарі), «tocar el piano» (на піаніно), «tocar el violín» (на скрипці).",
+        "Додай до свого словника найпопулярніші хобі (las aficiones / el tiempo libre): «hacer deporte» (займатися спортом), «salir con amigos» (зустрічатися/гуляти з друзями), «ver series / películas» (дивитися серіали/фільми), «escuchar música» (слухати музику), «ir al cine» (ходити в кіно), «cocinar» (готувати), «leer» (читати), «viajar» (подорожувати), «hacer senderismo» (ходити в піші походи в гори)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Хобі іспанською",
+            "Переклад",
+            "Важлива деталь"
+          ],
+          "rows": [
+            [
+              "jugar al fútbol / al tenis / al ajedrez",
+              "грати у футбол / теніс / шахи",
+              "jugar (u→ue) + a + el = al"
+            ],
+            [
+              "jugar a las cartas / a los videojuegos",
+              "грати в карти / у відеоігри",
+              "a + las / los"
+            ],
+            [
+              "tocar la guitarra / el piano",
+              "грати на гітарі / піаніно",
+              "tocar — БЕЗ прийменника «a»!"
+            ],
+            [
+              "hacer deporte / hacer senderismo",
+              "займатися спортом / ходити в походи",
+              "hacer (yo hago)"
+            ],
+            [
+              "salir con amigos / ir al cine",
+              "виходити з друзями / ходити в кіно",
+              "salir (yo salgo)"
+            ],
+            [
+              "ver series / escuchar música / viajar",
+              "дивитися серіали / слухати музику / подорожувати",
+              "часті з «me gusta»"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Los sábados juego al tenis con mis primos.",
+          "По суботах я граю в теніс із кузенами.",
+          "лос са́бадос хуе́ґо аль те́ніс кон міс прі́мос",
+          "los ˈsaβaðos ˈxweɣo al ˈtenis kom mis ˈpɾimos"
+        ],
+        [
+          "Mi hermana toca la guitarra muy bien.",
+          "Моя сестра дуже добре грає на гітарі.",
+          "мі ерма́на то́ка ла ґіта́рра муй б’єн",
+          "mi eɾˈmana ˈtoka la ɣiˈtara muj βjen"
+        ],
+        [
+          "En mi tiempo libre me gusta hacer senderismo.",
+          "У вільний час мені подобається ходити в походи.",
+          "ен мі тьє́мпо лі́бре ме ґу́ста асе́р сендері́смо",
+          "em mi ˈtjempo ˈliβɾe me ˈɣusta aˈθeɾ sendeˈɾizmo"
+        ],
+        [
+          "¿Jugáis a los videojuegos por la noche?",
+          "Ви граєте у відеоігри ввечері?",
+          "хуґа́йс а лос бідеохуе́ґос пор ла но́че",
+          "xuˈɣajs a loz βiðeoˈxweɣos poɾ la ˈnotʃe"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Гранадські тапас і культура тераси",
+        "body": "У Гранаді досі жива чудова традиція: коли ти замовляєш напій на терасі («una caña» або «un refresco»), офіціант приносить безкоштовну тапу (невелику закуску)! Тож фраза «Me encantan las tapas de Granada» — чиста правда!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Дружня розмова про хобі та вподобання на сонячній терасі в Гранаді",
+        "altText": "Ілюстрація друзів на терасі іспанського кафе"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: вечір на терасі в Гранаді",
+      "notes": [
+        "Серхіо спілкується з подругами Аною та Ірене на терасі в Гранаді. Зверни увагу на «os gusta / nos encanta», «muy vs mucho», «apetecer», «jugar al tenis» і «tocar la guitarra»."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sergio",
+          "target": "Chicas, ¿os gusta Granada?",
+          "translation": "Дівчата, вам подобається Гранада?",
+          "note": "os gusta — форма vosotros для однини (Granada)."
+        },
+        {
+          "speaker": "Ana",
+          "target": "¡Nos encanta! Es una ciudad muy bonita y nos gustan mucho las tapas.",
+          "translation": "Ми в захваті! Це дуже гарне місто, і нам дуже подобаються тапас.",
+          "note": "muy + bonita (прикметник); gustan + mucho (дієслово)."
+        },
+        {
+          "speaker": "Irene",
+          "target": "A mí también me interesa mucho la historia de la Alhambra.",
+          "translation": "Мене також дуже цікавить історія Альгамбри.",
+          "note": "interesar працює так само, як gustar."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "¿Qué hacéis normalmente en vuestro tiempo libre?",
+          "translation": "Що ви зазвичай робите у вільний час?",
+          "note": "hacéis / vuestro — vosotros."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Me gusta mucho hacer deporte. Juego al tenis dos veces por semana y hago senderismo.",
+          "translation": "Мені дуже подобається займатися спортом. Я граю в теніс двічі на тиждень і ходжу в походи.",
+          "note": "jugar al tenis (спорт → jugar a)."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Pues a mí no me gusta nada correr, pero toco la guitarra y leo muchos libros.",
+          "translation": "А мені зовсім не подобається бігати, зате я граю на гітарі й читаю багато книжок.",
+          "note": "no me gusta nada; tocar la guitarra; muchos libros."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "¡Qué guay! Oye, ¿os apetece ir a un concierto de flamenco esta noche?",
+          "translation": "Як круто! Слухайте, хочете піти сьогодні ввечері на концерт фламенко?",
+          "note": "¡Qué guay! (іспанське «круто»); ¿os apetece...?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "¡Sí, nos apetece muchísimo! ¡Vale, vamos!",
+          "translation": "Так, нам страшенно хочеться! Гаразд, ходімо!",
+          "note": "muchísimo = дуже-дуже; ¡Vale!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "me gusta / me gustan",
+      "os gusta / os gustan",
+      "me encanta",
+      "me interesa",
+      "me apetece",
+      "muy",
+      "mucho / mucha",
+      "muchos / muchas",
+      "no me gusta nada",
+      "jugar al fútbol",
+      "jugar al tenis",
+      "tocar la guitarra",
+      "hacer deporte",
+      "hacer senderismo",
+      "ver series",
+      "el tiempo libre"
+    ],
+    "gaps": [
+      {
+        "prompt": "Мені подобаються тапас у Гранаді: Me ___ las tapas de Granada.",
+        "solution": "gustan",
+        "hint": "«Las tapas» у множині → форма множини від gustar.",
+        "explanation": "Підмет «las tapas» у множині, тому дієслово «gustan»."
+      },
+      {
+        "prompt": "Нам подобається читати й подорожувати: Nos ___ leer y viajar.",
+        "solution": "gusta",
+        "hint": "Інфінітиви (навіть два!) завжди беруть однину.",
+        "explanation": "З одним або кількома інфінітивами завжди вживаємо «gusta»."
+      },
+      {
+        "prompt": "Вам (друзі — vosotros) подобається іспанська музика?: ¿___ gusta la música española?",
+        "solution": "Os",
+        "accepted": [
+          "os"
+        ],
+        "hint": "Непрямий займенник для vosotros в Іспанії.",
+        "explanation": "Для vosotros займенник — «os»: «¿Os gusta...?»."
+      },
+      {
+        "prompt": "Мені дуже подобається кіно: Me gusta ___ el cine.",
+        "solution": "mucho",
+        "hint": "Із дієсловом вживаємо «mucho», а НЕ «muy»!",
+        "explanation": "Після дієслова завжди стоїть незмінне «mucho»: «Me gusta mucho»."
+      },
+      {
+        "prompt": "Гранада дуже гарна: Granada es ___ bonita.",
+        "solution": "muy",
+        "hint": "Перед прикметником завжди ставимо...",
+        "explanation": "Перед прикметниками та прислівниками вживаємо «muy»: «muy bonita»."
+      },
+      {
+        "prompt": "У мене багато книжок: Tengo ___ libros.",
+        "solution": "muchos",
+        "hint": "«Libros» чоловічого роду множини → узгодь «mucho»!",
+        "explanation": "Перед іменником «mucho» узгоджується в роді й числі: «muchos libros»."
+      },
+      {
+        "prompt": "Мій брат грає у футбол: Mi hermano juega ___ fútbol.",
+        "solution": "al",
+        "hint": "«Jugar a» + «el fútbol» зливається в...",
+        "explanation": "Із видами спорту вживаємо «jugar a + el = al»: «juega al fútbol»."
+      },
+      {
+        "prompt": "Лаура грає на піаніно: Laura ___ el piano.",
+        "solution": "toca",
+        "hint": "Для музичних інструментів вживаємо НЕ jugar, а...",
+        "explanation": "Із музичними інструментами використовуємо дієслово «tocar»: «toca el piano»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені дуже подобається кава.",
+        "solution": "Me gusta mucho el café.",
+        "accepted": [
+          "Me gusta mucho el cafe"
+        ],
+        "hint": "Не забудь артикль «el» і «mucho» після дієслова!",
+        "explanation": "«Me gusta mucho el café» (ніколи *muy gusta, і потрібен артикль el)."
+      },
+      {
+        "prompt": "Мені подобаються іспанські фільми.",
+        "solution": "Me gustan las películas españolas.",
+        "accepted": [
+          "Me gustan las peliculas espanolas"
+        ],
+        "hint": "«Películas» у множині → gustan.",
+        "explanation": "Множина «las películas» потребує «gustan»."
+      },
+      {
+        "prompt": "Мені зовсім не подобається холод.",
+        "solution": "No me gusta nada el frío.",
+        "accepted": [
+          "No me gusta nada el frio"
+        ],
+        "hint": "«Зовсім не подобається» = no me gusta nada.",
+        "explanation": "«No me gusta nada» — природна шкала повного несприйняття."
+      },
+      {
+        "prompt": "Ми в захваті від Гранади.",
+        "solution": "Nos encanta Granada.",
+        "accepted": [
+          "Nos encanta Granada"
+        ],
+        "hint": "«Бути в захваті» = encantar (без mucho!).",
+        "explanation": "«Nos encanta Granada» (не додаємо *mucho до encantar)."
+      },
+      {
+        "prompt": "Тобі хочеться кави?",
+        "solution": "¿Te apetece un café?",
+        "accepted": [
+          "Te apetece un cafe"
+        ],
+        "hint": "Використай іспанське дієслово «apetecer».",
+        "explanation": "«¿Te apetece un café?» — найприродніше запрошення в Іспанії."
+      },
+      {
+        "prompt": "Я граю в теніс із друзями.",
+        "solution": "Juego al tenis con amigos.",
+        "accepted": [
+          "Juego al tenis con mis amigos"
+        ],
+        "hint": "jugar (u→ue) + al tenis.",
+        "explanation": "Спорт бере «jugar al»: «Juego al tenis»."
+      },
+      {
+        "prompt": "Вона дуже добре грає на гітарі.",
+        "solution": "Toca la guitarra muy bien.",
+        "accepted": [
+          "Ella toca la guitarra muy bien"
+        ],
+        "hint": "Інструмент → tocar; «дуже добре» → muy bien.",
+        "explanation": "«Toca la guitarra» + прислівник «bien» бере «muy»."
+      },
+      {
+        "prompt": "Цей музей дуже цікавий.",
+        "solution": "Este museo es muy interesante.",
+        "accepted": [
+          "Este museo es muy interesante"
+        ],
+        "hint": "Прикметник «interesante» → muy.",
+        "explanation": "Перед прикметником завжди ставимо «muy»."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Gustar, encantar і правило muy vs mucho",
+      "items": [
+        {
+          "term": "me / te / le / nos / os / les gusta(n)",
+          "meaning": "подобається / подобаються"
+        },
+        {
+          "term": "me encanta(n) / me interesa(n)",
+          "meaning": "я в захваті від / мене цікавить"
+        },
+        {
+          "term": "¿Te / Os apetece...?",
+          "meaning": "Тобі / Вам хочеться...? (Іспанія)"
+        },
+        {
+          "term": "no me gusta nada",
+          "meaning": "мені зовсім не подобається"
+        },
+        {
+          "term": "muy + прикметник / прислівник",
+          "meaning": "дуже (muy bonito, muy bien)"
+        },
+        {
+          "term": "дієслово + mucho",
+          "meaning": "дуже / багато (me gusta mucho)"
+        },
+        {
+          "term": "mucho/a/os/as + іменник",
+          "meaning": "багато (muchos libros, mucha música)"
+        }
+      ]
+    },
+    {
+      "title": "Хобі: jugar a vs tocar",
+      "items": [
+        {
+          "term": "jugar al fútbol / al tenis / al ajedrez",
+          "meaning": "грати у футбол / теніс / шахи"
+        },
+        {
+          "term": "jugar a las cartas / a los videojuegos",
+          "meaning": "грати в карти / у відеоігри"
+        },
+        {
+          "term": "tocar la guitarra / el piano",
+          "meaning": "грати на гітарі / піаніно"
+        },
+        {
+          "term": "hacer deporte / hacer senderismo",
+          "meaning": "займатися спортом / ходити в походи"
+        },
+        {
+          "term": "ver series / ir al cine",
+          "meaning": "дивитися серіали / ходити в кіно"
+        },
+        {
+          "term": "salir con amigos / escuchar música",
+          "meaning": "гуляти з друзями / слухати музику"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення граматично ПРАВИЛЬНЕ?",
+      "options": [
+        "Me gusta mucho los museos.",
+        "Me gustan mucho los museos.",
+        "Me muy gustan los museos.",
+        "Yo gusto los museos."
+      ],
+      "answer": 1,
+      "why": "«Los museos» у множині → «gustan»; із дієсловом вживаємо «mucho» (не «muy»)."
+    },
+    {
+      "prompt": "Обери правильний варіант для «Нам подобається читати і готувати»:",
+      "options": [
+        "Nos gustan leer y cocinar.",
+        "Nos gusta leer y cocinar.",
+        "Nos gustamos leer y cocinar.",
+        "Nosotros gusta leer y cocinar."
+      ],
+      "answer": 1,
+      "why": "Із дієсловами-інфінітивами (навіть кількома) завжди вживається однина «gusta»."
+    },
+    {
+      "prompt": "У якому реченні допущено ПОМИЛКУ з «muy / mucho»?",
+      "options": [
+        "Granada es muy bonita.",
+        "Trabajo mucho esta semana.",
+        "Tengo mucha hambre.",
+        "Me gusta muy la música."
+      ],
+      "answer": 3,
+      "why": "Перед/після дієслова «gustar» не можна ставити «muy» — правильно «Me gusta mucho la música»."
+    },
+    {
+      "prompt": "Чому НЕ можна сказати «*Me encanta mucho el cine»?",
+      "options": [
+        "Бо «encantar» вживається лише в запереченні",
+        "Бо «encantar» уже означає найвищий ступінь («обожнюю»)",
+        "Бо «el cine» у множині",
+        "Бо треба «muy»"
+      ],
+      "answer": 1,
+      "why": "«Encantar» уже виражає максимум («дуже-дуже подобається / обожнюю»), тому «mucho» зайве."
+    },
+    {
+      "prompt": "Як сказати «Я граю на гітарі» іспанською?",
+      "options": [
+        "Juego la guitarra.",
+        "Juego a la guitarra.",
+        "Toco la guitarra.",
+        "Toco a la guitarra."
+      ],
+      "answer": 2,
+      "why": "Музичні інструменти завжди вживаються з дієсловом «tocar» без прийменника «a»."
+    },
+    {
+      "prompt": "Як сказати «Вони грають у теніс»?",
+      "options": [
+        "Tocan el tenis.",
+        "Juegan el tenis.",
+        "Juegan al tenis.",
+        "Juegan a tenis."
+      ],
+      "answer": 2,
+      "why": "Спорт та ігри вживаються з «jugar a + артикль»: «juegan al tenis»."
+    },
+    {
+      "prompt": "Що означає типове іспанське питання «¿Os apetece un helado?»?",
+      "options": [
+        "Вам належить морозиво?",
+        "Вам (друзі) хочеться морозива?",
+        "Ви готуєте морозиво?",
+        "Ви бачили морозиво?"
+      ],
+      "answer": 1,
+      "why": "«Apetecer» означає «хотітися (зараз)», а «os» — форма vosotros."
+    },
+    {
+      "prompt": "Яка форма «mucho» потрібна в реченні «En Granada hay ___ plazas bonitas»?",
+      "options": [
+        "muy",
+        "mucho",
+        "muchos",
+        "muchas"
+      ],
+      "answer": 3,
+      "why": "«Plazas» — жіночий рід множини → «muchas plazas»."
+    }
+  ],
+  "mission": {
+    "title": "Мої вподобання та вільний час",
+    "prompt": "Напиши короткий текст (5–6 речень) про те, що тобі подобається і не подобається робити у вільний час: вживай gusta, gustan, encanta, no me gusta nada, правильно поєднай muy і mucho/a/os/as, а також згадай хоча б один вид спорту (jugar a) або інструмент (tocar).",
+    "criteria": [
+      "Правильно вжито gusta (однина/інфінітив), gustan (множина) та encanta (без mucho).",
+      "Коректно використано обидва слова: muy (+ прикметник/прислівник) і mucho/a/os/as (+ дієслово або іменник).",
+      "Вжито хобі-лексику, зокрема jugar a або tocar."
+    ]
+  }
+}

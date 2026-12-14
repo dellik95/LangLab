@@ -1,0 +1,758 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/lessons/a2-future-train-city.webp",
+  "estimatedMinutes": 26,
+  "xpReward": 80,
+  "objectives": [
+    "Утворювати Futuro Imperfecto правильних дієслів, додаючи спільні закінчення (-é, -ás, -á, -emos, -éis, -án) прямо до інфінітива",
+    "Впевнено вживати ключові неправильні основи майбутнього часу: tendré, haré, podré, saldré, habrá, vendré, diré",
+    "Будувати реальні умовні речення «Si + Presente, Futuro» без типової помилки з майбутнім після si",
+    "Виражати різні ступені впевненості у прогнозах: seguro que, seguramente, probablemente, supongo que, quizás",
+    "Обговорювати міста, транспорт, екологію та подорожі майбутнього"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Найпростіший час іспанської: Futuro Imperfecto (правильні дієслова)",
+      "notes": [
+        "Після всіх головоломок минулих часів Futuro Imperfecto здається справжнім курортом у Малазі! Тут НЕ треба обрізати інфінітив і НЕ треба ділити дієслова на -AR, -ER, -IR: усі три групи отримують один-єдиний набір закінчень.",
+        "Береш цілий інфінітив (viajar, comer, vivir) і просто дописуєш у кінець: -é, -ás, -á, -emos, -éis, -án. У кожній формі, крім nosotros (-emos), обов’язково стоїть графічний наголос на останньому складі!",
+        "Futuro Imperfecto ідеально підходить для прогнозів («у 2040 році міста будуть зеленішими»), обіцянок («я тобі завтра подзвоню») і планів, коли ми дивимося вперед."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Секрет пам’яті: закінчення = форми «haber»!",
+        "body": "Подивися на закінчення Futuro: -é, -ás, -á, -emos, -éis, -án — це майже точні копії допоміжного дієслова haber (he, has, ha, hemos, habéis, han), які століття тому зрослися з інфінітивом!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Закінчення (для всіх!)",
+            "viajar (-AR)",
+            "comer (-ER) / vivir (-IR)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-é",
+              "viajaré",
+              "comeré / viviré"
+            ],
+            [
+              "tú",
+              "-ás",
+              "viajarás",
+              "comerás / vivirás"
+            ],
+            [
+              "él / ella / usted",
+              "-á",
+              "viajará",
+              "comerá / vivirá"
+            ],
+            [
+              "nosotros/as",
+              "-emos (без наголосу!)",
+              "viajaremos",
+              "comeremos / viviremos"
+            ],
+            [
+              "vosotros/as",
+              "-éis",
+              "viajaréis",
+              "comeréis / viviréis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-án",
+              "viajarán",
+              "comerán / vivirán"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El próximo año viajaré en tren de alta velocidad por toda Andalucía.",
+          "Наступного року я подорожуватиму швидкісним потягом усією Андалусією.",
+          "ел про́ксімо а́ньо бйахаре́ ен трен де а́лта белосіда́д пор то́да андалусі́а",
+          "el ˈpɾoksimo ˈaɲo βjaxaˈɾe en tɾen de ˈalta βeloθiˈðað poɾ ˈtoða andaluˈθia"
+        ],
+        [
+          "En el futuro trabajaremos menos horas y disfrutaremos más del tiempo libre.",
+          "У майбутньому ми працюватимемо менше годин і більше насолоджуватимемося вільним часом.",
+          "ен ел футу́ро трабахаре́мос ме́нос о́рас і дісфрутаре́мос мас дел тйе́мпо лі́бре",
+          "en el fuˈtuɾo tɾaβaxaˈɾemos ˈmenos ˈoɾas i ðisfɾutaˈɾemos mas ðel ˈtjempo ˈliβɾe"
+        ],
+        [
+          "¿Crees que la gente vivirá en edificios llenos de plantas?",
+          "Ти думаєш, що люди житимуть у будинках, повних рослин?",
+          "кре́ес ке ла хе́нте бібіра́ ен едіфі́сйос льє́нос де пла́нтас",
+          "ˈkɾees ke la ˈxente βiβiˈɾa en eðiˈfiθjos ˈʎenos ðe ˈplantas"
+        ],
+        [
+          "Mañana por la tarde te llamaré y organizaremos la excursión.",
+          "Завтра після обіду я тобі подзвоню, і ми організуємо екскурсію.",
+          "манья́на пор ла та́рде те льйамаре́ і орґанісаре́мос ла екскурсйо́н",
+          "maˈɲana poɾ la ˈtaɾðe te ʎamaˈɾe i oɾɣaniθaˈɾemos la ekskuɾˈsjon"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Базові неправильні основи Futuro: «tendré, haré, podré, saldré, habrá»",
+      "notes": [
+        "У неправильних дієсловах Futuro закінчення залишаються ТОЧНО ТИМИ САМИМИ (-é, -ás, -á, -emos, -éis, -án)! Змінюється лише коротка основа, щоб слово легше й швидше вимовлялося.",
+        "Усі важливі винятки легко розкласти на 3 маленькі полички: 1) вставка -d- замість голосної (tener → tendr-, salir → saldr-, venir → vendr-, poner → pondr-); 2) зникає -e- (poder → podr-, saber → sabr-, haber → habr-); 3) суперкороткі чемпіони (hacer → har-, decir → dir-).",
+        "Окремо підкресли форму «habrá» (майбутнє від безособового hay — «буде / будуть»). Як і había в минулому, вона незмінна й працює і для однини, і для множини: «Habrá un tren nuevo» і «Habrá menos coches»!"
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«Habrá» — завжди в однині!",
+        "body": "Навіть коли ти прогнозуєш багато речей («más carriles bici», «menos aviones», «ciudades más verdes»), форма завжди одна — «habrá»: «En 2040 habrá muchos más trenes eléctricos». Ніколи не кажи *habrán!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Група зміни",
+            "Інфінітив",
+            "Основа Futuro",
+            "Приклади (yo / él / nosotros)"
+          ],
+          "rows": [
+            [
+              "Додаємо -d-",
+              "tener / salir",
+              "tendr- / saldr-",
+              "tendré, tendrá, tendremos; saldré, saldrán"
+            ],
+            [
+              "Додаємо -d-",
+              "venir / poner",
+              "vendr- / pondr-",
+              "vendré, vendrá, vendremos; pondré, pondrán"
+            ],
+            [
+              "Зникає -e-",
+              "poder / saber",
+              "podr- / sabr-",
+              "podré, podrá, podremos; sabré, sabrán"
+            ],
+            [
+              "Безособове (зникає -e-)",
+              "haber (hay)",
+              "habr- (лише habrá!)",
+              "Habrá más parques y habrá menos ruido."
+            ],
+            [
+              "Суперкороткі",
+              "hacer / decir",
+              "har- / dir-",
+              "haré, hará, haremos; diré, dirá, diremos"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Dentro de veinte años habrá mucho menos ruido en el centro de las ciudades.",
+          "Через двадцять років у центрах міст буде набагато менше шуму.",
+          "де́нтро де бе́йнте а́ньос абра́ му́чо ме́нос руі́до ен ел се́нтро де лас сйуда́дес",
+          "ˈdentɾo ðe ˈβejnte ˈaɲos aˈβɾa ˈmutʃo ˈmenos ˈrwiðo en el ˈθentɾo ðe las θjuˈðaðes"
+        ],
+        [
+          "El sábado saldremos temprano de Málaga y haremos una ruta por la costa.",
+          "У суботу ми виїдемо рано з Малаги й пройдемо маршрут уздовж узбережжя.",
+          "ел са́бадо салдре́мос темпра́но де ма́лаґа і аре́мос у́на ру́та пор ла ко́ста",
+          "el ˈsaβaðo salˈðɾemos temˈpɾano ðe ˈmalaɣa i aˈɾemos ˈuna ˈruta poɾ la ˈkosta"
+        ],
+        [
+          "Con este abono podremos coger el tren y el metro con una sola tarjeta.",
+          "Із цим абонементом ми зможемо користуватися потягом і метро за однією карткою.",
+          "кон е́сте або́но подре́мос кохе́р ел трен і ел ме́тро кон у́на со́ла тархе́та",
+          "kon ˈeste aˈβono poˈðɾemos koˈxeɾ el tɾen i el ˈmetɾo kon ˈuna ˈsola taɾˈxeta"
+        ],
+        [
+          "¿Tendremos coches autónomos en todas las calles en 2040?",
+          "Чи матимемо ми автономні автомобілі на всіх вулицях у 2040 році?",
+          "тендре́мос ко́чес ауто́номос ен то́дас лас ка́льєс ен дос міл куаре́нта",
+          "tenˈdɾemos ˈkotʃes awˈtonomos en ˈtoðas las ˈkaʎes en dos mil kwaˈɾenta"
+        ],
+        [
+          "No te preocupes, pronto sabrás hablar español con mucha soltura.",
+          "Не хвилюйся, скоро ти вмітимеш говорити іспанською дуже вільно.",
+          "но те преоку́пес про́нто сабра́с абла́р еспаньо́л кон му́ча солту́ра",
+          "no te pɾeoˈkupes ˈpɾonto saˈβɾas aˈβlaɾ espaˈɲol kom ˈmutʃa solˈtuɾa"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Реальні умови майбутнього: «Si + Presente, Futuro»",
+      "notes": [
+        "Щоб будувати гнучкі плани на вихідні, подорож чи майбутнє планети, потрібна золота умовна формула: «Si + Presente de Indicativo, Futuro Imperfecto». Наприклад: «Si llueve mañana, iremos al Museo Picasso» («Якщо завтра піде дощ, ми підемо в музей Пікассо»).",
+        "Головний ворог українців у цій конструкції — буквальний переклад! Українською ми кажемо «Якщо завтра ПІДЕ дощ (майбутній!), ми підемо...». В іспанській після умовного «si» майбутній час СУВОРО ЗАБОРОНЕНИЙ — ставимо тільки Presente!",
+        "У другій частині (результаті) після коми, крім Futuro, можна також поставити Imperativo («Si visitas Málaga, prueba los espetos») або Presente для загальної істини («Si ahorras energía, cuidas el planeta»)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Червоне світло для «Si + Futuro»!",
+        "body": "Запам’ятай як табу: ніколи не кажи *«Si lloverá, iremos...» або *«Si tendré tiempo, te llamaré». Правильно завжди з Presente після si: «Si llueve, iremos...», «Si tengo tiempo, te llamaré»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Умова (ЗАВЖДИ Presente)",
+            "Наслідок (Futuro / Imperativo)",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Si llueve mañana,",
+              "iremos al Museo Picasso.",
+              "Якщо завтра піде дощ, ми підемо до музею Пікассо."
+            ],
+            [
+              "Si reservas el billete hoy,",
+              "pagarás mucho menos.",
+              "Якщо забронюєш квиток сьогодні, заплатиш значно менше."
+            ],
+            [
+              "Si usamos energía solar,",
+              "reduciremos la contaminación.",
+              "Якщо використовуватимемо сонячну енергію, зменшимо забруднення."
+            ],
+            [
+              "Si tienes un día libre,",
+              "ven a ver el atardecer al puerto.",
+              "Якщо матимеш вільний день, приходь дивитися захід сонця в порт."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si hace buen tiempo el domingo, iremos a la playa de Nerja.",
+          "Якщо в неділю буде гарна погода, ми поїдемо на пляж Нерхи.",
+          "сі а́се буе́н тйе́мпо ел домі́нґо іре́мос а ла пла́йа де не́рха",
+          "si ˈaθe βwen ˈtjempo el doˈmiŋɡo iˈɾemos a la ˈplaʝa ðe ˈneɾxa"
+        ],
+        [
+          "Si cogemos el tren de las nueve, llegaremos a Madrid antes de comer.",
+          "Якщо сядемо на дев’ятигодинний потяг, приїдемо до Мадрида до обіду.",
+          "сі кохе́мос ел трен де лас нуе́бе льєґаре́мос а мадрі́д а́нтес де коме́р",
+          "si koˈxemos el tɾen de las ˈnweβe ʎeɣaˈɾemos a maˈðɾið ˈantes ðe koˈmeɾ"
+        ],
+        [
+          "Si las ciudades crean más zonas peatonales, el aire será más limpio.",
+          "Якщо міста створять більше пішохідних зон, повітря стане чистішим.",
+          "сі лас сйуда́дес кре́ан мас со́нас пеатона́лес ел а́йре сера́ мас лі́мпйо",
+          "si las θjuˈðaðes ˈkɾean mas ˈθonas peatonaˈles el ˈajɾe seˈɾa mas ˈlimpjo"
+        ],
+        [
+          "Si no encuentro el cargador, tendré que comprar otro en la estación.",
+          "Якщо я не знайду зарядку, мені доведеться купити іншу на вокзалі.",
+          "сі но енкуе́нтро ел карґадо́р тендре́ ке компра́р о́тро ен ла естасйо́н",
+          "si no eŋˈkwentɾo el kaɾɣaˈðoɾ tenˈdɾe ke komˈpɾaɾ ˈotɾo en la estaˈθjon"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Шкала впевненості: «seguro que», «seguramente» і «supongo que»",
+      "notes": [
+        "Не всі прогнози однаково певні! Щоб не звучати як оракул, який безапеляційно пророкує майбутнє, іспанці додають маркери впевненості — вони миттєво роблять мовлення дорослим і переконливим.",
+        "Стережися підступного «фальшивого друга»: «seguro que» справді означає 100 % впевненість («точно, безперечно»), а от «seguramente» означає приблизно 70–80 % («найімовірніше, мабуть»)! А «supongo que» («припускаю, що...») чудово працює для обережних гіпотез."
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Місто майбутнього: швидкісний електропотяг, зелені бульвари, сонячні панелі та чистий транспорт",
+        "altText": "Сучасний швидкісний потяг у зеленому сонячному місті майбутнього"
+      },
+      "callout": {
+        "tone": "tip",
+        "title": "«Seguro que» (100 %) vs «Seguramente» (75 %)",
+        "body": "Це улюблена тонкість іспанської: «Seguro que vendrá» = «Він ТОЧНО прийде». «Seguramente vendrá» = «Він, МАБУТЬ / НАЙІМОВІРНІШЕ, прийде». А для «можливо» (50/50) чудово працює «a lo mejor + Presente / Futuro»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Рівень упевненості",
+            "Іспанський маркер",
+            "Переклад і приклад"
+          ],
+          "rows": [
+            [
+              "100 % упевненість",
+              "seguro que / estoy seguro/a de que + Futuro",
+              "точно: Seguro que el viaje será inolvidable."
+            ],
+            [
+              "75–80 % імовірність",
+              "seguramente / probablemente / creo que + Futuro",
+              "мабуть / імовірно: Seguramente habrá más trenes."
+            ],
+            [
+              "50–60 % припущення",
+              "supongo que / me imagino que + Futuro",
+              "припускаю: Supongo que trabajaremos desde casa."
+            ],
+            [
+              "~40 % можливість",
+              "a lo mejor + Presente / Futuro",
+              "можливо: A lo mejor viajaremos sin maletas grandes."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Seguro que en 2040 casi todos los autobuses serán eléctricos.",
+          "У 2040 році точно майже всі автобуси будуть електричними.",
+          "сеґу́ро ке ен дос міл куаре́нта ка́сі то́дос лос аутобу́сес сера́н еле́ктрікос",
+          "seˈɣuɾo ke en dos mil kwaˈɾenta ˈkasi ˈtoðos los awtoˈβuses seˈɾan eˈlektɾikos"
+        ],
+        [
+          "Seguramente la gente viajará más en tren que en avión dentro de Europa.",
+          "Найімовірніше, люди подорожуватимуть Європою більше потягом, ніж літаком.",
+          "сеґураме́нте ла хе́нте бйахара́ мас ен трен ке ен абйо́н де́нтро де еуро́па",
+          "seɣuɾaˈmente la ˈxente βjaxaˈɾa mas en tɾen ke en aˈβjon ˈdentɾo ðe ewˈɾopa"
+        ],
+        [
+          "Supongo que en el futuro no necesitaremos billetes de papel.",
+          "Припускаю, що в майбутньому нам не знадобляться паперові квитки.",
+          "супо́нґо ке ен ел футу́ро но несесітаре́мос більє́тес де папе́л",
+          "suˈpoŋɡo ke en el fuˈtuɾo no neθesitaˈɾemos βiˈʎetes ðe paˈpel"
+        ],
+        [
+          "Estoy segura de que pronto podremos recargar el móvil en un minuto.",
+          "Я впевнена, що скоро ми зможемо заряджати телефон за одну хвилину.",
+          "есто́й сеґу́ра де ке про́нто подре́мос рекарґа́р ел мо́біл ен ун міну́то",
+          "esˈtoj seˈɣuɾa ðe ke ˈpɾonto poˈðɾemos rekaɾˈɣaɾ el ˈmoβil en um miˈnuto"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Міста й подорожі майбутнього: лексика прогнозів",
+      "notes": [
+        "Щоб твої прогнози про 2040 рік не обмежувалися фразою «усе буде добре», озбройся сучасною лексикою урбаністики, технологій та екології: el tren de alta velocidad (швидкісний потяг), la zona peatonal (пішохідна зона), la energía solar (сонячна енергія), el teletrabajo (віддалена робота).",
+        "Для позначення відстані в майбутньому вживай «dentro de + час»: «dentro de diez años» (через десять років), «dentro de una semana» (через тиждень), «el año que viene» (наступного року)."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Малага — «Іспанська Кремнієва долина»",
+        "body": "Сонячна Малага на узбережжі Коста-дель-Соль за останнє десятиліття стала одним із головних технологічних хабів Європи (Málaga TechPark): тут поєднуються пішохідний історичний центр, швидкісні потяги AVE, сонячна енергетика та сотні міжнародних ІТ-команд."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Тема прогнозу",
+            "Ключова лексика іспанською",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Транспорт",
+              "el tren de alta velocidad, el coche autónomo, el carril bici",
+              "швидкісний потяг, автономне авто, велодоріжка"
+            ],
+            [
+              "Місто й екологія",
+              "la zona peatonal, la energía solar, reducir la contaminación",
+              "пішохідна зона, сонячна енергія, зменшити забруднення"
+            ],
+            [
+              "Робота й дім",
+              "el teletrabajo, el edificio inteligente, la inteligencia artificial",
+              "віддалена робота, розумний будинок, штучний інтелект"
+            ],
+            [
+              "Часові маркери",
+              "mañana, el año que viene, dentro de veinte años, en el futuro",
+              "завтра, наступного року, через 20 років, у майбутньому"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Dentro de diez años habrá más carriles bici y menos coches en el centro.",
+          "Через десять років у центрі буде більше велодоріжок і менше машин.",
+          "де́нтро де дйес а́ньос абра́ мас каррі́лес бі́сі і ме́нос ко́чес ен ел се́нтро",
+          "ˈdentɾo ðe ˈdjeθ ˈaɲos aˈβɾa mas kaˈriles ˈβiθi i ˈmenos ˈkotʃes en el ˈθentɾo"
+        ],
+        [
+          "Los edificios inteligentes aprovecharán la energía solar todo el año.",
+          "Розумні будинки використовуватимуть сонячну енергію цілий рік.",
+          "лос едіфі́сйос інтеліхе́нтес апробечара́н ла енерхі́а сола́р то́до ел а́ньо",
+          "los eðiˈfiθjos inteliˈxentes apɾoβetʃaˈɾan la eneɾˈxia soˈlaɾ ˈtoðo el ˈaɲo"
+        ],
+        [
+          "Con el teletrabajo mucha gente vivirá en ciudades medianas cerca del mar.",
+          "Завдяки віддаленій роботі багато людей житимуть у середніх містах біля моря.",
+          "кон ел телетраба́хо му́ча хе́нте бібіра́ ен сйуда́дес медйа́нас се́рка дел мар",
+          "kon el teletɾaˈβaxo ˈmutʃa ˈxente βiβiˈɾa en θjuˈðaðes meˈðjanas ˈθeɾka ðel maɾ"
+        ],
+        [
+          "El año que viene inaugurarán una nueva línea de tren entre la costa y la montaña.",
+          "Наступного року відкриють нову лінію потяга між узбережжям і горами.",
+          "ел а́ньо ке бйе́не інауґурара́н у́на нуе́ба лі́неа де трен е́нтре ла ко́ста і ла монта́нья",
+          "el ˈaɲo ke ˈβjene inawɣuɾaˈɾan ˈuna ˈnweβa ˈlinea ðe tɾen ˈentɾe la ˈkosta i la monˈtaɲa"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Кава в порту Малаги — яким буде світ у 2045 році?",
+      "notes": [
+        "Послухай розмову Карлоса й Оксани на сонячній набережній Muelle Uno в Малазі. Зверни увагу на Futuro Imperfecto (правильне й неправильне), реальні умови «si + Presente, Futuro» та шкалу впевненості."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Muelle Uno та швидкісні потяги AVE",
+        "body": "Набережна Muelle Uno в порту Малаги — улюблене місце вечірніх прогулянок із видом на фортецю Алькасаба. А з головного вокзалу María Zambrano швидкісний потяг AVE домчить до Мадрида менш ніж за 3 години!"
+      },
+      "dialogue": [
+        {
+          "speaker": "Oksana",
+          "target": "Mira qué vistas, Carlos. ¿Cómo crees que será Málaga dentro de veinte años?",
+          "translation": "Поглянь, який краєвид, Карлосе. Як думаєш, якою буде Малага через двадцять років?",
+          "note": "será (Futuro від ser) + dentro de veinte años (через 20 років)"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Seguro que habrá muchas más zonas peatonales y casi no veremos coches de gasolina por el centro.",
+          "translation": "Точно буде набагато більше пішохідних зон, і ми майже не бачитимемо бензинових авто в центрі.",
+          "note": "Seguro que (100 %) + habrá (однина навіть із множиною!)"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "Ojalá. Y seguramente los trenes de alta velocidad conectarán toda la costa sin contaminación.",
+          "translation": "Дай боже. І, найімовірніше, швидкісні потяги з’єднають усе узбережжя без забруднення.",
+          "note": "Ojalá = «хоч би / дай боже»; seguramente = найімовірніше"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Sí, y supongo que casi todos los tejados tendrán paneles solares. Aquí sol no nos faltará nunca.",
+          "translation": "Так, і припускаю, що майже всі дахи матимуть сонячні панелі. Сонця нам тут ніколи не бракуватиме.",
+          "note": "supongo que + tendrán (неправильна основа tendr-)"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "¿Y cómo cambiaremos nuestra forma de trabajar? ¿Todo el mundo hará teletrabajo?",
+          "translation": "А як ми змінимо наш спосіб працювати? Усі працюватимуть віддалено?",
+          "note": "hará = неправильний Futuro від hacer"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "No sé, probablemente tendremos semanas de cuatro días y podremos viajar mucho más.",
+          "translation": "Не знаю, імовірно, ми матимемо чотириденний робочий тиждень і зможемо подорожувати значно більше.",
+          "note": "tendremos / podremos = базові неправильні основи Futuro"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "¡Qué planazo! Hablando de viajar: ¿qué haremos mañana si llueve?",
+          "translation": "Оце крутий план! До речі про подорожі: що ми робитимемо завтра, якщо піде дощ?",
+          "note": "¡Qué planazo! = «Оце суперплан!»; si llueve (Presente, не Futuro!)"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Si llueve, iremos al Museo Picasso y luego comeremos algo rico en el centro. Pero si hace sol, saldremos temprano hacia Nerja.",
+          "translation": "Якщо піде дощ, підемо в музей Пікассо, а потім смачно пообідаємо в центрі. Але якщо буде сонячно, виїдемо рано в бік Нерхи.",
+          "note": "ідеальна пара реальних умов: Si + Presente, Futuro (saldremos)"
+        },
+        {
+          "speaker": "Oksana",
+          "target": "Trato hecho. Seguro que lo pasaremos genial haga el tiempo que haga.",
+          "translation": "Домовилися. Ми точно чудово проведемо час за будь-якої погоди.",
+          "note": "Trato hecho = «Домовилися / По руках»; pasarlo genial = чудово провести час"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "viajaré",
+      "viviremos",
+      "tendré",
+      "haré",
+      "podré",
+      "saldré",
+      "habrá",
+      "vendrá",
+      "dirá",
+      "si llueve",
+      "seguro que",
+      "seguramente",
+      "supongo que",
+      "dentro de",
+      "la zona peatonal",
+      "el tren de alta velocidad"
+    ],
+    "gaps": [
+      {
+        "prompt": "En 2040 ___ más parques y menos ruido en el centro. (haber — безособове Futuro)",
+        "solution": "habrá"
+      },
+      {
+        "prompt": "Mañana nosotros ___ temprano hacia la costa. (salir — Futuro, nosotros)",
+        "solution": "saldremos"
+      },
+      {
+        "prompt": "Si ___ mañana, iremos al museo en vez de a la playa. (llover — Presente після si!)",
+        "solution": "llueve"
+      },
+      {
+        "prompt": "Con el nuevo tren ___ llegar a Madrid en dos horas. (poder — Futuro, nosotros)",
+        "solution": "podremos"
+      },
+      {
+        "prompt": "¿Qué ___ tú el próximo fin de semana? (hacer — Futuro, tú)",
+        "solution": "harás"
+      },
+      {
+        "prompt": "___ que dentro de diez años casi todos los taxis serán eléctricos. (100 % впевненість)",
+        "solution": "Seguro"
+      },
+      {
+        "prompt": "En el futuro las casas ___ paneles solares en el tejado. (tener — Futuro, ellas)",
+        "solution": "tendrán"
+      },
+      {
+        "prompt": "___ que en el futuro trabajaremos cuatro días a la semana. (припускаю, yo)",
+        "solution": "Supongo"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Наступного року я поїду до Малаги на швидкісному потязі.",
+        "solution": "El próximo año iré a Málaga en tren de alta velocidad."
+      },
+      {
+        "prompt": "Якщо завтра піде дощ, ми підемо до музею.",
+        "solution": "Si llueve mañana, iremos al museo."
+      },
+      {
+        "prompt": "Через двадцять років у центрі буде більше пішохідних зон.",
+        "solution": "Dentro de veinte años habrá más zonas peatonales en el centro."
+      },
+      {
+        "prompt": "Я точно зроблю цю подорож із друзями.",
+        "solution": "Seguro que haré este viaje con mis amigos."
+      },
+      {
+        "prompt": "У суботу ми виїдемо рано й зможемо побачити море.",
+        "solution": "El sábado saldremos temprano y podremos ver el mar."
+      },
+      {
+        "prompt": "Найімовірніше, люди більше працюватимуть віддалено.",
+        "solution": "Seguramente la gente hará más teletrabajo."
+      },
+      {
+        "prompt": "Якщо ти забронюєш сьогодні, ти матимеш гарну знижку.",
+        "solution": "Si reservas hoy, tendrás un buen descuento."
+      },
+      {
+        "prompt": "Припускаю, що в майбутньому ми житимемо в розумних будинках.",
+        "solution": "Supongo que en el futuro viviremos en edificios inteligentes."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Шпаргалка A2: Futuro Imperfecto, умови та прогнози",
+      "items": [
+        {
+          "term": "Інфінітив + -é, -ás, -á, -emos, -éis, -án",
+          "meaning": "однакові закінчення Futuro для всіх груп (-AR, -ER, -IR)"
+        },
+        {
+          "term": "tener → tendré / tendr-",
+          "meaning": "матиму (додається -d-)"
+        },
+        {
+          "term": "salir → saldré / saldr-",
+          "meaning": "вийду, виїду (додається -d-)"
+        },
+        {
+          "term": "venir → vendré; poner → pondré",
+          "meaning": "прийду / покладу (додається -d-)"
+        },
+        {
+          "term": "poder → podré; saber → sabré",
+          "meaning": "зможу / дізнаюся-знатиму (випадає -e-)"
+        },
+        {
+          "term": "hacer → haré; decir → diré",
+          "meaning": "зроблю / скажу (короткі основи)"
+        },
+        {
+          "term": "habrá (ніколи *habrán!)",
+          "meaning": "буде / будуть (безособове майбутнє від hay)"
+        },
+        {
+          "term": "Si + Presente, Futuro",
+          "meaning": "реальна умова майбутнього (після si НІКОЛИ не ставимо Futuro!)"
+        },
+        {
+          "term": "seguro que + Futuro",
+          "meaning": "точно, 100 % впевненість"
+        },
+        {
+          "term": "seguramente / probablemente + Futuro",
+          "meaning": "найімовірніше / мабуть (75–80 %)"
+        },
+        {
+          "term": "supongo que + Futuro",
+          "meaning": "припускаю, що... (50–60 %)"
+        },
+        {
+          "term": "dentro de + час",
+          "meaning": "через (dentro de diez años — через 10 років)"
+        }
+      ]
+    },
+    {
+      "title": "Міста й подорожі майбутнього",
+      "items": [
+        {
+          "term": "el tren de alta velocidad",
+          "meaning": "швидкісний потяг (наприклад, AVE в Іспанії)"
+        },
+        {
+          "term": "la zona peatonal / el carril bici",
+          "meaning": "пішохідна зона / велосипедна доріжка"
+        },
+        {
+          "term": "la energía solar",
+          "meaning": "сонячна енергія"
+        },
+        {
+          "term": "el coche autónomo",
+          "meaning": "автономний автомобіль"
+        },
+        {
+          "term": "el teletrabajo",
+          "meaning": "віддалена робота"
+        },
+        {
+          "term": "reducir la contaminación",
+          "meaning": "зменшувати забруднення довкілля"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери граматично ПРАВИЛЬНЕ речення для «Якщо завтра піде дощ, ми підемо в музей»:",
+      "options": [
+        "Si lloverá mañana, iremos al museo.",
+        "Si llueve mañana, iremos al museo.",
+        "Si llueva mañana, iremos al museo.",
+        "Si llovía mañana, iremos al museo."
+      ],
+      "answer": 1,
+      "why": "У реальних умовах майбутнього після умовного si ЗАВЖДИ ставимо Presente (llueve), а в другій частині — Futuro (iremos)."
+    },
+    {
+      "prompt": "Як сказати «Через двадцять років у центрі буде більше зелених зон»?",
+      "options": [
+        "Dentro de veinte años habrán más zonas verdes en el centro.",
+        "Dentro de veinte años hay más zonas verdes en el centro.",
+        "Dentro de veinte años habrá más zonas verdes en el centro.",
+        "Dentro de veinte años haberá más zonas verdes en el centro."
+      ],
+      "answer": 2,
+      "why": "Майбутній час від безособового hay — це завжди незмінна форма однини habrá, навіть перед множиною."
+    },
+    {
+      "prompt": "Яка форма дієслова «hacer» у Futuro Imperfecto для nosotros?",
+      "options": [
+        "haremos",
+        "haceremos",
+        "hagaremos",
+        "harémos"
+      ],
+      "answer": 0,
+      "why": "Hacer має коротку основу har-, а закінчення nosotros (-emos) пишеться без графічного наголосу: haremos."
+    },
+    {
+      "prompt": "Що насправді означає іспанське речення «Seguramente iremos en tren»?",
+      "options": [
+        "Ми гарантовано на 100 % поїдемо потягом.",
+        "Ми точно НЕ поїдемо потягом.",
+        "Ми вже поїхали потягом учора.",
+        "Найімовірніше (мабуть), ми поїдемо потягом."
+      ],
+      "answer": 3,
+      "why": "«Seguramente» — фальшивий друг перекладача: воно означає «найімовірніше / мабуть» (~75 %), тоді як 100 % — це «seguro que»."
+    },
+    {
+      "prompt": "Обери рядок, де ВСІ форми yo в Futuro Imperfecto утворені правильно:",
+      "options": [
+        "teneré, poderé, saliré",
+        "tendré, podré, saldré",
+        "tenré, podrí, salré",
+        "tendre, podre, saldre"
+      ],
+      "answer": 1,
+      "why": "Правильні основи та наголоси на закінченні -é: tendré (tener), podré (poder), saldré (salir)."
+    },
+    {
+      "prompt": "Де ПРАВИЛЬНО поставлено графічні наголоси у відмінюванні «viajar» у Futuro?",
+      "options": [
+        "viajaré, viajarás, viajará, viajaremos, viajaréis, viajarán",
+        "viajare, viajaras, viajara, viajarémos, viajareis, viajaran",
+        "viajaré, viajarás, viajará, viajarémos, viajaréis, viajarán",
+        "viajáre, viajáras, viajára, viajáremos, viajáreis, viajáran"
+      ],
+      "answer": 0,
+      "why": "У Futuro Imperfecto графічний наголос стоїть на закінченні в усіх особах, ОКРІМ nosotros (viajaremos)."
+    },
+    {
+      "prompt": "Доповни прогноз: «Con el teletrabajo ___ vivir más cerca de la naturaleza» (poder, nosotros):",
+      "options": [
+        "poderemos",
+        "puedremos",
+        "podremos",
+        "pudremos"
+      ],
+      "answer": 2,
+      "why": "У дієслові poder у Futuro випадає голосна e, утворюючи основу podr- → podremos."
+    },
+    {
+      "prompt": "Як перекласти «через п’ять років» у прогнозах майбутнього?",
+      "options": [
+        "hace cinco años",
+        "en cinco años pasados",
+        "antes de cinco años",
+        "dentro de cinco años"
+      ],
+      "answer": 3,
+      "why": "Відрізок часу вперед від теперішнього моменту («через...») передає конструкція dentro de + час."
+    },
+    {
+      "prompt": "Який маркер найкраще підходить для обережного припущення «Припускаю, що квитки стануть цифрові»?",
+      "options": [
+        "Seguro que los billetes serán digitales.",
+        "Supongo que los billetes serán digitales.",
+        "Antes los billetes eran digitales.",
+        "Si los billetes serán digitales."
+      ],
+      "answer": 1,
+      "why": "«Supongo que + Futuro» виражає м’яке припущення (~50–60 %), а не категоричну впевненість."
+    }
+  ],
+  "mission": {
+    "title": "Лист у капсулу часу: наше місто у 2045 році",
+    "prompt": "Напиши оптимістичний і реалістичний прогноз (7–9 речень) про те, яким буде твоє улюблене місто та подорожі через 20 років. Розкажи про транспорт, екологію, роботу й вільний час та додай щонайменше дві умови, від яких залежить це майбутнє.",
+    "criteria": [
+      "Вжито щонайменше 5 дієслів у Futuro Imperfecto, зокрема мінімум 3 неправильні основи (наприклад, habrá, tendremos, podremos, haremos, saldremos)",
+      "Побудовано щонайменше 2 реальні умовні речення за формулою «Si + Presente, Futuro» без помилкового Futuro після si",
+      "Використано мінімум 2 різні маркери впевненості (seguro que, seguramente, supongo que або probablemente) та лексику міст майбутнього"
+    ]
+  }
+}

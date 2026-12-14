@@ -41,6 +41,7 @@ public static class DependencyInjection
         services.AddScoped<RevokeScopedRoleCommandHandler>();
         services.AddScoped<GetOrCreateProfileCommandHandler>();
         services.AddScoped<UpdateProfileCommandHandler>();
+        services.AddScoped<UpdateUiLocaleCommandHandler>();
         services.AddScoped<GetOrCreatePreferenceCommandHandler>();
         services.AddScoped<UpdatePreferenceCommandHandler>();
         services.AddScoped<RegisterPushSubscriptionCommandHandler>();

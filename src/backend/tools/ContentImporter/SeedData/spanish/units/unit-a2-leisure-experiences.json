@@ -1,0 +1,720 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 26,
+  "xpReward": 80,
+  "objectives": [
+    "Орієнтуватися в культурній афіші Барселони: кіно (VOSE), виставки, концерти, театр і тапас-тури",
+    "Точно вживати часові прислівники ya (уже) та todavía no (ще ні) для обговорення планів і досвіду",
+    "Виражати живі емоції й оцінювати враження (me encantó, me pareció fascinante, me aburrió un poco, me gustaría)",
+    "Робити перший практичний перехід від Pretérito Perfecto (досвід взагалі) до Indefinido (конкретний раз)",
+    "Оцінювати акторів, музикантів і персонажів через caer bien/mal та планувати культурний вечір із друзями"
+  ],
+  "blocks": [
+    {
+      "kind": "vocabulary",
+      "title": "Афіша Барселони (Guía del ocio): куди піти сьогодні ввечері?",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Вечірня Барселона кипить життям: музика просто неба, афіші кінотеатрів і затишні бари.",
+        "altText": "Жвава вечірня площа іспанського міста з вогнями та людьми на відпочинку"
+      },
+      "notes": [
+        "Барселона — справжня столиця культурного дозвілля (el ocio). Щоб не загубитися в десятках подій, дивись «la cartelera» (афішу кіно й театрів) та «la agenda cultural» (міський календар подій).",
+        "Якщо йдеш у кіно в Іспанії, зверни увагу на абревіатуру «VOSE» — Versión Original Subtitulada en Español (фільм мовою оригіналу з іспанськими субтитрами). Без цієї позначки закордонні фільми зазвичай ідуть у дубляжі (doblada al español).",
+        "Для купівлі квитків іспанці кажуть не лише «comprar», а й дуже природне «sacar las entradas» (взяти/дістати квитки). А крім кіно й виставок (exposiciones), у Барселоні обожнюють «una ruta de tapas» (гастрономічний маршрут барами) та «conciertos en directo» (живі концерти)."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Безкоштовні музеї Барселони по неділях",
+        "body": "Чимало культових музеїв Барселони (наприклад, Музей Пікассо, MNAC або Музей історії міста MUHBA) відкривають безкоштовний вхід (entrada gratuita) у першу неділю місяця або в неділю після 15:00 — але квитки онлайн краще бронювати заздалегідь!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Українською",
+            "Корисне дієслово"
+          ],
+          "rows": [
+            [
+              "la cartelera / el estreno",
+              "афіша / прем’єра",
+              "mirar la cartelera, ver un estreno"
+            ],
+            [
+              "película en VOSE / doblada",
+              "фільм в оригіналі з субтитрами / у дубляжі",
+              "echar una película (показувати фільм)"
+            ],
+            [
+              "la exposición de fotografía / arte",
+              "виставка фотографії / мистецтва",
+              "visitar / ir a una exposición"
+            ],
+            [
+              "la obra de teatro / el musical",
+              "театральна вистава / мюзикл",
+              "ver una obra de teatro"
+            ],
+            [
+              "un concierto en directo / acústico",
+              "живий / акустичний концерт",
+              "sacar las entradas (взяти квитки)"
+            ],
+            [
+              "una ruta de tapas / un mercadillo",
+              "тапас-тур / вінтажний чи вуличний маркет",
+              "hacer una ruta de tapas"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has visto la cartelera? Esta semana echan una comedia española en el cine Verdi.",
+          "Ти бачив афішу? Цього тижня в кінотеатрі Verdi показують іспанську комедію.",
+          "ас бі́сто ла картеле́ра е́ста сема́на е́чан у́на коме́дйа еспаньо́ла ен ел сі́не бе́рді",
+          "az ˈβisto la kaɾteˈleɾa ˈesta seˈmana ˈetʃan ˈuna koˈmeðja espaˈɲola en el ˈθine ˈβeɾði"
+        ],
+        [
+          "Prefiero ver las películas en VOSE para escuchar las voces originales.",
+          "Я волію дивитися фільми в оригіналі з іспанськими субтитрами, щоб чути оригінальні голоси.",
+          "префйе́ро бер лас пелі́кулас ен бо́се па́ра ескуча́р лас бо́сес оріхіна́лес",
+          "pɾeˈfjeɾo βeɾ las peˈlikulas em ˈbose ˈpaɾa eskuˈtʃaɾ laz ˈβoθes oɾixiˈnales"
+        ],
+        [
+          "Hay una exposición de fotografía increíble en el CCCB con entrada gratuita.",
+          "У центрі CCCB проходить неймовірна фотовиставка з безкоштовним входом.",
+          "ай у́на експосісйо́н де фотоґрафі́а інкреі́бле ен ел се-се-се-бе́ кон ентра́да ґратуі́та",
+          "aj ˈuna eksposiˈθjon de fotoɣɾaˈfia iŋkɾeˈiβle en el θeθeθeˈβe kon enˈtɾaða ɣɾaˈtwita"
+        ],
+        [
+          "¿Sacamos las entradas para el concierto en directo antes de que se agoten?",
+          "Візьмемо квитки на живий концерт, поки вони не закінчилися?",
+          "сака́мос лас ентра́дас па́ра ел консйе́рто ен діре́кто а́нтес де ке се аґо́тен",
+          "saˈkamos las enˈtɾaðas ˈpaɾa el konˈθjeɾto en diˈɾekto ˈantes ðe ke se aˈɣoten"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Культурний чекліст: «ya» vs «todavía no» та «alguna vez»",
+      "notes": [
+        "Коли друзі обговорюють, що ти вже встиг побачити в Барселоні, а що ще попереду, в гру вступає дует «ya» (уже) та «todavía no» (ще ні — або синонім «aún no»). Вони найчастіше працюють у парі з Pretérito Perfecto (he/has/ha/hemos + дієприкметник на -ado/-ido).",
+        "Увага до порядку слів! «Ya» і «todavía no» ставляться ПЕРЕД дієсловом («Ya he visitado la Sagrada Familia», «Todavía no he probado la escalivada»). Якщо відповідаєш коротко, вистачає лаконічного «Sí, ya» або «Todavía no».",
+        "А щоб запитати про життєвий досвід взагалі («Ти коли-небудь був/бачив/пробував...?»), використовуй «¿Has + дієприкметник + alguna vez...?». Заперечна відповідь — «No, nunca he...» (Ні, я ніколи не...)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не став «no» після «ya» у значенні «ще ні»!",
+        "body": "В іспанській «Ya no voy al cine» означає «Я ВЖЕ НЕ ходжу в кіно» (дія припинилася!). А «Я ще не був у кіно» (дія ще попереду) — це виключно «Todavía no he ido al cine»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Питання",
+            "Ствердна відповідь",
+            "Заперечна відповідь",
+            "Значення"
+          ],
+          "rows": [
+            [
+              "¿Ya has visto esa peli?",
+              "Sí, ya la he visto.",
+              "No, todavía no la he visto.",
+              "Вже бачив? — Так, уже / Ще ні."
+            ],
+            [
+              "¿Ya habéis sacado las entradas?",
+              "Sí, ya las hemos sacado.",
+              "Aún no, las sacamos hoy.",
+              "Вже взяли квитки? — Ще ні."
+            ],
+            [
+              "¿Has ido alguna vez a un tablao?",
+              "Sí, he ido dos veces.",
+              "No, no he ido nunca.",
+              "Коли-небудь був? — Ніколи не був."
+            ],
+            [
+              "Обережно: ya no",
+              "Ya no veo tanta tele.",
+              "—",
+              "Я вже НЕ дивлюся (перестав)"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Ya has visitado el Museo Picasso? — Todavía no, quiero ir este domingo.",
+          "Ти вже відвідав Музей Пікассо? — Ще ні, хочу піти цієї неділі.",
+          "йа ас бісіта́до ел мусе́о піка́ссо — тодабі́а но кйе́ро ір е́сте домі́нґо",
+          "ʝa az βisiˈtaðo el muˈseo piˈkaso toðaˈβia no ˈkjeɾo iɾ ˈeste ðoˈmiŋɡo"
+        ],
+        [
+          "¿Has visto alguna vez una película de Almodóvar en versión original?",
+          "Ти коли-небудь бачив фільм Альмодовара в оригіналі?",
+          "ас бі́сто алґу́на бес у́на пелі́кула де алмодо́бар ен берсйо́н оріхіна́л",
+          "az ˈβisto alˈɣuna βeθ ˈuna peˈlikula ðe almoˈðoβaɾ em beɾˈsjon oɾixiˈnal"
+        ],
+        [
+          "Sí, ya he visto tres y todas me han encantado.",
+          "Так, я вже бачив три, і всі мені страшенно сподобалися.",
+          "сі йа е бі́сто трес і то́дас ме ан енканта́до",
+          "si ʝa e ˈβisto tɾes i ˈtoðaz me an eŋkanˈtaðo"
+        ],
+        [
+          "Antes iba mucho al teatro, pero ya no tengo tanto tiempo libre.",
+          "Раніше я часто ходив у театр, але тепер уже не маю стільки вільного часу.",
+          "а́нтес і́ба му́чо ал теа́тро пе́ро йа но те́нґо та́нто тйе́мпо лі́бре",
+          "ˈantes ˈiβa ˈmutʃo al teˈatɾo ˈpeɾo ʝa no ˈteŋɡo ˈtanto ˈtjempo ˈliβɾe"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Практичний місток: Perfecto (досвід) → Indefinido (конкретний раз)",
+      "notes": [
+        "Ось секрет, який миттєво піднімає твою іспанську на справжній рівень A2! У живій розмові про подорожі й дозвілля два минулі часи працюють як естафета: спочатку ми запитуємо про сам факт досвіду (без конкретної дати) у Pretérito Perfecto: «¿Has estado alguna vez en el Parque Güell?».",
+        "А щойно співрозмовник уточнює, КОЛИ саме це було (минулого літа, у суботу, у 2023 році, вчора ввечері) і які в нього залишилися враження від того конкретного разу — ми плавно перемикаємо передачу на Pretérito Indefinido: «Sí, fui el verano pasado y me encantó»!",
+        "Поглянь на цей елегантний ритм: Perfecto відкриває тему («Ти бував...? Ти бачив...?»), а Indefinido розгортає історію з деталями й емоціями («Так, ходив минулої п’ятниці, було супер!»)."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золоте правило перемикання",
+        "body": "Загальний життєвий досвід або незавершений період (hoy, esta semana, alguna vez, todavía no) → Pretérito Perfecto (he visto, he ido). Конкретний завершений момент у минулому (ayer, el sábado pasado, en 2024) → Pretérito Indefinido (vi, fui, me gustó)."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Етап розмови",
+            "Час",
+            "Типова фраза",
+            "Чому саме цей час?"
+          ],
+          "rows": [
+            [
+              "1. Питаємо про досвід",
+              "Pretérito Perfecto",
+              "¿Has estado alguna vez en el Palau de la Música?",
+              "Цікавить факт у житті, без дати"
+            ],
+            [
+              "2. Називаємо конкретний раз",
+              "Pretérito Indefinido",
+              "Sí, fui en octubre con unos amigos.",
+              "Чітка завершена дата (en octubre)"
+            ],
+            [
+              "3. Ділимося враженням",
+              "Pretérito Indefinido",
+              "Me pareció espectacular y me encantó el sonido.",
+              "Оцінка завершеної події в минулому"
+            ],
+            [
+              "4. Говоримо про сьогодні",
+              "Pretérito Perfecto",
+              "Esta semana he descubierto un bar de tapas genial.",
+              "«Цей тиждень» ще триває!"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has probado alguna vez las bombas de la Barceloneta? — Sí, las probé ayer y estaban buenísimas.",
+          "Ти коли-небудь куштував «бомби» з Барселонети? — Так, я спробував їх учора, і вони були надзвичайно смачні.",
+          "ас проба́до алґу́на бес лас бо́мбас де ла барселоне́та — сі лас пробе́ ає́р і еста́бан буені́сімас",
+          "as pɾoˈβaðo alˈɣuna βeθ laz ˈβombaz ðe la βaɾθeloˈneta si las pɾoˈβe aˈʝeɾ i esˈtaβam bweˈnisimas"
+        ],
+        [
+          "¿Has visto la nueva exposición de Dalí? — Sí, fui el sábado pasado con mi hermana.",
+          "Ти бачив нову виставку Далі? — Так, я ходив минулої суботи зі своєю сестрою.",
+          "ас бі́сто ла нуе́ба експосісйо́н де далі́ — сі фуі́ ел са́бадо паса́до кон мі ерма́на",
+          "az ˈβisto la ˈnweβa eksposiˈθjon de ðaˈli si ˈfwi el ˈsaβaðo paˈsaðo kom mi eɾˈmana"
+        ],
+        [
+          "¿Habéis ido alguna vez a un concierto en el Palau Sant Jordi? — Sí, estuvimos en junio.",
+          "Ви коли-небудь ходили на концерт у Палау Сант Жорді? — Так, ми були там у червні.",
+          "абе́йс і́до алґу́на бес а ун консйе́рто ен ел пала́у сант жо́рді — сі естубі́мос ен ху́нйо",
+          "aˈβejs ˈiðo alˈɣuna βeθ a uŋ konˈθjeɾto en el paˈlaw sant ˈxoɾði si estuˈβimos eŋ ˈxunjo"
+        ],
+        [
+          "Todavía no he hecho una ruta de tapas por El Born, pero me gustaría mucho.",
+          "Я ще не робив тапас-тур кварталом Ель Борн, але дуже хотів би.",
+          "тодабі́а но е е́чо у́на ру́та де та́пас пор ел борн пе́ро ме ґустарі́а му́чо",
+          "toðaˈβia no e ˈetʃo ˈuna ˈruta ðe ˈtapas poɾ el βoɾn ˈpeɾo me ɣustaˈɾia ˈmutʃo"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Оцінка вражень: від «¡Me encantó!» до «Fue un rollo»",
+      "notes": [
+        "Виходячи з кінотеатру чи концерту, не обмежуйся нудним «fue bien»! В іспанській є ціла палітра соковитих реакцій в Indefinido: «¡Me encantó!» (Я в захваті!), «Me gustó muchísimo» (Мені страшенно сподобалося), «Me pareció fascinante / emocionante / original» (Мені здалося захопливим / зворушливим / оригінальним).",
+        "А якщо фільм виявився так собі, скажи це зі смаком: «Me aburrió un poco» (Мене трохи занудило / було нуднувато), «Me pareció un poco largo / lento» (Здався затягнутим / повільним), або суперрозмовне «¡Fue un rollo!» (Це була повна нудьга!).",
+        "Пам’ятаєш дієслово «caer bien / mal»? Воно ідеально підходить не лише для сусідів, а й для акторів, співаків і кіногероїв! «El protagonista me cayó genial» (Головний герой мені страшенно сподобався як персонаж), «La actriz principal me cae superbién»."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Однина vs множина в оцінках минулого!",
+        "body": "Так само як у теперішньому часі, дієслова gustar, encantar, parecer, aburrir і caer узгоджуються з об’єктом оцінки: «La película me encantó» (одн.) vs «Los actores me encantaron» (мн.); «La comedia me pareció genial» vs «Los efectos especiales me parecieron increíbles»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Емоція",
+            "Іспанською (Indefinido)",
+            "Український переклад"
+          ],
+          "rows": [
+            [
+              "Захват",
+              "¡Me encantó! / ¡Me fascinó!",
+              "Я був у захваті! / Мене це зачарувало!"
+            ],
+            [
+              "Позитивна оцінка",
+              "Me pareció fascinante / brillante / emotivo",
+              "Мені здалося захопливим / блискучим / зворушливим"
+            ],
+            [
+              "Нейтрально / так собі",
+              "Estuvo bien, pero no fue para tanto",
+              "Було непогано, але нічого аж такого особливого"
+            ],
+            [
+              "Нудьга",
+              "Me aburrió un poco / Fue un rollo",
+              "Мені було трохи нудно / Це була повна нудьга"
+            ],
+            [
+              "Про актора чи героя",
+              "El protagonista me cayó genial / fatal",
+              "Головний герой мені страшенно сподобався / дратував"
+            ],
+            [
+              "Мрія / бажання",
+              "Me gustaría + inf (verla / ir)",
+              "Я хотів би / мені хотілося б..."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El concierto me encantó y la cantante me cayó superbién, fue muy cercana.",
+          "Концерт мене захопив, а співачка мені страшенно сподобалася — вона була дуже щирою.",
+          "ел консйе́рто ме енканто́ і ла канта́нте ме кайо́ супербйе́н фуе́ му́й серка́на",
+          "el konˈθjeɾto me eŋkanˈto i la kanˈtante me kaˈʝo supeɾˈβjen fwe muj θeɾˈkana"
+        ],
+        [
+          "La exposición me pareció fascinante, sobre todo las salas de luz.",
+          "Виставка здалася мені захопливою, особливо світлові зали.",
+          "ла експосісйо́н ме паресйо́ фасіна́нте со́бре то́до лас са́лас де лус",
+          "la eksposiˈθjom me paɾeˈθjo fasθiˈnante ˈsoβɾe ˈtoðo las ˈsalaz ðe luθ"
+        ],
+        [
+          "Sinceramente, la segunda parte me aburrió un poco; fue demasiado lenta.",
+          "Чесно кажучи, друга частина мене трохи знудила; вона була занадто повільною.",
+          "сінсераме́нте ла сеґу́нда па́рте ме абуррйо́ ун по́ко фуе́ демасйа́до ле́нта",
+          "sinθeɾaˈmente la seˈɣunda ˈpaɾte me aβuˈrjo um ˈpoko fwe ðemaˈsjaðo ˈlenta"
+        ],
+        [
+          "Los actores me parecieron buenísimos, pero el final no me convenció.",
+          "Актори здалися мені надзвичайно сильними, але фінал мене не переконав.",
+          "лос акто́рес ме паресйе́рон буені́сімос пе́ро ел фіна́л но ме конбенсйо́",
+          "los akˈtoɾez me paɾeˈθjeɾom bweˈnisimos ˈpeɾo el fiˈnal no me kombenˈθjo"
+        ]
+      ]
+    },
+    {
+      "kind": "theory",
+      "title": "Пропонуємо план на вечір: ¿Te apetece...? та Me gustaría...",
+      "notes": [
+        "Щоб запропонувати другу культурний вечір по-іспанськи природно, запам’ятай улюбленця всіх носіїв — дієслово «apetecer» (хотітися, мати настрій на щось, працює як gustar): «¿Te apetece ir al cine?» («Тобі хочеться піти в кіно?»). Інші класні варіанти: «¿Qué te parece si vamos a...?» («Як тобі ідея піти...?») та «¿Quedamos a las ocho?» («Зустрінемося о восьмій?»).",
+        "А щоб м’яко висловити власну мрію чи побажання на вихідні, використовуй умовний спосіб «Me gustaría + інфінітив»: «Me gustaría ver ese musical» («Я хотів би подивитися цей мюзикл»), «Me encantaría probar tapas en Gràcia» («Я б із захватом скуштував тапас у Грасії»)."
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанське «quedar» — головне слово соціального життя",
+        "body": "В іспанській не кажуть буквально «мати зустріч із другом» — кажуть «quedar con alguien»! «¿Quedamos el viernes?» («Зустрінемося в п’ятницю?»), «He quedado con Marta a las nueve» («Я домовився зустрітися з Мартою о дев’ятій»)."
+      },
+      "examples": [
+        [
+          "¿Te apetece ir mañana a una exposición de diseño y luego cenar tapas?",
+          "Тобі хочеться піти завтра на виставку дизайну, а потім повечеряти тапас?",
+          "те апете́се ір манья́на а у́на експосісйо́н де дісе́ньо і луе́ґо сена́р та́пас",
+          "te apeˈteθe iɾ maˈɲana a ˈuna eksposiˈθjon de ðiˈseɲo i ˈlweɣo θeˈnaɾ ˈtapas"
+        ],
+        [
+          "Me gustaría mucho ver esa obra de teatro antes de que termine el mes.",
+          "Я дуже хотів би подивитися ту театральну виставу до кінця місяця.",
+          "ме ґустарі́а му́чо бер е́са о́бра де теа́тро а́нтес де ке термі́не ел мес",
+          "me ɣustaˈɾia ˈmutʃo βeɾ ˈesa ˈoβɾa ðe teˈatɾo ˈantes ðe ke teɾˈmine el mes"
+        ],
+        [
+          "¿Qué te parece si quedamos a las ocho en la puerta del cine?",
+          "Як тобі ідея зустрітися о восьмій біля входу в кінотеатр?",
+          "ке те паре́се сі кеда́мос а лас о́чо ен ла пуе́рта дел сі́не",
+          "ke te paˈɾeθe si keˈðamos a las ˈotʃo en la ˈpweɾta ðel ˈθine"
+        ],
+        [
+          "¡Planazo! Saco las entradas ahora mismo por internet.",
+          "Суперплан! Беру квитки просто зараз онлайн.",
+          "плана́со са́ко лас ентра́дас ао́ра мі́смо пор інтерне́т",
+          "plaˈnaθo ˈsako las enˈtɾaðas aˈoɾa ˈmizmo poɾ inteɾˈnet"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог у кварталі Грасія (Барселона): обираємо план на суботу",
+      "notes": [
+        "Арнау та Ірина п’ють вермут на площі в богемному кварталі Грасія й обирають, куди піти ввечері. Зверни увагу на ya / todavía no, перехід із Perfecto в Indefinido та живі оцінки вражень!"
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кінотеатр Cines Verdi у Грасії",
+        "body": "Cines Verdi у барселонському районі Gràcia — культовий незалежний кінотеатр із 1926 року, де майже всі фільми показують у VOSE (оригінал із субтитрами). Після сеансу глядачі традиційно йдуть обговорювати фільм у сусідні тапас-бари!"
+      },
+      "dialogue": [
+        {
+          "speaker": "Arnau",
+          "target": "Oye, Iryna, ¿qué te apetece hacer esta noche? ¿Vamos al cine Verdi o prefieres un concierto?",
+          "translation": "Слухай, Ірино, що тобі хочеться робити сьогодні ввечері? Підемо в кіно Verdi чи ти волієш концерт?",
+          "note": "¿qué te apetece hacer? = що тобі хочеться робити?"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Pues me gustaría ver alguna película española en VOSE o una comedia. ¿Ya has visto la nueva de ese director catalán?",
+          "translation": "Ну, я хотіла б подивитися якийсь іспанський фільм або комедію. Ти вже бачив новий фільм того каталонського режисера?",
+          "note": "me gustaría + inf; ¿ya has visto...? (Perfecto)"
+        },
+        {
+          "speaker": "Arnau",
+          "target": "Sí, ya la he visto. Fui el fin de semana pasado con mi hermana y nos encantó.",
+          "translation": "Так, я вже його бачив. Я ходив минулих вихідних із сестрою, і ми були в захваті.",
+          "note": "ідеальний місток: ya la he visto (Perfecto) → fui / nos encantó (Indefinido)"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Qué bien! ¿Y qué tal los actores?",
+          "translation": "Як класно! А як актори?",
+          "note": "¿qué tal...? = як щодо / як тобі...?"
+        },
+        {
+          "speaker": "Arnau",
+          "target": "Buenísimos, y la actriz protagonista me cayó genial, es supernatural. Aunque a mi hermana el final le pareció un poco raro.",
+          "translation": "Надзвичайні, а головна акторка мені страшенно сподобалася — вона суперприродна. Хоча моїй сестрі фінал здався трохи дивним.",
+          "note": "me cayó genial; le pareció un poco raro"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Entonces la veo otro día. ¿Y has ido alguna vez a la exposición de fotos del CCCB?",
+          "translation": "Тоді я подивлюся його іншого дня. А ти коли-небудь ходив на фотовиставку в CCCB?",
+          "note": "¿has ido alguna vez...? (досвід взагалі — Perfecto)"
+        },
+        {
+          "speaker": "Arnau",
+          "target": "No, todavía no he ido, pero todo el mundo dice que es fascinante. ¿Y si vamos ahora y luego hacemos una ruta de tapas?",
+          "translation": "Ні, ще не ходив, але всі кажуть, що вона захоплива. А що як підемо зараз, а потім зробимо тапас-тур?",
+          "note": "todavía no he ido; ¿y si vamos...? = а що як ми підемо...?"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Planazo! Además, ayer probé un bar nuevo en El Born y las tapas me parecieron espectaculares.",
+          "translation": "Суперплан! До того ж учора я спробувала новий бар в Ель Борні, і тапас здалися мені неперевершеними.",
+          "note": "¡Planazo! = шикарний план; me parecieron (множина: las tapas)"
+        },
+        {
+          "speaker": "Arnau",
+          "target": "Hecho. Saco las entradas por el móvil ahora mismo y salimos en diez minutos.",
+          "translation": "Домовилися. Беру квитки з телефону просто зараз, і виходимо за десять хвилин.",
+          "note": "Hecho = домовилися; sacar las entradas = купити/взяти квитки"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "cartelera",
+      "estreno",
+      "VOSE",
+      "exposición",
+      "obra de teatro",
+      "ruta de tapas",
+      "sacar las entradas",
+      "todavía no",
+      "alguna vez",
+      "me encantó",
+      "me pareció fascinante",
+      "me aburrió",
+      "un rollo",
+      "me cayó genial",
+      "me gustaría",
+      "¿te apetece?"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Ya has visto la exposición? — No, ___ no he ido. (ще ні)",
+        "solution": "todavía"
+      },
+      {
+        "prompt": "¿Has estado ___ vez en un concierto en el Palau de la Música? (коли-небудь)",
+        "solution": "alguna"
+      },
+      {
+        "prompt": "Sí, ___ el mes pasado con mis amigos y fue increíble. (ходив — ir, Indefinido yo)",
+        "solution": "fui"
+      },
+      {
+        "prompt": "La película me ___ muchísimo, salí emocionadísima. (сподобалася — gustar, Indefinido)",
+        "solution": "gustó"
+      },
+      {
+        "prompt": "Los actores me ___ buenísimos, muy naturales. (здалися — parecer, Indefinido мн.)",
+        "solution": "parecieron"
+      },
+      {
+        "prompt": "El protagonista me ___ genial desde la primera escena. (сподобався як персонаж — caer, Indefinido)",
+        "solution": "cayó"
+      },
+      {
+        "prompt": "Me ___ mucho hacer una ruta de tapas por Barcelona. (хотів би — gustar умовний)",
+        "solution": "gustaría"
+      },
+      {
+        "prompt": "¿Te ___ ir al cine esta noche o prefieres cenar fuera? (хочеться — apetecer)",
+        "solution": "apetece"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ти вже бачив нову виставку фотографії?",
+        "solution": "¿Ya has visto la nueva exposición de fotografía?"
+      },
+      {
+        "prompt": "Ще ні, але я хотів би піти цієї неділі.",
+        "solution": "Todavía no, pero me gustaría ir este domingo."
+      },
+      {
+        "prompt": "Ти коли-небудь був на живому концерті в Барселоні?",
+        "solution": "¿Has estado alguna vez en un concierto en directo en Barcelona?"
+      },
+      {
+        "prompt": "Так, я ходив минулого літа, і я був у захваті!",
+        "solution": "Sí, fui el verano pasado y me encantó."
+      },
+      {
+        "prompt": "Вистава здалася мені захопливою, а головний актор мені дуже сподобався.",
+        "solution": "La obra de teatro me pareció fascinante y el actor protagonista me cayó muy bien."
+      },
+      {
+        "prompt": "Чесно кажучи, цей фільм мене трохи знудив.",
+        "solution": "Sinceramente, esta película me aburrió un poco."
+      },
+      {
+        "prompt": "Тобі хочеться зробити тапас-тур сьогодні ввечері?",
+        "solution": "¿Te apetece hacer una ruta de tapas esta noche?"
+      },
+      {
+        "prompt": "Давай візьмемо квитки онлайн, поки вони не закінчилися.",
+        "solution": "Vamos a sacar las entradas por internet antes de que se agoten."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Шпаргалка: культурна афіша, досвід і враження",
+      "items": [
+        {
+          "term": "la cartelera / el estreno / VOSE",
+          "meaning": "афіша / прем’єра / оригінал із субтитрами"
+        },
+        {
+          "term": "la exposición / la obra de teatro / la ruta de tapas",
+          "meaning": "виставка / театральна вистава / тапас-тур"
+        },
+        {
+          "term": "sacar las entradas",
+          "meaning": "купити / взяти квитки"
+        },
+        {
+          "term": "ya + Perfecto / todavía no + Perfecto",
+          "meaning": "уже зробив / ще не зробив"
+        },
+        {
+          "term": "ya no + Presente",
+          "meaning": "вже НЕ (перестав робити)"
+        },
+        {
+          "term": "¿Has + дієпр. + alguna vez? → Sí, + Indefinido",
+          "meaning": "місток від досвіду взагалі до конкретного разу"
+        },
+        {
+          "term": "me encantó / me gustó muchísimo",
+          "meaning": "я був у захваті / мені страшенно сподобалося"
+        },
+        {
+          "term": "me pareció fascinante / me parecieron geniales",
+          "meaning": "здалося захопливим / здалися класними"
+        },
+        {
+          "term": "me aburrió un poco / fue un rollo",
+          "meaning": "трохи знудило / було повною нудьгою"
+        },
+        {
+          "term": "el actor me cayó genial / fatal",
+          "meaning": "актор мені дуже сподобався / дратував"
+        },
+        {
+          "term": "¿Te apetece + inf? / Me gustaría + inf",
+          "meaning": "Тобі хочеться...? / Я хотів би..."
+        }
+      ]
+    },
+    {
+      "title": "Корисні слова для планування вечора",
+      "items": [
+        {
+          "term": "quedar con alguien",
+          "meaning": "домовитися зустрітися з кимось"
+        },
+        {
+          "term": "¡Planazo!",
+          "meaning": "Шикарний план!"
+        },
+        {
+          "term": "¿Qué te parece si...?",
+          "meaning": "Як тобі ідея, якщо...?"
+        },
+        {
+          "term": "entrada gratuita",
+          "meaning": "безкоштовний вхід"
+        },
+        {
+          "term": "en directo",
+          "meaning": "наживо (концерт, музика)"
+        },
+        {
+          "term": "no fue para tanto",
+          "meaning": "нічого аж такого особливого"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Друг питає: «¿Ya has probado la paella de ese restaurante?» Ти ще НЕ куштував, але хочеш. Як відповісти?",
+      "options": [
+        "Ya no la he probado.",
+        "Todavía no la he probado.",
+        "Nunca la probé ayer.",
+        "Sí, todavía la he probado."
+      ],
+      "answer": 1,
+      "why": "Значення «ще ні (але планую/можливо)» передає «todavía no» (або «aún no»). «Ya no» означало б «я вже перестав»."
+    },
+    {
+      "prompt": "Обери правильний діалог із переходом від загального досвіду до конкретного разу:",
+      "options": [
+        "¿Fuiste alguna vez a Barcelona? — Sí, he ido en 2022.",
+        "¿Has estado alguna vez en Barcelona? — Sí, fui en 2022 y me encantó.",
+        "¿Has estado en Barcelona en 2022? — Sí, he encantado.",
+        "¿Estuviste todavía en Barcelona? — Sí, voy en 2022."
+      ],
+      "answer": 1,
+      "why": "Питання про досвід взагалі («alguna vez») ставиться в Pretérito Perfecto (has estado), а відповідь із точною датою («en 2022») — в Indefinido (fui, me encantó)."
+    },
+    {
+      "prompt": "Що означає позначка «VOSE» на афіші кінотеатру в Барселоні?",
+      "options": [
+        "Фільм дубльований іспанською мовою.",
+        "Німий чорно-білий фільм.",
+        "Фільм мовою оригіналу з іспанськими субтитрами.",
+        "Безкоштовний сеанс просто неба."
+      ],
+      "answer": 2,
+      "why": "VOSE розшифровується як Versión Original Subtitulada en Español."
+    },
+    {
+      "prompt": "Як правильно оцінити кілька страв тапас у минулому: «Тапас здалися мені неймовірними»?",
+      "options": [
+        "Las tapas me pareció increíbles.",
+        "Las tapas me parecieron increíbles.",
+        "Las tapas me parecen increíble.",
+        "Las tapas me gustó increíbles."
+      ],
+      "answer": 1,
+      "why": "«Las tapas» у множині → дієслово parecer в Indefinido має форму 3-ї особи множини: me parecieron."
+    },
+    {
+      "prompt": "Яка фраза означає, що фільм був страшенно нудним?",
+      "options": [
+        "¡Me fascinó!",
+        "¡Fue un planazo!",
+        "¡Me cayó genial!",
+        "¡Fue un rollo y me aburrió un poco!"
+      ],
+      "answer": 3,
+      "why": "«Ser un rollo» (бути страшенною нудьгою) і «aburrir» (знуджувати) передають негативне враження від нудної події."
+    },
+    {
+      "prompt": "Друг каже: «El actor principal me cayó fatal». Що він має на увазі?",
+      "options": [
+        "Головний актор упав на сцені.",
+        "Головний актор його дуже дратував / зовсім не сподобався.",
+        "Головний актор грав роль лиходія-гімнаста.",
+        "Головний актор був його найкращим другом."
+      ],
+      "answer": 1,
+      "why": "«Caer fatal» (в Indefinido — cayó fatal) означає «викликати сильну антипатію, зовсім не сподобатися»."
+    },
+    {
+      "prompt": "Обери найприроднішу іспанську фразу для «Тобі хочеться піти завтра на виставку?»:",
+      "options": [
+        "¿Te apetece ir mañana a la exposición?",
+        "¿Te apeteces ir mañana a la exposición?",
+        "¿Apeteces ir mañana a la exposición?",
+        "¿Te cuesta ir mañana a la exposición?"
+      ],
+      "answer": 0,
+      "why": "Apetecer працює за моделлю gustar: перед інфінітивом (ir) завжди ставиться форма однини apetece + займенник te."
+    },
+    {
+      "prompt": "Що означає фраза «Ya no voy a conciertos grandes»?",
+      "options": [
+        "Я ще ніколи не був на великих концертах.",
+        "Я вже ходив на великі концерти цього тижня.",
+        "Я вже не ходжу на великі концерти (раніше ходив, а тепер перестав).",
+        "Я дуже хотів би піти на великий концерт."
+      ],
+      "answer": 2,
+      "why": "«Ya no + Presente» означає припинення колишньої звички чи стану («більше не...»)."
+    },
+    {
+      "prompt": "Що означає дієслово «sacar» у виразі «Voy a sacar las entradas por internet»?",
+      "options": [
+        "Викинути квитки.",
+        "Продати квитки.",
+        "Купити / оформити квитки.",
+        "Забути квитки вдома."
+      ],
+      "answer": 2,
+      "why": "«Sacar las entradas / los billetes» — найприродніший іспанський вираз для купівлі квитків у кіно, театр чи на транспорт."
+    }
+  ],
+  "mission": {
+    "title": "Твій особистий «Guía del ocio» за останній місяць",
+    "prompt": "Напиши міні-огляд для друзів (7–9 речень) про своє культурне життя: назви 1 фільм, концерт або виставку, на якій ти вже побував (перейди від Perfecto до конкретної дати в Indefinido та оціни враження й акторів/виконавців), 1 річ, яку ти ще не встиг побачити (todavía no), і запропонуй план на ці вихідні!",
+    "criteria": [
+      "Вжито пару ya / todavía no та виконано перехід від Pretérito Perfecto (досвід) до Indefinido (конкретний раз)",
+      "Використано щонайменше 3 вирази оцінки вражень (me encantó, me pareció..., me aburrió, me cayó bien/mal)",
+      "Запропоновано культурний план із формулою ¿Te apetece...? або Me gustaría... та лексикою афіші"
+    ]
+  }
+}

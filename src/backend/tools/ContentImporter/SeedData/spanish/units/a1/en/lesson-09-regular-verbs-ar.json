@@ -1,0 +1,679 @@
+{
+  "place": "Santander, Spain",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 65,
+  "objectives": [
+    "Conjugate any regular -ar verb in the present tense across all 6 slots (-o, -as, -a, -amos, -áis, -an)",
+    "Use 14 high-frequency -ar verbs naturally in everyday Spanish situations",
+    "Talk about languages you speak and study (hablar español / inglés / ucraniano) without extra articles",
+    "Combine verbs with invariant adverbs mucho, poco, bien, and mal in natural Spanish word order"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "How Regular -ar Verbs Work: Stem + Ending",
+      "notes": [
+        "Every Spanish verb infinitive ends in '-ar', '-er', or '-ir'. The '-ar' group is the biggest (over 70% of Spanish verbs!) and the most regular — master these 6 endings and you unlock hundreds of verbs overnight.",
+        "The formula is mechanical: take the infinitive — e.g. 'hablar' (to speak) — drop '-ar' to get the stem 'habl-', and attach the matching ending: '-o, -as, -a, -amos, -áis, -an'. Remember that Spanish Presente covers BOTH English simple present ('I work every day') AND present continuous ('I am working right now')!",
+        "Pay special attention to Spain's 'vosotros' ending '-áis' ('habláis, trabajáis, estudiáis'): it ALWAYS carries an accent mark on 'á'!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "-ar Ending",
+            "hablar (to speak)",
+            "trabajar (to work)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-o",
+              "hablo",
+              "trabajo"
+            ],
+            [
+              "tú",
+              "-as",
+              "hablas",
+              "trabajas"
+            ],
+            [
+              "él / ella / usted",
+              "-a",
+              "habla",
+              "trabaja"
+            ],
+            [
+              "nosotros / nosotras",
+              "-amos",
+              "hablamos",
+              "trabajamos"
+            ],
+            [
+              "vosotros / vosotras",
+              "-áis",
+              "habláis",
+              "trabajáis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-an",
+              "hablan",
+              "trabajan"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hablo ucraniano y estudio español.",
+          "I speak Ukrainian and I study Spanish.",
+          "AH-blo oo-krah-NYAH-no ee ehs-TOO-dyo ehs-pah-NYOHL",
+          "ˈaβlo ukɾaˈnjano j esˈtuðjo espaˈɲol"
+        ],
+        [
+          "¿Trabajas en Santander?",
+          "Do you work in Santander?",
+          "trah-BAH-hahs ehn sahn-tahn-DEHR",
+          "tɾaˈβaxas en santanˈdeɾ"
+        ],
+        [
+          "Nosotros viajamos mucho por España.",
+          "We travel a lot around Spain.",
+          "no-SO-trohs byah-HAH-mohs MOO-cho por ehs-PAH-nyah",
+          "noˈsotɾoz βjaˈxamoz ˈmutʃo poɾ esˈpaɲa"
+        ],
+        [
+          "¿Vosotros habláis inglés?",
+          "Do you guys speak English?",
+          "bo-SO-trohs ah-BLAH-ees een-GLEHS",
+          "boˈsotɾos aˈβlajs iŋˈɡles"
+        ],
+        [
+          "Ellos toman un café en la terraza.",
+          "They are having a coffee on the terrace.",
+          "EH-yohs TO-mahn oon kah-FEH ehn lah teh-RAH-thah",
+          "ˈeʝos ˈtoman uŋ kaˈfe en la teˈraθa"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Spain's 'vosotros' Accent Rule: Always -áis!",
+        "body": "Every regular '-ar' verb takes a written accent on 'á' in 'vosotros': 'habláis, estudiáis, compráis, tomáis, cocináis'."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Summer Spanish courses in Santander — mastering 14 essential -ar verbs",
+        "altText": "Illustration of language learners in a classroom"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "14 High-Frequency Regular -ar Verbs",
+      "notes": [
+        "Memorize these 14 powerhouse '-ar' verbs — every single one is 100% regular in the present tense and covers work, study, cafés, shopping, travel, and hobbies.",
+        "Spotlight on 'tomar' (literally 'to take'): in Spain, 'tomar' is the #1 everyday verb for having food or drinks ('Tomo un zumo de naranja', '¿Qué tomáis?' = What are you guys having?), as well as taking public transport ('Tomo el autobús').",
+        "Big English-speaker watch-out! Verbs like 'buscar' (to look FOR), 'escuchar' (to listen TO), and 'mirar' (to look AT) ALREADY include the English preposition inside the verb! Never translate 'for/to/at': say 'Busco un piso' (NOT *Busco por un piso), 'Escucho música' (NOT *Escucho a música). By contrast, calling a PERSON uses personal 'a': 'Llamo a Ana'."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive",
+            "English",
+            "Example Sentence"
+          ],
+          "rows": [
+            [
+              "hablar / estudiar",
+              "to speak / to study",
+              "Estudio español todos los días."
+            ],
+            [
+              "trabajar / viajar",
+              "to work / to travel",
+              "Trabajamos mucho y viajamos poco."
+            ],
+            [
+              "comprar / pagar",
+              "to buy / to pay",
+              "Compro un billete y pago con tarjeta."
+            ],
+            [
+              "necesitar / buscar",
+              "to need / to look for",
+              "Necesito un ordenador y busco un piso."
+            ],
+            [
+              "tomar / cocinar",
+              "to have (drink/food) / to cook",
+              "Tomamos un café y cocinamos en casa."
+            ],
+            [
+              "escuchar / bailar",
+              "to listen to / to dance",
+              "Escucháis música y bailáis muy bien."
+            ],
+            [
+              "llamar / mirar",
+              "to call / to look at, watch",
+              "Llamo a Pablo y miro el mapa."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesito un mapa del centro.",
+          "I need a map of downtown.",
+          "neh-theh-SEE-to oon MAH-pah dehl THEHN-tro",
+          "neθeˈsito um ˈmapa ðel ˈθentɾo"
+        ],
+        [
+          "Compramos patatas y pan.",
+          "We buy potatoes and bread.",
+          "kohm-PRAH-mohs pah-TAH-tahs ee pahn",
+          "komˈpɾamos paˈtatas i pan"
+        ],
+        [
+          "¿Buscáis un piso barato en Santander?",
+          "Are you guys looking for an affordable flat in Santander?",
+          "boos-KAH-ees oon PEE-so bah-RAH-to ehn sahn-tahn-DEHR",
+          "busˈkajs um ˈpiso βaˈɾato en santanˈdeɾ"
+        ],
+        [
+          "Cocina muy bien y escucha música española.",
+          "He/She cooks very well and listens to Spanish music.",
+          "ko-THEE-nah mwee byehn ee ehs-KOO-chah MOO-see-kah ehs-pah-NYO-lah",
+          "koˈθina muj βjen j esˈkutʃa ˈmusika espaˈɲola"
+        ],
+        [
+          "Pago el café y llamo a Sofía.",
+          "I pay for the coffee and call Sofía.",
+          "PAH-go ehl kah-FEH ee YAH-mo ah so-FEE-ah",
+          "ˈpaɣo el kaˈfe j ˈʝamo a soˈfia"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Vocabulary: 'un billete' & 'las patatas'",
+        "body": "In Spain, a train/bus/plane ticket is 'un billete' (Latin America often uses 'boleto'), and potatoes are 'las patatas' (Latin America uses 'papas')."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Languages with 'hablar' & Core Adverbs (mucho, poco, bien, mal)",
+      "notes": [
+        "After 'hablar' and 'estudiar', language names are ALWAYS lowercase and usually take NO article: 'Hablo ucraniano, inglés y español' (I speak Ukrainian, English, and Spanish). Even with 'muy bien', speakers commonly drop the article: 'Hablas muy bien español'.",
+        "The adverbs 'mucho' (a lot), 'poco' (a little / not much), 'bien' (well), and 'mal' (badly) modify VERBS, so they are 100% INVARIABLE — they NEVER change for gender or plural! Even a woman or a plural group says 'Trabajo mucho' (NEVER *mucha!), 'Estudiamos poco', 'Bailáis muy bien', 'Cocinan mal'.",
+        "Notice word order too: Spanish normally puts 'mucho, poco, bien, mal' RIGHT AFTER the verb: 'Trabajo mucho' (I work a lot), 'Estudias bien' (You study well), 'Viajan poco' (They travel little)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Adverb / Language",
+            "English",
+            "Natural Spanish Order"
+          ],
+          "rows": [
+            [
+              "mucho (invariable!)",
+              "a lot / much",
+              "Trabajo mucho. / Estudiamos mucho."
+            ],
+            [
+              "poco (invariable!)",
+              "little / not much",
+              "Viajo poco. / Hablo un poco de español."
+            ],
+            [
+              "bien / muy bien",
+              "well / very well",
+              "Hablas muy bien español. / Bailan bien."
+            ],
+            [
+              "mal / un poco mal",
+              "badly / poorly",
+              "Cocino mal. / Pronuncio un poco mal."
+            ],
+            [
+              "español, ucraniano, inglés, francés, alemán",
+              "languages (lowercase, no article)",
+              "Estudio español y hablo alemán."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hablo ucraniano, inglés y un poco de español.",
+          "I speak Ukrainian, English, and a little Spanish.",
+          "AH-blo oo-krah-NYAH-no een-GLEHS ee oon PO-ko deh ehs-pah-NYOHL",
+          "ˈaβlo ukɾaˈnjano iŋˈɡles j um ˈpoko ðe espaˈɲol"
+        ],
+        [
+          "Ellas trabajan mucho y viajan poco.",
+          "They (women) work a lot and travel little.",
+          "EH-yahs trah-BAH-hahn MOO-cho ee BYAH-hahn PO-ko",
+          "ˈeʝas tɾaˈβaxam ˈmutʃo j ˈβjaxam ˈpoko"
+        ],
+        [
+          "Vosotros bailáis muy bien.",
+          "You guys dance very well.",
+          "bo-SO-trohs bah-ee-LAH-ees mwee byehn",
+          "boˈsotɾoz βajˈlajz muj βjen"
+        ],
+        [
+          "Estudiamos francés en la universidad.",
+          "We study French at the university.",
+          "ehs-too-DYAH-mohs frahn-THEHS ehn lah oo-nee-behr-see-DAHD",
+          "estuˈðjamos fɾanˈθes en la uniβeɾsiˈðað"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "'Hablo un poco de español' — Don't Drop 'de'!",
+        "body": "Say 'Hablo español' without an article, but when you add 'un poco' ('a little bit of'), always include 'de': 'Hablo un poco de español' (never *un poco español)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Live Dialogue: Coffee Break in Santander",
+      "notes": [
+        "Read this conversation on Santander's waterfront. Spot every regular '-ar' verb, Spain's '-áis' vosotros endings, and the adverbs 'mucho, poco, bien, mal'."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Oksana",
+          "target": "¡Hola, Sergio! ¿Qué estudias aquí en Santander?",
+          "translation": "Hi, Sergio! What are you studying here in Santander?",
+          "note": "'estudias' = tú form of estudiar."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Estudio economía y trabajo un poco en un café. ¿Y tú? Hablas muy bien español.",
+          "translation": "I study economics and work a little in a café. And you? You speak Spanish very well.",
+          "note": "'estudio, trabajo' (yo); 'hablas muy bien español'."
+        },
+        {
+          "speaker": "Oksana",
+          "target": "¡Gracias! Hablo ucraniano, inglés y un poco de español. Estudio mucho todos los días.",
+          "translation": "Thanks! I speak Ukrainian, English, and a little Spanish. I study a lot every day.",
+          "note": "'un poco de español' + 'estudio mucho' (adverb after verb)."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Mira, llegan mis amigos Ana y Luis. ¡Chicos! ¿Qué tomáis?",
+          "translation": "Look, my friends Ana and Luis are arriving. Guys! What are you having?",
+          "note": "'tomáis' — Spain's vosotros ending with accent!"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Nosotros tomamos dos zumos de naranja. Yo necesito descansar: trabajo mucho.",
+          "translation": "We're having two orange juices. I need to rest: I work a lot.",
+          "note": "'tomamos' (nosotros), 'necesito', 'trabajo mucho'."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Yo compro los billetes del autobús y pago los zumos, ¿vale?",
+          "translation": "I'm buying the bus tickets and paying for the juices, okay?",
+          "note": "'compro', 'pago', Spain's 'billetes' and '¿vale?'."
+        },
+        {
+          "speaker": "Oksana",
+          "target": "¡Qué amables! ¿Escucháis música española o bailáis también?",
+          "translation": "How kind! Do you guys listen to Spanish music or dance too?",
+          "note": "'escucháis', 'bailáis' — vosotros forms."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Escuchamos mucha música, pero Luis baila muy mal. ¡Jaja!",
+          "translation": "We listen to a lot of music, but Luis dances really badly. Haha!",
+          "note": "'baila muy mal' — verb + adverb."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablar",
+      "trabajar",
+      "estudiar",
+      "comprar",
+      "necesitar",
+      "tomar",
+      "viajar",
+      "escuchar",
+      "bailar",
+      "cocinar",
+      "llamar",
+      "buscar",
+      "pagar",
+      "mirar",
+      "mucho / poco",
+      "bien / mal"
+    ],
+    "gaps": [
+      {
+        "prompt": "'Yo' form of 'trabajar': ___ mucho en Madrid.",
+        "solution": "Trabajo",
+        "accepted": [
+          "trabajo"
+        ],
+        "hint": "Stem trabaj- + ending -o.",
+        "explanation": "Drop '-ar' and add '-o' for 'yo': 'trabajar → trabajo'."
+      },
+      {
+        "prompt": "'Vosotros' form of 'hablar' (don't forget the accent!): ¿Vosotros ___ español?",
+        "solution": "habláis",
+        "accepted": [
+          "hablais"
+        ],
+        "hint": "Stem habl- + ending -áis.",
+        "explanation": "In Spain, 'vosotros' for '-ar' verbs always ends in '-áis': 'habláis'."
+      },
+      {
+        "prompt": "'Nosotros' form of 'estudiar': Nosotros ___ francés en la universidad.",
+        "solution": "estudiamos",
+        "hint": "Stem estudi- + ending -amos.",
+        "explanation": "Add '-amos' for 'nosotros': 'estudiar → estudiamos'."
+      },
+      {
+        "prompt": "'Tú' form of 'necesitar': ¿___ un mapa del centro?",
+        "solution": "Necesitas",
+        "accepted": [
+          "necesitas"
+        ],
+        "hint": "Stem necesit- + ending -as.",
+        "explanation": "Add '-as' for 'tú': 'necesitar → necesitas'."
+      },
+      {
+        "prompt": "'Ellos' form of 'tomar': Ellos ___ un café con leche.",
+        "solution": "toman",
+        "hint": "Stem tom- + ending -an.",
+        "explanation": "Add '-an' for 'ellos / ellas / ustedes': 'tomar → toman'."
+      },
+      {
+        "prompt": "'Ella' form of 'cocinar': Mi amiga ___ muy bien.",
+        "solution": "cocina",
+        "hint": "Stem cocin- + ending -a.",
+        "explanation": "Add '-a' for 'él / ella / usted': 'cocinar → cocina'."
+      },
+      {
+        "prompt": "'Vosotras' form of 'buscar': ¿Vosotras ___ un piso nuevo?",
+        "solution": "buscáis",
+        "accepted": [
+          "buscais"
+        ],
+        "hint": "Stem busc- + ending -áis.",
+        "explanation": "'Buscar' is regular: 'vosotras' takes '-áis' → 'buscáis'."
+      },
+      {
+        "prompt": "Phrase 'a little Spanish' (don't drop the preposition!): Hablo un poco ___ español.",
+        "solution": "de",
+        "hint": "Tiny preposition required after 'un poco'.",
+        "explanation": "'Un poco de + language/noun': 'Hablo un poco de español'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I speak Ukrainian and I study Spanish.",
+        "solution": "Hablo ucraniano y estudio español.",
+        "accepted": [
+          "Yo hablo ucraniano y estudio español.",
+          "Hablo ucraniano y estudio español"
+        ],
+        "hint": "hablar → hablo; estudiar → estudio; lowercase languages, no articles.",
+        "explanation": "Both verbs take '-o' for 'yo'; language names stay lowercase with no article."
+      },
+      {
+        "prompt": "Do you work in Santander? (informal singular)",
+        "solution": "¿Trabajas en Santander?",
+        "accepted": [
+          "¿Tú trabajas en Santander?",
+          "Trabajas en Santander?"
+        ],
+        "hint": "trabajar (tú) → trabajas (no auxiliary 'do'!).",
+        "explanation": "Spanish never uses 'do' in questions: simply '¿(Tú) trabajas en Santander?'."
+      },
+      {
+        "prompt": "We travel a lot.",
+        "solution": "Viajamos mucho.",
+        "accepted": [
+          "Nosotros viajamos mucho.",
+          "Nosotras viajamos mucho.",
+          "Viajamos mucho"
+        ],
+        "hint": "Place invariable 'mucho' after the verb.",
+        "explanation": "'Viajamos mucho' — 'mucho' never changes when modifying a verb."
+      },
+      {
+        "prompt": "Do you guys speak English? (informal plural, Spain)",
+        "solution": "¿Habláis inglés?",
+        "accepted": [
+          "¿Vosotros habláis inglés?",
+          "¿Vosotras habláis inglés?",
+          "¿Hablais ingles?"
+        ],
+        "hint": "hablar (vosotros) → habláis.",
+        "explanation": "Spain's informal plural '-ar' ending is '-áis': '¿(Vosotros) habláis inglés?'."
+      },
+      {
+        "prompt": "She cooks very well.",
+        "solution": "Ella cocina muy bien.",
+        "accepted": [
+          "Cocina muy bien.",
+          "Ella cocina muy bien",
+          "Cocina muy bien"
+        ],
+        "hint": "cocinar (ella) → cocina + muy bien.",
+        "explanation": "'(Ella) cocina muy bien' — verb followed by adverb."
+      },
+      {
+        "prompt": "I am looking for a cheap flat.",
+        "solution": "Busco un piso barato.",
+        "accepted": [
+          "Yo busco un piso barato.",
+          "Busco un piso barato"
+        ],
+        "hint": "'Buscar' already means 'look for' (no preposition!).",
+        "explanation": "Never add 'por/para' after 'buscar': simply 'Busco un piso barato'."
+      },
+      {
+        "prompt": "They buy the tickets and pay.",
+        "solution": "Compran los billetes y pagan.",
+        "accepted": [
+          "Ellos compran los billetes y pagan.",
+          "Compran billetes y pagan."
+        ],
+        "hint": "comprar → compran; pagar → pagan; tickets in Spain = billetes.",
+        "explanation": "Both 3rd-person plural verbs take '-an'."
+      },
+      {
+        "prompt": "We have a coffee and listen to music.",
+        "solution": "Tomamos un café y escuchamos música.",
+        "accepted": [
+          "Nosotros tomamos un café y escuchamos música.",
+          "Tomamos café y escuchamos música."
+        ],
+        "hint": "'Escuchar' already means 'listen to' (no 'a'!).",
+        "explanation": "'Tomamos (un) café y escuchamos música' — natural Peninsular Spanish."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Regular -ar Present Endings",
+      "items": [
+        {
+          "term": "yo → -o",
+          "meaning": "hablo, trabajo, estudio, compro"
+        },
+        {
+          "term": "tú → -as",
+          "meaning": "hablas, trabajas, estudias, compras"
+        },
+        {
+          "term": "él / ella / usted → -a",
+          "meaning": "habla, trabaja, estudia, compra"
+        },
+        {
+          "term": "nosotros/as → -amos",
+          "meaning": "hablamos, trabajamos, estudiamos"
+        },
+        {
+          "term": "vosotros/as → -áis",
+          "meaning": "habláis, trabajáis, estudiáis (always accented!)"
+        },
+        {
+          "term": "ellos / ellas / ustedes → -an",
+          "meaning": "hablan, trabajan, estudian, compran"
+        }
+      ]
+    },
+    {
+      "title": "14 Core -ar Verbs & Adverbs",
+      "items": [
+        {
+          "term": "hablar / estudiar / trabajar",
+          "meaning": "to speak / to study / to work"
+        },
+        {
+          "term": "comprar / pagar / necesitar",
+          "meaning": "to buy / to pay / to need"
+        },
+        {
+          "term": "tomar / cocinar / viajar",
+          "meaning": "to have (drink/food) / to cook / to travel"
+        },
+        {
+          "term": "escuchar / bailar / mirar",
+          "meaning": "to listen to / to dance / to watch, look at"
+        },
+        {
+          "term": "llamar / buscar",
+          "meaning": "to call (a) / to look for (no preposition!)"
+        },
+        {
+          "term": "mucho / poco / bien / mal",
+          "meaning": "a lot / little / well / badly (invariable!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the correct 'vosotros' form of 'trabajar' in Spain?",
+      "options": [
+        "trabajamos",
+        "trabajáis",
+        "trabajan",
+        "trabajas"
+      ],
+      "answer": 1,
+      "why": "Regular '-ar' verbs always take '-áis' (with an accent) for 'vosotros': 'trabajáis'."
+    },
+    {
+      "prompt": "Choose the grammatically CORRECT sentence (spoken by a woman):",
+      "options": [
+        "Trabajo mucha.",
+        "Trabajo mucho.",
+        "Trabaja mucho.",
+        "Yo trabajas mucho."
+      ],
+      "answer": 1,
+      "why": "Adverb 'mucho' modifies the verb and NEVER changes for gender: 'Trabajo mucho'."
+    },
+    {
+      "prompt": "How do you naturally say 'I speak a little Spanish'?",
+      "options": [
+        "Hablo un poco español.",
+        "Hablo un poco de español.",
+        "Hablo un poco del español.",
+        "Hablas un poco de español."
+      ],
+      "answer": 1,
+      "why": "Include 'de' after 'un poco': 'Hablo un poco de español'."
+    },
+    {
+      "prompt": "Which form of 'estudiar' goes with formal singular 'usted'?",
+      "options": [
+        "estudias",
+        "estudia",
+        "estudiáis",
+        "estudian"
+      ],
+      "answer": 1,
+      "why": "'Usted' uses the 3rd-person singular ending '-a': '¿Usted estudia español?'."
+    },
+    {
+      "prompt": "What does 'Tomamos un zumo' mean in Spain?",
+      "options": [
+        "We are looking for a juice",
+        "We are having / ordering a juice",
+        "We are cooking juice",
+        "We are selling juice"
+      ],
+      "answer": 1,
+      "why": "In Spain, 'tomar' is the standard verb for having or ordering food and drinks."
+    },
+    {
+      "prompt": "Which sentence has an UNNECESSARY preposition (English interference)?",
+      "options": [
+        "Llamo a María.",
+        "Busco para un piso.",
+        "Viajo por España.",
+        "Trabajo en Santander."
+      ],
+      "answer": 1,
+      "why": "'Buscar' already means 'to look for' — never add 'por' or 'para': say 'Busco un piso'."
+    },
+    {
+      "prompt": "Which ending matches 'nosotros' for regular '-ar' verbs?",
+      "options": [
+        "-an",
+        "-áis",
+        "-amos",
+        "-as"
+      ],
+      "answer": 2,
+      "why": "'Nosotros / nosotras' takes '-amos' ('hablamos, compramos, estudiamos')."
+    },
+    {
+      "prompt": "Choose the error-free sentence:",
+      "options": [
+        "Ellos escucha música.",
+        "Ellos escuchan música.",
+        "Ellos escucháis música.",
+        "Ellos escuchamos música."
+      ],
+      "answer": 1,
+      "why": "'Ellos' takes the 3rd-person plural ending '-an': 'escuchan'."
+    }
+  ],
+  "mission": {
+    "title": "Your Everyday Routine & Languages in Santander",
+    "prompt": "Write 5–6 Spanish sentences about yourself and your friends using ONLY regular '-ar' verbs (plus 'ser' if helpful): mention what languages you speak/study, where you work or study, what you buy or have at a café, and include at least 3 adverbs ('mucho, poco, bien, mal').",
+    "criteria": [
+      "Accurately conjugates at least 5 distinct '-ar' verbs across different subjects (including 'nosotros' or 'vosotros').",
+      "Writes languages in lowercase without unnecessary articles after 'hablar / estudiar'.",
+      "Uses invariable adverbs ('mucho / poco / bien / mal') in natural post-verb position."
+    ]
+  }
+}

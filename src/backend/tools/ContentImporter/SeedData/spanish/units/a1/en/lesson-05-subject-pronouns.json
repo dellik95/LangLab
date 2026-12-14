@@ -1,0 +1,657 @@
+{
+  "place": "Salamanca, Spain",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Identify and use all 6 subject pronoun slots in Peninsular Spanish (including vosotros/vosotras)",
+    "Choose accurately between tú/usted (singular) and vosotros/ustedes (plural) in Spain",
+    "Apply masculine and feminine plural gender rules (nosotros/as, vosotros/as, ellos/as) to mixed groups",
+    "Understand why Spanish drops subject pronouns by default and when to keep them for contrast or clarity"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "All 6 Subject Pronoun Slots in Spain",
+      "notes": [
+        "Peninsular Spanish (Castellano) organizes subject pronouns into 6 neat slots: 3 singular and 3 plural. Unlike English's single catch-all 'you', Spain uses FOUR distinct 'you' forms — including its signature informal plural 'vosotros / vosotras' ('you guys / you all').",
+        "Watch two tiny spelling traps for English speakers: 'yo' (I) is NEVER capitalized mid-sentence, and 'tú' (you) and 'él' (he) MUST carry an accent mark to distinguish them from 'tu' (your) and 'el' (the).",
+        "Alongside each pronoun below, preview the forms of 'ser' (to be): 'soy, eres, es, somos, sois, son'. Notice how every single slot has its own distinct verb ending!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pronoun",
+            "English",
+            "Preview Example with ser"
+          ],
+          "rows": [
+            [
+              "yo",
+              "I",
+              "Yo soy Dmytro."
+            ],
+            [
+              "tú",
+              "you (informal singular)",
+              "Tú eres Sofía."
+            ],
+            [
+              "él / ella / usted",
+              "he / she / you (formal singular)",
+              "Él es Carlos. / Usted es el señor Ruiz."
+            ],
+            [
+              "nosotros / nosotras",
+              "we (masc. or mixed / all-female)",
+              "Nosotros somos de Ucrania."
+            ],
+            [
+              "vosotros / vosotras",
+              "you all (informal plural, Spain)",
+              "Vosotros sois de Salamanca."
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "they (masc. or mixed / all-female) / you all (formal)",
+              "Ellas son amigas. / Ustedes son de Madrid."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Yo soy Marta y él es Pablo.",
+          "I am Marta and he is Pablo.",
+          "yo soy MAHR-tah ee ehl ehs PAH-blo",
+          "ʝo soj ˈmaɾta j el es ˈpaβlo"
+        ],
+        [
+          "Nosotros somos de Kiev.",
+          "We are from Kyiv.",
+          "no-SO-trohs SO-mohs deh kee-EHF",
+          "noˈsotɾoz ˈsomoz ðe ˈkjef"
+        ],
+        [
+          "¿Vosotros sois de Salamanca?",
+          "Are you guys from Salamanca?",
+          "bo-SO-trohs soys deh sah-lah-MAHN-kah",
+          "boˈsotɾos sojz ðe salaˈmaŋka"
+        ],
+        [
+          "Ellas son Lucía y Carmen.",
+          "They (the women) are Lucía and Carmen.",
+          "EH-yahs sohn loo-THEE-ah ee KAHR-mehn",
+          "ˈeʝas son luˈθia j ˈkaɾmen"
+        ],
+        [
+          "¿Usted es la señora Gómez?",
+          "Are you Mrs. Gómez?",
+          "oos-TEHD ehs lah seh-NYO-rah GO-mehth",
+          "usˈteð ez la seˈɲoɾa ˈɣomeθ"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The 'usted' & 'ustedes' Secret: 3rd-Person Verbs!",
+        "body": "Even though 'usted' means 'you', it pairs with the 3rd-person singular verb (just like 'él / ella'): 'Usted es…', '¿Cómo está usted?'. Likewise, 'ustedes' always takes the 3rd-person plural verb (just like 'ellos / ellas'): 'Ustedes son…'."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Historic university city Salamanca — the ideal setting to master Spanish pronouns",
+        "altText": "Illustration of students in a Spanish classroom"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Tú vs usted and vosotros vs ustedes in Spain",
+      "notes": [
+        "Spain is remarkably informal compared to many languages. With peers, classmates in Salamanca, coworkers, and café staff around your age, Spaniards use 'tú' almost immediately. Reserve 'usted' for elderly strangers, official government offices, doctors, and formal customer service.",
+        "In the plural, Spain maintains a crystal-clear split: addressing two or more friends, classmates, or relatives takes 'vosotros / vosotras' ('¿Vosotros sois de aquí?', '¿Cómo estáis?'). Using 'ustedes' in Spain feels distinctly formal — e.g., addressing clients or dignitaries.",
+        "Brief Latin America note: across Latin America, 'vosotros' is not used in everyday speech — 'ustedes' serves as both informal and formal plural 'you'. In Spain, however, 'vosotros' is essential daily Spanish."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation in Spain",
+            "Pronoun",
+            "Example"
+          ],
+          "rows": [
+            [
+              "One friend, peer, or classmate",
+              "tú",
+              "¿Tú eres de España?"
+            ],
+            [
+              "One older stranger or formal client",
+              "usted",
+              "¿Usted es de Madrid?"
+            ],
+            [
+              "Multiple friends or family (Spain)",
+              "vosotros / vosotras",
+              "¿Vosotros sois amigos?"
+            ],
+            [
+              "Formal group of clients or guests",
+              "ustedes",
+              "Ustedes son muy amables."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tú eres muy amable.",
+          "You are very kind. (informal)",
+          "too EH-rehs mwee ah-MAH-bleh",
+          "tu ˈeɾez muj aˈmaβle"
+        ],
+        [
+          "Usted es muy amable.",
+          "You are very kind. (formal)",
+          "oos-TEHD ehs mwee ah-MAH-bleh",
+          "usˈteð ez muj aˈmaβle"
+        ],
+        [
+          "Vosotras sois de Valencia.",
+          "You all (women) are from Valencia.",
+          "bo-SO-trahs soys deh bah-LEHN-thyah",
+          "boˈsotɾas sojz ðe βaˈlenθja"
+        ],
+        [
+          "Ustedes son de España.",
+          "You all (formal) are from Spain.",
+          "oos-TEH-dehs sohn deh ehs-PAH-nyah",
+          "usˈteðes son de esˈpaɲa"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain's Friendly Phrase: '¿Nos tuteamos?'",
+        "body": "The verb 'tutear' means 'to call someone tú'. If someone in Spain says 'Puedes tutearme' ('You can call me tú'), drop 'usted' right away — it is a warm invitation to speak as equals!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Mixed Groups & Why Spanish Drops Subject Pronouns",
+      "notes": [
+        "Spanish plural pronouns carry grammatical gender: 'nosotras', 'vosotras', and 'ellas' are used ONLY when 100% of the group is female. If even a single man is included (e.g., five women and one man), standard Spanish switches to the masculine plural: 'nosotros', 'vosotros', 'ellos'.",
+        "Here is the biggest adjustment for English speakers: in English you MUST say 'I am', 'you are', 'we are' because English verb endings barely change. In Spanish, the verb ending already tells you the subject ('soy' can ONLY be 'yo'; 'sois' can ONLY be 'vosotros'). So native speakers drop pronouns by default: 'Soy de Ucrania', 'Somos amigos'.",
+        "When SHOULD you keep the pronoun? Three clear cases: (1) contrast ('Yo soy de Kiev, pero tú eres de Madrid'), (2) strong emphasis ('¡Ella es Ana!'), and (3) disambiguating 3rd-person 'es / son' when it is unclear whether you mean él, ella, or usted."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Context",
+            "Natural Spanish",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Everyday statement about yourself",
+              "Soy de Ucrania.",
+              "'Soy' already specifies 'I'"
+            ],
+            [
+              "Contrasting two people",
+              "Yo soy de Kiev y tú eres de Salamanca.",
+              "Keep 'yo' and 'tú' for contrast"
+            ],
+            [
+              "Clarifying 3rd person",
+              "Ella es Sofía y él es Javier.",
+              "'Es' is shared by él, ella, usted"
+            ],
+            [
+              "All-female group (Elena + María)",
+              "Nosotras somos amigas.",
+              "100% female → -as"
+            ],
+            [
+              "Mixed group (Elena + María + Carlos)",
+              "Nosotros somos amigos.",
+              "Any male present → -os"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy de Ucrania.",
+          "I am from Ukraine.",
+          "soy deh oo-KRAH-nyah",
+          "soj ðe uˈkɾanja"
+        ],
+        [
+          "¿Eres de España?",
+          "Are you from Spain?",
+          "EH-rehs deh ehs-PAH-nyah",
+          "ˈeɾez ðe esˈpaɲa"
+        ],
+        [
+          "Yo soy Olena y él es Marcos.",
+          "I am Olena and he is Marcos.",
+          "yo soy o-LEH-nah ee ehl ehs MAHR-kohs",
+          "ʝo soj oˈlena j el ez ˈmaɾkos"
+        ],
+        [
+          "Nosotras somos de Salamanca.",
+          "We (women) are from Salamanca.",
+          "no-SO-trahs SO-mohs deh sah-lah-MAHN-kah",
+          "noˈsotɾas ˈsomoz ðe salaˈmaŋka"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Top Mistake for English Speakers: Overusing 'yo'",
+        "body": "Putting 'yo' before every verb sounds robotic and overly self-centered in Spanish! Drop 'yo', 'tú', 'nosotros', and 'vosotros' unless you are emphasizing or contrasting."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Live Dialogue: Meeting on Plaza Mayor in Salamanca",
+      "notes": [
+        "Read this conversation between university students on Salamanca's famous Plaza Mayor. Watch how dropped pronouns, 'vosotras', 'nosotros', and polite 'usted' work together naturally."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "¡Hola! Buenos días. Soy Iryna y ella es Clara.",
+          "translation": "Hi! Good morning. I'm Iryna and she is Clara.",
+          "note": "'Soy' drops 'yo', while 'ella' stays to point out Clara."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "¡Hola! Yo soy Mateo. ¿Vosotras sois de aquí, de Salamanca?",
+          "translation": "Hi! I'm Mateo. Are you two (women) from here, from Salamanca?",
+          "note": "Both listeners are women → 'vosotras sois'."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Yo soy de Salamanca, pero Iryna es de Ucrania.",
+          "translation": "I'm from Salamanca, but Iryna is from Ukraine.",
+          "note": "'Yo' is kept here to contrast with Iryna."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "¡Qué bien! Nosotros somos compañeros de clase. Él es Diego.",
+          "translation": "How nice! We are classmates. He is Diego.",
+          "note": "Mateo and Diego → 'nosotros somos'."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Encantado! ¿Y ustedes quiénes son? Perdón, ¿vosotros sois amigos?",
+          "translation": "Pleased to meet you! And who are you (formal)? Sorry — are you guys friends?",
+          "note": "'Ustedes' sounds comically formal among students in Spain, so Diego playfully switches to 'vosotros'."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Sí, somos amigas! ¿Y usted, señor?",
+          "translation": "Yes, we're friends! And you, sir?",
+          "note": "Iryna politely uses 'usted' with an older gentleman nearby."
+        },
+        {
+          "speaker": "Señor López",
+          "target": "Buenas tardes, chicos. Soy el señor López. ¡Bienvenidos a Salamanca!",
+          "translation": "Good afternoon, young folks. I'm Mr. López. Welcome to Salamanca!",
+          "note": "Natural dropped-pronoun 'Soy'."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Muchas gracias, señor López! ¡Hasta luego!",
+          "translation": "Thank you very much, Mr. López! See you later!",
+          "note": "Polite Spanish farewell."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "yo",
+      "tú",
+      "él",
+      "ella",
+      "usted",
+      "nosotros",
+      "nosotras",
+      "vosotros",
+      "vosotras",
+      "ellos",
+      "ellas",
+      "ustedes",
+      "soy",
+      "eres",
+      "es",
+      "sois"
+    ],
+    "gaps": [
+      {
+        "prompt": "Informal singular 'you' (must carry an accent!): ¿___ eres de Madrid?",
+        "solution": "Tú",
+        "accepted": [
+          "tú"
+        ],
+        "hint": "Two letters with a tilde on ú.",
+        "explanation": "Subject pronoun 'tú' always has an accent to distinguish it from 'tu' (your)."
+      },
+      {
+        "prompt": "Formal singular 'you': ¿___ es el señor Ruiz?",
+        "solution": "Usted",
+        "accepted": [
+          "usted"
+        ],
+        "hint": "Starts with U- and takes the 3rd-person singular verb (es).",
+        "explanation": "'Usted' is formal singular 'you' and takes 3rd-person singular 'es'."
+      },
+      {
+        "prompt": "'We' spoken by three female friends: ___ somos de Valencia.",
+        "solution": "Nosotras",
+        "accepted": [
+          "nosotras"
+        ],
+        "hint": "All-female form of nosotros ends in -as.",
+        "explanation": "Use 'nosotras' when every member of the group is female."
+      },
+      {
+        "prompt": "Informal plural 'you' to two male friends in Spain: ¿___ sois de Salamanca?",
+        "solution": "Vosotros",
+        "accepted": [
+          "vosotros"
+        ],
+        "hint": "Spain's informal plural 'you'.",
+        "explanation": "In Spain, informal plural 'you' (masculine or mixed) is 'vosotros'."
+      },
+      {
+        "prompt": "'They' referring to Ana, María, and Carlos (mixed group): ___ son amigos.",
+        "solution": "Ellos",
+        "accepted": [
+          "ellos"
+        ],
+        "hint": "Mixed groups always take the masculine -os form.",
+        "explanation": "Whenever a group includes at least one male, Spanish uses 'ellos'."
+      },
+      {
+        "prompt": "Pronoun 'he' (with accent!): ___ es mi amigo Pablo.",
+        "solution": "Él",
+        "accepted": [
+          "él"
+        ],
+        "hint": "Don't forget the accent on É!",
+        "explanation": "'Él' (with accent) means 'he'; 'el' (no accent) means 'the'."
+      },
+      {
+        "prompt": "Formal plural 'you' to an official group of guests in Spain: ___ son de España.",
+        "solution": "Ustedes",
+        "accepted": [
+          "ustedes"
+        ],
+        "hint": "Plural of usted.",
+        "explanation": "'Ustedes' is formal plural 'you' in Spain and takes 3rd-person plural 'son'."
+      },
+      {
+        "prompt": "Informal plural 'you' to two female friends in Spain: ___ sois muy amables.",
+        "solution": "Vosotras",
+        "accepted": [
+          "vosotras"
+        ],
+        "hint": "All-female form of vosotros.",
+        "explanation": "Addressing an all-female group of friends in Spain uses 'vosotras'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am from Ukraine.",
+        "solution": "Soy de Ucrania.",
+        "accepted": [
+          "Yo soy de Ucrania.",
+          "Soy de Ucrania",
+          "Yo soy de Ucrania"
+        ],
+        "hint": "'Soy' already means 'I am', so 'yo' is optional.",
+        "explanation": "'Soy de Ucrania' is the natural default; adding 'Yo' adds emphasis."
+      },
+      {
+        "prompt": "Are you from Madrid? (informal singular)",
+        "solution": "¿Eres de Madrid?",
+        "accepted": [
+          "¿Tú eres de Madrid?",
+          "Eres de Madrid?",
+          "Tú eres de Madrid?"
+        ],
+        "hint": "The 'tú' form of ser is 'eres'.",
+        "explanation": "'¿Eres de Madrid?' drops 'tú' naturally (keeping 'tú' is also accepted)."
+      },
+      {
+        "prompt": "He is Carlos and she is Sofía.",
+        "solution": "Él es Carlos y ella es Sofía.",
+        "accepted": [
+          "Él es Carlos y ella es Sofia.",
+          "Él es Carlos, ella es Sofía."
+        ],
+        "hint": "Keep 'él' and 'ella' here for clarity and contrast.",
+        "explanation": "Since both halves use 'es', 'él' and 'ella' make clear who is who."
+      },
+      {
+        "prompt": "We (women) are from Salamanca.",
+        "solution": "Nosotras somos de Salamanca.",
+        "accepted": [
+          "Somos de Salamanca."
+        ],
+        "hint": "All-female 'we' = nosotras.",
+        "explanation": "'Nosotras somos de Salamanca' clearly marks an all-female group."
+      },
+      {
+        "prompt": "Are you guys from Spain? (informal plural, Spain)",
+        "solution": "¿Vosotros sois de España?",
+        "accepted": [
+          "¿Sois de España?",
+          "Vosotros sois de España?"
+        ],
+        "hint": "In Spain, informal plural 'you' uses vosotros + sois.",
+        "explanation": "'¿(Vosotros) sois de España?' is standard everyday Peninsular Spanish."
+      },
+      {
+        "prompt": "Are you Mrs. Gómez? (formal singular)",
+        "solution": "¿Usted es la señora Gómez?",
+        "accepted": [
+          "¿Es usted la señora Gómez?",
+          "¿Usted es la señora Gomez?"
+        ],
+        "hint": "Usted takes the 3rd-person singular form 'es'.",
+        "explanation": "'Usted' always pairs with 3rd-person singular verbs like 'es'."
+      },
+      {
+        "prompt": "They (the women) are friends.",
+        "solution": "Ellas son amigas.",
+        "accepted": [
+          "Son amigas."
+        ],
+        "hint": "All-female 'they' = ellas + son.",
+        "explanation": "'Ellas son amigas' (or 'Son amigas' when context is clear)."
+      },
+      {
+        "prompt": "I am from Kyiv and you are from Valencia.",
+        "solution": "Yo soy de Kiev y tú eres de Valencia.",
+        "accepted": [
+          "Yo soy de Kiev, pero tú eres de Valencia.",
+          "Yo soy de Kiev y tu eres de Valencia."
+        ],
+        "hint": "Keep both 'yo' and 'tú' because you are contrasting two people.",
+        "explanation": "Contrast is the classic reason to include subject pronouns explicitly."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Singular Subject Pronouns",
+      "items": [
+        {
+          "term": "yo",
+          "meaning": "I (lowercase mid-sentence)"
+        },
+        {
+          "term": "tú",
+          "meaning": "you — informal singular (always accented!)"
+        },
+        {
+          "term": "él",
+          "meaning": "he (always accented!)"
+        },
+        {
+          "term": "ella",
+          "meaning": "she"
+        },
+        {
+          "term": "usted",
+          "meaning": "you — formal singular (uses 3rd-person verb)"
+        },
+        {
+          "term": "soy / eres / es",
+          "meaning": "I am / you are / he, she, you (formal) is"
+        }
+      ]
+    },
+    {
+      "title": "Plural Subject Pronouns (Spain)",
+      "items": [
+        {
+          "term": "nosotros / nosotras",
+          "meaning": "we (masc. or mixed / all-female)"
+        },
+        {
+          "term": "vosotros / vosotras",
+          "meaning": "you all — informal in Spain (masc. or mixed / all-female)"
+        },
+        {
+          "term": "ellos / ellas",
+          "meaning": "they (masc. or mixed / all-female)"
+        },
+        {
+          "term": "ustedes",
+          "meaning": "you all — formal in Spain (uses 3rd-person plural verb)"
+        },
+        {
+          "term": "somos / sois / son",
+          "meaning": "we are / you all (Spain) are / they, you all (formal) are"
+        },
+        {
+          "term": "dropping pronouns",
+          "meaning": "'Soy de Ucrania' instead of repeating 'Yo soy…'"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which form of 'ser' goes with formal singular 'usted'?",
+      "options": [
+        "eres (like tú)",
+        "es (like él / ella)",
+        "sois (like vosotros)",
+        "son (like ellos)"
+      ],
+      "answer": 1,
+      "why": "'Usted' grammatically takes 3rd-person singular verbs, so you say 'Usted es…'."
+    },
+    {
+      "prompt": "You are speaking to three female friends in Salamanca. Which pronoun is most natural in Spain?",
+      "options": [
+        "vosotros",
+        "vosotras",
+        "ustedes",
+        "ellas"
+      ],
+      "answer": 1,
+      "why": "In Spain, an all-female group of friends takes informal feminine plural 'vosotras'."
+    },
+    {
+      "prompt": "A group consists of four women and one man. Which pronoun means 'they'?",
+      "options": [
+        "ellas",
+        "ellos",
+        "vosotras",
+        "nosotras"
+      ],
+      "answer": 1,
+      "why": "Any mixed group with at least one male takes the masculine plural pronoun 'ellos'."
+    },
+    {
+      "prompt": "Which sentence has the accents and capitalization 100% CORRECT?",
+      "options": [
+        "Tu eres de Kiev y el es de Madrid.",
+        "Tú eres de Kiev y él es de Madrid.",
+        "Tú eres de Kiev y el es de Madrid.",
+        "Tu eres de Kiev y Yo soy de Madrid."
+      ],
+      "answer": 1,
+      "why": "Subject pronouns 'tú' and 'él' must carry accents, and 'yo' is not capitalized mid-sentence."
+    },
+    {
+      "prompt": "Why do Spaniards usually say 'Soy de Ucrania' instead of 'Yo soy de Ucrania'?",
+      "options": [
+        "'Yo' is considered outdated",
+        "The verb ending 'soy' already uniquely identifies 'I'",
+        "Pronouns cannot precede 'de'",
+        "'Yo' is only used in questions"
+      ],
+      "answer": 1,
+      "why": "Because Spanish verb endings show the subject clearly, pronouns are dropped unless needed for emphasis or contrast."
+    },
+    {
+      "prompt": "When is 'ustedes' typically used in Spain?",
+      "options": [
+        "Chatting with two friends at a tapas bar",
+        "Addressing a formal group of clients or official guests",
+        "Addressing one older stranger",
+        "Talking to your siblings"
+      ],
+      "answer": 1,
+      "why": "In Spain, 'ustedes' is formal plural 'you' (singular formal is 'usted'; informal plural is 'vosotros')."
+    },
+    {
+      "prompt": "How do Latin American speakers usually address a group of friends instead of Spain's 'vosotros'?",
+      "options": [
+        "nosotros",
+        "ustedes",
+        "ellos",
+        "tú"
+      ],
+      "answer": 1,
+      "why": "Latin America uses 'ustedes' for both informal and formal plural 'you', whereas Spain uses 'vosotros' with friends."
+    },
+    {
+      "prompt": "When SHOULD you keep a subject pronoun in Spanish?",
+      "options": [
+        "In every single sentence",
+        "For contrast, emphasis, or clarifying 3rd-person él/ella/usted",
+        "Only before accented words",
+        "Never"
+      ],
+      "answer": 1,
+      "why": "Keep pronouns to contrast ('Yo soy de Kiev, tú eres de Madrid'), emphasize, or clarify 3rd-person subjects."
+    }
+  ],
+  "mission": {
+    "title": "Introduce Yourself & Your Circle in Salamanca",
+    "prompt": "Write 4–5 short Spanish sentences: introduce yourself (dropping unnecessary 'yo'), introduce a friend using 'él' or 'ella', say where you are from together ('nosotros/nosotras'), and ask one question to friends using 'vosotros' plus one polite question using 'usted'.",
+    "criteria": [
+      "Accurately uses at least 4 distinct subject pronoun slots (including 'vosotros/vosotras' and 'usted').",
+      "Includes required accents on 'tú' or 'él' (if used) and accurate plural gender agreement.",
+      "Naturally drops 'yo' in a neutral sentence while keeping pronouns for contrast or 3rd-person clarity."
+    ]
+  }
+}

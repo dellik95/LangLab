@@ -29,6 +29,10 @@ appsettings.Local.json
 appsettings.*.Local.json
 *.pfx
 *.key
+infrastructure/local/secrets/*
+!infrastructure/local/secrets/README.md
+!infrastructure/local/secrets/.gitkeep
+infrastructure/pulumi-docker/Pulumi.local.yaml
 
 # IDE & OS
 .vs/
@@ -37,6 +41,9 @@ appsettings.*.Local.json
 Thumbs.db
 *.swp
 *.swo
+
+# Shared project MCP configuration
+!/.mcp.json
 
 # Local scratch PNG copies & design mockup reference folders
 /*.png

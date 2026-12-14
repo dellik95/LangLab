@@ -15,7 +15,8 @@ public sealed class SubmitPlacementAnswerCommandHandler(
         Guid userId,
         Guid attemptId,
         SubmitPlacementAnswerRequest request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        IReadOnlyList<string>? userGoals = null)
     {
         var attempt = await repository.FindByIdWithAnswersAsync(attemptId, cancellationToken);
         if (attempt is null)
@@ -33,9 +34,7 @@ public sealed class SubmitPlacementAnswerCommandHandler(
             return (DomainFailure)new ConflictFailure(ContentErrorCodes.PlacementAlreadyCompleted, "Placement attempt is already completed.");
         }
 
-        var bank = attempt.UsesMixedTest ? MixedBank : SpanishAdaptiveBank;
-        var question = bank.FirstOrDefault(q =>
-            string.Equals(q.Id, request.QuestionId?.Trim(), StringComparison.OrdinalIgnoreCase));
+        var question = FindQuestion(request.QuestionId);
         if (question is null)
         {
             return (DomainFailure)ValidationFailure.ForField("questionId", "Unknown placement question ID.");
@@ -43,10 +42,10 @@ public sealed class SubmitPlacementAnswerCommandHandler(
 
         if (attempt.Answers.Any(a => string.Equals(a.QuestionId, question.Id, StringComparison.OrdinalIgnoreCase)))
         {
-            return MapDto(attempt);
+            return MapDto(attempt, userGoals);
         }
 
-        if (MapDto(attempt).NextQuestion?.Id != question.Id)
+        if (MapDto(attempt, userGoals).NextQuestion?.Id != question.Id)
             return (DomainFailure)ValidationFailure.ForField("questionId", "Answer the current question first.");
 
         var text = request.ResponseText?.Trim();
@@ -56,10 +55,12 @@ public sealed class SubmitPlacementAnswerCommandHandler(
 
         var isCorrect = !request.Skipped && (question.Options.Count > 0
             ? index == question.CorrectIndex
-            : string.Equals(text, question.Expected, StringComparison.OrdinalIgnoreCase));
-        var nextBand = attempt.UsesMixedTest
-            ? MixedBank[Math.Min(attempt.Answers.Count + 1, MixedBank.Length - 1)].LevelBand
-            : ComputeNextAdaptiveBand(attempt.CurrentBand, isCorrect);
+            : !string.IsNullOrEmpty(question.Expected) && string.Equals(text, question.Expected, StringComparison.OrdinalIgnoreCase));
+
+        var isLegacy = question.Id.StartsWith("mix-", StringComparison.OrdinalIgnoreCase);
+        var nextBand = isLegacy
+            ? LegacyMixedBank[Math.Min(attempt.Answers.Count + 1, LegacyMixedBank.Length - 1)].LevelBand
+            : ComputeNextAdaptiveBand(attempt.CurrentBand, isCorrect, IsOpenProduction(question));
 
         attempt.RecordAnswer(
             question.Id,
@@ -71,12 +72,29 @@ public sealed class SubmitPlacementAnswerCommandHandler(
             _timeProvider.GetUtcNow(),
             question.Options.Count == 0 ? text : null);
 
+        // Right as the objective adaptive phase finishes (question 16 of 18), calibrate the band for the 2 open tasks!
+        var objectiveCap = Math.Max(1, attempt.TotalPlannedQuestions - 2);
+        if (!isLegacy && attempt.Answers.Count == objectiveCap)
+        {
+            var calibratedBand = EstimateObjectiveBand(attempt.Answers);
+            // Update CurrentBand by recording nothing extra — compute next open task band cleanly
+            if (!string.Equals(attempt.CurrentBand, calibratedBand, StringComparison.OrdinalIgnoreCase))
+            {
+                attempt.SetCurrentBand(calibratedBand);
+            }
+        }
+
         await repository.SaveChangesAsync(cancellationToken);
-        return MapDto(attempt);
+        return MapDto(attempt, userGoals);
     }
 
-    private static string ComputeNextAdaptiveBand(string currentBand, bool wasCorrect)
+    private static string ComputeNextAdaptiveBand(string currentBand, bool wasCorrect, bool isOpenTask)
     {
+        if (isOpenTask)
+        {
+            return currentBand;
+        }
+
         var idx = Array.IndexOf(OrderedBands, currentBand.ToUpperInvariant());
         if (idx < 0) idx = 1;
         var nextIdx = wasCorrect

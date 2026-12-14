@@ -1,0 +1,672 @@
+{
+  "place": "San Sebastián, España",
+  "heroImage": "/images/cities/san-sebastian.webp",
+  "estimatedMinutes": 26,
+  "xpReward": 85,
+  "objectives": [
+    "Розрізняти «la carta», «el menú del día», «tapas», «raciones» і баскські «pintxos»",
+    "Замовляти їжу, каву й напої природно для Іспанії (¿Me pone...?, Para mí..., De primero...)",
+    "Повідомляти про харчові обмеження та алергії (vegetariano/a, sin gluten, alérgico/a a)",
+    "Просити рахунок і підтримувати живу розмову з офіціантом у ресторані чи барі"
+  ],
+  "blocks": [
+    {
+      "kind": "vocabulary",
+      "title": "La carta, el menú del día, тапас і пінчос",
+      "notes": [
+        "В Іспанії слово «la carta» означає повне меню ресторану, а «el menú del día» — це легендарний будній комплексний обід (приблизно 12–16 €), куди входять перша страва («primer plato»), друга страва («segundo plato»), десерт або кава («postre o café»), а також хліб і напій («pan y bebida incluidos»)!",
+        "У барах замовляють порції різного розміру: «una tapa» (невелика закуска на одну людину; у деяких містах, як Гранада чи Леон, її навіть приносять безкоштовно до напою!), «media ración» (півпорції на двох) та «una ración» (велика тарілка «para compartir» — на компанію).",
+        "У Країні Басків, особливо в Сан-Себастьяні, тапас перетворюються на витвір мистецтва — «los pintxos» (пінчос): вишукані міні-закуски на скибці хліба, часто зі шпажкою. Їх замовляють прямо біля барної стійки!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Переклад",
+            "Як це працює в Іспанії"
+          ],
+          "rows": [
+            [
+              "la carta",
+              "меню ресторану (a la carte)",
+              "Окремі страви й ціни"
+            ],
+            [
+              "el menú del día",
+              "комплексний обід дня",
+              "1-ша + 2-га + десерт/кава + напій і хліб"
+            ],
+            [
+              "de primero / primer plato",
+              "на перше / перша страва",
+              "Салат, гаспачо, паста або овочі"
+            ],
+            [
+              "de segundo / segundo plato",
+              "на друге / друга страва",
+              "М’ясо або риба з гарніром"
+            ],
+            [
+              "el postre",
+              "десерт",
+              "Фрукти, флан, йогурт або торт"
+            ],
+            [
+              "una tapa / un pintxo",
+              "маленька закуска / баскський пінчо",
+              "Ідеально до напою біля стійки"
+            ],
+            [
+              "media ración / una ración",
+              "півпорції / велика порція",
+              "Зазвичай «para compartir» (на всіх)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis menú del día hoy?",
+          "У вас є сьогодні комплексний обід дня? (vosotros)",
+          "тене́йс мену́ дель ді́а ой",
+          "teˈnejz meˈnu ðel ˈdia oj"
+        ],
+        [
+          "De primero quiero ensalada y de segundo, pescado.",
+          "На перше я хочу салат, а на друге — рибу.",
+          "де пріме́ро к’є́ро енсала́да і де сеґу́ндо песка́до",
+          "de pɾiˈmeɾo ˈkjeɾo ensaˈlaða i ðe seˈɣundo pesˈkaðo"
+        ],
+        [
+          "Pedimos dos raciones para compartir.",
+          "Ми замовляємо дві великі порції на всіх.",
+          "педі́мос дос раθ’йо́нес па́ра компарті́р",
+          "peˈðimoz ðos raˈθjones ˈpaɾa kompaɾˈtiɾ"
+        ],
+        [
+          "En San Sebastián los pintxos están buenísimos.",
+          "У Сан-Себастьяні пінчос неймовірно смачні.",
+          "ен сан себастья́н лос пі́нчос еста́н буені́сімос",
+          "en san seβasˈtjan los ˈpintʃos esˈtam bweˈnisimos"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанський «primer plato» — не обов’язково суп!",
+        "body": "В Україні «перше» зазвичай означає суп або борщ. В Іспанії «primer plato» часто буває салатом, рисом, макаронами або овочами, а «segundo plato» — рибою чи м’ясом."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Замовлення тапас, пінчос і напоїв в іспанському барі",
+        "altText": "Ілюстрація іспанського тапас-бару"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Напої, кава та справжнє замовлення в Іспанії",
+      "notes": [
+        "В іспанському барі чи ресторані рідко перекладають дослівно «Чи можу я мати...?» (*¿Puedo tener...?). Натомість кажуть коротко, ввічливо й у теперішньому часі: «¿Me pone...?» (Поставите мені...?), «Para mí...» (Мені...), «Quería...» не потрібне на A1 — чудово працює «Quiero...» або «¿Nos trae...?» (Принесете нам...?).",
+        "Кавова культура Іспанії має точні назви: «un café solo» (еспресо без молока), «un cortado» (еспресо з краплею молока), «un café con leche» (рівні частини кави й молока), «un café con hielo» (гаряча кава + склянка з льодом, куди ти сам її переливаєш!). Маленький келих розливного пива — «una caña».",
+        "Коли ти з друзями, офіціант в Іспанії звернеться на «vosotros»: «¿Qué os pongo de beber?» (Що вам принести випити?) і «¿Queréis postre o café?» (Хочете десерт чи каву?). Щоб попросити рахунок: «¿Nos trae la cuenta, por favor?» або «La cuenta, por favor»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза / Напій",
+            "Значення",
+            "Коментар"
+          ],
+          "rows": [
+            [
+              "una caña",
+              "маленький келих розливного пива",
+              "Найпопулярніше замовлення в барі"
+            ],
+            [
+              "un vino tinto / blanco",
+              "келих червоного / білого вина",
+              "Часто подають із тапою"
+            ],
+            [
+              "agua sin gas / con gas",
+              "вода без газу / з газом",
+              "Додай «del tiempo» (не холодна) або «fría»"
+            ],
+            [
+              "un café solo / cortado / con leche",
+              "еспресо / з краплею молока / з молоком",
+              "Іспанська кавова трійка"
+            ],
+            [
+              "¿Me pone...?",
+              "Принесете / Наллєте мені...?",
+              "Природна форма ввічливості в Іспанії"
+            ],
+            [
+              "Para mí..., por favor.",
+              "Для мене / Мені..., будь ласка.",
+              "Ідеально, коли замовляє компанія"
+            ],
+            [
+              "¿Qué os pongo de beber?",
+              "Що вам принести випити? (vosotros)",
+              "Звичне питання офіціанта"
+            ],
+            [
+              "¿Nos trae la cuenta, por favor?",
+              "Принесете нам рахунок, будь ласка?",
+              "Ввічливе прохання про рахунок"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdón, ¿me pone una caña y un agua sin gas?",
+          "Перепрошую, принесете маленьке пиво і воду без газу?",
+          "пердо́н ме по́не у́на ка́нья і ун а́ґуа сін ґас",
+          "peɾˈðon me ˈpone ˈuna ˈkaɲa i un ˈaɣwa siŋ ɡas"
+        ],
+        [
+          "Para mí, un café cortado con hielo, por favor.",
+          "Мені, будь ласка, кортадо з льодом.",
+          "па́ра мі ун кафе́ корта́до кон є́ло пор фабо́р",
+          "ˈpaɾa mi uŋ kaˈfe koɾˈtaðo kon ˈʝelo poɾ faˈβoɾ"
+        ],
+        [
+          "¿Queréis postre o café? — Dos cafés con leche, por favor.",
+          "Хочете десерт чи каву? — Дві кави з молоком, будь ласка.",
+          "кере́йс по́стре о кафе́ — дос кафе́с кон ле́че пор фабо́р",
+          "keˈɾejs ˈpostɾe o kaˈfe dos kaˈfes kon ˈletʃe poɾ faˈβoɾ"
+        ],
+        [
+          "Disculpe, ¿nos trae la cuenta, por favor?",
+          "Вибачте, принесете нам рахунок, будь ласка?",
+          "діску́льпе нос тра́е ла куе́нта пор фабо́р",
+          "disˈkulpe nos ˈtɾae la ˈkwenta poɾ faˈβoɾ"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Уникай кальки «*¿Puedo tener...?»",
+        "body": "В іспанській НЕ кажуть «*¿Puedo tener una caña?». Замість цього кажи «¿Me pone una caña?» або «Para mí una caña, por favor» — саме так говорять в Іспанії!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Дієта, алергії та реакція на страву",
+      "notes": [
+        "В іспанських ресторанах дуже уважно ставляться до алергій (у меню завжди є позначки алергенів). Запам’ятай чіткі формули з «ser»: «Soy vegetariano / vegetariana» (Я вегетаріанець/ка), «Soy vegano / vegana», «Soy alérgico / alérgica a...» (У мене алергія на...). Не забудь узгоджувати закінчення -o/-a!",
+        "Щоб перевірити склад страви, використовуй корисне дієслово «llevar» у значенні «містити (інгредієнт)»: «¿Este plato lleva carne?» (У цій страві є м’ясо?), «¿Lleva gluten / leche / huevo?» (Чи містить глютен / молоко / яйця?).",
+        "А коли офіціант спитає «¿Qué tal está todo?» (Як усе на смак?), похвали страву по-іспанськи з дієсловом «estar»: «¡Está riquísimo!» або «¡Está buenísimo!» (Дуже смачно!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза",
+            "Переклад",
+            "Примітка"
+          ],
+          "rows": [
+            [
+              "Soy vegetariano / vegetariana.",
+              "Я вегетаріанець / вегетаріанка.",
+              "Узгоджуй -o / -a"
+            ],
+            [
+              "No como carne ni pescado.",
+              "Я не їм ні м’яса, ні риби.",
+              "ni = ні"
+            ],
+            [
+              "Sin gluten / Sin lactosa",
+              "Без глютену / Без лактози",
+              "sin = без"
+            ],
+            [
+              "Soy alérgico / alérgica a...",
+              "У мене алергія на...",
+              "a los frutos secos / al marisco"
+            ],
+            [
+              "¿Este plato lleva huevo / leche?",
+              "У цій страві є яйця / молоко?",
+              "llevar = містити у складі"
+            ],
+            [
+              "¡Está riquísimo! / ¡Está muy bueno!",
+              "Це неймовірно смачно!",
+              "Для смаку їжі — завжди estar!"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy vegetariana, no como carne ni pescado.",
+          "Я вегетаріанка, я не їм ні м’яса, ні риби.",
+          "сой бехетарья́на но ко́мо ка́рне ні песка́до",
+          "soj βexetaˈɾjana no ˈkomo ˈkaɾne ni pesˈkaðo"
+        ],
+        [
+          "¿Tenéis pan sin gluten?",
+          "У вас є хліб без глютену? (vosotros)",
+          "тене́йс пан сін ґлу́тен",
+          "teˈnejs pan siŋ ˈɡluten"
+        ],
+        [
+          "Soy alérgico a los frutos secos. ¿Esta tarta lleva nueces?",
+          "У мене алергія на горіхи. У цьому торті є волоські горіхи?",
+          "сой але́рхіко а лос фру́тос се́кос е́ста та́рта є́ба нуе́θес",
+          "soj aˈleɾxiko a los ˈfɾutos ˈsekos ˈesta ˈtaɾta ˈʝeβa ˈnweθes"
+        ],
+        [
+          "¡La tortilla está riquísima, muchas gracias!",
+          "Тортилья неймовірно смачна, щиро дякую!",
+          "ла торті́я еста́ рікі́сіма му́час ґра́сьяс",
+          "la toɾˈtiʝa esˈta riˈkisima ˈmutʃaz ˈɣɾaθjas"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Смак страви = ESTAR (не SER!)",
+        "body": "Коли ти куштуєш страву й оцінюєш її смак прямо зараз, вживай «estar»: «El pescado está buenísimo» (Риба дуже смачна). «Ser bueno» про їжу означає «бути корисним для здоров’я»."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: обід і пінчос у Сан-Себастьяні",
+      "notes": [
+        "Прочитай розмову Марти й Марка з офіціантом Ікером у затишному ресторані в Сан-Себастьяні. Зверни увагу на «el menú del día», «vosotros», «alérgica a» і прохання про рахунок."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iker",
+          "target": "¡Buenas tardes! ¿Una mesa para dos? Pasad, por favor.",
+          "translation": "Доброго дня! Столик на двох? Проходьте, будь ласка.",
+          "note": "Обід після 14:00 — вітаємося «Buenas tardes!»."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Muchas gracias. ¿Tenéis menú del día o solo carta?",
+          "translation": "Щиро дякую. У вас є обід дня чи лише меню а-ля карт?",
+          "note": "Tenéis — звертання на vosotros до закладу/персоналу."
+        },
+        {
+          "speaker": "Iker",
+          "target": "Tenemos menú del día por quince euros, con pan, bebida y postre. ¿Qué os pongo de beber?",
+          "translation": "Маємо обід дня за п’ятнадцять євро, із хлібом, напоєм і десертом. Що вам принести випити?",
+          "note": "¿Qué os pongo de beber? — типове питання офіціанта."
+        },
+        {
+          "speaker": "Marko",
+          "target": "Para mí, una caña, y para ella, agua sin gas, por favor.",
+          "translation": "Мені маленьке пиво, а їй — воду без газу, будь ласка.",
+          "note": "Para mí / para ella — чітке замовлення."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡Vale! ¿Y de primero y de segundo?",
+          "translation": "Гаразд! А на перше й на друге?",
+          "note": "de primero / de segundo."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perdón, soy alérgica al marisco. ¿La ensalada lleva gambas?",
+          "translation": "Перепрошую, у мене алергія на морепродукти. У салаті є креветки?",
+          "note": "alérgica a + llevar (містити)."
+        },
+        {
+          "speaker": "Iker",
+          "target": "No, no lleva marisco, es solo de verduras y queso. Está riquísima.",
+          "translation": "Ні, там немає морепродуктів, лише овочі та сир. Дуже смачний.",
+          "note": "Está riquísima — оцінка смаку."
+        },
+        {
+          "speaker": "Marko",
+          "target": "Genial. De primero queremos dos ensaladas y de segundo, tortilla y pescado. También dos pintxos para compartir.",
+          "translation": "Чудово. На перше ми хочемо два салати, а на друге — тортилью й рибу. І ще два пінчос на двох.",
+          "note": "para compartir = на двох / на компанію."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Todo está buenísimo. Después, dos cortados y ¿nos trae la cuenta, por favor?",
+          "translation": "Усе неймовірно смачно. Потім два кортадо і, будь ласка, принесете нам рахунок?",
+          "note": "un cortado + ¿nos trae la cuenta?"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "la carta",
+      "el menú del día",
+      "primer plato",
+      "segundo plato",
+      "el postre",
+      "una tapa",
+      "una ración",
+      "un pintxo",
+      "una caña",
+      "un café cortado",
+      "un café solo",
+      "¿Me pone...?",
+      "Para mí...",
+      "la cuenta",
+      "sin gluten",
+      "soy alérgico/a a"
+    ],
+    "gaps": [
+      {
+        "prompt": "Будній комплексний обід із 1-ї, 2-ї страви та десерту називається el ___ del día.",
+        "solution": "menú",
+        "accepted": [
+          "menu"
+        ],
+        "hint": "Слово з тильдою на ú.",
+        "explanation": "«El menú del día» — комплексний обід, а повне меню ресторану — «la carta»."
+      },
+      {
+        "prompt": "На перше я хочу салат: De ___ quiero ensalada.",
+        "solution": "primero",
+        "hint": "Порядковий числівник «перший».",
+        "explanation": "В Іспанії страви комплексного обіду замовляють через «De primero...» і «De segundo...»."
+      },
+      {
+        "prompt": "Маленький келих розливного пива в Іспанії: una ___.",
+        "solution": "caña",
+        "hint": "З літерою ñ.",
+        "explanation": "«Una caña» — класичне іспанське замовлення маленького розливного пива."
+      },
+      {
+        "prompt": "Еспресо з краплею молока: un café ___.",
+        "solution": "cortado",
+        "hint": "Починається на c-, буквально «розрізана» молоком.",
+        "explanation": "«Un cortado» — еспресо з невеликою кількістю молока."
+      },
+      {
+        "prompt": "Природне замовлення в іспанському барі: ¿Me ___ un café con leche?",
+        "solution": "pone",
+        "hint": "Форма usted від дієслова poner.",
+        "explanation": "«¿Me pone...?» — найприродніша форма замовлення в Іспанії."
+      },
+      {
+        "prompt": "Чи містить ця страва яйця? ¿Este plato ___ huevo?",
+        "solution": "lleva",
+        "hint": "Дієслово llevar у 3-й особі однини.",
+        "explanation": "«Llevar» щодо їжі означає «містити інгредієнт»."
+      },
+      {
+        "prompt": "У мене алергія на горіхи (каже жінка): Soy ___ a los frutos secos.",
+        "solution": "alérgica",
+        "accepted": [
+          "alergica"
+        ],
+        "hint": "Жіноча форма з тильдою на é.",
+        "explanation": "Чоловік каже «alérgico», жінка — «alérgica»."
+      },
+      {
+        "prompt": "Просимо рахунок у ресторані: ¿Nos trae la ___, por favor?",
+        "solution": "cuenta",
+        "hint": "Іменник жіночого роду «рахунок».",
+        "explanation": "«La cuenta, por favor» / «¿Nos trae la cuenta, por favor?» — стандартна фраза в Іспанії."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені, будь ласка, каву кортадо.",
+        "solution": "Para mí, un café cortado, por favor.",
+        "accepted": [
+          "Para mí un cortado, por favor.",
+          "Para mi un cafe cortado por favor"
+        ],
+        "hint": "«Мені» при замовленні = Para mí.",
+        "explanation": "«Para mí...» ідеально підходить, коли ти називаєш своє замовлення."
+      },
+      {
+        "prompt": "Принесете нам рахунок, будь ласка?",
+        "solution": "¿Nos trae la cuenta, por favor?",
+        "accepted": [
+          "Nos trae la cuenta por favor",
+          "La cuenta, por favor."
+        ],
+        "hint": "Використай «nos trae» + «la cuenta».",
+        "explanation": "«¿Nos trae la cuenta, por favor?» — ввічливий і природний спосіб попросити рахунок."
+      },
+      {
+        "prompt": "На перше я хочу салат.",
+        "solution": "De primero quiero ensalada.",
+        "accepted": [
+          "De primero quiero una ensalada.",
+          "De primero, ensalada."
+        ],
+        "hint": "Формула: De primero + quiero...",
+        "explanation": "Так замовляють першу страву в «el menú del día»."
+      },
+      {
+        "prompt": "Я вегетаріанець, я не їм м’яса.",
+        "solution": "Soy vegetariano, no como carne.",
+        "accepted": [
+          "Soy vegetariano y no como carne."
+        ],
+        "hint": "Чоловіча форма «vegetariano» + comer.",
+        "explanation": "«Soy vegetariano, no como carne» чітко попереджає офіціанта."
+      },
+      {
+        "prompt": "У вас є хліб без глютену? (vosotros)",
+        "solution": "¿Tenéis pan sin gluten?",
+        "accepted": [
+          "Teneis pan sin gluten"
+        ],
+        "hint": "Форма vosotros від tener → tenéis.",
+        "explanation": "В Іспанії до ресторану чи персоналу часто звертаються на vosotros: «¿Tenéis...?»."
+      },
+      {
+        "prompt": "Ми хочемо дві порції на всіх.",
+        "solution": "Queremos dos raciones para compartir.",
+        "accepted": [
+          "Queremos dos raciones para compartir"
+        ],
+        "hint": "Порція = ración (мн. raciones); на всіх = para compartir.",
+        "explanation": "«Para compartir» — ключова фраза іспанської культури тапас."
+      },
+      {
+        "prompt": "Риба неймовірно смачна!",
+        "solution": "¡El pescado está riquísimo!",
+        "accepted": [
+          "El pescado está buenísimo.",
+          "El pescado esta riquisimo"
+        ],
+        "hint": "Для оцінки смаку страви використовуй estar.",
+        "explanation": "«Está riquísimo / buenísimo» — найприродніший комплімент кухні."
+      },
+      {
+        "prompt": "Принесете мені воду без газу?",
+        "solution": "¿Me pone agua sin gas?",
+        "accepted": [
+          "¿Me pone un agua sin gas?",
+          "Me pone agua sin gas"
+        ],
+        "hint": "Використай «¿Me pone...?» + «sin gas».",
+        "explanation": "«¿Me pone agua sin gas?» звучить абсолютно по-іспанськи."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Меню, тапас і напої",
+      "items": [
+        {
+          "term": "la carta / el menú del día",
+          "meaning": "повне меню / комплексний обід дня"
+        },
+        {
+          "term": "de primero / de segundo / el postre",
+          "meaning": "на перше / на друге / десерт"
+        },
+        {
+          "term": "una tapa / un pintxo / una ración",
+          "meaning": "тапа / баскський пінчо / велика порція"
+        },
+        {
+          "term": "para compartir",
+          "meaning": "на компанію / щоб поділитися"
+        },
+        {
+          "term": "una caña / un vino tinto",
+          "meaning": "маленьке пиво / червоне вино"
+        },
+        {
+          "term": "un café solo / cortado / con leche",
+          "meaning": "еспресо / з краплею молока / з молоком"
+        },
+        {
+          "term": "agua sin gas / con gas",
+          "meaning": "вода без газу / з газом"
+        }
+      ]
+    },
+    {
+      "title": "Замовлення та харчові потреби",
+      "items": [
+        {
+          "term": "¿Me pone...? / Para mí...",
+          "meaning": "Принесете мені...? / Мені..."
+        },
+        {
+          "term": "¿Qué os pongo de beber?",
+          "meaning": "Що вам принести випити? (vosotros)"
+        },
+        {
+          "term": "¿Nos trae la cuenta, por favor?",
+          "meaning": "Принесете нам рахунок, будь ласка?"
+        },
+        {
+          "term": "Soy vegetariano/a / vegano/a",
+          "meaning": "Я вегетаріанець/ка / веган/ка"
+        },
+        {
+          "term": "Sin gluten / Sin lactosa",
+          "meaning": "Без глютену / Без лактози"
+        },
+        {
+          "term": "Soy alérgico/a a...",
+          "meaning": "У мене алергія на..."
+        },
+        {
+          "term": "¿Lleva...? / ¡Está riquísimo!",
+          "meaning": "Чи містить...? / Неймовірно смачно!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Чим в Іспанії відрізняється «el menú del día» від «la carta»?",
+      "options": [
+        "Нічим, це повні синоніми",
+        "«El menú del día» — комплексний обід за фіксованою ціною, а «la carta» — повне меню ресторану",
+        "«La carta» буває лише на сніданок",
+        "«El menú del día» — це лише карта вин"
+      ],
+      "answer": 1,
+      "why": "«La carta» — повне меню, а «el menú del día» — вигідний будній обід із 1-ї, 2-ї страви, десерту й напою."
+    },
+    {
+      "prompt": "Як в Іспанії найприродніше замовити каву з краплею молока?",
+      "options": [
+        "¿Puedo tener un café solo?",
+        "¿Me pone un café cortado, por favor?",
+        "Tengo un café con hielo.",
+        "Soy un cortado, gracias."
+      ],
+      "answer": 1,
+      "why": "«Un café cortado» — еспресо з краплею молока, а «¿Me pone...?» — найприродніша форма замовлення."
+    },
+    {
+      "prompt": "Що таке «una caña» в іспанському барі?",
+      "options": [
+        "Пляшка червоного вина",
+        "Маленький келих розливного пива",
+        "Склянка апельсинового соку",
+        "Великий салат на компанію"
+      ],
+      "answer": 1,
+      "why": "«Una caña» — невеликий келих свіжого розливного пива."
+    },
+    {
+      "prompt": "Ти хочеш замовити велику тарілку закусок на всю компанію. Що попросиш?",
+      "options": [
+        "Una ración para compartir",
+        "Un postre sin gas",
+        "Una carta de primero",
+        "Un café solo"
+      ],
+      "answer": 0,
+      "why": "«Una ración» — велика порція, а «para compartir» означає «на компанію / щоб ділитися»."
+    },
+    {
+      "prompt": "Як спитати, чи містить страва молоко?",
+      "options": [
+        "¿Este plato es leche?",
+        "¿Este plato lleva leche?",
+        "¿Este plato bebe leche?",
+        "¿Este plato cuesta leche?"
+      ],
+      "answer": 1,
+      "why": "Дієслово «llevar» щодо їжі означає «мати у складі / містити»."
+    },
+    {
+      "prompt": "Як правильно сказати жінці «У мене алергія на морепродукти»?",
+      "options": [
+        "Estoy alérgico a marisco.",
+        "Soy alérgica al marisco.",
+        "Tengo alérgica al marisco.",
+        "Soy alérgico en marisco."
+      ],
+      "answer": 1,
+      "why": "Використовуємо «ser» + узгоджений прикметник «alérgica» + «a + el → al»."
+    },
+    {
+      "prompt": "Як сказати «Ця паелья дуже смачна!»?",
+      "options": [
+        "Esta paella es riquísima.",
+        "Esta paella está riquísima.",
+        "Esta paella hay riquísima.",
+        "Esta paella tiene riquísima."
+      ],
+      "answer": 1,
+      "why": "Для оцінки смаку конкретної страви вживаємо дієслово «estar»."
+    },
+    {
+      "prompt": "Як ввічливо попросити рахунок у ресторані?",
+      "options": [
+        "¿Nos trae la carta, por favor?",
+        "¿Nos trae la cuenta, por favor?",
+        "¿Dónde está el menú del día?",
+        "¿Qué os pongo?"
+      ],
+      "answer": 1,
+      "why": "«La cuenta» — рахунок; «¿Nos trae la cuenta, por favor?» — ввічливе й природне прохання."
+    }
+  ],
+  "mission": {
+    "title": "Обід у Сан-Себастьяні",
+    "prompt": "Напиши діалог у ресторані або барі пінчос (5–6 реплік): попроси «el menú del día», замов напій («una caña» або каву), першу й другу страву, згадай одне харчове обмеження чи алергію (наприклад, sin gluten / vegetariano / alérgico a), похвали страву й попроси рахунок.",
+    "criteria": [
+      "Використано природні іспанські формули замовлення («¿Me pone...?», «Para mí...», «De primero / De segundo»).",
+      "Чітко вказано харчову потребу або запитання про інгредієнти з «llevar».",
+      "Є комплімент їжі з «estar» та ввічливе прохання про рахунок («la cuenta»)."
+    ]
+  }
+}

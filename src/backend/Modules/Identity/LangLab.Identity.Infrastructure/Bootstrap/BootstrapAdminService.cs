@@ -11,14 +11,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Identity.Infrastructure.Bootstrap;
 
-public enum BootstrapAdminStatus
-{
-    Created = 0,
-    SkippedAlreadyExists = 1
-}
-
-public sealed record BootstrapAdminInput(string Email, string Password, string DisplayName);
-
 public sealed class BootstrapAdminService(
     IdentityDbContext dbContext,
     IPasswordHasherService passwordHasher,

@@ -4,11 +4,21 @@
   "image": "cities/jerez.webp",
   "title": "Особливі події та привітання",
   "intro": "Запроси друга на святкування, уточни подробиці, відмовся ввічливо й добери побажання до події.",
+  "objectives": [
+    "Добирати доречні привітання й побажання до різних подій (felicidades, enhorabuena, buen viaje, lo siento).",
+    "Запрошувати на зустріч або свято та природно приймати чи ввічливо відхиляти запрошення.",
+    "Розрізняти ser (місце проведення події) та estar (місце предмета), а також llevar і traer.",
+    "Висловлювати теплі побажання за допомогою живої формули «¡Que + субхунтив!»."
+  ],
+  "estimatedMinutes": 22,
+  "xpReward": 65,
   "blocks": [
     {
       "title": "Подія та відповідне побажання",
       "notes": [
-        "Для дня народження підходять felicidades або feliz cumpleaños. Enhorabuena кажуть з нагоди досягнення чи радісної новини. На звістку про втрату відповідають словами співчуття."
+        "Іспанська чітко розмежовує привід для привітання. Для дня народження універсальними є «¡Feliz cumpleaños!» та «¡Muchas felicidades!»; для календарних свят — «¡Felices fiestas!» або «¡Feliz Navidad! / ¡Feliz Año Nuevo!»; для річниці — «¡Feliz aniversario!».",
+        "Коли хтось досягнув успіху (отримав роботу, склав іспит, виграв премію, одружився чи став батьком), найкраща реакція — «¡Enhorabuena!» (дослівно «у добрий час!»). Привід приєднується прийменником «por»: «¡Enhorabuena por el premio!», «¡Enhorabuena por tu nuevo trabajo!».",
+        "У сумних ситуаціях або в разі втрати висловлюють співчуття фразами «Lo siento mucho» (Дуже співчуваю / мені дуже шкода) або офіційнішою «Te acompaño en el sentimiento» (Співчуваю твоєму горю). Типова помилка — вітати зі складеним іспитом словами «Feliz examen» замість «¡Enhorabuena por aprobar el examen!»."
       ],
       "examples": [
         [
@@ -76,7 +86,9 @@
     {
       "title": "Як запросити та відповісти",
       "notes": [
-        "Te apetece + інфінітив пропонує дію в дружній формі. Після invitar для особи та для події вживають a. Для ввічливої відмови подякуй і, за бажанням, коротко поясни причину."
+        "Щоб по-дружньому запросити когось на подію, вживай «¿Te apetece + інфінітив?» (Хочеш / маєш настрій…?), «Te invito a + подія» (Запрошую тебе на…) або «¿Quieres venir a...?». Зверни увагу на подвійне вживання прийменника «a» з дієсловом «invitar»: «Invito a Lucía a mi fiesta» (і перед людиною, і перед подією!).",
+        "Важливий культурний нюанс в Іспанії: фраза «Te invito a un café / a cenar» часто означає «Я пригощаю / плачу за тебе!». Тому коли просто пропонуєш піти разом, безпечніше сказати «¿Te apetece tomar un café?» або «¿Vamos a cenar juntos?».",
+        "Погодитися на запрошення можна тепло й енергійно: «¡Claro que sí!», «¡Genial, cuenta conmigo!» (Розраховуй на мене!), «¡Encantado / Encantada!» (Із радістю!). Якщо треба відмовитися, в іспанській культурі завжди спочатку дякують або висловлюють жаль («¡Qué pena!», «Muchas gracias por invitarme»), а потім пояснюють причину через «pero» («...pero tengo trabajo») і пропонують інший день."
       ],
       "examples": [
         [
@@ -103,12 +115,50 @@
           "ґра́сйас пе́ро но пуе́до",
           "ˈɡɾaθjas ˈpeɾo no ˈpwedo"
         ]
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція",
+            "Природна іспанська фраза",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Запросити",
+              "¿Te apetece venir a mi cumpleaños?",
+              "Хочеш прийти на мій день народження?"
+            ],
+            [
+              "Погодитися",
+              "¡Por supuesto! Cuenta conmigo.",
+              "Звісно! Розраховуй на мене."
+            ],
+            [
+              "Уточнити деталі",
+              "¿A qué hora es y dónde lo celebras?",
+              "О котрій і де ти святкуєш?"
+            ],
+            [
+              "Ввічливо відмовити",
+              "¡Qué pena! Me encantaría, pero no puedo.",
+              "Як шкода! Я б із радістю, але не можу."
+            ],
+            [
+              "Перенести зустріч",
+              "Lo celebramos juntos la semana que viene.",
+              "Відсвяткуємо разом наступного тижня."
+            ]
+          ]
+        }
       ]
     },
     {
-      "title": "Організація зустрічі",
+      "title": "Організація зустрічі: ser vs estar і llevar vs traer",
       "notes": [
-        "Для запланованої події місце часто називають через ser: la fiesta es en casa. Для місця предмета вживай estar. Llevar — принести щось туди, куди йдеш; traer — принести сюди."
+        "Одна з найпоширеніших граматичних пасток рівня A2 — місце проведення події. Хоч фізичне розташування людей і предметів передає «estar» («Las bebidas están en la nevera», «Mi casa está en el centro»), місце й час ПОДІЇ (свята, концерту, весілля, зустрічі) завжди виражають через «ser»: «La fiesta es en mi casa», «La boda es el sábado a las seis».",
+        "Так само важливо розрізняти пару «llevar» і «traer» (обидва перекладаються українською як «принести»): «traer» означає рух СЮДИ, до місця, де перебуває мовець («¿Puedes traer hielo a mi casa?» — каже господар удома). «Llevar» означає рух ТУДИ, куди ти сам ідеш («¿Llevo algo a tu fiesta?» — питає гість).",
+        "Під час подяки за участь або подарунок уживай прийменник «por»: «¡Muchas gracias por venir!», «Gracias por el regalo», «Gracias por la invitación»."
       ],
       "examples": [
         [
@@ -136,38 +186,87 @@
           "las beˈbidas esˈtan en la neˈbeɾa"
         ]
       ],
-      "kind": "dialogue",
-      "dialogue": [
+      "tables": [
         {
-          "speaker": "Lucía",
-          "target": "La fiesta es en mi casa.",
-          "translation": "Свято буде в мене вдома.",
-          "note": "ла фйе́ста ес ен мі ка́са"
-        },
-        {
-          "speaker": "Viktor",
-          "target": "¿A qué hora empieza?",
-          "translation": "О котрій починається?",
-          "note": "а ке о́ра емпйе́са"
-        },
-        {
-          "speaker": "Lucía",
-          "target": "¿Llevo algo?",
-          "translation": "Мені щось принести?",
-          "note": "йе́бо а́лґо"
-        },
-        {
-          "speaker": "Viktor",
-          "target": "Las bebidas están en la nevera.",
-          "translation": "Напої в холодильнику.",
-          "note": "лас бебі́дас еста́н ен ла небе́ра"
+          "headers": [
+            "Контраст",
+            "Коли вживаємо",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "SER (подія)",
+              "Де й коли відбувається свято/зустріч",
+              "La cena es en el patio a las nueve."
+            ],
+            [
+              "ESTAR (об’єкт)",
+              "Де фізично стоять речі або люди",
+              "Los vasos están encima de la mesa."
+            ],
+            [
+              "LLEVAR (туди)",
+              "Гість приносить щось на місце події",
+              "¿Te llevo una tarta o algo de beber?"
+            ],
+            [
+              "TRAER (сюди)",
+              "Хтось приносить щось до мовця",
+              "¡Gracias por traer estas flores!"
+            ]
+          ]
         }
-      ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Запам’ятай різницю: «La fiesta ES en casa» vs «La casa ESTÁ cerca»",
+        "body": "Будівля чи предмет фізично розташовані → ESTAR («El patio está detrás»). Але подія, вечірка чи концерт відбуваються → SER («La fiesta es en el patio»)."
+      }
+    },
+    {
+      "title": "Теплі побажання на щодень і на свято",
+      "notes": [
+        "Щоб звучати по-іспанськи тепло й природно, опануй готову модель побажання «¡Que + дієслово в субхунтиві!». Її легко запам’ятати цілими фразами: «¡Que lo pases muy bien!» (Гарно провести час!), «¡Que cumplas muchos más!» (Многії літа — на день народження!), «¡Que tengas un buen día!» (Гарного дня!).",
+        "Є й короткі бездієслівні побажання, які чути в Іспанії щодня: «¡Buen provecho!» або «¡Que aproveche!» (Смачного!), «¡Mucha suerte!» (Хай щастить!), «¡Buen viaje!» (Щасливої дороги!), «¡Buen fin de semana!» (Гарних вихідних!).",
+        "Піднімаючи келих на святкуванні в Хересі чи будь-де в Іспанії, кажуть «¡Salud!» або «¡Chin-chin!», а привід тосту додають через «por»: «¡Salud! Por tu cumpleaños» або «Por tu nuevo proyecto»."
+      ],
+      "examples": [
+        [
+          "¡Que lo pases muy bien!",
+          "Гарно провести час!",
+          "ке ло па́сес муй бйен",
+          "ke lo ˈpases muj bjen"
+        ],
+        [
+          "¡Mucha suerte en el examen!",
+          "Хай щастить на іспиті!",
+          "му́ча суе́рте ен ел екса́мен",
+          "ˈmutʃa ˈsweɾte en el ekˈsamen"
+        ],
+        [
+          "¡Que aproveche!",
+          "Смачного!",
+          "ке апробе́че",
+          "ke apɾoˈbetʃe"
+        ],
+        [
+          "¡Salud! Por tu nuevo proyecto.",
+          "Будьмо! За твій новий проєкт.",
+          "салу́д пор ту нуе́бо пройе́кто",
+          "saˈlud poɾ tu ˈnwebo pɾoˈʝekto"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Універсальний конструктор побажань «¡Que...!»",
+        "body": "Просто запам’ятай 4 готові перлини: «¡Que lo pases bien!» (Гарно провести час), «¡Que descanses!» (Гарного відпочинку / на добраніч), «¡Que te mejores!» (Одужуй швидше), «¡Que aproveche!» (Смачного)."
+      }
     },
     {
       "title": "Практика: вечірка в суботу",
       "notes": [
-        "Зіграй послідовно господаря і гостя. Назви день, погодься, запитай про подарунок і подякуй. Повтори розмову, цього разу ввічливо відмовившись."
+        "Прочитай діалог у Херес-де-ла-Фронтера: Лусія запрошує Віктора на свій день народження в суботу. Простеж, як вони домовляються про місце («es en mi casa»), час («empieza a las ocho») та частування («¿Te llevo una tarta?»).",
+        "Після цього розіграй альтернативний фінал: уяви, що Віктор не може прийти в суботу, але ввічливо дякує, вітає Лусію наперед і пропонує відсвяткувати разом іншого дня."
       ],
       "examples": [
         [
@@ -194,7 +293,64 @@
           "му́час ґра́сйас пор бені́р",
           "ˈmutʃas ˈɡɾaθjas poɾ beˈniɾ"
         ]
-      ]
+      ],
+      "kind": "dialogue",
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "Oye, Viktor, el sábado celebro mi cumpleaños. ¿Te apetece venir?",
+          "translation": "Слухай, Вікторе, у суботу я святкую день народження. Хочеш прийти?",
+          "note": "о́йе бі́ктор ел са́бадо селе́бро мі кумплеа́ньос те апете́се бені́р"
+        },
+        {
+          "speaker": "Viktor",
+          "target": "¡Qué bien! ¡Claro que sí, cuenta conmigo! ¿Dónde es la fiesta?",
+          "translation": "Як чудово! Звісно, розраховуй на мене! Де буде свято?",
+          "note": "ке бйен кла́ро ке сі куе́нта конмі́ґо до́нде ес ла фйе́ста"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "La fiesta es en mi casa, en el patio, y empieza a las ocho de la tarde.",
+          "translation": "Свято буде в мене вдома, у дворику, і починається о восьмій вечора.",
+          "note": "ла фйе́ста ес ен мі ка́са ен ел па́тйо і емпйе́са а лас о́чо де ла та́рде"
+        },
+        {
+          "speaker": "Viktor",
+          "target": "Genial. ¿Llevo algo de beber o te llevo una tarta?",
+          "translation": "Чудово. Принести щось випити чи принести тобі торт?",
+          "note": "хенйа́л йе́бо а́лґо де бебе́р о те йе́бо у́на та́рта"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Las bebidas ya están en la nevera, pero una tarta sería fantástica.",
+          "translation": "Напої вже в холодильнику, а от торт був би фантастичним.",
+          "note": "лас бебі́дас йа еста́н ен ла небе́ра пе́ро у́на та́рта сері́а фанта́стіка"
+        },
+        {
+          "speaker": "Viktor",
+          "target": "Trato hecho. Por cierto, ¡enhorabuena también por tu nuevo trabajo en Jerez!",
+          "translation": "Домовилися. До речі, вітаю також із новою роботою в Хересі!",
+          "note": "тра́то е́чо пор сйе́рто енорабуе́на тамбйе́н пор ту нуе́бо траба́хо ен хере́с"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Muchas gracias! Así celebramos las dos cosas juntas.",
+          "translation": "Дуже дякую! Тож відсвяткуємо обидві події разом.",
+          "note": "му́час ґра́сйас асі́ селебра́мос лас дос ко́сас ху́нтас"
+        },
+        {
+          "speaker": "Viktor",
+          "target": "¡Perfecto! Nos vemos el sábado, ¡que tengas buena semana!",
+          "translation": "Ідеально! Побачимося в суботу, гарного тобі тижня!",
+          "note": "перфе́кто нос бе́мос ел са́бадо ке те́нґас буе́на сема́на"
+        }
+      ],
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Святкування, щирі запрошення та теплі побажання у Херес-де-ла-Фронтера",
+        "altText": "Ілюстрація вечірнього іспанського свята з ліхтариками й музикою"
+      }
     }
   ],
   "questions": [
@@ -206,7 +362,7 @@
         "Buen provecho."
       ],
       "answer": 1,
-      "why": "Enhorabuena доречне для досягнення."
+      "why": "Enhorabuena доречне для досягнення, успіху чи радісної новини."
     },
     {
       "prompt": "Як чемно відмовитися від запрошення?",
@@ -216,7 +372,7 @@
         "Claro que sí."
       ],
       "answer": 0,
-      "why": "Подяка пом’якшує відмову."
+      "why": "Подяка й м’яке пояснення через pero пом’якшують відмову."
     },
     {
       "prompt": "Доповни «La fiesta ___ en el patio».",
@@ -226,7 +382,7 @@
         "es"
       ],
       "answer": 2,
-      "why": "Місце проведення події позначає ser."
+      "why": "Місце проведення події завжди позначає дієслово ser."
     },
     {
       "prompt": "Що означає Cuenta conmigo після запрошення?",
@@ -236,40 +392,69 @@
         "Сплати рахунок."
       ],
       "answer": 1,
-      "why": "Це спосіб підтвердити участь або підтримку."
+      "why": "Це природний спосіб підтвердити свою участь або підтримку."
     },
     {
-      "prompt": "Що спитати, щоб запропонувати принести щось на свято?",
+      "prompt": "Що спитати, щоб запропонувати принести щось на свято до друга?",
       "options": [
         "¿Llevo algo?",
         "¿Hay alguno?",
         "¿Es algo?"
       ],
       "answer": 0,
-      "why": "Llevar доречне, коли гість щось приносить на місце події."
+      "why": "Llevar доречне, коли гість несе щось туди, на місце події."
+    },
+    {
+      "prompt": "Доповни речення: «Las bebidas ___ en la nevera».",
+      "options": [
+        "son",
+        "es",
+        "están"
+      ],
+      "answer": 2,
+      "why": "Для фізичного розташування предметів у множині вживаємо estar → están."
+    },
+    {
+      "prompt": "Твій друг їде на вихідні в гори. Яке побажання пасує найкраще?",
+      "options": [
+        "¡Que lo pases muy bien!",
+        "¡Enhorabuena por el examen!",
+        "Lo siento mucho."
+      ],
+      "answer": 0,
+      "why": "«¡Que lo pases muy bien!» означає «Гарно провести час!» і чудово пасує перед відпочинком чи подорожжю."
+    },
+    {
+      "prompt": "Як подякувати гостям за те, що вони прийшли?",
+      "options": [
+        "¡Muchas gracias para venir!",
+        "¡Muchas gracias por venir!",
+        "¡Muchas gracias en venir!"
+      ],
+      "answer": 1,
+      "why": "Після gracias причину подяки завжди вводять прийменником por."
     }
   ],
   "mission": {
-    "title": "Запрошення і привітання",
-    "prompt": "Напиши коротке запрошення на свято. Дай дві відповіді як гість: згоду та ввічливу відмову. На завершення привітай господаря з подією.",
+    "title": "Запрошення і два сценарії відповіді",
+    "prompt": "Напиши коротке запрошення на особливу подію (день народження, новосілля чи святкування нової роботи): вкажи привід, день, годину й місце (через ser). Потім напиши дві відповіді від різних друзів: 1) радісну згоду з привітанням і пропозицією щось принести (llevar); 2) ввічливу відмову з теплим побажанням «¡Que...!».",
     "criteria": [
-      "Із запрошення зрозуміло, яка подія, коли й де вона відбудеться.",
-      "Привітання пасує саме до цієї події."
+      "У запрошенні чітко названо подію, час і місце з правильним уживанням «ser».",
+      "У відповідях розрізнено привітання (felicidades / enhorabuena) і коректно вжито llevar / gracias por.",
+      "Ввічлива відмова містить подяку або співчуття («¡Qué pena!»), причину та побажання у формі «¡Que...!»."
     ]
   },
-  "estimatedMinutes": 20,
-  "xpReward": 60,
   "reviewLists": [
     {
       "title": "Ключові фрази й форми уроку",
       "items": [
         {
-          "term": "¡Feliz cumpleaños!",
-          "meaning": "З днем народження!"
+          "term": "¡Feliz cumpleaños! / ¡Que cumplas muchos más!",
+          "meaning": "З днем народження! / Многії літа!"
         },
         {
           "term": "¡Enhorabuena por el premio!",
-          "meaning": "Вітаю з нагородою!"
+          "meaning": "Вітаю з нагородою (досягненням)!"
         },
         {
           "term": "¡Feliz aniversario!",
@@ -277,7 +462,7 @@
         },
         {
           "term": "Lo siento mucho.",
-          "meaning": "Дуже співчуваю."
+          "meaning": "Дуже співчуваю / мені дуже шкода."
         },
         {
           "term": "¿Te apetece venir?",
@@ -288,12 +473,28 @@
           "meaning": "Запрошую тебе на своє свято."
         },
         {
-          "term": "¡Claro que sí!",
-          "meaning": "Звісно, так!"
+          "term": "¡Claro que sí! Cuenta conmigo.",
+          "meaning": "Звісно, так! Розраховуй на мене."
         },
         {
-          "term": "Gracias, pero no puedo.",
-          "meaning": "Дякую, але я не можу."
+          "term": "Gracias por invitarme, pero no puedo.",
+          "meaning": "Дякую за запрошення, але я не можу."
+        },
+        {
+          "term": "La fiesta es en mi casa.",
+          "meaning": "Свято буде в мене вдома (подія → ser)."
+        },
+        {
+          "term": "Las bebidas están en la nevera.",
+          "meaning": "Напої в холодильнику (предмет → estar)."
+        },
+        {
+          "term": "¿Te llevo una tarta?",
+          "meaning": "Принести тобі торт?"
+        },
+        {
+          "term": "¡Que lo pases muy bien! / ¡Que aproveche!",
+          "meaning": "Гарно провести час! / Смачного!"
         }
       ]
     }
@@ -311,7 +512,11 @@
       "La fiesta es en mi casa.",
       "¿A qué hora empieza?",
       "¿Llevo algo?",
-      "Las bebidas están en la nevera."
+      "Las bebidas están en la nevera.",
+      "¡Qué bien! Cuenta conmigo.",
+      "¡Muchas gracias por venir!",
+      "¡Que lo pases muy bien!",
+      "¡Mucha suerte en el examen!"
     ],
     "gaps": [
       {
@@ -327,12 +532,24 @@
         "solution": "Cuenta"
       },
       {
-        "prompt": "¿___ algo para cenar o alguna bebida? (Принести — llevar, yo)",
+        "prompt": "¿___ algo para cenar o alguna bebida? (Принести туди — llevar, yo)",
         "solution": "Llevo"
       },
       {
         "prompt": "Muchas gracias, ___ este domingo no puedo ir. (ввічлива відмова)",
         "solution": "pero"
+      },
+      {
+        "prompt": "¡Muchas gracias ___ venir a mi cumpleaños! (прийменник після gracias)",
+        "solution": "por"
+      },
+      {
+        "prompt": "¿Te ___ cenar juntos el viernes? (Хочеш / маєш настрій — apetecer)",
+        "solution": "apetece"
+      },
+      {
+        "prompt": "¡Que lo ___ muy bien en las vacaciones! (провести час — pasar, tú)",
+        "solution": "pases"
       }
     ],
     "translations": [
@@ -345,21 +562,30 @@
         "solution": "¡Enhorabuena por el premio!"
       },
       {
-        "prompt": "З річницею!",
-        "solution": "¡Feliz aniversario!"
-      },
-      {
-        "prompt": "Дуже співчуваю.",
-        "solution": "Lo siento mucho."
-      },
-      {
         "prompt": "Хочеш прийти?",
         "solution": "¿Te apetece venir?"
       },
       {
         "prompt": "Запрошую тебе на своє свято.",
         "solution": "Te invito a mi fiesta."
+      },
+      {
+        "prompt": "Свято буде в мене вдома.",
+        "solution": "La fiesta es en mi casa."
+      },
+      {
+        "prompt": "Чудово! Розраховуй на мене.",
+        "solution": "¡Qué bien! Cuenta conmigo."
+      },
+      {
+        "prompt": "Гарно провести час!",
+        "solution": "¡Que lo pases muy bien!"
+      },
+      {
+        "prompt": "Хай щастить на іспиті!",
+        "solution": "¡Mucha suerte en el examen!"
       }
     ]
-  }
+  },
+  "heroImage": "/images/cities/jerez.webp"
 }

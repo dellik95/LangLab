@@ -2,12 +2,19 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, effect, inject, linkedSignal, resource, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { matchesAnyGoal } from '../../core/learning/goal-matching';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
+import { ProfileApiService } from '../../core/profile/profile-api.service';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
 import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import { UiBadge, UiCard, UiIcon, UiLink, UiStateBox } from '../../shared/ui';
-import { CatalogApiService } from './catalog-api.service';
+import {
+  CatalogApiService,
+  PublicSyllabusLessonDto,
+  PublicSyllabusModuleDto,
+} from './catalog-api.service';
 
 @Component({
   selector: 'll-course-detail-page',
@@ -17,6 +24,8 @@ import { CatalogApiService } from './catalog-api.service';
 export class CourseDetailPage {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(CatalogApiService);
+  private readonly profileApi = inject(ProfileApiService);
+  private readonly i18n = inject(I18nStore);
   protected readonly session = inject(SessionStore);
   protected readonly offlineStorage = inject(OfflineStorageService);
 
@@ -25,7 +34,7 @@ export class CourseDetailPage {
   protected readonly loadedFromOfflineCache = signal(false);
 
   protected readonly courseResource = resource({
-    params: () => ({ slug: this.slug(), isOnline: this.offlineStorage.isOnline() }),
+    params: () => ({ slug: this.slug(), locale: this.i18n.locale(), isOnline: this.offlineStorage.isOnline() }),
     loader: async ({ params }) => {
       const loadOffline = async () => {
         const userId = this.session.user()?.id;
@@ -98,7 +107,18 @@ export class CourseDetailPage {
   );
 
   constructor() {
-    // Automatically cache & keep this course fresh offline for Pro/Premium+ users
+    // Load user's selected learning goals asynchronously without blocking offline/initial rendering
+    effect(() => {
+      if (!this.session.isAuthenticated() || !this.offlineStorage.isOnline()) {
+        return;
+      }
+      this.profileApi.getProfile().subscribe({
+        next: (p) => this.userGoals.set(p.activeLanguageProfile?.goals ?? []),
+        error: () => this.userGoals.set([]),
+      });
+    });
+
+    // Automatically cache & keep this course fresh offline for Pro/Premium users
     effect(() => {
       const currentCourse = this.course();
       const userId = this.session.user()?.id;
@@ -112,8 +132,23 @@ export class CourseDetailPage {
     });
   }
 
+  protected readonly userGoals = signal<readonly string[]>([]);
+
   protected isLessonCompleted(lessonId: string): boolean {
     return this.completedIds().has(lessonId);
+  }
+
+  protected isModuleGoalMatch(mod: PublicSyllabusModuleDto): boolean {
+    const goals = this.userGoals();
+    if (goals.length === 0) return false;
+    return matchesAnyGoal(`${mod.title} ${mod.summary ?? ''}`, goals);
+  }
+
+  protected isLessonGoalMatch(lesson: PublicSyllabusLessonDto, mod: PublicSyllabusModuleDto): boolean {
+    const goals = this.userGoals();
+    if (goals.length === 0) return false;
+    return matchesAnyGoal(`${lesson.title} ${lesson.summary ?? ''}`, goals)
+      || matchesAnyGoal(`${mod.title} ${mod.summary ?? ''}`, goals);
   }
 
   protected readonly resumeTarget = computed<{ moduleId: string; lessonId: string; isStarted: boolean } | null>(() => {

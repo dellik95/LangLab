@@ -6,6 +6,7 @@ using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Learning;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Contracts;
 using static LangLab.Ai.Application.StudyPlanner.AiStudyPlanRules;
@@ -29,7 +30,9 @@ public sealed class GenerateStudyPlanCommandHandler(
         int profileDailyMinutes,
         string? defaultTargetLanguage,
         string traceId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        IReadOnlyList<string>? profileGoals = null,
+        IReadOnlyList<string>? profileInterests = null)
     {
         var targetLang = NormalizeLanguage(request.TargetLanguage ?? defaultTargetLanguage);
         if (string.IsNullOrWhiteSpace(targetLang) || targetLang.Length is < 2 or > 10)
@@ -44,12 +47,18 @@ public sealed class GenerateStudyPlanCommandHandler(
         var levelCode = NormalizeLevel(request.LevelCode);
         var dailyMinutes = Math.Clamp(request.DailyMinutesOverride ?? profileDailyMinutes, 5, 120);
         var focusGoal = (request.FocusGoal ?? string.Empty).Trim();
+        var effectiveGoals = LearningGoalCatalog.ResolveEffectiveGoals(profileGoals, profileInterests);
+        if (string.IsNullOrWhiteSpace(focusGoal) && effectiveGoals.Count > 0)
+        {
+            focusGoal = LearningGoalCatalog.FormatGoalsSummary(effectiveGoals, locale);
+        }
 
         // Load ONLY published catalog lessons so unavailable/unpublished courses are rejected (#43)
         var publishedLessons = await catalogReader.GetPublishedLessonsAsync(targetLang, cancellationToken);
         var publishedById = publishedLessons.ToDictionary(l => l.LessonId);
 
-        var catalogMetadata = BuildCatalogMetadata(targetLang, locale, levelCode, dailyMinutes, focusGoal, publishedLessons);
+        var prioritizedLessons = PrioritizeLessonsByLevelAndGoals(publishedLessons, levelCode, effectiveGoals, locale);
+        var catalogMetadata = BuildCatalogMetadata(targetLang, locale, levelCode, dailyMinutes, focusGoal, effectiveGoals, prioritizedLessons);
 
         var nowUtc = clock.UtcNow;
         var requestId = $"study-plan:{userId:N}:{targetLang}:{nowUtc.ToUnixTimeMilliseconds()}";
@@ -172,6 +181,7 @@ public sealed class GenerateStudyPlanCommandHandler(
         string levelCode,
         int dailyMinutes,
         string focusGoal,
+        IReadOnlyList<LearningGoal> effectiveGoals,
         IReadOnlyList<PublishedLessonRefDto> publishedLessons)
     {
         var sb = new StringBuilder();
@@ -180,13 +190,28 @@ public sealed class GenerateStudyPlanCommandHandler(
         sb.AppendLine($"LEVEL_CODE={levelCode}");
         sb.AppendLine($"DAILY_MINUTES_BUDGET={dailyMinutes}");
         sb.AppendLine($"FOCUS_GOAL={focusGoal}");
-        sb.AppendLine("PUBLISHED_LESSONS:");
-        foreach (var l in publishedLessons.Take(12))
+        if (effectiveGoals.Count > 0)
+        {
+            sb.AppendLine($"LEARNER_GOALS={LearningGoalCatalog.FormatGoalsSummary(effectiveGoals, locale)}");
+            sb.AppendLine($"LEARNER_TOPICS={LearningGoalCatalog.FormatTopicsSummary(effectiveGoals, locale)}");
+        }
+        sb.AppendLine("PUBLISHED_LESSONS (prioritized for level and goals):");
+        foreach (var l in publishedLessons.Take(16))
         {
             sb.AppendLine($"- {l.LessonId} | {l.LevelCode} | {l.LessonTitle} ({l.EstimatedMinutes}m)");
         }
         return sb.ToString();
     }
+
+    private static IReadOnlyList<PublishedLessonRefDto> PrioritizeLessonsByLevelAndGoals(
+        IReadOnlyList<PublishedLessonRefDto> lessons,
+        string levelCode,
+        IReadOnlyList<LearningGoal> effectiveGoals,
+        string locale) =>
+        lessons
+            .OrderByDescending(l => string.Equals(l.LevelCode, levelCode, StringComparison.OrdinalIgnoreCase) ? 2 : 0)
+            .ThenByDescending(l => LearningGoalCatalog.ScoreRelevance(l.LessonTitle, effectiveGoals))
+            .ToArray();
 
     private static string NormalizeLevel(string? level)
     {

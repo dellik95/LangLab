@@ -405,18 +405,3 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
         modelBuilder.ConfigureOutboxTables(AiSchema.Name);
     }
 }
-
-public sealed class AiDbContextFactory : IDesignTimeDbContextFactory<AiDbContext>
-{
-    public AiDbContext CreateDbContext(string[] args)
-    {
-        var optionsBuilder = new DbContextOptionsBuilder<AiDbContext>();
-        var connectionString = Environment.GetEnvironmentVariable("LANGLAB_CONNECTION_STRING")
-            ?? DatabaseConfiguration.DesignTimeConnectionString;
-
-        optionsBuilder.UseSqlServer(connectionString, sql =>
-            sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name));
-
-        return new AiDbContext(optionsBuilder.Options);
-    }
-}

@@ -139,15 +139,19 @@ public sealed class Wave5PracticeAndPersistenceTests
         var finishPlacementAttemptCommand = new FinishPlacementAttemptCommandHandler(repo, assessor);
         var submitPlacementAnswerCommand = new SubmitPlacementAnswerCommandHandler(repo);
         var user = Guid.NewGuid();
-        var attempt = await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk"));
-        Assert.Equal("A1", attempt.CurrentBand);
+        string[] userGoals = ["work", "travel"];
+
+        var attempt = await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk", Goals: userGoals));
+        Assert.Equal("A2", attempt.CurrentBand);
+        Assert.Equal(18, attempt.TotalPlannedQuestions);
         Assert.IsType<DomainFailure>((await finishPlacementAttemptCommand.HandleAsync(user, attempt.AttemptId, null)).Value);
+
         var kinds = new List<string>();
-        var bands = new List<string>();
+        var skills = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         while (attempt.NextQuestion is { } q)
         {
             kinds.Add(q.Kind);
-            bands.Add(q.LevelBand);
+            skills.Add(q.Skill);
             var input = q.Kind switch
             {
                 "cards" or "choice" => new SubmitPlacementAnswerRequest(q.Id, 0),
@@ -155,17 +159,21 @@ public sealed class Wave5PracticeAndPersistenceTests
                 "phrase" => new(q.Id, Skipped: true),
                 _ => new(q.Id, ResponseText: "Yo recomendaría comparar las alternativas.")
             };
-            var updated = (await submitPlacementAnswerCommand.HandleAsync(user, attempt.AttemptId, input)).Value;
+            var updated = (await submitPlacementAnswerCommand.HandleAsync(user, attempt.AttemptId, input, userGoals: userGoals)).Value;
             Assert.IsType<PlacementAttemptDto>(updated);
-            attempt = await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk"));
+            attempt = await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk", Goals: userGoals));
         }
-        Assert.Equal(new[] { "cards", "cards", "choice", "gap", "gap", "phrase", "writing", "writing" }, kinds);
-        Assert.Equal(new[] { "A1", "A1", "A1", "A2", "B1", "B1", "B2", "C1" }, bands);
-        var result = Assert.IsType<PlacementAttemptDto>((await finishPlacementAttemptCommand.HandleAsync(user, attempt.AttemptId, null)).Value);
+
+        Assert.Equal(18, kinds.Count);
+        Assert.Equal("phrase", kinds[^2]);
+        Assert.Equal("writing", kinds[^1]);
+        Assert.True(skills.Count >= 4, "Adaptive test must cover multiple language skills.");
+
+        var result = Assert.IsType<PlacementAttemptDto>((await finishPlacementAttemptCommand.HandleAsync(user, attempt.AttemptId, null, userGoals: userGoals)).Value);
         Assert.Equal("B2", result.RecommendedLevel);
         Assert.True(result.UsedAiEvaluation);
-        Assert.Equal(5, result.Breakdown.Sum(b => b.Total));
-        await finishPlacementAttemptCommand.HandleAsync(user, attempt.AttemptId, null);
+        Assert.Equal(16, result.Breakdown.Sum(b => b.Total));
+        await finishPlacementAttemptCommand.HandleAsync(user, attempt.AttemptId, null, userGoals: userGoals);
         Assert.Equal(1, assessor.Calls);
     }
 
@@ -176,9 +184,10 @@ public sealed class Wave5PracticeAndPersistenceTests
             IReadOnlyList<PlacementEvidence> responses, string? selfNote, CancellationToken cancellationToken)
         {
             Calls++;
-            Assert.Equal(8, responses.Count);
-            Assert.Equal("Agua", responses[0].Answer);
-            Assert.Null(responses[5].Answer);
+            Assert.Equal(18, responses.Count);
+            Assert.NotNull(attempt.Goals);
+            Assert.Contains("work", attempt.Goals!);
+            Assert.Null(responses[^2].Answer);
             Assert.Equal("Yo recomendaría comparar las alternativas.", responses[^1].Answer);
             return Task.FromResult<Outcome<PlacementFeedback>>(new PlacementFeedback("B2", "Summary", ["Strength"], ["Focus"]));
         }

@@ -39,3 +39,7 @@ public sealed record PatchUserProfileRequest(
     IReadOnlyList<string>? Goals = null,
     IReadOnlyList<string>? Interests = null,
     bool CompleteOnboarding = false);
+
+public sealed record UpdateUiLocaleRequest(string UiLocale);
+
+public sealed record UpdateUiLocaleResponse(string UiLocale, int ProfileVersion);

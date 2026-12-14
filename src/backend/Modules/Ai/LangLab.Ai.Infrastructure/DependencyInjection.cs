@@ -15,7 +15,9 @@ using LangLab.Ai.Infrastructure.AgentFramework;
 using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Ai.Infrastructure.Retention;
+using LangLab.Ai.Infrastructure.Retrieval;
 using LangLab.Ai.Infrastructure.Testing;
+using LangLab.Ai.Infrastructure.Tokenization;
 using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -62,7 +64,10 @@ public static class DependencyInjection
         services.AddScoped<IStudyPlanRepository, EfStudyPlanRepository>();
         services.AddScoped<ISpeechAttemptRepository, EfSpeechAttemptRepository>();
         services.AddScoped<IKnowledgeSearchReader, KnowledgeSearchReader>();
-        services.AddKnowledgeVectorIndex(configuration);
+        services.AddSingleton<ITokenCounter, TiktokenTokenCounter>();
+        services.AddSingleton<IAiModelResolver, AiModelResolver>();
+        services.AddSingleton<AiRetryPolicy>();
+        services.AddKnowledgeVectorStore(configuration);
         services.AddScoped<IKnowledgeRepository, EfKnowledgeRepository>();
         services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
         services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
@@ -70,15 +75,16 @@ public static class DependencyInjection
         var configuredOptions = new AiGatewayOptions();
         configuration.GetSection(AiGatewayOptions.SectionName).Bind(configuredOptions);
 
-        var useAzure = string.Equals(configuredOptions.Provider, "AzureOpenAI", StringComparison.OrdinalIgnoreCase)
-            && !string.IsNullOrWhiteSpace(configuredOptions.AzureOpenAi.Endpoint);
+        var hasRealChatClient = AiClientRegistration.TryAddConfiguredChatClient(services, configuredOptions);
 
-        if (useAzure || configuration.GetValue<bool>("Translation:AllowTestProvider"))
-            services.AddScoped<ITranslationProvider, AiTranslationProvider>();
-
-        if (useAzure)
+        if (hasRealChatClient || configuration.GetValue<bool>("Translation:AllowTestProvider"))
         {
-            services.AddSingleton<IAiChatProvider, AzureAgentFrameworkProvider>();
+            services.AddScoped<ITranslationProvider, AiTranslationProvider>();
+        }
+
+        if (hasRealChatClient)
+        {
+            services.AddSingleton<IAiChatProvider, AgentFrameworkChatProvider>();
         }
         else
         {

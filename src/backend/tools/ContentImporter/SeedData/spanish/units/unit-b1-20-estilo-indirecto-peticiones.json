@@ -1,0 +1,758 @@
+{
+  "place": "Santander, España",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 28,
+  "xpReward": 85,
+  "objectives": [
+    "Розрізняти переказ фактів («me dice que + Indicativo») і переказ прохань чи наказів («me dice que + Subjuntivo»)",
+    "Вільно передавати прохання, поради, пропозиції та заборони через pedir, aconsejar, recomendar, sugerir, proponer, prohibir",
+    "Вибирати між інфінітивом і підрядним реченням із Subjuntivo після sugerir, proponer, aconsejar та recomendar",
+    "Впізнавати форми Imperfecto de Subjuntivo в переказах минулих прохань («me pidió que viniera») і розуміти, коли доречний Presente de Subjuntivo",
+    "Реалістично передавати робочі доручення й сімейні прохання у живих діалогах"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Інформація vs прохання: магія одного способу дієслова",
+      "notes": [
+        "Уяви два майже однакові речення: «El jefe dice que viene pronto» та «El jefe dice que vengas pronto». Перше — це просто факт («Шеф каже, що скоро прийде» — Indicativo). Друге — це розпорядження («Шеф каже, щоб ти прийшов швидше» — Subjuntivo)!",
+        "Коли в прямій мові звучить наказовий спосіб (Imperativo: «¡Ven!», «¡No te olvides!», «¡Envíame el archivo!»), у непрямій мові він ЗАВЖДИ перетворюється на «que + Subjuntivo». Саме Subjuntivo миттєво сигналізує слухачеві: «це не новина, це прохання або наказ».",
+        "Не забувай про непрямий додаток (me / te / le / nos / os / les): він показує, КОМУ адресовано прохання. «Llama a Ana» → «Me dice que llame a Ana» (каже мені подзвонити), «Nos dice que llamemos a Ana» (каже нам)."
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Перемикач «що» vs «щоб»",
+        "body": "В українській мові цю різницю несуть сполучники «що» (факт) і «щоб» (воля/прохання). В іспанській сполучник один — «que», а всю роботу бере на себе спосіб дієслова: Indicativo = «що», Subjuntivo = «щоб»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Пряма мова",
+            "Непряма мова",
+            "Значення та спосіб"
+          ],
+          "rows": [
+            [
+              "«Cierro la tienda a las ocho.»",
+              "Dice que cierra la tienda a las ocho.",
+              "Факт («що зачиняє») — Indicativo"
+            ],
+            [
+              "«¡Cierra la tienda a las ocho!»",
+              "Me dice que cierre la tienda a las ocho.",
+              "Наказ («щоб я зачинив») — Subjuntivo"
+            ],
+            [
+              "«No hablamos durante la charla.»",
+              "Dicen que no hablan durante la charla.",
+              "Опис звички — Indicativo"
+            ],
+            [
+              "«¡No habléis durante la charla!»",
+              "Nos dicen que no hablemos durante la charla.",
+              "Прохання/заборона — Subjuntivo"
+            ],
+            [
+              "«Tráeme el cargador, por favor.»",
+              "Me pide que le lleve el cargador.",
+              "Прохання + зміна traer → llevar"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi madre me dice que me ponga la chaqueta porque refresca en la bahía.",
+          "Мама каже мені, щоб я одягнув куртку, бо біля затоки стає прохолодно.",
+          "мі ма́дре ме ді́се ке ме по́нґа ла чаке́та по́рке рефре́ска ен ла баі́а",
+          "mi ˈmaðɾe me ˈðiθe ke me ˈpoŋɡa la tʃaˈketa ˈpoɾke reˈfɾeska en la βaˈia"
+        ],
+        [
+          "El coordinador nos dice que lleguemos diez minutos antes a la sala.",
+          "Координатор каже нам, щоб ми прийшли до зали на десять хвилин раніше.",
+          "ел коордінадо́р нос ді́се ке льєґе́мос дйес міну́тос а́нтес а ла са́ла",
+          "el kooɾðinaˈðoɾ nos ˈðiθe ke ʎeˈɣemos ðjeθ miˈnutos ˈantes a la ˈsala"
+        ],
+        [
+          "Laura dice que llega tarde, pero nos pide que empecemos sin ella.",
+          "Лаура каже, що запізнюється, але просить, щоб ми почали без неї.",
+          "ла́ура ді́се ке льє́ґа та́рде пе́ро нос пі́де ке емпесе́мос сін е́лья",
+          "ˈlawɾa ˈðiθe ke ˈʎeɣa ˈtaɾðe ˈpeɾo nos ˈpiðe ke empeˈθemos sin ˈeʎa"
+        ],
+        [
+          "El técnico dice que no toquemos ese cable hasta que vuelva la luz.",
+          "Технік каже, щоб ми не торкалися того кабелю, поки не повернеться світло.",
+          "ел те́кніко ді́се ке но токе́мос е́се ка́бле а́ста ке буе́лба ла лус",
+          "el ˈtekniko ˈðiθe ke no toˈkemos ˈese ˈkaβle ˈasta ke ˈβwelβa la luθ"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Репертуар волі: прохання, поради, прохання благальні й заборони",
+      "notes": [
+        "Не передавай усе через сухе «me dice que»! Іспанська має точну палітру дієслів впливу, які миттєво показують тон розмови: pedir (просити), aconsejar / recomendar (радити), rogar (наполегливо просити, офіційно), exigir / ordenar (вимагати, наказувати) і prohibir (забороняти).",
+        "Зверни увагу на класичну пастку для україномовних: «preguntar» означає ТІЛЬКИ ставити запитання (передається через «si / qué + Indicativo»), а «pedir» — просити щось зробити або дати (передається через «que + Subjuntivo» або іменник)!",
+        "Після дієслова «prohibir» (забороняти) у підрядному реченні заперечення «no» НЕ ставиться, бо заборона вже закладена в самому дієслові: «Nos prohíben que hagamos fotos» (Нам забороняють фотографувати — не *que no hagamos!)."
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Пастка №1: preguntar ≠ pedir",
+        "body": "«Me preguntó si tenía agua» (запитав, чи маю воду — питання). «Me pidió que le diera agua / Me pidió agua» (попросив дати йому води — прохання). Ніколи не кажи *«Me preguntó que viniera»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Відтінок",
+            "Конструкція з Subjuntivo"
+          ],
+          "rows": [
+            [
+              "pedir",
+              "просити (нейтрально, тепло)",
+              "Me pide que revise el correo hoy."
+            ],
+            [
+              "aconsejar / recomendar",
+              "радити / рекомендувати",
+              "Te aconsejo que pruebes las rabas de Santander."
+            ],
+            [
+              "sugerir / proponer",
+              "пропонувати ідею, варіант",
+              "Nos sugiere que reservemos con antelación."
+            ],
+            [
+              "rogar",
+              "наполегливо просити (формально)",
+              "Les rogamos que mantengan silencio."
+            ],
+            [
+              "exigir / ordenar",
+              "вимагати / наказувати",
+              "El cliente exige que le devuelvan el dinero."
+            ],
+            [
+              "prohibir",
+              "забороняти (БЕЗ «no» в підрядному!)",
+              "El médico le prohíbe que tome café por la noche."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La jefa nos pide que entreguemos el presupuesto antes del mediodía.",
+          "Керівниця просить нас здати бюджет до полудня.",
+          "ла хе́фа нос пі́де ке ентреґе́мос ел пресупуе́сто а́нтес дел медіоді́а",
+          "la ˈxefa nos ˈpiðe ke entɾeˈɣemos el pɾesuˈpwesto ˈantes ðel meðjoˈðia"
+        ],
+        [
+          "El farmacéutico me aconseja que descanse y beba mucha agua.",
+          "Фармацевт радить мені відпочити й пити багато води.",
+          "ел фармасе́утіко ме аконсе́ха ке деска́нсе і бе́ба му́ча а́ґуа",
+          "el faɾmaˈθewtiko me akoŋˈsexa ke ðesˈkanse i ˈβeβa ˈmutʃa ˈaɣwa"
+        ],
+        [
+          "En el Centro Botín prohíben que los visitantes usen flash.",
+          "У Центрі Ботін відвідувачам забороняють користуватися спалахом.",
+          "ен ел се́нтро боті́н проі́бен ке лос бісіта́нтес у́сен флаш",
+          "en el ˈθentɾo βoˈtin pɾoˈiβeŋ ke los βisiˈtantes ˈusem flaʃ"
+        ],
+        [
+          "La aerolínea ruega a los pasajeros que abrochen sus cinturones.",
+          "Авіакомпанія просить пасажирів пристебнути ремені безпеки.",
+          "ла аеролі́неа руе́ґа а лос пасахе́рос ке абро́чен сус сінтуро́нес",
+          "la aeɾoˈlinea ˈrweɣa a los pasaˈxeɾos ke aˈβɾotʃen sus θintuˈɾones"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Пропозиції без зайвого клопоту: інфінітив vs «que + Subjuntivo»",
+      "notes": [
+        "З дієсловами поради й пропозиції (sugerir, proponer, recomendar, aconsejar, prohibir) ти маєш розкішний вибір! Коли ти даєш загальну пораду, пропонуєш спільну дію або особа вже зрозуміла з займенника (me/te/le/nos), можна сміливо ставити просто інфінітив: «Nos propone cenar cerca del puerto».",
+        "А коли потрібно чітко назвати іншого виконавця дії — або підкреслити, хто саме має це зробити, — використовуємо «que + Subjuntivo»: «Me sugiere que yo lidere la reunión» (Він пропонує, щоб саме я провів зустріч)."
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Короткий шлях для «proponer» і «recomendar»",
+        "body": "Якщо ти й співрозмовник робитимете це разом, «Te propongo ir al cine» звучить легше й природніше, ніж довге «Te propongo que vayamos al cine». Обидва варіанти правильні, але інфінітив — улюбленець живого мовлення!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "На міській площі друзі обмінюються ідеями: інфінітив — для спільних планів, Subjuntivo — для адресних прохань.",
+        "altText": "Люди розмовляють на сонячній іспанській площі"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "З інфінітивом (легко / спільно)",
+            "З «que + Subjuntivo» (чіткий адресат)"
+          ],
+          "rows": [
+            [
+              "proponer",
+              "Nos propone pasear por El Sardinero.",
+              "Nos propone que vayamos en barco."
+            ],
+            [
+              "sugerir",
+              "Sugiere cambiar la fecha del evento.",
+              "Sugiere que cambiemos la fecha."
+            ],
+            [
+              "recomendar",
+              "Me recomienda probar los sobaos pasiegos.",
+              "Me recomienda que pruebe los sobaos."
+            ],
+            [
+              "aconsejar",
+              "Te aconsejo salir con tiempo.",
+              "Te aconsejo que salgas con tiempo."
+            ],
+            [
+              "prohibir",
+              "Prohíben aparcar en esta plaza.",
+              "Nos prohíben que aparquemos aquí."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Sofía nos ha propuesto alquilar bicicletas y recorrer la península de la Magdalena.",
+          "Софія запропонувала нам узяти напрокат велосипеди й об’їхати півострів Магдалена.",
+          "софі́а нос а пропуе́сто алкіла́р бісікле́тас і рекорре́р ла пені́нсула де ла маґдале́на",
+          "soˈfia nos a pɾoˈpwesto alkiˈlaɾ βiθiˈkletas i rekoˈreɾ la peˈninsula ðe la maɣðaˈlena"
+        ],
+        [
+          "El arquitecto sugiere que pintemos el salón de un tono más cálido.",
+          "Архітектор пропонує, щоб ми пофарбували вітальню в тепліший відтінок.",
+          "ел аркіте́кто сухйе́ре ке пінте́мос ел сало́н де ун то́но мас ка́лідо",
+          "el aɾkiˈtekto suˈxjeɾe ke pinˈtemos el saˈlon de un ˈtono mas ˈkaliðo"
+        ],
+        [
+          "Te recomiendo comprar las entradas por internet para evitar colas.",
+          "Я раджу тобі купити квитки онлайн, щоб уникнути черг.",
+          "те рекомйе́ндо компра́р лас ентра́дас пор інтерне́т па́ра ебіта́р ко́лас",
+          "te rekoˈmjendo komˈpɾaɾ las enˈtɾaðas poɾ inteɾˈnet ˈpaɾa eβiˈtaɾ ˈkolas"
+        ],
+        [
+          "Mi hermano me ha sugerido que hable directamente con el casero.",
+          "Мій брат підказав мені поговорити напряму з власником квартири.",
+          "мі ерма́но ме а сухері́до ке а́бле діректаме́нте кон ел касе́ро",
+          "mi eɾˈmano me a suxeˈɾiðo ke ˈaβle ðiɾektaˈmente kon el kaˈseɾo"
+        ]
+      ]
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Місток у минуле (для впізнавання): «Me pidió que viniera»",
+      "notes": [
+        "Повне освоєння Imperfecto de Subjuntivo чекає тебе на рівні B2, але вже на B1 ти постійно чутимеш його в переказах минулих прохань: «Ayer me pidió que viniera», «Me dijo que no me preocupara», «Nos aconsejó que reserváramos»!",
+        "Як його миттєво впізнавати на слух? Усе геніально просто: беремо 3-тю особу множини Indefinido (hablaron, comieron, vinieron, dijeron, hicieron), відкидаємо «-ron» і додаємо «-ra, -ras, -ra, -ramos, -rais, -ran» (або рідше «-se»). Тому впізнати «viniera», «hiciera», «tuviera» чи «fuera» дуже легко!",
+        "І важлива практична хитрість сучасної Іспанії: якщо прохання з минулого ДОСІ актуальне сьогодні або на завтра, носії цілком природно вживають знайомий тобі Presente de Subjuntivo: «Ayer el jefe me pidió que le envíe el archivo hoy». Тобто на B1 ти вже можеш будувати такі фрази без страху — і впевнено розуміти «-ra» у мовленні носіїв!"
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Формула миттєвого розпізнавання «-ra»",
+        "body": "ellos hablaron → hablara | ellos vinieron → viniera | ellos dijeron → dijera | ellos fueron → fuera | ellos tuvieron → tuviera. Щойно бачиш «pidió / dijo / aconsejó que + ...-ra» — знай, це переказ минулого прохання!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "3-тя ос. мн. Indefinido",
+            "Imperfecto de Subj. (впізнавання)",
+            "Живий приклад у переказі"
+          ],
+          "rows": [
+            [
+              "llamar",
+              "llamaron",
+              "llamara / llamáramos",
+              "Me pidió que lo llamara al llegar."
+            ],
+            [
+              "venir",
+              "vinieron",
+              "viniera / vinieran",
+              "Nos dijo que viniéramos pronto."
+            ],
+            [
+              "hacer",
+              "hicieron",
+              "hiciera / hicieran",
+              "Le aconsejé que hiciera una pausa."
+            ],
+            [
+              "tener",
+              "tuvieron",
+              "tuviera / tuvieran",
+              "Me rogó que tuviera paciencia."
+            ],
+            [
+              "ir / ser",
+              "fueron",
+              "fuera / fuéramos",
+              "Propuso que fuéramos a cenar."
+            ],
+            [
+              "preocuparse",
+              "se preocuparon",
+              "se preocupara",
+              "Me dijo que no me preocupara."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El médico me recomendó que caminara media hora cada tarde.",
+          "Лікар порадив мені гуляти пів години щовечора.",
+          "ел ме́діко ме рекомендо́ ке каміна́ра ме́дйа о́ра ка́да та́рде",
+          "el ˈmeðiko me rekomenˈdo ke kamiˈnaɾa ˈmeðja ˈoɾa ˈkaða ˈtaɾðe"
+        ],
+        [
+          "Mi padre me dijo que no me preocupara por la mudanza.",
+          "Батько сказав мені, щоб я не хвилювався через переїзд.",
+          "мі па́дре ме ді́хо ке но ме преокупа́ра пор ла муда́нса",
+          "mi ˈpaðɾe me ˈðixo ke no me pɾeokuˈpaɾa poɾ la muˈðanθa"
+        ],
+        [
+          "Ayer Clara me pidió que le traiga unos libros mañana.",
+          "Учора Клара попросила мене принести їй кілька книжок завтра (досі актуально!).",
+          "ає́р кла́ра ме підйо́ ке ле тра́йґа у́нос лі́брос манья́на",
+          "aˈʝeɾ ˈklaɾa me piˈðjo ke le ˈtɾajɣa ˈunos ˈliβɾos maˈɲana"
+        ],
+        [
+          "El organizador nos pidió que estuviéramos en el puerto a las nueve.",
+          "Організатор попросив нас бути в порту о дев’ятій.",
+          "ел орґанісадо́р нос підйо́ ке естубйе́рамос ен ел пуе́рто а лас нуе́бе",
+          "el oɾɣaniθaˈðoɾ nos piˈðjo ke estuˈβjeɾamos en el ˈpweɾto a las ˈnweβe"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Офісні чати й сімейні прохання: як передати все без плутанини",
+      "notes": [
+        "У реальному житті переказ прохань найчастіше звучить у двох ситуаціях: робочі чати («Шеф просить перенести дзвінок») та родинні переговори («Бабуся просила купити свіжого хліба»). Головне — стежити за парою займенників: ХТО просить, КОГО просить і КОМУ адресована дія.",
+        "Поглянь на ланцюжок: колега пише тобі «Pásale este documento a Marta». Ти переказуєш іншій колезі: «Me ha pedido que le pase este documento a Marta». Зверни увагу, як «pásale» розкладається на «que le pase» — займенник «le» стрибає ПЕРЕД дієслово в Subjuntivo!"
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Куди стрибають займенники з Imperativo?",
+        "body": "У наказовому способі займенники приклеюються ззаду («Envíamelo», «Díselo», «Siéntate»), але в непрямій мові з Subjuntivo вони завжди перестрибують НАПЕРЕД: «Me pide que se lo envíe», «Le dice que se siente»!"
+      },
+      "tables": [
+        {
+          "headers": [
+            "Сценарій",
+            "Оригінальне повідомлення",
+            "Природний переказ"
+          ],
+          "rows": [
+            [
+              "Робочий чат",
+              "«¡Revisa las diapositivas y mándamelas!»",
+              "Me ha pedido que revise las diapositivas y se las mande."
+            ],
+            [
+              "Перенесення дзвінка",
+              "«¿Podemos mover la reunión al jueves?»",
+              "Propone mover la reunión al jueves."
+            ],
+            [
+              "Сімейне прохання",
+              "«Compra pan y no llegues tarde.»",
+              "Mi madre me dice que compre pan y que no llegue tarde."
+            ],
+            [
+              "Дружня порада",
+              "«¡Coge el paraguas, va a llover!»",
+              "Me ha aconsejado que coja el paraguas."
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La cliente nos ha pedido que le enviemos la factura corregida hoy mismo.",
+          "Клієнтка попросила нас надіслати їй виправлений рахунок уже сьогодні.",
+          "ла клйе́нте нос а педі́до ке ле ембйе́мос ла факту́ра коррехі́да о́й мі́смо",
+          "la ˈkljente nos a peˈðiðo ke le emˈbjemos la fakˈtuɾa koreˈxiða oj ˈmismo"
+        ],
+        [
+          "Mi abuela siempre me pide que la llame cuando llego a casa.",
+          "Моя бабуся завжди просить мене подзвонити їй, коли я приходжу додому.",
+          "мі абуе́ла сйе́мпре ме пі́де ке ла лья́ме куа́ндо льє́ґо а ка́са",
+          "mi aˈβwela ˈsjempɾe me ˈpiðe ke la ˈʎame ˈkwando ˈʎeɣo a ˈkasa"
+        ],
+        [
+          "El vecino nos ha rogado que bajemos un poco el volumen de la tele.",
+          "Сусід чемно попросив нас трохи зменшити гучність телевізора.",
+          "ел бесі́но нос а роґа́до ке бахе́мос ун по́ко ел болу́мен де ла те́ле",
+          "el βeˈθino nos a roˈɣaðo ke βaˈxemos um ˈpoko el βoˈlumen de la ˈtele"
+        ],
+        [
+          "Mi compañero me ha sugerido que no conteste ese correo en caliente.",
+          "Мій колега порадив мені не відповідати на той лист зопалу.",
+          "мі компаньє́ро ме а сухері́до ке но конте́сте е́се корре́о ен калйе́нте",
+          "mi kompaˈɲeɾo me a suxeˈɾiðo ke no konˈteste ˈese koˈreo eŋ kaˈljente"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: ранок дедлайнів і сімейної вечері в Сантандері",
+      "notes": [
+        "Послухай, як Хав’єр і Нора намагаються вижити в п’ятницю в Сантандері між терміновими проханнями боса й наполегливими порадами родини.",
+        "Зверни увагу на живий мікс Presente de Subjuntivo (актуальні прохання), інфінітивів після proponer/recomendar і двох форм Imperfecto de Subjuntivo для впізнавання!"
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сантандер: затока, рабас і кантабрійський характер",
+        "body": "Сантандер — елегантна столиця Кантабрії на півночі Іспанії, де океанський бриз змінює погоду за годину. У п’ятницю ввечері місцеві традиційно зустрічаються в центрі на rabas (хрусткі кільця кальмара) і вермут."
+      },
+      "dialogue": [
+        {
+          "speaker": "Nora",
+          "target": "Javi, tienes cara de agotado. ¿Qué ha pasado en la oficina?",
+          "translation": "Хаві, у тебе втомлений вигляд. Що сталося в офісі?",
+          "note": "tener cara de… — мати вигляд когось"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Un caos total. El director me ha pedido que termine la presentación antes de las cinco y que se la mande en dos idiomas.",
+          "translation": "Повний хаос. Директор попросив мене закінчити презентацію до п’ятої й надіслати йому двома мовами.",
+          "note": "me ha pedido que + Presente de Subjuntivo; se la mande (займенники спереду)"
+        },
+        {
+          "speaker": "Nora",
+          "target": "¡Qué locura! ¿Y no te ha dicho que el lunes había tiempo de sobra?",
+          "translation": "Оце божевілля! Хіба він не казав тобі, що в понеділок буде вдосталь часу?",
+          "note": "dicho que + Indicativo (переказ факту, не наказу); de sobra — з головою / вдосталь"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Eso dijo ayer, pero hoy los clientes le han exigido que adelantemos la reunión.",
+          "translation": "Так він казав учора, але сьогодні клієнти зажадали, щоб ми перенесли зустріч на раніше.",
+          "note": "exigir que + Subjuntivo (adelantemos)"
+        },
+        {
+          "speaker": "Nora",
+          "target": "Uf, pues te aconsejo que hagas un descanso de diez minutos ahora mismo. Si no, no vas a rendir.",
+          "translation": "Ух, тоді раджу тобі зробити десятихвилинну перерву просто зараз. Інакше ти не будеш продуктивним.",
+          "note": "te aconsejo que + Subjuntivo (hagas); rendir — бути продуктивним"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Y eso no es todo: mi madre me llamó anoche y me pidió que llevara sobaos a la cena familiar… ¡y me prohibió que llegue sin paraguas!",
+          "translation": "І це ще не все: мама подзвонила вчора ввечері й попросила, щоб я приніс собаос на сімейну вечерю… і заборонила приходити без парасольки!",
+          "note": "місток у минуле: me pidió que llevara (Imperfecto de Subj.) + актуальна заборона me prohibió que llegue (без «no»!)"
+        },
+        {
+          "speaker": "Nora",
+          "target": "Hombre, en Santander tiene razón con el paraguas. Oye, te propongo una cosa: pedir comida ahora y luego acercarnos juntos a la pastelería.",
+          "translation": "Слухай, у Сантандері щодо парасольки вона має рацію. Ось що пропоную: замовити зараз їжу, а потім разом забігти до кондитерської.",
+          "note": "proponer + інфінітив для спільної пропозиції"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Me salvas la vida. Ah, tu hermana me escribió ayer y me sugirió que reserváramos unas rabas para celebrar tu cumpleaños mañana.",
+          "translation": "Ти рятуєш мені життя. А, твоя сестра написала мені вчора й запропонувала, щоб ми забронювали рабас відсвяткувати твій день народження завтра.",
+          "note": "me sugirió que reserváramos — впізнавання Imperfecto de Subjuntivo (-ramos)"
+        },
+        {
+          "speaker": "Nora",
+          "target": "¡Qué maja! Pues dile que cuente conmigo, pero pídele que no organice ninguna fiesta sorpresa gigante.",
+          "translation": "Яка вона мила! Тоді скажи їй, щоб розраховувала на мене, але попроси, щоб не влаштовувала ніякої гігантської вечірки-сюрпризу.",
+          "note": "dile que cuente / pídele que no organice (Subjuntivo); maja — симпатична, класна (іспанський розмовний хіт)"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "me dice que venga",
+      "me pide que",
+      "te aconsejo que",
+      "nos recomienda",
+      "me sugiere que",
+      "nos propone",
+      "prohíbe que",
+      "les rogamos que",
+      "exige que",
+      "me pidió que viniera",
+      "no te preocupes",
+      "que no me preocupara",
+      "se lo envíe",
+      "revisar",
+      "adelantar",
+      "preguntar vs pedir"
+    ],
+    "gaps": [
+      {
+        "prompt": "«¡Llámame luego!» → Ana me dice que la ___ luego. (llamar — Presente de Subjuntivo)",
+        "solution": "llame"
+      },
+      {
+        "prompt": "El jefe nos ha ___ que revisemos el contrato hoy. (просити — дієприкметник, не preguntar!)",
+        "solution": "pedido"
+      },
+      {
+        "prompt": "Te aconsejo que ___ un paraguas porque llueve en Santander. (coger — Presente de Subjuntivo, tú)",
+        "solution": "cojas"
+      },
+      {
+        "prompt": "En el museo prohíben que los turistas ___ fotos con flash. (hacer — Presente de Subjuntivo, без «no»)",
+        "solution": "hagan"
+      },
+      {
+        "prompt": "Nos ha propuesto ___ en un bar del puerto esta noche. (cenar — інфінітив для спільного плану)",
+        "solution": "cenar"
+      },
+      {
+        "prompt": "La profesora sugiere que ___ el diálogo en parejas. (practicar — Presente de Subjuntivo, nosotros)",
+        "solution": "practiquemos"
+      },
+      {
+        "prompt": "Ayer mi madre me dijo que no me ___ por el retraso. (preocuparse — Imperfecto de Subj., впізнавання)",
+        "solution": "preocupara"
+      },
+      {
+        "prompt": "«¡Ven pronto!» → Carlos me pide que ___ pronto. (venir — Presente de Subjuntivo, yo)",
+        "solution": "venga"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Вона каже мені, щоб я прийшов раніше.",
+        "solution": "Me dice que venga antes."
+      },
+      {
+        "prompt": "Керівник просить нас надіслати звіт сьогодні.",
+        "solution": "El jefe nos pide que enviemos el informe hoy."
+      },
+      {
+        "prompt": "Я раджу тобі спробувати місцеві десерти.",
+        "solution": "Te aconsejo que pruebes los postres locales."
+      },
+      {
+        "prompt": "Друг запропонував нам поїхати в Сантандер на вихідні.",
+        "solution": "Mi amigo nos ha propuesto ir a Santander el fin de semana."
+      },
+      {
+        "prompt": "Лікар забороняє йому пити каву ввечері.",
+        "solution": "El médico le prohíbe que tome café por la noche."
+      },
+      {
+        "prompt": "Моя сестра пропонує, щоб ми забронювали столик біля моря.",
+        "solution": "Mi hermana sugiere que reservemos una mesa junto al mar."
+      },
+      {
+        "prompt": "Учора він попросив мене прийти о дев’ятій.",
+        "solution": "Ayer me pidió que viniera a las nueve."
+      },
+      {
+        "prompt": "Вона каже, що запізнюється, і просить, щоб ми не чекали на неї.",
+        "solution": "Dice que llega tarde y nos pide que no la esperemos."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Шпаргалка B1: прохання, поради й пропозиції в estilo indirecto",
+      "items": [
+        {
+          "term": "dice que + Indicativo",
+          "meaning": "переказ факту («каже, що…»): Dice que viene."
+        },
+        {
+          "term": "dice que + Subjuntivo",
+          "meaning": "переказ наказу/прохання («каже, щоб…»): Me dice que venga."
+        },
+        {
+          "term": "pedir que + Subjuntivo",
+          "meaning": "просити щось зробити (не плутати з preguntar!)"
+        },
+        {
+          "term": "aconsejar / recomendar + inf. або que + Subj.",
+          "meaning": "радити / рекомендувати"
+        },
+        {
+          "term": "sugerir / proponer + inf. або que + Subj.",
+          "meaning": "пропонувати (інфінітив — для спільної чи загальної ідеї)"
+        },
+        {
+          "term": "prohibir que + Subj. (БЕЗ «no»!)",
+          "meaning": "забороняти: Prohíben que fumemos aquí."
+        },
+        {
+          "term": "rogar / exigir que + Subjuntivo",
+          "meaning": "офіційно просити / вимагати"
+        },
+        {
+          "term": "Займенники з Imperativo → перед Subjuntivo",
+          "meaning": "«Dámelo» → «Me pide que se lo dé»"
+        },
+        {
+          "term": "Місток у минуле: me pidió que + ...-ra",
+          "meaning": "Imperfecto de Subjuntivo (від 3-ї ос. мн. Indefinido)"
+        },
+        {
+          "term": "Актуальне прохання з минулого",
+          "meaning": "можливий Presente de Subj.: «Ayer me pidió que venga hoy»"
+        },
+        {
+          "term": "preguntar (питати) vs pedir (просити)",
+          "meaning": "preguntó si venía (чи прийде) vs pidió que viniera (щоб прийшов)"
+        }
+      ]
+    },
+    {
+      "title": "Топ-6 форм Imperfecto de Subjuntivo для впізнавання",
+      "items": [
+        {
+          "term": "hablaron → hablara / habláramos",
+          "meaning": "щоб говорив / говорили"
+        },
+        {
+          "term": "vinieron → viniera / viniéramos",
+          "meaning": "щоб прийшов / прийшли"
+        },
+        {
+          "term": "hicieron → hiciera / hiciéramos",
+          "meaning": "щоб зробив / зробили"
+        },
+        {
+          "term": "tuvieron → tuviera / tuviéramos",
+          "meaning": "щоб мав / мали"
+        },
+        {
+          "term": "fueron → fuera / fuéramos",
+          "meaning": "щоб пішов / був"
+        },
+        {
+          "term": "dijeron → dijera / dijéramos",
+          "meaning": "щоб сказав / сказали"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "У чому різниця між «Marta dice que llega a las ocho» і «Marta me dice que llegue a las ocho»?",
+      "options": [
+        "У першому Марта повідомляє факт про себе, у другому — просить/наказує мені прийти о восьмій.",
+        "Перше речення про минуле, а друге — про майбутнє.",
+        "Обидва речення означають одне й те саме, різниця лише в стилі.",
+        "У першому Марта наказує, а в другому — запитує."
+      ],
+      "answer": 0,
+      "why": "Indicativo (llega) передає інформацію («що вона приходить»), а Subjuntivo (llegue) — прохання або вказівку («щоб я прийшов»)."
+    },
+    {
+      "prompt": "Колега написав: «¡Envíame el informe hoy!». Як правильно переказати це подрузі?",
+      "options": [
+        "Me ha preguntado que le envíe el informe hoy.",
+        "Me ha pedido que le envíe el informe hoy.",
+        "Me ha pedido que le envío el informe hoy.",
+        "Me ha pedido enviarme el informe hoy."
+      ],
+      "answer": 1,
+      "why": "Для переказу прохання потрібне «pedir que + Subjuntivo» (не preguntar!), а займенник «me» змінюється на «le» і стає перед дієсловом."
+    },
+    {
+      "prompt": "Обери граматично правильне речення із забороною «prohibir»:",
+      "options": [
+        "En este parque prohíben que no hagamos fuego.",
+        "En este parque prohíben que hacemos fuego.",
+        "En este parque prohíben que hagamos fuego.",
+        "En este parque prohíben si hacemos fuego."
+      ],
+      "answer": 2,
+      "why": "Після «prohibir» вживається Subjuntivo (hagamos) БЕЗ додаткового «no», бо заперечення вже є в самому дієслові."
+    },
+    {
+      "prompt": "Ти хочеш запропонувати другу разом сходити на прогулянку затокою Сантандера. Який варіант звучить найприродніше?",
+      "options": [
+        "Te propongo que paseamos por la bahía.",
+        "Te pregunto pasear por la bahía.",
+        "Te pido de pasear por la bahía.",
+        "Te propongo pasear por la bahía."
+      ],
+      "answer": 3,
+      "why": "Для спільної пропозиції «proponer + інфінітив» (pasear) — легка й максимально природна конструкція."
+    },
+    {
+      "prompt": "Учора мама сказала: «¡No te olvides de llevar paraguas!». Що означає переказ «Mi madre me pidió que no me olvidara de llevar paraguas»?",
+      "options": [
+        "Мама попросила мене не забути взяти парасольку.",
+        "Мама запитала, чи я забув парасольку.",
+        "Мама сказала, що вона сама забула парасольку.",
+        "Мама пообіцяла принести парасольку."
+      ],
+      "answer": 0,
+      "why": "«Olvidara» — це форма Imperfecto de Subjuntivo (від olvidaron), яка в переказі минулого прохання передає «щоб не забув»."
+    },
+    {
+      "prompt": "Доповни речення: «El médico me ha aconsejado que ___ más despacio» (comer):",
+      "options": [
+        "como",
+        "coma",
+        "comí",
+        "comeré"
+      ],
+      "answer": 1,
+      "why": "Після «aconsejar que» завжди ставимо Subjuntivo: для дієслова -er «comer» форма yo — «coma»."
+    },
+    {
+      "prompt": "Яке речення містить помилку з дієсловом «preguntar»?",
+      "options": [
+        "Me preguntó si conocía Santander.",
+        "Me preguntó dónde estaba el Centro Botín.",
+        "Me preguntó que le prestara mi coche.",
+        "Me preguntó a qué hora salía el ferry."
+      ],
+      "answer": 2,
+      "why": "«Попросив позичити машину» — це прохання, тому треба «Me pidió que le prestara mi coche», а не «preguntó»."
+    },
+    {
+      "prompt": "Директор сказав нам: «¡Traed los documentos mañana!». Як правильно переказати це в іншому місці того ж дня?",
+      "options": [
+        "Nos ha dicho que traemos los documentos mañana.",
+        "Nos ha dicho que llevar los documentos mañana.",
+        "Nos ha pedido si llevamos los documentos mañana.",
+        "Nos ha dicho que llevemos los documentos mañana."
+      ],
+      "answer": 3,
+      "why": "Наказ «Traed» переходить у Subjuntivo (llevemos), а «traer» змінюється на «llevar», якщо говоримо не з того місця, куди треба принести."
+    },
+    {
+      "prompt": "Від якої форми утворюється основа для впізнавання Imperfecto de Subjuntivo («viniera», «hiciera», «tuviera»)?",
+      "options": [
+        "Від 1-ї особи однини Presente (vengo, hago, tengo).",
+        "Від 3-ї особи множини Pretérito Indefinido (vinieron, hicieron, tuvieron).",
+        "Від інфінітива (venir, hacer, tener).",
+        "Від Pretérito Imperfecto (venía, hacía, tenía)."
+      ],
+      "answer": 1,
+      "why": "Саме від 3-ї особи множини Indefinido: відкидаємо -ron і додаємо -ra (vinieron → viniera, hicieron → hiciera)."
+    }
+  ],
+  "mission": {
+    "title": "Координатор п’ятничного марафону в Сантандері",
+    "prompt": "Уяви, що ти передаєш партнеру 6 голосових повідомлень, які прийшли тобі за ранок (від керівника, мами й друга). Напиши зв’язний переказ (7–9 речень), поєднавши переказ фактів, прохань, порад, спільної пропозиції та однієї заборони.",
+    "criteria": [
+      "Вжито контраст «dice que + Indicativo» (факт) проти «dice/pide que + Subjuntivo» (прохання чи наказ)",
+      "Використано щонайменше 3 різні дієслова впливу (pedir, aconsejar, sugerir, proponer, prohibir, rogar) і правильну позицію займенників перед дієсловом",
+      "Додано принаймні один варіант з інфінітивом (proponer/recomendar + inf.) і щонайменше один місток із минулим проханням (наприклад, me pidió que + -ra або актуальний Presente de Subj.)"
+    ]
+  }
+}

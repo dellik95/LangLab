@@ -212,6 +212,7 @@ export class Wave5LearningApiService {
     targetLanguage?: string;
     instructionLocale?: string;
     forceRestart?: boolean;
+    goals?: readonly string[];
   }): Observable<PlacementAttemptDto> {
     return this.http.post<PlacementAttemptDto>(API_ROUTES.mePlacement, request);
   }
