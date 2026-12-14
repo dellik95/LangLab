@@ -22,6 +22,7 @@ internal static class ExerciseGeneratorRules
 
         foreach (var item in output.Exercises)
         {
+            if (item is null) return false;
             var canonicalType = CanonicalizeTypeName(item.ExerciseType ?? string.Empty);
             if (enforceSingleType && !string.Equals(canonicalType, requestedType, StringComparison.OrdinalIgnoreCase))
             {

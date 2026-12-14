@@ -8,6 +8,6 @@ public interface IExerciseGeneratorRepository
     Task<GenerationJob?> FindJobByIdAsync(Guid jobId, bool includeExercises, CancellationToken cancellationToken = default);
     Task<GenerationJob?> FindJobByRequestIdAsync(Guid userId, string requestId, CancellationToken cancellationToken = default);
     Task<bool> TryCreateJobAsync(GenerationJob job, CancellationToken cancellationToken = default);
-    Task AddExercisesAsync(IEnumerable<GeneratedExercise> exercises, CancellationToken cancellationToken = default);
+    Task<bool> TryFinishJobAsync(GenerationJob job, CancellationToken cancellationToken);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }

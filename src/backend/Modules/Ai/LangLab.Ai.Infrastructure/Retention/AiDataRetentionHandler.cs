@@ -49,7 +49,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         }
 
         var oldJobs = await dbContext.GenerationJobs
-            .Where(j => j.CreatedAtUtc < translationCutoff)
+            .Where(j => j.Status != GenerationJobStatus.Pending && j.CreatedAtUtc < translationCutoff)
             .OrderBy(j => j.CreatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);

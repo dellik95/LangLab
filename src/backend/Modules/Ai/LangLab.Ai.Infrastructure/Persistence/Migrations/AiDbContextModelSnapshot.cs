@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214143938_TrackTranslationGenerationAndAdmission";
+    public override string LastMigrationId => "20261214195041_IndexPendingExerciseJobs";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -722,6 +722,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -749,6 +750,8 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("UserId", "RequestId")
                     .IsUnique();
+
+                b.HasIndex("Status", "CreatedAtUtc", "Id");
 
                 b.ToTable("GenerationJobs", "ai");
             });
