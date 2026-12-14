@@ -66,6 +66,13 @@ public sealed class CourseModule : AuditableEntity<Guid>
         return Success.Value;
     }
 
+    public void Archive()
+    {
+        if (Status == PublicationStatus.Archived) return;
+        Status = PublicationStatus.Archived;
+        Version++;
+    }
+
     public void SetPosition(int newPosition)
     {
         Position = newPosition;

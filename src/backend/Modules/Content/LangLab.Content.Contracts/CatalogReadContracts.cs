@@ -36,4 +36,5 @@ public interface ICatalogStatistics
 public interface ILessonIndexSource
 {
     IAsyncEnumerable<IndexableLesson> ReadLessonsForIndexAsync(CancellationToken ct);
+    IAsyncEnumerable<IndexableLesson> ReadCandidateLessonsAsync(Guid[] lessonIds, CancellationToken ct);
 }

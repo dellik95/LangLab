@@ -16,6 +16,8 @@ public sealed class UpdateProfileCommandHandler(
     IClock clock,
     IUserSessionProfileReader? sessionProfileReader = null)
 {
+    private const string VersionConflictMessage = "Profile was updated in another session. Reload and retry.";
+
     public async Task<Outcome<UserProfileDto>> HandleAsync(
         Guid userId,
         PatchUserProfileRequest request,
@@ -31,7 +33,7 @@ public sealed class UpdateProfileCommandHandler(
         {
             return (DomainFailure)new ConflictFailure(
                 IdentityErrorCodes.ProfileVersionConflict,
-                "Profile was updated in another session. Reload and retry.");
+                VersionConflictMessage);
         }
 
         var effectiveTargetLanguage = request.ActiveTargetLanguage is not null
@@ -79,7 +81,8 @@ public sealed class UpdateProfileCommandHandler(
             request.CompleteOnboarding,
             clock.UtcNow);
 
-        await repository.SaveChangesAsync(cancellationToken);
+        if (!await repository.TrySaveProfileAsync(cancellationToken))
+            return (DomainFailure)new ConflictFailure(IdentityErrorCodes.ProfileVersionConflict, VersionConflictMessage);
         if (sessionProfileReader is not null) await sessionProfileReader.InvalidateCacheAsync(userId);
 
         return MapDto(user, user.Profile, langProfile);
