@@ -19,6 +19,7 @@ public sealed class LessonProgress : Entity<Guid>
     public int ActiveDurationSec { get; private set; }
     public int Version { get; private set; } = 1;
     public string StateJson { get; private set; } = "{}";
+    public DateTimeOffset? LastActionAtUtc { get; private set; }
     public DateTimeOffset UpdatedAtUtc { get; private set; }
     public DateTimeOffset? CompletedAtUtc { get; private set; }
 
@@ -42,7 +43,7 @@ public sealed class LessonProgress : Entity<Guid>
             ProgressPercent = completed ? ContentLimits.MaxProgressPercent : clampedPercent,
             IsCompleted = completed,
             LastSectionId = NormalizeSection(lastSectionId),
-            ActiveDurationSec = Math.Max(0, activeDurationSec),
+            ActiveDurationSec = Math.Clamp(activeDurationSec, 0, ContentLimits.MaxActiveIntervalSeconds),
             Version = 1,
             StateJson = string.IsNullOrWhiteSpace(stateJson) ? "{}" : stateJson,
             UpdatedAtUtc = nowUtc,
@@ -91,6 +92,8 @@ public sealed class LessonProgress : Entity<Guid>
 
         return !wasCompleted && completed;
     }
+
+    public void RecordActionTime(DateTimeOffset timestamp) => LastActionAtUtc = timestamp.ToUniversalTime();
 
     private static string? NormalizeSection(string? section)
     {

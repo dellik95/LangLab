@@ -205,7 +205,7 @@ public sealed class VocabularyAndLearningPathTests
         public Task<LessonProgress?> FindLessonProgressAsync(Guid userId, Guid lessonId, CancellationToken ct = default) => Task.FromResult<LessonProgress?>(null);
         public Task<IReadOnlyList<LessonProgress>> GetUserLessonProgressesAsync(Guid userId, IReadOnlyCollection<Guid> ids, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LessonProgress>>([]);
         public Task AddLessonProgressAsync(LessonProgress progress, CancellationToken ct = default) => Task.CompletedTask;
-        public Task<bool> HasActivityEventAsync(string eventId, CancellationToken ct = default) => Task.FromResult(_activities.Any(a => a.EventId == eventId));
+        public Task<LearningActivity?> FindActivityAsync(Guid userId, string eventId, CancellationToken ct = default) => Task.FromResult(_activities.SingleOrDefault(a => a.UserId == userId && a.EventId == eventId));
         public Task AddActivityAsync(LearningActivity activity, CancellationToken ct = default) { _activities.Add(activity); return Task.CompletedTask; }
         public Task<IReadOnlyList<LearningActivity>> GetActivitiesInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LearningActivity>>([]);
         public Task<IReadOnlyList<LearningActivity>> GetRecentActivitiesAsync(Guid userId, LanguageCode lang, int limit, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LearningActivity>>([]);

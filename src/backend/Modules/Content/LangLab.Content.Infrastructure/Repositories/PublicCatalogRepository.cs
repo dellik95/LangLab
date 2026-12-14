@@ -274,40 +274,6 @@ public sealed class PublicCatalogRepository(
             select progress.LessonId).ToListAsync(cancellationToken);
     }
 
-    public async Task<Domain.Entities.LessonProgress> UpsertLessonProgressAsync(
-        Guid userId,
-        Guid lessonId,
-        int progressPercent,
-        bool isCompleted,
-        string stateJson,
-        DateTimeOffset nowUtc,
-        string? lastSectionId = null,
-        bool resetTrainer = false,
-        CancellationToken cancellationToken = default)
-    {
-        var existing = await dbContext.LessonProgresses
-            .SingleOrDefaultAsync(p => p.UserId == userId && p.LessonId == lessonId, cancellationToken);
-
-        if (existing is null)
-        {
-            var created = Domain.Entities.LessonProgress.Create(
-                userId,
-                lessonId,
-                progressPercent,
-                isCompleted,
-                stateJson,
-                nowUtc,
-                lastSectionId);
-            dbContext.LessonProgresses.Add(created);
-            await dbContext.SaveChangesAsync(cancellationToken);
-            return created;
-        }
-
-        existing.Update(progressPercent, isCompleted, stateJson, nowUtc, lastSectionId, resetTrainer: resetTrainer);
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return existing;
-    }
-
     public async Task<IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>> FindLocalizedTextsAsync(
         IReadOnlyCollection<Guid> entityIds,
         string locale,

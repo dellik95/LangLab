@@ -1,5 +1,7 @@
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.Content.Application.Progress;
+using LangLab.Identity.Contracts;
 using LangLab.Content.Application.Offline;
-using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Domain.Offline;
 using LangLab.Content.Infrastructure.Persistence;
@@ -7,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Content.Infrastructure.Offline;
 
-public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncRepository
+public sealed class EfOfflineSyncRepository(ContentDbContext db, LessonProgressWriter writer, IUserLearningContextReader contextReader) : IOfflineSyncRepository
 {
     public async Task<OfflineCourseSourceData?> LoadCourseForManifestAsync(Guid courseId, CancellationToken ct)
     {
@@ -94,51 +96,19 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
         return new OfflineLessonCheckInfo(row.Id, row.CourseId, row.LevelCode, row.LessonPublished, rev);
     }
 
-    public async Task ApplyLessonProgressAsync(
-        Guid userId,
-        Guid lessonId,
-        int progressPercent,
-        bool isCompleted,
-        int activeDurationSec,
-        DateTimeOffset nowUtc,
-        string? stateJson,
-        string? lastSectionId,
-        bool resetTrainer,
-        CancellationToken ct)
+    public async Task<DomainFailure?> StageProgressAsync(Guid userId, OfflineSyncActionItem action, CancellationToken ct)
     {
-        var normalizedState = string.IsNullOrWhiteSpace(stateJson) ? null : stateJson.Trim();
-        var normalizedSection = string.IsNullOrWhiteSpace(lastSectionId) ? null : lastSectionId.Trim();
-
-        var existing = db.LessonProgresses.Local.FirstOrDefault(p => p.UserId == userId && p.LessonId == lessonId)
-            ?? await db.LessonProgresses.FirstOrDefaultAsync(p => p.UserId == userId && p.LessonId == lessonId, ct);
-        if (existing is null)
-        {
-            var created = LessonProgress.Create(
-                userId,
-                lessonId,
-                progressPercent,
-                isCompleted,
-                stateJson: normalizedState ?? "{\"source\":\"offline-sync\"}",
-                nowUtc: nowUtc,
-                lastSectionId: normalizedSection,
-                activeDurationSec: activeDurationSec);
-            await db.LessonProgresses.AddAsync(created, ct);
-        }
-        else
-        {
-            existing.Update(
-                progressPercent,
-                isCompleted,
-                normalizedState ?? existing.StateJson,
-                nowUtc,
-                normalizedSection ?? existing.LastSectionId,
-                activeDurationSec,
-                resetTrainer);
-        }
+        var context = await contextReader.GetAsync(userId, null, ct);
+        var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
+        var change = new LessonChange(action.LessonId, action.ProgressPercent, action.IsCompleted,
+            action.ActiveDurationSec, action.LastSectionId, action.StateJson, action.ClientEventId,
+            action.ResetTrainer, action.OccurredAtUtc);
+        var outcome = await writer.StageAsync(userId, change, prefs, ct);
+        return outcome.Value is DomainFailure error ? error : (DomainFailure?)null;
     }
 
     public Task AddSyncEventAsync(OfflineSyncEvent syncEvent, CancellationToken ct) =>
         db.OfflineSyncEvents.AddAsync(syncEvent, ct).AsTask();
 
-    public Task SaveChangesAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
+    public Task<bool> TrySaveAsync(CancellationToken ct) => db.TrySaveProgressAsync(ct);
 }

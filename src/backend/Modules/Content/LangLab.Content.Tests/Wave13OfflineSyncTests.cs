@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Application.Offline;
 using LangLab.Content.Domain.Offline;
@@ -30,16 +31,16 @@ public sealed class Wave13OfflineSyncTests
         public Task<OfflineLessonCheckInfo?> GetLessonCheckInfoAsync(Guid lessonId, CancellationToken ct) =>
             Task.FromResult(Lessons.GetValueOrDefault(lessonId));
 
-        public Task ApplyLessonProgressAsync(Guid userId, Guid lessonId, int progressPercent, bool isCompleted, int activeDurationSec, DateTimeOffset nowUtc, string? stateJson, string? lastSectionId, bool resetTrainer, CancellationToken ct)
+        public Task<DomainFailure?> StageProgressAsync(Guid userId, OfflineSyncActionItem action, CancellationToken ct)
         {
             AppliedMutationCount++;
-            LastStateJson = stateJson;
-            LastSectionId = lastSectionId;
-            return Task.CompletedTask;
+            LastStateJson = action.StateJson;
+            LastSectionId = action.LastSectionId;
+            return Task.FromResult<DomainFailure?>(null);
         }
 
         public Task AddSyncEventAsync(OfflineSyncEvent syncEvent, CancellationToken ct) { Events.Add(syncEvent); return Task.CompletedTask; }
-        public Task SaveChangesAsync(CancellationToken ct) => Task.CompletedTask;
+        public Task<bool> TrySaveAsync(CancellationToken ct) => Task.FromResult(true);
     }
 
     [Fact]
@@ -111,10 +112,18 @@ public sealed class Wave13OfflineSyncTests
         var res2 = (OfflineSyncBatchResponse)(await syncActionsCommand.HandleAsync(
             userId,
             hasAllLevelsEntitlement: false,
-            new OfflineSyncBatchRequest([new OfflineSyncActionItem("evt-001", lessonA1, "lesson_progress", 100, true, 120, 2, now)]))).Value!;
+            new OfflineSyncBatchRequest([batch.Actions[0]]))).Value!;
         Assert.Equal(0, res2.AppliedCount);
         Assert.Equal(1, res2.DuplicateCount);
         Assert.Equal("Duplicate", res2.Results[0].Status);
+        var replay = await syncActionsCommand.HandleAsync(userId, false, new OfflineSyncBatchRequest([
+            batch.Actions[0] with { ProgressPercent = 20 },
+            batch.Actions[1],
+            batch.Actions[0] with { ClientEventId = "unknown", Kind = "new_kind" },
+            batch.Actions[0] with { ClientEventId = "short", LastSectionId = new string('s', 1024) }
+        ]));
+        Assert.Equal(["Conflict", "StaleRevision", "Invalid", "Invalid"],
+            Assert.IsType<OfflineSyncBatchResponse>(replay.Value).Results.Select(r => r.Status));
         Assert.Equal(1, repo.AppliedMutationCount);
     }
 }

@@ -1,3 +1,6 @@
+using LangLab.Content.Application.Progress;
+using LangLab.Content.Infrastructure.Repositories;
+using LangLab.Content.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Constants;
@@ -70,8 +73,21 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
                 _ => throw new InvalidOperationException("Failed to create test course.")
             };
 
+            course.Publish(true, course.Version);
+            var module = (CourseModule)CourseModule.Create(course.Id, "Module", "", 1).Value!;
+            module.Update("Module", "", PublicationStatus.Published, module.Version);
             contentDb.Courses.Add(course);
+            contentDb.Modules.Add(module);
+            var lessons = Enumerable.Range(1, 2).Select(index =>
+            {
+                var lesson = (Lesson)Lesson.Create(module.Id, Slug.FromTrusted($"lesson-{index}"),
+                    "Lesson", "", "Theory", "Example", index).Value!;
+                lesson.Update("Lesson", "", "Theory", "Example", index, PublicationStatus.Published, lesson.Version);
+                return lesson;
+            }).ToArray();
+            contentDb.Lessons.AddRange(lessons);
             await contentDb.SaveChangesAsync();
+            await VerifyConcurrentProgressAsync(contentOptions, user.Id, lessons);
         }
 
         // Re-running migrations must be idempotent and preserve data
@@ -96,5 +112,28 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
             identityDb.Users.Add(duplicateUser);
             await Assert.ThrowsAsync<DbUpdateException>(() => identityDb.SaveChangesAsync());
         }
+    }
+
+    private static async Task VerifyConcurrentProgressAsync(
+        DbContextOptions<ContentDbContext> options, Guid userId, Lesson[] lessons)
+    {
+        async Task CompleteAsync(Guid id)
+        {
+            await using var db = new ContentDbContext(options);
+            var repo = new StudentProgressRepository(db);
+            var writer = new LessonProgressWriter(repo, new StudentRewards(repo));
+            var outcome = await writer.SaveAsync(userId,
+                new LessonChange(id, 100, true, 180, "quiz", "{}", id.ToString()),
+                new StudentLearningPreferences("UTC", "es", 5), default);
+            Assert.IsType<LessonWriteResult>(outcome.Value);
+        }
+
+        await Task.WhenAll(CompleteAsync(lessons[0].Id), CompleteAsync(lessons[1].Id), CompleteAsync(lessons[0].Id));
+        await using var check = new ContentDbContext(options);
+        var stats = await check.UserLanguageStats.SingleAsync(x => x.UserId == userId);
+        Assert.Equal(360, stats.TotalStudySeconds);
+        Assert.Equal(2, stats.CompletedLessonsCount);
+        Assert.Equal(2 * XpRulesV1.LessonCompletedXp + XpRulesV1.DailyGoalMetXp, stats.TotalXp);
+        Assert.Equal(3, await check.XpTransactions.CountAsync(x => x.UserId == userId));
     }
 }
