@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LangLab.Content.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206161706_AddWave11TeamsAndLeaderboards : Migration
+public partial class _20261206161706_AddTeamsAndLeaderboards : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

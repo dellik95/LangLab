@@ -6,7 +6,7 @@ using Xunit;
 
 namespace LangLab.Content.Tests;
 
-public sealed class Wave13OfflineSyncTests
+public sealed class OfflineProgressSyncTests
 {
     private sealed class FakeClock(DateTimeOffset now) : IClock
     {

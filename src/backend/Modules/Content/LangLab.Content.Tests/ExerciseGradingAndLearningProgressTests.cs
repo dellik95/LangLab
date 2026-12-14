@@ -11,7 +11,7 @@ using Xunit;
 
 namespace LangLab.Content.Tests;
 
-public sealed class Wave5PracticeAndPersistenceTests
+public sealed class ExerciseGradingAndLearningProgressTests
 {
     private readonly ExerciseGradingService _grading = new(
         new LanguageNormalizerRegistry([new SpanishTextNormalizer()]));

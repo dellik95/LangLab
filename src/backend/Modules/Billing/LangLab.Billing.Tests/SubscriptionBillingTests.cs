@@ -25,7 +25,7 @@ using Xunit;
 
 namespace LangLab.Billing.Tests;
 
-public sealed class Wave9BillingTests
+public sealed class SubscriptionBillingTests
 {
     private sealed class FixedClock(DateTimeOffset now) : IClock
     {

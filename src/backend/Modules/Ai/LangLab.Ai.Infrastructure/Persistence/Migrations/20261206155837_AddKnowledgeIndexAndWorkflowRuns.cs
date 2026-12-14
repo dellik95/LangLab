@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LangLab.Ai.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206155837_AddWave10RagAndWorkflowRuns : Migration
+public partial class _20261206155837_AddKnowledgeIndexAndWorkflowRuns : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

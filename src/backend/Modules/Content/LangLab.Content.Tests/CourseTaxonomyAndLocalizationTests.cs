@@ -5,7 +5,7 @@ using Xunit;
 
 namespace LangLab.Content.Tests;
 
-public sealed class Wave10TaxonomyTests
+public sealed class CourseTaxonomyAndLocalizationTests
 {
     private sealed class FixedClock(DateTimeOffset now) : IClock { public DateTimeOffset UtcNow => now; }
 

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LangLab.Content.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206103041_AddWave5ExtendedExercisesGrammarAchievementsPlacement : Migration
+public partial class _20261206103041_AddExtendedExercisesGrammarAchievementsAndPlacement : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

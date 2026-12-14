@@ -8,7 +8,7 @@ using LangLab.Content.Domain.Teams;
 
 namespace LangLab.Content.Tests;
 
-public sealed class Wave11TeamsLeaderboardsTests
+public sealed class TeamsAndLeaderboardsTests
 {
     private sealed class FakeClock(DateTimeOffset now) : IClock
     {

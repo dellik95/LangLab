@@ -16,12 +16,12 @@ using Xunit;
 
 namespace LangLab.Ai.Tests;
 
-public sealed class Wave7AiOpsTests
+public sealed class AiAgentAdministrationTests
 {
     private static AiDbContext CreateDb()
     {
         var options = new DbContextOptionsBuilder<AiDbContext>()
-            .UseInMemoryDatabase($"Wave7AiOps_{Guid.NewGuid():N}")
+            .UseInMemoryDatabase($"AgentAdministration_{Guid.NewGuid():N}")
             .Options;
         return new AiDbContext(options);
     }
@@ -72,7 +72,7 @@ public sealed class Wave7AiOpsTests
                 TimeoutSeconds: 30,
                 InputPricePer1kTokensUsd: 0.00015m,
                 OutputPricePer1kTokensUsd: 0.00060m,
-                Notes: "Wave 7 draft"),
+                Notes: "Candidate prompt"),
             adminId);
 
         var draft = Assert.IsType<AdminAgentVersionDto>(createOutcome.Value);

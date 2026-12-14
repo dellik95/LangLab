@@ -13,7 +13,7 @@ namespace LangLab.Ai.Infrastructure.Persistence.Migrations;
 
 [DbContext(typeof(AiDbContext))]
 [Migration("20261206140459_AddWave7AiOpsVersioningEvalAndLogIndexes")]
-partial class _20261206140459_AddWave7AiOpsVersioningEvalAndLogIndexes
+partial class _20261206140459_AddAgentVersioningEvaluationsAndLogIndexes
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

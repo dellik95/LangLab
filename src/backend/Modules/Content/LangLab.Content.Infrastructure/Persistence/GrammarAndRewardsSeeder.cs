@@ -8,10 +8,10 @@ using Microsoft.EntityFrameworkCore;
 namespace LangLab.Content.Infrastructure.Persistence;
 
 /// <summary>
-/// Idempotently seeds Wave 5 persistent Spanish grammar topics (#36),
+/// Idempotently seeds persistent Spanish grammar topics (#36),
 /// achievement definitions & daily challenges (#33), and initial reward rules.
 /// </summary>
-public static class Wave5ContentSeeder
+public static class GrammarAndRewardsSeeder
 {
     private static readonly JsonSerializerOptions JsonOpts = new(JsonSerializerDefaults.Web);
 

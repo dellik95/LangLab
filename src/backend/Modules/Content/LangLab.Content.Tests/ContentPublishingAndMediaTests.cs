@@ -13,7 +13,7 @@ using Xunit;
 
 namespace LangLab.Content.Tests;
 
-public sealed class Wave8CmsMediaOpsTests
+public sealed class ContentPublishingAndMediaTests
 {
     private sealed class TestClock(DateTimeOffset now) : IClock
     {

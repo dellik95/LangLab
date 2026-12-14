@@ -13,7 +13,7 @@ namespace LangLab.Content.Infrastructure.Persistence.Migrations;
 
 [DbContext(typeof(ContentDbContext))]
 [Migration("20261206103041_AddWave5ExtendedExercisesGrammarAchievementsPlacement")]
-partial class _20261206103041_AddWave5ExtendedExercisesGrammarAchievementsPlacement
+partial class _20261206103041_AddExtendedExercisesGrammarAchievementsAndPlacement
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

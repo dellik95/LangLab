@@ -92,10 +92,10 @@ try
             Console.WriteLine($"Seeded {seededLexemes} Spanish lexemes into the vocabulary bank.");
         }
 
-        var seededWave5 = await Wave5ContentSeeder.SeedAsync(contentDb);
-        if (seededWave5 > 0)
+        var seededGrammarAndRewards = await GrammarAndRewardsSeeder.SeedAsync(contentDb);
+        if (seededGrammarAndRewards > 0)
         {
-            Console.WriteLine($"Seeded {seededWave5} Wave 5 grammar topics, achievements, challenges, and reward rules.");
+            Console.WriteLine($"Seeded {seededGrammarAndRewards} grammar topics, achievements, challenges, and reward rules.");
         }
     }
 

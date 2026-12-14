@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LangLab.Content.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206142913_AddWave8CmsRevisionsMediaAndContentOps : Migration
+public partial class _20261206142913_AddCmsRevisionsMediaAndContentOperations : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

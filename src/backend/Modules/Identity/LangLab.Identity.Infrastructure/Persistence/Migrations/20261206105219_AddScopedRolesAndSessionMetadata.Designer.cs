@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LangLab.Identity.Infrastructure.Persistence.Migrations;
 
 [DbContext(typeof(IdentityDbContext))]
-[Migration("20261206145216_AddWave9RemindersAndPushSubscriptions")]
-partial class _20261206145216_AddWave9RemindersAndPushSubscriptions
+[Migration("20261206105219_AddWave6ScopedRolesAndSessionMetadata")]
+partial class _20261206105219_AddScopedRolesAndSessionMetadata
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -170,44 +170,6 @@ partial class _20261206145216_AddWave9RemindersAndPushSubscriptions
                 b.ToTable("DataRequests", "identity");
             });
 
-        modelBuilder.Entity("LangLab.Identity.Domain.Entities.PushSubscription", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<string>("Auth")
-                    .IsRequired()
-                    .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)");
-
-                b.Property<DateTimeOffset>("CreatedAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.Property<string>("Endpoint")
-                    .IsRequired()
-                    .HasMaxLength(1024)
-                    .HasColumnType("nvarchar(1024)");
-
-                b.Property<string>("P256dh")
-                    .IsRequired()
-                    .HasMaxLength(256)
-                    .HasColumnType("nvarchar(256)");
-
-                b.Property<string>("UserAgent")
-                    .HasMaxLength(256)
-                    .HasColumnType("nvarchar(256)");
-
-                b.Property<Guid>("UserId")
-                    .HasColumnType("uniqueidentifier");
-
-                b.HasKey("Id");
-
-                b.HasIndex("UserId");
-
-                b.ToTable("PushSubscriptions", "identity");
-            });
-
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.RefreshSession", b =>
             {
                 b.Property<Guid>("Id")
@@ -281,111 +243,6 @@ partial class _20261206145216_AddWave9RemindersAndPushSubscriptions
                 b.HasIndex("UserId", "RevokedAtUtc");
 
                 b.ToTable("RefreshSessions", "identity");
-            });
-
-        modelBuilder.Entity("LangLab.Identity.Domain.Entities.ReminderDelivery", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<string>("Channel")
-                    .IsRequired()
-                    .HasMaxLength(16)
-                    .HasColumnType("nvarchar(16)");
-
-                b.Property<string>("LocalDate")
-                    .IsRequired()
-                    .HasMaxLength(16)
-                    .HasColumnType("nvarchar(16)");
-
-                b.Property<string>("ReminderType")
-                    .IsRequired()
-                    .HasMaxLength(32)
-                    .HasColumnType("nvarchar(32)");
-
-                b.Property<DateTimeOffset>("SentAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.Property<string>("TargetLanguage")
-                    .IsRequired()
-                    .HasMaxLength(16)
-                    .HasColumnType("nvarchar(16)");
-
-                b.Property<Guid>("UserId")
-                    .HasColumnType("uniqueidentifier");
-
-                b.HasKey("Id");
-
-                b.HasIndex("UserId", "ReminderType", "TargetLanguage", "LocalDate")
-                    .IsUnique();
-
-                b.ToTable("ReminderDeliveries", "identity");
-            });
-
-        modelBuilder.Entity("LangLab.Identity.Domain.Entities.ReminderPreference", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<string>("DaysOfWeekCsv")
-                    .IsRequired()
-                    .HasMaxLength(64)
-                    .HasColumnType("nvarchar(64)");
-
-                b.Property<bool>("EmailEnabled")
-                    .HasColumnType("bit");
-
-                b.Property<string>("PreferredLocalTime")
-                    .IsRequired()
-                    .HasMaxLength(8)
-                    .HasColumnType("nvarchar(8)");
-
-                b.Property<bool>("PushEnabled")
-                    .HasColumnType("bit");
-
-                b.Property<string>("QuietHoursEnd")
-                    .IsRequired()
-                    .HasMaxLength(8)
-                    .HasColumnType("nvarchar(8)");
-
-                b.Property<string>("QuietHoursStart")
-                    .IsRequired()
-                    .HasMaxLength(8)
-                    .HasColumnType("nvarchar(8)");
-
-                b.Property<bool>("SrsDueEnabled")
-                    .HasColumnType("bit");
-
-                b.Property<bool>("StreakRiskEnabled")
-                    .HasColumnType("bit");
-
-                b.Property<string>("Timezone")
-                    .IsRequired()
-                    .HasMaxLength(64)
-                    .HasColumnType("nvarchar(64)");
-
-                b.Property<string>("UnsubscribeToken")
-                    .IsRequired()
-                    .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)");
-
-                b.Property<DateTimeOffset>("UpdatedAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.Property<Guid>("UserId")
-                    .HasColumnType("uniqueidentifier");
-
-                b.HasKey("Id");
-
-                b.HasIndex("UnsubscribeToken")
-                    .IsUnique();
-
-                b.HasIndex("UserId")
-                    .IsUnique();
-
-                b.ToTable("ReminderPreferences", "identity");
             });
 
         modelBuilder.Entity("LangLab.Identity.Domain.Entities.Role", b =>

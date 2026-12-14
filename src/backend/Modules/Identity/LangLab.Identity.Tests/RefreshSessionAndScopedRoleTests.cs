@@ -6,7 +6,7 @@ using Xunit;
 
 namespace LangLab.Identity.Tests;
 
-public sealed class Wave6SecurityAndScopedAclTests
+public sealed class RefreshSessionAndScopedRoleTests
 {
     [Fact]
     public void RefreshSession_SummarizesUserAgentAndMasksIp()

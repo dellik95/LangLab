@@ -33,7 +33,7 @@ public sealed class AdminLessonsHandlerTests
         var (course, module) = CreateCourseAndModule();
         repo.Courses.Add(course);
         repo.Modules.Add(module);
-        var handler = new CreateAdminLessonCommandHandler(repo, new Wave8CmsMediaOpsTests.FakeCmsRepository());
+        var handler = new CreateAdminLessonCommandHandler(repo, new ContentPublishingAndMediaTests.FakeCmsRepository());
 
         var first = await handler.HandleAsync(module.Id, new CreateLessonRequest(
             "greetings",
@@ -63,7 +63,7 @@ public sealed class AdminLessonsHandlerTests
         var (course, module) = CreateCourseAndModule();
         repo.Courses.Add(course);
         repo.Modules.Add(module);
-        var createAdminLessonCommand = new CreateAdminLessonCommandHandler(repo, new Wave8CmsMediaOpsTests.FakeCmsRepository());
+        var createAdminLessonCommand = new CreateAdminLessonCommandHandler(repo, new ContentPublishingAndMediaTests.FakeCmsRepository());
         var getAdminLessonPreviewQuery = new GetAdminLessonPreviewQueryHandler(repo);
         var updateAdminLessonCommand = new UpdateAdminLessonCommandHandler(repo);
 

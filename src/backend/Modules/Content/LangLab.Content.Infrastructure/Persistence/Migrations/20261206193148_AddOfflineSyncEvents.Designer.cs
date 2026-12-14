@@ -13,7 +13,7 @@ namespace LangLab.Content.Infrastructure.Persistence.Migrations;
 
 [DbContext(typeof(ContentDbContext))]
 [Migration("20261206193148_AddWave13OfflineSyncEvents")]
-partial class _20261206193148_AddWave13OfflineSyncEvents
+partial class _20261206193148_AddOfflineSyncEvents
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

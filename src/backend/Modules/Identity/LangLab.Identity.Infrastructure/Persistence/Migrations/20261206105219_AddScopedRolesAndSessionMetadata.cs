@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LangLab.Identity.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206105219_AddWave6ScopedRolesAndSessionMetadata : Migration
+public partial class _20261206105219_AddScopedRolesAndSessionMetadata : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
