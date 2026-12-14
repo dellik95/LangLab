@@ -61,7 +61,7 @@ public sealed partial class BillingWebhookSqlTests
         Assert.Equal(51003, (await Assert.ThrowsAsync<SqlException>(() => sender.MigrateAsync(previousBilling))).Number);
         Assert.Equal(51004, (await Assert.ThrowsAsync<SqlException>(() => receiver.MigrateAsync(previousIdentity))).Number);
         Assert.Equal(1, (await billing.PlanStates.AsNoTracking().SingleAsync()).Revision);
-        Assert.Equal(1, (await identity.Users.AsNoTracking().SingleAsync(u => u.Id == user.Id)).BillingPlanRevision);
+        Assert.Equal(1, await identity.Users.Where(u => u.Id == user.Id).Select(u => u.BillingPlanRevision).SingleAsync());
     }
 
     [Fact]
@@ -237,6 +237,33 @@ public sealed partial class BillingWebhookSqlTests
         db.Users.Add(user);
         await db.SaveChangesAsync();
         return user.Id;
+    }
+
+    [Fact]
+    public async Task Grace_expires_once_at_the_deadline_even_without_another_webhook()
+    {
+        var user = await RegisterAsync();
+        await CommitWithoutDeliveryAsync(user);
+        await using var services = Services();
+        var worker = services.GetRequiredService<BillingPlanWorker>();
+        await worker.RunOnceAsync(default);
+        await using (var db = database.Open())
+        {
+            var subscription = await db.Subscriptions.SingleAsync(s => s.UserId == user);
+            subscription.MarkPastDue(clock.UtcNow.AddMinutes(1), clock.UtcNow);
+            subscription.MarkPastDue(clock.UtcNow.AddDays(5), clock.UtcNow);
+            await db.SaveChangesAsync();
+        }
+
+        await worker.RunOnceAsync(default);
+        await using var identity = database.OpenIdentity();
+        Assert.Equal("premium", (await identity.Users.AsNoTracking().SingleAsync(u => u.Id == user)).PlanCode);
+        clock.UtcNow = clock.UtcNow.AddMinutes(1);
+        await Task.WhenAll(worker.RunOnceAsync(default), worker.RunOnceAsync(default));
+        await worker.RunOnceAsync(default);
+        var account = await identity.Users.AsNoTracking().SingleAsync(u => u.Id == user);
+        Assert.Equal("free", account.PlanCode);
+        Assert.Equal(2, account.BillingPlanRevision);
     }
 
     private async Task<Guid> CommitWithoutDeliveryAsync(Guid user)

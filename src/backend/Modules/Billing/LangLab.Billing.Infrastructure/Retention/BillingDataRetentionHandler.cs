@@ -72,7 +72,7 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
             .ToListAsync(cancellationToken);
         foreach (var sub in activeSubs)
         {
-            sub.CancelImmediately(nowUtc);
+            sub.RequestCancellationForDeletion(requestId, nowUtc);
         }
 
         // Preserve EU tax invoices for 10-year statutory retention while scrubbing personal data (#120)

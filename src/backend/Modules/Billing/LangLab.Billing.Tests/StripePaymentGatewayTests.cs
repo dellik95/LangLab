@@ -319,6 +319,41 @@ public sealed class StripePaymentGatewayTests
         return $"t={timestamp},v1={sig}";
     }
 
+    [Fact]
+    public async Task Cancellation_requires_matching_provider_confirmation_and_recovers_lost_response()
+    {
+        var handler = new LostConfirmationHandler();
+        var gateway = new StripePaymentGateway(new SingleClientFactory(handler),
+            Options.Create(new BillingOptions { Stripe = new StripeGatewayOptions { SecretKey = "test" } }));
+        Assert.False(await gateway.ConfirmDeletionCancellationAsync("sub_test", "cus_other", default));
+        Assert.Equal(0, handler.Deletes);
+        await Assert.ThrowsAsync<HttpRequestException>(() =>
+            gateway.ConfirmDeletionCancellationAsync("sub_test", "cus_test", default));
+        Assert.True(await gateway.ConfirmDeletionCancellationAsync("sub_test", "cus_test", default));
+        Assert.Equal(1, handler.Deletes);
+    }
+
+    private sealed class LostConfirmationHandler : HttpMessageHandler
+    {
+        public int Deletes { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            if (request.Method == HttpMethod.Delete)
+            {
+                Deletes++;
+                throw new HttpRequestException("Response lost after acceptance");
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(Deletes == 0
+                    ? """{"id":"sub_test","customer":"cus_test","status":"active"}"""
+                    : """{"id":"sub_test","customer":"cus_test","status":"canceled"}""")
+            });
+        }
+    }
+
     private sealed class SingleClientFactory(HttpMessageHandler handler) : IHttpClientFactory
     {
         public HttpClient CreateClient(string name) => new(handler, disposeHandler: false);

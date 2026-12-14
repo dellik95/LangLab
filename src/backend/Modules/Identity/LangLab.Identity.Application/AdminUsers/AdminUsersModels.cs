@@ -31,7 +31,9 @@ public sealed record UpdateAdminUserRequest(
     string? Role,
     UserStatus? Status,
     int ExpectedCredentialsVersion,
-    string? PlanCode = null);
+    string? PlanCode = null,
+    DateTimeOffset? PlanUntilUtc = null,
+    string? PlanReason = null);
 public sealed record AdminUserLanguageProfileDto(
     string TargetLanguage,
     string LevelScale,

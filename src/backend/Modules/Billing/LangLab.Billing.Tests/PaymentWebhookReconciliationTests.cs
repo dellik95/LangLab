@@ -92,6 +92,25 @@ public sealed class PaymentWebhookReconciliationTests
     }
 
     [Fact]
+    public async Task Partial_refunds_apply_only_the_new_delta_and_preserve_access_until_full_refund()
+    {
+        await SeedAsync();
+        object Charge(int amount) => new { payment_intent = "pi_A", amount = 999, amount_refunded = amount,
+            currency = "eur", refunded = amount == 999 };
+        foreach (var total in new[] { 200, 200, 100, 550 })
+            Assert.Equal("Processed", (await SendAsync(Guid.NewGuid().ToString(), "charge.refunded", Charge(total))).Status);
+        Assert.Empty(sync.Calls);
+        await using var db = new BillingDbContext(options);
+        Assert.Equal(550, (await db.Invoices.AsNoTracking().SingleAsync(i => i.InvoiceNumber == "A")).RefundedCents);
+        Assert.Equal("Processed", (await SendAsync("final", "charge.refunded", Charge(999))).Status);
+        var credits = await db.Invoices.Where(i => i.Kind == InvoiceKind.CreditNote).ToListAsync();
+        Assert.Equal([-449, -350, -200], credits.Select(c => c.TotalCents).Order());
+        Assert.Equal(-173, credits.Sum(i => i.VatAmountCents));
+        Assert.Equal(-826, credits.Sum(i => i.SubtotalCents));
+        Assert.Single(sync.Calls);
+    }
+
+    [Fact]
     public async Task FullRefund_DifferentEventIdsForSamePayment_CreateOneCreditNote()
     {
         await SeedAsync();

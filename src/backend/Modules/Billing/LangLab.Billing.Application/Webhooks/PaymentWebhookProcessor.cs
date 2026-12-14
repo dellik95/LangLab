@@ -68,11 +68,7 @@ internal sealed class PaymentWebhookProcessor(
 
     private async Task RefundAsync(BillingWebhookEvent receipt, JsonElement data, CancellationToken ct)
     {
-        // Only a verified full refund can be represented by today's credit note.
-        // Never interpret a partial or missing amount as permission to reverse the invoice.
-        if (data.Amount("amount_refunded") is not int refunded || refunded <= 0
-            || data.Child("refunded").ValueKind is not (JsonValueKind.Undefined or JsonValueKind.True)
-            || data.Child("amount").ValueKind != JsonValueKind.Undefined && data.Amount("amount") != refunded) return;
+        if (data.Amount("amount_refunded") is not int refunded || refunded <= 0) return;
 
         var references = new[] { data.Reference("payment_intent"), data.Reference("invoice"), data.Text("id") }
             .OfType<string>().Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
@@ -87,22 +83,28 @@ internal sealed class PaymentWebhookProcessor(
         }
 
         if (invoice?.SubscriptionId is not { } subscriptionId
-            || !invoice.MatchesFullRefund(refunded, data.Text("currency"))
+            || invoice.Kind != InvoiceKind.Invoice || refunded > invoice.TotalCents
+            || !string.Equals(invoice.Currency, data.Text("currency"), StringComparison.OrdinalIgnoreCase)
+            || data.Child("amount").ValueKind != JsonValueKind.Undefined && data.Amount("amount") != invoice.TotalCents
+            || refunded < invoice.TotalCents && (data.Amount("amount") != invoice.TotalCents ||
+                data.Child("refunded").ValueKind != JsonValueKind.False)
+            || refunded == invoice.TotalCents && data.Child("refunded").ValueKind is not (JsonValueKind.Undefined or JsonValueKind.True)
             || data.Text("invoiceId") is { } id && (!Guid.TryParse(id, out var parsed) || parsed != invoice.Id)) return;
 
         var sub = await repository.FindSubscriptionByIdAsync(subscriptionId, ct);
         if (sub is null || sub.UserId != invoice.UserId || sub.Provider != receipt.Provider
             || !await MatchesCustomerAsync(sub, data, ct)) return;
 
-        if (invoice.Status == InvoiceStatus.Refunded)
+        if (invoice.Status == InvoiceStatus.Refunded || refunded <= invoice.RefundedCents)
         {
             receipt.MarkProcessed(now);
             return;
         }
 
         if (invoice.Status != InvoiceStatus.Paid) return;
-        await settlement.StageFullRefundAsync(invoice, sub, ct);
-        receipt.AwaitPlanSync(sub.Id);
+        await settlement.StageRefundAsync(invoice, sub, refunded, ct);
+        if (refunded == invoice.TotalCents) receipt.AwaitPlanSync(sub.Id);
+        else receipt.MarkProcessed(now);
     }
 
     private async Task UpdateSubscriptionAsync(BillingWebhookEvent receipt, JsonElement data, CancellationToken ct)

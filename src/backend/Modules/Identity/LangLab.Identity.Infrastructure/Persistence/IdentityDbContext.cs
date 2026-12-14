@@ -49,6 +49,8 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             entity.Property(x => x.PasswordHash).HasMaxLength(IdentityLimits.PasswordHashMaxLength).IsRequired();
             entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
             entity.Property(x => x.PlanCode).HasMaxLength(32).IsRequired().HasDefaultValue(PlanCodes.Free);
+            entity.Property(x => x.ManualPlanCode).HasMaxLength(32).IsConcurrencyToken();
+            entity.Property(x => x.ManualPlanUntilUtc).IsConcurrencyToken();
             entity.Property(x => x.BillingPlanRevision).HasDefaultValue(0L).IsConcurrencyToken();
             entity.Property(x => x.RowVersion).IsRowVersion();
             entity.HasIndex(x => x.NormalizedEmail).IsUnique();

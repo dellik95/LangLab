@@ -23,6 +23,8 @@ public sealed class User : AuditableAggregateRoot<Guid>
     public DateTimeOffset? EmailConfirmedAtUtc { get; private set; }
     public UserStatus Status { get; private set; } = UserStatus.Pending;
     public string PlanCode { get; private set; } = PlanCodes.Free;
+    public string? ManualPlanCode { get; private set; }
+    public DateTimeOffset? ManualPlanUntilUtc { get; private set; }
     public long BillingPlanRevision { get; private set; }
     public int CredentialsVersion { get; private set; } = 1;
     public int FailedLoginCount { get; private set; }
@@ -138,6 +140,23 @@ public sealed class User : AuditableAggregateRoot<Guid>
         return true;
     }
 
+    public void SetManualPlan(string planCode, DateTimeOffset? until)
+    {
+        var normalized = PlanCodes.Normalize(planCode);
+        ManualPlanCode = normalized == PlanCodes.Free ? null : normalized;
+        ManualPlanUntilUtc = ManualPlanCode is null ? null : until?.ToUniversalTime();
+    }
+
+    public string EffectivePlan(DateTimeOffset now) =>
+        ResolvePlan(PlanCode, ManualPlanCode, ManualPlanUntilUtc, now);
+
+    public static string ResolvePlan(string? billing, string? grant, DateTimeOffset? until, DateTimeOffset now)
+    {
+        var plan = PlanCodes.Normalize(billing);
+        if (until <= now || grant is null || plan == PlanCodes.Team) return plan;
+        return grant == PlanCodes.Team || plan == PlanCodes.Free ? PlanCodes.Normalize(grant) : plan;
+    }
+
     public void ChangePlan(string planCode)
     {
         PlanCode = PlanCodes.Normalize(planCode);
@@ -209,6 +228,7 @@ public sealed class User : AuditableAggregateRoot<Guid>
         NormalizedEmail = anonymizedEmail.ToUpperInvariant();
         PasswordHash = "DELETED";
         Status = UserStatus.Deleted;
+        SetManualPlan(PlanCodes.Free, null);
         CredentialsVersion++;
         ResetFailedLogins();
 

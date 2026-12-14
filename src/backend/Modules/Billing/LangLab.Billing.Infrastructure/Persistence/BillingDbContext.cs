@@ -96,6 +96,12 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
             entity.Property(x => x.Provider).HasMaxLength(32).IsRequired();
             entity.Property(x => x.ExternalSubscriptionId).HasMaxLength(128).IsRequired().IsConcurrencyToken();
             entity.Property(x => x.CurrentPeriodEndUtc).IsConcurrencyToken();
+            entity.Property(x => x.GracePeriodEndUtc).IsConcurrencyToken();
+            entity.Property(x => x.GraceExpiredAtUtc).IsConcurrencyToken();
+            entity.Property(x => x.NextCancellationAttemptUtc).IsConcurrencyToken();
+            entity.Property(x => x.CancellationRequestId).IsConcurrencyToken();
+            entity.HasIndex(x => x.NextCancellationAttemptUtc);
+            entity.HasIndex(x => new { x.Status, x.GracePeriodEndUtc });
             entity.Property(x => x.CancelAtPeriodEnd).IsConcurrencyToken();
             entity.Property(x => x.CheckoutSessionId).HasMaxLength(128);
             entity.HasIndex(x => new { x.UserId, x.CreatedAtUtc });
@@ -118,6 +124,7 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
         modelBuilder.Entity<Invoice>(entity =>
         {
             entity.ToTable("Invoices");
+            entity.Property(x => x.RefundedCents).IsConcurrencyToken();
             entity.HasKey(x => x.Id);
             entity.Property(x => x.InvoiceNumber).HasMaxLength(32).IsRequired();
             entity.Property(x => x.Kind).HasConversion<string>().HasMaxLength(24).IsRequired();
