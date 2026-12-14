@@ -15,6 +15,7 @@ public sealed class Invoice : Entity<Guid>
     public int SubtotalCents { get; private set; }
     public decimal VatRatePercent { get; private set; }
     public int VatAmountCents { get; private set; }
+    public int RefundedCents { get; private set; }
     public int TotalCents { get; private set; }
     public string CountryCode { get; private set; } = "UA";
     public string CustomerName { get; private set; } = string.Empty;
@@ -64,45 +65,42 @@ public sealed class Invoice : Entity<Guid>
         IssuedAtUtc = issuedAtUtc
     };
 
-    public static Invoice CreateCreditNote(
-        string creditNoteNumber,
-        Invoice original,
-        DateTimeOffset issuedAtUtc) => new()
+    public Invoice ApplyRefund(string creditNoteNumber, int cumulativeCents, DateTimeOffset issuedAtUtc)
     {
-        Id = Guid.CreateVersion7(),
-        InvoiceNumber = creditNoteNumber,
-        Kind = InvoiceKind.CreditNote,
-        RelatedInvoiceId = original.Id,
-        UserId = original.UserId,
-        SubscriptionId = original.SubscriptionId,
-        PlanCode = original.PlanCode,
-        Currency = original.Currency,
-        SubtotalCents = -Math.Abs(original.SubtotalCents),
-        VatRatePercent = original.VatRatePercent,
-        VatAmountCents = -Math.Abs(original.VatAmountCents),
-        TotalCents = -Math.Abs(original.TotalCents),
-        CountryCode = original.CountryCode,
-        CustomerName = original.CustomerName,
-        CustomerEmail = original.CustomerEmail,
-        CustomerVatNumber = original.CustomerVatNumber,
-        Status = InvoiceStatus.Paid,
-        IsPiiAnonymized = original.IsPiiAnonymized,
-        ExternalPaymentId = original.ExternalPaymentId,
-        IssuedAtUtc = issuedAtUtc
-    };
+        if (Kind != InvoiceKind.Invoice || Status != InvoiceStatus.Paid ||
+            cumulativeCents <= RefundedCents || cumulativeCents > TotalCents)
+            throw new InvalidOperationException("Invalid refund amount.");
 
-    public bool MatchesFullRefund(int refundedCents, string? currency) =>
-        Kind == InvoiceKind.Invoice && refundedCents > 0 && refundedCents == TotalCents
-        && string.Equals(Currency, currency, StringComparison.OrdinalIgnoreCase);
-
-    public void MarkRefunded()
-    {
-        if (Kind != InvoiceKind.Invoice || Status != InvoiceStatus.Paid)
+        // Round the cumulative tax, then subtract the prior share so the final cents reconcile.
+        int TaxAt(int gross) => (int)decimal.Round((decimal)VatAmountCents * gross / TotalCents,
+            0, MidpointRounding.AwayFromZero);
+        var delta = cumulativeCents - RefundedCents;
+        var tax = TaxAt(cumulativeCents) - TaxAt(RefundedCents);
+        RefundedCents = cumulativeCents;
+        if (RefundedCents == TotalCents) Status = InvoiceStatus.Refunded;
+        return new Invoice
         {
-            throw new InvalidOperationException("Only a paid invoice can be refunded.");
-        }
-
-        Status = InvoiceStatus.Refunded;
+            Id = Guid.CreateVersion7(),
+            InvoiceNumber = creditNoteNumber,
+            Kind = InvoiceKind.CreditNote,
+            RelatedInvoiceId = this.Id,
+            UserId = this.UserId,
+            SubscriptionId = this.SubscriptionId,
+            PlanCode = this.PlanCode,
+            Currency = this.Currency,
+            SubtotalCents = tax - delta,
+            VatRatePercent = this.VatRatePercent,
+            VatAmountCents = -tax,
+            TotalCents = -delta,
+            CountryCode = this.CountryCode,
+            CustomerName = this.CustomerName,
+            CustomerEmail = this.CustomerEmail,
+            CustomerVatNumber = this.CustomerVatNumber,
+            Status = InvoiceStatus.Paid,
+            IsPiiAnonymized = this.IsPiiAnonymized,
+            ExternalPaymentId = this.ExternalPaymentId,
+            IssuedAtUtc = issuedAtUtc
+        };
     }
 
     // EU 10-year tax retention: anonymize PII while strictly preserving invoice number, VAT, country, totals & date (#120)

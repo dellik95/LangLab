@@ -16,6 +16,28 @@ public sealed class StripePaymentGateway(
     public string ProviderName => "stripe";
     public bool IsDevMode => false;
 
+    public async Task<bool> ConfirmDeletionCancellationAsync(string subscriptionId, string customerId, CancellationToken ct)
+    {
+        if (!subscriptionId.StartsWith("sub_", StringComparison.Ordinal) || string.IsNullOrWhiteSpace(customerId))
+            return false;
+
+        using var client = httpClientFactory.CreateClient("StripeApi");
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", _stripe.SecretKey);
+        var url = $"https://api.stripe.com/v1/subscriptions/{Uri.EscapeDataString(subscriptionId)}";
+        bool Matches(JsonElement obj) =>
+            obj.GetProperty("id").GetString() == subscriptionId && obj.GetProperty("customer").GetString() == customerId;
+        using var current = await client.GetAsync(url, ct);
+        if (!current.IsSuccessStatusCode) return false;
+        using var state = JsonDocument.Parse(await current.Content.ReadAsStringAsync(ct));
+        if (!Matches(state.RootElement)) return false;
+        if (state.RootElement.GetProperty("status").GetString() == "canceled") return true;
+
+        using var response = await client.DeleteAsync(url, ct);
+        if (!response.IsSuccessStatusCode) return false;
+        using var confirmation = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+        return Matches(confirmation.RootElement) && confirmation.RootElement.GetProperty("status").GetString() == "canceled";
+    }
+
     public async Task<PaymentGatewayCheckoutResult> CreateCheckoutSessionAsync(
         PaymentGatewayCheckoutRequest request,
         CancellationToken cancellationToken = default)

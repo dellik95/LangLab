@@ -83,13 +83,13 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
 
         var hasLocalChange = dbContext.Entry(changed).State is EntityState.Modified or EntityState.Added;
         var persisted = await dbContext.Subscriptions.AsNoTracking()
-            .Where(s => s.UserId == changed.UserId && (!hasLocalChange || s.Id != changed.Id)
+            .Where(s => s.UserId == changed.UserId && s.CancellationRequestId == null && (!hasLocalChange || s.Id != changed.Id)
                 && (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trialing || s.Status == SubscriptionStatus.PastDue))
             .Select(s => new { s.PlanCode, s.Status, s.GracePeriodEndUtc })
             .ToListAsync(cancellationToken);
         var plans = persisted.Where(s => BillingPlanState.GrantsAccess(s.Status, s.GracePeriodEndUtc, now))
             .Select(s => s.PlanCode).ToList();
-        if (hasLocalChange && BillingPlanState.GrantsAccess(changed.Status, changed.GracePeriodEndUtc, now))
+        if (hasLocalChange && changed.CancellationRequestId == null && BillingPlanState.GrantsAccess(changed.Status, changed.GracePeriodEndUtc, now))
             plans.Add(changed.PlanCode);
 
         var plan = state.Advance(messageId, plans);

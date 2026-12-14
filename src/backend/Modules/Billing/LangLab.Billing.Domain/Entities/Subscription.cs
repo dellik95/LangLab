@@ -15,6 +15,10 @@ public sealed class Subscription : Entity<Guid>
     public DateTimeOffset CurrentPeriodStartUtc { get; private set; }
     public DateTimeOffset CurrentPeriodEndUtc { get; private set; }
     public DateTimeOffset? GracePeriodEndUtc { get; private set; }
+    public DateTimeOffset? GraceExpiredAtUtc { get; private set; }
+    public Guid? CancellationRequestId { get; private set; }
+    public DateTimeOffset? NextCancellationAttemptUtc { get; private set; }
+    public int CancellationAttempts { get; private set; }
     public bool CancelAtPeriodEnd { get; private set; }
     public DateTimeOffset? CanceledAtUtc { get; private set; }
     public DateTimeOffset CreatedAtUtc { get; private set; }
@@ -49,9 +53,11 @@ public sealed class Subscription : Entity<Guid>
     {
         ExternalSubscriptionId = string.IsNullOrWhiteSpace(externalSubscriptionId) ? ExternalSubscriptionId : externalSubscriptionId.Trim();
         Status = SubscriptionStatus.Active;
+        if (CancellationRequestId.HasValue) NextCancellationAttemptUtc = nowUtc;
         CurrentPeriodStartUtc = periodStartUtc;
         CurrentPeriodEndUtc = periodEndUtc;
         GracePeriodEndUtc = null;
+        GraceExpiredAtUtc = null;
         CancelAtPeriodEnd = false;
         CanceledAtUtc = null;
         UpdatedAtUtc = nowUtc;
@@ -69,15 +75,47 @@ public sealed class Subscription : Entity<Guid>
         CurrentPeriodEndUtc = periodEnd;
         Status = SubscriptionStatus.Active;
         GracePeriodEndUtc = null;
+        GraceExpiredAtUtc = null;
         UpdatedAtUtc = nowUtc;
         return true;
     }
 
     public void MarkPastDue(DateTimeOffset graceEndUtc, DateTimeOffset nowUtc)
     {
+        if (Status == SubscriptionStatus.PastDue) return;
         Status = SubscriptionStatus.PastDue;
         GracePeriodEndUtc = graceEndUtc;
         UpdatedAtUtc = nowUtc;
+    }
+
+    public bool ExpireGrace(DateTimeOffset now)
+    {
+        if (Status != SubscriptionStatus.PastDue || GraceExpiredAtUtc.HasValue ||
+            GracePeriodEndUtc is not { } end || end > now) return false;
+        GraceExpiredAtUtc = now;
+        UpdatedAtUtc = now;
+        return true;
+    }
+
+    public void RequestCancellationForDeletion(Guid requestId, DateTimeOffset now)
+    {
+        if (Status == SubscriptionStatus.Canceled || CancellationRequestId is not null) return;
+        if (Provider == "dev")
+        {
+            CancelImmediately(now);
+            return;
+        }
+
+        CancellationRequestId = requestId;
+        NextCancellationAttemptUtc = Status == SubscriptionStatus.Incomplete ? null : now;
+        UpdatedAtUtc = now;
+    }
+
+    public void ScheduleCancellationRetry(DateTimeOffset now)
+    {
+        CancellationAttempts++;
+        NextCancellationAttemptUtc = CancellationAttempts < 8
+            ? now.AddMinutes(1 << (CancellationAttempts - 1)) : null;
     }
 
     public void ScheduleCancelAtPeriodEnd(DateTimeOffset nowUtc)
@@ -100,6 +138,7 @@ public sealed class Subscription : Entity<Guid>
 
     public void CancelImmediately(DateTimeOffset nowUtc)
     {
+        NextCancellationAttemptUtc = null;
         Status = SubscriptionStatus.Canceled;
         CancelAtPeriodEnd = true;
         CanceledAtUtc = nowUtc;

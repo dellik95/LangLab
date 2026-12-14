@@ -27,7 +27,7 @@ public sealed class PaymentSettlement(IBillingRepository repository, IBillingPla
 
         var plan = await repository.FindPlanByCodeAsync(subscription.PlanCode, cancellationToken);
         var customer = await repository.FindCustomerByUserIdAsync(subscription.UserId, cancellationToken);
-        if (customer is not null)
+        if (customer is { IsAnonymized: false })
         {
             if (!string.IsNullOrWhiteSpace(externalCustomerId))
             {
@@ -70,16 +70,15 @@ public sealed class PaymentSettlement(IBillingRepository repository, IBillingPla
         await repository.AddInvoiceAsync(invoice, cancellationToken);
     }
 
-    internal async Task<Invoice> StageFullRefundAsync(Invoice invoice, Subscription? subscription, CancellationToken cancellationToken)
+    internal async Task<Invoice> StageRefundAsync(Invoice invoice, Subscription? subscription, int cumulativeCents, CancellationToken cancellationToken)
     {
         var nowUtc = clock.UtcNow;
-        invoice.MarkRefunded();
 
         var creditNoteNum = await repository.NextInvoiceNumberAsync(nowUtc.Year, cancellationToken);
-        var creditNote = Invoice.CreateCreditNote(creditNoteNum, invoice, nowUtc);
+        var creditNote = invoice.ApplyRefund(creditNoteNum, cumulativeCents, nowUtc);
         await repository.AddInvoiceAsync(creditNote, cancellationToken);
 
-        subscription?.MarkRefunded(nowUtc);
+        if (cumulativeCents == invoice.TotalCents) subscription?.MarkRefunded(nowUtc);
         return creditNote;
     }
 

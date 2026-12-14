@@ -16,7 +16,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214112113_BillingPlanOutbox";
+    public override string LastMigrationId => "20261214140237_TrackRefundTotalsAndSubscriptionDeadlines";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -297,6 +297,10 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
 
+                b.Property<int>("RefundedCents")
+                    .IsConcurrencyToken()
+                    .HasColumnType("int");
+
                 b.Property<Guid?>("RelatedInvoiceId")
                     .HasColumnType("uniqueidentifier");
 
@@ -356,6 +360,13 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset?>("CanceledAtUtc")
                     .HasColumnType("datetimeoffset");
 
+                b.Property<int>("CancellationAttempts")
+                    .HasColumnType("int");
+
+                b.Property<Guid?>("CancellationRequestId")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("CheckoutSessionId")
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
@@ -376,7 +387,16 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
 
+                b.Property<DateTimeOffset?>("GraceExpiredAtUtc")
+                    .IsConcurrencyToken()
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<DateTimeOffset?>("GracePeriodEndUtc")
+                    .IsConcurrencyToken()
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset?>("NextCancellationAttemptUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<string>("PlanCode")
@@ -403,12 +423,16 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("NextCancellationAttemptUtc");
+
                 b.HasIndex("Provider", "CheckoutSessionId")
                     .IsUnique()
                     .HasFilter("[CheckoutSessionId] IS NOT NULL");
 
                 b.HasIndex("Provider", "ExternalSubscriptionId")
                     .IsUnique();
+
+                b.HasIndex("Status", "GracePeriodEndUtc");
 
                 b.HasIndex("UserId", "CreatedAtUtc");
 

@@ -1,3 +1,5 @@
+using LangLab.Identity.Domain.Entities;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Contracts.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Domain.Constants;
@@ -10,7 +12,8 @@ namespace LangLab.Identity.Infrastructure.Security;
 public sealed class UserEntitlementChecker(
     IdentityDbContext dbContext,
     IMemoryCache cache,
-    RedisIdentityCache? generations = null) : IEntitlementChecker
+    RedisIdentityCache? generations = null,
+    IClock? clock = null) : IEntitlementChecker
 {
     private const string Scope = "entitlements";
     private static readonly TimeSpan CacheTtl = TimeSpan.FromSeconds(30);
@@ -37,12 +40,13 @@ public sealed class UserEntitlementChecker(
             .Where(u => u.Id == userId)
             .Select(u => new
             {
-                u.PlanCode,
+                u.PlanCode, u.ManualPlanCode, u.ManualPlanUntilUtc,
                 IsAdmin = u.RoleAssignments.Any(ra => ra.RoleId == IdentityRoleIds.Administrator)
             })
             .SingleOrDefaultAsync(cancellationToken);
 
-        var planCode = PlanCodes.Normalize(userState?.PlanCode);
+        var planCode = User.ResolvePlan(userState?.PlanCode, userState?.ManualPlanCode,
+            userState?.ManualPlanUntilUtc, clock?.UtcNow ?? DateTimeOffset.UtcNow);
         var isAdmin = userState?.IsAdmin ?? false;
         var entitlements = PlanEntitlementMatrix.ResolveEntitlements(planCode, isAdmin);
         var snapshot = new UserEntitlementSnapshot(

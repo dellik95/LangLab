@@ -20,6 +20,16 @@ public sealed class AdminUsersHandlerTests
     private static readonly DateTimeOffset FixedNow = new(2026, 12, 1, 10, 0, 0, TimeSpan.Zero);
 
     [Fact]
+    public void Temporary_plan_preserves_billing_and_expires_at_the_exact_deadline()
+    {
+        var now = DateTimeOffset.UtcNow;
+        Assert.Equal("team", User.ResolvePlan("premium", "team", now.AddSeconds(1), now));
+        Assert.Equal("premium", User.ResolvePlan("premium", "team", now, now));
+        Assert.Equal("team", User.ResolvePlan("team", "premium", now.AddDays(1), now));
+        Assert.Equal("premium", User.ResolvePlan("free", "premium", null, now));
+    }
+
+    [Fact]
     public async Task AdminUsers_BlocksLastAdminRemoval_AndRevokesSessionsOnStudentBlock()
     {
         var dbOptions = new DbContextOptionsBuilder<IdentityDbContext>()

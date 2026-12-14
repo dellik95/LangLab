@@ -133,7 +133,7 @@ public sealed class LoginHandler(
             string.Equals(lp.TargetLanguage.Value, activeLang, StringComparison.OrdinalIgnoreCase));
 
         var isAdmin = roles.Any(r => string.Equals(r, IdentityRoles.Administrator, StringComparison.OrdinalIgnoreCase));
-        var normalizedPlan = PlanCodes.Normalize(user.PlanCode);
+        var normalizedPlan = user.EffectivePlan(DateTimeOffset.UtcNow);
         var entitlements = PlanEntitlementMatrix.ResolveEntitlements(normalizedPlan, isAdmin);
 
         var scopedRoles = user.RoleAssignments

@@ -79,14 +79,23 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
         var user = Guid.NewGuid();
         var original = Subscription.CreatePending(user, "premium", BillingCycle.Monthly, "dev", "cs_shared", clock.UtcNow);
         var duplicate = Subscription.CreatePending(user, "premium", BillingCycle.Monthly, "dev", "cs_shared", clock.UtcNow);
-        db.Subscriptions.AddRange(original, duplicate);
-        await db.SaveChangesAsync();
+        // The current EF model has columns that do not exist at this historical migration.
+        foreach (var row in new[] { original, duplicate })
+        {
+            await db.Database.ExecuteSqlAsync($"""
+                INSERT INTO [billing].[Subscriptions]
+                    (Id, UserId, PlanCode, BillingCycle, Status, Provider, ExternalSubscriptionId, CheckoutSessionId,
+                     CurrentPeriodStartUtc, CurrentPeriodEndUtc, CancelAtPeriodEnd, CreatedAtUtc, UpdatedAtUtc)
+                VALUES ({row.Id}, {row.UserId}, {row.PlanCode}, {row.BillingCycle.ToString()}, {row.Status.ToString()},
+                    {row.Provider}, {row.ExternalSubscriptionId}, {row.CheckoutSessionId}, {row.CurrentPeriodStartUtc},
+                    {row.CurrentPeriodEndUtc}, {row.CancelAtPeriodEnd}, {row.CreatedAtUtc}, {row.UpdatedAtUtc})
+                """);
+        }
 
         var collision = await Assert.ThrowsAsync<SqlException>(() => migrator.MigrateAsync(upgrade));
         Assert.Equal(51001, collision.Number);
         Assert.Equal(2, await db.Subscriptions.CountAsync());
-        db.Subscriptions.Remove(duplicate);
-        await db.SaveChangesAsync();
+        Assert.Equal(1, await db.Subscriptions.Where(s => s.Id == duplicate.Id).ExecuteDeleteAsync());
         await migrator.MigrateAsync(upgrade);
 
         var receipt = BillingWebhookEvent.Create("dev", "evt_pending", "invoice.paid", new string('a', 64), clock.UtcNow);
@@ -101,7 +110,7 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
         await migrator.MigrateAsync(upgrade);
 
         db.ChangeTracker.Clear();
-        Assert.Equal(original.Id, (await db.Subscriptions.SingleAsync()).Id);
+        Assert.Equal(original.Id, await db.Subscriptions.Select(s => s.Id).SingleAsync());
         Assert.Equal("Processed", (await db.WebhookEvents.SingleAsync()).Status);
     }
 

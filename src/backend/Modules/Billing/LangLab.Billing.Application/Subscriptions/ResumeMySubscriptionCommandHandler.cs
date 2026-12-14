@@ -17,6 +17,10 @@ public sealed class ResumeMySubscriptionCommandHandler(
             return (DomainFailure)new ConflictFailure("SUBSCRIPTION_NOT_RESUMABLE", "Only an active subscription scheduled for cancellation can be resumed.");
         }
 
+        if (sub.Provider != "dev")
+            return (DomainFailure)new ConflictFailure("billing.portal_required",
+                "Manage this subscription through the payment provider portal.");
+
         sub.Resume(clock.UtcNow);
         await repository.SaveChangesAsync(cancellationToken);
         return MapSubscription(sub);

@@ -11,6 +11,7 @@ public sealed record SubscriptionDto(
     DateTimeOffset? GracePeriodEndUtc,
     bool CancelAtPeriodEnd,
     DateTimeOffset? CanceledAtUtc,
-    bool? PlanSyncPending = null);
+    bool? PlanSyncPending = null,
+    bool CancellationPending = false);
 
 public sealed record PortalSessionDto(string Url, string Provider);
