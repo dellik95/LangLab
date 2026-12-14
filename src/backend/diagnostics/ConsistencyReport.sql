@@ -25,6 +25,12 @@ SELECT Id AS UserId, PlanCode, BillingPlan, ManualPlanCode, ManualPlanUntilUtc,
 FROM Expected
 WHERE PlanCode <> BillingPlan OR BillingPlanRevision <> COALESCE(Revision, 0);
 
+-- Protected operations use Identity SQL directly. Compare that projection to the source revision.
+SELECT COALESCE(MAX(p.Revision - u.BillingPlanRevision), CONVERT(bigint, 0)) AS MaxPlanRevisionLag
+FROM [billing].[PlanStates] p
+JOIN [identity].[Users] u ON u.Id = p.UserId
+WHERE u.Status <> 'Deleted' AND p.Revision > u.BillingPlanRevision;
+
 SELECT Id AS SubscriptionId, UserId, Status, CancellationRequestId, CancellationAttempts,
        NextCancellationAttemptUtc, GracePeriodEndUtc
 FROM [billing].[Subscriptions]
