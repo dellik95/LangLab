@@ -202,12 +202,6 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task AddTranslationEntryAsync(TranslationEntry entry, CancellationToken cancellationToken = default)
-    {
-        dbContext.TranslationEntries.Add(entry);
-        await dbContext.SaveChangesAsync(cancellationToken);
-    }
-
     public async Task<IReadOnlyList<TranslationEntry>> GetUserTranslationsAsync(
         Guid userId,
         int limit,

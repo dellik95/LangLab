@@ -69,7 +69,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
         var store = new TranslationStore(db, new Microsoft.Extensions.Caching.Memory.MemoryCache(new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions()),
             new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         var handler = new TranslationActions(
-            new TranslateCommandHandler(new ResolveTranslationBatchCommandHandler(store, repo, new TranslationGeneration([new AiTranslationProvider(runner, new TestEntitlements())], store, clock))),
+            new TranslateCommandHandler(new ResolveTranslationBatchCommandHandler(store, new TranslationGeneration([new AiTranslationProvider(runner, new TestEntitlements())], store, clock))),
             new GetTranslationHistoryQueryHandler(repo),
             new DeleteHistoryItemCommandHandler(repo));
         return (handler, provider, db);

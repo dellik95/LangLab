@@ -147,6 +147,30 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task ConcurrentDistinctMisses_CannotBothSpendAzureBudget()
+    {
+        cloud.GoogleAvailable = true;
+        await using var a = CreateApp();
+        await using var b = CreateApp();
+        using var first = await LoginAsync(a, "admin");
+        using var second = await LoginAsync(b, "admin");
+        using var scope = a.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var azure = await db.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Azure");
+        azure.MonthlyCharacterLimit = 3;
+        await db.SaveChangesAsync();
+
+        var results = await Task.WhenAll(
+            TranslateAsync(first, new TranslateTextRequest("en", "es", "one", "A1")),
+            TranslateAsync(second, new TranslateTextRequest("en", "es", "two", "A1")));
+        Assert.Single(results, x => x.Provider == "Azure");
+        Assert.Single(results, x => x.Provider == "Google");
+        Assert.Equal(3, (await db.Set<TranslationAttempt>().SingleAsync(x => x.Provider == "Azure")).Characters);
+        Assert.Equal(2, cloud.Calls);
+        Assert.False(await db.Set<LangLab.BuildingBlocks.Infrastructure.Persistence.PendingGeneration>().AnyAsync());
+    }
+
+    [Fact]
     public async Task PartialBatch_RetriesOnlyMissingRows_EnforcesCharacterBudgetAndUniqueIndex()
     {
         cloud.EmptyAzureResultFor = "two";

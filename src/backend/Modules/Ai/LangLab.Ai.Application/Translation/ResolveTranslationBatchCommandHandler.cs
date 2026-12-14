@@ -1,4 +1,3 @@
-using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
@@ -9,7 +8,6 @@ namespace LangLab.Ai.Application.Translation;
 
 public sealed class ResolveTranslationBatchCommandHandler(
     ITranslationStore store,
-    IAiRepository repository,
     TranslationGeneration translationGeneration)
 {
     public async Task<Outcome<TranslationResultDto>[]> HandleAsync(Guid userId, IReadOnlyList<TranslateTextRequest> inputs,
@@ -21,50 +19,16 @@ public sealed class ResolveTranslationBatchCommandHandler(
         var requests = normalized.Select(x => x.Value).OfType<TranslateTextRequest>().GroupBy(Key)
             .ToDictionary(g => g.Key, g => g.First());
         TranslationMetrics.Deduplicated.Add(normalized.Count(x => x.Value is TranslateTextRequest) - requests.Count);
-        var resolved = new Dictionary<string, Outcome<TranslationEntry>>();
-        var reused = new HashSet<string>();
-        var leases = new Stack<IAsyncDisposable>();
-        try
-        {
-            foreach (var (key, _) in requests.OrderBy(pair => pair.Key, StringComparer.Ordinal))
-            {
-                ct.ThrowIfCancellationRequested();
-                var entry = await store.FindAsync(owner, key, ct);
-                if (entry is null)
-                {
-                    leases.Push(await store.LockAsync(owner, key, ct));
-                    entry = await store.FindAsync(owner, key, ct);
-                }
-                if (entry is null) continue;
-                resolved[key] = entry;
-                reused.Add(key);
-            }
-            var missing = requests.Where(x => !resolved.ContainsKey(x.Key)).Select(x => x.Value).ToArray();
-            if (missing.Length > 0)
-            {
-                await foreach (var (input, outcome) in translationGeneration.GenerateMissingAsync(userId, owner, missing, traceId, null, ct))
-                {
-                    if (outcome.Value is TranslationEntry entry)
-                    {
-                        await repository.AddTranslationEntryAsync(entry, ct);
-                        store.Remember(owner, Key(input), entry);
-                    }
-                    resolved[Key(input)] = outcome;
-                }
-            }
-        }
-        finally
-        {
-            while (leases.TryPop(out var lease)) await lease.DisposeAsync();
-        }
+        var batch = new TranslationBatch(userId, owner, traceId, store, translationGeneration);
+        await batch.ResolveAsync(requests, ct);
 
         return normalized.Select<Outcome<TranslateTextRequest>, Outcome<TranslationResultDto>>(item =>
         {
             if (item.Value is DomainFailure invalid) return invalid;
             var input = (TranslateTextRequest)item.Value!;
             var key = Key(input);
-            if (resolved[key].Value is DomainFailure failure) return failure;
-            return ToResult((TranslationEntry)resolved[key].Value!, input.RequestId!, !reused.Add(key));
+            if (batch.Result(key).Value is DomainFailure failure) return failure;
+            return ToResult((TranslationEntry)batch.Result(key).Value!, input.RequestId!, batch.WasReused(key));
         }).ToArray();
     }
 

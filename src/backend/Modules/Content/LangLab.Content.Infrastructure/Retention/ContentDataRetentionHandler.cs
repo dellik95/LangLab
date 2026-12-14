@@ -11,13 +11,14 @@ public sealed class ContentDataRetentionHandler(ContentDbContext dbContext, ICom
 {
     public string ModuleName => "Content";
 
-    public Task<DataPurgeResult> PurgeExpiredDataAsync(
+    public async Task<DataPurgeResult> PurgeExpiredDataAsync(
         DataRetentionPolicyOptions policy,
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
         // Active learning progress, dictionary, and mastered stats are retained while the account exists.
-        return Task.FromResult(new DataPurgeResult(ModuleName, 0, 0));
+        var expired = await GenerationWork.PurgeExpiredAsync(dbContext, nowUtc, policy.BatchSize, cancellationToken);
+        return new DataPurgeResult(ModuleName, expired, 0);
     }
 
     public async Task<UserDataExportSection> ExportUserDataAsync(

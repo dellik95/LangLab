@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Helpers;
 using LangLab.Content.Contracts;
 using Microsoft.Extensions.Options;
@@ -124,30 +125,8 @@ public sealed class SpeechSynthesisService(
         var legacyHash = ComputeContentHash(localeTag, voice, cleanedText);
         var contentHash = ProviderHash(provider, legacyHash);
 
-
-        var result = await cache.EnsureAvailableAsync(
-            contentHash,
-            async ct =>
-            {
-                await using var lease = await persistentStore.LockAsync(contentHash, ct);
-                var stored = await persistentStore.FindByHashAsync(contentHash, legacyHash, provider, ct);
-                var size = await blobs.FindSizeAsync(contentHash, ct);
-                if (size is null)
-                {
-                    var audio = stored?.AudioData;
-                    if (audio is not { Length: > 0 })
-                    {
-                        audio = await audioProvider.GenerateAsync(opts, localeTag, voice, cleanedText, ct);
-                    }
-                    if (audio.Length == 0) return false;
-                    await blobs.UploadAsync(contentHash, audio, ct);
-                    size = audio.Length;
-                }
-                if (stored is null || stored.AudioData.Length > 0 || stored.ContentHash != contentHash)
-                    await persistentStore.SaveAsync(new(contentHash, localeTag, voice, cleanedText,
-                        AudioMpegContentType, size.Value, provider, stored?.ContentHash), ct);
-                return true;
-            },
+        var result = await cache.EnsureAvailableAsync(contentHash,
+            ct => EnsureAudioAsync(opts, localeTag, voice, cleanedText, provider, contentHash, legacyHash, ct),
             cancellationToken);
 
         if (!result)
@@ -155,6 +134,52 @@ public sealed class SpeechSynthesisService(
             return null;
         }
         return await blobs.GetPlaybackUrlAsync(contentHash, cancellationToken);
+    }
+
+    private async ValueTask<bool> EnsureAudioAsync(SpeechOptions options, string language, string voice,
+        string text, string provider, string hash, string legacyHash, CancellationToken ct)
+    {
+        var delay = GenerationTicket.InitialProbeDelay;
+        while (true)
+        {
+            ct.ThrowIfCancellationRequested();
+            var existing = await persistentStore.FindByHashAsync(hash, legacyHash, provider, ct);
+            if (existing is { AudioData.Length: 0 } && existing.ContentHash == hash &&
+                await blobs.FindSizeAsync(hash, ct) is not null)
+                return true;
+
+            if (await persistentStore.TryStartAsync(hash, ct) is not { } ticket)
+            {
+                await Task.Delay(delay, ct);
+                delay = GenerationTicket.NextProbeDelay(delay);
+                continue;
+            }
+
+            var published = false;
+            try
+            {
+                var stored = await persistentStore.FindByHashAsync(hash, legacyHash, provider, ct);
+                var size = await blobs.FindSizeAsync(hash, ct);
+                if (size is null)
+                {
+                    var bytes = stored?.AudioData;
+                    if (bytes is not { Length: > 0 })
+                        bytes = await audioProvider.GenerateAsync(options, language, voice, text, ct);
+                    if (bytes.Length == 0) return false;
+                    await blobs.UploadAsync(hash, bytes, ct);
+                    size = await blobs.FindSizeAsync(hash, ct);
+                    if (size is null) return false;
+                }
+
+                published = await persistentStore.TryPublishAsync(ticket,
+                    new(hash, language, voice, text, AudioMpegContentType, size.Value, provider, stored?.ContentHash), ct);
+                if (published) return true;
+            }
+            finally
+            {
+                if (!published) await persistentStore.AbandonAsync(ticket);
+            }
+        }
     }
 
     /// <summary>

@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214135219_ReserveSpendAndBindRequestIdentity";
+    public override string LastMigrationId => "20261214143938_TrackTranslationGenerationAndAdmission";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1293,6 +1293,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .HasColumnType("nvarchar(450)");
 
+                b.Property<Guid>("AdmissionRevision")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<bool>("AllowFallback")
                     .HasColumnType("bit");
 
@@ -1344,6 +1348,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "Azure",
+                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1361,6 +1366,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "Google",
+                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1378,6 +1384,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "AI",
+                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1624,6 +1631,27 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("DeletionReceipts", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.BuildingBlocks.Infrastructure.Persistence.PendingGeneration", b =>
+            {
+                b.Property<string>("Digest")
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
+                b.Property<Guid>("AttemptId")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("ExpiresAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.HasKey("Digest");
+
+                b.HasIndex("ExpiresAtUtc");
+
+                b.ToTable("PendingTranslationGenerations", "ai");
             });
 
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.AgentEvalRun", b =>

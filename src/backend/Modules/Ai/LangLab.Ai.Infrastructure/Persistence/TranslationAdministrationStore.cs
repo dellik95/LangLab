@@ -1,3 +1,5 @@
+using Microsoft.Data.SqlClient;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Ai.Application.Translation;
@@ -37,8 +39,6 @@ public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslatio
         return new(items, count);
     }
 
-    public Task<TranslationOwner?> GetOwnerAsync(Guid id, CancellationToken ct) =>
-        db.TranslationEntries.Where(x => x.Id == id).Select(x => new TranslationOwner(x.UserId, x.IdentityKey)).SingleOrDefaultAsync(ct);
     public Task<TranslationEntry?> LoadAsync(Guid id, CancellationToken ct) =>
         db.TranslationEntries.SingleOrDefaultAsync(x => x.Id == id, ct);
     public Task<string?> GetHistoryAsync(Guid id, CancellationToken ct) =>
@@ -49,6 +49,7 @@ public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslatio
         var config = await db.Set<TranslationProviderSettings>().FindAsync([input.Name], ct);
         if (config is null) return false;
         db.Entry(config).CurrentValues.SetValues(input);
+        config.AdvanceRevision();
         return true;
     }
 
@@ -60,7 +61,12 @@ public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslatio
             Type = nameof(TranslationChangeAudit), PayloadJson = JsonSerializer.Serialize(change), OccurredAtUtc = DateTimeOffset.UtcNow
         });
         try { await db.SaveChangesAsync(ct); return true; }
-        catch (DbUpdateConcurrencyException) { return false; }
+        catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
+            ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
+        {
+            db.ChangeTracker.Clear();
+            return false;
+        }
     }
     public Task DeleteGuestEntriesAsync(Guid owner, CancellationToken ct) =>
         db.TranslationEntries.Where(x => x.UserId == owner).ExecuteDeleteAsync(ct);

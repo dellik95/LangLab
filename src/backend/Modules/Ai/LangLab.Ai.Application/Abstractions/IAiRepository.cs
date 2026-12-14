@@ -44,7 +44,6 @@ public interface IAiRepository
         CancellationToken cancellationToken = default);
 
     Task AddExecutionLogAsync(AiExecutionLog log, CancellationToken cancellationToken = default);
-    Task AddTranslationEntryAsync(TranslationEntry entry, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<TranslationEntry>> GetUserTranslationsAsync(Guid userId, int limit, CancellationToken cancellationToken = default);
     Task<bool> DeleteUserTranslationAsync(Guid userId, Guid entryId, CancellationToken cancellationToken = default);
     Task AddSafetyReportAsync(AiSafetyReport report, CancellationToken cancellationToken = default);

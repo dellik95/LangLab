@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
 using System.Security.Cryptography;
 using System.Text.Json;
 using LangLab.Ai.Domain.Entities;
@@ -14,6 +15,8 @@ public interface ITranslationStore
 {
     void Remember(Guid owner, string key, TranslationEntry entry);
     Task<TranslationEntry?> FindAsync(Guid owner, string key, CancellationToken ct);
-    Task<IAsyncDisposable> LockAsync(Guid owner, string key, CancellationToken ct);
+    Task<GenerationTicket?> TryStartAsync(Guid owner, string key, CancellationToken ct);
+    Task<bool> TryPublishAsync(GenerationTicket ticket, TranslationEntry entry, CancellationToken ct);
+    Task AbandonAsync(GenerationTicket ticket);
     Task<List<TranslationProviderSettings>> GetProvidersAsync(CancellationToken ct);
 }
