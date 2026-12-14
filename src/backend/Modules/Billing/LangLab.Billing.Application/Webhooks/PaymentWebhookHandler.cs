@@ -71,29 +71,16 @@ public sealed class PaymentWebhookHandler(
                 var processor = new PaymentWebhookProcessor(repository, settlement, clock.UtcNow, paymentGateway.IsDevMode);
                 await processor.ApplyAsync(receipt, data, cancellationToken);
 
-                // Receipt, subscription and financial documents commit together. Only the winner
-                // of this optimistic write may start plan delivery for a new transition.
-                if (!await repository.TrySaveSettlementAsync(cancellationToken))
+                // Use the receipt ID as the durable message ID, including on redelivery.
+                if (!await settlement.CommitAsync(receipt.PendingPlanSubscriptionId, receipt.Id, cancellationToken))
                 {
                     return await ResolveConflictAsync(receipt, cancellationToken);
                 }
             }
 
-            if (receipt.PendingPlanSubscriptionId is { } subscriptionId)
-            {
-                var subscription = await repository.FindSubscriptionByIdAsync(subscriptionId, cancellationToken);
-                if (subscription is null || subscription.Provider != provider)
-                {
-                    return (DomainFailure)new ConflictFailure(BillingErrorCodes.WebhookConflict, "Plan sync requires a linked subscription.");
-                }
-
-                await settlement.SyncPlanAsync(subscription, cancellationToken);
-                receipt.MarkProcessed(clock.UtcNow);
-                if (!await repository.TrySaveSettlementAsync(cancellationToken))
-                {
-                    return await ResolveConflictAsync(receipt, cancellationToken);
-                }
-            }
+            if (receipt.Status == BillingWebhookEvent.PendingPlanSync
+                && await settlement.DeliverAsync(receipt.Id, cancellationToken))
+                return new WebhookHandleResultDto(BillingWebhookEvent.Processed, eventType, AlreadyProcessed: false);
 
             return new WebhookHandleResultDto(receipt.Status, eventType, AlreadyProcessed: false);
         }

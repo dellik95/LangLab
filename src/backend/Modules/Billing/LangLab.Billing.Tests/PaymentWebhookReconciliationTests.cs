@@ -1,10 +1,13 @@
 using System.Text.Json;
 using LangLab.Billing.Application;
 using LangLab.Billing.Application.Payments;
+using LangLab.Billing.Application.Subscriptions;
 using LangLab.Billing.Application.Webhooks;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Gateways;
+using LangLab.Billing.Infrastructure.Outbox;
+using Microsoft.Extensions.Logging.Abstractions;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.Billing.Infrastructure.Retention;
 using LangLab.BuildingBlocks.Application.Abstractions;
@@ -21,7 +24,21 @@ public sealed class PaymentWebhookReconciliationTests
     private readonly DbContextOptions<BillingDbContext> options = new DbContextOptionsBuilder<BillingDbContext>()
         .UseInMemoryDatabase($"Webhooks_{Guid.NewGuid():N}").Options;
     private readonly PlanSync sync = new();
+    private readonly FixedClock clock = new();
     private readonly Guid userId = Guid.NewGuid();
+
+    [Fact]
+    public void EffectivePlan_UsesTheHighestRemainingTierAcrossAgreements()
+    {
+        var state = BillingPlanState.ForUser(userId);
+        Assert.Equal("team", state.Advance(Guid.NewGuid(), ["team", "premium"]));
+        Assert.Equal("team", state.Advance(Guid.NewGuid(), ["premium", "team"]));
+        Assert.Equal("premium", state.Advance(Guid.NewGuid(), ["premium"]));
+        Assert.Equal("free", state.Advance(Guid.NewGuid(), []));
+        Assert.Equal(4, state.Revision);
+        Assert.True(BillingPlanState.GrantsAccess(SubscriptionStatus.PastDue, Now.AddMinutes(1), Now));
+        Assert.False(BillingPlanState.GrantsAccess(SubscriptionStatus.PastDue, Now, Now));
+    }
 
     [Theory]
     [InlineData("unknown")]
@@ -80,7 +97,7 @@ public sealed class PaymentWebhookReconciliationTests
         Assert.Equal(-999, credit.TotalCents);
         Assert.Equal(InvoiceStatus.Paid, (await db.Invoices.SingleAsync(i => i.InvoiceNumber == "B")).Status);
         Assert.Equal(2, await db.WebhookEvents.CountAsync());
-        Assert.Empty(sync.Calls);
+        Assert.Equal(["premium"], sync.Calls);
     }
 
     [Fact]
@@ -89,10 +106,10 @@ public sealed class PaymentWebhookReconciliationTests
         await SeedAsync();
         await SendAsync("evt_unknown", "customer.subscription.deleted", new { id = "sub_unknown" });
         await SendAsync("evt_cancel", "customer.subscription.deleted", new { id = "sub_A" });
-        Assert.Empty(sync.Calls);
+        Assert.Equal(["premium"], sync.Calls);
         sync.ShouldFail = true;
-        await Assert.ThrowsAsync<TimeoutException>(() =>
-            SendAsync("evt_cancel_b", "customer.subscription.deleted", new { id = "sub_B" }));
+        var result = await SendAsync("evt_cancel_b", "customer.subscription.deleted", new { id = "sub_B" });
+        Assert.Equal("PendingPlanSync", result.Status);
         await using var db = new BillingDbContext(options);
         await new BillingDataRetentionHandler(db).PurgeExpiredDataAsync(new(), Now.AddDays(181));
         var statuses = await db.WebhookEvents.AsNoTracking().OrderBy(e => e.Status).Select(e => e.Status).ToListAsync();
@@ -196,19 +213,29 @@ public sealed class PaymentWebhookReconciliationTests
     {
         await SeedAsync(pendingOnly: true);
         sync.ShouldFail = true;
-        await Assert.ThrowsAsync<TimeoutException>(() => SendAsync("evt_checkout", "checkout.session.completed", Checkout));
+        var first = await SendAsync("evt_checkout", "checkout.session.completed", Checkout);
+        Assert.Equal("PendingPlanSync", first.Status);
         await using (var afterCommit = new BillingDbContext(options))
         {
             Assert.Equal(1, await afterCommit.Invoices.CountAsync());
             Assert.Equal("PendingPlanSync", (await afterCommit.WebhookEvents.SingleAsync()).Status);
+            var message = await afterCommit.OutboxMessages.SingleAsync();
+            Assert.Equal(1, message.RetryCount);
+            Assert.Null(message.ProcessedAtUtc);
+            var query = new GetMySubscriptionQueryHandler(new EfBillingRepository(afterCommit));
+            Assert.True((await query.HandleAsync(userId))!.PlanSyncPending);
         }
         sync.ShouldFail = false;
+        Assert.Equal("PendingPlanSync", (await SendAsync("evt_checkout", "checkout.session.completed", Checkout)).Status);
+        clock.UtcNow = Now.AddMinutes(1);
         Assert.Equal("Processed", (await SendAsync("evt_checkout", "checkout.session.completed", Checkout)).Status);
         Assert.True((await SendAsync("evt_checkout", "checkout.session.completed", Checkout)).AlreadyProcessed);
         await using var db = new BillingDbContext(options);
         Assert.Equal(1, await db.Invoices.CountAsync());
         Assert.Equal("Processed", (await db.WebhookEvents.SingleAsync()).Status);
         Assert.Equal(["premium", "premium"], sync.Calls);
+        Assert.NotNull((await db.OutboxMessages.SingleAsync()).ProcessedAtUtc);
+        Assert.False(await new EfBillingRepository(db).IsPlanSyncPendingAsync(userId, default));
     }
 
     private static readonly object Checkout = new { id = "cs_A", subscription = "sub_A", customer = "cus_1", payment_intent = "pi_A" };
@@ -238,26 +265,25 @@ public sealed class PaymentWebhookReconciliationTests
     {
         await using var db = new BillingDbContext(options);
         var repository = new EfBillingRepository(db);
-        var clock = new FixedClock();
         var handler = new PaymentWebhookHandler(repository, new DevPaymentGateway(), clock,
-            new PaymentSettlement(repository, sync, clock));
+            new PaymentSettlement(repository, new BillingPlanDispatcher(db, sync, clock, NullLogger<BillingPlanDispatcher>.Instance), clock));
         var payload = JsonSerializer.Serialize(new { id, type, data = new { @object = data } });
         return await handler.HandleAsync("dev", payload, null);
     }
 
     private sealed class FixedClock : IClock
     {
-        public DateTimeOffset UtcNow => Now;
+        public DateTimeOffset UtcNow { get; set; } = Now;
     }
 
     private sealed class PlanSync : IUserBillingPlanSync
     {
         public List<string> Calls { get; } = [];
         public bool ShouldFail { get; set; }
-        public Task SyncUserPlanAsync(Guid userId, string planCode, CancellationToken cancellationToken = default)
+        public Task<BillingPlanResult> ApplyAsync(BillingPlanUpdate update, CancellationToken cancellationToken = default)
         {
-            Calls.Add(planCode);
-            return ShouldFail ? Task.FromException(new TimeoutException()) : Task.CompletedTask;
+            Calls.Add(update.PlanCode);
+            return ShouldFail ? Task.FromException<BillingPlanResult>(new TimeoutException()) : Task.FromResult(BillingPlanResult.Applied);
         }
     }
 }

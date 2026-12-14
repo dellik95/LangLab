@@ -16,7 +16,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214110411_ReconcileBillingWebhooks";
+    public override string LastMigrationId => "20261214112113_BillingPlanOutbox";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -176,6 +176,23 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("LangLab.Billing.Domain.Entities.BillingPlanState", b =>
+            {
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("LatestMessageId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<long>("Revision")
+                    .IsConcurrencyToken()
+                    .HasColumnType("bigint");
+
+                b.HasKey("UserId");
+
+                b.ToTable("PlanStates", "billing");
+            });
+
         modelBuilder.Entity("LangLab.Billing.Domain.Entities.BillingWebhookEvent", b =>
             {
                 b.Property<Guid>("Id")
@@ -215,6 +232,9 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(32)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("ProcessedAtUtc", "Id")
+                    .HasFilter("[Status] = N'PendingPlanSync' AND [PendingPlanSubscriptionId] IS NOT NULL");
 
                 b.HasIndex("Provider", "ExternalEventId")
                     .IsUnique();
@@ -457,6 +477,9 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(2000)
                     .HasColumnType("nvarchar(2000)");
 
+                b.Property<DateTimeOffset?>("NextAttemptUtc")
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<DateTimeOffset>("OccurredAtUtc")
                     .HasColumnType("datetimeoffset");
 
@@ -465,9 +488,16 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<DateTimeOffset?>("ProcessedAtUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
+                b.Property<bool>("RequiresReview")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(false);
+
                 b.Property<int>("RetryCount")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
 
                 b.Property<string>("Type")
@@ -482,6 +512,9 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasFilter("[DedupeKey] IS NOT NULL");
 
                 b.HasIndex("ProcessedAtUtc");
+
+                b.HasIndex("Type", "NextAttemptUtc", "OccurredAtUtc")
+                    .HasFilter("[ProcessedAtUtc] IS NULL AND [RequiresReview] = 0");
 
                 b.ToTable("OutboxMessages", "billing");
             });

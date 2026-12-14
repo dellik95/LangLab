@@ -8,6 +8,8 @@ using LangLab.Billing.Domain.Tax;
 using LangLab.Billing.Infrastructure.Documents;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Infrastructure.Gateways;
+using LangLab.Billing.Infrastructure.Outbox;
+using Microsoft.Extensions.Logging.Abstractions;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.Billing.Infrastructure.Retention;
 using LangLab.BuildingBlocks.Application.Abstractions;
@@ -30,10 +32,10 @@ public sealed class Wave9BillingTests
     {
         public Dictionary<Guid, string> Plans { get; } = new();
 
-        public Task SyncUserPlanAsync(Guid userId, string planCode, CancellationToken cancellationToken = default)
+        public Task<BillingPlanResult> ApplyAsync(BillingPlanUpdate update, CancellationToken cancellationToken = default)
         {
-            Plans[userId] = planCode;
-            return Task.CompletedTask;
+            Plans[update.UserId] = update.PlanCode;
+            return Task.FromResult(BillingPlanResult.Applied);
         }
     }
 
@@ -68,7 +70,8 @@ public sealed class Wave9BillingTests
         var repo = new EfBillingRepository(db);
         var planSync = new FakePlanSync();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 6, 16, 0, 0, TimeSpan.Zero));
-        var settlement = new PaymentSettlement(repo, planSync, clock);
+        var dispatcher = new BillingPlanDispatcher(db, planSync, clock, NullLogger<BillingPlanDispatcher>.Instance);
+        var settlement = new PaymentSettlement(repo, dispatcher, clock);
         var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DevPaymentGateway(), clock);
         var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DevPaymentGateway(), settlement);
         var getMyInvoicesQuery = new GetMyInvoicesQueryHandler(repo);
@@ -156,7 +159,8 @@ public sealed class Wave9BillingTests
         var clock = new FixedClock(DateTimeOffset.UtcNow);
         var getBillingStatusQuery = new GetBillingStatusQueryHandler(new DisabledPaymentGateway());
         var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DisabledPaymentGateway(), clock);
-        var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DisabledPaymentGateway(), new PaymentSettlement(repo, planSync, clock));
+        var dispatcher = new BillingPlanDispatcher(db, planSync, clock, NullLogger<BillingPlanDispatcher>.Instance);
+        var completeDevCheckoutCommand = new CompleteDevCheckoutCommandHandler(repo, new DisabledPaymentGateway(), new PaymentSettlement(repo, dispatcher, clock));
         var userId = Guid.CreateVersion7();
 
         var status = await getBillingStatusQuery.HandleAsync();

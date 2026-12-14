@@ -37,17 +37,14 @@ public sealed class CompleteDevCheckoutCommandHandler(
         if (subscription.Status == SubscriptionStatus.Incomplete)
         {
             await settlement.StageActivationAsync(subscription, $"evt_dev_{sessionId}", cancellationToken);
-            if (!await repository.TrySaveSettlementAsync(cancellationToken))
+            var messageId = Guid.CreateVersion7();
+            if (!await settlement.CommitAsync(subscription.Id, messageId, cancellationToken))
             {
                 return (DomainFailure)new ConflictFailure(BillingErrorCodes.InvalidCheckoutSession, "Checkout changed. Retry the request.");
             }
+            await settlement.DeliverAsync(messageId, cancellationToken);
         }
 
-        if (subscription.Status == SubscriptionStatus.Active)
-        {
-            await settlement.SyncPlanAsync(subscription, cancellationToken);
-        }
-
-        return MapSubscription(subscription);
+        return MapSubscription(subscription) with { PlanSyncPending = await repository.IsPlanSyncPendingAsync(userId, cancellationToken) };
     }
 }

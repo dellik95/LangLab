@@ -23,6 +23,7 @@ public sealed class User : AuditableAggregateRoot<Guid>
     public DateTimeOffset? EmailConfirmedAtUtc { get; private set; }
     public UserStatus Status { get; private set; } = UserStatus.Pending;
     public string PlanCode { get; private set; } = PlanCodes.Free;
+    public long BillingPlanRevision { get; private set; }
     public int CredentialsVersion { get; private set; } = 1;
     public int FailedLoginCount { get; private set; }
     public DateTimeOffset? LockoutEndUtc { get; private set; }
@@ -125,6 +126,16 @@ public sealed class User : AuditableAggregateRoot<Guid>
     public void BumpCredentialsVersion()
     {
         CredentialsVersion++;
+    }
+
+    public bool TryApplyBillingPlan(long revision, string planCode)
+    {
+        if (revision <= BillingPlanRevision) return false;
+        if (!PlanCodes.IsValid(planCode)) throw new ArgumentException("Unknown billing plan.", nameof(planCode));
+
+        ChangePlan(planCode);
+        BillingPlanRevision = revision;
+        return true;
     }
 
     public void ChangePlan(string planCode)

@@ -2,12 +2,10 @@ using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Domain.Tax;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Domain.Constants;
-using LangLab.Identity.Contracts;
 
 namespace LangLab.Billing.Application.Payments;
 
-public sealed class PaymentSettlement(IBillingRepository repository, IUserBillingPlanSync planSync, IClock clock)
+public sealed class PaymentSettlement(IBillingRepository repository, IBillingPlanDispatcher dispatcher, IClock clock)
 {
     internal async Task StageActivationAsync(
         Subscription subscription,
@@ -85,16 +83,14 @@ public sealed class PaymentSettlement(IBillingRepository repository, IUserBillin
         return creditNote;
     }
 
-    internal async Task SyncPlanAsync(Subscription subscription, CancellationToken cancellationToken)
+    internal async Task<bool> CommitAsync(Guid? subscriptionId, Guid messageId, CancellationToken cancellationToken)
     {
-        if (subscription.Status == SubscriptionStatus.Active)
-        {
-            await planSync.SyncUserPlanAsync(subscription.UserId, subscription.PlanCode, cancellationToken);
-        }
-        else if (subscription.Status is SubscriptionStatus.Canceled or SubscriptionStatus.Refunded
-            && !await repository.HasOtherActiveSubscriptionAsync(subscription.UserId, subscription.Id, cancellationToken))
-        {
-            await planSync.SyncUserPlanAsync(subscription.UserId, PlanCodes.Free, cancellationToken);
-        }
+        if (subscriptionId is { } id)
+            await repository.StagePlanChangeAsync(id, messageId, clock.UtcNow, cancellationToken);
+
+        return await repository.TrySaveSettlementAsync(cancellationToken);
     }
+
+    internal Task<bool> DeliverAsync(Guid messageId, CancellationToken cancellationToken) =>
+        dispatcher.TryDeliverAsync(messageId, cancellationToken);
 }

@@ -8,6 +8,8 @@ using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure;
 using LangLab.Billing.Infrastructure.Gateways;
+using LangLab.Billing.Infrastructure.Outbox;
+using Microsoft.Extensions.Logging.Abstractions;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Contracts;
@@ -177,7 +179,8 @@ public sealed class StripePaymentGatewayTests
                 Stripe = new StripeGatewayOptions { SecretKey = "sk_test_fake", WebhookSecret = webhookSecret }
             }));
 
-        var settlement = new PaymentSettlement(repo, planSync, clock);
+        var dispatcher = new BillingPlanDispatcher(db, planSync, clock, NullLogger<BillingPlanDispatcher>.Instance);
+        var settlement = new PaymentSettlement(repo, dispatcher, clock);
         var handler = new PaymentWebhookHandler(repo, gateway, clock, settlement);
         var ts = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
@@ -302,10 +305,10 @@ public sealed class StripePaymentGatewayTests
     private sealed class RecordingPlanSync : IUserBillingPlanSync
     {
         public string? LastPlanCode { get; private set; }
-        public Task SyncUserPlanAsync(Guid userId, string planCode, CancellationToken cancellationToken = default)
+        public Task<BillingPlanResult> ApplyAsync(BillingPlanUpdate update, CancellationToken cancellationToken = default)
         {
-            LastPlanCode = planCode;
-            return Task.CompletedTask;
+            LastPlanCode = update.PlanCode;
+            return Task.FromResult(BillingPlanResult.Applied);
         }
     }
 
