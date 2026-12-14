@@ -21,6 +21,7 @@ using Xunit;
 
 namespace LangLab.Api.Tests;
 
+[Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed class DeletionRecoveryTests
 {
     // Interrupt the caller after Ai has committed deletion, before Identity sees its result.

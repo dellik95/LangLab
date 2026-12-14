@@ -404,12 +404,24 @@ dotnet test src/backend/LangLab.slnx --configuration Release --no-build --filter
 <a id="q1"></a>
 #### Q1 · Архітектурні перевірки, контракти й CI
 
-**P1 · В, Р**
+**P1 · В, Р, З**
 
-[ModularMonolithArchitectureTests.cs L55](../../tests/architecture/LangLab.ArchitectureTests/ModularMonolithArchitectureTests.cs#L55) перевіряє форму Handler, [ModularMonolithArchitectureTests.cs L98](../../tests/architecture/LangLab.ArchitectureTests/ModularMonolithArchitectureTests.cs#L98) прямі посилання, [ModularMonolithArchitectureTests.cs L140](../../tests/architecture/LangLab.ArchitectureTests/ModularMonolithArchitectureTests.cs#L140) залежності HTTP. Кілька обробників в одному endpoint успішно проходять ці правила. Перевірка за регулярним виразом [ModularMonolithArchitectureTests.cs L427](../../tests/architecture/LangLab.ArchitectureTests/ModularMonolithArchitectureTests.cs#L427) має окремо імітувати синтаксис C#.
+- [x] [Архітектурні тести](../../tests/architecture/LangLab.ArchitectureTests/ModularMonolithArchitectureTests.cs) перевіряють напрямок залежностей, зокрема на навмисному порушенні. Для перевірки верхнього рівня файлів використовується Roslyn. Окремий тест охоплює вкладені типи та простори імен, коментарі й сирі рядки.
+- [x] [Еталон HTTP](../../src/backend/LangLab.Api.Tests/ApiSurface.tsv) зберігає 273 маршрути, 272 операції OpenAPI та 293 схеми. Зміни перевіряються [автоматичним порівнянням](../../src/backend/LangLab.Api.Tests/ApiSurfaceTests.cs).
+- [x] [CI](../../.github/workflows/ci.yml) запускає 11 класів із Testcontainers окремо від модульних та контрактних тестів. Відбір за категорією дозволяє перейменовувати файли й класи. Зовнішній провайдер перекладу залишається окремою добровільною перевіркою з доступом до його квоти.
+- [x] Тести Billing підтверджують єдиний scope портів, повтор доставки, транзакційність та конкурентну обробку.
+- [x] [Перевірка мапінгів](../../tests/architecture/LangLab.ArchitectureTests/EntityConfigurationTests.cs) звіряє схеми таблиць, зовнішніх ключів, представлень і послідовностей чотирьох контекстів із власником модуля.
+- [ ] Перевірити звернення до чужих схем у ручних SQL-запитах та розширити перевірки доступу за власником у решті модулів.
 
-- [ ] Зберегти контроль напрямку залежностей. Додати тести реєстрації портів, читання й запису в чужу схему, побічних ефектів при повторі та доступу за власником. Зафіксувати HTTP-контракти й тестові приклади порушення. Для синтаксичних правил використати дерево Roslyn або прибрати перевірку, яка захищає лише стиль і не виявляє помилок.
-- [ ] Додати окремий ізольований етап SQL Server для конкуренції, унікальності, транзакцій та міграцій. Розділити тести з реальними провайдерами і локальні з контрольованими клієнтами. Для класів Wave називати нові тести за поведінкою, наявні переносити через перевірку CI-фільтрів. Вести версії залежностей централізовано, не поєднувати оновлення SDK з рефакторингом.
+14 грудня обидва етапи пройшли локально. Перший дав 295 успішних тестів, другий 35. У списку API виявлено 69 тестів. У першій групі 33, у другій 35, перетин порожній. Залишився один тест зовнішнього сервісу перекладу з окремим доступом.
+
+Локальний запуск після Release-збірки з кореня проєкту
+
+```powershell
+dotnet test src/backend/LangLab.slnx -c Release --no-build --filter "Category!=Integration&LiveProvider!=Required"
+dotnet test src/backend/LangLab.Api.Tests -c Release --no-build --filter "Category=Integration&LiveProvider!=Required" -- RunConfiguration.TreatNoTestsAsError=true
+```
+
 - **Приймання.** Навмисний приклад забороненої залежності зупиняє перевірку. Коректні вкладені типи та сирі рядки C# не ламають аналіз. Збірка в чистому checkout відтворює результати локальних тестів, окремо видно пропуски й причини.
 
 

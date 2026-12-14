@@ -25,6 +25,7 @@ using Xunit;
 
 namespace LangLab.Api.Tests;
 
+[Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhookSqlTests.Database>
 {
     public sealed class Database : IAsyncLifetime

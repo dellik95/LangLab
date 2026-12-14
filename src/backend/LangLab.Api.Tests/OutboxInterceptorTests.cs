@@ -8,6 +8,7 @@ using Xunit;
 
 namespace LangLab.Api.Tests;
 
+[Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed class OutboxInterceptorTests
 {
     private sealed record Changed(Guid EventId, DateTimeOffset OccurredAtUtc) : IIntegrationEvent, IDomainEvent;
