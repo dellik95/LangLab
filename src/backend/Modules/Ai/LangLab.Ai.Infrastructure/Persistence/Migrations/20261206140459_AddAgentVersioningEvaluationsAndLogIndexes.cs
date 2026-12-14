@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LangLab.Ai.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206140459_AddWave7AiOpsVersioningEvalAndLogIndexes : Migration
+public partial class _20261206140459_AddAgentVersioningEvaluationsAndLogIndexes : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

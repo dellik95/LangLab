@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LangLab.Content.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206155824_AddWave10TaxonomyAndLocalization : Migration
+public partial class _20261206155824_AddTaxonomyAndLocalization : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

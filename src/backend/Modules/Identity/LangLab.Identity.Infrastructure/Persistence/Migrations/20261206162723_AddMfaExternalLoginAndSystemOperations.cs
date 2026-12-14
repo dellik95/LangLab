@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LangLab.Identity.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206162723_AddWave12MfaExternalLoginAndSystemOps : Migration
+public partial class _20261206162723_AddMfaExternalLoginAndSystemOperations : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

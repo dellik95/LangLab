@@ -11,7 +11,7 @@ using Xunit;
 
 namespace LangLab.Identity.Tests;
 
-public sealed class Wave12SecurityAndSystemOpsTests
+public sealed class AccountSecurityAndSystemOperationsTests
 {
     private sealed class FakeClock(DateTimeOffset now) : IClock
     {

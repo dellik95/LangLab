@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LangLab.Content.Infrastructure.Persistence.Migrations;
 
 [DbContext(typeof(ContentDbContext))]
-[Migration("20261206155824_AddWave10TaxonomyAndLocalization")]
-partial class _20261206155824_AddWave10TaxonomyAndLocalization
+[Migration("20261206142913_AddWave8CmsRevisionsMediaAndContentOps")]
+partial class _20261206142913_AddCmsRevisionsMediaAndContentOperations
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -84,58 +84,6 @@ partial class _20261206155824_AddWave10TaxonomyAndLocalization
                 b.HasKey("MessageId", "HandlerName");
 
                 b.ToTable("ProcessedMessages", "content");
-            });
-
-        modelBuilder.Entity("LangLab.Content.Domain.Authoring.CustomBlockTemplate", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<string>("BlockJson")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
-
-                b.Property<string>("Category")
-                    .IsRequired()
-                    .HasMaxLength(32)
-                    .HasColumnType("nvarchar(32)");
-
-                b.Property<DateTimeOffset>("CreatedAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.Property<Guid?>("CreatedBy")
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<string>("Description")
-                    .IsRequired()
-                    .HasMaxLength(500)
-                    .HasColumnType("nvarchar(500)");
-
-                b.Property<string>("IconName")
-                    .IsRequired()
-                    .HasMaxLength(48)
-                    .HasColumnType("nvarchar(48)");
-
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(120)
-                    .HasColumnType("nvarchar(120)");
-
-                b.Property<string>("TargetLanguage")
-                    .HasMaxLength(16)
-                    .HasColumnType("nvarchar(16)");
-
-                b.Property<DateTimeOffset>("UpdatedAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.HasKey("Id");
-
-                b.HasIndex("CreatedAtUtc");
-
-                b.HasIndex("TargetLanguage", "Category");
-
-                b.ToTable("CustomBlockTemplates", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.AchievementDefinition", b =>
@@ -2260,159 +2208,6 @@ partial class _20261206155824_AddWave10TaxonomyAndLocalization
                 b.HasIndex("UserId", "TargetLanguage", "LocalDate");
 
                 b.ToTable("XpTransactions", "content");
-            });
-
-        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.ContentCategory", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<DateTimeOffset>("CreatedAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.Property<string>("Description")
-                    .IsRequired()
-                    .HasMaxLength(400)
-                    .HasColumnType("nvarchar(400)");
-
-                b.Property<int>("DisplayOrder")
-                    .HasColumnType("int");
-
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(80)
-                    .HasColumnType("nvarchar(80)");
-
-                b.Property<string>("Slug")
-                    .IsRequired()
-                    .HasMaxLength(64)
-                    .HasColumnType("nvarchar(64)");
-
-                b.HasKey("Id");
-
-                b.HasIndex("Slug")
-                    .IsUnique();
-
-                b.ToTable("ContentCategories", "content");
-            });
-
-        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.ContentCategoryLink", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<Guid>("CategoryId")
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<Guid>("CourseId")
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<DateTimeOffset>("CreatedAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.HasKey("Id");
-
-                b.HasIndex("CourseId")
-                    .IsUnique();
-
-                b.ToTable("ContentCategoryLinks", "content");
-            });
-
-        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.ContentTag", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<DateTimeOffset>("CreatedAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(60)
-                    .HasColumnType("nvarchar(60)");
-
-                b.Property<string>("Slug")
-                    .IsRequired()
-                    .HasMaxLength(64)
-                    .HasColumnType("nvarchar(64)");
-
-                b.HasKey("Id");
-
-                b.HasIndex("Slug")
-                    .IsUnique();
-
-                b.ToTable("ContentTags", "content");
-            });
-
-        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.ContentTagLink", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<DateTimeOffset>("CreatedAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.Property<Guid>("EntityId")
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<string>("EntityType")
-                    .IsRequired()
-                    .HasMaxLength(24)
-                    .HasColumnType("nvarchar(24)");
-
-                b.Property<Guid>("TagId")
-                    .HasColumnType("uniqueidentifier");
-
-                b.HasKey("Id");
-
-                b.HasIndex("EntityType", "EntityId", "TagId")
-                    .IsUnique();
-
-                b.ToTable("ContentTagLinks", "content");
-            });
-
-        modelBuilder.Entity("LangLab.Content.Domain.Taxonomy.LocalizedText", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<Guid>("EntityId")
-                    .HasColumnType("uniqueidentifier");
-
-                b.Property<string>("EntityType")
-                    .IsRequired()
-                    .HasMaxLength(24)
-                    .HasColumnType("nvarchar(24)");
-
-                b.Property<string>("Field")
-                    .IsRequired()
-                    .HasMaxLength(32)
-                    .HasColumnType("nvarchar(32)");
-
-                b.Property<string>("Locale")
-                    .IsRequired()
-                    .HasMaxLength(16)
-                    .HasColumnType("nvarchar(16)");
-
-                b.Property<DateTimeOffset>("UpdatedAtUtc")
-                    .HasColumnType("datetimeoffset");
-
-                b.Property<string>("Value")
-                    .IsRequired()
-                    .HasMaxLength(2000)
-                    .HasColumnType("nvarchar(2000)");
-
-                b.HasKey("Id");
-
-                b.HasIndex("EntityType", "EntityId", "Field", "Locale")
-                    .IsUnique();
-
-                b.ToTable("LocalizedTexts", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.Course", b =>

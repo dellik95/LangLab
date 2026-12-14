@@ -320,7 +320,7 @@ public static class SpanishExerciseBankSeeder
             "«Де знаходиться залізничний вокзал?» або «Де вокзал?».",
             ["Де знаходиться залізничний вокзал?", "Де залізничний вокзал?", "Де знаходиться вокзал?", "Де вокзал?"]),
 
-        // --- Wave 5: Conjugation (#25) ---
+        // --- Conjugation (#25) ---
         Conj("es-a1-conj-hablar-1", "A1", ExerciseDifficulty.Easy, AccentPolicy.Lenient, "Відмінювання дієслів",
             "Провідміняйте дієслово «hablar» (говорити) у теперішньому часі (Presente):",
             "hablar", "Presente de Indicativo",
@@ -335,7 +335,7 @@ public static class SpanishExerciseBankSeeder
             "tengo, tienes, tiene, tenemos, tienen.",
             [("yo", ["tengo"]), ("tú", ["tienes"]), ("él / ella", ["tiene"]), ("nosotros", ["tenemos"]), ("ellos", ["tienen"])]),
 
-        // --- Wave 5: Dictation (#25, #119) ---
+        // --- Dictation (#25, #119) ---
         Dict("es-a1-dict-1", "A1", ExerciseDifficulty.Easy, AccentPolicy.Lenient, "Аудіювання · Диктант",
             "Прослухайте фразу іспанською та запишіть те, що почули:",
             "Buenos días, quiero un café con leche, por favor.",
@@ -350,7 +350,7 @@ public static class SpanishExerciseBankSeeder
             "Повна фраза: «¿A qué hora sale el próximo tren para Valencia?»",
             ["¿A qué hora sale el próximo tren para Valencia?", "A que hora sale el proximo tren para Valencia"]),
 
-        // --- Wave 5: Reading Comprehension (#25) ---
+        // --- Reading Comprehension (#25) ---
         Read("es-a1-read-1", "A1", ExerciseDifficulty.Easy, "Розуміння тексту",
             "Прочитайте короткий текст і дайте відповідь на запитання:",
             "Me llamo Lucía y vivo en Sevilla. De lunes a viernes trabajo en una librería pequeña en el centro. Por las tardes me gusta caminar por el parque con mi perro Toby y leer novelas históricas.",
@@ -371,7 +371,7 @@ public static class SpanishExerciseBankSeeder
                 ("Скільки коштує участь?", ["10 євро", "5 євро", "Безкоштовно", "20 євро"], 2)
             ]),
 
-        // --- Wave 5: Error Correction (#25) ---
+        // --- Error Correction (#25) ---
         Err("es-a1-err-1", "A1", ExerciseDifficulty.Easy, AccentPolicy.Lenient, "Виправлення помилок",
             "Знайдіть і виправте граматичну помилку в реченні:",
             "Yo estoy estudiante de medicina.",
@@ -388,7 +388,7 @@ public static class SpanishExerciseBankSeeder
             "gusta", "gustan",
             ["A mí me gustan mucho los viajes en tren.", "Me gustan mucho los viajes en tren."]),
 
-        // --- Wave 5: AI-Graded Open Exercises (#121 [L06b]) ---
+        // --- AI-Graded Open Exercises (#121 [L06b]) ---
         FreeWrite("es-a1-fw-1", "A1", ExerciseDifficulty.Medium, "Вільне письмо (AI)",
             "Напишіть 3–4 речення іспанською про свій типовий ранок.",
             "Розкажіть, о котрій годині ви прокидаєтесь, що їсте на сніданок і як починаєте день.",

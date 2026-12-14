@@ -13,7 +13,7 @@ namespace LangLab.Ai.Infrastructure.Persistence.Migrations;
 
 [DbContext(typeof(AiDbContext))]
 [Migration("20261206155837_AddWave10RagAndWorkflowRuns")]
-partial class _20261206155837_AddWave10RagAndWorkflowRuns
+partial class _20261206155837_AddKnowledgeIndexAndWorkflowRuns
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

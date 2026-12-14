@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LangLab.Identity.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206145216_AddWave9RemindersAndPushSubscriptions : Migration
+public partial class _20261206145216_AddRemindersAndPushSubscriptions : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

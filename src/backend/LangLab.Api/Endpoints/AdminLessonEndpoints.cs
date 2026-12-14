@@ -90,7 +90,7 @@ public static class AdminLessonEndpoints
         .Produces<AdminLessonPreviewDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status404NotFound);
 
-        // Wave 8 CMS: Reorder, Move (cross-language blocked), Block Editor, Revisions & Review Workflow
+        // CMS: Reorder, Move (cross-language blocked), Block Editor, Revisions & Review Workflow
         app.MapPut(ModuleLessonsReorderRoute, async (
             Guid moduleId,
             ReorderLessonsRequest request,
