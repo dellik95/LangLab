@@ -106,7 +106,7 @@ describe('PricingPage (#50)', () => {
 
     fixture.detectChanges();
     httpMock.match((r) => r.url.includes('/api/billing/plans') || r.url.includes('/api/billing/status')).forEach((r) =>
-      r.flush(r.request.url.includes('/status') ? { provider: 'stripe', paymentsEnabled: true, isDevMode: false } : []),
+      r.flush(r.request.url.includes('/status') ? { provider: 'stripe', paymentsEnabled: true } : []),
     );
 
     const cards = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('article')) as HTMLElement[];
@@ -129,7 +129,6 @@ describe('PricingPage (#50)', () => {
       provider: 'stripe',
       sessionId: 'cs_test_direct_123',
       checkoutUrl: 'https://checkout.stripe.com/c/pay/cs_test_direct_123',
-      isDevMode: false,
       vatBreakdown: {
         countryCode: 'UA',
         vatRatePercent: 20,

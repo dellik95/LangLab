@@ -132,7 +132,7 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
         sub.ScheduleCancellationRetry(now);
         if (!await repository.TrySaveSettlementAsync(ct)) return;
         var customer = await repository.FindCustomerByUserIdAsync(sub.UserId, ct);
-        if (sub.Provider == BillingProviders.Stripe && customer is { Provider: BillingProviders.Stripe, ExternalCustomerId: { } customerId } &&
+        if (sub.Provider == BillingProviders.Stripe && customer?.LinkedCustomerId(sub.Provider) is { } customerId &&
             services.GetRequiredService<IPaymentGateway>() is StripePaymentGateway stripe &&
             await stripe.ConfirmDeletionCancellationAsync(sub.ExternalSubscriptionId, customerId, ct))
         {

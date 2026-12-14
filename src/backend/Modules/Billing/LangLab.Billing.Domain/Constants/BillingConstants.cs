@@ -11,7 +11,7 @@ public static class BillingSchema
 
 public static class BillingProviders
 {
-    public const string Development = "dev";
+    public const string Unconfigured = "stripe_unconfigured";
     public const string Stripe = "stripe";
 }
 
@@ -25,6 +25,9 @@ public static class BillingLimits
 
 public static class BillingErrorCodes
 {
+    public const string PaymentsDisabled = "BILLING_PAYMENTS_DISABLED";
+    public const string CustomerNotLinked = "billing.customer_not_linked";
+    public const string SubscriptionNotResumable = "SUBSCRIPTION_NOT_RESUMABLE";
     public const string ProviderConfirmationRequired = "billing.provider_confirmation_required";
     public const string PortalRequired = "billing.portal_required";
     public const string PlanNotFound = "billing.plan_not_found";

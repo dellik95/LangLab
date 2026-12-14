@@ -1,3 +1,4 @@
+using LangLab.TestFixtures;
 using System.Text.Json;
 using LangLab.Billing.Application;
 using LangLab.Billing.Application.Payments;
@@ -48,7 +49,7 @@ public sealed partial class BillingWebhookSqlTests
         var user = User.Register(Email.FromTrusted("rollback@example.org"), "test", "Test", "uk", "es");
         identity.Users.Add(user);
         await identity.SaveChangesAsync();
-        var sub = Subscription.CreatePending(user.Id, "premium", BillingCycle.Monthly, "dev", "cs_roll", clock.UtcNow);
+        var sub = Subscription.CreatePending(user.Id, "premium", BillingCycle.Monthly, StripeFixture.Provider, "cs_roll", clock.UtcNow);
         sub.Activate("sub_roll", clock.UtcNow, clock.UtcNow.AddMonths(1), clock.UtcNow);
         billing.Subscriptions.Add(sub);
         var messageId = Guid.NewGuid();
@@ -182,11 +183,11 @@ public sealed partial class BillingWebhookSqlTests
     {
         var missing = await CommitWithoutDeliveryAsync(Guid.NewGuid());
         var user = await RegisterAsync();
-        var legacy = BillingWebhookEvent.Create("dev", Guid.NewGuid().ToString("N"), "invoice.paid", new string('b', 64), clock.UtcNow);
+        var legacy = BillingWebhookEvent.Create(StripeFixture.Provider, Guid.NewGuid().ToString("N"), "invoice.paid", new string('b', 64), clock.UtcNow);
         var malformed = new OutboxMessage { Type = "billing.plan-changed.v1", PayloadJson = "{", OccurredAtUtc = clock.UtcNow };
         await using (var db = database.Open())
         {
-            var sub = Subscription.CreatePending(user, "team", BillingCycle.Monthly, "dev", $"cs_{user:N}", clock.UtcNow);
+            var sub = Subscription.CreatePending(user, "team", BillingCycle.Monthly, StripeFixture.Provider, $"cs_{user:N}", clock.UtcNow);
             sub.Activate($"sub_{user:N}", clock.UtcNow, clock.UtcNow.AddMonths(1), clock.UtcNow);
             legacy.AwaitPlanSync(sub.Id);
             db.AddRange(sub, legacy, malformed);
@@ -273,13 +274,13 @@ public sealed partial class BillingWebhookSqlTests
         await using var db = database.Open();
         var repo = new EfBillingRepository(db);
         var settlement = new PaymentSettlement(repo, new StoppedDispatcher(), clock);
-        var handler = new PaymentWebhookHandler(repo, new DevPaymentGateway(), clock, settlement);
+        var handler = new PaymentWebhookHandler(repo, StripeFixture.Gateway(), clock, settlement);
         var body = JsonSerializer.Serialize(new
         {
             id = $"evt_{key}", type = "checkout.session.completed",
-            data = new { @object = new { id = $"cs_{key}", subscription = $"sub_{key}", payment_intent = $"pi_{key}" } }
+            data = new { @object = new { id = $"cs_{key}", payment_status = "paid", amount_total = 999, currency = "eur", subscription = $"sub_{key}", payment_intent = $"pi_{key}" } }
         });
-        var result = await handler.HandleAsync("dev", body, null);
+        var result = await handler.HandleAsync(StripeFixture.Provider, body, StripeFixture.Sign(body));
         Assert.Equal("PendingPlanSync", Assert.IsType<WebhookHandleResultDto>(result.Value).Status);
         Assert.Equal(1, await db.Invoices.CountAsync(i => i.UserId == user));
         return (await db.WebhookEvents.SingleAsync(e => e.ExternalEventId == $"evt_{key}")).Id;

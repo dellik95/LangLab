@@ -11,14 +11,14 @@ namespace LangLab.Billing.Application.Webhooks;
 internal sealed class PaymentWebhookProcessor(
     IPaymentStore repository,
     PaymentSettlement settlement,
-    DateTimeOffset now,
-    bool isDevMode)
+    DateTimeOffset now)
 {
     internal async Task ApplyAsync(BillingWebhookEvent receipt, JsonElement data, CancellationToken ct)
     {
         switch (receipt.EventType)
         {
             case WebhookEventTypes.CheckoutSessionCompleted:
+            case WebhookEventTypes.CheckoutPaymentSucceeded:
                 await CheckoutAsync(receipt, data, ct);
                 break;
             case WebhookEventTypes.ChargeRefunded:
@@ -55,15 +55,28 @@ internal sealed class PaymentWebhookProcessor(
         if (sub.Status != SubscriptionStatus.Incomplete ||
             await repository.FindSubscriptionByExternalIdAsync(receipt.Provider, externalId, ct) is not null) return;
 
-        var paymentRef = data.Reference(WebhookFields.PaymentIntent) ?? data.Reference(WebhookFields.Invoice) ?? receipt.ExternalEventId;
+        var status = data.Text(WebhookFields.PaymentStatus);
+        if (status == CheckoutPaymentStates.Unpaid && receipt.EventType == WebhookEventTypes.CheckoutSessionCompleted)
+        {
+            // A delayed payment will have a separate, signed success event.
+            receipt.MarkProcessed(now);
+            return;
+        }
+
+        var paymentRef = data.Reference(WebhookFields.PaymentIntent) ?? data.Reference(WebhookFields.Invoice);
+        if (string.IsNullOrWhiteSpace(paymentRef) || paymentRef.Length > BillingLimits.ExternalIdMaxLength
+            || !string.Equals(data.Text(WebhookFields.Currency), Invoice.BillingCurrency, StringComparison.OrdinalIgnoreCase)
+            || data.Amount(WebhookFields.AmountTotal) is not int totalCents || totalCents < 0
+            || !(status == CheckoutPaymentStates.Paid || status == CheckoutPaymentStates.NoPaymentRequired && totalCents == 0))
+            return;
+
         var details = data.Child(WebhookFields.CustomerDetails);
-        await settlement.StageActivationAsync(sub, paymentRef, ct,
-            externalSubscriptionId: externalId,
+        if (!await settlement.TryStageActivationAsync(sub, externalId, paymentRef, totalCents, ct,
             externalCustomerId: data.Reference(WebhookFields.Customer),
             customerCountryCode: details.Child(WebhookFields.Address).Text(WebhookFields.Country),
             customerVatNumber: details.Child(WebhookFields.TaxIds).FirstItem().Text(WebhookFields.Value),
             customerName: details.Text(WebhookFields.Name),
-            customerEmail: details.Text(WebhookFields.Email));
+            customerEmail: details.Text(WebhookFields.Email))) return;
         receipt.AwaitPlanSync(sub.Id);
     }
 
@@ -73,15 +86,8 @@ internal sealed class PaymentWebhookProcessor(
 
         var references = new[] { data.Reference(WebhookFields.PaymentIntent), data.Reference(WebhookFields.Invoice), data.Text(WebhookFields.Id) }
             .OfType<string>().Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
-        Invoice? invoice = null;
-        if (references.Length > 0)
-        {
-            invoice = await repository.FindOriginalInvoiceAsync(references, ct);
-        }
-        else if (isDevMode && Guid.TryParse(data.Text(WebhookFields.InvoiceId), out var internalId))
-        {
-            invoice = await repository.FindInvoiceByIdAsync(internalId, ct);
-        }
+        if (references.Length == 0) return;
+        var invoice = await repository.FindOriginalInvoiceAsync(references, ct);
 
         if (invoice?.SubscriptionId is not { } subscriptionId
             || invoice.Kind != InvoiceKind.Invoice || refunded > invoice.TotalCents
@@ -171,17 +177,11 @@ internal sealed class PaymentWebhookProcessor(
         if (direct is not null && linked is not null && direct != linked) return null;
 
         var externalId = linked ?? direct;
+        if (string.IsNullOrWhiteSpace(externalId)) return null;
+        var sub = await repository.FindSubscriptionByExternalIdAsync(receipt.Provider, externalId, ct);
         var internalId = data.Text(WebhookFields.SubscriptionId);
-        if (!string.IsNullOrWhiteSpace(externalId))
-        {
-            var sub = await repository.FindSubscriptionByExternalIdAsync(receipt.Provider, externalId, ct);
-            if (internalId is not null && (!Guid.TryParse(internalId, out var parsed) || sub?.Id != parsed)) return null;
-            return sub;
-        }
-
-        if (!isDevMode || !Guid.TryParse(internalId, out var id)) return null;
-        var local = await repository.FindSubscriptionByIdAsync(id, ct);
-        return local?.Provider == receipt.Provider ? local : null;
+        if (internalId is not null && (!Guid.TryParse(internalId, out var parsed) || sub?.Id != parsed)) return null;
+        return sub;
     }
 
     private async Task<bool> MatchesCustomerAsync(Subscription sub, JsonElement data, CancellationToken ct)

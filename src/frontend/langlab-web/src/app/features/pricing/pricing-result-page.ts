@@ -3,7 +3,6 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { extractApiError } from '../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { AuthApiService } from '../../core/auth/auth-api.service';
-import { BillingApiService } from '../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
 import { UiAlert, UiCard, UiIcon, UiLink, UiStateBox } from '../../shared/ui';
@@ -70,7 +69,6 @@ import { UiAlert, UiCard, UiIcon, UiLink, UiStateBox } from '../../shared/ui';
 export class PricingResultPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly authApi = inject(AuthApiService);
-  private readonly billingApi = inject(BillingApiService);
   private readonly sessionStore = inject(SessionStore);
 
   protected readonly status = signal<'processing' | 'success' | 'cancel' | 'error'>('processing');
@@ -84,14 +82,8 @@ export class PricingResultPage implements OnInit {
     }
 
     const sessionId = this.route.snapshot.queryParamMap.get('session_id');
-    const isDev = this.route.snapshot.queryParamMap.get('dev') === '1';
 
     try {
-      if (isDev) {
-        this.errorMessage.set('Dev checkout completion is disabled.');
-        this.status.set('error');
-        return;
-      }
       if (!sessionId) {
         this.errorMessage.set('Missing Stripe checkout session reference.');
         this.status.set('error');

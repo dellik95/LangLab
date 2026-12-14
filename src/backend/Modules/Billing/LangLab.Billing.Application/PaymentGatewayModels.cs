@@ -19,5 +19,4 @@ public sealed record PaymentGatewayCheckoutRequest(
 public sealed record PaymentGatewayCheckoutResult(
     string Provider,
     string SessionId,
-    string CheckoutUrl,
-    bool IsDevMode);
+    string CheckoutUrl);

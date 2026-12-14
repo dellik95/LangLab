@@ -1,3 +1,4 @@
+using LangLab.TestFixtures;
 using System.Text.Json;
 using LangLab.Billing.Application;
 using LangLab.Billing.Application.Payments;
@@ -77,8 +78,8 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
         var migrator = db.GetService<IMigrator>();
         await migrator.MigrateAsync(previous);
         var user = Guid.NewGuid();
-        var original = Subscription.CreatePending(user, "premium", BillingCycle.Monthly, "dev", "cs_shared", clock.UtcNow);
-        var duplicate = Subscription.CreatePending(user, "premium", BillingCycle.Monthly, "dev", "cs_shared", clock.UtcNow);
+        var original = Subscription.CreatePending(user, "premium", BillingCycle.Monthly, StripeFixture.Provider, "cs_shared", clock.UtcNow);
+        var duplicate = Subscription.CreatePending(user, "premium", BillingCycle.Monthly, StripeFixture.Provider, "cs_shared", clock.UtcNow);
         // The current EF model has columns that do not exist at this historical migration.
         foreach (var row in new[] { original, duplicate })
         {
@@ -98,7 +99,7 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
         Assert.Equal(1, await db.Subscriptions.Where(s => s.Id == duplicate.Id).ExecuteDeleteAsync());
         await migrator.MigrateAsync(upgrade);
 
-        var receipt = BillingWebhookEvent.Create("dev", "evt_pending", "invoice.paid", new string('a', 64), clock.UtcNow);
+        var receipt = BillingWebhookEvent.Create(StripeFixture.Provider, "evt_pending", "invoice.paid", new string('a', 64), clock.UtcNow);
         receipt.AwaitPlanSync(original.Id);
         db.WebhookEvents.Add(receipt);
         await db.SaveChangesAsync();
@@ -189,22 +190,22 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
     private async Task SeedCheckoutAsync(Guid user, string key)
     {
         await using var db = database.Open();
-        db.Subscriptions.Add(Subscription.CreatePending(user, "premium", BillingCycle.Monthly, "dev", $"cs_{key}", clock.UtcNow));
+        db.Subscriptions.Add(Subscription.CreatePending(user, "premium", BillingCycle.Monthly, StripeFixture.Provider, $"cs_{key}", clock.UtcNow));
         await db.SaveChangesAsync();
     }
 
     private Task<Outcome<WebhookHandleResultDto>> CheckoutAsync(string session, string subscription, BeforeFirstSave? beforeSave = null) =>
         SendAsync($"evt_{session}", "checkout.session.completed",
-            new { id = $"cs_{session}", subscription = $"sub_{subscription}", payment_intent = $"pi_{session}" }, beforeSave);
+            new { id = $"cs_{session}", payment_status = "paid", amount_total = 999, currency = "eur", subscription = $"sub_{subscription}", payment_intent = $"pi_{session}" }, beforeSave);
 
     private async Task<Outcome<WebhookHandleResultDto>> SendAsync(string id, string type, object data, BeforeFirstSave? beforeSave = null)
     {
         await using var db = database.Open(beforeSave);
         var repo = new EfBillingRepository(db);
         var dispatcher = new BillingPlanDispatcher(db, sync, clock, NullLogger<BillingPlanDispatcher>.Instance);
-        var handler = new PaymentWebhookHandler(repo, new DevPaymentGateway(), clock, new PaymentSettlement(repo, dispatcher, clock));
+        var handler = new PaymentWebhookHandler(repo, StripeFixture.Gateway(), clock, new PaymentSettlement(repo, dispatcher, clock));
         var payload = JsonSerializer.Serialize(new { id, type, data = new { @object = data } });
-        return await handler.HandleAsync("dev", payload, null);
+        return await handler.HandleAsync(StripeFixture.Provider, payload, StripeFixture.Sign(payload));
     }
 
     // Deterministically commit a second request after the first read and before its SQL write.

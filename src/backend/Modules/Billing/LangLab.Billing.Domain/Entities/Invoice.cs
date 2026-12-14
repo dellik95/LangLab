@@ -5,13 +5,15 @@ namespace LangLab.Billing.Domain.Entities;
 
 public sealed class Invoice : Entity<Guid>
 {
+    public const string BillingCurrency = "EUR";
+
     public string InvoiceNumber { get; private set; } = string.Empty;
     public InvoiceKind Kind { get; private set; } = InvoiceKind.Invoice;
     public Guid? RelatedInvoiceId { get; private set; }
     public Guid UserId { get; private set; }
     public Guid? SubscriptionId { get; private set; }
     public string PlanCode { get; private set; } = "premium";
-    public string Currency { get; private set; } = "EUR";
+    public string Currency { get; private set; } = BillingCurrency;
     public int SubtotalCents { get; private set; }
     public decimal VatRatePercent { get; private set; }
     public int VatAmountCents { get; private set; }
@@ -50,7 +52,7 @@ public sealed class Invoice : Entity<Guid>
         UserId = userId,
         SubscriptionId = subscriptionId,
         PlanCode = planCode.Trim().ToLowerInvariant(),
-        Currency = "EUR",
+        Currency = BillingCurrency,
         SubtotalCents = subtotalCents,
         VatRatePercent = vatRatePercent,
         VatAmountCents = vatAmountCents,

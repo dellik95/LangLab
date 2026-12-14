@@ -5,9 +5,17 @@ internal static class WebhookEventTypes
     internal const string InvoicePaid = "invoice.paid";
     internal const string InvoicePaymentFailed = "invoice.payment_failed";
     internal const string CheckoutSessionCompleted = "checkout.session.completed";
+    internal const string CheckoutPaymentSucceeded = "checkout.session.async_payment_succeeded";
     internal const string ChargeRefunded = "charge.refunded";
     internal const string CustomerSubscriptionUpdated = "customer.subscription.updated";
     internal const string CustomerSubscriptionDeleted = "customer.subscription.deleted";
+}
+
+internal static class CheckoutPaymentStates
+{
+    internal const string Paid = "paid";
+    internal const string Unpaid = "unpaid";
+    internal const string NoPaymentRequired = "no_payment_required";
 }
 
 public static class ProviderSubscriptionStates
@@ -24,6 +32,8 @@ public static class WebhookFields
     internal const string Data = "data";
     internal const string Object = "object";
     internal const string Type = "type";
+    internal const string PaymentStatus = "payment_status";
+    internal const string AmountTotal = "amount_total";
     internal const string PaymentIntent = "payment_intent";
     internal const string Amount = "amount";
     internal const string AmountRefunded = "amount_refunded";

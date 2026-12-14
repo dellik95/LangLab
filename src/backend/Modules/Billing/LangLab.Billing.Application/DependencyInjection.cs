@@ -15,7 +15,6 @@ public static class DependencyInjection
         services.AddScoped<PaymentSettlement>();
         services.AddScoped<GetBillingStatusQueryHandler>();
         services.AddScoped<CreateCheckoutSessionCommandHandler>();
-        services.AddScoped<CompleteDevCheckoutCommandHandler>();
         services.AddScoped<PaymentWebhookHandler>();
         services.AddScoped<GetMySubscriptionQueryHandler>();
         services.AddScoped<CancelMySubscriptionCommandHandler>();

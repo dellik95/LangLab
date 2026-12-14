@@ -1,3 +1,4 @@
+using LangLab.TestFixtures;
 using System.Text.Json;
 using LangLab.Billing.Application;
 using LangLab.Billing.Application.Payments;
@@ -32,7 +33,7 @@ public sealed class PaymentWebhookReconciliationTests
     {
         await SeedAsync();
         await using var db = new BillingDbContext(options);
-        db.Subscriptions.Add(Subscription.CreatePending(userId, "team", BillingCycle.Monthly, "dev", "cs_abandoned", Now));
+        db.Subscriptions.Add(Subscription.CreatePending(userId, "team", BillingCycle.Monthly, StripeFixture.Provider, "cs_abandoned", Now));
         await db.SaveChangesAsync();
         var selected = await new EfBillingRepository(db).FindLatestSubscriptionForUserAsync(userId);
         Assert.Equal("cs_B", selected!.CheckoutSessionId);
@@ -268,17 +269,81 @@ public sealed class PaymentWebhookReconciliationTests
         Assert.False(await new EfBillingRepository(db).IsPlanSyncPendingAsync(userId, default));
     }
 
-    private static readonly object Checkout = new { id = "cs_A", subscription = "sub_A", customer = "cus_1", payment_intent = "pi_A" };
+    [Fact]
+    public async Task Delayed_checkout_waits_for_signed_success_and_uses_the_discounted_amount_once()
+    {
+        await SeedAsync(pendingOnly: true);
+        object Session(string status) => new
+        {
+            id = "cs_A", subscription = "sub_A", customer = "cus_1", invoice = "in_A",
+            payment_status = status, amount_total = 725, currency = "eur"
+        };
+        Assert.Equal("Processed", (await SendAsync("evt_wait", "checkout.session.completed", Session("unpaid"))).Status);
+        await using var db = new BillingDbContext(options);
+        Assert.Equal(SubscriptionStatus.Incomplete, (await db.Subscriptions.AsNoTracking().SingleAsync()).Status);
+        Assert.Empty(await db.Invoices.ToListAsync());
+        Assert.Empty(sync.Calls);
+
+        const string succeeded = "checkout.session.async_payment_succeeded";
+        await SendAsync("evt_success", succeeded, Session("paid"));
+        await SendAsync("evt_retry", succeeded, Session("paid"));
+        Assert.Equal(SubscriptionStatus.Active, (await db.Subscriptions.AsNoTracking().SingleAsync()).Status);
+        Assert.Equal(725, (await db.Invoices.SingleAsync()).TotalCents);
+        Assert.Single(sync.Calls);
+    }
+
+    [Theory]
+    [InlineData(null, 999, "eur", "cus_1")]
+    [InlineData("no_payment_required", 999, "eur", "cus_1")]
+    [InlineData("paid", null, "eur", "cus_1")]
+    [InlineData("paid", -1, "eur", "cus_1")]
+    [InlineData("paid", 999, "usd", "cus_1")]
+    [InlineData("paid", 999, "eur", "cus_other")]
+    public async Task Unverified_checkout_does_not_grant_access(string? status, int? total, string currency, string customer)
+    {
+        await SeedAsync(pendingOnly: true);
+        var result = await SendAsync("evt_unverified", "checkout.session.completed", new
+        {
+            id = "cs_A", subscription = "sub_A", customer, invoice = "in_A",
+            payment_status = status, amount_total = total, currency
+        });
+        Assert.Equal("PendingReconciliation", result.Status);
+        await using var db = new BillingDbContext(options);
+        Assert.Equal(SubscriptionStatus.Incomplete, (await db.Subscriptions.SingleAsync()).Status);
+        Assert.Empty(await db.Invoices.ToListAsync());
+        Assert.Empty(sync.Calls);
+    }
+
+    [Fact]
+    public async Task Internal_ids_alone_do_not_authorize_a_refund_or_subscription_change()
+    {
+        await SeedAsync();
+        await using var db = new BillingDbContext(options);
+        var invoice = await db.Invoices.AsNoTracking().SingleAsync(x => x.InvoiceNumber == "A");
+        var refund = await SendAsync("evt_local_refund", "charge.refunded", new
+        {
+            invoiceId = invoice.Id, amount_refunded = invoice.TotalCents, currency = invoice.Currency
+        });
+        var deletion = await SendAsync("evt_local_delete", "customer.subscription.deleted",
+            new { subscriptionId = invoice.SubscriptionId });
+        Assert.Equal("PendingReconciliation", refund.Status);
+        Assert.Equal("PendingReconciliation", deletion.Status);
+        Assert.All(await db.Invoices.ToListAsync(), x => Assert.Equal(InvoiceStatus.Paid, x.Status));
+        Assert.All(await db.Subscriptions.ToListAsync(), x => Assert.Equal(SubscriptionStatus.Active, x.Status));
+        Assert.Empty(sync.Calls);
+    }
+
+    private static readonly object Checkout = new { id = "cs_A", payment_status = "paid", amount_total = 999, currency = "eur", subscription = "sub_A", customer = "cus_1", payment_intent = "pi_A" };
 
     private async Task SeedAsync(bool pendingOnly = false)
     {
         await using var db = new BillingDbContext(options);
         await db.Database.EnsureCreatedAsync();
-        db.Customers.Add(BillingCustomer.Create(userId, "dev", "cus_1", "ES", null, "Test", "test@example.org", Now));
+        db.Customers.Add(BillingCustomer.Create(userId, StripeFixture.Provider, "cus_1", "ES", null, "Test", "test@example.org", Now));
         foreach (var key in pendingOnly ? new[] { "A" } : ["A", "B"])
         {
             var start = Now.AddDays(key == "A" ? -2 : -1);
-            var sub = Subscription.CreatePending(userId, "premium", BillingCycle.Monthly, "dev", $"cs_{key}", start);
+            var sub = Subscription.CreatePending(userId, "premium", BillingCycle.Monthly, StripeFixture.Provider, $"cs_{key}", start);
             db.Subscriptions.Add(sub);
             if (pendingOnly) continue;
             sub.Activate($"sub_{key}", start, start.AddMonths(1), start);
@@ -295,10 +360,10 @@ public sealed class PaymentWebhookReconciliationTests
     {
         await using var db = new BillingDbContext(options);
         var repository = new EfBillingRepository(db);
-        var handler = new PaymentWebhookHandler(repository, new DevPaymentGateway(), clock,
+        var handler = new PaymentWebhookHandler(repository, StripeFixture.Gateway(), clock,
             new PaymentSettlement(repository, new BillingPlanDispatcher(db, sync, clock, NullLogger<BillingPlanDispatcher>.Instance), clock));
         var payload = JsonSerializer.Serialize(new { id, type, data = new { @object = data } });
-        return await handler.HandleAsync("dev", payload, null);
+        return await handler.HandleAsync(StripeFixture.Provider, payload, StripeFixture.Sign(payload));
     }
 
     private sealed class FixedClock : IClock

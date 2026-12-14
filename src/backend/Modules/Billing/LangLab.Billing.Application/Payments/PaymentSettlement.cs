@@ -7,11 +7,12 @@ namespace LangLab.Billing.Application.Payments;
 
 public sealed class PaymentSettlement(IPaymentStore repository, IBillingPlanDispatcher dispatcher, IClock clock)
 {
-    internal async Task StageActivationAsync(
+    internal async Task<bool> TryStageActivationAsync(
         Subscription subscription,
+        string externalSubscriptionId,
         string externalPaymentRef,
+        int grossCents,
         CancellationToken cancellationToken,
-        string? externalSubscriptionId = null,
         string? externalCustomerId = null,
         string? customerCountryCode = null,
         string? customerVatNumber = null,
@@ -20,13 +21,11 @@ public sealed class PaymentSettlement(IPaymentStore repository, IBillingPlanDisp
     {
         var nowUtc = clock.UtcNow;
         var periodEnd = subscription.BillingCycle == BillingCycle.Annual ? nowUtc.AddYears(1) : nowUtc.AddMonths(1);
-        var resolvedSubId = !string.IsNullOrWhiteSpace(externalSubscriptionId)
-            ? externalSubscriptionId.Trim()
-            : $"sub_{subscription.Id:N}"[..24];
-        subscription.Activate(resolvedSubId, nowUtc, periodEnd, nowUtc);
-
-        var plan = await repository.FindPlanByCodeAsync(subscription.PlanCode, cancellationToken);
         var customer = await repository.FindCustomerByUserIdAsync(subscription.UserId, cancellationToken);
+        if (customer?.LinkedCustomerId(subscription.Provider) is { } linked && linked != externalCustomerId)
+            return false;
+
+        subscription.Activate(externalSubscriptionId, nowUtc, periodEnd, nowUtc);
         if (customer is { IsAnonymized: false })
         {
             if (!string.IsNullOrWhiteSpace(externalCustomerId))
@@ -47,7 +46,6 @@ public sealed class PaymentSettlement(IPaymentStore repository, IBillingPlanDisp
                     nowUtc);
             }
         }
-        var grossCents = plan?.GetAmountCents(subscription.BillingCycle) ?? 999;
         var vat = EuVatCalculator.CalculateFromGrossCents(grossCents, customer?.CountryCode, customer?.VatNumber);
         var invNum = await repository.NextInvoiceNumberAsync(nowUtc.Year, cancellationToken);
 
@@ -68,6 +66,7 @@ public sealed class PaymentSettlement(IPaymentStore repository, IBillingPlanDisp
             issuedAtUtc: nowUtc);
 
         await repository.AddInvoiceAsync(invoice, cancellationToken);
+        return true;
     }
 
     internal async Task<Invoice> StageRefundAsync(Invoice invoice, Subscription? subscription, int cumulativeCents, CancellationToken cancellationToken)

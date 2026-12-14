@@ -25,7 +25,6 @@ public sealed class StripePaymentGateway(
     private readonly StripeGatewayOptions _stripe = options.Value.Stripe;
 
     public string ProviderName => BillingProviders.Stripe;
-    public bool IsDevMode => false;
 
     private HttpClient CreateAuthorizedClient()
     {
@@ -156,7 +155,7 @@ public sealed class StripePaymentGateway(
         var id = doc.RootElement.GetProperty(WebhookFields.Id).GetString()!;
         var url = doc.RootElement.GetProperty(SessionUrlField).GetString()!;
 
-        return new PaymentGatewayCheckoutResult(ProviderName, id, url, IsDevMode: false);
+        return new PaymentGatewayCheckoutResult(ProviderName, id, url);
     }
 
     public async Task<string> CreateCustomerPortalUrlAsync(
