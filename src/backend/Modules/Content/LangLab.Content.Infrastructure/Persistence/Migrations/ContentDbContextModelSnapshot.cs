@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210090349_StoreMediaImagesAsBase64";
+    public override string LastMigrationId => "20261214134742_VersionLessonActionsAndLanguageStats";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1191,6 +1191,10 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset>("OccurredAtUtc")
                     .HasColumnType("datetimeoffset");
 
+                b.Property<string>("PayloadHash")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
                 b.Property<string>("TargetLanguage")
                     .IsRequired()
                     .HasMaxLength(16)
@@ -1206,14 +1210,14 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("EventId")
-                    .IsUnique();
-
                 b.HasIndex("LessonId");
 
                 var index = b.HasIndex("OccurredAtUtc");
 
                 SqlServerIndexBuilderExtensions.IncludeProperties(index, new[] { "TargetLanguage", "UserId", "Kind" });
+
+                b.HasIndex("UserId", "EventId")
+                    .IsUnique();
 
                 b.HasIndex("UserId", "TargetLanguage", "LocalDate");
 
@@ -1405,6 +1409,9 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.Property<bool>("IsCompleted")
                     .HasColumnType("bit");
 
+                b.Property<DateTimeOffset?>("LastActionAtUtc")
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<string>("LastSectionId")
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
@@ -1426,6 +1433,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<int>("Version")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
 
                 b.HasKey("Id");
@@ -1992,6 +2000,11 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("LongestStreak")
                     .HasColumnType("int");
 
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
                 b.Property<int>("StreakFreezes")
                     .HasColumnType("int");
 
@@ -2398,6 +2411,10 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<Guid>("LessonId")
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("PayloadHash")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
 
                 b.Property<DateTimeOffset>("ProcessedAtUtc")
                     .HasColumnType("datetimeoffset");

@@ -120,7 +120,6 @@ public static class CatalogEndpoints
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
             SaveProgressCommandHandler handler,
-            CompleteLessonCommandHandler progressHandler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -129,19 +128,9 @@ public static class CatalogEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.HandleAsync(userId, id, request, ct);
-            if (outcome.Value is LessonProgressDto saved &&
-                (saved.IsCompleted || request.IsCompleted || request.ProgressPercent >= ContentLimits.MaxProgressPercent))
-            {
-                var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
-                var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-                await progressHandler.HandleAsync(
-                    userId,
-                    id,
-                    new CompleteLessonRequest(LastSectionId: request.LastSectionId, StateJson: request.StateJson),
-                    prefs,
-                    ct);
-            }
+            var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
+            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
+            var outcome = await handler.HandleAsync(userId, id, request, prefs, ct);
 
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })

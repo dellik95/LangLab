@@ -7,6 +7,7 @@ public sealed class OfflineSyncEvent : Entity<Guid>
     private OfflineSyncEvent() { }
 
     public Guid UserId { get; private set; }
+    public string? PayloadHash { get; private set; }
     public string ClientEventId { get; private set; } = string.Empty;
     public Guid LessonId { get; private set; }
     public string Kind { get; private set; } = "lesson_progress"; // lesson_progress | exercise_attempt
@@ -21,11 +22,13 @@ public sealed class OfflineSyncEvent : Entity<Guid>
         string kind,
         string status,
         string? reason,
-        DateTimeOffset processedAtUtc)
+        DateTimeOffset processedAtUtc,
+        string? payloadHash = null)
     {
         return new OfflineSyncEvent
         {
             Id = Guid.CreateVersion7(),
+            PayloadHash = payloadHash,
             UserId = userId,
             ClientEventId = clientEventId.Trim(),
             LessonId = lessonId,

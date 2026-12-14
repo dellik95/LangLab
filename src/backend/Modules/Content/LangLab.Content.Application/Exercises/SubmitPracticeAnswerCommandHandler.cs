@@ -193,7 +193,6 @@ public sealed class SubmitPracticeAnswerCommandHandler(
         session.Touch(nowUtc);
 
         await repository.AddAttemptAsync(attempt, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
 
         // Automatically capture mistakes or track mastery progress (#123 [UX02])
         if (mistakeRepository is not null)
@@ -230,14 +229,14 @@ public sealed class SubmitPracticeAnswerCommandHandler(
                     existingMistake.RecordMistake(promptPreview, expectedPreview, submittedPreview, nowUtc);
                 }
 
-                await mistakeRepository.SaveChangesAsync(cancellationToken);
             }
             else if (existingMistake is { IsActive: true })
             {
                 existingMistake.RecordCorrectReview(nowUtc);
-                await mistakeRepository.SaveChangesAsync(cancellationToken);
             }
         }
+
+        await repository.SaveChangesAsync(cancellationToken);
 
         var itemsAfter = session.Items.OrderBy(i => i.Position).ToArray();
         var answeredCount = itemsAfter.Count(i => i.IsAnswered);

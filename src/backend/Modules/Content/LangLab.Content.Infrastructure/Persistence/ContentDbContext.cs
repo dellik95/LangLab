@@ -189,6 +189,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.Entity<LessonProgress>(entity =>
         {
             entity.ToTable("LessonProgresses");
+            entity.Property(x => x.Version).IsConcurrencyToken();
             entity.HasKey(x => x.Id);
             entity.Property(x => x.LastSectionId).HasMaxLength(ContentLimits.LastSectionIdMaxLength);
             entity.Property(x => x.StateJson).IsRequired();
@@ -214,7 +215,8 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.Timezone).HasMaxLength(ContentLimits.TimezoneMaxLength).IsRequired();
             entity.Property(x => x.EventId).HasMaxLength(ContentLimits.EventIdMaxLength).IsRequired();
 
-            entity.HasIndex(x => x.EventId).IsUnique();
+            entity.Property(x => x.PayloadHash).HasMaxLength(64);
+            entity.HasIndex(x => new { x.UserId, x.EventId }).IsUnique();
             entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.LocalDate });
 
             entity.HasOne<Lesson>()
@@ -243,6 +245,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.Entity<UserLanguageStats>(entity =>
         {
             entity.ToTable("UserLanguageStats");
+            entity.Property<byte[]?>("RowVersion").IsRowVersion();
             entity.HasKey(x => x.Id);
             entity.Property(x => x.TargetLanguage)
                 .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
@@ -850,6 +853,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.Entity<OfflineSyncEvent>(entity =>
         {
             entity.ToTable("OfflineSyncEvents");
+            entity.Property(x => x.PayloadHash).HasMaxLength(64);
             entity.HasKey(x => x.Id);
             entity.Property(x => x.ClientEventId).HasMaxLength(128).IsRequired();
             entity.Property(x => x.Kind).HasMaxLength(32).IsRequired();
@@ -882,18 +886,6 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
             entity.Property(x => x.Title).HasMaxLength(120).IsRequired();
             entity.Property(x => x.Metric).HasMaxLength(24).IsRequired();
             entity.HasIndex(x => x.TeamId);
-        });
-
-        modelBuilder.Entity<OfflineSyncEvent>(entity =>
-        {
-            entity.ToTable("OfflineSyncEvents");
-            entity.HasKey(x => x.Id);
-            entity.Property(x => x.ClientEventId).HasMaxLength(128).IsRequired();
-            entity.Property(x => x.Kind).HasMaxLength(32).IsRequired();
-            entity.Property(x => x.Status).HasMaxLength(32).IsRequired();
-            entity.Property(x => x.Reason).HasMaxLength(400);
-            entity.HasIndex(x => new { x.UserId, x.ClientEventId }).IsUnique();
-            entity.HasIndex(x => x.ProcessedAtUtc);
         });
 
         modelBuilder.Entity<DeletionReceipt>().ToTable("DeletionReceipts").HasKey(x => x.Id);

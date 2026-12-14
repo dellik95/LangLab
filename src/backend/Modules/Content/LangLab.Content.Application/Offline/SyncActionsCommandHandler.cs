@@ -1,3 +1,6 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using LangLab.Content.Domain.Constants;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Domain.Offline;
@@ -25,88 +28,77 @@ public sealed class SyncActionsCommandHandler(
             return (DomainFailure)ValidationFailure.ForField("actions", "Maximum 100 offline sync actions per batch.");
         }
 
-        var now = clock.UtcNow;
         var results = new List<OfflineSyncItemResultDto>(request.Actions.Count);
-        var seenInBatch = new HashSet<string>(StringComparer.Ordinal);
-        var applied = 0;
-        var duplicates = 0;
-        var rejected = 0;
-
         foreach (var action in request.Actions)
         {
-            var eventId = (action.ClientEventId ?? string.Empty).Trim();
-            if (eventId.Length < 4 || eventId.Length > 128)
+            var id = action?.ClientEventId?.Trim() ?? string.Empty;
+            if (action is null || id.Length is < 4 or > 128 ||
+                action.Kind is not "lesson_progress" || action.OccurredAtUtc == default ||
+                action.StateJson?.Length > ContentLimits.MaxProgressStateJsonLength ||
+                action.LastSectionId?.Length > ContentLimits.LastSectionIdMaxLength)
             {
-                rejected++;
-                results.Add(new OfflineSyncItemResultDto(eventId, action.LessonId, "Invalid", "Invalid ClientEventId."));
+                results.Add(new(id, action?.LessonId ?? Guid.Empty, "Invalid", "Invalid offline lesson action."));
                 continue;
             }
 
-            if (!seenInBatch.Add(eventId))
+            var result = await ApplyAsync(userId, hasAllLevelsEntitlement, action with { ClientEventId = id }, ct);
+            if (result is null)
             {
-                duplicates++;
-                results.Add(new OfflineSyncItemResultDto(eventId, action.LessonId, "Duplicate", "Duplicate ClientEventId in same batch."));
-                continue;
+                return (DomainFailure)new ConflictFailure("offline.concurrent", "Retry this batch with the same event ids.");
             }
-
-            var existing = await repository.FindSyncEventAsync(userId, eventId, ct);
-            if (existing is not null)
-            {
-                duplicates++;
-                results.Add(new OfflineSyncItemResultDto(eventId, action.LessonId, "Duplicate", "Event already processed."));
-                continue;
-            }
-
-            var lesson = await repository.GetLessonCheckInfoAsync(action.LessonId, ct);
-            if (lesson is null || !lesson.IsPublished)
-            {
-                rejected++;
-                var ev = OfflineSyncEvent.Create(userId, eventId, action.LessonId, action.Kind, "Invalid", "Lesson not found or unpublished.", now);
-                await repository.AddSyncEventAsync(ev, ct);
-                results.Add(new OfflineSyncItemResultDto(eventId, action.LessonId, "Invalid", "Lesson not found or unpublished."));
-                continue;
-            }
-
-            if (!HasCourseLevelAccess(lesson.CourseLevelCode, hasAllLevelsEntitlement))
-            {
-                rejected++;
-                var ev = OfflineSyncEvent.Create(userId, eventId, action.LessonId, action.Kind, "RevokedAccess", "Entitlement for this course level is no longer active.", now);
-                await repository.AddSyncEventAsync(ev, ct);
-                results.Add(new OfflineSyncItemResultDto(eventId, action.LessonId, "RevokedAccess", "Entitlement for this course level is no longer active."));
-                continue;
-            }
-
-            if (action.ExpectedRevisionNumber > 0 && action.ExpectedRevisionNumber < lesson.CurrentRevisionNumber)
-            {
-                rejected++;
-                var reason = $"Downloaded revision {action.ExpectedRevisionNumber} is older than current revision {lesson.CurrentRevisionNumber}.";
-                var ev = OfflineSyncEvent.Create(userId, eventId, action.LessonId, action.Kind, "StaleRevision", reason, now);
-                await repository.AddSyncEventAsync(ev, ct);
-                results.Add(new OfflineSyncItemResultDto(eventId, action.LessonId, "StaleRevision", reason));
-                continue;
-            }
-
-            var clampedPct = Math.Clamp(action.ProgressPercent, 0, 100);
-            var clampedSec = Math.Clamp(action.ActiveDurationSec, 0, 7200);
-            await repository.ApplyLessonProgressAsync(
-                userId,
-                action.LessonId,
-                clampedPct,
-                action.IsCompleted || clampedPct >= 100,
-                clampedSec,
-                now,
-                action.StateJson,
-                action.LastSectionId,
-                action.ResetTrainer,
-                ct);
-
-            var appliedEvent = OfflineSyncEvent.Create(userId, eventId, action.LessonId, action.Kind, "Applied", null, now);
-            await repository.AddSyncEventAsync(appliedEvent, ct);
-            applied++;
-            results.Add(new OfflineSyncItemResultDto(eventId, action.LessonId, "Applied", null));
+            results.Add(result);
         }
 
-        await repository.SaveChangesAsync(ct);
-        return new OfflineSyncBatchResponse(applied, duplicates, rejected, results);
+        var applied = results.Count(r => r.Status == "Applied");
+        var duplicates = results.Count(r => r.Status == "Duplicate");
+        return new OfflineSyncBatchResponse(applied, duplicates, results.Count - applied - duplicates, results);
+    }
+
+    private async Task<OfflineSyncItemResultDto?> ApplyAsync(
+        Guid userId, bool allLevels, OfflineSyncActionItem action, CancellationToken ct)
+    {
+        var hash = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(action)));
+        var id = action.ClientEventId;
+        var lessonId = action.LessonId;
+        for (var attempt = 0; attempt < 4; attempt++)
+        {
+            var existing = await repository.FindSyncEventAsync(userId, id, ct);
+            if (existing is not null)
+            {
+                if (existing.LessonId != lessonId || existing.Kind != action.Kind ||
+                    (existing.PayloadHash is not null && existing.PayloadHash != hash))
+                {
+                    return new(id, lessonId, "Conflict", "Event id reused with a different payload.");
+                }
+
+                return new(id, lessonId, existing.Status == "Applied" ? "Duplicate" : existing.Status, existing.Reason);
+            }
+
+            var result = await StageAsync(userId, allLevels, action, ct);
+            var receipt = OfflineSyncEvent.Create(userId, id, lessonId, action.Kind, result.Status, result.Reason, clock.UtcNow, hash);
+            await repository.AddSyncEventAsync(receipt, ct);
+            if (await repository.TrySaveAsync(ct)) return result;
+        }
+
+        return null;
+    }
+
+    private async Task<OfflineSyncItemResultDto> StageAsync(
+        Guid userId, bool allLevels, OfflineSyncActionItem action, CancellationToken ct)
+    {
+        var id = action.ClientEventId;
+        var lessonId = action.LessonId;
+        var lesson = await repository.GetLessonCheckInfoAsync(lessonId, ct);
+        if (lesson is null || !lesson.IsPublished)
+            return new(id, lessonId, "Invalid", "Lesson not found or unpublished.");
+        if (!HasCourseLevelAccess(lesson.CourseLevelCode, allLevels))
+            return new(id, lessonId, "RevokedAccess", "Entitlement for this course level is no longer active.");
+        if (action.ExpectedRevisionNumber > 0 && action.ExpectedRevisionNumber < lesson.CurrentRevisionNumber)
+            return new(id, lessonId, "StaleRevision", "Download the current lesson revision.");
+
+        var failure = await repository.StageProgressAsync(userId, action, ct);
+        return failure is { } error
+            ? new(id, lessonId, "Conflict", error.GetMessage())
+            : new(id, lessonId, "Applied", null);
     }
 }

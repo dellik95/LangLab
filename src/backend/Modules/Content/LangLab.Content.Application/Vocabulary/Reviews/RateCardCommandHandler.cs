@@ -67,7 +67,6 @@ public sealed class RateCardCommandHandler(
             nowUtc);
 
         await repository.AddReviewEventAsync(reviewEvent, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
 
         // Automatically capture SRS Again ratings into Smart Mistakes Review (#123 [UX02])
         if (mistakeRepository is not null)
@@ -100,14 +99,14 @@ public sealed class RateCardCommandHandler(
                     existingMistake.RecordMistake(word.Lemma, word.Translation, submittedAnswer: null, nowUtc);
                 }
 
-                await mistakeRepository.SaveChangesAsync(cancellationToken);
             }
             else if (request.Rating is SrsRating.Good or SrsRating.Easy && existingMistake is { IsActive: true })
             {
                 existingMistake.RecordCorrectReview(nowUtc);
-                await mistakeRepository.SaveChangesAsync(cancellationToken);
             }
         }
+
+        await repository.SaveChangesAsync(cancellationToken);
 
         return new RateReviewCardResponse(
             word.Id,

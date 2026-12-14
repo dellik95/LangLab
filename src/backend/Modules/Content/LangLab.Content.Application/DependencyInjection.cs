@@ -53,6 +53,7 @@ public static class DependencyInjection
         services.AddScoped<SearchCatalogCoursesQueryHandler>();
         services.AddScoped<GetCatalogCourseBySlugQueryHandler>();
         services.AddScoped<GetPublishedLessonQueryHandler>();
+        services.AddScoped<LessonProgressWriter>();
         services.AddScoped<SaveProgressCommandHandler>();
         services.AddScoped<GetCourseProgressQueryHandler>();
         services.AddScoped<RecordPositionCommandHandler>();

@@ -57,7 +57,7 @@ public sealed class StudentRewards(
                 stats.RecordStudyDuration(clampedDuration, nowUtc);
             }
 
-            if (!await repository.HasActivityEventAsync(activityEventId, cancellationToken))
+            if (await repository.FindActivityAsync(userId, activityEventId, cancellationToken) is null)
             {
                 var activity = LearningActivity.Create(
                     userId,
@@ -236,7 +236,7 @@ public sealed class StudentRewards(
         stats.ApplyXp(bonus, nowUtc);
 
         var activityEventId = $"daily-goal:{userId:N}:{targetLanguage.Value}:{localDate:yyyyMMdd}";
-        if (!await repository.HasActivityEventAsync(activityEventId, cancellationToken))
+        if (await repository.FindActivityAsync(userId, activityEventId, cancellationToken) is null)
         {
             var activity = LearningActivity.Create(
                 userId,

@@ -16,7 +16,10 @@ public sealed record SaveLessonProgressRequest(
     bool IsCompleted,
     string StateJson,
     string? LastSectionId = null,
-    bool ResetTrainer = false);
+    bool ResetTrainer = false,
+    int ActiveDurationSec = 0,
+    string? EventId = null,
+    DateTimeOffset? OccurredAtUtc = null);
 public sealed record CourseProgressSummaryDto(
     Guid CourseId,
     string CourseSlug,
