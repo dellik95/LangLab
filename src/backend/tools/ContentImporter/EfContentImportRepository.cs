@@ -5,7 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.ContentImporter;
 
-public sealed class EfContentImportRepository(ContentDbContext dbContext) : IContentImportRepository
+public sealed class EfContentImportRepository(ContentDbContext dbContext,
+    LangLab.Content.Infrastructure.Languages.CatalogCache catalog) : IContentImportRepository
 {
     public Task<ImportMap?> FindImportMapAsync(string sourceKey, CancellationToken cancellationToken = default) =>
         dbContext.ImportMaps.SingleOrDefaultAsync(m => m.SourceKey == sourceKey, cancellationToken);
@@ -114,6 +115,8 @@ public sealed class EfContentImportRepository(ContentDbContext dbContext) : ICon
         return maps.GroupBy(m => m.TargetId).ToDictionary(g => g.Key, g => g.First());
     }
 
-    public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
-        dbContext.SaveChangesAsync(cancellationToken);
+    public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        if (await dbContext.SaveChangesAsync(cancellationToken) > 0) await catalog.InvalidateAsync();
+    }
 }

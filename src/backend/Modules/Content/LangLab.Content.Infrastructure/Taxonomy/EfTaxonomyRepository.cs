@@ -3,12 +3,11 @@ using LangLab.Content.Domain.Enums;
 using LangLab.Content.Domain.Taxonomy;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Languages;
-using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Content.Infrastructure.Taxonomy;
 
-public sealed class EfTaxonomyRepository(ContentDbContext dbContext, HybridCache cache) : ITaxonomyRepository
+public sealed class EfTaxonomyRepository(ContentDbContext dbContext, CatalogCache cache) : ITaxonomyRepository
 {
     public async Task<IReadOnlyList<ContentCategoryDto>> ListCategoriesAsync(CancellationToken ct = default)
     {
@@ -123,7 +122,8 @@ public sealed class EfTaxonomyRepository(ContentDbContext dbContext, HybridCache
             coursesQuery = coursesQuery.Where(c => c.Status == PublicationStatus.Published);
         }
 
-        var courses = await coursesQuery.OrderBy(c => c.Title).ToListAsync(ct);
+        var courses = await coursesQuery.OrderBy(c => c.Title).ThenBy(c => c.Id).ToListAsync(ct);
+        var courseIds = courses.Select(c => c.Id).ToArray();
         var categories = await dbContext.ContentCategories.AsNoTracking().ToDictionaryAsync(c => c.Id, ct);
         var catLinks = await dbContext.ContentCategoryLinks.AsNoTracking().ToDictionaryAsync(l => l.CourseId, l => l.CategoryId, ct);
         var tagsById = await dbContext.ContentTags.AsNoTracking().ToDictionaryAsync(t => t.Id, ct);
@@ -134,7 +134,7 @@ public sealed class EfTaxonomyRepository(ContentDbContext dbContext, HybridCache
         var targetLocale = string.IsNullOrWhiteSpace(locale) ? null : LocalizedText.NormalizeLocale(locale);
         var localized = targetLocale is not null
             ? await dbContext.LocalizedTexts.AsNoTracking()
-                .Where(t => t.EntityType == "Course" && t.Locale == targetLocale)
+                .Where(t => t.EntityType == TranslationSource.Course && t.Locale == targetLocale && courseIds.Contains(t.EntityId))
                 .ToListAsync(ct)
             : [];
 
@@ -178,60 +178,69 @@ public sealed class EfTaxonomyRepository(ContentDbContext dbContext, HybridCache
         return results;
     }
 
-    public async Task<IReadOnlyList<TranslationFieldPairDto>> GetCourseTranslationsAsync(
-        Guid? courseId,
-        string targetLocale,
-        CancellationToken ct = default)
-    {
-        var q = dbContext.Courses.AsNoTracking().Include(c => c.Modules).ThenInclude(m => m.Lessons).AsQueryable();
-        if (courseId.HasValue)
+    private const int EditorCourseLimit = 20;
+    private const int EditorLessonPreview = 12;
+
+    public Task<TranslationSource?> FindTranslationSourceAsync(string type, Guid id, CancellationToken ct) =>
+        type switch
         {
-            q = q.Where(c => c.Id == courseId.Value);
+            TranslationSource.Course => dbContext.Courses.AsNoTracking().Where(c => c.Id == id)
+                .Select(c => new TranslationSource(c.InstructionLocale, c.Title, c.Summary, c.Program)).SingleOrDefaultAsync(ct),
+            TranslationSource.Module => (from m in dbContext.Modules.AsNoTracking()
+                join c in dbContext.Courses on m.CourseId equals c.Id
+                where m.Id == id
+                select new TranslationSource(c.InstructionLocale, m.Title, m.Summary, null)).SingleOrDefaultAsync(ct),
+            TranslationSource.Lesson => (from l in dbContext.Lessons.AsNoTracking()
+                join m in dbContext.Modules on l.ModuleId equals m.Id
+                join c in dbContext.Courses on m.CourseId equals c.Id
+                where l.Id == id
+                select new TranslationSource(c.InstructionLocale, l.Title, l.Summary, null)).SingleOrDefaultAsync(ct),
+            _ => throw new ArgumentOutOfRangeException(nameof(type))
+        };
+
+    public async Task<IReadOnlyList<TranslationFieldPairDto>> GetCourseTranslationsAsync(
+        Guid? courseId, string targetLocale, CancellationToken ct = default)
+    {
+        var courses = await dbContext.Courses.AsNoTracking().Where(c => courseId == null || c.Id == courseId)
+            .OrderBy(c => c.Title).ThenBy(c => c.Id).Take(EditorCourseLimit)
+            .Select(c => new { c.Id, c.Title, c.Summary, c.InstructionLocale, c.Program }).ToListAsync(ct);
+        var courseIds = courses.Select(c => c.Id).ToArray();
+        var modules = await dbContext.Modules.AsNoTracking().Where(m => courseIds.Contains(m.CourseId))
+            .OrderBy(m => m.Position).ThenBy(m => m.Id)
+            .Select(m => new { m.Id, m.CourseId, m.Title, m.Summary }).ToListAsync(ct);
+        var lessons = await dbContext.Courses.AsNoTracking().Where(c => courseIds.Contains(c.Id))
+            .SelectMany(c => c.Modules.SelectMany(m => m.Lessons.Select(l => new
+                { l.Id, l.ModuleId, l.Title, l.Summary, l.Position, ModulePosition = m.Position }))
+                .OrderBy(l => l.ModulePosition).ThenBy(l => l.ModuleId).ThenBy(l => l.Position).ThenBy(l => l.Id)
+                .Take(courseId.HasValue ? int.MaxValue : EditorLessonPreview)).ToListAsync(ct);
+
+        var ids = courseIds.Concat(modules.Select(m => m.Id)).Concat(lessons.Select(l => l.Id)).ToArray();
+        var localized = await dbContext.LocalizedTexts.AsNoTracking()
+            .Where(t => t.Locale == targetLocale && ids.Contains(t.EntityId))
+            .Select(t => new { t.EntityType, t.EntityId, t.Field, t.Value }).ToListAsync(ct);
+        var map = localized.ToDictionary(t => (t.EntityType, t.EntityId, t.Field), t => t.Value);
+        var rows = new List<TranslationFieldPairDto>();
+        void Add(string type, Guid id, TranslationSource source)
+        {
+            void Field(string field) => rows.Add(source.Pair(type, id, field, targetLocale, map.GetValueOrDefault((type, id, field))));
+            Field(TranslationSource.TitleField);
+            Field(TranslationSource.SummaryField);
+            if (source.Program is not null) Field(TranslationSource.ProgramField);
         }
 
-        var courses = await q.OrderBy(c => c.Title).Take(20).ToListAsync(ct);
-        var localized = await dbContext.LocalizedTexts.AsNoTracking()
-            .Where(t => t.Locale == targetLocale)
-            .ToListAsync(ct);
-        var locMap = localized.ToDictionary(t => (t.EntityType, t.EntityId, t.Field), t => t.Value);
-
-        var rows = new List<TranslationFieldPairDto>();
+        var modulesByCourse = modules.ToLookup(m => m.CourseId);
+        var lessonsByModule = lessons.ToLookup(l => l.ModuleId);
         foreach (var c in courses)
         {
-            AddPair(rows, "Course", c.Id, "title", c.InstructionLocale, c.Title, targetLocale, locMap);
-            AddPair(rows, "Course", c.Id, "summary", c.InstructionLocale, c.Summary, targetLocale, locMap);
-            foreach (var l in c.Modules.OrderBy(m => m.Position).SelectMany(m => m.Lessons.OrderBy(x => x.Position)).Take(12))
+            Add(TranslationSource.Course, c.Id, new(c.InstructionLocale, c.Title, c.Summary, c.Program));
+            foreach (var m in modulesByCourse[c.Id])
             {
-                AddPair(rows, "Lesson", l.Id, "title", c.InstructionLocale, l.Title, targetLocale, locMap);
-                AddPair(rows, "Lesson", l.Id, "summary", c.InstructionLocale, l.Summary, targetLocale, locMap);
+                Add(TranslationSource.Module, m.Id, new(c.InstructionLocale, m.Title, m.Summary));
+                foreach (var l in lessonsByModule[m.Id].OrderBy(l => l.Position).ThenBy(l => l.Id))
+                    Add(TranslationSource.Lesson, l.Id, new(c.InstructionLocale, l.Title, l.Summary));
             }
         }
-
         return rows;
-    }
-
-    private static void AddPair(
-        List<TranslationFieldPairDto> rows,
-        string entityType,
-        Guid entityId,
-        string field,
-        string baseLocale,
-        string baseValue,
-        string targetLocale,
-        Dictionary<(string, Guid, string), string> locMap)
-    {
-        var translated = locMap.GetValueOrDefault((entityType, entityId, field)) ?? string.Empty;
-        var usingFallback = string.IsNullOrWhiteSpace(translated);
-        rows.Add(new TranslationFieldPairDto(
-            entityType,
-            entityId,
-            field,
-            baseLocale,
-            baseValue,
-            targetLocale,
-            translated,
-            usingFallback ? baseValue : translated,
-            usingFallback));
     }
 
     public Task<LocalizedText?> FindLocalizedTextAsync(string entityType, Guid entityId, string field, string locale, CancellationToken ct = default) =>
@@ -254,6 +263,6 @@ public sealed class EfTaxonomyRepository(ContentDbContext dbContext, HybridCache
     public async Task SaveChangesAsync(CancellationToken ct = default)
     {
         await dbContext.SaveChangesAsync(ct);
-        await cache.RemoveByTagAsync(ContentCacheKeys.CatalogTag, ct);
+        await cache.InvalidateAsync();
     }
 }

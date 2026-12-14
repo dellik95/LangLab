@@ -5,13 +5,12 @@ using LangLab.Content.Domain.Entities;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Hybrid;
 
 namespace LangLab.Content.Infrastructure.Repositories;
 
 public sealed class AdminContentRepository(
     ContentDbContext dbContext,
-    HybridCache cache) : IAdminContentRepository
+    CatalogCache cache) : IAdminContentRepository
 {
     public async Task<PagedCoursesResponse> SearchCoursesAsync(
         AdminCoursesQuery query,
@@ -57,11 +56,12 @@ public sealed class AdminContentRepository(
 
         var totalCount = await q.CountAsync(cancellationToken);
         var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)query.PageSize));
-        var skip = (query.Page - 1) * query.PageSize;
+        var skip = (int)Math.Min(int.MaxValue, ((long)query.Page - 1) * query.PageSize);
 
         var courses = await q
             .OrderByDescending(c => c.CreatedAtUtc)
             .ThenBy(c => c.Title)
+            .ThenBy(c => c.Id)
             .Skip(skip)
             .Take(query.PageSize)
             .ToListAsync(cancellationToken);
@@ -252,7 +252,7 @@ public sealed class AdminContentRepository(
         dbContext.SaveChangesAsync(cancellationToken);
 
     public ValueTask InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default) =>
-        cache.RemoveByTagAsync(ContentCacheKeys.CatalogTag, cancellationToken);
+        cache.InvalidateAsync();
 
     Task IAdminContentRepository.InvalidateCatalogCacheAsync(CancellationToken cancellationToken) =>
         InvalidateCatalogCacheAsync(cancellationToken).AsTask();
