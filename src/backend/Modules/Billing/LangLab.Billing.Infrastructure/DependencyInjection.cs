@@ -24,7 +24,7 @@ public static class DependencyInjection
         services.AddBillingApplication();
         services.AddSingleton<IInvoicePdfRenderer, InvoicePdfRenderer>();
         services.Configure<BillingOptions>(configuration.GetSection(BillingOptions.SectionName));
-        services.AddHttpClient("StripeApi");
+        services.AddHttpClient(StripePaymentGateway.ClientName);
 
         var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);
         services.AddDbContext<BillingDbContext>((sp, options) =>

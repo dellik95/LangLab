@@ -1,3 +1,4 @@
+using LangLab.Billing.Application.Webhooks;
 using LangLab.Billing.Domain.Constants;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
@@ -12,39 +13,53 @@ public sealed class StripePaymentGateway(
     IHttpClientFactory httpClientFactory,
     IOptions<BillingOptions> options) : IPaymentGateway
 {
+    internal const string ClientName = "StripeApi";
+    private const string SubscriptionPrefix = "sub_";
+    private const string ApiRoot = "https://api.stripe.com/v1";
+    private const string SubscriptionsEndpoint = ApiRoot + "/subscriptions";
+    private const string CheckoutEndpoint = ApiRoot + "/checkout/sessions";
+    private const string PortalEndpoint = ApiRoot + "/billing_portal/sessions";
+    private const string SessionUrlField = "url";
+    private const string AuthorizationScheme = "Bearer";
+
     private readonly StripeGatewayOptions _stripe = options.Value.Stripe;
 
     public string ProviderName => BillingProviders.Stripe;
     public bool IsDevMode => false;
 
+    private HttpClient CreateAuthorizedClient()
+    {
+        var client = httpClientFactory.CreateClient(ClientName);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(AuthorizationScheme, _stripe.SecretKey);
+        return client;
+    }
+
     public async Task<bool> ConfirmDeletionCancellationAsync(string subscriptionId, string customerId, CancellationToken ct)
     {
-        if (!subscriptionId.StartsWith("sub_", StringComparison.Ordinal) || string.IsNullOrWhiteSpace(customerId))
+        if (!subscriptionId.StartsWith(SubscriptionPrefix, StringComparison.Ordinal) || string.IsNullOrWhiteSpace(customerId))
             return false;
 
-        using var client = httpClientFactory.CreateClient("StripeApi");
-        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", _stripe.SecretKey);
-        var url = $"https://api.stripe.com/v1/subscriptions/{Uri.EscapeDataString(subscriptionId)}";
+        using var client = CreateAuthorizedClient();
+        var url = $"{SubscriptionsEndpoint}/{Uri.EscapeDataString(subscriptionId)}";
         bool Matches(JsonElement obj) =>
-            obj.GetProperty("id").GetString() == subscriptionId && obj.GetProperty("customer").GetString() == customerId;
+            obj.GetProperty(WebhookFields.Id).GetString() == subscriptionId && obj.GetProperty(WebhookFields.Customer).GetString() == customerId;
         using var current = await client.GetAsync(url, ct);
         if (!current.IsSuccessStatusCode) return false;
         using var state = JsonDocument.Parse(await current.Content.ReadAsStringAsync(ct));
         if (!Matches(state.RootElement)) return false;
-        if (state.RootElement.GetProperty("status").GetString() == "canceled") return true;
+        if (state.RootElement.GetProperty(WebhookFields.Status).GetString() == ProviderSubscriptionStates.Canceled) return true;
 
         using var response = await client.DeleteAsync(url, ct);
         if (!response.IsSuccessStatusCode) return false;
         using var confirmation = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
-        return Matches(confirmation.RootElement) && confirmation.RootElement.GetProperty("status").GetString() == "canceled";
+        return Matches(confirmation.RootElement) && confirmation.RootElement.GetProperty(WebhookFields.Status).GetString() == ProviderSubscriptionStates.Canceled;
     }
 
     public async Task<PaymentGatewayCheckoutResult> CreateCheckoutSessionAsync(
         PaymentGatewayCheckoutRequest request,
         CancellationToken cancellationToken = default)
     {
-        using var client = httpClientFactory.CreateClient("StripeApi");
-        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", _stripe.SecretKey);
+        using var client = CreateAuthorizedClient();
 
         var billingAddressCollection = string.Equals(_stripe.BillingAddressCollection, "required", StringComparison.OrdinalIgnoreCase)
             ? "required"
@@ -130,7 +145,7 @@ public sealed class StripePaymentGateway(
         }
 
         using var response = await client.PostAsync(
-            "https://api.stripe.com/v1/checkout/sessions",
+            CheckoutEndpoint,
             new FormUrlEncodedContent(form),
             cancellationToken);
 
@@ -138,8 +153,8 @@ public sealed class StripePaymentGateway(
         EnsureStripeSuccess(response, body, "checkout session");
 
         using var doc = JsonDocument.Parse(body);
-        var id = doc.RootElement.GetProperty("id").GetString()!;
-        var url = doc.RootElement.GetProperty("url").GetString()!;
+        var id = doc.RootElement.GetProperty(WebhookFields.Id).GetString()!;
+        var url = doc.RootElement.GetProperty(SessionUrlField).GetString()!;
 
         return new PaymentGatewayCheckoutResult(ProviderName, id, url, IsDevMode: false);
     }
@@ -149,8 +164,7 @@ public sealed class StripePaymentGateway(
         string returnUrl,
         CancellationToken cancellationToken = default)
     {
-        using var client = httpClientFactory.CreateClient("StripeApi");
-        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", _stripe.SecretKey);
+        using var client = CreateAuthorizedClient();
 
         var form = new Dictionary<string, string>
         {
@@ -159,14 +173,14 @@ public sealed class StripePaymentGateway(
         };
 
         using var response = await client.PostAsync(
-            "https://api.stripe.com/v1/billing_portal/sessions",
+            PortalEndpoint,
             new FormUrlEncodedContent(form),
             cancellationToken);
         var body = await response.Content.ReadAsStringAsync(cancellationToken);
         EnsureStripeSuccess(response, body, "billing portal session");
 
         using var doc = JsonDocument.Parse(body);
-        return doc.RootElement.GetProperty("url").GetString() ?? returnUrl;
+        return doc.RootElement.GetProperty(SessionUrlField).GetString() ?? returnUrl;
     }
 
     private static void EnsureStripeSuccess(HttpResponseMessage response, string body, string operation)

@@ -10,17 +10,17 @@ internal static class WebhookEventTypes
     internal const string CustomerSubscriptionDeleted = "customer.subscription.deleted";
 }
 
-internal static class ProviderSubscriptionStates
+public static class ProviderSubscriptionStates
 {
-    internal const string Active = "active";
-    internal const string Canceled = "canceled";
-    internal const string Unpaid = "unpaid";
-    internal const string PastDue = "past_due";
+    public const string Active = "active";
+    public const string Canceled = "canceled";
+    public const string Unpaid = "unpaid";
+    public const string PastDue = "past_due";
 }
 
-internal static class WebhookFields
+public static class WebhookFields
 {
-    internal const string Id = "id";
+    public const string Id = "id";
     internal const string Data = "data";
     internal const string Object = "object";
     internal const string Type = "type";
@@ -31,7 +31,7 @@ internal static class WebhookFields
     internal const string Invoice = "invoice";
     internal const string Currency = "currency";
     internal const string Subscription = "subscription";
-    internal const string Customer = "customer";
+    public const string Customer = "customer";
     internal const string CustomerDetails = "customer_details";
     internal const string Country = "country";
     internal const string Address = "address";
@@ -39,7 +39,7 @@ internal static class WebhookFields
     internal const string Value = "value";
     internal const string Name = "name";
     internal const string Email = "email";
-    internal const string Status = "status";
+    public const string Status = "status";
     internal const string CurrentPeriodStart = "current_period_start";
     internal const string CurrentPeriodEnd = "current_period_end";
     internal const string CancelAtPeriodEnd = "cancel_at_period_end";

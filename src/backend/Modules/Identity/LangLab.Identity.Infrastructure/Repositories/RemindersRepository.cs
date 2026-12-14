@@ -110,12 +110,12 @@ public sealed class RemindersRepository(IdentityDbContext dbContext) : IReminder
 
     public async Task EnqueueStudyReminderAsync(Guid userId, DateOnly localDate, DateTimeOffset now, CancellationToken ct)
     {
-        var date = localDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        var date = ReminderDelivery.DateKey(localDate);
         var key = $"study:{userId:N}:{date}";
         var id = HashingHelpers.StableId(key);
         if (await dbContext.OutboxMessages.AnyAsync(m => m.Id == id, ct) ||
             await dbContext.ReminderDeliveries.AnyAsync(d => d.UserId == userId &&
-                d.ReminderType == "DailyStudy" && d.LocalDate == date, ct)) return;
+                d.ReminderType == ReminderDelivery.DailyStudy && d.LocalDate == date, ct)) return;
         var message = new OutboxMessage
         {
             Id = id,
