@@ -47,6 +47,7 @@ public sealed class ExerciseRepository(ContentDbContext dbContext) : IExerciseRe
                 .AsNoTracking()
                 .Where(le => le.LessonId == lessonId.Value)
                 .OrderBy(le => le.Position)
+                .ThenBy(le => le.ExerciseId)
                 .Select(le => le.ExerciseId)
                 .ToListAsync(cancellationToken);
 
@@ -185,19 +186,11 @@ public sealed class ExerciseRepository(ContentDbContext dbContext) : IExerciseRe
         IReadOnlyList<Guid> exerciseIds,
         CancellationToken cancellationToken = default)
     {
-        var existing = await dbContext.LessonExercises
-            .Where(le => le.LessonId == lessonId)
-            .ToListAsync(cancellationToken);
-
-        if (existing.Count > 0)
-        {
-            dbContext.LessonExercises.RemoveRange(existing);
-        }
-
-        for (var i = 0; i < exerciseIds.Count; i++)
-        {
-            dbContext.LessonExercises.Add(LessonExercise.Create(lessonId, exerciseIds[i], i + 1));
-        }
+        await dbContext.LessonExercises.Where(link => link.LessonId == lessonId).LoadAsync(cancellationToken);
+        var existing = dbContext.LessonExercises.Local.Where(link => link.LessonId == lessonId).ToArray();
+        dbContext.LessonExercises.RemoveRange(existing);
+        dbContext.LessonExercises.AddRange(exerciseIds.Distinct()
+            .Select((exerciseId, index) => LessonExercise.Create(lessonId, exerciseId, index + 1)));
     }
 
     public async Task AddLessonLinksAsync(
@@ -205,20 +198,44 @@ public sealed class ExerciseRepository(ContentDbContext dbContext) : IExerciseRe
         IReadOnlyList<Guid> lessonIds,
         CancellationToken cancellationToken = default)
     {
-        foreach (var lessonId in lessonIds.Distinct())
-        {
-            var alreadyLinked = await dbContext.LessonExercises
-                .AnyAsync(le => le.LessonId == lessonId && le.ExerciseId == exerciseId, cancellationToken);
-            if (!alreadyLinked)
+        var requested = lessonIds.Distinct().ToArray();
+        if (requested.Length == 0) return;
+
+        var local = dbContext.ChangeTracker.Entries<LessonExercise>()
+            .Where(e => e.State is EntityState.Added or EntityState.Deleted or EntityState.Modified)
+            .ToArray();
+        var replaced = local.Where(e => e.State != EntityState.Added).Select(e => e.Entity.Id).ToArray();
+        var links = dbContext.LessonExercises.AsNoTracking().Where(link => requested.Contains(link.LessonId));
+        if (replaced.Length > 0) links = links.Where(link => !replaced.Contains(link.Id));
+
+        var positions = await links.GroupBy(link => link.LessonId)
+            .Select(group => new
             {
-                var maxPos = await dbContext.LessonExercises
-                    .Where(le => le.LessonId == lessonId)
-                    .Select(le => (int?)le.Position)
-                    .MaxAsync(cancellationToken) ?? 0;
-                dbContext.LessonExercises.Add(LessonExercise.Create(lessonId, exerciseId, maxPos + 1));
-            }
+                LessonId = group.Key,
+                LastPosition = group.Max(link => link.Position),
+                Linked = group.Any(link => link.ExerciseId == exerciseId)
+            })
+            .ToDictionaryAsync(row => row.LessonId, row => new LinkState(row.LastPosition, row.Linked), cancellationToken);
+
+        // A preceding replacement or append in this unit of work is invisible to the SQL aggregate.
+        foreach (var change in local)
+        {
+            if (change.State == EntityState.Deleted) continue;
+            var link = change.Entity;
+            var state = positions.GetValueOrDefault(link.LessonId);
+            positions[link.LessonId] = new LinkState(Math.Max(state.LastPosition, link.Position),
+                state.Linked || link.ExerciseId == exerciseId);
+        }
+
+        foreach (var lessonId in requested)
+        {
+            var state = positions.GetValueOrDefault(lessonId);
+            if (!state.Linked)
+                dbContext.LessonExercises.Add(LessonExercise.Create(lessonId, exerciseId, checked(state.LastPosition + 1)));
         }
     }
+
+    private readonly record struct LinkState(int LastPosition, bool Linked);
 
     public Task<ExerciseSession?> FindSessionByIdWithDetailsAsync(
         Guid sessionId,
