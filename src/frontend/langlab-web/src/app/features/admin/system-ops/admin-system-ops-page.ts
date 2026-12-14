@@ -3,12 +3,7 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  FeatureFlagDto,
-  M4Wave12ApiService,
-  SystemJobRunDto,
-  SystemSettingDto,
-} from '../../../core/m4/m4-wave12-api.service';
+import { SystemOperationsApiService, FeatureFlagDto, SystemJobRunDto, SystemSettingDto } from '../../../core/admin/system-operations-api.service';
 import {
   UiAlert,
   UiBadge,
@@ -270,7 +265,7 @@ import {
   `,
 })
 export class AdminSystemOpsPage {
-  private readonly api = inject(M4Wave12ApiService);
+  private readonly systemOperationsApi = inject(SystemOperationsApiService);
 
   protected readonly activeTab = signal('health');
   protected readonly auditTraceFilter = signal('');
@@ -287,14 +282,14 @@ export class AdminSystemOpsPage {
     { id: 'storage', label: 'Сховище', iconName: 'folder' },
   ];
 
-  private readonly healthResource = resource({ loader: () => firstValueFrom(this.api.getSystemHealth()) });
-  private readonly storageResource = resource({ loader: () => firstValueFrom(this.api.getSystemStorage()) });
-  private readonly jobsResource = resource({ loader: () => firstValueFrom(this.api.listSystemJobs(30)) });
-  private readonly flagsResource = resource({ loader: () => firstValueFrom(this.api.listFeatureFlags()) });
-  private readonly settingsResource = resource({ loader: () => firstValueFrom(this.api.listSystemSettings()) });
+  private readonly healthResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.getSystemHealth()) });
+  private readonly storageResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.getSystemStorage()) });
+  private readonly jobsResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.listSystemJobs(30)) });
+  private readonly flagsResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.listFeatureFlags()) });
+  private readonly settingsResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.listSystemSettings()) });
   private readonly auditResource = resource({
     params: () => this.auditTraceFilter(),
-    loader: ({ params }) => firstValueFrom(this.api.listSystemAudit(params, 50)),
+    loader: ({ params }) => firstValueFrom(this.systemOperationsApi.listSystemAudit(params, 50)),
   });
 
   protected readonly health = computed(() => this.healthResource.value() ?? null);
@@ -325,7 +320,7 @@ export class AdminSystemOpsPage {
     this.busy.set(true);
     this.feedback.set(null);
     try {
-      const updated = await firstValueFrom(this.api.updateFeatureFlag(flag.key, enabled, flag.version));
+      const updated = await firstValueFrom(this.systemOperationsApi.updateFeatureFlag(flag.key, enabled, flag.version));
       this.flagsResource.reload();
       this.storageResource.reload();
       this.feedbackTone.set('success');
@@ -342,7 +337,7 @@ export class AdminSystemOpsPage {
     this.feedback.set(null);
     try {
       const val = this.settingDraftValue(setting);
-      const updated = await firstValueFrom(this.api.updateSystemSetting(setting.key, val, setting.version));
+      const updated = await firstValueFrom(this.systemOperationsApi.updateSystemSetting(setting.key, val, setting.version));
       this.settingsResource.reload();
       this.storageResource.reload();
       this.feedbackTone.set('success');
@@ -358,7 +353,7 @@ export class AdminSystemOpsPage {
     this.busy.set(true);
     this.feedback.set(null);
     try {
-      const res = await firstValueFrom(this.api.retrySystemJob(job.id));
+      const res = await firstValueFrom(this.systemOperationsApi.retrySystemJob(job.id));
       this.jobsResource.reload();
       this.feedbackTone.set('success');
       this.feedback.set(

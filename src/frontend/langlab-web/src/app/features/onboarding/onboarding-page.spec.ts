@@ -3,10 +3,7 @@ import { provideRouter, Router } from '@angular/router';
 import { firstValueFrom, of } from 'rxjs';
 import { PlacementEvaluationResultDto } from '../../core/ai/ai.models';
 import { I18nStore } from '../../core/i18n/i18n.store';
-import {
-  PlacementAttemptDto,
-  Wave5LearningApiService,
-} from '../../core/learning/wave5-learning-api.service';
+import { PlacementApiService, PlacementAttemptDto } from '../../core/learning/placement-api.service';
 import { ProfileApiService, UserProfileDto } from '../../core/profile/profile-api.service';
 import { SessionStore } from '../../core/session/session.store';
 import { OnboardingPage } from './onboarding-page';
@@ -97,7 +94,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
       providers: [
         provideRouter([]),
         { provide: ProfileApiService, useValue: profileApiMock },
-        { provide: Wave5LearningApiService, useValue: learningApiMock },
+        { provide: PlacementApiService, useValue: learningApiMock },
       ],
     });
 
