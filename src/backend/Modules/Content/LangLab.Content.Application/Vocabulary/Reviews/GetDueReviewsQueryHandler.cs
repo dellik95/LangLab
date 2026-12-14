@@ -51,7 +51,8 @@ public sealed class GetDueReviewsQueryHandler(
                     fsrsState.Repetitions,
                     fsrsState.Lapses,
                     fsrsState.DueAtUtc,
-                    new SrsIntervalPreviewDto(preview.AgainMinutes, preview.HardDays, preview.GoodDays, preview.EasyDays));
+                    new SrsIntervalPreviewDto(preview.AgainMinutes, preview.HardDays, preview.GoodDays, preview.EasyDays),
+                    w.ReviewState?.Version ?? 0);
             })
             .ToArray();
 

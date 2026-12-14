@@ -18,6 +18,7 @@ public sealed class LessonProgress : Entity<Guid>
     public string? LastSectionId { get; private set; }
     public int ActiveDurationSec { get; private set; }
     public int Version { get; private set; } = 1;
+    public Guid TrainerGeneration { get; private set; }
     public string StateJson { get; private set; } = "{}";
     public DateTimeOffset? LastActionAtUtc { get; private set; }
     public DateTimeOffset UpdatedAtUtc { get; private set; }
@@ -93,7 +94,11 @@ public sealed class LessonProgress : Entity<Guid>
         return !wasCompleted && completed;
     }
 
-    public void RecordActionTime(DateTimeOffset timestamp) => LastActionAtUtc = timestamp.ToUniversalTime();
+    public void RecordActionTime(DateTimeOffset timestamp, bool reset = false, string? eventId = null)
+    {
+        LastActionAtUtc = timestamp.ToUniversalTime();
+        if (reset) TrainerGeneration = Guid.TryParse(eventId, out var id) && id != Guid.Empty ? id : Guid.CreateVersion7();
+    }
 
     private static string? NormalizeSection(string? section)
     {

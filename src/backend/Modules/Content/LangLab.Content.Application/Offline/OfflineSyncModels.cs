@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using LangLab.Content.Domain.Offline;
 
 namespace LangLab.Content.Application.Offline;
@@ -29,7 +30,8 @@ public sealed record OfflineCourseManifestDto(
     string? CoverUrl = null,
     string InstructionLocale = "uk",
     string LevelScale = "CEFR",
-    string? Program = null);
+    string? Program = null,
+    IReadOnlyDictionary<Guid, Guid>? TrainerGenerations = null);
 public sealed record OfflineSyncActionItem(
     string ClientEventId,
     Guid LessonId,
@@ -41,7 +43,8 @@ public sealed record OfflineSyncActionItem(
     DateTimeOffset OccurredAtUtc,
     string? StateJson = null,
     string? LastSectionId = null,
-    bool ResetTrainer = false);
+    bool ResetTrainer = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Guid? ExpectedGeneration = null);
 public sealed record OfflineSyncBatchRequest(
     IReadOnlyList<OfflineSyncActionItem> Actions);
 public sealed record OfflineSyncItemResultDto(

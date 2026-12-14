@@ -50,6 +50,7 @@ public sealed class GetCourseManifestQueryHandler(
             source.CoverUrl,
             source.InstructionLocale,
             source.LevelScale,
-            source.Program);
+            source.Program,
+            await repository.LoadTrainerGenerationsAsync(userId, source.PublishedLessons.Select(x => x.LessonId).ToArray(), ct));
     }
 }

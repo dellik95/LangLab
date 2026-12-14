@@ -43,6 +43,7 @@ const DRAG_THRESHOLD_PX = 5;
   templateUrl: './vocabulary-flashcards-tab.html',
 })
 export class VocabularyFlashcardsTab {
+  private pendingRating?: { cardId: string; version?: number; rating: SrsRatingValue; requestId: string };
   private readonly document = inject(DOCUMENT);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly progressStore = inject(StudentProgressStore);
@@ -138,10 +139,14 @@ export class VocabularyFlashcardsTab {
     if (!card || this.ratingBusy()) return;
 
     this.ratingBusy.set(true);
-    const reqId = `rev-${card.userWordId}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const pending = this.pendingRating;
+    if (!pending || pending.cardId !== card.userWordId || pending.version !== card.version || pending.rating !== rating) {
+      this.pendingRating = { cardId: card.userWordId, version: card.version, rating, requestId: crypto.randomUUID() };
+    }
 
     try {
-      await firstValueFrom(this.vocabApi.rateCard(card.userWordId, reqId, rating));
+      await firstValueFrom(this.vocabApi.rateCard(card.userWordId, this.pendingRating!.requestId, rating, card.version));
+      this.pendingRating = undefined;
       this.reviewedInSession.update((n) => n + 1);
 
       const nextIndex = this.cardIndex() + 1;

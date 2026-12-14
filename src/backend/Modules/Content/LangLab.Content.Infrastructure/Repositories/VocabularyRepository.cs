@@ -9,6 +9,8 @@ using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.Data.SqlClient;
 
 namespace LangLab.Content.Infrastructure.Repositories;
 
@@ -239,6 +241,21 @@ public sealed class VocabularyRepository(ContentDbContext dbContext) : IVocabula
     {
         dbContext.WordReviewEvents.Add(reviewEvent);
         return Task.CompletedTask;
+    }
+
+    public async Task<bool> TrySaveReviewAsync(CancellationToken ct)
+    {
+        try
+        {
+            await dbContext.SaveChangesAsync(ct);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException) { }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number)
+            && ex.Entries.Any(e => e.Entity is WordReviewEvent or UserWordReviewState or UserMistake)) { }
+
+        dbContext.ChangeTracker.Clear();
+        return false;
     }
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>

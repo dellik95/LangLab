@@ -30,6 +30,9 @@ public sealed class UserWord : Entity<Guid>, ILanguageScoped
 
     public UserWordReviewState? ReviewState { get; private set; }
 
+    public UserWordReviewState EnsureReviewState(DateTimeOffset nowUtc) =>
+        ReviewState ??= UserWordReviewState.CreateInitial(Id, nowUtc);
+
     public static Outcome<UserWord> Create(
         Guid userId,
         LanguageCode targetLanguage,

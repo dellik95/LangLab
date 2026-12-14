@@ -22,6 +22,9 @@ public sealed class OfflineProgressSyncTests
         public string? LastStateJson { get; private set; }
         public string? LastSectionId { get; private set; }
 
+        public Task<IReadOnlyDictionary<Guid, Guid>> LoadTrainerGenerationsAsync(Guid userId, Guid[] lessonIds, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyDictionary<Guid, Guid>>(new Dictionary<Guid, Guid>());
+
         public Task<OfflineCourseSourceData?> LoadCourseForManifestAsync(Guid courseId, CancellationToken ct) =>
             Task.FromResult(Courses.GetValueOrDefault(courseId));
 

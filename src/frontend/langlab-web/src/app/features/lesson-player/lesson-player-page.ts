@@ -5,7 +5,9 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom, map } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { OfflineStorageService } from '../../core/offline/offline-storage.service';
+import { INITIAL_TRAINER_GENERATION, OfflineStorageService } from '../../core/offline/offline-storage.service';
+import { normalizeHttpError } from '../../core/api/api-error.model';
+import { HttpStatus } from '../../core/constants/app.constants';
 import { ProgressApiService } from '../../core/progress/progress-api.service';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
@@ -118,6 +120,8 @@ export class LessonPlayerPage {
   private readonly destroyRef = inject(DestroyRef);
 
   private progressSave: Promise<void> = Promise.resolve();
+  private readonly generations = new Map<string, string>();
+  private lastProgressTime = 0;
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
   private positionSyncTimer: ReturnType<typeof setTimeout> | null = null;
   private activityTimer: ReturnType<typeof setInterval> | null = null;
@@ -459,9 +463,18 @@ export class LessonPlayerPage {
     }
 
     const userId = this.sessionStore.user()?.id;
+    const generationKey = `${userId}:${currentLessonId}`;
+    const initialGeneration = this.lesson()?.progress?.trainerGeneration ?? INITIAL_TRAINER_GENERATION;
     const persist = async () => {
       if (userId !== this.sessionStore.user()?.id) return;
+      const eventId = crypto.randomUUID();
+      this.lastProgressTime = Math.max(Date.now(), this.lastProgressTime + 1);
+      const offline = !this.offlineStorage.isOnline() || this.sessionStore.isOfflineSession();
       const payload = {
+        eventId,
+        expectedGeneration: this.generations.get(generationKey) ?? initialGeneration,
+        occurredAtUtc: new Date(this.lastProgressTime).toISOString(),
+        activeDurationSec: offline ? this.bufferedActiveSec : 0,
         progressPercent: event.progressPercent,
         isCompleted: event.isCompleted,
         stateJson: event.stateJson,
@@ -470,21 +483,37 @@ export class LessonPlayerPage {
       };
       const persistOffline = async () => {
         if (!userId || !this.sessionStore.hasOfflineAccess()) return;
-        const activeSec = this.bufferedActiveSec;
-        this.bufferedActiveSec = 0;
-        await this.offlineStorage.saveLocalLessonProgress(userId, currentLessonId, payload, activeSec);
+        await this.offlineStorage.saveLocalLessonProgress(userId, currentLessonId, payload);
+        this.bufferedActiveSec = Math.max(0, this.bufferedActiveSec - payload.activeDurationSec);
+        if (event.resetTrainer) this.generations.set(generationKey, eventId);
       };
 
       this.savingProgress.set(true);
       try {
-        if (!this.offlineStorage.isOnline() || this.sessionStore.isOfflineSession()) {
+        if (offline) {
           await persistOffline();
           return;
         }
 
         try {
-          await firstValueFrom(this.api.saveLessonProgress(currentLessonId, payload));
-        } catch {
+          const saved = await firstValueFrom(this.api.saveLessonProgress(currentLessonId, payload));
+          if (saved.trainerGeneration) this.generations.set(generationKey, saved.trainerGeneration);
+        } catch (error) {
+          const { status } = normalizeHttpError(error);
+          if (status === HttpStatus.Conflict) {
+            this.generations.delete(generationKey);
+            if (currentLessonId === this.lessonId()) {
+              this.livePercentOverride.set(null);
+              this.liveStateOverride.set(null);
+              this.completionOverrides.update(values => {
+                const next = new Map(values);
+                next.delete(currentLessonId);
+                return next;
+              });
+              this.lessonResource.reload();
+            }
+            return;
+          }
           await persistOffline();
           return;
         }
@@ -503,7 +532,7 @@ export class LessonPlayerPage {
       // A late save from the previous round must not overwrite the new attempt.
       this.progressSave = this.progressSave.then(persist, persist);
     };
-    if (event.isCompleted || event.lastSectionId === 'handbook-games') {
+    if (event.isCompleted || event.resetTrainer || event.lastSectionId === 'handbook-games') {
       enqueue();
     } else {
       this.saveTimer = setTimeout(enqueue, PROGRESS_DEBOUNCE_MS);

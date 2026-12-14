@@ -9,5 +9,5 @@ public interface IVocabularyReviewRepository
     Task<UserWord?> FindUserWordByIdAsync(Guid userWordId, CancellationToken cancellationToken = default);
     Task<WordReviewEvent?> FindReviewEventByRequestIdAsync(Guid userId, string requestId, CancellationToken cancellationToken = default);
     Task AddReviewEventAsync(WordReviewEvent reviewEvent, CancellationToken cancellationToken = default);
-    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+    Task<bool> TrySaveReviewAsync(CancellationToken ct);
 }

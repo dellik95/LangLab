@@ -14,6 +14,7 @@ internal sealed class UserWordReviewStateConfiguration : IEntityTypeConfiguratio
     {
         entity.ToTable(TableName);
         entity.HasKey(x => x.UserWordId);
+        entity.Property(x => x.Version).IsConcurrencyToken();
         entity.Property(x => x.AlgorithmVersion).HasMaxLength(VocabularyLimits.AlgorithmVersionMaxLength).IsRequired();
         entity.Property(x => x.State).HasConversion<string>().HasMaxLength(StateMaxLength).IsRequired();
         entity.HasIndex(x => x.DueAtUtc);
