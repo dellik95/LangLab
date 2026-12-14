@@ -18,14 +18,14 @@ public interface ITeamRepository
     Task AddAssignmentAsync(TeamCourseAssignment assignment, CancellationToken ct);
     Task<IReadOnlyList<TeamCourseAssignment>> ListAssignmentsAsync(Guid teamId, CancellationToken ct);
     Task<IReadOnlyDictionary<Guid, CourseBasicInfo>> GetCoursesInfoAsync(IReadOnlyCollection<Guid> courseIds, CancellationToken ct);
-    Task<bool> CourseExistsAsync(Guid courseId, CancellationToken ct);
+    Task<bool> CourseExistsAsync(Guid courseId, Guid teamId, CancellationToken ct);
     Task<IReadOnlyDictionary<Guid, MemberActivitySlice>> ComputeMembershipBoundedActivityAsync(
         IReadOnlyList<TeamMember> members,
         string targetLanguage,
         DateTimeOffset nowUtc,
         CancellationToken ct);
     Task<IReadOnlyDictionary<Guid, int>> CountCourseCompletionsByMembersAsync(
-        IReadOnlyCollection<Guid> courseIds,
+        IReadOnlyList<TeamCourseAssignment> assignments,
         IReadOnlyList<TeamMember> members,
         DateTimeOffset nowUtc,
         CancellationToken ct);

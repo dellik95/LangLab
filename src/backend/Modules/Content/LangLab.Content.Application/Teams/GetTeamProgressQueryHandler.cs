@@ -30,7 +30,7 @@ public sealed class GetTeamProgressQueryHandler(
         var assignments = await repository.ListAssignmentsAsync(teamId, ct);
         var courseIds = assignments.Select(a => a.CourseId).Distinct().ToList();
         var courseMap = await repository.GetCoursesInfoAsync(courseIds, ct);
-        var completionMap = await repository.CountCourseCompletionsByMembersAsync(courseIds, members, now, ct);
+        var completionMap = await repository.CountCourseCompletionsByMembersAsync(assignments, members, now, ct);
 
         var memberDtos = members
             .Select(m =>

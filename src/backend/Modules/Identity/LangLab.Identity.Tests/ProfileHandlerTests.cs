@@ -79,7 +79,10 @@ public sealed class ProfileHandlerTests
 
         var repo = new ProfileRepository(db);
         var updateProfileCommand = new UpdateProfileCommandHandler(repo, new MultiLanguageRegistry(), new FixedClock(FixedNow));
-        var getProfileQuery = new GetOrCreateProfileCommandHandler(repo);
+        var getProfileQuery = new GetProfileQueryHandler(repo, new MultiLanguageRegistry());
+        Assert.IsType<DomainFailure>((await getProfileQuery.HandleAsync(user.Id, "unknown!")).Value);
+        Assert.IsType<UserProfileDto>((await getProfileQuery.HandleAsync(user.Id, " ES ")).Value);
+        Assert.Empty(await db.Set<UserLanguageProfile>().AsNoTracking().ToListAsync());
 
         var esUpdated = Assert.IsType<UserProfileDto>((await updateProfileCommand.HandleAsync(
             user.Id,

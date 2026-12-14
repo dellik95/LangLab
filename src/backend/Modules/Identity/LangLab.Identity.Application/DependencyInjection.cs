@@ -39,7 +39,7 @@ public static class DependencyInjection
         services.AddScoped<GetRolesOverviewQueryHandler>();
         services.AddScoped<GrantScopedRoleCommandHandler>();
         services.AddScoped<RevokeScopedRoleCommandHandler>();
-        services.AddScoped<GetOrCreateProfileCommandHandler>();
+        services.AddScoped<GetProfileQueryHandler>();
         services.AddScoped<UpdateProfileCommandHandler>();
         services.AddScoped<UpdateUiLocaleCommandHandler>();
         services.AddScoped<GetOrCreatePreferenceCommandHandler>();

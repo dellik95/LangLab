@@ -194,10 +194,14 @@ public sealed class AdminContentRepository(
         return Task.CompletedTask;
     }
 
-    public Task RemoveLessonAsync(Lesson lesson, CancellationToken cancellationToken = default)
+    public async Task RemoveLessonAsync(Lesson lesson, CancellationToken cancellationToken = default)
     {
-        dbContext.Lessons.Remove(lesson);
-        return Task.CompletedTask;
+        if (lesson.Status != LangLab.Content.Domain.Enums.PublicationStatus.Draft
+            || lesson.PublishedRevisionId.HasValue
+            || await dbContext.LessonProgresses.AnyAsync(p => p.LessonId == lesson.Id, cancellationToken))
+            lesson.Archive();
+        else
+            dbContext.Lessons.Remove(lesson);
     }
 
     public async Task<AdminLessonPreviewDto?> FindLessonPreviewAsync(
