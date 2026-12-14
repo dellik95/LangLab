@@ -38,6 +38,25 @@ public sealed class RedisIdentityCache : IAsyncDisposable
         connection = ConnectionMultiplexer.ConnectAsync(options);
     }
 
+    public bool IsConfigured => connection is not null;
+
+    public async Task<bool> PingAsync(CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        if (connection is null) return false;
+        try
+        {
+            var database = (await connection.WaitAsync(ct)).GetDatabase();
+            await database.PingAsync().WaitAsync(ct);
+            return true;
+        }
+        catch (RedisException ex)
+        {
+            RecordFailure(ex, "ping");
+            return false;
+        }
+    }
+
     internal async Task<string?> SnapshotKeyAsync(string scope, Guid userId, CancellationToken ct)
     {
         if (connection is null) return null;

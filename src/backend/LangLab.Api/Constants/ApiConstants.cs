@@ -44,6 +44,10 @@ public static class HealthStatusValues
     public const string Healthy = "Healthy";
     public const string Degraded = "Degraded";
     public const string Unhealthy = "Unhealthy";
+    public const string Unavailable = "Unavailable";
+    public const string Disabled = "Disabled";
+    public const string Unconfigured = "Unconfigured";
+    public const string Configured = "Configured";
     public const string DatabaseCheckName = "sqlserver";
     public const string ReadyTag = "ready";
 }

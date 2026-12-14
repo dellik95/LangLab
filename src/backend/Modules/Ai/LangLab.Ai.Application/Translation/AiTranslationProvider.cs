@@ -11,7 +11,7 @@ namespace LangLab.Ai.Application.Translation;
 
 public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlementChecker entitlements) : ITranslationProvider
 {
-    public string Name => "AI";
+    public string Name => TranslationProviderNames.Ai;
 
     public async Task<IReadOnlyList<Outcome<AgentRunResult<TranslationAgentOutput>>>> GenerateBatchAsync(
         Guid userId, IReadOnlyList<TranslateTextRequest> inputs, string traceId, TranslationProviderSettings settings, CancellationToken ct)

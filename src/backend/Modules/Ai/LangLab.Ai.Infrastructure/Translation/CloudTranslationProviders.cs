@@ -1,3 +1,4 @@
+using LangLab.Ai.Infrastructure.Options;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Ai.Domain.Constants;
 using System.Diagnostics;
@@ -108,11 +109,11 @@ public abstract class CloudTranslationProvider(IHttpClientFactory clients, AiDbC
 public sealed class AzureTranslationProvider(IHttpClientFactory clients, AiDbContext db, IClock clock, IConfiguration config)
     : CloudTranslationProvider(clients, db, clock)
 {
-    public override string Name => "Azure";
+    public override string Name => TranslationProviderNames.Azure;
 
     protected override Task<HttpRequestMessage?> RequestAsync(IReadOnlyList<TranslateTextRequest> inputs, TranslationProviderSettings settings, CancellationToken ct)
     {
-        var key = config["Translation:Azure:Key"];
+        var key = config[AiProviderRegistration.AzureTranslationKey];
         if (string.IsNullOrWhiteSpace(key)) return Task.FromResult<HttpRequestMessage?>(null);
         var region = string.IsNullOrEmpty(settings.Region) ? config["Translation:Azure:Region"] : settings.Region;
         var endpoint = TranslationEndpoints.Resolve(Name, settings.Endpoint);
@@ -150,10 +151,10 @@ public sealed class GoogleTranslationToken(IConfiguration config) : ITokenAccess
 public sealed class GoogleTranslationProvider(IHttpClientFactory clients, AiDbContext db, IClock clock, IConfiguration config, ITokenAccess credential)
     : CloudTranslationProvider(clients, db, clock)
 {
-    public override string Name => "Google";
+    public override string Name => TranslationProviderNames.Google;
     protected override async Task<HttpRequestMessage?> RequestAsync(IReadOnlyList<TranslateTextRequest> inputs, TranslationProviderSettings settings, CancellationToken ct)
     {
-        var project = config["Translation:Google:Project"];
+        var project = config[AiProviderRegistration.GoogleProjectKey];
         if (string.IsNullOrWhiteSpace(project)) return null;
         var location = string.IsNullOrEmpty(settings.Region) ? "europe-west1" : settings.Region;
         var token = await credential.GetAccessTokenForRequestAsync(cancellationToken: ct);

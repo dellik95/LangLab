@@ -77,7 +77,11 @@ public static class DependencyInjection
 
         var hasRealChatClient = AiClientRegistration.TryAddConfiguredChatClient(services, configuredOptions);
 
-        if (hasRealChatClient || configuration.GetValue<bool>("Translation:AllowTestProvider"))
+        var aiTranslationEnabled = hasRealChatClient || configuration.GetValue<bool>(AiProviderRegistration.AllowTestProviderKey);
+        services.AddSingleton(new AiProviderRegistration(hasRealChatClient,
+            string.Equals(configuredOptions.Provider, AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase),
+            aiTranslationEnabled));
+        if (aiTranslationEnabled)
         {
             services.AddScoped<ITranslationProvider, AiTranslationProvider>();
         }

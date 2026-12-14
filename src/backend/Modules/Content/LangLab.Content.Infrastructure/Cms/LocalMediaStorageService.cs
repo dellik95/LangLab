@@ -7,12 +7,17 @@ public sealed class LocalMediaStorageService : IMediaStorageService
 {
     private readonly string _rootPath;
 
-    public LocalMediaStorageService(IConfiguration configuration)
+    public static string ResolveRootPath(IConfiguration configuration)
     {
         var configured = configuration["Media:LocalStoragePath"];
-        _rootPath = string.IsNullOrWhiteSpace(configured)
+        return string.IsNullOrWhiteSpace(configured)
             ? Path.Combine(AppContext.BaseDirectory, "App_Data", "media")
             : configured;
+    }
+
+    public LocalMediaStorageService(IConfiguration configuration)
+    {
+        _rootPath = ResolveRootPath(configuration);
         Directory.CreateDirectory(_rootPath);
     }
 
