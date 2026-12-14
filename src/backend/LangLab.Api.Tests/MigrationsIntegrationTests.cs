@@ -34,7 +34,7 @@ using Xunit;
 
 namespace LangLab.Api.Tests;
 
-public sealed class MigrationsIntegrationTests : IAsyncLifetime
+public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
 {
     private const string SqlServerImage = "mcr.microsoft.com/mssql/server:2022-latest";
     private readonly MsSqlContainer _sqlContainer = new MsSqlBuilder(SqlServerImage).Build();
