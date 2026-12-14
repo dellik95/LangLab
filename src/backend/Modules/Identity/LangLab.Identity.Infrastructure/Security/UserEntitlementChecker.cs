@@ -17,22 +17,26 @@ public sealed class UserEntitlementChecker(
 {
     private const string Scope = "entitlements";
 
+    private sealed record CachedDecision(UserEntitlementSnapshot Snapshot, DateTimeOffset? ExpiresAtUtc);
+    private DateTimeOffset UtcNow => clock?.UtcNow ?? DateTimeOffset.UtcNow;
+
     public async Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(
         Guid userId,
         CancellationToken cancellationToken = default)
     {
         var cacheKey = generations is null ? null : await generations.SnapshotKeyAsync(Scope, userId, cancellationToken);
-        if (cacheKey is not null && cache.TryGetValue(cacheKey, out UserEntitlementSnapshot? cached) && cached is not null)
+        if (cacheKey is not null && cache.TryGetValue(cacheKey, out CachedDecision? cached)
+            && cached is not null && (cached.ExpiresAtUtc is null || cached.ExpiresAtUtc > UtcNow))
         {
-            return cached;
+            return cached.Snapshot;
         }
 
-        var snapshot = await ReadCurrentAsync(userId, cancellationToken);
-        if (cacheKey is not null) cache.Set(cacheKey, snapshot, RedisIdentityCache.SnapshotLifetime);
-        return snapshot;
+        var decision = await ReadCurrentAsync(userId, cancellationToken);
+        if (cacheKey is not null) cache.Set(cacheKey, decision, RedisIdentityCache.SnapshotLifetime);
+        return decision.Snapshot;
     }
 
-    private async Task<UserEntitlementSnapshot> ReadCurrentAsync(Guid userId, CancellationToken cancellationToken)
+    private async Task<CachedDecision> ReadCurrentAsync(Guid userId, CancellationToken cancellationToken)
     {
         var userState = await dbContext.Users
             .AsNoTracking()
@@ -44,8 +48,9 @@ public sealed class UserEntitlementChecker(
             })
             .SingleOrDefaultAsync(cancellationToken);
 
+        var now = UtcNow;
         var planCode = User.ResolvePlan(userState?.PlanCode, userState?.ManualPlanCode,
-            userState?.ManualPlanUntilUtc, clock?.UtcNow ?? DateTimeOffset.UtcNow);
+            userState?.ManualPlanUntilUtc, now);
         var isAdmin = userState?.IsAdmin ?? false;
         var entitlements = PlanEntitlementMatrix.ResolveEntitlements(planCode, isAdmin);
         var snapshot = new UserEntitlementSnapshot(
@@ -54,7 +59,8 @@ public sealed class UserEntitlementChecker(
             PlanCodes.GetDisplayName(planCode),
             entitlements);
 
-        return snapshot;
+        var until = userState?.ManualPlanUntilUtc;
+        return new CachedDecision(snapshot, until > now ? until : null);
     }
 
     public async Task<EntitlementCheckResult> CheckAsync(
@@ -63,7 +69,7 @@ public sealed class UserEntitlementChecker(
         CancellationToken cancellationToken = default)
     {
         // A paid operation must see committed revocations even when the Redis writer is offline.
-        var snapshot = await ReadCurrentAsync(userId, cancellationToken);
+        var snapshot = (await ReadCurrentAsync(userId, cancellationToken)).Snapshot;
         var isAllowed = snapshot.Entitlements.TryGetValue(entitlementKey, out var granted) && granted;
         var requiredPlan = PlanEntitlementMatrix.GetRequiredPlanDisplayName(entitlementKey);
 

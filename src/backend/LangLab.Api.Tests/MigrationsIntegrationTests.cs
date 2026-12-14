@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Entities;
 using LangLab.Content.Domain.Teams;
 using LangLab.Content.Infrastructure.Teams;
 using LangLab.Ai.Application.Retrieval;
@@ -251,6 +252,11 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
         identity.Users.Add(user);
         await identity.SaveChangesAsync();
 
+        var planState = BillingPlanState.ForUser(user.Id);
+        planState.Advance(Guid.NewGuid(), []);
+        billing.PlanStates.Add(planState);
+        await billing.SaveChangesAsync();
+
         await identity.Database.OpenConnectionAsync();
         await using var command = identity.Database.GetDbConnection().CreateCommand();
         command.CommandText = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "ConsistencyReport.sql"));
@@ -258,6 +264,10 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
         Assert.True(await reader.ReadAsync());
         Assert.Equal(user.Id, reader.GetGuid(reader.GetOrdinal("UserId")));
         Assert.Equal("free", reader.GetString(reader.GetOrdinal("BillingPlan")));
+        Assert.False(await reader.ReadAsync());
+        Assert.True(await reader.NextResultAsync());
+        Assert.True(await reader.ReadAsync());
+        Assert.Equal(planState.Revision, reader.GetInt64(reader.GetOrdinal("MaxPlanRevisionLag")));
         Assert.False(await reader.ReadAsync());
         while (await reader.NextResultAsync()) Assert.False(await reader.ReadAsync());
     }
