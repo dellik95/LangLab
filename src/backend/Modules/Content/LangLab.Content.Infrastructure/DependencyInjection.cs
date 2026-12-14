@@ -39,6 +39,8 @@ using LangLab.Content.Infrastructure.Teams;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Caching.Hybrid;
 
 namespace LangLab.Content.Infrastructure;
 
@@ -57,6 +59,8 @@ public static class DependencyInjection
         services.AddScoped<ISpeechCatalogReader, SpeechCatalogReader>();
         services.AddContentApplication();
         services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
+        services.AddSingleton(sp => new CatalogCache(configuration, sp.GetRequiredService<HybridCache>(),
+            sp.GetRequiredService<ILogger<CatalogCache>>()));
         services.AddScoped<IPrivatePracticeSessionLauncher, PrivatePracticeSessionLauncher>();
         services.AddSingleton<ISpeechBlobStore, AzureSpeechBlobStore>();
         services.AddScoped<ISpeechAudioCacheStore, EfSpeechAudioCacheStore>();

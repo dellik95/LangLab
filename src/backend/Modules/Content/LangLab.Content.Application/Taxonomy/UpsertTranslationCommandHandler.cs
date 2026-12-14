@@ -1,6 +1,7 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Domain.Taxonomy;
+using LangLab.Content.Domain.Constants;
 
 namespace LangLab.Content.Application.Taxonomy;
 
@@ -16,6 +17,15 @@ public sealed class UpsertTranslationCommandHandler(
         var field = LocalizedText.NormalizeField(request.Field);
         var locale = LocalizedText.NormalizeLocale(request.Locale);
         var trimmed = (request.Value ?? string.Empty).Trim();
+        if (!string.Equals(entityType, request.EntityType?.Trim(), StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(field, request.Field?.Trim(), StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(locale, request.Locale?.Trim(), StringComparison.OrdinalIgnoreCase) ||
+            field == TranslationSource.ProgramField && entityType != TranslationSource.Course)
+            return (DomainFailure)ValidationFailure.ForField(nameof(request.Field), "Unsupported translation target.");
+
+        var source = await repository.FindTranslationSourceAsync(entityType, request.EntityId, ct);
+        if (source is null)
+            return (DomainFailure)new NotFoundFailure(ContentErrorCodes.TranslationTargetMissing, "Translation target was not found.");
 
         var existing = await repository.FindLocalizedTextAsync(entityType, request.EntityId, field, locale, ct);
         if (string.IsNullOrEmpty(trimmed))
@@ -40,17 +50,6 @@ public sealed class UpsertTranslationCommandHandler(
             await repository.SaveChangesAsync(ct);
         }
 
-        var pairs = await repository.GetCourseTranslationsAsync(null, locale, ct);
-        var match = pairs.FirstOrDefault(p => p.EntityType == entityType && p.EntityId == request.EntityId && p.Field == field);
-        return match ?? new TranslationFieldPairDto(
-            entityType,
-            request.EntityId,
-            field,
-            "uk",
-            string.Empty,
-            locale,
-            trimmed,
-            trimmed,
-            UsingFallback: string.IsNullOrEmpty(trimmed));
+        return source.Pair(entityType, request.EntityId, field, locale, trimmed);
     }
 }

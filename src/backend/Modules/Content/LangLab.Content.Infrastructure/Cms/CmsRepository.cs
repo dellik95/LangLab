@@ -5,13 +5,12 @@ using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Hybrid;
 
 namespace LangLab.Content.Infrastructure.Cms;
 
 public sealed class CmsRepository(
     ContentDbContext dbContext,
-    HybridCache cache) : ICmsRepository
+    CatalogCache cache) : ICmsRepository
 {
     public async Task<(Lesson Lesson, CourseModule Module, Course Course)?> FindLessonWithContextAsync(
         Guid lessonId,
@@ -369,6 +368,6 @@ public sealed class CmsRepository(
 
     public async Task InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default)
     {
-        await cache.RemoveByTagAsync(ContentCacheKeys.CatalogTag, cancellationToken);
+        await cache.InvalidateAsync();
     }
 }

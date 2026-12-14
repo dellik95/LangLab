@@ -78,6 +78,10 @@ public sealed class CourseTaxonomyAndLocalizationTests
             return Task.FromResult<IReadOnlyList<CourseTaxonomySummaryDto>>(result);
         }
 
+        public Task<TranslationSource?> FindTranslationSourceAsync(string type, Guid id, CancellationToken ct) =>
+            Task.FromResult(Courses.Where(c => c.Id == id && type == TranslationSource.Course)
+                .Select(c => new TranslationSource("uk", c.Title, c.Summary)).SingleOrDefault());
+
         public Task<IReadOnlyList<TranslationFieldPairDto>> GetCourseTranslationsAsync(Guid? courseId, string targetLocale, CancellationToken ct = default)
         {
             var list = Courses.Select(c =>

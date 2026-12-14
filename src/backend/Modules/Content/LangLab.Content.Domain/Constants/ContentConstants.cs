@@ -62,6 +62,7 @@ public static class SpanishLanguageSeed
 
 public static class ContentErrorCodes
 {
+    public const string TranslationTargetMissing = "content.translation_target_missing";
     public const string ProgressConcurrent = "progress.concurrent";
     public const string ProgressEventReused = "progress.event_reused";
     public const string ProgressStale = "progress.stale";
