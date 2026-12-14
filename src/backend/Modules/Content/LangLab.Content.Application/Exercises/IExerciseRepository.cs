@@ -41,6 +41,12 @@ public interface IExerciseRepository
         DateTimeOffset sinceUtc,
         CancellationToken cancellationToken = default);
 
+    async Task CreatePrivateSessionOnceAsync(ExerciseSession session, CancellationToken ct)
+    {
+        await AddSessionAsync(session, ct);
+        await SaveChangesAsync(ct);
+    }
+
     Task AddSessionAsync(ExerciseSession session, CancellationToken cancellationToken = default);
     Task<ExerciseAttempt?> FindAttemptByRequestIdAsync(Guid sessionId, string requestId, CancellationToken cancellationToken = default);
     Task AddAttemptAsync(ExerciseAttempt attempt, CancellationToken cancellationToken = default);

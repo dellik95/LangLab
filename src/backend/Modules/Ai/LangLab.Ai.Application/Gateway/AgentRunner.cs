@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
 using System.Text.Json;
@@ -43,7 +44,9 @@ public sealed class AgentRunner(
     {
         var stopwatch = Stopwatch.StartNew();
         var nowUtc = clock.UtcNow;
-        var periodKey = nowUtc.ToString("yyyy-MM");
+        var periodKey = nowUtc.UtcDateTime.ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture);
+        if (string.IsNullOrWhiteSpace(request.RequestId) || request.RequestId.Length > AiLimits.RequestIdMaxLength)
+            return (DomainFailure)ValidationFailure.ForField("requestId", "Invalid request id.");
         var traceId = string.IsNullOrWhiteSpace(request.CorrelationId)
             ? Guid.NewGuid().ToString("N")
             : request.CorrelationId.Trim();
@@ -141,10 +144,17 @@ public sealed class AgentRunner(
                 : effectiveMetadata);
 
         // 6. Atomic budget reservation & idempotency check (#38)
-        var estimatedCost = agent.CalculateCostUsd(request.EstimatedTokens / 2, request.EstimatedTokens / 2);
+        var estimatedCost = agent.CalculateCostUsd(request.EstimatedTokens / 2, request.EstimatedTokens - request.EstimatedTokens / 2);
+        var hash = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            agent.AgentKey, agent.Version, agent.PromptVersion, effectiveModel, effectiveTools, effectiveTemperature,
+            provider.ProviderName, schema = typeof(TOutput).FullName, isolatedSystemPrompt, wrappedUserPrompt,
+            renderedPrompt.Parameters
+        })));
         var reservationResult = await repository.TryReserveBudgetAsync(
             request.UserId,
             request.RequestId,
+            hash,
             agent.AgentKey,
             periodKey,
             request.EstimatedTokens,
@@ -157,15 +167,25 @@ public sealed class AgentRunner(
 
         switch (reservationResult.Status)
         {
-            case BudgetReservationStatus.IdempotentReplay when !string.IsNullOrWhiteSpace(reservationResult.CachedResultJson):
+            case BudgetReservationStatus.IdempotentReplay:
                 {
-                    var cached = JsonSerializer.Deserialize<TOutput>(reservationResult.CachedResultJson, JsonOptions);
-                    if (cached is not null)
+                    TOutput? cached = default;
+                    try
+                    {
+                        if (reservationResult.CachedResultJson is { } json)
+                            cached = JsonSerializer.Deserialize<TOutput>(json, JsonOptions);
+                    }
+                    catch (JsonException)
+                    {
+                        return (DomainFailure)new ConflictFailure("ai.cache_invalid", "Stored response cannot be replayed.");
+                    }
+
+                    if (cached is not null && schemaValidator(cached))
                     {
                         RecordMetric(agent.AgentKey, agent.Model, provider.ProviderName, "idempotent_replay", stopwatch.Elapsed.TotalMilliseconds, 0);
                         return new AgentRunResult<TOutput>(
                             cached,
-                            agent.Model,
+                            effectiveModel,
                             provider.ProviderName,
                             agent.PromptVersion,
                             renderedPrompt.LanguageOverrideKey,
@@ -175,9 +195,15 @@ public sealed class AgentRunner(
                             reservationResult.Reservation?.TraceId ?? traceId,
                             FromIdempotentCache: true);
                     }
-                    break;
+                    return (DomainFailure)new ConflictFailure("ai.cache_invalid", "Stored response cannot be replayed.");
                 }
 
+            case BudgetReservationStatus.RequestConflict:
+                return (DomainFailure)new ConflictFailure("ai.request_conflict", "This request id has different inputs.");
+            case BudgetReservationStatus.TerminalFailure:
+                return (DomainFailure)new ConflictFailure("ai.request_closed", "This attempt ended. Start a new attempt with a new request id.");
+            case BudgetReservationStatus.ConcurrentUpdate:
+                return (DomainFailure)new ConflictFailure("ai.concurrent", "Quota changed. Retry with the same request id.");
             case BudgetReservationStatus.InProgressDuplicate:
                 return new DomainFailure(new ConflictFailure(
                     AiErrorCodes.ProviderRateLimited,
@@ -409,7 +435,8 @@ public sealed class AgentRunner(
 
         // 10. Commit usage & cache serialized result for idempotency (#38)
         var canonicalJson = JsonSerializer.Serialize(parsed, JsonOptions);
-        await repository.CommitReservationAsync(reservation.Id, actualTokens, actualCost, canonicalJson, clock.UtcNow, cancellationToken);
+        if (!await repository.CommitReservationAsync(reservation.Id, actualTokens, actualCost, canonicalJson, clock.UtcNow, CancellationToken.None))
+            return (DomainFailure)new ConflictFailure("ai.reservation_expired", "Reservation is no longer active.");
         await LogExecutionAsync(
             request, agent, renderedPrompt.Parameters, providerResponse.InputTokens, providerResponse.OutputTokens,
             actualCost, (int)stopwatch.ElapsedMilliseconds, AiExecutionStatus.Succeeded,

@@ -94,9 +94,6 @@ public sealed class GenerationJob : Entity<Guid>
     public void RecordStartedSession(Guid sessionId, string? startRequestKey)
     {
         StartedSessionId = sessionId;
-        if (!string.IsNullOrWhiteSpace(startRequestKey))
-        {
-            StartRequestKey = startRequestKey.Trim();
-        }
+        StartRequestKey = string.IsNullOrWhiteSpace(startRequestKey) ? null : startRequestKey.Trim();
     }
 }

@@ -252,6 +252,36 @@ public sealed class AiGatewayTests
     }
 
     [Fact]
+    public async Task Replay_with_changed_input_cannot_read_the_original_response()
+    {
+        var (_, runner, provider, _) = await CreateHarnessAsync();
+        var user = Guid.NewGuid();
+        await runner.RunStructuredAsync<TranslationAgentOutput>(BuildRequest(user, "same"), _ => true);
+        var other = await runner.RunStructuredAsync<TranslationAgentOutput>(BuildRequest(user, "same", "Інший текст"), _ => true);
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(other.Value).Value);
+        Assert.Equal(1, provider.CallCount);
+    }
+
+    [Fact]
+    public async Task An_abandoned_reservation_releases_its_original_month_and_does_not_reopen_the_key()
+    {
+        var (db, _, _, _) = await CreateHarnessAsync();
+        var repo = new EfAiRepository(db);
+        var user = Guid.NewGuid();
+        var now = new DateTimeOffset(2026, 12, 31, 23, 55, 0, TimeSpan.Zero);
+        Task<BudgetReservationResult> Reserve(string key, DateTimeOffset time) =>
+            repo.TryReserveBudgetAsync(user, key, key, "test", time.ToString("yyyy-MM"), 10, 0.6m,
+                100, 1m, "trace", time);
+        var first = await Reserve("a", now);
+        Assert.Equal(BudgetReservationStatus.SpendCapExceeded, (await Reserve("b", now)).Status);
+        Assert.Equal(BudgetReservationStatus.Reserved, (await Reserve("b", now.AddHours(2))).Status);
+        Assert.Equal(BudgetReservationStatus.TerminalFailure, (await Reserve("a", now.AddHours(2))).Status);
+        Assert.False(await repo.CommitReservationAsync(first.Reservation!.Id, 20, 1m, "{}", now.AddHours(2)));
+        Assert.Equal(0m, (await db.AiQuotas.SingleAsync(q => q.PeriodKey == "2026-12")).ReservedUsd);
+        Assert.Equal(0.6m, (await db.AiQuotas.SingleAsync(q => q.PeriodKey == "2027-01")).ReservedUsd);
+    }
+
+    [Fact]
     public async Task RunStructuredAsync_EnforcesMonthlySpendCap()
     {
         var (_, runner, provider, _) = await CreateHarnessAsync(monthlyTokenLimit: 1_000_000, monthlySpendCapUsd: 0.00001m);

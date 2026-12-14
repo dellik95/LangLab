@@ -1,3 +1,4 @@
+using LangLab.Ai.Domain.Enums;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Ai.Infrastructure.Persistence;
@@ -19,6 +20,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         var batchSize = Math.Clamp(policy.BatchSize, 50, 2000);
         var translationCutoff = nowUtc.AddDays(-Math.Max(1, policy.AiTranslationHistoryDays));
         var reservationCutoff = nowUtc.AddDays(-30);
+        await new EfAiRepository(dbContext).ReleaseExpiredAsync(nowUtc, null, batchSize, cancellationToken);
 
         // 1. Purge translation history older than 180 days (#117)
         var oldTranslations = await dbContext.TranslationEntries
@@ -97,7 +99,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
 
         // 2. Purge old idempotency reservations (>30 days)
         var oldReservations = await dbContext.UsageReservations
-            .Where(r => r.CreatedAtUtc < reservationCutoff)
+            .Where(r => r.State != ReservationState.Reserved && r.UpdatedAtUtc < reservationCutoff)
             .OrderBy(r => r.CreatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);

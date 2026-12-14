@@ -1,3 +1,4 @@
+using Microsoft.Data.SqlClient;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Exercises;
 using LangLab.Content.Domain.Entities;
@@ -274,4 +275,18 @@ public sealed class ExerciseRepository(ContentDbContext dbContext) : IExerciseRe
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
         dbContext.SaveChangesAsync(cancellationToken);
+
+    public async Task CreatePrivateSessionOnceAsync(ExerciseSession session, CancellationToken ct)
+    {
+        await AddSessionAsync(session, ct);
+        try
+        {
+            await dbContext.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            dbContext.ChangeTracker.Clear();
+            if ((await FindSessionByIdWithDetailsAsync(session.Id, ct))?.UserId != session.UserId) throw;
+        }
+    }
 }
