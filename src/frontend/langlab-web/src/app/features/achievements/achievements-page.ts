@@ -2,13 +2,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import {
-  AchievementsOverviewDto,
-  DailyChallengeDto,
-  TodayChallengesDto,
-  UserAchievementDto,
-  Wave5LearningApiService,
-} from '../../core/learning/wave5-learning-api.service';
+import { AchievementsApiService, AchievementsOverviewDto, DailyChallengeDto, TodayChallengesDto, UserAchievementDto } from '../../core/learning/achievements-api.service';
 import { SessionStore } from '../../core/session/session.store';
 import { UiBadge, UiIcon, UiPageHeader, UiStateBox } from '../../shared/ui';
 
@@ -22,7 +16,7 @@ type AchievementFilter = 'all' | 'progress' | 'consistency' | 'mastery' | 'vocab
 export class AchievementsPage implements OnInit {
   private readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
-  private readonly learningApi = inject(Wave5LearningApiService, { optional: true });
+  private readonly achievementsApi = inject(AchievementsApiService, { optional: true });
 
   protected readonly loading = signal(false);
   protected readonly selectedCategory = signal<AchievementFilter>('all');
@@ -67,19 +61,19 @@ export class AchievementsPage implements OnInit {
   });
 
   ngOnInit(): void {
-    if (this.learningApi) {
+    if (this.achievementsApi) {
       void this.loadGamification();
     }
   }
 
   private async loadGamification(): Promise<void> {
-    if (!this.learningApi) return;
+    if (!this.achievementsApi) return;
     this.loading.set(true);
     try {
       const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
       const [ach, chal] = await Promise.all([
-        firstValueFrom(this.learningApi.getAchievements(lang)),
-        firstValueFrom(this.learningApi.getTodayChallenges(lang)),
+        firstValueFrom(this.achievementsApi.getAchievements(lang)),
+        firstValueFrom(this.achievementsApi.getTodayChallenges(lang)),
       ]);
       this.overview.set(ach);
       this.todayChallenges.set(chal);

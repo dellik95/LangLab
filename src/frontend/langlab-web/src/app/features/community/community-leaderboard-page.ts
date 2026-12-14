@@ -2,7 +2,8 @@ import { Component, computed, effect, inject, resource, signal } from '@angular/
 import { firstValueFrom } from 'rxjs';
 import { extractApiError } from '../../core/api/api-error.model';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { M4Wave11ApiService } from '../../core/m4/m4-wave11-api.service';
+import { LeaderboardApiService } from '../../core/community/leaderboard-api.service';
+import { TeamsApiService } from '../../core/teams/teams-api.service';
 import { SessionStore } from '../../core/session/session.store';
 import {
   UiAlert,
@@ -154,7 +155,8 @@ import {
   `,
 })
 export class CommunityLeaderboardPage {
-  private readonly api = inject(M4Wave11ApiService);
+  private readonly leaderboardApi = inject(LeaderboardApiService);
+  private readonly teamsApi = inject(TeamsApiService);
   private readonly session = inject(SessionStore);
 
   protected readonly lang = computed(() => this.session.user()?.activeTargetLanguage ?? 'es');
@@ -168,11 +170,11 @@ export class CommunityLeaderboardPage {
 
   private readonly prefResource = resource({
     params: () => this.lang(),
-    loader: ({ params }) => firstValueFrom(this.api.getLeaderboardPreference(params)),
+    loader: ({ params }) => firstValueFrom(this.leaderboardApi.getLeaderboardPreference(params)),
   });
 
   private readonly teamsResource = resource({
-    loader: () => firstValueFrom(this.api.listMyTeams()),
+    loader: () => firstValueFrom(this.teamsApi.listMyTeams()),
   });
 
   protected readonly scopeOptions = computed<readonly UiSelectOption[]>(() => [
@@ -193,7 +195,7 @@ export class CommunityLeaderboardPage {
       const isTeam = params.scopeRaw.startsWith('team:');
       const scope: 'global' | 'team' = isTeam ? 'team' : 'global';
       const teamId = isTeam ? params.scopeRaw.slice(5) : null;
-      return firstValueFrom(this.api.getLeaderboard(params.period, scope, params.lang, teamId));
+      return firstValueFrom(this.leaderboardApi.getLeaderboard(params.period, scope, params.lang, teamId));
     },
   });
 
@@ -214,7 +216,7 @@ export class CommunityLeaderboardPage {
     this.feedback.set(null);
     try {
       const updated = await firstValueFrom(
-        this.api.updateLeaderboardPreference(this.lang(), this.optedIn(), this.publicAlias().trim()),
+        this.leaderboardApi.updateLeaderboardPreference(this.lang(), this.optedIn(), this.publicAlias().trim()),
       );
       this.optedIn.set(updated.isOptedIn);
       this.publicAlias.set(updated.publicAlias);

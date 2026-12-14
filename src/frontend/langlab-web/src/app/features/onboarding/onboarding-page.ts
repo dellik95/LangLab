@@ -7,10 +7,7 @@ import { isApiError } from '../../core/api/api-error.model';
 import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
 import { I18nStore, UiLocale } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import {
-  PlacementAttemptDto,
-  Wave5LearningApiService,
-} from '../../core/learning/wave5-learning-api.service';
+import { PlacementApiService, PlacementAttemptDto } from '../../core/learning/placement-api.service';
 import {
   OnboardingStepValue,
   ProfileApiService,
@@ -55,7 +52,7 @@ const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
 })
 export class OnboardingPage implements OnInit {
   private readonly profileApi = inject(ProfileApiService);
-  private readonly learningApi = inject(Wave5LearningApiService);
+  private readonly placementApi = inject(PlacementApiService);
   private readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
   private readonly router = inject(Router);
@@ -125,7 +122,7 @@ export class OnboardingPage implements OnInit {
       this.hydrateFromProfile(profile);
       try {
         const latest = await firstValueFrom(
-          this.learningApi.getLatestPlacement(this.activeTargetLanguage()),
+          this.placementApi.getLatestPlacement(this.activeTargetLanguage()),
         );
         if (latest && latest.status === 'Completed' && latest.recommendedLevel) {
           this.applyCompletedAdaptiveResult(latest);
@@ -179,7 +176,7 @@ export class OnboardingPage implements OnInit {
 
     try {
       const attempt = await firstValueFrom(
-        this.learningApi.startOrResumePlacement({
+        this.placementApi.startOrResumePlacement({
           targetLanguage: this.activeTargetLanguage(),
           instructionLocale: this.i18n.locale(),
           forceRestart,
@@ -213,7 +210,7 @@ export class OnboardingPage implements OnInit {
       this.errorMessage.set(null);
       try {
         const updated = await firstValueFrom(
-          this.learningApi.submitPlacementAnswer(adaptive.attemptId, currentQ.id, skipped ? null : selectedOpt,
+          this.placementApi.submitPlacementAnswer(adaptive.attemptId, currentQ.id, skipped ? null : selectedOpt,
             skipped || currentQ.options.length ? undefined : this.responseText().trim(), skipped),
         );
         this.adaptiveAttempt.set(updated);
@@ -250,7 +247,7 @@ export class OnboardingPage implements OnInit {
       this.traceId.set(null);
       try {
         const finished = await firstValueFrom(
-          this.learningApi.finishPlacement(
+          this.placementApi.finishPlacement(
             adaptive.attemptId,
             this.placementSelfNote().trim() || undefined,
           ),

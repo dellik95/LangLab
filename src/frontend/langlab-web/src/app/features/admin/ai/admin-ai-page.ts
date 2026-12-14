@@ -5,7 +5,7 @@ import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
-import { M4Wave10ApiService } from '../../../core/m4/m4-wave10-api.service';
+import { KnowledgeApiService } from '../../../core/ai/knowledge-api.service';
 import {
   UiAlert,
   UiBadge,
@@ -768,7 +768,7 @@ import {
 export class AdminAiPage {
   private readonly api = inject(AdminAiApiService);
   private readonly languages = inject(LanguageRegistryStore);
-  private readonly ragApi = inject(M4Wave10ApiService);
+  private readonly knowledgeApi = inject(KnowledgeApiService);
 
   protected readonly activeTab = signal<string>('agents');
   protected readonly selectedAgentKey = signal<string>('translator');
@@ -852,7 +852,7 @@ export class AdminAiPage {
   });
 
   private readonly knowledgeStatsResource = resource({
-    loader: () => firstValueFrom(this.ragApi.getKnowledgeStats()),
+    loader: () => firstValueFrom(this.knowledgeApi.getKnowledgeStats()),
   });
 
   protected readonly knowledgeStats = computed(() => this.knowledgeStatsResource.value() ?? null);
@@ -861,7 +861,7 @@ export class AdminAiPage {
     this.busy.set(true);
     this.feedbackMessage.set(null);
     try {
-      const res = await firstValueFrom(this.ragApi.reindexKnowledge());
+      const res = await firstValueFrom(this.knowledgeApi.reindexKnowledge());
       this.knowledgeStatsResource.reload();
       this.feedbackTone.set('success');
       this.feedbackMessage.set(
