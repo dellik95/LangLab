@@ -1,3 +1,7 @@
+using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Domain.Enums;
+using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Infrastructure.Repositories;
 using LangLab.Content.Domain.Enums;
@@ -112,6 +116,51 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
             identityDb.Users.Add(duplicateUser);
             await Assert.ThrowsAsync<DbUpdateException>(() => identityDb.SaveChangesAsync());
         }
+    }
+
+    [Fact]
+    public async Task Concurrent_budget_reservations_release_only_their_own_resources()
+    {
+        var options = new DbContextOptionsBuilder<AiDbContext>()
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options;
+        await using var check = new AiDbContext(options);
+        await check.Database.MigrateAsync();
+        var user = Guid.NewGuid();
+        var now = DateTimeOffset.UtcNow;
+
+        async Task<BudgetReservationResult> Reserve(string key, decimal amount)
+        {
+            await using var db = new AiDbContext(options);
+            return await new EfAiRepository(db).TryReserveBudgetAsync(user, key, key, "test", "2026-12",
+                50, amount, 500, 1m, "trace", now);
+        }
+
+        var attempts = await Task.WhenAll(Reserve("one", 0.6m), Reserve("two", 0.6m));
+        var winner = Assert.Single(attempts, a => a.Status == BudgetReservationStatus.Reserved).Reservation!;
+        Assert.Single(attempts, a => a.Status == BudgetReservationStatus.SpendCapExceeded);
+        var neighbour = (await Reserve("three", 0.4m)).Reservation!;
+        async Task Commit()
+        {
+            await using var db = new AiDbContext(options);
+            Assert.True(await new EfAiRepository(db).CommitReservationAsync(winner.Id, 80, 0.7m, "{}", now));
+        }
+        async Task Release(Guid id)
+        {
+            await using var db = new AiDbContext(options);
+            await new EfAiRepository(db).ReleaseReservationAsync(id, ReservationState.Failed, now);
+        }
+
+        await Task.WhenAll(Commit(), Commit());
+        await Release(winner.Id);
+        var quota = await check.AiQuotas.AsNoTracking().SingleAsync();
+        Assert.Equal(0.7m, quota.SpentUsd);
+        Assert.Equal(80, quota.UsedTokens);
+        Assert.Equal(0.4m, quota.ReservedUsd);
+        Assert.Equal(50, quota.ReservedTokens);
+        await Task.WhenAll(Release(neighbour.Id), Release(neighbour.Id));
+        Assert.False(await new EfAiRepository(check).CommitReservationAsync(neighbour.Id, 1, 0.1m, "{}", now));
+        Assert.Equal(0m, (await check.AiQuotas.AsNoTracking().SingleAsync()).ReservedUsd);
     }
 
     private static async Task VerifyConcurrentProgressAsync(

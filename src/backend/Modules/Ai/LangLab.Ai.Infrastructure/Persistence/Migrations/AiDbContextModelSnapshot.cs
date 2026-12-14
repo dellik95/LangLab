@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208215442_CoverAnalyticsReportQueries";
+    public override string LastMigrationId => "20261214135219_ReserveSpendAndBindRequestIdentity";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -507,6 +507,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("ReservedTokens")
                     .HasColumnType("int");
+
+                b.Property<decimal>("ReservedUsd")
+                    .HasPrecision(10, 6)
+                    .HasColumnType("decimal(10,6)");
 
                 b.Property<byte[]>("RowVersion")
                     .IsConcurrencyToken()
@@ -1409,6 +1413,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset>("CreatedAtUtc")
                     .HasColumnType("datetimeoffset");
 
+                b.Property<string>("RequestHash")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
                 b.Property<string>("RequestId")
                     .IsRequired()
                     .HasMaxLength(128)
@@ -1417,10 +1425,15 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("ReservedTokens")
                     .HasColumnType("int");
 
+                b.Property<decimal>("ReservedUsd")
+                    .HasPrecision(10, 6)
+                    .HasColumnType("decimal(10,6)");
+
                 b.Property<string>("ResultJson")
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("State")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -1437,6 +1450,8 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.HasKey("Id");
+
+                b.HasIndex("State", "UpdatedAtUtc");
 
                 b.HasIndex("UserId", "RequestId")
                     .IsUnique();

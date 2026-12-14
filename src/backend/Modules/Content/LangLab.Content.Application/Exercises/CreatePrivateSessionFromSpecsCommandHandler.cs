@@ -17,8 +17,12 @@ public sealed class CreatePrivateSessionFromSpecsCommandHandler(
         string targetLanguageCode,
         string mode,
         IReadOnlyList<LangLab.Content.Contracts.PrivateExerciseItemSpec> items,
+        Guid sessionId,
         CancellationToken cancellationToken = default)
     {
+        var existing = await repository.FindSessionByIdWithDetailsAsync(sessionId, cancellationToken);
+        if (existing?.UserId == userId) return existing.Id;
+
         var nowUtc = _timeProvider.GetUtcNow();
         var langCode = NormalizeLanguage(targetLanguageCode);
         var targetLanguage = LanguageCode.FromTrusted(langCode);
@@ -29,7 +33,8 @@ public sealed class CreatePrivateSessionFromSpecsCommandHandler(
             string.IsNullOrWhiteSpace(mode) ? "ai-personal" : mode,
             nowUtc,
             lessonId: null,
-            courseSlug: null);
+            courseSlug: null,
+            sessionId: sessionId);
 
         for (var i = 0; i < items.Count; i++)
         {
@@ -75,8 +80,7 @@ public sealed class CreatePrivateSessionFromSpecsCommandHandler(
                 position: i + 1);
         }
 
-        await repository.AddSessionAsync(session, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
+        await repository.CreatePrivateSessionOnceAsync(session, cancellationToken);
         return session.Id;
     }
 }

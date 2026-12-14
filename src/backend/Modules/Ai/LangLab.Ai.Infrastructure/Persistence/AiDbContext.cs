@@ -93,6 +93,7 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
             entity.Property(x => x.PeriodKey).HasMaxLength(AiLimits.BucketMaxLength).IsRequired();
             entity.Property(x => x.MonthlySpendCapUsd).HasPrecision(10, 4);
             entity.Property(x => x.SpentUsd).HasPrecision(10, 6);
+            entity.Property(x => x.ReservedUsd).HasPrecision(10, 6);
             entity.Property(x => x.RowVersion).IsRowVersion();
 
             entity.HasIndex(x => new { x.UserId, x.AgentKey, x.PeriodKey }).IsUnique();
@@ -101,6 +102,10 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
         modelBuilder.Entity<UsageReservation>(entity =>
         {
             entity.ToTable("UsageReservations");
+            entity.Property(x => x.ReservedUsd).HasPrecision(10, 6);
+            entity.Property(x => x.RequestHash).HasMaxLength(64);
+            entity.Property(x => x.State).IsConcurrencyToken();
+            entity.HasIndex(x => new { x.State, x.UpdatedAtUtc });
             entity.HasKey(x => x.Id);
             entity.Property(x => x.RequestId).HasMaxLength(AiLimits.RequestIdMaxLength).IsRequired();
             entity.Property(x => x.AgentKey).HasMaxLength(AiLimits.AgentKeyMaxLength).IsRequired();

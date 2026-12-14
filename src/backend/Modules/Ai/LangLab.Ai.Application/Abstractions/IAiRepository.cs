@@ -18,6 +18,7 @@ public interface IAiRepository
     Task<BudgetReservationResult> TryReserveBudgetAsync(
         Guid userId,
         string requestId,
+        string requestHash,
         string agentKey,
         string periodKey,
         int estimatedTokens,
@@ -28,7 +29,7 @@ public interface IAiRepository
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default);
 
-    Task CommitReservationAsync(
+    Task<bool> CommitReservationAsync(
         Guid reservationId,
         int actualTokens,
         decimal actualCostUsd,

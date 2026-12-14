@@ -14,5 +14,6 @@ public sealed class PrivatePracticeSessionLauncher(CreatePrivateSessionFromSpecs
             command.TargetLanguage,
             command.Mode,
             command.Items,
+            command.SessionId,
             cancellationToken);
 }

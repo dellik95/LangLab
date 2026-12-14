@@ -54,5 +54,8 @@ public enum BudgetReservationStatus
     IdempotentReplay = 1,
     InProgressDuplicate = 2,
     TokenQuotaExceeded = 3,
-    SpendCapExceeded = 4
+    SpendCapExceeded = 4,
+    RequestConflict = 5,
+    TerminalFailure = 6,
+    ConcurrentUpdate = 7
 }

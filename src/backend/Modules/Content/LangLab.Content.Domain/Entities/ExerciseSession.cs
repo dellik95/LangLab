@@ -39,9 +39,10 @@ public sealed class ExerciseSession : Entity<Guid>, ILanguageScoped
         DateTimeOffset nowUtc,
         Guid? lessonId = null,
         string? courseSlug = null,
-        Guid? sourceSessionId = null) => new()
+        Guid? sourceSessionId = null,
+        Guid? sessionId = null) => new()
     {
-        Id = Guid.CreateVersion7(),
+        Id = sessionId ?? Guid.CreateVersion7(),
         UserId = userId,
         TargetLanguage = targetLanguage,
         LessonId = lessonId,

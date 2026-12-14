@@ -101,14 +101,25 @@ public sealed class GenerateExerciseSetCommandHandler(
             : request.RequestId.Trim();
         if (requestId.Length > AiLimits.RequestIdMaxLength)
         {
-            requestId = requestId[..AiLimits.RequestIdMaxLength];
+            return (DomainFailure)ValidationFailure.ForField("requestId", "Request id is too long.");
         }
 
-        // Idempotent replay by (UserId, RequestId)
-        var existingJob = await repository.FindJobByRequestIdAsync(userId, requestId, cancellationToken);
-        if (existingJob is not null && existingJob.Status == GenerationJobStatus.Completed)
+        Outcome<ExerciseSetDetailDto> Replay(GenerationJob? existing)
         {
-            return MapDetail(existingJob);
+            if (existing is null || existing.Topic != topic || existing.RequestedCount != count ||
+                existing.LevelCode != levelCode || existing.TargetLanguage != targetLang ||
+                existing.InstructionLocale != instructionLocale || existing.ExerciseType != requestedType)
+                return (DomainFailure)new ConflictFailure("ai.request_conflict", "This request id has different inputs.");
+
+            if (existing.Status == GenerationJobStatus.Completed) return MapDetail(existing);
+            return (DomainFailure)new ConflictFailure("ai.generation_exists",
+                $"Generation is {existing.Status}. Use a new request id for a new attempt.");
+        }
+
+        var existingJob = await repository.FindJobByRequestIdAsync(userId, requestId, cancellationToken);
+        if (existingJob is not null)
+        {
+            return Replay(existingJob);
         }
 
         var nowUtc = clock.UtcNow;
@@ -123,8 +134,8 @@ public sealed class GenerateExerciseSetCommandHandler(
             count,
             nowUtc);
 
-        await repository.AddJobAsync(job, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
+        if (!await repository.TryCreateJobAsync(job, cancellationToken))
+            return Replay(await repository.FindJobByRequestIdAsync(userId, requestId, cancellationToken));
 
         var promptParams = new PromptRenderParameters(
             TargetLanguage: targetLang,
@@ -145,7 +156,7 @@ public sealed class GenerateExerciseSetCommandHandler(
             new AgentRunRequest(
                 UserId: userId,
                 AgentKey: AiAgentKeys.ExerciseGenerator,
-                RequestId: $"exgen:{requestId}",
+                RequestId: $"exgen:{job.Id:N}",
                 CorrelationId: traceId,
                 PromptParameters: promptParams,
                 UserInputLabel: "EXERCISE_TOPIC",

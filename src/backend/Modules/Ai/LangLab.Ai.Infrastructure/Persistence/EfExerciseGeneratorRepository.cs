@@ -1,3 +1,4 @@
+using Microsoft.Data.SqlClient;
 using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Application.Abstractions;
@@ -43,10 +44,19 @@ public sealed class EfExerciseGeneratorRepository(AiDbContext dbContext) : IExer
             .Include(j => j.Exercises)
             .FirstOrDefaultAsync(j => j.UserId == userId && j.RequestId == requestId, cancellationToken);
 
-    public Task AddJobAsync(GenerationJob job, CancellationToken cancellationToken = default)
+    public async Task<bool> TryCreateJobAsync(GenerationJob job, CancellationToken cancellationToken = default)
     {
         dbContext.GenerationJobs.Add(job);
-        return Task.CompletedTask;
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            dbContext.Entry(job).State = EntityState.Detached;
+            return false;
+        }
     }
 
     public Task AddExercisesAsync(IEnumerable<GeneratedExercise> exercises, CancellationToken cancellationToken = default)
