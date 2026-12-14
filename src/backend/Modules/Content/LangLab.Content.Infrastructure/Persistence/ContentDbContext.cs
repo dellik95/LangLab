@@ -97,6 +97,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.ApplyConfiguration(new WordReviewEventConfiguration());
         modelBuilder.ApplyConfiguration(new UserMistakeConfiguration());
         modelBuilder.ApplyConfiguration(new SpeechAudioAssetConfiguration());
+        modelBuilder.ApplyConfiguration(new SpeechGenerationConfiguration());
         modelBuilder.ApplyConfiguration(new GrammarTopicConfiguration());
         modelBuilder.ApplyConfiguration(new GrammarExampleConfiguration());
         modelBuilder.ApplyConfiguration(new GrammarExerciseLinkConfiguration());

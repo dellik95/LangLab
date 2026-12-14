@@ -1,3 +1,5 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
+using Microsoft.Data.SqlClient;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application.Speech;
 using LangLab.Content.Domain.Entities;
@@ -6,10 +8,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Content.Infrastructure.Speech;
 
-public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext) : ISpeechAudioCacheStore
+public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext, IClock? clock = null) : ISpeechAudioCacheStore
 {
-    public Task<IAsyncDisposable> LockAsync(string contentHash, CancellationToken cancellationToken) =>
-        CacheGenerationLock.AcquireAsync(dbContext, $"speech:{contentHash}", cancellationToken);
+    private static readonly TimeSpan GenerationLifetime = TimeSpan.FromMinutes(5);
+    private DateTimeOffset UtcNow => clock?.UtcNow ?? DateTimeOffset.UtcNow;
+
+    public Task<GenerationTicket?> TryStartAsync(string contentHash, CancellationToken ct) =>
+        GenerationWork.TryStartAsync(dbContext, contentHash, UtcNow, GenerationLifetime,
+            static ex => ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number), ct);
+
+    public Task AbandonAsync(GenerationTicket ticket) => GenerationWork.AbandonAsync(dbContext, ticket);
 
     public async Task<CachedSpeechAudioDto?> FindByHashAsync(
         string contentHash, string legacyHash, string provider,
@@ -48,13 +56,15 @@ public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext) : ISpeec
         return existing.ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
 
-    public async Task SaveAsync(
-        SaveSpeechAudioCommand command,
+    public async Task<bool> TryPublishAsync(
+        GenerationTicket ticket, SaveSpeechAudioCommand command,
         CancellationToken cancellationToken = default)
     {
+        ticket.EnsureMatches(command.ContentHash);
         var asset = command.ExistingHash is null ? null : await dbContext.SpeechAudioAssets
-            .SingleAsync(a => a.ContentHash == command.ExistingHash, cancellationToken);
-        var now = DateTimeOffset.UtcNow;
+            .SingleOrDefaultAsync(a => a.ContentHash == command.ExistingHash, cancellationToken);
+        if (command.ExistingHash is not null && asset is null) return false;
+        var now = UtcNow;
         if (asset is null)
         {
             asset = SpeechAudioAsset.Create(command.ContentHash, command.Language, command.Voice,
@@ -65,7 +75,13 @@ public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext) : ISpeec
         var entry = dbContext.Entry(asset);
         try
         {
-            await dbContext.SaveChangesAsync(cancellationToken);
+            return await GenerationWork.TryPublishAsync(dbContext, ticket, cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
+        {
+            if (!await dbContext.SpeechAudioAssets.AnyAsync(a => a.ContentHash == command.ContentHash, cancellationToken))
+                throw;
+            return false;
         }
         finally
         {

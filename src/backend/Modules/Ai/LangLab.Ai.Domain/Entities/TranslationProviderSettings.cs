@@ -3,6 +3,8 @@ namespace LangLab.Ai.Domain.Entities;
 public sealed class TranslationProviderSettings
 {
     public required string Name { get; init; }
+    public Guid AdmissionRevision { get; private set; }
+    public void AdvanceRevision() => AdmissionRevision = Guid.CreateVersion7();
     public bool Enabled { get; set; } = true;
     public bool AllowFallback { get; set; } = true;
     public string Endpoint { get; set; } = "";

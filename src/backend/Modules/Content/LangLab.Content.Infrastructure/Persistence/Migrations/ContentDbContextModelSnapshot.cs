@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214134742_VersionLessonActionsAndLanguageStats";
+    public override string LastMigrationId => "20261214143939_TrackSpeechGeneration";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -103,6 +103,27 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("DeletionReceipts", "content");
+            });
+
+        modelBuilder.Entity("LangLab.BuildingBlocks.Infrastructure.Persistence.PendingGeneration", b =>
+            {
+                b.Property<string>("Digest")
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
+                b.Property<Guid>("AttemptId")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("ExpiresAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.HasKey("Digest");
+
+                b.HasIndex("ExpiresAtUtc");
+
+                b.ToTable("PendingSpeechGenerations", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Authoring.CustomBlockTemplate", b =>
@@ -2671,6 +2692,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<DateTimeOffset?>("AcceptedAtUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<DateTimeOffset>("CreatedAtUtc")
@@ -2688,6 +2710,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetimeoffset");
 
                 b.Property<DateTimeOffset?>("RevokedAtUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<Guid>("TeamId")

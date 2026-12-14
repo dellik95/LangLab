@@ -41,6 +41,7 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
         modelBuilder.ApplyConfiguration(new UsageReservationConfiguration());
         modelBuilder.ApplyConfiguration(new AiExecutionLogConfiguration());
         modelBuilder.ApplyConfiguration(new TranslationAttemptConfiguration());
+        modelBuilder.ApplyConfiguration(new TranslationGenerationConfiguration());
         modelBuilder.ApplyConfiguration(new TranslationProviderSettingsConfiguration());
         modelBuilder.ApplyConfiguration(new TranslationEntryConfiguration());
         modelBuilder.ApplyConfiguration(new AiSafetyReportConfiguration());

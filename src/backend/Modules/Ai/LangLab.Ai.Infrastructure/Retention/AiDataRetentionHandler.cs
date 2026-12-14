@@ -16,8 +16,8 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
-        var deleted = 0;
         var batchSize = Math.Clamp(policy.BatchSize, 50, 2000);
+        var deleted = await GenerationWork.PurgeExpiredAsync(dbContext, nowUtc, batchSize, cancellationToken);
         var translationCutoff = nowUtc.AddDays(-Math.Max(1, policy.AiTranslationHistoryDays));
         var reservationCutoff = nowUtc.AddDays(-30);
         await new EfAiRepository(dbContext).ReleaseExpiredAsync(nowUtc, null, batchSize, cancellationToken);
