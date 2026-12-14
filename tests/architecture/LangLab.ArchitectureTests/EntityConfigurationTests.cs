@@ -40,6 +40,7 @@ public sealed class EntityConfigurationTests
             });
             Assert.All(relational.Views, view => Assert.Equal(expectedSchema, view.Schema));
             Assert.All(context.Model.GetSequences(), sequence => Assert.Equal(expectedSchema, sequence.Schema));
+            SchemaOwnership.VerifyMigrationHistory(context, expectedSchema);
 
             var module = context.GetType().Assembly;
             var shared = typeof(DeletionReceipt).Assembly;

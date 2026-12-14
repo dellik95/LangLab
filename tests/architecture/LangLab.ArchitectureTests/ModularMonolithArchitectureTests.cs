@@ -11,7 +11,7 @@ using Xunit;
 
 namespace LangLab.ArchitectureTests;
 
-public sealed class ModularMonolithArchitectureTests
+public sealed partial class ModularMonolithArchitectureTests
 {
     private static class LayerNamespaces
     {
