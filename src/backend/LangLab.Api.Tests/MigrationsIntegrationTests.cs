@@ -1,3 +1,5 @@
+using LangLab.Billing.Infrastructure.Persistence;
+using LangLab.Billing.Domain.Constants;
 using LangLab.Identity.Infrastructure.Email;
 using LangLab.Identity.Infrastructure.Repositories;
 using LangLab.Identity.Application.Abstractions;
@@ -222,6 +224,38 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
             Interlocked.Increment(ref Count);
             return Task.CompletedTask;
         }
+    }
+
+    [Fact]
+    public async Task Read_only_consistency_report_runs_on_all_four_migrated_schemas()
+    {
+        var connection = _sqlContainer.GetConnectionString();
+        await using var billing = new BillingDbContext(new DbContextOptionsBuilder<BillingDbContext>()
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name)).Options);
+        await using var identity = new IdentityDbContext(new DbContextOptionsBuilder<IdentityDbContext>()
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options);
+        await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options);
+        await using var content = new ContentDbContext(new DbContextOptionsBuilder<ContentDbContext>()
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options);
+        await billing.Database.MigrateAsync();
+        await identity.Database.MigrateAsync();
+        await ai.Database.MigrateAsync();
+        await content.Database.MigrateAsync();
+        var user = User.Register(Email.FromTrusted("audit@example.org"), "hash", "Test", "uk", "es");
+        user.ChangePlan("premium");
+        identity.Users.Add(user);
+        await identity.SaveChangesAsync();
+
+        await identity.Database.OpenConnectionAsync();
+        await using var command = identity.Database.GetDbConnection().CreateCommand();
+        command.CommandText = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "ConsistencyReport.sql"));
+        await using var reader = await command.ExecuteReaderAsync();
+        Assert.True(await reader.ReadAsync());
+        Assert.Equal(user.Id, reader.GetGuid(reader.GetOrdinal("UserId")));
+        Assert.Equal("free", reader.GetString(reader.GetOrdinal("BillingPlan")));
+        Assert.False(await reader.ReadAsync());
+        while (await reader.NextResultAsync()) Assert.False(await reader.ReadAsync());
     }
 
     private static async Task VerifyConcurrentProgressAsync(
