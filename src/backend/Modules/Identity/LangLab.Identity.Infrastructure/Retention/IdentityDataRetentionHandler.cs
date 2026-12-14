@@ -226,8 +226,9 @@ public sealed class IdentityDataRetentionHandler(IdentityDbContext dbContext) : 
             anonymized++;
         }
 
-        dbContext.Add(new DeletionReceipt(requestId, deleted, anonymized));
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return new UserDeletionResult(ModuleName, deleted, anonymized);
+        var updated = new DeletionReceipt(requestId, deleted, anonymized);
+        dbContext.Add(updated);
+        var saved = await dbContext.SaveDeletionAsync(updated, cancellationToken);
+        return new UserDeletionResult(ModuleName, saved.RecordsDeleted, saved.RecordsAnonymized);
     }
 }

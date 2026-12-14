@@ -94,5 +94,12 @@ public sealed class DeletionRecoveryTests
         Assert.Equal(4, results.Length);
         Assert.Equal(1, results.Single(x => x.GetProperty("ModuleName").GetString() == "Ai").GetProperty("RecordsDeleted").GetInt32());
         Assert.Equal(request, (await db.Set<DeletionReceipt>().SingleAsync()).Id);
+
+        // A stale worker finishing after the original commit must return the original counts.
+        var billing = check.ServiceProvider.GetRequiredService<BillingDbContext>();
+        var winner = await billing.Set<DeletionReceipt>().AsNoTracking().SingleAsync();
+        var stale = winner with { RecordsAnonymized = winner.RecordsAnonymized + 1 };
+        billing.Add(stale);
+        Assert.Equal(winner, await billing.SaveDeletionAsync(stale, default));
     }
 }

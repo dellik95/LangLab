@@ -53,8 +53,6 @@ public sealed class PrivacyDataRequestService(
         CancellationToken cancellationToken = default)
     {
         var nowUtc = clock.UtcNow;
-        await using var lease = input.Type == DataRequestType.Delete
-            ? await requests.LockDeletionAsync(userId, cancellationToken) : null;
         var user = await requests.FindUserAsync(userId, cancellationToken);
 
         if (user is null || user.Status == UserStatus.Deleted)
@@ -124,14 +122,19 @@ public sealed class PrivacyDataRequestService(
         {
             deletion = DataRequest.CreateDeletion(userId, nowUtc);
             user.Block();
-            requests.Add(deletion);
-            await requests.SaveChangesAsync(cancellationToken);
+            if (!await requests.TryStartDeletionAsync(deletion, cancellationToken))
+            {
+                var winner = await requests.FindOwnAsync(userId, deletion.Id, cancellationToken);
+                if (winner is null) return (null, "Account not found.", PrivacyResultKind.Missing);
+                return (MapDto(winner, clock.UtcNow), null, winner.Status == DataRequestStatus.Completed
+                    ? PrivacyResultKind.Completed : PrivacyResultKind.Accepted);
+            }
         }
 
         var pending = MapDto(deletion, nowUtc);
         try
         {
-            await CompleteDeletionAsync(deletion, traceId, cancellationToken);
+            deletion = await CompleteDeletionAsync(deletion, traceId, cancellationToken);
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
@@ -143,12 +146,11 @@ public sealed class PrivacyDataRequestService(
 
     public async Task ResumeDeletionAsync(Guid owner, CancellationToken ct)
     {
-        await using var lease = await requests.LockDeletionAsync(owner, ct);
         if (await requests.FindPendingDeletionAsync(owner, ct) is { } deletion)
             await CompleteDeletionAsync(deletion, deletion.Id.ToString(), ct);
     }
 
-    private async Task CompleteDeletionAsync(DataRequest deletion, string traceId, CancellationToken ct)
+    private async Task<DataRequest> CompleteDeletionAsync(DataRequest deletion, string traceId, CancellationToken ct)
     {
         var summary = new List<UserDeletionResult>();
         foreach (var handler in retentionHandlers.OrderBy(h => h.ModuleName == "Identity"))
@@ -156,11 +158,17 @@ public sealed class PrivacyDataRequestService(
             summary.Add(await handler.DeleteOrAnonymizeUserDataAsync(deletion.Id, deletion.OwnerId, deletion.CreatedAtUtc, ct));
         }
 
+        // A competing module commit may have caused the context to discard its stale snapshot.
+        deletion = await requests.FindOwnAsync(deletion.OwnerId, deletion.Id, ct)
+            ?? throw new InvalidOperationException("The confirmed deletion request is missing.");
+        if (deletion.Status == DataRequestStatus.Completed) return deletion;
+
         var now = clock.UtcNow;
         deletion.CompleteDeletion(now);
-        requests.Audit(AuditEntry.Create(deletion.OwnerId, deletion.OwnerId, AuditAction.AccountDeleted, null,
-            JsonSerializer.Serialize(new { requestId = deletion.Id, modules = summary }), traceId, now));
-        await requests.SaveChangesAsync(ct);
+        var audit = AuditEntry.Create(deletion.OwnerId, deletion.OwnerId, AuditAction.AccountDeleted, null,
+            JsonSerializer.Serialize(new { requestId = deletion.Id, modules = summary }), traceId, now);
+        await requests.SaveCompletionAsync(deletion, audit, ct);
+        return deletion;
     }
 
     public async Task<DataRequestDownloadResult> DownloadExportAsync(

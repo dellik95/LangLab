@@ -242,7 +242,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         if (receipt is null) dbContext.Add(updated);
         else dbContext.Entry(receipt).CurrentValues.SetValues(updated);
         dbContext.ProcessedMessages.Add(new ProcessedMessage { MessageId = requestId, HandlerName = coverage, ProcessedAtUtc = nowUtc });
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return new UserDeletionResult(ModuleName, deleted, anonymized);
+        var saved = await dbContext.SaveDeletionAsync(updated, cancellationToken, coverage);
+        return new UserDeletionResult(ModuleName, saved.RecordsDeleted, saved.RecordsAnonymized);
     }
 }

@@ -17,6 +17,8 @@ internal sealed class TeamInvitationConfiguration : IEntityTypeConfiguration<Tea
         entity.HasKey(x => x.Id);
         entity.Property(x => x.Email).HasMaxLength(EmailMaxLength).IsRequired();
         entity.Property(x => x.TokenHash).HasMaxLength(TokenHashMaxLength).IsRequired();
+        entity.Property(x => x.AcceptedAtUtc).IsConcurrencyToken();
+        entity.Property(x => x.RevokedAtUtc).IsConcurrencyToken();
         entity.HasIndex(x => x.TokenHash).IsUnique();
         entity.HasIndex(x => x.TeamId);
     }

@@ -48,7 +48,7 @@ public sealed class TeamMember : Entity<Guid>
     public Guid UserId { get; private set; }
     public string DisplayName { get; private set; } = string.Empty;
     public string Email { get; private set; } = string.Empty;
-    public string Role { get; private set; } = "Member"; // Owner | Manager | Member
+    public string Role { get; private set; } = TeamRoles.Member; // Owner | Manager | Member
     public DateTimeOffset JoinedAtUtc { get; private set; }
     public DateTimeOffset? RemovedAtUtc { get; private set; }
 
