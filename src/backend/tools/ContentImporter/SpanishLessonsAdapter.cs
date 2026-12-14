@@ -170,7 +170,8 @@ public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
                         SourceKey = string.IsNullOrWhiteSpace(lDef.SourceKey) ? built.SourceKey : lDef.SourceKey.Trim(),
                         Slug = string.IsNullOrWhiteSpace(lDef.Slug) ? built.Slug : lDef.Slug.Trim(),
                         Position = lesPos++,
-                        IsDemoPreview = lDef.IsDemoPreview
+                        IsDemoPreview = lDef.IsDemoPreview,
+                        Localizations = MapManifestLocalizations(lDef.Localizations)
                     });
                 }
 
@@ -184,7 +185,8 @@ public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
                         Truncate(NormalizeNfc(mDef.Title), ValidationLimits.TitleMaxLength),
                         Truncate(NormalizeNfc(mDef.Summary), ValidationLimits.SummaryMaxLength),
                         mDef.Position ?? modPos++,
-                        lessons));
+                        lessons,
+                        MapManifestLocalizations(mDef.Localizations)));
                 }
             }
 
@@ -204,7 +206,8 @@ public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
                     Truncate(NormalizeNfc(cDef.Summary), ValidationLimits.SummaryMaxLength),
                     modules,
                     cDef.CoverUrl,
-                    string.IsNullOrWhiteSpace(cDef.Program) ? null : NormalizeNfc(cDef.Program)));
+                    string.IsNullOrWhiteSpace(cDef.Program) ? null : NormalizeNfc(cDef.Program),
+                    MapManifestLocalizations(cDef.Localizations)));
             }
         }
 
@@ -233,7 +236,8 @@ public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
                 var unitData = JsonSerializer.Deserialize<UnitDetailDocument>(unitJson, ReadJsonOptions);
                 if (unitData is not null)
                 {
-                    return BuildFromUnitDocument(entry, unitData);
+                    var localizedOverlays = await LoadLocalizedUnitOverlaysAsync(lDef.LocalizedFiles, entry, unitsDir, cancellationToken);
+                    return BuildFromUnitDocument(entry, unitData, localizedOverlays);
                 }
             }
         }
@@ -463,12 +467,99 @@ public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
             JsonSerializer.Serialize(handbook, WriteJsonOptions));
     }
 
-    private ImportedLessonInput BuildFromUnitDocument(CatalogUnitEntry entry, UnitDetailDocument unitData)
+    private ImportedLessonInput BuildFromUnitDocument(
+        CatalogUnitEntry entry,
+        UnitDetailDocument unitData,
+        IReadOnlyDictionary<string, HandbookLocalizedDocument>? localizations = null)
     {
         var theoryFallback = new List<string>();
         var examplesFallback = new List<string>();
+        var localized = BuildLocalizedUnitParts(entry, unitData, theoryFallback, examplesFallback);
+
+        var heroImageUrl = NormalizeMediaUrl(
+            !string.IsNullOrWhiteSpace(unitData.HeroImage) ? unitData.HeroImage
+            : !string.IsNullOrWhiteSpace(entry.HeroImage) ? entry.HeroImage
+            : unitData.Image);
+
+        var handbook = new HandbookDocument(
+            ImportConstants.HandbookSchemaVersion,
+            localized.Location,
+            unitData.EstimatedMinutes is > 0 ? unitData.EstimatedMinutes.Value : DefaultUnitMinutes,
+            unitData.XpReward is > 0 ? unitData.XpReward.Value : ImportConstants.DefaultLessonXpReward,
+            localized.Objectives,
+            localized.Sections,
+            localized.Practice,
+            localized.Quiz,
+            localized.ReviewLists,
+            localized.Mission,
+            heroImageUrl,
+            localizations is { Count: > 0 } ? localizations : null);
+
+        return new ImportedLessonInput(
+            $"{AdapterName}:handbook:unit-{entry.Number:00}",
+            $"lesson-{entry.Number:00}",
+            Truncate(NormalizeNfc(entry.Title), ValidationLimits.TitleMaxLength),
+            Truncate(NormalizeNfc(entry.Intro ?? entry.Place ?? string.Empty), ValidationLimits.SummaryMaxLength),
+            string.Join("\n\n", theoryFallback.Take(10)),
+            string.Join("\n", examplesFallback.Take(20)),
+            entry.Number,
+            JsonSerializer.Serialize(handbook, WriteJsonOptions));
+    }
+
+    private async Task<IReadOnlyDictionary<string, HandbookLocalizedDocument>?> LoadLocalizedUnitOverlaysAsync(
+        Dictionary<string, string>? localizedFiles,
+        CatalogUnitEntry entry,
+        string unitsDir,
+        CancellationToken cancellationToken)
+    {
+        if (localizedFiles is null || localizedFiles.Count == 0)
+        {
+            return null;
+        }
+
+        var result = new Dictionary<string, HandbookLocalizedDocument>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (rawLocale, rawFile) in localizedFiles)
+        {
+            var locale = rawLocale?.Trim().ToLowerInvariant();
+            if (string.IsNullOrWhiteSpace(locale) || string.IsNullOrWhiteSpace(rawFile))
+            {
+                continue;
+            }
+
+            var path = Path.Combine(unitsDir, rawFile.Trim());
+            if (!File.Exists(path))
+            {
+                throw new FileNotFoundException($"Localized unit file for locale '{locale}' not found at '{path}'.", path);
+            }
+
+            var json = await File.ReadAllTextAsync(path, Encoding.UTF8, cancellationToken);
+            var unitData = JsonSerializer.Deserialize<UnitDetailDocument>(json, ReadJsonOptions)
+                ?? throw new InvalidOperationException($"Failed to deserialize localized unit file '{path}'.");
+
+            result[locale] = BuildLocalizedUnitParts(entry, unitData, [], []);
+        }
+
+        return result.Count > 0 ? result : null;
+    }
+
+    private static HandbookLocalizedDocument BuildLocalizedUnitParts(
+        CatalogUnitEntry entry,
+        UnitDetailDocument unitData,
+        List<string> theoryFallback,
+        List<string> examplesFallback)
+    {
         var sections = new List<HandbookSection>();
         var allExamples = new List<HandbookExample>();
+
+        var letters = (unitData.Letters ?? [])
+            .Where(l => !string.IsNullOrWhiteSpace(l.Letter))
+            .Select(l => new HandbookAlphabetLetter(
+                NormalizeNfc(l.Letter),
+                NormalizeNfc(l.Name),
+                NormalizeNfc(l.Word),
+                NormalizeNfc(l.Translation),
+                NormalizeNfc(l.Note)))
+            .ToList();
 
         var idx = 1;
         foreach (var block in unitData.Blocks ?? [])
@@ -488,13 +579,14 @@ public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
                 }
             }
 
+            var attachLetters = idx == 1 && letters.Count > 0 ? letters : null;
             sections.Add(new HandbookSection(
                 $"sec-{idx++}",
                 blockTitle,
                 blockTitle,
                 string.Empty,
                 mappedBlocks,
-                null));
+                attachLetters));
         }
 
         var quiz = (unitData.Questions ?? [])
@@ -525,33 +617,43 @@ public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
             ? unitData.Objectives.Select(NormalizeNfc).Where(o => !string.IsNullOrWhiteSpace(o)).Take(6).ToList()
             : sections.Select(s => s.Title).Take(4).ToList();
 
-        var heroImageUrl = NormalizeMediaUrl(
-            !string.IsNullOrWhiteSpace(unitData.HeroImage) ? unitData.HeroImage
-            : !string.IsNullOrWhiteSpace(entry.HeroImage) ? entry.HeroImage
-            : unitData.Image);
-
-        var handbook = new HandbookDocument(
-            ImportConstants.HandbookSchemaVersion,
+        return new HandbookLocalizedDocument(
             NormalizeNfc(!string.IsNullOrWhiteSpace(unitData.Place) ? unitData.Place : entry.Place),
-            unitData.EstimatedMinutes is > 0 ? unitData.EstimatedMinutes.Value : DefaultUnitMinutes,
-            unitData.XpReward is > 0 ? unitData.XpReward.Value : ImportConstants.DefaultLessonXpReward,
             objectives,
             sections,
             practice,
             quiz,
             reviewLists,
-            mission,
-            heroImageUrl);
+            mission);
+    }
 
-        return new ImportedLessonInput(
-            $"{AdapterName}:handbook:unit-{entry.Number:00}",
-            $"lesson-{entry.Number:00}",
-            Truncate(NormalizeNfc(entry.Title), ValidationLimits.TitleMaxLength),
-            Truncate(NormalizeNfc(entry.Intro ?? entry.Place ?? string.Empty), ValidationLimits.SummaryMaxLength),
-            string.Join("\n\n", theoryFallback.Take(10)),
-            string.Join("\n", examplesFallback.Take(20)),
-            entry.Number,
-            JsonSerializer.Serialize(handbook, WriteJsonOptions));
+    private static IReadOnlyDictionary<string, LocalizedMetadataInput>? MapManifestLocalizations(
+        Dictionary<string, ManifestLocalizationEntry>? raw)
+    {
+        if (raw is null || raw.Count == 0)
+        {
+            return null;
+        }
+
+        var mapped = new Dictionary<string, LocalizedMetadataInput>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (locale, item) in raw)
+        {
+            var normLocale = locale?.Trim().ToLowerInvariant();
+            if (string.IsNullOrWhiteSpace(normLocale) || item is null)
+            {
+                continue;
+            }
+
+            var title = string.IsNullOrWhiteSpace(item.Title) ? null : Truncate(NormalizeNfc(item.Title), ValidationLimits.TitleMaxLength);
+            var summary = string.IsNullOrWhiteSpace(item.Summary) ? null : Truncate(NormalizeNfc(item.Summary), ValidationLimits.SummaryMaxLength);
+            var program = string.IsNullOrWhiteSpace(item.Program) ? null : NormalizeNfc(item.Program);
+            if (title is not null || summary is not null || program is not null)
+            {
+                mapped[normLocale] = new LocalizedMetadataInput(title, summary, program);
+            }
+        }
+
+        return mapped.Count > 0 ? mapped : null;
     }
 
     private static HandbookPractice? BuildExplicitOrFallbackPractice(
@@ -570,15 +672,17 @@ public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
 
         var translations = explicitPractice.Translations is { Count: > 0 }
             ? explicitPractice.Translations
-                .Select(t => new HandbookPromptExercise(NormalizeNfc(t.Prompt), NormalizeNfc(t.Solution)))
-                .Where(t => !string.IsNullOrWhiteSpace(t.Prompt) && !string.IsNullOrWhiteSpace(t.Solution))
+                .Select(MapPromptExercise)
+                .Where(t => t is not null)
+                .Cast<HandbookPromptExercise>()
                 .ToList()
             : fallback?.Translations.ToList() ?? [];
 
         var gaps = explicitPractice.Gaps is { Count: > 0 }
             ? explicitPractice.Gaps
-                .Select(g => new HandbookPromptExercise(NormalizeNfc(g.Prompt), NormalizeNfc(g.Solution)))
-                .Where(g => !string.IsNullOrWhiteSpace(g.Prompt) && !string.IsNullOrWhiteSpace(g.Solution))
+                .Select(MapPromptExercise)
+                .Where(g => g is not null)
+                .Cast<HandbookPromptExercise>()
                 .ToList()
             : fallback?.Gaps.ToList() ?? [];
 
@@ -588,6 +692,31 @@ public sealed partial class SpanishLessonsAdapter : IContentSourceAdapter
         }
 
         return new HandbookPractice(words, translations, gaps);
+    }
+
+    private static HandbookPromptExercise? MapPromptExercise(PromptSolutionEntry entry)
+    {
+        var prompt = NormalizeNfc(entry.Prompt);
+        var solution = NormalizeNfc(entry.Solution);
+        if (string.IsNullOrWhiteSpace(prompt) || string.IsNullOrWhiteSpace(solution))
+        {
+            return null;
+        }
+
+        var hint = string.IsNullOrWhiteSpace(entry.Hint) ? null : NormalizeNfc(entry.Hint);
+        var explanation = string.IsNullOrWhiteSpace(entry.Explanation) ? null : NormalizeNfc(entry.Explanation);
+        var accepted = (entry.Accepted ?? [])
+            .Select(NormalizeNfc)
+            .Where(a => !string.IsNullOrWhiteSpace(a))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        return new HandbookPromptExercise(
+            prompt,
+            solution,
+            hint,
+            explanation,
+            accepted.Count > 0 ? accepted : null);
     }
 
     private static HandbookPractice? BuildPracticeFromExamples(List<HandbookExample> examples)

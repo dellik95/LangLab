@@ -4,7 +4,10 @@ import { Router } from '@angular/router';
 import { catchError, finalize, firstValueFrom, Observable, of, shareReplay, tap, throwError } from 'rxjs';
 import { ApiErrorKind, isApiError } from '../api/api-error.model';
 import { AuthApiService } from '../auth/auth-api.service';
+import { DEFAULT_LOCALES } from '../constants/app.constants';
+import { I18nStore, UiLocale } from '../i18n/i18n.store';
 import { OfflineStorageService } from '../offline/offline-storage.service';
+import { ProfileApiService } from '../profile/profile-api.service';
 import { AuthSessionDto, SessionStore } from './session.store';
 
 function isNetworkFailure(error: unknown): boolean {
@@ -23,6 +26,8 @@ function isNetworkFailure(error: unknown): boolean {
 @Service()
 export class SessionCoordinator {
   private readonly authApi = inject(AuthApiService);
+  private readonly profileApi = inject(ProfileApiService);
+  private readonly i18n = inject(I18nStore);
   private readonly offlineStorage = inject(OfflineStorageService);
   private readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);
@@ -31,12 +36,35 @@ export class SessionCoordinator {
 
   establishOnlineSession(session: AuthSessionDto): void {
     this.sessionStore.setSession(session);
+    const savedLocale = session.user.uiLocale?.trim().toLowerCase();
+    if (savedLocale === DEFAULT_LOCALES.en || savedLocale === DEFAULT_LOCALES.uk) {
+      this.i18n.setLocale(savedLocale);
+    }
     if (this.sessionStore.hasOfflineAccess()) {
       void this.offlineStorage.saveOfflineSessionSnapshot(session.user);
       void this.offlineStorage.hydrateIndex(session.user.id);
     } else {
       void this.offlineStorage.clearAllPrivateData();
     }
+  }
+
+  changeUiLocale(locale: UiLocale): void {
+    this.i18n.setLocale(locale);
+    if (!this.sessionStore.isAuthenticated() || this.sessionStore.isOfflineSession()) {
+      return;
+    }
+
+    this.sessionStore.patchUserUiLocale(locale);
+    const updatedUser = this.sessionStore.user();
+    if (updatedUser && this.sessionStore.hasOfflineAccess()) {
+      void this.offlineStorage.saveOfflineSessionSnapshot(updatedUser);
+    }
+
+    this.profileApi.updateUiLocale(locale).subscribe({
+      error: () => {
+        // Keep the optimistic local UI locale change if the network call fails transiently.
+      },
+    });
   }
 
   refreshSingleFlight(): Observable<AuthSessionDto> {

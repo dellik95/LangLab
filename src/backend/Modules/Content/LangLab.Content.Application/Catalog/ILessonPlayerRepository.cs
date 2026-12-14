@@ -18,4 +18,11 @@ public interface ILessonPlayerRepository
         string? lastSectionId = null,
         bool resetTrainer = false,
         CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>> FindLocalizedTextsAsync(
+        IReadOnlyCollection<Guid> entityIds,
+        string locale,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>>(
+            new Dictionary<(string EntityType, Guid EntityId, string Field), string>());
 }

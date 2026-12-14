@@ -10,5 +10,6 @@ public interface IPublicCatalogRepository
 
     Task<PublicCourseDetailDto?> FindPublishedBySlugAsync(
         string slug,
+        string? locale = null,
         CancellationToken cancellationToken = default);
 }

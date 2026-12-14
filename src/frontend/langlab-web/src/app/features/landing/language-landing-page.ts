@@ -206,12 +206,14 @@ export class LanguageLandingPage {
   ] as const;
 
   protected readonly demoResource = resource({
-    params: () => this.languageSlug(),
-    loader: ({ params }) => firstValueFrom(this.api.getPublicLanguageDemo(params)),
+    params: () => ({ slug: this.languageSlug(), locale: this.i18n.locale() }),
+    loader: ({ params }) => firstValueFrom(this.api.getPublicLanguageDemo(params.slug)),
   });
 
   protected readonly demo = computed(() => this.demoResource.value() ?? null);
-  protected readonly handbookDoc = computed(() => parseHandbookJson(this.demo()?.demoLesson?.contentJson ?? null));
+  protected readonly handbookDoc = computed(() =>
+    parseHandbookJson(this.demo()?.demoLesson?.contentJson ?? null, this.i18n.locale()),
+  );
 
   constructor() {
     effect(() => {

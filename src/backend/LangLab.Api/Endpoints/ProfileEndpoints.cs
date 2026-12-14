@@ -9,6 +9,7 @@ namespace LangLab.Api.Endpoints;
 public static class ProfileEndpoints
 {
     public const string MeProfileRoute = "/api/me/profile";
+    public const string MeLocaleRoute = "/api/me/locale";
 
     public static IEndpointRouteBuilder MapProfileEndpoints(this IEndpointRouteBuilder app)
     {
@@ -53,6 +54,27 @@ public static class ProfileEndpoints
         .Produces<UserProfileDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status400BadRequest)
         .ProducesProblem(StatusCodes.Status409Conflict);
+
+        app.MapPut(MeLocaleRoute, async (
+            UpdateUiLocaleRequest request,
+            ICurrentUser currentUser,
+            UpdateUiLocaleCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var outcome = await handler.HandleAsync(userId, request, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .WithName("UpdateMyUiLocale")
+        .WithTags(ApiTags.Profile)
+        .Produces<UpdateUiLocaleResponse>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status400BadRequest);
 
         return app;
     }

@@ -56,16 +56,28 @@ public sealed class CreateCheckoutSessionCommandHandler(
                 BillingErrorCodes.PlanNotBillable);
         }
 
-        var vat = EuVatCalculator.CalculateFromGrossCents(grossCents, request.CountryCode, request.VatNumber);
+        var customer = await repository.FindCustomerByUserIdAsync(userId, cancellationToken);
+        var resolvedCountry = !string.IsNullOrWhiteSpace(request.CountryCode)
+            ? request.CountryCode
+            : customer?.CountryCode;
+        var vat = EuVatCalculator.CalculateFromGrossCents(grossCents, resolvedCountry, request.VatNumber);
         var nowUtc = clock.UtcNow;
 
-        var customer = await repository.FindCustomerByUserIdAsync(userId, cancellationToken);
+        var placeholderCustomerId = $"cus_{userId:N}"[..20];
+        var existingExternalCustomerId =
+            customer is not null
+            && string.Equals(customer.Provider, paymentGateway.ProviderName, StringComparison.OrdinalIgnoreCase)
+            && customer.ExternalCustomerId.StartsWith("cus_", StringComparison.Ordinal)
+            && !string.Equals(customer.ExternalCustomerId, placeholderCustomerId, StringComparison.Ordinal)
+                ? customer.ExternalCustomerId
+                : null;
+
         if (customer is null)
         {
             customer = BillingCustomer.Create(
                 userId,
                 paymentGateway.ProviderName,
-                $"cus_{userId:N}"[..20],
+                placeholderCustomerId,
                 vat.CountryCode,
                 request.VatNumber,
                 string.IsNullOrWhiteSpace(userDisplayName) ? userEmail : userDisplayName,
@@ -97,7 +109,8 @@ public sealed class CreateCheckoutSessionCommandHandler(
                 vat.CountryCode,
                 successUrl,
                 cancelUrl,
-                cycle == BillingCycle.Annual ? plan.StripeAnnualPriceId : plan.StripeMonthlyPriceId),
+                cycle == BillingCycle.Annual ? plan.StripeAnnualPriceId : plan.StripeMonthlyPriceId,
+                existingExternalCustomerId),
             cancellationToken);
 
         var subscription = Subscription.CreatePending(

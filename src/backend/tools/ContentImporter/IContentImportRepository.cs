@@ -13,5 +13,23 @@ public interface IContentImportRepository
     Task AddModuleAsync(CourseModule module, CancellationToken cancellationToken = default);
     Task AddLessonAsync(Lesson lesson, CancellationToken cancellationToken = default);
     Task AddImportMapAsync(ImportMap map, CancellationToken cancellationToken = default);
+    Task UpsertLocalizedTextAsync(
+        string entityType,
+        Guid entityId,
+        string field,
+        string locale,
+        string value,
+        DateTimeOffset nowUtc,
+        CancellationToken cancellationToken = default) => Task.CompletedTask;
+    Task<IReadOnlyList<CourseModule>> FindModulesByCourseIdAsync(
+        Guid courseId,
+        CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<CourseModule>>([]);
+    Task<IReadOnlyList<Lesson>> FindLessonsByCourseIdAsync(
+        Guid courseId,
+        CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<Lesson>>([]);
+    Task<IReadOnlyDictionary<Guid, ImportMap>> FindImportMapsByTargetIdsAsync(
+        IReadOnlyCollection<Guid> targetIds,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyDictionary<Guid, ImportMap>>(new Dictionary<Guid, ImportMap>());
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }

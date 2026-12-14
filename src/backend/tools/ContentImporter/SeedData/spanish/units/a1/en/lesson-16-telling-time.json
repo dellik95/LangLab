@@ -1,0 +1,655 @@
+{
+  "place": "Valencia, Spain",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 70,
+  "objectives": [
+    "Ask and tell the exact time (Es la una vs Son las dos…, en punto, y cuarto, y media, menos cuarto)",
+    "Distinguish 'What time is it?' (¿Qué hora es?) from 'At what time…?' (¿A qué hora…? → a la / a las)",
+    "Choose accurately between de la mañana/tarde/noche (with a clock time) and por la mañana/tarde/noche (general)",
+    "Express time spans (desde las… hasta las… / de… a…) and navigate Spain's real meal and shop timetable"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Telling Time: Es la una vs Son las…",
+      "notes": [
+        "To ask the time in Spanish, say '¿Qué hora es?' ('hora' is always singular!). In the answer, both ser and the feminine article (for 'la hora') match the number: for 1 o'clock use singular 'Es la una'; for ALL other hours (2–12) use plural 'Son las dos, Son las tres… Son las doce'!",
+        "From :01 to :30, ADD minutes with 'y': 'y cinco' (:05), 'y diez' (:10), 'y cuarto' (:15 — quarter past), 'y veinte' (:20), 'y media' (:30 — half past). On the hour is 'en punto' ('Son las nueve en punto').",
+        "From :31 to :59, Spaniards move to the NEXT hour and SUBTRACT minutes with 'menos': 8:45 = 'Son las nueve menos cuarto', 8:50 = 'Son las nueve menos diez', 12:40 = 'Es la una menos veinte'! (Train timetables and digital displays use 24-hour time like 'las diecisiete treinta', while everyday speech prefers the 12-hour y/menos system. In parts of Latin America you may also hear 'faltan quince para las nueve'.)"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Time",
+            "Spanish",
+            "English"
+          ],
+          "rows": [
+            [
+              "1:00",
+              "Es la una (en punto).",
+              "It is 1:00 (sharp)."
+            ],
+            [
+              "2:00",
+              "Son las dos (en punto).",
+              "It is 2:00 (sharp)."
+            ],
+            [
+              "3:15",
+              "Son las tres y cuarto.",
+              "It is a quarter past three (3:15)."
+            ],
+            [
+              "4:30",
+              "Son las cuatro y media.",
+              "It is half past four (4:30)."
+            ],
+            [
+              "5:45",
+              "Son las seis menos cuarto.",
+              "It is a quarter to six (5:45)."
+            ],
+            [
+              "7:50",
+              "Son las ocho menos diez.",
+              "It is ten to eight (7:50)."
+            ],
+            [
+              "12:45",
+              "Es la una menos cuarto.",
+              "It is a quarter to one (12:45)."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdón, ¿qué hora es? — Son las once y cuarto.",
+          "Excuse me, what time is it? — It's 11:15.",
+          "pehr-DOHN keh OH-rah ehs — sohn lahs OHN-theh ee KWAHR-toh",
+          "peɾˈðoŋ ke ˈoɾa es son las ˈonθe i ˈkwaɾto"
+        ],
+        [
+          "Es la una y media.",
+          "It is half past one (1:30).",
+          "ehs lah OO-nah ee MEH-dyah",
+          "ez la ˈuna i ˈmeðja"
+        ],
+        [
+          "Son las diez menos veinte.",
+          "It is twenty to ten (9:40).",
+          "sohn lahs dyehth MEH-nohs BAYN-teh",
+          "son laz ˈðjeθ ˈmenoz ˈβejnte"
+        ],
+        [
+          "Es la una menos diez.",
+          "It is ten to one (12:50).",
+          "ehs lah OO-nah MEH-nohs dyehth",
+          "ez la ˈuna ˈmenoz ˈðjeθ"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spelling Trap: 'cuarto' (quarter) vs 'cuatro' (four)",
+        "body": "Watch the order of r and t! 4 = cuaTRo, while a quarter of an hour (:15 / :45) = cuaRTo. That makes 4:15 a fun tongue twister: 'Son las cuatro y cuarto'!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "¿A qué hora…? & 'de la mañana' vs 'por la mañana'",
+      "notes": [
+        "When asking 'At what time…?' instead of 'What time is it now?', add the preposition 'a': '¿A qué hora abre el museo?'. Answer with 'a la una' (at 1:00) or 'a las ocho' (at 8:00). For approximate time, Spaniards love saying 'sobre las ocho' (around 8:00).",
+        "Here is a rule English speakers love because it's crystal clear: with a SPECIFIC clock time, translate AM/PM using 'DE' — 'a las ocho DE la mañana' (at 8 AM), 'a las cinco DE la tarde' (at 5 PM), 'a las diez DE la noche' (at 10 PM). With NO clock time (just 'in the morning/afternoon/evening'), use 'POR' — 'Estudio POR la mañana', 'Trabajo POR la tarde'.",
+        "To give opening hours or schedules, choose either 'desde las + time + hasta las + time' (WITH articles!) or the shorter 'de + time + a + time' (WITHOUT articles!): 'La tienda abre desde las diez hasta las dos' OR 'La tienda abre de diez a dos'."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Pattern",
+            "Example"
+          ],
+          "rows": [
+            [
+              "At what time?",
+              "¿A qué hora…? → a la / a las",
+              "La clase es a las nueve."
+            ],
+            [
+              "Clock time + AM/PM",
+              "de la mañana / tarde / noche",
+              "Comemos a las dos de la tarde."
+            ],
+            [
+              "General part of day",
+              "por la mañana / tarde / noche",
+              "Trabajo por la mañana."
+            ],
+            [
+              "Time span (full)",
+              "desde las … hasta las …",
+              "Abre desde las nueve hasta las dos."
+            ],
+            [
+              "Time span (short)",
+              "de … a …",
+              "Trabajamos de nueve a cinco."
+            ],
+            [
+              "Approximate time",
+              "sobre las …",
+              "Cenamos sobre las nueve y media."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A qué hora abre la biblioteca? — Abre a las nueve de la mañana.",
+          "What time does the library open? — It opens at 9:00 AM.",
+          "ah keh OH-rah AH-breh lah bee-blyoh-TEH-kah — AH-breh ah lahs NWEH-beh deh lah mah-NYAH-nah",
+          "a ke ˈoɾa ˈaβɾe la βiβljoˈteka ˈaβɾe a laz ˈnweβe ðe la maˈɲana"
+        ],
+        [
+          "Por la tarde estudio español y por la noche ceno con amigos.",
+          "In the afternoon I study Spanish and at night I have dinner with friends.",
+          "por lah TAHR-deh ehs-TOO-dyoh ehs-pah-NYOHL ee por lah NOH-cheh THEH-noh kohn ah-MEE-gohs",
+          "poɾ la ˈtaɾðe esˈtuðjo espaˈɲol i poɾ la ˈnotʃe ˈθeno kon aˈmiɣos"
+        ],
+        [
+          "El museo abre desde las diez hasta las ocho de la tarde.",
+          "The museum is open from 10:00 AM to 8:00 PM.",
+          "ehl moo-SEH-oh AH-breh DEHS-deh lahs dyehth AHS-tah lahs OH-choh deh lah TAHR-deh",
+          "el muˈseo ˈaβɾe ˈðezðe laz ˈðjeθ ˈasta las ˈotʃo ðe la ˈtaɾðe"
+        ],
+        [
+          "La farmacia trabaja de nueve a dos y de cinco a ocho.",
+          "The pharmacy is open from 9 to 2 and from 5 to 8.",
+          "lah fahr-MAH-thyah trah-BAH-hah deh NWEH-beh ah dohs ee deh THEEN-koh ah OH-choh",
+          "la faɾˈmaθja tɾaˈβaxa ðe ˈnweβe a ðos i ðe ˈθiŋko a ˈotʃo"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Golden Rule: Clock Time → DE, General → POR",
+        "body": "Compare: 'a las nueve DE la mañana' (exact hour → de) vs 'POR la mañana' (no hour → por). Also keep the pairs pure: 'desde las… hasta las…' (with las) OR 'de… a…' (without las)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Evening rhythm in Valencia — dinner at 9:30 PM is completely normal in Spain",
+        "altText": "Illustration of an evening tapas bar in Spain"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Spain's Real Daily Timetable (El horario español)",
+      "notes": [
+        "Spain runs on a wonderfully late schedule compared to the UK or US! Breakfast (el desayuno) is light, around 8:00–9:00 AM (coffee and toast). Around 11:00–11:30 AM, Spaniards pause for a mid-morning snack called 'el almuerzo' — in Valencia, it's a beloved social ritual!",
+        "The main meal of the day — lunch ('la comida') — happens around 2:00–3:30 PM, NOT noon! There is often a small afternoon snack ('la merienda') around 6:00 PM, and dinner ('la cena') is served between 9:00 and 10:30 PM — many restaurants don't even open their dinner kitchen until 8:30 PM!",
+        "Many independent shops and pharmacies still keep split hours ('horario partido'): roughly 10:00 AM–2:00 PM, closed for midday lunch, and open again 5:00–8:30 PM. Large supermarkets and malls stay open all day ('horario continuo', 9:00 AM–9:30 PM)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Meal / Term",
+            "Typical Time in Spain",
+            "English"
+          ],
+          "rows": [
+            [
+              "el desayuno / desayunar",
+              "08:00 – 09:00",
+              "breakfast / to have breakfast"
+            ],
+            [
+              "el almuerzo",
+              "11:00 – 11:30",
+              "mid-morning snack"
+            ],
+            [
+              "la comida / comer",
+              "14:00 – 15:30",
+              "lunch / to have lunch"
+            ],
+            [
+              "la merienda",
+              "17:30 – 18:30",
+              "afternoon snack"
+            ],
+            [
+              "la cena / cenar",
+              "21:00 – 22:30",
+              "dinner / to have dinner"
+            ],
+            [
+              "el mediodía / la medianoche",
+              "12:00 / 00:00",
+              "noon / midnight"
+            ],
+            [
+              "el horario partido",
+              "10:00–14:00 & 17:00–20:30",
+              "split shop hours"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España comemos sobre las dos y media de la tarde.",
+          "In Spain we eat lunch around 2:30 PM.",
+          "ehn ehs-PAH-nyah koh-MEH-mohs SOH-breh lahs dohs ee MEH-dyah deh lah TAHR-deh",
+          "en esˈpaɲa koˈmemos ˈsoβɾe laz ˈðos i ˈmeðja ðe la ˈtaɾðe"
+        ],
+        [
+          "La tienda pequeña abre de diez a dos y de cinco a ocho y media.",
+          "The small shop opens from 10 to 2 and from 5 to 8:30.",
+          "lah TYEHN-dah peh-KEH-nyah AH-breh deh dyehth ah dohs ee deh THEEN-koh ah OH-choh ee MEH-dyah",
+          "la ˈtjenda peˈkeɲa ˈaβɾe ðe ˈðjeθ a ðos i ðe ˈθiŋko a ˈotʃo i ˈmeðja"
+        ],
+        [
+          "¿A qué hora cenáis los fines de semana?",
+          "What time do you guys have dinner on weekends?",
+          "ah keh OH-rah theh-NAH-ees lohs FEE-nehs deh seh-MAH-nah",
+          "a ke ˈoɾa θeˈnajs los ˈfinez ðe seˈmana"
+        ],
+        [
+          "Normalmente desayuno a las ocho y termino de trabajar a las seis.",
+          "I usually have breakfast at 8 and finish work at 6.",
+          "nor-mahl-MEHN-teh deh-sah-YOO-noh ah lahs OH-choh ee tehr-MEE-noh deh trah-bah-HAHR ah lahs says",
+          "noɾmalˈmente ðesaˈʝuno a las ˈotʃo i teɾˈmino ðe tɾaβaˈxaɾ a las ˈsejs"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Valencia's 'almuerzo' & Paella Time",
+        "body": "In Valencia, the 11:00 AM 'almuerzo' (bocadillo, olives, peanuts, and coffee) is sacred. And authentic Valencian paella is eaten strictly for LUNCH (2:00–3:00 PM) — almost never for dinner!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Live Dialogue: Planning a Day in Valencia",
+      "notes": [
+        "Read this conversation in Valencia. Notice '¿Qué hora es?', '¿A qué hora…?', 'menos cuarto', 'de la tarde' vs 'por la tarde', and Spain's real meal hours."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Hola, chicos! Perdón, ¿qué hora es ahora?",
+          "translation": "Hi guys! Excuse me, what time is it right now?",
+          "note": "Asking for the current time."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Son las diez menos cuarto de la mañana.",
+          "translation": "It's a quarter to ten in the morning (9:45 AM).",
+          "note": "9:45 = las diez menos cuarto + de la mañana."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Perfecto! ¿A qué hora abre la Ciudad de las Artes?",
+          "translation": "Perfect! What time does the City of Arts open?",
+          "note": "¿A qué hora + verb?"
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Abre a las diez en punto, desde las diez hasta las siete de la tarde.",
+          "translation": "It opens at ten sharp, from ten to seven in the evening.",
+          "note": "a las diez en punto; desde las… hasta las…"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¿Y a qué hora comemos paella hoy?",
+          "translation": "And what time are we having paella for lunch today?",
+          "note": "In Spain, comer specifically means 'to have lunch'."
+        },
+        {
+          "speaker": "Marta",
+          "target": "En Valencia comemos paella sobre las dos y media de la tarde.",
+          "translation": "In Valencia we eat paella around 2:30 in the afternoon.",
+          "note": "sobre las… = around…"
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Por la tarde descansamos en la playa y por la noche cenamos tapas.",
+          "translation": "In the afternoon we relax at the beach and at night we have tapas for dinner.",
+          "note": "No clock hour → por la tarde / por la noche."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¿A qué hora cenáis normalmente? — A las nueve y media o a las diez.",
+          "translation": "What time do you guys usually have dinner? — At 9:30 or 10:00.",
+          "note": "cenáis (vosotros); classic Spanish dinner hour."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Qué hora es?",
+      "Es la una",
+      "Son las dos",
+      "en punto",
+      "y cuarto",
+      "y media",
+      "menos cuarto",
+      "¿A qué hora...?",
+      "a la una",
+      "a las ocho",
+      "de la mañana",
+      "por la tarde",
+      "de la noche",
+      "desde las ... hasta las ...",
+      "el mediodía",
+      "la medianoche"
+    ],
+    "gaps": [
+      {
+        "prompt": "It is 1:00 sharp: ___ la una en punto.",
+        "solution": "Es",
+        "accepted": [
+          "es"
+        ],
+        "hint": "1 o'clock takes the singular form of ser!",
+        "explanation": "Only 1:00 uses 'Es la una'; 2:00–12:00 all use 'Son las…'."
+      },
+      {
+        "prompt": "It is 3:15: Son las tres y ___.",
+        "solution": "cuarto",
+        "hint": "'Quarter' — watch the order of r and t!",
+        "explanation": "'Y cuarto' = :15 (don't confuse with 'cuatro' = 4)."
+      },
+      {
+        "prompt": "It is 8:45 (a quarter to nine): Son las nueve ___ cuarto.",
+        "solution": "menos",
+        "hint": "After :30, subtract minutes from the next hour.",
+        "explanation": "8:45 in Spanish is 'Son las nueve menos cuarto'."
+      },
+      {
+        "prompt": "What time does the museum open?: ¿___ qué hora abre el museo?",
+        "solution": "A",
+        "accepted": [
+          "a"
+        ],
+        "hint": "Preposition for 'At what time…?'.",
+        "explanation": "'¿A qué hora…?' asks 'At what time…?'."
+      },
+      {
+        "prompt": "I work at 8:00 AM (with an exact clock time!): Trabajo a las ocho ___ la mañana.",
+        "solution": "de",
+        "hint": "Use 'de' (not 'por') with a specific clock hour.",
+        "explanation": "Specific clock time + AM/PM always uses 'de la mañana/tarde/noche'."
+      },
+      {
+        "prompt": "At night I study Spanish (no clock time!): ___ la noche estudio español.",
+        "solution": "Por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "General time of day with no hour uses 'por'.",
+        "explanation": "Without a specific hour, use 'por la mañana / tarde / noche'."
+      },
+      {
+        "prompt": "The pharmacy is open from 10 to 2: La farmacia abre desde las diez ___ las dos.",
+        "solution": "hasta",
+        "hint": "Partner preposition to 'desde' ('until').",
+        "explanation": "'Desde las… hasta las…' expresses a time span."
+      },
+      {
+        "prompt": "It is 6:30: Son las seis y ___.",
+        "solution": "media",
+        "hint": "Feminine form of 'half' (matching la hora).",
+        "explanation": "'Y media' (:30) ends in -a to agree with 'la hora'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "What time is it right now?",
+        "solution": "¿Qué hora es ahora?",
+        "accepted": [
+          "Que hora es ahora",
+          "¿Qué hora es?"
+        ],
+        "hint": "'Hora' is always singular in this question.",
+        "explanation": "'¿Qué hora es (ahora)?' is the standard way to ask the time."
+      },
+      {
+        "prompt": "It is 1:30.",
+        "solution": "Es la una y media.",
+        "accepted": [
+          "Es la una y media"
+        ],
+        "hint": "1 o'clock uses singular 'Es la una'.",
+        "explanation": "1:30 = 'Es la una y media' (singular!)."
+      },
+      {
+        "prompt": "It is 4:45 (a quarter to five).",
+        "solution": "Son las cinco menos cuarto.",
+        "accepted": [
+          "Son las cinco menos cuarto"
+        ],
+        "hint": "Next hour (cinco) minus a quarter (menos cuarto).",
+        "explanation": "4:45 = 'Son las cinco menos cuarto'."
+      },
+      {
+        "prompt": "The class is at 10:00 AM.",
+        "solution": "La clase es a las diez de la mañana.",
+        "accepted": [
+          "La clase es a las diez de la manana"
+        ],
+        "hint": "'At 10' = a las diez; AM with clock time = de la mañana.",
+        "explanation": "Event time: 'es a las diez de la mañana'."
+      },
+      {
+        "prompt": "What time do you guys have lunch? (vosotros in Spain)",
+        "solution": "¿A qué hora coméis?",
+        "accepted": [
+          "A que hora comeis"
+        ],
+        "hint": "'To have lunch' = comer; vosotros → coméis.",
+        "explanation": "'¿A qué hora coméis?' is natural Spain Spanish."
+      },
+      {
+        "prompt": "We have dinner at 9:00 PM.",
+        "solution": "Cenamos a las nueve de la noche.",
+        "accepted": [
+          "Nosotros cenamos a las nueve de la noche"
+        ],
+        "hint": "'To have dinner' = cenar; PM with hour = de la noche.",
+        "explanation": "'Cenamos a las nueve de la noche'."
+      },
+      {
+        "prompt": "I work in the morning.",
+        "solution": "Trabajo por la mañana.",
+        "accepted": [
+          "Yo trabajo por la mañana",
+          "Trabajo por la manana"
+        ],
+        "hint": "No specific clock hour → por la mañana.",
+        "explanation": "General part of the day takes 'por la mañana'."
+      },
+      {
+        "prompt": "The shop opens from nine to two.",
+        "solution": "La tienda abre de nueve a dos.",
+        "accepted": [
+          "La tienda abre desde las nueve hasta las dos",
+          "La tienda está abierta de nueve a dos"
+        ],
+        "hint": "Either 'de nueve a dos' or 'desde las nueve hasta las dos' works.",
+        "explanation": "Both 'de… a…' and 'desde las… hasta las…' are standard."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Telling Clock Time (¿Qué hora es?)",
+      "items": [
+        {
+          "term": "Es la una (en punto)",
+          "meaning": "It is 1:00 (sharp) — singular!"
+        },
+        {
+          "term": "Son las dos / tres / doce",
+          "meaning": "It is 2:00 / 3:00 / 12:00 — plural!"
+        },
+        {
+          "term": "y cinco / y diez / y cuarto / y media",
+          "meaning": ":05 / :10 / :15 / :30"
+        },
+        {
+          "term": "menos veinticinco / menos cuarto / menos diez",
+          "meaning": "25 to / quarter to / 10 to the next hour"
+        },
+        {
+          "term": "el mediodía / la medianoche",
+          "meaning": "noon (12:00) / midnight (00:00)"
+        },
+        {
+          "term": "sobre las ocho",
+          "meaning": "around eight o'clock"
+        }
+      ]
+    },
+    {
+      "title": "Schedules & Parts of the Day",
+      "items": [
+        {
+          "term": "¿A qué hora…? → a la una / a las ocho",
+          "meaning": "At what time…? → at 1:00 / at 8:00"
+        },
+        {
+          "term": "de la mañana / tarde / noche",
+          "meaning": "AM / PM (with a specific clock time!)"
+        },
+        {
+          "term": "por la mañana / tarde / noche",
+          "meaning": "in the morning / afternoon / at night (general)"
+        },
+        {
+          "term": "desde las … hasta las … / de … a …",
+          "meaning": "from … until / to …"
+        },
+        {
+          "term": "desayunar / comer / cenar",
+          "meaning": "to have breakfast / lunch / dinner"
+        },
+        {
+          "term": "el horario partido",
+          "meaning": "Spain's traditional split shop hours"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you say 'It is 1:15' correctly?",
+      "options": [
+        "Son la una y cuarto.",
+        "Es la una y cuatro.",
+        "Es la una y cuarto.",
+        "Son las una y cuarto."
+      ],
+      "answer": 2,
+      "why": "1 o'clock uses singular 'Es la una', and a quarter past is 'y cuarto' (not 'cuatro')."
+    },
+    {
+      "prompt": "Which phrase means 11:45?",
+      "options": [
+        "Son las once menos cuarto.",
+        "Son las doce menos cuarto.",
+        "Es la doce menos cuarto.",
+        "Son las once y cuarto."
+      ],
+      "answer": 1,
+      "why": "11:45 is 'a quarter to twelve' → advance to the next hour: 'Son las doce menos cuarto'."
+    },
+    {
+      "prompt": "How do you say 12:50 ('ten to one')?",
+      "options": [
+        "Son la una menos diez.",
+        "Es la una menos diez.",
+        "Son las doce menos diez.",
+        "Es las una menos diez."
+      ],
+      "answer": 1,
+      "why": "Because the target hour is 'la una' (singular), the verb must be singular: 'Es la una menos diez'."
+    },
+    {
+      "prompt": "Choose the right sentence for 'At 7:00 PM I have practice'.",
+      "options": [
+        "A las siete por la tarde tengo entrenamiento.",
+        "En las siete de la tarde tengo entrenamiento.",
+        "A las siete de la tarde tengo entrenamiento.",
+        "Son las siete de la tarde tengo entrenamiento."
+      ],
+      "answer": 2,
+      "why": "'At 7' = 'a las siete', and with a specific clock time use 'de la tarde'."
+    },
+    {
+      "prompt": "How do you say 'In the afternoon I rest' (no exact hour)?",
+      "options": [
+        "De la tarde descanso.",
+        "Por la tarde descanso.",
+        "A la tarde descanso.",
+        "Desde la tarde descanso."
+      ],
+      "answer": 1,
+      "why": "Without a specific clock time, use 'por la mañana / tarde / noche'."
+    },
+    {
+      "prompt": "Which opening-hours sentence is grammatically CORRECT?",
+      "options": [
+        "La tienda abre desde diez hasta dos.",
+        "La tienda abre desde las diez hasta las dos.",
+        "La tienda abre de las diez hasta dos.",
+        "La tienda abre a diez a dos."
+      ],
+      "answer": 1,
+      "why": "Use either 'desde las diez hasta las dos' (with las) or 'de diez a dos' (without las)."
+    },
+    {
+      "prompt": "When do Spaniards typically eat lunch (la comida)?",
+      "options": [
+        "At 11:30 AM",
+        "At 12:00 PM",
+        "Around 2:00–3:00 PM",
+        "At 6:00 PM"
+      ],
+      "answer": 2,
+      "why": "Traditional Spanish lunch (la comida) is late — usually between 2:00 and 3:30 PM."
+    },
+    {
+      "prompt": "How do you ask 'What time does the movie finish?'",
+      "options": [
+        "¿Qué hora termina la película?",
+        "¿A qué hora termina la película?",
+        "¿En qué hora termina la película?",
+        "¿Cuál hora termina la película?"
+      ],
+      "answer": 1,
+      "why": "'At what time…?' always begins with '¿A qué hora…?'."
+    }
+  ],
+  "mission": {
+    "title": "Your Daily Schedule in Valencia",
+    "prompt": "Describe a typical day in Valencia (5–6 sentences): state what time you have breakfast, work/study, have lunch, and have dinner; include 'y cuarto / y media / menos cuarto', one 'de la mañana/tarde/noche', one 'por la…', and one time span ('desde las… hasta las…' or 'de… a…').",
+    "criteria": [
+      "Correctly uses 'a la una / a las…' and at least two clock patterns (y cuarto, y media, menos cuarto).",
+      "Clearly distinguishes 'de la mañana/tarde/noche' (with hour) from 'por la…' (general).",
+      "Includes a time span ('desde las… hasta las…' or 'de… a…')."
+    ]
+  }
+}
