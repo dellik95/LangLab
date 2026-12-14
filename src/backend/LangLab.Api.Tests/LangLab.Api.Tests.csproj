@@ -4,6 +4,7 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="../diagnostics/ConsistencyReport.sql" Link="ConsistencyReport.sql" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\LangLab.Api\LangLab.Api.csproj" />
   </ItemGroup>
   <ItemGroup>
