@@ -30,8 +30,8 @@ public sealed class IdentityOutboxProcessor(
         var now = clock.UtcNow;
         var pending = await dbContext.OutboxMessages
             .Where(m => m.ProcessedAtUtc == null &&
-                (EF.Property<DateTimeOffset?>(m, "EmailLeaseUntilUtc") == null ||
-                 EF.Property<DateTimeOffset?>(m, "EmailLeaseUntilUtc") <= now) &&
+                (EF.Property<DateTimeOffset?>(m, EmailDeliveryPolicy.LeaseExpiryColumn) == null ||
+                 EF.Property<DateTimeOffset?>(m, EmailDeliveryPolicy.LeaseExpiryColumn) <= now) &&
                 (m.RetryCount < IdentityApplicationConstants.MaxOutboxRetries ||
                  dbContext.SystemJobRuns.Any(j => j.Id == m.Id && (j.Status == "Queued" || j.Status == "Running"))))
             .OrderBy(m => m.OccurredAtUtc)
@@ -51,12 +51,12 @@ public sealed class IdentityOutboxProcessor(
     {
         var job = await dbContext.SystemJobRuns.SingleOrDefaultAsync(j => j.Id == message.Id, ct);
         var entry = dbContext.Entry(message);
-        var lease = entry.Property<Guid?>("EmailLeaseId");
-        var expiry = entry.Property<DateTimeOffset?>("EmailLeaseUntilUtc");
-        var dispatch = entry.Property<bool?>("EmailDispatchStarted");
+        var lease = entry.Property<Guid?>(EmailDeliveryPolicy.LeaseIdColumn);
+        var expiry = entry.Property<DateTimeOffset?>(EmailDeliveryPolicy.LeaseExpiryColumn);
+        var dispatch = entry.Property<bool?>(EmailDeliveryPolicy.DispatchStartedColumn);
         var uncertain = dispatch.CurrentValue == true && job?.Status != "Queued";
         lease.CurrentValue = Guid.NewGuid();
-        expiry.CurrentValue = clock.UtcNow.AddMinutes(5);
+        expiry.CurrentValue = clock.UtcNow + EmailDeliveryPolicy.LeaseDuration;
         dispatch.CurrentValue = uncertain;
         job?.Start(clock.UtcNow);
         try
@@ -76,7 +76,7 @@ public sealed class IdentityOutboxProcessor(
         ReminderDelivery? delivery = null;
         if (!handled && uncertain)
         {
-            failure = "DeliveryUncertain";
+            failure = EmailDeliveryPolicy.Uncertain;
         }
         else if (!handled)
         {
@@ -97,8 +97,8 @@ public sealed class IdentityOutboxProcessor(
                     dispatch.CurrentValue = true;
                     await dbContext.SaveChangesAsync(ct);
                     using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                    timeout.CancelAfter(TimeSpan.FromMinutes(2));
-                    await emailSender.SendAsync(email with { MessageId = $"{message.Id:N}@mail.langlab" }, timeout.Token);
+                    timeout.CancelAfter(EmailDeliveryPolicy.SendTimeout);
+                    await emailSender.SendAsync(email with { MessageId = $"{message.Id:N}@{EmailDeliveryPolicy.MessageIdDomain}" }, timeout.Token);
                 }
             }
             catch (DbUpdateException)
@@ -112,7 +112,7 @@ public sealed class IdentityOutboxProcessor(
             catch (Exception ex)
             {
                 failure = ex is IOException or OperationCanceledException or TimeoutException
-                    ? "DeliveryUncertain" : ex.GetType().Name;
+                    ? EmailDeliveryPolicy.Uncertain : ex.GetType().Name;
             }
         }
 
@@ -130,7 +130,7 @@ public sealed class IdentityOutboxProcessor(
         {
             message.RetryCount++;
             message.Error = failure;
-            if (failure == "DeliveryUncertain") message.RetryCount = IdentityApplicationConstants.MaxOutboxRetries;
+            if (failure == EmailDeliveryPolicy.Uncertain) message.RetryCount = IdentityApplicationConstants.MaxOutboxRetries;
             if (message.RetryCount >= IdentityApplicationConstants.MaxOutboxRetries && job is null)
             {
                 job = SystemJobRun.Create(SystemJobRun.EmailDelivery, $"email:{message.Id:N}", "notifications",
@@ -156,7 +156,7 @@ public sealed class IdentityOutboxProcessor(
             ?? throw new JsonException("Missing reminder.");
         var pref = await dbContext.ReminderPreferences.AsNoTracking()
             .SingleOrDefaultAsync(p => p.UserId == payload.UserId && p.EmailEnabled, ct);
-        if (pref is null || message.OccurredAtUtc < clock.UtcNow.AddHours(-1)) return (null, null);
+        if (pref is null || message.OccurredAtUtc < clock.UtcNow - EmailDeliveryPolicy.ReminderLifetime) return (null, null);
         var recipient = await new RemindersRepository(dbContext).FindUserRecipientAsync(payload.UserId, ct);
         if (recipient is not { } target) return (null, null);
         var url = publicAppOptions.Value.BaseUrl;

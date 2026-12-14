@@ -1,0 +1,34 @@
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Domain.Entities;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace LangLab.Ai.Infrastructure.Persistence.Configurations;
+
+internal sealed class KnowledgeChunkConfiguration : IEntityTypeConfiguration<KnowledgeChunk>
+{
+    private const int VisibilityMaxLength = 24;
+    private const int TitleMaxLength = 300;
+    private const int EmbeddingModelMaxLength = 64;
+    private const string TableName = "KnowledgeChunks";
+
+    public void Configure(EntityTypeBuilder<KnowledgeChunk> entity)
+    {
+        entity.ToTable(TableName);
+        entity.HasKey(x => x.Id);
+        entity.Property(x => x.TargetLanguage).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+        entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
+        entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
+        entity.Property(x => x.Visibility).HasMaxLength(VisibilityMaxLength).IsRequired();
+        entity.Property(x => x.Title).HasMaxLength(TitleMaxLength).IsRequired();
+        entity.Property(x => x.ContentText).IsRequired();
+        entity.Property(x => x.TextHash).HasMaxLength(DatabaseConfiguration.Sha256HexLength).IsRequired();
+        entity.Property(x => x.EmbeddingModel).HasMaxLength(EmbeddingModelMaxLength).IsRequired();
+        entity.Property(x => x.TokensJson).IsRequired();
+
+        entity.HasIndex(x => new { x.TargetLanguage, x.IsActive, x.Visibility });
+        entity.HasIndex(x => new { x.LessonId, x.IsActive });
+        entity.HasIndex(x => x.TextHash);
+    }
+}
