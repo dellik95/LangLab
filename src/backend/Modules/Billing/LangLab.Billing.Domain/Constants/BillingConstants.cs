@@ -4,6 +4,8 @@ public static class BillingSchema
 {
     public const string Name = "billing";
     public const string MigrationsHistoryTable = "__EFMigrationsHistory";
+    public const int FirstInvoiceNumber = 1;
+    public const int InvoiceNumberIncrement = 1;
     public const string InvoiceNumberSequence = "InvoiceNumberSeq";
 }
 
