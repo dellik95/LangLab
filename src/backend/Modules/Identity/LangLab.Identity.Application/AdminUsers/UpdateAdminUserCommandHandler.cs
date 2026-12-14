@@ -16,6 +16,9 @@ public sealed class UpdateAdminUserCommandHandler(
     IClock clock,
     IEntitlementChecker? entitlementChecker = null)
 {
+    private const int MaxPlanReasonLength = 400;
+    private const string DefaultPlanReason = "Administrative plan assignment";
+
     public async Task<Outcome<AdminUserSummaryDto>> HandleAsync(
         Guid targetUserId,
         UpdateAdminUserRequest request,
@@ -100,7 +103,7 @@ public sealed class UpdateAdminUserCommandHandler(
                 return (DomainFailure)ValidationFailure.ForField("planCode", "Unsupported plan code. Allowed: free, premium, team.");
             }
 
-            if (request.PlanUntilUtc <= nowUtc || request.PlanReason?.Length > 400 ||
+            if (request.PlanUntilUtc <= nowUtc || request.PlanReason?.Length > MaxPlanReasonLength ||
                 (request.PlanUntilUtc is not null && string.IsNullOrWhiteSpace(request.PlanReason)))
                 return (DomainFailure)ValidationFailure.ForField("planUntilUtc", "Temporary access requires a future deadline and a reason.");
 
@@ -109,7 +112,7 @@ public sealed class UpdateAdminUserCommandHandler(
             var grant = JsonSerializer.Serialize(new
             {
                 user.ManualPlanCode, user.ManualPlanUntilUtc,
-                Reason = request.PlanReason?.Trim() ?? "Administrative plan assignment"
+                Reason = request.PlanReason?.Trim() ?? DefaultPlanReason
             });
             await repository.AddAuditEntryAsync(
                 AuditEntry.Create(actorId, user.Id, AuditAction.UserPlanChanged, prior, grant, traceId, nowUtc),

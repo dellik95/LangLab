@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using System.Data;
 using LangLab.Billing.Application;
@@ -14,6 +15,7 @@ namespace LangLab.Billing.Infrastructure.Persistence;
 
 public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRepository
 {
+    private const int AmbiguousMatchCount = 2;
     private static long _inMemorySeq;
 
     public async Task<IReadOnlyList<BillingPlan>> GetActivePlansAsync(CancellationToken cancellationToken = default) =>
@@ -45,7 +47,7 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
             .Where(s => s.UserId == userId)
             .OrderByDescending(s => s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trialing)
             .ThenByDescending(s => s.Status == SubscriptionStatus.PastDue)
-            .ThenByDescending(s => s.PlanCode == "team" && s.Status == SubscriptionStatus.Active)
+            .ThenByDescending(s => s.PlanCode == PlanCodes.Team && s.Status == SubscriptionStatus.Active)
             .ThenByDescending(s => s.CreatedAtUtc)
             .ThenByDescending(s => s.Id)
             .FirstOrDefaultAsync(cancellationToken);
@@ -160,7 +162,7 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
         // and compare IDs ordinally even under a case-insensitive SQL Server collation.
         var matches = await dbContext.Invoices
             .Where(i => i.Kind == InvoiceKind.Invoice && i.ExternalPaymentId != null && paymentReferences.Contains(i.ExternalPaymentId))
-            .Take(2)
+            .Take(AmbiguousMatchCount)
             .ToListAsync(cancellationToken);
         return matches is [var match] && paymentReferences.Contains(match.ExternalPaymentId, StringComparer.Ordinal) ? match : null;
     }

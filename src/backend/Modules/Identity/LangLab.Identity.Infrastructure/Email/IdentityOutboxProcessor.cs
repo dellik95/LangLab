@@ -163,8 +163,7 @@ public sealed class IdentityOutboxProcessor(
         var url = publicAppOptions.Value.BaseUrl;
         var email = RemindersRules.BuildStudyReminderEmail(target.Email, target.DisplayName, target.UiLocale,
             url, RemindersRules.BuildUnsubscribeUrl(url, pref.UnsubscribeToken));
-        return (email, ReminderDelivery.Create(payload.UserId, "DailyStudy", "*",
-            payload.ScheduledDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), "Email", clock.UtcNow));
+        return (email, ReminderDelivery.ForStudyEmail(payload.UserId, payload.ScheduledDate, clock.UtcNow));
     }
 
     private TransactionalEmailMessage? BuildEmail(OutboxMessage message)
