@@ -22,15 +22,16 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddDockerSecrets();
 
+const int MinimumSigningKeyLength = 32;
 var jwtSigningKey = builder.Configuration[$"{JwtOptions.SectionName}:SigningKey"];
 if (!builder.Environment.IsDevelopment()
-    && !builder.Environment.IsEnvironment("Testing")
+    && !builder.Environment.IsEnvironment(ApiPipeline.TestingEnvironment)
     && (string.IsNullOrWhiteSpace(jwtSigningKey)
         || string.Equals(jwtSigningKey, JwtOptions.DefaultDevSigningKey, StringComparison.Ordinal)
-        || jwtSigningKey.Length < 32))
+        || jwtSigningKey.Length < MinimumSigningKeyLength))
 {
     throw new InvalidOperationException(
-        "Jwt:SigningKey must be configured with a strong secret (>= 32 characters) outside Development/Testing environments.");
+        $"Jwt:SigningKey must be configured with a strong secret (>= {MinimumSigningKeyLength} characters) outside Development/Testing environments.");
 }
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
@@ -74,122 +75,7 @@ builder.Services.AddHealthChecks()
 
 var app = builder.Build();
 
-app.UseForwardedHeaders();
-app.UseMiddleware<RequestTraceLoggingMiddleware>();
-app.UseExceptionHandler();
-
-var webRootPath = app.Environment.WebRootPath ?? Path.Combine(app.Environment.ContentRootPath, "wwwroot");
-var spaIndexPath = Path.Combine(webRootPath, "index.html");
-var hasSpaAssets = File.Exists(spaIndexPath);
-if (hasSpaAssets)
-{
-    app.UseDefaultFiles();
-    app.UseStaticFiles(new StaticFileOptions
-    {
-        OnPrepareResponse = ctx =>
-        {
-            if (ctx.Context.Request.Path.StartsWithSegments("/i18n", StringComparison.OrdinalIgnoreCase))
-            {
-                ctx.Context.Response.Headers.CacheControl = "public, max-age=3600";
-            }
-        }
-    });
-}
-
-app.UseRateLimiter();
-app.UseAuthentication();
-app.UseAuthorization();
-app.UseMiddleware<UserSessionMiddleware>();
-
-if (app.Environment.IsDevelopment()
-    || app.Environment.IsEnvironment("Testing")
-    || builder.Configuration.GetValue<bool>("OpenApi:Enabled"))
-{
-    app.MapOpenApi();
-}
-
-app.MapGet(ApiRoutes.HealthLive, (IClock clock) => Results.Ok(new HealthResponse(
-    HealthStatusValues.Healthy,
-    clock.UtcNow)))
-.WithName(nameof(ApiRoutes.HealthLive))
-.WithTags(ApiTags.Health);
-
-app.MapGet(ApiRoutes.HealthReady, async (HealthCheckService healthCheckService, IClock clock, CancellationToken ct) =>
-{
-    var report = await healthCheckService.CheckHealthAsync(
-        check => check.Tags.Contains(HealthStatusValues.ReadyTag),
-        ct);
-
-    var dependencies = report.Entries
-        .Select(entry => new DependencyHealthEntry(
-            entry.Key,
-            entry.Value.Status.ToString(),
-            entry.Value.Description))
-        .ToArray();
-
-    var payload = new ReadinessHealthResponse(report.Status.ToString(), clock.UtcNow, dependencies);
-    var statusCode = report.Status == HealthStatus.Healthy
-        ? StatusCodes.Status200OK
-        : StatusCodes.Status503ServiceUnavailable;
-
-    return Results.Json(payload, statusCode: statusCode);
-})
-.WithName(nameof(ApiRoutes.HealthReady))
-.WithTags(ApiTags.Health);
-
-app.MapLanguageEndpoints();
-app.MapCatalogEndpoints();
-app.MapProgressEndpoints();
-app.MapPracticeEndpoints();
-app.MapVocabularyEndpoints();
-app.MapGrammarEndpoints();
-app.MapGamificationEndpoints();
-app.MapPlacementEndpoints();
-app.MapAiEndpoints();
-app.MapHub<AiTutorHub>(AiTutorHub.HubRoute);
-app.MapSpeechEndpoints();
-app.MapAuthEndpoints();
-app.MapSessionEndpoints();
-app.MapProfileEndpoints();
-app.MapPrivacyEndpoints();
-app.MapAdminUserEndpoints();
-app.MapAdminAnalyticsEndpoints();
-app.MapAdminAiEndpoints();
-app.MapAdminCourseEndpoints();
-app.MapAdminModuleEndpoints();
-app.MapAdminLessonEndpoints();
-app.MapAdminExerciseEndpoints();
-app.MapAdminMediaEndpoints();
-app.MapAdminContentOpsEndpoints();
-app.MapAdminCourseStudioEndpoints();
-app.MapAdminTaxonomyEndpoints();
-app.MapAiRagWorkflowEndpoints();
-app.MapTeamEndpoints();
-app.MapLeaderboardEndpoints();
-app.MapMfaAndExternalAuthEndpoints();
-app.MapAdminSystemOpsEndpoints();
-app.MapOfflineEndpoints();
-app.MapBillingEndpoints();
-app.MapNotificationEndpoints();
-app.MapPublicDemoEndpoints();
-
-if (hasSpaAssets)
-{
-    app.MapFallback(async context =>
-    {
-        if (context.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase)
-            || context.Request.Path.StartsWithSegments("/health", StringComparison.OrdinalIgnoreCase)
-            || context.Request.Path.StartsWithSegments("/hubs", StringComparison.OrdinalIgnoreCase))
-        {
-            context.Response.StatusCode = StatusCodes.Status404NotFound;
-            return;
-        }
-
-        context.Response.ContentType = "text/html; charset=utf-8";
-        await context.Response.SendFileAsync(spaIndexPath);
-    });
-}
-
+app.ConfigurePipeline();
 app.Run();
 
 public partial class Program;
