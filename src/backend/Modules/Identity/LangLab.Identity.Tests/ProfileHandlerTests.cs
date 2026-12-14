@@ -137,7 +137,11 @@ public sealed class ProfileHandlerTests
         public List<Guid> InvalidatedUserIds { get; } = [];
         public Task<UserSessionProfileSnapshot?> GetAsync(Guid userId, CancellationToken cancellationToken = default) =>
             Task.FromResult<UserSessionProfileSnapshot?>(null);
-        public void InvalidateCache(Guid userId) => InvalidatedUserIds.Add(userId);
+        public Task InvalidateCacheAsync(Guid userId)
+        {
+            InvalidatedUserIds.Add(userId);
+            return Task.CompletedTask;
+        }
     }
 
     private sealed class FixedClock(DateTimeOffset now) : IClock

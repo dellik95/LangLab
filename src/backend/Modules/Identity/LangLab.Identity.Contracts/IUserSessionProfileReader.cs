@@ -12,5 +12,5 @@ public sealed record UserSessionProfileSnapshot(
 public interface IUserSessionProfileReader
 {
     Task<UserSessionProfileSnapshot?> GetAsync(Guid userId, CancellationToken cancellationToken = default);
-    void InvalidateCache(Guid userId);
+    Task InvalidateCacheAsync(Guid userId);
 }

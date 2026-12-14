@@ -112,7 +112,7 @@ public sealed class UpdateAdminUserCommandHandler(
         }
 
         await repository.SaveChangesAsync(cancellationToken);
-        entitlementChecker?.InvalidateCache(user.Id);
+        if (entitlementChecker is not null) await entitlementChecker.InvalidateCacheAsync(user.Id);
 
         return new AdminUserSummaryDto(
             user.Id,

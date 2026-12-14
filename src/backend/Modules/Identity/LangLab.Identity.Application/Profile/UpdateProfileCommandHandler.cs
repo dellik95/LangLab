@@ -80,7 +80,7 @@ public sealed class UpdateProfileCommandHandler(
             clock.UtcNow);
 
         await repository.SaveChangesAsync(cancellationToken);
-        sessionProfileReader?.InvalidateCache(userId);
+        if (sessionProfileReader is not null) await sessionProfileReader.InvalidateCacheAsync(userId);
 
         return MapDto(user, user.Profile, langProfile);
     }
