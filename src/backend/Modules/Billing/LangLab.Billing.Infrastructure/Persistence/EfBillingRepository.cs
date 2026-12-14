@@ -3,6 +3,8 @@ using LangLab.Billing.Application;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
+using LangLab.Billing.Infrastructure.Outbox;
+using LangLab.Identity.Contracts;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -57,9 +59,39 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
         return match?.ExternalSubscriptionId == externalSubscriptionId ? match : null;
     }
 
-    public Task<bool> HasOtherActiveSubscriptionAsync(Guid userId, Guid excludedId, CancellationToken cancellationToken = default) =>
-        dbContext.Subscriptions.AnyAsync(s => s.UserId == userId && s.Id != excludedId &&
-            (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trialing), cancellationToken);
+    public Task<bool> IsPlanSyncPendingAsync(Guid userId, CancellationToken cancellationToken) =>
+        dbContext.PlanStates.AnyAsync(state => state.UserId == userId && dbContext.OutboxMessages
+            .Any(m => m.Id == state.LatestMessageId && m.ProcessedAtUtc == null), cancellationToken);
+
+    public async Task StagePlanChangeAsync(Guid subscriptionId, Guid messageId, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var changed = await dbContext.Subscriptions.FindAsync([subscriptionId], cancellationToken)
+            ?? throw new InvalidOperationException("Cannot publish an unlinked subscription.");
+
+        // Read the version before the snapshot. Concurrent settlements for different
+        // subscriptions of the same user must compete on one version at commit time.
+        var state = await dbContext.PlanStates.FindAsync([changed.UserId], cancellationToken);
+        if (state is null)
+        {
+            state = BillingPlanState.ForUser(changed.UserId);
+            dbContext.PlanStates.Add(state);
+        }
+
+        var hasLocalChange = dbContext.Entry(changed).State is EntityState.Modified or EntityState.Added;
+        var persisted = await dbContext.Subscriptions.AsNoTracking()
+            .Where(s => s.UserId == changed.UserId && (!hasLocalChange || s.Id != changed.Id)
+                && (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trialing || s.Status == SubscriptionStatus.PastDue))
+            .Select(s => new { s.PlanCode, s.Status, s.GracePeriodEndUtc })
+            .ToListAsync(cancellationToken);
+        var plans = persisted.Where(s => BillingPlanState.GrantsAccess(s.Status, s.GracePeriodEndUtc, now))
+            .Select(s => s.PlanCode).ToList();
+        if (hasLocalChange && BillingPlanState.GrantsAccess(changed.Status, changed.GracePeriodEndUtc, now))
+            plans.Add(changed.PlanCode);
+
+        var plan = state.Advance(messageId, plans);
+        var update = new BillingPlanUpdate(messageId, changed.UserId, subscriptionId, state.Revision, plan);
+        dbContext.OutboxMessages.Add(BillingPlanMessages.Create(update, now));
+    }
 
     public Task<Subscription?> FindSubscriptionByIdAsync(Guid subscriptionId, CancellationToken cancellationToken = default) =>
         dbContext.Subscriptions.FirstOrDefaultAsync(s => s.Id == subscriptionId, cancellationToken);
@@ -143,7 +175,8 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
             // A competing delivery changed the invoice, subscription or receipt we read.
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 }
-            && ex.Entries.Any(e => e.Entity is BillingWebhookEvent or Subscription))
+            && ex.Entries.Any(e => e.Entity is BillingWebhookEvent or Subscription or BillingPlanState
+                or LangLab.BuildingBlocks.Infrastructure.Outbox.OutboxMessage))
         {
             // A concurrent insert won a unique provider key. Re-read its committed result.
         }

@@ -14,7 +14,8 @@ public interface IBillingRepository
     Task<Subscription?> FindLatestSubscriptionForUserAsync(Guid userId, CancellationToken cancellationToken = default);
     Task<Subscription?> FindSubscriptionByCheckoutSessionIdAsync(string provider, string sessionId, CancellationToken cancellationToken = default);
     Task<Subscription?> FindSubscriptionByExternalIdAsync(string provider, string externalSubscriptionId, CancellationToken cancellationToken = default);
-    Task<bool> HasOtherActiveSubscriptionAsync(Guid userId, Guid excludedId, CancellationToken cancellationToken = default);
+    Task StagePlanChangeAsync(Guid subscriptionId, Guid messageId, DateTimeOffset now, CancellationToken cancellationToken);
+    Task<bool> IsPlanSyncPendingAsync(Guid userId, CancellationToken cancellationToken);
     Task<Subscription?> FindSubscriptionByIdAsync(Guid subscriptionId, CancellationToken cancellationToken = default);
     Task AddSubscriptionAsync(Subscription subscription, CancellationToken cancellationToken = default);
 

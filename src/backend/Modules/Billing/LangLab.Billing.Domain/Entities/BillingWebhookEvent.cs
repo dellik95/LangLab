@@ -39,6 +39,12 @@ public sealed class BillingWebhookEvent : Entity<Guid>
         Status = PendingPlanSync;
     }
 
+    public void RequireReconciliation()
+    {
+        PendingPlanSubscriptionId = null;
+        Status = PendingReconciliation;
+    }
+
     public void MarkProcessed(DateTimeOffset nowUtc)
     {
         PendingPlanSubscriptionId = null;

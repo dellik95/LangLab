@@ -1,4 +1,6 @@
 using LangLab.Billing.Application;
+using LangLab.Billing.Application.Payments;
+using LangLab.Billing.Infrastructure.Outbox;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Infrastructure.Gateways;
 using LangLab.Billing.Infrastructure.Documents;
@@ -31,6 +33,8 @@ public static class DependencyInjection
             .AddLangLabInterceptors(sp));
 
         services.AddScoped<IBillingRepository, EfBillingRepository>();
+        services.AddScoped<IBillingPlanDispatcher, BillingPlanDispatcher>();
+        services.AddHostedService<BillingPlanWorker>();
         services.AddScoped<IDataRetentionHandler, BillingDataRetentionHandler>();
 
         var configured = new BillingOptions();

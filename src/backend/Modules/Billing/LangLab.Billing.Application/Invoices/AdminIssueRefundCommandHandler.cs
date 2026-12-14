@@ -31,14 +31,15 @@ public sealed class AdminIssueRefundCommandHandler(
         }
 
         var creditNote = await settlement.StageFullRefundAsync(invoice, subscription, cancellationToken);
-        if (!await repository.TrySaveSettlementAsync(cancellationToken))
+        var messageId = Guid.CreateVersion7();
+        if (!await settlement.CommitAsync(subscription?.Id, messageId, cancellationToken))
         {
             return (DomainFailure)new ConflictFailure(BillingErrorCodes.InvoiceAlreadyRefunded, "Invoice or subscription changed. Review before retrying.");
         }
 
         if (subscription is not null)
         {
-            await settlement.SyncPlanAsync(subscription, cancellationToken);
+            await settlement.DeliverAsync(messageId, cancellationToken);
         }
 
         return MapInvoice(creditNote);

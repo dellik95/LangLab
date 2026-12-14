@@ -6,10 +6,14 @@ using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Gateways;
+using LangLab.Billing.Infrastructure.Outbox;
+using Microsoft.Extensions.Logging.Abstractions;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Identity.Contracts;
+using LangLab.Identity.Domain.Constants;
+using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -20,7 +24,7 @@ using Xunit;
 
 namespace LangLab.Api.Tests;
 
-public sealed class BillingWebhookSqlTests : IClassFixture<BillingWebhookSqlTests.Database>
+public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhookSqlTests.Database>
 {
     public sealed class Database : IAsyncLifetime
     {
@@ -36,11 +40,23 @@ public sealed class BillingWebhookSqlTests : IClassFixture<BillingWebhookSqlTest
             return new BillingDbContext(options.Options);
         }
 
+        public IdentityDbContext OpenIdentity(SaveChangesInterceptor? interceptor = null, string? catalog = null)
+        {
+            var connection = new SqlConnectionStringBuilder(sql.GetConnectionString());
+            if (catalog is not null) connection.InitialCatalog = catalog;
+            var options = new DbContextOptionsBuilder<IdentityDbContext>()
+                .UseSqlServer(connection.ConnectionString, s => s.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name));
+            if (interceptor is not null) options.AddInterceptors(interceptor);
+            return new IdentityDbContext(options.Options);
+        }
+
         public async Task InitializeAsync()
         {
             await sql.StartAsync();
             await using var db = Open();
             await db.Database.MigrateAsync();
+            await using var identity = OpenIdentity();
+            await identity.Database.MigrateAsync();
         }
 
         public Task DisposeAsync() => sql.DisposeAsync().AsTask();
@@ -157,6 +173,8 @@ public sealed class BillingWebhookSqlTests : IClassFixture<BillingWebhookSqlTest
             (await verify.Subscriptions.SingleAsync(s => s.CheckoutSessionId == $"cs_{b}")).Status);
         Assert.Equal(1, await verify.Invoices.CountAsync(i => i.UserId == user));
         Assert.Equal(["premium"], sync.Plans);
+        Assert.Equal(1, (await verify.PlanStates.SingleAsync(s => s.UserId == user)).Revision);
+        Assert.False(await verify.OutboxMessages.AnyAsync(m => m.DedupeKey == $"billing.plan-changed.v1:{user:N}:2"));
     }
 
     private async Task SeedCheckoutAsync(Guid user, string key)
@@ -174,7 +192,8 @@ public sealed class BillingWebhookSqlTests : IClassFixture<BillingWebhookSqlTest
     {
         await using var db = database.Open(beforeSave);
         var repo = new EfBillingRepository(db);
-        var handler = new PaymentWebhookHandler(repo, new DevPaymentGateway(), clock, new PaymentSettlement(repo, sync, clock));
+        var dispatcher = new BillingPlanDispatcher(db, sync, clock, NullLogger<BillingPlanDispatcher>.Instance);
+        var handler = new PaymentWebhookHandler(repo, new DevPaymentGateway(), clock, new PaymentSettlement(repo, dispatcher, clock));
         var payload = JsonSerializer.Serialize(new { id, type, data = new { @object = data } });
         return await handler.HandleAsync("dev", payload, null);
     }
@@ -198,17 +217,17 @@ public sealed class BillingWebhookSqlTests : IClassFixture<BillingWebhookSqlTest
 
     private sealed class Clock : IClock
     {
-        public DateTimeOffset UtcNow { get; } = new(2026, 12, 14, 12, 0, 0, TimeSpan.Zero);
+        public DateTimeOffset UtcNow { get; set; } = new(2026, 12, 14, 12, 0, 0, TimeSpan.Zero);
     }
 
     private sealed class PlanSync : IUserBillingPlanSync
     {
         public List<string> Plans { get; } = [];
 
-        public Task SyncUserPlanAsync(Guid userId, string planCode, CancellationToken cancellationToken = default)
+        public Task<BillingPlanResult> ApplyAsync(BillingPlanUpdate update, CancellationToken cancellationToken = default)
         {
-            Plans.Add(planCode);
-            return Task.CompletedTask;
+            Plans.Add(update.PlanCode);
+            return Task.FromResult(BillingPlanResult.Applied);
         }
     }
 }

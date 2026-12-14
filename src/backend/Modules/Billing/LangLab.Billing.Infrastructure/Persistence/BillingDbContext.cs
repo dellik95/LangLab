@@ -1,6 +1,7 @@
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
+using LangLab.Billing.Infrastructure.Outbox;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -16,6 +17,7 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
     public DbSet<WithdrawalConsent> WithdrawalConsents => Set<WithdrawalConsent>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<BillingWebhookEvent> WebhookEvents => Set<BillingWebhookEvent>();
+    public DbSet<BillingPlanState> PlanStates => Set<BillingPlanState>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
@@ -144,9 +146,29 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
             entity.Property(x => x.PayloadHash).HasMaxLength(64).IsRequired();
             entity.Property(x => x.Status).HasMaxLength(32).IsRequired().IsConcurrencyToken();
             entity.HasIndex(x => new { x.Provider, x.ExternalEventId }).IsUnique();
+            entity.HasIndex(x => new { x.ProcessedAtUtc, x.Id })
+                .HasFilter("[Status] = N'PendingPlanSync' AND [PendingPlanSubscriptionId] IS NOT NULL");
         });
 
         modelBuilder.Entity<DeletionReceipt>().ToTable("DeletionReceipts").HasKey(x => x.Id);
         modelBuilder.ConfigureOutboxTables(BillingSchema.Name);
+        modelBuilder.Entity<BillingPlanState>(entity =>
+        {
+            entity.ToTable("PlanStates");
+            entity.HasKey(x => x.UserId);
+            entity.Property(x => x.UserId).ValueGeneratedNever();
+            entity.Property(x => x.Revision).IsConcurrencyToken();
+        });
+
+        // Delivery scheduling is local to Billing. Other modules share the CLR outbox type.
+        modelBuilder.Entity<OutboxMessage>(entity =>
+        {
+            entity.Property(x => x.ProcessedAtUtc).IsConcurrencyToken();
+            entity.Property(x => x.RetryCount).IsConcurrencyToken();
+            entity.Property<DateTimeOffset?>(BillingPlanMessages.NextAttempt);
+            entity.Property<bool>(BillingPlanMessages.Review).HasDefaultValue(false);
+            entity.HasIndex(nameof(OutboxMessage.Type), BillingPlanMessages.NextAttempt, nameof(OutboxMessage.OccurredAtUtc))
+                .HasFilter("[ProcessedAtUtc] IS NULL AND [RequiresReview] = 0");
+        });
     }
 }
