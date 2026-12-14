@@ -91,7 +91,19 @@ public sealed class Invoice : Entity<Guid>
         IssuedAtUtc = issuedAtUtc
     };
 
-    public void MarkRefunded() => Status = InvoiceStatus.Refunded;
+    public bool MatchesFullRefund(int refundedCents, string? currency) =>
+        Kind == InvoiceKind.Invoice && refundedCents > 0 && refundedCents == TotalCents
+        && string.Equals(Currency, currency, StringComparison.OrdinalIgnoreCase);
+
+    public void MarkRefunded()
+    {
+        if (Kind != InvoiceKind.Invoice || Status != InvoiceStatus.Paid)
+        {
+            throw new InvalidOperationException("Only a paid invoice can be refunded.");
+        }
+
+        Status = InvoiceStatus.Refunded;
+    }
 
     // EU 10-year tax retention: anonymize PII while strictly preserving invoice number, VAT, country, totals & date (#120)
     public void AnonymizePii()

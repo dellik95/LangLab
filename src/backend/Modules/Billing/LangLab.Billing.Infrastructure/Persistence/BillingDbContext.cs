@@ -87,14 +87,18 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
             entity.Property(x => x.BillingCycle).HasConversion<string>().HasMaxLength(24).IsRequired();
             entity.Property(x => x.Status)
                 .HasConversion<string>()
+                .IsConcurrencyToken()
                 .HasMaxLength(24)
                 .HasSentinel((SubscriptionStatus)(-1))
                 .IsRequired();
             entity.Property(x => x.Provider).HasMaxLength(32).IsRequired();
-            entity.Property(x => x.ExternalSubscriptionId).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.ExternalSubscriptionId).HasMaxLength(128).IsRequired().IsConcurrencyToken();
+            entity.Property(x => x.CurrentPeriodEndUtc).IsConcurrencyToken();
+            entity.Property(x => x.CancelAtPeriodEnd).IsConcurrencyToken();
             entity.Property(x => x.CheckoutSessionId).HasMaxLength(128);
             entity.HasIndex(x => new { x.UserId, x.CreatedAtUtc });
-            entity.HasIndex(x => x.CheckoutSessionId);
+            entity.HasIndex(x => new { x.Provider, x.CheckoutSessionId }).IsUnique();
+            entity.HasIndex(x => new { x.Provider, x.ExternalSubscriptionId }).IsUnique();
         });
 
         modelBuilder.Entity<WithdrawalConsent>(entity =>
@@ -122,9 +126,11 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
             entity.Property(x => x.CustomerName).HasMaxLength(200).IsRequired();
             entity.Property(x => x.CustomerEmail).HasMaxLength(320).IsRequired();
             entity.Property(x => x.CustomerVatNumber).HasMaxLength(64);
-            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(24).IsRequired().IsConcurrencyToken();
             entity.Property(x => x.ExternalPaymentId).HasMaxLength(128);
             entity.HasIndex(x => x.InvoiceNumber).IsUnique();
+            entity.HasIndex(x => x.ExternalPaymentId)
+                .HasFilter("[ExternalPaymentId] IS NOT NULL AND [Kind] = N'Invoice'");
             entity.HasIndex(x => new { x.UserId, x.IssuedAtUtc });
         });
 
@@ -136,7 +142,7 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
             entity.Property(x => x.ExternalEventId).HasMaxLength(128).IsRequired();
             entity.Property(x => x.EventType).HasMaxLength(100).IsRequired();
             entity.Property(x => x.PayloadHash).HasMaxLength(64).IsRequired();
-            entity.Property(x => x.Status).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.Status).HasMaxLength(32).IsRequired().IsConcurrencyToken();
             entity.HasIndex(x => new { x.Provider, x.ExternalEventId }).IsUnique();
         });
 

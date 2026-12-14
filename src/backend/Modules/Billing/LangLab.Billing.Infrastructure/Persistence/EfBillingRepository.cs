@@ -3,6 +3,7 @@ using LangLab.Billing.Application;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 
@@ -42,11 +43,23 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
             .OrderByDescending(s => s.CreatedAtUtc)
             .FirstOrDefaultAsync(cancellationToken);
 
-    public Task<Subscription?> FindSubscriptionByCheckoutSessionIdAsync(string sessionId, CancellationToken cancellationToken = default) =>
-        dbContext.Subscriptions.FirstOrDefaultAsync(s => s.CheckoutSessionId == sessionId, cancellationToken);
+    public async Task<Subscription?> FindSubscriptionByCheckoutSessionIdAsync(string provider, string sessionId, CancellationToken cancellationToken = default)
+    {
+        var match = await dbContext.Subscriptions.SingleOrDefaultAsync(
+            s => s.Provider == provider && s.CheckoutSessionId == sessionId, cancellationToken);
+        return match?.CheckoutSessionId == sessionId ? match : null;
+    }
 
-    public Task<Subscription?> FindSubscriptionByExternalIdAsync(string externalSubscriptionId, CancellationToken cancellationToken = default) =>
-        dbContext.Subscriptions.FirstOrDefaultAsync(s => s.ExternalSubscriptionId == externalSubscriptionId, cancellationToken);
+    public async Task<Subscription?> FindSubscriptionByExternalIdAsync(string provider, string externalSubscriptionId, CancellationToken cancellationToken = default)
+    {
+        var match = await dbContext.Subscriptions.SingleOrDefaultAsync(
+            s => s.Provider == provider && s.ExternalSubscriptionId == externalSubscriptionId, cancellationToken);
+        return match?.ExternalSubscriptionId == externalSubscriptionId ? match : null;
+    }
+
+    public Task<bool> HasOtherActiveSubscriptionAsync(Guid userId, Guid excludedId, CancellationToken cancellationToken = default) =>
+        dbContext.Subscriptions.AnyAsync(s => s.UserId == userId && s.Id != excludedId &&
+            (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trialing), cancellationToken);
 
     public Task<Subscription?> FindSubscriptionByIdAsync(Guid subscriptionId, CancellationToken cancellationToken = default) =>
         dbContext.Subscriptions.FirstOrDefaultAsync(s => s.Id == subscriptionId, cancellationToken);
@@ -104,15 +117,40 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
     public Task<Invoice?> FindInvoiceByIdAsync(Guid invoiceId, CancellationToken cancellationToken = default) =>
         dbContext.Invoices.FirstOrDefaultAsync(i => i.Id == invoiceId, cancellationToken);
 
-    public Task<Invoice?> FindInvoiceByExternalPaymentIdAsync(string externalPaymentId, CancellationToken cancellationToken = default) =>
-        dbContext.Invoices
-            .OrderByDescending(i => i.IssuedAtUtc)
-            .FirstOrDefaultAsync(i => i.ExternalPaymentId == externalPaymentId, cancellationToken);
+    public async Task<Invoice?> FindOriginalInvoiceAsync(string[] paymentReferences, CancellationToken cancellationToken = default)
+    {
+        // A credit note shares its payment reference with the invoice. Reject ambiguous legacy data
+        // and compare IDs ordinally even under a case-insensitive SQL Server collation.
+        var matches = await dbContext.Invoices
+            .Where(i => i.Kind == InvoiceKind.Invoice && i.ExternalPaymentId != null && paymentReferences.Contains(i.ExternalPaymentId))
+            .Take(2)
+            .ToListAsync(cancellationToken);
+        return matches is [var match] && paymentReferences.Contains(match.ExternalPaymentId, StringComparer.Ordinal) ? match : null;
+    }
 
-    public Task<bool> WebhookEventExistsAsync(string provider, string externalEventId, CancellationToken cancellationToken = default) =>
-        dbContext.WebhookEvents
-            .AsNoTracking()
-            .AnyAsync(e => e.Provider == provider && e.ExternalEventId == externalEventId, cancellationToken);
+    public Task<BillingWebhookEvent?> FindWebhookEventAsync(string provider, string externalEventId, CancellationToken cancellationToken = default) =>
+        dbContext.WebhookEvents.SingleOrDefaultAsync(e => e.Provider == provider && e.ExternalEventId == externalEventId, cancellationToken);
+
+    public async Task<bool> TrySaveSettlementAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            // A competing delivery changed the invoice, subscription or receipt we read.
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 }
+            && ex.Entries.Any(e => e.Entity is BillingWebhookEvent or Subscription))
+        {
+            // A concurrent insert won a unique provider key. Re-read its committed result.
+        }
+
+        dbContext.ChangeTracker.Clear();
+        return false;
+    }
 
     public Task AddWebhookEventAsync(BillingWebhookEvent webhookEvent, CancellationToken cancellationToken = default)
     {
