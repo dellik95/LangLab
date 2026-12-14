@@ -68,7 +68,6 @@ public static class DependencyInjection
         services.AddScoped<UpdateFeatureFlagCommandHandler>();
         services.AddScoped<ListSystemJobsCommandHandler>();
         services.AddScoped<RetryJobCommandHandler>();
-        services.AddScoped<SystemDefaults>();
         return services;
     }
 }

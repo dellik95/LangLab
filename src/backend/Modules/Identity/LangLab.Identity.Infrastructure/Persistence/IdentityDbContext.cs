@@ -307,6 +307,8 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
         modelBuilder.Entity<SystemJobRun>(entity =>
         {
             entity.ToTable("SystemJobRuns");
+            entity.Property(x => x.Status).IsConcurrencyToken();
+            entity.Property(x => x.Attempt).IsConcurrencyToken();
             entity.HasKey(x => x.Id);
             entity.Property(x => x.JobType).HasMaxLength(96).IsRequired();
             entity.Property(x => x.BusinessKey).HasMaxLength(160).IsRequired();
@@ -320,5 +322,13 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
 
         modelBuilder.Entity<DeletionReceipt>().ToTable("DeletionReceipts").HasKey(x => x.Id);
         modelBuilder.ConfigureOutboxTables(IdentitySchema.Name);
+        modelBuilder.Entity<OutboxMessage>(entity =>
+        {
+            entity.Property<Guid?>("EmailLeaseId").IsConcurrencyToken();
+            entity.Property<DateTimeOffset?>("EmailLeaseUntilUtc");
+            entity.Property<bool?>("EmailDispatchStarted");
+            entity.Property(x => x.ProcessedAtUtc).IsConcurrencyToken();
+            entity.Property(x => x.RetryCount).IsConcurrencyToken();
+        });
     }
 }

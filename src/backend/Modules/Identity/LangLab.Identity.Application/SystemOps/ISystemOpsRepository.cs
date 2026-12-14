@@ -16,4 +16,6 @@ public interface ISystemOpsRepository
     Task AddJobRunAsync(SystemJobRun run, CancellationToken ct);
     Task AddAuditEntryAsync(AuditEntry entry, CancellationToken ct);
     Task SaveChangesAsync(CancellationToken ct);
+    Task<bool> CanRetryEmailAsync(Guid id, CancellationToken ct);
+    Task<bool> TrySaveRetryAsync(CancellationToken ct);
 }

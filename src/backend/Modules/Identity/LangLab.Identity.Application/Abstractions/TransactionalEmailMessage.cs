@@ -5,4 +5,5 @@ public sealed record TransactionalEmailMessage(
     string Subject,
     string HtmlBody,
     string TextBody,
-    IReadOnlyDictionary<string, string>? CustomHeaders = null);
+    IReadOnlyDictionary<string, string>? CustomHeaders = null,
+    string? MessageId = null);

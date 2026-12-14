@@ -25,11 +25,12 @@ public sealed class SystemJobRun : Entity<Guid>
         string? errorMessage,
         string traceId,
         DateTimeOffset startedAtUtc,
-        DateTimeOffset? completedAtUtc)
+        DateTimeOffset? completedAtUtc,
+        Guid? id = null)
     {
         return new SystemJobRun
         {
-            Id = Guid.CreateVersion7(),
+            Id = id ?? Guid.CreateVersion7(),
             JobType = jobType,
             BusinessKey = businessKey,
             Queue = queue,
@@ -42,12 +43,28 @@ public sealed class SystemJobRun : Entity<Guid>
         };
     }
 
-    public void MarkRetried(string traceId, DateTimeOffset nowUtc)
+    public const string EmailDelivery = "IdentityEmailDelivery";
+
+    public void QueueRetry(string traceId)
     {
+        if (Status != "Failed" || JobType != EmailDelivery) throw new InvalidOperationException();
         Attempt++;
-        Status = "Succeeded";
-        ErrorMessage = null;
+        Status = "Queued";
         TraceId = traceId;
-        CompletedAtUtc = nowUtc;
+        CompletedAtUtc = null;
+    }
+
+    public void Start(DateTimeOffset now)
+    {
+        Status = "Running";
+        StartedAtUtc = now;
+        CompletedAtUtc = null;
+    }
+
+    public void Finish(DateTimeOffset now, string? failure)
+    {
+        Status = failure is null ? "Succeeded" : "Failed";
+        ErrorMessage = failure;
+        CompletedAtUtc = now;
     }
 }

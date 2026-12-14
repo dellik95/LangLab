@@ -27,6 +27,7 @@ public sealed class MailKitEmailSender(IOptions<SmtpOptions> options) : IEmailSe
         mime.From.Add(new MailboxAddress(cfg.FromName, cfg.FromEmail));
         mime.To.Add(MailboxAddress.Parse(message.ToEmail));
         mime.Subject = message.Subject;
+        if (message.MessageId is not null) mime.MessageId = message.MessageId;
 
         if (message.CustomHeaders is not null)
         {

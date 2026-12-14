@@ -1,3 +1,10 @@
+using LangLab.Identity.Infrastructure.Email;
+using LangLab.Identity.Infrastructure.Repositories;
+using LangLab.Identity.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Infrastructure.Localization;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Enums;
@@ -161,6 +168,60 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
         await Task.WhenAll(Release(neighbour.Id), Release(neighbour.Id));
         Assert.False(await new EfAiRepository(check).CommitReservationAsync(neighbour.Id, 1, 0.1m, "{}", now));
         Assert.Equal(0m, (await check.AiQuotas.AsNoTracking().SingleAsync()).ReservedUsd);
+    }
+
+    [Fact]
+    public async Task Concurrent_reminder_scheduling_and_consumers_claim_one_delivery()
+    {
+        var options = new DbContextOptionsBuilder<IdentityDbContext>()
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options;
+        await using var check = new IdentityDbContext(options);
+        await check.Database.MigrateAsync();
+        var clock = new TestEmailClock();
+        var sender = new TestEmailSender();
+        var user = User.Register(Email.FromTrusted("test@example.org"), "hash", "Test", "uk", "es");
+        check.Users.Add(user);
+        var preference = ReminderPreference.CreateDefault(user.Id, "UTC", clock.UtcNow);
+        check.ReminderPreferences.Add(preference);
+        check.Entry(preference).Property(p => p.EmailEnabled).CurrentValue = true;
+        await check.SaveChangesAsync();
+
+        async Task Schedule()
+        {
+            await using var db = new IdentityDbContext(options);
+            await new RemindersRepository(db).EnqueueStudyReminderAsync(user.Id,
+                DateOnly.FromDateTime(clock.UtcNow.UtcDateTime), clock.UtcNow, default);
+        }
+
+        async Task Deliver()
+        {
+            await using var db = new IdentityDbContext(options);
+            var processor = new IdentityOutboxProcessor(db, sender, new JsonResourceLocalizationService(),
+                Options.Create(new PublicAppOptions { BaseUrl = "http://localhost:4200" }), clock,
+                NullLogger<IdentityOutboxProcessor>.Instance);
+            await processor.ProcessPendingBatchAsync();
+        }
+
+        await Task.WhenAll(Schedule(), Schedule());
+        await Task.WhenAll(Deliver(), Deliver());
+        Assert.Equal(1, sender.Count);
+        Assert.Equal(1, await check.ReminderDeliveries.CountAsync());
+    }
+
+    private sealed class TestEmailClock : IClock
+    {
+        public DateTimeOffset UtcNow { get; } = DateTimeOffset.UtcNow;
+    }
+
+    private sealed class TestEmailSender : IEmailSender
+    {
+        public int Count;
+        public Task SendAsync(TransactionalEmailMessage message, CancellationToken cancellationToken = default)
+        {
+            Interlocked.Increment(ref Count);
+            return Task.CompletedTask;
+        }
     }
 
     private static async Task VerifyConcurrentProgressAsync(
