@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using System.Text.Json;
 using LangLab.Billing.Application.Payments;
 using LangLab.Billing.Domain.Entities;
@@ -17,16 +18,16 @@ internal sealed class PaymentWebhookProcessor(
     {
         switch (receipt.EventType)
         {
-            case "checkout.session.completed":
+            case WebhookEventTypes.CheckoutSessionCompleted:
                 await CheckoutAsync(receipt, data, ct);
                 break;
-            case "charge.refunded":
+            case WebhookEventTypes.ChargeRefunded:
                 await RefundAsync(receipt, data, ct);
                 break;
-            case "invoice.paid":
-            case "invoice.payment_failed":
-            case "customer.subscription.updated":
-            case "customer.subscription.deleted":
+            case WebhookEventTypes.InvoicePaid:
+            case WebhookEventTypes.InvoicePaymentFailed:
+            case WebhookEventTypes.CustomerSubscriptionUpdated:
+            case WebhookEventTypes.CustomerSubscriptionDeleted:
                 await UpdateSubscriptionAsync(receipt, data, ct);
                 break;
             default:
@@ -37,10 +38,10 @@ internal sealed class PaymentWebhookProcessor(
 
     private async Task CheckoutAsync(BillingWebhookEvent receipt, JsonElement data, CancellationToken ct)
     {
-        var sessionId = data.Text("id");
-        var externalId = data.Reference("subscription");
+        var sessionId = data.Text(WebhookFields.Id);
+        var externalId = data.Reference(WebhookFields.Subscription);
         if (string.IsNullOrWhiteSpace(sessionId) || string.IsNullOrWhiteSpace(externalId)
-            || externalId.Length > 128 || externalId != externalId.Trim()) return;
+            || externalId.Length > BillingLimits.ExternalIdMaxLength || externalId != externalId.Trim()) return;
 
         var sub = await repository.FindSubscriptionByCheckoutSessionIdAsync(receipt.Provider, sessionId, ct);
         if (sub is null) return;
@@ -54,42 +55,42 @@ internal sealed class PaymentWebhookProcessor(
         if (sub.Status != SubscriptionStatus.Incomplete ||
             await repository.FindSubscriptionByExternalIdAsync(receipt.Provider, externalId, ct) is not null) return;
 
-        var paymentRef = data.Reference("payment_intent") ?? data.Reference("invoice") ?? receipt.ExternalEventId;
-        var details = data.Child("customer_details");
+        var paymentRef = data.Reference(WebhookFields.PaymentIntent) ?? data.Reference(WebhookFields.Invoice) ?? receipt.ExternalEventId;
+        var details = data.Child(WebhookFields.CustomerDetails);
         await settlement.StageActivationAsync(sub, paymentRef, ct,
             externalSubscriptionId: externalId,
-            externalCustomerId: data.Reference("customer"),
-            customerCountryCode: details.Child("address").Text("country"),
-            customerVatNumber: details.Child("tax_ids").FirstItem().Text("value"),
-            customerName: details.Text("name"),
-            customerEmail: details.Text("email"));
+            externalCustomerId: data.Reference(WebhookFields.Customer),
+            customerCountryCode: details.Child(WebhookFields.Address).Text(WebhookFields.Country),
+            customerVatNumber: details.Child(WebhookFields.TaxIds).FirstItem().Text(WebhookFields.Value),
+            customerName: details.Text(WebhookFields.Name),
+            customerEmail: details.Text(WebhookFields.Email));
         receipt.AwaitPlanSync(sub.Id);
     }
 
     private async Task RefundAsync(BillingWebhookEvent receipt, JsonElement data, CancellationToken ct)
     {
-        if (data.Amount("amount_refunded") is not int refunded || refunded <= 0) return;
+        if (data.Amount(WebhookFields.AmountRefunded) is not int refunded || refunded <= 0) return;
 
-        var references = new[] { data.Reference("payment_intent"), data.Reference("invoice"), data.Text("id") }
+        var references = new[] { data.Reference(WebhookFields.PaymentIntent), data.Reference(WebhookFields.Invoice), data.Text(WebhookFields.Id) }
             .OfType<string>().Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
         Invoice? invoice = null;
         if (references.Length > 0)
         {
             invoice = await repository.FindOriginalInvoiceAsync(references, ct);
         }
-        else if (isDevMode && Guid.TryParse(data.Text("invoiceId"), out var internalId))
+        else if (isDevMode && Guid.TryParse(data.Text(WebhookFields.InvoiceId), out var internalId))
         {
             invoice = await repository.FindInvoiceByIdAsync(internalId, ct);
         }
 
         if (invoice?.SubscriptionId is not { } subscriptionId
             || invoice.Kind != InvoiceKind.Invoice || refunded > invoice.TotalCents
-            || !string.Equals(invoice.Currency, data.Text("currency"), StringComparison.OrdinalIgnoreCase)
-            || data.Child("amount").ValueKind != JsonValueKind.Undefined && data.Amount("amount") != invoice.TotalCents
-            || refunded < invoice.TotalCents && (data.Amount("amount") != invoice.TotalCents ||
-                data.Child("refunded").ValueKind != JsonValueKind.False)
-            || refunded == invoice.TotalCents && data.Child("refunded").ValueKind is not (JsonValueKind.Undefined or JsonValueKind.True)
-            || data.Text("invoiceId") is { } id && (!Guid.TryParse(id, out var parsed) || parsed != invoice.Id)) return;
+            || !string.Equals(invoice.Currency, data.Text(WebhookFields.Currency), StringComparison.OrdinalIgnoreCase)
+            || data.Child(WebhookFields.Amount).ValueKind != JsonValueKind.Undefined && data.Amount(WebhookFields.Amount) != invoice.TotalCents
+            || refunded < invoice.TotalCents && (data.Amount(WebhookFields.Amount) != invoice.TotalCents ||
+                data.Child(WebhookFields.Refunded).ValueKind != JsonValueKind.False)
+            || refunded == invoice.TotalCents && data.Child(WebhookFields.Refunded).ValueKind is not (JsonValueKind.Undefined or JsonValueKind.True)
+            || data.Text(WebhookFields.InvoiceId) is { } id && (!Guid.TryParse(id, out var parsed) || parsed != invoice.Id)) return;
 
         var sub = await repository.FindSubscriptionByIdAsync(subscriptionId, ct);
         if (sub is null || sub.UserId != invoice.UserId || sub.Provider != receipt.Provider
@@ -112,9 +113,9 @@ internal sealed class PaymentWebhookProcessor(
         var sub = await ResolveSubscriptionAsync(receipt, data, ct);
         if (sub is null || sub.Status == SubscriptionStatus.Incomplete || !await MatchesCustomerAsync(sub, data, ct)) return;
 
-        var status = data.Text("status");
-        var deleted = receipt.EventType == "customer.subscription.deleted"
-            || receipt.EventType == "customer.subscription.updated" && status == "canceled";
+        var status = data.Text(WebhookFields.Status);
+        var deleted = receipt.EventType == WebhookEventTypes.CustomerSubscriptionDeleted
+            || receipt.EventType == WebhookEventTypes.CustomerSubscriptionUpdated && status == ProviderSubscriptionStates.Canceled;
         if (sub.Status is SubscriptionStatus.Canceled or SubscriptionStatus.Refunded)
         {
             // A delayed charge or update cannot serve as an explicit renewal.
@@ -127,11 +128,11 @@ internal sealed class PaymentWebhookProcessor(
             sub.CancelImmediately(now);
             receipt.AwaitPlanSync(sub.Id);
         }
-        else if (receipt.EventType == "invoice.paid")
+        else if (receipt.EventType == WebhookEventTypes.InvoicePaid)
         {
-            var period = data.Child("lines").Child("data").FirstItem().Child("period");
-            var end = period.Timestamp("end");
-            if (end is null && period.Child("end").ValueKind != JsonValueKind.Undefined) return;
+            var period = data.Child(WebhookFields.Lines).Child(WebhookFields.Data).FirstItem().Child(WebhookFields.Period);
+            var end = period.Timestamp(WebhookFields.End);
+            if (end is null && period.Child(WebhookFields.End).ValueKind != JsonValueKind.Undefined) return;
             if (sub.Status == SubscriptionStatus.Active && (end is null || end == sub.CurrentPeriodEndUtc))
             {
                 receipt.MarkProcessed(now);
@@ -141,20 +142,20 @@ internal sealed class PaymentWebhookProcessor(
                 receipt.AwaitPlanSync(sub.Id);
             }
         }
-        else if (receipt.EventType == "invoice.payment_failed" || status is "past_due" or "unpaid")
+        else if (receipt.EventType == WebhookEventTypes.InvoicePaymentFailed || status is ProviderSubscriptionStates.PastDue or ProviderSubscriptionStates.Unpaid)
         {
-            sub.MarkPastDue(now.AddDays(5), now);
+            sub.MarkPastDue(now + BillingLimits.PaymentGracePeriod, now);
             receipt.MarkProcessed(now);
         }
-        else if (data.Child("cancel_at_period_end").ValueKind == JsonValueKind.True)
+        else if (data.Child(WebhookFields.CancelAtPeriodEnd).ValueKind == JsonValueKind.True)
         {
             sub.ScheduleCancelAtPeriodEnd(now);
             receipt.MarkProcessed(now);
         }
-        else if (status == "active")
+        else if (status == ProviderSubscriptionStates.Active)
         {
-            var start = data.Timestamp("current_period_start") ?? sub.CurrentPeriodStartUtc;
-            var end = data.Timestamp("current_period_end") ?? sub.CurrentPeriodEndUtc;
+            var start = data.Timestamp(WebhookFields.CurrentPeriodStart) ?? sub.CurrentPeriodStartUtc;
+            var end = data.Timestamp(WebhookFields.CurrentPeriodEnd) ?? sub.CurrentPeriodEndUtc;
             if (end < sub.CurrentPeriodEndUtc || end <= start || end <= now) return;
             sub.Activate(sub.ExternalSubscriptionId, start, end, now);
             receipt.AwaitPlanSync(sub.Id);
@@ -163,14 +164,14 @@ internal sealed class PaymentWebhookProcessor(
 
     private async Task<Subscription?> ResolveSubscriptionAsync(BillingWebhookEvent receipt, JsonElement data, CancellationToken ct)
     {
-        var direct = data.Reference("subscription");
-        var linked = receipt.EventType.StartsWith("invoice.", StringComparison.Ordinal)
-            ? data.Child("parent").Child("subscription_details").Reference("subscription")
-            : data.Text("id");
+        var direct = data.Reference(WebhookFields.Subscription);
+        var linked = receipt.EventType is WebhookEventTypes.InvoicePaid or WebhookEventTypes.InvoicePaymentFailed
+            ? data.Child(WebhookFields.Parent).Child(WebhookFields.SubscriptionDetails).Reference(WebhookFields.Subscription)
+            : data.Text(WebhookFields.Id);
         if (direct is not null && linked is not null && direct != linked) return null;
 
         var externalId = linked ?? direct;
-        var internalId = data.Text("subscriptionId");
+        var internalId = data.Text(WebhookFields.SubscriptionId);
         if (!string.IsNullOrWhiteSpace(externalId))
         {
             var sub = await repository.FindSubscriptionByExternalIdAsync(receipt.Provider, externalId, ct);
@@ -185,9 +186,9 @@ internal sealed class PaymentWebhookProcessor(
 
     private async Task<bool> MatchesCustomerAsync(Subscription sub, JsonElement data, CancellationToken ct)
     {
-        if (data.Child("customer").ValueKind is JsonValueKind.Null or JsonValueKind.Undefined) return true;
+        if (data.Child(WebhookFields.Customer).ValueKind is JsonValueKind.Null or JsonValueKind.Undefined) return true;
         var customer = await repository.FindCustomerByUserIdAsync(sub.UserId, ct);
         return customer is not null && customer.Provider == sub.Provider
-            && customer.ExternalCustomerId == data.Reference("customer");
+            && customer.ExternalCustomerId == data.Reference(WebhookFields.Customer);
     }
 }

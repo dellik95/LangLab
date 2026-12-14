@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
 namespace LangLab.Billing.Domain.Entities;
@@ -8,7 +9,7 @@ public sealed class BillingWebhookEvent : Entity<Guid>
     public const string PendingPlanSync = "PendingPlanSync";
     public const string Processed = "Processed";
 
-    public string Provider { get; private set; } = "stripe";
+    public string Provider { get; private set; } = BillingProviders.Stripe;
     public string ExternalEventId { get; private set; } = string.Empty;
     public string EventType { get; private set; } = string.Empty;
     public string PayloadHash { get; private set; } = string.Empty;

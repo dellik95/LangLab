@@ -34,18 +34,18 @@ public sealed class PaymentWebhookHandler(
         }
         catch (JsonException)
         {
-            return (DomainFailure)ValidationFailure.ForField("payload", "Malformed webhook JSON.");
+            return (DomainFailure)ValidationFailure.ForField(WebhookFields.Payload, "Malformed webhook JSON.");
         }
 
         using (doc)
         {
             var root = doc.RootElement;
-            var eventId = root.Text("id");
-            var eventType = root.Text("type");
-            if (string.IsNullOrWhiteSpace(eventId) || eventId.Length > 128 || eventId != eventId.Trim()
-                || string.IsNullOrWhiteSpace(eventType) || eventType.Length > 100 || eventType != eventType.Trim())
+            var eventId = root.Text(WebhookFields.Id);
+            var eventType = root.Text(WebhookFields.Type);
+            if (string.IsNullOrWhiteSpace(eventId) || eventId.Length > BillingLimits.ExternalIdMaxLength || eventId != eventId.Trim()
+                || string.IsNullOrWhiteSpace(eventType) || eventType.Length > BillingLimits.WebhookEventTypeMaxLength || eventType != eventType.Trim())
             {
-                return (DomainFailure)ValidationFailure.ForField("payload", "Webhook must include valid 'id' and 'type'.");
+                return (DomainFailure)ValidationFailure.ForField(WebhookFields.Payload, "Webhook must include valid 'id' and 'type'.");
             }
 
             provider = paymentGateway.ProviderName;
@@ -67,7 +67,7 @@ public sealed class PaymentWebhookHandler(
 
             if (receipt.Status == BillingWebhookEvent.PendingReconciliation)
             {
-                var data = root.TryGetProperty("data", out var envelope) ? envelope.Child("object") : root;
+                var data = root.TryGetProperty(WebhookFields.Data, out var envelope) ? envelope.Child(WebhookFields.Object) : root;
                 var processor = new PaymentWebhookProcessor(repository, settlement, clock.UtcNow, paymentGateway.IsDevMode);
                 await processor.ApplyAsync(receipt, data, cancellationToken);
 

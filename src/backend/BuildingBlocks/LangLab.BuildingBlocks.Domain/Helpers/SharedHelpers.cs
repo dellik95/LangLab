@@ -32,6 +32,11 @@ public static class LanguageNormalization
 
 public static class HashingHelpers
 {
+    private const int GuidByteCount = 16;
+
+    public static Guid StableId(string key) =>
+        new(SHA256.HashData(Encoding.UTF8.GetBytes(key)).AsSpan(0, GuidByteCount));
+
     public static string Sha256Hex(string input)
     {
         var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(input));

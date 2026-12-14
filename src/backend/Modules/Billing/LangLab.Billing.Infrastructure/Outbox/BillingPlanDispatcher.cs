@@ -17,6 +17,11 @@ public sealed class BillingPlanDispatcher(
     IClock clock,
     ILogger<BillingPlanDispatcher> logger) : IBillingPlanDispatcher
 {
+    private const int MaxBackoffSeconds = 900;
+    private const int InitialBackoffSeconds = 5;
+    private const int MaxBackoffExponent = 8;
+    private const int JitterSeconds = 5;
+
     public async Task<bool> TryDeliverAsync(Guid messageId, CancellationToken cancellationToken)
     {
         try
@@ -94,7 +99,8 @@ public sealed class BillingPlanDispatcher(
         message.Error = reason;
         message.RetryCount++;
         DateTimeOffset? next = review ? null : clock.UtcNow.AddSeconds(
-            Math.Min(900, 5 << Math.Min(message.RetryCount - 1, 8)) + Random.Shared.Next(5));
+            Math.Min(MaxBackoffSeconds, InitialBackoffSeconds << Math.Min(message.RetryCount - 1, MaxBackoffExponent))
+            + Random.Shared.Next(JitterSeconds));
         db.Entry(message).Property<DateTimeOffset?>(BillingPlanMessages.NextAttempt).CurrentValue = next;
         db.Entry(message).Property<bool>(BillingPlanMessages.Review).CurrentValue = review;
         await db.SaveChangesAsync(ct);

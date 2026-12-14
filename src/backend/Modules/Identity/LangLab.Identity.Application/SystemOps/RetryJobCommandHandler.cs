@@ -23,17 +23,17 @@ public sealed class RetryJobCommandHandler(
         }
 
         // Idempotency by BusinessKey: retrying an already succeeded business key must NOT duplicate side effects (#47 [O04])
-        if (string.Equals(job.Status, "Succeeded", StringComparison.OrdinalIgnoreCase)
+        if (string.Equals(job.Status, nameof(SystemJobStatus.Succeeded), StringComparison.OrdinalIgnoreCase)
             || await repository.HasSucceededJobForBusinessKeyAsync(job.BusinessKey, ct))
         {
-            return new RetryJobResultDto(job.Id, job.BusinessKey, "Succeeded", job.Attempt, WasIdempotentNoOp: true);
+            return new RetryJobResultDto(job.Id, job.BusinessKey, nameof(SystemJobStatus.Succeeded), job.Attempt, WasIdempotentNoOp: true);
         }
 
-        if (job.JobType != SystemJobRun.EmailDelivery || job.BusinessKey != $"email:{job.Id:N}")
+        if (job.JobType != SystemJobRun.EmailDelivery || job.BusinessKey != SystemJobRun.EmailBusinessKey(job.Id))
             return (DomainFailure)new ConflictFailure("job.unsupported", "No executor is registered for this job.");
-        if (job.Status is "Queued" or "Running")
+        if (job.Status is nameof(SystemJobStatus.Queued) or nameof(SystemJobStatus.Running))
             return new RetryJobResultDto(job.Id, job.BusinessKey, job.Status, job.Attempt, WasIdempotentNoOp: true);
-        if (job.Status != "Failed" || !await repository.CanRetryEmailAsync(job.Id, ct))
+        if (job.Status != nameof(SystemJobStatus.Failed) || !await repository.CanRetryEmailAsync(job.Id, ct))
             return (DomainFailure)new ConflictFailure("job.unavailable", "The original message is no longer available.");
 
         var now = clock.UtcNow;

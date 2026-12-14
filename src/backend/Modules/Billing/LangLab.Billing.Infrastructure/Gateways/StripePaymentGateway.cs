@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
@@ -13,7 +14,7 @@ public sealed class StripePaymentGateway(
 {
     private readonly StripeGatewayOptions _stripe = options.Value.Stripe;
 
-    public string ProviderName => "stripe";
+    public string ProviderName => BillingProviders.Stripe;
     public bool IsDevMode => false;
 
     public async Task<bool> ConfirmDeletionCancellationAsync(string subscriptionId, string customerId, CancellationToken ct)

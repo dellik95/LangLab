@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Exercises;
@@ -283,7 +284,7 @@ public sealed class ExerciseRepository(ContentDbContext dbContext) : IExerciseRe
         {
             await dbContext.SaveChangesAsync(ct);
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
         {
             dbContext.ChangeTracker.Clear();
             if ((await FindSessionByIdWithDetailsAsync(session.Id, ct))?.UserId != session.UserId) throw;

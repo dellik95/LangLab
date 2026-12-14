@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
@@ -9,7 +10,7 @@ namespace LangLab.Billing.Infrastructure.Gateways;
 
 public sealed class DevPaymentGateway : IPaymentGateway
 {
-    public string ProviderName => "dev";
+    public string ProviderName => BillingProviders.Development;
     public bool IsDevMode => true;
 
     public Task<PaymentGatewayCheckoutResult> CreateCheckoutSessionAsync(

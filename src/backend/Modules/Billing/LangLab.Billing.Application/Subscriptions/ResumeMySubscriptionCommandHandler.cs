@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Enums;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
@@ -17,8 +18,8 @@ public sealed class ResumeMySubscriptionCommandHandler(
             return (DomainFailure)new ConflictFailure("SUBSCRIPTION_NOT_RESUMABLE", "Only an active subscription scheduled for cancellation can be resumed.");
         }
 
-        if (sub.Provider != "dev")
-            return (DomainFailure)new ConflictFailure("billing.portal_required",
+        if (sub.Provider != BillingProviders.Development)
+            return (DomainFailure)new ConflictFailure(BillingErrorCodes.PortalRequired,
                 "Manage this subscription through the payment provider portal.");
 
         sub.Resume(clock.UtcNow);

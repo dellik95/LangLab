@@ -1,3 +1,4 @@
+using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Application.Reminders;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Repositories;
@@ -33,7 +34,7 @@ public sealed class IdentityOutboxProcessor(
                 (EF.Property<DateTimeOffset?>(m, EmailDeliveryPolicy.LeaseExpiryColumn) == null ||
                  EF.Property<DateTimeOffset?>(m, EmailDeliveryPolicy.LeaseExpiryColumn) <= now) &&
                 (m.RetryCount < IdentityApplicationConstants.MaxOutboxRetries ||
-                 dbContext.SystemJobRuns.Any(j => j.Id == m.Id && (j.Status == "Queued" || j.Status == "Running"))))
+                 dbContext.SystemJobRuns.Any(j => j.Id == m.Id && (j.Status == nameof(SystemJobStatus.Queued) || j.Status == nameof(SystemJobStatus.Running)))))
             .OrderBy(m => m.OccurredAtUtc)
             .Take(IdentityApplicationConstants.MaxOutboxBatchSize)
             .ToListAsync(cancellationToken);
@@ -54,7 +55,7 @@ public sealed class IdentityOutboxProcessor(
         var lease = entry.Property<Guid?>(EmailDeliveryPolicy.LeaseIdColumn);
         var expiry = entry.Property<DateTimeOffset?>(EmailDeliveryPolicy.LeaseExpiryColumn);
         var dispatch = entry.Property<bool?>(EmailDeliveryPolicy.DispatchStartedColumn);
-        var uncertain = dispatch.CurrentValue == true && job?.Status != "Queued";
+        var uncertain = dispatch.CurrentValue == true && job?.Status != nameof(SystemJobStatus.Queued);
         lease.CurrentValue = Guid.NewGuid();
         expiry.CurrentValue = clock.UtcNow + EmailDeliveryPolicy.LeaseDuration;
         dispatch.CurrentValue = uncertain;
@@ -133,8 +134,8 @@ public sealed class IdentityOutboxProcessor(
             if (failure == EmailDeliveryPolicy.Uncertain) message.RetryCount = IdentityApplicationConstants.MaxOutboxRetries;
             if (message.RetryCount >= IdentityApplicationConstants.MaxOutboxRetries && job is null)
             {
-                job = SystemJobRun.Create(SystemJobRun.EmailDelivery, $"email:{message.Id:N}", "notifications",
-                    "Failed", message.RetryCount, failure, message.Id.ToString("N"), message.OccurredAtUtc, now, message.Id);
+                job = SystemJobRun.Create(SystemJobRun.EmailDelivery, SystemJobRun.EmailBusinessKey(message.Id), SystemJobRun.NotificationQueue,
+                    nameof(SystemJobStatus.Failed), message.RetryCount, failure, message.Id.ToString("N"), message.OccurredAtUtc, now, message.Id);
                 dbContext.SystemJobRuns.Add(job);
             }
             logger.LogWarning("Outbox {MessageId} delivery failed with {Error}", message.Id, failure);

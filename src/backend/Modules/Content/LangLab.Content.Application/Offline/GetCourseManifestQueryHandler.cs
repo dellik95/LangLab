@@ -30,7 +30,11 @@ public sealed class GetCourseManifestQueryHandler(
         // All delivered content, including module metadata and locale, but never the issue time.
         var checksum = ComputeSha256(JsonSerializer.Serialize(source));
         // Keep the numeric wire format. Equality is determined by the full checksum.
-        var manifestVersion = Math.Max(1, Convert.ToInt32(checksum[..7], 16));
+        // Seven hex digits fit in a positive signed Int32 on every runtime.
+        const int versionHexDigits = 7;
+        const int hexadecimal = 16;
+        const int firstManifestVersion = 1;
+        var manifestVersion = Math.Max(firstManifestVersion, Convert.ToInt32(checksum[..versionHexDigits], hexadecimal));
 
         return new OfflineCourseManifestDto(
             source.CourseId,

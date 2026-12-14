@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
@@ -9,7 +10,7 @@ public sealed class Subscription : Entity<Guid>
     public string PlanCode { get; private set; } = "free";
     public BillingCycle BillingCycle { get; private set; } = BillingCycle.Monthly;
     public SubscriptionStatus Status { get; private set; } = SubscriptionStatus.Incomplete;
-    public string Provider { get; private set; } = "dev";
+    public string Provider { get; private set; } = BillingProviders.Development;
     public string ExternalSubscriptionId { get; private set; } = string.Empty;
     public string? CheckoutSessionId { get; private set; }
     public DateTimeOffset CurrentPeriodStartUtc { get; private set; }
@@ -100,7 +101,7 @@ public sealed class Subscription : Entity<Guid>
     public void RequestCancellationForDeletion(Guid requestId, DateTimeOffset now)
     {
         if (Status == SubscriptionStatus.Canceled || CancellationRequestId is not null) return;
-        if (Provider == "dev")
+        if (Provider == BillingProviders.Development)
         {
             CancelImmediately(now);
             return;
@@ -114,7 +115,7 @@ public sealed class Subscription : Entity<Guid>
     public void ScheduleCancellationRetry(DateTimeOffset now)
     {
         CancellationAttempts++;
-        NextCancellationAttemptUtc = CancellationAttempts < 8
+        NextCancellationAttemptUtc = CancellationAttempts < BillingLimits.MaxCancellationAttempts
             ? now.AddMinutes(1 << (CancellationAttempts - 1)) : null;
     }
 

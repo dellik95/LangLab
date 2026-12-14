@@ -16,7 +16,6 @@ public sealed class UserEntitlementChecker(
     IClock? clock = null) : IEntitlementChecker
 {
     private const string Scope = "entitlements";
-    private static readonly TimeSpan CacheTtl = TimeSpan.FromSeconds(30);
 
     public async Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(
         Guid userId,
@@ -29,7 +28,7 @@ public sealed class UserEntitlementChecker(
         }
 
         var snapshot = await ReadCurrentAsync(userId, cancellationToken);
-        if (cacheKey is not null) cache.Set(cacheKey, snapshot, CacheTtl);
+        if (cacheKey is not null) cache.Set(cacheKey, snapshot, RedisIdentityCache.SnapshotLifetime);
         return snapshot;
     }
 

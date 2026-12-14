@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,7 +15,7 @@ internal static class ProgressCommit
             return true;
         }
         catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
-            ex.InnerException is SqlException { Number: 2601 or 2627 })
+            ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
         {
             db.ChangeTracker.Clear();
             return false;

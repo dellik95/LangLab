@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using System.Data;
 using LangLab.Billing.Application;
 using LangLab.Billing.Domain.Constants;
@@ -178,7 +179,7 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
         {
             // A competing delivery changed the invoice, subscription or receipt we read.
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number)
             && ex.Entries.Any(e => e.Entity is BillingWebhookEvent or Subscription or BillingPlanState
                 or LangLab.BuildingBlocks.Infrastructure.Outbox.OutboxMessage))
         {

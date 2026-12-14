@@ -1,3 +1,4 @@
+using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Application.SystemOps;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -32,7 +33,7 @@ public sealed class EfSystemOpsRepository(IdentityDbContext db) : ISystemOpsRepo
         db.SystemJobRuns.FirstOrDefaultAsync(j => j.Id == id, ct);
 
     public Task<bool> HasSucceededJobForBusinessKeyAsync(string businessKey, CancellationToken ct) =>
-        db.SystemJobRuns.AsNoTracking().AnyAsync(j => j.BusinessKey == businessKey && j.Status == "Succeeded", ct);
+        db.SystemJobRuns.AsNoTracking().AnyAsync(j => j.BusinessKey == businessKey && j.Status == nameof(SystemJobStatus.Succeeded), ct);
 
     public Task AddJobRunAsync(SystemJobRun run, CancellationToken ct) =>
         db.SystemJobRuns.AddAsync(run, ct).AsTask();

@@ -8,6 +8,9 @@ public static class ContentSchema
 
 public static class ContentLimits
 {
+    public const int ProgressWriteAttempts = 4;
+    public const int OfflineBatchMaxSize = 100;
+    public const int OfflineEventIdMinLength = 4;
     public const int LanguageCodeMaxLength = 16;
     public const int DefaultVariantMaxLength = 32;
     public const int NativeNameMaxLength = 64;
@@ -59,6 +62,10 @@ public static class SpanishLanguageSeed
 
 public static class ContentErrorCodes
 {
+    public const string ProgressConcurrent = "progress.concurrent";
+    public const string ProgressEventReused = "progress.event_reused";
+    public const string ProgressStale = "progress.stale";
+    public const string OfflineConcurrent = "offline.concurrent";
     public const string LanguageNotFound = "content.language.not_found";
     public const string LanguageDisabled = "content.language.disabled";
     public const string CourseNotFound = "content.course.not_found";

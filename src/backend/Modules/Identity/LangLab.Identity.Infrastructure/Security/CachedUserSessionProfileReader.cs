@@ -13,7 +13,6 @@ public sealed class CachedUserSessionProfileReader(
     RedisIdentityCache? generations = null) : IUserSessionProfileReader
 {
     private const string Scope = "session-profile";
-    private static readonly TimeSpan CacheTtl = TimeSpan.FromSeconds(30);
 
     public async Task<UserSessionProfileSnapshot?> GetAsync(
         Guid userId,
@@ -41,7 +40,7 @@ public sealed class CachedUserSessionProfileReader(
             string.IsNullOrWhiteSpace(row.ActiveTargetLanguage) ? DefaultLocales.Spanish : row.ActiveTargetLanguage.Trim().ToLowerInvariant(),
             string.IsNullOrWhiteSpace(row.Timezone) ? OnboardingConstants.DefaultTimezone : row.Timezone.Trim());
 
-        if (cacheKey is not null) cache.Set(cacheKey, snapshot, CacheTtl);
+        if (cacheKey is not null) cache.Set(cacheKey, snapshot, RedisIdentityCache.SnapshotLifetime);
         return snapshot;
     }
 
