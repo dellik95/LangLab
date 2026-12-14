@@ -43,9 +43,9 @@ public sealed class Wave11TeamsLeaderboardsTests
         public Task AddAssignmentAsync(TeamCourseAssignment assignment, CancellationToken ct) { Assignments.Add(assignment); return Task.CompletedTask; }
         public Task<IReadOnlyList<TeamCourseAssignment>> ListAssignmentsAsync(Guid teamId, CancellationToken ct) => Task.FromResult<IReadOnlyList<TeamCourseAssignment>>(Assignments.Where(a => a.TeamId == teamId).ToList());
         public Task<IReadOnlyDictionary<Guid, CourseBasicInfo>> GetCoursesInfoAsync(IReadOnlyCollection<Guid> courseIds, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, CourseBasicInfo>>(courseIds.ToDictionary(id => id, id => new CourseBasicInfo(id, "Spanish A1", "A1")));
-        public Task<bool> CourseExistsAsync(Guid courseId, CancellationToken ct) => Task.FromResult(true);
+        public Task<bool> CourseExistsAsync(Guid courseId, Guid teamId, CancellationToken ct) => Task.FromResult(true);
         public Task<IReadOnlyDictionary<Guid, MemberActivitySlice>> ComputeMembershipBoundedActivityAsync(IReadOnlyList<TeamMember> members, string targetLanguage, DateTimeOffset nowUtc, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, MemberActivitySlice>>(Slices);
-        public Task<IReadOnlyDictionary<Guid, int>> CountCourseCompletionsByMembersAsync(IReadOnlyCollection<Guid> courseIds, IReadOnlyList<TeamMember> members, DateTimeOffset nowUtc, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, int>>(new Dictionary<Guid, int>());
+        public Task<IReadOnlyDictionary<Guid, int>> CountCourseCompletionsByMembersAsync(IReadOnlyList<TeamCourseAssignment> assignments, IReadOnlyList<TeamMember> members, DateTimeOffset nowUtc, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, int>>(new Dictionary<Guid, int>());
         public Task<bool> TryAcceptInvitationAtomicallyAsync(TeamInvitation invitation, Team team, Guid userId, string displayName, string email, DateTimeOffset nowUtc, CancellationToken ct)
         {
             if (!invitation.IsUsableAt(nowUtc)) return Task.FromResult(false);

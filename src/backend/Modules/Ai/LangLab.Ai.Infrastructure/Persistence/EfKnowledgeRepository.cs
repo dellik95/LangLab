@@ -6,6 +6,9 @@ namespace LangLab.Ai.Infrastructure.Persistence;
 
 public sealed class EfKnowledgeRepository(AiDbContext dbContext) : IKnowledgeRepository
 {
+    public Task<HashSet<Guid>> ActiveLessonIdsAsync(CancellationToken ct) =>
+        dbContext.KnowledgeChunks.Where(c => c.IsActive).Select(c => c.LessonId).Distinct().ToHashSetAsync(ct);
+
     public async Task<IReadOnlyList<KnowledgeChunk>> GetActiveChunksByLessonAsync(Guid lessonId, CancellationToken ct = default) =>
         await dbContext.KnowledgeChunks.Where(c => c.LessonId == lessonId && c.IsActive).ToListAsync(ct);
 

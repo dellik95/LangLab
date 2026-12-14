@@ -28,6 +28,17 @@ public sealed class PaymentWebhookReconciliationTests
     private readonly Guid userId = Guid.NewGuid();
 
     [Fact]
+    public async Task IncompleteCheckout_DoesNotDisplaceAnActiveAgreement()
+    {
+        await SeedAsync();
+        await using var db = new BillingDbContext(options);
+        db.Subscriptions.Add(Subscription.CreatePending(userId, "team", BillingCycle.Monthly, "dev", "cs_abandoned", Now));
+        await db.SaveChangesAsync();
+        var selected = await new EfBillingRepository(db).FindLatestSubscriptionForUserAsync(userId);
+        Assert.Equal("cs_B", selected!.CheckoutSessionId);
+    }
+
+    [Fact]
     public void EffectivePlan_UsesTheHighestRemainingTierAcrossAgreements()
     {
         var state = BillingPlanState.ForUser(userId);

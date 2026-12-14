@@ -42,7 +42,11 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
     public Task<Subscription?> FindLatestSubscriptionForUserAsync(Guid userId, CancellationToken cancellationToken = default) =>
         dbContext.Subscriptions
             .Where(s => s.UserId == userId)
-            .OrderByDescending(s => s.CreatedAtUtc)
+            .OrderByDescending(s => s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trialing)
+            .ThenByDescending(s => s.Status == SubscriptionStatus.PastDue)
+            .ThenByDescending(s => s.PlanCode == "team" && s.Status == SubscriptionStatus.Active)
+            .ThenByDescending(s => s.CreatedAtUtc)
+            .ThenByDescending(s => s.Id)
             .FirstOrDefaultAsync(cancellationToken);
 
     public async Task<Subscription?> FindSubscriptionByCheckoutSessionIdAsync(string provider, string sessionId, CancellationToken cancellationToken = default)

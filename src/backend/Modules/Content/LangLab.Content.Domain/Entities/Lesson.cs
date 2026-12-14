@@ -178,6 +178,14 @@ public sealed class Lesson : AuditableEntity<Guid>
         Version++;
     }
 
+    public void Archive()
+    {
+        if (Status == PublicationStatus.Archived) return;
+        Status = PublicationStatus.Archived;
+        IsDemoPreview = false;
+        Version++;
+    }
+
     public void SetDemoPreview(bool isDemoPreview)
     {
         IsDemoPreview = isDemoPreview;

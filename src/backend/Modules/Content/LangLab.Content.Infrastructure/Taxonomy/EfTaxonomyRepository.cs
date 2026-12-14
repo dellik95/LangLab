@@ -2,11 +2,13 @@ using LangLab.Content.Application.Taxonomy;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Domain.Taxonomy;
 using LangLab.Content.Infrastructure.Persistence;
+using LangLab.Content.Infrastructure.Languages;
+using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Content.Infrastructure.Taxonomy;
 
-public sealed class EfTaxonomyRepository(ContentDbContext dbContext) : ITaxonomyRepository
+public sealed class EfTaxonomyRepository(ContentDbContext dbContext, HybridCache cache) : ITaxonomyRepository
 {
     public async Task<IReadOnlyList<ContentCategoryDto>> ListCategoriesAsync(CancellationToken ct = default)
     {
@@ -249,5 +251,9 @@ public sealed class EfTaxonomyRepository(ContentDbContext dbContext) : ITaxonomy
         return Task.CompletedTask;
     }
 
-    public Task SaveChangesAsync(CancellationToken ct = default) => dbContext.SaveChangesAsync(ct);
+    public async Task SaveChangesAsync(CancellationToken ct = default)
+    {
+        await dbContext.SaveChangesAsync(ct);
+        await cache.RemoveByTagAsync(ContentCacheKeys.CatalogTag, ct);
+    }
 }

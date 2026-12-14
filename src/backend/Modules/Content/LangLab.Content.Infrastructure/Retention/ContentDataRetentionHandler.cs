@@ -1,11 +1,13 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Infrastructure.Outbox;
+using LangLab.Identity.Contracts;
 using LangLab.Identity.Contracts.Privacy;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Content.Infrastructure.Retention;
 
-public sealed class ContentDataRetentionHandler(ContentDbContext dbContext) : IDataRetentionHandler
+public sealed class ContentDataRetentionHandler(ContentDbContext dbContext, ICommunityProfileReader? profiles = null) : IDataRetentionHandler
 {
     public string ModuleName => "Content";
 
@@ -116,7 +118,24 @@ public sealed class ContentDataRetentionHandler(ContentDbContext dbContext) : ID
             lessonProgress,
             personalDictionary = words,
             mistakes,
-            practiceSessions = sessions
+            practiceSessions = sessions,
+            teamMemberships = await dbContext.TeamMembers.AsNoTracking().Where(x => x.UserId == userId)
+                .Select(x => new { x.TeamId, x.DisplayName, x.Email, x.Role, x.JoinedAtUtc, x.RemovedAtUtc }).ToListAsync(cancellationToken),
+            leaderboard = await dbContext.LeaderboardOptIns.AsNoTracking().Where(x => x.UserId == userId)
+                .Select(x => new { x.TargetLanguage, x.PublicAlias, x.IsOptedIn }).ToListAsync(cancellationToken),
+            offlineActions = await dbContext.OfflineSyncEvents.AsNoTracking().Where(x => x.UserId == userId)
+                .Select(x => new { x.LessonId, x.Kind, x.Status, x.ProcessedAtUtc }).ToListAsync(cancellationToken),
+            achievements = await dbContext.UserAchievements.AsNoTracking().Where(x => x.UserId == userId)
+                .Select(x => new { x.AchievementId, x.ProgressValue, x.UnlockedAtUtc }).ToListAsync(cancellationToken),
+            challenges = await dbContext.UserDailyChallenges.AsNoTracking().Where(x => x.UserId == userId)
+                .Select(x => new { x.ChallengeId, x.LocalDate, x.ProgressValue, x.CompletedAtUtc }).ToListAsync(cancellationToken),
+            placement = await dbContext.PlacementAttempts.AsNoTracking().Where(x => x.UserId == userId)
+                .Select(x => new { x.Id, x.StartedAtUtc, x.CompletedAtUtc, x.RecommendedLevel, x.ScorePercent }).ToListAsync(cancellationToken),
+            placementAnswers = await dbContext.PlacementAnswers.AsNoTracking()
+                .Where(x => dbContext.PlacementAttempts.Any(p => p.Id == x.AttemptId && p.UserId == userId))
+                .Select(x => new { x.AttemptId, x.QuestionId, x.SelectedOptionIndex, x.ResponseText, x.AnsweredAtUtc }).ToListAsync(cancellationToken),
+            issueReports = await dbContext.ContentIssueReports.AsNoTracking().Where(x => x.ReportedBy == userId)
+                .Select(x => new { x.LessonId, x.Category, x.Description, x.CreatedAtUtc }).ToListAsync(cancellationToken)
         });
     }
 
@@ -127,10 +146,56 @@ public sealed class ContentDataRetentionHandler(ContentDbContext dbContext) : ID
         CancellationToken cancellationToken = default)
     {
         var receipt = await dbContext.Set<DeletionReceipt>().FindAsync([requestId], cancellationToken);
-        if (receipt is not null)
+        const string coverage = "content.user-deletion.v2";
+        if (receipt is not null && await dbContext.ProcessedMessages.AnyAsync(
+            x => x.MessageId == requestId && x.HandlerName == coverage, cancellationToken))
             return new UserDeletionResult(ModuleName, receipt.RecordsDeleted, receipt.RecordsAnonymized);
 
-        var deleted = 0;
+        var deleted = receipt?.RecordsDeleted ?? 0;
+        var anonymized = receipt?.RecordsAnonymized ?? 0;
+        async Task<int> RemoveAsync<T>(IQueryable<T> rows) where T : class
+        {
+            var matches = await rows.ToListAsync(cancellationToken);
+            dbContext.RemoveRange(matches);
+            return matches.Count;
+        }
+
+        var emails = await dbContext.TeamMembers.Where(x => x.UserId == userId)
+            .Select(x => x.Email.ToLower()).Distinct().ToListAsync(cancellationToken);
+        if (profiles is not null && await profiles.FindAsync(userId, cancellationToken) is { } profile)
+            emails.Add(profile.Email.Trim().ToLowerInvariant());
+
+        // Keep other learners' records. An ownerless team cannot use an old subscription or invitation.
+        var owned = await dbContext.Teams.Where(t => t.OwnerUserId == userId).ToListAsync(cancellationToken);
+        var ownedIds = owned.Select(t => t.Id).ToArray();
+        foreach (var team in owned)
+        {
+            dbContext.Entry(team).Property(t => t.OwnerUserId).CurrentValue = Guid.Empty;
+            dbContext.Entry(team).Property(t => t.SubscriptionId).CurrentValue = null;
+            dbContext.Entry(team).Property(t => t.Name).CurrentValue = "Unassigned team";
+            anonymized++;
+        }
+        deleted += await RemoveAsync(dbContext.TeamInvitations.Where(x =>
+            x.CreatedBy == userId || ownedIds.Contains(x.TeamId) || emails.Contains(x.Email.ToLower())));
+        deleted += await RemoveAsync(dbContext.TeamMembers.Where(x => x.UserId == userId));
+        deleted += await RemoveAsync(dbContext.LeaderboardOptIns.Where(x => x.UserId == userId));
+        deleted += await RemoveAsync(dbContext.OfflineSyncEvents.Where(x => x.UserId == userId));
+        deleted += await RemoveAsync(dbContext.UserAchievements.Where(x => x.UserId == userId));
+        deleted += await RemoveAsync(dbContext.UserDailyChallenges.Where(x => x.UserId == userId));
+        deleted += await RemoveAsync(dbContext.PlacementAnswers.Where(x =>
+            dbContext.PlacementAttempts.Any(p => p.Id == x.AttemptId && p.UserId == userId)));
+        deleted += await RemoveAsync(dbContext.PlacementAttempts.Where(x => x.UserId == userId));
+        deleted += await RemoveAsync(dbContext.ContentIssueReports.Where(x => x.ReportedBy == userId));
+        foreach (var assignment in await dbContext.TeamCourseAssignments.Where(x => x.AssignedBy == userId).ToListAsync(cancellationToken))
+        {
+            dbContext.Entry(assignment).Property(x => x.AssignedBy).CurrentValue = Guid.Empty;
+            anonymized++;
+        }
+        foreach (var challenge in await dbContext.GroupChallenges.Where(x => x.CreatedBy == userId).ToListAsync(cancellationToken))
+        {
+            dbContext.Entry(challenge).Property(x => x.CreatedBy).CurrentValue = Guid.Empty;
+            anonymized++;
+        }
 
         var wordReviews = await dbContext.WordReviewEvents.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
         if (wordReviews.Count > 0) { dbContext.WordReviewEvents.RemoveRange(wordReviews); deleted += wordReviews.Count; }
@@ -159,8 +224,11 @@ public sealed class ContentDataRetentionHandler(ContentDbContext dbContext) : ID
         var stats = await dbContext.UserLanguageStats.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
         if (stats.Count > 0) { dbContext.UserLanguageStats.RemoveRange(stats); deleted += stats.Count; }
 
-        dbContext.Add(new DeletionReceipt(requestId, deleted, 0));
+        var updated = new DeletionReceipt(requestId, deleted, anonymized);
+        if (receipt is null) dbContext.Add(updated);
+        else dbContext.Entry(receipt).CurrentValues.SetValues(updated);
+        dbContext.ProcessedMessages.Add(new ProcessedMessage { MessageId = requestId, HandlerName = coverage, ProcessedAtUtc = nowUtc });
         await dbContext.SaveChangesAsync(cancellationToken);
-        return new UserDeletionResult(ModuleName, deleted, 0);
+        return new UserDeletionResult(ModuleName, deleted, anonymized);
     }
 }

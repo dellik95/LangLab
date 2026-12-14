@@ -76,6 +76,18 @@ public sealed class Wave13OfflineSyncTests
         Assert.Equal("Starter Spanish summary", manifest.Summary);
         Assert.Equal("/images/course-cover-spain.jpg", manifest.CoverUrl);
         Assert.Single(manifest.Lessons);
+        var original = repo.Courses[courseA1];
+        var later = new GetCourseManifestQueryHandler(repo, new FakeClock(now.AddHours(1)));
+        async Task<OfflineCourseManifestDto> ManifestAsync() =>
+            Assert.IsType<OfflineCourseManifestDto>((await later.HandleAsync(userId, courseA1, false)).Value);
+        Assert.Equal(manifest.ChecksumSha256, (await ManifestAsync()).ChecksumSha256);
+        foreach (var changed in new[] { original with { CoverUrl = "changed" }, original with { Program = "new" },
+            original with { InstructionLocale = "es" }, original with { PublishedLessons = [] } })
+        {
+            repo.Courses[courseA1] = changed;
+            Assert.NotEqual(manifest.ChecksumSha256, (await ManifestAsync()).ChecksumSha256);
+        }
+        repo.Courses[courseA1] = original;
 
         // 2. First sync applies valid A1 lesson (with stateJson/lastSectionId), rejects stale revision, and rejects revoked B2 access
         var batch = new OfflineSyncBatchRequest(

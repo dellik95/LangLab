@@ -22,7 +22,8 @@ public sealed class CatalogOperations(
                       orderby lesson.Id
                       select new { CourseId = course.Id, CourseTitle = course.Title, course.TargetLanguage,
                           course.InstructionLocale, course.LevelCode, lesson.Id, lesson.PublishedRevisionId,
-                          Published = course.Status == PublicationStatus.Published && lesson.Status == PublicationStatus.Published,
+                          Published = course.Status == PublicationStatus.Published && module.Status == PublicationStatus.Published
+                              && lesson.Status == PublicationStatus.Published,
                           lesson.Title, lesson.Summary, lesson.TheoryText, lesson.ExamplesText, lesson.ContentJson };
         await foreach (var lesson in lessons.AsAsyncEnumerable().WithCancellation(ct))
         {

@@ -1,4 +1,5 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
@@ -169,7 +170,10 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         {
             translations,
             quotas,
-            safetyReports = reports
+            safetyReports = reports,
+            workflows = await dbContext.AgentWorkflowRuns.AsNoTracking().Where(x => x.UserId == userId)
+                .Select(x => new { x.Id, x.WorkflowKind, x.TargetLanguage, x.Status, x.TotalTokens, x.CreatedAtUtc, x.CompletedAtUtc })
+                .ToListAsync(cancellationToken)
         });
     }
 
@@ -180,11 +184,17 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         CancellationToken cancellationToken = default)
     {
         var receipt = await dbContext.Set<DeletionReceipt>().FindAsync([requestId], cancellationToken);
-        if (receipt is not null)
+        const string coverage = "ai.user-deletion.v2";
+        if (receipt is not null && await dbContext.ProcessedMessages.AnyAsync(
+            x => x.MessageId == requestId && x.HandlerName == coverage, cancellationToken))
             return new UserDeletionResult(ModuleName, receipt.RecordsDeleted, receipt.RecordsAnonymized);
 
-        var deleted = 0;
-        var anonymized = 0;
+        var deleted = receipt?.RecordsDeleted ?? 0;
+        var anonymized = receipt?.RecordsAnonymized ?? 0;
+
+        var workflows = await dbContext.AgentWorkflowRuns.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        dbContext.AgentWorkflowRuns.RemoveRange(workflows);
+        deleted += workflows.Count;
 
         var translations = await dbContext.TranslationEntries.Where(t => t.UserId == userId).ToListAsync(cancellationToken);
         if (translations.Count > 0) { dbContext.TranslationEntries.RemoveRange(translations); deleted += translations.Count; }
@@ -221,10 +231,15 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         foreach (var log in logs)
         {
             dbContext.Entry(log).Property(x => x.UserId).CurrentValue = Guid.Empty;
+            dbContext.Entry(log).Property(x => x.TraceId).CurrentValue = string.Empty;
+            dbContext.Entry(log).Property(x => x.RequestId).CurrentValue = log.Id.ToString("N");
             anonymized++;
         }
 
-        dbContext.Add(new DeletionReceipt(requestId, deleted, anonymized));
+        var updated = new DeletionReceipt(requestId, deleted, anonymized);
+        if (receipt is null) dbContext.Add(updated);
+        else dbContext.Entry(receipt).CurrentValues.SetValues(updated);
+        dbContext.ProcessedMessages.Add(new ProcessedMessage { MessageId = requestId, HandlerName = coverage, ProcessedAtUtc = nowUtc });
         await dbContext.SaveChangesAsync(cancellationToken);
         return new UserDeletionResult(ModuleName, deleted, anonymized);
     }

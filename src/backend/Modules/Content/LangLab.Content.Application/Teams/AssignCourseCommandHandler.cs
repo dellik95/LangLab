@@ -20,7 +20,7 @@ public sealed class AssignCourseCommandHandler(
             return (DomainFailure)new ForbiddenFailure("TEAM_FORBIDDEN", "Only team owners or managers can assign courses.");
         }
 
-        if (!await repository.CourseExistsAsync(request.CourseId, ct))
+        if (!await repository.CourseExistsAsync(request.CourseId, teamId, ct))
         {
             return (DomainFailure)new NotFoundFailure("Course", request.CourseId.ToString());
         }

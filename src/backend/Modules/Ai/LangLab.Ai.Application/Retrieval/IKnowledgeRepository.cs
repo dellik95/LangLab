@@ -10,6 +10,7 @@ namespace LangLab.Ai.Application.Retrieval;
 
 public interface IKnowledgeRepository
 {
+    Task<HashSet<Guid>> ActiveLessonIdsAsync(CancellationToken ct);
     Task<IReadOnlyList<KnowledgeChunk>> GetActiveChunksByLessonAsync(Guid lessonId, CancellationToken ct = default);
     Task AddChunksAsync(IEnumerable<KnowledgeChunk> chunks, CancellationToken ct = default);
     Task<KnowledgeIndexStatsDto> GetStatsAsync(CancellationToken ct = default);

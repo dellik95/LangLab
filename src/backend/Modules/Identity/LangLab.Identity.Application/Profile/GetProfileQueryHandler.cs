@@ -1,4 +1,4 @@
-using LangLab.BuildingBlocks.Domain.Constants;
+using LangLab.Content.Contracts;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Identity.Application.Constants;
@@ -7,7 +7,7 @@ using static LangLab.Identity.Application.Profile.ProfileMapping;
 
 namespace LangLab.Identity.Application.Profile;
 
-public sealed class GetOrCreateProfileCommandHandler(IProfileRepository repository)
+public sealed class GetProfileQueryHandler(IProfileRepository repository, ILanguageRegistryReader languageRegistry)
 {
     public async Task<Outcome<UserProfileDto>> HandleAsync(
         Guid userId,
@@ -29,9 +29,12 @@ public sealed class GetOrCreateProfileCommandHandler(IProfileRepository reposito
 
         if (langProfile is null)
         {
-            langProfile = UserLanguageProfile.Create(user.Id, LanguageCode.FromTrusted(targetLang), DefaultLocales.CefrScale);
-            await repository.AddLanguageProfileAsync(langProfile, cancellationToken);
-            await repository.SaveChangesAsync(cancellationToken);
+            var language = await languageRegistry.FindActiveByCodeAsync(targetLang, cancellationToken);
+            if (language is not { IsEnabled: true })
+                return (DomainFailure)ValidationFailure.ForField("targetLanguage", "Target language is not available.");
+
+            // Return onboarding defaults without implicitly enrolling the learner on GET.
+            langProfile = UserLanguageProfile.Create(user.Id, LanguageCode.FromTrusted(language.Code), language.LevelScale);
         }
 
         return MapDto(user, user.Profile, langProfile);

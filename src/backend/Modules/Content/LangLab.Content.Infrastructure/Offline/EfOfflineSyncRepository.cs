@@ -28,10 +28,13 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
             .ToDictionaryAsync(x => x.LessonId, x => x.MaxRev, ct);
 
         var lessons = course.Modules
+            .Where(m => course.Status == PublicationStatus.Published && m.Status == PublicationStatus.Published)
             .OrderBy(m => m.Position)
+            .ThenBy(m => m.Id)
             .SelectMany(m => m.Lessons
                 .Where(l => l.Status == PublicationStatus.Published)
                 .OrderBy(l => l.Position)
+                .ThenBy(l => l.Id)
                 .Select(l => new OfflineLessonPackageDto(
                     l.Id,
                     m.Id,
@@ -77,7 +80,8 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db) : IOfflineSyncR
                 l.Id,
                 CourseId = c.Id,
                 c.LevelCode,
-                LessonPublished = l.Status == PublicationStatus.Published && c.Status == PublicationStatus.Published
+                LessonPublished = l.Status == PublicationStatus.Published && m.Status == PublicationStatus.Published
+                    && c.Status == PublicationStatus.Published
             }).FirstOrDefaultAsync(ct);
 
         if (row is null) return null;
