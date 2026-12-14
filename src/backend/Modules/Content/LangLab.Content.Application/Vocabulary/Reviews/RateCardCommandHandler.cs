@@ -24,21 +24,31 @@ public sealed class RateCardCommandHandler(
             return (DomainFailure)ValidationFailure.ForField("requestId", "A unique requestId is required.");
         }
 
-        var trimmedReqId = request.RequestId.Trim();
-        var existingEvent = await repository.FindReviewEventByRequestIdAsync(userId, trimmedReqId, cancellationToken);
-        if (existingEvent is not null)
+        if (!Enum.IsDefined(request.Rating) || request.ExpectedVersion < 0)
+            return (DomainFailure)ValidationFailure.ForField(nameof(request.Rating), "Invalid review rating or version.");
+
+        static DomainFailure Stale() => new ConflictFailure(ContentErrorCodes.ReviewStale, "The card changed. Reload the review queue.");
+        Outcome<RateReviewCardResponse> Replay(WordReviewEvent existingEvent)
         {
-            var wordForDup = await repository.FindUserWordByIdAsync(existingEvent.UserWordId, cancellationToken);
+            if (existingEvent.UserWordId != userWordId || existingEvent.Rating != request.Rating ||
+                existingEvent.ExpectedVersion != request.ExpectedVersion)
+                return (DomainFailure)new ConflictFailure(ContentErrorCodes.ReviewRequestConflict, "Review key already used with different inputs.");
+            if (existingEvent.NextState is not { } state) return Stale();
             return new RateReviewCardResponse(
                 existingEvent.UserWordId,
                 existingEvent.Rating,
                 existingEvent.AlgorithmVersion,
-                wordForDup?.ReviewState?.State ?? SrsCardState.Review,
+                state,
                 existingEvent.PreviousDueAtUtc,
                 existingEvent.NextDueAtUtc,
                 existingEvent.NewIntervalDays,
-                DuplicateRequest: true);
+                DuplicateRequest: true,
+                existingEvent.ResultVersion);
         }
+
+        var trimmedReqId = request.RequestId.Trim();
+        var existingEvent = await repository.FindReviewEventByRequestIdAsync(userId, trimmedReqId, cancellationToken);
+        if (existingEvent is not null) return Replay(existingEvent);
 
         var word = await repository.FindUserWordByIdAsync(userWordId, cancellationToken);
         if (word is null)
@@ -52,7 +62,12 @@ public sealed class RateCardCommandHandler(
         }
 
         var nowUtc = _timeProvider.GetUtcNow();
-        var reviewState = word.ReviewState ?? UserWordReviewState.CreateInitial(word.Id, nowUtc);
+        if (request.ExpectedVersion is { } expected && expected != (word.ReviewState?.Version ?? 0))
+        {
+            var winner = await repository.FindReviewEventByRequestIdAsync(userId, trimmedReqId, cancellationToken);
+            return winner is null ? Stale() : Replay(winner);
+        }
+        var reviewState = word.EnsureReviewState(nowUtc);
         var previousDue = reviewState.DueAtUtc;
         var scheduled = reviewState.ApplyRating(request.Rating, nowUtc);
 
@@ -64,7 +79,10 @@ public sealed class RateCardCommandHandler(
             previousDue,
             scheduled.NextDueAtUtc,
             scheduled.ScheduledIntervalDays,
-            nowUtc);
+            nowUtc,
+            request.ExpectedVersion,
+            reviewState.Version,
+            reviewState.State);
 
         await repository.AddReviewEventAsync(reviewEvent, cancellationToken);
 
@@ -106,7 +124,11 @@ public sealed class RateCardCommandHandler(
             }
         }
 
-        await repository.SaveChangesAsync(cancellationToken);
+        if (!await repository.TrySaveReviewAsync(cancellationToken))
+        {
+            var winner = await repository.FindReviewEventByRequestIdAsync(userId, trimmedReqId, cancellationToken);
+            return winner is null ? Stale() : Replay(winner);
+        }
 
         return new RateReviewCardResponse(
             word.Id,
@@ -116,6 +138,7 @@ public sealed class RateCardCommandHandler(
             previousDue,
             scheduled.NextDueAtUtc,
             scheduled.ScheduledIntervalDays,
-            DuplicateRequest: false);
+            DuplicateRequest: false,
+            reviewState.Version);
     }
 }

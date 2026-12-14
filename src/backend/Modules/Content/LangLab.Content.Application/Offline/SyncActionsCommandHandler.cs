@@ -93,7 +93,7 @@ public sealed class SyncActionsCommandHandler(
             return new(id, lessonId, nameof(OfflineActionStatus.Invalid), "Lesson not found or unpublished.");
         if (!HasCourseLevelAccess(lesson.CourseLevelCode, allLevels))
             return new(id, lessonId, nameof(OfflineActionStatus.RevokedAccess), "Entitlement for this course level is no longer active.");
-        if (action.ExpectedRevisionNumber > 0 && action.ExpectedRevisionNumber < lesson.CurrentRevisionNumber)
+        if (action.ExpectedRevisionNumber != 0 && action.ExpectedRevisionNumber != lesson.CurrentRevisionNumber)
             return new(id, lessonId, nameof(OfflineActionStatus.StaleRevision), "Download the current lesson revision.");
 
         var failure = await repository.StageProgressAsync(userId, action, ct);

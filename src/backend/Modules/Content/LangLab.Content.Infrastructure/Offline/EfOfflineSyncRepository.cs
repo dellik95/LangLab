@@ -67,6 +67,11 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db, LessonProgressW
             course.Program);
     }
 
+    public async Task<IReadOnlyDictionary<Guid, Guid>> LoadTrainerGenerationsAsync(Guid userId, Guid[] lessonIds, CancellationToken ct) =>
+        await db.LessonProgresses.AsNoTracking()
+            .Where(x => x.UserId == userId && lessonIds.Contains(x.LessonId) && x.TrainerGeneration != Guid.Empty)
+            .ToDictionaryAsync(x => x.LessonId, x => x.TrainerGeneration, ct);
+
     public Task<OfflineSyncEvent?> FindSyncEventAsync(Guid userId, string clientEventId, CancellationToken ct) =>
         db.OfflineSyncEvents.FirstOrDefaultAsync(e => e.UserId == userId && e.ClientEventId == clientEventId, ct);
 
@@ -102,8 +107,8 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db, LessonProgressW
         var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
         var change = new LessonChange(action.LessonId, action.ProgressPercent, action.IsCompleted,
             action.ActiveDurationSec, action.LastSectionId, action.StateJson, action.ClientEventId,
-            action.ResetTrainer, action.OccurredAtUtc);
-        var outcome = await writer.StageAsync(userId, change, prefs, ct);
+            action.ResetTrainer, action.OccurredAtUtc, action.ExpectedGeneration);
+        var outcome = await writer.StageAsync(userId, change, prefs, ct, offline: true);
         return outcome.Value is DomainFailure error ? error : (DomainFailure?)null;
     }
 

@@ -67,6 +67,8 @@ public static class ContentErrorCodes
     public const string ProgressEventReused = "progress.event_reused";
     public const string ProgressStale = "progress.stale";
     public const string OfflineConcurrent = "offline.concurrent";
+    public const string ReviewStale = "review.stale";
+    public const string ReviewRequestConflict = "review.request_conflict";
     public const string LanguageNotFound = "content.language.not_found";
     public const string LanguageDisabled = "content.language.disabled";
     public const string CourseNotFound = "content.course.not_found";

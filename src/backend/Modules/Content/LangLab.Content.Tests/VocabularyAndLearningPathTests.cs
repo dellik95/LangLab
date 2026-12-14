@@ -89,7 +89,9 @@ public sealed class VocabularyAndLearningPathTests
 
         // Duplicate requestId returns identical result without re-scheduling
         var ratedDup = Assert.IsType<RateReviewCardResponse>((await rateCardCommand.HandleAsync(
-            userA, word1.Id, new RateReviewCardRequest("req-srs-1", SrsRating.Again))).Value);
+            userA, word1.Id, new RateReviewCardRequest("req-srs-1", SrsRating.Easy))).Value);
+        var changed = await rateCardCommand.HandleAsync(userA, word1.Id, new RateReviewCardRequest("req-srs-1", SrsRating.Again));
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(changed.Value).Value);
         Assert.True(ratedDup.DuplicateRequest);
         Assert.Equal(SrsRating.Easy, ratedDup.Rating);
 
@@ -191,6 +193,7 @@ public sealed class VocabularyAndLearningPathTests
         public Task<WordReviewEvent?> FindReviewEventByRequestIdAsync(Guid userId, string requestId, CancellationToken ct = default) =>
             Task.FromResult(ReviewEvents.SingleOrDefault(e => e.UserId == userId && e.RequestId == requestId));
         public Task AddReviewEventAsync(WordReviewEvent ev, CancellationToken ct = default) { ReviewEvents.Add(ev); return Task.CompletedTask; }
+        public Task<bool> TrySaveReviewAsync(CancellationToken ct) => Task.FromResult(true);
         public Task SaveChangesAsync(CancellationToken ct = default) => Task.CompletedTask;
     }
 

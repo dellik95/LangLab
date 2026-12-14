@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Constants;
@@ -11,7 +12,8 @@ namespace LangLab.Content.Application.Progress;
 
 public sealed record LessonChange(
     Guid LessonId, int? Percent, bool Complete, int Duration, string? Section, string? State,
-    string? EventId, bool Reset = false, DateTimeOffset? OccurredAtUtc = null);
+    string? EventId, bool Reset = false, DateTimeOffset? OccurredAtUtc = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Guid? ExpectedGeneration = null);
 
 public sealed record LessonWriteResult(
     LessonProgress Progress, LessonPositionResultDto Position, LessonCompletionResultDto Completion);
@@ -37,7 +39,7 @@ public sealed class LessonProgressWriter(IStudentProgressRepository repository, 
 
     // Offline sync adds its receipt to this unit of work before committing.
     public async Task<Outcome<LessonWriteResult>> StageAsync(
-        Guid userId, LessonChange change, StudentLearningPreferences preferences, CancellationToken ct)
+        Guid userId, LessonChange change, StudentLearningPreferences preferences, CancellationToken ct, bool offline = false)
     {
         if (change.State?.Length > ContentLimits.MaxProgressStateJsonLength ||
             change.Section?.Length > ContentLimits.LastSectionIdMaxLength ||
@@ -70,6 +72,14 @@ public sealed class LessonProgressWriter(IStudentProgressRepository repository, 
             return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressEventReused, "Event id already used for a different action.");
         }
 
+        var generation = progress?.TrainerGeneration ?? Guid.Empty;
+        if (prior is null && ((offline && change.ExpectedGeneration is null && generation != Guid.Empty) ||
+            change.ExpectedGeneration is { } expected && (expected != generation ||
+             change.Reset && (!Guid.TryParseExact(eventId, "D", out var next) || next == Guid.Empty || next == expected))))
+        {
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressStale, "The trainer was reset. Reload the lesson.");
+        }
+
         if (prior is null && change.OccurredAtUtc is { } timestamp &&
             (timestamp > now + AllowedClockSkew || timestamp <= (progress?.LastActionAtUtc ?? progress?.UpdatedAtUtc)))
         {
@@ -92,7 +102,7 @@ public sealed class LessonProgressWriter(IStudentProgressRepository repository, 
                     change.State ?? string.Empty, now, change.Section, seconds, change.Reset);
             }
 
-            progress.RecordActionTime(change.OccurredAtUtc ?? now);
+            progress.RecordActionTime(change.OccurredAtUtc ?? now, change.Reset, eventId);
         }
 
         var stats = await repository.FindUserLanguageStatsAsync(userId, language, ct);
