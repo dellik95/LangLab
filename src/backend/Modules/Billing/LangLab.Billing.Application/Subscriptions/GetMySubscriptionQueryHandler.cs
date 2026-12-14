@@ -2,7 +2,7 @@ using static LangLab.Billing.Application.BillingProjections;
 
 namespace LangLab.Billing.Application.Subscriptions;
 
-public sealed class GetMySubscriptionQueryHandler(IBillingRepository repository)
+public sealed class GetMySubscriptionQueryHandler(ISubscriptionStore repository)
 {
     public async Task<SubscriptionDto?> HandleAsync(Guid userId, CancellationToken cancellationToken = default)
     {

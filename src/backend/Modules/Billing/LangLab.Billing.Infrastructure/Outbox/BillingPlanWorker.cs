@@ -112,7 +112,7 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
     private async Task ExpireGraceAsync(Guid id, DateTimeOffset now, CancellationToken ct)
     {
         await using var scope = scopes.CreateAsyncScope();
-        var repository = scope.ServiceProvider.GetRequiredService<IBillingRepository>();
+        var repository = scope.ServiceProvider.GetRequiredService<IPaymentStore>();
         var sub = await repository.FindSubscriptionByIdAsync(id, ct);
         if (sub is null || !sub.ExpireGrace(now)) return;
         await repository.StagePlanChangeAsync(id, Guid.CreateVersion7(), now, ct);
@@ -123,7 +123,7 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
     {
         await using var scope = scopes.CreateAsyncScope();
         var services = scope.ServiceProvider;
-        var repository = services.GetRequiredService<IBillingRepository>();
+        var repository = services.GetRequiredService<IPaymentStore>();
         var sub = await repository.FindSubscriptionByIdAsync(id, ct);
         var now = services.GetRequiredService<IClock>().UtcNow;
         if (sub?.CancellationRequestId is null || sub.NextCancellationAttemptUtc is not { } due || due > now) return;
@@ -151,7 +151,7 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
         var db = services.GetRequiredService<BillingDbContext>();
         var receipt = await db.WebhookEvents.FindAsync([id], ct);
         if (receipt?.PendingPlanSubscriptionId is not { } subId) return false;
-        var repository = services.GetRequiredService<IBillingRepository>();
+        var repository = services.GetRequiredService<IPaymentStore>();
         var subscription = await repository.FindSubscriptionByIdAsync(subId, ct);
         if (subscription is null || subscription.Provider != receipt.Provider)
         {

@@ -33,6 +33,13 @@ public static class DependencyInjection
             .AddLangLabInterceptors(sp));
 
         services.AddScoped<IBillingRepository, EfBillingRepository>();
+        services.AddScoped<IBillingAccountReader>(sp => sp.GetRequiredService<IBillingRepository>());
+        services.AddScoped<IBillingReports>(sp => sp.GetRequiredService<IBillingRepository>());
+        services.AddScoped<IInvoiceReader>(sp => sp.GetRequiredService<IBillingRepository>());
+        services.AddScoped<IBillingChanges>(sp => sp.GetRequiredService<IBillingRepository>());
+        services.AddScoped<ISubscriptionStore>(sp => sp.GetRequiredService<IBillingRepository>());
+        services.AddScoped<ICheckoutStore>(sp => sp.GetRequiredService<IBillingRepository>());
+        services.AddScoped<IPaymentStore>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IBillingPlanDispatcher, BillingPlanDispatcher>();
         services.AddHostedService<BillingPlanWorker>();
         services.AddScoped<IDataRetentionHandler, BillingDataRetentionHandler>();

@@ -308,6 +308,7 @@ public sealed partial class BillingWebhookSqlTests
         .AddScoped<IEntitlementChecker, UserEntitlementChecker>()
         .AddScoped<IUserBillingPlanSync, UserBillingPlanSyncService>()
         .AddScoped<IBillingRepository, EfBillingRepository>()
+        .AddScoped<IPaymentStore>(sp => sp.GetRequiredService<IBillingRepository>())
         .AddScoped<IBillingPlanDispatcher, BillingPlanDispatcher>()
         .AddSingleton<BillingPlanWorker>()
         .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });

@@ -7,7 +7,7 @@ using static LangLab.Billing.Application.BillingProjections;
 namespace LangLab.Billing.Application.Checkout;
 
 public sealed class CompleteDevCheckoutCommandHandler(
-    IBillingRepository repository,
+    IBillingAccountReader repository,
     IPaymentGateway paymentGateway,
     PaymentSettlement settlement)
 {

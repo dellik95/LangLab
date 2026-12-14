@@ -7,7 +7,7 @@ using static LangLab.Billing.Application.BillingProjections;
 namespace LangLab.Billing.Application.Subscriptions;
 
 public sealed class ResumeMySubscriptionCommandHandler(
-    IBillingRepository repository,
+    ISubscriptionStore repository,
     IClock clock)
 {
     public async Task<Outcome<SubscriptionDto>> HandleAsync(Guid userId, CancellationToken cancellationToken = default)

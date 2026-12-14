@@ -8,7 +8,7 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 namespace LangLab.Billing.Application.Checkout;
 
 public sealed class CreateCheckoutSessionCommandHandler(
-    IBillingRepository repository,
+    ICheckoutStore repository,
     IPaymentGateway paymentGateway,
     IClock clock)
 {

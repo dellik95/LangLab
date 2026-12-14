@@ -7,7 +7,7 @@ using static LangLab.Billing.Application.BillingProjections;
 namespace LangLab.Billing.Application.Invoices;
 
 public sealed class AdminIssueRefundCommandHandler(
-    IBillingRepository repository,
+    IPaymentStore repository,
     PaymentSettlement settlement)
 {
     public async Task<Outcome<InvoiceDto>> HandleAsync(
