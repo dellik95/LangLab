@@ -1,0 +1,87 @@
+using LangLab.Identity.Application.Security.ExternalLogins;
+using LangLab.Identity.Application.Security.Mfa;
+using LangLab.Api.Constants;
+using LangLab.Api.Http;
+using LangLab.Api.Middleware;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.Identity.Application.Security;
+using LangLab.Identity.Application.Sessions;
+
+namespace LangLab.Api.Endpoints;
+
+public static partial class MfaAndExternalAuthEndpoints
+{
+    private static void MapMfa(IEndpointRouteBuilder app)
+    {
+        app.MapGet(MfaStatusRoute, async (
+            ICurrentUser currentUser,
+            GetMfaStatusQueryHandler handler,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId) return Results.Unauthorized();
+            return Results.Ok(await handler.HandleAsync(userId, ct));
+        })
+        .RequireAuthorization()
+        .WithTags(ApiTags.Auth);
+
+        app.MapPost(MfaEnrollRoute, async (
+            BeginMfaEnrollRequest request,
+            ICurrentUser currentUser,
+            BeginMfaEnrollmentCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId) return Results.Unauthorized();
+            var outcome = await handler.HandleAsync(userId, request, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization()
+        .WithTags(ApiTags.Auth);
+
+        app.MapPost(MfaConfirmRoute, async (
+            ConfirmMfaEnrollRequest request,
+            ICurrentUser currentUser,
+            ConfirmMfaEnrollmentCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId) return Results.Unauthorized();
+            var outcome = await handler.HandleAsync(userId, request, httpContext.TraceIdentifier, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization()
+        .WithTags(ApiTags.Auth);
+
+        app.MapPost(MfaDisableRoute, async (
+            DisableMfaRequest request,
+            ICurrentUser currentUser,
+            DisableMfaCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId) return Results.Unauthorized();
+            var outcome = await handler.HandleAsync(userId, request, httpContext.TraceIdentifier, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization()
+        .WithTags(ApiTags.Auth);
+
+        app.MapPost(MfaVerifyLoginRoute, async (
+            VerifyMfaLoginRequest request,
+            VerifyMfaLoginCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var deviceInfo = httpContext.Request.Headers.UserAgent.ToString();
+            var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
+            var outcome = await handler.HandleAsync(request, deviceInfo, rawIp, ct);
+            return outcome.ToHttpResult(httpContext, pair =>
+            {
+                AuthEndpoints.AppendRefreshCookie(httpContext, pair.RawRefreshToken, pair.RefreshTokenExpiresAtUtc);
+                return Results.Ok(new AuthSessionResponse(pair.AccessToken, pair.AccessTokenExpiresAtUtc, pair.User));
+            });
+        })
+        .RequireRateLimiting(RateLimitPolicies.PublicAuth)
+        .WithTags(ApiTags.Auth);
+    }
+}
