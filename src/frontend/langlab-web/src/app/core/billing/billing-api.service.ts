@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { injectApiUrl } from '../api/api-config';
-import { API_ROUTES } from '../constants/app.constants';
+import { API_ROUTES, HTTP_HEADERS } from '../constants/app.constants';
 
 export interface BillingStatusDto {
   readonly provider: string;
@@ -161,8 +161,10 @@ export class BillingApiService {
     return this.http.get<readonly BillingPlanDto[]>(this.url(API_ROUTES.billingPlans));
   }
 
-  createCheckout(request: CreateCheckoutRequest): Observable<CheckoutSessionResponseDto> {
-    return this.http.post<CheckoutSessionResponseDto>(this.url(API_ROUTES.billingCheckout), request);
+  createCheckout(request: CreateCheckoutRequest, idempotencyKey: string): Observable<CheckoutSessionResponseDto> {
+    return this.http.post<CheckoutSessionResponseDto>(this.url(API_ROUTES.billingCheckout), request, {
+      headers: { [HTTP_HEADERS.idempotencyKey]: idempotencyKey },
+    });
   }
 
   createPortalSession(): Observable<{ url: string; provider: string }> {

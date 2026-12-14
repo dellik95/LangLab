@@ -1,3 +1,4 @@
+using LangLab.Billing.Application.Webhooks;
 using LangLab.Billing.Application;
 using LangLab.Billing.Application.Payments;
 using LangLab.Billing.Infrastructure.Outbox;
@@ -24,7 +25,8 @@ public static class DependencyInjection
         services.AddBillingApplication();
         services.AddSingleton<IInvoicePdfRenderer, InvoicePdfRenderer>();
         services.Configure<BillingOptions>(configuration.GetSection(BillingOptions.SectionName));
-        services.AddHttpClient(StripePaymentGateway.ClientName);
+        services.AddHttpClient(StripePaymentGateway.ClientName).RemoveAllLoggers()
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 
         var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);
         services.AddDbContext<BillingDbContext>((sp, options) =>
@@ -37,6 +39,7 @@ public static class DependencyInjection
         services.AddScoped<IBillingReports>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IInvoiceReader>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<ISubscriptionStore>(sp => sp.GetRequiredService<IBillingRepository>());
+        services.AddScoped<ICheckoutLinkStore>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<ICheckoutStore>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IPaymentStore>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IBillingPlanDispatcher, BillingPlanDispatcher>();
@@ -52,6 +55,9 @@ public static class DependencyInjection
         if (useStripe)
         {
             services.AddScoped<IPaymentGateway, StripePaymentGateway>();
+            services.AddScoped<IStripeEventSource, StripePaymentGateway>();
+            services.AddScoped<ReconcileStripeEventCommandHandler>();
+            services.AddHostedService<WebhookReconciliationWorker>();
         }
         else
         {

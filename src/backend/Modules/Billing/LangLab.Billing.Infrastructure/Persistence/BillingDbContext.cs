@@ -12,6 +12,7 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
 {
     public DbSet<BillingPlan> Plans => Set<BillingPlan>();
     public DbSet<BillingCustomer> Customers => Set<BillingCustomer>();
+    public DbSet<CheckoutIntent> CheckoutIntents => Set<CheckoutIntent>();
     public DbSet<Subscription> Subscriptions => Set<Subscription>();
     public DbSet<WithdrawalConsent> WithdrawalConsents => Set<WithdrawalConsent>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
@@ -31,6 +32,7 @@ public sealed class BillingDbContext(DbContextOptions<BillingDbContext> options)
         modelBuilder.ApplyConfiguration(new BillingPlanConfiguration());
         modelBuilder.ApplyConfiguration(new BillingCustomerConfiguration());
         modelBuilder.ApplyConfiguration(new SubscriptionConfiguration());
+        modelBuilder.ApplyConfiguration(new CheckoutIntentConfiguration());
         modelBuilder.ApplyConfiguration(new WithdrawalConsentConfiguration());
         modelBuilder.ApplyConfiguration(new InvoiceConfiguration());
         modelBuilder.ApplyConfiguration(new BillingWebhookEventConfiguration());

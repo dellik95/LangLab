@@ -1,3 +1,4 @@
+using System.Text.Json;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
@@ -19,6 +20,7 @@ public sealed class CreateCheckoutSessionCommandHandler(
         CreateCheckoutRequest request,
         string? maskedIp,
         string publicBaseUrl,
+        string? idempotencyKey,
         CancellationToken cancellationToken = default)
     {
         if (!paymentGateway.IsEnabled)
@@ -37,6 +39,15 @@ public sealed class CreateCheckoutSessionCommandHandler(
                 BillingErrorCodes.WithdrawalConsentRequired);
         }
 
+        var identity = CheckoutRequestIdentity.Create(idempotencyKey, request);
+        if (identity is null)
+            return (DomainFailure)ValidationFailure.ForField(CheckoutHeaders.IdempotencyKey,
+                "A single, non-empty checkout idempotency key is required.", BillingErrorCodes.InvalidCheckoutKey);
+
+        var nowUtc = clock.UtcNow;
+        var intent = await repository.FindCheckoutAsync(userId, identity.KeyHash, cancellationToken);
+        if (intent is not null && ReplayOrConflict(intent, identity, nowUtc) is { } replay) return replay;
+
         var planCode = request.PlanCode?.Trim().ToLowerInvariant() ?? string.Empty;
         var plan = await repository.FindPlanByCodeAsync(planCode, cancellationToken);
         if (plan is null)
@@ -44,7 +55,7 @@ public sealed class CreateCheckoutSessionCommandHandler(
             return (DomainFailure)new NotFoundFailure(BillingErrorCodes.PlanNotFound, $"Billing plan '{planCode}' not found.");
         }
 
-        var cycle = string.Equals(request.BillingCycle, nameof(BillingCycle.Annual), StringComparison.OrdinalIgnoreCase)
+        var cycle = string.Equals(request.BillingCycle?.Trim(), nameof(BillingCycle.Annual), StringComparison.OrdinalIgnoreCase)
             ? BillingCycle.Annual
             : BillingCycle.Monthly;
         var grossCents = plan.GetAmountCents(cycle);
@@ -61,26 +72,40 @@ public sealed class CreateCheckoutSessionCommandHandler(
             ? request.CountryCode
             : customer?.CountryCode;
         var vat = EuVatCalculator.CalculateFromGrossCents(grossCents, resolvedCountry, request.VatNumber);
-        var nowUtc = clock.UtcNow;
 
-        var existingExternalCustomerId = customer?.LinkedCustomerId(paymentGateway.ProviderName);
-        if (customer is null)
+        if (customer is { IsAnonymized: true })
+            return (DomainFailure)new ForbiddenFailure(BillingErrorCodes.PaymentsDisabled, "This account is closed.");
+
+        if (intent is null)
         {
-            customer = BillingCustomer.Create(
-                userId,
-                paymentGateway.ProviderName,
-                BillingCustomer.PendingReference(userId),
-                vat.CountryCode,
-                request.VatNumber,
-                string.IsNullOrWhiteSpace(userDisplayName) ? userEmail : userDisplayName,
-                userEmail,
-                nowUtc);
-            await repository.AddCustomerAsync(customer, cancellationToken);
+            intent = CheckoutIntent.Start(userId, identity.KeyHash, identity.RequestHash, plan.Code,
+                cycle, paymentGateway.ProviderName, vat, maskedIp, nowUtc);
+            repository.AddCheckout(intent);
+            if (customer is null)
+            {
+                customer = BillingCustomer.Create(userId, paymentGateway.ProviderName,
+                    BillingCustomer.PendingReference(userId), vat.CountryCode, request.VatNumber,
+                    string.IsNullOrWhiteSpace(userDisplayName) ? userEmail : userDisplayName, userEmail, nowUtc);
+                await repository.AddCustomerAsync(customer, cancellationToken);
+            }
+            else
+            {
+                customer.UpdateTaxProfile(vat.CountryCode, request.VatNumber, userDisplayName, userEmail, nowUtc);
+            }
         }
         else
         {
-            customer.UpdateTaxProfile(vat.CountryCode, request.VatNumber, userDisplayName, userEmail, nowUtc);
+            if (customer is null || intent.Subscription.Provider != paymentGateway.ProviderName ||
+                intent.SubtotalCents != vat.SubtotalCents || intent.VatAmountCents != vat.VatAmountCents ||
+                intent.CountryCode != vat.CountryCode || intent.ReverseChargeApplied != vat.ReverseChargeApplied)
+                return KeyConflict();
+            if (!intent.TryResume(nowUtc)) return InProgress();
         }
+
+        // A unique key and an optimistic version decide who may send this attempt.
+        // SaveChanges has completed before Stripe is called. No transaction spans the network.
+        if (!await repository.TrySaveCheckoutAsync(cancellationToken))
+            return await ReadWinnerAsync(userId, identity, cancellationToken);
 
         var baseUrl = publicBaseUrl.TrimEnd('/');
         var defaultSuccessUrl = $"{baseUrl}/pricing/success?session_id={{CHECKOUT_SESSION_ID}}";
@@ -88,52 +113,76 @@ public sealed class CreateCheckoutSessionCommandHandler(
         var successUrl = ResolveSafeRedirectUrl(request.SuccessUrl, baseUrl, defaultSuccessUrl);
         var cancelUrl = ResolveSafeRedirectUrl(request.CancelUrl, baseUrl, defaultCancelUrl);
 
-        var gatewayResult = await paymentGateway.CreateCheckoutSessionAsync(
-            new PaymentGatewayCheckoutRequest(
-                userId,
-                userEmail,
-                customer.BillingName,
-                plan.Code,
-                plan.Name,
-                cycle.ToString().ToLowerInvariant(),
-                vat.TotalCents,
-                plan.Currency,
-                vat.CountryCode,
-                successUrl,
-                cancelUrl,
-                cycle == BillingCycle.Annual ? plan.StripeAnnualPriceId : plan.StripeMonthlyPriceId,
-                existingExternalCustomerId),
-            cancellationToken);
-
-        var subscription = Subscription.CreatePending(
-            userId,
-            plan.Code,
-            cycle,
-            gatewayResult.Provider,
-            gatewayResult.SessionId,
-            nowUtc);
-
-        await repository.AddSubscriptionAsync(subscription, cancellationToken);
-        await repository.AddWithdrawalConsentAsync(
-            WithdrawalConsent.Create(
-                userId,
-                subscription.Id,
-                gatewayResult.SessionId,
-                vat.CountryCode,
-                vat.VatRatePercent,
-                maskedIp,
-                nowUtc),
-            cancellationToken);
-
-        await repository.SaveChangesAsync(cancellationToken);
-
-        return new CheckoutSessionResponseDto(
-            gatewayResult.Provider,
-            gatewayResult.SessionId,
-            gatewayResult.CheckoutUrl,
-            new VatBreakdownDto(vat.CountryCode, vat.VatRatePercent, vat.SubtotalCents, vat.VatAmountCents,
-                vat.TotalCents, vat.ReverseChargeApplied));
+        var gatewayRequest = new PaymentGatewayCheckoutRequest(
+            intent.Id, userId, userEmail, customer.BillingName, plan.Code, plan.Name,
+            cycle, vat.TotalCents, plan.Currency, vat.CountryCode,
+            successUrl, cancelUrl, cycle == BillingCycle.Annual ? plan.StripeAnnualPriceId : plan.StripeMonthlyPriceId,
+            customer.LinkedCustomerId(paymentGateway.ProviderName));
+        return await SendAsync(intent, identity, gatewayRequest, cancellationToken);
     }
+
+    private async Task<Outcome<CheckoutSessionResponseDto>> SendAsync(CheckoutIntent intent,
+        CheckoutRequestIdentity identity, PaymentGatewayCheckoutRequest request, CancellationToken ct)
+    {
+        PaymentGatewayCheckoutResult result;
+        try
+        {
+            result = await paymentGateway.CreateCheckoutSessionAsync(request, ct);
+            if (result.Provider != intent.Subscription.Provider || string.IsNullOrWhiteSpace(result.SessionId)
+                || result.SessionId.Length > BillingLimits.ExternalIdMaxLength || result.SessionId != result.SessionId.Trim()
+                || !Uri.TryCreate(result.CheckoutUrl, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
+                throw new InvalidOperationException("Invalid gateway response.");
+        }
+        catch (Exception ex) when (!ct.IsCancellationRequested && ex is HttpRequestException or OperationCanceledException
+            or InvalidOperationException or JsonException or KeyNotFoundException)
+        {
+            intent.ReleaseAttempt();
+            if (!await repository.TrySaveCheckoutAsync(ct))
+                return await ReadWinnerAsync(intent.UserId, identity, ct);
+            return (DomainFailure)new UnexpectedFailure(BillingErrorCodes.GatewayError,
+                "Checkout could not be confirmed. Retry with the same idempotency key.");
+        }
+
+        var consent = intent.AttachSession(result.SessionId, result.CheckoutUrl, result.ExpiresAtUtc);
+        if (consent is not null) await repository.AddWithdrawalConsentAsync(consent, ct);
+        if (!await repository.TrySaveCheckoutAsync(ct))
+            return await ReadWinnerAsync(intent.UserId, identity, ct);
+        return intent.CanReplay(clock.UtcNow) ? Response(intent) : Expired();
+    }
+
+    private async Task<Outcome<CheckoutSessionResponseDto>> ReadWinnerAsync(
+        Guid userId, CheckoutRequestIdentity identity, CancellationToken ct)
+    {
+        var winner = await repository.FindCheckoutAsync(userId, identity.KeyHash, ct);
+        if (winner is not null && ReplayOrConflict(winner, identity, clock.UtcNow) is { } replay) return replay;
+        return InProgress();
+    }
+
+    // Only an unbound intent without an active attempt may be submitted again.
+    private static Outcome<CheckoutSessionResponseDto>? ReplayOrConflict(CheckoutIntent intent,
+        CheckoutRequestIdentity identity, DateTimeOffset now)
+    {
+        if (intent.RequestHash != identity.RequestHash) return KeyConflict();
+        if (!intent.CanReplay(now)) return Expired();
+        if (intent.CheckoutUrl is not null) return Response(intent);
+        if (intent.Subscription.CheckoutSessionId is not null) return AlreadyConfirmed();
+        if (intent.AttemptUntilUtc > now) return InProgress();
+        return null;
+    }
+
+    private static CheckoutSessionResponseDto Response(CheckoutIntent intent) =>
+        new(intent.Subscription.Provider, intent.Subscription.CheckoutSessionId!, intent.CheckoutUrl!,
+            new VatBreakdownDto(intent.CountryCode, intent.VatRatePercent, intent.SubtotalCents,
+                intent.VatAmountCents, intent.SubtotalCents + intent.VatAmountCents, intent.ReverseChargeApplied));
+
+    private static DomainFailure KeyConflict() => new ConflictFailure(BillingErrorCodes.CheckoutKeyConflict,
+        "This checkout key belongs to a different request or price.");
+    private static DomainFailure InProgress() => new ConflictFailure(BillingErrorCodes.CheckoutInProgress,
+        "Checkout is in progress. Retry with the same key.");
+    private static DomainFailure Expired() => new ConflictFailure(BillingErrorCodes.CheckoutExpired,
+        "The checkout has expired. Start a new checkout.");
+    private static DomainFailure AlreadyConfirmed() => new ConflictFailure(BillingErrorCodes.CheckoutConfirmed,
+        "Stripe has already confirmed this session. Check your subscription.");
 
     private static string ResolveSafeRedirectUrl(string? candidate, string allowedBaseUrl, string fallback)
     {

@@ -1,5 +1,10 @@
 namespace LangLab.Billing.Application;
 
+public static class CheckoutHeaders
+{
+    public const string IdempotencyKey = "Idempotency-Key";
+}
+
 public sealed record BillingStatusDto(
     string Provider,
     bool PaymentsEnabled);

@@ -17,6 +17,7 @@ public static class BillingProviders
 
 public static class BillingLimits
 {
+    public const int IdempotencyKeyMaxLength = 255;
     public const int ExternalIdMaxLength = 128;
     public const int WebhookEventTypeMaxLength = 100;
     public const int MaxCancellationAttempts = 8;
@@ -25,6 +26,11 @@ public static class BillingLimits
 
 public static class BillingErrorCodes
 {
+    public const string InvalidCheckoutKey = "billing.invalid_checkout_key";
+    public const string CheckoutKeyConflict = "billing.checkout_key_conflict";
+    public const string CheckoutInProgress = "billing.checkout_in_progress";
+    public const string CheckoutConfirmed = "billing.checkout_confirmed";
+    public const string CheckoutExpired = "billing.checkout_expired";
     public const string PaymentsDisabled = "BILLING_PAYMENTS_DISABLED";
     public const string CustomerNotLinked = "billing.customer_not_linked";
     public const string SubscriptionNotResumable = "SUBSCRIPTION_NOT_RESUMABLE";

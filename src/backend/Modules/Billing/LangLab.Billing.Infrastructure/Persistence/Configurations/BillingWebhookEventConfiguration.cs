@@ -11,7 +11,8 @@ internal sealed class BillingWebhookEventConfiguration : IEntityTypeConfiguratio
     private const int ProviderMaxLength = 32;
     private const int StatusMaxLength = 32;
     private const string TableName = "WebhookEvents";
-    private const string IndexFilter = "[Status] = N'PendingPlanSync' AND [PendingPlanSubscriptionId] IS NOT NULL";
+    private const string PlanSyncFilter = $"[Status] = N'{BillingWebhookEvent.PendingPlanSync}' AND [PendingPlanSubscriptionId] IS NOT NULL";
+    private const string ReconciliationFilter = $"[Status] = N'{BillingWebhookEvent.PendingReconciliation}' AND [RequiresReview] = 0";
 
     public void Configure(EntityTypeBuilder<BillingWebhookEvent> entity)
     {
@@ -21,9 +22,14 @@ internal sealed class BillingWebhookEventConfiguration : IEntityTypeConfiguratio
         entity.Property(x => x.ExternalEventId).HasMaxLength(BillingLimits.ExternalIdMaxLength).IsRequired();
         entity.Property(x => x.EventType).HasMaxLength(BillingLimits.WebhookEventTypeMaxLength).IsRequired();
         entity.Property(x => x.PayloadHash).HasMaxLength(DatabaseConfiguration.Sha256HexLength).IsRequired();
+        entity.Property(x => x.SignedObjectHash).HasMaxLength(DatabaseConfiguration.Sha256HexLength).IsUnicode(false);
+        entity.Property(x => x.ReconciliationAttempts).IsConcurrencyToken();
+        entity.Property(x => x.RequiresReview).IsConcurrencyToken();
+        entity.HasIndex(x => new { x.Provider, x.NextReconciliationAtUtc, x.Id })
+            .HasFilter(ReconciliationFilter);
         entity.Property(x => x.Status).HasMaxLength(StatusMaxLength).IsRequired().IsConcurrencyToken();
         entity.HasIndex(x => new { x.Provider, x.ExternalEventId }).IsUnique();
         entity.HasIndex(x => new { x.ProcessedAtUtc, x.Id })
-            .HasFilter(IndexFilter);
+            .HasFilter(PlanSyncFilter);
     }
 }

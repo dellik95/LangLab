@@ -2,10 +2,10 @@ using LangLab.Billing.Domain.Entities;
 
 namespace LangLab.Billing.Application;
 
-public interface ICheckoutStore : IBillingAccountReader
+public interface ICheckoutStore : IBillingAccountReader, ICheckoutLinkStore
 {
     Task AddCustomerAsync(BillingCustomer customer, CancellationToken cancellationToken = default);
-    Task AddSubscriptionAsync(Subscription subscription, CancellationToken cancellationToken = default);
-    Task AddWithdrawalConsentAsync(WithdrawalConsent consent, CancellationToken cancellationToken = default);
-    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+    Task<CheckoutIntent?> FindCheckoutAsync(Guid userId, string keyHash, CancellationToken ct);
+    void AddCheckout(CheckoutIntent intent);
+    Task<bool> TrySaveCheckoutAsync(CancellationToken ct);
 }

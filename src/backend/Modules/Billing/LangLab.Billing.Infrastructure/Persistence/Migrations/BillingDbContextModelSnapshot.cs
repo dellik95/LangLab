@@ -16,7 +16,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214140237_TrackRefundTotalsAndSubscriptionDeadlines";
+    public override string LastMigrationId => "20261214192454_PersistCheckoutIntentsAndWebhookRetries";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -209,6 +209,9 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
 
+                b.Property<DateTimeOffset?>("NextReconciliationAtUtc")
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<string>("PayloadHash")
                     .IsRequired()
                     .HasMaxLength(64)
@@ -225,6 +228,19 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
 
+                b.Property<int>("ReconciliationAttempts")
+                    .IsConcurrencyToken()
+                    .HasColumnType("int");
+
+                b.Property<bool>("RequiresReview")
+                    .IsConcurrencyToken()
+                    .HasColumnType("bit");
+
+                b.Property<string>("SignedObjectHash")
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
                 b.Property<string>("Status")
                     .IsConcurrencyToken()
                     .IsRequired()
@@ -239,7 +255,78 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("Provider", "ExternalEventId")
                     .IsUnique();
 
+                b.HasIndex("Provider", "NextReconciliationAtUtc", "Id")
+                    .HasFilter("[Status] = N'PendingReconciliation' AND [RequiresReview] = 0");
+
                 b.ToTable("WebhookEvents", "billing");
+            });
+
+        modelBuilder.Entity("LangLab.Billing.Domain.Entities.CheckoutIntent", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("AttemptUntilUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("CheckoutUrl")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("CountryCode")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("KeyHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
+                b.Property<string>("MaskedIp")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("RequestHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
+                b.Property<DateTimeOffset>("RetryUntilUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<bool>("ReverseChargeApplied")
+                    .HasColumnType("bit");
+
+                b.Property<int>("SubtotalCents")
+                    .HasColumnType("int");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("VatAmountCents")
+                    .HasColumnType("int");
+
+                b.Property<decimal>("VatRatePercent")
+                    .HasPrecision(5, 2)
+                    .HasColumnType("decimal(5,2)");
+
+                b.Property<Guid>("Version")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("RetryUntilUtc");
+
+                b.HasIndex("UserId", "KeyHash")
+                    .IsUnique();
+
+                b.ToTable("CheckoutIntents", "billing");
             });
 
         modelBuilder.Entity("LangLab.Billing.Domain.Entities.Invoice", b =>
@@ -368,6 +455,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("CheckoutSessionId")
+                    .IsConcurrencyToken()
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
 
@@ -575,6 +663,17 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("DeletionReceipts", "billing");
+            });
+
+        modelBuilder.Entity("LangLab.Billing.Domain.Entities.CheckoutIntent", b =>
+            {
+                b.HasOne("LangLab.Billing.Domain.Entities.Subscription", "Subscription")
+                    .WithOne()
+                    .HasForeignKey("LangLab.Billing.Domain.Entities.CheckoutIntent", "Id")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Subscription");
             });
 #pragma warning restore 612, 618
     }

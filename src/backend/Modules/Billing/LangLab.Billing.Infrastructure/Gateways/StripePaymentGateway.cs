@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Application.Webhooks;
 using LangLab.Billing.Domain.Constants;
 using System.Net.Http.Headers;
@@ -11,11 +12,16 @@ namespace LangLab.Billing.Infrastructure.Gateways;
 
 public sealed class StripePaymentGateway(
     IHttpClientFactory httpClientFactory,
-    IOptions<BillingOptions> options) : IPaymentGateway
+    IOptions<BillingOptions> options) : IPaymentGateway, IStripeEventSource
 {
     internal const string ClientName = "StripeApi";
+    private const string AnnualInterval = "year";
+    private const string MonthlyInterval = "month";
+    private const string CheckoutKeyPrefix = "langlab-checkout-";
     private const string SubscriptionPrefix = "sub_";
     private const string ApiRoot = "https://api.stripe.com/v1";
+    private const string EventsEndpoint = ApiRoot + "/events";
+    private const string EventPrefix = "evt_";
     private const string SubscriptionsEndpoint = ApiRoot + "/subscriptions";
     private const string CheckoutEndpoint = ApiRoot + "/checkout/sessions";
     private const string PortalEndpoint = ApiRoot + "/billing_portal/sessions";
@@ -31,6 +37,20 @@ public sealed class StripePaymentGateway(
         var client = httpClientFactory.CreateClient(ClientName);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(AuthorizationScheme, _stripe.SecretKey);
         return client;
+    }
+
+    public async Task<JsonElement?> RetrieveAsync(string eventId, CancellationToken ct)
+    {
+        if (!eventId.StartsWith(EventPrefix, StringComparison.Ordinal) ||
+            eventId.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '_')) return null;
+
+        using var client = CreateAuthorizedClient();
+        using var response = await client.GetAsync($"{EventsEndpoint}/{eventId}", ct);
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound) return null;
+        response.EnsureSuccessStatusCode();
+        await using var stream = await response.Content.ReadAsStreamAsync(ct);
+        using var payload = await JsonDocument.ParseAsync(stream, cancellationToken: ct);
+        return payload.RootElement.Clone();
     }
 
     public async Task<bool> ConfirmDeletionCancellationAsync(string subscriptionId, string customerId, CancellationToken ct)
@@ -67,13 +87,14 @@ public sealed class StripePaymentGateway(
         var form = new Dictionary<string, string>
         {
             ["mode"] = "subscription",
-            ["client_reference_id"] = request.UserId.ToString(),
+            [WebhookFields.ClientReferenceId] = request.UserId.ToString(),
+            [$"{WebhookFields.Metadata}[{WebhookFields.CheckoutIntentId}]"] = request.IntentId.ToString("N"),
             ["billing_address_collection"] = billingAddressCollection,
             ["locale"] = "auto",
             ["success_url"] = request.SuccessUrl,
             ["cancel_url"] = request.CancelUrl,
-            ["metadata[userId]"] = request.UserId.ToString(),
-            ["metadata[planCode]"] = request.PlanCode,
+            [$"{WebhookFields.Metadata}[{WebhookFields.UserId}]"] = request.UserId.ToString(),
+            [$"{WebhookFields.Metadata}[{WebhookFields.PlanCode}]"] = request.PlanCode,
             ["subscription_data[metadata][userId]"] = request.UserId.ToString(),
             ["subscription_data[metadata][planCode]"] = request.PlanCode
         };
@@ -138,15 +159,17 @@ public sealed class StripePaymentGateway(
         {
             form["line_items[0][price_data][currency]"] = request.Currency.ToLowerInvariant();
             form["line_items[0][price_data][product_data][name]"] = $"LangLab {request.PlanName}";
-            form["line_items[0][price_data][unit_amount]"] = request.TotalAmountCents.ToString();
-            form["line_items[0][price_data][recurring][interval]"] = request.BillingCycle == "annual" ? "year" : "month";
+            form["line_items[0][price_data][unit_amount]"] = request.TotalAmountCents.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            form["line_items[0][price_data][recurring][interval]"] = request.BillingCycle == BillingCycle.Annual ? AnnualInterval : MonthlyInterval;
             form["line_items[0][quantity]"] = "1";
         }
 
-        using var response = await client.PostAsync(
-            CheckoutEndpoint,
-            new FormUrlEncodedContent(form),
-            cancellationToken);
+        using var message = new HttpRequestMessage(HttpMethod.Post, CheckoutEndpoint)
+        {
+            Content = new FormUrlEncodedContent(form)
+        };
+        message.Headers.Add(CheckoutHeaders.IdempotencyKey, $"{CheckoutKeyPrefix}{request.IntentId:N}");
+        using var response = await client.SendAsync(message, cancellationToken);
 
         var body = await response.Content.ReadAsStringAsync(cancellationToken);
         EnsureStripeSuccess(response, body, "checkout session");
@@ -155,7 +178,11 @@ public sealed class StripePaymentGateway(
         var id = doc.RootElement.GetProperty(WebhookFields.Id).GetString()!;
         var url = doc.RootElement.GetProperty(SessionUrlField).GetString()!;
 
-        return new PaymentGatewayCheckoutResult(ProviderName, id, url);
+        var expiry = doc.RootElement.TryGetProperty(WebhookFields.ExpiresAt, out var expires)
+            && expires.ValueKind == JsonValueKind.Number && expires.TryGetInt64(out var seconds)
+            && seconds > 0 && seconds <= DateTimeOffset.MaxValue.ToUnixTimeSeconds()
+            ? DateTimeOffset.FromUnixTimeSeconds(seconds) : (DateTimeOffset?)null;
+        return new PaymentGatewayCheckoutResult(ProviderName, id, url, expiry);
     }
 
     public async Task<string> CreateCustomerPortalUrlAsync(

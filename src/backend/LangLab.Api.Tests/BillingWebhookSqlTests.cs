@@ -102,18 +102,19 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
 
         var receipt = BillingWebhookEvent.Create(StripeFixture.Provider, "evt_pending", "invoice.paid", new string('a', 64), clock.UtcNow);
         receipt.AwaitPlanSync(original.Id);
-        db.WebhookEvents.Add(receipt);
-        await db.SaveChangesAsync();
+        // Exercise the historical schema without referencing newer retry columns.
+        await InsertHistoricalReceiptAsync(db, receipt);
         var unsafeRollback = await Assert.ThrowsAsync<SqlException>(() => migrator.MigrateAsync(previous));
         Assert.Equal(51002, unsafeRollback.Number);
-        receipt.MarkProcessed(clock.UtcNow);
-        await db.SaveChangesAsync();
+        await db.WebhookEvents.Where(e => e.Id == receipt.Id).ExecuteUpdateAsync(setters => setters
+            .SetProperty(e => e.Status, BillingWebhookEvent.Processed)
+            .SetProperty(e => e.PendingPlanSubscriptionId, (Guid?)null));
         await migrator.MigrateAsync(previous);
         await migrator.MigrateAsync(upgrade);
 
         db.ChangeTracker.Clear();
         Assert.Equal(original.Id, await db.Subscriptions.Select(s => s.Id).SingleAsync());
-        Assert.Equal("Processed", (await db.WebhookEvents.SingleAsync()).Status);
+        Assert.Equal(BillingWebhookEvent.Processed, await db.WebhookEvents.Select(e => e.Status).SingleAsync());
     }
 
     [Theory]
@@ -187,6 +188,14 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
         Assert.Equal(1, (await verify.PlanStates.SingleAsync(s => s.UserId == user)).Revision);
         Assert.False(await verify.OutboxMessages.AnyAsync(m => m.DedupeKey == $"billing.plan-changed.v1:{user:N}:2"));
     }
+
+    private static Task InsertHistoricalReceiptAsync(BillingDbContext db, BillingWebhookEvent receipt) =>
+        db.Database.ExecuteSqlAsync($"""
+            INSERT INTO [billing].[WebhookEvents]
+                (Id, Provider, ExternalEventId, EventType, PayloadHash, Status, PendingPlanSubscriptionId, ProcessedAtUtc)
+            VALUES ({receipt.Id}, {receipt.Provider}, {receipt.ExternalEventId}, {receipt.EventType},
+                {receipt.PayloadHash}, {receipt.Status}, {receipt.PendingPlanSubscriptionId}, {receipt.ProcessedAtUtc})
+            """);
 
     private async Task SeedCheckoutAsync(Guid user, string key)
     {

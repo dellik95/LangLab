@@ -32,6 +32,12 @@ public static class WebhookFields
     internal const string Data = "data";
     internal const string Object = "object";
     internal const string Type = "type";
+    public const string PlanCode = "planCode";
+    public const string UserId = "userId";
+    public const string Metadata = "metadata";
+    public const string CheckoutIntentId = "checkoutIntentId";
+    public const string ClientReferenceId = "client_reference_id";
+    public const string ExpiresAt = "expires_at";
     internal const string PaymentStatus = "payment_status";
     internal const string AmountTotal = "amount_total";
     internal const string PaymentIntent = "payment_intent";

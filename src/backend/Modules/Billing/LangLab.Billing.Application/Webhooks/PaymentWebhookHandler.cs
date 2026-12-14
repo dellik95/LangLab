@@ -48,12 +48,13 @@ public sealed class PaymentWebhookHandler(
                 return (DomainFailure)ValidationFailure.ForField(WebhookFields.Payload, "Webhook must include valid 'id' and 'type'.");
             }
 
+            var data = root.Child(WebhookFields.Data).Child(WebhookFields.Object);
             provider = paymentGateway.ProviderName;
             var hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(rawPayload)));
             var receipt = await repository.FindWebhookEventAsync(provider, eventId, cancellationToken);
             if (receipt is null)
             {
-                receipt = BillingWebhookEvent.Create(provider, eventId, eventType, hash, clock.UtcNow);
+                receipt = BillingWebhookEvent.Create(provider, eventId, eventType, hash, clock.UtcNow, WebhookFingerprint.ForObject(data));
                 await repository.AddWebhookEventAsync(receipt, cancellationToken);
             }
             else if (receipt.ExternalEventId != eventId || receipt.EventType != eventType || receipt.PayloadHash != hash)
@@ -67,9 +68,9 @@ public sealed class PaymentWebhookHandler(
 
             if (receipt.Status == BillingWebhookEvent.PendingReconciliation)
             {
-                var data = root.TryGetProperty(WebhookFields.Data, out var envelope) ? envelope.Child(WebhookFields.Object) : root;
                 var processor = new PaymentWebhookProcessor(repository, settlement, clock.UtcNow);
                 await processor.ApplyAsync(receipt, data, cancellationToken);
+                if (data.ValueKind != JsonValueKind.Object) receipt.FlagForReview();
 
                 // Use the receipt ID as the durable message ID, including on redelivery.
                 if (!await settlement.CommitAsync(receipt.PendingPlanSubscriptionId, receipt.Id, cancellationToken))

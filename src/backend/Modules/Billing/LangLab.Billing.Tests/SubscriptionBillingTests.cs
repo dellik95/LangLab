@@ -88,7 +88,7 @@ public sealed class SubscriptionBillingTests
         var blocked = await createCheckoutSessionCommand.HandleAsync(
             userId, "student@langlab.local", "Olena",
             new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: false),
-            "127.0.0.0", "http://localhost:4200");
+            "127.0.0.0", "http://localhost:4200", "request-student");
         var failure = Assert.IsType<DomainFailure>(blocked.Value);
         var validation = Assert.IsType<ValidationFailure>(failure.Value);
         Assert.Equal(BillingErrorCodes.WithdrawalConsentRequired, validation.Code);
@@ -98,7 +98,7 @@ public sealed class SubscriptionBillingTests
             (await createCheckoutSessionCommand.HandleAsync(
                 userId, "student@langlab.local", "Olena",
                 new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: true),
-                "127.0.0.0", "http://localhost:4200")).Value);
+                "127.0.0.0", "http://localhost:4200", "request-student")).Value);
         Assert.Equal(BillingProviders.Stripe, checkout.Provider);
         Assert.Equal(19m, checkout.VatBreakdown.VatRatePercent);
 
@@ -188,7 +188,7 @@ public sealed class SubscriptionBillingTests
         var checkoutOutcome = await createCheckoutSessionCommand.HandleAsync(
             userId, "u@x.com", "User",
             new CreateCheckoutRequest("premium", "monthly", "DE", null, WithdrawalWaiverAccepted: true),
-            "127.0.0.0", "http://localhost:4200");
+            "127.0.0.0", "http://localhost:4200", "request-student");
         Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(checkoutOutcome.Value).Value);
 
         Assert.Empty(planSync.Plans);
