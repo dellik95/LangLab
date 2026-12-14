@@ -85,8 +85,9 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
             anonymized++;
         }
 
-        dbContext.Add(new DeletionReceipt(requestId, 0, anonymized));
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return new UserDeletionResult(ModuleName, 0, anonymized);
+        var updated = new DeletionReceipt(requestId, 0, anonymized);
+        dbContext.Add(updated);
+        var saved = await dbContext.SaveDeletionAsync(updated, cancellationToken);
+        return new UserDeletionResult(ModuleName, saved.RecordsDeleted, saved.RecordsAnonymized);
     }
 }

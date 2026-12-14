@@ -1,3 +1,5 @@
+using LangLab.Content.Domain.Teams;
+using LangLab.Content.Infrastructure.Teams;
 using LangLab.Ai.Application.Retrieval;
 using LangLab.Content.Infrastructure.Catalog;
 using LangLab.Billing.Infrastructure.Persistence;
@@ -258,6 +260,40 @@ public sealed class MigrationsIntegrationTests : IAsyncLifetime
         Assert.Equal("free", reader.GetString(reader.GetOrdinal("BillingPlan")));
         Assert.False(await reader.ReadAsync());
         while (await reader.NextResultAsync()) Assert.False(await reader.ReadAsync());
+    }
+
+    [Fact]
+    public async Task Competing_invites_cannot_consume_the_same_last_seat()
+    {
+        var options = new DbContextOptionsBuilder<ContentDbContext>()
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;
+        await using var db = new ContentDbContext(options);
+        await db.Database.MigrateAsync();
+        var now = DateTimeOffset.UtcNow;
+        var owner = Guid.NewGuid();
+        var team = Team.Create(owner, "Test", "es", 2, null, now);
+        db.Teams.Add(team);
+        db.TeamMembers.Add(TeamMember.Create(team.Id, owner, "Owner", "owner@example.org", TeamRoles.Owner, now));
+        var invites = new[] { "one", "two" }.Select(name =>
+            TeamInvitation.Create(team.Id, $"{name}@example.org", name, owner, now, TimeSpan.FromDays(1))).ToArray();
+        db.TeamInvitations.AddRange(invites);
+        await db.SaveChangesAsync();
+
+        await using var left = new ContentDbContext(options);
+        await using var right = new ContentDbContext(options);
+        var first = new EfTeamRepository(left);
+        var second = new EfTeamRepository(right);
+        var a = await first.FindTeamAsync(team.Id, default);
+        var b = await second.FindTeamAsync(team.Id, default);
+        var inviteA = await left.TeamInvitations.SingleAsync(i => i.Id == invites[0].Id);
+        var inviteB = await right.TeamInvitations.SingleAsync(i => i.Id == invites[1].Id);
+        var outcomes = await Task.WhenAll(
+            first.TryAcceptInvitationAtomicallyAsync(inviteA, a!, Guid.NewGuid(), "One", inviteA.Email, now, default),
+            second.TryAcceptInvitationAtomicallyAsync(inviteB, b!, Guid.NewGuid(), "Two", inviteB.Email, now, default));
+        Assert.Single(outcomes, accepted => accepted);
+        Assert.Equal(team.SeatLimit, await db.TeamMembers.CountAsync(m => m.RemovedAtUtc == null));
+        Assert.Equal(1, await db.TeamInvitations.CountAsync(i => i.AcceptedAtUtc != null));
     }
 
     private static async Task VerifyConcurrentProgressAsync(

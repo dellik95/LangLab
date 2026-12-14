@@ -19,7 +19,6 @@ public sealed class VectorStoreKnowledgeIndex(
 {
     private const int UpsertBatchSize = 32;
 
-    private readonly SemaphoreSlim _initLock = new(1, 1);
     private volatile bool _collectionEnsured;
 
     private readonly VectorStoreCollection<string, KnowledgeVectorRecord> _collection =
@@ -169,19 +168,9 @@ public sealed class VectorStoreKnowledgeIndex(
             return;
         }
 
-        await _initLock.WaitAsync(ct);
-        try
-        {
-            if (!_collectionEnsured)
-            {
-                await _collection.EnsureCollectionExistsAsync(ct);
-                _collectionEnsured = true;
-            }
-        }
-        finally
-        {
-            _initLock.Release();
-        }
+        // The store's create-if-absent operation is idempotent on every replica.
+        await _collection.EnsureCollectionExistsAsync(ct);
+        _collectionEnsured = true;
     }
 
     private static KnowledgeVectorRecord MapRecord(KnowledgeChunk document) => new()

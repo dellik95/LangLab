@@ -1,4 +1,5 @@
-using System.Data;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.Data.SqlClient;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Teams;
 using LangLab.Content.Domain.Teams;
@@ -41,7 +42,7 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
         var roleMap = myMemberships.ToDictionary(m => m.TeamId, m => m.Role);
 
         return teams
-            .Select(t => (t, roleMap.GetValueOrDefault(t.Id, "Member"), counts.GetValueOrDefault(t.Id, 0)))
+            .Select(t => (t, roleMap.GetValueOrDefault(t.Id, TeamRoles.Member), counts.GetValueOrDefault(t.Id, 0)))
             .ToList();
     }
 
@@ -215,46 +216,33 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
         DateTimeOffset nowUtc,
         CancellationToken ct)
     {
-        await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+        if (invitation.TeamId != team.Id || !invitation.IsUsableAt(nowUtc)) return false;
+        var activeCount = await CountActiveMembersAsync(team.Id, ct);
+        if (activeCount >= team.SeatLimit) return false;
+
+        var existing = await db.TeamMembers
+            .Where(m => m.TeamId == team.Id && m.UserId == userId)
+            .OrderByDescending(m => m.JoinedAtUtc)
+            .FirstOrDefaultAsync(ct);
+        if (existing is { IsActive: true }) return false;
+        if (existing is null)
+            db.TeamMembers.Add(TeamMember.Create(team.Id, userId, displayName, email, TeamRoles.Member, nowUtc));
+        else
+            existing.Reactivate(displayName, email, TeamRoles.Member, nowUtc);
+
+        invitation.MarkAccepted(nowUtc);
+        // Include the capacity row in the same commit, even if its limit is unchanged.
+        // SQL Server advances RowVersion, so two snapshots cannot both spend the final seat.
+        db.Entry(team).Property(t => t.SeatLimit).IsModified = true;
         try
         {
-            var freshInvite = await db.TeamInvitations.FirstOrDefaultAsync(i => i.Id == invitation.Id, ct);
-            if (freshInvite is null || !freshInvite.IsUsableAt(nowUtc))
-            {
-                await tx.RollbackAsync(ct);
-                return false;
-            }
-
-            var activeCount = await db.TeamMembers.CountAsync(m => m.TeamId == team.Id && m.RemovedAtUtc == null, ct);
-            if (activeCount >= team.SeatLimit)
-            {
-                await tx.RollbackAsync(ct);
-                return false;
-            }
-
-            var existingMember = await db.TeamMembers.FirstOrDefaultAsync(m => m.TeamId == team.Id && m.UserId == userId, ct);
-            if (existingMember is null)
-            {
-                await db.TeamMembers.AddAsync(TeamMember.Create(team.Id, userId, displayName, email, "Member", nowUtc), ct);
-            }
-            else if (!existingMember.IsActive)
-            {
-                existingMember.Reactivate(displayName, email, "Member", nowUtc);
-            }
-            else
-            {
-                await tx.RollbackAsync(ct);
-                return false;
-            }
-
-            freshInvite.MarkAccepted(nowUtc);
             await db.SaveChangesAsync(ct);
-            await tx.CommitAsync(ct);
             return true;
         }
-        catch (DbUpdateConcurrencyException)
+        catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
+            ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
         {
-            await tx.RollbackAsync(ct);
+            db.ChangeTracker.Clear();
             return false;
         }
     }
