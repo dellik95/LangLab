@@ -1,6 +1,8 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { normalizeHttpError } from '../../core/api/api-error.model';
+import { CHECKOUT_ERRORS, CheckoutAttempt } from '../../core/billing/checkout-attempt';
 import { BillingApiService, BillingPlanDto } from '../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PLAN_CODES, SessionStore } from '../../core/session/session.store';
@@ -24,6 +26,7 @@ interface ComparisonRow {
 export class PricingPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly checkout = new CheckoutAttempt();
   private readonly billingApi = inject(BillingApiService);
   protected readonly sessionStore = inject(SessionStore);
 
@@ -161,27 +164,37 @@ export class PricingPage implements OnInit {
     if (!this.paymentsEnabled() || this.checkingOutPlan() !== null) {
       return;
     }
-    if (!this.sessionStore.isAuthenticated()) {
+    const user = this.sessionStore.user();
+    if (!user || !this.sessionStore.isAuthenticated()) {
       void this.router.navigate(['/auth/login'], { queryParams: { returnUrl: '/pricing' } });
       return;
     }
 
+    const cycle = this.billingCycle();
+    const attempt = this.checkout.begin(user.id, plan, cycle);
     this.checkingOutPlan.set(plan);
     this.checkoutError.set(null);
     try {
       const res = await firstValueFrom(
         this.billingApi.createCheckout({
           planCode: plan,
-          billingCycle: this.billingCycle(),
+          billingCycle: cycle,
           withdrawalWaiverAccepted: true,
-        }),
+        }, attempt.key),
       );
 
       this.redirectToCheckout(res.checkoutUrl);
+      attempt.finish();
     } catch (err: unknown) {
-      const httpErr = err as { detail?: string; error?: { detail?: string }; message?: string };
-      this.checkoutError.set(httpErr?.detail ?? httpErr?.error?.detail ?? httpErr?.message ?? 'Checkout failed.');
+      const { code, detail, title } = normalizeHttpError(err);
       this.checkingOutPlan.set(null);
+      if (code === CHECKOUT_ERRORS.confirmed) {
+        attempt.finish();
+        await this.router.navigate(['/app/profile'], { queryParams: { tab: 'billing' } });
+        return;
+      }
+      if (code === CHECKOUT_ERRORS.expired || code === CHECKOUT_ERRORS.conflict) attempt.finish();
+      this.checkoutError.set(detail || title);
     }
   }
 

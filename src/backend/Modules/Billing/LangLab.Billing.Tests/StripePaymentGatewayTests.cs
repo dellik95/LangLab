@@ -74,8 +74,8 @@ public sealed class StripePaymentGatewayTests
             }));
 
         var res = await gatewayDefault.CreateCheckoutSessionAsync(new PaymentGatewayCheckoutRequest(
-            Guid.NewGuid(), "student@langlab.local", "Student Name", "pro", "Pro Monthly",
-            "monthly", 999, "EUR", "ES",
+            Guid.CreateVersion7(), Guid.NewGuid(), "student@langlab.local", "Student Name", "pro", "Pro Monthly",
+            BillingCycle.Monthly, 999, "EUR", "ES",
             "http://localhost:5080/billing/success", "http://localhost:5080/billing/cancel", null));
 
         Assert.Equal("stripe", res.Provider);
@@ -94,8 +94,8 @@ public sealed class StripePaymentGatewayTests
             }));
 
         await gatewayWithTax.CreateCheckoutSessionAsync(new PaymentGatewayCheckoutRequest(
-            Guid.NewGuid(), "student@langlab.local", "Student Name", "pro", "Pro Monthly",
-            "monthly", 999, "EUR", "ES",
+            Guid.CreateVersion7(), Guid.NewGuid(), "student@langlab.local", "Student Name", "pro", "Pro Monthly",
+            BillingCycle.Monthly, 999, "EUR", "ES",
             "http://localhost:5080/billing/success", "http://localhost:5080/billing/cancel", "price_123"));
 
         Assert.Contains("automatic_tax%5Benabled%5D=true", handler.LastBody ?? string.Empty);
@@ -118,8 +118,8 @@ public sealed class StripePaymentGatewayTests
 
         var ex = await Assert.ThrowsAsync<InvalidOperationException>(() =>
             gateway.CreateCheckoutSessionAsync(new PaymentGatewayCheckoutRequest(
-                Guid.NewGuid(), "student@langlab.local", "Student Name", "pro", "Pro Monthly",
-                "monthly", 999, "EUR", "ES", "http://localhost/ok", "http://localhost/cancel", null)));
+                Guid.CreateVersion7(), Guid.NewGuid(), "student@langlab.local", "Student Name", "pro", "Pro Monthly",
+                BillingCycle.Monthly, 999, "EUR", "ES", "http://localhost/ok", "http://localhost/cancel", null)));
 
         Assert.Contains("HTTP 400", ex.Message);
         Assert.Contains("Stripe Tax has not been activated.", ex.Message);
@@ -176,6 +176,9 @@ public sealed class StripePaymentGatewayTests
         services.AddBillingModule(config);
         var registration = Assert.Single(services, d => d.ServiceType == typeof(IPaymentGateway));
         Assert.Equal(expectedGateway, registration.ImplementationType);
+        var stripeEnabled = expectedGateway == typeof(StripePaymentGateway);
+        Assert.Equal(stripeEnabled, services.Any(s => s.ServiceType == typeof(IStripeEventSource)));
+        Assert.Equal(stripeEnabled, services.Any(s => s.ImplementationType == typeof(WebhookReconciliationWorker)));
     }
 
     [Fact]
@@ -195,8 +198,8 @@ public sealed class StripePaymentGatewayTests
         var userId = Guid.NewGuid();
         await repo.AddCustomerAsync(BillingCustomer.Create(userId, "stripe", BillingCustomer.PendingReference(userId), "ES", null, "Maria", "maria@langlab.local", now));
         var pendingSub = Subscription.CreatePending(userId, "premium", BillingCycle.Monthly, "stripe", "cs_test_life_1", now);
-        await repo.AddSubscriptionAsync(pendingSub);
-        await repo.SaveChangesAsync();
+        db.Subscriptions.Add(pendingSub);
+        await db.SaveChangesAsync();
 
         var gateway = new StripePaymentGateway(
             new SingleClientFactory(new CapturingHttpHandler("{}")),
@@ -277,8 +280,8 @@ public sealed class StripePaymentGatewayTests
             }));
 
         await defaultGateway.CreateCheckoutSessionAsync(new PaymentGatewayCheckoutRequest(
-            Guid.NewGuid(), "buyer@langlab.local", "Buyer", "premium", "Premium",
-            "monthly", 999, "EUR", "UA", "http://localhost:5080/pricing/success", "http://localhost:5080/pricing/cancel", null));
+            Guid.CreateVersion7(), Guid.NewGuid(), "buyer@langlab.local", "Buyer", "premium", "Premium",
+            BillingCycle.Monthly, 999, "EUR", "UA", "http://localhost:5080/pricing/success", "http://localhost:5080/pricing/cancel", null));
 
         var defaultBody = handler.LastBody ?? string.Empty;
         Assert.DoesNotContain("payment_method_types", defaultBody);
@@ -309,8 +312,8 @@ public sealed class StripePaymentGatewayTests
             }));
 
         await customGateway.CreateCheckoutSessionAsync(new PaymentGatewayCheckoutRequest(
-            Guid.NewGuid(), "buyer@langlab.local", "Buyer", "premium", "Premium",
-            "monthly", 999, "EUR", "ES", "http://localhost:5080/pricing/success", "http://localhost:5080/pricing/cancel",
+            Guid.CreateVersion7(), Guid.NewGuid(), "buyer@langlab.local", "Buyer", "premium", "Premium",
+            BillingCycle.Monthly, 999, "EUR", "ES", "http://localhost:5080/pricing/success", "http://localhost:5080/pricing/cancel",
             null, ExistingExternalCustomerId: "cus_real_existing"));
 
         var customBody = handler.LastBody ?? string.Empty;

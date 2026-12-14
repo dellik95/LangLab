@@ -1,14 +1,15 @@
-using LangLab.Billing.Domain.Entities;
+using LangLab.Billing.Domain.Enums;
 
 namespace LangLab.Billing.Application;
 
 public sealed record PaymentGatewayCheckoutRequest(
+    Guid IntentId,
     Guid UserId,
     string UserEmail,
     string CustomerName,
     string PlanCode,
     string PlanName,
-    string BillingCycle,
+    BillingCycle BillingCycle,
     int TotalAmountCents,
     string Currency,
     string CountryCode,
@@ -19,4 +20,5 @@ public sealed record PaymentGatewayCheckoutRequest(
 public sealed record PaymentGatewayCheckoutResult(
     string Provider,
     string SessionId,
-    string CheckoutUrl);
+    string CheckoutUrl,
+    DateTimeOffset? ExpiresAtUtc = null);

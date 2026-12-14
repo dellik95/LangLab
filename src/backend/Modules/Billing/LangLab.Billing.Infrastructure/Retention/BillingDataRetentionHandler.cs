@@ -8,6 +8,10 @@ namespace LangLab.Billing.Infrastructure.Retention;
 
 public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : IDataRetentionHandler
 {
+    private const int MinBatchSize = 50;
+    private const int MaxBatchSize = 2000;
+    private const int ProcessedWebhookRetentionDays = 180;
+
     public string ModuleName => "Billing";
 
     public async Task<DataPurgeResult> PurgeExpiredDataAsync(
@@ -16,20 +20,27 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
         CancellationToken cancellationToken = default)
     {
         // Retain tax invoices for 10 years per EU VAT law; purge old webhook event logs > 180 days
-        var webhookCutoff = nowUtc.AddDays(-180);
+        var webhookCutoff = nowUtc.AddDays(-ProcessedWebhookRetentionDays);
+        var batchSize = Math.Clamp(policy.BatchSize, MinBatchSize, MaxBatchSize);
         var oldEvents = await dbContext.WebhookEvents
             .Where(w => w.Status == BillingWebhookEvent.Processed && w.ProcessedAtUtc < webhookCutoff)
             .OrderBy(w => w.ProcessedAtUtc)
-            .Take(Math.Clamp(policy.BatchSize, 50, 2000))
+            .Take(batchSize)
             .ToListAsync(cancellationToken);
 
-        if (oldEvents.Count > 0)
+        var expiredIntents = await dbContext.CheckoutIntents
+            .Where(x => x.RetryUntilUtc <= nowUtc && (x.CheckoutUrl != null || x.MaskedIp != null))
+            .OrderBy(x => x.RetryUntilUtc)
+            .Take(batchSize).ToListAsync(cancellationToken);
+        foreach (var intent in expiredIntents) intent.ForgetTransientData();
+
+        if (oldEvents.Count > 0 || expiredIntents.Count > 0)
         {
             dbContext.WebhookEvents.RemoveRange(oldEvents);
             await dbContext.SaveChangesAsync(cancellationToken);
         }
 
-        return new DataPurgeResult(ModuleName, oldEvents.Count, 0);
+        return new DataPurgeResult(ModuleName, oldEvents.Count, expiredIntents.Count);
     }
 
     public async Task<UserDataExportSection> ExportUserDataAsync(Guid userId, CancellationToken cancellationToken = default)
@@ -64,6 +75,15 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
         if (customer is not null && !customer.IsAnonymized)
         {
             customer.AnonymizePii(nowUtc);
+            anonymized++;
+        }
+
+        var intents = await dbContext.CheckoutIntents
+            .Where(x => x.UserId == userId && (x.CheckoutUrl != null || x.MaskedIp != null))
+            .ToListAsync(cancellationToken);
+        foreach (var intent in intents)
+        {
+            intent.ForgetTransientData();
             anonymized++;
         }
 

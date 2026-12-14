@@ -13,7 +13,7 @@ internal sealed class StripeFixture : IHttpClientFactory
     internal const string Provider = BillingProviders.Stripe;
     private const string SigningKey = "whsec_local_fixture_only";
 
-    public static StripePaymentGateway Gateway() => new(new StripeFixture(),
+    public static StripePaymentGateway Gateway(IHttpClientFactory? factory = null) => new(factory ?? new StripeFixture(),
         Options.Create(new BillingOptions
         {
             Stripe = new StripeGatewayOptions { SecretKey = "sk_test_offline", WebhookSecret = SigningKey }

@@ -37,7 +37,7 @@ internal sealed class SubscriptionConfiguration : IEntityTypeConfiguration<Subsc
         entity.HasIndex(x => x.NextCancellationAttemptUtc);
         entity.HasIndex(x => new { x.Status, x.GracePeriodEndUtc });
         entity.Property(x => x.CancelAtPeriodEnd).IsConcurrencyToken();
-        entity.Property(x => x.CheckoutSessionId).HasMaxLength(BillingLimits.ExternalIdMaxLength);
+        entity.Property(x => x.CheckoutSessionId).HasMaxLength(BillingLimits.ExternalIdMaxLength).IsConcurrencyToken();
         entity.HasIndex(x => new { x.UserId, x.CreatedAtUtc });
         entity.HasIndex(x => new { x.Provider, x.CheckoutSessionId }).IsUnique();
         entity.HasIndex(x => new { x.Provider, x.ExternalSubscriptionId }).IsUnique();

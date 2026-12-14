@@ -32,7 +32,7 @@ public sealed class Subscription : Entity<Guid>
         string planCode,
         BillingCycle cycle,
         string provider,
-        string checkoutSessionId,
+        string? checkoutSessionId,
         DateTimeOffset nowUtc) => new()
     {
         Id = Guid.CreateVersion7(),
@@ -49,6 +49,13 @@ public sealed class Subscription : Entity<Guid>
         CreatedAtUtc = nowUtc,
         UpdatedAtUtc = nowUtc
     };
+
+    internal void BindCheckoutSession(string sessionId)
+    {
+        if (Status != SubscriptionStatus.Incomplete || CheckoutSessionId is not null)
+            throw new InvalidOperationException("Only a new subscription can be bound to a checkout.");
+        CheckoutSessionId = sessionId;
+    }
 
     public void Activate(string externalSubscriptionId, DateTimeOffset periodStartUtc, DateTimeOffset periodEndUtc, DateTimeOffset nowUtc)
     {

@@ -50,8 +50,16 @@ FROM Originals i LEFT JOIN Credits c ON i.Id = c.RelatedInvoiceId
 WHERE NULLIF(TRIM(i.ExternalPaymentId),'') IS NULL OR i.LinkCount <> 1
    OR COALESCE(c.Credited,0) <> i.RefundedCents OR i.RefundedCents > i.TotalCents;
 
-SELECT Id, EventType, Status, PendingPlanSubscriptionId
-FROM [billing].[WebhookEvents] WHERE Status <> 'Processed';
+SELECT Id, EventType, Status, PendingPlanSubscriptionId, ReconciliationAttempts,
+       NextReconciliationAtUtc, RequiresReview
+FROM [billing].[WebhookEvents] WHERE Status <> 'Processed'
+ORDER BY RequiresReview DESC, NextReconciliationAtUtc, Id;
+
+-- A lost response can leave the intent unbound. Verify in Stripe before starting another checkout.
+SELECT i.Id, i.CreatedAtUtc, i.RetryUntilUtc, i.AttemptUntilUtc
+FROM [billing].[CheckoutIntents] i
+JOIN [billing].[Subscriptions] s ON s.Id = i.Id
+WHERE s.CheckoutSessionId IS NULL AND (i.AttemptUntilUtc IS NULL OR i.AttemptUntilUtc <= SYSUTCDATETIME());
 
 -- A discrepancy is not proof of missing rewards. Check retention and the rule version first.
 WITH Xp AS (

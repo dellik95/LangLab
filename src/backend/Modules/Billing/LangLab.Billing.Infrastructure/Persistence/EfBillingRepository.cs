@@ -103,11 +103,16 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
     public Task<Subscription?> FindSubscriptionByIdAsync(Guid subscriptionId, CancellationToken cancellationToken = default) =>
         dbContext.Subscriptions.FirstOrDefaultAsync(s => s.Id == subscriptionId, cancellationToken);
 
-    public Task AddSubscriptionAsync(Subscription subscription, CancellationToken cancellationToken = default)
-    {
-        dbContext.Subscriptions.Add(subscription);
-        return Task.CompletedTask;
-    }
+    public Task<CheckoutIntent?> FindCheckoutByIdAsync(Guid intentId, CancellationToken ct) =>
+        dbContext.CheckoutIntents.Include(x => x.Subscription).SingleOrDefaultAsync(x => x.Id == intentId, ct);
+
+    public Task<CheckoutIntent?> FindCheckoutAsync(Guid userId, string keyHash, CancellationToken ct) =>
+        dbContext.CheckoutIntents.Include(x => x.Subscription)
+            .SingleOrDefaultAsync(x => x.UserId == userId && x.KeyHash == keyHash, ct);
+
+    public void AddCheckout(CheckoutIntent intent) => dbContext.CheckoutIntents.Add(intent);
+
+    public Task<bool> TrySaveCheckoutAsync(CancellationToken ct) => TrySaveSettlementAsync(ct);
 
     public Task AddWithdrawalConsentAsync(WithdrawalConsent consent, CancellationToken cancellationToken = default)
     {
@@ -182,7 +187,7 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
             // A competing delivery changed the invoice, subscription or receipt we read.
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number)
-            && ex.Entries.Any(e => e.Entity is BillingWebhookEvent or Subscription or BillingPlanState
+            && ex.Entries.Any(e => e.Entity is BillingWebhookEvent or Subscription or BillingPlanState or CheckoutIntent or BillingCustomer
                 or LangLab.BuildingBlocks.Infrastructure.Outbox.OutboxMessage))
         {
             // A concurrent insert won a unique provider key. Re-read its committed result.
@@ -223,7 +228,4 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
             .Where(i => i.Kind == InvoiceKind.Invoice && i.Status == InvoiceStatus.Paid)
             .Select(i => (long)i.TotalCents)
             .SumAsync(cancellationToken);
-
-    public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
-        dbContext.SaveChangesAsync(cancellationToken);
 }

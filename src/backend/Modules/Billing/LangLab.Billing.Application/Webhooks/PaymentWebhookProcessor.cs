@@ -40,10 +40,11 @@ internal sealed class PaymentWebhookProcessor(
     {
         var sessionId = data.Text(WebhookFields.Id);
         var externalId = data.Reference(WebhookFields.Subscription);
-        if (string.IsNullOrWhiteSpace(sessionId) || string.IsNullOrWhiteSpace(externalId)
+        if (string.IsNullOrWhiteSpace(sessionId) || sessionId.Length > BillingLimits.ExternalIdMaxLength || sessionId != sessionId.Trim()
+            || string.IsNullOrWhiteSpace(externalId)
             || externalId.Length > BillingLimits.ExternalIdMaxLength || externalId != externalId.Trim()) return;
 
-        var sub = await repository.FindSubscriptionByCheckoutSessionIdAsync(receipt.Provider, sessionId, ct);
+        var (sub, unbound) = await ResolveCheckoutAsync(receipt.Provider, sessionId, data, ct);
         if (sub is null) return;
 
         if (sub.Status == SubscriptionStatus.Active && sub.ExternalSubscriptionId == externalId)
@@ -59,6 +60,7 @@ internal sealed class PaymentWebhookProcessor(
         if (status == CheckoutPaymentStates.Unpaid && receipt.EventType == WebhookEventTypes.CheckoutSessionCompleted)
         {
             // A delayed payment will have a separate, signed success event.
+            await BindSessionAsync(unbound, sessionId, ct);
             receipt.MarkProcessed(now);
             return;
         }
@@ -70,6 +72,7 @@ internal sealed class PaymentWebhookProcessor(
             || !(status == CheckoutPaymentStates.Paid || status == CheckoutPaymentStates.NoPaymentRequired && totalCents == 0))
             return;
 
+        await BindSessionAsync(unbound, sessionId, ct);
         var details = data.Child(WebhookFields.CustomerDetails);
         if (!await settlement.TryStageActivationAsync(sub, externalId, paymentRef, totalCents, ct,
             externalCustomerId: data.Reference(WebhookFields.Customer),
@@ -78,6 +81,39 @@ internal sealed class PaymentWebhookProcessor(
             customerName: details.Text(WebhookFields.Name),
             customerEmail: details.Text(WebhookFields.Email))) return;
         receipt.AwaitPlanSync(sub.Id);
+    }
+
+    private async Task<(Subscription? Subscription, CheckoutIntent? Unbound)> ResolveCheckoutAsync(string provider, string sessionId, JsonElement data, CancellationToken ct)
+    {
+        var metadata = data.Child(WebhookFields.Metadata);
+        var rawIntent = metadata.Child(WebhookFields.CheckoutIntentId);
+        if (rawIntent.ValueKind == JsonValueKind.Undefined)
+            return (await repository.FindSubscriptionByCheckoutSessionIdAsync(provider, sessionId, ct), null);
+
+        // Only a signed session carrying all of our references can finish an interrupted POST.
+        if (!Guid.TryParseExact(metadata.Text(WebhookFields.CheckoutIntentId), "N", out var intentId)
+            || !Guid.TryParse(data.Text(WebhookFields.ClientReferenceId), out var userId)
+            || !Guid.TryParse(metadata.Text(WebhookFields.UserId), out var owner) || owner != userId) return default;
+        var intent = await repository.FindCheckoutByIdAsync(intentId, ct);
+        if (intent is null || intent.UserId != userId || intent.Subscription.UserId != userId
+            || intent.Subscription.Provider != provider || intent.Subscription.PlanCode != metadata.Text(WebhookFields.PlanCode))
+            return default;
+
+        var sub = intent.Subscription;
+        if (sub.CheckoutSessionId is not null) return sub.CheckoutSessionId == sessionId ? (sub, null) : default;
+        if (sub.Status != SubscriptionStatus.Incomplete ||
+            await repository.FindSubscriptionByCheckoutSessionIdAsync(provider, sessionId, ct) is not null) return default;
+        var customer = await repository.FindCustomerByUserIdAsync(userId, ct);
+        if (customer?.LinkedCustomerId(provider) is { } linked && linked != data.Reference(WebhookFields.Customer))
+            return default;
+
+        return (sub, intent);
+    }
+
+    private async Task BindSessionAsync(CheckoutIntent? intent, string sessionId, CancellationToken ct)
+    {
+        if (intent?.AttachSession(sessionId) is { } consent)
+            await repository.AddWithdrawalConsentAsync(consent, ct);
     }
 
     private async Task RefundAsync(BillingWebhookEvent receipt, JsonElement data, CancellationToken ct)

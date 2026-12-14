@@ -45,6 +45,7 @@ public static class BillingEndpoints
 
         app.MapPost(CheckoutRoute, async (
             CreateCheckoutRequest request,
+            [Microsoft.AspNetCore.Mvc.FromHeader(Name = ApiHeaders.IdempotencyKey)] string idempotencyKey,
             ICurrentUser currentUser,
             ClaimsPrincipal principal,
             CreateCheckoutSessionCommandHandler handler,
@@ -59,7 +60,7 @@ public static class BillingEndpoints
             var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
             var maskedIp = rawIp is not null && rawIp.Contains('.') ? string.Join('.', rawIp.Split('.').Take(3)) + ".0" : rawIp;
 
-            var outcome = await handler.HandleAsync(userId, email, name, request, maskedIp, baseUrl, ct);
+            var outcome = await handler.HandleAsync(userId, email, name, request, maskedIp, baseUrl, idempotencyKey, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
