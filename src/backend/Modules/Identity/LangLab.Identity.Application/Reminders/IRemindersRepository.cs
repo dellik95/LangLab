@@ -13,6 +13,7 @@ public interface IRemindersRepository
     Task RemovePushSubscriptionAsync(PushSubscription subscription, CancellationToken cancellationToken = default);
     Task<(string Email, string DisplayName, string UiLocale, string Timezone)?> FindUserRecipientAsync(Guid userId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<(ReminderPreference Pref, string Email, string DisplayName, string UiLocale)>> GetEmailEnabledPreferencesAsync(CancellationToken cancellationToken = default);
+    Task EnqueueStudyReminderAsync(Guid userId, DateOnly localDate, DateTimeOffset now, CancellationToken ct);
     Task<bool> HasDeliveryAsync(Guid userId, string reminderType, string targetLanguage, string localDate, CancellationToken cancellationToken = default);
     Task AddDeliveryAsync(ReminderDelivery delivery, CancellationToken cancellationToken = default);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);

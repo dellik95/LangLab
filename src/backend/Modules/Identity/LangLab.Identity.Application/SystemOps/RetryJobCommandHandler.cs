@@ -29,15 +29,23 @@ public sealed class RetryJobCommandHandler(
             return new RetryJobResultDto(job.Id, job.BusinessKey, "Succeeded", job.Attempt, WasIdempotentNoOp: true);
         }
 
+        if (job.JobType != SystemJobRun.EmailDelivery || job.BusinessKey != $"email:{job.Id:N}")
+            return (DomainFailure)new ConflictFailure("job.unsupported", "No executor is registered for this job.");
+        if (job.Status is "Queued" or "Running")
+            return new RetryJobResultDto(job.Id, job.BusinessKey, job.Status, job.Attempt, WasIdempotentNoOp: true);
+        if (job.Status != "Failed" || !await repository.CanRetryEmailAsync(job.Id, ct))
+            return (DomainFailure)new ConflictFailure("job.unavailable", "The original message is no longer available.");
+
         var now = clock.UtcNow;
         var oldJson = JsonSerializer.Serialize(new { job.Id, job.BusinessKey, job.Status, job.Attempt });
-        job.MarkRetried(traceId, now);
+        job.QueueRetry(traceId);
         var newJson = JsonSerializer.Serialize(new { job.Id, job.BusinessKey, job.Status, job.Attempt });
 
         await repository.AddAuditEntryAsync(
             AuditEntry.Create(actorId, job.Id, AuditAction.SystemJobRetried, oldJson, newJson, traceId, now),
             ct);
-        await repository.SaveChangesAsync(ct);
+        if (!await repository.TrySaveRetryAsync(ct))
+            return (DomainFailure)new ConflictFailure("job.concurrent", "Another operator already updated this job.");
 
         return new RetryJobResultDto(job.Id, job.BusinessKey, job.Status, job.Attempt, WasIdempotentNoOp: false);
     }

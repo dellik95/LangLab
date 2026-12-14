@@ -96,6 +96,8 @@ public sealed class Wave12SecurityAndSystemOpsTests
         public Task<IReadOnlyList<SystemJobRun>> ListJobRunsAsync(int limit, CancellationToken ct) => Task.FromResult<IReadOnlyList<SystemJobRun>>(Jobs.Take(limit).ToList());
         public Task<SystemJobRun?> FindJobRunAsync(Guid id, CancellationToken ct) => Task.FromResult(Jobs.FirstOrDefault(j => j.Id == id));
         public Task<bool> HasSucceededJobForBusinessKeyAsync(string businessKey, CancellationToken ct) => Task.FromResult(Jobs.Any(j => j.BusinessKey == businessKey && j.Status == "Succeeded"));
+        public Task<bool> CanRetryEmailAsync(Guid id, CancellationToken ct) => Task.FromResult(true);
+        public Task<bool> TrySaveRetryAsync(CancellationToken ct) => Task.FromResult(true);
         public Task AddJobRunAsync(SystemJobRun run, CancellationToken ct) { Jobs.Add(run); return Task.CompletedTask; }
         public Task AddAuditEntryAsync(AuditEntry entry, CancellationToken ct) { Audits.Add(entry); return Task.CompletedTask; }
         public Task SaveChangesAsync(CancellationToken ct) => Task.CompletedTask;
@@ -205,31 +207,37 @@ public sealed class Wave12SecurityAndSystemOpsTests
         var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
         var clock = new FakeClock(now);
         var repo = new InMemorySystemOpsRepo();
-        var listSettingsCommand = new ListSettingsCommandHandler(repo, new SystemDefaults(repo, clock));
-        var updateSettingCommand = new UpdateSettingCommandHandler(repo, clock, new SystemDefaults(repo, clock));
-        var listSystemJobsCommand = new ListSystemJobsCommandHandler(repo, new SystemDefaults(repo, clock));
+        var listSettingsCommand = new ListSettingsCommandHandler(repo);
+        var updateSettingCommand = new UpdateSettingCommandHandler(repo, clock);
+        var listSystemJobsCommand = new ListSystemJobsCommandHandler(repo);
         var retryJobCommand = new RetryJobCommandHandler(repo, clock);
         var adminId = Guid.CreateVersion7();
 
+        Assert.Empty(await listSettingsCommand.HandleAsync());
+        Assert.Empty(await listSystemJobsCommand.HandleAsync());
+        await repo.AddSettingAsync(SystemSetting.Create("test.secret", "Test", "hidden", true, now), default);
+        await repo.AddSettingAsync(SystemSetting.Create("test.value", "Test", "100", false, now), default);
         var settings = await listSettingsCommand.HandleAsync();
         var secretSetting = settings.Single(s => s.IsSecret);
         Assert.Equal(SystemDefaults.MaskedSecretValue, secretSetting.DisplayValue);
 
         // Optimistic version mismatch returns Conflict
-        var stale = await updateSettingCommand.HandleAsync("ai.daily_token_budget.default", new UpdateSystemSettingRequest("30000", ExpectedVersion: 99), adminId, "tr-1");
+        var stale = await updateSettingCommand.HandleAsync("test.value", new UpdateSystemSettingRequest("30000", ExpectedVersion: 99), adminId, "tr-1");
         Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(stale.Value).Value);
 
         // Valid update increments version & writes audit entry
-        var updated = (SystemSettingDto)(await updateSettingCommand.HandleAsync("ai.daily_token_budget.default", new UpdateSystemSettingRequest("30000", ExpectedVersion: 1), adminId, "tr-2")).Value!;
+        var updated = (SystemSettingDto)(await updateSettingCommand.HandleAsync("test.value", new UpdateSystemSettingRequest("30000", ExpectedVersion: 1), adminId, "tr-2")).Value!;
         Assert.Equal(2, updated.Version);
         Assert.Single(repo.Audits);
 
-        // Retrying a failed job succeeds once; retrying again is idempotent no-op
+        var messageId = Guid.NewGuid();
+        await repo.AddJobRunAsync(SystemJobRun.Create(SystemJobRun.EmailDelivery, $"email:{messageId:N}",
+            "notifications", "Failed", 5, "Timeout", "trace", now, now, messageId), default);
         var jobs = await listSystemJobsCommand.HandleAsync();
         var failedJob = jobs.Single(j => j.Status == "Failed");
         var retry1 = (RetryJobResultDto)(await retryJobCommand.HandleAsync(failedJob.Id, adminId, "tr-3")).Value!;
         Assert.False(retry1.WasIdempotentNoOp);
-        Assert.Equal("Succeeded", retry1.Status);
+        Assert.Equal("Queued", retry1.Status);
 
         var retry2 = (RetryJobResultDto)(await retryJobCommand.HandleAsync(failedJob.Id, adminId, "tr-4")).Value!;
         Assert.True(retry2.WasIdempotentNoOp);

@@ -41,4 +41,21 @@ public sealed class EfSystemOpsRepository(IdentityDbContext db) : ISystemOpsRepo
         db.AuditEntries.AddAsync(entry, ct).AsTask();
 
     public Task SaveChangesAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
+
+    public Task<bool> CanRetryEmailAsync(Guid id, CancellationToken ct) =>
+        db.OutboxMessages.AsNoTracking().AnyAsync(m => m.Id == id && m.ProcessedAtUtc == null, ct);
+
+    public async Task<bool> TrySaveRetryAsync(CancellationToken ct)
+    {
+        try
+        {
+            await db.SaveChangesAsync(ct);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            db.ChangeTracker.Clear();
+            return false;
+        }
+    }
 }
