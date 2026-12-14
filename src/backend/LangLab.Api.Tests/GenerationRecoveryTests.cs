@@ -1,6 +1,8 @@
 using Azure.Storage.Blobs.Models;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
+using LangLab.Ai.Domain.Enums;
+using Microsoft.Extensions.DependencyInjection;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
@@ -21,6 +23,55 @@ namespace LangLab.Api.Tests;
 [Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed class GenerationRecoveryTests
 {
+    [Fact]
+    public async Task Paid_job_recovers_once_without_provider_and_expiry_releases_only_expired_budget()
+    {
+        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await sql.StartAsync();
+        var clock = new Clock();
+        var options = new DbContextOptionsBuilder<AiDbContext>().UseSqlServer(sql.GetConnectionString(),
+            sqlOptions => sqlOptions.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options;
+        await using var db = new AiDbContext(options);
+        await db.Database.MigrateAsync();
+        var user = Guid.NewGuid();
+        var old = clock.UtcNow - AiLimits.ReservationLifetime - TimeSpan.FromMinutes(1);
+        const string agent = AiAgentKeys.ExerciseGenerator;
+        const string period = "2026-12";
+        const string output = """{"exercises":[{"exerciseType":"MultipleChoice","difficulty":"Easy","prompt":"hola","explanation":"hi","options":["hi","bye","no"],"correctIndex":0}]}""";
+        var quota = AiQuota.Create(user, agent, period, 1000, 10m, old);
+        db.AiQuotas.Add(quota);
+        GenerationJob Seed(string key, string? json, DateTimeOffset started)
+        {
+            var job = GenerationJob.Create(user, key, "es", "uk", "A2", "travel", "MultipleChoice", 1, old);
+            db.GenerationJobs.Add(job);
+            var reservation = UsageReservation.Create(user, job.AgentRequestId(), agent, period, 20, 1m, "hash", "trace", started);
+            if (json is null) quota.Reserve(20, 1m, started);
+            else reservation.MarkCommitted(json, started);
+            db.UsageReservations.Add(reservation);
+            return job;
+        }
+        var paid = Seed("paid", output, old);
+        var broken = Seed("broken", "{", old);
+        var expired = Seed("expired", null, old);
+        var live = Seed("live", null, clock.UtcNow);
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+        await using var services = new ServiceCollection().AddLogging().AddSingleton<IClock>(clock)
+            .AddScoped(_ => new AiDbContext(options)).AddScoped<ExerciseJobRecovery>()
+            .AddSingleton<ExerciseJobRecoveryWorker>().BuildServiceProvider(validateScopes: true);
+        var worker = services.GetRequiredService<ExerciseJobRecoveryWorker>();
+        await Task.WhenAll(worker.RunOnceAsync(default), worker.RunOnceAsync(default));
+        Assert.Equal(0, await worker.RunOnceAsync(default));
+        var jobs = await db.GenerationJobs.Include(x => x.Exercises).ToDictionaryAsync(x => x.Id);
+        Assert.Equal(GenerationJobStatus.Completed, jobs[paid.Id].Status);
+        Assert.Equal("hola", Assert.Single(jobs[paid.Id].Exercises).Prompt);
+        Assert.Equal(GenerationJobStatus.ValidationFailed, jobs[broken.Id].Status);
+        Assert.Equal(GenerationJobStatus.Failed, jobs[expired.Id].Status);
+        Assert.Equal(GenerationJobStatus.Pending, jobs[live.Id].Status);
+        Assert.Equal(1m, (await db.AiQuotas.SingleAsync()).ReservedUsd);
+        Assert.Single(await db.GeneratedExercises.ToListAsync());
+    }
+
     private sealed class Clock : IClock
     {
         public DateTimeOffset UtcNow { get; set; } = DateTimeOffset.UtcNow;

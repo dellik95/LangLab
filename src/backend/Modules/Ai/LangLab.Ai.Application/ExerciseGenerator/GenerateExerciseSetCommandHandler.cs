@@ -156,7 +156,7 @@ public sealed class GenerateExerciseSetCommandHandler(
             new AgentRunRequest(
                 UserId: userId,
                 AgentKey: AiAgentKeys.ExerciseGenerator,
-                RequestId: $"exgen:{job.Id:N}",
+                RequestId: job.AgentRequestId(),
                 CorrelationId: traceId,
                 PromptParameters: promptParams,
                 UserInputLabel: "EXERCISE_TOPIC",
@@ -179,45 +179,21 @@ public sealed class GenerateExerciseSetCommandHandler(
                 job.MarkFailed(failureCode, traceId, clock.UtcNow);
             }
 
-            await repository.SaveChangesAsync(CancellationToken.None);
+            if (!await repository.TryFinishJobAsync(job, CancellationToken.None))
+                return Replay(await repository.FindJobByRequestIdAsync(userId, requestId, cancellationToken));
             return failure;
         }
 
         var runResult = (AgentRunResult<ExerciseGeneratorAgentOutput>)runOutcome.Value;
-        var attribution = $"ai:{AiAgentKeys.ExerciseGenerator}:{runResult.PromptVersion}";
+        var valid = ExerciseSetCompletion.TryComplete(job, runResult.Output, runResult.PromptVersion,
+            runResult.Model, runResult.TraceId, clock.UtcNow);
+        if (!await repository.TryFinishJobAsync(job, cancellationToken))
+            return Replay(await repository.FindJobByRequestIdAsync(userId, requestId, cancellationToken));
 
-        var validatedEntities = new List<GeneratedExercise>(count);
-        for (var i = 0; i < runResult.Output.Exercises.Count; i++)
-        {
-            var item = runResult.Output.Exercises[i];
-            if (!TryNormalizeExercise(job.Id, i + 1, topic, item, attribution, out var entity))
-            {
-                job.MarkValidationFailed(
-                    AiErrorCodes.SchemaValidationFailed,
-                    runResult.PromptVersion,
-                    runResult.Model,
-                    runResult.TraceId,
-                    clock.UtcNow);
-                await repository.SaveChangesAsync(CancellationToken.None);
-                return (DomainFailure)new UnexpectedFailure(
-                    AiErrorCodes.SchemaValidationFailed,
-                    instructionLocale == "uk"
-                        ? "AI згенерував некоректне завдання. Набір відхилено — спробуйте ще раз."
-                        : "AI generated an invalid exercise item. The set was rejected — please try again.");
-            }
-
-            validatedEntities.Add(entity);
-        }
-
-        foreach (var ex in validatedEntities)
-        {
-            job.AddExercise(ex);
-        }
-
-        await repository.AddExercisesAsync(validatedEntities, cancellationToken);
-        job.MarkCompleted(runResult.PromptVersion, runResult.Model, runResult.TraceId, clock.UtcNow);
-        await repository.SaveChangesAsync(cancellationToken);
-
+        if (!valid)
+            return (DomainFailure)new UnexpectedFailure(AiErrorCodes.SchemaValidationFailed, instructionLocale == "uk"
+                ? "AI згенерував некоректне завдання. Набір відхилено — спробуйте ще раз."
+                : "AI generated an invalid exercise item. The set was rejected — please try again.");
         return MapDetail(job);
     }
 }

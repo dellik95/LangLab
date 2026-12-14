@@ -60,10 +60,21 @@ public sealed class EfExerciseGeneratorRepository(AiDbContext dbContext) : IExer
         }
     }
 
-    public Task AddExercisesAsync(IEnumerable<GeneratedExercise> exercises, CancellationToken cancellationToken = default)
+    public async Task<bool> TryFinishJobAsync(GenerationJob job, CancellationToken cancellationToken)
     {
-        dbContext.GeneratedExercises.AddRange(exercises);
-        return Task.CompletedTask;
+        if (job.Status == GenerationJobStatus.Pending) throw new InvalidOperationException("Job is still pending.");
+        dbContext.GeneratedExercises.AddRange(job.Exercises);
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException) { }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number)
+            && ex.Entries.Any(entry => entry.Entity is GeneratedExercise)) { }
+
+        dbContext.ChangeTracker.Clear();
+        return false;
     }
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>

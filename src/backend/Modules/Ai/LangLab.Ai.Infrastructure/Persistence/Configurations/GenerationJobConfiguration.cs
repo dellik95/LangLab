@@ -21,7 +21,8 @@ internal sealed class GenerationJobConfiguration : IEntityTypeConfiguration<Gene
         entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
         entity.Property(x => x.Topic).HasMaxLength(AiLimits.ExerciseTopicMaxLength).IsRequired();
         entity.Property(x => x.ExerciseType).HasMaxLength(ExerciseTypeMaxLength).IsRequired();
-        entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(StatusMaxLength).IsRequired();
+        entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(StatusMaxLength).IsRequired().IsConcurrencyToken();
+        entity.HasIndex(x => new { x.Status, x.CreatedAtUtc, x.Id });
         entity.Property(x => x.PromptVersion).HasMaxLength(AiLimits.VersionMaxLength);
         entity.Property(x => x.Model).HasMaxLength(AiLimits.ModelMaxLength);
         entity.Property(x => x.TraceId).HasMaxLength(AiLimits.TraceIdMaxLength);
