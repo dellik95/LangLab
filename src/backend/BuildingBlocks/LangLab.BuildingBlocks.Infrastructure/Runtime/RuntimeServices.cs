@@ -34,3 +34,16 @@ public sealed class HttpContextCurrentUser(IHttpContextAccessor httpContextAcces
     public bool IsInRole(string role) =>
         Principal?.IsInRole(role) == true;
 }
+
+public sealed class ScopedUserSessionAccessor : IUserSessionAccessor, IUserSessionContextInitializer
+{
+    private UserSessionContext _current = UserSessionContext.AnonymousDefault;
+
+    public UserSessionContext Current => _current;
+
+    public void Initialize(UserSessionContext context)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        _current = context;
+    }
+}

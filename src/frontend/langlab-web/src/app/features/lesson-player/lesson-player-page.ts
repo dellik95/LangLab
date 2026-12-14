@@ -3,6 +3,7 @@ import { Component, computed, DestroyRef, effect, inject, resource, signal } fro
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom, map } from 'rxjs';
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
 import { ProgressApiService } from '../../core/progress/progress-api.service';
@@ -71,6 +72,7 @@ export class LessonPlayerPage {
   protected readonly offlineStorage = inject(OfflineStorageService);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly cmsApi = inject(AdminCmsApiService);
+  private readonly i18n = inject(I18nStore);
   private readonly document = inject(DOCUMENT);
 
   protected readonly showIssueForm = signal(false);
@@ -78,12 +80,21 @@ export class LessonPlayerPage {
   protected readonly issueDescription = signal('');
   protected readonly submittingIssue = signal(false);
   protected readonly issueSubmittedNotice = signal<string | null>(null);
-  protected readonly issueCategoryOptions: readonly UiSelectOption[] = [
-    { value: 'Typo', label: 'Помилка / Описка (Typo)' },
-    { value: 'Translation', label: 'Неточний переклад (Translation)' },
-    { value: 'Audio', label: 'Проблема з озвучкою (Audio)' },
-    { value: 'Exercise', label: 'Помилка у вправі (Exercise)' },
-  ];
+  protected readonly issueCategoryOptions = computed<readonly UiSelectOption[]>(() =>
+    this.i18n.locale() === 'en'
+      ? [
+          { value: 'Typo', label: 'Typo / Spelling' },
+          { value: 'Translation', label: 'Inaccurate translation' },
+          { value: 'Audio', label: 'Audio / pronunciation issue' },
+          { value: 'Exercise', label: 'Exercise error' },
+        ]
+      : [
+          { value: 'Typo', label: 'Помилка / Описка' },
+          { value: 'Translation', label: 'Неточний переклад' },
+          { value: 'Audio', label: 'Проблема з озвучкою' },
+          { value: 'Exercise', label: 'Помилка у вправі' },
+        ],
+  );
 
   protected async submitLessonIssue(): Promise<void> {
     const id = this.lessonId();
@@ -95,7 +106,11 @@ export class LessonPlayerPage {
       await firstValueFrom(this.cmsApi.reportStudentLessonIssue(id, this.issueCategory(), desc));
       this.issueDescription.set('');
       this.showIssueForm.set(false);
-      this.issueSubmittedNotice.set('Дякуємо! Повідомлення передано редакційній команді.');
+      this.issueSubmittedNotice.set(
+        this.i18n.locale() === 'en'
+          ? 'Thank you! Your report has been sent to our editorial team.'
+          : 'Дякуємо! Повідомлення передано редакційній команді.',
+      );
     } finally {
       this.submittingIssue.set(false);
     }
@@ -130,7 +145,7 @@ export class LessonPlayerPage {
   protected readonly loadedFromOfflineCache = signal(false);
 
   protected readonly lessonResource = resource({
-    params: () => ({ id: this.lessonId(), isOnline: this.offlineStorage.isOnline() }),
+    params: () => ({ id: this.lessonId(), locale: this.i18n.locale(), isOnline: this.offlineStorage.isOnline() }),
     loader: async ({ params }) => {
       const loadOffline = async () => {
         const userId = this.sessionStore.user()?.id;
@@ -182,7 +197,7 @@ export class LessonPlayerPage {
   protected readonly savingLexemeId = signal<string | null>(null);
 
   protected readonly lesson = computed(() => this.lessonResource.value() ?? null);
-  protected readonly handbook = computed(() => parseHandbookJson(this.lesson()?.contentJson));
+  protected readonly handbook = computed(() => parseHandbookJson(this.lesson()?.contentJson, this.i18n.locale()));
   protected readonly savingProgress = signal(false);
   private readonly completionOverrides = signal<ReadonlyMap<string, boolean>>(new Map());
 

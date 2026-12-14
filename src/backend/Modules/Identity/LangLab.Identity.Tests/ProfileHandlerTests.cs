@@ -5,6 +5,7 @@ using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Contracts;
 using LangLab.Identity.Application.Constants;
 using LangLab.Identity.Application.Profile;
+using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -95,6 +96,48 @@ public sealed class ProfileHandlerTests
         var esReloaded = Assert.IsType<UserProfileDto>((await getProfileQuery.HandleAsync(user.Id, "es")).Value);
         Assert.Equal("B1", esReloaded.ActiveLanguageProfile.LevelCode);
         Assert.Equal(20, esReloaded.ActiveLanguageProfile.DailyMinutes);
+    }
+
+    [Fact]
+    public async Task UpdateUiLocale_PersistsLocale_InvalidatesSessionCache_AndRejectsUnsupportedLocale()
+    {
+        var dbOptions = new DbContextOptionsBuilder<IdentityDbContext>()
+            .UseInMemoryDatabase($"profile-locale-{Guid.NewGuid()}")
+            .Options;
+
+        await using var db = new IdentityDbContext(dbOptions);
+        var user = User.Register(
+            Email.FromTrusted("locale-sync@langlab.app"),
+            "hash",
+            "Locale User",
+            DefaultLocales.Ukrainian,
+            DefaultLocales.Spanish);
+        user.ConfirmEmail(FixedNow);
+        db.Users.Add(user);
+        await db.SaveChangesAsync();
+
+        var repo = new ProfileRepository(db);
+        var cacheSpy = new RecordingSessionProfileReader();
+        var handler = new UpdateUiLocaleCommandHandler(repo, cacheSpy);
+
+        var okOutcome = await handler.HandleAsync(user.Id, new UpdateUiLocaleRequest("en"));
+        var ok = Assert.IsType<UpdateUiLocaleResponse>(okOutcome.Value);
+        Assert.Equal("en", ok.UiLocale);
+        Assert.Contains(user.Id, cacheSpy.InvalidatedUserIds);
+
+        var reloaded = await repo.FindUserWithProfilesAsync(user.Id);
+        Assert.Equal("en", reloaded!.Profile!.UiLocale);
+
+        var badOutcome = await handler.HandleAsync(user.Id, new UpdateUiLocaleRequest("fr"));
+        Assert.IsType<DomainFailure>(badOutcome.Value);
+    }
+
+    private sealed class RecordingSessionProfileReader : IUserSessionProfileReader
+    {
+        public List<Guid> InvalidatedUserIds { get; } = [];
+        public Task<UserSessionProfileSnapshot?> GetAsync(Guid userId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<UserSessionProfileSnapshot?>(null);
+        public void InvalidateCache(Guid userId) => InvalidatedUserIds.Add(userId);
     }
 
     private sealed class FixedClock(DateTimeOffset now) : IClock

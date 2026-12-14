@@ -1,0 +1,661 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 85,
+  "objectives": [
+    "Називати основні частини тіла та описувати біль за моделлю «me duele / me duelen»",
+    "Правильно розрізняти симптоми з «tener» (fiebre, tos, gripe) та «estar» (resfriado, mareado)",
+    "Пояснювати свій стан в іспанській аптеці (la farmacia) та просити ліки з рецептом або без",
+    "Знати єдиний номер екстреної допомоги в Іспанії (112) і ключові фрази про здоров’я"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Частини тіла та модель болю «me duele / me duelen»",
+      "notes": [
+        "Щоб сказати, що в тебе щось болить, іспанська використовує дієслово «doler» (чергування o→ue!), яке працює ТОЧНО ТАК САМО, як уже знайоме «gustar»: «me / te / le / nos / os / les» + «duele» (якщо болить одна частина тіла) або «duelen» (якщо дві чи більше).",
+        "Критично важливе правило, яке легко переплутати: перед частиною тіла після «doler» ставимо ВИЗНАЧЕНИЙ АРТИКЛЬ (el / la / los / las), а НЕ присвійний займенник! Кажемо «Me duele LA cabeza» (дослівно «Мені болить голова»), а НЕ *Me duele mi cabeza — займенник «me» вже чітко показує, чия це голова!",
+        "Зверни увагу на два слова для «вуха»: «la oreja» — зовнішня вушна раковина, а коли болить вухо всередині (отит), в Іспанії кажуть «Me duele el oído»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Частина тіла",
+            "Переклад",
+            "Приклад із doler"
+          ],
+          "rows": [
+            [
+              "la cabeza",
+              "голова",
+              "Me duele la cabeza."
+            ],
+            [
+              "la garganta",
+              "горло",
+              "Me duele mucho la garganta."
+            ],
+            [
+              "el estómago",
+              "шлунок / живіт",
+              "Le duele el estómago."
+            ],
+            [
+              "la espalda",
+              "спина",
+              "Me duele la espalda."
+            ],
+            [
+              "el oído",
+              "вухо (внутрішнє)",
+              "Me duele el oído derecho."
+            ],
+            [
+              "los ojos",
+              "очі (мн.)",
+              "Me duelen los ojos."
+            ],
+            [
+              "las piernas / los pies",
+              "ноги / стопи (мн.)",
+              "Nos duelen las piernas."
+            ],
+            [
+              "el brazo / la mano",
+              "рука / кисть",
+              "la mano — жіночого роду!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me duele mucho la cabeza hoy.",
+          "У мене сьогодні дуже болить голова.",
+          "ме дуе́ле му́чо ла кабе́θа ой",
+          "me ˈðwele ˈmutʃo la kaˈβeθa oj"
+        ],
+        [
+          "Me duelen las piernas después de caminar.",
+          "У мене болять ноги після прогулянки.",
+          "ме дуе́лен лас п’є́рнас деспуе́с де каміна́р",
+          "me ˈðwelen las ˈpjeɾnaz ðesˈpwez ðe kamiˈnaɾ"
+        ],
+        [
+          "¿Qué os duele? — Nos duele la garganta.",
+          "Що у вас болить? — У нас болить горло. (vosotros)",
+          "ке ос дуе́ле — нос дуе́ле ла ґарґа́нта",
+          "ke oz ˈðwele noz ˈðwele la ɣaɾˈɣanta"
+        ],
+        [
+          "A Marta le duelen los ojos por el ordenador.",
+          "У Марти болять очі від комп’ютера.",
+          "а ма́рта ле дуе́лен лос о́хос пор ель орденадо́р",
+          "a ˈmaɾta le ˈðwelen los ˈoxos poɾ el oɾðenaˈðoɾ"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Артикль, а НЕ присвійний + «la mano»!",
+        "body": "Завжди кажи «Me duele LA cabeza / Me duelen LOS ojos» (ніколи не *mi cabeza / *mis ojos!). І пам’ятай класичний виняток роду: «la mano» (жіночий рід, хоч закінчується на -o!)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Симптоми: коли «tener», а коли «estar»?",
+      "notes": [
+        "В іспанській симптоми чітко діляться на дві групи. Із дієсловом «tener» (мати) вживаємо ІМЕННИКИ без артикля: «tener fiebre» (мати температуру), «tener tos» (мати кашель), «tener gripe» (мати грип), «tener alergia» (мати алергію), «tener dolor de cabeza / garganta / estómago» (мати головний біль / біль у горлі / шлунку).",
+        "Із дієсловом «estar» вживаємо ПРИКМЕТНИКИ стану, які обов’язково узгоджуються в роді й числі: «estar resfriado / resfriada» (бути застудженим/ою), «estar mareado / mareada» (відчувати запаморочення), «estar cansado / cansada» (бути втомленим/ою), «estar enfermo / enferma» (хворіти).",
+        "Ще одна надзвичайно природна фраза, яку часто почуєш в Іспанії: «Me encuentro mal» (Мені погано / Я погано почуваюся) та питання «¿Qué te pasa?» / «¿Qué os pasa?» (Що з тобою / з вами сталося?)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Із TENER (+ іменник)",
+            "Із ESTAR (+ прикметник)",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "tener fiebre",
+              "estar enfermo / enferma",
+              "мати температуру / хворіти"
+            ],
+            [
+              "tener tos",
+              "estar resfriado / resfriada",
+              "мати кашель / бути застудженим(ою)"
+            ],
+            [
+              "tener gripe",
+              "estar mareado / mareada",
+              "мати грип / мати запаморочення"
+            ],
+            [
+              "tener alergia",
+              "estar cansado / cansada",
+              "мати алергію / бути втомленим(ою)"
+            ],
+            [
+              "tener dolor de cabeza / garganta",
+              "encontrarse mal / bien",
+              "мати біль у голові / горлі // почуватися погано / добре"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo fiebre y mucha tos.",
+          "У мене температура й сильний кашель.",
+          "те́нґо ф’є́бре і му́ча тос",
+          "ˈteŋɡo ˈfjeβɾe i ˈmutʃa tos"
+        ],
+        [
+          "Hoy estoy resfriada y muy cansada.",
+          "Сьогодні я застуджена й дуже втомлена.",
+          "ой есто́й ресфрья́да і муй канса́да",
+          "oj esˈtoj resˈfɾjaða i muj kanˈsaða"
+        ],
+        [
+          "Me encuentro mal, estoy un poco mareado.",
+          "Я погано почуваюся, у мене трохи паморочиться в голові.",
+          "ме енкуе́нтро маль есто́й ун по́ко мареа́до",
+          "me eŋˈkwentɾo mal esˈtoj um ˈpoko maɾeˈaðo"
+        ],
+        [
+          "¿Qué os pasa? ¿Tenéis dolor de estómago?",
+          "Що з вами? У вас болить шлунок? (vosotros)",
+          "ке ос па́са тене́йс доло́р де есто́маґо",
+          "ke os ˈpasa teˈnejz ðoˈloɾ ðe esˈtomaɣo"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Швидкий тест: іменник чи прикметник?",
+        "body": "Іменник (fiebre, tos, gripe, alergia, dolor de...) → «TENER» («Tengo fiebre»). Прикметник (-ado/a, enfermo/a) → «ESTAR» («Estoy resfriado/a»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "В іспанській аптеці (la farmacia) та екстрений номер 112",
+      "notes": [
+        "В Іспанії аптеки («las farmacias») легко впізнати за яскравим зеленим хрестом, що світиться. Фармацевти мають вищу медичну освіту й чудово консультують при легких симптомах! Ключове питання: «¿Tiene algo para la tos / el dolor de cabeza?» (У Вас є щось від кашлю / головного болю?).",
+        "Запам’ятай основні форми ліків: «las pastillas» (таблетки), «el jarabe» (сироп), «la crema» (крем / мазь), «las tiritas» (пластирі). В Іспанії багато ліків (наприклад, антибіотики) відпускають лише «con receta médica» (за рецептом лікаря), а базові знеболювальні чи сироп від кашлю — «sin receta» (без рецепта).",
+        "Якщо потрібна аптека вночі або в неділю, шукай табличку «farmacia de guardia» (чергова цілодобова аптека — її адреса висить на дверях кожної зачиненої аптеки!). А для серйозної невідкладної допомоги (швидка, поліція, пожежники) по всій Іспанії діє єдиний безкоштовний номер **112**."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Переклад",
+            "Коли вживати"
+          ],
+          "rows": [
+            [
+              "la farmacia / la farmacia de guardia",
+              "аптека / чергова цілодобова аптека",
+              "Зелений хрест на вулиці"
+            ],
+            [
+              "¿Tiene algo para...?",
+              "У Вас є щось від...?",
+              "para la tos / para la fiebre / para la alergia"
+            ],
+            [
+              "unas pastillas / un jarabe / una crema",
+              "таблетки / сироп / крем (мазь)",
+              "Основні форми ліків"
+            ],
+            [
+              "con receta médica / sin receta",
+              "за рецептом лікаря / без рецепта",
+              "Важливо в іспанських аптеках"
+            ],
+            [
+              "¿Cómo se toma? / cada ocho horas",
+              "Як це приймати? / кожні вісім годин",
+              "Інструкція прийому"
+            ],
+            [
+              "el centro de salud / urgencias",
+              "поліклініка / невідкладна допомога",
+              "Коли потрібен лікар"
+            ],
+            [
+              "el 112 (ciento doce)",
+              "екстрений номер 112",
+              "Швидка, поліція, пожежники в Іспанії"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, ¿tiene algo para el dolor de garganta?",
+          "Доброго ранку, у Вас є щось від болю в горлі?",
+          "буе́нос ді́ас т’є́не а́льґо па́ра ель доло́р де ґарґа́нта",
+          "ˈbwenoz ˈðias ˈtjene ˈalɣo ˈpaɾa el doˈloɾ ðe ɣaɾˈɣanta"
+        ],
+        [
+          "Necesito un jarabe para la tos, sin receta.",
+          "Мені потрібен сироп від кашлю, без рецепта.",
+          "неθесі́то ун хара́бе па́ра ла тос сін реθе́та",
+          "neθeˈsito uŋ xaˈɾaβe ˈpaɾa la tos sin reˈθeta"
+        ],
+        [
+          "¿Cómo se toman estas pastillas? — Una cada ocho horas.",
+          "Як приймати ці таблетки? — Одну кожні вісім годин.",
+          "ко́мо се то́ман е́стас пасті́яс — у́на ка́да о́чо о́рас",
+          "ˈkomo se ˈtoman ˈestas pasˈtiʝas ˈuna ˈkaða ˈotʃo ˈoɾas"
+        ],
+        [
+          "En caso de emergencia en España, llamamos al 112.",
+          "У разі надзвичайної ситуації в Іспанії ми телефонуємо на 112.",
+          "ен ка́со де емерхе́нθья ен еспа́нья яма́мос аль θ’є́нто до́θе",
+          "eŋ ˈkaso ðe emeɾˈxenθja en esˈpaɲa ʝaˈmamos al ˈθjento ˈðoθe"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Farmacia de guardia та номер 112",
+        "body": "На дверях кожної зачиненої аптеки в Іспанії завжди висить список найближчих «farmacias de guardia» (чергових аптек). А в екстреній ситуації телефонуй на **112** — оператори відповідають кількома мовами."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Консультація у фармацевта в іспанській аптеці",
+        "altText": "Ілюстрація візиту до аптеки в Іспанії"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Живий діалог: в аптеці у Валенсії",
+      "notes": [
+        "Прочитай розмову Софії й Богдана з фармацевтом Вісенте у Валенсії. Зверни увагу на «me duele / me duelen», «tener» vs «estar», «sin receta» і «vosotros»."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Vicente",
+          "target": "¡Hola, buenos días! ¿Qué os pasa hoy?",
+          "translation": "Доброго ранку! Що з вами сьогодні сталося?",
+          "note": "¿Qué os pasa? — звертання на vosotros."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Buenos días. Me encuentro mal: me duele mucho la garganta y tengo tos.",
+          "translation": "Доброго ранку. Я погано почуваюся: у мене дуже болить горло і є кашель.",
+          "note": "me duele LA garganta (з артиклем!) + tengo tos."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Y a mí me duelen los ojos porque tengo alergia al polen.",
+          "translation": "А в мене болять очі, бо маю алергію на пилок.",
+          "note": "me duelen LOS ojos (мн.) + tener alergia."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "¿Tienes fiebre o estás mareado?",
+          "translation": "У тебе є температура чи паморочиться в голові?",
+          "note": "tener fiebre vs estar mareado."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "No, no tengo fiebre, solo estoy un poco resfriado y cansado.",
+          "translation": "Ні, температури немає, я просто трохи застуджений і втомлений.",
+          "note": "estar resfriado / cansado."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "Vale. Para ti tengo un jarabe para la tos y unas pastillas para la garganta, todo sin receta.",
+          "translation": "Гаразд. Для тебе в мене є сироп від кашлю й таблетки для горла, усе без рецепта.",
+          "note": "jarabe, pastillas, sin receta."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y tiene algo para la alergia sin receta médica?",
+          "translation": "А у Вас є щось від алергії без рецепта лікаря?",
+          "note": "¿Tiene algo para...? — ключова фраза в аптеці."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "Sí, estas pastillas son muy buenas. Se toma una cada veinticuatro horas, con agua.",
+          "translation": "Так, ці таблетки дуже хороші. Приймають по одній кожні двадцять чотири години, з водою.",
+          "note": "cada... horas = кожні... годин."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Muchas gracias! Y si hay fiebre alta, vamos al centro de salud o llamamos al 112. ¡Hasta luego!",
+          "translation": "Щиро дякую! А якщо буде висока температура, підемо в поліклініку або подзвонимо на 112. До зустрічі!",
+          "note": "centro de salud + 112."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "words": [
+      "la cabeza",
+      "la garganta",
+      "el estómago",
+      "la espalda",
+      "el oído",
+      "los ojos",
+      "las piernas",
+      "Me duele",
+      "Me duelen",
+      "tener fiebre",
+      "tener tos",
+      "estar resfriado/a",
+      "la farmacia",
+      "las pastillas",
+      "el jarabe",
+      "sin receta"
+    ],
+    "gaps": [
+      {
+        "prompt": "У мене болить голова: Me ___ la cabeza.",
+        "solution": "duele",
+        "hint": "«La cabeza» в однині; дієслово doler (o→ue).",
+        "explanation": "Для однієї частини тіла вживаємо «duele»: «Me duele la cabeza»."
+      },
+      {
+        "prompt": "У мене болять ноги після прогулянки: Me ___ las piernas.",
+        "solution": "duelen",
+        "hint": "«Las piernas» у множині.",
+        "explanation": "Для частин тіла у множині (los ojos, las piernas) вживаємо «duelen»."
+      },
+      {
+        "prompt": "Не забудь визначений артикль (а не *mi!): Me duele ___ garganta.",
+        "solution": "la",
+        "hint": "«Garganta» — жіночий рід, однина.",
+        "explanation": "Після «doler» вживаємо артикль, а не присвійний займенник: «Me duele la garganta»."
+      },
+      {
+        "prompt": "У мене температура й кашель: ___ fiebre y tos.",
+        "solution": "Tengo",
+        "hint": "Форма yo від tener.",
+        "explanation": "Із симптомами-іменниками (fiebre, tos, gripe, alergia) вживаємо «tener»."
+      },
+      {
+        "prompt": "Сьогодні я застуджена (каже жінка): Hoy estoy ___.",
+        "solution": "resfriada",
+        "hint": "Жіноча форма прикметника resfriado.",
+        "explanation": "Після «estar» прикметник узгоджується з родом мовця: resfriado / resfriada."
+      },
+      {
+        "prompt": "У Вас є щось від болю в шлунку? ¿Tiene algo ___ el dolor de estómago?",
+        "solution": "para",
+        "hint": "Прийменник «для / від (симптому)».",
+        "explanation": "В аптеці просять ліки через «algo para + симптом»."
+      },
+      {
+        "prompt": "Мені потрібен сироп від кашлю без рецепта: Necesito un jarabe ___ receta.",
+        "solution": "sin",
+        "hint": "Прийменник «без».",
+        "explanation": "«Sin receta» (без рецепта) vs «con receta médica» (за рецептом)."
+      },
+      {
+        "prompt": "Єдиний номер екстреної допомоги в Іспанії — це ___.",
+        "solution": "112",
+        "accepted": [
+          "ciento doce"
+        ],
+        "hint": "Три цифри (як у всьому ЄС).",
+        "explanation": "112 — безкоштовний номер екстреної допомоги по всій Іспанії."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене дуже болить голова.",
+        "solution": "Me duele mucho la cabeza.",
+        "accepted": [
+          "Me duele mucho la cabeza"
+        ],
+        "hint": "Використай «me duele» + «mucho» + «la cabeza».",
+        "explanation": "«Me duele mucho la cabeza» — природний порядок слів і артикль «la»."
+      },
+      {
+        "prompt": "У мене болять очі.",
+        "solution": "Me duelen los ojos.",
+        "accepted": [
+          "Me duelen los ojos"
+        ],
+        "hint": "Множина → duelen + los ojos.",
+        "explanation": "«Los ojos» у множині, тому дієслово у формі «duelen»."
+      },
+      {
+        "prompt": "У мене температура і болить горло.",
+        "solution": "Tengo fiebre y me duele la garganta.",
+        "accepted": [
+          "Tengo fiebre y dolor de garganta."
+        ],
+        "hint": "Поєднай «tengo fiebre» + «me duele la garganta».",
+        "explanation": "Обидва способи («me duele la garganta» і «tengo dolor de garganta») абсолютно правильні."
+      },
+      {
+        "prompt": "Я застуджений і втомлений. (каже чоловік)",
+        "solution": "Estoy resfriado y cansado.",
+        "accepted": [
+          "Estoy resfriado y muy cansado."
+        ],
+        "hint": "Обидва слова — прикметники стану, тож вживаємо «estar».",
+        "explanation": "«Estoy resfriado y cansado» — чіткий опис стану здоров’я."
+      },
+      {
+        "prompt": "У Вас є щось від кашлю?",
+        "solution": "¿Tiene algo para la tos?",
+        "accepted": [
+          "Tiene algo para la tos"
+        ],
+        "hint": "Формула в аптеці: ¿Tiene algo para...?",
+        "explanation": "Найкорисніше запитання в будь-якій іспанській аптеці."
+      },
+      {
+        "prompt": "Мені потрібні таблетки без рецепта.",
+        "solution": "Necesito unas pastillas sin receta.",
+        "accepted": [
+          "Necesito pastillas sin receta."
+        ],
+        "hint": "Таблетки = pastillas; без рецепта = sin receta.",
+        "explanation": "«Necesito (unas) pastillas sin receta» звучить чітко й природно."
+      },
+      {
+        "prompt": "Я погано почуваюся, у мене паморочиться в голові.",
+        "solution": "Me encuentro mal, estoy mareado.",
+        "accepted": [
+          "Me encuentro mal, estoy mareada."
+        ],
+        "hint": "«Погано почуватися» = encontrarse mal.",
+        "explanation": "«Me encuentro mal» + «estoy mareado/a» точно описує самопочуття."
+      },
+      {
+        "prompt": "Що у вас болить? (vosotros)",
+        "solution": "¿Qué os duele?",
+        "accepted": [
+          "Que os duele"
+        ],
+        "hint": "Займенник для vosotros — «os».",
+        "explanation": "«¿Qué os duele?» — природне звертання до кількох друзів в Іспанії."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Частини тіла та симптоми",
+      "items": [
+        {
+          "term": "la cabeza / la garganta / el estómago",
+          "meaning": "голова / горло / шлунок"
+        },
+        {
+          "term": "la espalda / el oído / los ojos / las piernas",
+          "meaning": "спина / вухо / очі / ноги"
+        },
+        {
+          "term": "Me duele / Me duelen + el/la/los/las",
+          "meaning": "У мене болить / болять... (без mi!)"
+        },
+        {
+          "term": "tener fiebre / tos / gripe / alergia",
+          "meaning": "мати температуру / кашель / грип / алергію"
+        },
+        {
+          "term": "tener dolor de cabeza / espalda",
+          "meaning": "мати головний біль / біль у спині"
+        },
+        {
+          "term": "estar resfriado/a / mareado/a / cansado/a",
+          "meaning": "бути застудженим / мати запаморочення / втомленим"
+        },
+        {
+          "term": "Me encuentro mal / bien",
+          "meaning": "Я почуваюся погано / добре"
+        }
+      ]
+    },
+    {
+      "title": "В аптеці та екстрена допомога",
+      "items": [
+        {
+          "term": "la farmacia / la farmacia de guardia",
+          "meaning": "аптека / чергова цілодобова аптека"
+        },
+        {
+          "term": "¿Tiene algo para...?",
+          "meaning": "У Вас є щось від...?"
+        },
+        {
+          "term": "las pastillas / el jarabe / la crema",
+          "meaning": "таблетки / сироп / крем"
+        },
+        {
+          "term": "con receta médica / sin receta",
+          "meaning": "за рецептом / без рецепта"
+        },
+        {
+          "term": "¿Cómo se toma? / cada ocho horas",
+          "meaning": "Як приймати? / кожні 8 годин"
+        },
+        {
+          "term": "el centro de salud / urgencias",
+          "meaning": "поліклініка / невідкладна допомога"
+        },
+        {
+          "term": "112 (ciento doce)",
+          "meaning": "єдиний екстрений номер в Іспанії"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери граматично ПРАВИЛЬНИЙ варіант «У мене болить спина»:",
+      "options": [
+        "Me duele mi espalda.",
+        "Me duelen la espalda.",
+        "Me duele la espalda.",
+        "Yo duelo la espalda."
+      ],
+      "answer": 2,
+      "why": "Із «doler» вживаємо непрямий займенник «me» + «duele» (одн.) + визначений артикль «la» (не *mi!)."
+    },
+    {
+      "prompt": "Яке речення ПРАВИЛЬНЕ для множини?",
+      "options": [
+        "Me duele los pies.",
+        "Me duelen los pies.",
+        "Me duelen mis pies.",
+        "Me duele las piernas."
+      ],
+      "answer": 1,
+      "why": "«Los pies» — множина, тому потрібні «duelen» і визначений артикль «los»."
+    },
+    {
+      "prompt": "Яке дієслово потрібне в реченні «___ fiebre y tos»?",
+      "options": [
+        "Soy",
+        "Estoy",
+        "Tengo",
+        "Hago"
+      ],
+      "answer": 2,
+      "why": "«Fiebre» і «tos» — іменники, тому вживаємо «tener»: «Tengo fiebre y tos»."
+    },
+    {
+      "prompt": "Яке дієслово потрібне в реченні «Hoy ___ muy resfriado»?",
+      "options": [
+        "tengo",
+        "soy",
+        "estoy",
+        "hayo"
+      ],
+      "answer": 2,
+      "why": "«Resfriado» — прикметник тимчасового стану, тому вживаємо «estar»: «Estoy resfriado»."
+    },
+    {
+      "prompt": "Який іменник частини тіла є винятком ЖІНОЧОГО роду, попри закінчення -o?",
+      "options": [
+        "el estómago",
+        "el oído",
+        "la mano",
+        "el brazo"
+      ],
+      "answer": 2,
+      "why": "«La mano» (кисть / рука) — відомий виняток жіночого роду."
+    },
+    {
+      "prompt": "Що означає «sin receta médica» в іспанській аптеці?",
+      "options": [
+        "Безкоштовно",
+        "Без рецепта лікаря",
+        "Лише вночі",
+        "З водою"
+      ],
+      "answer": 1,
+      "why": "«Receta médica» — рецепт лікаря; «sin receta» — без рецепта."
+    },
+    {
+      "prompt": "Що таке «una farmacia de guardia» в Іспанії?",
+      "options": [
+        "Аптека лише для туристів",
+        "Чергова аптека, відкрита вночі або у вихідний день",
+        "Магазин спортивного одягу",
+        "Шкільний медпункт"
+      ],
+      "answer": 1,
+      "why": "«Farmacia de guardia» — чергова аптека, що працює 24 години або у святкові дні."
+    },
+    {
+      "prompt": "На який номер потрібно телефонувати в Іспанії у разі медичної або іншої надзвичайної ситуації?",
+      "options": [
+        "911",
+        "103",
+        "112",
+        "100"
+      ],
+      "answer": 2,
+      "why": "По всій Іспанії та ЄС діє єдиний екстрений номер 112."
+    }
+  ],
+  "mission": {
+    "title": "Візит до аптеки у Валенсії",
+    "prompt": "Напиши короткий діалог в іспанській аптеці (5–6 реплік): привітайся з фармацевтом, опиши 2 симптоми (один із «me duele / me duelen», інший із «tener» або «estar»), запитай «¿Tiene algo para...?» без рецепта й уточни, як приймати ліки.",
+    "criteria": [
+      "Правильно використано «me duele / me duelen» із визначеним артиклем (без присвійного!).",
+      "Поєднано симптом із «tener» (fiebre, tos, alergia) або «estar» (resfriado/a, mareado/a).",
+      "Є аптечна лексика («¿Tiene algo para...?», pastillas/jarabe/crema, «sin receta», «¿Cómo se toma?»)."
+    ]
+  }
+}

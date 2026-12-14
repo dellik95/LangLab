@@ -64,4 +64,11 @@ export class ProfileApiService {
       payload,
     );
   }
+
+  updateUiLocale(uiLocale: string): Observable<{ readonly uiLocale: string; readonly profileVersion: number }> {
+    return this.http.put<{ readonly uiLocale: string; readonly profileVersion: number }>(
+      buildApiUrl(this.apiBaseUrl, API_ROUTES.meLocale),
+      { uiLocale },
+    );
+  }
 }

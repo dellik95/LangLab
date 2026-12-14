@@ -16,14 +16,13 @@ public static class OfflineEndpoints
     {
         app.MapGet(CourseManifestRoute, async (
             Guid courseId,
-            ICurrentUser currentUser,
-            IEntitlementChecker entitlements,
+            IUserSessionAccessor userSession,
             GetCourseManifestQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var hasAll = (await entitlements.CheckAsync(userId, EntitlementKeys.CoursesAllLevels, ct)).IsAllowed;
+            if (userSession.Current.UserId is not { } userId) return Results.Unauthorized();
+            var hasAll = userSession.Current.HasFeature(EntitlementKeys.CoursesAllLevels);
             var outcome = await handler.HandleAsync(userId, courseId, hasAll, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
@@ -33,14 +32,13 @@ public static class OfflineEndpoints
 
         app.MapPost(SyncRoute, async (
             OfflineSyncBatchRequest request,
-            ICurrentUser currentUser,
-            IEntitlementChecker entitlements,
+            IUserSessionAccessor userSession,
             SyncActionsCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var hasAll = (await entitlements.CheckAsync(userId, EntitlementKeys.CoursesAllLevels, ct)).IsAllowed;
+            if (userSession.Current.UserId is not { } userId) return Results.Unauthorized();
+            var hasAll = userSession.Current.HasFeature(EntitlementKeys.CoursesAllLevels);
             var outcome = await handler.HandleAsync(userId, hasAll, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })

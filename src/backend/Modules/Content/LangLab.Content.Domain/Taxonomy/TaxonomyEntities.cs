@@ -175,6 +175,7 @@ public sealed class LocalizedText : Entity<Guid>
     public static string NormalizeField(string? raw) => (raw ?? string.Empty).Trim().ToLowerInvariant() switch
     {
         "summary" => "summary",
+        "program" => "program",
         _ => "title"
     };
 

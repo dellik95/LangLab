@@ -18,7 +18,17 @@ public sealed partial class SpanishLessonsAdapter
         IReadOnlyList<HandbookQuizQuestion> Quiz,
         IReadOnlyList<HandbookReviewList> ReviewLists,
         HandbookMission? Mission,
-        string? HeroImageUrl = null);
+        string? HeroImageUrl = null,
+        IReadOnlyDictionary<string, HandbookLocalizedDocument>? Localizations = null);
+
+    private sealed record HandbookLocalizedDocument(
+        string Location,
+        IReadOnlyList<string> Objectives,
+        IReadOnlyList<HandbookSection> Sections,
+        HandbookPractice? Practice,
+        IReadOnlyList<HandbookQuizQuestion> Quiz,
+        IReadOnlyList<HandbookReviewList> ReviewLists,
+        HandbookMission? Mission);
 
     private sealed record HandbookSection(
         string Id,
@@ -78,7 +88,12 @@ public sealed partial class SpanishLessonsAdapter
         IReadOnlyList<HandbookPromptExercise> Translations,
         IReadOnlyList<HandbookPromptExercise> Gaps);
 
-    private sealed record HandbookPromptExercise(string Prompt, string Solution);
+    private sealed record HandbookPromptExercise(
+        string Prompt,
+        string Solution,
+        string? Hint = null,
+        string? Explanation = null,
+        IReadOnlyList<string>? Accepted = null);
 
     private sealed record HandbookQuizQuestion(
         string Prompt,
@@ -190,6 +205,15 @@ public sealed partial class SpanishLessonsAdapter
 
         [JsonPropertyName("solution")]
         public string? Solution { get; init; }
+
+        [JsonPropertyName("hint")]
+        public string? Hint { get; init; }
+
+        [JsonPropertyName("explanation")]
+        public string? Explanation { get; init; }
+
+        [JsonPropertyName("accepted")]
+        public List<string>? Accepted { get; init; }
     }
 
     private sealed class ReviewListEntry
@@ -229,6 +253,9 @@ public sealed partial class SpanishLessonsAdapter
 
         [JsonPropertyName("objectives")]
         public List<string>? Objectives { get; init; }
+
+        [JsonPropertyName("letters")]
+        public List<AlphabetLetterEntry>? Letters { get; init; }
 
         [JsonPropertyName("blocks")]
         public List<UnitBlockEntry>? Blocks { get; init; }
@@ -333,6 +360,18 @@ public sealed partial class SpanishLessonsAdapter
         public List<ManifestCourseEntry>? Courses { get; init; }
     }
 
+    private sealed class ManifestLocalizationEntry
+    {
+        [JsonPropertyName("title")]
+        public string? Title { get; init; }
+
+        [JsonPropertyName("summary")]
+        public string? Summary { get; init; }
+
+        [JsonPropertyName("program")]
+        public string? Program { get; init; }
+    }
+
     private sealed class ManifestCourseEntry
     {
         [JsonPropertyName("sourceKey")]
@@ -362,6 +401,9 @@ public sealed partial class SpanishLessonsAdapter
         [JsonPropertyName("program")]
         public string? Program { get; init; }
 
+        [JsonPropertyName("localizations")]
+        public Dictionary<string, ManifestLocalizationEntry>? Localizations { get; init; }
+
         [JsonPropertyName("modules")]
         public List<ManifestModuleEntry>? Modules { get; init; }
     }
@@ -382,6 +424,9 @@ public sealed partial class SpanishLessonsAdapter
 
         [JsonPropertyName("summary")]
         public string Summary { get; init; } = string.Empty;
+
+        [JsonPropertyName("localizations")]
+        public Dictionary<string, ManifestLocalizationEntry>? Localizations { get; init; }
 
         [JsonPropertyName("lessons")]
         public List<ManifestLessonEntry>? Lessons { get; init; }
@@ -407,6 +452,9 @@ public sealed partial class SpanishLessonsAdapter
         [JsonPropertyName("file")]
         public string? File { get; init; }
 
+        [JsonPropertyName("localizedFiles")]
+        public Dictionary<string, string>? LocalizedFiles { get; init; }
+
         [JsonPropertyName("title")]
         public string Title { get; init; } = string.Empty;
 
@@ -421,6 +469,9 @@ public sealed partial class SpanishLessonsAdapter
 
         [JsonPropertyName("isDemoPreview")]
         public bool IsDemoPreview { get; init; }
+
+        [JsonPropertyName("localizations")]
+        public Dictionary<string, ManifestLocalizationEntry>? Localizations { get; init; }
     }
 
     private sealed class BlockTableEntry

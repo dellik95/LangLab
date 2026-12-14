@@ -99,6 +99,7 @@ if (hasSpaAssets)
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<UserSessionMiddleware>();
 
 if (app.Environment.IsDevelopment()
     || app.Environment.IsEnvironment("Testing")

@@ -44,6 +44,7 @@ export const API_ROUTES = {
   me: '/api/me',
   meSessions: '/api/me/sessions',
   meProfile: '/api/me/profile',
+  meLocale: '/api/me/locale',
   meDataRequests: '/api/me/data-requests',
   meDashboard: '/api/me/dashboard',
   meProgress: '/api/me/progress',

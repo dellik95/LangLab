@@ -1,13 +1,17 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Domain.Constants;
 
 namespace LangLab.Content.Application.Catalog;
 
-public sealed class GetCatalogCourseBySlugQueryHandler(IPublicCatalogRepository repository)
+public sealed class GetCatalogCourseBySlugQueryHandler(
+    IPublicCatalogRepository repository,
+    IUserSessionAccessor? userSession = null)
 {
     public async Task<Outcome<PublicCourseDetailDto>> HandleAsync(
         string slug,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        string? locale = null)
     {
         if (string.IsNullOrWhiteSpace(slug))
         {
@@ -15,7 +19,10 @@ public sealed class GetCatalogCourseBySlugQueryHandler(IPublicCatalogRepository 
         }
 
         var normalized = slug.Trim().ToLowerInvariant();
-        var course = await repository.FindPublishedBySlugAsync(normalized, cancellationToken);
+        var effectiveLocale = !string.IsNullOrWhiteSpace(locale)
+            ? locale.Trim().ToLowerInvariant()
+            : userSession?.Current.UiLocale;
+        var course = await repository.FindPublishedBySlugAsync(normalized, effectiveLocale, cancellationToken);
         if (course is null)
         {
             return (DomainFailure)new NotFoundFailure(ContentErrorCodes.CourseNotFound, "Course not found.");

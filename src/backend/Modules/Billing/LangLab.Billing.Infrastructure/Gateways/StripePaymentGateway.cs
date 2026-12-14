@@ -23,10 +23,16 @@ public sealed class StripePaymentGateway(
         using var client = httpClientFactory.CreateClient("StripeApi");
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", _stripe.SecretKey);
 
+        var billingAddressCollection = string.Equals(_stripe.BillingAddressCollection, "required", StringComparison.OrdinalIgnoreCase)
+            ? "required"
+            : "auto";
+
         var form = new Dictionary<string, string>
         {
             ["mode"] = "subscription",
-            ["customer_email"] = request.UserEmail,
+            ["client_reference_id"] = request.UserId.ToString(),
+            ["billing_address_collection"] = billingAddressCollection,
+            ["locale"] = "auto",
             ["success_url"] = request.SuccessUrl,
             ["cancel_url"] = request.CancelUrl,
             ["metadata[userId]"] = request.UserId.ToString(),
@@ -35,9 +41,55 @@ public sealed class StripePaymentGateway(
             ["subscription_data[metadata][planCode]"] = request.PlanCode
         };
 
+        var hasExistingCustomer = !string.IsNullOrWhiteSpace(request.ExistingExternalCustomerId);
+        if (hasExistingCustomer)
+        {
+            form["customer"] = request.ExistingExternalCustomerId!.Trim();
+        }
+        else
+        {
+            form["customer_email"] = request.UserEmail;
+        }
+
+        // Dynamic payment methods are controlled from Stripe Dashboard unless a specific PMC ID is configured.
+        // Intentionally never hardcoding payment_method_types so Dashboard changes (Apple Pay, Google Pay,
+        // Card, Link, SEPA, BLIK, etc.) take effect immediately without redeploys.
+        if (!string.IsNullOrWhiteSpace(_stripe.PaymentMethodConfigurationId))
+        {
+            form["payment_method_configuration"] = _stripe.PaymentMethodConfigurationId.Trim();
+        }
+
+        if (_stripe.AllowPromotionCodes)
+        {
+            form["allow_promotion_codes"] = "true";
+        }
+
         if (_stripe.AutomaticTaxEnabled)
         {
             form["automatic_tax[enabled]"] = "true";
+            if (hasExistingCustomer)
+            {
+                form["customer_update[address]"] = "auto";
+            }
+        }
+
+        if (_stripe.TaxIdCollectionEnabled)
+        {
+            form["tax_id_collection[enabled]"] = "true";
+            if (hasExistingCustomer)
+            {
+                form["customer_update[name]"] = "auto";
+            }
+        }
+
+        if (_stripe.PhoneNumberCollectionEnabled)
+        {
+            form["phone_number_collection[enabled]"] = "true";
+        }
+
+        if (_stripe.RequireTermsOfServiceConsent)
+        {
+            form["consent_collection[terms_of_service]"] = "required";
         }
 
         if (!string.IsNullOrWhiteSpace(request.StripePriceId))

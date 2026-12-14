@@ -32,8 +32,8 @@ export interface VatBreakdownDto {
 export interface CreateCheckoutRequest {
   readonly planCode: string;
   readonly billingCycle: 'monthly' | 'annual';
-  readonly countryCode: string;
-  readonly vatNumber: string | null;
+  readonly countryCode?: string | null;
+  readonly vatNumber?: string | null;
   readonly withdrawalWaiverAccepted: boolean;
 }
 

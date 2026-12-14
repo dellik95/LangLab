@@ -2,7 +2,8 @@ import { HttpErrorResponse, HttpHandlerFn, HttpRequest } from '@angular/common/h
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, switchMap, throwError } from 'rxjs';
-import { API_ROUTES, DEFAULT_LOCALES, HTTP_HEADERS, HTTP_METHODS, HttpStatus, STORAGE_KEYS } from '../constants/app.constants';
+import { API_ROUTES, HTTP_HEADERS, HTTP_METHODS, HttpStatus } from '../constants/app.constants';
+import { I18nStore } from '../i18n/i18n.store';
 import { SessionCoordinator } from '../session/session-coordinator.service';
 import { SessionStore } from '../session/session.store';
 import { API_BASE_URL, buildApiUrl } from './api-config';
@@ -17,8 +18,9 @@ const AUTH_SKIP_REFRESH_PATHS: readonly string[] = [
 
 export function localeAndAuthInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
   const sessionStore = inject(SessionStore);
+  const i18n = inject(I18nStore);
   const apiBaseUrl = inject(API_BASE_URL);
-  const locale = readStoredLocale();
+  const locale = i18n.locale();
   const headers: Record<string, string> = {
     [HTTP_HEADERS.acceptLanguage]: locale,
   };
@@ -94,13 +96,4 @@ export function refreshTokenInterceptor(req: HttpRequest<unknown>, next: HttpHan
 
 export function problemDetailsErrorInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
   return next(req).pipe(catchError((error) => throwError(() => normalizeHttpError(error))));
-}
-
-function readStoredLocale(): string {
-  if (typeof globalThis.localStorage === 'undefined') {
-    return DEFAULT_LOCALES.defaultUi;
-  }
-
-  const stored = globalThis.localStorage.getItem(STORAGE_KEYS.uiLocale);
-  return stored === DEFAULT_LOCALES.en ? DEFAULT_LOCALES.en : DEFAULT_LOCALES.uk;
 }
