@@ -34,6 +34,7 @@ using Xunit;
 
 namespace LangLab.Api.Tests;
 
+[Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
 {
     private const string SqlServerImage = "mcr.microsoft.com/mssql/server:2022-latest";

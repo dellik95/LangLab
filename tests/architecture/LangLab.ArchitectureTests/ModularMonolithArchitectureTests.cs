@@ -1,5 +1,6 @@
 using System.Reflection;
-using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using LangLab.Ai.Domain;
 using LangLab.Billing.Domain.Entities;
 using LangLab.BuildingBlocks.Domain.Primitives;
@@ -352,7 +353,7 @@ public sealed class ModularMonolithArchitectureTests
                 continue;
             }
 
-            if (types.Any(t => t.Kind == "interface" && t.Name.StartsWith("I", StringComparison.Ordinal) && t.Name.EndsWith("Repository", StringComparison.Ordinal)))
+            if (types.Any(t => t.Kind == SyntaxKind.InterfaceDeclaration && t.Name.StartsWith("I", StringComparison.Ordinal) && t.Name.EndsWith("Repository", StringComparison.Ordinal)))
             {
                 violations.Add($"{Path.GetRelativePath(modulesRoot, file)} -> [{string.Join(", ", types.Select(t => t.Name))}]");
             }
@@ -377,7 +378,7 @@ public sealed class ModularMonolithArchitectureTests
             }
 
             var hasDedicatedClass = types.Any(t =>
-                t.Kind == "class" &&
+                t.Kind == SyntaxKind.ClassDeclaration &&
                 (dedicatedSuffixes.Any(s => t.Name.EndsWith(s, StringComparison.Ordinal)) ||
                  t.Name.EndsWith("Repository", StringComparison.Ordinal)));
 
@@ -419,51 +420,45 @@ public sealed class ModularMonolithArchitectureTests
         }
     }
 
-    private static List<(string Kind, string Name)> ExtractTopLevelTypes(string source)
+    [Fact]
+    public void TopLevelTypeRule_IgnoresNestedTypesAndRawStringsButDetectsNamespaceMembers()
     {
-        var result = new List<(string Kind, string Name)>();
-        var depth = 0;
-        var inBlockComment = false;
-        var declRegex = new Regex(
-            @"^(?:public|internal|private|protected)?\s*(?:(?:sealed|static|abstract|partial|readonly|ref)\s+)*(class|record|interface|enum|struct)\s+([A-Za-z_][A-Za-z0-9_]*)",
-            RegexOptions.Compiled);
-
-        foreach (var rawLine in source.Split('\n'))
-        {
-            var trimmed = rawLine.Trim();
-            if (depth == 0 && !inBlockComment)
+        const string source = """"
+            namespace Example
             {
-                var match = declRegex.Match(trimmed);
-                if (match.Success)
+                public class Outer
                 {
-                    result.Add((match.Groups[1].Value, match.Groups[2].Value));
+                    public sealed class Nested {}
+                    public const string Sample = """
+                    }
+                    public class NotAType {}
+                    """;
+                }
+                /* public class Comment {} */
+                namespace Child
+                {
+                    internal partial interface IExampleRepository {}
+                    file readonly record struct Identifier(int Value);
                 }
             }
+            """";
 
-            var inString = false;
-            var inChar = false;
-            for (var i = 0; i < rawLine.Length; i++)
-            {
-                var ch = rawLine[i];
-                var next = i + 1 < rawLine.Length ? rawLine[i + 1] : '\0';
+        Assert.Equal(
+            [
+                (SyntaxKind.ClassDeclaration, "Outer"),
+                (SyntaxKind.InterfaceDeclaration, "IExampleRepository"),
+                (SyntaxKind.RecordStructDeclaration, "Identifier")
+            ],
+            ExtractTopLevelTypes(source));
+    }
 
-                if (inBlockComment)
-                {
-                    if (ch == '*' && next == '/') { inBlockComment = false; i++; }
-                    continue;
-                }
-                if (!inString && !inChar && ch == '/' && next == '/') break;
-                if (!inString && !inChar && ch == '/' && next == '*') { inBlockComment = true; i++; continue; }
-                if (!inChar && ch == '"' && (i == 0 || rawLine[i - 1] != '\\')) { inString = !inString; continue; }
-                if (!inString && ch == '\'' && (i == 0 || rawLine[i - 1] != '\\')) { inChar = !inChar; continue; }
-                if (inString || inChar) continue;
-
-                if (ch == '{') depth++;
-                else if (ch == '}') depth--;
-            }
-        }
-
-        return result;
+    private static List<(SyntaxKind Kind, string Name)> ExtractTopLevelTypes(string source)
+    {
+        var root = CSharpSyntaxTree.ParseText(source).GetCompilationUnitRoot();
+        return root.DescendantNodes(node => node is CompilationUnitSyntax or BaseNamespaceDeclarationSyntax)
+            .OfType<BaseTypeDeclarationSyntax>()
+            .Select(type => (type.Kind(), type.Identifier.ValueText))
+            .ToList();
     }
 
     private static void AssertNoDependencies(

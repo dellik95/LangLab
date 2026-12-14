@@ -21,6 +21,7 @@ using Xunit;
 
 namespace LangLab.Api.Tests;
 
+[Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed class TranslationResolutionTests : IAsyncLifetime
 {
     private readonly MsSqlContainer sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
@@ -210,6 +211,7 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
     }
 
     [LiveProviderFact]
+    [Trait(TestCategories.LiveProvider, TestCategories.Required)]
     public async Task LiveProvider_PersistsAndReusesTranslation()
     {
         var name = Environment.GetEnvironmentVariable("LANGLAB_LIVE_TRANSLATION_PROVIDER")!;
