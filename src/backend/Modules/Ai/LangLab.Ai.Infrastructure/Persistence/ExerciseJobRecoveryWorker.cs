@@ -32,32 +32,38 @@ public sealed class ExerciseJobRecoveryWorker(IServiceScopeFactory scopes, ILogg
 
     public async Task<int> RunOnceAsync(CancellationToken ct)
     {
-        Guid[] ids;
-        await using (var scope = scopes.CreateAsyncScope())
-        {
-            var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
-            var cutoff = scope.ServiceProvider.GetRequiredService<IClock>().UtcNow - AiLimits.ReservationLifetime;
-            ids = await db.GenerationJobs.AsNoTracking()
-                .Where(j => j.Status == GenerationJobStatus.Pending && j.CreatedAtUtc < cutoff && !j.Exercises.Any())
-                .OrderBy(j => j.CreatedAtUtc).ThenBy(j => j.Id)
-                .Select(j => j.Id).Take(AiLimits.ReservationCleanupBatch).ToArrayAsync(ct);
-        }
-
+        await using var scan = scopes.CreateAsyncScope();
+        var db = scan.ServiceProvider.GetRequiredService<AiDbContext>();
+        var cutoff = scan.ServiceProvider.GetRequiredService<IClock>().UtcNow - AiLimits.ReservationLifetime;
+        var pending = db.GenerationJobs.AsNoTracking()
+            .Where(j => j.Status == GenerationJobStatus.Pending && j.CreatedAtUtc < cutoff && !j.Exercises.Any());
+        var page = pending;
         var recovered = 0;
-        foreach (var id in ids)
+        while (true)
         {
-            ct.ThrowIfCancellationRequested();
-            await using var scope = scopes.CreateAsyncScope();
-            try
+            var batch = await page.OrderBy(j => j.CreatedAtUtc).ThenBy(j => j.Id)
+                .Select(j => new { j.CreatedAtUtc, j.Id }).Take(AiLimits.ReservationCleanupBatch).ToArrayAsync(ct);
+            foreach (var job in batch)
             {
-                if (await scope.ServiceProvider.GetRequiredService<ExerciseJobRecovery>().RecoverAsync(id, ct)) recovered++;
+                ct.ThrowIfCancellationRequested();
+                await using var scope = scopes.CreateAsyncScope();
+                try
+                {
+                    if (await scope.ServiceProvider.GetRequiredService<ExerciseJobRecovery>().RecoverAsync(job.Id, ct)) recovered++;
+                }
+                catch (Exception ex) when (!ct.IsCancellationRequested)
+                {
+                    logger.LogWarning("Exercise generation {JobId} could not be recovered due to {ErrorType}", job.Id, ex.GetType().Name);
+                }
             }
-            catch (Exception ex) when (!ct.IsCancellationRequested)
-            {
-                logger.LogWarning("Exercise generation {JobId} could not be recovered due to {ErrorType}", id, ex.GetType().Name);
-            }
+
+            // Advance past unresolved jobs too, so one full page of live reservations cannot starve the rest.
+            if (batch.Length < AiLimits.ReservationCleanupBatch) break;
+            var last = batch[^1];
+            page = pending.Where(j => j.CreatedAtUtc > last.CreatedAtUtc ||
+                j.CreatedAtUtc == last.CreatedAtUtc && j.Id.CompareTo(last.Id) > 0);
         }
-        if (ids.Length > 0) logger.LogInformation("Finalized {Count} stale exercise jobs", recovered);
+        if (recovered > 0) logger.LogInformation("Finalized {Count} stale exercise jobs", recovered);
         return recovered;
     }
 }

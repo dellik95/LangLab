@@ -1,3 +1,5 @@
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
@@ -9,6 +11,7 @@ namespace LangLab.Ai.Infrastructure.Retention;
 
 public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetentionHandler
 {
+    public const string DeletionCoverage = "ai.user-deletion.v2";
     public string ModuleName => "Ai";
 
     public async Task<DataPurgeResult> PurgeExpiredDataAsync(
@@ -19,7 +22,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         var batchSize = Math.Clamp(policy.BatchSize, 50, 2000);
         var deleted = await GenerationWork.PurgeExpiredAsync(dbContext, nowUtc, batchSize, cancellationToken);
         var translationCutoff = nowUtc.AddDays(-Math.Max(1, policy.AiTranslationHistoryDays));
-        var reservationCutoff = nowUtc.AddDays(-30);
+        var reservationCutoff = nowUtc - AiLimits.ReservationRetention;
         await new EfAiRepository(dbContext).ReleaseExpiredAsync(nowUtc, null, batchSize, cancellationToken);
 
         // 1. Purge translation history older than 180 days (#117)
@@ -97,9 +100,12 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
             deleted++;
         }
 
-        // 2. Purge old idempotency reservations (>30 days)
+        // Keep the paid result until its matching exercise job is finalized.
         var oldReservations = await dbContext.UsageReservations
             .Where(r => r.State != ReservationState.Reserved && r.UpdatedAtUtc < reservationCutoff)
+            .Where(r => r.AgentKey != AiAgentKeys.ExerciseGenerator || r.State != ReservationState.Committed ||
+                !dbContext.GenerationJobs.Any(j => j.UserId == r.UserId && j.Status == GenerationJobStatus.Pending &&
+                    r.RequestId == GenerationJob.AgentRequestPrefix + j.Id.ToString().Replace("-", "").ToLower()))
             .OrderBy(r => r.CreatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);
@@ -186,7 +192,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         CancellationToken cancellationToken = default)
     {
         var receipt = await dbContext.Set<DeletionReceipt>().FindAsync([requestId], cancellationToken);
-        const string coverage = "ai.user-deletion.v2";
+        const string coverage = DeletionCoverage;
         if (receipt is not null && await dbContext.ProcessedMessages.AnyAsync(
             x => x.MessageId == requestId && x.HandlerName == coverage, cancellationToken))
             return new UserDeletionResult(ModuleName, receipt.RecordsDeleted, receipt.RecordsAnonymized);

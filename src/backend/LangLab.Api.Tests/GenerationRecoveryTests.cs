@@ -4,6 +4,8 @@ using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Ai.Infrastructure.Retention;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application.Speech;
@@ -70,6 +72,53 @@ public sealed class GenerationRecoveryTests
         Assert.Equal(GenerationJobStatus.Pending, jobs[live.Id].Status);
         Assert.Equal(1m, (await db.AiQuotas.SingleAsync()).ReservedUsd);
         Assert.Single(await db.GeneratedExercises.ToListAsync());
+    }
+
+    [Fact]
+    public async Task Paid_job_survives_retention_and_recovers_behind_a_full_page_of_live_reservations()
+    {
+        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await sql.StartAsync();
+        var clock = new Clock();
+        var options = new DbContextOptionsBuilder<AiDbContext>().UseSqlServer(sql.GetConnectionString(),
+            builder => builder.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options;
+        await using var db = new AiDbContext(options);
+        await db.Database.MigrateAsync();
+        var user = Guid.NewGuid();
+        var old = clock.UtcNow - AiLimits.ReservationRetention - TimeSpan.FromDays(1);
+        const string agent = AiAgentKeys.ExerciseGenerator;
+        const string period = "2026-12";
+        const string output = """{"exercises":[{"exerciseType":"TrueFalse","difficulty":"Easy","prompt":"hola","explanation":"hi","statement":"hi","correctBool":true}]}""";
+        var quota = AiQuota.Create(user, agent, period, 1000, 100m, old);
+        db.AiQuotas.Add(quota);
+        for (var i = 0; i < AiLimits.ReservationCleanupBatch; i++)
+        {
+            var job = GenerationJob.Create(user, $"live-{i}", "es", "uk", "A2", "travel", "TrueFalse", 1, old);
+            db.GenerationJobs.Add(job);
+            quota.Reserve(1, 1m, clock.UtcNow);
+            db.UsageReservations.Add(UsageReservation.Create(user, job.AgentRequestId(), agent, period,
+                1, 1m, "hash", "trace", clock.UtcNow));
+        }
+        var paid = GenerationJob.Create(user, "paid", "es", "uk", "A2", "travel", "TrueFalse", 1, old.AddMinutes(1));
+        db.GenerationJobs.Add(paid);
+        var receipt = UsageReservation.Create(user, paid.AgentRequestId(), agent, period, 1, 1m, "hash", "trace", old);
+        receipt.MarkCommitted(output, old);
+        db.UsageReservations.Add(receipt);
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var retention = new AiDataRetentionHandler(db);
+        var policy = new DataRetentionPolicyOptions();
+        await retention.PurgeExpiredDataAsync(policy, clock.UtcNow);
+        Assert.True(await db.UsageReservations.AnyAsync(r => r.Id == receipt.Id));
+        await using var services = new ServiceCollection().AddLogging().AddSingleton<IClock>(clock)
+            .AddScoped(_ => new AiDbContext(options)).AddScoped<ExerciseJobRecovery>()
+            .AddSingleton<ExerciseJobRecoveryWorker>().BuildServiceProvider(validateScopes: true);
+        Assert.Equal(1, await services.GetRequiredService<ExerciseJobRecoveryWorker>().RunOnceAsync(default));
+        Assert.Equal(GenerationJobStatus.Completed, (await db.GenerationJobs.SingleAsync(j => j.Id == paid.Id)).Status);
+        Assert.Equal(AiLimits.ReservationCleanupBatch, await db.GenerationJobs.CountAsync(j => j.Status == GenerationJobStatus.Pending));
+        await retention.PurgeExpiredDataAsync(policy, clock.UtcNow);
+        Assert.False(await db.UsageReservations.AnyAsync(r => r.Id == receipt.Id));
     }
 
     private sealed class Clock : IClock
