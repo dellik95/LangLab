@@ -40,7 +40,7 @@ public static class AdminMediaEndpoints
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var (upload, error) = await MultipartUpload.ReadAsync(request, isMedia: true, ct);
-            if (upload is null) return Results.BadRequest(new { detail = error });
+            if (upload is null) return ApiOutcomeMapper.InvalidRequest(httpContext, error);
             var file = upload.File;
             var form = upload.Fields;
 

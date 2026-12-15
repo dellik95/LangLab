@@ -30,6 +30,25 @@ public sealed class StudyPlanTests
     }
 
     [Fact]
+    public async Task Planner_ranks_the_101st_lesson_before_truncating_the_prompt()
+    {
+        await using var db = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        await AiAgentSeeder.SeedAsync(db);
+        var lessons = Enumerable.Range(1, 101).Select(index => new PublishedLessonRefDto(
+            Guid.NewGuid(), Guid.NewGuid(), "course", "Course", $"Lección {index}", index == 101 ? "B1" : "A1", 8)).ToArray();
+        var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 11, 0, 0, TimeSpan.Zero));
+        var runner = new AgentRunner(new EfAiRepository(db), new MockLlmProvider(), new RuleBasedAiContentModerator(),
+            new PromptTemplateRenderer(), new AiGatewayOptions { Provider = "Mock", Region = "swedencentral" },
+            clock, NullLogger<AgentRunner>.Instance);
+        var service = new GenerateStudyPlanCommandHandler(runner, new EfStudyPlanRepository(db), new StubCatalogReader(lessons), clock);
+        var generated = await service.HandleAsync(Guid.NewGuid(), new GenerateStudyPlanRequest("es", "uk", "B1"),
+            15, "es", "planning");
+        var plan = Assert.IsType<StudyPlansOverviewDto>(generated.Value).DraftPlan!;
+        Assert.Equal(lessons[^1].LessonId, plan.Items.First(item => item.ContentId.HasValue).ContentId);
+    }
+
+    [Fact]
     public async Task GenerateAndAccept_10MinDailyCap_PreservesActivePlanUntilAccepted_AndRejectsUnpublishedLessons()
     {
         var db = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()

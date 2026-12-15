@@ -37,6 +37,9 @@ public static class AiErrorCodes
     public const string PromptInjectionBlocked = "ai.prompt_injection_blocked";
     public const string SchemaValidationFailed = "ai.schema_validation_failed";
     public const string ProviderTimeout = "ai.provider_timeout";
+    public const string OutputTruncated = "ai.output_truncated";
+    public const string Cancelled = "ai.cancelled";
+    public const string RequestInProgress = "ai.request_in_progress";
     public const string ProviderRateLimited = "ai.provider_rate_limited";
     public const string ProviderUnavailable = "ai.provider_unavailable";
     public const string NonEuRegionRejected = "ai.non_eu_region_rejected";

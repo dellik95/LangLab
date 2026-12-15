@@ -1,6 +1,8 @@
 using DotNet.Testcontainers.Builders;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
+using LangLab.Content.Infrastructure.Catalog;
 using LangLab.Content.Application.Taxonomy;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
@@ -20,6 +22,55 @@ namespace LangLab.Api.Tests;
 
 public sealed partial class MigrationsIntegrationTests
 {
+    [Fact]
+    public async Task Catalog_search_keeps_accented_substrings_counts_and_all_planner_candidates()
+    {
+        var options = new DbContextOptionsBuilder<ContentDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(_sqlContainer.GetConnectionString(),
+                sql => sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;
+        await using var db = new ContentDbContext(options);
+        await db.Database.MigrateAsync();
+        var dependencies = new ServiceCollection().AddLogging();
+        dependencies.AddHybridCache();
+        await using var services = dependencies.BuildServiceProvider();
+        await using var cache = new CatalogCache(new ConfigurationBuilder().Build(), services.GetRequiredService<HybridCache>(),
+            NullLogger<CatalogCache>.Instance);
+
+        var course = Assert.IsType<Course>(Course.Create(Slug.FromTrusted("coffee"), LanguageCode.FromTrusted("es"),
+            "uk", Level.FromTrusted("CEFR", "A1"), "Un café", "Intro").Value);
+        course.Publish(true, course.Version);
+        var module = Assert.IsType<CourseModule>(CourseModule.Create(course.Id, "Lessons", "", 1).Value);
+        module.Update(module.Title, module.Summary, PublicationStatus.Published, module.Version);
+        db.AddRange(course, module);
+        const int published = 101;
+        var lessons = Enumerable.Range(1, published + 1).Select(i =>
+        {
+            var lesson = Assert.IsType<Lesson>(Lesson.Create(module.Id, Slug.FromTrusted($"lesson-{i}"),
+                $"Lesson {i}", "", "Theory", "", i).Value);
+            if (i <= published)
+                lesson.Update(lesson.Title, "", "Theory", "", i, PublicationStatus.Published, lesson.Version);
+            return lesson;
+        }).ToArray();
+        db.AddRange(lessons);
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var admin = new AdminContentRepository(db, cache);
+        var catalog = new PublicCatalogRepository(db, cache);
+        foreach (var term in new[] { "AFÉ", "afé" })
+        {
+            var row = Assert.Single((await admin.SearchCoursesAsync(new AdminCoursesQuery(term, "es"))).Items);
+            Assert.Equal(1, row.ModuleCount);
+            Assert.Equal(lessons.Length, row.LessonCount);
+            Assert.Equal(course.Id, Assert.Single((await catalog.SearchPublishedAsync(new CatalogCoursesQuery(term, "es"))).Items).Id);
+        }
+
+        Assert.Empty((await admin.SearchCoursesAsync(new AdminCoursesQuery("%", "es"))).Items);
+        var candidates = await new PublishedLessonCatalogReader(db).GetPublishedLessonsAsync("es");
+        Assert.Equal(lessons.Take(published).Select(l => l.Id), candidates.Select(c => c.LessonId));
+        Assert.Empty(db.ChangeTracker.Entries());
+    }
+
     [Fact]
     public async Task Catalog_localizes_beyond_editor_preview_and_rotates_both_replicas_after_commit()
     {

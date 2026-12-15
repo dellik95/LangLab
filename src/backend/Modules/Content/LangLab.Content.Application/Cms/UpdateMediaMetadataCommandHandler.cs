@@ -4,7 +4,7 @@ using static LangLab.Content.Application.Cms.MediaAssetMapping;
 
 namespace LangLab.Content.Application.Cms;
 
-public sealed class UpdateMediaMetadataCommandHandler(ICmsRepository repository)
+public sealed class UpdateMediaMetadataCommandHandler(IMediaLibrary repository)
 {
     public async Task<Outcome<MediaAssetDto>> HandleAsync(
         Guid id,

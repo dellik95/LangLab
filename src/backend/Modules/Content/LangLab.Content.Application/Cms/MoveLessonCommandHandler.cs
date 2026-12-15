@@ -4,7 +4,7 @@ using static LangLab.Content.Application.Cms.LessonRevisionMapping;
 
 namespace LangLab.Content.Application.Cms;
 
-public sealed class MoveLessonCommandHandler(ICmsRepository repository)
+public sealed class MoveLessonCommandHandler(ILessonEditor repository)
 {
     public async Task<Outcome<LessonCmsDetailDto>> HandleAsync(
         Guid lessonId,
@@ -24,6 +24,8 @@ public sealed class MoveLessonCommandHandler(ICmsRepository repository)
         }
 
         var (lesson, sourceModule, sourceCourse) = lessonCtx.Value;
+        if (request.ExpectedVersion is int version && version != lesson.Version)
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.LessonVersionConflict, "Lesson has changed.");
         var (targetModule, targetCourse) = targetModuleCtx.Value;
 
         // Cross-language move is strictly forbidden (#26 [B01])
@@ -35,21 +37,26 @@ public sealed class MoveLessonCommandHandler(ICmsRepository repository)
         }
 
         var targetLessons = await repository.GetModuleLessonsOrderedAsync(targetModule.Id, cancellationToken);
-        var nextPosition = request.Position is > 0
-            ? Math.Clamp(request.Position.Value, 1, targetLessons.Count + 1)
-            : targetLessons.Count + 1;
-
-        lesson.MoveToModule(targetModule.Id, nextPosition);
+        var ordered = targetLessons.Where(l => l.Id != lesson.Id).ToList();
+        if (ordered.Any(l => string.Equals(l.Slug, lesson.Slug, StringComparison.OrdinalIgnoreCase)))
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.LessonDuplicateSlug, "Lesson slug is already in use.");
+        var position = request.Position is > 0 ? Math.Min(request.Position.Value, ordered.Count + 1) : ordered.Count + 1;
+        targetModule.RecordLessonOrderChange();
+        lesson.MoveByEditor(targetModule.Id, position);
+        ordered.Insert(position - 1, lesson);
+        for (var i = 0; i < ordered.Count; i++)
+            if (ordered[i].Position != i + 1) ordered[i].SetPosition(i + 1);
 
         // Normalize source module positions if moving across modules
         if (sourceModule.Id != targetModule.Id)
         {
+            sourceModule.RecordLessonOrderChange();
             var remaining = (await repository.GetModuleLessonsOrderedAsync(sourceModule.Id, cancellationToken))
                 .Where(l => l.Id != lesson.Id)
                 .ToList();
             for (var i = 0; i < remaining.Count; i++)
             {
-                remaining[i].SetPosition(i + 1);
+                if (remaining[i].Position != i + 1) remaining[i].SetPosition(i + 1);
             }
         }
 

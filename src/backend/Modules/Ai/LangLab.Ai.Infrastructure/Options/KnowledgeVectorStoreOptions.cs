@@ -15,5 +15,6 @@ public sealed class KnowledgeVectorStoreOptions
     public string CollectionName { get; set; } = "knowledge";
     public string? EmbeddingDeployment { get; set; }
     public string? EmbeddingModel { get; set; }
+    public bool RepairIndexDrift { get; set; }
     public int? EmbeddingDimensions { get; set; }
 }

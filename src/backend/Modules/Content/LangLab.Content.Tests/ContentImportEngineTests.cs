@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Application.Languages;
 using LangLab.Content.Contracts;
@@ -172,6 +173,97 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal(90, rerun.SkippedLessons);
     }
 
+    [Theory]
+    [InlineData("bad.json", "bad.json")]
+    [InlineData("../bad.json", "invalid path")]
+    [InlineData("broken.json", "$.questions[0].answer")]
+    public async Task Invalid_manifest_is_rejected_before_writes(string file, string expected)
+    {
+        WriteSampleDataset("Hola");
+        File.WriteAllText(Path.Combine(_tempDir, "units", "broken.json"),
+            """{"blocks":[{"title":"Test","notes":["Test"]}],"questions":[{"prompt":"?","options":["A","B"],"answer":2}]}""");
+        File.WriteAllText(Path.Combine(_tempDir, "courses.json"), JsonSerializer.Serialize(new
+        {
+            courses = new[] { new { slug = "test", title = "Course", modules = new[] {
+                new { key = "test-mod", title = "Test", lessons = new[] { new { title = "Test", file } } } } } }
+        }));
+        var repo = new InMemoryImportRepository();
+        var engine = new ContentImportEngine(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])), TimeProvider.System);
+        foreach (var preview in new[] { true, false })
+        {
+            var report = await engine.RunAsync(new SpanishLessonsAdapter(), _tempDir, DefaultLocales.Spanish, preview);
+            Assert.Contains(expected, Assert.Single(report.Errors));
+            Assert.Empty(repo.Courses);
+        }
+    }
+
+    [Theory]
+    [InlineData("duplicate", "$.courses[0].modules[0].lessons[1].sourceKey")]
+    [InlineData("locale", "$.courses[0].modules[0].lessons[0].localizedFiles.en")]
+    [InlineData("table", "bad.json $.blocks[0].tables[0].rows")]
+    public async Task Preflight_identifies_the_invalid_key_locale_or_table(string problem, string expected)
+    {
+        WriteSampleDataset("Hola");
+        var lesson = new { title = "Intro", sourceKey = "intro", file = "bad.json",
+            localizations = problem == "locale" ? new { en = new { title = "Introduction" } } : null };
+        var module = new { key = "start", title = "Start", lessons = problem == "duplicate" ? new[] { lesson, lesson } : [lesson] };
+        var course = new { title = "Course", slug = "test", modules = new[] { module } };
+        File.WriteAllText(Path.Combine(_tempDir, "courses.json"), JsonSerializer.Serialize(new { courses = new[] { course } }));
+        File.WriteAllText(Path.Combine(_tempDir, "units", "bad.json"),
+            """{"blocks":[{"title":"Test","tables":[{"headers":["A","B"],"rows":[["A"]]}]}]}""");
+
+        var repo = new InMemoryImportRepository();
+        var engine = new ContentImportEngine(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])), TimeProvider.System);
+        var report = await engine.RunAsync(new SpanishLessonsAdapter(), _tempDir, DefaultLocales.Spanish, false);
+        Assert.Contains(expected, Assert.Single(report.Errors));
+        Assert.Empty(repo.Courses);
+        Assert.Empty(repo.ImportMaps);
+    }
+
+    [Fact]
+    public async Task Partial_manifest_only_archives_explicit_keys_without_level_filter()
+    {
+        var repo = new InMemoryImportRepository();
+        var engine = new ContentImportEngine(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])), TimeProvider.System);
+        var adapter = new SpanishLessonsAdapter();
+        var root = FindCanonicalSpanishSeedDir();
+        Assert.Empty((await engine.RunAsync(adapter, root, DefaultLocales.Spanish, false, true)).Errors);
+        var source = (await adapter.ReadAsync(root, DefaultLocales.Spanish)).First();
+        var firstModule = source.Modules.First(m => m.Lessons.Count > 1);
+        var secondLesson = firstModule.Lessons[1];
+        var overlap = new FixedPackage(source with
+        {
+            Modules = [firstModule with { Lessons = [secondLesson with { Position = firstModule.Lessons[0].Position }] }]
+        });
+        var refused = await engine.RunAsync(overlap, "", DefaultLocales.Spanish, false);
+        Assert.Contains("position", Assert.Single(refused.Errors));
+        Assert.Equal(secondLesson.Position, repo.Lessons.Single(l => l.SourceKey == secondLesson.SourceKey).Position);
+
+        var omitted = source.Modules[^1];
+        var packet = source with { Modules = source.Modules.SkipLast(1).ToArray() };
+        var module = repo.Modules.Single(m => m.Title == omitted.Title);
+        var partial = new FixedPackage(packet);
+        Assert.Empty((await engine.RunAsync(partial, "", DefaultLocales.Spanish, false)).Errors);
+        Assert.Equal(PublicationStatus.Published, module.Status);
+        var explicitRemoval = new FixedPackage(packet with
+        {
+            ArchiveSourceKeys = [omitted.SourceKey, .. omitted.Lessons.Select(l => l.SourceKey)]
+        });
+        Assert.Empty((await engine.RunAsync(explicitRemoval, "", DefaultLocales.Spanish, false, levelFilter: source.LevelCode)).Errors);
+        var preview = await engine.RunAsync(explicitRemoval, "", DefaultLocales.Spanish, true);
+        Assert.Equal(PublicationStatus.Published, module.Status);
+        var actual = await engine.RunAsync(explicitRemoval, "", DefaultLocales.Spanish, false);
+        Assert.Equal(preview.Decisions, actual.Decisions);
+        Assert.Equal(PublicationStatus.Archived, module.Status);
+    }
+
+    private sealed class FixedPackage(ImportedCourseInput course) : IContentSourceAdapter
+    {
+        public string AdapterName => "sample";
+        public Task<IReadOnlyList<ImportedCourseInput>> ReadAsync(string path, string language, CancellationToken ct = default)
+            => Task.FromResult<IReadOnlyList<ImportedCourseInput>>([course]);
+    }
+
     private static string FindCanonicalSpanishSeedDir()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
@@ -316,6 +408,9 @@ public sealed class ContentImportEngineTests : IDisposable
             CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyDictionary<Guid, ImportMap>>(
                 ImportMaps.Where(m => targetIds.Contains(m.TargetId)).GroupBy(m => m.TargetId).ToDictionary(g => g.Key, g => g.First()));
+
+        public Task ExecuteAtomicallyAsync(Func<CancellationToken, Task> apply, CancellationToken cancellationToken) =>
+            apply(cancellationToken);
 
         public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
     }

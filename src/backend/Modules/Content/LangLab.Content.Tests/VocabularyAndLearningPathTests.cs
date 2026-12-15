@@ -1,12 +1,12 @@
+using LangLab.BuildingBlocks.Domain.Constants;
+using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary.LearningPaths;
 using LangLab.Content.Application.Vocabulary.Lexemes;
 using LangLab.Content.Application.Vocabulary.Lookup;
 using LangLab.Content.Application.Vocabulary.PersonalDictionary;
 using LangLab.Content.Application.Vocabulary.Reviews;
-using LangLab.BuildingBlocks.Domain.Constants;
-using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Progress;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
@@ -155,17 +155,22 @@ public sealed class VocabularyAndLearningPathTests
         public List<UserWord> UserWords { get; } = [];
         public List<WordReviewEvent> ReviewEvents { get; } = [];
 
-        public Task<Course?> FindPublishedCourseByIdWithGraphAsync(Guid courseId, CancellationToken ct = default) =>
+        public Task<Course?> FindPublishedCourseAsync(Guid courseId, CancellationToken ct = default) =>
             Task.FromResult(courses.SingleOrDefault(c => c.Id == courseId && c.Status == PublicationStatus.Published));
-        public Task<IReadOnlyList<Course>> GetPublishedCoursesWithGraphByLanguageAsync(LanguageCode lang, CancellationToken ct = default) =>
-            Task.FromResult<IReadOnlyList<Course>>(courses.Where(c => c.TargetLanguage == lang).ToList());
+        public Task<IReadOnlyList<PathCourse>> GetPublishedPathsAsync(LanguageCode lang, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<PathCourse>>(courses.Where(c => c.TargetLanguage == lang)
+                .Select(c => new PathCourse(c.Id, c.Slug, c.Title, c.Summary, c.LevelCode,
+                    c.Modules.Where(m => m.Status == PublicationStatus.Published)
+                        .Select(m => new PathModule(m.Id, m.Title, m.Summary, m.Position,
+                            m.Lessons.Where(l => l.Status == PublicationStatus.Published)
+                                .Select(l => new PathLesson(l.Id, l.Slug, l.Title, l.Summary, l.Position)).ToList())).ToList())).ToList());
         public Task<IReadOnlyList<CourseEnrollment>> GetUserEnrollmentsAsync(Guid userId, CancellationToken ct = default) =>
             Task.FromResult<IReadOnlyList<CourseEnrollment>>(Enrollments.Where(e => e.UserId == userId).ToList());
         public Task<CourseEnrollment?> FindEnrollmentAsync(Guid userId, Guid courseId, CancellationToken ct = default) =>
             Task.FromResult(Enrollments.SingleOrDefault(e => e.UserId == userId && e.CourseId == courseId));
         public Task AddEnrollmentAsync(CourseEnrollment enrollment, CancellationToken ct = default) { Enrollments.Add(enrollment); return Task.CompletedTask; }
-        public Task<IReadOnlyList<LessonProgress>> GetUserLessonProgressesAsync(Guid userId, IReadOnlyCollection<Guid> ids, CancellationToken ct = default) =>
-            Task.FromResult<IReadOnlyList<LessonProgress>>([]);
+        public Task<IReadOnlyList<PathProgress>> GetUserLessonProgressesAsync(Guid userId, IReadOnlyCollection<Guid> ids, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<PathProgress>>([]);
 
         public Task<IReadOnlyList<Lexeme>> SearchLexemesAsync(LanguageCode lang, string? query, int limit, CancellationToken ct = default) =>
             Task.FromResult<IReadOnlyList<Lexeme>>(Lexemes.Where(l => l.TargetLanguage == lang).Take(limit).ToList());

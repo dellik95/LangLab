@@ -1,7 +1,7 @@
 
 namespace LangLab.Content.Application.Cms;
 
-public sealed class ListContentImportJobsQueryHandler(ICmsRepository repository)
+public sealed class ListContentImportJobsQueryHandler(ICoursePackages repository)
 {
     public async Task<IReadOnlyList<ContentImportJobDto>> HandleAsync(int limit = 20, CancellationToken cancellationToken = default)
     {

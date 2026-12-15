@@ -11,13 +11,14 @@ using static LangLab.Content.Application.Cms.CoursePackageFormat;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class ImportCoursePackageCommandHandler(
-    ICmsRepository repository,
+    ICoursePackages repository,
     TargetLanguageValidator languageValidator,
     IClock clock)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         WriteIndented = true,
+        AllowDuplicateProperties = false,
         PropertyNameCaseInsensitive = true
     };
 
@@ -48,7 +49,6 @@ public sealed class ImportCoursePackageCommandHandler(
 
         var errors = new List<string>();
         var warnings = new List<string>();
-        var diffItems = new List<ContentImportDiffItemDto>();
 
         var langOutcome = await languageValidator.ValidateActiveLanguageAsync(package.TargetLanguage, cancellationToken);
         if (langOutcome.Value is DomainFailure langFailure)
@@ -70,83 +70,13 @@ public sealed class ImportCoursePackageCommandHandler(
             errors.Add(levelFailure.GetMessage());
         }
 
-        var modulesList = package.Modules ?? [];
-        if (modulesList.Count == 0)
-        {
-            warnings.Add("Course package contains no modules.");
-        }
-
-        foreach (var mod in modulesList)
-        {
-            foreach (var les in mod.Lessons ?? [])
-            {
-                if (!string.IsNullOrWhiteSpace(les.ContentJson))
-                {
-                    var blockErr = await LessonBlocksValidator.ValidateAsync(les.ContentJson, repository, cancellationToken);
-                    if (blockErr is not null)
-                    {
-                        errors.Add($"Lesson '{les.Slug}': {blockErr}");
-                    }
-                }
-            }
-        }
-
+        await CoursePackageValidation.ValidateAsync(package, repository, errors, warnings, cancellationToken);
         var existingCourse = slugOutcome.Value is Slug validSlug
             ? await repository.FindCourseTreeBySlugAsync(validSlug.Value, cancellationToken)
             : null;
 
-        int modulesToCreate = 0, modulesToUpdate = 0, lessonsToCreate = 0, lessonsToUpdate = 0;
-
-        if (existingCourse is null)
-        {
-            diffItems.Add(new ContentImportDiffItemDto("Course", package.Slug, "Create", $"New course '{package.Title}' ({package.TargetLanguage} {package.LevelCode})"));
-        }
-        else
-        {
-            if (!string.Equals(existingCourse.TargetLanguage.Value, package.TargetLanguage, StringComparison.OrdinalIgnoreCase))
-            {
-                errors.Add($"Cannot change existing course targetLanguage from '{existingCourse.TargetLanguage.Value}' to '{package.TargetLanguage}'.");
-            }
-            diffItems.Add(new ContentImportDiffItemDto("Course", existingCourse.Slug, "Update", $"Update metadata for '{package.Title}'"));
-        }
-
-        var existingModulesByPos = existingCourse?.Modules.ToDictionary(m => m.Position) ?? new Dictionary<int, CourseModule>();
-
-        for (var mIdx = 0; mIdx < modulesList.Count; mIdx++)
-        {
-            var modDto = modulesList[mIdx];
-            var pos = modDto.Position > 0 ? modDto.Position : mIdx + 1;
-            var existingMod = existingModulesByPos.GetValueOrDefault(pos);
-
-            if (existingMod is null)
-            {
-                modulesToCreate++;
-                diffItems.Add(new ContentImportDiffItemDto("Module", $"#{pos}", "Create", modDto.Title));
-            }
-            else
-            {
-                modulesToUpdate++;
-                diffItems.Add(new ContentImportDiffItemDto("Module", $"#{pos}", "Update", modDto.Title));
-            }
-
-            var existingLessonsBySlug = existingMod?.Lessons.ToDictionary(l => l.Slug, StringComparer.OrdinalIgnoreCase)
-                ?? new Dictionary<string, Lesson>(StringComparer.OrdinalIgnoreCase);
-
-            foreach (var lesDto in modDto.Lessons ?? [])
-            {
-                if (existingLessonsBySlug.ContainsKey(lesDto.Slug))
-                {
-                    lessonsToUpdate++;
-                    diffItems.Add(new ContentImportDiffItemDto("Lesson", lesDto.Slug, "Update", lesDto.Title));
-                }
-                else
-                {
-                    lessonsToCreate++;
-                    diffItems.Add(new ContentImportDiffItemDto("Lesson", lesDto.Slug, "Create", lesDto.Title));
-                }
-            }
-        }
-
+        var plan = CoursePackagePlan.Build(package, existingCourse, errors);
+        var (modulesToCreate, modulesToUpdate, lessonsToCreate, lessonsToUpdate, diffItems, _) = plan;
         var nowUtc = clock.UtcNow;
         var jobStatus = errors.Count > 0
             ? ContentImportJobStatus.Failed
@@ -159,96 +89,8 @@ public sealed class ImportCoursePackageCommandHandler(
             var courseSlug = (Slug)slugOutcome.Value!;
             var level = (Level)levelOutcome.Value!;
 
-            Course course;
-            if (existingCourse is null)
-            {
-                var createdOutcome = Course.Create(
-                    courseSlug,
-                    targetLang,
-                    string.IsNullOrWhiteSpace(package.InstructionLocale) ? "uk" : package.InstructionLocale,
-                    level,
-                    package.Title,
-                    package.Summary ?? string.Empty,
-                    package.CoverUrl);
-                if (createdOutcome.Value is DomainFailure cf)
-                {
-                    return cf;
-                }
-                course = (Course)createdOutcome.Value!;
-                await repository.AddCourseAsync(course, cancellationToken);
-            }
-            else
-            {
-                course = existingCourse;
-                course.UpdateMetadata(
-                    package.Title,
-                    package.Summary ?? string.Empty,
-                    level,
-                    string.IsNullOrWhiteSpace(package.InstructionLocale) ? course.InstructionLocale : package.InstructionLocale,
-                    package.CoverUrl ?? course.CoverUrl,
-                    course.Version);
-            }
-
-            for (var mIdx = 0; mIdx < modulesList.Count; mIdx++)
-            {
-                var modDto = modulesList[mIdx];
-                var pos = modDto.Position > 0 ? modDto.Position : mIdx + 1;
-                var existingMod = existingModulesByPos.GetValueOrDefault(pos);
-
-                CourseModule module;
-                if (existingMod is null)
-                {
-                    var modOutcome = CourseModule.Create(course.Id, modDto.Title, modDto.Summary ?? string.Empty, pos);
-                    if (modOutcome.Value is DomainFailure mf) return mf;
-                    module = (CourseModule)modOutcome.Value!;
-                    await repository.AddModuleAsync(module, cancellationToken);
-                }
-                else
-                {
-                    module = existingMod;
-                    var modStatus = Enum.TryParse<PublicationStatus>(modDto.Status, true, out var ms) ? ms : module.Status;
-                    module.Update(modDto.Title, modDto.Summary ?? string.Empty, modStatus, module.Version);
-                }
-
-                var existingLessonsBySlug = existingMod?.Lessons.ToDictionary(l => l.Slug, StringComparer.OrdinalIgnoreCase)
-                    ?? new Dictionary<string, Lesson>(StringComparer.OrdinalIgnoreCase);
-
-                var lPos = 1;
-                foreach (var lesDto in modDto.Lessons ?? [])
-                {
-                    var posVal = lesDto.Position > 0 ? lesDto.Position : lPos;
-                    lPos++;
-
-                    if (existingLessonsBySlug.TryGetValue(lesDto.Slug, out var existingLesson))
-                    {
-                        existingLesson.UpdateContentBlocks(
-                            lesDto.ContentJson,
-                            lesDto.Title,
-                            lesDto.Summary ?? string.Empty,
-                            lesDto.TheoryText ?? string.Empty,
-                            lesDto.ExamplesText ?? string.Empty,
-                            lesDto.IsDemoPreview);
-                    }
-                    else
-                    {
-                        var lSlugOutcome = Slug.Create(lesDto.Slug);
-                        if (lSlugOutcome.Value is DomainFailure lsf) return lsf;
-                        var lOutcome = Lesson.Create(
-                            module.Id,
-                            (Slug)lSlugOutcome.Value!,
-                            lesDto.Title,
-                            lesDto.Summary ?? string.Empty,
-                            lesDto.TheoryText ?? string.Empty,
-                            lesDto.ExamplesText ?? string.Empty,
-                            posVal,
-                            contentJson: lesDto.ContentJson);
-                        if (lOutcome.Value is DomainFailure lf) return lf;
-                        var createdLesson = (Lesson)lOutcome.Value!;
-                        if (lesDto.IsDemoPreview) createdLesson.SetDemoPreview(true);
-                        await repository.AddLessonAsync(createdLesson, cancellationToken);
-                    }
-                }
-            }
+            if (await plan.ApplyAsync(repository, package, existingCourse, targetLang, courseSlug, level, cancellationToken) is { } failure)
+                return failure;
         }
 
         var summaryJson = JsonSerializer.Serialize(new

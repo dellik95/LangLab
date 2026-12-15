@@ -1,9 +1,9 @@
 using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Application.Workflows;
 using LangLab.Ai.Contracts;
-using LangLab.Content.Contracts;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Content.Contracts;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -40,6 +40,8 @@ public sealed class KnowledgeRetrievalTests
     {
         public Guid[] Hits { get; set; } = [];
         public int Queries { get; private set; }
+        public Task<IReadOnlyList<KnowledgeChunk>> FindDriftAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct)
+            => Task.FromResult<IReadOnlyList<KnowledgeChunk>>([]);
         public Task EnsureAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct) => Task.CompletedTask;
         public Task RemoveAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct) => Task.CompletedTask;
         public Task<IReadOnlyList<Guid>> SearchAsync(string query, string language, bool premium, int limit, CancellationToken ct)

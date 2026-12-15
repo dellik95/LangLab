@@ -6,7 +6,7 @@ using static LangLab.Content.Application.Cms.CoursePackageFormat;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class ExportCourseQueryHandler(
-    ICmsRepository repository,
+    ICoursePackages repository,
     IClock clock)
 {
     public async Task<Outcome<CoursePackageDto>> HandleAsync(

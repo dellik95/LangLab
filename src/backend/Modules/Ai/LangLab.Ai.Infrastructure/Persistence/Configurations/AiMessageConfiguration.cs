@@ -17,7 +17,9 @@ internal sealed class AiMessageConfiguration : IEntityTypeConfiguration<AiMessag
         entity.ToTable(TableName);
         entity.HasKey(x => x.Id);
         entity.Property(x => x.Role).HasConversion<string>().HasMaxLength(RoleMaxLength).IsRequired();
-        entity.Property(x => x.State).HasConversion<string>().HasMaxLength(StateMaxLength).IsRequired();
+        entity.Property(x => x.State).HasConversion<string>().HasMaxLength(StateMaxLength).IsRequired().IsConcurrencyToken();
+        entity.Property(x => x.Attempt).HasDefaultValue(0).IsConcurrencyToken();
+        entity.HasIndex(x => x.ReplyToMessageId).IsUnique().HasFilter("[ReplyToMessageId] IS NOT NULL");
         entity.Property(x => x.Content).IsRequired();
         entity.Property(x => x.ClientMessageId).HasMaxLength(AiLimits.RequestIdMaxLength);
         entity.Property(x => x.PromptVersion).HasMaxLength(AiLimits.VersionMaxLength);

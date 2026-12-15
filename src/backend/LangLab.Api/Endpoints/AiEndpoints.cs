@@ -1,10 +1,10 @@
-using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
+using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;
@@ -105,7 +105,7 @@ public static partial class AiEndpoints
         group.MapPost(TranslationsRoute + "/batch", async (TranslateTextRequest[] inputs, IUserLearningContextReader context,
             ResolveTranslationBatchCommandHandler handler, HttpContext http, CancellationToken ct) =>
         {
-            if (!TranslateTextRequest.IsValidBatch(inputs)) return Results.BadRequest();
+            if (!TranslateTextRequest.IsValidBatch(inputs)) return ApiOutcomeMapper.InvalidRequest(http, "Invalid translation batch.");
             var owner = http.GetRequiredUserId();
             if (inputs.Any(x => string.IsNullOrWhiteSpace(x.LevelCode)))
             {

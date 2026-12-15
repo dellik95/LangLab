@@ -48,7 +48,7 @@ public sealed class AdminUsersHandlerTests
         student.AssignRole(IdentityRoleIds.Student);
         student.ConfirmEmail(FixedNow);
 
-        var session = RefreshSession.Create(student.Id, Guid.CreateVersion7(), "token-hash", FixedNow.AddDays(7), "ua");
+        var session = RefreshSession.Create(student.Id, Guid.CreateVersion7(), "token-hash", FixedNow.AddDays(7), "ua", FixedNow);
         db.Users.AddRange(admin, student);
         db.RefreshSessions.Add(session);
         await db.SaveChangesAsync();

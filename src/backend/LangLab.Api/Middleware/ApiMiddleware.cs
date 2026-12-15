@@ -17,6 +17,9 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
         Exception exception,
         CancellationToken cancellationToken)
     {
+        if (httpContext.Response.HasStarted || (exception is OperationCanceledException && httpContext.RequestAborted.IsCancellationRequested))
+            return false;
+
         var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
         httpContext.Response.Headers[ApiHeaders.TraceId] = traceId;
 
@@ -92,7 +95,8 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
 
         httpContext.Response.StatusCode = statusCode;
         httpContext.Response.ContentType = ProblemDetailsConstants.ContentType;
-        await httpContext.Response.WriteAsJsonAsync(problem, cancellationToken);
+        await httpContext.Response.WriteAsJsonAsync(problem, options: null,
+            contentType: ProblemDetailsConstants.ContentType, cancellationToken: cancellationToken);
         return true;
     }
 }

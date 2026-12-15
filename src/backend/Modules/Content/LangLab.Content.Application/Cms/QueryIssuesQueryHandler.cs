@@ -2,7 +2,7 @@ using LangLab.Content.Domain.Enums;
 
 namespace LangLab.Content.Application.Cms;
 
-public sealed class QueryIssuesQueryHandler(ICmsRepository repository)
+public sealed class QueryIssuesQueryHandler(IContentIssues repository)
 {
     public async Task<ContentIssueReportsPageDto> HandleAsync(
         string? status,

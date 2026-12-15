@@ -1,7 +1,7 @@
 
 namespace LangLab.Content.Application.Cms;
 
-public sealed class GetHealthSummaryQueryHandler(ICmsRepository repository)
+public sealed class GetHealthSummaryQueryHandler(IContentIssues repository)
 {
     public Task<ContentHealthSummaryDto> HandleAsync(
         string? targetLanguage,

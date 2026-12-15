@@ -10,6 +10,11 @@ public static class ApiOutcomeMapper
     public static string ResolveTraceId(HttpContext httpContext) =>
         Activity.Current?.TraceId.ToString() ?? httpContext.TraceIdentifier;
 
+    public static IResult InvalidRequest(HttpContext httpContext, string? detail) =>
+        CreateProblem(StatusCodes.Status400BadRequest, ProblemDetailsConstants.ValidationType,
+            ProblemDetailsConstants.ValidationTitle, detail ?? "Invalid request.",
+            LangLab.BuildingBlocks.Domain.Constants.ErrorCodes.ValidationFailed, ResolveTraceId(httpContext));
+
     public static IResult ToProblemResult(this DomainFailure failure, HttpContext httpContext)
     {
         var traceId = ResolveTraceId(httpContext);

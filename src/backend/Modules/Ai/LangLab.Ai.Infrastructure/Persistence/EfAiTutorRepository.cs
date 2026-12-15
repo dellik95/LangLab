@@ -1,8 +1,10 @@
+using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Tutor;
-using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Ai.Infrastructure.Persistence;
@@ -49,17 +51,36 @@ public sealed class EfAiTutorRepository(AiDbContext dbContext) : IAiTutorReposit
                 m => m.ConversationId == conversationId && m.ClientMessageId == clientMessageId,
                 cancellationToken);
 
-    public Task<AiMessage?> FindAssistantReplyAfterAsync(
-        Guid conversationId,
-        int userSequence,
-        CancellationToken cancellationToken = default) =>
-        dbContext.AiMessages
-            .Where(m => m.ConversationId == conversationId &&
-                        m.Sequence > userSequence &&
-                        m.Role == AiMessageRole.Assistant &&
-                        m.State == AiMessageState.Completed)
-            .OrderBy(m => m.Sequence)
-            .FirstOrDefaultAsync(cancellationToken);
+    public async Task<AiMessage?> FindReplyAsync(AiMessage user, CancellationToken ct)
+    {
+        var replies = dbContext.AiMessages.Where(m => m.ConversationId == user.ConversationId &&
+            m.Role == AiMessageRole.Assistant && m.State == AiMessageState.Completed);
+        var linked = await replies.SingleOrDefaultAsync(m => m.ReplyToMessageId == user.Id, ct);
+        if (linked != null || string.IsNullOrEmpty(user.TraceId)) return linked;
+        // A legacy pair is unambiguous only if both sequence and trace match.
+        return await replies.SingleOrDefaultAsync(m => m.ReplyToMessageId == null &&
+            m.Sequence == user.Sequence + 1 && m.TraceId == user.TraceId, ct);
+    }
+
+    public async Task<IReadOnlyList<AiMessage>> GetHistoryAsync(Guid conversationId, int before, int limit, CancellationToken ct) =>
+        await dbContext.AiMessages.AsNoTracking().Where(m => m.ConversationId == conversationId &&
+            m.Sequence < before && m.State == AiMessageState.Completed)
+            .OrderByDescending(m => m.Sequence).Take(limit).OrderBy(m => m.Sequence).ToArrayAsync(ct);
+
+    public async Task<bool> TrySaveTurnAsync(CancellationToken ct)
+    {
+        try
+        {
+            await dbContext.SaveChangesAsync(ct);
+            return true;
+        }
+        catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
+            ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
+        {
+            dbContext.ChangeTracker.Clear();
+            return false;
+        }
+    }
 
     public async Task<int> GetNextSequenceAsync(Guid conversationId, CancellationToken cancellationToken = default)
     {

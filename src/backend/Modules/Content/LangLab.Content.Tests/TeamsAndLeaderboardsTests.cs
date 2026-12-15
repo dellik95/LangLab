@@ -1,10 +1,10 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
-using Xunit;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Application.Leaderboards;
 using LangLab.Content.Application.Teams;
 using LangLab.Content.Domain.Leaderboards;
 using LangLab.Content.Domain.Teams;
+using Xunit;
 
 namespace LangLab.Content.Tests;
 
@@ -66,10 +66,10 @@ public sealed class TeamsAndLeaderboardsTests
         public Task<LeaderboardOptIn?> FindPreferenceAsync(Guid userId, string targetLanguage, CancellationToken ct) =>
             Task.FromResult(Prefs.FirstOrDefault(p => p.UserId == userId && p.TargetLanguage == targetLanguage));
         public Task AddPreferenceAsync(LeaderboardOptIn preference, CancellationToken ct) { Prefs.Add(preference); return Task.CompletedTask; }
-        public Task<IReadOnlyList<UserPeriodXpRow>> QueryOptedInPeriodXpAsync(string targetLanguage, DateTimeOffset fromUtc, DateTimeOffset toUtc, IReadOnlyCollection<Guid>? restrictToUserIds, CancellationToken ct)
+        public Task<IReadOnlyList<UserPeriodXpRow>> QueryOptedInPeriodXpAsync(string targetLanguage, DateTimeOffset fromUtc, DateTimeOffset toUtc, Guid? teamId, CancellationToken ct)
         {
             var optedIds = Prefs.Where(p => p.TargetLanguage == targetLanguage && p.IsOptedIn).Select(p => p.UserId).ToHashSet();
-            var rows = XpRows.Where(r => optedIds.Contains(r.UserId) && (restrictToUserIds is null || restrictToUserIds.Contains(r.UserId))).ToList();
+            var rows = XpRows.Where(r => optedIds.Contains(r.UserId)).ToList();
             return Task.FromResult<IReadOnlyList<UserPeriodXpRow>>(rows);
         }
         public Task<int> GetUserPeriodXpAsync(Guid userId, string targetLanguage, DateTimeOffset fromUtc, DateTimeOffset toUtc, CancellationToken ct) =>

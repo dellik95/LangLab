@@ -62,11 +62,13 @@ public sealed class AiGatewayTests
         int monthlyTokenLimit = 10_000,
         decimal monthlySpendCapUsd = 5.00m,
         string region = "swedencentral",
-        bool enforceEu = true)
+        bool enforceEu = true,
+        Microsoft.EntityFrameworkCore.Diagnostics.SaveChangesInterceptor? fault = null)
     {
         var dbName = $"AiTests_{Guid.NewGuid():N}";
         var dbOptions = new DbContextOptionsBuilder<AiDbContext>()
             .UseInMemoryDatabase(dbName)
+            .AddInterceptors(fault == null ? [] : new Microsoft.EntityFrameworkCore.Diagnostics.IInterceptor[] { fault })
             .Options;
 
         var db = new AiDbContext(dbOptions);
@@ -94,6 +96,46 @@ public sealed class AiGatewayTests
             NullLogger<AgentRunner>.Instance);
 
         return (db, runner, provider, options);
+    }
+
+    [Fact]
+    public async Task Lost_commit_acknowledgement_and_log_failure_do_not_charge_twice()
+    {
+        var faults = new LostAcknowledgement();
+        var (db, runner, provider, _) = await CreateHarnessAsync(fault: faults);
+        var request = BuildRequest(Guid.NewGuid(), "lost-ack");
+        var first = await runner.RunStructuredAsync<TranslationAgentOutput>(request, _ => true);
+        Assert.IsType<AgentRunResult<TranslationAgentOutput>>(first.Value);
+        Assert.True(faults.Triggered);
+        db.ChangeTracker.Clear();
+        var replay = await runner.RunStructuredAsync<TranslationAgentOutput>(request, _ => true);
+        Assert.True(Assert.IsType<AgentRunResult<TranslationAgentOutput>>(replay.Value).FromIdempotentCache);
+        Assert.Equal(1, provider.CallCount);
+        Assert.Empty(db.AiExecutionLogs);
+        Assert.Equal(ReservationState.Committed, (await db.UsageReservations.SingleAsync()).State);
+    }
+
+    private sealed class LostAcknowledgement : Microsoft.EntityFrameworkCore.Diagnostics.SaveChangesInterceptor
+    {
+        public bool Triggered { get; private set; }
+        public override ValueTask<int> SavedChangesAsync(Microsoft.EntityFrameworkCore.Diagnostics.SaveChangesCompletedEventData data,
+            int result, CancellationToken cancellationToken = default)
+        {
+            if (!Triggered && data.Context!.ChangeTracker.Entries<UsageReservation>().Any(r => r.Entity.State == ReservationState.Committed))
+            {
+                Triggered = true;
+                throw new IOException();
+            }
+            return ValueTask.FromResult(result);
+        }
+
+        public override ValueTask<Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<int>> SavingChangesAsync(
+            Microsoft.EntityFrameworkCore.Diagnostics.DbContextEventData data, Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<int> result,
+            CancellationToken cancellationToken = default)
+        {
+            if (data.Context!.ChangeTracker.Entries<AiExecutionLog>().Any()) throw new IOException();
+            return ValueTask.FromResult(result);
+        }
     }
 
     private static AgentRunRequest BuildRequest(Guid userId, string requestId, string text = "Привіт, як справи?", int estimatedTokens = 500) =>

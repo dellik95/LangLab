@@ -6,7 +6,7 @@ using static LangLab.Content.Application.Cms.LessonRevisionMapping;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class ApproveReviewCommandHandler(
-    ICmsRepository repository,
+    ILessonEditor repository,
     IClock clock)
 {
     public async Task<Outcome<LessonCmsDetailDto>> HandleAsync(
@@ -22,6 +22,8 @@ public sealed class ApproveReviewCommandHandler(
         }
 
         var (lesson, _, _) = ctx.Value;
+        if (request.ExpectedVersion is int version && version != lesson.Version)
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.LessonVersionConflict, "Lesson has changed.");
         lesson.ApproveReview(reviewerId, request.Comment, clock.UtcNow);
         await repository.SaveChangesAsync(cancellationToken);
         return MapLesson(lesson);

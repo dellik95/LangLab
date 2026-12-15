@@ -104,7 +104,7 @@ public static partial class LessonBlocksValidator
 
     public static async Task<string?> ValidateAsync(
         string? contentJson,
-        ICmsRepository cmsRepository,
+        IMediaReferences cmsRepository,
         CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(contentJson))

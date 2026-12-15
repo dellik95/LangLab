@@ -6,7 +6,7 @@ using LangLab.Content.Domain.Enums;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class UpdateIssueStatusCommandHandler(
-    ICmsRepository repository,
+    IContentIssues repository,
     IClock clock)
 {
     public async Task<Outcome<ContentIssueReportDto>> HandleAsync(

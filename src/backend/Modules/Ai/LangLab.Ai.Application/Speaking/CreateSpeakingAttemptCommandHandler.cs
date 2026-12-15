@@ -17,16 +17,6 @@ public sealed class CreateSpeakingAttemptCommandHandler(
     IClock clock,
     ILanguageRegistryReader? languageRegistry = null)
 {
-    private static readonly HashSet<string> AllowedAudioMimeTypes = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "audio/webm",
-        "audio/ogg",
-        "audio/mp4",
-        "audio/mpeg",
-        "audio/wav",
-        "audio/x-wav"
-    };
-
     public async Task<Outcome<SpeechAttemptDto>> HandleAsync(
         Guid userId,
         CreateSpeechAttemptRequest request,
@@ -50,74 +40,10 @@ public sealed class CreateSpeakingAttemptCommandHandler(
                 AiErrorCodes.TextTooLong);
         }
 
-        var hasAudioInput = !string.IsNullOrWhiteSpace(request.AudioBase64);
-        var hasTextFallback = !string.IsNullOrWhiteSpace(request.SpokenTranscriptHint);
-
-        if (!hasAudioInput && !hasTextFallback)
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "audio",
-                "Please record audio or enter a text practice attempt.",
-                AiErrorCodes.TextRequired);
-        }
-
-        // GDPR explicit consent check for voice recording (#90, #117)
-        if (hasAudioInput && !request.ConsentGranted)
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "consentGranted",
-                "Explicit voice processing consent is required before uploading audio.",
-                AiErrorCodes.SpeechConsentRequired);
-        }
-
-        byte[]? audioBytes = null;
-        string? normalizedMime = null;
-
-        if (hasAudioInput)
-        {
-            normalizedMime = NormalizeMimeType(request.AudioContentType);
-            if (normalizedMime is null || !AllowedAudioMimeTypes.Contains(normalizedMime))
-            {
-                return (DomainFailure)ValidationFailure.ForField(
-                    "audioContentType",
-                    $"Unsupported audio format '{request.AudioContentType}'. Allowed: audio/webm, audio/ogg, audio/mp4, audio/mpeg, audio/wav.",
-                    AiErrorCodes.SpeechAudioInvalidFormat);
-            }
-
-            try
-            {
-                var rawB64 = request.AudioBase64!.Trim();
-                var commaIdx = rawB64.IndexOf(',');
-                if (commaIdx >= 0)
-                {
-                    rawB64 = rawB64[(commaIdx + 1)..];
-                }
-                audioBytes = Convert.FromBase64String(rawB64);
-            }
-            catch (FormatException)
-            {
-                return (DomainFailure)ValidationFailure.ForField(
-                    "audioBase64",
-                    "Audio payload is not valid base64.",
-                    AiErrorCodes.SpeechAudioInvalidFormat);
-            }
-
-            if (audioBytes.Length == 0)
-            {
-                return (DomainFailure)ValidationFailure.ForField(
-                    "audioBase64",
-                    "Audio recording cannot be empty.",
-                    AiErrorCodes.SpeechAudioInvalidFormat);
-            }
-
-            if (audioBytes.Length > AiLimits.SpeechMaxAudioBytes)
-            {
-                return (DomainFailure)ValidationFailure.ForField(
-                    "audioBase64",
-                    $"Audio recording exceeds the maximum allowed size ({AiLimits.SpeechMaxAudioBytes / (1024 * 1024)} MB).",
-                    AiErrorCodes.SpeechAudioTooLarge);
-            }
-        }
+        var decoded = SpeechAudioInput.Decode(request);
+        if (decoded.Value is DomainFailure invalid) return invalid;
+        var (audioBytes, normalizedMime) = (SpeechAudioInput)decoded.Value;
+        var hasAudioInput = audioBytes != null;
 
         var targetLang = string.IsNullOrWhiteSpace(request.TargetLanguage) ? "es" : request.TargetLanguage.Trim().ToLowerInvariant();
         var langProfile = languageRegistry is not null
@@ -212,16 +138,4 @@ public sealed class CreateSpeakingAttemptCommandHandler(
 
     private static bool ValidateSpeakingOutput(SpeakingCoachAgentOutput output) =>
         !string.IsNullOrWhiteSpace(output.SummaryFeedback);
-
-    private static string? NormalizeMimeType(string? raw)
-    {
-        if (string.IsNullOrWhiteSpace(raw))
-        {
-            return null;
-        }
-
-        var trimmed = raw.Trim();
-        var semicolon = trimmed.IndexOf(';');
-        return (semicolon >= 0 ? trimmed[..semicolon] : trimmed).Trim().ToLowerInvariant();
-    }
 }

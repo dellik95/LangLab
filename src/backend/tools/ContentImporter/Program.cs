@@ -16,7 +16,7 @@ const string SqlAccessTokenEnvVar = "LANGLAB_SQL_ACCESS_TOKEN";
 var options = ParseArgs(args);
 if (string.IsNullOrWhiteSpace(options.SourcePath))
 {
-    Console.Error.WriteLine("Usage: LangLab.ContentImporter --source <path> [--target-language es] [--level A1|A2|all] [--dry-run] [--publish] [--connection <conn>]");
+    Console.Error.WriteLine("Usage: LangLab.ContentImporter --source <path> [--target-language es] [--level A1|A2|B1|all] [--dry-run] [--publish] [--connection <conn>]");
     return 1;
 }
 

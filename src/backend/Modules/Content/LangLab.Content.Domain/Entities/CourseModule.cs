@@ -73,6 +73,9 @@ public sealed class CourseModule : AuditableEntity<Guid>
         Version++;
     }
 
+    // Change the parent rowversion even for two simultaneous appends to an empty module.
+    public void RecordLessonOrderChange() => Version++;
+
     public void SetPosition(int newPosition)
     {
         Position = newPosition;

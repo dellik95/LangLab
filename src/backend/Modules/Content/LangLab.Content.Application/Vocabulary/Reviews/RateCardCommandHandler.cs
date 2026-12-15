@@ -86,42 +86,11 @@ public sealed class RateCardCommandHandler(
 
         await repository.AddReviewEventAsync(reviewEvent, cancellationToken);
 
-        // Automatically capture SRS Again ratings into Smart Mistakes Review (#123 [UX02])
-        if (mistakeRepository is not null)
+        if (mistakeRepository is not null && request.Rating is SrsRating.Again or SrsRating.Good or SrsRating.Easy)
         {
-            var existingMistake = await mistakeRepository.FindAsync(
-                userId,
-                word.TargetLanguage,
-                MistakeSourceType.SrsCard,
-                word.Id,
-                cancellationToken);
-
-            if (request.Rating == SrsRating.Again)
-            {
-                if (existingMistake is null)
-                {
-                    await mistakeRepository.AddAsync(
-                        UserMistake.Create(
-                            userId,
-                            word.TargetLanguage,
-                            MistakeSourceType.SrsCard,
-                            word.Id,
-                            word.Lemma,
-                            word.Translation,
-                            submittedAnswer: null,
-                            nowUtc),
-                        cancellationToken);
-                }
-                else
-                {
-                    existingMistake.RecordMistake(word.Lemma, word.Translation, submittedAnswer: null, nowUtc);
-                }
-
-            }
-            else if (request.Rating is SrsRating.Good or SrsRating.Easy && existingMistake is { IsActive: true })
-            {
-                existingMistake.RecordCorrectReview(nowUtc);
-            }
+            var outcome = new MistakeOutcome(userId, word.TargetLanguage, MistakeSourceType.SrsCard,
+                word.Id, word.Lemma, word.Translation, Submitted: null, Failed: request.Rating == SrsRating.Again);
+            await outcome.StageAsync(mistakeRepository, nowUtc, cancellationToken);
         }
 
         if (!await repository.TrySaveReviewAsync(cancellationToken))

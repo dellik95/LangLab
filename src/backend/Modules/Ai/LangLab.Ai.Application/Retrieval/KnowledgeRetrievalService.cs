@@ -18,77 +18,14 @@ public sealed partial class KnowledgeRetrievalService(
     IKnowledgeVectorIndex? vectorIndex = null,
     ITokenCounter? tokenCounter = null) : IKnowledgeIndexSynchronizer
 {
-    private readonly KnowledgeChunker chunker = new(tokenCounter);
+    private readonly KnowledgeRevisionWriter writer = new(repository, clock, vectorIndex, tokenCounter);
     private const double RrfK = 60.0;
 
-    public async Task<int> UpsertLessonAsync(KnowledgeIndexDocument document, CancellationToken cancellationToken = default)
-    {
-        var existing = await repository.GetActiveChunksByLessonAsync(document.LessonId, cancellationToken);
-        var parts = chunker.SplitIntoChunks(document.FullText);
-        var hashes = parts.Select(part => KnowledgeChunker.Fingerprint(document.TargetLanguage, document.Title, part)).ToArray();
-        if (existing.Count == hashes.Length && existing.All(c => c.CourseId == document.CourseId &&
-            c.RevisionId == document.RevisionId && c.Visibility == document.Visibility &&
-            c.InstructionLocale == document.InstructionLocale && c.LevelCode == document.LevelCode) &&
-            existing.Select(c => c.TextHash).Order().SequenceEqual(hashes.Order()))
-        {
-            if (vectorIndex is not null) await vectorIndex.EnsureAsync(existing, cancellationToken);
-            return existing.Count;
-        }
+    public Task<int> UpsertLessonAsync(KnowledgeIndexDocument document, CancellationToken cancellationToken = default) =>
+        writer.UpsertLessonAsync(document, cancellationToken);
 
-        foreach (var old in existing)
-        {
-            old.Deactivate();
-        }
-
-        if (parts.Count == 0)
-        {
-            await repository.SaveChangesAsync(cancellationToken);
-            if (vectorIndex is not null) await vectorIndex.RemoveAsync(existing, cancellationToken);
-            return 0;
-        }
-
-        var now = clock.UtcNow;
-        var created = new List<KnowledgeChunk>(parts.Count);
-        foreach (var part in parts)
-        {
-            var hash = KnowledgeChunker.Fingerprint(document.TargetLanguage, document.Title, part);
-            var tokens = Tokenize(document.Title + " " + part);
-            var tokensJson = JsonSerializer.Serialize(tokens);
-
-            created.Add(KnowledgeChunk.Create(
-                document.CourseId,
-                document.LessonId,
-                document.RevisionId,
-                document.TargetLanguage,
-                document.InstructionLocale,
-                document.LevelCode,
-                document.Visibility,
-                document.Title,
-                part,
-                hash,
-                tokensJson,
-                now));
-        }
-
-        await repository.AddChunksAsync(created, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
-        if (vectorIndex is not null) await vectorIndex.EnsureAsync(created, cancellationToken);
-        if (vectorIndex is not null) await vectorIndex.RemoveAsync(existing, cancellationToken);
-        return created.Count;
-    }
-
-    public async Task<int> ArchiveLessonAsync(Guid lessonId, CancellationToken cancellationToken = default)
-    {
-        var existing = await repository.GetActiveChunksByLessonAsync(lessonId, cancellationToken);
-        foreach (var chunk in existing)
-        {
-            chunk.Deactivate();
-        }
-
-        await repository.SaveChangesAsync(cancellationToken);
-        if (vectorIndex is not null) await vectorIndex.RemoveAsync(existing, cancellationToken);
-        return existing.Count;
-    }
+    public Task<int> ArchiveLessonAsync(Guid lessonId, CancellationToken cancellationToken = default) =>
+        writer.ArchiveLessonAsync(lessonId, cancellationToken);
 
     public async Task<IReadOnlyList<KnowledgeSearchHitDto>> SearchAsync(
         string query,
@@ -162,23 +99,9 @@ public sealed partial class KnowledgeRetrievalService(
         }
 
         return scores
-            .OrderByDescending(kv => kv.Value)
+            .OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key)
             .Take(topK)
             .Select(kv => items[kv.Key] with { Score = Math.Round(kv.Value, 6) })
             .ToArray();
     }
-
-    private const int MinimumTokenLength = 2;
-    private const int MaxTokensPerChunk = 200;
-
-    private static List<string> Tokenize(string text) =>
-        WordRegex()
-            .Matches(text.ToLowerInvariant())
-            .Select(m => m.Value)
-            .Where(w => w.Length >= MinimumTokenLength)
-            .Take(MaxTokensPerChunk)
-            .ToList();
-
-    [GeneratedRegex(@"[\p{L}\p{N}]{2,}", RegexOptions.CultureInvariant)]
-    private static partial Regex WordRegex();
 }
