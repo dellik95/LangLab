@@ -7,6 +7,7 @@ import { API_ROUTES, HTTP_HEADERS } from '../constants/app.constants';
 export interface BillingStatusDto {
   readonly provider: string;
   readonly paymentsEnabled: boolean;
+  readonly embeddedCheckoutEnabled?: boolean;
 }
 
 export interface BillingPlanDto {
@@ -35,12 +36,20 @@ export interface CreateCheckoutRequest {
   readonly countryCode?: string | null;
   readonly vatNumber?: string | null;
   readonly withdrawalWaiverAccepted: boolean;
+  readonly embedded?: boolean;
+  readonly darkMode?: boolean;
+}
+
+export interface EmbeddedCheckoutDto {
+  readonly publishableKey: string;
+  readonly clientSecret: string;
 }
 
 export interface CheckoutSessionResponseDto {
   readonly provider: string;
   readonly sessionId: string;
-  readonly checkoutUrl: string;
+  readonly checkoutUrl: string | null;
+  readonly embeddedCheckout?: EmbeddedCheckoutDto | null;
   readonly vatBreakdown: VatBreakdownDto;
 }
 

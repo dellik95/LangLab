@@ -1,3 +1,12 @@
+@if (embedded(); as checkout) {
+  <ll-embedded-checkout
+    [session]="checkout.session"
+    [planName]="checkout.planName"
+    [cycle]="checkout.cycle"
+    (back)="closeEmbedded()"
+    (completed)="completeEmbedded()"
+  />
+} @else {
 <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
   <!-- Hero Header -->
   <header class="text-center max-w-2xl mx-auto space-y-4">
@@ -224,7 +233,7 @@
       } @else {
         <button
           type="button"
-          [disabled]="!paymentsEnabled() || checkingOutPlan() !== null"
+          [disabled]="billingStatus() === undefined || !paymentsEnabled() || checkingOutPlan() !== null"
           (click)="onRequestPaidPlan('premium')"
           class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white [box-shadow:var(--shadow-primary-glow)] hover:brightness-105 transition-all cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
         >
@@ -303,7 +312,7 @@
       } @else {
         <button
           type="button"
-          [disabled]="!paymentsEnabled() || checkingOutPlan() !== null"
+          [disabled]="billingStatus() === undefined || !paymentsEnabled() || checkingOutPlan() !== null"
           (click)="onRequestPaidPlan('team')"
           class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
         >
@@ -366,3 +375,4 @@
     </div>
   </section>
 </section>
+}

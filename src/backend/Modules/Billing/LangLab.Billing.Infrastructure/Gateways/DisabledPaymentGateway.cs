@@ -7,6 +7,10 @@ public sealed class DisabledPaymentGateway : IPaymentGateway
 {
     public string ProviderName => BillingProviders.Unconfigured;
     public bool IsEnabled => false;
+    public bool SupportsEmbeddedCheckout => false;
+
+    public Task<PaymentGatewayCheckoutResult> GetEmbeddedCheckoutAsync(string sessionId, CancellationToken cancellationToken) =>
+        throw new InvalidOperationException("Embedded checkout is disabled.");
 
     public Task<PaymentGatewayCheckoutResult> CreateCheckoutSessionAsync(
         PaymentGatewayCheckoutRequest request,

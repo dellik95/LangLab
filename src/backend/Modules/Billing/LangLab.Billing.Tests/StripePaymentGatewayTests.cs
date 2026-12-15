@@ -28,6 +28,44 @@ namespace LangLab.Billing.Tests;
 public sealed class StripePaymentGatewayTests
 {
     [Theory]
+    [InlineData(null, false)]
+    [InlineData("sk_test_fake", false)]
+    [InlineData("pk_live_other", false)]
+    [InlineData("pk_test_", false)]
+    [InlineData("pk_test_public", true)]
+    public void EmbeddedCheckout_RequiresAPublishableKeyForTheSameMode(string? key, bool expected)
+    {
+        Assert.Equal(expected, StripeFixture.Gateway(publishableKey: key).SupportsEmbeddedCheckout);
+    }
+
+    [Theory]
+    [InlineData("expired", CheckoutSessionState.Expired)]
+    [InlineData("complete", CheckoutSessionState.Complete)]
+    public async Task EmbeddedReplay_ClosedSessionsNeverExposeAClientSecret(string status, CheckoutSessionState expected)
+    {
+        var handler = new CapturingHttpHandler($$"""
+            {"id":"cs_saved","ui_mode":"embedded_page","status":"{{status}}","client_secret":"cs_saved_secret_unused"}
+            """);
+        var gateway = StripeFixture.Gateway(new SingleClientFactory(handler), "pk_test_public");
+        var result = await gateway.GetEmbeddedCheckoutAsync("cs_saved", default);
+        Assert.Equal(expected, result.State);
+        Assert.Null(result.EmbeddedCheckout);
+        Assert.Null(result.CheckoutUrl);
+    }
+
+    [Theory]
+    [InlineData("cs_other", "cs_other_secret_value")]
+    [InlineData("cs_saved", "cs_other_secret_value")]
+    public async Task EmbeddedReplay_RejectsUnrelatedSessionsOrSecrets(string id, string secret)
+    {
+        var handler = new CapturingHttpHandler($$"""
+            {"id":"{{id}}","ui_mode":"embedded_page","status":"open","client_secret":"{{secret}}"}
+            """);
+        var gateway = StripeFixture.Gateway(new SingleClientFactory(handler), "pk_test_public");
+        await Assert.ThrowsAsync<InvalidOperationException>(() => gateway.GetEmbeddedCheckoutAsync("cs_saved", default));
+    }
+
+    [Theory]
     [InlineData("absent")]
     [InlineData("pending")]
     [InlineData("legacy")]

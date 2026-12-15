@@ -3,6 +3,7 @@ namespace LangLab.Billing.Infrastructure.Gateways;
 public sealed class StripeGatewayOptions
 {
     public string? SecretKey { get; init; }
+    public string? PublishableKey { get; init; }
     public string? WebhookSecret { get; init; }
 
     /// <summary>

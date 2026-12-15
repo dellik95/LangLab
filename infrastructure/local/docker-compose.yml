@@ -233,6 +233,7 @@ services:
       - Oidc__Google__ClientSecret
       - Translation__Google__Project
       - Translation__Google__ServiceAccountJson
+      - Billing__Stripe__PublishableKey
       - Billing__Stripe__SecretKey
       - Billing__Stripe__WebhookSecret
     environment:
@@ -296,6 +297,8 @@ secrets:
     file: ./secrets/Translation__Google__Project
   Translation__Google__ServiceAccountJson:
     file: ./secrets/Translation__Google__ServiceAccountJson
+  Billing__Stripe__PublishableKey:
+    file: ./secrets/Billing__Stripe__PublishableKey
   Billing__Stripe__SecretKey:
     file: ./secrets/Billing__Stripe__SecretKey
   Billing__Stripe__WebhookSecret:

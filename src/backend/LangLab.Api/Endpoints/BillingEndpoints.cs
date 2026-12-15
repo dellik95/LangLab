@@ -31,6 +31,7 @@ public static class BillingEndpoints
     {
         app.MapGet(StatusRoute, async (GetBillingStatusQueryHandler handler) => Results.Ok(await handler.HandleAsync()))
         .AllowAnonymous()
+        .Produces<BillingStatusDto>()
         .WithName("GetBillingStatus")
         .WithTags(ApiTags.Billing);
 
@@ -60,10 +61,12 @@ public static class BillingEndpoints
             var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
             var maskedIp = rawIp is not null && rawIp.Contains('.') ? string.Join('.', rawIp.Split('.').Take(3)) + ".0" : rawIp;
 
+            httpContext.Response.Headers.CacheControl = "no-store";
             var outcome = await handler.HandleAsync(userId, email, name, request, maskedIp, baseUrl, idempotencyKey, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
+        .Produces<CheckoutSessionResponseDto>()
         .WithName("CreateBillingCheckoutSession")
         .WithTags(ApiTags.Billing);
 

@@ -5,7 +5,7 @@ using LangLab.Billing.Domain.Constants;
 
 namespace LangLab.Billing.Application.Checkout;
 
-internal sealed record CheckoutRequestIdentity(string KeyHash, string RequestHash)
+internal sealed record CheckoutRequestIdentity(string KeyHash, string RequestHash, bool Embedded)
 {
     internal static CheckoutRequestIdentity? Create(string? key, CreateCheckoutRequest request)
     {
@@ -18,10 +18,12 @@ internal sealed record CheckoutRequestIdentity(string KeyHash, string RequestHas
             BillingCycle = request.BillingCycle?.Trim().ToLowerInvariant() ?? string.Empty,
             CountryCode = request.CountryCode?.Trim().ToUpperInvariant(),
             VatNumber = request.VatNumber?.Trim().ToUpperInvariant(),
+            DarkMode = request.Embedded && request.DarkMode,
             SuccessUrl = request.SuccessUrl?.Trim(),
             CancelUrl = request.CancelUrl?.Trim()
         };
-        return new(Hash(Encoding.UTF8.GetBytes(key)), Hash(JsonSerializer.SerializeToUtf8Bytes(canonical)));
+        // The default (hosted) mode is omitted so pre-upgrade request hashes stay valid.
+        return new(Hash(Encoding.UTF8.GetBytes(key)), Hash(JsonSerializer.SerializeToUtf8Bytes(canonical)), request.Embedded);
     }
 
     private static string Hash(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));

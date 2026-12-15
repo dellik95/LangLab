@@ -13,17 +13,22 @@ export const CHECKOUT_ERRORS = {
 export class CheckoutAttempt {
   private readonly pending = new Map<string, string>();
 
-  begin(userId: string, plan: string, cycle: CreateCheckoutRequest['billingCycle']) {
-    const slot = [KEY_PREFIX, userId, plan, cycle].join('.');
+  begin(userId: string, plan: string, cycle: CreateCheckoutRequest['billingCycle'], theme?: 'light' | 'dark') {
+    const base = [KEY_PREFIX, userId, plan, cycle].join('.');
+    const slot = theme ? base + '.embedded' : base;
     let key = this.pending.get(slot);
     try {
       key ??= sessionStorage.getItem(slot) ?? undefined;
     } catch {
       // Storage may be disabled. Keep the key for the lifetime of the page.
     }
-    key ??= typeof crypto.randomUUID === 'function'
-      ? crypto.randomUUID()
-      : Array.from(crypto.getRandomValues(new Uint8Array(RANDOM_BYTES)), b => b.toString(16).padStart(2, '0')).join('');
+    if (!key) {
+      const nonce = typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : Array.from(crypto.getRandomValues(new Uint8Array(RANDOM_BYTES)), b => b.toString(16).padStart(2, '0')).join('');
+      // A retry must send the original Stripe branding even if the user changed themes.
+      key = theme ? `${theme}.${nonce}` : nonce;
+    }
     this.pending.set(slot, key);
     try {
       sessionStorage.setItem(slot, key);
@@ -32,6 +37,7 @@ export class CheckoutAttempt {
     }
     return {
       key,
+      darkMode: key.startsWith('dark.'),
       finish: () => {
         if (this.pending.get(slot) === key) this.pending.delete(slot);
         try {

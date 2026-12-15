@@ -26,11 +26,38 @@ public sealed class StripePaymentGateway(
     private const string CheckoutEndpoint = ApiRoot + "/checkout/sessions";
     private const string PortalEndpoint = ApiRoot + "/billing_portal/sessions";
     private const string SessionUrlField = "url";
+    private const string EmbeddedApiVersion = "2026-11-18.endive";
+    private const string EmbeddedMode = "embedded_page";
+    private const string StripeVersionHeader = "Stripe-Version";
+    // Mirror LangLab's surface-card and primary-solid tokens. Stripe renders in its own frame.
+    private const string LightSurface = "#fffefb";
+    private const string DarkSurface = "#1c1715";
+    private const string LightPrimary = "#c84b24";
+    private const string DarkPrimary = "#c04a21";
     private const string AuthorizationScheme = "Bearer";
 
     private readonly StripeGatewayOptions _stripe = options.Value.Stripe;
 
     public string ProviderName => BillingProviders.Stripe;
+    public bool SupportsEmbeddedCheckout => PublishableKey is not null;
+
+    private string? PublishableKey
+    {
+        get
+        {
+            var key = _stripe.PublishableKey?.Trim();
+            var secret = _stripe.SecretKey;
+            if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(secret)) return null;
+            var prefix = secret.Split('_', 3) switch
+            {
+                ["sk" or "rk", "test", { Length: > 0 }] => "pk_test_",
+                ["sk" or "rk", "live", { Length: > 0 }] => "pk_live_",
+                _ => null
+            };
+            return prefix is not null && key.StartsWith(prefix, StringComparison.Ordinal)
+                && key.Length > prefix.Length && key[prefix.Length..].All(char.IsAsciiLetterOrDigit) ? key : null;
+        }
+    }
 
     private HttpClient CreateAuthorizedClient()
     {
@@ -91,13 +118,28 @@ public sealed class StripePaymentGateway(
             [$"{WebhookFields.Metadata}[{WebhookFields.CheckoutIntentId}]"] = request.IntentId.ToString("N"),
             ["billing_address_collection"] = billingAddressCollection,
             ["locale"] = "auto",
-            ["success_url"] = request.SuccessUrl,
-            ["cancel_url"] = request.CancelUrl,
             [$"{WebhookFields.Metadata}[{WebhookFields.UserId}]"] = request.UserId.ToString(),
             [$"{WebhookFields.Metadata}[{WebhookFields.PlanCode}]"] = request.PlanCode,
             ["subscription_data[metadata][userId]"] = request.UserId.ToString(),
             ["subscription_data[metadata][planCode]"] = request.PlanCode
         };
+
+        if (request.Embedded)
+        {
+            if (!SupportsEmbeddedCheckout) throw new InvalidOperationException("Embedded checkout is not configured.");
+            form["ui_mode"] = EmbeddedMode;
+            form["return_url"] = request.SuccessUrl;
+            form["redirect_on_completion"] = "if_required";
+            form["branding_settings[background_color]"] = request.DarkMode ? DarkSurface : LightSurface;
+            form["branding_settings[button_color]"] = request.DarkMode ? DarkPrimary : LightPrimary;
+            form["branding_settings[border_style]"] = "rounded";
+            form["branding_settings[font_family]"] = "inter";
+        }
+        else
+        {
+            form["success_url"] = request.SuccessUrl;
+            form["cancel_url"] = request.CancelUrl;
+        }
 
         var hasExistingCustomer = !string.IsNullOrWhiteSpace(request.ExistingExternalCustomerId);
         if (hasExistingCustomer)
@@ -169,20 +211,62 @@ public sealed class StripePaymentGateway(
             Content = new FormUrlEncodedContent(form)
         };
         message.Headers.Add(CheckoutHeaders.IdempotencyKey, $"{CheckoutKeyPrefix}{request.IntentId:N}");
+        if (request.Embedded) message.Headers.Add(StripeVersionHeader, EmbeddedApiVersion);
         using var response = await client.SendAsync(message, cancellationToken);
 
         var body = await response.Content.ReadAsStringAsync(cancellationToken);
         EnsureStripeSuccess(response, body, "checkout session");
 
+        return ReadCheckoutSession(body, request.Embedded);
+    }
+
+    public async Task<PaymentGatewayCheckoutResult> GetEmbeddedCheckoutAsync(string sessionId, CancellationToken cancellationToken)
+    {
+        if (!SupportsEmbeddedCheckout || !sessionId.StartsWith("cs_", StringComparison.Ordinal)
+            || !sessionId.All(c => char.IsAsciiLetterOrDigit(c) || c == '_'))
+            throw new InvalidOperationException("Invalid embedded checkout reference.");
+
+        using var client = CreateAuthorizedClient();
+        using var message = new HttpRequestMessage(HttpMethod.Get, $"{CheckoutEndpoint}/{sessionId}");
+        message.Headers.Add(StripeVersionHeader, EmbeddedApiVersion);
+        using var response = await client.SendAsync(message, cancellationToken);
+        response.EnsureSuccessStatusCode();
+        var session = ReadCheckoutSession(await response.Content.ReadAsStringAsync(cancellationToken), true);
+        if (session.SessionId != sessionId) throw new InvalidOperationException("Checkout session mismatch.");
+        return session;
+    }
+
+    private PaymentGatewayCheckoutResult ReadCheckoutSession(string body, bool embedded)
+    {
         using var doc = JsonDocument.Parse(body);
-        var id = doc.RootElement.GetProperty(WebhookFields.Id).GetString()!;
-        var url = doc.RootElement.GetProperty(SessionUrlField).GetString()!;
+        var root = doc.RootElement;
+        var id = root.GetProperty(WebhookFields.Id).GetString()!;
 
         var expiry = doc.RootElement.TryGetProperty(WebhookFields.ExpiresAt, out var expires)
             && expires.ValueKind == JsonValueKind.Number && expires.TryGetInt64(out var seconds)
             && seconds > 0 && seconds <= DateTimeOffset.MaxValue.ToUnixTimeSeconds()
             ? DateTimeOffset.FromUnixTimeSeconds(seconds) : (DateTimeOffset?)null;
-        return new PaymentGatewayCheckoutResult(ProviderName, id, url, expiry);
+        if (!embedded)
+            return new PaymentGatewayCheckoutResult(ProviderName, id, root.GetProperty(SessionUrlField).GetString(), expiry);
+
+        if (root.GetProperty("ui_mode").GetString() != EmbeddedMode || PublishableKey is not { } publicKey)
+            throw new InvalidOperationException("Unexpected checkout mode.");
+        var state = root.GetProperty(WebhookFields.Status).GetString() switch
+        {
+            "open" => CheckoutSessionState.Open,
+            "complete" => CheckoutSessionState.Complete,
+            "expired" => CheckoutSessionState.Expired,
+            _ => throw new InvalidOperationException("Unexpected checkout status.")
+        };
+        EmbeddedCheckoutDto? checkout = null;
+        if (state == CheckoutSessionState.Open)
+        {
+            var secret = root.GetProperty("client_secret").GetString();
+            if (string.IsNullOrWhiteSpace(secret) || !secret.StartsWith(id + "_secret_", StringComparison.Ordinal))
+                throw new InvalidOperationException("Missing or invalid checkout client secret.");
+            checkout = new EmbeddedCheckoutDto(publicKey, secret);
+        }
+        return new PaymentGatewayCheckoutResult(ProviderName, id, null, expiry, checkout, state);
     }
 
     public async Task<string> CreateCustomerPortalUrlAsync(

@@ -1,12 +1,15 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { catchError, firstValueFrom, of } from 'rxjs';
 import { normalizeHttpError } from '../../core/api/api-error.model';
 import { CHECKOUT_ERRORS, CheckoutAttempt } from '../../core/billing/checkout-attempt';
-import { BillingApiService, BillingPlanDto } from '../../core/billing/billing-api.service';
+import { BillingApiService, BillingPlanDto, EmbeddedCheckoutDto } from '../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PLAN_CODES, SessionStore } from '../../core/session/session.store';
+import { ThemeService } from '../../core/theme/theme.service';
 import { UiAlert, UiBadge, UiIcon } from '../../shared/ui';
+import { EmbeddedCheckout } from './embedded-checkout';
 
 type BillingCycle = 'monthly' | 'annual';
 
@@ -20,13 +23,14 @@ interface ComparisonRow {
 
 @Component({
   selector: 'll-pricing-page',
-  imports: [RouterLink, TranslatePipe, UiAlert, UiBadge, UiIcon],
+  imports: [RouterLink, TranslatePipe, UiAlert, UiBadge, UiIcon, EmbeddedCheckout],
   templateUrl: './pricing-page.html',
 })
 export class PricingPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly checkout = new CheckoutAttempt();
+  private readonly theme = inject(ThemeService);
   private readonly billingApi = inject(BillingApiService);
   protected readonly sessionStore = inject(SessionStore);
 
@@ -34,7 +38,25 @@ export class PricingPage implements OnInit {
   protected readonly livePlans = signal<readonly BillingPlanDto[]>([]);
   protected readonly checkingOutPlan = signal<'premium' | 'team' | null>(null);
   protected readonly checkoutError = signal<string | null>(null);
-  protected readonly paymentsEnabled = signal(true);
+  protected readonly billingStatus = toSignal(this.billingApi.getBillingStatus().pipe(catchError(() => of(null))));
+  protected readonly paymentsEnabled = computed(() => this.billingStatus()?.paymentsEnabled ?? true);
+  private readonly embeddedSession = signal<{
+    userId: string;
+    session: EmbeddedCheckoutDto;
+    planName: string;
+    cycle: BillingCycle;
+    sessionId: string;
+    finish: () => void;
+  } | null>(null);
+
+  protected readonly embedded = computed(() => {
+    const current = this.embeddedSession();
+    return current?.userId === this.sessionStore.user()?.id ? current : null;
+  });
+
+  protected closeEmbedded(): void {
+    this.embeddedSession.set(null);
+  }
 
   protected readonly requestedFeature = computed(
     () => this.route.snapshot.queryParamMap.get('feature'),
@@ -141,15 +163,9 @@ export class PricingPage implements OnInit {
 
   async ngOnInit(): Promise<void> {
     try {
-      const [plans, status] = await Promise.all([
-        firstValueFrom(this.billingApi.getPlans()),
-        firstValueFrom(this.billingApi.getBillingStatus()).catch(() => null),
-      ]);
+      const plans = await firstValueFrom(this.billingApi.getPlans());
       if (plans.length > 0) {
         this.livePlans.set(plans);
-      }
-      if (status) {
-        this.paymentsEnabled.set(status.paymentsEnabled);
       }
     } catch {
       // Fallback to default static display prices
@@ -161,7 +177,7 @@ export class PricingPage implements OnInit {
   }
 
   protected async onRequestPaidPlan(plan: 'premium' | 'team'): Promise<void> {
-    if (!this.paymentsEnabled() || this.checkingOutPlan() !== null) {
+    if (!this.paymentsEnabled() || this.billingStatus() === undefined || this.checkingOutPlan() !== null) {
       return;
     }
     const user = this.sessionStore.user();
@@ -171,7 +187,8 @@ export class PricingPage implements OnInit {
     }
 
     const cycle = this.billingCycle();
-    const attempt = this.checkout.begin(user.id, plan, cycle);
+    const embedded = this.billingStatus()?.embeddedCheckoutEnabled;
+    const attempt = this.checkout.begin(user.id, plan, cycle, embedded ? this.theme.resolvedTheme() : undefined);
     this.checkingOutPlan.set(plan);
     this.checkoutError.set(null);
     try {
@@ -180,9 +197,27 @@ export class PricingPage implements OnInit {
           planCode: plan,
           billingCycle: cycle,
           withdrawalWaiverAccepted: true,
+          ...(embedded && { embedded, darkMode: attempt.darkMode }),
         }, attempt.key),
       );
 
+      if (this.sessionStore.user()?.id !== user.id) {
+        this.checkingOutPlan.set(null);
+        return;
+      }
+      if (res.embeddedCheckout) {
+        this.embeddedSession.set({
+          userId: user.id,
+          session: res.embeddedCheckout,
+          planName: plan === PLAN_CODES.premium ? 'Premium' : 'Team',
+          cycle,
+          sessionId: res.sessionId,
+          finish: attempt.finish,
+        });
+        this.checkingOutPlan.set(null);
+        return;
+      }
+      if (!res.checkoutUrl) throw new Error('Missing Stripe checkout session');
       this.redirectToCheckout(res.checkoutUrl);
       attempt.finish();
     } catch (err: unknown) {
@@ -196,6 +231,13 @@ export class PricingPage implements OnInit {
       if (code === CHECKOUT_ERRORS.expired || code === CHECKOUT_ERRORS.conflict) attempt.finish();
       this.checkoutError.set(detail || title);
     }
+  }
+
+  protected completeEmbedded(): void {
+    const checkout = this.embedded();
+    if (!checkout) return;
+    checkout.finish();
+    void this.router.navigate(['/pricing/success'], { queryParams: { session_id: checkout.sessionId } });
   }
 
   protected redirectToCheckout(checkoutUrl: string): void {
