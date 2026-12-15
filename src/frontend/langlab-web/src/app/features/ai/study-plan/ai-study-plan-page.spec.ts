@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { AiApiService } from '../../../core/ai/ai-api.service';
 import { StudyPlansOverviewDto } from '../../../core/ai/ai.models';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { AiStudyPlanPage } from './ai-study-plan-page';
 
 describe('AiStudyPlanPage', () => {
@@ -76,12 +77,14 @@ describe('AiStudyPlanPage', () => {
 
     // Click Accept plan
     const buttons = Array.from(fixture.nativeElement.querySelectorAll('ll-button button')) as HTMLButtonElement[];
-    const acceptBtn = buttons.find((b) => (b.textContent ?? '').includes('Прийняти') || (b.textContent ?? '').includes('Accept'));
+    const i18n = TestBed.inject(I18nStore);
+    const acceptBtn = buttons.find((b) => b.textContent?.trim() === i18n.translate('ai.planAcceptBtn'));
     expect(acceptBtn).toBeDefined();
     acceptBtn!.click();
     await new Promise((r) => setTimeout(r, 0));
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent as string).toContain('Активний');
+    const badges = fixture.nativeElement.querySelectorAll('ll-badge') as NodeListOf<HTMLElement>;
+    expect(Array.from(badges, (badge) => badge.textContent?.trim())).toContain(i18n.translate('ai.planStateActive'));
   });
 });
