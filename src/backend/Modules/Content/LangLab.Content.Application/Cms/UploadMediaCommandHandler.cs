@@ -8,7 +8,7 @@ using static LangLab.Content.Application.Cms.MediaAssetMapping;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class UploadMediaCommandHandler(
-    ICmsRepository repository,
+    IMediaLibrary repository,
     IMediaStorageService storage,
     IClock clock)
 {
@@ -66,8 +66,18 @@ public sealed class UploadMediaCommandHandler(
             createdAtUtc: clock.UtcNow,
             imageBase64: imageBase64);
 
-        await repository.AddMediaAssetAsync(asset, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await repository.AddMediaAssetAsync(asset, cancellationToken);
+            await repository.SaveChangesAsync(cancellationToken);
+        }
+        catch
+        {
+            // A lost commit acknowledgement must never destroy the file behind a live URL.
+            if (imageBase64 == null && !await repository.IsPersistedAsync(asset.Id, CancellationToken.None))
+                await storage.DeleteAsync(storageKey, CancellationToken.None);
+            throw;
+        }
 
         return Map(asset);
     }

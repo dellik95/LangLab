@@ -137,6 +137,12 @@ public sealed class Lesson : AuditableEntity<Guid>
         Version++;
     }
 
+    public void MoveByEditor(Guid moduleId, int position)
+    {
+        MoveToModule(moduleId, position);
+        SourceManaged = false;
+    }
+
     public void MoveToModule(Guid newModuleId, int newPosition)
     {
         ModuleId = newModuleId;

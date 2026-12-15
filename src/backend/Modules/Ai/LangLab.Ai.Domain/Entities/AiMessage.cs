@@ -7,6 +7,8 @@ public sealed class AiMessage : Entity<Guid>
 {
     private AiMessage() { }
 
+    public Guid? ReplyToMessageId { get; private set; }
+    public int Attempt { get; private set; }
     public Guid ConversationId { get; private set; }
     public AiMessageRole Role { get; private set; }
     public int Sequence { get; private set; }
@@ -62,6 +64,14 @@ public sealed class AiMessage : Entity<Guid>
             CreatedAtUtc = nowUtc
         };
 
+    public void BindReply(AiMessage user)
+    {
+        if (Role != AiMessageRole.Assistant || user.Role != AiMessageRole.User ||
+            user.ConversationId != ConversationId || Sequence <= user.Sequence || ReplyToMessageId != null)
+            throw new InvalidOperationException("Invalid conversation turn.");
+        ReplyToMessageId = user.Id;
+    }
+
     public void MarkCompleted(string? traceId = null)
     {
         State = AiMessageState.Completed;
@@ -74,6 +84,7 @@ public sealed class AiMessage : Entity<Guid>
 
     public void MarkPendingForRetry()
     {
+        Attempt++;
         State = AiMessageState.Pending;
         ErrorCode = null;
     }

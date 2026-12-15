@@ -222,12 +222,24 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
     expect((await request.get(`${API_URL}/api/admin/users`, { headers: studentHeaders })).status()).toBe(403);
     expect((await request.get(`${API_URL}/api/lessons/${draftLesson.id}`, { headers: studentHeaders })).status()).toBe(404);
 
-    // Save lesson progress and verify persistence in course progress summary
-    const saveProgRes = await request.put(`${API_URL}/api/lessons/${pubLesson.id}/progress`, {
+    // Two tabs may finish the same lesson before either has received a response.
+    const progressUrl = `${API_URL}/api/lessons/${pubLesson.id}/progress`;
+    const completion = {
+      eventId: `completion-${suffix}`,
+      progressPercent: 100,
+      isCompleted: true,
+      activeDurationSec: 30,
+      stateJson: '{"completedSections":["sec-1"]}',
+    };
+    const complete = () => request.put(progressUrl, { headers: studentHeaders, data: completion });
+    const results = await Promise.all([complete(), complete()]);
+    expect(results.map(response => response.status())).toEqual([200, 200]);
+    expect((await complete()).status()).toBe(200);
+    const changed = await request.put(progressUrl, {
       headers: studentHeaders,
-      data: { progressPercent: 100, isCompleted: true, stateJson: '{"completedSections":["sec-1"]}' },
+      data: { ...completion, activeDurationSec: 60 },
     });
-    expect(saveProgRes.status()).toBe(200);
+    expect(changed.status()).toBe(409);
 
     const courseProgRes = await request.get(`${API_URL}/api/courses/${courseSlug}/progress`, {
       headers: studentHeaders,

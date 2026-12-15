@@ -1,6 +1,5 @@
 using System.Text.RegularExpressions;
 using LangLab.Ai.Domain.Constants;
-using LangLab.Ai.Domain.Entities;
 
 namespace LangLab.Ai.Application.Translation;
 
@@ -11,7 +10,7 @@ public sealed record StandardTranslation(string SourceLanguage, string TargetLan
 public static class TranslationAdminValidator
 {
     public static bool InvalidProvider(string name, TranslationProviderConfiguration input) =>
-        input.Name != name || !TranslationEndpoints.IsAllowed(name, input.Endpoint) || input.Priority is < 1 or > 100 || input.TimeoutSeconds is < 1 or > 120 ||
+        input.Name != name || input.Priority is < 1 or > 100 || input.TimeoutSeconds is < 1 or > 120 ||
                 input.RetryCount is < 0 or > 3 || input.MonthlyCharacterLimit < 0 || input.PricePerMillion is < 0 or > 100000 ||
                 input.RequestsPerMinute < 0 || input.CircuitFailures is < 0 or > 100 || input.CircuitSeconds is < 1 or > 3600 ||
                 input.Region is null || !Regex.IsMatch(input.Region, "^[a-z0-9-]{0,40}$") ||

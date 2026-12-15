@@ -1,3 +1,4 @@
+using System.Data.Common;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Offline;
@@ -27,6 +28,54 @@ public sealed partial class MigrationsIntegrationTests
     {
         public Task<UserLearningContext> GetAsync(Guid userId, string? targetLanguageOverride = null,
             CancellationToken cancellationToken = default) => Task.FromResult(new UserLearningContext("UTC", "es", 15));
+    }
+
+    private sealed class OfflineReadCounter : DbCommandInterceptor
+    {
+        public int Reads { get; set; }
+
+        public override ValueTask<InterceptionResult<DbDataReader>> ReaderExecutingAsync(
+            DbCommand command, CommandEventData eventData, InterceptionResult<DbDataReader> result,
+            CancellationToken cancellationToken = default)
+        {
+            if (command.CommandText.TrimStart().StartsWith("SELECT", StringComparison.OrdinalIgnoreCase))
+                Reads++;
+            return base.ReaderExecutingAsync(command, eventData, result, cancellationToken);
+        }
+    }
+
+    [Fact]
+    public async Task Offline_lookup_reads_are_bounded_and_replay_skips_lesson_queries()
+    {
+        var counter = new OfflineReadCounter();
+        var options = new DbContextOptionsBuilder<ContentDbContext>(LearningOptions()).AddInterceptors(counter).Options;
+        await using var db = new ContentDbContext(options);
+        await db.Database.MigrateAsync();
+        var clock = new TestClock();
+        var progress = new StudentProgressRepository(db);
+        var writer = new LessonProgressWriter(progress, new StudentRewards(progress));
+        var sync = new SyncActionsCommandHandler(new EfOfflineSyncRepository(db, writer, new LearningContext()), clock);
+        var user = Guid.NewGuid();
+
+        foreach (var size in new[] { 1, 10, ContentLimits.OfflineBatchMaxSize })
+        {
+            // Missing lessons isolate the batch reads from writes to progress, stats and rewards.
+            var actions = Enumerable.Range(0, size).Select(_ => new OfflineSyncActionItem(
+                Guid.NewGuid().ToString(), Guid.NewGuid(), OfflineActionKinds.LessonProgress,
+                0, false, 0, 1, clock.UtcNow)).ToArray();
+            var batch = new OfflineSyncBatchRequest(actions);
+            counter.Reads = 0;
+            var first = Assert.IsType<OfflineSyncBatchResponse>((await sync.HandleAsync(user, true, batch)).Value);
+            Assert.Equal(actions.Select(a => a.ClientEventId), first.Results.Select(r => r.ClientEventId));
+            Assert.All(first.Results, r => Assert.Equal(nameof(OfflineActionStatus.Invalid), r.Status));
+            Assert.Equal(2, counter.Reads);
+
+            db.ChangeTracker.Clear();
+            counter.Reads = 0;
+            var replay = Assert.IsType<OfflineSyncBatchResponse>((await sync.HandleAsync(user, true, batch)).Value);
+            Assert.Equal(first.Results.ToArray(), replay.Results.ToArray());
+            Assert.Equal(1, counter.Reads);
+        }
     }
 
     [Fact]
@@ -104,7 +153,7 @@ public sealed partial class MigrationsIntegrationTests
             await using var session = new ContentDbContext(fail
                 ? new DbContextOptionsBuilder<ContentDbContext>(options).AddInterceptors(new ReviewFailure()).Options
                 : options);
-            var handler = new RateCardCommandHandler(new VocabularyRepository(session), mistakeRepository: new MistakeRepository(session));
+            var handler = new RateCardCommandHandler(new VocabularyReviewRepository(session), mistakeRepository: new MistakeRepository(session));
             return await handler.HandleAsync(user, word.Id, new RateReviewCardRequest(key, rating, version));
         }
 

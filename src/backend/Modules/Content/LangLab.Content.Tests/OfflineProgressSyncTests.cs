@@ -28,11 +28,13 @@ public sealed class OfflineProgressSyncTests
         public Task<OfflineCourseSourceData?> LoadCourseForManifestAsync(Guid courseId, CancellationToken ct) =>
             Task.FromResult(Courses.GetValueOrDefault(courseId));
 
-        public Task<OfflineSyncEvent?> FindSyncEventAsync(Guid userId, string clientEventId, CancellationToken ct) =>
-            Task.FromResult(Events.FirstOrDefault(e => e.UserId == userId && e.ClientEventId == clientEventId));
+        public Task<IReadOnlyList<OfflineSyncEvent>> LoadSyncEventsAsync(Guid userId, string[] eventIds, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<OfflineSyncEvent>>(
+                Events.Where(e => e.UserId == userId && eventIds.Contains(e.ClientEventId)).ToList());
 
-        public Task<OfflineLessonCheckInfo?> GetLessonCheckInfoAsync(Guid lessonId, CancellationToken ct) =>
-            Task.FromResult(Lessons.GetValueOrDefault(lessonId));
+        public Task<IReadOnlyDictionary<Guid, OfflineLessonCheckInfo>> LoadLessonChecksAsync(Guid[] lessonIds, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyDictionary<Guid, OfflineLessonCheckInfo>>(
+                Lessons.Where(pair => lessonIds.Contains(pair.Key)).ToDictionary());
 
         public Task<DomainFailure?> StageProgressAsync(Guid userId, OfflineSyncActionItem action, CancellationToken ct)
         {

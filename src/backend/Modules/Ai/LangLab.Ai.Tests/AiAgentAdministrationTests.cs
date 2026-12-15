@@ -27,6 +27,24 @@ public sealed class AiAgentAdministrationTests
     }
 
     [Fact]
+    public async Task Repeated_seed_preserves_disabled_and_archived_agents()
+    {
+        await using var db = CreateDb();
+        var count = await AiAgentSeeder.SeedAsync(db);
+        var tutor = await db.AgentVersions.SingleAsync(a => a.AgentKey == AiAgentKeys.Tutor);
+        var translator = await db.AgentVersions.SingleAsync(a => a.AgentKey == AiAgentKeys.Translator);
+        tutor.ToggleEnabled(false);
+        translator.Archive();
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        Assert.Equal(0, await AiAgentSeeder.SeedAsync(db));
+        Assert.Equal(count, await db.AgentVersions.CountAsync());
+        Assert.False((await db.AgentVersions.FindAsync(tutor.Id))!.IsEnabled);
+        Assert.False((await db.AgentVersions.FindAsync(translator.Id))!.IsActive);
+    }
+
+    [Fact]
     public void PromptTemplateRenderer_MergesCustomLanguageOverridesJson()
     {
         var renderer = new PromptTemplateRenderer();

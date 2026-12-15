@@ -7,7 +7,7 @@ using static LangLab.Content.Application.Cms.LessonRevisionMapping;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class SaveBlocksCommandHandler(
-    ICmsRepository repository,
+    ILessonEditor repository,
     IClock clock)
 {
     public async Task<Outcome<LessonCmsDetailDto>> HandleAsync(

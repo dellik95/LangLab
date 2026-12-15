@@ -194,46 +194,12 @@ public sealed class SubmitPracticeAnswerCommandHandler(
 
         await repository.AddAttemptAsync(attempt, cancellationToken);
 
-        // Automatically capture mistakes or track mastery progress (#123 [UX02])
         if (mistakeRepository is not null)
         {
-            var existingMistake = await mistakeRepository.FindAsync(
-                userId,
-                session.TargetLanguage,
-                MistakeSourceType.PracticeExercise,
-                item.ExerciseId,
-                cancellationToken);
-
-            var promptPreview = promptSnapshot?.Prompt ?? string.Empty;
-            var expectedPreview = grade.CanonicalAnswer ?? string.Empty;
-            var submittedPreview = ExtractSubmittedPreview(request.Answer);
-
-            if (!grade.IsCorrect)
-            {
-                if (existingMistake is null)
-                {
-                    await mistakeRepository.AddAsync(
-                        UserMistake.Create(
-                            userId,
-                            session.TargetLanguage,
-                            MistakeSourceType.PracticeExercise,
-                            item.ExerciseId,
-                            promptPreview,
-                            expectedPreview,
-                            submittedPreview,
-                            nowUtc),
-                        cancellationToken);
-                }
-                else
-                {
-                    existingMistake.RecordMistake(promptPreview, expectedPreview, submittedPreview, nowUtc);
-                }
-
-            }
-            else if (existingMistake is { IsActive: true })
-            {
-                existingMistake.RecordCorrectReview(nowUtc);
-            }
+            var outcome = new MistakeOutcome(userId, session.TargetLanguage, MistakeSourceType.PracticeExercise,
+                item.ExerciseId, promptSnapshot?.Prompt ?? string.Empty, grade.CanonicalAnswer ?? string.Empty,
+                ExtractSubmittedPreview(request.Answer), Failed: !grade.IsCorrect);
+            await outcome.StageAsync(mistakeRepository, nowUtc, cancellationToken);
         }
 
         await repository.SaveChangesAsync(cancellationToken);

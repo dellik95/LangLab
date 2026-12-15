@@ -30,36 +30,46 @@ public sealed class VectorStoreKnowledgeIndex(
                     ? IndexKind.QuantizedFlat
                     : IndexKind.Flat));
 
-    public async Task EnsureAsync(IReadOnlyList<KnowledgeChunk> documents, CancellationToken ct)
+    public async Task<IReadOnlyList<KnowledgeChunk>> FindDriftAsync(IReadOnlyList<KnowledgeChunk> documents, CancellationToken ct)
     {
-        if (documents.Count == 0)
+        if (documents.Count == 0) return [];
+        if (!await _collection.CollectionExistsAsync(ct))
         {
-            return;
+            _collectionEnsured = false;
+            return documents.Where(d => d.IsActive).ToArray();
         }
 
-        await EnsureCollectionInitializedAsync(ct);
+        return await CompareAsync(documents, ct);
+    }
 
-        var toUpsert = new List<KnowledgeVectorRecord>(documents.Count);
+    private async Task<List<KnowledgeChunk>> CompareAsync(IReadOnlyList<KnowledgeChunk> documents, CancellationToken ct)
+    {
+        var changed = new List<KnowledgeChunk>();
         foreach (var document in documents)
         {
-            var id = document.Id.ToString();
-            var existing = await _collection.GetAsync(id, cancellationToken: ct);
-            if (existing is not null
-                && string.Equals(existing.RevisionId, document.RevisionId.ToString(), StringComparison.Ordinal)
-                && string.Equals(existing.Visibility, document.Visibility, StringComparison.Ordinal)
-                && string.Equals(existing.Language, document.TargetLanguage, StringComparison.OrdinalIgnoreCase)
-                && string.Equals(existing.ContentText, document.ContentText, StringComparison.Ordinal))
+            var existing = await _collection.GetAsync(document.Id.ToString(), cancellationToken: ct);
+            if (!document.IsActive)
             {
+                if (existing != null) changed.Add(document);
                 continue;
             }
 
-            toUpsert.Add(MapRecord(document));
+            if (existing == null || existing.LessonId != document.LessonId.ToString()
+                || existing.RevisionId != document.RevisionId.ToString()
+                || existing.Visibility != document.Visibility || existing.Title != document.Title
+                || !string.Equals(existing.Language, document.TargetLanguage, StringComparison.OrdinalIgnoreCase)
+                || existing.ContentText != document.ContentText)
+                changed.Add(document);
         }
+        return changed;
+    }
 
-        if (toUpsert.Count == 0)
-        {
-            return;
-        }
+    public async Task EnsureAsync(IReadOnlyList<KnowledgeChunk> documents, CancellationToken ct)
+    {
+        if (documents.Count == 0) return;
+        await EnsureCollectionInitializedAsync(ct);
+        var missing = await CompareAsync(documents, ct);
+        var toUpsert = missing.Where(c => c.IsActive).Select(MapRecord).ToList();
 
         for (var offset = 0; offset < toUpsert.Count; offset += UpsertBatchSize)
         {
@@ -80,6 +90,7 @@ public sealed class VectorStoreKnowledgeIndex(
                     catch (Exception itemEx) when (!ct.IsCancellationRequested)
                     {
                         logger.LogWarning(itemEx, "VectorStore upsert failed for knowledge chunk {ChunkId}.", record.Id);
+                        throw;
                     }
                 }
             }
@@ -111,7 +122,8 @@ public sealed class VectorStoreKnowledgeIndex(
                 }
                 catch (Exception itemEx) when (!ct.IsCancellationRequested)
                 {
-                    logger.LogDebug(itemEx, "Ignoring VectorStore delete failure for key {ChunkId}.", key);
+                    logger.LogWarning(itemEx, "VectorStore delete failed for key {ChunkId}.", key);
+                    throw;
                 }
             }
         }

@@ -30,5 +30,8 @@ internal sealed class KnowledgeChunkConfiguration : IEntityTypeConfiguration<Kno
         entity.HasIndex(x => new { x.TargetLanguage, x.IsActive, x.Visibility });
         entity.HasIndex(x => new { x.LessonId, x.IsActive });
         entity.HasIndex(x => x.TextHash);
+        entity.Property(x => x.IsActive).IsConcurrencyToken();
+        entity.Property(x => x.VectorSynced).HasDefaultValue(false);
+        entity.HasIndex(x => new { x.LessonId, x.Id }).HasFilter("[VectorSynced] = 0");
     }
 }

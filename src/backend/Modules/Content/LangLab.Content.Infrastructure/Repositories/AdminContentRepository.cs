@@ -1,7 +1,8 @@
-using LangLab.Content.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.AdminCourses;
+using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
+using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -16,11 +17,7 @@ public sealed class AdminContentRepository(
         AdminCoursesQuery query,
         CancellationToken cancellationToken = default)
     {
-        var q = dbContext.Courses
-            .AsNoTracking()
-            .Include(c => c.Modules)
-                .ThenInclude(m => m.Lessons)
-            .AsQueryable();
+        var q = dbContext.Courses.AsNoTracking();
 
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
@@ -58,30 +55,18 @@ public sealed class AdminContentRepository(
         var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)query.PageSize));
         var skip = (int)Math.Min(int.MaxValue, ((long)query.Page - 1) * query.PageSize);
 
-        var courses = await q
+        var items = await q
             .OrderByDescending(c => c.CreatedAtUtc)
             .ThenBy(c => c.Title)
             .ThenBy(c => c.Id)
             .Skip(skip)
             .Take(query.PageSize)
-            .ToListAsync(cancellationToken);
-
-        var items = courses.Select(c => new AdminCourseSummaryDto(
-            c.Id,
-            c.Slug,
-            c.TargetLanguage.Value,
-            c.InstructionLocale,
-            c.LevelScale,
-            c.LevelCode,
-            c.Title,
-            c.Summary,
-            c.CoverUrl,
-            c.Status,
-            c.Version,
-            c.Modules.Count,
-            c.Modules.Sum(m => m.Lessons.Count),
-            c.CreatedAtUtc,
-            c.Program)).ToArray();
+            .Select(c => new AdminCourseSummaryDto(
+                c.Id, c.Slug, c.TargetLanguage.Value, c.InstructionLocale, c.LevelScale, c.LevelCode,
+                c.Title, c.Summary, c.CoverUrl, c.Status, c.Version,
+                c.Modules.Count, c.Modules.SelectMany(m => m.Lessons).Count(),
+                c.CreatedAtUtc, c.Program))
+            .ToArrayAsync(cancellationToken);
 
         return new PagedCoursesResponse(items, query.Page, query.PageSize, totalCount, totalPages);
     }
@@ -157,9 +142,13 @@ public sealed class AdminContentRepository(
         {
             await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
 
-            for (var i = 0; i < orderedModules.Count; i++)
+            var reserved = orderedModules.Select(m => m.Position).ToHashSet();
+            reserved.UnionWith(Enumerable.Range(1, orderedModules.Count));
+            var temporary = ContentLimits.InitialPosition;
+            foreach (var module in orderedModules)
             {
-                orderedModules[i].SetPosition(AdminModulesRules.ReorderTempOffset + i + 1);
+                while (!reserved.Add(temporary)) temporary = checked(temporary + 1);
+                module.SetPosition(temporary);
             }
 
             await dbContext.SaveChangesAsync(cancellationToken);

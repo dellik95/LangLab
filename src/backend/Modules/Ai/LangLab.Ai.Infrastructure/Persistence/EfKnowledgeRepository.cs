@@ -6,6 +6,19 @@ namespace LangLab.Ai.Infrastructure.Persistence;
 
 public sealed class EfKnowledgeRepository(AiDbContext dbContext) : IKnowledgeRepository
 {
+    public Task<int> PendingVectorCountAsync(CancellationToken ct) =>
+        dbContext.KnowledgeChunks.CountAsync(c => !c.VectorSynced, ct);
+
+    public async Task<IReadOnlyList<KnowledgeChunk>> GetPendingVectorsAsync(Guid? lessonId, Guid? after, int limit, CancellationToken ct) =>
+        await dbContext.KnowledgeChunks.Where(c => !c.VectorSynced && (lessonId == null || c.LessonId == lessonId)
+            && (after == null || c.Id.CompareTo(after.GetValueOrDefault()) > 0))
+            .OrderBy(c => c.Id).Take(limit).ToArrayAsync(ct);
+
+    public async Task<IReadOnlyList<KnowledgeChunk>> GetDeliveredPageAsync(Guid? after, int limit, CancellationToken ct) =>
+        await dbContext.KnowledgeChunks.AsNoTracking().Where(c => c.VectorSynced
+            && (after == null || c.Id.CompareTo(after.GetValueOrDefault()) > 0))
+            .OrderBy(c => c.Id).Take(limit).ToArrayAsync(ct);
+
     public Task<HashSet<Guid>> ActiveLessonIdsAsync(CancellationToken ct) =>
         dbContext.KnowledgeChunks.Where(c => c.IsActive).Select(c => c.LessonId).Distinct().ToHashSetAsync(ct);
 

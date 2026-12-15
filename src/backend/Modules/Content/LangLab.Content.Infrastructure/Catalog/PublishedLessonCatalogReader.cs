@@ -8,6 +8,8 @@ namespace LangLab.Content.Infrastructure.Catalog;
 
 public sealed class PublishedLessonCatalogReader(ContentDbContext dbContext) : IPublishedLessonCatalogReader
 {
+    private const int DefaultLessonMinutes = 8;
+
     public async Task<IReadOnlyList<PublishedLessonRefDto>> GetPublishedLessonsAsync(
         string targetLanguage,
         CancellationToken cancellationToken = default)
@@ -21,7 +23,7 @@ public sealed class PublishedLessonCatalogReader(ContentDbContext dbContext) : I
             where module.Status == PublicationStatus.Published
             join lesson in dbContext.Lessons.AsNoTracking() on module.Id equals lesson.ModuleId
             where lesson.Status == PublicationStatus.Published
-            orderby course.LevelCode, module.Position, lesson.Position
+            orderby course.LevelCode, module.Position, lesson.Position, course.Id, lesson.Id
             select new PublishedLessonRefDto(
                 lesson.Id,
                 course.Id,
@@ -29,8 +31,8 @@ public sealed class PublishedLessonCatalogReader(ContentDbContext dbContext) : I
                 course.Title,
                 lesson.Title,
                 course.LevelCode,
-                8)
-        ).Take(100).ToListAsync(cancellationToken);
+                DefaultLessonMinutes)
+        ).ToListAsync(cancellationToken);
 
         return rows;
     }

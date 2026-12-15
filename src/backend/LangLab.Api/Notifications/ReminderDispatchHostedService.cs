@@ -1,4 +1,3 @@
-using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Application.Reminders;
 
 namespace LangLab.Api.Notifications;
@@ -34,16 +33,7 @@ public sealed class ReminderDispatchHostedService(
 
     private async Task DispatchDueRemindersAsync(CancellationToken ct)
     {
-        using var scope = scopeFactory.CreateScope();
-        var repo = scope.ServiceProvider.GetRequiredService<IRemindersRepository>();
-        var clock = scope.ServiceProvider.GetRequiredService<IClock>();
-
-        var nowUtc = clock.UtcNow;
-        foreach (var (pref, _, _, _) in await repo.GetEmailEnabledPreferencesAsync(ct))
-        {
-            var date = ReminderSchedule.DueDate(nowUtc, pref.Timezone, pref.PreferredLocalTime, pref.DaysOfWeekCsv);
-            if (date.HasValue)
-                await repo.EnqueueStudyReminderAsync(pref.UserId, date.Value, nowUtc, ct);
-        }
+        await using var scope = scopeFactory.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<DispatchDueReminders>().HandleAsync(ct);
     }
 }

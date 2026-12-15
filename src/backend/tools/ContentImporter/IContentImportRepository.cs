@@ -31,5 +31,6 @@ public interface IContentImportRepository
         IReadOnlyCollection<Guid> targetIds,
         CancellationToken cancellationToken = default) =>
         Task.FromResult<IReadOnlyDictionary<Guid, ImportMap>>(new Dictionary<Guid, ImportMap>());
+    Task ExecuteAtomicallyAsync(Func<CancellationToken, Task> apply, CancellationToken cancellationToken);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }

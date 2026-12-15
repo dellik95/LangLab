@@ -21,6 +21,7 @@ internal sealed class AiConversationConfiguration : IEntityTypeConfiguration<AiC
         entity.Property(x => x.Title).HasMaxLength(AiLimits.TutorTitleMaxLength).IsRequired();
         entity.Property(x => x.LastMessagePreview).HasMaxLength(LastMessagePreviewMaxLength);
 
+        entity.Property(x => x.MessageCount).IsConcurrencyToken();
         entity.HasMany(x => x.Messages)
             .WithOne()
             .HasForeignKey(m => m.ConversationId)

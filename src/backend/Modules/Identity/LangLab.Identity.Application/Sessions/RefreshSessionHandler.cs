@@ -40,13 +40,7 @@ public sealed class RefreshSessionHandler(
         if (existing.IsRevoked)
         {
             // Token reuse detected — revoke the entire token family immediately
-            var family = await repository.FindSessionsByFamilyIdAsync(existing.FamilyId, cancellationToken);
-            foreach (var member in family)
-            {
-                member.Revoke(nowUtc);
-            }
-
-            await repository.SaveChangesAsync(cancellationToken);
+            await RevokeFamilyAsync(existing.FamilyId, nowUtc, cancellationToken);
 
             return (DomainFailure)new UnauthorizedFailure(
                 IdentityErrorCodes.RefreshTokenReused,
@@ -66,13 +60,7 @@ public sealed class RefreshSessionHandler(
         var user = await repository.FindUserWithAuthDataByIdAsync(existing.UserId, cancellationToken);
         if (user is null || user.Status != UserStatus.Active)
         {
-            var family = await repository.FindSessionsByFamilyIdAsync(existing.FamilyId, cancellationToken);
-            foreach (var member in family)
-            {
-                member.Revoke(nowUtc);
-            }
-
-            await repository.SaveChangesAsync(cancellationToken);
+            await RevokeFamilyAsync(existing.FamilyId, nowUtc, cancellationToken);
 
             return (DomainFailure)new UnauthorizedFailure(
                 IdentityErrorCodes.AccountBlocked,
@@ -104,6 +92,13 @@ public sealed class RefreshSessionHandler(
             accessToken.ExpiresAtUtc,
             newRawToken,
             newExpiresAtUtc,
-            LoginHandler.BuildUserDto(user, roles));
+            LoginHandler.BuildUserDto(user, roles, nowUtc));
+    }
+
+    private async Task RevokeFamilyAsync(Guid familyId, DateTimeOffset now, CancellationToken ct)
+    {
+        var family = await repository.FindSessionsByFamilyIdAsync(familyId, ct);
+        foreach (var member in family) member.Revoke(now);
+        await repository.SaveChangesAsync(ct);
     }
 }

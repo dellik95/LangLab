@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214195041_IndexPendingExerciseJobs";
+    public override string LastMigrationId => "20261215084351_ScheduleTranslationAudit";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -288,6 +288,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(16)");
 
                 b.Property<int>("MessageCount")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
 
                 b.Property<string>("Mode")
@@ -424,6 +425,12 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<int>("Attempt")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasDefaultValue(0);
+
                 b.Property<string>("ClientMessageId")
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
@@ -453,6 +460,9 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
 
+                b.Property<Guid?>("ReplyToMessageId")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Role")
                     .IsRequired()
                     .HasMaxLength(24)
@@ -462,6 +472,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 b.Property<string>("State")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -471,6 +482,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(128)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("ReplyToMessageId")
+                    .IsUnique()
+                    .HasFilter("[ReplyToMessageId] IS NOT NULL");
 
                 b.HasIndex("ConversationId", "ClientMessageId")
                     .IsUnique()
@@ -783,6 +798,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(16)");
 
                 b.Property<bool>("IsActive")
+                    .IsConcurrencyToken()
                     .HasColumnType("bit");
 
                 b.Property<Guid>("LessonId")
@@ -815,6 +831,11 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<bool>("VectorSynced")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(false);
+
                 b.Property<string>("Visibility")
                     .IsRequired()
                     .HasMaxLength(24)
@@ -823,6 +844,9 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("TextHash");
+
+                b.HasIndex("LessonId", "Id")
+                    .HasFilter("[VectorSynced] = 0");
 
                 b.HasIndex("LessonId", "IsActive");
 
@@ -1581,10 +1605,15 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<DateTimeOffset?>("ProcessedAtUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<int>("RetryCount")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
+
+                b.Property<DateTimeOffset?>("TranslationRetryAtUtc")
+                    .HasColumnType("datetimeoffset");
 
                 b.Property<string>("Type")
                     .IsRequired()
@@ -1598,6 +1627,9 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasFilter("[DedupeKey] IS NOT NULL");
 
                 b.HasIndex("ProcessedAtUtc");
+
+                b.HasIndex("Type", "TranslationRetryAtUtc")
+                    .HasFilter("[ProcessedAtUtc] IS NULL");
 
                 b.ToTable("OutboxMessages", "ai");
             });

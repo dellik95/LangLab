@@ -54,6 +54,21 @@ public sealed class SpeakingCoachTests
             new DeleteSpeakingAudioCommandHandler(attempts, clock)), clock);
     }
 
+    [Theory]
+    [InlineData("data:audio/webm;base64,")]
+    [InlineData("not base64!")]
+    public async Task Malformed_audio_is_rejected_before_provider_or_storage(string encoded)
+    {
+        var (db, handler, _) = await CreateHarnessAsync();
+        var result = await handler.CreateAttempt.HandleAsync(Guid.NewGuid(),
+            new CreateSpeechAttemptRequest(ExpectedText: "Hola", ConsentGranted: true,
+                AudioBase64: encoded, AudioContentType: "audio/webm"), "bad-audio");
+        Assert.Equal(AiErrorCodes.SpeechAudioInvalidFormat, Assert.IsType<DomainFailure>(result.Value).GetCode());
+        Assert.False(await db.SpeechAttempts.AnyAsync());
+        Assert.False(await db.UsageReservations.AnyAsync());
+        await db.DisposeAsync();
+    }
+
     [Fact]
     public async Task CreateAttempt_RequiresConsent_ValidatesMimeAndSize_StreamsAndDeletesAudio_AndEnforces30DayRetention()
     {

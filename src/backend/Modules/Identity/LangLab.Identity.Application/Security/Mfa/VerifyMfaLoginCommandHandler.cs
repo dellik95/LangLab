@@ -62,27 +62,8 @@ public sealed class VerifyMfaLoginCommandHandler(
         }
 
         var roles = LoginHandler.ExtractRoles(user);
-        var rawRefreshToken = cryptoTokenService.GenerateOpaqueToken();
-        var refreshHash = cryptoTokenService.ComputeSha256Hex(rawRefreshToken);
-        var refreshLifetime = challenge.RememberMe ? TimeSpan.FromDays(30) : TimeSpan.FromDays(7);
-        var refreshExpires = now.Add(refreshLifetime);
-        var familyId = Guid.CreateVersion7();
-
-        var session = RefreshSession.Create(
-            user.Id,
-            familyId,
-            refreshHash,
-            refreshExpires,
-            string.IsNullOrWhiteSpace(deviceInfo) ? "Web" : deviceInfo[..Math.Min(deviceInfo.Length, 200)],
-            now,
-            rawIp);
-
-        await sessionRepository.AddRefreshSessionAsync(session, ct);
-        await repository.SaveChangesAsync(ct);
-
-        var accessToken = jwtTokenService.IssueAccessToken(user, roles, familyId);
-        var dto = LoginHandler.BuildUserDto(user, roles);
-
-        return new AuthTokenPair(accessToken.Token, accessToken.ExpiresAtUtc, rawRefreshToken, refreshExpires, dto);
+        return await SessionIssuance.IssueAsync(user, roles, cryptoTokenService, jwtTokenService,
+            sessionRepository, repository.SaveChangesAsync, now, challenge.RememberMe ? SessionIssuance.RememberedChallengeDays : SessionIssuance.StandardChallengeDays,
+            SessionIssuance.ChallengeDevice(deviceInfo, "Web"), rawIp, ct);
     }
 }

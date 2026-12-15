@@ -97,6 +97,13 @@ public sealed class ContentPublishingAndMediaTests
         public Task<LessonRevision?> FindRevisionByIdAsync(Guid lessonId, Guid revisionId, CancellationToken cancellationToken = default) =>
             Task.FromResult(Revisions.FirstOrDefault(r => r.LessonId == lessonId && r.Id == revisionId));
 
+        public bool FailMetadataSave { get; set; }
+        public bool CommitBeforeFailure { get; set; }
+        public Task<bool> IsPersistedAsync(Guid id, CancellationToken ct) =>
+            Task.FromResult((!FailMetadataSave || CommitBeforeFailure) && MediaAssets.Any(a => a.Id == id));
+        public Task<bool> IsReferencedAsync(string url, CancellationToken ct) =>
+            Task.FromResult(Revisions.Any(r => r.ContentJson?.Contains(url) == true));
+
         public Task AddMediaAssetAsync(MediaAsset asset, CancellationToken cancellationToken = default) { MediaAssets.Add(asset); return Task.CompletedTask; }
         public Task<MediaAsset?> FindMediaAssetByIdAsync(Guid assetId, CancellationToken cancellationToken = default) =>
             Task.FromResult(MediaAssets.FirstOrDefault(a => a.Id == assetId));
@@ -147,7 +154,8 @@ public sealed class ContentPublishingAndMediaTests
         public Task AddCustomBlockTemplateAsync(CustomBlockTemplate template, CancellationToken cancellationToken = default) { Templates.Add(template); return Task.CompletedTask; }
         public Task RemoveCustomBlockTemplateAsync(CustomBlockTemplate template, CancellationToken cancellationToken = default) { Templates.Remove(template); return Task.CompletedTask; }
 
-        public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
+            FailMetadataSave ? throw new IOException("Metadata write failed.") : Task.CompletedTask;
         public Task InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
     }
 
@@ -193,6 +201,12 @@ public sealed class ContentPublishingAndMediaTests
         Assert.Equal(2, revs.Count);
 
         var rev1 = revs.Single(r => r.RevisionNumber == 1);
+        var staleRestore = await restoreLessonRevisionCommand.HandleAsync(lesson.Id, rev1.Id, editorId,
+            expectedVersion: dto1.Version);
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(staleRestore.Value).Value);
+        Assert.Equal(2, repo.Revisions.Count);
+        Assert.Equal("Lesson 1 v2", lesson.Title);
+
         var restored = Assert.IsType<LessonCmsDetailDto>((await restoreLessonRevisionCommand.HandleAsync(lesson.Id, rev1.Id, editorId)).Value);
         Assert.Equal("Lesson 1 v1", restored.Title);
 
@@ -201,6 +215,10 @@ public sealed class ContentPublishingAndMediaTests
 
         var approved = Assert.IsType<LessonCmsDetailDto>((await approveReviewCommand.HandleAsync(lesson.Id, new ReviewDecisionRequest("Looks great!"), reviewerId)).Value);
         Assert.Equal(LessonReviewStatus.Approved, approved.ReviewStatus);
+
+        var stalePublish = await publishLessonCommand.HandleAsync(lesson.Id, publisherId, expectedVersion: inReview.Version);
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(stalePublish.Value).Value);
+        Assert.Null(lesson.PublishedRevisionId);
 
         var published = Assert.IsType<LessonCmsDetailDto>((await publishLessonCommand.HandleAsync(lesson.Id, publisherId)).Value);
         Assert.Equal(PublicationStatus.Published, published.Status);
@@ -225,6 +243,21 @@ public sealed class ContentPublishingAndMediaTests
         var failure = Assert.IsType<DomainFailure>(outcome.Value);
         var conflict = Assert.IsType<ConflictFailure>(failure.Value);
         Assert.Equal(ContentErrorCodes.LessonCrossLanguageMoveForbidden, conflict.Code);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Failed_metadata_acknowledgement_preserves_only_committed_files(bool committed)
+    {
+        var repo = new FakeCmsRepository { FailMetadataSave = true, CommitBeforeFailure = committed };
+        var storage = new InMemoryMediaStorage();
+        var handler = new UploadMediaCommandHandler(repo, storage, new TestClock(DateTimeOffset.UtcNow));
+        await Assert.ThrowsAsync<IOException>(() => handler.HandleAsync("%PDF-1.4 example"u8.ToArray(),
+            "handbook.pdf", "application/pdf", null, "es", null, null, Guid.NewGuid()));
+        var asset = Assert.Single(repo.MediaAssets);
+        await using var file = await storage.OpenReadAsync(asset.StorageKey);
+        Assert.Equal(committed, file != null);
     }
 
     [Fact]
@@ -295,6 +328,16 @@ public sealed class ContentPublishingAndMediaTests
         Assert.Equal(1, dryRun.ModulesToCreate);
         Assert.Equal(1, dryRun.LessonsToCreate);
         Assert.Empty(repo.Courses);
+
+        var module = pkg.Modules.Single();
+        var duplicate = module.Lessons.Single();
+        var invalid = pkg with { Modules = [module with { Lessons = [duplicate, duplicate] }] };
+        var failed = await importExport.HandleAsync(new ImportCoursePackageRequest(JsonSerializer.Serialize(invalid), false), adminId);
+        var result = Assert.IsType<ContentImportResultDto>(failed.Value);
+        Assert.Equal("Failed", result.Status);
+        Assert.NotEmpty(result.Errors);
+        Assert.Empty(repo.Courses);
+        Assert.Empty(repo.Lessons);
 
         var commit = Assert.IsType<ContentImportResultDto>((await importExport.HandleAsync(new ImportCoursePackageRequest(json, DryRun: false), adminId)).Value);
         Assert.Equal("Completed", commit.Status);

@@ -6,7 +6,7 @@ using LangLab.Content.Domain.Enums;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class OpenMediaStreamQueryHandler(
-    ICmsRepository repository,
+    IMediaLibrary repository,
     IMediaStorageService storage)
 {
     public async Task<Outcome<(MediaAsset Asset, Stream Content)>> HandleAsync(

@@ -11,6 +11,8 @@ namespace LangLab.Content.Infrastructure.Offline;
 
 public sealed class EfOfflineSyncRepository(ContentDbContext db, LessonProgressWriter writer, IUserLearningContextReader contextReader) : IOfflineSyncRepository
 {
+    private const int InitialRevision = 1;
+
     public async Task<OfflineCourseSourceData?> LoadCourseForManifestAsync(Guid courseId, CancellationToken ct)
     {
         var course = await db.Courses
@@ -49,7 +51,7 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db, LessonProgressW
                     l.TheoryText,
                     l.ExamplesText,
                     l.ContentJson,
-                    latestRevisions.GetValueOrDefault(l.Id, 1))))
+                    latestRevisions.GetValueOrDefault(l.Id, InitialRevision))))
             .ToList();
 
         return new OfflineCourseSourceData(
@@ -72,34 +74,26 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db, LessonProgressW
             .Where(x => x.UserId == userId && lessonIds.Contains(x.LessonId) && x.TrainerGeneration != Guid.Empty)
             .ToDictionaryAsync(x => x.LessonId, x => x.TrainerGeneration, ct);
 
-    public Task<OfflineSyncEvent?> FindSyncEventAsync(Guid userId, string clientEventId, CancellationToken ct) =>
-        db.OfflineSyncEvents.FirstOrDefaultAsync(e => e.UserId == userId && e.ClientEventId == clientEventId, ct);
+    public async Task<IReadOnlyList<OfflineSyncEvent>> LoadSyncEventsAsync(
+        Guid userId, string[] eventIds, CancellationToken ct) =>
+        await db.OfflineSyncEvents.AsNoTracking()
+            .Where(e => e.UserId == userId && eventIds.Contains(e.ClientEventId))
+            .ToListAsync(ct);
 
-    public async Task<OfflineLessonCheckInfo?> GetLessonCheckInfoAsync(Guid lessonId, CancellationToken ct)
-    {
-        var row = await (
-            from l in db.Lessons.AsNoTracking()
-            join m in db.Modules.AsNoTracking() on l.ModuleId equals m.Id
-            join c in db.Courses.AsNoTracking() on m.CourseId equals c.Id
-            where l.Id == lessonId
-            select new
-            {
-                l.Id,
-                CourseId = c.Id,
-                c.LevelCode,
-                LessonPublished = l.Status == PublicationStatus.Published && m.Status == PublicationStatus.Published
-                    && c.Status == PublicationStatus.Published
-            }).FirstOrDefaultAsync(ct);
-
-        if (row is null) return null;
-
-        var rev = await db.LessonRevisions
-            .AsNoTracking()
-            .Where(r => r.LessonId == lessonId)
-            .MaxAsync(r => (int?)r.RevisionNumber, ct) ?? 1;
-
-        return new OfflineLessonCheckInfo(row.Id, row.CourseId, row.LevelCode, row.LessonPublished, rev);
-    }
+    public async Task<IReadOnlyDictionary<Guid, OfflineLessonCheckInfo>> LoadLessonChecksAsync(
+        Guid[] lessonIds, CancellationToken ct) =>
+        await (from lesson in db.Lessons.AsNoTracking()
+               join module in db.Modules on lesson.ModuleId equals module.Id
+               join course in db.Courses on module.CourseId equals course.Id
+               where lessonIds.Contains(lesson.Id)
+               select new OfflineLessonCheckInfo(
+                   lesson.Id, course.Id, course.LevelCode,
+                   lesson.Status == PublicationStatus.Published &&
+                   module.Status == PublicationStatus.Published &&
+                   course.Status == PublicationStatus.Published,
+                   db.LessonRevisions.Where(r => r.LessonId == lesson.Id)
+                       .Max(r => (int?)r.RevisionNumber) ?? InitialRevision))
+            .ToDictionaryAsync(x => x.LessonId, ct);
 
     public async Task<DomainFailure?> StageProgressAsync(Guid userId, OfflineSyncActionItem action, CancellationToken ct)
     {

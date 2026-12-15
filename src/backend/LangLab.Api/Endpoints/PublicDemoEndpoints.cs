@@ -1,11 +1,11 @@
 using System.Security.Cryptography;
+using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
-using LangLab.Api.Http;
-using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.Ai.Application.Abstractions;
 using LangLab.Api.Constants;
+using LangLab.Api.Http;
 using LangLab.Api.Middleware;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Contracts;
 
 namespace LangLab.Api.Endpoints;
@@ -16,7 +16,8 @@ public sealed record PublicDemoTranslateRequest(
     string TargetLanguage,
     string InstructionLocale)
 {
-    public bool HasValidText() => Text?.Trim().Length is > 0 and <= 180;
+    public const int TextLimit = 180;
+    public bool HasValidText() => Text?.Trim().Length is > 0 and <= TextLimit;
 }
 
 public sealed record PublicDemoTranslateResponse(
@@ -55,7 +56,7 @@ public static class PublicDemoEndpoints
             var text = request.Text?.Trim() ?? string.Empty;
             if (!request.HasValidText())
             {
-                return Results.BadRequest(new { detail = "Guest translation text must be between 1 and 180 characters." });
+                return ApiOutcomeMapper.InvalidRequest(http, $"Guest translation text must be between 1 and {PublicDemoTranslateRequest.TextLimit} characters.");
             }
 
             var src = string.IsNullOrWhiteSpace(request.SourceLanguage) ? "uk" : request.SourceLanguage.Trim().ToLowerInvariant();
@@ -65,7 +66,7 @@ public static class PublicDemoEndpoints
             var modDecision = await moderator.ModerateInputAsync(text, locale, ct);
             if (!modDecision.IsAllowed)
             {
-                return Results.BadRequest(new { detail = modDecision.UserFriendlyMessage ?? "Input blocked by safety moderation." });
+                return ApiOutcomeMapper.InvalidRequest(http, modDecision.UserFriendlyMessage ?? "Input blocked by safety moderation.");
             }
 
             var owner = user.UserId ?? GuestOwner(http);

@@ -31,7 +31,7 @@ public sealed class RefreshSession : AuditableEntity<Guid>
         string tokenHash,
         DateTimeOffset expiresAtUtc,
         string deviceInfo,
-        DateTimeOffset? nowUtc = null,
+        DateTimeOffset nowUtc,
         string? rawIp = null) => new()
     {
         Id = Guid.CreateVersion7(),
@@ -42,7 +42,7 @@ public sealed class RefreshSession : AuditableEntity<Guid>
         DeviceInfo = deviceInfo.Length > IdentityLimits.DeviceInfoMaxLength
             ? deviceInfo[..IdentityLimits.DeviceInfoMaxLength]
             : deviceInfo,
-        LastActiveAtUtc = nowUtc ?? DateTimeOffset.UtcNow,
+        LastActiveAtUtc = nowUtc,
         MaskedIp = MaskIpAddress(rawIp),
         DeviceSummary = SummarizeDevice(deviceInfo)
     };

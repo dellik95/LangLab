@@ -6,7 +6,7 @@ using LangLab.Content.Domain.Entities;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class ReportLessonIssueCommandHandler(
-    ICmsRepository repository,
+    IContentIssues repository,
     IClock clock)
 {
     public async Task<Outcome<ContentIssueReportDto>> HandleAsync(

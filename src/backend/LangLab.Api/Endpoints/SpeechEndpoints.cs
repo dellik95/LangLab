@@ -1,4 +1,5 @@
 using LangLab.Api.Constants;
+using LangLab.Api.Http;
 using LangLab.Content.Application.Speech;
 using LangLab.Identity.Contracts;
 
@@ -59,7 +60,7 @@ public static class SpeechEndpoints
         {
             if (!request.HasText())
             {
-                return Results.BadRequest();
+                return ApiOutcomeMapper.InvalidRequest(httpContext, "Speech text is required.");
             }
 
             var playback = await speechService.SynthesizeAsync(request, ct);

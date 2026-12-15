@@ -77,6 +77,29 @@ public sealed class RoleplayAndWritingReviewTests
     }
 
     [Fact]
+    public async Task Roleplay_retries_the_same_client_message_after_a_real_provider_rate_limit()
+    {
+        var user = Guid.NewGuid();
+        var (db, sessions, turns, _, _, mock) = await CreateHarnessAsync();
+        var started = await sessions.StartSession.HandleAsync(user, new StartRoleplayRequest("restaurant-madrid", "uk"));
+        var id = Assert.IsType<RoleplaySessionDetailDto>(started.Value).Id;
+        var request = new SendRoleplayMessageRequest("Hola, la cuenta por favor.", "retry-me");
+        await using var disposable = db;
+        mock.FaultMode = MockLlmFaultMode.RateLimited;
+        var limited = await turns.HandleAsync(user, id, request, "limited");
+        Assert.IsType<TooManyRequestsFailure>(Assert.IsType<DomainFailure>(limited.Value).Value);
+        db.ChangeTracker.Clear();
+        mock.FaultMode = MockLlmFaultMode.None;
+        var result = await turns.HandleAsync(user, id, request, "retried");
+        Assert.IsType<SendRoleplayMessageResponse>(result.Value);
+        var repeated = await turns.HandleAsync(user, id, request, "delivered");
+        Assert.True(Assert.IsType<SendRoleplayMessageResponse>(repeated.Value).FromIdempotentCache);
+        Assert.Equal(2, mock.CallCount);
+        Assert.Equal(1, (await db.AiMessages.AsNoTracking().SingleAsync(m => m.ClientMessageId == "retry-me")).Attempt);
+        Assert.Equal(2, await db.UsageReservations.CountAsync());
+    }
+
+    [Fact]
     public async Task Roleplay_RestaurantScenario_OrdersDishAsksBill_RestoresHistory_AndFinishIsIdempotent()
     {
         var (_, sessions, turns, summary, _, mock) = await CreateHarnessAsync();
@@ -136,6 +159,18 @@ public sealed class RoleplayAndWritingReviewTests
         var finished2 = Assert.IsType<RoleplaySessionDetailDto>(finish2Outcome.Value);
         Assert.Equal(callsAfterFirstFinish, mock.CallCount);
         Assert.Equal(finished1.Summary.OverallScore, finished2.Summary!.OverallScore);
+
+        var last = new SendRoleplayMessageRequest("Todo delicioso. ¿Me podría traer la cuenta, por favor?", "rp-msg-2");
+        var replay = await turns.HandleAsync(studentId, started.Id, last, "retry");
+        var response = Assert.IsType<SendRoleplayMessageResponse>(replay.Value);
+        Assert.True(response.FromIdempotentCache);
+        Assert.Equal(turn2.AssistantMessage.Id, response.AssistantMessage.Id);
+        Assert.Equal("Completed", response.Session.Status);
+        var changed = await turns.HandleAsync(studentId, started.Id, new("Adiós", "rp-msg-2"), "changed");
+        Assert.Equal(AiErrorCodes.RequestConflict, Assert.IsType<DomainFailure>(changed.Value).GetCode());
+        var next = await turns.HandleAsync(studentId, started.Id, new("Adiós", "new"), "new");
+        Assert.Equal(AiErrorCodes.RoleplayAlreadyFinished, Assert.IsType<DomainFailure>(next.Value).GetCode());
+        Assert.Equal(callsAfterFirstFinish, mock.CallCount);
     }
 
     [Fact]

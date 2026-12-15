@@ -49,6 +49,7 @@ jobs:
           --no-build
           --filter "Category!=Integration&LiveProvider!=Required"
           --logger "trx;LogFileName=backend-tests.trx"
+          -- RunConfiguration.TreatNoTestsAsError=true
 
       - name: Upload backend test results
         if: always()
@@ -105,7 +106,9 @@ jobs:
           BootstrapAdmin__Email: "admin@langlab.eu"
           BootstrapAdmin__Password: "CiAdminPassword123!"
           BootstrapAdmin__DisplayName: "LangLab CI Admin"
-        run: dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release --no-build
+        run: |
+          dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release --no-build
+          dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release --no-build
 
       - name: Upload integration test results
         if: always()

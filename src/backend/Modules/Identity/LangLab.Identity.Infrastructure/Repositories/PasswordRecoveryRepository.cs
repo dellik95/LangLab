@@ -18,23 +18,10 @@ public sealed class PasswordRecoveryRepository(IdentityDbContext dbContext) : IP
                 u => u.NormalizedEmail == normalizedEmail && u.Status == UserStatus.Active,
                 cancellationToken);
 
-    public async Task<(SecurityToken Token, User User)?> FindResetTokenWithUserAsync(
+    public Task<(SecurityToken Token, User User)?> FindResetTokenWithUserAsync(
         string tokenHash,
-        CancellationToken cancellationToken = default)
-    {
-        var token = await dbContext.SecurityTokens
-            .SingleOrDefaultAsync(t => t.TokenHash == tokenHash, cancellationToken);
-
-        if (token is null)
-        {
-            return null;
-        }
-
-        var user = await dbContext.Users
-            .SingleOrDefaultAsync(u => u.Id == token.UserId, cancellationToken);
-
-        return user is null ? null : (token, user);
-    }
+        CancellationToken cancellationToken = default) =>
+        SecurityTokenLookup.FindAsync(dbContext, tokenHash, cancellationToken);
 
     public async Task ReplaceResetTokenWithOutboxAsync(
         Guid userId,

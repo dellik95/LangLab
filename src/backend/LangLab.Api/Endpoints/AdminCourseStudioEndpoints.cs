@@ -24,7 +24,7 @@ public static class AdminCourseStudioEndpoints
             CancellationToken ct) =>
         {
             var (upload, error) = await MultipartUpload.ReadAsync(request, isMedia: false, ct);
-            if (upload is null) return Results.BadRequest(new { detail = error });
+            if (upload is null) return ApiOutcomeMapper.InvalidRequest(httpContext, error);
             var file = upload.File;
 
             using var ms = new MemoryStream();

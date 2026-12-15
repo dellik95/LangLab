@@ -79,31 +79,7 @@ public sealed class SystemOperationsReader(
     {
         ct.ThrowIfCancellationRequested();
         var mediaDir = LocalMediaStorageService.ResolveRootPath(config);
-        long mediaBytes = 0;
-        var mediaFiles = 0;
-        if (Directory.Exists(mediaDir))
-        {
-            var options = new EnumerationOptions
-            {
-                RecurseSubdirectories = true,
-                AttributesToSkip = FileAttributes.ReparsePoint,
-                IgnoreInaccessible = false
-            };
-            foreach (var file in new DirectoryInfo(mediaDir).EnumerateFiles("*", options))
-            {
-                ct.ThrowIfCancellationRequested();
-                try
-                {
-                    mediaBytes += file.Length;
-                    mediaFiles++;
-                }
-                catch (FileNotFoundException)
-                {
-                    // A concurrent media deletion won the race with enumeration.
-                }
-            }
-        }
-
+        var (mediaBytes, mediaFiles) = MediaStorageUsage.Measure(mediaDir, ct);
         var identityCounts = await identity.GetCountsAsync(ct);
         var catalogCounts = await catalog.GetCountsAsync(ct);
         return new SystemStorageSnapshotDto(

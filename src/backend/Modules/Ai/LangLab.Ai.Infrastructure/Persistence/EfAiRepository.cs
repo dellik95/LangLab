@@ -1,9 +1,9 @@
-using LangLab.Ai.Domain.Constants;
-using LangLab.BuildingBlocks.Infrastructure.Persistence;
-using Microsoft.Data.SqlClient;
 using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Ai.Infrastructure.Persistence;
@@ -115,6 +115,9 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
         return new(BudgetReservationStatus.ConcurrentUpdate, null, null);
     }
 
+    public Task<UsageReservation?> ReadReservationAsync(Guid id, CancellationToken ct) =>
+        dbContext.UsageReservations.AsNoTracking().SingleOrDefaultAsync(r => r.Id == id, ct);
+
     public Task<bool> CommitReservationAsync(
         Guid reservationId, int actualTokens, decimal actualCostUsd, string serializedResultJson,
         DateTimeOffset nowUtc, CancellationToken cancellationToken = default) =>
@@ -194,12 +197,23 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
             dbContext.Entry(reservation).State = EntityState.Detached;
             return false;
         }
+        catch
+        {
+            dbContext.Entry(quota).State = EntityState.Detached;
+            dbContext.Entry(reservation).State = EntityState.Detached;
+            throw;
+        }
     }
 
     public async Task AddExecutionLogAsync(AiExecutionLog log, CancellationToken cancellationToken = default)
     {
         dbContext.AiExecutionLogs.Add(log);
-        await dbContext.SaveChangesAsync(cancellationToken);
+        try { await dbContext.SaveChangesAsync(cancellationToken); }
+        catch
+        {
+            dbContext.Entry(log).State = EntityState.Detached;
+            throw;
+        }
     }
 
     public async Task<IReadOnlyList<TranslationEntry>> GetUserTranslationsAsync(

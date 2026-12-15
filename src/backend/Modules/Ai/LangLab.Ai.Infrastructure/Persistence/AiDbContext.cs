@@ -58,5 +58,6 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
         modelBuilder.ApplyConfiguration(new AgentWorkflowRunConfiguration());
         modelBuilder.ApplyConfiguration(new DeletionReceiptConfiguration());
         modelBuilder.ConfigureOutboxTables(AiSchema.Name);
+        modelBuilder.ApplyConfiguration(new TranslationAuditSchedule());
     }
 }

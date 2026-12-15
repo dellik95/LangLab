@@ -52,8 +52,14 @@ public sealed class KnowledgeChunk : Entity<Guid>
             IndexedAtUtc = nowUtc
         };
 
+    // The chunk itself is durable work: Id identifies the vector, IsActive selects upsert or removal.
+    public bool VectorSynced { get; private set; }
+
+    public void AcknowledgeVector() => VectorSynced = true;
+
     public void Deactivate()
     {
         IsActive = false;
+        VectorSynced = false;
     }
 }

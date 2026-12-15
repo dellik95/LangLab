@@ -4,7 +4,7 @@ using static LangLab.Content.Application.Cms.LessonRevisionMapping;
 
 namespace LangLab.Content.Application.Cms;
 
-public sealed class ReorderLessonsCommandHandler(ICmsRepository repository)
+public sealed class ReorderLessonsCommandHandler(ILessonEditor repository)
 {
     public async Task<Outcome<IReadOnlyList<LessonCmsDetailDto>>> HandleAsync(
         Guid moduleId,
@@ -26,10 +26,17 @@ public sealed class ReorderLessonsCommandHandler(ICmsRepository repository)
                 "Ordered lesson IDs must match all lessons in the module.");
         }
 
+        if (request.ExpectedVersions is { } versions &&
+            lessons.Any(l => !versions.TryGetValue(l.Id, out var version) || version != l.Version))
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.LessonVersionConflict, "Lesson order has changed.");
+
         var byId = lessons.ToDictionary(l => l.Id);
+        if (!lessons.Select(l => l.Id).SequenceEqual(request.OrderedLessonIds))
+            moduleCtx.Value.Module.RecordLessonOrderChange();
         for (var i = 0; i < request.OrderedLessonIds.Count; i++)
         {
-            byId[request.OrderedLessonIds[i]].SetPosition(i + 1);
+            var lesson = byId[request.OrderedLessonIds[i]];
+            if (lesson.Position != i + 1) lesson.MoveByEditor(moduleId, i + 1);
         }
 
         await repository.SaveChangesAsync(cancellationToken);

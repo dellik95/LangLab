@@ -1,34 +1,36 @@
-using LangLab.Billing.Domain.Entities;
-using LangLab.Content.Domain.Teams;
-using LangLab.Content.Infrastructure.Teams;
-using LangLab.Ai.Application.Retrieval;
-using LangLab.Content.Infrastructure.Catalog;
-using LangLab.Billing.Infrastructure.Persistence;
-using LangLab.Billing.Domain.Constants;
-using LangLab.Identity.Infrastructure.Email;
-using LangLab.Identity.Infrastructure.Repositories;
-using LangLab.Identity.Application.Abstractions;
-using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Infrastructure.Localization;
-using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
 using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Enums;
 using LangLab.Ai.Infrastructure.Persistence;
-using LangLab.Content.Application.Progress;
-using LangLab.Content.Infrastructure.Repositories;
-using LangLab.Content.Domain.Enums;
+using LangLab.Billing.Domain.Constants;
+using LangLab.Billing.Domain.Entities;
+using LangLab.Billing.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.BuildingBlocks.Infrastructure.Localization;
+using LangLab.Content.Application.Progress;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
+using LangLab.Content.Domain.Enums;
+using LangLab.Content.Domain.Teams;
+using LangLab.Content.Infrastructure.Catalog;
 using LangLab.Content.Infrastructure.Persistence;
+using LangLab.Content.Infrastructure.Repositories;
+using LangLab.Content.Infrastructure.Teams;
+using LangLab.Identity.Application.Abstractions;
+using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;
+using LangLab.Identity.Domain.Enums;
+using LangLab.Identity.Infrastructure.Email;
 using LangLab.Identity.Infrastructure.Persistence;
+using LangLab.Identity.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Testcontainers.MsSql;
 using Xunit;
 
@@ -49,12 +51,12 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     {
         var connectionString = _sqlContainer.GetConnectionString();
 
-        var identityOptions = new DbContextOptionsBuilder<IdentityDbContext>()
+        var identityOptions = new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connectionString, sql =>
                 sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name))
             .Options;
 
-        var contentOptions = new DbContextOptionsBuilder<ContentDbContext>()
+        var contentOptions = new DbContextOptionsBuilder<ContentDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connectionString, sql =>
                 sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name))
             .Options;
@@ -64,6 +66,13 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         {
             await identityDb.Database.MigrateAsync();
             await contentDb.Database.MigrateAsync();
+
+            // Intercept the command EF builds, including an identifier chosen at runtime.
+            var foreignSchema = identityDb.Model.GetDefaultSchema();
+            var foreignSql = $"SELECT TOP (0) 1 FROM [{foreignSchema}].[Roles]";
+            var blocked = await Assert.ThrowsAsync<Xunit.Sdk.FailException>(
+                () => contentDb.Database.ExecuteSqlRawAsync(foreignSql));
+            Assert.Contains("Use the owning module's contract", blocked.Message);
 
             var roles = await identityDb.Roles.AsNoTracking().OrderBy(r => r.Code).ToListAsync();
             Assert.Equal(6, roles.Count);
@@ -77,8 +86,14 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
             var userEmail = Email.FromTrusted("student-migration-test@langlab.eu");
             var user = User.Register(userEmail, "hashed-password", "Migration Student", DefaultLocales.Ukrainian, DefaultLocales.Spanish);
             user.AssignRole(IdentityRoleIds.Student);
+            user.AssignRole(IdentityRoleIds.Administrator, RoleScopeType.Language, "es");
             identityDb.Users.Add(user);
             await identityDb.SaveChangesAsync();
+
+            var hydrated = await identityDb.Users.AsNoTracking().Include(u => u.RoleAssignments)
+                .ThenInclude(a => a.Role).SingleAsync(u => u.Id == user.Id);
+            Assert.Equal(IdentityRoles.Student, Assert.Single(LoginHandler.ExtractRoles(hydrated)));
+            Assert.Contains(hydrated.RoleAssignments, a => a.Role!.Code == IdentityRoles.Administrator && a.ScopeId == "es");
 
             var course = Course.Create(
                 Slug.FromTrusted("spanish-a1-starter"),
@@ -106,7 +121,10 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
             }).ToArray();
             contentDb.Lessons.AddRange(lessons);
             await contentDb.SaveChangesAsync();
+            var path = await new LearningPathRepository(contentDb).GetPublishedPathsAsync(course.TargetLanguage);
+            Assert.Equal(lessons.Select(l => l.Id), Assert.Single(Assert.Single(path).Modules).Lessons.Select(l => l.Id));
             await VerifyConcurrentProgressAsync(contentOptions, user.Id, lessons);
+            await VerifyConcurrentAppendAsync(contentOptions, module.Id);
         }
 
         // Re-running migrations must be idempotent and preserve data
@@ -133,10 +151,29 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         }
     }
 
+    private static async Task VerifyConcurrentAppendAsync(DbContextOptions<ContentDbContext> options, Guid moduleId)
+    {
+        await using var first = new ContentDbContext(options);
+        await using var second = new ContentDbContext(options);
+
+        async Task AppendAsync(ContentDbContext db, string slug)
+        {
+            var module = await db.Modules.Include(m => m.Lessons).SingleAsync(m => m.Id == moduleId);
+            module.RecordLessonOrderChange();
+            db.Lessons.Add((Lesson)Lesson.Create(moduleId, Slug.FromTrusted(slug), slug, "", "", "",
+                module.Lessons.Count + 1).Value!);
+        }
+        await AppendAsync(first, "one");
+        await AppendAsync(second, "two");
+        await first.SaveChangesAsync();
+        await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => second.SaveChangesAsync());
+        Assert.Equal(1, await first.Lessons.CountAsync(l => l.ModuleId == moduleId && l.Position == 3));
+    }
+
     [Fact]
     public async Task Concurrent_budget_reservations_release_only_their_own_resources()
     {
-        var options = new DbContextOptionsBuilder<AiDbContext>()
+        var options = new DbContextOptionsBuilder<AiDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
                 sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options;
         await using var check = new AiDbContext(options);
@@ -181,7 +218,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     [Fact]
     public async Task Concurrent_reminder_scheduling_and_consumers_claim_one_delivery()
     {
-        var options = new DbContextOptionsBuilder<IdentityDbContext>()
+        var options = new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
                 sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options;
         await using var check = new IdentityDbContext(options);
@@ -236,18 +273,35 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     public async Task Read_only_consistency_report_runs_on_all_four_migrated_schemas()
     {
         var connection = _sqlContainer.GetConnectionString();
-        await using var billing = new BillingDbContext(new DbContextOptionsBuilder<BillingDbContext>()
+        await using var billing = new BillingDbContext(new DbContextOptionsBuilder<BillingDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name)).Options);
-        await using var identity = new IdentityDbContext(new DbContextOptionsBuilder<IdentityDbContext>()
+        await using var identity = new IdentityDbContext(new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options);
-        await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()
+        await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options);
-        await using var content = new ContentDbContext(new DbContextOptionsBuilder<ContentDbContext>()
+        await using var content = new ContentDbContext(new DbContextOptionsBuilder<ContentDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options);
         await billing.Database.MigrateAsync();
         await identity.Database.MigrateAsync();
         await ai.Database.MigrateAsync();
         await content.Database.MigrateAsync();
+        foreach (DbContext module in new DbContext[] { billing, identity, ai, content })
+        {
+            var applied = (await module.Database.GetAppliedMigrationsAsync()).ToArray();
+            Assert.NotEmpty(applied);
+            Assert.Equal(module.Database.GetMigrations(), applied);
+            await module.Database.MigrateAsync();
+            Assert.Equal(applied, await module.Database.GetAppliedMigrationsAsync());
+        }
+        Assert.Equal(1, await billing.Database.SqlQuery<int>($"""
+            SELECT COUNT(*) AS [Value] FROM sys.sequences
+            WHERE schema_id = SCHEMA_ID({BillingSchema.Name}) AND name = {BillingSchema.InvoiceNumberSequence}
+            """).SingleAsync());
+        Assert.Equal(1, await ai.Database.SqlQuery<int>($"""
+            SELECT CASE WHEN FULLTEXTSERVICEPROPERTY('IsFullTextInstalled') = 1 AND NOT EXISTS
+              (SELECT 1 FROM sys.fulltext_indexes WHERE object_id = OBJECT_ID('ai.KnowledgeChunks'))
+              THEN 0 ELSE 1 END AS [Value]
+            """).SingleAsync());
         var user = User.Register(Email.FromTrusted("audit@example.org"), "hash", "Test", "uk", "es");
         user.ChangePlan("premium");
         identity.Users.Add(user);
@@ -276,7 +330,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     [Fact]
     public async Task Competing_invites_cannot_consume_the_same_last_seat()
     {
-        var options = new DbContextOptionsBuilder<ContentDbContext>()
+        var options = new DbContextOptionsBuilder<ContentDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
                 sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;
         await using var db = new ContentDbContext(options);
@@ -334,7 +388,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     private static async Task VerifySearchVisibilityAsync(ContentDbContext content, Guid lessonId)
     {
         var connection = content.Database.GetConnectionString()!;
-        await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()
+        await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options);
         await ai.Database.MigrateAsync();
         var catalog = new CatalogOperations(content);

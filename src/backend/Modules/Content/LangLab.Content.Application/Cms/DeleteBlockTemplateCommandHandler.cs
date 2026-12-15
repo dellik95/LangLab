@@ -2,7 +2,7 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 
 namespace LangLab.Content.Application.Cms;
 
-public sealed class DeleteBlockTemplateCommandHandler(ICmsRepository cmsRepository)
+public sealed class DeleteBlockTemplateCommandHandler(IBlockTemplates cmsRepository)
 {
     public async Task<Outcome<bool>> HandleAsync(Guid id, CancellationToken cancellationToken = default)
     {

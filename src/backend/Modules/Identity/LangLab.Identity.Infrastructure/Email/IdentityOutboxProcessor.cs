@@ -1,7 +1,3 @@
-using LangLab.Identity.Domain.Enums;
-using LangLab.Identity.Application.Reminders;
-using LangLab.Identity.Domain.Entities;
-using LangLab.Identity.Infrastructure.Repositories;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
@@ -9,7 +5,11 @@ using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.Constants;
 using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Reminders;
+using LangLab.Identity.Domain.Entities;
+using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
+using LangLab.Identity.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -35,22 +35,30 @@ public sealed class IdentityOutboxProcessor(
                  EF.Property<DateTimeOffset?>(m, EmailDeliveryPolicy.LeaseExpiryColumn) <= now) &&
                 (m.RetryCount < IdentityApplicationConstants.MaxOutboxRetries ||
                  dbContext.SystemJobRuns.Any(j => j.Id == m.Id && (j.Status == nameof(SystemJobStatus.Queued) || j.Status == nameof(SystemJobStatus.Running)))))
-            .OrderBy(m => m.OccurredAtUtc)
+            .OrderBy(m => m.OccurredAtUtc).ThenBy(m => m.Id)
             .Take(IdentityApplicationConstants.MaxOutboxBatchSize)
             .ToListAsync(cancellationToken);
 
+        if (pending.Count == 0) return 0;
+        var ids = pending.Select(m => m.Id).ToArray();
+        var processed = await dbContext.ProcessedMessages.AsNoTracking()
+            .Where(p => ids.Contains(p.MessageId) && p.HandlerName == EmailHandlerName)
+            .Select(p => p.MessageId).ToHashSetAsync(cancellationToken);
+        var jobs = await dbContext.SystemJobRuns.Where(j => ids.Contains(j.Id))
+            .ToDictionaryAsync(j => j.Id, cancellationToken);
+        logger.LogInformation("Email batch size {Count}, oldest pending age {AgeSeconds}s",
+            pending.Count, (now - pending[0].OccurredAtUtc).TotalSeconds);
         var count = 0;
         foreach (var message in pending)
         {
-            if (await ProcessAsync(message, cancellationToken)) count++;
+            if (await ProcessAsync(message, jobs.GetValueOrDefault(message.Id), processed.Contains(message.Id), cancellationToken)) count++;
         }
 
         return count;
     }
 
-    private async Task<bool> ProcessAsync(OutboxMessage message, CancellationToken ct)
+    private async Task<bool> ProcessAsync(OutboxMessage message, SystemJobRun? job, bool handled, CancellationToken ct)
     {
-        var job = await dbContext.SystemJobRuns.SingleOrDefaultAsync(j => j.Id == message.Id, ct);
         var entry = dbContext.Entry(message);
         var lease = entry.Property<Guid?>(EmailDeliveryPolicy.LeaseIdColumn);
         var expiry = entry.Property<DateTimeOffset?>(EmailDeliveryPolicy.LeaseExpiryColumn);
@@ -71,8 +79,6 @@ public sealed class IdentityOutboxProcessor(
             return false;
         }
 
-        var handled = await dbContext.ProcessedMessages.AsNoTracking()
-            .AnyAsync(p => p.MessageId == message.Id && p.HandlerName == EmailHandlerName, ct);
         string? failure = null;
         ReminderDelivery? delivery = null;
         if (!handled && uncertain)

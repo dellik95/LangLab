@@ -15,7 +15,7 @@ export interface PillOption {
           [attr.aria-pressed]="selected() === option.value"
           (click)="selected.set(option.value)"
           class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer border"
-          [class.bg-[var(--color-primary)]]="selected() === option.value"
+          [class.bg-[var(--color-primary-solid)]]="selected() === option.value"
           [class.text-white]="selected() === option.value"
           [class.border-[var(--color-primary)]]="selected() === option.value"
           [class.bg-[var(--color-surface-card)]]="selected() !== option.value"
