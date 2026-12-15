@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using LangLab.Ai.Domain.Constants;
 using LangLab.Api.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using Microsoft.AspNetCore.Mvc;
@@ -63,6 +64,19 @@ public static class ApiOutcomeMapper
                 traceId),
 
             TooManyRequestsFailure rf => CreateRateLimitedProblem(httpContext, rf, traceId),
+
+            UnexpectedFailure { Code: AiErrorCodes.SchemaValidationFailed or AiErrorCodes.OutputTruncated } invalid =>
+                CreateProblem(StatusCodes.Status502BadGateway, ProblemDetailsConstants.BadGatewayType,
+                    ProblemDetailsConstants.BadGatewayTitle, invalid.Message, invalid.Code, traceId),
+
+            UnexpectedFailure { Code: AiErrorCodes.ProviderUnavailable or AiErrorCodes.TranslationUnavailable
+                or AiErrorCodes.TranslationProviderUnavailable } unavailable =>
+                CreateProblem(StatusCodes.Status503ServiceUnavailable, ProblemDetailsConstants.UnavailableType,
+                    ProblemDetailsConstants.UnavailableTitle, unavailable.Message, unavailable.Code, traceId),
+
+            UnexpectedFailure { Code: AiErrorCodes.ProviderTimeout } timeout =>
+                CreateProblem(StatusCodes.Status504GatewayTimeout, ProblemDetailsConstants.GatewayTimeoutType,
+                    ProblemDetailsConstants.GatewayTimeoutTitle, timeout.Message, timeout.Code, traceId),
 
             UnexpectedFailure xf => CreateProblem(
                 StatusCodes.Status500InternalServerError,

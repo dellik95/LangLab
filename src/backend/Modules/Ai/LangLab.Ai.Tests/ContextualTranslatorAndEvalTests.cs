@@ -78,7 +78,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
     [Fact]
     public async Task TranslateAsync_SupportsBothDirections_AndIsolatesHistoryPerOwner()
     {
-        var (handler, _, _) = await CreateTranslatorAsync();
+        var (handler, provider, db) = await CreateTranslatorAsync();
         var alice = Guid.NewGuid();
         var bob = Guid.NewGuid();
 
@@ -88,6 +88,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
             "trace-t-1");
 
         var res1 = Assert.IsType<TranslationResultDto>(ukToEs.Value);
+        Assert.True(provider.LastRequestRequiredNativeSchema);
         Assert.Contains("Normalmente desayuno", res1.Translation);
         Assert.NotEmpty(res1.Explanation);
         Assert.NotEmpty(res1.RelatedExpressions);
@@ -99,6 +100,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
 
         var res2 = Assert.IsType<TranslationResultDto>(esToUk.Value);
         Assert.Contains("забронювати", res2.Translation);
+        Assert.Equal("uk", (await db.AiExecutionLogs.SingleAsync(x => x.TraceId == "trace-t-2")).TargetLanguage);
 
         var aliceHistory = await handler.GetHistory.HandleAsync(alice);
         var bobHistory = await handler.GetHistory.HandleAsync(bob);

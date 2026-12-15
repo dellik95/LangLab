@@ -3,6 +3,8 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Translation;
 using LangLab.Identity.Contracts;
 using LangLab.Ai.Domain.Entities;
@@ -16,6 +18,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Testcontainers.MsSql;
 using Xunit;
 
@@ -226,7 +229,14 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
         var first = await TranslateAsync(admin, request);
         Assert.False(first.FromIdempotentCache);
         var row = await db.TranslationEntries.AsNoTracking().SingleAsync();
-        Assert.Equal(name == "AI" ? "AzureOpenAI" : name, row.Provider);
+        var expectedProvider = name;
+        if (name == TranslationProviderNames.Ai)
+        {
+            Assert.True(scope.ServiceProvider.GetRequiredService<AiProviderRegistration>().ChatConfigured);
+            expectedProvider = scope.ServiceProvider.GetRequiredService<IOptions<AiGatewayOptions>>().Value.Provider;
+        }
+        Assert.Equal(expectedProvider, row.Provider);
+        Assert.False(string.IsNullOrWhiteSpace(first.Translation));
         var second = await TranslateAsync(admin, request);
         Assert.True(second.FromIdempotentCache);
         Assert.Equal(first.EntryId, second.EntryId);

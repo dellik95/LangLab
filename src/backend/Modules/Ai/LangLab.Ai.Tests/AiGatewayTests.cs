@@ -99,6 +99,18 @@ public sealed class AiGatewayTests
     }
 
     [Fact]
+    public void AgentDeadline_RecognizesWrappedTransportTimeoutAndPreservesCallerCancellation()
+    {
+        var timeout = AgentFailure.Map(new HttpRequestException("Transport closed"), "uk", cancelled: false, deadlineReached: true);
+        Assert.Equal(AiErrorCodes.ProviderTimeout, timeout.Code);
+        Assert.Equal(AiExecutionStatus.TimedOut, timeout.Status);
+
+        var cancelled = AgentFailure.Map(new OperationCanceledException(), "en", cancelled: true, deadlineReached: true);
+        Assert.Equal(AiErrorCodes.Cancelled, cancelled.Code);
+        Assert.Equal(ReservationState.Released, cancelled.State);
+    }
+
+    [Fact]
     public async Task Lost_commit_acknowledgement_and_log_failure_do_not_charge_twice()
     {
         var faults = new LostAcknowledgement();

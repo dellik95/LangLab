@@ -33,7 +33,7 @@ public abstract class CloudTranslationProvider(IHttpClientFactory clients, AiDbC
     public async Task<IReadOnlyList<Outcome<AgentRunResult<TranslationAgentOutput>>>> GenerateBatchAsync(
         Guid userId, IReadOnlyList<TranslateTextRequest> inputs, string traceId, TranslationProviderSettings settings, CancellationToken ct)
     {
-        DomainFailure unavailable = new UnexpectedFailure("translation_provider_unavailable", $"{Name} could not translate this input.");
+        DomainFailure unavailable = new UnexpectedFailure(AiErrorCodes.TranslationProviderUnavailable, $"{Name} could not translate this input.");
         var failures = inputs.Select(_ => new Outcome<AgentRunResult<TranslationAgentOutput>>(unavailable)).ToArray();
 
         for (var retry = 0; retry <= settings.RetryCount; retry++)

@@ -43,6 +43,8 @@ public static class AiErrorCodes
     public const string ProviderRateLimited = "ai.provider_rate_limited";
     public const string ProviderUnavailable = "ai.provider_unavailable";
     public const string NonEuRegionRejected = "ai.non_eu_region_rejected";
+    public const string TranslationUnavailable = "translation_unavailable";
+    public const string TranslationProviderUnavailable = "translation_provider_unavailable";
     public const string TranslationNotFound = "ai.translation_not_found";
     public const string ConversationNotFound = "ai.conversation_not_found";
     public const string ConversationForbidden = "ai.conversation_forbidden";

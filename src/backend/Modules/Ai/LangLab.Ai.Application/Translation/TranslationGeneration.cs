@@ -31,7 +31,7 @@ public sealed class TranslationGeneration(
         IReadOnlyList<TranslateTextRequest> requests, string traceId, string? selectedProvider,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken ct)
     {
-        DomainFailure unavailable = new UnexpectedFailure("translation_unavailable", "Translation providers are unavailable.");
+        DomainFailure unavailable = new UnexpectedFailure(AiErrorCodes.TranslationUnavailable, "Translation providers are unavailable.");
         var attempted = new HashSet<string>();
         var pending = requests.ToDictionary(Key, _ => unavailable);
         var configured = await store.GetProvidersAsync(ct);
