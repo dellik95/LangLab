@@ -8,6 +8,7 @@
     <None Update="ApiSurface.tsv" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../diagnostics/ConsistencyReport.sql" Link="ConsistencyReport.sql" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\LangLab.Api\LangLab.Api.csproj" />
+    <ProjectReference Include="..\tools\LangLab.Recovery\LangLab.Recovery.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />

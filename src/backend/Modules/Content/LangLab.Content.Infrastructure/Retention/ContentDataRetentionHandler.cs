@@ -9,6 +9,7 @@ namespace LangLab.Content.Infrastructure.Retention;
 
 public sealed class ContentDataRetentionHandler(ContentDbContext dbContext, ICommunityProfileReader? profiles = null) : IDataRetentionHandler
 {
+    public const string DeletionCoverage = "content.user-deletion.v2";
     public string ModuleName => "Content";
 
     public async Task<DataPurgeResult> PurgeExpiredDataAsync(
@@ -147,7 +148,7 @@ public sealed class ContentDataRetentionHandler(ContentDbContext dbContext, ICom
         CancellationToken cancellationToken = default)
     {
         var receipt = await dbContext.Set<DeletionReceipt>().FindAsync([requestId], cancellationToken);
-        const string coverage = "content.user-deletion.v2";
+        const string coverage = DeletionCoverage;
         if (receipt is not null && await dbContext.ProcessedMessages.AnyAsync(
             x => x.MessageId == requestId && x.HandlerName == coverage, cancellationToken))
             return new UserDeletionResult(ModuleName, receipt.RecordsDeleted, receipt.RecordsAnonymized);
