@@ -4,7 +4,6 @@ using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary.LearningPaths;
 using LangLab.Content.Application.Vocabulary.Lexemes;
-using LangLab.Content.Application.Vocabulary.Lookup;
 using LangLab.Content.Application.Vocabulary.PersonalDictionary;
 using LangLab.Content.Application.Vocabulary.Reviews;
 using LangLab.Content.Domain.Constants;
@@ -148,7 +147,7 @@ public sealed class VocabularyAndLearningPathTests
         public override DateTimeOffset GetUtcNow() => utcNow;
     }
 
-    private sealed class InMemoryVocabularyRepo(List<Course> courses) : IVocabularyReviewRepository, ILexemeLookupRepository, ILexemeCatalogRepository, IPersonalDictionaryRepository, ILearningPathRepository
+    private sealed class InMemoryVocabularyRepo(List<Course> courses) : IVocabularyReviewRepository, ILexemeCatalogRepository, IPersonalDictionaryRepository, ILearningPathRepository
     {
         public List<CourseEnrollment> Enrollments { get; } = [];
         public List<Lexeme> Lexemes { get; } = [];

@@ -1,7 +1,6 @@
 using LangLab.Ai.Contracts;
 using LangLab.Identity.Contracts;
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.Content.Application.Catalog;
 using static LangLab.Content.Application.Vocabulary.VocabularyLanguage;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Entities;
@@ -14,7 +13,6 @@ public sealed class LexemeLookupHandler(
     ILexemeLookupRepository repository,
     LanguageNormalizerRegistry normalizerRegistry,
     IUserLearningContextReader contextReader,
-    ILessonPlayerRepository lessons,
     IContextualTranslator aiTranslator)
 {
     public async Task<Outcome<LexemeLookupDto>> HandleAsync(Guid userId, LookupRequest request,
@@ -31,11 +29,23 @@ public sealed class LexemeLookupHandler(
             ? locale.Trim().ToLowerInvariant()
             : defaultLocale;
 
-        var publishedCourse = lessonId.HasValue ? await lessons.FindPublishedCourseContainingLessonAsync(lessonId.Value, ct) : null;
-        var lesson = publishedCourse?.Modules.SelectMany(m => m.Lessons).FirstOrDefault(l => l.Id == lessonId);
-        if (lesson is null) lessonId = null;
+        var published = lessonId is { } id
+            ? await repository.GetPublishedLessonAsync(id, LanguageCode.FromTrusted(targetLang), ct)
+            : null;
+        var lesson = published?.Lesson;
+        lessonId = lesson?.Id;
         var excerpt = string.IsNullOrWhiteSpace(context) ? cleanedTerm : context.Trim();
-        var publicText = lesson?.IsDemoPreview == true && publishedCourse!.TargetLanguage.Value == targetLang
+
+        // The player builds its cards from these exact pairs. Prefer them even over a cached AI guess.
+        if (published is not null && HandbookLookup.Find(published, cleanedTerm, instructionLocale) is { } card)
+        {
+            var savedId = await FindSavedUserWordIdAsync(userId, targetLang, cleanedTerm, ct);
+            return new LexemeLookupDto(cleanedTerm, cleanedTerm, targetLang, card.Translation,
+                cleanedTerm.Contains(' ') ? "phrase" : "word", published.LevelCode, card.Ipa, null,
+                excerpt, "Lesson", null, savedId);
+        }
+
+        var publicText = lesson?.IsDemoPreview == true
             && excerpt.Contains(cleanedTerm, StringComparison.Ordinal)
             && new[] { lesson.TheoryText, lesson.ExamplesText, lesson.Title, lesson.Summary }
                 .Any(field => field?.Contains(excerpt, StringComparison.Ordinal) == true);
@@ -148,12 +158,10 @@ public sealed class LexemeLookupHandler(
 
         var userWords = await repository.GetUserWordsAsync(userId, lang, cancellationToken);
 
-        if (matchedLexeme is not null)
+        var translation = matchedLexeme?.Translations.FirstOrDefault(t =>
+            string.Equals(t.InstructionLocale, normalizedLocale, StringComparison.OrdinalIgnoreCase));
+        if (matchedLexeme is not null && !string.IsNullOrWhiteSpace(translation?.Translation))
         {
-            var translation = matchedLexeme.Translations.FirstOrDefault(t =>
-                    string.Equals(t.InstructionLocale, normalizedLocale, StringComparison.OrdinalIgnoreCase))
-                ?? matchedLexeme.Translations.FirstOrDefault();
-
             var savedWord = userWords.FirstOrDefault(w =>
                 w.LexemeId == matchedLexeme.Id
                 || IsLexemeTermMatch(w.Lemma, normalizedTerm, normalizer));
@@ -162,11 +170,11 @@ public sealed class LexemeLookupHandler(
                 Term: cleaned,
                 Lemma: matchedLexeme.Lemma,
                 TargetLanguage: lang.Value,
-                Translation: translation?.Translation ?? cleaned,
+                Translation: translation.Translation,
                 PartOfSpeech: matchedLexeme.PartOfSpeech,
                 LevelCode: matchedLexeme.LevelCode,
                 PronunciationIpa: matchedLexeme.PronunciationIpa,
-                GrammarNote: translation?.Notes,
+                GrammarNote: translation.Notes,
                 ContextExample: !string.IsNullOrWhiteSpace(contextSentence)
                     ? contextSentence.Trim()
                     : matchedExample ?? matchedLexeme.Lemma,

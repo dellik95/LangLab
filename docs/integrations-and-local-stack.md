@@ -207,6 +207,16 @@ docker restart langlab-app
 | VectorStore (`VectorStore`) | `Knowledge:Provider=InMemory` (`InMemoryVectorStore` + переданий `IEmbeddingGenerator`) | `Knowledge:Provider=CosmosNoSql` (`CosmosVectorStore` — чисте сховище + переданий `IEmbeddingGenerator`) |
 | RAG Search | Hybrid RRF (k=60): VectorStore cosine + SQL full-text, `<untrusted_lesson_source>` | Hybrid RRF (k=60): Cosmos VectorStore + SQL full-text |
 
+### Переклад з локальною моделлю
+
+Для запиту з `lessonId` обробник `POST /api/lexemes/lookup` спершу шукає повний текст картки в опублікованому уроці для заданої мови. Він читає приклади, списки повторення й абетку потрібної локалізації та повертає `source=Lesson`. Для такої картки збережена відповідь AI не використовується. Якщо картки немає, обробник перевіряє словники й лише потім звертається до перекладача.
+
+AI-перекладач передає [JSON Schema до Ollama](https://docs.ollama.com/capabilities/structured-outputs) через сумісний з OpenAI endpoint. Для іншого сервера потрібна підтримка `response_format.type=json_schema`. Мова перекладу керує полем `translation`, а `instructionLocale` визначає мову пояснень. Валідація структури не гарантує точності перекладу.
+
+Якщо провайдер повертає некоректну або обрізану відповідь, API повертає HTTP 502. Для недоступного провайдера передбачено HTTP 503, для вичерпаного часу очікування HTTP 504. Для діагностики зіставте `traceId` і `code` з журналом виконань AI.
+
+Щоб перевірити генерацію, запис у тимчасову SQL-базу та повторне читання, запустіть `LiveProvider_PersistsAndReusesTranslation` з `LANGLAB_LIVE_TRANSLATION_PROVIDER=AI`, `Ai__Provider=OpenAiCompatible`, `Ai__OpenAiCompatible__Endpoint=http://localhost:11434/v1` і `Ai__OpenAiCompatible__Model=langlab-chat`. Для запуску з хоста потрібні Docker, завантажена модель та достатній `Ai__MinTimeoutSeconds` (локально 120).
+
 ### Реіндексація бази знань (RAG)
 ```powershell
 # Авторизуйся як admin@langlab.local і запусти індексацію опублікованих уроків у VectorStore:
