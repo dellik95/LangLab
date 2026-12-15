@@ -107,7 +107,6 @@ sequenceDiagram
 
 ### Спільні API-утиліти (`core/api/`)
 - **`extractApiError(error, fallback)`** ([`api-error.model.ts`](../src/frontend/langlab-web/src/app/core/api/api-error.model.ts)) — єдиний спосіб витягувати повідомлення помилок із нормалізованого `ApiError`, сирого `HttpErrorResponse` чи `Error`.
-- **`toHttpParams(record)`** та **`PagedResult<T>`** ([`http-helpers.ts`](../src/frontend/langlab-web/src/app/core/api/http-helpers.ts)) — уніфікована побудова query-параметрів і типізація пагінованих відповідей.
 - **Усі синглтон-сервіси** використовують Angular v22 декоратор `@Service()` та `inject()`.
 
 ---

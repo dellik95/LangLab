@@ -800,7 +800,7 @@ CodeGraph використано для пошуку шляхів викликі
 | [extensions.json](../../src/frontend/langlab-web/.vscode/extensions.json) | 4 | angular.ng-template | Зберегти Angular Language Service як рекомендацію для перевірки шаблонів. | [CLN1](#cln1) |
 | [launch.json](../../src/frontend/langlab-web/.vscode/launch.json) | 20 | Запуск Chrome | Звірити ng serve і запуск тестів із фактичним Vitest та портом dev-сервера. | [QA1](#qa1) |
 | [tasks.json](../../src/frontend/langlab-web/.vscode/tasks.json) | 42 | Фоновий npm start | Перевірити фонове очікування готовності npm start і завершення тестового процесу. | [QA1](#qa1) |
-| [README.md](../../src/frontend/langlab-web/README.md) | 59 | Шаблон Angular CLI 22.2.2 | Замінити шаблон CLI 22.2.2 фактичними командами, проксі, межами модулів і запуском E2E. | [QA1](#qa1) |
+| [README.md](../../src/frontend/langlab-web/README.md) | 31 | Локальний запуск і перевірки | Оновлено команди, проксі, структуру застосунку та запуск Playwright. | [QA1](#qa1) |
 | [angular.json](../../src/frontend/langlab-web/angular.json) | 76 | initial 500 кБ / 1 МБ | Зберегти бюджет initial, додати контроль складу маршрутів з browser-stats. | [PERF1](#perf1) |
 | [package-lock.json](../../src/frontend/langlab-web/package-lock.json) | 8426 | lock v3 · записів packages 508 | Змінювати лише разом із залежностями Angular. Перевіряти чистим npm ci в CI. | [QA1](#qa1) |
 | [package.json](../../src/frontend/langlab-web/package.json) | 39 | scripts · `ng`, `start`, `build`, `watch`, `test`, `i18n:check` | Задокументувати спільний запуск build, unit та i18n з наявним packageManager. | [QA1](#qa1) |
@@ -857,7 +857,6 @@ CodeGraph використано для пошуку шляхів викликі
 | [api-interceptors.ts](../../src/frontend/langlab-web/src/app/core/api/api-interceptors.ts) | 99 | `refreshTokenInterceptor` L58 (38 р.) | Розділити винятки refresh та retry. Перевірити паралельні 401 і збереження ключа. | [SES1](#ses1) |
 | [health-api.service.spec.ts](../../src/frontend/langlab-web/src/app/core/api/health-api.service.spec.ts) | 55 | Vitest · it × 2 | Звірити шлях через API_BASE_URL і окремі помилки readiness та liveness. | [API1](#api1) |
 | [health-api.service.ts](../../src/frontend/langlab-web/src/app/core/api/health-api.service.ts) | 24 | `getLiveness` L17 (3 р.) | Залишити окремі readiness та liveness, звірити URL із проксі. | [API1](#api1) |
-| [http-helpers.ts](../../src/frontend/langlab-web/src/app/core/api/http-helpers.ts) | 29 | `toHttpParams` L14 (16 р.) | Зафіксувати серіалізацію нуля, false, відсутнього значення й масиву у параметрах. | [API1](#api1) |
 | [auth-api.service.ts](../../src/frontend/langlab-web/src/app/core/auth/auth-api.service.ts) | 109 | `login` L65 (7 р.) | Відділити запити автентифікації від зміни стану. Перевірити cookies й винятки refresh. | [SES1](#ses1) [SES2](#ses2) |
 | [billing-api.service.ts](../../src/frontend/langlab-web/src/app/core/billing/billing-api.service.ts) | 238 | `translateGuestDemo` L230 (8 р.) | Розділити checkout, статус та рахунки. Ізолювати завершення тестового платежу. | [BIL1](#bil1) |
 | [app.constants.ts](../../src/frontend/langlab-web/src/app/core/constants/app.constants.ts) | 132 | Оголошення × 1 · `HttpStatus` | Перевірити сумісність ключів сховища. Винести константи однієї функції до власника. | [SES2](#ses2) |

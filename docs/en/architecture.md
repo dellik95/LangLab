@@ -79,24 +79,26 @@ flowchart BT
     Api --> Contracts
 ```
 
-### Automated Architecture Enforcement (`LangLab.ArchitectureTests`)
+<a id="module-boundaries"></a>
+### Module boundaries and data ownership
 
-[`ModularMonolithArchitectureTests.cs`](../../tests/architecture/LangLab.ArchitectureTests/ModularMonolithArchitectureTests.cs) (**7/7 PASS** in CI) enforces:
-1. **`*.Domain`** has zero references to `Application`, `Infrastructure`, `LangLab.Api`, `EF Core`, or `ASP.NET Core`.
-2. **`*.Application`** has zero references to `Infrastructure`, `LangLab.Api`, or `EF Core`.
-3. **Full 4-way module isolation**:
-   - `Identity` ↛ internal layers of `Content`, `Ai`, `Billing`
-   - `Content` ↛ internal layers of `Identity`, `Ai`, `Billing`
-   - `Ai` ↛ internal layers of `Identity`, `Content`, `Billing`
-   - `Billing` ↛ internal layers of `Identity`, `Content`, `Ai`
-4. Cross-module calls occur strictly through `*.Contracts` (`IUserLearningContextReader`, `IUserBillingPlanSync`, `ILanguageRegistryReader`, `IPrivatePracticeSessionLauncher`) or composition-root services in `LangLab.Api` (`AdminAnalyticsService`, `PrivacyDataRequestService`).
+[Architecture tests](../../tests/architecture/LangLab.ArchitectureTests) check assembly dependencies, HTTP adapters and EF schema ownership. Domain stays independent of Application, Infrastructure and the API. Application uses its own persistence ports. Other modules use the owner's public contracts.
+
+| Module | Responsibility | Integration |
+|---|---|---|
+| Identity | Accounts, learning preferences, access and account deletion | Exposes `IUserLearningContextReader`. Each module records its own deletion receipt. |
+| Content | Publication, progress, practice sessions and speech | Shares published material via Content.Contracts and checks visibility across the full course hierarchy. |
+| Ai | Conversations, reservations, translations and knowledge indexing | Writes the translation audit event with the change. Identity deduplicates by event ID. |
+| Billing | Agreements, invoices and commercial plans | Writes the plan change and outbox record together. Identity applies the revision through `IUserBillingPlanSync` and records an inbox receipt. |
+
+Read the owner's state again after a version conflict. See [diagnostics and recovery](../../src/backend/diagnostics/README.md) for cross-schema reconciliation.
 
 ---
 
 ## 3. Core Architectural Decisions
 
 - **Single Monolith Container (API + SPA):** Angular 22 builds into `wwwroot/` of `LangLab.Api`, removing CORS overhead and eliminating a separate frontend web server container.
-- **Shared `BuildingBlocks`:** reusable `Entity<TId>`, `Outcome<T>` / `DomainFailure`, `IClock`, `ICurrentUser`, `IEntitlementChecker`, `SharedHelpers` (`LanguageNormalization`, `HashingHelpers`, `LangLabJsonOptions`), and provider-agnostic `LangLabDbContextExtensions.AddLangLabInterceptors()` wired across all 4 `DbContext`s.
+- **Shared `BuildingBlocks`:** reusable `Entity<TId>`, `Outcome<T>` / `DomainFailure`, `IClock`, `ICurrentUser`, `IEntitlementChecker`, `LanguageNormalization`, `HashingHelpers`, and provider-agnostic `LangLabDbContextExtensions.AddLangLabInterceptors()` wired across all 4 `DbContext`s.
 - **Security by Default:** short-lived Access JWT (15 min) + `HttpOnly` Refresh Cookie with token-family reuse detection and `CredentialsVersion`, `OriginCsrfEndpointFilter`, `RequireAuthenticatedUserEndpointFilter`, `RequireEntitlement`, and proxy-constrained rate limiting.
 - **Automatic Offline-First PWA (Pro+):** background `IndexedDB` caching of published courses with 15-min freshness TTL, stale-course pruning, and offline progress sync queue without manual cache buttons.
 

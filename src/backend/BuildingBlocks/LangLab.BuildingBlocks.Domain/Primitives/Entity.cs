@@ -81,5 +81,3 @@ public abstract class AuditableAggregateRoot<TId> : AuditableEntity<TId>
     where TId : notnull
 {
 }
-
-public abstract record ValueObject;

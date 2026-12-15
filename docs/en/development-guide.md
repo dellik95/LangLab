@@ -38,7 +38,7 @@ flowchart LR
    - Gate paid routes with `.RequireEntitlement(EntitlementKeys.*)`.
    - Return errors via `Outcome<T>` → `outcome.ToHttpResult(httpContext, ...)` (RFC 7807 `ProblemDetails` + `ApiOutcomeMapper.ResolveTraceId(httpContext)`).
    - Accept `CancellationToken ct` on every async endpoint.
-5. **Shared Utilities:** use `LanguageNormalization.Normalize()`, `HashingHelpers.Sha256Hex()`, and `LangLabJsonOptions.Web` from `BuildingBlocks.Domain`.
+5. **Shared Utilities:** use `LanguageNormalization.Normalize()` and `HashingHelpers.Sha256Hex()` from `BuildingBlocks.Domain`.
 
 ### Adding an EF Core Migration (Example: `Content` Module)
 
@@ -64,7 +64,6 @@ dotnet run --project src/backend/tools/LangLab.Migrator/LangLab.Migrator.csproj
 2. **HTTP & Errors:**
    - Call relative `/api/...` paths (`localeAndAuthInterceptor` prefixes `API_BASE_URL` automatically).
    - Always extract error text via `extractApiError(err, fallback)` from [`api-error.model.ts`](../../src/frontend/langlab-web/src/app/core/api/api-error.model.ts).
-   - Use `toHttpParams()` and `PagedResult<T>` from [`http-helpers.ts`](../../src/frontend/langlab-web/src/app/core/api/http-helpers.ts).
 3. **Design, Themes & WCAG 2.1 AA:**
    - Use CSS tokens from [`styles.css`](../../src/frontend/langlab-web/src/styles.css) and vector `<ll-icon>` (no purple/indigo leftovers or raw emojis).
    - Tag target-language content with `lang="es"` or `<ll-target-text>`.
