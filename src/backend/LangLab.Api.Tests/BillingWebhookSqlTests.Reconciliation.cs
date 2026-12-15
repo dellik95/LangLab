@@ -27,6 +27,66 @@ public sealed partial class BillingWebhookSqlTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
+    public async Task InitialInvoice_ConfirmsStripePeriodOnceDespiteCheckoutDelay(bool invoiceFirst)
+    {
+        var catalog = invoiceFirst ? "InitialInvoiceFirst" : "DelayedCheckout";
+        const string session = "cs_initial";
+        const string subscription = "sub_initial";
+        const string invoice = "in_initial";
+        var start = clock.UtcNow;
+        var end = start.AddMonths(1);
+        var paid = new
+        {
+            id = "evt_initial_paid", type = "invoice.paid", data = new { @object = new
+            {
+                id = invoice, billing_reason = "subscription_create", amount_paid = 999, currency = "eur",
+                parent = new { subscription_details = new { subscription } },
+                lines = new { data = new[] { new { period = new { start = start.ToUnixTimeSeconds(), end = end.ToUnixTimeSeconds() } } } }
+            } }
+        };
+        var payload = JsonSerializer.Serialize(paid);
+        using var stripe = new StripeRequests((_, _) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = JsonContent.Create(paid) }));
+        await using var db = database.Open(catalog: catalog);
+        await db.Database.MigrateAsync();
+        db.Subscriptions.Add(Subscription.CreatePending(Guid.NewGuid(), "premium", BillingCycle.Monthly, StripeFixture.Provider, session, start));
+        await db.SaveChangesAsync();
+        await using var services = ReconciliationServices(catalog, StripeFixture.Gateway(stripe));
+        if (invoiceFirst)
+            Assert.Equal(BillingWebhookEvent.PendingReconciliation, (await ReceiveSignedAsync(services, payload)).Status);
+
+        clock.UtcNow = start.AddSeconds(4).AddMilliseconds(183);
+        var checkout = JsonSerializer.Serialize(new
+        {
+            id = "evt_initial_checkout", type = CheckoutCompleted, data = new { @object = new
+            {
+                id = session, subscription, invoice, amount_total = 999, currency = "eur", payment_status = "paid"
+            } }
+        });
+        Assert.Equal(BillingWebhookEvent.Processed, (await ReceiveSignedAsync(services, checkout)).Status);
+        if (invoiceFirst)
+        {
+            clock.UtcNow = start.AddMinutes(1);
+            Assert.Equal(1, await services.GetRequiredService<WebhookReconciliationWorker>().RunOnceAsync(default));
+        }
+        else
+        {
+            Assert.Equal(BillingWebhookEvent.Processed, (await ReceiveSignedAsync(services, payload)).Status);
+        }
+
+        Assert.True((await ReceiveSignedAsync(services, payload)).AlreadyProcessed);
+        var saved = await db.Subscriptions.AsNoTracking().SingleAsync();
+        Assert.Equal(start, saved.CurrentPeriodStartUtc);
+        Assert.Equal(end, saved.CurrentPeriodEndUtc);
+        Assert.Equal(2, await db.WebhookEvents.CountAsync(e => e.Status == BillingWebhookEvent.Processed));
+        Assert.Equal(invoice, (await db.Invoices.SingleAsync()).ExternalPaymentId);
+        Assert.Equal(1, (await db.PlanStates.SingleAsync()).Revision);
+        Assert.Equal(["premium"], sync.Plans);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
     public async Task EarlierInvoice_IsAppliedOnceWhenCheckoutBindsTheSubscription(bool fromPreviousSchema)
     {
         var catalog = fromPreviousSchema ? "EarlierInvoiceUpgrade" : "EarlierInvoice";

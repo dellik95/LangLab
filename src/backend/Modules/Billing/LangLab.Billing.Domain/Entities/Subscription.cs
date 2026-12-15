@@ -71,6 +71,24 @@ public sealed class Subscription : Entity<Guid>
         UpdatedAtUtc = nowUtc;
     }
 
+    public bool TryConfirmCheckoutPeriod(Invoice invoice, DateTimeOffset start, DateTimeOffset end, DateTimeOffset nowUtc)
+    {
+        if (Status != SubscriptionStatus.Active || invoice.SubscriptionId != Id || invoice.UserId != UserId
+            || invoice.Kind != InvoiceKind.Invoice || invoice.Status != InvoiceStatus.Paid
+            || start >= end || end <= nowUtc) return false;
+        if (CurrentPeriodStartUtc == start && CurrentPeriodEndUtc == end) return true;
+
+        // Checkout estimates the first period at the instant it issues the local invoice.
+        // Only replace that estimate, never a later renewal or a scheduled cancellation.
+        if (CurrentPeriodStartUtc != invoice.IssuedAtUtc || start > CurrentPeriodStartUtc
+            || start.ToUnixTimeSeconds() < CreatedAtUtc.ToUnixTimeSeconds() || end > CurrentPeriodEndUtc) return false;
+
+        CurrentPeriodStartUtc = start;
+        CurrentPeriodEndUtc = end;
+        UpdatedAtUtc = nowUtc;
+        return true;
+    }
+
     public bool TryRecordPayment(DateTimeOffset periodEnd, DateTimeOffset nowUtc)
     {
         // An invoice confirms payment, but does not revoke a scheduled cancellation.
