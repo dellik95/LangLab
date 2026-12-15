@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { newActionId } from '../api/action-id';
 import { DestroyRef, inject, Service, signal } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
@@ -552,7 +553,7 @@ export class OfflineStorageService {
     activeDurationSec = 0,
   ): Promise<void> {
     const nowIso = payload.occurredAtUtc ?? new Date().toISOString();
-    const eventId = payload.eventId ?? crypto.randomUUID();
+    const eventId = payload.eventId ?? newActionId();
     const packages = await this.listPackagesForUser(userId);
     let matchedLesson: OfflineLessonPackageDto | null = null;
     let updatedEntry: StoredOfflinePackage | undefined;
