@@ -67,6 +67,15 @@ public sealed class AiQuota : Entity<Guid>
         UpdatedAtUtc = nowUtc;
     }
 
+    public void ReconcileOutstanding(int tokens, decimal dollars, DateTimeOffset now)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(tokens);
+        ArgumentOutOfRangeException.ThrowIfNegative(dollars);
+        ReservedTokens = tokens;
+        ReservedUsd = dollars;
+        UpdatedAtUtc = now;
+    }
+
     public void Release(int reservedTokens, decimal reservedUsd, DateTimeOffset nowUtc)
     {
         if (reservedTokens > ReservedTokens || reservedUsd > ReservedUsd || reservedUsd < 0 || reservedTokens < 0)

@@ -18,6 +18,14 @@ public sealed class BillingPlanState
     {
         if (messageId == Guid.Empty) throw new ArgumentException("Message ID is required.", nameof(messageId));
 
+        var effective = EffectivePlan(entitledPlans);
+        Revision = checked(Revision + 1);
+        LatestMessageId = messageId;
+        return effective;
+    }
+
+    public static string EffectivePlan(IEnumerable<string> entitledPlans)
+    {
         // Team includes Premium benefits. No qualifying agreement means the free tier.
         var effective = PlanCodes.Free;
         foreach (var plan in entitledPlans)
@@ -27,8 +35,6 @@ public sealed class BillingPlanState
             if (normalized == PlanCodes.Team || effective == PlanCodes.Free) effective = normalized;
         }
 
-        Revision = checked(Revision + 1);
-        LatestMessageId = messageId;
         return effective;
     }
 

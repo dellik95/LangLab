@@ -20,21 +20,22 @@ WITH Paid AS (
     LEFT JOIN [billing].[PlanStates] p ON p.UserId = u.Id
     WHERE u.Status <> 'Deleted'
 )
-SELECT Id AS UserId, PlanCode, BillingPlan, ManualPlanCode, ManualPlanUntilUtc,
+SELECT 'BillingPlan' AS Finding, Id AS UserId, PlanCode, BillingPlan, ManualPlanCode, ManualPlanUntilUtc,
        BillingPlanRevision, Revision, LatestMessageId
 FROM Expected
 WHERE PlanCode <> BillingPlan OR BillingPlanRevision <> COALESCE(Revision, 0);
 
 -- Protected operations use Identity SQL directly. Compare that projection to the source revision.
-SELECT COALESCE(MAX(p.Revision - u.BillingPlanRevision), CONVERT(bigint, 0)) AS MaxPlanRevisionLag
+SELECT 'BillingLag' AS Finding, COALESCE(MAX(p.Revision - u.BillingPlanRevision), CONVERT(bigint, 0)) AS MaxPlanRevisionLag
 FROM [billing].[PlanStates] p
 JOIN [identity].[Users] u ON u.Id = p.UserId
 WHERE u.Status <> 'Deleted' AND p.Revision > u.BillingPlanRevision;
 
-SELECT Id AS SubscriptionId, UserId, Status, CancellationRequestId, CancellationAttempts,
+SELECT 'Subscription' AS Finding, Id AS SubscriptionId, UserId, Status, CancellationRequestId, CancellationAttempts,
        NextCancellationAttemptUtc, GracePeriodEndUtc
 FROM [billing].[Subscriptions]
-WHERE Status = 'Incomplete' OR (Status = 'PastDue' AND GracePeriodEndUtc <= @now AND GraceExpiredAtUtc IS NULL)
+WHERE Status = 'Incomplete' OR (Status IN ('Active','Trialing') AND CurrentPeriodEndUtc <= @now)
+   OR (Status = 'PastDue' AND GracePeriodEndUtc <= @now AND GraceExpiredAtUtc IS NULL)
    OR (CancellationRequestId IS NOT NULL AND Status <> 'Canceled');
 
 WITH Credits AS (
@@ -45,18 +46,18 @@ WITH Credits AS (
            COUNT_BIG(*) OVER (PARTITION BY ExternalPaymentId) AS LinkCount
     FROM [billing].[Invoices] WHERE Kind = 'Invoice'
 )
-SELECT i.Id, i.TotalCents, i.RefundedCents, c.Credited, i.LinkCount
+SELECT 'Invoice' AS Finding, i.Id, i.TotalCents, i.RefundedCents, c.Credited, i.LinkCount
 FROM Originals i LEFT JOIN Credits c ON i.Id = c.RelatedInvoiceId
 WHERE NULLIF(TRIM(i.ExternalPaymentId),'') IS NULL OR i.LinkCount <> 1
    OR COALESCE(c.Credited,0) <> i.RefundedCents OR i.RefundedCents > i.TotalCents;
 
-SELECT Id, EventType, Status, PendingPlanSubscriptionId, ReconciliationAttempts,
+SELECT 'Webhook' AS Finding, Id, EventType, Status, PendingPlanSubscriptionId, ReconciliationAttempts,
        NextReconciliationAtUtc, RequiresReview
 FROM [billing].[WebhookEvents] WHERE Status <> 'Processed'
 ORDER BY RequiresReview DESC, NextReconciliationAtUtc, Id;
 
 -- A lost response can leave the intent unbound. Verify in Stripe before starting another checkout.
-SELECT i.Id, i.CreatedAtUtc, i.RetryUntilUtc, i.AttemptUntilUtc
+SELECT 'Checkout' AS Finding, i.Id, i.CreatedAtUtc, i.RetryUntilUtc, i.AttemptUntilUtc
 FROM [billing].[CheckoutIntents] i
 JOIN [billing].[Subscriptions] s ON s.Id = i.Id
 WHERE s.CheckoutSessionId IS NULL AND (i.AttemptUntilUtc IS NULL OR i.AttemptUntilUtc <= SYSUTCDATETIME());
@@ -70,7 +71,7 @@ WITH Xp AS (
     SELECT UserId, TargetLanguage, SUM(CONVERT(bigint, DurationSec)) AS SecondsStudied
     FROM [content].[LearningActivities] GROUP BY UserId, TargetLanguage
 )
-SELECT COALESCE(s.UserId,x.UserId,a.UserId) AS UserId,
+SELECT 'Learning' AS Finding, COALESCE(s.UserId,x.UserId,a.UserId) AS UserId,
        COALESCE(s.TargetLanguage,x.TargetLanguage,a.TargetLanguage) AS TargetLanguage,
        s.TotalXp, x.Points, s.CompletedLessonsCount, x.Lessons, s.TotalStudySeconds, a.SecondsStudied
 FROM [content].[UserLanguageStats] s
@@ -85,7 +86,7 @@ WITH Profiles AS (
     SELECT UserId, LOWER(TRIM(TargetLanguage)) AS Code, COUNT_BIG(*) AS Profiles
     FROM [identity].[UserLanguageProfiles] GROUP BY UserId, LOWER(TRIM(TargetLanguage))
 )
-SELECT p.UserId, p.Code, p.Profiles, l.IsEnabled
+SELECT 'LanguageProfile' AS Finding, p.UserId, p.Code, p.Profiles, l.IsEnabled
 FROM Profiles p LEFT JOIN [content].[Languages] l ON l.Code = p.Code
 WHERE p.Profiles > 1 OR l.Code IS NULL OR l.IsEnabled = 0;
 
@@ -94,14 +95,38 @@ WITH Outstanding AS (
            SUM(ReservedUsd) AS Dollars, MIN(UpdatedAtUtc) AS Oldest
     FROM [ai].[UsageReservations] WHERE State = 'Reserved' GROUP BY UserId, AgentKey, Bucket
 )
-SELECT COALESCE(q.UserId,r.UserId) AS UserId, COALESCE(q.AgentKey,r.AgentKey) AS AgentKey,
+SELECT 'Quota' AS Finding, q.Id AS QuotaId, COALESCE(q.UserId,r.UserId) AS UserId, COALESCE(q.AgentKey,r.AgentKey) AS AgentKey,
        COALESCE(q.PeriodKey,r.Bucket) AS PeriodKey, q.ReservedTokens, r.Tokens, q.ReservedUsd, r.Dollars, r.Oldest
 FROM [ai].[AiQuotas] q FULL JOIN Outstanding r ON q.UserId = r.UserId AND q.AgentKey = r.AgentKey AND q.PeriodKey = r.Bucket
 WHERE q.UserId IS NULL OR q.ReservedTokens <> COALESCE(r.Tokens,0) OR q.ReservedUsd <> COALESCE(r.Dollars,0)
-   OR q.SpentUsd + q.ReservedUsd > q.MonthlySpendCapUsd OR q.UsedTokens + q.ReservedTokens > q.MonthlyTokenLimit
+   OR q.SpentUsd + q.ReservedUsd > q.MonthlySpendCapUsd OR CONVERT(bigint, q.UsedTokens) + q.ReservedTokens > q.MonthlyTokenLimit
    OR r.Oldest < DATEADD(minute, -@reservationLifetimeMinutes, @now);
 
-SELECT d.Id AS RequestId, d.OwnerId, m.ModuleName
+-- A committed response is recoverable without another provider call. Do not output its payload.
+SELECT 'GenerationJob' AS Finding, j.Id AS GenerationJobId, j.CreatedAtUtc, r.State AS ReservationState, r.UpdatedAtUtc,
+       CASE WHEN r.State = 'Committed' AND r.ResultJson IS NOT NULL THEN 1 ELSE 0 END AS HasStoredResult,
+       (SELECT COUNT_BIG(*) FROM [ai].[GeneratedExercises] e WHERE e.JobId = j.Id) AS PartialExercises
+FROM [ai].[GenerationJobs] j
+LEFT JOIN [ai].[UsageReservations] r ON r.UserId = j.UserId AND r.AgentKey = 'exercise-generator'
+    AND r.RequestId = CONCAT('exgen:', LOWER(REPLACE(CONVERT(varchar(36),j.Id),'-','')))
+WHERE j.Status = 'Pending' AND j.CreatedAtUtc < DATEADD(minute, -@reservationLifetimeMinutes, @now);
+
+-- Only versioned reviews contain enough evidence for comparing a historical transition with current state.
+WITH LatestReview AS (
+    SELECT UserWordId, MAX(ResultVersion) AS LatestVersion
+    FROM [content].[WordReviewEvents] WHERE ResultVersion IS NOT NULL GROUP BY UserWordId
+)
+SELECT 'ReviewCard' AS Finding, l.UserWordId, l.LatestVersion, s.Version AS StoredVersion, s.State, e.NextState,
+       s.DueAtUtc, e.NextDueAtUtc, COUNT_BIG(*) OVER (PARTITION BY l.UserWordId) AS LastTransitionCount
+FROM LatestReview l
+JOIN [content].[WordReviewEvents] e ON e.UserWordId = l.UserWordId AND e.ResultVersion = l.LatestVersion
+LEFT JOIN [content].[UserWordReviewStates] s ON s.UserWordId = l.UserWordId
+WHERE s.UserWordId IS NULL OR s.Version <> l.LatestVersion OR s.State <> e.NextState
+   OR s.DueAtUtc <> e.NextDueAtUtc OR e.NextState IS NULL
+   OR EXISTS (SELECT 1 FROM [content].[WordReviewEvents] d
+              WHERE d.UserWordId = e.UserWordId AND d.ResultVersion = e.ResultVersion AND d.Id <> e.Id);
+
+SELECT 'Deletion' AS Finding, d.Id AS RequestId, d.OwnerId, m.ModuleName
 FROM [identity].[DataRequests] d
 CROSS JOIN (VALUES ('ai'), ('content')) AS m(ModuleName)
 WHERE d.Type = 'Delete' AND d.Status = 'Completed' AND
@@ -110,6 +135,6 @@ WHERE d.Type = 'Delete' AND d.Status = 'Completed' AND
     OR (m.ModuleName = 'content' AND NOT EXISTS (SELECT 1 FROM [content].[ProcessedMessages] p
         WHERE p.MessageId = d.Id AND p.HandlerName = 'content.user-deletion.v2')));
 
-SELECT Id AS MessageId, OccurredAtUtc, RetryCount, EmailLeaseUntilUtc
+SELECT 'EmailDelivery' AS Finding, Id AS MessageId, OccurredAtUtc, RetryCount, EmailLeaseUntilUtc
 FROM [identity].[OutboxMessages]
 WHERE ProcessedAtUtc IS NULL AND (Error = 'DeliveryUncertain' OR EmailLeaseUntilUtc <= @now);
