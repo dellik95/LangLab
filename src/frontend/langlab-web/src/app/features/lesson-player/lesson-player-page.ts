@@ -6,6 +6,7 @@ import { firstValueFrom, map } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { INITIAL_TRAINER_GENERATION, OfflineStorageService } from '../../core/offline/offline-storage.service';
+import { newActionId } from '../../core/api/action-id';
 import { normalizeHttpError } from '../../core/api/api-error.model';
 import { HttpStatus } from '../../core/constants/app.constants';
 import { ProgressApiService } from '../../core/progress/progress-api.service';
@@ -467,7 +468,7 @@ export class LessonPlayerPage {
     const initialGeneration = this.lesson()?.progress?.trainerGeneration ?? INITIAL_TRAINER_GENERATION;
     const persist = async () => {
       if (userId !== this.sessionStore.user()?.id) return;
-      const eventId = crypto.randomUUID();
+      const eventId = newActionId();
       this.lastProgressTime = Math.max(Date.now(), this.lastProgressTime + 1);
       const offline = !this.offlineStorage.isOnline() || this.sessionStore.isOfflineSession();
       const payload = {

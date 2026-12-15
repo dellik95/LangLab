@@ -1,6 +1,9 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { newActionId } from '../../../core/api/action-id';
+import { normalizeHttpError } from '../../../core/api/api-error.model';
+import { HttpStatus } from '../../../core/constants/app.constants';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { StudentProgressStore } from '../../../core/progress/student-progress.store';
 import { SpeechService } from '../../../core/speech/speech.service';
@@ -23,6 +26,8 @@ import {
 
 type CardDisplayMode = 'classic' | 'cloze';
 const DRAG_THRESHOLD_PX = 5;
+const MIN_SESSION_SECONDS = 15;
+const MILLISECONDS_PER_SECOND = 1000;
 
 @Component({
   selector: 'll-vocabulary-flashcards-tab',
@@ -54,6 +59,7 @@ export class VocabularyFlashcardsTab {
   readonly loading = input(false);
 
   readonly sessionCompleted = output<void>();
+  readonly queueRefreshRequested = output<void>();
   readonly switchToDictionary = output<void>();
   readonly importStarterRequested = output<void>();
   readonly errorOccurred = output<string>();
@@ -65,7 +71,8 @@ export class VocabularyFlashcardsTab {
   protected readonly reviewedInSession = signal(0);
   protected readonly srsSessionDone = signal<CompleteSrsSessionResponse | null>(null);
 
-  private srsSessionKey = `srs-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  protected readonly pendingCompletion = signal<{ key: string; count: number; seconds: number } | null>(null);
+  private srsSessionKey = newActionId();
   private srsStartedAt = Date.now();
   private pointerDownPos: { x: number; y: number } | null = null;
 
@@ -136,38 +143,61 @@ export class VocabularyFlashcardsTab {
   protected async rateCurrentCard(rating: SrsRatingValue): Promise<void> {
     const card = this.currentCard();
     const totalCards = this.dueQueue()?.cards.length ?? 0;
-    if (!card || this.ratingBusy()) return;
+    if (!card || this.ratingBusy() || this.pendingCompletion() || this.srsSessionDone()) return;
 
-    this.ratingBusy.set(true);
     const pending = this.pendingRating;
-    if (!pending || pending.cardId !== card.userWordId || pending.version !== card.version || pending.rating !== rating) {
-      this.pendingRating = { cardId: card.userWordId, version: card.version, rating, requestId: crypto.randomUUID() };
-    }
-
+    const attempt = pending && pending.cardId === card.userWordId && pending.version === card.version && pending.rating === rating
+      ? pending
+      : { cardId: card.userWordId, version: card.version, rating, requestId: newActionId() };
+    this.pendingRating = attempt;
+    this.ratingBusy.set(true);
     try {
-      await firstValueFrom(this.vocabApi.rateCard(card.userWordId, this.pendingRating!.requestId, rating, card.version));
+      await firstValueFrom(this.vocabApi.rateCard(attempt.cardId, attempt.requestId, rating, attempt.version));
       this.pendingRating = undefined;
       this.reviewedInSession.update((n) => n + 1);
 
       const nextIndex = this.cardIndex() + 1;
       this.cardFlipped.set(false);
 
-      if (nextIndex >= totalCards) {
-        const durationSec = Math.max(15, Math.round((Date.now() - this.srsStartedAt) / 1000));
-        const completed = await firstValueFrom(
-          this.vocabApi.completeSrsSession(
-            this.srsSessionKey,
-            this.reviewedInSession(),
-            durationSec,
-          ),
-        );
-        this.srsSessionDone.set(completed);
-        this.sessionCompleted.emit();
-        void this.progressStore.loadRewards(this.activeLanguage());
-      } else {
+      if (nextIndex < totalCards) {
         this.cardIndex.set(nextIndex);
+        return;
       }
+
+      this.pendingCompletion.set({
+        key: this.srsSessionKey,
+        count: this.reviewedInSession(),
+        seconds: Math.max(MIN_SESSION_SECONDS, Math.round((Date.now() - this.srsStartedAt) / MILLISECONDS_PER_SECOND)),
+      });
+    } catch (error) {
+      if (normalizeHttpError(error).status === HttpStatus.Conflict) {
+        this.pendingRating = undefined;
+        this.cardIndex.set(0);
+        this.cardFlipped.set(false);
+        this.queueRefreshRequested.emit();
+      }
+      this.errorOccurred.emit('common.errorGeneric');
+      return;
+    } finally {
+      this.ratingBusy.set(false);
+    }
+    await this.finishSession();
+  }
+
+  protected async finishSession(): Promise<void> {
+    const completion = this.pendingCompletion();
+    if (!completion || this.ratingBusy()) return;
+    this.ratingBusy.set(true);
+    try {
+      const completed = await firstValueFrom(
+        this.vocabApi.completeSrsSession(completion.key, completion.count, completion.seconds),
+      );
+      this.srsSessionDone.set(completed);
+      this.pendingCompletion.set(null);
+      this.sessionCompleted.emit();
+      void this.progressStore.loadRewards(this.activeLanguage());
     } catch {
+      // The final rating is already saved. Offer to retry only the original session summary.
       this.errorOccurred.emit('common.errorGeneric');
     } finally {
       this.ratingBusy.set(false);
@@ -179,7 +209,7 @@ export class VocabularyFlashcardsTab {
     this.cardFlipped.set(false);
     this.reviewedInSession.set(0);
     this.srsSessionDone.set(null);
-    this.srsSessionKey = `srs-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    this.srsSessionKey = newActionId();
     this.srsStartedAt = Date.now();
     this.sessionCompleted.emit();
   }
@@ -192,7 +222,7 @@ export class VocabularyFlashcardsTab {
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
-    if (this.srsSessionDone()) return;
+    if (this.srsSessionDone() || this.pendingCompletion()) return;
     const target = event.target as HTMLElement | null;
     if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA') return;
 

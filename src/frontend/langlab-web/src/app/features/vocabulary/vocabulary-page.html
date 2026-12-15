@@ -61,6 +61,7 @@
           [activeLanguage]="activeLanguage()"
           [dueQueue]="dueQueue()"
           [loading]="dueQueueResource.isLoading()"
+          (queueRefreshRequested)="refreshTick.set(refreshTick() + 1)"
           (sessionCompleted)="refreshTick.set(refreshTick() + 1)"
           (switchToDictionary)="onTabChange('dictionary')"
           (importStarterRequested)="onImportStarterPack()"
