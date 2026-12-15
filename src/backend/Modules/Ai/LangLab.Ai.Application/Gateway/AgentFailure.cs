@@ -7,9 +7,11 @@ namespace LangLab.Ai.Application.Gateway;
 
 internal sealed record AgentFailure(ReservationState State, AiExecutionStatus Status, string Code, string Metric, DomainFailure Error)
 {
-    public static AgentFailure Map(Exception exception, string locale, bool cancelled)
+    public static AgentFailure Map(Exception exception, string locale, bool cancelled, bool deadlineReached)
     {
-        if (exception is AiProviderException { Kind: AiProviderErrorKind.TimedOut })
+        // A provider can wrap cancellation in a transport exception when the deadline expires.
+        if (exception is AiProviderException { Kind: AiProviderErrorKind.TimedOut }
+            || (!cancelled && (deadlineReached || exception is OperationCanceledException)))
         {
             return new(ReservationState.Failed, AiExecutionStatus.TimedOut, AiErrorCodes.ProviderTimeout, "timeout",
                 new DomainFailure(new UnexpectedFailure(
@@ -48,13 +50,6 @@ internal sealed record AgentFailure(ReservationState State, AiExecutionStatus St
                 locale == "uk"
                     ? "AI повернув неповну або некоректно структуровану відповідь. Спробуйте повторити запит."
                     : "The AI returned a truncated or malformed response. Please retry.")));
-        }
-        if (exception is OperationCanceledException && !cancelled)
-        {
-            return new(ReservationState.Failed, AiExecutionStatus.TimedOut, AiErrorCodes.ProviderTimeout, "timeout",
-                new DomainFailure(new UnexpectedFailure(
-                AiErrorCodes.ProviderTimeout,
-                "AI provider request timed out.")));
         }
         if (exception is OperationCanceledException)
         {

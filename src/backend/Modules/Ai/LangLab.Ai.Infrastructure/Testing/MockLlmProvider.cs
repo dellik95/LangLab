@@ -24,6 +24,7 @@ public sealed partial class MockLlmProvider : IAiChatProvider
 
     public MockLlmFaultMode FaultMode { get; set; } = MockLlmFaultMode.None;
     public int CallCount { get; private set; }
+    public bool LastRequestRequiredNativeSchema { get; private set; }
     public TimeSpan SimulatedDelay { get; set; } = TimeSpan.Zero;
 
     [GeneratedRegex(@"<untrusted_student_input>\s*(.*?)\s*</untrusted_student_input>", RegexOptions.Singleline)]
@@ -41,6 +42,7 @@ public sealed partial class MockLlmProvider : IAiChatProvider
         where TOutput : notnull
     {
         CallCount++;
+        LastRequestRequiredNativeSchema = request.RequireNativeSchema;
 
         if (SimulatedDelay > TimeSpan.Zero)
         {

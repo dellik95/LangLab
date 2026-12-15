@@ -164,14 +164,16 @@ public sealed class AgentRunner(
                     effectiveTools,
                     effectiveTemperature,
                     effectiveMaxOutputTokens,
-                    RequireJsonObject: true),
+                    RequireJsonObject: true,
+                    RequireNativeSchema: request.RequireNativeSchema),
                 timeoutCts.Token);
             validation = await validator.ValidateOutputAsync(providerResponse, request, agent, renderedPrompt, schemaValidator,
                 traceId, stopwatch, cancellationToken);
         }
         catch (Exception ex)
         {
-            var failure = AgentFailure.Map(ex, renderedPrompt.Parameters.InstructionLocale, cancellationToken.IsCancellationRequested);
+            var failure = AgentFailure.Map(ex, renderedPrompt.Parameters.InstructionLocale,
+                cancellationToken.IsCancellationRequested, timeoutCts.IsCancellationRequested);
             await lifecycle.ReleaseAsync(reservation.Id, failure.State);
             await journal.LogExecutionAsync(request, agent, renderedPrompt.Parameters, 0, 0, 0m,
                 (int)stopwatch.ElapsedMilliseconds, failure.Status, failure.Code, traceId, clock.UtcNow, CancellationToken.None);
