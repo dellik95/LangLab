@@ -172,17 +172,7 @@ internal sealed class PaymentWebhookProcessor(
         }
         else if (receipt.EventType == WebhookEventTypes.InvoicePaid)
         {
-            var period = data.Child(WebhookFields.Lines).Child(WebhookFields.Data).FirstItem().Child(WebhookFields.Period);
-            var end = period.Timestamp(WebhookFields.End);
-            if (end is null && period.Child(WebhookFields.End).ValueKind != JsonValueKind.Undefined) return;
-            if (sub.Status == SubscriptionStatus.Active && (end is null || end == sub.CurrentPeriodEndUtc))
-            {
-                receipt.MarkProcessed(now);
-            }
-            else if (end is { } confirmedEnd && sub.TryRecordPayment(confirmedEnd, now))
-            {
-                receipt.AwaitPlanSync(sub.Id);
-            }
+            await InvoicePaidAsync(receipt, sub, data, ct);
         }
         else if (receipt.EventType == WebhookEventTypes.InvoicePaymentFailed || status is ProviderSubscriptionStates.PastDue or ProviderSubscriptionStates.Unpaid)
         {
@@ -202,6 +192,35 @@ internal sealed class PaymentWebhookProcessor(
             sub.Activate(sub.ExternalSubscriptionId, start, end, now);
             receipt.AwaitPlanSync(sub.Id);
         }
+    }
+
+    private async Task InvoicePaidAsync(BillingWebhookEvent receipt, Subscription sub, JsonElement data, CancellationToken ct)
+    {
+        var lines = data.Child(WebhookFields.Lines);
+        var items = lines.Child(WebhookFields.Data);
+        var period = items.FirstItem().Child(WebhookFields.Period);
+        var end = period.Timestamp(WebhookFields.End);
+        if (data.Text(WebhookFields.BillingReason) == InvoiceBillingReasons.SubscriptionCreate)
+        {
+            // Checkout has already granted access. Confirm the single billed period without another plan change.
+            if (items.ValueKind != JsonValueKind.Array || items.GetArrayLength() != 1
+                || lines.Child(WebhookFields.HasMore).ValueKind == JsonValueKind.True
+                || period.Timestamp(WebhookFields.Start) is not { } start || end is null
+                || data.Text(WebhookFields.Id) is not { Length: > 0 } invoiceId) return;
+
+            var invoice = await repository.FindOriginalInvoiceAsync([invoiceId], ct);
+            if (invoice is not null && invoice.TotalCents == data.Amount(WebhookFields.AmountPaid)
+                && string.Equals(invoice.Currency, data.Text(WebhookFields.Currency), StringComparison.OrdinalIgnoreCase)
+                && sub.TryConfirmCheckoutPeriod(invoice, start, end.Value, now))
+                receipt.MarkProcessed(now);
+            return;
+        }
+
+        if (end is null && period.Child(WebhookFields.End).ValueKind != JsonValueKind.Undefined) return;
+        if (sub.Status == SubscriptionStatus.Active && (end is null || end == sub.CurrentPeriodEndUtc))
+            receipt.MarkProcessed(now);
+        else if (end is { } confirmedEnd && sub.TryRecordPayment(confirmedEnd, now))
+            receipt.AwaitPlanSync(sub.Id);
     }
 
     private async Task<Subscription?> ResolveSubscriptionAsync(BillingWebhookEvent receipt, JsonElement data, CancellationToken ct)

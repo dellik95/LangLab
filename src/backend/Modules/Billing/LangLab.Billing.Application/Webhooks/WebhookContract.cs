@@ -11,6 +11,11 @@ internal static class WebhookEventTypes
     internal const string CustomerSubscriptionDeleted = "customer.subscription.deleted";
 }
 
+internal static class InvoiceBillingReasons
+{
+    internal const string SubscriptionCreate = "subscription_create";
+}
+
 internal static class CheckoutPaymentStates
 {
     internal const string Paid = "paid";
@@ -40,6 +45,8 @@ public static class WebhookFields
     public const string ExpiresAt = "expires_at";
     internal const string PaymentStatus = "payment_status";
     internal const string AmountTotal = "amount_total";
+    internal const string BillingReason = "billing_reason";
+    internal const string AmountPaid = "amount_paid";
     internal const string PaymentIntent = "payment_intent";
     internal const string Amount = "amount";
     internal const string AmountRefunded = "amount_refunded";
@@ -60,7 +67,9 @@ public static class WebhookFields
     internal const string CurrentPeriodEnd = "current_period_end";
     internal const string CancelAtPeriodEnd = "cancel_at_period_end";
     internal const string Lines = "lines";
+    internal const string HasMore = "has_more";
     internal const string Period = "period";
+    internal const string Start = "start";
     internal const string End = "end";
     internal const string Parent = "parent";
     internal const string SubscriptionDetails = "subscription_details";

@@ -147,6 +147,54 @@ public sealed class PaymentWebhookReconciliationTests
         Assert.Equal(["PendingPlanSync", "PendingReconciliation"], statuses);
     }
 
+    [Theory]
+    [InlineData("unrelated-invoice")]
+    [InlineData("amount-mismatch")]
+    [InlineData("currency-mismatch")]
+    [InlineData("incomplete-lines")]
+    [InlineData("invalid-period")]
+    [InlineData("already-renewed")]
+    public async Task InitialInvoice_RequiresOriginalPaymentAndCannotRewriteRenewal(string scenario)
+    {
+        await SeedAsync(pendingOnly: true);
+        await SendAsync("evt_checkout", "checkout.session.completed", new
+        {
+            id = "cs_A", payment_status = "paid", amount_total = 999, currency = "eur",
+            subscription = "sub_A", customer = "cus_1", invoice = "in_A"
+        });
+        var start = Now.AddSeconds(-4);
+        var end = start.AddMonths(1);
+        var renewed = scenario == "already-renewed";
+        if (renewed)
+            await SendAsync("evt_cycle", "invoice.paid", new
+            {
+                subscription = "sub_A",
+                lines = new { data = new[] { new { period = new { end = Now.AddMonths(2).ToUnixTimeSeconds() } } } }
+            });
+
+        var result = await SendAsync("evt_initial", "invoice.paid", new
+        {
+            id = scenario == "unrelated-invoice" ? "in_other" : "in_A",
+            billing_reason = "subscription_create", currency = scenario == "currency-mismatch" ? "usd" : "eur",
+            amount_paid = scenario == "amount-mismatch" ? 1 : 999, subscription = "sub_A", customer = "cus_1",
+            lines = new
+            {
+                has_more = scenario == "incomplete-lines",
+                data = new[] { new { period = new
+                {
+                    start = (scenario == "invalid-period" ? end : start).ToUnixTimeSeconds(), end = end.ToUnixTimeSeconds()
+                } } }
+            }
+        });
+
+        Assert.Equal(BillingWebhookEvent.PendingReconciliation, result.Status);
+        await using var db = new BillingDbContext(options);
+        var sub = await db.Subscriptions.SingleAsync();
+        Assert.Equal(renewed ? Now.AddMonths(1) : Now, sub.CurrentPeriodStartUtc);
+        Assert.Equal(renewed ? Now.AddMonths(2) : Now.AddMonths(1), sub.CurrentPeriodEndUtc);
+        Assert.Equal(renewed ? 2 : 1, sync.Calls.Count);
+    }
+
     [Fact]
     public async Task InvoicePayment_OnlyAdvancesAConfirmedPeriodAndHonorsScheduledCancellation()
     {
