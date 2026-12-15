@@ -5,7 +5,7 @@
 ## Підготовка
 
 1. Відновіть резервну копію в ізольованому середовищі. Перевірте, що адреса сервера й назва бази правильні. Під час репетиції вимкніть зовнішні відправлення та заплановані завдання.
-2. Перевірте [послідовність міграцій](../../../docs/architecture/backend-defects-and-boundaries-plan.md). Потрібні останні версії всіх схем, включно з `PersistCheckoutIntentsAndWebhookRetries`, `IndexPendingExerciseJobs` та `VersionTrainerAttemptsAndReviewCards`.
+2. Перевірте [послідовність міграцій](../../../docs/architecture/backend-defects-and-boundaries-plan.md#rollout). Потрібні останні версії всіх схем, включно з `PersistCheckoutIntentsAndWebhookRetries`, `LinkTurnsAndTrackVectorDelivery`, `ScheduleTranslationAudit` та `VersionTrainerAttemptsAndReviewCards`.
 3. Передайте рядок підключення через змінну середовища `ConnectionStrings__DefaultConnection` із сховища секретів. Для звіту достатньо читання. Для застосування надайте доступ до запису лише потрібному модулю. Не зберігайте рядок підключення в історії команд або в репозиторії.
 4. З кореня репозиторію зберіть інструмент і запустіть звіт. Зберігайте результат у захищеному місці. Він містить технічні ідентифікатори користувачів.
 
