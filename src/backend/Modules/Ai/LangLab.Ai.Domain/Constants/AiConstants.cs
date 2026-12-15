@@ -83,6 +83,7 @@ public static class AiLimits
     public const int SpendCapRetrySeconds = 3_600;
     public const int TokenLimitRetrySeconds = 60;
     public const int ReservationCleanupBatch = 20;
+    public static readonly TimeSpan ReservationRetention = TimeSpan.FromDays(30);
     public static readonly TimeSpan ReservationLifetime = TimeSpan.FromHours(1);
     public const int AgentKeyMaxLength = 64;
     public const int ProviderMaxLength = 64;

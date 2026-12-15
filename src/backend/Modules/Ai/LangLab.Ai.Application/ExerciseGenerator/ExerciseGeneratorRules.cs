@@ -86,6 +86,7 @@ internal static class ExerciseGeneratorRules
             case "FillInBlank":
                 {
                     var sentence = item.Sentence?.Trim() ?? string.Empty;
+                    if (item.AcceptedBlanks?.Any(slot => slot is null) == true) return false;
                     var blanks = item.AcceptedBlanks?
                         .Select(slot => slot
                             .Select(v => v?.Trim() ?? string.Empty)

@@ -33,7 +33,8 @@ public sealed class GenerationJob : Entity<Guid>
 
     public IReadOnlyCollection<GeneratedExercise> Exercises => _exercises.AsReadOnly();
 
-    public string AgentRequestId() => $"exgen:{Id:N}";
+    public const string AgentRequestPrefix = "exgen:";
+    public string AgentRequestId() => $"{AgentRequestPrefix}{Id:N}";
 
     public static GenerationJob Create(
         Guid userId,
