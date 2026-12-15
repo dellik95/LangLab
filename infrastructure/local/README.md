@@ -23,6 +23,7 @@ Full end-to-end local stack with **zero cloud dependencies** for local services 
   -GoogleTranslationProject "your-gcp-project" `
   -GoogleServiceAccountPath "C:\path\to\sa.json" `
   -StripeSecretKey "sk_test_..." `
+  -StripePublishableKey "pk_test_..." `
   -UseStripeCli
 ```
 

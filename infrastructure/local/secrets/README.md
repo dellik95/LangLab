@@ -10,6 +10,7 @@ Real secret files placed in this directory are mounted read-only into `langlab-a
 | `Oidc__Google__ClientSecret` | `Oidc:Google:ClientSecret` | Google OAuth Sign-In |
 | `Translation__Google__Project` | `Translation:Google:Project` | Google Cloud Translation |
 | `Translation__Google__ServiceAccountJson` | `Translation:Google:ServiceAccountJson` | Google Cloud Translation |
+| `Billing__Stripe__PublishableKey` | `Billing:Stripe:PublishableKey` | Stripe Embedded Checkout (optional public key) |
 | `Billing__Stripe__SecretKey` | `Billing:Stripe:SecretKey` | Stripe Billing API |
 | `Billing__Stripe__WebhookSecret` | `Billing:Stripe:WebhookSecret` | Stripe Webhook Verification |
 
@@ -26,6 +27,7 @@ Run the helper script from the repository root to initialize placeholders and/or
   -GoogleClientId "your-client-id.apps.googleusercontent.com" `
   -GoogleClientSecret "GOCSPX-..." `
   -StripeSecretKey "sk_test_..." `
+  -StripePublishableKey "pk_test_..." `
   -UseStripeCli
 ```
 

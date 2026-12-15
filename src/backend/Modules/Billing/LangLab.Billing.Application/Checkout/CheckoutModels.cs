@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace LangLab.Billing.Application;
 
 public static class CheckoutHeaders
@@ -7,7 +9,8 @@ public static class CheckoutHeaders
 
 public sealed record BillingStatusDto(
     string Provider,
-    bool PaymentsEnabled);
+    bool PaymentsEnabled,
+    bool EmbeddedCheckoutEnabled);
 
 public sealed record VatBreakdownDto(
     string CountryCode,
@@ -24,10 +27,18 @@ public sealed record CreateCheckoutRequest(
     string? VatNumber = null,
     bool WithdrawalWaiverAccepted = true,
     string? SuccessUrl = null,
-    string? CancelUrl = null);
+    string? CancelUrl = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool Embedded = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool DarkMode = false);
+
+public sealed record EmbeddedCheckoutDto(string PublishableKey, string ClientSecret)
+{
+    public override string ToString() => nameof(EmbeddedCheckoutDto);
+}
 
 public sealed record CheckoutSessionResponseDto(
     string Provider,
     string SessionId,
-    string CheckoutUrl,
-    VatBreakdownDto VatBreakdown);
+    string? CheckoutUrl,
+    VatBreakdownDto VatBreakdown,
+    EmbeddedCheckoutDto? EmbeddedCheckout = null);

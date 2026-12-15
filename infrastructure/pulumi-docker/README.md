@@ -22,6 +22,7 @@ Declaratively provisions the complete local E2E LangLab Docker environment using
   -GoogleClientId "your-id.apps.googleusercontent.com" `
   -GoogleClientSecret "GOCSPX-..." `
   -StripeSecretKey "sk_test_..." `
+  -StripePublishableKey "pk_test_..." `
   -UseStripeCli
 
 cd infrastructure/pulumi-docker

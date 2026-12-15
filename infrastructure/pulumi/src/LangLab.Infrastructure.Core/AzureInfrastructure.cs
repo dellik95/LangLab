@@ -631,6 +631,8 @@ Value = "365",
             });
 
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs { Name = "Billing__Provider", Value = "Stripe" });
+            if (config.Get("stripePublishableKey") is { Length: > 0 } publishableKey)
+                apiEnv.Add(new App.Inputs.EnvironmentVarArgs { Name = "Billing__Stripe__PublishableKey", Value = publishableKey });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs { Name = "Billing__Stripe__SecretKey", SecretRef = secretKeyName });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs { Name = "Billing__Stripe__WebhookSecret", SecretRef = webhookSecretName });
         }

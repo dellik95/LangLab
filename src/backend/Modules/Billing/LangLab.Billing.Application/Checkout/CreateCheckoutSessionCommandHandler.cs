@@ -23,7 +23,7 @@ public sealed class CreateCheckoutSessionCommandHandler(
         string? idempotencyKey,
         CancellationToken cancellationToken = default)
     {
-        if (!paymentGateway.IsEnabled)
+        if (!paymentGateway.IsEnabled || request.Embedded && !paymentGateway.SupportsEmbeddedCheckout)
         {
             return (DomainFailure)new ForbiddenFailure(
                 BillingErrorCodes.PaymentsDisabled,
@@ -46,7 +46,7 @@ public sealed class CreateCheckoutSessionCommandHandler(
 
         var nowUtc = clock.UtcNow;
         var intent = await repository.FindCheckoutAsync(userId, identity.KeyHash, cancellationToken);
-        if (intent is not null && ReplayOrConflict(intent, identity, nowUtc) is { } replay) return replay;
+        if (intent is not null && await ReplayOrConflictAsync(intent, identity, cancellationToken) is { } replay) return replay;
 
         var planCode = request.PlanCode?.Trim().ToLowerInvariant() ?? string.Empty;
         var plan = await repository.FindPlanByCodeAsync(planCode, cancellationToken);
@@ -117,7 +117,7 @@ public sealed class CreateCheckoutSessionCommandHandler(
             intent.Id, userId, userEmail, customer.BillingName, plan.Code, plan.Name,
             cycle, vat.TotalCents, plan.Currency, vat.CountryCode,
             successUrl, cancelUrl, cycle == BillingCycle.Annual ? plan.StripeAnnualPriceId : plan.StripeMonthlyPriceId,
-            customer.LinkedCustomerId(paymentGateway.ProviderName));
+            customer.LinkedCustomerId(paymentGateway.ProviderName), request.Embedded, request.DarkMode);
         return await SendAsync(intent, identity, gatewayRequest, cancellationToken);
     }
 
@@ -130,50 +130,77 @@ public sealed class CreateCheckoutSessionCommandHandler(
             result = await paymentGateway.CreateCheckoutSessionAsync(request, ct);
             if (result.Provider != intent.Subscription.Provider || string.IsNullOrWhiteSpace(result.SessionId)
                 || result.SessionId.Length > BillingLimits.ExternalIdMaxLength || result.SessionId != result.SessionId.Trim()
-                || !Uri.TryCreate(result.CheckoutUrl, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
+                || result.State != CheckoutSessionState.Open
+                || (request.Embedded
+                    ? result.EmbeddedCheckout is null || result.CheckoutUrl is not null
+                    : !Uri.TryCreate(result.CheckoutUrl, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps))
                 throw new InvalidOperationException("Invalid gateway response.");
         }
-        catch (Exception ex) when (!ct.IsCancellationRequested && ex is HttpRequestException or OperationCanceledException
-            or InvalidOperationException or JsonException or KeyNotFoundException)
+        catch (Exception ex) when (IsGatewayError(ex, ct))
         {
             intent.ReleaseAttempt();
             if (!await repository.TrySaveCheckoutAsync(ct))
                 return await ReadWinnerAsync(intent.UserId, identity, ct);
-            return (DomainFailure)new UnexpectedFailure(BillingErrorCodes.GatewayError,
-                "Checkout could not be confirmed. Retry with the same idempotency key.");
+            return GatewayError();
         }
 
         var consent = intent.AttachSession(result.SessionId, result.CheckoutUrl, result.ExpiresAtUtc);
         if (consent is not null) await repository.AddWithdrawalConsentAsync(consent, ct);
         if (!await repository.TrySaveCheckoutAsync(ct))
             return await ReadWinnerAsync(intent.UserId, identity, ct);
-        return intent.CanReplay(clock.UtcNow) ? Response(intent) : Expired();
+        return intent.CanReplay(clock.UtcNow) ? Response(intent, result.EmbeddedCheckout) : Expired();
     }
 
     private async Task<Outcome<CheckoutSessionResponseDto>> ReadWinnerAsync(
         Guid userId, CheckoutRequestIdentity identity, CancellationToken ct)
     {
         var winner = await repository.FindCheckoutAsync(userId, identity.KeyHash, ct);
-        if (winner is not null && ReplayOrConflict(winner, identity, clock.UtcNow) is { } replay) return replay;
+        if (winner is not null && await ReplayOrConflictAsync(winner, identity, ct) is { } replay) return replay;
         return InProgress();
     }
 
     // Only an unbound intent without an active attempt may be submitted again.
-    private static Outcome<CheckoutSessionResponseDto>? ReplayOrConflict(CheckoutIntent intent,
-        CheckoutRequestIdentity identity, DateTimeOffset now)
+    private async Task<Outcome<CheckoutSessionResponseDto>?> ReplayOrConflictAsync(CheckoutIntent intent,
+        CheckoutRequestIdentity identity, CancellationToken ct)
     {
+        var now = clock.UtcNow;
         if (intent.RequestHash != identity.RequestHash) return KeyConflict();
         if (!intent.CanReplay(now)) return Expired();
         if (intent.CheckoutUrl is not null) return Response(intent);
-        if (intent.Subscription.CheckoutSessionId is not null) return AlreadyConfirmed();
+        if (intent.Subscription.CheckoutSessionId is { } sessionId)
+        {
+            if (!identity.Embedded || intent.Subscription.Status != SubscriptionStatus.Incomplete)
+                return AlreadyConfirmed();
+            // Only replay the owner's bound session. Never persist the client secret or create a replacement.
+            try
+            {
+                var session = await paymentGateway.GetEmbeddedCheckoutAsync(sessionId, ct);
+                if (session.SessionId != sessionId || session.Provider != intent.Subscription.Provider) return GatewayError();
+                if (session.State == CheckoutSessionState.Complete) return AlreadyConfirmed();
+                if (session.State == CheckoutSessionState.Expired || !intent.CanReplay(clock.UtcNow)) return Expired();
+                if (session.EmbeddedCheckout is null) return GatewayError();
+                return Response(intent, session.EmbeddedCheckout);
+            }
+            catch (Exception ex) when (IsGatewayError(ex, ct))
+            {
+                return GatewayError();
+            }
+        }
         if (intent.AttemptUntilUtc > now) return InProgress();
         return null;
     }
 
-    private static CheckoutSessionResponseDto Response(CheckoutIntent intent) =>
-        new(intent.Subscription.Provider, intent.Subscription.CheckoutSessionId!, intent.CheckoutUrl!,
+    private static CheckoutSessionResponseDto Response(CheckoutIntent intent, EmbeddedCheckoutDto? embedded = null) =>
+        new(intent.Subscription.Provider, intent.Subscription.CheckoutSessionId!, intent.CheckoutUrl,
             new VatBreakdownDto(intent.CountryCode, intent.VatRatePercent, intent.SubtotalCents,
-                intent.VatAmountCents, intent.SubtotalCents + intent.VatAmountCents, intent.ReverseChargeApplied));
+                intent.VatAmountCents, intent.SubtotalCents + intent.VatAmountCents, intent.ReverseChargeApplied), embedded);
+
+    private static bool IsGatewayError(Exception ex, CancellationToken ct) =>
+        !ct.IsCancellationRequested && ex is HttpRequestException or OperationCanceledException
+            or InvalidOperationException or JsonException or KeyNotFoundException;
+
+    private static DomainFailure GatewayError() => new UnexpectedFailure(BillingErrorCodes.GatewayError,
+        "Checkout could not be confirmed. Retry with the same idempotency key.");
 
     private static DomainFailure KeyConflict() => new ConflictFailure(BillingErrorCodes.CheckoutKeyConflict,
         "This checkout key belongs to a different request or price.");

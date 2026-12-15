@@ -16,9 +16,16 @@ public sealed record PaymentGatewayCheckoutRequest(
     string SuccessUrl,
     string CancelUrl,
     string? StripePriceId,
-    string? ExistingExternalCustomerId = null);
+    string? ExistingExternalCustomerId = null,
+    bool Embedded = false,
+    bool DarkMode = false);
+
+public enum CheckoutSessionState { Open, Complete, Expired }
+
 public sealed record PaymentGatewayCheckoutResult(
     string Provider,
     string SessionId,
-    string CheckoutUrl,
-    DateTimeOffset? ExpiresAtUtc = null);
+    string? CheckoutUrl,
+    DateTimeOffset? ExpiresAtUtc = null,
+    EmbeddedCheckoutDto? EmbeddedCheckout = null,
+    CheckoutSessionState State = CheckoutSessionState.Open);

@@ -1,6 +1,20 @@
 import { CheckoutAttempt } from './checkout-attempt';
 
 describe('CheckoutAttempt', () => {
+  it('pins the embedded theme for retries and keeps hosted sessions separate', () => {
+    const first = new CheckoutAttempt().begin('buyer', 'team', 'annual', 'dark');
+    const retry = new CheckoutAttempt().begin('buyer', 'team', 'annual', 'light');
+    const hosted = new CheckoutAttempt().begin('buyer', 'team', 'annual');
+    expect(retry.key).toBe(first.key);
+    expect(retry.darkMode).toBe(true);
+    expect(hosted.key).not.toBe(retry.key);
+    retry.finish();
+    hosted.finish();
+    const next = new CheckoutAttempt().begin('buyer', 'team', 'annual', 'light');
+    expect(next.darkMode).toBe(false);
+    next.finish();
+  });
+
   it('survives reloads and isolates accounts, plans and billing cycles', () => {
     const first = new CheckoutAttempt().begin('buyer', 'premium', 'monthly');
     const page = new CheckoutAttempt();

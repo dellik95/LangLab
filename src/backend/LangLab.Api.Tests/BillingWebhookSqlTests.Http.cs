@@ -20,10 +20,14 @@ namespace LangLab.Api.Tests;
 
 public sealed partial class BillingWebhookSqlTests
 {
-    [Fact]
-    public async Task CheckoutApi_RequiresOneKey_ReplaysSuccess_AndRejectsChangedPlan()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task CheckoutApi_RequiresOneKey_ReplaysSuccess_AndRejectsChangedPlan(bool embedded)
     {
-        const string catalog = "CheckoutApi";
+        var catalog = embedded ? "EmbeddedCheckoutApi" : "CheckoutApi";
+        const string publishableKey = "pk_test_checkout";
+        const string clientSecret = "cs_http_secret_fixture";
         const string email = "checkout@example.org";
         const string password = "OnlyForTest_927!";
         const string route = "/api/billing/checkout";
@@ -41,10 +45,31 @@ public sealed partial class BillingWebhookSqlTests
         }
 
         var calls = 0;
-        using var stripe = new StripeRequests((_, _) =>
+        var reads = 0;
+        using var stripe = new StripeRequests(async (message, ct) =>
         {
-            calls++;
-            return Task.FromResult(SessionResponse("cs_http"));
+            if (message.Method == HttpMethod.Post)
+            {
+                calls++;
+                if (!embedded) return SessionResponse("cs_http");
+                var form = System.Web.HttpUtility.ParseQueryString(await message.Content!.ReadAsStringAsync(ct));
+                Assert.Equal("embedded_page", form["ui_mode"]);
+                Assert.Equal("if_required", form["redirect_on_completion"]);
+                Assert.Contains("/pricing/success?session_id={CHECKOUT_SESSION_ID}", form["return_url"]);
+                Assert.Null(form["success_url"]);
+                Assert.Null(form["cancel_url"]);
+                Assert.Equal("#1c1715", form["branding_settings[background_color]"]);
+            }
+            else
+            {
+                Assert.Equal(HttpMethod.Get, message.Method);
+                Assert.Equal("/v1/checkout/sessions/cs_http", message.RequestUri!.AbsolutePath);
+                reads++;
+            }
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = JsonContent.Create(new { id = "cs_http", ui_mode = "embedded_page", status = "open", client_secret = clientSecret })
+            };
         });
         await using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
@@ -52,14 +77,14 @@ public sealed partial class BillingWebhookSqlTests
             builder.UseSetting("ConnectionStrings:Redis", string.Empty);
             builder.UseSetting("Billing:Provider", "disabled");
             builder.ConfigureServices(services =>
-                services.RemoveAll<IPaymentGateway>().AddSingleton<IPaymentGateway>(StripeFixture.Gateway(stripe)));
+                services.RemoveAll<IPaymentGateway>().AddSingleton<IPaymentGateway>(StripeFixture.Gateway(stripe, publishableKey)));
         });
         using var client = app.CreateClient();
         using var login = await client.PostAsJsonAsync("/api/auth/login", new { email, password });
         login.EnsureSuccessStatusCode();
         var token = (await login.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("accessToken").GetString();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        var checkout = new CreateCheckoutRequest("premium", "monthly", "DE");
+        var checkout = new CreateCheckoutRequest("premium", "monthly", "DE", Embedded: embedded, DarkMode: embedded);
         using var missing = await client.PostAsJsonAsync(route, checkout);
         Assert.Equal(HttpStatusCode.BadRequest, missing.StatusCode);
         client.DefaultRequestHeaders.Add(header, ["one", "two"]);
@@ -72,11 +97,24 @@ public sealed partial class BillingWebhookSqlTests
         success.EnsureSuccessStatusCode();
         using var replay = await client.PostAsJsonAsync(route, checkout);
         replay.EnsureSuccessStatusCode();
-        Assert.Equal(await success.Content.ReadFromJsonAsync<CheckoutSessionResponseDto>(),
-            await replay.Content.ReadFromJsonAsync<CheckoutSessionResponseDto>());
+        Assert.True(success.Headers.CacheControl?.NoStore);
+        var response = await success.Content.ReadFromJsonAsync<CheckoutSessionResponseDto>();
+        Assert.Equal(response, await replay.Content.ReadFromJsonAsync<CheckoutSessionResponseDto>());
+        if (embedded)
+        {
+            Assert.Null(response!.CheckoutUrl);
+            Assert.Equal(new EmbeddedCheckoutDto(publishableKey, clientSecret), response.EmbeddedCheckout);
+            Assert.DoesNotContain(clientSecret, response.ToString());
+        }
+        else Assert.Null(response!.EmbeddedCheckout);
+        using var changedMode = await client.PostAsJsonAsync(route, checkout with { Embedded = !embedded });
+        Assert.Equal(HttpStatusCode.Conflict, changedMode.StatusCode);
         using var conflict = await client.PostAsJsonAsync(route, checkout with { PlanCode = "team" });
         Assert.Equal(HttpStatusCode.Conflict, conflict.StatusCode);
         Assert.Equal(1, calls);
-        Assert.Single(await billing.CheckoutIntents.ToListAsync());
+        Assert.Equal(embedded ? 1 : 0, reads);
+        var intent = await billing.CheckoutIntents.SingleAsync();
+        if (embedded) Assert.Null(intent.CheckoutUrl);
+        Assert.Equal(1, await billing.WithdrawalConsents.CountAsync());
     }
 }
