@@ -5,17 +5,9 @@ import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
 import { DictionaryResponseDto, UserWordDto } from '../../../core/vocabulary/vocabulary.models';
-import {
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiIcon,
-  UiInteractiveText,
-  UiSelect,
-  UiSelectOption,
-  UiSpeakButton,
-  UiStateBox,
-} from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon, UiSelect, UiSelectOption, UiStateBox } from '../../../shared/ui';
+import { UiInteractiveText } from '../../../shared/ui/word-popover/ui-interactive-text';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-vocabulary-dictionary-tab',

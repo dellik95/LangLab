@@ -1,7 +1,9 @@
 import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LessonLexemeItemDto } from '../../../core/vocabulary/vocabulary.models';
-import { UiBadge, UiButton, UiCard, UiInteractiveText, UiSpeakButton, UiStateBox } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiStateBox } from '../../../shared/ui';
+import { UiInteractiveText } from '../../../shared/ui/word-popover/ui-interactive-text';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-vocabulary-lists-tab',
@@ -10,6 +12,8 @@ import { UiBadge, UiButton, UiCard, UiInteractiveText, UiSpeakButton, UiStateBox
   template: `
     @if (loading() && lexemes().length === 0) {
       <ll-state-box kind="loading" [title]="'common.loading' | t" />
+    } @else if (!lexemes().length) {
+      <ll-state-box kind="empty" [title]="'common.noResults' | t" />
     } @else {
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @for (lex of lexemes(); track lex.lexemeId) {

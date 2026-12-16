@@ -1,3 +1,4 @@
+import { LessonEditingApiService } from './lesson-editing-api.service';
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -22,7 +23,6 @@ import {
   UiTabs,
   UiTextarea,
 } from '../../../shared/ui';
-import { AdminCmsApiService } from '../admin-cms-api.service';
 import {
   AdminCoursesApiService,
   AdminLessonDetailDto,
@@ -77,7 +77,7 @@ interface LessonFormModel {
 export class AdminCourseEditorPage {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(AdminCoursesApiService);
-  private readonly cmsApi = inject(AdminCmsApiService);
+  private readonly lessonEditingApi = inject(LessonEditingApiService);
   private readonly i18n = inject(I18nStore);
 
   protected readonly detailsOpen = signal(false);
@@ -354,7 +354,7 @@ export class AdminCourseEditorPage {
     this.saving.set(true);
     this.errorMessage.set(null);
     try {
-      await firstValueFrom(this.cmsApi.reorderLessons(moduleId, orderedIds));
+      await firstValueFrom(this.lessonEditingApi.reorderLessons(moduleId, orderedIds));
       this.courseResource.reload();
     } catch (error: unknown) {
       this.handleError(error);

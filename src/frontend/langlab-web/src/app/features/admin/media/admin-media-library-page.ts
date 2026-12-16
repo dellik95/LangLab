@@ -1,3 +1,4 @@
+import { MediaAssetDto, MediaApiService } from './media-api.service';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
@@ -19,7 +20,6 @@ import {
   UiSelectOption,
   UiTextarea,
 } from '../../../shared/ui';
-import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
 
 @Component({
   selector: 'll-admin-media-library-page',
@@ -181,7 +181,7 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
 export class AdminMediaLibraryPage {
   private readonly i18n = inject(I18nStore);
   protected readonly formatLocale = this.i18n.intlLocale;
-  private readonly cmsApi = inject(AdminCmsApiService);
+  private readonly mediaApi = inject(MediaApiService);
 
   protected readonly search = signal('');
   protected readonly kindFilter = signal('all');
@@ -227,7 +227,7 @@ export class AdminMediaLibraryPage {
       kind: this.kindFilter(),
       language: this.langFilter(),
     }),
-    stream: ({ params }) => this.cmsApi.queryMedia(params),
+    stream: ({ params }) => this.mediaApi.queryMedia(params),
   });
 
   protected readonly assets = computed(() => this.mediaResource.hasValue() ? this.mediaResource.value().items : []);
@@ -245,7 +245,7 @@ export class AdminMediaLibraryPage {
       if (this.uploadAltText().trim()) formData.append('altText', this.uploadAltText().trim());
       if (this.uploadLanguage()) formData.append('language', this.uploadLanguage());
 
-      const uploaded = await firstValueFrom(this.cmsApi.uploadMedia(formData));
+      const uploaded = await firstValueFrom(this.mediaApi.uploadMedia(formData));
       this.uploadAltText.set('');
       this.feedbackTone.set('success');
       this.feedback.set(this.i18n.translate('notices.uploaded', { name: uploaded.fileName, status: uploaded.scanStatus }));
@@ -268,7 +268,7 @@ export class AdminMediaLibraryPage {
     this.busy.set(true);
     try {
       await firstValueFrom(
-        this.cmsApi.updateMediaMetadata(asset.id, {
+        this.mediaApi.updateMediaMetadata(asset.id, {
           altText: this.editAltText().trim() || null,
           language: asset.language,
           transcriptText: this.editTranscript().trim() || null,
@@ -287,7 +287,7 @@ export class AdminMediaLibraryPage {
   protected async deleteAsset(asset: MediaAssetDto): Promise<void> {
     this.busy.set(true);
     try {
-      await firstValueFrom(this.cmsApi.deleteMedia(asset.id));
+      await firstValueFrom(this.mediaApi.deleteMedia(asset.id));
       this.feedbackTone.set('info');
       this.feedback.set(this.i18n.translate('notices.deleted', { name: asset.fileName }));
       this.mediaResource.reload();

@@ -1,10 +1,10 @@
+import { PublishedCoursesApiService } from '../../core/content/published-courses-api.service';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { convertToParamMap } from '@angular/router';
 import { expect, it, vi } from 'vitest';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
-import { CatalogApiService } from './catalog-api.service';
 import { decodeCatalogQuery, loadCatalog } from './catalog-query';
 
 it('cancels the superseded HTTP query and never substitutes downloads for a denied request', async () => {
@@ -13,7 +13,7 @@ it('cancels the superseded HTTP query and never substitutes downloads for a deni
     provideHttpClient(), provideHttpClientTesting(),
     { provide: OfflineStorageService, useValue: { listPackagesForUser } },
   ] });
-  const api = TestBed.inject(CatalogApiService);
+  const api = TestBed.inject(PublishedCoursesApiService);
   const offline = TestBed.inject(OfflineStorageService);
   const http = TestBed.inject(HttpTestingController);
   const filters = decodeCatalogQuery(convertToParamMap({ level: 'intro', program: 'Local' }), ['Intro']);

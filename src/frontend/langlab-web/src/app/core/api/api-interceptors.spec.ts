@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { describe, expect, it, vi } from 'vitest';
 import { I18nStore } from '../i18n/i18n.store';
-import { OfflineStorageService } from '../offline/offline-storage.service';
+import { OfflineSessionCache } from '../offline/offline-session-cache';
 import { SessionStore } from '../session/session.store';
 import { extractApiError, isApiError } from './api-error.model';
 import {
@@ -34,7 +34,7 @@ describe('HTTP Interceptors & ApiError extraction', () => {
           refreshTokenInterceptor,
         ])),
         provideHttpClientTesting(),
-        { provide: OfflineStorageService, useValue: {
+        { provide: OfflineSessionCache, useValue: {
           clearAllPrivateData: clear, saveOfflineSessionSnapshot: vi.fn(), hydrateIndex: vi.fn(),
         } },
         { provide: I18nStore, useValue: { locale: () => 'uk', setLocale: vi.fn() } },

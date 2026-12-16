@@ -1,3 +1,4 @@
+import { rxResource } from '@angular/core/rxjs-interop';
 import { SessionStore } from '../../core/session/session.store';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -14,13 +15,7 @@ import { ApiErrorKind, isApiError } from '../../core/api/api-error.model';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
-import {
-  UiAlert,
-  UiIcon,
-  UiPageHeader,
-  UiTabItem,
-  UiTabs,
-} from '../../shared/ui';
+import { UiAlert, UiIcon, UiPageHeader, UiTabItem, UiTabs } from '../../shared/ui';
 import { AiToolsNav } from './components/ai-tools-nav';
 import { TranslatorHistoryList } from './components/translator-history-list';
 import { TranslatorInsightsPanel } from './components/translator-insights-panel';
@@ -62,8 +57,12 @@ export class AiTranslatorPage implements OnInit {
   protected readonly infoBanner = signal<string | null>(null);
 
   protected readonly quota = signal<AiQuotaSummaryDto | null>(null);
-  protected readonly history = signal<readonly TranslationHistoryItemDto[]>([]);
-  protected readonly historyLoading = signal(false);
+  private readonly historyResource = rxResource({
+    params: () => this.activeTab() === 'history' ? this.session.sessionGeneration() : undefined,
+    stream: () => this.aiApi.getHistory(20),
+  });
+  protected readonly history = computed(() => this.historyResource.hasValue() ? this.historyResource.value() : []);
+  protected readonly historyLoading = this.historyResource.isLoading;
 
   protected readonly savingWord = signal(false);
   protected readonly savedMainPhrase = signal(false);
@@ -134,7 +133,6 @@ export class AiTranslatorPage implements OnInit {
     }
 
     void this.loadQuota();
-    void this.loadHistory();
   }
 
   protected onSwapLanguages(): void {
@@ -188,7 +186,6 @@ export class AiTranslatorPage implements OnInit {
 
       this.result.set(response);
       void this.loadQuota();
-      void this.loadHistory();
     } catch (error: unknown) {
       if (isApiError(error)) {
         this.errorTraceId.set(error.traceId);
@@ -322,7 +319,7 @@ export class AiTranslatorPage implements OnInit {
   protected async onDeleteHistoryItem(entryId: string): Promise<void> {
     try {
       await firstValueFrom(this.aiApi.deleteHistoryItem(entryId));
-      this.history.update((items) => items.filter((item) => item.id !== entryId));
+      this.historyResource.update(items => items?.filter(item => item.id !== entryId));
     } catch {
       this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
     }
@@ -337,17 +334,6 @@ export class AiTranslatorPage implements OnInit {
     }
   }
 
-  private async loadHistory(): Promise<void> {
-    this.historyLoading.set(true);
-    try {
-      const items = await firstValueFrom(this.aiApi.getHistory(20));
-      this.history.set(items);
-    } catch {
-      // Non-blocking history list
-    } finally {
-      this.historyLoading.set(false);
-    }
-  }
 
   private createRequestId(): string {
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {

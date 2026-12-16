@@ -5,9 +5,9 @@ import { firstValueFrom, of, Subject } from 'rxjs';
 import { expect, it, vi } from 'vitest';
 import { AuthApiService } from '../auth/auth-api.service';
 import { I18nStore } from '../i18n/i18n.store';
-import { OfflineStorageService } from '../offline/offline-storage.service';
+import { OfflineSessionCache } from '../offline/offline-session-cache';
 import { ProfileApiService, UserProfileDto } from '../profile/profile-api.service';
-import { StudentProgressStore } from '../progress/student-progress.store';
+import { SessionInvalidation } from './session-invalidation';
 import { SessionCoordinator } from './session-coordinator.service';
 import { SessionProfile } from './session-profile';
 import { AuthSessionDto, SessionStore } from './session.store';
@@ -35,13 +35,13 @@ function setup() {
   };
   const offline = {
     clearAllPrivateData: vi.fn().mockResolvedValue(undefined), saveOfflineSessionSnapshot: vi.fn(),
-    hydrateIndex: vi.fn(), readOfflineSessionSnapshot: vi.fn(),
+    readOfflineSessionSnapshot: vi.fn(),
   };
   const reset = vi.fn();
   TestBed.configureTestingModule({ providers: [
     provideHttpClient(), provideRouter([]), { provide: AuthApiService, useValue: auth },
-    { provide: ProfileApiService, useValue: api }, { provide: OfflineStorageService, useValue: offline },
-    { provide: StudentProgressStore, useValue: { reset } },
+    { provide: ProfileApiService, useValue: api }, { provide: OfflineSessionCache, useValue: offline },
+    { provide: SessionInvalidation, useValue: { progress: { next: reset } } },
   ] });
   const session = TestBed.inject(SessionStore);
   const coordinator = TestBed.inject(SessionCoordinator);
@@ -54,8 +54,8 @@ it('serializes locale changes across refresh and restores the last confirmed lan
   const { coordinator, refresh, session, profile, i18n, writes } = setup();
   coordinator.establishOnlineSession(login());
   const pending = firstValueFrom(coordinator.refreshSingleFlight());
-  const en = coordinator.changeUiLocale('en');
-  const uk = coordinator.changeUiLocale('uk');
+  const en = profile.changeUiLocale('en');
+  const uk = profile.changeUiLocale('uk');
   expect(writes).toHaveLength(1);
   writes[0].next({ uiLocale: 'en', profileVersion: 2 });
   await en;
@@ -76,7 +76,7 @@ it('discards late reads, profile saves and queued locale writes after account ch
   coordinator.establishOnlineSession(login());
   const read = profile.read();
   const saved = profile.save({ expectedVersion: 1, uiLocale: 'en' });
-  const queued = coordinator.changeUiLocale('en');
+  const queued = profile.changeUiLocale('en');
   coordinator.establishOnlineSession(login('bob'));
   response.next({ userId: 'alice' } as UserProfileDto);
   patch.next({ userId: 'alice', displayName: 'Old', uiLocale: 'en' } as UserProfileDto);
@@ -101,8 +101,8 @@ it('drops offline access on downgrade and clears progress when ending the sessio
 });
 
 it('keeps guest choices local and restores the offline owner’s language without sending writes', async () => {
-  const { session, coordinator, i18n, offline, api } = setup();
-  await coordinator.changeUiLocale('uk');
+  const { session, coordinator, profile, i18n, offline, api } = setup();
+  await profile.changeUiLocale('uk');
   offline.readOfflineSessionSnapshot.mockResolvedValue({ user: login('alice', 'en').user });
   const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
   try {

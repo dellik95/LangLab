@@ -20,8 +20,8 @@ import {
   UiSelect,
   UiSelectOption,
   UiStatCard,
-  UserAvatar,
 } from '../../../shared/ui';
+import { UserAvatar } from '../../../shared/ui/shell';
 import {
   AdminUsersApiService,
   AdminUserSummaryDto,

@@ -1,3 +1,4 @@
+import { MediaApiService } from '../media/media-api.service';
 import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
@@ -5,7 +6,6 @@ import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { UiAlert, UiButton, UiField, UiInput, UiSelect, UiTextarea } from '../../../shared/ui';
-import { AdminCmsApiService } from '../admin-cms-api.service';
 import { AdminCourseDetailDto, AdminCoursesApiService } from './admin-courses-api.service';
 
 
@@ -30,7 +30,7 @@ export class CourseDetailsForm {
   readonly saved = output<void>();
   readonly cancelled = output<void>();
   private readonly api = inject(AdminCoursesApiService);
-  private readonly mediaApi = inject(AdminCmsApiService);
+  private readonly mediaApi = inject(MediaApiService);
   private readonly i18n = inject(I18nStore);
   private readonly languageStore = inject(LanguageRegistryStore);
   protected readonly programPresets = this.languageStore.programs;

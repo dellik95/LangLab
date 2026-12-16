@@ -5,16 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { TaxonomyApiService } from '../../../core/content/taxonomy-api.service';
 import { ContentTranslationsApiService, TranslationFieldPairDto } from '../../../core/content/content-translations-api.service';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiIcon,
-  UiInput,
-  UiSelect,
-  UiSelectOption,
-} from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput, UiSelect, UiSelectOption } from '../../../shared/ui';
 
 @Component({
   selector: 'll-admin-taxonomy-tab',

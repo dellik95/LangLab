@@ -15,15 +15,8 @@ import {
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCheckbox,
-  UiIcon,
-  UiSpeakButton,
-  UiStateBox,
-} from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiStateBox } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 import { AiToolsNav } from '../components/ai-tools-nav';
 
 type RecorderStatus = 'idle' | 'recording' | 'ready' | 'submitting';

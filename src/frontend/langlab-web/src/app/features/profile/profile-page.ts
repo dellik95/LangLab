@@ -32,8 +32,8 @@ import {
   UiStateBox,
   UiTabItem,
   UiTabs,
-  UserAvatar,
 } from '../../shared/ui';
+import { UserAvatar } from '../../shared/ui/shell';
 import { ProfileBillingTab } from './components/profile-billing-tab';
 import { ProfileNotificationsTab } from './components/profile-notifications-tab';
 import { ProfilePrivacyTab } from './components/profile-privacy-tab';

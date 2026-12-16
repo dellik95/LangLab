@@ -16,6 +16,7 @@ export interface FlashcardItem {
 }
 
 @Component({
+  styleUrl: './flip.css',
   selector: 'll-flashcard-deck',
   imports: [TargetText, TranslatePipe, UiBadge, UiButton],
   templateUrl: './ui-flashcard-deck.html',

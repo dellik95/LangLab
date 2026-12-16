@@ -6,16 +6,8 @@ import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SessionStore } from '../../../core/session/session.store';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiLink,
-  UiPageHeader,
-  UiStateBox,
-  UserAvatar,
-} from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiLink, UiPageHeader, UiStateBox } from '../../../shared/ui';
+import { UserAvatar } from '../../../shared/ui/shell';
 import {
   AdminUserDetailDto,
   AdminUsersApiService,

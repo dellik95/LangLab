@@ -10,7 +10,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { MfaApiService } from '../../../core/auth/mfa-api.service';
 import { AuthSessionDto, sanitizeLocalReturnUrl } from '../../../core/session/session.store';
 import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
-import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField, UiIcon, UiInput } from '../../../shared/ui';
+import { AuthSplitLayout } from '../../../shared/ui/shell';
+import { UiAlert, UiButton, UiCheckbox, UiField, UiIcon, UiInput } from '../../../shared/ui';
 import { GoogleSignInButton } from '../components/google-signin-button';
 
 @Component({

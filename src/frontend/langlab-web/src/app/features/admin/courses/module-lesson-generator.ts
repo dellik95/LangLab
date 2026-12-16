@@ -1,11 +1,13 @@
+import { GenerateLessonBlocksResponseDto, CourseStudioApiService } from './course-studio-api.service';
 import { Component, computed, DestroyRef, inject, input, output, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { parseHandbookJson, UiAlert, UiButton, UiField, UiInput, UiLessonHandbook, UiTextarea } from '../../../shared/ui';
-import { AdminCmsApiService, GenerateLessonBlocksResponseDto } from '../admin-cms-api.service';
+import { parseHandbookJson } from '../../../shared/ui/lesson-handbook/handbook.models';
+import { UiAlert, UiButton, UiField, UiInput, UiTextarea } from '../../../shared/ui';
+import { UiLessonHandbook } from '../../../shared/ui/lesson-handbook/ui-lesson-handbook';
 import { AdminCourseDetailDto, AdminCoursesApiService, AdminModuleDetailDto } from './admin-courses-api.service';
 
 @Component({
@@ -16,8 +18,14 @@ import { AdminCourseDetailDto, AdminCoursesApiService, AdminModuleDetailDto } fr
       @if (error(); as message) { <ll-alert tone="error" [message]="message" /> }
       @if (draft(); as lesson) {
         @if (handbook(); as doc) {
-          <ll-lesson-handbook [handbook]="doc" [title]="lesson.title" [summary]="lesson.summary"
-            [targetLanguage]="course().targetLanguage" [moduleTitle]="module().title" [lessonId]="slug" />
+          @defer (on immediate) {
+            <ll-lesson-handbook [handbook]="doc" [title]="lesson.title" [summary]="lesson.summary"
+              [targetLanguage]="course().targetLanguage" [moduleTitle]="module().title" [lessonId]="slug" />
+          } @placeholder {
+            <div class="min-h-24" aria-busy="true"></div>
+          } @error {
+            <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+          }
         }
       } @else {
         <ll-field fieldId="ai-lesson-topic" [label]="'studio.lessonTopic' | t" [required]="true">
@@ -46,7 +54,7 @@ export class ModuleLessonGenerator {
   readonly module = input.required<AdminModuleDetailDto>();
   readonly closed = output<void>();
   readonly saved = output<void>();
-  private readonly cms = inject(AdminCmsApiService);
+  private readonly courseStudioApi = inject(CourseStudioApiService);
   private readonly courses = inject(AdminCoursesApiService);
   private readonly i18n = inject(I18nStore);
   private readonly destroyRef = inject(DestroyRef);
@@ -65,7 +73,7 @@ export class ModuleLessonGenerator {
     try {
       const course = this.course();
       const module = this.module();
-      const lesson = await firstValueFrom(this.cms.generateLessonBlocks({
+      const lesson = await firstValueFrom(this.courseStudioApi.generateLessonBlocks({
         topicOrTitle: this.topic().trim(), moduleTitle: module.title, lessonFocus: this.notes(),
         sourceText: [course.title, course.summary, module.title, module.summary, this.topic(), this.notes()].filter(Boolean).join('\n'),
         targetLanguage: course.targetLanguage, instructionLocale: course.instructionLocale, levelCode: course.levelCode,

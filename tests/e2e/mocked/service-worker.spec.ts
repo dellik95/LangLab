@@ -36,7 +36,10 @@ test('a failed update and two tabs preserve the previous shell and a cold offlin
     if (path === '/api/me/dashboard') return json({ rewards: {}, activeCourses: [] });
     if (path === '/api/me/profile') return json({ activeLanguageProfile: { goals: [] } });
     if (path === '/api/courses') return json({ items: [], totalPages: 1 });
-    if (path === '/i18n/uk.json' || path.startsWith('/api/') || path.startsWith('/hubs/') || path === '/unknown') return json({});
+    if (path === '/i18n/uk.json' || path === '/i18n/en.json') {
+      return json(JSON.parse(readFileSync(join(dist, path), 'utf8')));
+    }
+    if (path.startsWith('/api/') || path.startsWith('/hubs/') || path === '/unknown') return json({});
     if (path.startsWith('/images/')) {
       images.add(path);
       if (path === '/images/onboarding-arch.jpg' || path === '/images/course-cover-spain.jpg') {
@@ -83,11 +86,17 @@ test('a failed update and two tabs preserve the previous shell and a cold offlin
     expect(images.size).toBeLessThan(8);
     await page.evaluate(() => Promise.all(['/api/private', '/hubs/test', '/unknown', '/images/private.jpg?token=test']
       .map(path => fetch(path).then(response => response.status))));
+    await page.waitForFunction(async () => {
+      const cache = await caches.open('langlab-shell-initial');
+      return !!await cache.match('/.langlab/offline/learning') && !!await cache.match('/.langlab/offline/uk');
+    });
     const cached = await page.evaluate(async () => {
       const cache = await caches.open('langlab-shell-initial');
       return (await cache.keys()).map(request => request.url);
     });
     expect(cached.some(path => path.endsWith('/' + main))).toBe(true);
+    expect(cached.some(path => path.endsWith('/i18n/uk.json'))).toBe(true);
+    expect(cached.some(path => path.endsWith('/i18n/en.json'))).toBe(false);
     expect(cached.some(path => /\/api\/|\/hubs\/|\/unknown|\?/.test(path))).toBe(false);
     version = 'broken';
     expect(await update(page)).toBe('redundant');

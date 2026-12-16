@@ -4,7 +4,10 @@ const BUILD = null;
 if (BUILD) {
   const prefix = 'langlab-shell-';
   const name = prefix + BUILD.version;
-  const required = new Set([...BUILD.shell, ...BUILD.learning]);
+  const optional = { learning: BUILD.learning, ...BUILD.locales };
+  const assets = new Set([...BUILD.shell, ...Object.values(optional).flat()]);
+  const marker = group => '/.langlab/offline/' + group;
+  const pending = new Map();
   const images = new Set(BUILD.images);
 
   function cacheable(response) {
@@ -12,24 +15,51 @@ if (BUILD) {
       !/private|no-store/i.test(response.headers.get('cache-control') ?? '');
   }
 
+  async function store(cache, path, fresh) {
+    if (!fresh && await cache.match(path)) return;
+    const response = await fetch(path, { credentials: 'omit', cache: fresh ? 'no-store' : 'default' });
+    const type = response.headers.get('content-type') ?? '';
+    if (!cacheable(response) || (path.endsWith('.js') && !type.includes('javascript')) ||
+        (path.endsWith('.css') && !type.includes('text/css')) ||
+        (path.endsWith('.json') && (!type.includes('json') || !(await response.clone().json()).common?.retry)) ||
+        (path === '/index.html' && !(await response.clone().text()).includes(BUILD.main))) {
+      throw new Error('Missing offline asset: ' + path);
+    }
+    await cache.put(path, response);
+  }
+
+  async function prepare(cache, group, fresh = false) {
+    if (await cache.match(marker(group))) return;
+    await Promise.all(optional[group].map(path => store(cache, path, fresh)));
+    await cache.put(marker(group), new Response('ready'));
+  }
+
   async function install() {
     const cache = await caches.open(name);
     try {
-      await Promise.all([...required].map(async path => {
-        const response = await fetch(path, { credentials: 'omit', cache: 'no-store' });
-        const type = response.headers.get('content-type') ?? '';
-        if (!cacheable(response) || (path.endsWith('.js') && !type.includes('javascript')) ||
-            (path.endsWith('.css') && !type.includes('text/css')) ||
-            (path === '/index.html' && !(await response.clone().text()).includes(BUILD.main))) {
-          throw new Error('Missing offline asset: ' + path);
+      await Promise.all(BUILD.shell.map(path => store(cache, path, true)));
+      // Carry previously selected dictionaries and downloaded courses into the next version.
+      for (const key of await caches.keys()) {
+        if (key === name || !key.startsWith(prefix)) continue;
+        const previous = await caches.open(key);
+        for (const group of Object.keys(optional)) {
+          if (await previous.match(marker(group))) await prepare(cache, group, true);
         }
-        await cache.put(path, response);
-      }));
+      }
     } catch (error) {
       await caches.delete(name);
       throw error;
     }
   }
+
+  self.addEventListener('message', event => {
+    const { type, group } = event.data ?? {};
+    if (type !== 'cache-assets' || typeof group !== 'string' || !Object.hasOwn(optional, group)) return;
+    if (!pending.has(group)) {
+      pending.set(group, caches.open(name).then(cache => prepare(cache, group)).finally(() => pending.delete(group)));
+    }
+    event.waitUntil(pending.get(group));
+  });
 
   // Let the browser wait for existing tabs to close before retiring their hashed assets.
   self.addEventListener('install', event => event.waitUntil(install()));
@@ -48,7 +78,7 @@ if (BUILD) {
     const path = url.pathname;
     const appNavigation = request.mode === 'navigate' &&
       (path === '/' || path === '/app' || path.startsWith('/app/') || path === '/courses' || path.startsWith('/courses/'));
-    if (appNavigation || (!url.search && required.has(path))) {
+    if (appNavigation || (!url.search && assets.has(path))) {
       // Navigation never writes personalized URLs to shared storage.
       event.respondWith(caches.open(name).then(async cache =>
         (await cache.match(appNavigation ? '/index.html' : path)) ?? fetch(request)));

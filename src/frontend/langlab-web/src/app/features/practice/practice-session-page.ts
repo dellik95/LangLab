@@ -10,17 +10,9 @@ import {
 } from '../../core/practice/practice.models';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
-import {
-  CharPaletteInput,
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiHint,
-  UiLink,
-  UiSpeakButton,
-  UiStateBox,
-} from '../../shared/ui';
+import { CharPaletteInput } from '../../shared/ui/char-palette-input/char-palette-input';
+import { UiAlert, UiBadge, UiButton, UiCard, UiHint, UiLink, UiStateBox } from '../../shared/ui';
+import { UiSpeakButton } from '../../shared/ui/speak-button/ui-speak-button';
 import { PracticeExerciseSetSidebar } from './components/practice-exercise-set-sidebar';
 import { PracticeFeedbackBanner } from './components/practice-feedback-banner';
 import { PracticeDictationRenderer } from './renderers/practice-dictation-renderer';

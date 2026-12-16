@@ -4,19 +4,11 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../../../core/api/api-config';
-import { API_ROUTES } from '../../../core/constants/app.constants';
+import { API_ROUTES } from '../../../core/constants/api-routes';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { MfaApiService, MfaEnrollSetupDto, MfaStatusDto } from '../../../core/auth/mfa-api.service';
 import { ExternalLoginsApiService, ExternalLoginDto } from '../../../core/auth/external-logins-api.service';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiField,
-  UiIcon,
-  UiInput,
-  UiStateBox,
-} from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiField, UiIcon, UiInput, UiStateBox } from '../../../shared/ui';
 
 export interface UserSessionItem {
   readonly sessionId: string;

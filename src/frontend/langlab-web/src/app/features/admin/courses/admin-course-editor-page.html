@@ -59,13 +59,19 @@
 
   @if (activeTab() === 'blocks') {
     @if (course() && blockEditorLesson(); as target) {
-      <ll-lesson-block-editor
-        [lessonId]="target.id"
-        [targetLanguage]="course()!.targetLanguage"
-        [levelCode]="course()!.levelCode"
-        [moduleTitle]="target.moduleTitle"
-        (saved)="onBlockEditorSaved()"
-      />
+      @defer (on immediate) {
+        <ll-lesson-block-editor
+          [lessonId]="target.id"
+          [targetLanguage]="course()!.targetLanguage"
+          [levelCode]="course()!.levelCode"
+          [moduleTitle]="target.moduleTitle"
+          (saved)="onBlockEditorSaved()"
+        />
+      } @placeholder {
+        <div class="min-h-24" aria-busy="true"></div>
+      } @error {
+        <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+      }
     } @else {
       <ll-card>
         <div class="py-10 text-center space-y-3 text-sm text-[var(--color-text-secondary)]">
@@ -300,8 +306,14 @@
                 </div>
 
                 @if (aiModuleId() === mod.id && course(); as currentCourse) {
-                  <ll-module-lesson-generator [course]="currentCourse" [module]="mod"
-                    (closed)="aiModuleId.set(null)" (saved)="aiModuleId.set(null); courseResource.reload()" />
+                  @defer (on immediate) {
+                    <ll-module-lesson-generator [course]="currentCourse" [module]="mod"
+                      (closed)="aiModuleId.set(null)" (saved)="aiModuleId.set(null); courseResource.reload()" />
+                  } @placeholder {
+                    <div class="min-h-24" aria-busy="true"></div>
+                  } @error {
+                    <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+                  }
                 }
 
                 @if (mod.lessons.length > 0) {

@@ -1,3 +1,4 @@
+import { ExtractSourceResponseDto, BlueprintLessonDto, BlueprintModuleDto, CourseBlueprintResponseDto, CourseStudioApiService } from './course-studio-api.service';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
@@ -6,8 +7,8 @@ import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
+import { parseHandbookJson } from '../../../shared/ui/lesson-handbook/handbook.models';
 import {
-  parseHandbookJson,
   UiAlert,
   UiBadge,
   UiButton,
@@ -16,19 +17,12 @@ import {
   UiIcon,
   UiIconName,
   UiInput,
-  UiLessonHandbook,
   UiPageHeader,
   UiSelect,
   UiSelectOption,
   UiTextarea,
 } from '../../../shared/ui';
-import {
-  AdminCmsApiService,
-  BlueprintLessonDto,
-  BlueprintModuleDto,
-  CourseBlueprintResponseDto,
-  ExtractSourceResponseDto,
-} from '../admin-cms-api.service';
+import { UiLessonHandbook } from '../../../shared/ui/lesson-handbook/ui-lesson-handbook';
 import { LessonBlockEditorComponent } from './lesson-block-editor/lesson-block-editor';
 
 interface AudienceCardOption {
@@ -381,27 +375,39 @@ interface AudienceCardOption {
               } @else if (lessonPaneMode() === 'preview') {
                 @if (activeHandbook(); as hb) {
                   <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4">
-                    <ll-lesson-handbook
-                      [handbook]="hb"
-                      [title]="les.title"
-                      [summary]="les.summary"
-                      [moduleTitle]="activeModule()?.title || ''"
-                      [targetLanguage]="blueprint()!.targetLanguage"
-                      [lessonId]="'preview-' + selectedModuleIdx() + '-' + selectedLessonIdx()"
-                    />
+                    @defer (on immediate) {
+                      <ll-lesson-handbook
+                        [handbook]="hb"
+                        [title]="les.title"
+                        [summary]="les.summary"
+                        [moduleTitle]="activeModule()?.title || ''"
+                        [targetLanguage]="blueprint()!.targetLanguage"
+                        [lessonId]="'preview-' + selectedModuleIdx() + '-' + selectedLessonIdx()"
+                      />
+                    } @placeholder {
+                      <div class="min-h-24" aria-busy="true"></div>
+                    } @error {
+                      <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+                    }
                   </div>
                 }
               } @else {
-                <ll-lesson-block-editor
-                  [embeddedMode]="true"
-                  [externalTitle]="les.title"
-                  [externalSummary]="les.summary"
-                  [externalContentJson]="les.contentJson"
-                  [targetLanguage]="blueprint()!.targetLanguage"
-                  [levelCode]="blueprint()!.levelCode"
-                  [moduleTitle]="activeModule()?.title || ''"
-                  (contentJsonChange)="updateActiveLessonField('contentJson', $event)"
-                />
+                @defer (on immediate) {
+                  <ll-lesson-block-editor
+                    [embeddedMode]="true"
+                    [externalTitle]="les.title"
+                    [externalSummary]="les.summary"
+                    [externalContentJson]="les.contentJson"
+                    [targetLanguage]="blueprint()!.targetLanguage"
+                    [levelCode]="blueprint()!.levelCode"
+                    [moduleTitle]="activeModule()?.title || ''"
+                    (contentJsonChange)="updateActiveLessonField('contentJson', $event)"
+                  />
+                } @placeholder {
+                  <div class="min-h-24" aria-busy="true"></div>
+                } @error {
+                  <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+                }
               }
             }
           </div>
@@ -411,7 +417,7 @@ interface AudienceCardOption {
   `,
 })
 export class AdminAiCourseStudioPage {
-  private readonly cmsApi = inject(AdminCmsApiService);
+  private readonly courseStudioApi = inject(CourseStudioApiService);
   private readonly languageStore = inject(LanguageRegistryStore);
   private readonly i18n = inject(I18nStore);
   private readonly router = inject(Router);
@@ -509,7 +515,7 @@ export class AdminAiCourseStudioPage {
     this.extracting.set(true);
     this.feedback.set(null);
     try {
-      const res = await firstValueFrom(this.cmsApi.extractStudioSource(file));
+      const res = await firstValueFrom(this.courseStudioApi.extractStudioSource(file));
       this.extractedInfo.set(res);
       this.sourceText.set(res.extractedText);
       if (!this.sourceTitle().trim()) {
@@ -529,7 +535,7 @@ export class AdminAiCourseStudioPage {
     this.feedback.set(null);
     try {
       const res = await firstValueFrom(
-        this.cmsApi.generateCourseBlueprint({
+        this.courseStudioApi.generateCourseBlueprint({
           sourceTitle: this.sourceTitle().trim(),
           sourceText: this.sourceText().trim(),
           targetLanguage: this.targetLanguage(),
@@ -564,7 +570,7 @@ export class AdminAiCourseStudioPage {
       for (const [mi, module] of plan.modules.entries()) {
         for (const [li, lesson] of module.lessons.entries()) {
           if (lesson.contentJson || this.destroyRef.destroyed) continue;
-          const result = await firstValueFrom(this.cmsApi.generateLessonBlocks({
+          const result = await firstValueFrom(this.courseStudioApi.generateLessonBlocks({
             topicOrTitle: lesson.title,
             sourceText: this.sourceText(),
             moduleTitle: module.title,
@@ -634,7 +640,7 @@ export class AdminAiCourseStudioPage {
     this.feedback.set(null);
     try {
       const committed = await firstValueFrom(
-        this.cmsApi.commitCourseBlueprint({
+        this.courseStudioApi.commitCourseBlueprint({
           title: bp.title,
           slug: bp.slug,
           summary: bp.summary,

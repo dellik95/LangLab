@@ -70,6 +70,15 @@ describe('App Shell Routing & Guards (#58, #68)', () => {
     const menu = TestBed.inject(WordContextMenuService);
     menu.open({ word: 'perro', targetLanguage: 'es', contextSentence: 'perro', lessonId: null, x: 10, y: 10 });
     fixture.detectChanges();
+    await expect.poll(() => {
+      fixture.detectChanges();
+      return !!fixture.nativeElement.querySelector('[role="menu"] a');
+    }).toBe(true);
+    const lookup = TestBed.inject(HttpTestingController).expectOne('/api/lexemes/lookup');
+    expect(lookup.request.body).toMatchObject({ language: 'es', term: 'perro', locale: 'uk' });
+    lookup.flush({ term: 'perro', lemma: 'perro', translation: 'собака', source: 'Course' });
+    await fixture.whenStable();
+    fixture.detectChanges();
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('[role="menu"] a');
     expect(link.getAttribute('href')).toBe('/app/ai/translator?text=perro&from=es&to=uk');
     link.click();

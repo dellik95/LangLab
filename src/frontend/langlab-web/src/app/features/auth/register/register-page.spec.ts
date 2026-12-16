@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LEGAL_DOCUMENT_VERSIONS } from '../../../core/auth/auth-api.service';
-import { API_ROUTES } from '../../../core/constants/app.constants';
+import { SESSION_API_ROUTES } from '../../../core/constants/app.constants';
 import { RegisterPage } from './register-page';
 
 describe('RegisterPage (#63, #109)', () => {
@@ -46,14 +46,14 @@ describe('RegisterPage (#63, #109)', () => {
     // Consent not checked -> blocked
     el.querySelector('form')!.dispatchEvent(new Event('submit'));
     fixture.detectChanges();
-    httpTesting.expectNone(API_ROUTES.authRegister);
+    httpTesting.expectNone(SESSION_API_ROUTES.authRegister);
 
     // Mismatched password with consent checked -> blocked
     toggleCheckbox(el, '#reg-consent');
     setInput(el, '#reg-confirm-password', 'DifferentPass123');
     el.querySelector('form')!.dispatchEvent(new Event('submit'));
     fixture.detectChanges();
-    httpTesting.expectNone(API_ROUTES.authRegister);
+    httpTesting.expectNone(SESSION_API_ROUTES.authRegister);
 
     httpTesting.verify();
   });
@@ -75,7 +75,7 @@ describe('RegisterPage (#63, #109)', () => {
     formEl.dispatchEvent(new Event('submit'));
     formEl.dispatchEvent(new Event('submit'));
 
-    const req = httpTesting.expectOne(API_ROUTES.authRegister);
+    const req = httpTesting.expectOne(SESSION_API_ROUTES.authRegister);
     expect(req.request.body.confirmPassword).toBeUndefined();
     expect(req.request.body.acceptedPrivacyVersion).toBe(LEGAL_DOCUMENT_VERSIONS.privacy);
     expect(req.request.body.acceptedTermsVersion).toBe(LEGAL_DOCUMENT_VERSIONS.terms);

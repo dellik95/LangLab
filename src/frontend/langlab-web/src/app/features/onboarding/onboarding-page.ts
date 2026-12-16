@@ -15,15 +15,8 @@ import {
 } from '../../core/profile/profile-api.service';
 import { SessionProfile } from '../../core/session/session-profile';
 import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
-import {
-  TargetLanguageSelector,
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiField,
-  UiSelectionCard,
-  UiStateBox,
-} from '../../shared/ui';
+import { TargetLanguageSelector } from '../../shared/ui/shell';
+import { UiAlert, UiBadge, UiButton, UiField, UiSelectionCard, UiStateBox } from '../../shared/ui';
 
 const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
   NotStarted: 1,

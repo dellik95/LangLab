@@ -4,16 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../core/practice/practice-api.service';
 import { ExerciseSessionDto, ExerciseSessionItemDto } from '../../core/practice/practice.models';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiIcon,
-  UiLink,
-  UiProgressRing,
-  UiStateBox,
-} from '../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiLink, UiProgressRing, UiStateBox } from '../../shared/ui';
 
 @Component({
   selector: 'll-practice-results-page',

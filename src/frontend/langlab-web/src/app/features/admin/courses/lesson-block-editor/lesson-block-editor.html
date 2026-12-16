@@ -1083,14 +1083,20 @@
         <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 flex flex-1 min-w-0 justify-center items-start">
           @if (parsedHandbook(); as hb) {
             <div [class]="previewDevice() === 'mobile' ? 'w-full max-w-[390px] rounded-3xl border-4 border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2 shadow-md' : 'w-full'">
-              <ll-lesson-handbook
-                [handbook]="hb"
-                [title]="title() || ('studio.untitledLesson' | t)"
-                [summary]="summary()"
-                [moduleTitle]="moduleTitle()"
-                [targetLanguage]="targetLanguage()"
-                [lessonId]="lessonId()"
-              />
+              @defer (on immediate) {
+                <ll-lesson-handbook
+                  [handbook]="hb"
+                  [title]="title() || ('studio.untitledLesson' | t)"
+                  [summary]="summary()"
+                  [moduleTitle]="moduleTitle()"
+                  [targetLanguage]="targetLanguage()"
+                  [lessonId]="lessonId()"
+                />
+              } @placeholder {
+                <div class="min-h-24" aria-busy="true"></div>
+              } @error {
+                <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+              }
             </div>
           } @else {
             <div class="py-16 text-center space-y-2 text-sm text-[var(--color-text-secondary)]">

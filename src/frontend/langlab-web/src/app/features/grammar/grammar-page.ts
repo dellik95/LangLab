@@ -6,17 +6,9 @@ import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { GrammarApiService, GrammarTopicSummaryDto } from '../../core/learning/grammar-api.service';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiIcon,
-  UiInteractiveText,
-  UiSelect,
-  UiSelectOption,
-  UiSpeakButton,
-  UiStateBox,
-} from '../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiIcon, UiSelect, UiSelectOption, UiStateBox } from '../../shared/ui';
+import { UiInteractiveText } from '../../shared/ui/word-popover/ui-interactive-text';
+import { UiSpeakButton } from '../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-grammar-page',

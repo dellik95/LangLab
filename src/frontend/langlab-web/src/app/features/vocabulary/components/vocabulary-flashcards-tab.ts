@@ -15,15 +15,8 @@ import {
   DueReviewsQueueDto,
   SrsRatingValue,
 } from '../../../core/vocabulary/vocabulary.models';
-import {
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiIcon,
-  UiProgressBar,
-  UiSpeakButton,
-  UiStateBox,
-} from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon, UiProgressBar, UiStateBox } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 type CardDisplayMode = 'classic' | 'cloze';
 const DRAG_THRESHOLD_PX = 5;
@@ -31,6 +24,7 @@ const MIN_SESSION_SECONDS = 15;
 const MILLISECONDS_PER_SECOND = 1000;
 
 @Component({
+  styleUrl: '../../../shared/ui/flashcard-deck/flip.css',
   selector: 'll-vocabulary-flashcards-tab',
   host: {
     class: 'block',

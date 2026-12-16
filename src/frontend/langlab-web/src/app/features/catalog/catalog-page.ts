@@ -1,3 +1,4 @@
+import { PublishedCoursesApiService } from '../../core/content/published-courses-api.service';
 import { LanguageRegistryStore } from '../../core/languages/language-registry.store';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, linkedSignal, resource, signal, untracked } from '@angular/core';
@@ -13,19 +14,9 @@ import { CourseProgressItemDto } from '../../core/progress/progress.models';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
 import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
-import {
-  CourseCardData,
-  PillOption,
-  TargetLanguageSelector,
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCourseCard,
-  UiIcon,
-  UiPillFilter,
-  UiStateBox,
-} from '../../shared/ui';
-import { CatalogApiService } from './catalog-api.service';
+import { CourseCardData, UiCourseCard } from '../../shared/ui/course-card/ui-course-card';
+import { PillOption, UiAlert, UiBadge, UiButton, UiIcon, UiPillFilter, UiStateBox } from '../../shared/ui';
+import { TargetLanguageSelector } from '../../shared/ui/shell';
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -48,7 +39,7 @@ const SEARCH_DEBOUNCE_MS = 300;
 })
 export class CatalogPage {
   protected readonly languageStore = inject(LanguageRegistryStore);
-  private readonly api = inject(CatalogApiService);
+  private readonly api = inject(PublishedCoursesApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nStore);
