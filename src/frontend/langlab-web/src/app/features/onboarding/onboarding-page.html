@@ -105,10 +105,10 @@
           @case (1) {
             <h2 class="text-lg font-bold">{{ 'onboarding.goalsTitle' | t }}</h2>
             <div class="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3">
-              @for (goal of goalOptions; track goal.id; let idx = $index) {
+              @for (goal of goalOptions(); track goal.id) {
                 <ll-selection-card
-                  [icon]="['✈️', '💼', '🎓', '🏡', '🎭'][idx] || '✨'"
-                  [label]="goal.labelKey | t"
+                  [icon]="goal.icon"
+                  [label]="goal.label"
                   [selected]="selectedGoals().includes(goal.id)"
                   (toggled)="toggleGoal(goal.id)"
                 />
@@ -320,11 +320,11 @@
                 }
 
                 <div class="grid gap-3.5 sm:grid-cols-3">
-                  @for (level of cefrLevels; track level; let idx = $index) {
+                  @for (level of cefrLevels(); track level; let idx = $index) {
                     <ll-selection-card
-                      [icon]="['🌱', '🌿', '🌳', '🔥', '⭐', '👑'][idx]"
+                      [icon]="['🌱', '🌿', '🌳', '🔥', '⭐', '👑'][idx] ?? '⭐'"
                       [label]="level"
-                      [description]="('landing.level' + level) | t"
+                      [description]="levelDescription(level)"
                       [selected]="selectedLevel() === level"
                       (toggled)="selectedLevel.set(level)"
                     />
@@ -337,10 +337,10 @@
           @case (3) {
             <h2 class="text-lg font-bold">{{ 'onboarding.interestsTitle' | t }}</h2>
             <div class="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3">
-              @for (interest of interestOptions; track interest.id; let idx = $index) {
+              @for (interest of interestOptions(); track interest.id) {
                 <ll-selection-card
-                  [icon]="['🥘', '🎬', '💻', '🗺️', '☕', '📊'][idx] || '✨'"
-                  [label]="interest.labelKey | t"
+                  [icon]="interest.icon"
+                  [label]="interest.label"
                   [selected]="selectedInterests().includes(interest.id)"
                   (toggled)="toggleInterest(interest.id)"
                 />
@@ -354,7 +354,7 @@
             <div class="space-y-3">
               <p class="text-sm font-medium">{{ 'onboarding.dailyMinutesLabel' | t }}</p>
               <div class="grid gap-2.5 grid-cols-2 sm:grid-cols-5">
-                @for (mins of allowedDailyMinutes; track mins) {
+                @for (mins of allowedDailyMinutes(); track mins) {
                   <ll-selection-card
                     icon="⏱️"
                     [label]="mins + ' ' + ('onboarding.minutesSuffix' | t)"

@@ -132,7 +132,7 @@
                   {{ 'ai.tutorLevelLabel' | t }}
                 </span>
                 <div class="grid grid-cols-4 gap-1.5">
-                  @for (lvl of levels; track lvl) {
+                  @for (lvl of levels(); track lvl) {
                     <button
                       type="button"
                       (click)="onSelectLevel(lvl)"
@@ -153,7 +153,7 @@
                   {{ 'ai.tutorModeLabel' | t }}
                 </span>
                 <div class="grid grid-cols-2 gap-1.5">
-                  @for (mode of modes; track mode) {
+                  @for (mode of modes(); track mode) {
                     <button
                       type="button"
                       (click)="onSelectMode(mode)"
@@ -206,14 +206,14 @@
             </span>
 
             <div class="max-w-xl rounded-2xl rounded-tl-md bg-[var(--color-surface-subtle)] px-5 py-4 space-y-3">
-              <p lang="es" class="text-sm sm:text-[15px] font-semibold text-[var(--color-text-primary)] leading-relaxed">
+              <p [attr.lang]="language()" class="text-sm sm:text-[15px] font-semibold text-[var(--color-text-primary)] leading-relaxed">
                 @if (learnerFirstName()) {
                   ¡Hola, {{ learnerFirstName() }}! Soy tu profesor de LangLab 👋
                 } @else {
                   ¡Hola! Soy tu profesor de LangLab 👋
                 }
               </p>
-              <p lang="es" class="text-sm text-[var(--color-text-primary)]">
+              <p [attr.lang]="language()" class="text-sm text-[var(--color-text-primary)]">
                 ¿En qué puedo ayudarte hoy?
               </p>
 
@@ -289,10 +289,10 @@
 
                 <div class="flex-1 min-w-0 rounded-2xl rounded-tl-md bg-[var(--color-surface-subtle)] px-5 py-4 space-y-3">
                   <div class="flex items-start justify-between gap-3">
-                    <p lang="es" class="text-sm sm:text-[15px] text-[var(--color-text-primary)] whitespace-pre-wrap leading-relaxed">
+                    <p [attr.lang]="language()" class="text-sm sm:text-[15px] text-[var(--color-text-primary)] whitespace-pre-wrap leading-relaxed">
                       {{ msg.content }}
                     </p>
-                    <ll-speak-button [text]="msg.content" language="es" />
+                    <ll-speak-button [text]="msg.content" [lang]="language()" />
                   </div>
 
                   @if (msg.explanation) {
@@ -309,9 +309,9 @@
                       @for (c of msg.corrections; track c.original + c.corrected) {
                         <div class="text-xs space-y-0.5">
                           <p>
-                            <span lang="es" class="line-through text-[var(--color-danger)]">{{ c.original }}</span>
+                            <span [attr.lang]="language()" class="line-through text-[var(--color-danger)]">{{ c.original }}</span>
                             <span class="mx-1.5">→</span>
-                            <span lang="es" class="font-bold text-[var(--color-success)]">{{ c.corrected }}</span>
+                            <span [attr.lang]="language()" class="font-bold text-[var(--color-success)]">{{ c.corrected }}</span>
                           </p>
                           <p class="text-[var(--color-text-secondary)]">{{ c.reason }}</p>
                         </div>
@@ -334,7 +334,7 @@
                     <div class="flex flex-wrap gap-2 pt-1">
                       @for (item of msg.usefulVocabulary; track item.term) {
                         <div class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-2.5 py-1.5 text-xs">
-                          <span lang="es" class="font-bold text-[var(--color-text-primary)]">{{ item.term }}</span>
+                          <span [attr.lang]="language()" class="font-bold text-[var(--color-text-primary)]">{{ item.term }}</span>
                           <span class="text-[var(--color-text-secondary)]">— {{ item.translation }}</span>
                           <button
                             type="button"
@@ -394,7 +394,7 @@
           @for (suggestion of followUpPrompts(); track suggestion) {
             <button
               type="button"
-              lang="es"
+              [attr.lang]="language()"
               (click)="draftText.set(suggestion)"
               class="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1 text-xs text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
             >
@@ -408,7 +408,7 @@
       <div class="border-t border-[var(--color-border)]/70 px-5 py-4 space-y-2.5">
         @if (showDiacritics()) {
           <div class="flex flex-wrap items-center gap-1.5 pl-12" role="toolbar" [attr.aria-label]="'ai.spanishCharsLabel' | t">
-            @for (ch of spanishChars; track ch) {
+            @for (ch of specialChars(); track ch) {
               <button
                 type="button"
                 (click)="appendSpecialChar(ch)"

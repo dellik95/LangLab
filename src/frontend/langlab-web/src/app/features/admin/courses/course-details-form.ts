@@ -1,25 +1,13 @@
 import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
-import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
-import { UiAlert, UiButton, UiField, UiInput, UiSelect, UiSelectOption, UiTextarea } from '../../../shared/ui';
+import { UiAlert, UiButton, UiField, UiInput, UiSelect, UiTextarea } from '../../../shared/ui';
 import { AdminCmsApiService } from '../admin-cms-api.service';
 import { AdminCourseDetailDto, AdminCoursesApiService } from './admin-courses-api.service';
 
-const DEFAULT_LEVEL_SCALE = 'CEFR';
-const COURSE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
-
-const PROGRAM_PRESETS = [
-  'Повна базова програма',
-  'Життя та подорожі',
-  'Кар’єра та вільне спілкування',
-  'Розмовний інтенсив',
-  'Іспанська для бізнесу',
-  'Експрес-курс',
-] as const;
 
 interface CourseFormModel {
   slug: string;
@@ -45,33 +33,33 @@ export class CourseDetailsForm {
   private readonly mediaApi = inject(AdminCmsApiService);
   private readonly i18n = inject(I18nStore);
   private readonly languageStore = inject(LanguageRegistryStore);
-  protected readonly programPresets = PROGRAM_PRESETS;
+  protected readonly programPresets = this.languageStore.programs;
   protected readonly saving = signal(false);
   protected readonly uploadingCover = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
-  protected readonly formModel = linkedSignal<CourseFormModel>(() => {
-    const course = this.editingCourse();
-    return { slug: course?.slug ?? '', targetLanguage: course?.targetLanguage ?? DEFAULT_LOCALES.defaultTarget,
-      instructionLocale: course?.instructionLocale ?? this.i18n.locale(), levelCode: course?.levelCode ?? 'A1',
-      program: course?.program ?? '', coverUrl: course?.coverUrl ?? '', title: course?.title ?? '', summary: course?.summary ?? '' };
+  protected readonly formModel = linkedSignal<AdminCourseDetailDto | null, CourseFormModel>({
+    source: this.editingCourse,
+    computation: (course, previous) => {
+      const draft = previous?.source === course ? previous.value : undefined;
+      const values = draft ?? course;
+      return {
+        slug: values?.slug ?? '',
+        targetLanguage: values?.targetLanguage || this.languageStore.defaultLanguage()?.code || '',
+        instructionLocale: values?.instructionLocale || this.i18n.locale(),
+        levelCode: values?.levelCode || this.languageStore.levels()[0] || '',
+        program: values?.program ?? '',
+        coverUrl: values?.coverUrl ?? '',
+        title: values?.title ?? '',
+        summary: values?.summary ?? '',
+      };
+    },
   });
-  protected readonly languageSelectOptions = computed<readonly UiSelectOption[]>(() => {
-    const langs = this.languageStore.languages();
-    if (langs.length === 0) {
-      return [{ value: 'es', label: 'Español (es)' }];
-    }
-    return langs.map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` }));
-  });
+  protected readonly languageSelectOptions = this.languageStore.languageOptions;
+  protected readonly levelSelectOptions = this.languageStore.levelOptions;
 
-  protected readonly levelSelectOptions: readonly UiSelectOption[] = COURSE_LEVELS.map((level) => ({
-    value: level,
-    label: level,
-  }));
-
-  protected readonly instructionLocaleOptions: readonly UiSelectOption[] = [
-    { value: 'uk', label: 'Українська (uk)' },
-    { value: 'en', label: 'English (en)' },
-  ];
+  protected readonly instructionLocaleOptions = computed(() => this.languageStore.instructionLocales().map(value => ({
+    value, label: new Intl.DisplayNames([this.i18n.locale()], { type: 'language' }).of(value) ?? value,
+  })));
 
   protected updateField<K extends keyof CourseFormModel>(field: K, value: CourseFormModel[K]): void {
     this.formModel.update((prev) => ({ ...prev, [field]: value }));
@@ -125,7 +113,7 @@ export class CourseDetailsForm {
           this.api.updateCourse(editing.id, {
             title: value.title.trim(),
             summary: value.summary.trim(),
-            levelScale: editing.levelScale || DEFAULT_LEVEL_SCALE,
+            levelScale: editing.levelScale || this.languageStore.data()?.levelScale || '',
             levelCode: value.levelCode,
             program: value.program.trim() || null,
             instructionLocale: value.instructionLocale,
@@ -140,7 +128,7 @@ export class CourseDetailsForm {
             coverUrl: value.coverUrl.trim() || null,
             targetLanguage: value.targetLanguage,
             instructionLocale: value.instructionLocale,
-            levelScale: DEFAULT_LEVEL_SCALE,
+            levelScale: this.languageStore.languages().find(l => l.code === value.targetLanguage)?.levelScale ?? this.languageStore.data()?.levelScale ?? '',
             levelCode: value.levelCode,
             program: value.program.trim() || null,
             title: value.title.trim(),

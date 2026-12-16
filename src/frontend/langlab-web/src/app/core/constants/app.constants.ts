@@ -33,6 +33,7 @@ export const API_ROUTES = {
   healthLive: '/health/live',
   healthReady: '/health/ready',
   languages: '/api/languages',
+  learningOptions: '/api/languages/options',
   authRegister: '/api/auth/register',
   authLogin: '/api/auth/login',
   authRefresh: '/api/auth/refresh',

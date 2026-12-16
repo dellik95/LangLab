@@ -1,13 +1,13 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { SessionStore } from '../../../core/session/session.store';
+import { LanguageRegistryStore, optionSelection } from '../../../core/languages/language-registry.store';
+import { Component, computed, inject, linkedSignal, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AiApiService } from '../../../core/ai/ai-api.service';
 import {
   AiQuotaSummaryDto,
-  CefrLevel,
   ExerciseSetDetailDto,
   ExerciseSetSummaryDto,
-  GeneratorExerciseType,
 } from '../../../core/ai/ai.models';
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -37,25 +37,30 @@ import { AiToolsNav } from '../components/ai-tools-nav';
   templateUrl: './ai-exercise-generator-page.html',
 })
 export class AiExerciseGeneratorPage implements OnInit {
+  private readonly languageStore = inject(LanguageRegistryStore);
+  private readonly sessionStore = inject(SessionStore);
   private readonly aiApi = inject(AiApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly language = computed(() =>
+    this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
+  );
   private readonly router = inject(Router);
 
-  protected readonly levels: readonly CefrLevel[] = ['A1', 'A2', 'B1', 'B2'];
-  protected readonly exerciseTypes: readonly GeneratorExerciseType[] = [
-    'Mixed',
-    'MultipleChoice',
-    'FillInBlank',
-    'TrueFalse',
-    'Translation',
-    'WordOrder',
-  ];
-  protected readonly counts: readonly number[] = [3, 5, 8, 10];
+  protected readonly levels = this.languageStore.levels;
+  protected readonly exerciseTypes = this.languageStore.exerciseTypes;
+  protected readonly counts = this.languageStore.exerciseCounts;
 
   protected readonly topic = signal('');
-  protected readonly selectedLevel = signal<CefrLevel>('A2');
-  protected readonly selectedType = signal<GeneratorExerciseType>('Mixed');
-  protected readonly selectedCount = signal<number>(5);
+  protected readonly selectedLevel = this.languageStore.levelSelection(true);
+  protected readonly selectedType = optionSelection(this.exerciseTypes);
+  protected readonly selectedCount = linkedSignal({
+    source: this.languageStore.data,
+    computation: (options, previous): number => {
+      const current = previous?.value;
+      return typeof current === 'number' && options && current >= options.exerciseMinCount && current <= options.exerciseMaxCount
+        ? current : options?.defaultExerciseCount ?? 0;
+    },
+  });
 
   protected readonly generating = signal(false);
   protected readonly startingSession = signal(false);
@@ -109,7 +114,7 @@ export class AiExerciseGeneratorPage implements OnInit {
       const result = await firstValueFrom(
         this.aiApi.generateExerciseSet({
           topic: trimmedTopic,
-          targetLanguage: 'es',
+          targetLanguage: this.language(),
           instructionLocale: this.i18n.locale(),
           levelCode: this.selectedLevel(),
           exerciseType: this.selectedType(),

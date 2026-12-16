@@ -1,3 +1,4 @@
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -111,17 +112,16 @@ import {
             </ll-field>
 
             <ll-field [label]="'admin.scopeIdLabel' | t" fieldId="role-scope-id">
-              <ll-input
-                inputId="role-scope-id"
-                [disabled]="selectedScopeType() === 'Global'"
-                [(value)]="scopeIdInput"
-                placeholder="es / course-id"
-              />
+              @if (selectedScopeType() === 'Language') {
+                <ll-select inputId="role-scope-id" [options]="registry.languageOptions()" [(value)]="scopeLanguage" />
+              } @else {
+                <ll-input inputId="role-scope-id" [disabled]="selectedScopeType() === 'Global'" [(value)]="scopeIdInput" />
+              }
             </ll-field>
           </div>
 
           <div class="flex justify-end">
-            <ll-button type="submit" [loading]="saving()" [disabled]="!selectedUserId()">
+            <ll-button type="submit" [loading]="saving()" [disabled]="!selectedUserId() || scopeId() === ''">
               {{ 'admin.grantRoleBtn' | t }}
             </ll-button>
           </div>
@@ -218,7 +218,16 @@ export class AdminRolesPage implements OnInit {
   protected readonly selectedUserId = signal('');
   protected readonly selectedRoleCode = signal('Editor');
   protected readonly selectedScopeType = signal<'Global' | 'Language' | 'Course'>('Language');
-  protected readonly scopeIdInput = signal('es');
+  protected readonly registry = inject(LanguageRegistryStore);
+  protected readonly scopeLanguage = this.registry.languageSelection();
+  protected readonly scopeIdInput = signal('');
+  protected readonly scopeId = computed(() => {
+    switch (this.selectedScopeType()) {
+      case 'Global': return null;
+      case 'Language': return this.scopeLanguage();
+      case 'Course': return this.scopeIdInput().trim();
+    }
+  });
   protected readonly error = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
@@ -293,7 +302,7 @@ export class AdminRolesPage implements OnInit {
         this.api.grantScopedRole(this.selectedUserId(), {
           roleCode: this.selectedRoleCode(),
           scopeType: this.selectedScopeType(),
-          scopeId: this.selectedScopeType() === 'Global' ? null : this.scopeIdInput().trim(),
+          scopeId: this.scopeId(),
         }),
       );
       this.notice.set('admin.scopedRoleGrantedNotice');

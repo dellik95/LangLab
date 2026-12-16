@@ -79,9 +79,9 @@ export class LessonBlockEditorComponent {
   protected readonly session = inject(SessionStore);
 
   readonly lessonId = input<string>('preview-lesson');
-  readonly targetLanguage = input<string>('es');
+  readonly targetLanguage = input.required<string>();
   readonly moduleTitle = input<string>('');
-  readonly levelCode = input<string>('A1');
+  readonly levelCode = input.required<string>();
   readonly embeddedMode = input<boolean>(false);
   readonly externalContentJson = input<string | null>(null);
   readonly externalTitle = input<string>('');

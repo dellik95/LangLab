@@ -1,3 +1,4 @@
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { CourseDetailsForm } from './course-details-form';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
@@ -29,7 +30,6 @@ import {
 } from './admin-courses-api.service';
 
 const DEFAULT_PAGE_SIZE = 20;
-const COURSE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
 @Component({
   selector: 'll-admin-courses-page',
@@ -54,6 +54,7 @@ const COURSE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
   templateUrl: './admin-courses-page.html',
 })
 export class AdminCoursesPage {
+  private readonly languageStore = inject(LanguageRegistryStore);
   private readonly api = inject(AdminCoursesApiService);
   private readonly i18n = inject(I18nStore);
 
@@ -80,7 +81,7 @@ export class AdminCoursesPage {
 
   protected readonly levelFilterOptions = computed<readonly PillOption[]>(() => [
     { value: '', label: this.i18n.translate('catalog.allLevels') },
-    ...COURSE_LEVELS.map((level) => ({ value: level, label: level })),
+    ...this.languageStore.levelOptions(),
   ]);
 
   protected readonly coursesResource = resource({

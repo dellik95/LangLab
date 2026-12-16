@@ -771,7 +771,7 @@
                   {{ 'lesson.specialCharsLabel' | t }}:
                 </span>
                 <div class="flex flex-wrap items-center gap-1" role="group" [attr.aria-label]="'lesson.specialCharsLabel' | t">
-                  @for (ch of specialChars; track ch) {
+                  @for (ch of specialChars(); track ch) {
                     <button
                       type="button"
                       (click)="insertCharIntoActiveGap(ch)"
@@ -850,7 +850,7 @@
                   {{ 'lesson.specialCharsLabel' | t }}:
                 </span>
                 <div class="flex flex-wrap items-center gap-1" role="group" [attr.aria-label]="'lesson.specialCharsLabel' | t">
-                  @for (ch of specialChars; track ch) {
+                  @for (ch of specialChars(); track ch) {
                     <button
                       type="button"
                       (click)="insertCharIntoActiveTranslation(ch)"

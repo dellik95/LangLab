@@ -7,7 +7,7 @@
     </svg>
 
     <div headerActions class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1 gap-1" role="group" [attr.aria-label]="'admin.courseLevel' | t">
-      @for (lvl of [null, 'A1', 'A2', 'B1']; track lvl ?? 'all') {
+      @for (lvl of levelFilters(); track lvl ?? 'all') {
         <button
           type="button"
           (click)="selectedLevel.set(lvl)"

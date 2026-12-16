@@ -1,3 +1,5 @@
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
@@ -28,7 +30,10 @@ export class TranslationManagement implements OnInit {
   protected draft = '';
   protected provider = '';
   protected filters = { q: '', source: '', target: '', provider: '', type: '', contentType: '', sort: '', from: '', until: '' };
-  protected standard = { text: '', translation: '', sourceLanguage: 'es', targetLanguage: 'uk', instructionLocale: 'uk', levelCode: 'A1' };
+  protected readonly registry = inject(LanguageRegistryStore);
+  private readonly locale = inject(I18nStore).locale;
+  protected readonly standardLevel = this.registry.levelSelection();
+  protected standard = { text: '', translation: '', sourceLanguage: '', targetLanguage: this.locale(), instructionLocale: this.locale() };
   protected readonly numberFields = [
     ['priority', 'Пріоритет'], ['timeoutSeconds', 'Тайм-аут, с'], ['retryCount', 'Повторні спроби'],
     ['requestsPerMinute', 'Запити за хвилину'], ['monthlyCharacterLimit', 'Символи за місяць'],
@@ -77,7 +82,12 @@ export class TranslationManagement implements OnInit {
   }
   protected save(p: TranslationSettings) { return this.submit(this.api.saveTranslationProvider(p), 'Налаштування збережено'); }
   protected test(p: TranslationSettings) { return this.submit(this.api.testTranslationProvider(p.name), 'Тестовий переклад отримано'); }
-  protected add() { return this.submit(this.api.addStandardTranslation(this.standard), 'Навчальний переклад додано'); }
+  protected add() {
+    const sourceLanguage = this.standard.sourceLanguage || this.registry.defaultLanguage()?.code;
+    const levelCode = this.standardLevel();
+    if (!levelCode || !sourceLanguage) return;
+    return this.submit(this.api.addStandardTranslation({ ...this.standard, sourceLanguage, levelCode }), 'Навчальний переклад додано');
+  }
   protected change(row: StoredTranslation, action: string) {
     if (action === 'invalidate' && !confirm('Видалити цей переклад та історію змін?')) return;
     return this.submit(this.api.changeTranslation(row, action, this.draft, this.provider), 'Зміни збережено');

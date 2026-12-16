@@ -72,6 +72,7 @@
       <div class="flex flex-wrap items-center gap-3">
         <ll-target-language-selector
           [label]="'profile.activeLanguage' | t"
+          [allLabel]="'catalog.allLanguages' | t"
           [selected]="selectedLanguage()"
           (selectedChange)="onLanguageChange($event)"
         />
@@ -145,7 +146,11 @@
   }
 
   <!-- 3. Available Published Courses -->
-  @if (coursesResource.isLoading()) {
+  @if (languageStore.failed()) {
+    <ll-state-box kind="error" [title]="'common.errorGeneric' | t"
+                  [actionLabel]="'common.retry' | t" (action)="languageStore.reload()" />
+  }
+  @if (languageStore.loading() && !languageStore.data() || coursesResource.isLoading()) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else if (coursesResource.error()) {
     <ll-state-box
@@ -238,66 +243,5 @@
         {{ 'common.next' | t }}
       </ll-button>
     </nav>
-  }
-
-  <!-- 4. Upcoming Roadmap Courses (shown when browsing full catalog) -->
-  @if (!hasActiveFilters() && upcomingCourses().length > 0) {
-    <section class="space-y-4 pt-2">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-            <ll-icon name="map" [size]="18" class="text-[var(--color-primary-on-soft)]" />
-            <span>{{ 'catalog.upcomingTitle' | t }}</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
-            {{ 'catalog.upcomingSubtitle' | t }}
-          </p>
-        </div>
-        <ll-badge tone="warm">{{ 'placeholder.comingSoonBadge' | t }}</ll-badge>
-      </div>
-
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        @for (up of upcomingCourses(); track up.levelCode) {
-          <article class="overflow-hidden rounded-3xl ll-surface-card flex flex-col">
-            <div class="relative h-32 w-full overflow-hidden">
-              <img
-                [ngSrc]="up.coverUrl | themeImg"
-                width="320"
-                height="160"
-                [alt]="up.titleKey | t"
-                class="h-full w-full object-cover opacity-85"
-              />
-              <div class="absolute top-3 left-3">
-                <ll-badge [tone]="up.tone">{{ up.levelCode }}</ll-badge>
-              </div>
-              <div class="absolute top-3 right-3">
-                <ll-badge tone="warm">{{ 'placeholder.comingSoonBadge' | t }}</ll-badge>
-              </div>
-            </div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-1">
-                <h3 class="text-sm font-extrabold text-[var(--color-text-primary)]">
-                  {{ up.titleKey | t }}
-                </h3>
-                <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
-                  {{ up.descKey | t }}
-                </p>
-              </div>
-              <div class="flex items-center gap-2.5 pt-2 border-t border-[var(--color-border)] text-[11px] font-semibold text-[var(--color-text-secondary)]">
-                <span class="inline-flex items-center gap-1">
-                  <ll-icon name="book-open" [size]="12" class="text-[var(--color-sky)]" />
-                  <span>{{ 'catalog.lessonsCount' | t: { count: up.lessons } }}</span>
-                </span>
-                <span aria-hidden="true">·</span>
-                <span class="inline-flex items-center gap-1">
-                  <ll-icon name="clock" [size]="12" class="text-[var(--color-accent-warm-text)]" />
-                  <span>~{{ up.hours }} {{ 'catalog.hoursSuffix' | t }}</span>
-                </span>
-              </div>
-            </div>
-          </article>
-        }
-      </div>
-    </section>
   }
 </section>

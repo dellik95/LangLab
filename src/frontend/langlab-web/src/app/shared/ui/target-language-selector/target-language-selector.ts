@@ -16,8 +16,9 @@ import { LanguageRegistryStore } from '../../../core/languages/language-registry
           (change)="onChange($event)"
           class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]"
         >
+          @if (allLabel(); as all) { <option value="">{{ all }}</option> }
           @for (lang of options(); track lang.code) {
-            <option [value]="lang.code">{{ lang.displayName }}</option>
+            <option [value]="lang.code" [selected]="lang.code === selected()">{{ lang.displayName }}</option>
           }
         </select>
       </div>
@@ -30,13 +31,14 @@ export class TargetLanguageSelector {
 
   readonly selectId = input('target-language-select');
   readonly label = input('Target language');
-  readonly selected = model<string>('es');
+  readonly allLabel = input<string>();
+  readonly selected = model<string>('');
 
   protected readonly options = computed(() => {
     const locale = this.i18n.locale();
     return this.registry.languages().map((lang) => ({
       code: lang.code,
-      displayName: lang.displayNames[locale] ?? lang.nativeName,
+      displayName: lang.displayNames?.[locale] ?? lang.nativeName,
     }));
   });
 

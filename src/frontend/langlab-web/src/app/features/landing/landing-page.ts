@@ -1,5 +1,7 @@
+import { I18nStore } from '../../core/i18n/i18n.store';
+import { LanguageRegistryStore } from '../../core/languages/language-registry.store';
 import { NgOptimizedImage } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { computed, inject, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
@@ -7,29 +9,19 @@ import { TargetText, UiBadge, UiFeatureCard, UiIcon, UiLink } from '../../shared
 
 type ShowcaseTab = 'lesson' | 'catalog' | 'dashboard';
 
-interface CefrRoadmapItem {
-  readonly code: string;
-  readonly descriptionKey: string;
-}
-
-const CEFR_ROADMAP: readonly CefrRoadmapItem[] = [
-  { code: 'A1', descriptionKey: 'landing.levelA1' },
-  { code: 'A2', descriptionKey: 'landing.levelA2' },
-  { code: 'B1', descriptionKey: 'landing.levelB1' },
-  { code: 'B2', descriptionKey: 'landing.levelB2' },
-  { code: 'C1', descriptionKey: 'landing.levelC1' },
-  { code: 'C2', descriptionKey: 'landing.levelC2' },
-];
-
 @Component({
   selector: 'll-landing-page',
   imports: [NgOptimizedImage, RouterLink, TargetText, ThemeImagePipe, TranslatePipe, UiBadge, UiFeatureCard, UiIcon, UiLink],
   templateUrl: './landing-page.html',
 })
 export class LandingPage {
+  private readonly i18n = inject(I18nStore);
+  private readonly languageStore = inject(LanguageRegistryStore);
   protected readonly activeShowcase = signal<ShowcaseTab>('lesson');
-  protected readonly cefrRoadmap = CEFR_ROADMAP;
-  protected readonly spanishChars = ['ñ', 'á', 'é', 'í', 'ó', 'ú', 'ü', '¿', '¡'] as const;
+  protected readonly cefrRoadmap = computed(() => this.languageStore.levels().map(code => ({
+    code, description: this.i18n.levelDescription(code),
+  })));
+  protected readonly spanishChars = computed(() => this.languageStore.findByCode('es').specialChars);
 
   protected selectShowcase(tab: ShowcaseTab): void {
     this.activeShowcase.set(tab);

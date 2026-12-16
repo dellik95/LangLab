@@ -24,7 +24,7 @@
                       : 'w-full text-left rounded-xl hover:bg-[var(--color-surface-subtle)] px-2.5 py-2 cursor-pointer'
                   "
                 >
-                  <p lang="es" class="text-xs font-semibold text-[var(--color-text-primary)] truncate">
+                  <p [attr.lang]="language()" class="text-xs font-semibold text-[var(--color-text-primary)] truncate">
                     {{ item.expectedText }}
                   </p>
                   <div class="flex items-center justify-between text-[11px] text-[var(--color-text-secondary)] mt-0.5">
@@ -118,7 +118,7 @@
                       <ll-badge tone="primary">{{ prompt.levelCode }}</ll-badge>
                       <span class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ prompt.category }}</span>
                     </div>
-                    <p lang="es" class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)] leading-snug pt-1">
+                    <p [attr.lang]="language()" class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)] leading-snug pt-1">
                       {{ prompt.targetText }}
                     </p>
                     <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
@@ -126,7 +126,7 @@
                     </p>
                   </div>
 
-                  <ll-speak-button [text]="prompt.targetText" language="es" />
+                  <ll-speak-button [text]="prompt.targetText" [lang]="language()" />
                 </div>
 
                 <div class="flex items-start gap-2 rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)] px-3.5 py-2.5 text-xs text-[var(--color-text-secondary)]">
@@ -246,7 +246,7 @@
                       <input
                         id="speaking-text-fallback"
                         type="text"
-                        lang="es"
+                        [attr.lang]="language()"
                         [value]="textFallbackInput()"
                         (input)="onTextFallbackInput($event)"
                         [placeholder]="prompt.targetText"
@@ -295,7 +295,7 @@
               <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
                 {{ 'ai.speakingTranscriptLabel' | t }}
               </span>
-              <p lang="es" class="text-base font-bold text-[var(--color-text-primary)]">
+              <p [attr.lang]="language()" class="text-base font-bold text-[var(--color-text-primary)]">
                 {{ attempt.transcript }}
               </p>
               <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed pt-1">
@@ -311,7 +311,7 @@
                 <ul class="grid gap-3 md:grid-cols-2">
                   @for (fb of attempt.feedbackItems; track fb.segment + fb.comment) {
                     <li class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/50 p-4 space-y-1.5">
-                      <span lang="es" class="inline-block rounded-lg bg-[var(--color-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-primary-on-soft)]">
+                      <span [attr.lang]="language()" class="inline-block rounded-lg bg-[var(--color-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-primary-on-soft)]">
                         {{ fb.segment }}
                       </span>
                       <p class="text-xs sm:text-sm text-[var(--color-text-primary)]">{{ fb.comment }}</p>

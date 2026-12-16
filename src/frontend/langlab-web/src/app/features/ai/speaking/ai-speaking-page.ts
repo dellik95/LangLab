@@ -1,5 +1,8 @@
+import { rxResource } from '@angular/core/rxjs-interop';
+import { SessionStore } from '../../../core/session/session.store';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, OnDestroy, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AiApiService } from '../../../core/ai/ai-api.service';
@@ -43,11 +46,20 @@ type RecorderStatus = 'idle' | 'recording' | 'ready' | 'submitting';
   templateUrl: './ai-speaking-page.html',
 })
 export class AiSpeakingPage implements OnInit, OnDestroy {
+  private readonly sessionStore = inject(SessionStore);
+  private readonly languageStore = inject(LanguageRegistryStore);
   private readonly aiApi = inject(AiApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly language = computed(() =>
+    this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
+  );
 
-  protected readonly prompts = signal<readonly SpeakingPromptDto[]>([]);
-  protected readonly selectedPrompt = signal<SpeakingPromptDto | null>(null);
+  private readonly content = rxResource({
+    params: () => this.language() ? { language: this.language(), locale: this.i18n.locale() } : undefined,
+    stream: ({ params }) => this.aiApi.listSpeakingPrompts(params.language, params.locale),
+  });
+  protected readonly prompts = computed<readonly SpeakingPromptDto[]>(() => this.content.hasValue() ? this.content.value() : []);
+  protected readonly selectedPrompt = linkedSignal<SpeakingPromptDto | null>(() => this.prompts()[0] ?? null);
   protected readonly recentAttempts = signal<readonly SpeechAttemptSummaryDto[]>([]);
   protected readonly activeAttempt = signal<SpeechAttemptDto | null>(null);
   protected readonly quota = signal<AiQuotaSummaryDto | null>(null);
@@ -63,9 +75,12 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
   protected readonly draftAudioUrl = signal<string | null>(null);
   protected readonly draftMimeType = signal<string>('audio/webm');
 
-  protected readonly loading = signal(false);
+  private readonly historyLoading = signal(false);
+  protected readonly loading = computed(() => this.historyLoading() || this.content.isLoading());
   protected readonly deletingAudio = signal(false);
-  protected readonly errorMessage = signal<string | null>(null);
+  private readonly commandError = signal<string | null>(null);
+  protected readonly errorMessage = computed(() => this.commandError() ??
+    (this.content.error() ? this.i18n.translate('common.errorGeneric') : null));
   protected readonly errorTraceId = signal<string | null>(null);
   protected readonly infoBanner = signal<string | null>(null);
 
@@ -104,7 +119,7 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
     this.selectedPrompt.set(prompt);
     this.clearDraftAudio();
     this.textFallbackInput.set('');
-    this.errorMessage.set(null);
+    this.commandError.set(null);
   }
 
   protected onConsentChange(event: Event): void {
@@ -117,11 +132,11 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
 
   protected async onStartRecording(): Promise<void> {
     if (!this.consentGranted()) {
-      this.errorMessage.set(this.i18n.translate('ai.speakingConsentError'));
+      this.commandError.set(this.i18n.translate('ai.speakingConsentError'));
       return;
     }
 
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     this.infoBanner.set(null);
     this.micDenied.set(false);
 
@@ -195,12 +210,12 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
     }
 
     if (!this.consentGranted()) {
-      this.errorMessage.set(this.i18n.translate('ai.speakingConsentError'));
+      this.commandError.set(this.i18n.translate('ai.speakingConsentError'));
       return;
     }
 
     this.recorderStatus.set('submitting');
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     this.errorTraceId.set(null);
 
     try {
@@ -236,7 +251,7 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
     }
 
     this.recorderStatus.set('submitting');
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     this.errorTraceId.set(null);
 
     try {
@@ -263,7 +278,7 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
   }
 
   protected async onSelectAttempt(summary: SpeechAttemptSummaryDto): Promise<void> {
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     try {
       const detail = await firstValueFrom(this.aiApi.getSpeechAttempt(summary.id));
       this.activeAttempt.set(detail);
@@ -278,7 +293,7 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
     }
 
     this.deletingAudio.set(true);
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     try {
       const updated = await firstValueFrom(this.aiApi.deleteSpeechAttemptAudio(attempt.id));
       this.activeAttempt.set(updated);
@@ -337,22 +352,17 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
   }
 
   private async loadInitialData(): Promise<void> {
-    this.loading.set(true);
+    this.historyLoading.set(true);
     try {
-      const [prompts, attempts] = await Promise.all([
-        firstValueFrom(this.aiApi.listSpeakingPrompts('es', this.i18n.locale())),
+      const [attempts] = await Promise.all([
         firstValueFrom(this.aiApi.listSpeechAttempts(20)),
         this.loadQuota(),
       ]);
-      this.prompts.set(prompts);
-      if (prompts.length > 0) {
-        this.selectedPrompt.set(prompts[0]);
-      }
       this.recentAttempts.set(attempts);
     } catch (err: unknown) {
       this.applyError(err);
     } finally {
-      this.loading.set(false);
+      this.historyLoading.set(false);
     }
   }
 
@@ -376,10 +386,10 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
 
   private applyError(err: unknown): void {
     if (isApiError(err)) {
-      this.errorMessage.set(err.detail || this.i18n.translate('common.errorGeneric'));
+      this.commandError.set(err.detail || this.i18n.translate('common.errorGeneric'));
       this.errorTraceId.set(err.traceId);
     } else {
-      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      this.commandError.set(this.i18n.translate('common.errorGeneric'));
       this.errorTraceId.set(null);
     }
   }

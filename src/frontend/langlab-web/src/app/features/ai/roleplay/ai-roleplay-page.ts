@@ -1,3 +1,6 @@
+import { rxResource } from '@angular/core/rxjs-interop';
+import { SessionStore } from '../../../core/session/session.store';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -22,7 +25,6 @@ import {
 } from '../../../shared/ui';
 import { AiToolsNav } from '../components/ai-tools-nav';
 
-const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as const;
 
 @Component({
   selector: 'll-ai-roleplay-page',
@@ -40,24 +42,38 @@ const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as 
   templateUrl: './ai-roleplay-page.html',
 })
 export class AiRoleplayPage implements OnInit {
+  private readonly languageStore = inject(LanguageRegistryStore);
+  private readonly sessionStore = inject(SessionStore);
   private readonly aiApi = inject(AiApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly language = computed(() =>
+    this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
+  );
 
-  protected readonly spanishChars = SPANISH_CHARS;
+  protected readonly specialChars = computed(() => this.languageStore.findByCode(
+    this.language(),
+  ).specialChars);
 
-  protected readonly scenarios = signal<readonly RoleplayScenarioDto[]>([]);
+  private readonly content = rxResource({
+    params: () => this.language() ? { language: this.language(), locale: this.i18n.locale() } : undefined,
+    stream: ({ params }) => this.aiApi.listRoleplayScenarios(params.language, params.locale),
+  });
+  protected readonly scenarios = computed<readonly RoleplayScenarioDto[]>(() => this.content.hasValue() ? this.content.value() : []);
   protected readonly recentSessions = signal<readonly RoleplaySessionSummaryDto[]>([]);
   protected readonly activeSession = signal<RoleplaySessionDetailDto | null>(null);
   protected readonly quota = signal<AiQuotaSummaryDto | null>(null);
 
-  protected readonly loading = signal(false);
+  private readonly historyLoading = signal(false);
+  protected readonly loading = computed(() => this.historyLoading() || this.content.isLoading());
   protected readonly starting = signal(false);
   protected readonly sending = signal(false);
   protected readonly finishing = signal(false);
   protected readonly showDiacritics = signal(false);
   protected readonly draftText = signal('');
 
-  protected readonly errorMessage = signal<string | null>(null);
+  private readonly commandError = signal<string | null>(null);
+  protected readonly errorMessage = computed(() => this.commandError() ??
+    (this.content.error() ? this.i18n.translate('common.errorGeneric') : null));
   protected readonly errorTraceId = signal<string | null>(null);
 
   protected readonly completedMissionsCount = computed(
@@ -90,7 +106,7 @@ export class AiRoleplayPage implements OnInit {
   protected async onStartScenario(scenario: RoleplayScenarioDto): Promise<void> {
     if (this.starting()) return;
     this.starting.set(true);
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     this.errorTraceId.set(null);
     try {
       const detail = await firstValueFrom(
@@ -110,22 +126,22 @@ export class AiRoleplayPage implements OnInit {
   }
 
   protected async onSelectSession(summary: RoleplaySessionSummaryDto): Promise<void> {
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     this.errorTraceId.set(null);
-    this.loading.set(true);
+    this.historyLoading.set(true);
     try {
       const detail = await firstValueFrom(this.aiApi.getRoleplaySession(summary.id));
       this.activeSession.set(detail);
     } catch (err: unknown) {
       this.applyError(err);
     } finally {
-      this.loading.set(false);
+      this.historyLoading.set(false);
     }
   }
 
   protected onBackToScenarios(): void {
     this.activeSession.set(null);
-    this.errorMessage.set(null);
+    this.commandError.set(null);
   }
 
   protected appendSpecialChar(ch: string): void {
@@ -155,7 +171,7 @@ export class AiRoleplayPage implements OnInit {
     }
 
     this.sending.set(true);
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     this.errorTraceId.set(null);
     const clientMessageId = retryMessage?.clientMessageId || this.createClientMessageId();
 
@@ -189,7 +205,7 @@ export class AiRoleplayPage implements OnInit {
     }
 
     this.finishing.set(true);
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     this.errorTraceId.set(null);
     try {
       const completed = await firstValueFrom(this.aiApi.finishRoleplaySession(session.id));
@@ -204,19 +220,17 @@ export class AiRoleplayPage implements OnInit {
   }
 
   private async loadInitialData(): Promise<void> {
-    this.loading.set(true);
+    this.historyLoading.set(true);
     try {
-      const [scenarios, sessions] = await Promise.all([
-        firstValueFrom(this.aiApi.listRoleplayScenarios('es', this.i18n.locale())),
+      const [sessions] = await Promise.all([
         firstValueFrom(this.aiApi.listRoleplaySessions(20)),
         this.loadQuota(),
       ]);
-      this.scenarios.set(scenarios);
       this.recentSessions.set(sessions);
     } catch (err: unknown) {
       this.applyError(err);
     } finally {
-      this.loading.set(false);
+      this.historyLoading.set(false);
     }
   }
 
@@ -240,10 +254,10 @@ export class AiRoleplayPage implements OnInit {
 
   private applyError(err: unknown): void {
     if (isApiError(err)) {
-      this.errorMessage.set(err.detail || this.i18n.translate('common.errorGeneric'));
+      this.commandError.set(err.detail || this.i18n.translate('common.errorGeneric'));
       this.errorTraceId.set(err.traceId);
     } else {
-      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      this.commandError.set(this.i18n.translate('common.errorGeneric'));
       this.errorTraceId.set(null);
     }
   }

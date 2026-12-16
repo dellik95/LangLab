@@ -88,7 +88,7 @@ describe('AiTutorPage (#40 [A03])', () => {
       imports: [AiTutorPage],
       providers: [
         provideRouter([]),
-        { provide: SessionStore, useValue: { user: () => null, hasEntitlement: () => false } },
+        { provide: SessionStore, useValue: { user: () => null, learningContext: () => ({ language: 'es' }), hasEntitlement: () => false } },
         { provide: AiApiService, useValue: { listConversations } },
       ],
     });
@@ -116,7 +116,7 @@ describe('AiTutorPage (#40 [A03])', () => {
       imports: [AiTutorPage],
       providers: [
         provideRouter([]),
-        { provide: SessionStore, useValue: { user: () => null, isAuthenticated: () => true,
+        { provide: SessionStore, useValue: { user: () => null, learningContext: () => ({ language: 'es' }), isAuthenticated: () => true,
           accessToken: () => null, hasEntitlement: () => true } },
         { provide: AiApiService, useValue: aiStub },
         { provide: VocabularyApiService, useValue: { saveWord: () => of({}) } },

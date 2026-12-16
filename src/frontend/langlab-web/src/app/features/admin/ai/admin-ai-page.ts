@@ -1,3 +1,4 @@
+import { linkedSignal } from '@angular/core';
 import { TranslationManagement } from './translation-management';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, effect, inject, resource, signal } from '@angular/core';
@@ -430,7 +431,7 @@ import {
                     <ll-select inputId="pg-locale" [options]="localeOptions" [(value)]="pgInstructionLocale" />
                   </ll-field>
                   <ll-field [label]="'admin.courseLevel' | t" fieldId="pg-level">
-                    <ll-select inputId="pg-level" [options]="levelOptions" [(value)]="pgLevelCode" />
+                    <ll-select inputId="pg-level" [options]="levelOptions()" [(value)]="pgLevelCode" />
                   </ll-field>
                 </div>
 
@@ -789,9 +790,9 @@ export class AdminAiPage {
   protected readonly draftLanguageOverrides = signal('{}');
 
   // Playground state
-  protected readonly pgTargetLanguage = signal('es');
+  protected readonly pgTargetLanguage = linkedSignal(() => this.languages.defaultLanguage()?.code ?? '');
   protected readonly pgInstructionLocale = signal('uk');
-  protected readonly pgLevelCode = signal('A1');
+  protected readonly pgLevelCode = this.languages.levelSelection();
   protected readonly pgSampleInput = signal('Привіт, як справи?');
   protected readonly playgroundResult = signal<PlaygroundRunResultDto | null>(null);
   protected readonly latestEvalRun = signal<AdminAgentEvalRunDto | null>(null);
@@ -824,14 +825,7 @@ export class AdminAiPage {
     { value: 'en', label: 'English (en)' },
   ];
 
-  protected readonly levelOptions: readonly UiSelectOption[] = [
-    { value: 'A1', label: 'A1' },
-    { value: 'A2', label: 'A2' },
-    { value: 'B1', label: 'B1' },
-    { value: 'B2', label: 'B2' },
-    { value: 'C1', label: 'C1' },
-    { value: 'C2', label: 'C2' },
-  ];
+  protected readonly levelOptions = this.languages.levelOptions;
 
   protected readonly periodOptions: readonly UiSelectOption[] = [
     { value: '7d', label: '7 днів / 7d' },
@@ -935,9 +929,6 @@ export class AdminAiPage {
 
   protected readonly languageOptions = computed<readonly UiSelectOption[]>(() => {
     const langs = this.languages.languages();
-    if (langs.length === 0) {
-      return [{ value: 'es', label: 'Español (es)' }];
-    }
     return langs.map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` }));
   });
 

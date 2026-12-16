@@ -58,10 +58,11 @@
   }
 
   @if (activeTab() === 'blocks') {
-    @if (blockEditorLesson(); as target) {
+    @if (course() && blockEditorLesson(); as target) {
       <ll-lesson-block-editor
         [lessonId]="target.id"
-        [targetLanguage]="course()?.targetLanguage ?? 'es'"
+        [targetLanguage]="course()!.targetLanguage"
+        [levelCode]="course()!.levelCode"
         [moduleTitle]="target.moduleTitle"
         (saved)="onBlockEditorSaved()"
       />

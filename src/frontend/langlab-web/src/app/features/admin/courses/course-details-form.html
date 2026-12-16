@@ -54,7 +54,7 @@
     <ll-field [label]="'admin.courseLevel' | t" fieldId="course-level" [required]="true">
       <ll-select
         inputId="course-level"
-        [options]="levelSelectOptions"
+        [options]="levelSelectOptions()"
         [value]="formModel().levelCode"
         (valueChange)="updateField('levelCode', $event)"
       />
@@ -63,7 +63,7 @@
     <ll-field [label]="'admin.courseInstructionLocale' | t" fieldId="course-instruction">
       <ll-select
         inputId="course-instruction"
-        [options]="instructionLocaleOptions"
+        [options]="instructionLocaleOptions()"
         [value]="formModel().instructionLocale"
         (valueChange)="updateField('instructionLocale', $event)"
       />
@@ -84,7 +84,7 @@
   </div>
 
   <div class="flex flex-wrap items-center gap-1.5">
-    @for (preset of programPresets; track preset) {
+    @for (preset of programPresets(); track preset) {
       <button
         type="button"
         (click)="updateField('program', preset)"

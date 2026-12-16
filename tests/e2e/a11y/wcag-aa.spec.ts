@@ -1,3 +1,4 @@
+import { learningOptions } from '../mocked/learning-options';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
@@ -18,6 +19,7 @@ test.use({ serviceWorkers: 'block' });
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/**', route => {
     const path = new URL(route.request().url()).pathname;
+    if (path === '/api/languages/options') return route.fulfill({ json: learningOptions });
     if (path === '/api/auth/refresh') return route.fulfill({ status: 401, json: {} });
     if (path === '/api/courses') {
       return route.fulfill({ json: { items: [], page: 1, totalPages: 1, totalCount: 0 } });

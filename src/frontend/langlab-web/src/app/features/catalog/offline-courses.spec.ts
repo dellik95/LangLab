@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
+import { ProfileApiService } from '../../core/profile/profile-api.service';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { OfflineStorageService, StoredOfflinePackage } from '../../core/offline/offline-storage.service';
 import { ENTITLEMENT_KEYS, PLAN_CODES, SessionStore } from '../../core/session/session.store';
@@ -46,9 +47,10 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
         provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
+        { provide: ProfileApiService, useValue: { getProfile: () => of({ activeLanguageProfile: { goals: [] } }) } },
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { paramMap: convertToParamMap({ slug: 'spanish-starter-a1' }) } },
+          useValue: { paramMap: of(convertToParamMap({ slug: 'spanish-starter-a1' })), snapshot: { paramMap: convertToParamMap({ slug: 'spanish-starter-a1' }) } },
         },
         {
           provide: CatalogApiService,
@@ -143,9 +145,10 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
         provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
+        { provide: ProfileApiService, useValue: { getProfile: () => of({ activeLanguageProfile: { goals: [] } }) } },
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { paramMap: convertToParamMap({ slug: 'spanish-starter-a1' }) } },
+          useValue: { paramMap: of(convertToParamMap({ slug: 'spanish-starter-a1' })), snapshot: { paramMap: convertToParamMap({ slug: 'spanish-starter-a1' }) } },
         },
         {
           provide: CatalogApiService,
