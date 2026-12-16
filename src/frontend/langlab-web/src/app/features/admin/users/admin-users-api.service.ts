@@ -100,6 +100,12 @@ export interface AdminUserDetailDto {
 }
 
 export interface RoleDefinitionDto {
+  readonly isStaff: boolean;
+  readonly edit: boolean;
+  readonly review: boolean;
+  readonly publish: boolean;
+  readonly support: boolean;
+  readonly admin: boolean;
   readonly id: string;
   readonly code: string;
   readonly name: string;
@@ -118,6 +124,7 @@ export interface AdminRoleAssignmentOverviewDto {
 }
 
 export interface AdminRolesOverviewDto {
+  readonly scopeTypes: readonly GrantScopedRoleRequest['scopeType'][];
   readonly roles: readonly RoleDefinitionDto[];
   readonly assignments: readonly AdminRoleAssignmentOverviewDto[];
 }

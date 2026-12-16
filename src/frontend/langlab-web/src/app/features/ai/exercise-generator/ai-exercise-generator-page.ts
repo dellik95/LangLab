@@ -37,7 +37,7 @@ import { AiToolsNav } from '../components/ai-tools-nav';
   templateUrl: './ai-exercise-generator-page.html',
 })
 export class AiExerciseGeneratorPage implements OnInit {
-  private readonly languageStore = inject(LanguageRegistryStore);
+  protected readonly languageStore = inject(LanguageRegistryStore);
   private readonly sessionStore = inject(SessionStore);
   private readonly aiApi = inject(AiApiService);
   private readonly i18n = inject(I18nStore);
@@ -94,8 +94,11 @@ export class AiExerciseGeneratorPage implements OnInit {
     this.topic.set((event.target as HTMLInputElement).value);
   }
 
+  protected readonly canGenerate = computed(() => !!this.languageStore.data() && !!this.language() &&
+    !!this.selectedLevel() && !this.generating());
+
   protected async onGenerate(): Promise<void> {
-    if (this.generating()) {
+    if (!this.canGenerate()) {
       return;
     }
 

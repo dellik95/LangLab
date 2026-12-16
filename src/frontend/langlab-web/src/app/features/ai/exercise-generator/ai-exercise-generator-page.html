@@ -19,6 +19,10 @@
         </div>
       </ll-page-header>
 
+  @if (languageStore.failed()) {
+    <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+    <ll-button variant="secondary" (clicked)="languageStore.reload()">{{ 'common.retry' | t }}</ll-button>
+  }
   @if (errorMessage(); as err) {
     <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
   }
@@ -127,7 +131,7 @@
           variant="primary"
           [fullWidth]="true"
           [loading]="generating()"
-          [disabled]="!topic().trim() || generating()"
+          [disabled]="!topic().trim() || !canGenerate()"
         >
           <ll-icon name="sparkles" [size]="16" />
           <span>{{ generating() ? ('ai.genGenerating' | t) : ('ai.genSubmit' | t) }}</span>

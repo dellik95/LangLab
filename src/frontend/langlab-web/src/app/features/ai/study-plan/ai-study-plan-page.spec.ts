@@ -1,3 +1,6 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { learningOptionsFixture } from '../../../core/languages/learning-options.fixture';
 import { SessionStore } from '../../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -60,7 +63,7 @@ describe('AiStudyPlanPage', () => {
 
     TestBed.configureTestingModule({
       imports: [AiStudyPlanPage],
-      providers: [provideRouter([]), { provide: AiApiService, useValue: aiStub }],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), { provide: AiApiService, useValue: aiStub }],
     });
 
     TestBed.inject(SessionStore).setSession({
@@ -71,6 +74,8 @@ describe('AiStudyPlanPage', () => {
     });
     const fixture = TestBed.createComponent(AiStudyPlanPage);
     fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne('/api/languages/options').flush(learningOptionsFixture);
+    await fixture.whenStable();
     await new Promise((r) => setTimeout(r, 0));
     fixture.detectChanges();
 

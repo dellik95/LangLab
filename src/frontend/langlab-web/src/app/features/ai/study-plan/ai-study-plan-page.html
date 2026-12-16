@@ -24,6 +24,10 @@
           </div>
         </header>
 
+        @if (languageStore.failed()) {
+          <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+          <ll-button variant="secondary" (clicked)="languageStore.reload()">{{ 'common.retry' | t }}</ll-button>
+        }
         @if (errorMessage(); as err) {
           <div class="px-6 pt-4">
             <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
@@ -100,7 +104,7 @@
               variant="primary"
               [fullWidth]="true"
               [loading]="generating()"
-              [disabled]="generating()"
+              [disabled]="!canGenerate()"
             >
               <ll-icon name="sparkles" [size]="15" />
               <span>{{ 'ai.planGenerateBtn' | t }}</span>

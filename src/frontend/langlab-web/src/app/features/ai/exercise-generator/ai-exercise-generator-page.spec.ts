@@ -1,3 +1,6 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { learningOptionsFixture } from '../../../core/languages/learning-options.fixture';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
@@ -67,7 +70,7 @@ describe('AiExerciseGeneratorPage (#41 [A04])', () => {
     TestBed.configureTestingModule({
       imports: [AiExerciseGeneratorPage],
       providers: [
-        provideRouter([]),
+        provideRouter([]), provideHttpClient(), provideHttpClientTesting(),
         { provide: AiApiService, useValue: aiStub },
       ],
     });
@@ -81,6 +84,8 @@ describe('AiExerciseGeneratorPage (#41 [A04])', () => {
 
     const fixture = TestBed.createComponent(AiExerciseGeneratorPage);
     fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne('/api/languages/options').flush(learningOptionsFixture);
+    await fixture.whenStable();
     await fixture.whenStable();
     fixture.detectChanges();
 

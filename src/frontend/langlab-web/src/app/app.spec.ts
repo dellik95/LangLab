@@ -1,3 +1,4 @@
+import { learningOptionsFixture } from './core/languages/learning-options.fixture';
 import { provideHttpClient } from '@angular/common/http';
 import { LanguageRegistryStore } from './core/languages/language-registry.store';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
@@ -59,14 +60,7 @@ describe('App Shell Routing & Guards (#58, #68)', () => {
   it('opens the internal translator with the selected Spanish word', async () => {
     TestBed.inject(LanguageRegistryStore);
     TestBed.tick();
-    TestBed.inject(HttpTestingController).expectOne('/api/languages/options').flush({
-      levels: ['A1', 'A2'], levelScale: 'CEFR', defaultAiLevel: 'A2', programs: [],
-      goals: ['travel'], interests: ['daily-life'],
-      tutorModes: ['grammar'], writingTypes: ['email'], exerciseTypes: ['Mixed'],
-      exerciseMinCount: 1, exerciseMaxCount: 4, defaultExerciseCount: 3,
-      dailyMinutes: [15], defaultDailyMinutes: 15, instructionLocales: ['uk', 'en'],
-      languages: [{ code: 'es', nativeName: 'Español', isEnabled: true, displayNames: {}, specialChars: ['ñ'] }],
-    });
+    TestBed.inject(HttpTestingController).expectOne('/api/languages/options').flush(learningOptionsFixture);
     TestBed.inject(SessionStore).setSession({
       accessToken: 'jwt-student', expiresAtUtc: '2099-01-01T00:00:00Z',
       user: { id: 'u1', email: 'student@langlab.eu', displayName: 'Student',

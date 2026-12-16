@@ -84,7 +84,15 @@ public sealed record AdminUserDetailDto(
 public sealed record RoleDefinitionDto(
     Guid Id,
     string Code,
-    string Name);
+    string Name)
+{
+    public bool IsStaff => IdentityRoles.AllStaffRoles.Contains(Code);
+    public bool Edit => IdentityRoles.ContentEditors.Contains(Code);
+    public bool Review => IdentityRoles.ContentReviewers.Contains(Code);
+    public bool Publish => IdentityRoles.ContentPublishers.Contains(Code);
+    public bool Support => IdentityRoles.SupportReaders.Contains(Code);
+    public bool Admin => Code == IdentityRoles.Administrator;
+}
 public sealed record AdminRoleAssignmentOverviewDto(
     Guid AssignmentId,
     Guid UserId,
@@ -97,7 +105,10 @@ public sealed record AdminRoleAssignmentOverviewDto(
     DateTimeOffset GrantedAtUtc);
 public sealed record AdminRolesOverviewDto(
     IReadOnlyList<RoleDefinitionDto> Roles,
-    IReadOnlyList<AdminRoleAssignmentOverviewDto> Assignments);
+    IReadOnlyList<AdminRoleAssignmentOverviewDto> Assignments)
+{
+    public IReadOnlyList<string> ScopeTypes { get; } = Enum.GetNames<RoleScopeType>();
+}
 public sealed record GrantScopedRoleRequest(
     string RoleCode,
     RoleScopeType ScopeType = RoleScopeType.Global,
