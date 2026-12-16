@@ -1,4 +1,9 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
+import { applyResult, submission } from './practice-attempt';
+import { practiceShortcut } from './practice-shortcut';
+import { normalizeHttpError } from '../../core/api/api-error.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -44,14 +49,26 @@ import {
     '(window:keydown)': 'onGlobalKeyDown($event)',
   },
 })
-export class PracticeSessionPage implements OnInit {
+export class PracticeSessionPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly practiceApi = inject(PracticeApiService);
   private readonly progressStore = inject(StudentProgressStore);
   private readonly sessionStore = inject(SessionStore);
 
-  protected readonly loading = signal(true);
+  private readonly destroy = inject(DestroyRef);
+  private readonly sessionId = toSignal(this.route.paramMap.pipe(map(params => params.get('id'))), {
+    initialValue: this.route.snapshot.paramMap.get('id'),
+  });
+  private readonly source = rxResource({
+    params: () => {
+      const id = this.sessionId();
+      return id ? { id, generation: this.sessionStore.sessionGeneration() } : undefined;
+    },
+    stream: ({ params }) => this.practiceApi.getSession(params.id),
+  });
+  protected readonly loading = this.source.isLoading;
+  protected readonly uncertain = signal<ReturnType<typeof submission> | null>(null);
   protected readonly submitting = signal(false);
   protected readonly completing = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
@@ -82,7 +99,15 @@ export class PracticeSessionPage implements OnInit {
 
   protected readonly hintRevealed = signal(false);
   protected readonly currentFeedback = signal<GradeResultDto | null>(null);
-  private currentRequestId = '';
+  protected readonly phase = computed(() => {
+    if (this.loading()) return 'loading';
+    if (this.completing() || this.session()?.status === 'Completed') return 'finishing';
+    if (this.submitting()) return 'waiting';
+    if (this.uncertain()) return 'unconfirmed';
+    if (this.currentFeedback()?.gradeStatus === 'ProviderUnavailable') return 'unavailable';
+    if (this.currentItem()?.isAnswered) return 'feedback';
+    return this.canSubmit() ? 'answer' : 'ready';
+  });
 
   protected readonly currentItem = computed<ExerciseSessionItemDto | null>(() => {
     const s = this.session();
@@ -182,7 +207,7 @@ export class PracticeSessionPage implements OnInit {
     const item = this.currentItem();
     const fb = this.currentFeedback();
     const blockedByFeedback = fb !== null && fb.gradeStatus !== 'ProviderUnavailable';
-    if (!item || blockedByFeedback || this.submitting()) {
+    if (!item || item.isAnswered || blockedByFeedback || this.submitting() || this.completing()) {
       return false;
     }
 
@@ -236,32 +261,33 @@ export class PracticeSessionPage implements OnInit {
     }
   });
 
-  async ngOnInit(): Promise<void> {
-    const sessionId = this.route.snapshot.paramMap.get('id');
-    if (!sessionId) {
-      await this.router.navigate(['/app/practice']);
-      return;
-    }
+  constructor() {
+    effect(() => {
+      const session = this.source.hasValue() ? this.source.value() : null;
+      const failed = this.source.error();
+      untracked(() => {
+        this.session.set(session);
+        this.currentFeedback.set(null);
+        this.uncertain.set(null);
+        this.submitting.set(false);
+        this.completing.set(false);
+        this.errorMessage.set(failed ? 'common.errorGeneric' : null);
+        if (!this.sessionId()) void this.router.navigate(['/app/practice']);
+        else if (session?.status === 'Completed') {
+          void this.router.navigate(['/app/practice/results', session.sessionId], { replaceUrl: true });
+        } else if (session) this.selectItemIndex(session.currentItemIndex);
+      });
+    });
+  }
 
-    try {
-      const loaded = await firstValueFrom(this.practiceApi.getSession(sessionId));
-      if (loaded.status === 'Completed') {
-        await this.router.navigate(['/app/practice/results', loaded.sessionId], { replaceUrl: true });
-        return;
-      }
-
-      this.session.set(loaded);
-      this.selectItemIndex(loaded.currentItemIndex);
-    } catch {
-      this.errorMessage.set('common.errorGeneric');
-    } finally {
-      this.loading.set(false);
-    }
+  private current(session: ExerciseSessionDto, item?: ExerciseSessionItemDto) {
+    return !this.destroy.destroyed && this.session() === session && this.sessionId() === session.sessionId &&
+      this.source.hasValue() && (!item || this.currentItem() === item);
   }
 
   protected selectItemIndex(index: number): void {
     const s = this.session();
-    if (!s || index < 0 || index >= s.items.length) {
+    if (!s || this.submitting() || this.completing() || this.uncertain() || index < 0 || index >= s.items.length) {
       return;
     }
 
@@ -269,7 +295,7 @@ export class PracticeSessionPage implements OnInit {
     const item = s.items[index];
     this.hintRevealed.set(item.usedHint);
     this.currentFeedback.set(item.lastFeedback);
-    this.currentRequestId = `req-${item.sessionItemId}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    this.errorMessage.set(null);
 
     // Reset interactive inputs for this exercise type
     this.selectedChoiceIndex.set(null);
@@ -330,39 +356,30 @@ export class PracticeSessionPage implements OnInit {
   }
 
   protected async onSkipCurrentItem(): Promise<void> {
-    const s = this.session();
+    const session = this.session();
     const item = this.currentItem();
-    if (!s || !item || this.submitting()) return;
-
+    if (!session || !item || this.phase() !== 'unavailable') return;
     this.submitting.set(true);
+    this.errorMessage.set(null);
     try {
-      const res = await firstValueFrom(
-        this.practiceApi.skipItem(s.sessionId, item.sessionItemId, 'provider_unavailable_or_skipped'),
+      const result = await firstValueFrom(
+        this.practiceApi.skipItem(session.sessionId, item.sessionItemId, 'provider_unavailable_or_skipped'),
       );
-      this.session.update((prev) => {
-        if (!prev) return prev;
-        const updatedItems = prev.items.map((it) =>
-          it.sessionItemId === item.sessionItemId
-            ? { ...it, isAnswered: true, isSkipped: true, gradeStatus: 'Skipped' }
-            : it,
-        );
-        return { ...prev, answeredItems: res.answeredItems, items: updatedItems };
-      });
+      if (!this.current(session, item)) return;
+      if (result.sessionItemId !== item.sessionItemId || result.sessionId !== session.sessionId) throw new Error('Unexpected skip');
+      this.submitting.set(false);
+      this.session.set(applyResult(session, result));
       this.currentFeedback.set(null);
       await this.onNextOrFinish();
     } catch {
-      this.errorMessage.set('common.errorGeneric');
+      if (this.current(session, item)) this.errorMessage.set('common.errorGeneric');
     } finally {
-      this.submitting.set(false);
+      if (this.current(session, item)) this.submitting.set(false);
     }
   }
 
   protected async onRetryAiGrading(): Promise<void> {
-    const item = this.currentItem();
-    if (!item) return;
-    this.currentRequestId = `req-${item.sessionItemId}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-    this.currentFeedback.set(null);
-    await this.onSubmit();
+    if (this.phase() === 'unavailable') await this.onSubmit();
   }
 
   protected onFillChange(index: number, value: string): void {
@@ -450,173 +467,75 @@ export class PracticeSessionPage implements OnInit {
   }
 
   protected async onSubmit(): Promise<void> {
-    const s = this.session();
+    const session = this.session();
     const item = this.currentItem();
-    if (!s || !item || !this.canSubmit()) {
-      return;
-    }
-
-    const answerPayload = this.buildAnswerPayload(item);
+    if (!session || !item || this.submitting() || this.completing() || (!this.canSubmit() && !this.uncertain())) return;
+    const request = this.uncertain() ?? submission(item, {
+      selectedChoiceIndex: this.selectedChoiceIndex(), selectedBool: this.selectedBool(),
+      fillAnswers: this.fillAnswers(), translationText: this.translationText(), orderedTokens: this.orderedTokens(),
+      matchedPairs: this.matchedPairs(), conjugationAnswers: this.conjugationAnswers(), dictationText: this.dictationText(),
+      readingAnswers: this.readingAnswers(), errorCorrectionText: this.errorCorrectionText(), openAiDraft: this.openAiDraft(),
+    }, this.hintRevealed());
     this.submitting.set(true);
     this.errorMessage.set(null);
-
     try {
-      const res = await firstValueFrom(
-        this.practiceApi.submitAnswer(s.sessionId, {
-          sessionItemId: item.sessionItemId,
-          requestId: this.currentRequestId,
-          answer: answerPayload,
-          usedHint: this.hintRevealed(),
-        }),
-      );
-
-      this.currentFeedback.set(res.grade);
-      const isUnavailable = res.grade.gradeStatus === 'ProviderUnavailable';
-
-      // Update local session snapshot cleanly
-      this.session.update((prev) => {
-        if (!prev) return prev;
-        const updatedItems = prev.items.map((it) =>
-          it.sessionItemId === item.sessionItemId
-            ? {
-                ...it,
-                isAnswered: !isUnavailable,
-                isCorrect: res.grade.isCorrect,
-                score: res.grade.score,
-                usedHint: res.grade.usedHint,
-                accentWarning: res.grade.accentWarning,
-                gradeStatus: res.grade.gradeStatus ?? 'Graded',
-                lastFeedback: res.grade,
-              }
-            : it,
-        );
-        return {
-          ...prev,
-          answeredItems: res.answeredItems,
-          correctItems: updatedItems.filter((i) => i.isAnswered && i.isCorrect).length,
-          errorCount: updatedItems.filter((i) => i.isAnswered && !i.isCorrect).length,
-          items: updatedItems,
-        };
-      });
-    } catch {
+      const result = await firstValueFrom(this.practiceApi.submitAnswer(session.sessionId, request));
+      if (!this.current(session, item)) return;
+      if (result.sessionItemId !== item.sessionItemId || result.sessionId !== session.sessionId) throw new Error('Unexpected result');
+      this.currentFeedback.set(result.grade);
+      this.uncertain.set(null);
+      this.submitting.set(false);
+      this.session.set(applyResult(session, result));
+    } catch (error) {
+      if (!this.current(session, item)) return;
+      const { status } = normalizeHttpError(error);
+      this.uncertain.set(!status || status === 408 || status === 429 || status >= 500 ? request : null);
       this.errorMessage.set('common.errorGeneric');
-    } finally {
       this.submitting.set(false);
     }
   }
 
   protected async onNextOrFinish(): Promise<void> {
     const s = this.session();
-    if (!s) return;
-
-    const nextUnanswered = s.items.findIndex((it, idx) => idx > this.currentIndex() && !it.isAnswered);
-    if (nextUnanswered >= 0) {
-      this.selectItemIndex(nextUnanswered);
+    if (!s || this.phase() !== 'feedback') return;
+    if (!this.allAnswered()) {
+      this.selectItemIndex(s.currentItemIndex);
       return;
     }
-
-    const anyUnanswered = s.items.findIndex((it) => !it.isAnswered);
-    if (anyUnanswered >= 0) {
-      this.selectItemIndex(anyUnanswered);
-      return;
-    }
-
     await this.finishSession();
   }
 
   protected async finishSession(): Promise<void> {
     const s = this.session();
-    if (!s || this.completing()) return;
+    if (!s || !this.allAnswered() || this.completing()) return;
 
     this.completing.set(true);
     try {
       await firstValueFrom(this.practiceApi.completeSession(s.sessionId));
+      if (!this.current(s)) return;
       void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
       await this.router.navigate(['/app/practice/results', s.sessionId]);
     } catch {
-      this.errorMessage.set('common.errorGeneric');
+      if (this.current(s)) this.errorMessage.set('common.errorGeneric');
     } finally {
-      this.completing.set(false);
+      if (this.current(s)) this.completing.set(false);
     }
   }
 
   protected onGlobalKeyDown(event: KeyboardEvent): void {
-    const target = event.target as HTMLElement | null;
-    const isTypingField =
-      target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable;
-
     const item = this.currentItem();
-    if (!item) return;
-
-    // Number keys 1–4 select MultipleChoice or TrueFalse when not typing
-    if (!isTypingField && this.currentFeedback() === null) {
-      if (item.prompt.type === 'MultipleChoice') {
-        const num = Number.parseInt(event.key, 10);
-        if (num >= 1 && num <= this.promptOptions().length) {
-          event.preventDefault();
-          this.selectedChoiceIndex.set(num - 1);
-          return;
-        }
-      } else if (item.prompt.type === 'TrueFalse') {
-        if (event.key === '1') {
-          event.preventDefault();
-          this.selectedBool.set(true);
-          return;
-        }
-        if (event.key === '2') {
-          event.preventDefault();
-          this.selectedBool.set(false);
-          return;
-        }
-      }
-    }
-
-    // Enter submits or advances when appropriate
-    if (event.key === 'Enter' && !event.shiftKey) {
-      if (this.currentFeedback() !== null) {
-        event.preventDefault();
-        void this.onNextOrFinish();
-      } else if (this.canSubmit() && (!isTypingField || item.prompt.type === 'FillInBlank' || item.prompt.type === 'Translation')) {
-        event.preventDefault();
-        void this.onSubmit();
-      }
-    }
-  }
-
-  private buildAnswerPayload(item: ExerciseSessionItemDto): unknown {
-    switch (item.prompt.type) {
-      case 'MultipleChoice':
-        return { selectedIndex: this.selectedChoiceIndex() };
-      case 'TrueFalse':
-        return { value: this.selectedBool() };
-      case 'FillInBlank':
-        return { answers: this.fillAnswers() };
-      case 'Translation':
-        return { text: this.translationText() };
-      case 'WordOrder':
-        return { orderedTokens: this.orderedTokens() };
-      case 'Matching':
-        return {
-          pairs: Object.entries(this.matchedPairs()).map(([left, right]) => ({ left, right })),
-        };
-      case 'Conjugation':
-        return { answers: this.conjugationAnswers() };
-      case 'Dictation':
-        return { text: this.dictationText() };
-      case 'ReadingComprehension':
-        return { answers: this.readingAnswers() };
-      case 'ErrorCorrection':
-        return { correctedText: this.errorCorrectionText() };
-      case 'FreeWriting':
-      case 'RoleplayPrompt':
-        return { text: this.openAiDraft().text };
-      case 'SpokenResponse':
-        return {
-          transcript: this.openAiDraft().text,
-          audioBase64: this.openAiDraft().audioBase64,
-          audioContentType: this.openAiDraft().audioContentType,
-          consentGranted: this.openAiDraft().consentGranted,
-        };
+    if (!item || this.submitting() || this.completing()) return;
+    const type = item.prompt.type;
+    const count = type === 'MultipleChoice' ? this.promptOptions().length : type === 'TrueFalse' ? 2 : 0;
+    const command = practiceShortcut(event, count);
+    if (command === null) return;
+    event.preventDefault();
+    if (command === 'enter') {
+      if (this.phase() === 'feedback') void this.onNextOrFinish();
+      else if (this.phase() === 'answer') void this.onSubmit();
+    } else if (!this.currentFeedback() && !this.uncertain() && !item.isAnswered) {
+      if (type === 'TrueFalse') this.selectedBool.set(command === 0);
+      else this.selectedChoiceIndex.set(command);
     }
   }
 }
