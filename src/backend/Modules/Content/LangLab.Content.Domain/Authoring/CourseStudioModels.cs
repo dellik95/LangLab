@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Constants;
 using System.Text.RegularExpressions;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
@@ -248,11 +249,8 @@ public sealed partial record CourseBlueprint
             modules);
     }
 
-    private static string NormalizeCefr(string? raw) => (raw ?? "A1").Trim().ToUpperInvariant() switch
-    {
-        "A1" or "A2" or "B1" or "B2" or "C1" or "C2" => raw!.Trim().ToUpperInvariant(),
-        _ => "A1"
-    };
+    private static string NormalizeCefr(string? raw) =>
+        ProficiencyLevels.IsCefr(raw?.Trim()) ? raw!.Trim().ToUpperInvariant() : ProficiencyLevels.Cefr[0];
 
     public static string BuildSafeSlug(string input)
     {

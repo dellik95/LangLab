@@ -90,6 +90,7 @@ route	GET	/api/exercise-sessions/{id:guid}/items/{itemId:guid}/transcript	GetDic
 route	GET	/api/grammar	ListGrammarTopics	AuthenticatedUser||			-
 route	GET	/api/grammar/{slug}	GetGrammarTopic	AuthenticatedUser||			-
 route	GET	/api/languages	GetActiveLanguages				-
+route	GET	/api/languages/options	GetLearningOptions	anonymous			-
 route	GET	/api/leaderboards		authenticated||			-
 route	GET	/api/lessons/{id:guid}	GetPublishedLessonById	AuthenticatedUser||			-
 route	GET	/api/lessons/{id:guid}/vocabulary	GetLessonVocabulary	AuthenticatedUser||			-
@@ -363,6 +364,7 @@ openapi	GET	/api/exercise-sessions/{id}/items/{itemId}/transcript	GetDictationIt
 openapi	GET	/api/grammar	ListGrammarTopics	-	-	-	200|00D7A11F9FADE3668EC6CFCFE16C4C9F14B94FFD0A7382511E77520D62969633
 openapi	GET	/api/grammar/{slug}	GetGrammarTopic	-	-	-	200,404|CD725BDCE27299E7BB20F24D0861766AEE09EEAE4D2BD63A1C5F260710996583
 openapi	GET	/api/languages	GetActiveLanguages	-	-	-	200|9A4EBE988027917C5F192C03E3D3B153FCCB7CC9CC925EFBE9090D74C6342394
+openapi	GET	/api/languages/options	GetLearningOptions	-	-	-	200|23FA463447F427DA30F1ED49D0FADC48767C950210A828E955A602F9E250E569
 openapi	GET	/api/leaderboards		-	-	-	200|406599620DD2569D5A807D1FDA83FF37BFACCAAA5473AE2517EEC61C87454758
 openapi	GET	/api/lessons/{id}	GetPublishedLessonById	-	-	-	200,401,404|E1C5BE657446D3D44B56F3BB3AF79AC347014453787AF39697CCD44B1FA591EB
 openapi	GET	/api/lessons/{id}/vocabulary	GetLessonVocabulary	-	-	-	200,404|2EFF6D2FB5523E9D1B0A6CC6DB337162A8C54861989DF086705134A976F747A3
@@ -670,6 +672,7 @@ schema	GrantScopedRoleRequest	34EFA4498C51D84803C023F49DEDA55FBDF472417DD24191FC
 schema	ImportCoursePackageRequest	2CE1DC0496826C25507D7B6A1E8D71B23C93EE87BE07F4B7D3BC6013E776FBE6
 schema	JsonElement	44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A
 schema	LanguageProfileDto	93F1FCD1DE766A5F24258982843BA8622FB96B102C019DE6AA0337BA031FE392
+schema	LearningOptionsDto	A7E3E7FA3467EBEB5C34E95B2CCD1DDE3A777D5148C1D96C520301E6F8FC2DD4
 schema	LearningPathDto	8EFFCD37349C09FC122D1AE83C9023DDAB4E0251C254EECD19CC2C437A2DD427
 schema	LearningPathLessonItemDto	E06D3C8B4F736C1E09652D34263A056074CE4FC7B89BF198A4141F2719505BA0
 schema	LearningPathModuleDto	60743BCA9A1F56FF701C7E45B446EF45DBD15A6A2E1A34DB974FA204ED86DBD3

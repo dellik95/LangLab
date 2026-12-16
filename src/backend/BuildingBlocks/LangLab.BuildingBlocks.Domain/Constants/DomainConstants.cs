@@ -60,3 +60,10 @@ public static class DefaultLocales
     public const string SpanishSpain = "es-ES";
     public const string CefrScale = "CEFR";
 }
+
+public static class ProficiencyLevels
+{
+    public static IReadOnlyList<string> Cefr { get; } = Array.AsReadOnly<string>(["A1", "A2", "B1", "B2", "C1", "C2"]);
+
+    public static bool IsCefr(string? value) => Cefr.Contains(value, StringComparer.OrdinalIgnoreCase);
+}

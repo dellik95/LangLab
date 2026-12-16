@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Contracts;
 using Microsoft.EntityFrameworkCore;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
@@ -31,8 +32,7 @@ public sealed class IdentityAnalyticsReader(IdentityDbContext identityDb) : IIde
             .ToListAsync(cancellationToken);
 
         var totalLevelProfiles = rawLevelCounts.Sum(x => x.Count);
-        string[] cefrOrder = ["A1", "A2", "B1", "B2", "C1", "C2"];
-        var cefrDistribution = cefrOrder
+        var cefrDistribution = ProficiencyLevels.Cefr
             .Select(lvl =>
             {
                 var rawCount = rawLevelCounts.FirstOrDefault(x => x.Level.Equals(lvl, StringComparison.OrdinalIgnoreCase))?.Count ?? 0;

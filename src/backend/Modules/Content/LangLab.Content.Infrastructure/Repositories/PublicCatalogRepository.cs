@@ -1,5 +1,6 @@
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Catalog;
+using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
@@ -9,8 +10,18 @@ namespace LangLab.Content.Infrastructure.Repositories;
 
 public sealed class PublicCatalogRepository(
     ContentDbContext dbContext,
-    CatalogCache cache) : IPublicCatalogRepository, ILessonPlayerRepository
+    CatalogCache cache) : IPublicCatalogRepository, ILessonPlayerRepository, IPublishedProgramReader
 {
+    public Task<string[]> GetPublishedProgramsAsync(CancellationToken cancellationToken) =>
+        cache.ReadAsync<string[]>("published-programs", async ct =>
+            await dbContext.Courses.AsNoTracking()
+                .Where(course => course.Status == PublicationStatus.Published &&
+                    course.Program != null && course.Program.Trim() != "")
+                .Select(course => course.Program!)
+                .Distinct()
+                .OrderBy(program => program)
+                .ToArrayAsync(ct), cancellationToken);
+
     public async Task<PagedPublicCatalogResponse> SearchPublishedAsync(
         CatalogCoursesQuery query,
         CancellationToken cancellationToken = default)

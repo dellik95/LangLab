@@ -6,6 +6,20 @@ public static class AiSchema
     public const string MigrationsHistoryTable = "__EFMigrationsHistory";
 }
 
+public static class AiLearningDefaults
+{
+    public const string Level = "A2";
+    public const string TutorMode = "practice";
+    public const string WritingType = "essay";
+    public const string ExerciseType = "Mixed";
+    public const int ExerciseCount = 5;
+
+    public static IReadOnlyList<string> TutorModes { get; } = [TutorMode, "grammar", "conversation", "correction"];
+    public static IReadOnlyList<string> WritingTypes { get; } = [WritingType, "email", "message", "story"];
+    public static IReadOnlyList<string> ExerciseTypes { get; } =
+        [ExerciseType, "MultipleChoice", "FillInBlank", "TrueFalse", "Translation", "WordOrder"];
+}
+
 public static class AiAgentKeys
 {
     public const string Translator = "translator";
