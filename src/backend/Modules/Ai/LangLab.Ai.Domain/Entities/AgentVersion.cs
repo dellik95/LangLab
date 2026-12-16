@@ -1,3 +1,4 @@
+using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
@@ -14,8 +15,8 @@ public sealed class AgentVersion : Entity<Guid>
     public string SystemPromptTemplate { get; private set; } = string.Empty;
     public string EnabledToolsJson { get; private set; } = "[]";
     public string LanguageOverridesJson { get; private set; } = "{}";
-    public float Temperature { get; private set; } = 0.2f;
-    public int MaxOutputTokens { get; private set; } = 700;
+    public float Temperature { get; private set; } = AgentGenerationLimits.DefaultTemperature;
+    public int MaxOutputTokens { get; private set; } = AgentGenerationLimits.DefaultOutputTokens;
     public int TimeoutSeconds { get; private set; }
     public decimal InputPricePer1kTokensUsd { get; private set; }
     public decimal OutputPricePer1kTokensUsd { get; private set; }
@@ -47,8 +48,8 @@ public sealed class AgentVersion : Entity<Guid>
         bool isActive,
         DateTimeOffset createdAtUtc,
         string enabledToolsJson = "[]",
-        float temperature = 0.2f,
-        int maxOutputTokens = 700,
+        float temperature = AgentGenerationLimits.DefaultTemperature,
+        int maxOutputTokens = AgentGenerationLimits.DefaultOutputTokens,
         string languageOverridesJson = "{}",
         string? notes = null,
         bool isEnabled = true,
@@ -69,8 +70,8 @@ public sealed class AgentVersion : Entity<Guid>
             SystemPromptTemplate = systemPromptTemplate,
             EnabledToolsJson = string.IsNullOrWhiteSpace(enabledToolsJson) ? "[]" : enabledToolsJson.Trim(),
             LanguageOverridesJson = string.IsNullOrWhiteSpace(languageOverridesJson) ? "{}" : languageOverridesJson.Trim(),
-            Temperature = Math.Clamp(temperature, 0f, 1.5f),
-            MaxOutputTokens = Math.Clamp(maxOutputTokens, 64, 4096),
+            Temperature = Math.Clamp(temperature, AgentGenerationLimits.MinTemperature, AgentGenerationLimits.MaxTemperature),
+            MaxOutputTokens = Math.Clamp(maxOutputTokens, AgentGenerationLimits.MinOutputTokens, AgentGenerationLimits.MaxOutputTokens),
             TimeoutSeconds = Math.Clamp(timeoutSeconds, 5, 120),
             InputPricePer1kTokensUsd = Math.Max(0m, inputPricePer1kTokensUsd),
             OutputPricePer1kTokensUsd = Math.Max(0m, outputPricePer1kTokensUsd),
@@ -110,8 +111,8 @@ public sealed class AgentVersion : Entity<Guid>
         SystemPromptTemplate = systemPromptTemplate;
         EnabledToolsJson = string.IsNullOrWhiteSpace(enabledToolsJson) ? "[]" : enabledToolsJson.Trim();
         LanguageOverridesJson = string.IsNullOrWhiteSpace(languageOverridesJson) ? "{}" : languageOverridesJson.Trim();
-        Temperature = Math.Clamp(temperature, 0f, 1.5f);
-        MaxOutputTokens = Math.Clamp(maxOutputTokens, 64, 4096);
+        Temperature = Math.Clamp(temperature, AgentGenerationLimits.MinTemperature, AgentGenerationLimits.MaxTemperature);
+        MaxOutputTokens = Math.Clamp(maxOutputTokens, AgentGenerationLimits.MinOutputTokens, AgentGenerationLimits.MaxOutputTokens);
         TimeoutSeconds = Math.Clamp(timeoutSeconds, 5, 120);
         InputPricePer1kTokensUsd = Math.Max(0m, inputPricePer1kTokensUsd);
         OutputPricePer1kTokensUsd = Math.Max(0m, outputPricePer1kTokensUsd);

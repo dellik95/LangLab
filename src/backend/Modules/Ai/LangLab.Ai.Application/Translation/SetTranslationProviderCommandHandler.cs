@@ -6,10 +6,14 @@ namespace LangLab.Ai.Application.Translation;
 public sealed class SetTranslationProviderCommandHandler(ITranslationAdministrationStore admin,
     ITranslationEndpointPolicy endpoints)
 {
-    public async Task<CommandOutcome> HandleAsync(string name, TranslationProviderConfiguration input, Guid actor, string traceId, CancellationToken ct)
+    public async Task<CommandOutcome> HandleAsync(string name, TranslationProviderUpdate input, Guid actor, string traceId, CancellationToken ct)
     {
-        if (TranslationAdminValidator.InvalidProvider(name, input) || !endpoints.IsAllowed(name, input.Endpoint)) return Invalid();
-        if (!await admin.UpdateProviderAsync(input, ct)) return Missing();
+        if (TranslationAdminValidator.InvalidProvider(name, input)) return Invalid();
+        if (!endpoints.IsAllowed(name, input.Endpoint))
+            return (DomainFailure)ValidationFailure.ForField("endpoint", "Unsupported translation endpoint.");
+        var result = await admin.UpdateProviderAsync(input, ct);
+        if (result == ProviderUpdateResult.Missing) return Missing();
+        if (result == ProviderUpdateResult.Conflict) return Conflict();
         if (!await admin.TrySaveAsync(new(actor, "set-provider", name, traceId), ct)) return Conflict();
         return Success.Value;
     }

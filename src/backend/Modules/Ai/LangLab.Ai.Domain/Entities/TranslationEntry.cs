@@ -1,3 +1,4 @@
+using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
@@ -29,9 +30,9 @@ public sealed class TranslationEntry : Entity<Guid>
 
     public void SetOrigin(string identity, string context, string provider, string model, string promptVersion)
     {
-        ContentType = SourceText.Contains('\n') ? "block"
-            : SourceText.EndsWith('.') || SourceText.EndsWith('?') || SourceText.EndsWith('!') ? "sentence"
-            : SourceText.Any(char.IsWhiteSpace) ? "phrase" : "word";
+        ContentType = SourceText.Contains('\n') ? TranslationContentTypes.Block
+            : SourceText.EndsWith('.') || SourceText.EndsWith('?') || SourceText.EndsWith('!') ? TranslationContentTypes.Sentence
+            : SourceText.Any(char.IsWhiteSpace) ? TranslationContentTypes.Phrase : TranslationContentTypes.Word;
         IdentityKey = identity;
         Context = context;
         Provider = provider;
