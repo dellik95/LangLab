@@ -1,8 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { extractApiError } from '../../core/api/api-error.model';
-import { firstValueFrom } from 'rxjs';
-import { AuthApiService } from '../../core/auth/auth-api.service';
+import { SessionCoordinator } from '../../core/session/session-coordinator.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
 import { UiAlert, UiCard, UiIcon, UiLink, UiStateBox } from '../../shared/ui';
@@ -68,7 +67,7 @@ import { UiAlert, UiCard, UiIcon, UiLink, UiStateBox } from '../../shared/ui';
 })
 export class PricingResultPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
-  private readonly authApi = inject(AuthApiService);
+  private readonly coordinator = inject(SessionCoordinator);
   private readonly sessionStore = inject(SessionStore);
 
   protected readonly status = signal<'processing' | 'success' | 'cancel' | 'error'>('processing');
@@ -91,8 +90,7 @@ export class PricingResultPage implements OnInit {
       }
       if (this.sessionStore.isAuthenticated()) {
         try {
-          const me = await firstValueFrom(this.authApi.getMe());
-          this.sessionStore.updateUser(me);
+          await this.coordinator.reloadAccess();
         } catch {
           // Non-fatal: session will refresh on next navigation
         }

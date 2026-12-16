@@ -1,4 +1,12 @@
 {
+  "offline": {
+    "storageFailed": "Could not save your progress. Check storage access and available space.",
+    "syncFailed": "Sync stopped. Pending changes are still on this device.",
+    "RevokedAccess": "Course access was revoked. Its downloads were removed.",
+    "StaleRevision": "This lesson has changed. Reopen it to continue.",
+    "Invalid": "The server rejected invalid changes.",
+    "Conflict": "Progress versions differ. Reopen the lesson to continue."
+  },
   "brand": {
     "name": "LangLab",
     "tagline": "Multi-language learning platform"
@@ -29,6 +37,7 @@
     "errorConflict": "This record was modified by another user. Reload and try again.",
     "errorRateLimited": "Too many attempts. Wait {{seconds}}s and try again.",
     "skipToContent": "Skip to main content",
+    "localeSaveFailed": "Could not save your language. Your previous choice was restored.",
     "languageSwitcherLabel": "Interface language",
     "add": "Add"
   },
@@ -266,6 +275,7 @@
     "tabNotifications": "Reminders"
   },
   "catalog": {
+    "allLanguages": "All languages",
     "title": "Course Catalog",
     "subtitle": "Pick a program that matches your goal and level — from first steps to travel, work, and fluent conversation.",
     "heroBadge": "Español · Curated Programs A1–C2",
