@@ -6,6 +6,10 @@ Run this checklist alongside automated `@axe-core/playwright` checks before ever
    - Tab through PublicShell, StudentShell, and AdminShell headers/sidebars with visible focus rings.
    - Verify "Skip to main content" link appears on first `Tab` and moves focus to `#main-content`.
    - Confirm mobile menu and `<ll-confirm-dialog>` trap focus and close on `Escape`.
+   - On the profile and lesson handbook tabs, check one tab stop per group, Left/Right, Home/End, disabled tabs and the announced panel name.
+   - Open the vocabulary dialog at 320 CSS pixels with the software keyboard visible. Reach all actions, dismiss it and verify focus returns to its trigger.
+   - Use arrow keys in the word menu. Escape should return focus to the trigger and Tab should leave the menu.
+   - At 200% zoom, check that captions and column headers identify each table and that status updates are announced once.
 2. **Forms & Error Announcements**
    - Submit Register, Login, Onboarding, and Admin Course forms with missing/invalid data.
    - Confirm inline field errors are linked via `aria-describedby` and form-level alerts use `role="alert"`.
