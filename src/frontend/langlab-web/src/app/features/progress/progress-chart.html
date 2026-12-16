@@ -1,0 +1,117 @@
+@let data = overview();
+<div class="lg:col-span-7 min-w-0">
+  <ll-card padding="lg">
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+            {{ 'progress.dynamicsTitle' | t }}
+          </h2>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-0.5">
+            {{ 'progress.dynamicsSubtitle' | t : { days: data.periodDays } }}
+          </p>
+        </div>
+        <ll-badge tone="primary">+{{ formattedPeriodXp() }} XP</ll-badge>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <svg
+          [attr.viewBox]="'0 0 ' + chartWidth + ' ' + chartHeight"
+          class="w-full h-48 overflow-visible"
+          role="img"
+          [attr.aria-label]="'progress.dynamicsTitle' | t"
+        >
+          <defs>
+            <linearGradient id="llProgressAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--color-primary)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--color-primary)" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          <!-- Baseline grid lines -->
+          <line
+            x1="20"
+            [attr.y1]="chartBaseY"
+            [attr.x2]="chartWidth - 20"
+            [attr.y2]="chartBaseY"
+            stroke="var(--color-border)"
+            stroke-width="1"
+          />
+          <line
+            x1="20"
+            [attr.y1]="chartBaseY * 0.55"
+            [attr.x2]="chartWidth - 20"
+            [attr.y2]="chartBaseY * 0.55"
+            stroke="var(--color-border)"
+            stroke-width="1"
+            stroke-dasharray="4 4"
+          />
+
+          @if (areaPath()) {
+            <path [attr.d]="areaPath()" fill="url(#llProgressAreaGrad)" />
+            <path
+              [attr.d]="linePath()"
+              fill="none"
+              stroke="var(--color-primary)"
+              stroke-width="2.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          }
+
+          @for (pt of chartPoints(); track pt.date) {
+            <circle
+              [attr.cx]="pt.x"
+              [attr.cy]="pt.y"
+              [attr.r]="pt.xpEarned > 0 || pt.studyMinutes > 0 ? 4.5 : 3"
+              fill="var(--color-surface-card)"
+              stroke="var(--color-primary)"
+              stroke-width="2.5"
+            >
+              <title>{{ pt.date }}: {{ pt.xpEarned }} XP · {{ pt.studyMinutes }} min</title>
+            </circle>
+            @if (pt.showLabel) {
+              <text
+                [attr.x]="pt.x"
+                [attr.y]="chartHeight - 6"
+                text-anchor="middle"
+                fill="var(--color-text-secondary)"
+                font-size="11"
+                font-weight="600"
+              >
+                @if (data.periodDays <= 7) {
+                  {{ ('progress.day_' + pt.dayKey) | t }}
+                } @else {
+                  {{ pt.date.slice(5) }}
+                }
+              </text>
+            }
+          }
+        </svg>
+      </div>
+
+      <!-- Accessible data table alternative for screen readers (WCAG 2.1 AA) -->
+      <table class="sr-only">
+        <caption>{{ 'progress.dynamicsTitle' | t }}</caption>
+        <thead>
+          <tr>
+            <th>{{ 'progress.colDate' | t }}</th>
+            <th>{{ 'progress.colMinutes' | t }}</th>
+            <th>{{ 'progress.colLessons' | t }}</th>
+            <th>XP</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (day of data.activitySeries; track day.date) {
+            <tr>
+              <td>{{ day.date }}</td>
+              <td>{{ day.studyMinutes }}</td>
+              <td>{{ day.lessonsCompleted }}</td>
+              <td>{{ day.xpEarned }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ll-card>
+</div>

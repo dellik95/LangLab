@@ -1,8 +1,9 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { Component, computed, inject, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { learningDay } from '../../core/learning/learning-day';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { AchievementsApiService, AchievementsOverviewDto, DailyChallengeDto, TodayChallengesDto, UserAchievementDto } from '../../core/learning/achievements-api.service';
+import { AchievementsApiService, DailyChallengeDto, UserAchievementDto } from '../../core/learning/achievements-api.service';
 import { SessionStore } from '../../core/session/session.store';
 import { UiBadge, UiIcon, UiPageHeader, UiStateBox } from '../../shared/ui';
 
@@ -13,15 +14,23 @@ type AchievementFilter = 'all' | 'progress' | 'consistency' | 'mastery' | 'vocab
   imports: [TranslatePipe, UiBadge, UiIcon, UiPageHeader, UiStateBox],
   templateUrl: './achievements-page.html',
 })
-export class AchievementsPage implements OnInit {
+export class AchievementsPage {
   private readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
-  private readonly achievementsApi = inject(AchievementsApiService, { optional: true });
-
-  protected readonly loading = signal(false);
+  private readonly achievementsApi = inject(AchievementsApiService);
+  private readonly day = learningDay();
+  private readonly params = computed(() => ({
+    language: this.sessionStore.user()?.activeTargetLanguage, session: this.sessionStore.sessionGeneration(), day: this.day(),
+  }));
+  protected readonly awards = rxResource({
+    params: this.params, stream: ({ params }) => this.achievementsApi.getAchievements(params.language),
+  });
+  protected readonly daily = rxResource({
+    params: this.params, stream: ({ params }) => this.achievementsApi.getTodayChallenges(params.language),
+  });
   protected readonly selectedCategory = signal<AchievementFilter>('all');
-  protected readonly overview = signal<AchievementsOverviewDto | null>(null);
-  protected readonly todayChallenges = signal<TodayChallengesDto | null>(null);
+  protected readonly overview = computed(() => this.awards.hasValue() ? this.awards.value() : null);
+  protected readonly todayChallenges = computed(() => this.daily.hasValue() ? this.daily.value() : null);
 
   protected readonly isEnglish = computed(() => this.i18n.locale() === 'en');
 
@@ -59,28 +68,4 @@ export class AchievementsPage implements OnInit {
     if (!ov || ov.levelXpTarget <= 0) return 0;
     return Math.min(100, Math.round((ov.levelXpProgress / ov.levelXpTarget) * 100));
   });
-
-  ngOnInit(): void {
-    if (this.achievementsApi) {
-      void this.loadGamification();
-    }
-  }
-
-  private async loadGamification(): Promise<void> {
-    if (!this.achievementsApi) return;
-    this.loading.set(true);
-    try {
-      const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
-      const [ach, chal] = await Promise.all([
-        firstValueFrom(this.achievementsApi.getAchievements(lang)),
-        firstValueFrom(this.achievementsApi.getTodayChallenges(lang)),
-      ]);
-      this.overview.set(ach);
-      this.todayChallenges.set(chal);
-    } catch {
-      // Non-blocking fallback
-    } finally {
-      this.loading.set(false);
-    }
-  }
 }

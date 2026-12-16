@@ -1,3 +1,4 @@
+import { SessionStore } from '../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
@@ -122,5 +123,32 @@ describe('GrammarPage', () => {
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('Soy de Ucrania');
     expect(fixture.nativeElement.querySelector('[lang="es"]')).not.toBeNull();
+  });
+
+  it('rejects topics from the previous language and clears its filters', async () => {
+    const api = {
+      listGrammarTopics: () => of([{ targetLanguage: 'es', slug: 'old', levelCode: 'A1', category: 'verbs' }]),
+      getGrammarTopic: () => of({ targetLanguage: 'es', slug: 'old' }),
+    };
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: GrammarApiService, useValue: api }] });
+    TestBed.overrideComponent(GrammarPage, { set: { template: '', imports: [] } });
+    const signIn = (language: string) => TestBed.inject(SessionStore).setSession({
+      accessToken: 'test', expiresAtUtc: '', user: {
+        id: 'student', email: 'test@example.com', displayName: 'Student', uiLocale: 'uk',
+        activeTargetLanguage: language, roles: ['Student'], onboardingCompleted: true,
+      },
+    });
+    signIn('es');
+    const fixture = TestBed.createComponent(GrammarPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    expect(page['activeDbTopic']()?.slug).toBe('old');
+    page['selectedLevel'].set('A1');
+    signIn('de');
+    await fixture.whenStable();
+    expect(page['selectedLevel']()).toBe('ALL');
+    expect(page['activeDbTopic']()).toBeNull();
+    expect(page['dbTopics']()).toEqual([]);
   });
 });

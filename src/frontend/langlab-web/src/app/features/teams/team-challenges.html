@@ -1,0 +1,47 @@
+@if (feedback(); as message) {
+  <ll-alert [tone]="feedbackTone()" [message]="message" />
+}
+<ll-card>
+  <div class="space-y-4">
+    <h3 class="text-base font-extrabold text-[var(--color-text-primary)]">
+      {{ 'm4.groupChallengesTitle' | t }}
+    </h3>
+    @if (canManage()) {
+      <div class="space-y-2">
+        <ll-input size="sm" [(value)]="challengeTitle" [placeholder]="'m4.challengeTitlePlaceholder' | t" />
+        <div class="grid grid-cols-2 gap-2">
+          <ll-select size="sm" [options]="metricOptions()" [(value)]="challengeMetric" />
+          <ll-input size="sm" type="number" [(value)]="challengeTarget" />
+        </div>
+        <ll-button size="sm" variant="primary" [loading]="busy()" [disabled]="challengeTitle().trim().length < 3" (clicked)="createChallenge()">
+          <ll-icon name="target" [size]="14" />
+          {{ 'm4.createChallengeBtn' | t }}
+        </ll-button>
+      </div>
+    }
+
+    <div class="space-y-2">
+      @if (list.isLoading()) {
+        <ll-state-box kind="loading" [title]="'common.loading' | t" />
+      } @else if (list.error()) {
+        <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="list.reload()" />
+      } @else {
+      @for (ch of challenges(); track ch.id) {
+        <div class="rounded-xl border border-[var(--color-border)] p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[var(--color-text-primary)]">{{ ch.title }}</span>
+            <ll-badge [tone]="ch.isActive ? 'success' : 'neutral'">
+              {{ ch.currentValue }} / {{ ch.targetValue }} {{ ch.metric.toUpperCase() }}
+            </ll-badge>
+          </div>
+          <div class="h-2 w-full rounded-full bg-[var(--color-surface-subtle)] overflow-hidden">
+            <div class="h-full rounded-full bg-[var(--color-primary)]" [style.width.%]="ch.progressPercent"></div>
+          </div>
+        </div>
+      } @empty {
+        <p class="text-xs text-[var(--color-text-muted)]">{{ 'common.noResults' | t }}</p>
+      }
+      }
+    </div>
+  </div>
+</ll-card>
