@@ -1,5 +1,5 @@
 import { rxResource } from '@angular/core/rxjs-interop';
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -34,32 +34,34 @@ export class VocabularyPage {
   protected readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
 
-  protected readonly activeTab = signal<string>('dictionary');
+  private readonly scope = computed(() => ({ language: this.activeLanguage(), session: this.sessionStore.sessionGeneration() }));
+  private readonly revision = computed(() => this.vocabApi.revision(this.activeLanguage()));
+  protected readonly activeTab = linkedSignal({ source: this.scope, computation: (): string => 'dictionary' });
   protected readonly refreshTick = signal(0);
-  protected readonly showAddForm = signal(false);
+  protected readonly showAddForm = linkedSignal({ source: this.scope, computation: (): boolean => false });
   protected readonly importingStarter = signal(false);
-  protected readonly actionNotice = signal<string | null>(null);
-  protected readonly actionError = signal<string | null>(null);
+  protected readonly actionNotice = linkedSignal({ source: this.scope, computation: (): string | null => null });
+  protected readonly actionError = linkedSignal({ source: this.scope, computation: (): string | null => null });
 
-  protected readonly searchQuery = signal('');
-  protected readonly levelFilter = signal<string | null>(null);
-  protected readonly statusFilter = signal<string | null>(null);
-  protected readonly favoritesOnly = signal(false);
+  protected readonly searchQuery = linkedSignal({ source: this.scope, computation: (): string => '' });
+  protected readonly levelFilter = linkedSignal({ source: this.scope, computation: (): string | null => null });
+  protected readonly statusFilter = linkedSignal({ source: this.scope, computation: (): string | null => null });
+  protected readonly favoritesOnly = linkedSignal({ source: this.scope, computation: (): boolean => false });
 
   protected readonly activeLanguage = computed(
     () => this.sessionStore.user()?.activeTargetLanguage ?? 'es',
   );
 
-  protected readonly dictionaryResource = resource({
+  protected readonly dictionaryResource = rxResource({
     params: () => ({
       language: this.activeLanguage(),
       q: this.searchQuery().trim() || null,
       level: this.levelFilter(),
       status: this.statusFilter(),
       favoritesOnly: this.favoritesOnly(),
-      tick: this.refreshTick(),
+      tick: this.refreshTick(), revision: this.revision(), session: this.sessionStore.sessionGeneration(),
     }),
-    loader: ({ params }) => firstValueFrom(this.vocabApi.getDictionary(params)),
+    stream: ({ params }) => this.vocabApi.getDictionary(params),
   });
 
   protected readonly dueQueueResource = rxResource({
@@ -67,19 +69,19 @@ export class VocabularyPage {
       this.activeTab() === 'flashcards' && this.sessionStore.hasSrsFlashcards()
         ? {
             language: this.activeLanguage(),
-            tick: this.refreshTick(),
+            tick: this.refreshTick(), revision: this.revision(), session: this.sessionStore.sessionGeneration(),
           }
         : undefined,
-    stream: ({ params }) => this.vocabApi.getDueReviews(params.language, 20),
+    stream: ({ params }) => this.vocabApi.getDueReviews(params.language),
   });
 
   protected readonly curatedLexemesResource = rxResource({
     params: () => this.activeTab() === 'lists'
-      ? { language: this.activeLanguage(), tick: this.refreshTick() } : undefined,
+      ? { language: this.activeLanguage(), tick: this.refreshTick(), revision: this.revision(), session: this.sessionStore.sessionGeneration() } : undefined,
     stream: ({ params }) => this.vocabApi.getCuratedLexemes(params.language),
   });
 
-  protected readonly dictionary = computed(() => this.dictionaryResource.value() ?? null);
+  protected readonly dictionary = computed(() => this.dictionaryResource.hasValue() ? this.dictionaryResource.value() : null);
   protected readonly dueQueue = computed(() => this.dueQueueResource.hasValue() ? this.dueQueueResource.value() : null);
   protected readonly curatedLexemes = computed<readonly LessonLexemeItemDto[]>(
     () => this.curatedLexemesResource.hasValue() ? this.curatedLexemesResource.value() : [],
@@ -121,14 +123,16 @@ export class VocabularyPage {
 
   protected async onImportStarterPack(): Promise<void> {
     if (this.importingStarter()) return;
+    const scope = this.scope();
     this.importingStarter.set(true);
     this.actionError.set(null);
     try {
       await firstValueFrom(this.vocabApi.importStarterPack(this.activeLanguage()));
+      if (scope !== this.scope()) return;
       this.actionNotice.set('vocab.starterImported');
       this.refreshTick.update((t) => t + 1);
     } catch {
-      this.actionError.set('common.errorGeneric');
+      if (scope === this.scope()) this.actionError.set('common.errorGeneric');
     } finally {
       this.importingStarter.set(false);
     }
@@ -136,6 +140,7 @@ export class VocabularyPage {
 
   protected async onSaveCuratedLexeme(lex: LessonLexemeItemDto): Promise<void> {
     if (lex.savedUserWordId) return;
+    const scope = this.scope();
     try {
       await firstValueFrom(
         this.vocabApi.saveWord({
@@ -143,10 +148,10 @@ export class VocabularyPage {
           sourceType: 'StarterPack',
         }),
       );
+      if (scope !== this.scope()) return;
       this.actionNotice.set('vocab.wordAdded');
-      this.refreshTick.update((t) => t + 1);
     } catch {
-      this.actionError.set('common.errorGeneric');
+      if (scope === this.scope()) this.actionError.set('common.errorGeneric');
     }
   }
 }

@@ -1,3 +1,4 @@
+import { reviewInterval } from '../review-interval';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -115,10 +116,5 @@ export class VocabularyDictionaryTab {
     }
   }
 
-  protected formatDaysInterval(days: number): string {
-    if (days < 1) {
-      return this.i18n.translate('controls.min', { count: this.i18n.formatNumber(Math.max(1, Math.round(days * 24 * 60))) });
-    }
-    return this.i18n.translate('controls.day', { count: this.i18n.formatNumber(days, { maximumFractionDigits: 1 }) });
-  }
+  protected readonly formatDaysInterval = reviewInterval();
 }

@@ -21,6 +21,10 @@
     <ll-alert tone="error" [message]="actionError()! | t" />
   }
 
+  @if (dictionaryResource.error()) {
+    <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+    <ll-button (clicked)="dictionaryResource.reload()">{{ 'common.retry' | t }}</ll-button>
+  }
   @if (dictionary(); as dict) {
     <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       <ll-stat-card [value]="'' + dict.summary.totalWords" [label]="'vocab.kpiMyWords' | t" tone="primary">
@@ -65,8 +69,8 @@
               [activeLanguage]="activeLanguage()"
               [dueQueue]="dueQueue()"
               [loading]="dueQueueResource.isLoading()"
-              (queueRefreshRequested)="refreshTick.set(refreshTick() + 1)"
-              (sessionCompleted)="refreshTick.set(refreshTick() + 1)"
+              (queueRefreshRequested)="dueQueueResource.reload()"
+              (sessionCompleted)="onDictionaryChanged(null)"
               (switchToDictionary)="onTabChange('dictionary')"
               (importStarterRequested)="onImportStarterPack()"
               (errorOccurred)="onError($event)"
@@ -103,7 +107,7 @@
     <ll-vocabulary-add-word-modal
       [(open)]="showAddForm"
       [activeLanguage]="activeLanguage()"
-      (saved)="onDictionaryChanged('vocab.wordAdded')"
+      (saved)="actionNotice.set('vocab.wordAdded')"
     />
   } @error {
     <p role="alert">{{ 'common.errorGeneric' | t }}</p>
