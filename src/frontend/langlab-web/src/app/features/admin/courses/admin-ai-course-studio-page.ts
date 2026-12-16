@@ -218,7 +218,7 @@ interface AudienceCardOption {
 
                 <div class="grid gap-3 sm:grid-cols-2">
                   <ll-field [label]="'admin.levelCode' | t" fieldId="ai-level">
-                    <ll-select inputId="ai-level" [options]="levelOptions" [(value)]="levelCode" />
+                    <ll-select inputId="ai-level" [options]="levelOptions()" [(value)]="levelCode" />
                   </ll-field>
                   <ll-field [label]="'studio.styleLabel' | t" fieldId="ai-style">
                     <ll-select inputId="ai-style" [options]="styleOptions" [(value)]="pedagogicalStyle" />
@@ -428,10 +428,7 @@ export class AdminAiCourseStudioPage {
     { value: 'en', label: 'English (en)' },
   ];
 
-  protected readonly levelOptions: readonly UiSelectOption[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((l) => ({
-    value: l,
-    label: l,
-  }));
+  protected readonly levelOptions = this.languageStore.levelOptions;
 
   protected readonly styleOptions: readonly UiSelectOption[] = [
     { value: 'playful', label: 'Ігровий та живий' },
@@ -442,17 +439,15 @@ export class AdminAiCourseStudioPage {
 
   protected readonly languageOptions = computed<readonly UiSelectOption[]>(() => {
     const langs = this.languageStore.languages();
-    return langs.length > 0
-      ? langs.map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` }))
-      : [{ value: 'es', label: 'Español (es)' }];
+    return langs.map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` }));
   });
 
   // Step 1 signals
   protected readonly sourceTitle = signal('');
   protected readonly sourceText = signal('');
-  protected readonly targetLanguage = signal('es');
+  protected readonly targetLanguage = this.languageStore.languageSelection();
   protected readonly instructionLocale = signal<string>(this.i18n.locale());
-  protected readonly levelCode = signal('A1');
+  protected readonly levelCode = this.languageStore.levelSelection();
   protected readonly targetAudience = signal('adults');
   protected readonly pedagogicalStyle = signal('practical');
   protected readonly desiredModules = signal('');

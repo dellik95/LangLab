@@ -31,9 +31,15 @@
     <div class="grid gap-3 sm:grid-cols-2 my-3">
       <label>Вихідний текст<textarea [(ngModel)]="standard.text"></textarea></label>
       <label>Переклад<textarea [(ngModel)]="standard.translation"></textarea></label>
-      <label>З мови<input [(ngModel)]="standard.sourceLanguage"></label><label>На мову<input [(ngModel)]="standard.targetLanguage"></label>
-      <label>Мова пояснення<input [(ngModel)]="standard.instructionLocale"></label><label>Рівень<input [(ngModel)]="standard.levelCode"></label>
-    </div><ll-button [disabled]="busy()" (clicked)="add()">Додати</ll-button>
+      <label>З мови<input [ngModel]="standard.sourceLanguage || registry.defaultLanguage()?.code" (ngModelChange)="standard.sourceLanguage = $event"></label><label>На мову<input [(ngModel)]="standard.targetLanguage"></label>
+      <label>Мова пояснення<input [(ngModel)]="standard.instructionLocale"></label><label>Рівень
+        <select [ngModel]="standardLevel()" (ngModelChange)="standardLevel.set($event)">
+          @for (level of registry.levels(); track level) {
+            <option [value]="level">{{ level }}</option>
+          }
+        </select>
+      </label>
+    </div><ll-button [disabled]="busy() || !standardLevel()" (clicked)="add()">Додати</ll-button>
   </details></ll-card>
   <ll-card><h2 class="font-bold">Збережені переклади</h2>
     <form class="grid gap-2 sm:grid-cols-4 my-3" (ngSubmit)="search(1)">

@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Service, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { SessionStore } from '../session/session.store';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
 import { API_ROUTES, STORAGE_KEYS } from '../constants/app.constants';
 
@@ -35,12 +36,19 @@ export class SpeechService {
 
   private readonly audioCache = new Map<string, SpeechPlaybackUrl>();
   private activeAudio: HTMLAudioElement | null = null;
-  private voicesLoadedFromServer = false;
+  private readonly session = inject(SessionStore);
+  private readonly voiceLanguage = signal('');
+  private voiceRevision = 0;
+  private loadedLanguage?: string;
   private playGeneration = 0;
 
   readonly neuralEnabled = signal(false);
   readonly serverVoices = signal<readonly SpeechVoiceOption[]>([]);
-  readonly browserSpanishVoices = signal<readonly SpeechSynthesisVoice[]>([]);
+  private readonly browserVoices = signal<readonly SpeechSynthesisVoice[]>([]);
+  private readonly matchingVoices = computed(() => {
+    const language = this.voiceLanguage().split('-')[0];
+    return this.browserVoices().filter(v => v.lang.toLowerCase().split('-')[0] === language);
+  });
   readonly selectedVoiceId = signal<string>(this.readStoredVoice());
   readonly rate = signal<SpeechSpeed>(this.readStoredRate());
   readonly isSpeaking = signal(false);
@@ -51,7 +59,7 @@ export class SpeechService {
     if (this.neuralEnabled() && this.serverVoices().length > 0) {
       return this.serverVoices();
     }
-    return this.browserSpanishVoices().map((v) => ({
+    return this.matchingVoices().map((v) => ({
       id: v.voiceURI,
       label: v.name,
       language: v.lang,
@@ -68,15 +76,19 @@ export class SpeechService {
     this.initBrowserVoices();
   }
 
-  async ensureInitialized(language?: string): Promise<void> {
-    if (this.voicesLoadedFromServer && !language) {
-      return;
-    }
-    this.voicesLoadedFromServer = true;
+  async ensureInitialized(language = this.session.learningContext()?.language ?? ''): Promise<void> {
+    const code = language.trim().toLowerCase().split('-')[0];
+    if (this.loadedLanguage === code) return;
+    const revision = ++this.voiceRevision;
+    this.voiceLanguage.set(code);
+    this.loadedLanguage = undefined;
+    this.neuralEnabled.set(false);
     try {
       const base = buildApiUrl(this.apiBaseUrl, API_ROUTES.speechVoices);
-      const url = language ? `${base}?language=${encodeURIComponent(language)}` : base;
+      const url = code ? `${base}?language=${encodeURIComponent(code)}` : base;
       const response = await firstValueFrom(this.http.get<SpeechVoicesApiResponse>(url));
+      if (revision !== this.voiceRevision) return;
+      this.loadedLanguage = code;
       this.neuralEnabled.set(response.enabled && response.voices.length > 0);
       this.serverVoices.set(response.voices);
       this.audioUnavailable.set(false);
@@ -89,7 +101,7 @@ export class SpeechService {
         }
       }
     } catch {
-      this.neuralEnabled.set(false);
+      if (revision === this.voiceRevision) this.neuralEnabled.set(false);
     }
   }
 
@@ -143,7 +155,7 @@ export class SpeechService {
     return this.speakingText() === this.cleanText(rawText);
   }
 
-  async speak(rawText: string, language = 'es'): Promise<void> {
+  async speak(rawText: string, language = this.session.learningContext()?.language ?? ''): Promise<void> {
     const cleaned = this.cleanText(rawText);
     if (!cleaned) {
       return;
@@ -156,7 +168,9 @@ export class SpeechService {
     }
 
     this.stop();
-    await this.ensureInitialized();
+    const requested = this.playGeneration;
+    await this.ensureInitialized(language);
+    if (requested !== this.playGeneration) return;
 
     if (this.neuralEnabled()) {
       const played = await this.playNeuralAudio(cleaned, language);
@@ -231,7 +245,7 @@ export class SpeechService {
     }
     try {
       const utterance = new SpeechSynthesisUtterance(text);
-      const targetLang = language === 'es' ? 'es-ES' : language;
+      const targetLang = language.includes('-') ? language : new Intl.Locale(language).maximize().baseName;
       utterance.lang = targetLang;
       utterance.rate = this.rate();
 
@@ -266,11 +280,7 @@ export class SpeechService {
     }
 
     const load = () => {
-      const all = window.speechSynthesis.getVoices();
-      const spanish = all
-        .filter((v) => v.lang.toLowerCase().startsWith('es'))
-        .sort((a, b) => this.scoreSpanishVoice(b) - this.scoreSpanishVoice(a));
-      this.browserSpanishVoices.set(spanish);
+      this.browserVoices.set(window.speechSynthesis.getVoices());
     };
 
     load();
@@ -278,35 +288,13 @@ export class SpeechService {
   }
 
   private pickBestBrowserVoice(targetLang: string): SpeechSynthesisVoice | null {
-    const spanishVoices = this.browserSpanishVoices();
-    if (spanishVoices.length === 0) {
-      return null;
-    }
-    const preferredId = this.selectedVoiceId();
-    const explicit = spanishVoices.find((v) => v.voiceURI === preferredId);
-    if (explicit) {
-      return explicit;
-    }
-    const exactLang = spanishVoices.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase());
-    return exactLang ?? spanishVoices[0] ?? null;
-  }
-
-  private scoreSpanishVoice(voice: SpeechSynthesisVoice): number {
-    let score = 0;
-    const name = voice.name.toLowerCase();
-    const lang = voice.lang.toLowerCase();
-
-    if (lang === 'es-es') score += 40;
-    else if (lang.startsWith('es-')) score += 20;
-
-    if (name.includes('natural') || name.includes('neural')) score += 60;
-    if (name.includes('google')) score += 45;
-    if (name.includes('online')) score += 35;
-    if (name.includes('elvira') || name.includes('alvaro') || name.includes('helena') || name.includes('pablo')) {
-      score += 25;
-    }
-    if (!voice.localService) score += 15;
-    return score;
+    const voices = this.matchingVoices();
+    const explicit = voices.find(voice => voice.voiceURI === this.selectedVoiceId());
+    if (explicit) return explicit;
+    const locale = new Intl.Locale(targetLang);
+    const matchesRegion = (voice: SpeechSynthesisVoice) =>
+      voice.lang.toLowerCase() === [locale.language, locale.region].filter(Boolean).join('-').toLowerCase();
+    return voices.find(matchesRegion) ?? voices.find(voice => voice.default) ?? voices[0] ?? null;
   }
 
   private cleanText(raw: string): string {

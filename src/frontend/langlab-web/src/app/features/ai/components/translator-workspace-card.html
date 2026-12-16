@@ -9,7 +9,7 @@
         class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none cursor-pointer"
       >
         @for (code of sourceOptions(); track code) {
-          <option [value]="code" [selected]="code === sourceLanguage()">{{ langLabelKey(code) | t }}</option>
+          <option [value]="code" [selected]="code === sourceLanguage()">{{ languageLabel(code) }}</option>
         }
       </select>
 
@@ -30,7 +30,7 @@
         class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none cursor-pointer"
       >
         @for (code of targetOptions(); track code) {
-          <option [value]="code" [selected]="code === targetLanguage()">{{ langLabelKey(code) | t }}</option>
+          <option [value]="code" [selected]="code === targetLanguage()">{{ languageLabel(code) }}</option>
         }
       </select>
     </div>
@@ -53,8 +53,8 @@
 
         <div class="flex items-center justify-between gap-2 pt-3">
           <div class="flex items-center gap-2">
-            @if (sourceLanguage() === 'es' && sourceText().trim().length > 0) {
-              <ll-speak-button [text]="sourceText()" size="sm" />
+            @if (canSpeak(sourceLanguage()) && sourceText().trim().length > 0) {
+              <ll-speak-button [lang]="sourceLanguage()" [text]="sourceText()" size="sm" />
             }
             @if (sourceText().length > 0) {
               <button
@@ -127,8 +127,8 @@
             </button>
 
             <div class="flex items-center gap-2">
-              @if (res.targetLanguage === 'es') {
-                <ll-speak-button [text]="res.translation" size="sm" />
+              @if (canSpeak(res.targetLanguage)) {
+                <ll-speak-button [lang]="res.targetLanguage" [text]="res.translation" size="sm" />
               }
               <button
                 type="button"

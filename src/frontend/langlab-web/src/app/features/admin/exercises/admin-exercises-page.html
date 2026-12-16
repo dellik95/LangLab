@@ -32,7 +32,7 @@
           </ll-field>
 
           <ll-field fieldId="ex-level" [label]="'admin.courseLevel' | t">
-            <ll-select inputId="ex-level" [options]="levelOptions" [value]="newLevel()" (valueChange)="newLevel.set($event)" />
+            <ll-select inputId="ex-level" [options]="levelOptions()" [value]="newLevel()" (valueChange)="newLevel.set($event)" />
           </ll-field>
 
           <ll-field fieldId="ex-accent" [label]="'admin.accentPolicy' | t">

@@ -1,8 +1,9 @@
+import { LanguageRegistryStore } from '../../core/languages/language-registry.store';
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, effect, inject, resource, signal, untracked } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, linkedSignal, resource, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { CatalogFilters, decodeCatalogQuery, loadCatalog } from './catalog-query';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { getGoalLabelKey } from '../../core/learning/goal-matching';
@@ -13,7 +14,6 @@ import { StudentProgressStore } from '../../core/progress/student-progress.store
 import { SessionStore } from '../../core/session/session.store';
 import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import {
-  BadgeTone,
   CourseCardData,
   PillOption,
   TargetLanguageSelector,
@@ -27,57 +27,7 @@ import {
 } from '../../shared/ui';
 import { CatalogApiService } from './catalog-api.service';
 
-const CATALOG_PAGE_SIZE = 12;
-const COURSE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
-
-interface UpcomingCoursePreview {
-  readonly levelCode: string;
-  readonly tone: BadgeTone;
-  readonly titleKey: string;
-  readonly descKey: string;
-  readonly lessons: number;
-  readonly hours: number;
-  readonly coverUrl: string;
-}
-
-const UPCOMING_COURSES: readonly UpcomingCoursePreview[] = [
-  {
-    levelCode: 'B1',
-    tone: 'sky',
-    titleKey: 'catalog.upcomingB1Title',
-    descKey: 'landing.levelB1',
-    lessons: 20,
-    hours: 7,
-    coverUrl: '/images/onboarding-arch.jpg',
-  },
-  {
-    levelCode: 'B2',
-    tone: 'rose',
-    titleKey: 'catalog.upcomingB2Title',
-    descKey: 'landing.levelB2',
-    lessons: 22,
-    hours: 8,
-    coverUrl: '/images/auth-tower.jpg',
-  },
-  {
-    levelCode: 'C1',
-    tone: 'primary',
-    titleKey: 'catalog.upcomingC1Title',
-    descKey: 'landing.levelC1',
-    lessons: 24,
-    hours: 9,
-    coverUrl: '/images/course-cover-spain.jpg',
-  },
-  {
-    levelCode: 'C2',
-    tone: 'primary',
-    titleKey: 'catalog.upcomingC2Title',
-    descKey: 'landing.levelC2',
-    lessons: 24,
-    hours: 10,
-    coverUrl: '/images/onboarding-arch.jpg',
-  },
-];
+const SEARCH_DEBOUNCE_MS = 300;
 
 @Component({
   selector: 'll-catalog-page',
@@ -97,6 +47,7 @@ const UPCOMING_COURSES: readonly UpcomingCoursePreview[] = [
   templateUrl: './catalog-page.html',
 })
 export class CatalogPage {
+  protected readonly languageStore = inject(LanguageRegistryStore);
   private readonly api = inject(CatalogApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -113,23 +64,35 @@ export class CatalogPage {
   protected readonly isPublicPreview = Boolean(this.route.snapshot.data['publicPreview']);
   protected readonly userGoals = injectCatalogGoals(this.isPublicPreview);
 
-  protected readonly searchText = signal(this.route.snapshot.queryParamMap.get('q') ?? '');
-  protected readonly selectedLevel = signal(this.route.snapshot.queryParamMap.get('level') ?? '');
-  protected readonly selectedProgram = signal(this.route.snapshot.queryParamMap.get('program') ?? '');
-  protected readonly selectedLanguage = signal(this.route.snapshot.queryParamMap.get('language') ?? '');
-  protected readonly page = signal(Math.max(1, Number(this.route.snapshot.queryParamMap.get('page')) || 1));
+  private readonly filters = computed(() => decodeCatalogQuery(this.queryParamMap(), this.languageStore.levels()), {
+    equal: (a, b) => a.q === b.q && a.level === b.level && a.program === b.program &&
+      a.language === b.language && a.page === b.page,
+  });
+  private searchTimer?: ReturnType<typeof setTimeout>;
+  protected readonly searchText = linkedSignal(() => this.filters().q);
+  protected readonly selectedLevel = computed(() => this.filters().level);
+  protected readonly selectedProgram = computed(() => this.filters().program);
+  protected readonly selectedLanguage = computed(() => this.filters().language);
+  protected readonly page = computed(() => this.result()?.cached ? 1 : this.filters().page);
   protected readonly viewMode = signal<'grid' | 'list'>('grid');
   protected readonly offlineOnly = signal(false);
-  protected readonly loadedFromOfflineCache = signal(false);
-  private readonly discoveredPrograms = signal<readonly string[]>([]);
 
   constructor() {
-    // Keep search filter synchronized when user submits a search from the top header bar
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.searchTimer));
     effect(() => {
-      const q = this.queryParamMap().get('q') ?? '';
-      if (q !== this.searchText()) {
-        this.searchText.set(q);
-        this.page.set(1);
+      const result = this.result();
+      if (!result || result.cached || result.filters !== this.filters()) return;
+      const { level, program, q, page } = result.filters;
+      if (level || program || q) return;
+      const owner = result.offlineOwner;
+      if (owner && page === 1) {
+        untracked(() => void this.offlineStorage.autoSyncCatalogCourses(owner, result.data.items));
+      }
+    });
+    effect(() => {
+      if (!this.isPublicPreview && this.session.hasOfflineAccess() && this.offlineStorage.isOnline()) {
+        // Make the detail route available on the first offline visit.
+        void import('./course-detail-page').catch(() => undefined);
       }
     });
     effect(() => {
@@ -187,11 +150,13 @@ export class CatalogPage {
 
   protected readonly levelOptions = computed<readonly PillOption[]>(() => [
     { value: '', label: this.i18n.translate('catalog.allLevels') },
-    ...COURSE_LEVELS.map((level) => ({ value: level, label: level })),
+    ...this.languageStore.levelOptions(),
   ]);
 
   protected readonly programOptions = computed<readonly PillOption[]>(() => {
-    const programs = this.discoveredPrograms();
+    const selected = this.selectedProgram();
+    const available = this.languageStore.programs();
+    const programs = selected && !available.includes(selected) ? [...available, selected] : available;
     if (programs.length === 0) {
       return [];
     }
@@ -201,124 +166,21 @@ export class CatalogPage {
     ];
   });
 
-  protected readonly upcomingCourses = computed(() => {
-    const publishedLevels = new Set(this.items().map((c) => c.levelCode.toUpperCase()));
-    return UPCOMING_COURSES.filter((up) => !publishedLevels.has(up.levelCode.toUpperCase()));
-  });
-
   protected readonly coursesResource = resource({
-    params: () => ({
-      search: this.searchText().trim() || null,
-      targetLanguage: this.selectedLanguage().trim() || null,
-      instructionLocale: null,
-      levelCode: this.selectedLevel().trim() || null,
-      program: this.selectedProgram().trim() || null,
+    params: () => this.languageStore.loading() && !this.languageStore.data() ? undefined : ({
+      filters: this.filters(),
       locale: this.i18n.locale(),
-      page: this.page(),
-      pageSize: CATALOG_PAGE_SIZE,
       isOnline: this.offlineStorage.isOnline(),
+      owner: this.isPublicPreview ? null : this.session.learningContext(),
       offlineOwner: !this.isPublicPreview && this.session.hasOfflineAccess() ? this.session.learningContext()?.userId : undefined,
     }),
-    loader: async ({ params, abortSignal }) => {
-      const loadOfflineFallback = async () => {
-        const userId = params.offlineOwner;
-        if (!userId || abortSignal.aborted) {
-          return null;
-        }
-        const pkgs = await this.offlineStorage.listPackagesForUser(userId);
-        abortSignal.throwIfAborted();
-        if (params.isOnline && !pkgs.length) return null;
-        let cards = this.offlineStorage.buildCatalogCardsFromPackages(pkgs);
-        if (params.search) {
-          const needle = params.search.toLowerCase();
-          cards = cards.filter(
-            (c) =>
-              c.title.toLowerCase().includes(needle) ||
-              c.summary.toLowerCase().includes(needle) ||
-              (c.program ?? '').toLowerCase().includes(needle),
-          );
-        }
-        if (params.levelCode) {
-          cards = cards.filter((c) => c.levelCode.toUpperCase() === params.levelCode!.toUpperCase());
-        }
-        if (params.program) {
-          cards = cards.filter(
-            (c) => (c.program ?? '').toLowerCase() === params.program!.toLowerCase(),
-          );
-        }
-        if (params.targetLanguage) {
-          cards = cards.filter(
-            (c) => c.targetLanguage.toLowerCase() === params.targetLanguage!.toLowerCase(),
-          );
-        }
-        this.loadedFromOfflineCache.set(true);
-        return {
-          items: cards,
-          page: 1,
-          pageSize: CATALOG_PAGE_SIZE,
-          totalCount: cards.length,
-          totalPages: 1,
-        };
-      };
-
-      if (!params.isOnline) {
-        const fallback = await loadOfflineFallback();
-        if (fallback) return fallback;
-      }
-
-      // A downloaded manifest is unusable on the first offline visit without the lazy route.
-      if (params.isOnline && params.offlineOwner) {
-        void import('./course-detail-page').catch(() => undefined);
-      }
-
-      try {
-        const res = await firstValueFrom(
-          this.api.queryCourses({
-            search: params.search,
-            targetLanguage: params.targetLanguage,
-            instructionLocale: params.instructionLocale,
-            levelCode: params.levelCode,
-            program: params.program,
-            page: params.page,
-            pageSize: params.pageSize,
-          }),
-        );
-        abortSignal.throwIfAborted();
-        this.loadedFromOfflineCache.set(false);
-
-        const nextPrograms = Array.from(
-          new Set(
-            res.items
-              .map((c) => c.program?.trim())
-              .filter((p): p is string => Boolean(p && p.length > 0)),
-          ),
-        );
-        if (nextPrograms.length > 0 && !params.program && !params.search && !params.levelCode) {
-          this.discoveredPrograms.set(nextPrograms);
-        }
-
-        const userId = params.offlineOwner;
-        if (
-          userId && !abortSignal.aborted &&
-          !params.search &&
-          !params.levelCode &&
-          !params.program &&
-          params.page === 1
-        ) {
-          void this.offlineStorage.autoSyncCatalogCourses(userId, res.items);
-        }
-
-        return res;
-      } catch (err) {
-        const fallback = await loadOfflineFallback();
-        if (fallback) return fallback;
-        throw err;
-      }
-    },
+    loader: ({ params, abortSignal }) => loadCatalog(this.api, this.offlineStorage, params, abortSignal),
   });
 
+  private readonly result = computed(() => this.coursesResource.hasValue() ? this.coursesResource.value() : null);
+  protected readonly loadedFromOfflineCache = computed(() => this.result()?.cached ?? false);
   protected readonly items = computed(() => {
-    const all = this.coursesResource.hasValue() ? this.coursesResource.value().items : [];
+    const all = this.result()?.data.items ?? [];
     if (this.offlineOnly() && !this.loadedFromOfflineCache()) {
       const downloaded = this.offlineStorage.downloadedCourseIds();
       return all.filter((c) => downloaded.has(c.id));
@@ -331,7 +193,7 @@ export class CatalogPage {
   protected readonly totalLessons = computed(() =>
     this.items().reduce((acc, c) => acc + c.lessonCount, 0),
   );
-  protected readonly totalPages = computed(() => this.coursesResource.hasValue() ? this.coursesResource.value().totalPages : 1);
+  protected readonly totalPages = computed(() => this.result()?.data.totalPages ?? 1);
   protected readonly hasActiveFilters = computed(
     () =>
       this.searchText().trim().length > 0 ||
@@ -343,62 +205,44 @@ export class CatalogPage {
 
   protected onSearchInput(event: Event): void {
     this.searchText.set((event.target as HTMLInputElement).value);
-    this.page.set(1);
-    this.syncQueryParams();
+    clearTimeout(this.searchTimer);
+    const origin = this.queryParamMap();
+    this.searchTimer = setTimeout(() => {
+      if (this.queryParamMap() === origin && this.searchText().trim() !== this.filters().q) {
+        this.navigate({}, true);
+      }
+    }, SEARCH_DEBOUNCE_MS);
   }
 
-  protected onLevelChange(level: string): void {
-    this.selectedLevel.set(level);
-    this.page.set(1);
-    this.syncQueryParams();
-  }
-
-  protected onProgramChange(program: string): void {
-    this.selectedProgram.set(program);
-    this.page.set(1);
-    this.syncQueryParams();
-  }
-
-  protected onLanguageChange(language: string): void {
-    this.selectedLanguage.set(language);
-    this.page.set(1);
-    this.syncQueryParams();
-  }
+  protected onLevelChange(level: string): void { this.navigate({ level }); }
+  protected onProgramChange(program: string): void { this.navigate({ program }); }
+  protected onLanguageChange(language: string): void { this.navigate({ language }); }
 
   protected clearFilters(): void {
     this.searchText.set('');
-    this.selectedLevel.set('');
-    this.selectedProgram.set('');
-    this.selectedLanguage.set('');
     this.offlineOnly.set(false);
-    this.page.set(1);
-    this.syncQueryParams();
+    this.navigate({ level: '', program: '', language: '' });
   }
 
   protected toggleOfflineOnly(): void {
-    this.offlineOnly.update((v) => !v);
-    this.page.set(1);
+    this.offlineOnly.update(value => !value);
   }
 
-  protected goToPage(nextPage: number): void {
-    if (nextPage < 1 || nextPage > this.totalPages()) {
-      return;
-    }
-    this.page.set(nextPage);
-    this.syncQueryParams();
+  protected goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages()) this.navigate({ page });
   }
 
-  private syncQueryParams(): void {
+  // Search edits replace the current entry. Filters and page changes are back-button destinations.
+  private navigate(changes: Partial<CatalogFilters>, replaceUrl = false): void {
+    clearTimeout(this.searchTimer);
+    const q = this.searchText().trim();
+    const next = { ...this.filters(), page: 1, ...changes };
     void this.router.navigate([], {
-      relativeTo: this.route,
+      relativeTo: this.route, replaceUrl, queryParamsHandling: 'merge',
       queryParams: {
-        q: this.searchText().trim() || null,
-        level: this.selectedLevel() || null,
-        program: this.selectedProgram() || null,
-        language: this.selectedLanguage() || null,
-        page: this.page() > 1 ? this.page() : null,
+        q: q || null, level: next.level || null, program: next.program || null,
+        language: next.language || null, page: next.page > 1 && q === this.filters().q ? next.page : null,
       },
-      replaceUrl: true,
     });
   }
 }

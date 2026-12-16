@@ -1,5 +1,7 @@
+import { rxResource } from '@angular/core/rxjs-interop';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -56,6 +58,10 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
         </label>
       </ll-page-header>
 
+      @if (mediaResource.error()) {
+        <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+        <ll-button variant="secondary" (clicked)="mediaResource.reload()">{{ 'common.retry' | t }}</ll-button>
+      }
       @if (feedback(); as fb) {
         <ll-alert [tone]="feedbackTone()" [message]="fb" />
       }
@@ -71,7 +77,7 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
             />
           </ll-field>
           <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="upload-lang">
-            <ll-select inputId="upload-lang" [options]="languageOptions" [(value)]="uploadLanguage" />
+            <ll-select inputId="upload-lang" [options]="languageOptions()" [(value)]="uploadLanguage" />
           </ll-field>
           <div class="text-xs text-[var(--color-text-secondary)]">
             {{ 'admin.mediaAllowedFormatsHint' | t }}
@@ -89,7 +95,7 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
           [placeholder]="'common.search' | t"
         />
         <ll-select [options]="kindFilterOptions" [(value)]="kindFilter" icon="filter" />
-        <ll-select [options]="languageFilterOptions" [(value)]="langFilter" icon="globe" />
+        <ll-select [options]="languageFilterOptions()" [(value)]="langFilter" icon="globe" />
       </div>
 
       <!-- Asset Grid -->
@@ -178,7 +184,12 @@ export class AdminMediaLibraryPage {
   protected readonly kindFilter = signal('all');
   protected readonly langFilter = signal('all');
   protected readonly uploadAltText = signal('');
-  protected readonly uploadLanguage = signal('es');
+  private readonly registry = inject(LanguageRegistryStore);
+  protected readonly uploadLanguage = linkedSignal<readonly UiSelectOption[], string>({
+    source: () => this.languageOptions(),
+    computation: (options, previous) =>
+      options.find(option => option.value === previous?.value)?.value ?? options[0]?.value ?? '',
+  });
 
   protected readonly editingId = signal<string | null>(null);
   protected readonly editAltText = signal('');
@@ -194,27 +205,29 @@ export class AdminMediaLibraryPage {
     { value: 'Document', label: 'Documents (PDF)' },
   ];
 
-  protected readonly languageOptions: readonly UiSelectOption[] = [
-    { value: 'es', label: 'Español (es)' },
-    { value: 'en', label: 'English (en)' },
-    { value: 'uk', label: 'Українська (uk)' },
-  ];
+  protected readonly languageOptions = computed<readonly UiSelectOption[]>(() => {
+    const targets = this.registry.languageOptions();
+    const locales = this.registry.instructionLocales().filter(value => !targets.some(o => o.value === value));
+    return [...targets, ...locales.map(value => ({
+      value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value,
+    }))];
+  });
 
-  protected readonly languageFilterOptions: readonly UiSelectOption[] = [
+  protected readonly languageFilterOptions = computed(() => [
     { value: 'all', label: 'Усі мови / All languages' },
-    ...this.languageOptions,
-  ];
+    ...this.languageOptions(),
+  ]);
 
-  private readonly mediaResource = resource({
+  protected readonly mediaResource = rxResource({
     params: () => ({
       search: this.search(),
       kind: this.kindFilter(),
       language: this.langFilter(),
     }),
-    loader: ({ params }) => firstValueFrom(this.cmsApi.queryMedia(params)),
+    stream: ({ params }) => this.cmsApi.queryMedia(params),
   });
 
-  protected readonly assets = computed(() => this.mediaResource.value()?.items ?? []);
+  protected readonly assets = computed(() => this.mediaResource.hasValue() ? this.mediaResource.value().items : []);
 
   protected async onFileSelected(event: Event): Promise<void> {
     const inputEl = event.target as HTMLInputElement;

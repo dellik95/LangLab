@@ -26,7 +26,7 @@
                       : 'w-full text-left rounded-xl hover:bg-[var(--color-surface-subtle)] px-2.5 py-2 cursor-pointer'
                   "
                 >
-                  <p lang="es" class="text-xs font-semibold text-[var(--color-text-primary)] truncate">
+                  <p [attr.lang]="language()" class="text-xs font-semibold text-[var(--color-text-primary)] truncate">
                     {{ item.textPreview }}
                   </p>
                   <div class="flex items-center justify-between text-[11px] text-[var(--color-text-secondary)] mt-0.5">
@@ -85,7 +85,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <!-- Writing Type Pills -->
             <div class="flex flex-wrap items-center gap-1.5" role="group" [attr.aria-label]="'ai.writingTypeLabel' | t">
-              @for (wt of writingTypes; track wt) {
+              @for (wt of writingTypes(); track wt) {
                 <button
                   type="button"
                   (click)="selectedType.set(wt)"
@@ -103,7 +103,7 @@
 
             <!-- CEFR Level Pills -->
             <div class="flex items-center gap-1.5" role="group" [attr.aria-label]="'ai.tutorLevelLabel' | t">
-              @for (lvl of levels; track lvl) {
+              @for (lvl of levels(); track lvl) {
                 <button
                   type="button"
                   (click)="selectedLevel.set(lvl)"
@@ -140,7 +140,7 @@
             <textarea
               id="writing-source-input"
               rows="5"
-              lang="es"
+              [attr.lang]="language()"
               [value]="sourceText()"
               (input)="onTextInput($event)"
               [placeholder]="'ai.writingPlaceholder' | t"
@@ -149,7 +149,7 @@
 
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-1" role="toolbar" [attr.aria-label]="'ai.spanishCharsLabel' | t">
-                @for (ch of spanishChars; track ch) {
+                @for (ch of specialChars(); track ch) {
                   <button
                     type="button"
                     (click)="appendSpecialChar(ch)"
@@ -239,7 +239,7 @@
                 </div>
 
                 <!-- Highlighted UTF-16 Spans -->
-                <p lang="es" class="rounded-2xl bg-[var(--color-surface-subtle)] p-4 text-base leading-loose text-[var(--color-text-primary)] whitespace-pre-wrap">
+                <p [attr.lang]="language()" class="rounded-2xl bg-[var(--color-surface-subtle)] p-4 text-base leading-loose text-[var(--color-text-primary)] whitespace-pre-wrap">
                   @for (seg of annotatedSegments(); track seg.id) {
                     @if (seg.annotation; as ann) {
                       <button
@@ -265,7 +265,7 @@
                       {{ 'ai.writingCorrectedTitle' | t }}
                     </h3>
                     <div class="flex items-center gap-1.5">
-                      <ll-speak-button [text]="review.correctedText" language="es" />
+                      <ll-speak-button [text]="review.correctedText" [lang]="language()" />
                       <button
                         type="button"
                         (click)="onCopyCorrected()"
@@ -276,7 +276,7 @@
                       </button>
                     </div>
                   </div>
-                  <p lang="es" class="text-sm font-medium text-[var(--color-text-primary)] whitespace-pre-wrap leading-relaxed">
+                  <p [attr.lang]="language()" class="text-sm font-medium text-[var(--color-text-primary)] whitespace-pre-wrap leading-relaxed">
                     {{ review.correctedText }}
                   </p>
                 </div>
@@ -314,9 +314,9 @@
                             </ll-badge>
                           </div>
                           <p class="text-sm">
-                            <span lang="es" class="line-through text-[var(--color-danger)] font-medium">{{ ann.originalText }}</span>
+                            <span [attr.lang]="language()" class="line-through text-[var(--color-danger)] font-medium">{{ ann.originalText }}</span>
                             <span class="mx-1.5 text-[var(--color-text-muted)]">→</span>
-                            <span lang="es" class="font-bold text-[var(--color-success)]">{{ ann.replacement }}</span>
+                            <span [attr.lang]="language()" class="font-bold text-[var(--color-success)]">{{ ann.replacement }}</span>
                           </p>
                           <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
                             {{ ann.explanation }}

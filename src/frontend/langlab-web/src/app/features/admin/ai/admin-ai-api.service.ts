@@ -325,7 +325,7 @@ export class AdminAiApiService {
   evaluateVersion(
     agentKey: string,
     versionId: string,
-    targetLanguage = 'es',
+    targetLanguage: string,
     threshold?: number,
   ): Observable<AdminAgentEvalRunDto> {
     return this.http.post<AdminAgentEvalRunDto>(

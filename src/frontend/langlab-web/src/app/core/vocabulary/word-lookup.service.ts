@@ -51,7 +51,7 @@ export class WordLookupService {
         translation: dto.translation,
         example: contextSentence?.trim() || dto.contextExample || dto.lemma,
         topic: 'Lesson',
-        levelCode: dto.levelCode || 'A1',
+        levelCode: dto.levelCode,
         partOfSpeech: dto.partOfSpeech || 'word',
         sourceType: 'Lesson',
       }),

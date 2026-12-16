@@ -239,7 +239,7 @@ export class VocabularyFlashcardsTab {
       event.preventDefault();
       const text = this.speakableCardText();
       if (text) {
-        void this.speech.speak(text, 'es-ES');
+        void this.speech.speak(text, this.activeLanguage());
       }
       return;
     }

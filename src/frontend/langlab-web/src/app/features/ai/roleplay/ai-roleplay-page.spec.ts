@@ -1,3 +1,5 @@
+import { vi } from 'vitest';
+import { SessionStore } from '../../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
@@ -76,6 +78,31 @@ describe('AiRoleplayPage (#88 [AI1])', () => {
     finishedAtUtc: '2026-12-02T10:05:00Z',
   };
 
+  it('switches scenarios when the active learner language changes', async () => {
+    const listRoleplayScenarios = vi.fn(() => of([]));
+    TestBed.configureTestingModule({
+      imports: [AiRoleplayPage],
+      providers: [provideRouter([]), { provide: AiApiService, useValue: {
+        listRoleplayScenarios, listRoleplaySessions: () => of([]), getQuota: () => of(null),
+      } }],
+    });
+    const session = TestBed.inject(SessionStore);
+    session.setSession({
+      accessToken: 'token', expiresAtUtc: '', user: {
+        id: 'student', email: 'learner@example.com', displayName: 'Student', roles: ['Student'],
+        uiLocale: 'uk', activeTargetLanguage: 'de', onboardingCompleted: true,
+      },
+    });
+    const fixture = TestBed.createComponent(AiRoleplayPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(listRoleplayScenarios).toHaveBeenCalledWith('de', expect.any(String));
+    session.updateUser({ ...session.user()!, activeTargetLanguage: 'it' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(listRoleplayScenarios).toHaveBeenLastCalledWith('it', expect.any(String));
+  });
+
   it('starts restaurant scenario, sends turn, and displays finish summary', async () => {
     const turnResponse: SendRoleplayMessageResponse = {
       session: {
@@ -122,6 +149,12 @@ describe('AiRoleplayPage (#88 [AI1])', () => {
       providers: [provideRouter([]), { provide: AiApiService, useValue: aiStub }],
     });
 
+    TestBed.inject(SessionStore).setSession({
+      accessToken: 'token', expiresAtUtc: '', user: {
+        id: 'student', email: 'learner@example.com', displayName: 'Student', roles: ['Student'],
+        uiLocale: 'uk', activeTargetLanguage: 'es', onboardingCompleted: true,
+      },
+    });
     const fixture = TestBed.createComponent(AiRoleplayPage);
     fixture.detectChanges();
     await new Promise((resolve) => setTimeout(resolve, 0));

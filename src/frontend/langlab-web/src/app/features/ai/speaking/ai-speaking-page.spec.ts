@@ -1,3 +1,4 @@
+import { SessionStore } from '../../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
@@ -59,6 +60,12 @@ describe('AiSpeakingPage (#90 [AI3])', () => {
       providers: [provideRouter([]), { provide: AiApiService, useValue: aiStub }],
     });
 
+    TestBed.inject(SessionStore).setSession({
+      accessToken: 'token', expiresAtUtc: '', user: {
+        id: 'student', email: 'learner@example.com', displayName: 'Student', roles: ['Student'],
+        uiLocale: 'uk', activeTargetLanguage: 'es', onboardingCompleted: true,
+      },
+    });
     const fixture = TestBed.createComponent(AiSpeakingPage);
     fixture.detectChanges();
     await new Promise((r) => setTimeout(r, 0));

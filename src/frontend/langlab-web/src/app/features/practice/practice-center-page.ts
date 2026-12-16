@@ -1,5 +1,6 @@
+import { rxResource } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
@@ -52,12 +53,15 @@ export class PracticeCenterPage {
     () => this.sessionStore.user()?.activeTargetLanguage ?? 'es',
   );
 
-  protected readonly overviewResource = resource({
+  protected readonly overviewResource = rxResource({
     params: () => this.activeLanguage(),
-    loader: ({ params }) => firstValueFrom(this.practiceApi.getOverview(params)),
+    stream: ({ params }) => this.practiceApi.getOverview(params),
   });
 
-  protected readonly overview = computed(() => this.overviewResource.value() ?? null);
+  protected readonly overview = computed(() => this.overviewResource.hasValue() ? this.overviewResource.value() : null);
+  protected readonly levelFilters = computed(() => [
+    null, ...new Set((this.overview()?.modes ?? []).flatMap(mode => mode.levels)),
+  ]);
   protected readonly skillModes = computed<readonly PracticeModeSummaryDto[]>(() =>
     (this.overview()?.modes ?? []).filter((m) => m.exerciseType !== null),
   );

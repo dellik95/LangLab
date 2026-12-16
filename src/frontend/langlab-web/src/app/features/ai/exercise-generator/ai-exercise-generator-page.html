@@ -64,7 +64,7 @@
             {{ 'ai.tutorLevelLabel' | t }}
           </span>
           <div class="grid grid-cols-4 gap-2">
-            @for (lvl of levels; track lvl) {
+            @for (lvl of levels(); track lvl) {
               <button
                 type="button"
                 (click)="selectedLevel.set(lvl)"
@@ -85,7 +85,7 @@
             {{ 'ai.genTypeLabel' | t }}
           </span>
           <div class="grid grid-cols-2 gap-2">
-            @for (exType of exerciseTypes; track exType) {
+            @for (exType of exerciseTypes(); track exType) {
               <button
                 type="button"
                 (click)="selectedType.set(exType)"
@@ -106,7 +106,7 @@
             {{ 'ai.genCountLabel' | t }}
           </span>
           <div class="grid grid-cols-4 gap-2">
-            @for (cnt of counts; track cnt) {
+            @for (cnt of counts(); track cnt) {
               <button
                 type="button"
                 (click)="selectedCount.set(cnt)"
@@ -232,7 +232,7 @@
               <p class="text-sm font-semibold text-[var(--color-text-primary)]">{{ ex.prompt }}</p>
 
               @if (extractPreviewText(ex.payload); as previewLine) {
-                <p lang="es" class="text-sm italic text-[var(--color-text-secondary)] bg-[var(--color-surface-card)] rounded-lg px-3 py-2 border border-[var(--color-border)]">
+                <p [attr.lang]="language()" class="text-sm italic text-[var(--color-text-secondary)] bg-[var(--color-surface-card)] rounded-lg px-3 py-2 border border-[var(--color-border)]">
                   {{ previewLine }}
                 </p>
               }
@@ -242,7 +242,7 @@
                   <div class="flex flex-wrap gap-1.5 pt-1">
                     @for (opt of opts; track opt) {
                       <span
-                        lang="es"
+                        [attr.lang]="language()"
                         class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-2.5 py-1 text-xs text-[var(--color-text-primary)]"
                       >
                         {{ opt }}

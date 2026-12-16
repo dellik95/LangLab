@@ -117,7 +117,7 @@
                       <ll-field fieldId="prof-locale" [label]="'profile.uiLocale' | t">
                         <ll-select
                           inputId="prof-locale"
-                          [options]="localeOptions"
+                          [options]="localeOptions()"
                           [value]="model().uiLocale"
                           (valueChange)="updateUiLocale($event)"
                         />
@@ -149,7 +149,7 @@
                       <ll-field fieldId="prof-level" [label]="'profile.level' | t">
                         <ll-select
                           inputId="prof-level"
-                          [options]="cefrOptions"
+                          [options]="cefrOptions()"
                           [value]="model().levelCode"
                           (valueChange)="updateLevelCode($event)"
                         />

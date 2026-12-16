@@ -1,9 +1,11 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { SessionStore } from '../../../core/session/session.store';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AiApiService } from '../../../core/ai/ai-api.service';
 import {
-  CefrLevel,
   StudyPlanDto,
   StudyPlanItemDto,
   StudyPlansOverviewDto,
@@ -41,24 +43,37 @@ export interface StudyPlanDayGroup {
   ],
   templateUrl: './ai-study-plan-page.html',
 })
-export class AiStudyPlanPage implements OnInit {
+export class AiStudyPlanPage {
+  private readonly languageStore = inject(LanguageRegistryStore);
+  private readonly sessionStore = inject(SessionStore);
   private readonly aiApi = inject(AiApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly language = computed(() =>
+    this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
+  );
 
-  protected readonly levels: readonly CefrLevel[] = ['A1', 'A2', 'B1', 'B2'];
-  protected readonly minuteOptions: readonly number[] = [10, 15, 20, 30];
+  protected readonly levels = this.languageStore.levels;
+  protected readonly minuteOptions = this.languageStore.dailyMinutes;
 
-  protected readonly selectedLevel = signal<CefrLevel>('A2');
-  protected readonly selectedMinutes = signal<number>(15);
+  protected readonly selectedLevel = this.languageStore.levelSelection(true);
+  protected readonly selectedMinutes = this.languageStore.dailyMinutesSelection();
   protected readonly focusGoal = signal('');
 
-  protected readonly overview = signal<StudyPlansOverviewDto>({ activePlan: null, draftPlan: null });
-  protected readonly viewingTab = signal<'active' | 'draft'>('active');
+  private readonly content = rxResource({
+    params: () => this.language() || undefined,
+    stream: ({ params }) => this.aiApi.getCurrentStudyPlan(params),
+  });
+  protected readonly overview = linkedSignal<StudyPlansOverviewDto>(() =>
+    this.content.hasValue() ? this.content.value() : { activePlan: null, draftPlan: null });
+  protected readonly viewingTab = linkedSignal<'active' | 'draft'>(() =>
+    this.content.hasValue() && this.content.value().activePlan ? 'active' : 'draft');
 
-  protected readonly loading = signal(false);
+  protected readonly loading = this.content.isLoading;
   protected readonly generating = signal(false);
   protected readonly accepting = signal(false);
-  protected readonly errorMessage = signal<string | null>(null);
+  private readonly commandError = signal<string | null>(null);
+  protected readonly errorMessage = computed(() => this.commandError() ??
+    (this.content.error() ? this.i18n.translate('common.errorGeneric') : null));
   protected readonly errorTraceId = signal<string | null>(null);
   protected readonly infoBanner = signal<string | null>(null);
 
@@ -99,10 +114,6 @@ export class AiStudyPlanPage implements OnInit {
     () => this.displayedPlan()?.items.length ?? 0,
   );
 
-  ngOnInit(): void {
-    void this.loadCurrent();
-  }
-
   protected onFocusGoalInput(event: Event): void {
     this.focusGoal.set((event.target as HTMLInputElement).value);
   }
@@ -110,14 +121,14 @@ export class AiStudyPlanPage implements OnInit {
   protected async onGenerate(): Promise<void> {
     if (this.generating()) return;
     this.generating.set(true);
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     this.errorTraceId.set(null);
     this.infoBanner.set(null);
 
     try {
       const ov = await firstValueFrom(
         this.aiApi.generateStudyPlan({
-          targetLanguage: 'es',
+          targetLanguage: this.language(),
           instructionLocale: this.i18n.locale(),
           levelCode: this.selectedLevel(),
           dailyMinutesOverride: this.selectedMinutes(),
@@ -139,7 +150,7 @@ export class AiStudyPlanPage implements OnInit {
   protected async onAcceptDraft(planId: string): Promise<void> {
     if (this.accepting()) return;
     this.accepting.set(true);
-    this.errorMessage.set(null);
+    this.commandError.set(null);
     this.errorTraceId.set(null);
 
     try {
@@ -192,25 +203,12 @@ export class AiStudyPlanPage implements OnInit {
     };
   }
 
-  private async loadCurrent(): Promise<void> {
-    this.loading.set(true);
-    try {
-      const ov = await firstValueFrom(this.aiApi.getCurrentStudyPlan('es'));
-      this.overview.set(ov);
-      this.viewingTab.set(ov.activePlan ? 'active' : 'draft');
-    } catch (err: unknown) {
-      this.applyError(err);
-    } finally {
-      this.loading.set(false);
-    }
-  }
-
   private applyError(err: unknown): void {
     if (isApiError(err)) {
-      this.errorMessage.set(err.detail || this.i18n.translate('common.errorGeneric'));
+      this.commandError.set(err.detail || this.i18n.translate('common.errorGeneric'));
       this.errorTraceId.set(err.traceId);
     } else {
-      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      this.commandError.set(this.i18n.translate('common.errorGeneric'));
       this.errorTraceId.set(null);
     }
   }

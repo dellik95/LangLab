@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { Component, signal } from '@angular/core';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { ApplicationRef, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { TargetText } from '../target-text/target-text';
@@ -30,8 +30,14 @@ describe('TargetText & CharPaletteInput (#105)', () => {
       providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
-    const store = TestBed.inject(LanguageRegistryStore);
-    store.setLanguagesForTesting([
+    TestBed.inject(LanguageRegistryStore);
+    TestBed.tick();
+    TestBed.inject(HttpTestingController).expectOne('/api/languages/options').flush({
+      goals: ['travel'], interests: ['daily-life'],
+      tutorModes: ['grammar'], writingTypes: ['email'], exerciseTypes: ['Mixed'],
+      exerciseMinCount: 1, exerciseMaxCount: 4, defaultExerciseCount: 3,
+      levels: ['A1'], levelScale: 'CEFR', defaultAiLevel: 'A1', programs: [], dailyMinutes: [15], defaultDailyMinutes: 15,
+      instructionLocales: ['uk', 'en'], languages: [
       {
         code: 'es',
         defaultVariant: 'es-ES',
@@ -60,7 +66,8 @@ describe('TargetText & CharPaletteInput (#105)', () => {
         sttLocale: 'de-DE',
         normalizationProfile: 'de-default',
       },
-    ]);
+    ] });
+    await TestBed.inject(ApplicationRef).whenStable();
   });
 
   it('sets lang/dir on target text and inserts special character at caret without losing position', () => {

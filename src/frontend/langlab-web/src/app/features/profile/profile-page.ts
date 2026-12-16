@@ -1,12 +1,12 @@
+import { LanguageRegistryStore } from '../../core/languages/language-registry.store';
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { SessionProfile } from '../../core/session/session-profile';
 import { ApiErrorKind, isApiError } from '../../core/api/api-error.model';
-import { I18nStore, UiLocale } from '../../core/i18n/i18n.store';
+import { I18nStore, isUiLocale, UiLocale } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import {
-  ProfileApiService,
   UiThemeValue,
   UserProfileDto,
 } from '../../core/profile/profile-api.service';
@@ -46,29 +46,7 @@ interface ProfileFormModel {
   readonly dailyMinutes: number;
 }
 
-const COMMON_TIMEZONES: readonly UiSelectOption[] = [
-  { value: 'Europe/Kyiv', label: '(UTC+02:00) Europe/Kyiv' },
-  { value: 'Europe/Madrid', label: '(UTC+01:00) Europe/Madrid' },
-  { value: 'Europe/Warsaw', label: '(UTC+01:00) Europe/Warsaw' },
-  { value: 'Europe/Berlin', label: '(UTC+01:00) Europe/Berlin' },
-  { value: 'Europe/Paris', label: '(UTC+01:00) Europe/Paris' },
-  { value: 'Europe/Rome', label: '(UTC+01:00) Europe/Rome' },
-  { value: 'Europe/Prague', label: '(UTC+01:00) Europe/Prague' },
-  { value: 'Europe/Vienna', label: '(UTC+01:00) Europe/Vienna' },
-  { value: 'Europe/London', label: '(UTC+00:00) Europe/London' },
-  { value: 'Europe/Lisbon', label: '(UTC+00:00) Europe/Lisbon' },
-  { value: 'UTC', label: '(UTC+00:00) UTC' },
-  { value: 'Europe/Athens', label: '(UTC+02:00) Europe/Athens' },
-  { value: 'Europe/Bucharest', label: '(UTC+02:00) Europe/Bucharest' },
-  { value: 'America/New_York', label: '(UTC-05:00) America/New_York' },
-  { value: 'America/Toronto', label: '(UTC-05:00) America/Toronto' },
-  { value: 'America/Chicago', label: '(UTC-06:00) America/Chicago' },
-  { value: 'America/Mexico_City', label: '(UTC-06:00) America/Mexico_City' },
-  { value: 'America/Los_Angeles', label: '(UTC-08:00) America/Los_Angeles' },
-  { value: 'America/Bogota', label: '(UTC-05:00) America/Bogota' },
-  { value: 'America/Argentina/Buenos_Aires', label: '(UTC-03:00) America/Buenos_Aires' },
-  { value: 'Asia/Tokyo', label: '(UTC+09:00) Asia/Tokyo' },
-];
+const TIMEZONES = ['UTC', ...Intl.supportedValuesOf('timeZone')].map(value => ({ value, label: value }));
 
 const VALID_TABS = new Set(['account', 'learning', 'billing', 'notifications', 'security', 'privacy']);
 
@@ -100,27 +78,25 @@ const VALID_TABS = new Set(['account', 'learning', 'billing', 'notifications', '
   templateUrl: './profile-page.html',
 })
 export class ProfilePage implements OnInit {
+  private readonly languageStore = inject(LanguageRegistryStore);
   private readonly route = inject(ActivatedRoute);
-  private readonly profileApi = inject(ProfileApiService);
+  private readonly profile = inject(SessionProfile);
   protected readonly sessionStore = inject(SessionStore);
   protected readonly progressStore = inject(StudentProgressStore);
   private readonly i18n = inject(I18nStore);
   private readonly themeService = inject(ThemeService);
 
-  protected readonly cefrOptions: readonly UiSelectOption[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(
-    (lvl) => ({ value: lvl, label: lvl }),
-  );
-  protected readonly localeOptions: readonly UiSelectOption[] = [
-    { value: 'uk', label: 'Українська (UK)' },
-    { value: 'en', label: 'English (EN)' },
-  ];
+  protected readonly cefrOptions = this.languageStore.levelOptions;
+  protected readonly localeOptions = computed(() => this.languageStore.instructionLocales()
+    .filter(isUiLocale)
+    .map(value => ({ value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value })));
   protected readonly themeOptions = computed<readonly UiSelectOption[]>(() => [
     { value: 'System', label: this.i18n.translate('profile.themeSystem') },
     { value: 'Light', label: this.i18n.translate('profile.themeLight') },
     { value: 'Dark', label: this.i18n.translate('profile.themeDark') },
   ]);
   protected readonly dailyMinutesOptions = computed<readonly UiSelectOption[]>(() =>
-    [5, 10, 15, 20, 30].map((mins) => ({
+    this.languageStore.dailyMinutes().map((mins) => ({
       value: String(mins),
       label: `${mins} ${this.i18n.translate('onboarding.minutesSuffix')}`,
     })),
@@ -138,10 +114,10 @@ export class ProfilePage implements OnInit {
 
   protected readonly timezoneOptions = computed<readonly UiSelectOption[]>(() => {
     const currentTz = this.model().timezone?.trim();
-    if (!currentTz || COMMON_TIMEZONES.some((t) => t.value === currentTz)) {
-      return COMMON_TIMEZONES;
+    if (!currentTz || TIMEZONES.some((t) => t.value === currentTz)) {
+      return TIMEZONES;
     }
-    return [{ value: currentTz, label: currentTz }, ...COMMON_TIMEZONES];
+    return [{ value: currentTz, label: currentTz }, ...TIMEZONES];
   });
 
   protected readonly loading = signal(true);
@@ -157,8 +133,8 @@ export class ProfilePage implements OnInit {
     uiLocale: 'uk',
     theme: 'System',
     timezone: 'UTC',
-    levelCode: 'A1',
-    dailyMinutes: 15,
+    levelCode: '',
+    dailyMinutes: this.languageStore.data()?.defaultDailyMinutes ?? 0,
   });
 
   protected readonly model = signal<ProfileFormModel>({ ...this.snapshot() });
@@ -168,6 +144,17 @@ export class ProfilePage implements OnInit {
   );
   protected readonly isFormInvalid = computed(() => !this.model().displayName.trim());
 
+  constructor() {
+    effect(() => {
+      const saved = this.profile.savedLocale();
+      if (!saved || this.loading() || this.version() + 1 !== saved.version) return;
+      const previous = this.snapshot().uiLocale;
+      this.version.set(saved.version);
+      this.snapshot.update(model => ({ ...model, uiLocale: saved.locale }));
+      this.model.update(model => model.uiLocale === previous ? { ...model, uiLocale: saved.locale } : model);
+    });
+  }
+
   async ngOnInit(): Promise<void> {
     const requestedTab = this.route.snapshot.queryParamMap.get('tab');
     if (requestedTab && VALID_TABS.has(requestedTab)) {
@@ -176,8 +163,8 @@ export class ProfilePage implements OnInit {
 
     void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
     try {
-      const profile = await firstValueFrom(this.profileApi.getProfile());
-      this.applyServerProfile(profile);
+      const profile = await this.profile.read();
+      if (profile) this.applyServerProfile(profile);
     } catch (error: unknown) {
       if (isApiError(error)) {
         this.errorMessage.set(error.detail);
@@ -236,30 +223,18 @@ export class ProfilePage implements OnInit {
 
     try {
       const current = this.model();
-      const updated = await firstValueFrom(
-        this.profileApi.patchProfile({
-          expectedVersion: this.version(),
-          displayName: current.displayName.trim(),
-          uiLocale: current.uiLocale,
-          theme: current.theme,
-          timezone: current.timezone.trim(),
-          levelCode: current.levelCode,
-          dailyMinutes: current.dailyMinutes,
-        }),
-      );
-
+      const updated = await this.profile.save({
+        expectedVersion: this.version(),
+        displayName: current.displayName.trim(),
+        uiLocale: current.uiLocale === this.snapshot().uiLocale ? undefined : current.uiLocale,
+        theme: current.theme,
+        timezone: current.timezone.trim(),
+        levelCode: current.levelCode || undefined,
+        dailyMinutes: current.dailyMinutes,
+      });
+      if (!updated) return;
       this.applyServerProfile(updated);
-      this.i18n.setLocale(current.uiLocale);
       this.themeService.setTheme(current.theme);
-
-      const user = this.sessionStore.user();
-      if (user) {
-        this.sessionStore.updateUser({
-          ...user,
-          displayName: updated.displayName,
-          uiLocale: updated.uiLocale,
-        });
-      }
 
       this.savedNotice.set(true);
       void this.progressStore.loadRewards(updated.activeTargetLanguage);
@@ -287,7 +262,7 @@ export class ProfilePage implements OnInit {
       uiLocale: profile.uiLocale === 'en' ? 'en' : 'uk',
       theme: profile.theme,
       timezone: profile.timezone || 'UTC',
-      levelCode: profile.activeLanguageProfile.levelCode ?? 'A1',
+      levelCode: profile.activeLanguageProfile.levelCode ?? this.languageStore.levels()[0] ?? '',
       dailyMinutes: profile.activeLanguageProfile.dailyMinutes,
     };
     this.snapshot.set(next);

@@ -41,7 +41,7 @@
               {{ 'ai.tutorLevelLabel' | t }}
             </span>
             <div class="grid grid-cols-4 gap-1.5">
-              @for (lvl of levels; track lvl) {
+              @for (lvl of levels(); track lvl) {
                 <button
                   type="button"
                   (click)="selectedLevel.set(lvl)"
@@ -63,7 +63,7 @@
               {{ 'ai.planDailyBudgetLabel' | t }}
             </span>
             <div class="grid grid-cols-4 gap-1.5">
-              @for (mins of minuteOptions; track mins) {
+              @for (mins of minuteOptions(); track mins) {
                 <button
                   type="button"
                   (click)="selectedMinutes.set(mins)"

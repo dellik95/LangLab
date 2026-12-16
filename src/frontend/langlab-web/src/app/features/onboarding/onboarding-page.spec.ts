@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { firstValueFrom, of } from 'rxjs';
@@ -93,6 +94,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
       imports: [OnboardingPage],
       providers: [
         provideRouter([]),
+        provideHttpClient(),
         { provide: ProfileApiService, useValue: profileApiMock },
         { provide: PlacementApiService, useValue: learningApiMock },
       ],
@@ -103,6 +105,12 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
     const router = TestBed.inject(Router);
     const navigateSpy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
     const sessionStore = TestBed.inject(SessionStore);
+    sessionStore.setSession({
+      accessToken: 'test', expiresAtUtc: '', user: {
+        id: 'u-1', displayName: 'Student', email: 'test@example.com', roles: ['Student'],
+        uiLocale: 'uk', activeTargetLanguage: 'es', onboardingCompleted: false,
+      },
+    });
     const fixture = TestBed.createComponent(OnboardingPage);
     return { fixture, profileApiMock, learningApiMock, navigateSpy, sessionStore };
   }

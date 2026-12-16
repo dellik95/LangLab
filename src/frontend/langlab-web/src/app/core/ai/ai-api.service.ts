@@ -129,7 +129,7 @@ export class AiApiService {
 
   // --- AI Roleplay (#88 [AI1]) ---
 
-  listRoleplayScenarios(language = 'es', locale = 'uk'): Observable<readonly RoleplayScenarioDto[]> {
+  listRoleplayScenarios(language: string, locale: string): Observable<readonly RoleplayScenarioDto[]> {
     const params = new HttpParams().set('language', language).set('locale', locale);
     return this.http.get<readonly RoleplayScenarioDto[]>(API_ROUTES.aiRoleplayScenarios, { params });
   }
@@ -178,7 +178,7 @@ export class AiApiService {
 
   // --- AI Study Plan (#43 [A06]) ---
 
-  getCurrentStudyPlan(language = 'es'): Observable<StudyPlansOverviewDto> {
+  getCurrentStudyPlan(language: string): Observable<StudyPlansOverviewDto> {
     const params = new HttpParams().set('language', language);
     return this.http.get<StudyPlansOverviewDto>(`${API_ROUTES.meStudyPlans}/current`, { params });
   }
@@ -203,7 +203,7 @@ export class AiApiService {
 
   // --- AI Speaking Coach / Pronunciation (#90 [AI3]) ---
 
-  listSpeakingPrompts(language = 'es', locale = 'uk'): Observable<readonly SpeakingPromptDto[]> {
+  listSpeakingPrompts(language: string, locale: string): Observable<readonly SpeakingPromptDto[]> {
     const params = new HttpParams().set('language', language).set('locale', locale);
     return this.http.get<readonly SpeakingPromptDto[]>(`${API_ROUTES.aiSpeechAttempts}/prompts`, { params });
   }
@@ -227,7 +227,7 @@ export class AiApiService {
 
   // --- Onboarding AI Placement Test ---
 
-  getPlacementTest(targetLanguage = 'es', instructionLocale = 'uk'): Observable<PlacementTestDto> {
+  getPlacementTest(targetLanguage: string, instructionLocale: string): Observable<PlacementTestDto> {
     const params = new HttpParams()
       .set('targetLanguage', targetLanguage)
       .set('instructionLocale', instructionLocale);

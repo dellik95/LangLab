@@ -1,3 +1,4 @@
+import { LanguageRegistryStore, optionSelection } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -28,7 +29,6 @@ import {
 import { AiRagWorkflowPanelComponent } from '../components/ai-rag-workflow-panel';
 import { AiToolsNav } from '../components/ai-tools-nav';
 
-const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as const;
 
 @Component({
   selector: 'll-ai-tutor-page',
@@ -45,9 +45,13 @@ const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as 
   templateUrl: './ai-tutor-page.html',
 })
 export class AiTutorPage implements OnInit, OnDestroy {
+  private readonly languageStore = inject(LanguageRegistryStore);
   private readonly aiApi = inject(AiApiService);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly language = computed(() =>
+    this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
+  );
   private readonly router = inject(Router);
   protected readonly sessionStore = inject(SessionStore);
 
@@ -55,12 +59,14 @@ export class AiTutorPage implements OnInit, OnDestroy {
   private activeStreamSub: signalR.ISubscription<unknown> | null = null;
   private activeStreamReject: ((reason?: unknown) => void) | null = null;
 
-  protected readonly modes: readonly TutorMode[] = ['practice', 'grammar', 'conversation', 'correction'];
-  protected readonly levels: readonly CefrLevel[] = ['A1', 'A2', 'B1', 'B2'];
-  protected readonly spanishChars = SPANISH_CHARS;
+  protected readonly modes = this.languageStore.tutorModes;
+  protected readonly levels = this.languageStore.levels;
+  protected readonly specialChars = computed(() => this.languageStore.findByCode(
+    this.language(),
+  ).specialChars);
 
-  protected readonly selectedMode = signal<TutorMode>('practice');
-  protected readonly selectedLevel = signal<CefrLevel>('A2');
+  protected readonly selectedMode = optionSelection(this.modes);
+  protected readonly selectedLevel = this.languageStore.levelSelection(true);
   protected readonly settingsMenuOpen = signal(false);
   protected readonly showDiacritics = signal(false);
 
@@ -121,7 +127,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
     return tokens >= 1000 ? `${(tokens / 1000).toFixed(1)}k` : String(tokens);
   });
 
-  protected readonly starterChips = computed(() => [
+  protected readonly starterChips = computed(() => this.language() !== 'es' ? [] : [
     {
       id: 'grammar',
       label: this.i18n.translate('ai.tutorChipGrammar'),
@@ -143,7 +149,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
       prompt: 'Hola, soy en Madrid hoy y quiero pedir un café. ¿Está correcto?',
       mode: 'correction' as TutorMode,
     },
-  ]);
+  ].filter(chip => this.modes().includes(chip.mode)));
 
   ngOnInit(): void {
     if (this.canUseTutor()) void this.loadInitialData();
@@ -177,7 +183,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
     try {
       const created = await firstValueFrom(
         this.aiApi.createConversation({
-          targetLanguage: this.sessionStore.user()?.activeTargetLanguage ?? 'es',
+          targetLanguage: this.language(),
           instructionLocale: this.i18n.locale(),
           levelCode: this.selectedLevel(),
           mode: this.selectedMode(),
@@ -293,7 +299,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
       if (!conv) {
         conv = await firstValueFrom(
           this.aiApi.createConversation({
-            targetLanguage: this.sessionStore.user()?.activeTargetLanguage ?? 'es',
+            targetLanguage: this.language(),
             instructionLocale: this.i18n.locale(),
             levelCode: this.selectedLevel(),
             mode: this.selectedMode(),
@@ -451,7 +457,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
     try {
       await firstValueFrom(
         this.vocabApi.saveWord({
-          targetLanguage: this.sessionStore.user()?.activeTargetLanguage ?? 'es',
+          targetLanguage: this.language(),
           lemma: item.term,
           translation: item.translation,
           example: item.example ?? null,

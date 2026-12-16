@@ -1,3 +1,4 @@
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -34,7 +35,6 @@ import {
   parseProgressState,
 } from './handbook.models';
 
-const SPANISH_SPECIAL_CHARS = ['ñ', 'á', 'é', 'í', 'ó', 'ú', 'ü', '¿', '¡'] as const;
 const HERO_IMAGES = [
   '/images/course-cover-spain.jpg',
   '/images/hero-spain.jpg',
@@ -94,7 +94,8 @@ export class UiLessonHandbook {
   protected readonly revealedGaps = signal<ReadonlySet<number>>(new Set());
   protected readonly activeGapIndex = signal<number | null>(null);
   protected readonly activeTranslationIndex = signal<number | null>(null);
-  protected readonly specialChars = SPANISH_SPECIAL_CHARS;
+  private readonly languageRegistry = inject(LanguageRegistryStore);
+  protected readonly specialChars = computed(() => this.languageRegistry.findByCode(this.targetLanguage()).specialChars);
   protected readonly speechSupported = this.speech.supported;
 
   private lastHydratedKey = '';

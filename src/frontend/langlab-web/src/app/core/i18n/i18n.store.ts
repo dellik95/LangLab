@@ -14,6 +14,10 @@ const DICTIONARIES: Readonly<Record<UiLocale, TranslationTree>> = {
   en: enTranslations as TranslationTree,
 };
 
+export function isUiLocale(code: string): code is UiLocale {
+  return Object.hasOwn(DICTIONARIES, code);
+}
+
 interface I18nState {
   readonly locale: UiLocale;
 }
@@ -70,6 +74,9 @@ export const I18nStore = signalStore(
     translate(key: string, params?: Readonly<Record<string, string | number>>): string {
       const value = resolveKey(store.dictionary(), key);
       return value !== null ? interpolate(value, params) : key;
+    },
+    levelDescription(code: string): string {
+      return resolveKey(store.dictionary(), 'landing.level' + code) ?? '';
     },
     formatDate(value: string | Date, options?: Intl.DateTimeFormatOptions): string {
       const date = typeof value === 'string' ? new Date(value) : value;

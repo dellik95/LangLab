@@ -1,3 +1,4 @@
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -33,6 +34,7 @@ import {
   templateUrl: './vocabulary-dictionary-tab.html',
 })
 export class VocabularyDictionaryTab {
+  private readonly languageStore = inject(LanguageRegistryStore);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly i18n = inject(I18nStore);
 
@@ -56,9 +58,7 @@ export class VocabularyDictionaryTab {
 
   protected readonly levelOptions = computed<readonly UiSelectOption[]>(() => [
     { value: '', label: this.i18n.translate('catalog.allLevels') },
-    { value: 'A1', label: 'A1' },
-    { value: 'A2', label: 'A2' },
-    { value: 'B1', label: 'B1' },
+    ...this.languageStore.levelOptions(),
   ]);
 
   protected readonly statusOptions = computed<readonly UiSelectOption[]>(() => [

@@ -1,3 +1,4 @@
+import { SessionStore } from '../../core/session/session.store';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -41,14 +42,15 @@ import { TranslatorWorkspaceCard } from './components/translator-workspace-card'
   templateUrl: './ai-translator-page.html',
 })
 export class AiTranslatorPage implements OnInit {
+  private readonly session = inject(SessionStore);
   private readonly aiApi = inject(AiApiService);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly i18n = inject(I18nStore);
   private readonly route = inject(ActivatedRoute, { optional: true });
 
   protected readonly activeTab = signal<string>('translator');
-  protected readonly sourceLanguage = signal<TranslationLangCode>('uk');
-  protected readonly targetLanguage = signal<TranslationLangCode>('es');
+  protected readonly sourceLanguage = signal<TranslationLangCode>(this.i18n.locale());
+  protected readonly targetLanguage = signal<TranslationLangCode>(this.session.user()?.activeTargetLanguage ?? '');
   protected readonly sourceText = signal('');
 
   protected readonly result = signal<TranslationResultDto | null>(null);
@@ -94,7 +96,7 @@ export class AiTranslatorPage implements OnInit {
   });
 
   protected readonly samplePrompts = computed(() =>
-    this.i18n.locale() === 'en'
+    this.session.learningContext()?.language !== 'es' ? [] : this.i18n.locale() === 'en'
       ? [
           { src: 'en' as const, tgt: 'es' as const, text: 'I would like a coffee with milk, please.' },
           { src: 'es' as const, tgt: 'en' as const, text: 'Quiero reservar una habitación para dos personas del 10 al 15 de julio.' },
@@ -114,17 +116,20 @@ export class AiTranslatorPage implements OnInit {
     const fromParam = params?.get('from')?.trim().toLowerCase() ?? '';
     const toParam = params?.get('to')?.trim().toLowerCase() ?? '';
 
-    const isValidLang = (v: string): v is TranslationLangCode =>
-      v === 'es' || v === 'uk' || v === 'en';
+    const active = this.session.user()?.activeTargetLanguage ?? this.targetLanguage();
+    const isValidLang = (value: string) => {
+      try { return Intl.getCanonicalLocales(value).length === 1; }
+      catch { return false; }
+    };
 
     if (prefillText) {
-      this.sourceLanguage.set(isValidLang(fromParam) ? fromParam : 'es');
+      this.sourceLanguage.set(isValidLang(fromParam) ? fromParam : active);
       this.targetLanguage.set(isValidLang(toParam) ? toParam : uiLang);
       this.sourceText.set(prefillText);
       void this.onTranslate();
     } else {
       this.sourceLanguage.set(uiLang);
-      this.targetLanguage.set('es');
+      this.targetLanguage.set(active);
     }
 
     void this.loadQuota();

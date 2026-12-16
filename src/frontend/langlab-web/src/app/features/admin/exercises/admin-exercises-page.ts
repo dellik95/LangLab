@@ -1,3 +1,4 @@
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -38,6 +39,7 @@ import {
   templateUrl: './admin-exercises-page.html',
 })
 export class AdminExercisesPage {
+  private readonly languageStore = inject(LanguageRegistryStore);
   private readonly practiceApi = inject(PracticeApiService);
 
   protected readonly search = signal('');
@@ -52,7 +54,7 @@ export class AdminExercisesPage {
 
   // Creator form signals
   protected readonly newType = signal<ExerciseTypeValue>('FillInBlank');
-  protected readonly newLevel = signal('A1');
+  protected readonly newLevel = this.languageStore.levelSelection();
   protected readonly newDifficulty = signal<ExerciseDifficultyValue>('Easy');
   protected readonly newAccentPolicy = signal<AccentPolicyValue>('Lenient');
   protected readonly newTopic = signal('');
@@ -89,9 +91,9 @@ export class AdminExercisesPage {
   protected readonly filterTypes = computed(() => [
     { value: '', label: this.i18n.translate('admin.allExerciseTypes') }, ...this.typeOptions(),
   ]);
-  protected readonly levelOptions = ['A1', 'A2', 'B1', 'B2'].map(value => ({ value, label: value }));
+  protected readonly levelOptions = this.languageStore.levelOptions;
   protected readonly filterLevels = computed(() => [
-    { value: '', label: this.i18n.translate('catalog.allLevels') }, ...this.levelOptions,
+    { value: '', label: this.i18n.translate('catalog.allLevels') }, ...this.levelOptions(),
   ]);
   protected readonly accentOptions = ['Lenient', 'Strict'].map(value => ({ value, label: value }));
 
@@ -241,7 +243,7 @@ export class AdminExercisesPage {
     try {
       await firstValueFrom(
         this.practiceApi.createAdminExercise({
-          targetLanguage: 'es',
+          targetLanguage: this.languageStore.defaultLanguage()?.code ?? '',
           instructionLocale: 'uk',
           levelCode: this.newLevel(),
           type,

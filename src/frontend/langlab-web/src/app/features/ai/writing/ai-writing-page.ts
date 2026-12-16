@@ -1,14 +1,14 @@
+import { SessionStore } from '../../../core/session/session.store';
+import { LanguageRegistryStore, optionSelection } from '../../../core/languages/language-registry.store';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { AiApiService } from '../../../core/ai/ai-api.service';
 import {
   AiQuotaSummaryDto,
-  CefrLevel,
   WritingAnnotationCategory,
   WritingAnnotationDto,
   WritingReviewDto,
   WritingReviewSummaryDto,
-  WritingType,
 } from '../../../core/ai/ai.models';
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -23,7 +23,6 @@ import {
 } from '../../../shared/ui';
 import { AiToolsNav } from '../components/ai-tools-nav';
 
-const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as const;
 
 export interface HighlightSegment {
   readonly id: string;
@@ -47,15 +46,22 @@ export interface HighlightSegment {
   templateUrl: './ai-writing-page.html',
 })
 export class AiWritingPage implements OnInit {
+  private readonly languageStore = inject(LanguageRegistryStore);
+  private readonly sessionStore = inject(SessionStore);
   private readonly aiApi = inject(AiApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly language = computed(() =>
+    this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
+  );
 
-  protected readonly writingTypes: readonly WritingType[] = ['message', 'email', 'essay', 'story'];
-  protected readonly levels: readonly CefrLevel[] = ['A1', 'A2', 'B1', 'B2'];
-  protected readonly spanishChars = SPANISH_CHARS;
+  protected readonly writingTypes = this.languageStore.writingTypes;
+  protected readonly levels = this.languageStore.levels;
+  protected readonly specialChars = computed(() => this.languageStore.findByCode(
+    this.language(),
+  ).specialChars);
 
-  protected readonly selectedType = signal<WritingType>('essay');
-  protected readonly selectedLevel = signal<CefrLevel>('A2');
+  protected readonly selectedType = optionSelection(this.writingTypes);
+  protected readonly selectedLevel = this.languageStore.levelSelection(true);
   protected readonly sourceText = signal('');
   protected readonly sourceVersion = signal(1);
 
@@ -214,7 +220,7 @@ export class AiWritingPage implements OnInit {
       const review = await firstValueFrom(
         this.aiApi.createWritingReview({
           sourceText: text,
-          targetLanguage: 'es',
+          targetLanguage: this.language(),
           instructionLocale: this.i18n.locale(),
           levelCode: this.selectedLevel(),
           writingType: this.selectedType(),
