@@ -29,7 +29,7 @@
     <ll-button variant="secondary" (clicked)="history.reload()">{{ 'translations.retryHistory' | t }}</ll-button>
   } @else if (history.hasValue()) {
     @for (version of history.value(); track version) {
-      <p>{{ version.at | date:'short' }} · <bdi [attr.lang]="row.targetLanguage">{{ version.text }}</bdi></p>
+      <p>{{ version.at | date:'short' : undefined : formatLocale() }} · <bdi [attr.lang]="row.targetLanguage">{{ version.text }}</bdi></p>
     }
   }
   <ll-confirm-dialog [open]="confirming()" [destructive]="true"

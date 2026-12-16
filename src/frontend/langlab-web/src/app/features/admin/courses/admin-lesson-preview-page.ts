@@ -11,7 +11,7 @@ import { AdminCoursesApiService } from './admin-courses-api.service';
   template: `
     <section class="space-y-6">
       @if (lesson(); as item) {
-        <nav aria-label="Breadcrumb" class="flex items-center justify-between gap-3 text-sm text-[var(--color-text-secondary)]">
+        <nav [attr.aria-label]="'controls.breadcrumb' | t" class="flex items-center justify-between gap-3 text-sm text-[var(--color-text-secondary)]">
           <a
             [routerLink]="['/admin/courses', item.courseId]"
             class="inline-flex items-center gap-1.5 text-[var(--color-primary)] hover:underline font-medium"

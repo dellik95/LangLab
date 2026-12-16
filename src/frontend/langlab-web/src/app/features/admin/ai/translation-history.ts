@@ -29,6 +29,7 @@ export class TranslationHistory implements OnInit {
   readonly changed = output<{ id: string; deleted: boolean }>();
   private readonly api = inject(AdminAiApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly confirming = signal(false);
   protected readonly action = new TranslationAction();
   readonly saving = this.action.pending.asReadonly();

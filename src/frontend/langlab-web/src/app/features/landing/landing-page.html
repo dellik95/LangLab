@@ -51,7 +51,7 @@
               [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
               fill
               priority
-              alt="Mediterranean Spanish street learning illustration"
+              alt=""
               class="object-cover transition-opacity duration-500"
             />
           </div>
@@ -96,7 +96,7 @@
               <ll-icon name="sparkles" [size]="18" />
             </span>
             <div class="leading-snug">
-              <div class="text-xs font-extrabold text-[var(--color-text-primary)]">AI Tutor</div>
+              <div class="text-xs font-extrabold text-[var(--color-text-primary)]">{{ 'controls.tutor' | t }}</div>
               <div class="text-[11px] text-[var(--color-text-secondary)]">
                 <ll-target-text targetLanguage="es">{{ 'landing.floatingAiGreeting' | t }}</ll-target-text>
               </div>
@@ -129,7 +129,7 @@
         </span>
         <div>
           <div class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ 'nav.aiTutor' | t }}</div>
-          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">24/7 AI Tutor & Practice</div>
+          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">{{ 'controls.always' | t }}</div>
         </div>
       </div>
 
@@ -143,7 +143,7 @@
         </span>
         <div>
           <div class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ 'landing.feature2Title' | t }}</div>
-          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">5 – 30 min / day</div>
+          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">{{ duration() }}</div>
         </div>
       </div>
 
@@ -215,52 +215,8 @@
     </p>
   </div>
 
-  <div class="flex flex-wrap items-center justify-center gap-2" role="tablist" [attr.aria-label]="'landing.showcaseTitle' | t">
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="activeShowcase() === 'lesson'"
-      (click)="selectShowcase('lesson')"
-      class="ll-choice rounded-full px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer border"
-      [class.border-[var(--color-primary)]]="activeShowcase() === 'lesson'"
-      [class.shadow-sm]="activeShowcase() === 'lesson'"
-      [class.bg-[var(--color-surface-card)]]="activeShowcase() !== 'lesson'"
-      [class.text-[var(--color-text-primary)]]="activeShowcase() !== 'lesson'"
-      [class.border-[var(--color-border)]]="activeShowcase() !== 'lesson'"
-    >
-      {{ 'landing.showcaseTabLesson' | t }}
-    </button>
-
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="activeShowcase() === 'catalog'"
-      (click)="selectShowcase('catalog')"
-      class="ll-choice rounded-full px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer border"
-      [class.border-[var(--color-primary)]]="activeShowcase() === 'catalog'"
-      [class.shadow-sm]="activeShowcase() === 'catalog'"
-      [class.bg-[var(--color-surface-card)]]="activeShowcase() !== 'catalog'"
-      [class.text-[var(--color-text-primary)]]="activeShowcase() !== 'catalog'"
-      [class.border-[var(--color-border)]]="activeShowcase() !== 'catalog'"
-    >
-      {{ 'landing.showcaseTabCatalog' | t }}
-    </button>
-
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="activeShowcase() === 'dashboard'"
-      (click)="selectShowcase('dashboard')"
-      class="ll-choice rounded-full px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer border"
-      [class.border-[var(--color-primary)]]="activeShowcase() === 'dashboard'"
-      [class.shadow-sm]="activeShowcase() === 'dashboard'"
-      [class.bg-[var(--color-surface-card)]]="activeShowcase() !== 'dashboard'"
-      [class.text-[var(--color-text-primary)]]="activeShowcase() !== 'dashboard'"
-      [class.border-[var(--color-border)]]="activeShowcase() !== 'dashboard'"
-    >
-      {{ 'landing.showcaseTabDashboard' | t }}
-    </button>
-  </div>
+    <ll-tabs [items]="showcaseTabs()" [(activeId)]="activeShowcase" [centered]="true"
+             [ariaLabel]="'landing.showcaseTitle' | t">
 
   <div class="overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-lg">
     <div class="flex items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-5 py-3">
@@ -334,7 +290,7 @@
                   [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
                   width="360"
                   height="180"
-                  alt="Spanish A1 course preview"
+                  [alt]="'controls.spanishCourse' | t: { level: 'A1' }"
                   class="w-full h-full object-cover"
                 />
                 <div class="absolute top-3 left-3"><ll-badge tone="success">A1</ll-badge></div>
@@ -351,7 +307,7 @@
                   [ngSrc]="'/images/auth-tower.jpg' | themeImg"
                   width="360"
                   height="180"
-                  alt="Spanish A2 course preview"
+                  [alt]="'controls.spanishCourse' | t: { level: 'A2' }"
                   class="w-full h-full object-cover"
                 />
                 <div class="absolute top-3 left-3"><ll-badge tone="sky">A2</ll-badge></div>
@@ -384,7 +340,7 @@
                 [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
                 width="360"
                 height="240"
-                alt="Andalusian archway preview"
+                alt=""
                 class="w-full h-52 object-cover"
               />
             </div>
@@ -393,6 +349,7 @@
       }
     </div>
   </div>
+    </ll-tabs>
 </section>
 
 <!-- 3. Platform Features Grid (6 cards) -->
@@ -545,7 +502,7 @@
             [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
             width="360"
             height="280"
-            alt="Andalusian courtyard archway"
+            alt=""
             class="w-full h-56 object-cover"
           />
         </div>

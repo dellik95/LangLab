@@ -1,3 +1,5 @@
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -155,7 +157,7 @@ import {
               </p>
             </div>
             <div class="w-36">
-              <ll-select size="sm" [options]="localeOptions" [(value)]="targetLocale" />
+              <ll-select size="sm" [options]="localeOptions()" [(value)]="targetLocale" />
             </div>
           </div>
 
@@ -196,6 +198,8 @@ import {
   `,
 })
 export class AdminTaxonomyTabComponent {
+  private readonly languageStore = inject(LanguageRegistryStore);
+  private readonly i18n = inject(I18nStore);
   private readonly taxonomyApi = inject(TaxonomyApiService);
   private readonly contentTranslationsApi = inject(ContentTranslationsApiService);
 
@@ -207,10 +211,9 @@ export class AdminTaxonomyTabComponent {
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
   private readonly drafts = signal<Record<string, string>>({});
 
-  protected readonly localeOptions: readonly UiSelectOption[] = [
-    { value: 'en', label: 'English (en)' },
-    { value: 'uk', label: 'Українська (uk)' },
-  ];
+  protected readonly localeOptions = computed(() => this.languageStore.instructionLocales().map(value => ({
+    value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value,
+  })));
 
   protected readonly categoriesRes = resource({ loader: () => firstValueFrom(this.taxonomyApi.listCategories()) });
   protected readonly tagsRes = resource({ loader: () => firstValueFrom(this.taxonomyApi.listTags()) });
@@ -226,12 +229,12 @@ export class AdminTaxonomyTabComponent {
   protected readonly translations = computed(() => this.translationsRes.value() ?? []);
 
   protected readonly categorySelectOptions = computed<readonly UiSelectOption[]>(() => [
-    { value: '', label: '— Без категорії —' },
+    { value: '', label: this.i18n.translate('controls.uncategorized') },
     ...this.categories().map((c) => ({ value: c.id, label: c.name })),
   ]);
 
   protected readonly tagSelectOptions = computed<readonly UiSelectOption[]>(() => [
-    { value: '', label: '+ Додати тег...' },
+    { value: '', label: this.i18n.translate('controls.addTag') },
     ...this.tags().map((t) => ({ value: t.id, label: `#${t.name}` })),
   ]);
 
@@ -257,7 +260,7 @@ export class AdminTaxonomyTabComponent {
       this.newCategoryName.set('');
       this.categoriesRes.reload();
       this.feedbackTone.set('success');
-      this.feedback.set('Категорію створено.');
+      this.feedback.set(this.i18n.translate('notices.category'));
     } finally {
       this.busy.set(false);
     }
@@ -277,7 +280,7 @@ export class AdminTaxonomyTabComponent {
       this.newTagName.set('');
       this.tagsRes.reload();
       this.feedbackTone.set('success');
-      this.feedback.set('Тег створено.');
+      this.feedback.set(this.i18n.translate('notices.tag'));
     } finally {
       this.busy.set(false);
     }
@@ -294,7 +297,7 @@ export class AdminTaxonomyTabComponent {
     this.coursesRes.reload();
     this.categoriesRes.reload();
     this.feedbackTone.set('success');
-    this.feedback.set('Категорію курсу оновлено.');
+    this.feedback.set(this.i18n.translate('notices.courseCategory'));
   }
 
   protected async attachTagToCourse(courseId: string, tagId: string): Promise<void> {
@@ -323,6 +326,6 @@ export class AdminTaxonomyTabComponent {
     );
     this.translationsRes.reload();
     this.feedbackTone.set('success');
-    this.feedback.set(`Переклад (${row.targetLocale.toUpperCase()}) збережено.`);
+    this.feedback.set(this.i18n.translate('notices.translation', { locale: row.targetLocale.toUpperCase() }));
   }
 }

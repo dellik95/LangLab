@@ -17,7 +17,7 @@ export interface UiSelectOption {
   host: {
     class: 'relative block w-full',
     '(document:click)': 'onDocumentClick($event)',
-    '(keydown.escape)': 'close()',
+    '(keydown.escape)': 'escape($event)',
   },
   template: `
     <button
@@ -155,6 +155,14 @@ export class UiSelect extends UiFormControl implements FormValueControl<string> 
     event.stopPropagation();
     if (this.disabled() || this.readonly()) return;
     this.expanded.update(open => !open);
+  }
+
+  protected escape(event: Event): void {
+    if (!this.isOpen()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.close();
+    this.focus();
   }
 
   protected close(): void {

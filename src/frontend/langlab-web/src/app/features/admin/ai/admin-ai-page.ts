@@ -70,10 +70,9 @@ import {
         <ll-alert [tone]="feedbackTone()" [message]="msg" />
       }
 
-      <ll-tabs
+      <ll-tabs [ariaLabel]="'nav.adminAi' | t"
         [items]="tabs()"
-        [(activeId)]="activeTab"
-      />
+        [(activeId)]="activeTab">
 
       @if (activeTab() === 'translations') { <ll-translation-management /> }
 
@@ -123,7 +122,7 @@ import {
                       <ll-badge [tone]="evalTone(agent.evalStatus)">
                         Eval: {{ agent.evalStatus }}
                         @if (agent.evalPassRate !== null) {
-                          ({{ agent.evalPassRate * 100 | number: '1.0-0' }}%)
+                          ({{ agent.evalPassRate * 100 | number: '1.0-0' : formatLocale() }}%)
                         }
                       </ll-badge>
                       <span class="text-[var(--color-text-muted)]">
@@ -200,12 +199,12 @@ import {
                             <ll-badge [tone]="evalTone(v.evalStatus)">
                               Eval: {{ v.evalStatus }}
                               @if (v.evalPassRate !== null) {
-                                ({{ v.evalPassRate * 100 | number: '1.0-0' }}%)
+                                ({{ v.evalPassRate * 100 | number: '1.0-0' : formatLocale() }}%)
                               }
                             </ll-badge>
                           </div>
                           <span class="text-xs text-[var(--color-text-muted)]">
-                            {{ v.createdAtUtc | date: 'short' }}
+                            {{ v.createdAtUtc | date: 'short' : undefined : formatLocale() }}
                           </span>
                         </div>
 
@@ -275,7 +274,7 @@ import {
                           [class]="evalRun.passed ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'"
                         />
                         {{ 'admin.aiLastEvalResult' | t }}: {{ evalRun.passedCases }}/{{ evalRun.totalCases }}
-                        ({{ evalRun.passRate * 100 | number: '1.0-1' }}% / min {{ evalRun.threshold * 100 | number: '1.0-0' }}%)
+                        ({{ evalRun.passRate * 100 | number: '1.0-1' : formatLocale() }}% / min {{ evalRun.threshold * 100 | number: '1.0-0' : formatLocale() }}%)
                       </h3>
                       <ll-badge [tone]="evalRun.passed ? 'success' : 'danger'">
                         {{ evalRun.passed ? 'PASSED' : 'FAILED' }}
@@ -461,7 +460,7 @@ import {
                       <ll-badge tone="primary">{{ res.model }}</ll-badge>
                       <ll-badge tone="neutral">{{ res.inputTokens + res.outputTokens }} tok</ll-badge>
                       <ll-badge tone="neutral">{{ res.durationMs }} ms</ll-badge>
-                      <ll-badge tone="neutral">€{{ res.costEur | number: '1.4-6' }} / \${{ res.costUsd | number: '1.4-6' }}</ll-badge>
+                      <ll-badge tone="neutral">€{{ res.costEur | number: '1.4-6' : formatLocale() }} / \${{ res.costUsd | number: '1.4-6' : formatLocale() }}</ll-badge>
                       <ll-badge [tone]="res.inputModerationAllowed && res.outputModerationAllowed ? 'success' : 'danger'">
                         {{ res.inputModerationAllowed && res.outputModerationAllowed ? 'Safety OK' : 'Moderated' }}
                       </ll-badge>
@@ -496,7 +495,7 @@ import {
       @if (activeTab() === 'logs') {
         <div class="space-y-5">
           <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <ll-select [options]="periodOptions" [(value)]="logsPeriod" icon="clock" />
+            <ll-select [options]="periodOptions()" [(value)]="logsPeriod" icon="clock" />
             <ll-select [options]="agentFilterOptions()" [(value)]="logsAgentFilter" icon="cpu" />
             <ll-select [options]="languageFilterOptions()" [(value)]="logsLangFilter" icon="globe" />
             <ll-input
@@ -521,7 +520,7 @@ import {
                 <ll-icon statIcon name="bolt" [size]="20" />
               </ll-stat-card>
               <ll-stat-card
-                [value]="'€' + (usage.totalCostEur | number: '1.2-4')"
+                [value]="'€' + (usage.totalCostEur | number: '1.2-4' : formatLocale())"
                 [label]="'admin.aiKpiCost' | t"
                 tone="success"
               >
@@ -545,13 +544,14 @@ import {
                   </h3>
                   <div class="overflow-x-auto">
                     <table class="w-full text-xs">
+                      <caption class="sr-only">{{ 'admin.aiBreakdownByAgent' | t }}</caption>
                       <thead>
                         <tr class="border-b border-[var(--color-border)] text-left text-[var(--color-text-secondary)]">
-                          <th class="py-2 pr-3">{{ 'admin.aiAgent' | t }}</th>
-                          <th class="py-2 pr-3 text-right">{{ 'admin.aiKpiRequests' | t }}</th>
-                          <th class="py-2 pr-3 text-right">{{ 'admin.aiErrors' | t }}</th>
-                          <th class="py-2 pr-3 text-right">EUR</th>
-                          <th class="py-2 text-right">Avg ms</th>
+                          <th scope="col" class="py-2 pr-3">{{ 'admin.aiAgent' | t }}</th>
+                          <th scope="col" class="py-2 pr-3 text-right">{{ 'admin.aiKpiRequests' | t }}</th>
+                          <th scope="col" class="py-2 pr-3 text-right">{{ 'admin.aiErrors' | t }}</th>
+                          <th scope="col" class="py-2 pr-3 text-right">EUR</th>
+                          <th scope="col" class="py-2 text-right">{{ 'controls.avg' | t }}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -560,7 +560,7 @@ import {
                             <td class="py-2 pr-3 font-semibold">{{ row.key }}</td>
                             <td class="py-2 pr-3 text-right">{{ row.requests }}</td>
                             <td class="py-2 pr-3 text-right">{{ row.errors }}</td>
-                            <td class="py-2 pr-3 text-right font-mono">€{{ row.costEur | number: '1.4-6' }}</td>
+                            <td class="py-2 pr-3 text-right font-mono">€{{ row.costEur | number: '1.4-6' : formatLocale() }}</td>
                             <td class="py-2 text-right font-mono">{{ row.avgDurationMs }}</td>
                           </tr>
                         } @empty {
@@ -584,12 +584,13 @@ import {
                   </h3>
                   <div class="overflow-x-auto">
                     <table class="w-full text-xs">
+                      <caption class="sr-only">{{ 'admin.aiBreakdownByLanguage' | t }}</caption>
                       <thead>
                         <tr class="border-b border-[var(--color-border)] text-left text-[var(--color-text-secondary)]">
-                          <th class="py-2 pr-3">{{ 'admin.courseTargetLanguage' | t }}</th>
-                          <th class="py-2 pr-3 text-right">{{ 'admin.aiKpiRequests' | t }}</th>
-                          <th class="py-2 pr-3 text-right">{{ 'admin.aiKpiTokens' | t }}</th>
-                          <th class="py-2 text-right">USD / EUR</th>
+                          <th scope="col" class="py-2 pr-3">{{ 'admin.courseTargetLanguage' | t }}</th>
+                          <th scope="col" class="py-2 pr-3 text-right">{{ 'admin.aiKpiRequests' | t }}</th>
+                          <th scope="col" class="py-2 pr-3 text-right">{{ 'admin.aiKpiTokens' | t }}</th>
+                          <th scope="col" class="py-2 text-right">USD / EUR</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -598,7 +599,7 @@ import {
                             <td class="py-2 pr-3 uppercase font-bold">{{ row.key }}</td>
                             <td class="py-2 pr-3 text-right">{{ row.requests }}</td>
                             <td class="py-2 pr-3 text-right">{{ row.inputTokens + row.outputTokens }}</td>
-                            <td class="py-2 text-right font-mono">\${{ row.costUsd | number: '1.4-6' }} / €{{ row.costEur | number: '1.4-6' }}</td>
+                            <td class="py-2 text-right font-mono">\${{ row.costUsd | number: '1.4-6' : formatLocale() }} / €{{ row.costEur | number: '1.4-6' : formatLocale() }}</td>
                           </tr>
                         } @empty {
                           <tr>
@@ -629,16 +630,17 @@ import {
 
               <div class="overflow-x-auto">
                 <table class="w-full text-xs">
+                  <caption class="sr-only">{{ 'admin.aiExecutionLogsTitle' | t }}</caption>
                   <thead>
                     <tr class="border-b border-[var(--color-border)] text-left text-[var(--color-text-secondary)]">
-                      <th class="py-2 pr-3">Trace ID</th>
-                      <th class="py-2 pr-3">{{ 'admin.aiAgent' | t }}</th>
-                      <th class="py-2 pr-3">{{ 'admin.aiModel' | t }}</th>
-                      <th class="py-2 pr-3">Lang / Level</th>
-                      <th class="py-2 pr-3 text-right">Tokens</th>
-                      <th class="py-2 pr-3 text-right">ms</th>
-                      <th class="py-2 pr-3">{{ 'common.status' | t }}</th>
-                      <th class="py-2 text-right">{{ 'admin.aiTime' | t }}</th>
+                      <th scope="col" class="py-2 pr-3">{{ 'controls.trace' | t }}</th>
+                      <th scope="col" class="py-2 pr-3">{{ 'admin.aiAgent' | t }}</th>
+                      <th scope="col" class="py-2 pr-3">{{ 'admin.aiModel' | t }}</th>
+                      <th scope="col" class="py-2 pr-3">{{ 'controls.lang' | t }}</th>
+                      <th scope="col" class="py-2 pr-3 text-right">{{ 'controls.tokens' | t }}</th>
+                      <th scope="col" class="py-2 pr-3 text-right">ms</th>
+                      <th scope="col" class="py-2 pr-3">{{ 'common.status' | t }}</th>
+                      <th scope="col" class="py-2 text-right">{{ 'admin.aiTime' | t }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -656,7 +658,7 @@ import {
                           </ll-badge>
                         </td>
                         <td class="py-2 text-right text-[var(--color-text-muted)]">
-                          {{ log.createdAtUtc | date: 'short' }}
+                          {{ log.createdAtUtc | date: 'short' : undefined : formatLocale() }}
                         </td>
                       </tr>
                     } @empty {
@@ -678,7 +680,7 @@ import {
       @if (activeTab() === 'reports') {
         <div class="space-y-4">
           <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <ll-select [options]="reportStatusFilterOptions" [(value)]="reportsStatusFilter" icon="filter" />
+            <ll-select [options]="reportStatusFilterOptions()" [(value)]="reportsStatusFilter" icon="filter" />
             <ll-select [options]="agentFilterOptions()" [(value)]="reportsAgentFilter" icon="cpu" />
           </div>
 
@@ -708,17 +710,17 @@ import {
                     }
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)]">
                       <span class="text-xs text-[var(--color-text-muted)]">
-                        {{ rep.createdAtUtc | date: 'short' }}
+                        {{ rep.createdAtUtc | date: 'short' : undefined : formatLocale() }}
                       </span>
                       <div class="flex items-center gap-1.5">
                         <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="setReportStatus(rep, 'Reviewed')">
-                          Reviewed
+                          {{ 'controls.reviewed' | t }}
                         </ll-button>
                         <ll-button size="sm" variant="primary" [disabled]="busy()" (clicked)="setReportStatus(rep, 'Resolved')">
-                          Resolved
+                          {{ 'controls.resolved' | t }}
                         </ll-button>
                         <ll-button size="sm" variant="ghost" [disabled]="busy()" (clicked)="setReportStatus(rep, 'Dismissed')">
-                          Dismissed
+                          {{ 'controls.dismissed' | t }}
                         </ll-button>
                       </div>
                     </div>
@@ -769,6 +771,7 @@ import {
           </ll-card>
         </div>
       }
+      </ll-tabs>
     </section>
   `,
 })
@@ -779,6 +782,7 @@ export class AdminAiPage {
 
   protected readonly activeTab = signal<string>('agents');
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly selectedAgentKey = linkedSignal({
     source: () => this.agents(),
     computation: (agents, previous): string =>
@@ -818,12 +822,12 @@ export class AdminAiPage {
   protected readonly reportsAgentFilter = signal<string>('all');
 
   protected readonly tabs = computed<readonly UiTabItem[]>(() => [
-    { id: 'translations', label: 'Переклади', iconName: 'book-open' },
-    { id: 'agents', label: 'Агенти та версії', iconName: 'cpu' },
-    { id: 'playground', label: 'Промпти та Playground', iconName: 'sliders' },
-    { id: 'knowledge', label: 'База знань', iconName: 'book-open' },
-    { id: 'logs', label: 'Логи та витрати', iconName: 'bar-chart' },
-    { id: 'reports', label: 'Звіти безпеки', iconName: 'shield' },
+    { id: 'translations', label: this.i18n.translate('controls.translations'), iconName: 'book-open' },
+    { id: 'agents', label: this.i18n.translate('controls.agents'), iconName: 'cpu' },
+    { id: 'playground', label: this.i18n.translate('controls.prompts'), iconName: 'sliders' },
+    { id: 'knowledge', label: this.i18n.translate('controls.knowledge'), iconName: 'book-open' },
+    { id: 'logs', label: this.i18n.translate('controls.logs'), iconName: 'bar-chart' },
+    { id: 'reports', label: this.i18n.translate('controls.reports'), iconName: 'shield' },
   ]);
 
   protected readonly modelSelectOptions: readonly UiSelectOption[] = [
@@ -836,19 +840,19 @@ export class AdminAiPage {
     value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value,
   })));
 
-  protected readonly periodOptions: readonly UiSelectOption[] = [
-    { value: '7d', label: '7 днів / 7d' },
-    { value: '30d', label: '30 днів / 30d' },
-    { value: '90d', label: '90 днів / 90d' },
-  ];
+  protected readonly periodOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: '7d', label: this.i18n.translate('controls.days', { count: 7 }) },
+    { value: '30d', label: this.i18n.translate('controls.days', { count: 30 }) },
+    { value: '90d', label: this.i18n.translate('controls.days', { count: 90 }) },
+  ]);
 
-  protected readonly reportStatusFilterOptions: readonly UiSelectOption[] = [
-    { value: 'all', label: 'Усі статуси / All' },
+  protected readonly reportStatusFilterOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'all', label: this.i18n.translate('controls.allStatus') },
     { value: 'Open', label: 'Open' },
     { value: 'Reviewed', label: 'Reviewed' },
     { value: 'Resolved', label: 'Resolved' },
     { value: 'Dismissed', label: 'Dismissed' },
-  ];
+  ]);
 
   private readonly agentsResource = rxResource({
     stream: () => this.api.listAgents(),
@@ -868,11 +872,11 @@ export class AdminAiPage {
       this.knowledgeStatsResource.reload();
       this.feedbackTone.set('success');
       this.feedbackMessage.set(
-        `Індекс уроків оновлено: уроків ${res.indexedLessons}, чанків ${res.indexedChunks}, архівовано ${res.archivedLessons}.`,
+        this.i18n.translate('notices.indexed', { lessons: res.indexedLessons, chunks: res.indexedChunks, archived: res.archivedLessons }),
       );
     } catch {
       this.feedbackTone.set('error');
-      this.feedbackMessage.set('Помилка переіндексації бази знань.');
+      this.feedbackMessage.set(this.i18n.translate('notices.indexFailed'));
     } finally {
       this.busy.set(false);
     }
@@ -931,14 +935,14 @@ export class AdminAiPage {
   );
 
   protected readonly agentFilterOptions = computed<readonly UiSelectOption[]>(() => [
-    { value: 'all', label: 'Усі агенти / All agents' },
+    { value: 'all', label: this.i18n.translate('notices.agents') },
     ...this.agents().map((a) => ({ value: a.agentKey, label: a.agentKey })),
   ]);
 
   protected readonly languageOptions = this.languages.languageOptions;
 
   protected readonly languageFilterOptions = computed<readonly UiSelectOption[]>(() => [
-    { value: 'all', label: 'Усі мови / All languages' },
+    { value: 'all', label: this.i18n.translate('controls.allLanguages') },
     ...this.languageOptions(),
   ]);
 
@@ -1048,7 +1052,7 @@ export class AdminAiPage {
 
       this.editingDraftId.set(saved.id);
       this.feedbackTone.set('success');
-      this.feedbackMessage.set(`Збережено чернетку v${saved.version} (${saved.promptVersion}). Запустіть Golden Eval перед публікацією.`);
+      this.feedbackMessage.set(this.i18n.translate('notices.draft', { version: saved.version, prompt: saved.promptVersion }));
       this.reloadAgentResources();
     } catch (err: unknown) {
       this.showError(err);
@@ -1095,8 +1099,8 @@ export class AdminAiPage {
       this.feedbackTone.set(result.passed ? 'success' : 'error');
       this.feedbackMessage.set(
         result.passed
-          ? `Golden Eval пройдено (${result.passedCases}/${result.totalCases}, ${Math.round(result.passRate * 100)}%). Версію v${v.version} можна публікувати.`
-          : `Golden Eval не пройдено (${result.passedCases}/${result.totalCases}). Публікація заблокована.`,
+          ? this.i18n.translate('notices.passed', { passed: result.passedCases, total: result.totalCases, rate: Math.round(result.passRate * 100), version: v.version })
+          : this.i18n.translate('notices.failed', { passed: result.passedCases, total: result.totalCases }),
       );
       this.reloadAgentResources();
     } catch (err: unknown) {
@@ -1113,7 +1117,7 @@ export class AdminAiPage {
       const published = await firstValueFrom(this.api.publishVersion(v.agentKey, v.id));
       this.editingDraftId.set(null);
       this.feedbackTone.set('success');
-      this.feedbackMessage.set(`Опубліковано версію v${published.version} (${published.promptVersion}) для ${published.agentKey}.`);
+      this.feedbackMessage.set(this.i18n.translate('notices.published', { version: published.version, prompt: published.promptVersion, agent: published.agentKey }));
       this.reloadAgentResources();
     } catch (err: unknown) {
       this.showError(err);
@@ -1128,7 +1132,7 @@ export class AdminAiPage {
     try {
       const restored = await firstValueFrom(this.api.rollbackAgent(agentKey, targetVersionId));
       this.feedbackTone.set('success');
-      this.feedbackMessage.set(`Виконано Rollback ${agentKey} → v${restored.version} (${restored.promptVersion}).`);
+      this.feedbackMessage.set(this.i18n.translate('notices.rollback', { agent: agentKey, version: restored.version, prompt: restored.promptVersion }));
       this.reloadAgentResources();
     } catch (err: unknown) {
       this.showError(err);
@@ -1143,7 +1147,7 @@ export class AdminAiPage {
     try {
       await firstValueFrom(this.api.toggleAgent(agentKey, isEnabled));
       this.feedbackTone.set('success');
-      this.feedbackMessage.set(`${agentKey}: ${isEnabled ? 'увімкнено' : 'вимкнено'}.`);
+      this.feedbackMessage.set(`${agentKey}: ${this.i18n.translate(isEnabled ? 'translations.enabled' : 'translations.disabled')}.`);
       this.reloadAgentResources();
     } catch (err: unknown) {
       this.showError(err);

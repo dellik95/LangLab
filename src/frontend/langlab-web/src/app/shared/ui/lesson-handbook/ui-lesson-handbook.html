@@ -336,7 +336,7 @@
                           class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-white"
                         >
                           <ll-icon name="external-link" [size]="13" />
-                          Open
+                          {{ 'controls.open' | t }}
                         </a>
                       </div>
                     }
@@ -668,52 +668,8 @@
             </div>
           </div>
 
-          <!-- Clean Practice Sub-Tabs -->
-          <div class="inline-flex flex-wrap items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-1 gap-1" role="tablist">
-            @if (practice.words.length > 0) {
-              <button
-                type="button"
-                role="tab"
-                [attr.aria-selected]="activePracticeTab() === 'reading'"
-                (click)="activePracticeTab.set('reading')"
-                class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
-                [class.bg-[var(--color-primary)]]="activePracticeTab() === 'reading'"
-                [class.text-white]="activePracticeTab() === 'reading'"
-                [class.text-[var(--color-text-secondary)]]="activePracticeTab() !== 'reading'"
-              >
-                🔊 {{ 'lesson.tabReading' | t }} ({{ practice.words.length }})
-              </button>
-            }
-            @if (practice.gaps.length > 0) {
-              <button
-                type="button"
-                role="tab"
-                [attr.aria-selected]="activePracticeTab() === 'gaps'"
-                (click)="activePracticeTab.set('gaps')"
-                class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
-                [class.bg-[var(--color-primary)]]="activePracticeTab() === 'gaps'"
-                [class.text-white]="activePracticeTab() === 'gaps'"
-                [class.text-[var(--color-text-secondary)]]="activePracticeTab() !== 'gaps'"
-              >
-                🧩 {{ 'lesson.tabGaps' | t }} ({{ state().gapSolved.length }}/{{ practice.gaps.length }})
-              </button>
-            }
-            @if (practice.translations.length > 0) {
-              <button
-                type="button"
-                role="tab"
-                [attr.aria-selected]="activePracticeTab() === 'translations'"
-                (click)="activePracticeTab.set('translations')"
-                class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
-                [class.bg-[var(--color-primary)]]="activePracticeTab() === 'translations'"
-                [class.text-white]="activePracticeTab() === 'translations'"
-                [class.text-[var(--color-text-secondary)]]="activePracticeTab() !== 'translations'"
-              >
-                🌐 {{ 'lesson.tabTranslations' | t }} ({{ state().translationSolved.length }}/{{ practice.translations.length }})
-              </button>
-            }
-          </div>
         </div>
+        <ll-tabs [items]="practiceTabs()" [(activeId)]="activePracticeTab" [ariaLabel]="'lesson.practiceSectionTitle' | t">
 
         @switch (activePracticeTab()) {
           @case ('reading') {
@@ -914,6 +870,7 @@
             </div>
           }
         }
+        </ll-tabs>
       </section>
     }
   }

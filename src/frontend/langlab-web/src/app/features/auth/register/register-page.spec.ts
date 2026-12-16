@@ -1,3 +1,4 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -12,6 +13,22 @@ describe('RegisterPage (#63, #109)', () => {
       imports: [RegisterPage],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
+  });
+
+  it('focuses the first invalid field after Enter and re-localizes the error', () => {
+    const view = TestBed.createComponent(RegisterPage);
+    const http = TestBed.inject(HttpTestingController);
+    view.detectChanges();
+    http.expectOne('/api/auth/oidc/providers').flush({});
+    const el: HTMLElement = view.nativeElement;
+    el.querySelector('form')!.requestSubmit();
+    view.detectChanges();
+    expect(document.activeElement).toBe(el.querySelector('#reg-name'));
+    const i18n = TestBed.inject(I18nStore);
+    i18n.setLocale('en');
+    view.detectChanges();
+    expect(el.textContent).toContain(i18n.translate('auth.validationDisplayName'));
+    http.verify();
   });
 
   it('does not submit when passwords do not match or GDPR consent is unchecked', () => {

@@ -63,6 +63,7 @@ export class ProgressPage {
   private readonly progressApi = inject(ProgressApiService);
   private readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
 
   protected readonly periodDays = signal<7 | 30>(7);
   protected readonly activeTab = signal<string>('overview');

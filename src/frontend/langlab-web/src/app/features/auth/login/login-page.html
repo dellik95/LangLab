@@ -11,10 +11,10 @@
         <ll-icon name="shield" [size]="16" class="text-[var(--color-primary)]" />
         <span>{{ 'm4.mfaLoginPrompt' | t }}</span>
       </div>
-      <ll-field fieldId="login-mfa-code" [label]="'m4.totpCodeLabel' | t" [required]="true">
-        <ll-input inputId="login-mfa-code" [(value)]="mfaCode" placeholder="123456 / ABCD-EF12" />
+      <ll-field fieldId="login-mfa-code" [label]="'m4.totpCodeLabel' | t" [required]="true" [errorMessage]="mfaError()">
+        <ll-input inputId="login-mfa-code" [formField]="mfaForm.code" autocomplete="one-time-code" placeholder="123456 / ABCD-EF12" />
       </ll-field>
-      <ll-button type="submit" [loading]="submitting()" [fullWidth]="true">
+      <ll-button type="submit" [loading]="mfaForm().submitting()" [fullWidth]="true">
         {{ 'm4.mfaConfirmBtn' | t }}
       </ll-button>
     </form>
@@ -68,8 +68,7 @@
       <ll-checkbox
         inputId="login-remember"
         size="sm"
-        [checked]="model().rememberMe"
-        (checkedChange)="setRememberMe($event)"
+        [formField]="loginForm.rememberMe"
         [label]="'auth.rememberMe' | t"
       />
 

@@ -25,7 +25,7 @@
 } @else if (results.isLoading()) {
   <p role="status">{{ 'common.loading' | t }}</p>
 } @else if (results.hasValue()) {
-  <ll-data-table [caption]="'translations.stored' | t" [page]="page()" [totalPages]="totalPages()"
+  <ll-data-table class="admin-data-table" [caption]="'translations.stored' | t" [page]="page()" [totalPages]="totalPages()"
     [paginationDisabled]="saving()" [empty]="!results.value().items.length" [emptyTitle]="'translations.empty' | t"
     [prevLabel]="'translations.previous' | t" [nextLabel]="'translations.next' | t" (pageChange)="goTo($event)">
     <tr tableHeader>

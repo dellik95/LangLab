@@ -249,7 +249,7 @@ export class AdminExercisesPage {
           type,
           difficulty: this.newDifficulty(),
           accentPolicy: this.newAccentPolicy(),
-          topic: this.newTopic().trim() || 'Загальна практика',
+          topic: this.newTopic().trim() || this.i18n.translate('notices.practice'),
           prompt,
           hint: this.newHint().trim() || null,
           explanation: this.newExplanation().trim(),

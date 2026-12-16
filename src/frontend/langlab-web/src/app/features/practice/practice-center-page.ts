@@ -42,6 +42,7 @@ import {
 export class PracticeCenterPage {
   private readonly practiceApi = inject(PracticeApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);
 

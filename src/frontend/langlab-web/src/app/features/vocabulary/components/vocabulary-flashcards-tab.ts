@@ -1,3 +1,4 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -48,6 +49,7 @@ const MILLISECONDS_PER_SECOND = 1000;
   templateUrl: './vocabulary-flashcards-tab.html',
 })
 export class VocabularyFlashcardsTab {
+  private readonly i18n = inject(I18nStore);
   private pendingRating?: { cardId: string; version?: number; rating: SrsRatingValue; requestId: string };
   private readonly document = inject(DOCUMENT);
   private readonly vocabApi = inject(VocabularyApiService);
@@ -216,9 +218,9 @@ export class VocabularyFlashcardsTab {
 
   protected formatDaysInterval(days: number): string {
     if (days < 1) {
-      return `${Math.max(1, Math.round(days * 24 * 60))} хв`;
+      return this.i18n.translate('controls.min', { count: this.i18n.formatNumber(Math.max(1, Math.round(days * 24 * 60))) });
     }
-    return `${Math.round(days * 10) / 10} дн.`;
+    return this.i18n.translate('controls.day', { count: this.i18n.formatNumber(days, { maximumFractionDigits: 1 }) });
   }
 
   protected onKeyDown(event: KeyboardEvent): void {

@@ -1,5 +1,6 @@
+import { WordSurface } from '../word-context-menu/word-surface';
 import { DOCUMENT } from '@angular/common';
-import { Component, computed, effect, ElementRef, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -19,20 +20,19 @@ const VIEWPORT_PADDING_PX = 12;
 @Component({
   selector: 'll-word-context-menu',
   host: {
-    '(document:keydown.escape)': 'onEscape()',
-    '(document:mousedown)': 'onDocumentMouseDown($event)',
     '(window:scroll)': 'onScroll()',
   },
-  imports: [RouterLink, TranslatePipe, UiBadge, UiIcon],
+  imports: [WordSurface, RouterLink, TranslatePipe, UiBadge, UiIcon],
   template: `
     @if (menu(); as m) {
       <div
-        role="menu"
+        llWordSurface [editing]="manualMode()" (dismissed)="close()"
+        [attr.role]="manualMode() ? 'dialog' : 'menu'"
         [attr.aria-label]="('ux.wordContextMenuLabel' | t) + ': ' + m.word"
         [style.left.px]="position().left"
         [style.top.px]="position().top"
         (contextmenu)="$event.preventDefault()"
-        class="fixed z-[60] w-[292px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-2 shadow-2xl text-left space-y-1.5"
+        class="fixed z-[60] w-[292px] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-2 shadow-2xl text-left space-y-1.5"
       >
         <!-- Word Header + Live Translation Preview -->
         <div class="rounded-xl bg-[var(--color-surface-canvas)] px-3 py-2.5 space-y-1">
@@ -87,7 +87,7 @@ const VIEWPORT_PADDING_PX = 12;
         <!-- Primary Action: Add to Dictionary -->
         @if (isAlreadySaved()) {
           <div
-            role="menuitem"
+            [attr.role]="manualMode() ? null : 'menuitem'"
             aria-disabled="true"
             class="flex items-center gap-2.5 rounded-xl bg-[var(--color-success-soft)] px-3 py-2 text-xs font-bold text-[var(--color-success)]"
           >
@@ -105,7 +105,6 @@ const VIEWPORT_PADDING_PX = 12;
               [value]="manualTranslation()"
               (input)="manualTranslation.set($any($event.target).value)"
               [placeholder]="'ux.enterTranslationPlaceholder' | t"
-              autofocus
               class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-2.5 py-1.5 text-xs text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none"
             />
             <div class="flex justify-end gap-1.5">
@@ -128,7 +127,7 @@ const VIEWPORT_PADDING_PX = 12;
         } @else if (authenticated()) {
           <button
             type="button"
-            role="menuitem"
+            [attr.role]="manualMode() ? null : 'menuitem'"
             [disabled]="saving() || lookingUp()"
             (click)="onAddToDictionary()"
             class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[var(--color-primary-on-soft)] bg-[var(--color-primary-soft)]/70 hover:bg-[var(--color-primary)] hover:text-white transition-colors cursor-pointer disabled:opacity-60"
@@ -148,7 +147,7 @@ const VIEWPORT_PADDING_PX = 12;
           <a
             routerLink="/app/ai/translator"
             [queryParams]="translatorParams()"
-            role="menuitem"
+            [attr.role]="manualMode() ? null : 'menuitem'"
             (click)="close()"
             class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
           >
@@ -159,7 +158,7 @@ const VIEWPORT_PADDING_PX = 12;
           @if (speechSupported()) {
             <button
               type="button"
-              role="menuitem"
+              [attr.role]="manualMode() ? null : 'menuitem'"
               (click)="onSpeak()"
               [attr.aria-pressed]="isSpeakingCurrent()"
               class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors cursor-pointer"
@@ -175,7 +174,7 @@ const VIEWPORT_PADDING_PX = 12;
 
           <button
             type="button"
-            role="menuitem"
+            [attr.role]="manualMode() ? null : 'menuitem'"
             (click)="onCopy()"
             class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
           >
@@ -194,7 +193,6 @@ export class UiWordContextMenu {
   private readonly sessionStore = inject(SessionStore);
   private readonly speech = inject(SpeechService);
   private readonly i18n = inject(I18nStore);
-  private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly document = inject(DOCUMENT);
 
   protected readonly menu = this.menuService.state;
@@ -246,10 +244,11 @@ export class UiWordContextMenu {
       VIEWPORT_PADDING_PX,
       Math.min(m.x, vw - MENU_WIDTH_PX - VIEWPORT_PADDING_PX),
     );
+    if (this.manualMode()) return { left, top: VIEWPORT_PADDING_PX };
     const fitsBelow = m.y + MENU_HEIGHT_PX <= vh - VIEWPORT_PADDING_PX;
     const top = fitsBelow
       ? Math.max(VIEWPORT_PADDING_PX, m.y)
-      : Math.max(VIEWPORT_PADDING_PX, Math.min(m.y - MENU_HEIGHT_PX - 12, vh - MENU_HEIGHT_PX - VIEWPORT_PADDING_PX));
+      : Math.max(VIEWPORT_PADDING_PX, Math.min(m.y - MENU_HEIGHT_PX - VIEWPORT_PADDING_PX, vh - MENU_HEIGHT_PX - VIEWPORT_PADDING_PX));
     return { left, top };
   });
 
@@ -381,11 +380,6 @@ export class UiWordContextMenu {
     this.menuService.close();
   }
 
-  protected onEscape(): void {
-    if (this.menu()) {
-      this.close();
-    }
-  }
 
   protected onScroll(): void {
     if (this.menu() && !this.manualMode()) {
@@ -393,11 +387,4 @@ export class UiWordContextMenu {
     }
   }
 
-  protected onDocumentMouseDown(event: MouseEvent): void {
-    if (!this.menu()) return;
-    const target = event.target as Node | null;
-    if (target && !this.hostRef.nativeElement.contains(target)) {
-      this.close();
-    }
-  }
 }

@@ -35,7 +35,7 @@
         <div
           class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5 text-xs font-semibold"
           role="group"
-          aria-label="Studio View Mode"
+          [attr.aria-label]="'controls.preview' | t"
         >
           <button
             type="button"
@@ -161,11 +161,11 @@
           </div>
 
           <ll-field [label]="'studio.audienceLabel' | t" fieldId="lesson-ai-aud">
-            <ll-select inputId="lesson-ai-aud" [options]="audienceOptions" [(value)]="aiAudience" />
+            <ll-select inputId="lesson-ai-aud" [options]="audienceOptions()" [(value)]="aiAudience" />
           </ll-field>
 
           <ll-field [label]="'studio.styleLabel' | t" fieldId="lesson-ai-style">
-            <ll-select inputId="lesson-ai-style" [options]="styleOptions" [(value)]="aiStyle" />
+            <ll-select inputId="lesson-ai-style" [options]="styleOptions()" [(value)]="aiStyle" />
           </ll-field>
         </div>
 
@@ -336,11 +336,11 @@
                 <div class="flex items-center gap-2">
                   <span class="font-bold">Rev #{{ rev.revisionNumber }}</span>
                   @if (rev.isPublishedSnapshot) {
-                    <ll-badge tone="success">Published</ll-badge>
+                    <ll-badge tone="success">{{ 'editor.published' | t }}</ll-badge>
                   }
                   <span class="text-[var(--color-text-secondary)]">{{ rev.changeSummary || rev.title }}</span>
                 </div>
-                <div class="text-[11px] text-[var(--color-text-muted)]">{{ rev.createdAtUtc | date: 'short' }}</div>
+                <div class="text-[11px] text-[var(--color-text-muted)]">{{ rev.createdAtUtc | date: 'short' : undefined : formatLocale() }}</div>
               </div>
               <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="restoreRevision(rev.id)">
                 <ll-icon name="rotate-ccw" [size]="13" />
@@ -465,7 +465,7 @@
                     (click)="activeSectionIndex.set(secIdx)"
                   >
                     <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-                      <span cdkDragHandle class="text-[var(--color-text-muted)] cursor-grab" title="Перетягнути розділ">
+                      <span cdkDragHandle class="text-[var(--color-text-muted)] cursor-grab" [title]="'editor.dragSection' | t">
                         <ll-icon name="grip-vertical" [size]="15" />
                       </span>
                       <ll-badge tone="primary">S{{ secIdx + 1 }}</ll-badge>
@@ -514,17 +514,17 @@
                           </span>
                           <ll-button size="sm" variant="secondary" (clicked)="addAlphabetLetter(secIdx)">
                             <ll-icon name="plus" [size]="12" />
-                            Літера
+                            {{ 'editor.letter' | t }}
                           </ll-button>
                         </div>
                         @for (ltr of sec.letters; track $index; let lIdx = $index) {
                           <div class="grid gap-1.5 sm:grid-cols-5 items-center">
                             <ll-input size="sm" [value]="ltr.letter" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'letter', $event)" placeholder="A" />
-                            <ll-input size="sm" [value]="ltr.name" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'name', $event)" placeholder="Назва" />
-                            <ll-input size="sm" [value]="ltr.word" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'word', $event)" placeholder="Слово" />
-                            <ll-input size="sm" [value]="ltr.translation" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'translation', $event)" placeholder="Переклад" />
+                            <ll-input size="sm" [value]="ltr.name" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'name', $event)" [placeholder]="'editor.name' | t" />
+                            <ll-input size="sm" [value]="ltr.word" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'word', $event)" [placeholder]="'editor.word' | t" />
+                            <ll-input size="sm" [value]="ltr.translation" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'translation', $event)" [placeholder]="'editor.translation' | t" />
                             <div class="flex items-center gap-1">
-                              <ll-input size="sm" [value]="ltr.note" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'note', $event)" placeholder="Нотатка" />
+                              <ll-input size="sm" [value]="ltr.note" (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'note', $event)" [placeholder]="'editor.note' | t" />
                               <ll-button size="sm" variant="ghost" (clicked)="removeAlphabetLetter(secIdx, lIdx)">
                                 <ll-icon name="x" [size]="12" />
                               </ll-button>
@@ -568,19 +568,19 @@
                             </div>
 
                             <div class="flex items-center gap-0.5 shrink-0">
-                              <button type="button" (click)="moveBlock(secIdx, blkIdx, -1)" [disabled]="blkIdx === 0" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer" title="Вгору">
+                              <button type="button" (click)="moveBlock(secIdx, blkIdx, -1)" [disabled]="blkIdx === 0" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer" [title]="'editor.up' | t">
                                 <ll-icon name="arrow-up" [size]="13" />
                               </button>
-                              <button type="button" (click)="moveBlock(secIdx, blkIdx, 1)" [disabled]="blkIdx === sec.blocks.length - 1" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer" title="Вниз">
+                              <button type="button" (click)="moveBlock(secIdx, blkIdx, 1)" [disabled]="blkIdx === sec.blocks.length - 1" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer" [title]="'editor.down' | t">
                                 <ll-icon name="arrow-down" [size]="13" />
                               </button>
-                              <button type="button" (click)="duplicateBlock(secIdx, blkIdx)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer" title="Дублювати">
+                              <button type="button" (click)="duplicateBlock(secIdx, blkIdx)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer" [title]="'editor.duplicate' | t">
                                 <ll-icon name="copy" [size]="13" />
                               </button>
-                              <button type="button" (click)="openSaveTemplate(blk)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer" title="Зберегти як шаблон">
+                              <button type="button" (click)="openSaveTemplate(blk)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer" [title]="'editor.template' | t">
                                 <ll-icon name="layers" [size]="13" />
                               </button>
-                              <button type="button" (click)="removeBlock(secIdx, blkIdx)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-danger)] cursor-pointer" title="Видалити">
+                              <button type="button" (click)="removeBlock(secIdx, blkIdx)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-danger)] cursor-pointer" [title]="'editor.remove' | t">
                                 <ll-icon name="trash" [size]="13" />
                               </button>
                               <button type="button" (click)="toggleBlockExpanded(blk.id)" class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer">
@@ -632,7 +632,7 @@
                               @if (blk.kind === 'callout' || blk.callout) {
                                 <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5">
                                   <div class="flex items-center justify-between">
-                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">Callout / Порада</span>
+                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">{{ 'editor.hint' | t }}</span>
                                     @if (blk.kind === 'custom' && blk.callout) {
                                       <ll-button size="sm" variant="ghost" (clicked)="removeCallout(secIdx, blkIdx)">
                                         <ll-icon name="x" [size]="12" />
@@ -642,7 +642,7 @@
                                   <div class="grid gap-2 sm:grid-cols-2">
                                     <ll-select
                                       size="sm"
-                                      [options]="calloutToneOptions"
+                                      [options]="calloutToneOptions()"
                                       [value]="blk.callout?.tone || 'tip'"
                                       (valueChange)="updateCallout(secIdx, blkIdx, 'tone', $event)"
                                     />
@@ -650,14 +650,14 @@
                                       size="sm"
                                       [value]="blk.callout?.title || ''"
                                       (valueChange)="updateCallout(secIdx, blkIdx, 'title', $event)"
-                                      placeholder="Заголовок поради"
+                                      [placeholder]="'editor.tipTitle' | t"
                                     />
                                   </div>
                                   <ll-textarea
                                     [rows]="2"
                                     [value]="blk.callout?.body || ''"
                                     (valueChange)="updateCallout(secIdx, blkIdx, 'body', $event)"
-                                    placeholder="Текст культурного факту або підказки..."
+                                    [placeholder]="'editor.tipBody' | t"
                                   />
                                 </div>
                               }
@@ -666,7 +666,7 @@
                               @if (blk.kind === 'media' || blk.media) {
                                 <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5">
                                   <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">Медіа</span>
+                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">{{ 'editor.media' | t }}</span>
                                     <ll-button size="sm" variant="secondary" (clicked)="mediaPickerTarget.set({ secIdx, blkIdx })">
                                       <ll-icon name="image" [size]="13" />
                                       {{ 'studio.pickFromMediaLibrary' | t }}
@@ -675,7 +675,7 @@
                                   <div class="grid gap-2 sm:grid-cols-2">
                                     <ll-select
                                       size="sm"
-                                      [options]="mediaKindOptions"
+                                      [options]="mediaKindOptions()"
                                       [value]="blk.media?.mediaKind || 'image'"
                                       (valueChange)="updateMedia(secIdx, blkIdx, 'mediaKind', $event)"
                                     />
@@ -683,7 +683,7 @@
                                       size="sm"
                                       [value]="blk.media?.url || ''"
                                       (valueChange)="updateMedia(secIdx, blkIdx, 'url', $event)"
-                                      placeholder="/api/media/... або https://..."
+                                      [placeholder]="'editor.url' | t"
                                     />
                                   </div>
                                   <div class="grid gap-2 sm:grid-cols-2">
@@ -691,13 +691,13 @@
                                       size="sm"
                                       [value]="blk.media?.caption || ''"
                                       (valueChange)="updateMedia(secIdx, blkIdx, 'caption', $event)"
-                                      placeholder="Підпис під медіа"
+                                      [placeholder]="'editor.caption' | t"
                                     />
                                     <ll-input
                                       size="sm"
                                       [value]="blk.media?.altText || ''"
                                       (valueChange)="updateMedia(secIdx, blkIdx, 'altText', $event)"
-                                      placeholder="Alt-текст для доступності"
+                                      [placeholder]="'editor.alt' | t"
                                     />
                                   </div>
                                 </div>
@@ -718,11 +718,11 @@
                                   @for (ex of blk.examples; track $index; let exIdx = $index) {
                                     <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-1.5">
                                       <div class="grid gap-2 sm:grid-cols-2">
-                                        <ll-input size="sm" [value]="ex.target" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'target', $event)" placeholder="Фраза мовою курсу" />
-                                        <ll-input size="sm" [value]="ex.translation" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'translation', $event)" placeholder="Переклад" />
+                                        <ll-input size="sm" [value]="ex.target" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'target', $event)" [placeholder]="'editor.phrase' | t" />
+                                        <ll-input size="sm" [value]="ex.translation" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'translation', $event)" [placeholder]="'editor.translation' | t" />
                                       </div>
                                       <div class="flex items-center gap-2">
-                                        <ll-input size="sm" [value]="ex.phonetics" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'phonetics', $event)" placeholder="Вимова (укр)" />
+                                        <ll-input size="sm" [value]="ex.phonetics" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'phonetics', $event)" [placeholder]="'editor.phonetics' | t" />
                                         <ll-input size="sm" [value]="ex.ipa" (valueChange)="updateExample(secIdx, blkIdx, exIdx, 'ipa', $event)" placeholder="IPA /.../" />
                                         <ll-button size="sm" variant="ghost" (clicked)="removeExample(secIdx, blkIdx, exIdx)">
                                           <ll-icon name="trash" [size]="13" />
@@ -748,14 +748,14 @@
                                   @for (line of blk.dialogue; track $index; let dIdx = $index) {
                                     <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-1.5">
                                       <div class="grid gap-2 sm:grid-cols-3">
-                                        <ll-input size="sm" [value]="line.speaker" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'speaker', $event)" placeholder="Спікер" />
+                                        <ll-input size="sm" [value]="line.speaker" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'speaker', $event)" [placeholder]="'editor.speaker' | t" />
                                         <div class="sm:col-span-2">
-                                          <ll-input size="sm" [value]="line.target" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'target', $event)" placeholder="Репліка мовою курсу" />
+                                          <ll-input size="sm" [value]="line.target" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'target', $event)" [placeholder]="'editor.line' | t" />
                                         </div>
                                       </div>
                                       <div class="flex items-center gap-2">
-                                        <ll-input size="sm" [value]="line.translation" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'translation', $event)" placeholder="Переклад репліки" />
-                                        <ll-input size="sm" [value]="line.note" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'note', $event)" placeholder="Примітка" />
+                                        <ll-input size="sm" [value]="line.translation" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'translation', $event)" [placeholder]="'editor.lineTranslation' | t" />
+                                        <ll-input size="sm" [value]="line.note" (valueChange)="updateDialogueLine(secIdx, blkIdx, dIdx, 'note', $event)" [placeholder]="'editor.comment' | t" />
                                         <ll-button size="sm" variant="ghost" (clicked)="removeDialogueLine(secIdx, blkIdx, dIdx)">
                                           <ll-icon name="trash" [size]="13" />
                                         </ll-button>
@@ -769,26 +769,26 @@
                               @if (blk.kind === 'grammar-table' || blk.tables.length > 0) {
                                 <div class="space-y-2">
                                   <div class="flex items-center justify-between">
-                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">Таблиці ({{ blk.tables.length }})</span>
+                                    <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">{{ 'editor.tables' | t }} ({{ blk.tables.length }})</span>
                                     <ll-button size="sm" variant="secondary" (clicked)="addTable(secIdx, blkIdx)">
                                       <ll-icon name="plus" [size]="12" />
-                                      Таблиця
+                                      {{ 'editor.table' | t }}
                                     </ll-button>
                                   </div>
                                   @for (tbl of blk.tables; track $index; let tIdx = $index) {
                                     <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-2 overflow-x-auto">
                                       <div class="flex items-center gap-1.5">
                                         @for (h of tbl.headers; track $index; let hIdx = $index) {
-                                          <ll-input size="sm" [value]="h" (valueChange)="updateTableHeader(secIdx, blkIdx, tIdx, hIdx, $event)" placeholder="Заголовок" />
+                                          <ll-input size="sm" [value]="h" (valueChange)="updateTableHeader(secIdx, blkIdx, tIdx, hIdx, $event)" [placeholder]="'editor.header' | t" />
                                         }
-                                        <ll-button size="sm" variant="ghost" (clicked)="addTableColumn(secIdx, blkIdx, tIdx)" title="+ Стовпець">
+                                        <ll-button size="sm" variant="ghost" (clicked)="addTableColumn(secIdx, blkIdx, tIdx)" [title]="'editor.column' | t">
                                           <ll-icon name="plus" [size]="12" />
                                         </ll-button>
                                       </div>
                                       @for (row of tbl.rows; track $index; let rIdx = $index) {
                                         <div class="flex items-center gap-1.5">
                                           @for (cell of row; track $index; let cIdx = $index) {
-                                            <ll-input size="sm" [value]="cell" (valueChange)="updateTableCell(secIdx, blkIdx, tIdx, rIdx, cIdx, $event)" placeholder="Значення" />
+                                            <ll-input size="sm" [value]="cell" (valueChange)="updateTableCell(secIdx, blkIdx, tIdx, rIdx, cIdx, $event)" [placeholder]="'editor.value' | t" />
                                           }
                                           <ll-button size="sm" variant="ghost" (clicked)="removeTableRow(secIdx, blkIdx, tIdx, rIdx)">
                                             <ll-icon name="x" [size]="12" />
@@ -797,7 +797,7 @@
                                       }
                                       <ll-button size="sm" variant="secondary" (clicked)="addTableRow(secIdx, blkIdx, tIdx)">
                                         <ll-icon name="plus" [size]="12" />
-                                        + Рядок
+                                        {{ 'editor.row' | t }}
                                       </ll-button>
                                     </div>
                                   }
@@ -807,21 +807,21 @@
                               <!-- Custom Block Composer Quick-Add Parts -->
                               @if (blk.kind === 'custom') {
                                 <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--color-border)]">
-                                  <span class="text-[11px] font-bold text-[var(--color-text-muted)] mr-1">+ Додати елемент:</span>
+                                  <span class="text-[11px] font-bold text-[var(--color-text-muted)] mr-1">{{ 'editor.element' | t }}</span>
                                   @if (!blk.callout) {
-                                    <ll-button size="sm" variant="secondary" (clicked)="ensureCallout(secIdx, blkIdx)">+ Callout</ll-button>
+                                    <ll-button size="sm" variant="secondary" (clicked)="ensureCallout(secIdx, blkIdx)">{{ 'editor.addCallout' | t }}</ll-button>
                                   }
                                   @if (!blk.media) {
-                                    <ll-button size="sm" variant="secondary" (clicked)="ensureMedia(secIdx, blkIdx)">+ Медіа</ll-button>
+                                    <ll-button size="sm" variant="secondary" (clicked)="ensureMedia(secIdx, blkIdx)">{{ 'editor.addMedia' | t }}</ll-button>
                                   }
                                   @if (blk.examples.length === 0) {
-                                    <ll-button size="sm" variant="secondary" (clicked)="addExample(secIdx, blkIdx)">+ Словник</ll-button>
+                                    <ll-button size="sm" variant="secondary" (clicked)="addExample(secIdx, blkIdx)">{{ 'editor.addVocab' | t }}</ll-button>
                                   }
                                   @if (blk.dialogue.length === 0) {
-                                    <ll-button size="sm" variant="secondary" (clicked)="addDialogueLine(secIdx, blkIdx)">+ Діалог</ll-button>
+                                    <ll-button size="sm" variant="secondary" (clicked)="addDialogueLine(secIdx, blkIdx)">{{ 'editor.addDialogue' | t }}</ll-button>
                                   }
                                   @if (blk.tables.length === 0) {
-                                    <ll-button size="sm" variant="secondary" (clicked)="addTable(secIdx, blkIdx)">+ Таблиця</ll-button>
+                                    <ll-button size="sm" variant="secondary" (clicked)="addTable(secIdx, blkIdx)">{{ 'editor.addTable' | t }}</ll-button>
                                   }
                                 </div>
                               }
@@ -870,9 +870,9 @@
 
                   <div class="space-y-2">
                     <div class="flex items-center justify-between">
-                      <span class="text-xs font-bold text-[var(--color-text-secondary)]">Заповни пропуск (Gaps)</span>
+                      <span class="text-xs font-bold text-[var(--color-text-secondary)]">{{ 'editor.gaps' | t }}</span>
                       <ll-button size="sm" variant="secondary" (clicked)="addGapExercise()">
-                        <ll-icon name="plus" [size]="12" /> Додати
+                        <ll-icon name="plus" [size]="12" /> {{ 'editor.add' | t }}
                       </ll-button>
                     </div>
                     @for (g of doc().practice.gaps; track $index; let gIdx = $index) {
@@ -886,15 +886,15 @@
 
                   <div class="space-y-2">
                     <div class="flex items-center justify-between">
-                      <span class="text-xs font-bold text-[var(--color-text-secondary)]">Переклад речень (Translations)</span>
+                      <span class="text-xs font-bold text-[var(--color-text-secondary)]">{{ 'editor.translations' | t }}</span>
                       <ll-button size="sm" variant="secondary" (clicked)="addTranslationExercise()">
-                        <ll-icon name="plus" [size]="12" /> Додати
+                        <ll-icon name="plus" [size]="12" /> {{ 'editor.add' | t }}
                       </ll-button>
                     </div>
                     @for (tr of doc().practice.translations; track $index; let tIdx = $index) {
                       <div class="flex items-center gap-2">
-                        <ll-input size="sm" [value]="tr.prompt" (valueChange)="updateTranslationExercise(tIdx, 'prompt', $event)" placeholder="Завдання" />
-                        <ll-input size="sm" [value]="tr.solution" (valueChange)="updateTranslationExercise(tIdx, 'solution', $event)" placeholder="Правильний переклад" />
+                        <ll-input size="sm" [value]="tr.prompt" (valueChange)="updateTranslationExercise(tIdx, 'prompt', $event)" [placeholder]="'editor.task' | t" />
+                        <ll-input size="sm" [value]="tr.solution" (valueChange)="updateTranslationExercise(tIdx, 'solution', $event)" [placeholder]="'editor.solution' | t" />
                         <ll-button size="sm" variant="ghost" (clicked)="removeTranslationExercise(tIdx)"><ll-icon name="trash" [size]="13" /></ll-button>
                       </div>
                     }
@@ -908,21 +908,21 @@
                   <div class="flex items-center justify-between">
                     <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
                       <ll-icon name="check-circle" [size]="16" class="text-[var(--color-primary)]" />
-                      Міні-тест (Quiz · {{ doc().quiz.length }})
+                      {{ 'editor.quiz' | t }} ( {{ doc().quiz.length }})
                     </h3>
                     <ll-button size="sm" variant="secondary" (clicked)="addQuizQuestion()">
-                      <ll-icon name="plus" [size]="12" /> Питання
+                      <ll-icon name="plus" [size]="12" /> {{ 'editor.question' | t }}
                     </ll-button>
                   </div>
                   @for (q of doc().quiz; track $index; let qIdx = $index) {
                     <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2">
                       <div class="flex items-center gap-2">
-                        <ll-input size="sm" [value]="q.prompt" (valueChange)="updateQuizQuestion(qIdx, 'prompt', $event)" placeholder="Запитання..." />
+                        <ll-input size="sm" [value]="q.prompt" (valueChange)="updateQuizQuestion(qIdx, 'prompt', $event)" [placeholder]="'editor.prompt' | t" />
                         <ll-button size="sm" variant="ghost" (clicked)="removeQuizQuestion(qIdx)"><ll-icon name="trash" [size]="13" /></ll-button>
                       </div>
                       <div class="grid gap-1.5 sm:grid-cols-3">
                         @for (opt of q.options; track $index; let oIdx = $index) {
-                          <ll-input size="sm" [value]="opt" (valueChange)="updateQuizOption(qIdx, oIdx, $event)" [placeholder]="'Варіант ' + (oIdx + 1)" />
+                          <ll-input size="sm" [value]="opt" (valueChange)="updateQuizOption(qIdx, oIdx, $event)" [placeholder]="'editor.option' | t: { index: oIdx + 1 }" />
                         }
                       </div>
                       <div class="grid gap-2 sm:grid-cols-2">
@@ -932,7 +932,7 @@
                           [value]="'' + q.answer"
                           (valueChange)="updateQuizAnswer(qIdx, $event)"
                         />
-                        <ll-input size="sm" [value]="q.why" (valueChange)="updateQuizQuestion(qIdx, 'why', $event)" placeholder="Пояснення відповіді" />
+                        <ll-input size="sm" [value]="q.why" (valueChange)="updateQuizQuestion(qIdx, 'why', $event)" [placeholder]="'editor.explanation' | t" />
                       </div>
                     </div>
                   }
@@ -944,11 +944,11 @@
                 <div class="space-y-3">
                   <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
                     <ll-icon name="rocket" [size]="16" class="text-[var(--color-primary)]" />
-                    Фінальна місія уроку
+                    {{ 'editor.mission' | t }}
                   </h3>
-                  <ll-input size="sm" [value]="doc().mission.title" (valueChange)="updateMission('title', $event)" placeholder="Назва місії" />
-                  <ll-textarea [rows]="2" [value]="doc().mission.prompt" (valueChange)="updateMission('prompt', $event)" placeholder="Опис завдання для студента..." />
-                  <ll-textarea [rows]="2" [value]="doc().mission.criteria.join('\n')" (valueChange)="updateMissionCriteriaLines($event)" placeholder="Критерії (по одному на рядок)" />
+                  <ll-input size="sm" [value]="doc().mission.title" (valueChange)="updateMission('title', $event)" [placeholder]="'editor.missionTitle' | t" />
+                  <ll-textarea [rows]="2" [value]="doc().mission.prompt" (valueChange)="updateMission('prompt', $event)" [placeholder]="'editor.missionBody' | t" />
+                  <ll-textarea [rows]="2" [value]="doc().mission.criteria.join('\n')" (valueChange)="updateMissionCriteriaLines($event)" [placeholder]="'editor.criteria' | t" />
                 </div>
               </ll-card>
             </div>
@@ -994,22 +994,22 @@
                 }
 
                 <div class="grid gap-3 sm:grid-cols-3">
-                  <ll-field label="Локація / Тема" fieldId="studio-loc">
+                  <ll-field [label]="'editor.location' | t" fieldId="studio-loc">
                     <ll-input inputId="studio-loc" size="sm" [value]="doc().location" (valueChange)="updateDocMeta('location', $event)" />
                   </ll-field>
-                  <ll-field label="Хвилин" fieldId="studio-min">
+                  <ll-field [label]="'editor.minutes' | t" fieldId="studio-min">
                     <ll-input inputId="studio-min" size="sm" type="number" [value]="'' + doc().estimatedMinutes" (valueChange)="updateDocMeta('estimatedMinutes', $event)" />
                   </ll-field>
-                  <ll-field label="XP нагорода" fieldId="studio-xp">
+                  <ll-field [label]="'editor.xp' | t" fieldId="studio-xp">
                     <ll-input inputId="studio-xp" size="sm" type="number" [value]="'' + doc().xpReward" (valueChange)="updateDocMeta('xpReward', $event)" />
                   </ll-field>
                 </div>
 
                 <div class="space-y-2">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-[var(--color-text-secondary)]">Цілі уроку ({{ doc().objectives.length }})</span>
+                    <span class="text-xs font-bold text-[var(--color-text-secondary)]">{{ 'editor.goals' | t }} ({{ doc().objectives.length }})</span>
                     <ll-button size="sm" variant="secondary" (clicked)="addObjective()">
-                      <ll-icon name="plus" [size]="12" /> Ціль
+                      <ll-icon name="plus" [size]="12" /> {{ 'editor.goal' | t }}
                     </ll-button>
                   </div>
                   @for (obj of doc().objectives; track $index; let oIdx = $index) {
@@ -1060,7 +1060,7 @@
                 class="rounded-md px-2 py-1 cursor-pointer"
                 [class]="previewDevice() === 'desktop' ? 'bg-[var(--color-primary)] text-white' : 'text-[var(--color-text-secondary)]'"
               >
-                Desktop
+                {{ 'editor.desktop' | t }}
               </button>
               <button
                 type="button"
@@ -1068,7 +1068,7 @@
                 class="rounded-md px-2 py-1 cursor-pointer"
                 [class]="previewDevice() === 'mobile' ? 'bg-[var(--color-primary)] text-white' : 'text-[var(--color-text-secondary)]'"
               >
-                Mobile
+                {{ 'editor.mobile' | t }}
               </button>
             </div>
 

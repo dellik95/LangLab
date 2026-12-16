@@ -125,8 +125,8 @@ export class VocabularyDictionaryTab {
 
   protected formatDaysInterval(days: number): string {
     if (days < 1) {
-      return `${Math.max(1, Math.round(days * 24 * 60))} хв`;
+      return this.i18n.translate('controls.min', { count: this.i18n.formatNumber(Math.max(1, Math.round(days * 24 * 60))) });
     }
-    return `${Math.round(days * 10) / 10} дн.`;
+    return this.i18n.translate('controls.day', { count: this.i18n.formatNumber(days, { maximumFractionDigits: 1 }) });
   }
 }

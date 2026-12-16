@@ -1,3 +1,4 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -70,20 +71,20 @@ import {
               </h2>
               <dl class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
                 <div>
-                  <dt class="text-[var(--color-text-secondary)]">UI Locale</dt>
+                  <dt class="text-[var(--color-text-secondary)]">{{ 'controls.uiLocale' | t }}</dt>
                   <dd class="font-bold text-[var(--color-text-primary)]">{{ u.uiLocale }}</dd>
                 </div>
                 <div>
-                  <dt class="text-[var(--color-text-secondary)]">Timezone</dt>
+                  <dt class="text-[var(--color-text-secondary)]">{{ 'controls.timezone' | t }}</dt>
                   <dd class="font-bold text-[var(--color-text-primary)]">{{ u.timezone }}</dd>
                 </div>
                 <div>
-                  <dt class="text-[var(--color-text-secondary)]">Target Language</dt>
+                  <dt class="text-[var(--color-text-secondary)]">{{ 'controls.target' | t }}</dt>
                   <dd class="font-bold text-[var(--color-text-primary)]">{{ u.activeTargetLanguage }}</dd>
                 </div>
                 <div>
-                  <dt class="text-[var(--color-text-secondary)]">Created</dt>
-                  <dd class="font-bold text-[var(--color-text-primary)]">{{ u.createdAtUtc | date : 'medium' }}</dd>
+                  <dt class="text-[var(--color-text-secondary)]">{{ 'controls.created' | t }}</dt>
+                  <dd class="font-bold text-[var(--color-text-primary)]">{{ u.createdAtUtc | date : 'medium' : undefined : formatLocale() }}</dd>
                 </div>
               </dl>
 
@@ -166,12 +167,13 @@ import {
             } @else {
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs sm:text-sm">
+                  <caption class="sr-only">{{ 'security.sessionsTitle' | t }}</caption>
                   <thead class="border-b border-[var(--color-border)] text-xs uppercase text-[var(--color-text-secondary)]">
                     <tr>
-                      <th scope="col" class="py-2 pr-4">Device</th>
+                      <th scope="col" class="py-2 pr-4">{{ 'controls.device' | t }}</th>
                       <th scope="col" class="py-2 pr-4">IP</th>
                       <th scope="col" class="py-2 pr-4">{{ 'security.lastActive' | t }}</th>
-                      <th scope="col" class="py-2">Expires</th>
+                      <th scope="col" class="py-2">{{ 'controls.expires' | t }}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-[var(--color-border)]">
@@ -179,8 +181,8 @@ import {
                       <tr>
                         <td class="py-2.5 pr-4 font-semibold">{{ s.deviceSummary }}</td>
                         <td class="py-2.5 pr-4 font-mono text-xs">{{ s.maskedIp ?? '—' }}</td>
-                        <td class="py-2.5 pr-4">{{ s.lastActiveAtUtc | date : 'short' }}</td>
-                        <td class="py-2.5">{{ s.expiresAtUtc | date : 'short' }}</td>
+                        <td class="py-2.5 pr-4">{{ s.lastActiveAtUtc | date : 'short' : undefined : formatLocale() }}</td>
+                        <td class="py-2.5">{{ s.expiresAtUtc | date : 'short' : undefined : formatLocale() }}</td>
                       </tr>
                     }
                   </tbody>
@@ -199,12 +201,13 @@ import {
 
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
+                <caption class="sr-only">{{ 'admin.auditTrailTitle' | t }}</caption>
                 <thead class="border-b border-[var(--color-border)] uppercase text-[var(--color-text-secondary)]">
                   <tr>
-                    <th scope="col" class="py-2 pr-4">Action</th>
-                    <th scope="col" class="py-2 pr-4">Actor</th>
-                    <th scope="col" class="py-2 pr-4">Trace ID</th>
-                    <th scope="col" class="py-2">Timestamp</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'controls.action' | t }}</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'controls.actor' | t }}</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'controls.trace' | t }}</th>
+                    <th scope="col" class="py-2">{{ 'controls.timestamp' | t }}</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[var(--color-border)]">
@@ -215,7 +218,7 @@ import {
                       </td>
                       <td class="py-2.5 pr-4">{{ log.actorEmail ?? 'system' }}</td>
                       <td class="py-2.5 pr-4 font-mono text-[11px] text-[var(--color-text-secondary)]">{{ log.traceId }}</td>
-                      <td class="py-2.5">{{ log.createdAtUtc | date : 'medium' }}</td>
+                      <td class="py-2.5">{{ log.createdAtUtc | date : 'medium' : undefined : formatLocale() }}</td>
                     </tr>
                   }
                 </tbody>
@@ -228,6 +231,8 @@ import {
   `,
 })
 export class AdminUserDetailPage implements OnInit {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(AdminUsersApiService);
   protected readonly sessionStore = inject(SessionStore);

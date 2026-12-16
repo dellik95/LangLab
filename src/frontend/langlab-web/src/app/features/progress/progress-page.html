@@ -69,7 +69,7 @@
     </div>
 
     <!-- Section Tabs -->
-    <ll-tabs [items]="progressTabs()" [(activeId)]="activeTab" />
+    <ll-tabs [ariaLabel]="'nav.progress' | t" [items]="progressTabs()" [(activeId)]="activeTab">
 
     @if (activeTab() === 'overview') {
       <!-- Row 1: Overall Progress Ring + Streak Freeze Card (5 cols) & Learning Dynamics SVG Chart (7 cols) -->
@@ -362,7 +362,7 @@
                           {{ item.lessonTitle || (activityKindKey(item.kind) | t) }}
                         </a>
                         <p class="text-[11px] text-[var(--color-text-secondary)] truncate">
-                          {{ activityKindKey(item.kind) | t }} · {{ item.occurredAtUtc | date : 'short' }}
+                          {{ activityKindKey(item.kind) | t }} · {{ item.occurredAtUtc | date : 'short' : undefined : formatLocale() }}
                         </p>
                       </div>
                       <div class="shrink-0 flex items-center gap-1.5">
@@ -459,5 +459,6 @@
         </div>
       }
     }
+    </ll-tabs>
   }
 </section>

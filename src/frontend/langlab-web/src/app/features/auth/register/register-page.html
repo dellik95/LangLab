@@ -10,6 +10,7 @@
         [message]="(requiresEmailVerification() ? 'auth.registerSuccessBody' : 'auth.registerActiveBody') | t : { email: model().email }"
       />
 
+      @if (formError()) { <ll-alert tone="error" [message]="formError()!" [traceId]="traceId()" /> }
       @if (resendSuccess()) {
         <ll-alert tone="info" [message]="'auth.resendSuccess' | t" />
       }
@@ -113,9 +114,7 @@
         <ll-checkbox
           inputId="reg-consent"
           size="sm"
-          [checked]="model().acceptedConsent"
-          (checkedChange)="setAcceptedConsent($event)"
-          [invalid]="!!consentError()"
+          [formField]="registerForm.acceptedConsent"
         >
           <span class="text-xs text-[var(--color-text-secondary)]">
             {{ 'auth.consentPrefix' | t }}

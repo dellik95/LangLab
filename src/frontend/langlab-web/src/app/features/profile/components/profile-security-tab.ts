@@ -1,3 +1,4 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
@@ -146,7 +147,7 @@ export interface UserSessionItem {
           </ll-button>
           <ll-button size="sm" variant="ghost" [loading]="mfaBusy()" (clicked)="linkOidcProvider('apple')">
             <ll-icon name="lock" [size]="14" />
-            Apple (Flagged)
+            {{ 'controls.flagged' | t }}
           </ll-button>
         </div>
 
@@ -156,7 +157,7 @@ export interface UserSessionItem {
               <div class="flex items-center gap-2">
                 <ll-badge tone="primary">{{ acc.provider.toUpperCase() }}</ll-badge>
                 <span class="font-semibold text-[var(--color-text-primary)]">{{ acc.email }}</span>
-                <span class="text-[var(--color-text-muted)]">{{ acc.linkedAtUtc | date: 'shortDate' }}</span>
+                <span class="text-[var(--color-text-muted)]">{{ acc.linkedAtUtc | date: 'shortDate' : undefined : formatLocale() }}</span>
               </div>
               <ll-button size="sm" variant="ghost" [disabled]="mfaBusy()" (clicked)="unlinkExternal(acc.id)">
                 <ll-icon name="trash" [size]="13" />
@@ -221,7 +222,7 @@ export interface UserSessionItem {
                     @if (session.maskedIp) {
                       <span>IP: {{ session.maskedIp }}</span>
                     }
-                    <span>{{ 'security.lastActive' | t }}: {{ session.lastActiveAtUtc | date : 'short' }}</span>
+                    <span>{{ 'security.lastActive' | t }}: {{ session.lastActiveAtUtc | date : 'short' : undefined : formatLocale() }}</span>
                   </div>
                 </div>
 
@@ -244,6 +245,8 @@ export interface UserSessionItem {
   `,
 })
 export class ProfileSecurityTab implements OnInit {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly http = inject(HttpClient);
   private readonly apiBaseUrl = inject(API_BASE_URL);
   private readonly mfaApi = inject(MfaApiService);
@@ -292,7 +295,7 @@ export class ProfileSecurityTab implements OnInit {
       this.enrollSetup.set(setup);
       this.mfaPassword.set('');
       this.mfaTone.set('info');
-      this.mfaMessage.set('Додайте секрет у додаток-автентифікатор та введіть 6-значний код для активації.');
+      this.mfaMessage.set(this.i18n.translate('notices.secret'));
     } catch (err: unknown) {
       this.showMfaError(err);
     } finally {
@@ -310,7 +313,7 @@ export class ProfileSecurityTab implements OnInit {
       this.totpCode.set('');
       await this.loadSecurityState();
       this.mfaTone.set('success');
-      this.mfaMessage.set('2FA (TOTP) успішно активовано! Обов’язково збережіть одноразові резервні коди нижче.');
+      this.mfaMessage.set(this.i18n.translate('notices.mfaOn'));
     } catch (err: unknown) {
       this.showMfaError(err);
     } finally {
@@ -327,7 +330,7 @@ export class ProfileSecurityTab implements OnInit {
       this.freshRecoveryCodes.set([]);
       this.mfaPassword.set('');
       this.mfaTone.set('success');
-      this.mfaMessage.set('2FA (TOTP) вимкнено для вашого акаунту.');
+      this.mfaMessage.set(this.i18n.translate('notices.mfaOff'));
     } catch (err: unknown) {
       this.showMfaError(err);
     } finally {
@@ -341,7 +344,7 @@ export class ProfileSecurityTab implements OnInit {
     try {
       const start = await firstValueFrom(this.externalLoginsApi.startOidc(provider));
       this.mfaTone.set('info');
-      this.mfaMessage.set(`OIDC handshake (${start.provider.toUpperCase()}) ініційовано з перевіркою state=${start.state.slice(0, 8)}...`);
+      this.mfaMessage.set(this.i18n.translate('notices.oidc', { provider: start.provider.toUpperCase() }));
     } catch (err: unknown) {
       this.showMfaError(err);
     } finally {

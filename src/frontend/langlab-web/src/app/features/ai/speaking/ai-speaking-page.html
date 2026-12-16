@@ -63,7 +63,7 @@
           @if (quota(); as q) {
             <span
               class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)]"
-              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString()"
+              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString(formatLocale())"
             >
               <ll-icon name="shield" [size]="13" class="text-[var(--color-primary-on-soft)]" />
               <span>EU · {{ compactRemainingTokens() }}</span>
@@ -280,7 +280,7 @@
                   {{ 'ai.speakingResultTitle' | t }}
                 </h2>
                 <p class="text-xs text-[var(--color-text-secondary)]">
-                  {{ 'ai.speakingRetentionUntil' | t }}: {{ attempt.expiresAtUtc | date : 'mediumDate' }}
+                  {{ 'ai.speakingRetentionUntil' | t }}: {{ attempt.expiresAtUtc | date : 'mediumDate' : undefined : formatLocale() }}
                 </p>
               </div>
 

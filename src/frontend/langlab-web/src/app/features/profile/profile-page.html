@@ -71,23 +71,29 @@
       <div class="lg:col-span-8 min-w-0">
         <ll-card padding="lg">
           <div class="space-y-7">
-            <ll-tabs [items]="profileTabs()" [(activeId)]="activeTab" />
+            <ll-tabs [ariaLabel]="'nav.profile' | t" [items]="profileTabs()" [(activeId)]="activeTab">
 
+            <div [hidden]="activeTab() !== 'notifications'">
+              @defer (when activeTab() === 'notifications') {
+                <ll-profile-notifications-tab />
+              }
+            </div>
             @if (activeTab() === 'billing') {
               <ll-profile-billing-tab />
-            } @else if (activeTab() === 'notifications') {
-              <ll-profile-notifications-tab />
             } @else if (activeTab() === 'privacy') {
               <ll-profile-privacy-tab />
             } @else if (activeTab() === 'security') {
               <ll-profile-security-tab />
-            } @else {
+            } @else if (activeTab() !== 'notifications') {
               <form (submit)="onSave($event)" class="space-y-7" novalidate>
                 @if (savedNotice()) {
                   <ll-alert tone="success" [message]="'profile.saved' | t" />
                 }
                 @if (errorMessage()) {
                   <ll-alert tone="error" [message]="errorMessage()!" [traceId]="traceId()" />
+                  @if (conflict()) {
+                    <ll-button [loading]="saving()" (clicked)="reloadProfile()">{{ 'forms.rebase' | t }}</ll-button>
+                  }
                 }
 
                 @if (activeTab() === 'account') {
@@ -103,12 +109,12 @@
                         />
                       </ll-field>
 
-                      <ll-field fieldId="prof-name" [label]="'profile.displayName' | t" [required]="true">
+                      <ll-field fieldId="prof-name" [label]="'profile.displayName' | t" [required]="true"
+                                [errorMessage]="fields.displayName().invalid() ? ('auth.validationDisplayName' | t) : null">
                         <ll-input
                           inputId="prof-name"
                           type="text"
-                          [value]="model().displayName"
-                          (valueChange)="updateDisplayName($event)"
+                          [formField]="fields.displayName"
                         />
                       </ll-field>
                     </div>
@@ -118,8 +124,7 @@
                         <ll-select
                           inputId="prof-locale"
                           [options]="localeOptions()"
-                          [value]="model().uiLocale"
-                          (valueChange)="updateUiLocale($event)"
+                          [formField]="fields.uiLocale"
                         />
                       </ll-field>
 
@@ -127,8 +132,7 @@
                         <ll-select
                           inputId="prof-theme"
                           [options]="themeOptions()"
-                          [value]="model().theme"
-                          (valueChange)="updateTheme($event)"
+                          [formField]="fields.theme"
                         />
                       </ll-field>
                     </div>
@@ -137,8 +141,7 @@
                       <ll-select
                         inputId="prof-tz"
                         [options]="timezoneOptions()"
-                        [value]="model().timezone"
-                        (valueChange)="updateTimezone($event)"
+                        [formField]="fields.timezone"
                         icon="globe"
                       />
                     </ll-field>
@@ -150,8 +153,7 @@
                         <ll-select
                           inputId="prof-level"
                           [options]="cefrOptions()"
-                          [value]="model().levelCode"
-                          (valueChange)="updateLevelCode($event)"
+                          [formField]="fields.levelCode"
                         />
                       </ll-field>
 
@@ -159,8 +161,7 @@
                         <ll-select
                           inputId="prof-minutes"
                           [options]="dailyMinutesOptions()"
-                          [value]="'' + model().dailyMinutes"
-                          (valueChange)="updateDailyMinutes($event)"
+                          [formField]="fields.dailyMinutes"
                           icon="clock"
                         />
                       </ll-field>
@@ -182,6 +183,7 @@
                 </div>
               </form>
             }
+            </ll-tabs>
           </div>
         </ll-card>
       </div>
@@ -224,7 +226,7 @@
             width="480"
             height="320"
             priority
-            alt="Sunlit Spanish plaza illustration"
+            alt=""
             class="w-full h-52 object-cover"
           />
         </div>

@@ -1,8 +1,9 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { email as emailValidator, form, FormField, required } from '@angular/forms/signals';
+import { apply, form, FormField, required, validate } from '@angular/forms/signals';
+import { authFailure, authFieldError, emailRules, submitAuth } from '../auth-form';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ApiErrorKind, isApiError } from '../../../core/api/api-error.model';
+import { isApiError } from '../../../core/api/api-error.model';
 import { AuthApiService } from '../../../core/auth/auth-api.service';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -26,11 +27,15 @@ export class LoginPage implements OnInit {
   private readonly router = inject(Router);
 
   protected readonly showPassword = signal(false);
-  protected readonly submitting = signal(false);
+  protected readonly submitting = computed(() => this.loginForm().submitting() || this.loginForm().pending());
   protected readonly formError = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
   protected readonly mfaChallengeToken = signal<string | null>(null);
-  protected readonly mfaCode = signal('');
+  private readonly mfaModel = signal({ code: '' });
+  protected readonly mfaForm = form(this.mfaModel, path => {
+    validate(path.code, ({ value }) => value().trim() ? null : { kind: 'required', message: 'forms.code' });
+  });
+  protected readonly mfaError = computed(() => authFieldError(this.mfaForm.code(), this.i18n));
   protected readonly returnUrl = computed(() => this.route.snapshot.queryParamMap.get('returnUrl'));
 
   ngOnInit(): void {
@@ -54,103 +59,63 @@ export class LoginPage implements OnInit {
   });
 
   protected readonly loginForm = form(this.model, (path) => {
-    required(path.email, { message: this.i18n.translate('auth.validationEmail') });
-    emailValidator(path.email, { message: this.i18n.translate('auth.validationEmail') });
-    required(path.password, { message: this.i18n.translate('auth.validationPasswordLength') });
+    apply(path.email, emailRules);
+    required(path.password, { message: 'auth.validationPasswordLength' });
   });
 
   protected readonly emailError = computed(() => {
-    const field = this.loginForm.email();
-    return field.touched() && field.invalid() ? (field.errors()[0]?.message ?? null) : null;
+    return authFieldError(this.loginForm.email(), this.i18n);
   });
 
   protected readonly passwordError = computed(() => {
-    const field = this.loginForm.password();
-    return field.touched() && field.invalid() ? (field.errors()[0]?.message ?? null) : null;
+    return authFieldError(this.loginForm.password(), this.i18n);
   });
 
   protected togglePasswordVisibility(): void {
     this.showPassword.update((v) => !v);
   }
 
-  protected setRememberMe(checked: boolean): void {
-    this.model.update((m) => ({ ...m, rememberMe: checked }));
-  }
-
   protected async onSubmit(event: Event): Promise<void> {
-    event.preventDefault();
-    if (this.submitting()) {
-      return;
-    }
+    await submitAuth(event, this.loginForm, async () => {
+      this.formError.set(null);
+      this.traceId.set(null);
+      try {
+        const value = this.model();
+        const session = await firstValueFrom(
+          this.authApi.login({
+            email: value.email.trim(),
+            password: value.password,
+            rememberMe: value.rememberMe,
+          }),
+        );
 
-    this.loginForm.email().markAsTouched();
-    this.loginForm.password().markAsTouched();
-    this.formError.set(null);
-    this.traceId.set(null);
-
-    if (this.loginForm().invalid()) {
-      return;
-    }
-
-    this.submitting.set(true);
-    try {
-      const value = this.model();
-      const session = await firstValueFrom(
-        this.authApi.login({
-          email: value.email.trim(),
-          password: value.password,
-          rememberMe: value.rememberMe,
-        }),
-      );
-
-      if (session.mfaRequired && session.mfaChallengeToken) {
-        this.mfaChallengeToken.set(session.mfaChallengeToken);
-        return;
-      }
-
-      await this.completeLoginSession(session);
-    } catch (error: unknown) {
-      if (isApiError(error)) {
-        this.traceId.set(error.traceId);
-        if (error.kind === ApiErrorKind.RateLimited) {
-          this.formError.set(
-            this.i18n.translate('common.errorRateLimited', {
-              seconds: error.retryAfterSeconds ?? 60,
-            }),
-          );
-        } else if (error.kind === ApiErrorKind.Unauthorized) {
-          this.formError.set(this.i18n.translate('auth.invalidCredentials'));
-        } else {
-          this.formError.set(error.detail || this.i18n.translate('common.errorGeneric'));
+        if (session.mfaRequired && session.mfaChallengeToken) {
+          this.mfaChallengeToken.set(session.mfaChallengeToken);
+          return;
         }
-      } else {
-        this.formError.set(this.i18n.translate('common.errorGeneric'));
+
+        await this.completeLoginSession(session);
+      } catch (error) {
+        this.traceId.set(isApiError(error) ? error.traceId : null);
+        this.formError.set(authFailure(error, this.i18n));
       }
-    } finally {
-      this.submitting.set(false);
-    }
+    });
   }
 
   protected async onVerifyMfa(event: Event): Promise<void> {
-    event.preventDefault();
-    const token = this.mfaChallengeToken();
-    if (!token || !this.mfaCode().trim() || this.submitting()) return;
-
-    this.submitting.set(true);
-    this.formError.set(null);
-    try {
-      const session = await firstValueFrom(this.mfaApi.verifyMfaLogin(token, this.mfaCode().trim()));
-      await this.completeLoginSession(session);
-    } catch (error: unknown) {
-      if (isApiError(error)) {
-        this.traceId.set(error.traceId);
-        this.formError.set(error.detail || this.i18n.translate('auth.invalidCredentials'));
-      } else {
-        this.formError.set(this.i18n.translate('common.errorGeneric'));
+    await submitAuth(event, this.mfaForm, async () => {
+      const token = this.mfaChallengeToken();
+      if (!token) return;
+      this.formError.set(null);
+      this.traceId.set(null);
+      try {
+        const session = await firstValueFrom(this.mfaApi.verifyMfaLogin(token, this.mfaModel().code.trim()));
+        await this.completeLoginSession(session);
+      } catch (error) {
+        this.traceId.set(isApiError(error) ? error.traceId : null);
+        this.formError.set(authFailure(error, this.i18n));
       }
-    } finally {
-      this.submitting.set(false);
-    }
+    });
   }
 
   private async completeLoginSession(session: AuthSessionDto): Promise<void> {

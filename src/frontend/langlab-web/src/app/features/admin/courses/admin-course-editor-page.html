@@ -51,7 +51,7 @@
     </div>
   </div>
 
-  <ll-tabs [items]="editorTabs()" [(activeId)]="activeTab" />
+  <ll-tabs [ariaLabel]="'nav.adminCourses' | t" [items]="editorTabs()" [(activeId)]="activeTab">
 
   @if (errorMessage(); as message) {
     <ll-alert tone="error" [message]="message" [traceId]="traceId()" />
@@ -392,6 +392,7 @@
       </div>
     }
   }
+  </ll-tabs>
 
   <ll-confirm-dialog
     [open]="moduleToDelete() !== null"

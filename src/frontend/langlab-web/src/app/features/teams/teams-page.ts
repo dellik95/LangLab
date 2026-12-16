@@ -1,3 +1,4 @@
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { extractApiError } from '../../core/api/api-error.model';
@@ -160,7 +161,7 @@ import {
                     <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] p-3 text-xs">
                       <div>
                         <div class="font-bold text-[var(--color-text-primary)]">{{ m.displayName }}</div>
-                        <div class="text-[var(--color-text-secondary)]">{{ m.email }} · {{ m.joinedAtUtc | date: 'shortDate' }}</div>
+                        <div class="text-[var(--color-text-secondary)]">{{ m.email }} · {{ m.joinedAtUtc | date: 'shortDate' : undefined : formatLocale() }}</div>
                       </div>
                       <div class="flex items-center gap-2">
                         <ll-badge tone="neutral">{{ m.role }}</ll-badge>
@@ -258,6 +259,8 @@ import {
   `,
 })
 export class TeamsPage {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly teamsApi = inject(TeamsApiService);
   private readonly teamChallengesApi = inject(TeamChallengesApiService);
   private readonly catalogApi = inject(CatalogApiService);
@@ -341,7 +344,7 @@ export class TeamsPage {
       this.selectedTeamId.set(created.id);
       this.teamsResource.reload();
       this.feedbackTone.set('success');
-      this.feedback.set(`Команду «${created.name}» створено (${created.seatLimit} місць).`);
+      this.feedback.set(this.i18n.translate('notices.team', { name: created.name, count: created.seatLimit }));
     } catch (err: unknown) {
       this.showError(err);
     } finally {
@@ -359,7 +362,7 @@ export class TeamsPage {
       this.createdInvite.set(inv);
       this.inviteEmail.set('');
       this.feedbackTone.set('success');
-      this.feedback.set(`Одноразове запрошення для ${inv.email} створено.`);
+      this.feedback.set(this.i18n.translate('notices.invite', { email: inv.email }));
     } catch (err: unknown) {
       this.showError(err);
     } finally {
@@ -376,7 +379,7 @@ export class TeamsPage {
       this.selectedTeamId.set(team.id);
       this.teamsResource.reload();
       this.feedbackTone.set('success');
-      this.feedback.set(`Ви приєдналися до команди «${team.name}».`);
+      this.feedback.set(this.i18n.translate('notices.joined', { name: team.name }));
     } catch (err: unknown) {
       this.showError(err);
     } finally {
@@ -408,7 +411,7 @@ export class TeamsPage {
       await firstValueFrom(this.teamsApi.assignCourse(teamId, courseId));
       this.progressResource.reload();
       this.feedbackTone.set('success');
-      this.feedback.set('Курс призначено команді.');
+      this.feedback.set(this.i18n.translate('notices.assigned'));
     } catch (err: unknown) {
       this.showError(err);
     } finally {
@@ -433,7 +436,7 @@ export class TeamsPage {
       this.challengeTitle.set('');
       this.challengesResource.reload();
       this.feedbackTone.set('success');
-      this.feedback.set('Груповий виклик створено.');
+      this.feedback.set(this.i18n.translate('notices.challenge'));
     } catch (err: unknown) {
       this.showError(err);
     } finally {

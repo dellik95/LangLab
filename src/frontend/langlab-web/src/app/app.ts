@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { SeoMetaService } from './core/seo/seo-meta.service';
 import { SessionProfile } from './core/session/session-profile';
 import { TranslatePipe } from './core/i18n/translate.pipe';
 import { RouterOutlet } from '@angular/router';
@@ -21,6 +22,10 @@ import { UiWordContextMenu } from './shared/ui/word-context-menu/ui-word-context
   `,
 })
 export class App {
+  constructor() {
+    inject(SeoMetaService).bind();
+  }
+
   protected readonly profile = inject(SessionProfile);
   protected readonly menu = inject(WordContextMenuService);
 }

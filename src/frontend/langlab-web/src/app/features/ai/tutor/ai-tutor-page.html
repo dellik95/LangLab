@@ -93,7 +93,7 @@
           @if (quota(); as q) {
             <span
               class="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-[11px] font-semibold text-[var(--color-text-secondary)]"
-              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString()"
+              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString(formatLocale())"
             >
               <ll-icon name="shield" [size]="13" class="text-[var(--color-primary-on-soft)]" />
               <span>EU · {{ compactRemainingTokens() }}</span>
@@ -259,7 +259,7 @@
                 >
                   <p class="whitespace-pre-wrap leading-relaxed">{{ msg.content }}</p>
                   <p class="mt-1 text-right text-[11px] text-[var(--color-text-secondary)]">
-                    {{ msg.createdAtUtc | date : 'HH:mm' }}
+                    {{ msg.createdAtUtc | date : 'HH:mm' : undefined : formatLocale() }}
                   </p>
                 </div>
 
@@ -350,7 +350,7 @@
                   }
 
                   <div class="flex items-center justify-between pt-1 text-[11px] text-[var(--color-text-muted)]">
-                    <span>{{ msg.createdAtUtc | date : 'HH:mm' }}</span>
+                    <span>{{ msg.createdAtUtc | date : 'HH:mm' : undefined : formatLocale() }}</span>
                     @if (msg.traceId) {
                       <button
                         type="button"

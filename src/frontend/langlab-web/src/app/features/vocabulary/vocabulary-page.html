@@ -38,7 +38,7 @@
     </div>
   }
 
-  <ll-tabs [items]="tabs()" [activeId]="activeTab()" (activeIdChange)="onTabChange($event)" />
+  <ll-tabs [ariaLabel]="'nav.vocabulary' | t" [items]="tabs()" [activeId]="activeTab()" (activeIdChange)="onTabChange($event)">
 
   @switch (activeTab()) {
     @case ('dictionary') {
@@ -77,6 +77,7 @@
       />
     }
   }
+  </ll-tabs>
 
   <ll-vocabulary-add-word-modal
     [(open)]="showAddForm"
