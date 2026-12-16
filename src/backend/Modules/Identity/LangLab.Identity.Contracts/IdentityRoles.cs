@@ -18,6 +18,11 @@ public static class IdentityRoles
         Support
     ];
 
+    public static IReadOnlyList<string> ContentEditors { get; } = [Administrator, Editor, Publisher];
+    public static IReadOnlyList<string> ContentReviewers { get; } = [Administrator, Reviewer, Publisher];
+    public static IReadOnlyList<string> ContentPublishers { get; } = [Administrator, Publisher];
+    public static IReadOnlyList<string> SupportReaders { get; } = [Administrator, Support];
+
     public static bool IsKnown(string? code) =>
         code is Student or Administrator or Editor or Reviewer or Publisher or Support;
 }

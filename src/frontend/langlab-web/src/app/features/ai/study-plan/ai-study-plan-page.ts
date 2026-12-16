@@ -44,7 +44,7 @@ export interface StudyPlanDayGroup {
   templateUrl: './ai-study-plan-page.html',
 })
 export class AiStudyPlanPage {
-  private readonly languageStore = inject(LanguageRegistryStore);
+  protected readonly languageStore = inject(LanguageRegistryStore);
   private readonly sessionStore = inject(SessionStore);
   private readonly aiApi = inject(AiApiService);
   private readonly i18n = inject(I18nStore);
@@ -118,8 +118,11 @@ export class AiStudyPlanPage {
     this.focusGoal.set((event.target as HTMLInputElement).value);
   }
 
+  protected readonly canGenerate = computed(() => !!this.languageStore.data() && !!this.language() &&
+    !!this.selectedLevel() && !this.generating());
+
   protected async onGenerate(): Promise<void> {
-    if (this.generating()) return;
+    if (!this.canGenerate()) return;
     this.generating.set(true);
     this.commandError.set(null);
     this.errorTraceId.set(null);

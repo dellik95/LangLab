@@ -19,6 +19,22 @@ public sealed class AdminUsersHandlerTests
 {
     private static readonly DateTimeOffset FixedNow = new(2026, 12, 1, 10, 0, 0, TimeSpan.Zero);
 
+    [Theory]
+    [InlineData(IdentityRoles.Administrator, true, true, true, true, true)]
+    [InlineData(IdentityRoles.Publisher, true, true, true, false, false)]
+    [InlineData(IdentityRoles.Reviewer, false, true, false, false, false)]
+    [InlineData(IdentityRoles.Editor, true, false, false, false, false)]
+    [InlineData(IdentityRoles.Support, false, false, false, true, false)]
+    [InlineData(IdentityRoles.Student, false, false, false, false, false)]
+    [InlineData("Unknown", false, false, false, false, false)]
+    public void Overview_shows_only_the_permissions_of_each_role(
+        string code, bool edit, bool review, bool publish, bool support, bool admin)
+    {
+        var role = new RoleDefinitionDto(Guid.NewGuid(), code, code);
+        Assert.Equal((edit, review, publish, support, admin), (role.Edit, role.Review, role.Publish, role.Support, role.Admin));
+        Assert.Equal(edit || review || publish || support || admin, role.IsStaff);
+    }
+
     [Fact]
     public void Temporary_plan_preserves_billing_and_expires_at_the_exact_deadline()
     {
