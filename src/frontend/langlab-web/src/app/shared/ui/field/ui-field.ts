@@ -46,5 +46,6 @@ export class UiField {
 
   protected readonly hasError = computed(() => Boolean(this.errorMessage()));
   protected readonly hintId = computed(() => `${this.fieldId()}-hint`);
+  readonly descriptionId = computed(() => this.hasError() ? this.errorId() : this.hint() ? this.hintId() : null);
   protected readonly errorId = computed(() => `${this.fieldId()}-error`);
 }

@@ -1,0 +1,39 @@
+@let row = edit().row;
+<section class="space-y-3 border-t border-[var(--color-border)] pt-3">
+  <p><bdi [attr.lang]="row.sourceLanguage">{{ row.sourceText }}</bdi> ·
+    {{ (row.standard ? 'translations.standard' : 'translations.private') | t }} ·
+    {{ row.isManual ? ('translations.manual' | t) : row.provider }} · {{ row.model }}</p>
+  @if (row.context) { <p>{{ 'translations.context' | t }} · <bdi [attr.lang]="row.sourceLanguage">{{ row.context }}</bdi></p> }
+  <ll-field fieldId="translation-edit" [label]="'translations.edit' | t" [errorMessage]="fieldError(fields.text)">
+    <ll-textarea [formField]="fields.text" [attr.lang]="row.targetLanguage" />
+  </ll-field>
+  <ll-button [disabled]="action.pending()" (clicked)="save()">{{ 'translations.saveEdit' | t }}</ll-button>
+  <ll-field fieldId="translation-provider" [label]="'translations.regenerateProvider' | t" [errorMessage]="fieldError(fields.provider)">
+    <ll-select [formField]="fields.provider" [options]="providers()" />
+  </ll-field>
+  <div class="flex flex-wrap gap-2">
+    <ll-button variant="secondary" [disabled]="action.pending()" (clicked)="change('regenerate')">{{ 'translations.regenerate' | t }}</ll-button>
+    <ll-button variant="danger" [disabled]="action.pending()" (clicked)="confirming.set(true)">{{ 'translations.remove' | t }}</ll-button>
+  </div>
+  <ll-translation-feedback [action]="action" />
+  @if (current(); as updated) {
+    @if (updated.revision !== row.revision) {
+      <p>{{ 'translations.latest' | t }} · <bdi [attr.lang]="updated.targetLanguage">{{ updated.translatedText }}</bdi></p>
+      <ll-button [disabled]="action.pending()" (clicked)="reconcile.emit(updated)">{{ 'translations.reconcile' | t }}</ll-button>
+    }
+  }
+  @if (action.problem()?.status === 409 && current()?.revision === row.revision) {
+    <ll-button variant="secondary" (clicked)="refresh.emit()">{{ 'translations.refresh' | t }}</ll-button>
+  }
+  @if (history.error()) {
+    <ll-button variant="secondary" (clicked)="history.reload()">{{ 'translations.retryHistory' | t }}</ll-button>
+  } @else if (history.hasValue()) {
+    @for (version of history.value(); track version) {
+      <p>{{ version.at | date:'short' }} · <bdi [attr.lang]="row.targetLanguage">{{ version.text }}</bdi></p>
+    }
+  }
+  <ll-confirm-dialog [open]="confirming()" [destructive]="true"
+    [title]="'translations.remove' | t" [message]="'translations.confirmDelete' | t"
+    [cancelLabel]="'translations.cancel' | t" [confirmLabel]="'translations.remove' | t"
+    (cancelled)="confirming.set(false)" (confirmed)="change('invalidate')" />
+</section>

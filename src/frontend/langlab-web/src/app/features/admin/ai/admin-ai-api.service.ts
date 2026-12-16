@@ -1,3 +1,4 @@
+import type { NumberBounds } from '../../../shared/ui/input/number-input';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -77,6 +78,12 @@ export interface AdminAgentEvalRunDto {
 }
 
 export interface AdminAgentDetailDto {
+  readonly minTemperature: number;
+  readonly maxTemperature: number;
+  readonly defaultTemperature: number;
+  readonly minOutputTokens: number;
+  readonly maxOutputTokens: number;
+  readonly defaultOutputTokens: number;
   readonly agentKey: string;
   readonly isEnabled: boolean;
   readonly versions: readonly AdminAgentVersionDto[];
@@ -222,6 +229,26 @@ export interface AdminAiSafetyReportsPageDto {
   readonly pageSize: number;
 }
 
+export const providerNumberFields = [
+  'priority', 'timeoutSeconds', 'retryCount', 'requestsPerMinute', 'monthlyCharacterLimit',
+  'circuitFailures', 'circuitSeconds', 'pricePerMillion',
+] as const;
+export type ProviderNumberField = typeof providerNumberFields[number];
+
+export interface TranslationRules extends Record<ProviderNumberField, NumberBounds> {
+  readonly contentTypes: readonly string[];
+  readonly accessTypes: readonly string[];
+  readonly sortOptions: readonly string[];
+  readonly managedProvider: string;
+  readonly regionPattern: string;
+  readonly languagePattern: string;
+  readonly languageCodeMaxLength: number;
+  readonly languagesMaxLength: number;
+  readonly textMaxLength: number;
+  readonly translationMaxLength: number;
+  readonly pageSize: number;
+}
+
 export interface TranslationSettings {
   name: string;
   enabled: boolean;
@@ -268,10 +295,11 @@ export class AdminAiApiService {
 
   private readonly translations = '/api/admin/ai/translations';
 
+  translationRules() { return this.http.get<TranslationRules>(this.translations + '/options'); }
   translationProviders() { return this.http.get<TranslationSettings[]>(this.translations + '/providers'); }
   translationUsage() { return this.http.get<TranslationUsage[]>(this.translations + '/usage'); }
-  saveTranslationProvider(settings: TranslationSettings) {
-    return this.http.put<void>(this.translations + '/providers/' + settings.name, settings);
+  saveTranslationProvider(settings: TranslationSettings, original: TranslationSettings) {
+    return this.http.put<void>(this.translations + '/providers/' + settings.name, { ...settings, original });
   }
   testTranslationProvider(name: string) {
     return this.http.post(this.translations + '/providers/' + name + '/test', {});
@@ -279,7 +307,7 @@ export class AdminAiApiService {
   listTranslations(params: Record<string, string | number>) {
     return this.http.post<{items: StoredTranslation[]; count: number}>(this.translations + '/search', params);
   }
-  changeTranslation(row: StoredTranslation, action: string, text: string, provider: string) {
+  changeTranslation(row: StoredTranslation, action: 'edit' | 'regenerate' | 'invalidate', text: string, provider: string) {
     return this.http.post<void>(this.translations + '/' + row.id + '/' + action, { revision: row.revision, text, provider: provider || null });
   }
   translationHistory(id: string) {

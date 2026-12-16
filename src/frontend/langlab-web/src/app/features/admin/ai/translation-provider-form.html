@@ -1,0 +1,49 @@
+@let name = provider().name;
+<details class="py-2">
+  <summary class="cursor-pointer font-semibold">
+    {{ provider().priority }} · {{ name }} · {{ (provider().enabled ? 'translations.enabled' : 'translations.disabled') | t }}
+  </summary>
+  <form (submit)="$event.preventDefault(); save()" novalidate>
+    <div class="my-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ll-checkbox [formField]="fields.enabled" [label]="'translations.enabled' | t" />
+      <ll-checkbox [formField]="fields.allowFallback" [label]="'translations.fallback' | t" />
+      <ll-field [fieldId]="name + '-languages'" [label]="'translations.languages' | t" [errorMessage]="fieldError(fields.languages)">
+        <ll-input [formField]="fields.languages" />
+      </ll-field>
+      @if (!managed()) {
+        <ll-field [fieldId]="name + '-endpoint'" [label]="'translations.endpoint' | t" [errorMessage]="fieldError(fields.endpoint)">
+          <ll-input type="url" [formField]="fields.endpoint" [placeholder]="'translations.defaultEndpoint' | t" />
+        </ll-field>
+        <ll-field [fieldId]="name + '-region'" [label]="'translations.region' | t" [errorMessage]="fieldError(fields.region)">
+          <ll-input [formField]="fields.region" />
+        </ll-field>
+      }
+      @for (key of numbers(); track key) {
+        <ll-field [fieldId]="name + '-' + key" [label]="('translations.' + key) | t" [errorMessage]="fieldError(fields[key])">
+          <ll-input type="number" [formField]="fields[key]" [bounds]="rules()[key]"
+                    [step]="rules()[key].integer ? 1 : 'any'" />
+        </ll-field>
+      }
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <ll-button type="submit" [loading]="saveAction.pending()" [disabled]="conflict()">{{ 'translations.save' | t }}</ll-button>
+      <ll-button variant="secondary" [loading]="testAction.pending()" (clicked)="test()">{{ 'translations.test' | t }}</ll-button>
+    </div>
+    <ll-translation-feedback [action]="saveAction" />
+    @if (conflict()) {
+      @if (current(); as updated) {
+        <ul class="my-2 text-sm">
+          @for (change of differences(); track change.key) {
+            <li>{{ ('translations.' + change.key) | t }} · <bdi>{{ change.value }}</bdi></li>
+          }
+        </ul>
+        <ll-button variant="secondary" (clicked)="reconcile(updated)">{{ 'translations.reconcile' | t }}</ll-button>
+      } @else if (latest.isLoading()) {
+        <p role="status">{{ 'common.loading' | t }}</p>
+      } @else {
+        <ll-button variant="secondary" (clicked)="latest.reload()">{{ 'common.retry' | t }}</ll-button>
+      }
+    }
+    <ll-translation-feedback [action]="testAction" />
+  </form>
+</details>

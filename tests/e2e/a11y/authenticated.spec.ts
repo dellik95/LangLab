@@ -7,8 +7,8 @@ test('Authenticated Student Dashboard and Progress page pass WCAG 2.1 AA in Ligh
   });
 
   await page.goto('/auth/login', { waitUntil: 'networkidle' });
-  await page.getByLabel(/пошта|email/i).fill('admin@langlab.local');
-  await page.locator('input[type="password"]').fill('Admin_Dev_Pass123!');
+  await page.getByLabel(/пошта|email/i).fill(process.env['E2E_ADMIN_EMAIL'] ?? 'admin@langlab.local');
+  await page.locator('input[type="password"]').fill(process.env['E2E_ADMIN_PASSWORD'] ?? 'Admin_Dev_Pass123!');
   await page.locator('button[type="submit"]').click();
   await page.waitForURL(/\/app(\/.*)?$/, { timeout: 15000 });
 
