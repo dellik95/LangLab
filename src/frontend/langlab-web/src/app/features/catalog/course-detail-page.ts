@@ -6,7 +6,7 @@ import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { matchesAnyGoal } from '../../core/learning/goal-matching';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
-import { ProfileApiService } from '../../core/profile/profile-api.service';
+import { injectCatalogGoals } from './catalog-goals';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
 import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import { UiBadge, UiCard, UiIcon, UiLink, UiStateBox } from '../../shared/ui';
@@ -24,7 +24,6 @@ import {
 export class CourseDetailPage {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(CatalogApiService);
-  private readonly profileApi = inject(ProfileApiService);
   private readonly i18n = inject(I18nStore);
   protected readonly session = inject(SessionStore);
   protected readonly offlineStorage = inject(OfflineStorageService);
@@ -89,8 +88,8 @@ export class CourseDetailPage {
     },
   });
 
-  protected readonly course = computed(() => this.courseResource.value() ?? null);
-  protected readonly courseProgress = computed(() => this.progressResource.value() ?? null);
+  protected readonly course = computed(() => this.courseResource.hasValue() ? this.courseResource.value() : null);
+  protected readonly courseProgress = computed(() => this.progressResource.hasValue() ? this.progressResource.value() : null);
   protected readonly isOfflineDownloaded = computed(() => {
     const id = this.course()?.id;
     return Boolean(id && this.offlineStorage.downloadedCourseIds().has(id));
@@ -107,17 +106,6 @@ export class CourseDetailPage {
   );
 
   constructor() {
-    // Load user's selected learning goals asynchronously without blocking offline/initial rendering
-    effect(() => {
-      if (!this.session.isAuthenticated() || !this.offlineStorage.isOnline()) {
-        return;
-      }
-      this.profileApi.getProfile().subscribe({
-        next: (p) => this.userGoals.set(p.activeLanguageProfile?.goals ?? []),
-        error: () => this.userGoals.set([]),
-      });
-    });
-
     // Automatically cache & keep this course fresh offline for Pro/Premium users
     effect(() => {
       const currentCourse = this.course();
@@ -132,7 +120,7 @@ export class CourseDetailPage {
     });
   }
 
-  protected readonly userGoals = signal<readonly string[]>([]);
+  protected readonly userGoals = injectCatalogGoals();
 
   protected isLessonCompleted(lessonId: string): boolean {
     return this.completedIds().has(lessonId);

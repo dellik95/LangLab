@@ -1,13 +1,12 @@
-import { HttpErrorResponse, HttpHandlerFn, HttpRequest } from '@angular/common/http';
+import { HttpHandlerFn, HttpRequest } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { API_ROUTES, HTTP_HEADERS, HTTP_METHODS, HttpStatus } from '../constants/app.constants';
 import { I18nStore } from '../i18n/i18n.store';
 import { SessionCoordinator } from '../session/session-coordinator.service';
 import { SessionStore } from '../session/session.store';
 import { API_BASE_URL, buildApiUrl } from './api-config';
-import { isApiError, normalizeHttpError } from './api-error.model';
+import { normalizeHttpError } from './api-error.model';
 
 const AUTH_SKIP_REFRESH_PATHS: readonly string[] = [
   API_ROUTES.authLogin,
@@ -57,38 +56,28 @@ export function idempotencyKeyInterceptor(req: HttpRequest<unknown>, next: HttpH
 
 export function refreshTokenInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
   const coordinator = inject(SessionCoordinator);
-  const router = inject(Router);
+  const store = inject(SessionStore);
+  const generation = store.sessionGeneration();
   const isSkipped = AUTH_SKIP_REFRESH_PATHS.some((path) => req.url.includes(path));
 
   return next(req).pipe(
     catchError((error: unknown) => {
-      const status =
-        error instanceof HttpErrorResponse
-          ? error.status
-          : isApiError(error)
-            ? error.status
-            : null;
-      if (isSkipped || status !== HttpStatus.Unauthorized) {
+      if (isSkipped || generation !== store.sessionGeneration() ||
+          normalizeHttpError(error).status !== HttpStatus.Unauthorized) {
         return throwError(() => error);
       }
 
       return coordinator.refreshSingleFlight().pipe(
-        switchMap((session) =>
-          next(
-            req.clone({
-              setHeaders: {
-                [HTTP_HEADERS.authorization]: `Bearer ${session.accessToken}`,
-              },
+        switchMap(({ accessToken }) =>
+          next(req.clone({ setHeaders: { [HTTP_HEADERS.authorization]: `Bearer ${accessToken}` } })).pipe(
+            catchError((operationError: unknown) => {
+              if (normalizeHttpError(operationError).status === HttpStatus.Unauthorized) {
+                coordinator.expireSession(accessToken);
+              }
+              return throwError(() => operationError);
             }),
           ),
         ),
-        catchError((refreshErr) => {
-          const returnUrl = router.url && !router.url.startsWith('/auth/') ? router.url : undefined;
-          void router.navigate(['/auth/login'], {
-            queryParams: returnUrl ? { returnUrl } : undefined,
-          });
-          return throwError(() => refreshErr);
-        }),
       );
     }),
   );
