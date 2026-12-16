@@ -1,5 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
+import { vi } from 'vitest';
+import { SessionStore } from '../session/session.store';
 import { ProgressApiService } from './progress-api.service';
 import { DashboardDto, RewardsSummaryDto } from './progress.models';
 import { formatXpCount, StudentProgressStore } from './student-progress.store';
@@ -44,6 +46,72 @@ describe('StudentProgressStore', () => {
     recentActivity: [],
   };
 
+  function signIn(id: string, language = 'es') {
+    TestBed.inject(SessionStore).setSession({
+      accessToken: 'test-' + id, expiresAtUtc: '', user: {
+        id, email: 'test@example.com', displayName: 'Student', uiLocale: 'uk',
+        activeTargetLanguage: language, roles: ['Student'], onboardingCompleted: true,
+      },
+    });
+  }
+
+  it('treats a successful empty dashboard as ready and reserves the request before waiting', async () => {
+    const source = new Subject<DashboardDto>();
+    const getDashboard = vi.fn(() => source);
+    TestBed.configureTestingModule({ providers: [{ provide: ProgressApiService, useValue: { getDashboard } }] });
+    const store = TestBed.inject(StudentProgressStore);
+    signIn('alice');
+    const pending = store.ensureDashboard('es');
+    expect(store.dashboardStatus()).toBe('loading');
+    void store.ensureDashboard('es');
+    source.next(sampleDashboard);
+    await pending;
+    signIn('alice');
+    await store.ensureDashboard('es');
+    expect(store.dashboardStatus()).toBe('ready');
+    expect(getDashboard).toHaveBeenCalledTimes(1);
+  });
+
+  it('retries failures only on explicit reload', async () => {
+    const getDashboard = vi.fn().mockReturnValueOnce(throwError(() => new Error('unavailable')))
+      .mockReturnValue(of(sampleDashboard));
+    TestBed.configureTestingModule({ providers: [{ provide: ProgressApiService, useValue: { getDashboard } }] });
+    const store = TestBed.inject(StudentProgressStore);
+    signIn('alice');
+    await store.ensureDashboard();
+    await store.ensureDashboard();
+    expect(store.dashboardStatus()).toBe('error');
+    expect(getDashboard).toHaveBeenCalledTimes(1);
+    await store.loadDashboard();
+    expect(store.dashboardStatus()).toBe('ready');
+    expect(store.error()).toBeNull();
+    expect(getDashboard).toHaveBeenCalledTimes(2);
+  });
+
+  it('discards late results after a language change, logout and another login', async () => {
+    const spanish = new Subject<DashboardDto>();
+    const french = new Subject<DashboardDto>();
+    const getDashboard = vi.fn().mockReturnValueOnce(spanish).mockReturnValueOnce(french)
+      .mockReturnValueOnce(of({ ...sampleDashboard, continueLearning: null }));
+    TestBed.configureTestingModule({ providers: [{ provide: ProgressApiService, useValue: { getDashboard } }] });
+    const store = TestBed.inject(StudentProgressStore);
+    signIn('alice');
+    const first = store.ensureDashboard();
+    signIn('alice', 'fr');
+    const second = store.ensureDashboard('fr');
+    spanish.next(sampleDashboard);
+    await first;
+    expect(store.dashboard()).toBeNull();
+    TestBed.inject(SessionStore).clearSession();
+    signIn('bob');
+    await store.ensureDashboard();
+    french.next({ ...sampleDashboard, targetLanguage: 'fr' });
+    await second;
+    expect(store.dashboard()?.targetLanguage).toBe('es');
+    expect(store.continueLearning()).toBeNull();
+    expect(getDashboard.mock.calls).toEqual([['es'], ['fr'], ['es']]);
+  });
+
   it('formats XP with space thousands separators', () => {
     expect(formatXpCount(0)).toBe('0');
     expect(formatXpCount(20)).toBe('20');
@@ -62,6 +130,7 @@ describe('StudentProgressStore', () => {
     });
 
     const store = TestBed.inject(StudentProgressStore);
+    signIn('alice');
     await store.loadDashboard('es');
 
     expect(store.totalXp()).toBe(1240);

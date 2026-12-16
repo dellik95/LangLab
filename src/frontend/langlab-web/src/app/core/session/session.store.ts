@@ -100,6 +100,7 @@ export interface AuthSessionDto {
 }
 
 interface SessionState {
+  readonly sessionGeneration: number;
   readonly accessToken: string | null;
   readonly user: AuthenticatedUserDto | null;
   readonly initialized: boolean;
@@ -126,12 +127,22 @@ export function sanitizeLocalReturnUrl(raw: string | null | undefined, fallback:
 export const SessionStore = signalStore(
   { providedIn: 'root' },
   withState<SessionState>({
+    sessionGeneration: 0,
     accessToken: null,
     user: null,
     initialized: false,
     isOfflineSession: false,
   }),
-  withComputed(({ accessToken, user, isOfflineSession }) => {
+  withComputed(({ accessToken, user, isOfflineSession, sessionGeneration }) => {
+    // Refreshing credentials for the same learner must not restart progress/profile reads.
+    const learningContext = computed(() => {
+      const current = user();
+      return current ? {
+        userId: current.id, language: current.activeTargetLanguage, generation: sessionGeneration(),
+      } : null;
+    }, {
+      equal: (a, b) => a?.userId === b?.userId && a?.language === b?.language && a?.generation === b?.generation,
+    });
     const isAdmin = computed(() =>
       Boolean(user()?.roles.some((r) => r.toLowerCase() === IDENTITY_ROLES.administrator.toLowerCase())),
     );
@@ -156,6 +167,7 @@ export const SessionStore = signalStore(
     return {
       isAuthenticated: computed(() => Boolean(user() && (accessToken() || isOfflineSession()))),
       isAdmin,
+      learningContext,
       isStaff,
       canEditContent,
       canViewSupport,
@@ -198,6 +210,7 @@ export const SessionStore = signalStore(
     },
     setSession(session: AuthSessionDto): void {
       patchState(store, {
+        sessionGeneration: store.sessionGeneration() + Number(store.user()?.id !== session.user.id),
         accessToken: session.accessToken,
         user: session.user,
         initialized: true,
@@ -206,6 +219,7 @@ export const SessionStore = signalStore(
     },
     setOfflineSession(user: AuthenticatedUserDto): void {
       patchState(store, {
+        sessionGeneration: store.sessionGeneration() + 1,
         accessToken: null,
         user,
         initialized: true,
@@ -224,6 +238,7 @@ export const SessionStore = signalStore(
     },
     clearSession(): void {
       patchState(store, {
+        sessionGeneration: store.sessionGeneration() + 1,
         accessToken: null,
         user: null,
         initialized: true,

@@ -5,8 +5,23 @@ const i18nDir = resolve(process.cwd(), 'public', 'i18n');
 const ukPath = resolve(i18nDir, 'uk.json');
 const enPath = resolve(i18nDir, 'en.json');
 
-const uk = JSON.parse(readFileSync(ukPath, 'utf8'));
-const en = JSON.parse(readFileSync(enPath, 'utf8'));
+function readDictionary(path) {
+  const bytes = readFileSync(path);
+  try {
+    const json = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    return JSON.parse(json, (key, value) => {
+      if (key.includes('\uFFFD') || (typeof value === 'string' && value.includes('\uFFFD'))) {
+        throw new Error(`Replacement character U+FFFD in ${key}`);
+      }
+      return value;
+    });
+  } catch (error) {
+    throw new Error(`Invalid UTF-8 dictionary ${path}: ${error.message}`, { cause: error });
+  }
+}
+
+const uk = readDictionary(ukPath);
+const en = readDictionary(enPath);
 
 function flattenKeys(obj, prefix = '') {
   const result = new Map();

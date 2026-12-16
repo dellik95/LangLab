@@ -14,7 +14,7 @@ interface StudentProgressState {
   readonly rewards: RewardsSummaryDto | null;
   readonly dashboard: DashboardDto | null;
   readonly loadingRewards: boolean;
-  readonly loadingDashboard: boolean;
+  readonly dashboardStatus: 'idle' | 'loading' | 'ready' | 'error';
   readonly error: string | null;
 }
 
@@ -22,7 +22,7 @@ const INITIAL_STATE: StudentProgressState = {
   rewards: null,
   dashboard: null,
   loadingRewards: false,
-  loadingDashboard: false,
+  dashboardStatus: 'idle',
   error: null,
 };
 
@@ -35,7 +35,8 @@ export function formatXpCount(xp: number): string {
 export const StudentProgressStore = signalStore(
   { providedIn: 'root' },
   withState<StudentProgressState>(INITIAL_STATE),
-  withComputed(({ rewards, dashboard }) => ({
+  withComputed(({ rewards, dashboard, dashboardStatus }) => ({
+    loadingDashboard: computed(() => dashboardStatus() === 'loading'),
     totalXp: computed(() => rewards()?.totalXp ?? dashboard()?.rewards.totalXp ?? 0),
     formattedXp: computed(() => formatXpCount(rewards()?.totalXp ?? dashboard()?.rewards.totalXp ?? 0)),
     currentStreak: computed(() => rewards()?.currentStreak ?? dashboard()?.rewards.currentStreak ?? 0),
@@ -62,110 +63,101 @@ export const StudentProgressStore = signalStore(
       api = inject(ProgressApiService),
       offlineStorage = inject(OfflineStorageService),
       sessionStore = inject(SessionStore),
-    ) => ({
-      async loadRewards(language?: string): Promise<void> {
-        const userId = sessionStore.user()?.id;
-        if (!offlineStorage.isOnline() && userId && sessionStore.hasOfflineAccess()) {
-          const cached = await offlineStorage.readDashboardSnapshot(userId);
-          if (cached) {
-            patchState(store, {
-              dashboard: store.dashboard() ?? cached,
-              rewards: cached.rewards,
-              loadingRewards: false,
-            });
+    ) => {
+      let owner: ReturnType<typeof sessionStore.learningContext> = null;
+      let dashboardRequest = 0;
+      let rewardsRequest = 0;
+
+      function reset(): void {
+        owner = null;
+        dashboardRequest++;
+        rewardsRequest++;
+        patchState(store, INITIAL_STATE);
+      }
+
+      function selectOwner(language?: string) {
+        const current = sessionStore.learningContext();
+        if (owner !== current) {
+          reset();
+          owner = current;
+        }
+        return !language || current?.language === language ? current : null;
+      }
+
+      async function snapshot(userId: string, language: string) {
+        if (!sessionStore.hasOfflineAccess()) return null;
+        const saved = await offlineStorage.readDashboardSnapshot(userId).catch(() => null);
+        return saved?.targetLanguage === language ? saved : null;
+      }
+
+      async function loadDashboard(language?: string): Promise<void> {
+        const context = selectOwner(language);
+        if (!context) return;
+        const request = ++dashboardRequest;
+        const current = () => request === dashboardRequest && context === sessionStore.learningContext();
+        patchState(store, { dashboardStatus: 'loading', error: null });
+
+        let dashboard: DashboardDto | null = null;
+        if (offlineStorage.isOnline()) {
+          dashboard = await firstValueFrom(api.getDashboard(context.language)).catch(() => null);
+          if (!current()) return;
+          if (dashboard && sessionStore.hasOfflineAccess()) {
+            void offlineStorage.saveDashboardSnapshot(context.userId, dashboard);
           }
+        }
+        dashboard ??= await snapshot(context.userId, context.language);
+        if (!current()) return;
+        if (!dashboard) {
+          patchState(store, { dashboardStatus: 'error', error: 'common.errorGeneric' });
           return;
         }
+        patchState(store, { dashboard, rewards: dashboard.rewards, dashboardStatus: 'ready', error: null });
+      }
 
-        patchState(store, { loadingRewards: true, error: null });
-        try {
-          const rewards = await firstValueFrom(api.getRewardsSummary(language));
-          patchState(store, { rewards, loadingRewards: false });
-        } catch {
-          if (userId && sessionStore.hasOfflineAccess()) {
-            const cached = await offlineStorage.readDashboardSnapshot(userId);
-            if (cached) {
-              patchState(store, {
-                dashboard: store.dashboard() ?? cached,
-                rewards: cached.rewards,
-                loadingRewards: false,
-              });
-              return;
-            }
-          }
-          patchState(store, { loadingRewards: false });
-        }
-      },
+      return {
+        reset,
+        loadDashboard,
+        ensureDashboard(language?: string): Promise<void> {
+          const context = selectOwner(language);
+          if (!context || store.dashboardStatus() !== 'idle') return Promise.resolve();
+          return loadDashboard(context.language);
+        },
 
-      async loadDashboard(language?: string): Promise<void> {
-        const userId = sessionStore.user()?.id;
-        if (!offlineStorage.isOnline() && userId && sessionStore.hasOfflineAccess()) {
-          const cached = await offlineStorage.readDashboardSnapshot(userId);
-          if (cached) {
-            patchState(store, {
-              dashboard: cached,
-              rewards: cached.rewards,
-              loadingDashboard: false,
-              error: null,
-            });
+        async loadRewards(language?: string): Promise<void> {
+          const context = selectOwner(language);
+          if (!context) return;
+          const request = ++rewardsRequest;
+          const current = () => request === rewardsRequest && context === sessionStore.learningContext();
+          patchState(store, { loadingRewards: true });
+          let rewards = offlineStorage.isOnline()
+            ? await firstValueFrom(api.getRewardsSummary(context.language)).catch(() => null)
+            : null;
+          if (!current()) return;
+          rewards ??= (await snapshot(context.userId, context.language))?.rewards ?? null;
+          if (!current()) return;
+          patchState(store, { loadingRewards: false, ...(rewards && { rewards }) });
+        },
+
+        applyCompletionResult(result: LessonCompletionResultDto): void {
+          const current = store.rewards();
+          if (!current) {
             return;
           }
-        }
 
-        patchState(store, { loadingDashboard: true, error: null });
-        try {
-          const dashboard = await firstValueFrom(api.getDashboard(language));
           patchState(store, {
-            dashboard,
-            rewards: dashboard.rewards,
-            loadingDashboard: false,
+            rewards: {
+              ...current,
+              totalXp: result.totalXp,
+              currentStreak: result.currentStreak,
+              longestStreak: result.longestStreak,
+              streakFreezes: result.streakFreezes,
+              completedLessonsCount: result.newlyCompleted
+                ? current.completedLessonsCount + 1
+                : current.completedLessonsCount,
+            },
           });
-          if (userId && sessionStore.hasOfflineAccess()) {
-            void offlineStorage.saveDashboardSnapshot(userId, dashboard);
-          }
-        } catch {
-          if (userId && sessionStore.hasOfflineAccess()) {
-            const cached = await offlineStorage.readDashboardSnapshot(userId);
-            if (cached) {
-              patchState(store, {
-                dashboard: cached,
-                rewards: cached.rewards,
-                loadingDashboard: false,
-                error: null,
-              });
-              return;
-            }
-          }
-          patchState(store, {
-            loadingDashboard: false,
-            error: 'common.errorGeneric',
-          });
-        }
-      },
-
-      applyCompletionResult(result: LessonCompletionResultDto): void {
-        const current = store.rewards();
-        if (!current) {
-          return;
-        }
-
-        patchState(store, {
-          rewards: {
-            ...current,
-            totalXp: result.totalXp,
-            currentStreak: result.currentStreak,
-            longestStreak: result.longestStreak,
-            streakFreezes: result.streakFreezes,
-            completedLessonsCount: result.newlyCompleted
-              ? current.completedLessonsCount + 1
-              : current.completedLessonsCount,
-          },
-        });
-      },
-
-      reset(): void {
-        patchState(store, INITIAL_STATE);
-      },
-    }),
+        },
+      };
+    },
   ),
 );

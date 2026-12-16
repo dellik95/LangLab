@@ -142,11 +142,24 @@ jobs:
       - name: Verify UK/EN i18n key parity
         run: npm run i18n:check
 
+      - name: Check production imports and TypeScript projects
+        run: |
+          npm run check:boundaries
+          npx tsc --noEmit -p tsconfig.app.json
+          npx tsc --noEmit -p tsconfig.spec.json
+
       - name: Production build
         run: npm run build
 
       - name: Run unit tests (Vitest)
         run: npm test -- --watch=false
+
+      - name: Run isolated catalog and accessibility checks on the production build
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run test:mocked -- --workers=2
 
   docker-build:
     name: Verify Docker image (API + SPA monolith)
