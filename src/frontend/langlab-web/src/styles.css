@@ -4,6 +4,7 @@
   /* Sunny Mediterranean / Andalusian Light Palette (WCAG AA Verified) */
   --color-primary: #c84b24;
   --color-primary-solid: var(--color-primary);
+  --color-on-primary-solid: #fff;
   --color-primary-start: #d95b2b;
   --color-primary-end: #b9382c;
   --color-primary-hover: #a63918;
@@ -122,6 +123,19 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
+}
+
+/* Shared selection state for language, pill and showcase choices. */
+.ll-choice:is([aria-pressed="true"], [aria-selected="true"]) {
+  background-color: var(--color-primary-solid);
+  color: var(--color-on-primary-solid);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ll-choice:enabled:is(:hover, :active):is([aria-pressed="true"], [aria-selected="true"]) {
+  background-color: var(--color-primary-hover);
+  text-decoration-thickness: 2px;
 }
 
 /* Soft Sunlit Mediterranean Layered Canvas */
