@@ -1,9 +1,9 @@
-using LangLab.Identity.Application.Security.Mfa;
 using System.Security.Cryptography;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Identity.Application.Abstractions;
+using LangLab.Identity.Application.Security.Mfa;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Constants;
@@ -116,29 +116,13 @@ public sealed class CompleteExternalLoginCommandHandler(
                 now,
                 string.Empty,
                 now,
-                LoginHandler.BuildUserDto(user, roles),
+                LoginHandler.BuildUserDto(user, roles, now),
                 MfaRequired: true,
                 MfaChallengeToken: mfaToken);
         }
 
-        var rawRefreshToken = cryptoTokenService.GenerateOpaqueToken();
-        var refreshHash = cryptoTokenService.ComputeSha256Hex(rawRefreshToken);
-        var refreshExpires = now.AddDays(30);
-        var familyId = Guid.CreateVersion7();
-
-        var session = RefreshSession.Create(
-            user.Id,
-            familyId,
-            refreshHash,
-            refreshExpires,
-            string.IsNullOrWhiteSpace(deviceInfo) ? "Google OIDC" : deviceInfo[..Math.Min(deviceInfo.Length, 200)],
-            now,
-            rawIp);
-
-        await sessionRepository.AddRefreshSessionAsync(session, ct);
-        await repository.SaveChangesAsync(ct);
-
-        var accessToken = jwtTokenService.IssueAccessToken(user, roles, familyId);
-        return new AuthTokenPair(accessToken.Token, accessToken.ExpiresAtUtc, rawRefreshToken, refreshExpires, LoginHandler.BuildUserDto(user, roles));
+        return await SessionIssuance.IssueAsync(user, roles, cryptoTokenService, jwtTokenService,
+            sessionRepository, repository.SaveChangesAsync, now, SessionIssuance.RememberedChallengeDays,
+            SessionIssuance.ChallengeDevice(deviceInfo, "Google OIDC"), rawIp, ct);
     }
 }

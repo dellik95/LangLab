@@ -3,7 +3,7 @@ using static LangLab.Content.Application.Cms.MediaAssetMapping;
 
 namespace LangLab.Content.Application.Cms;
 
-public sealed class SearchMediaQueryHandler(ICmsRepository repository)
+public sealed class SearchMediaQueryHandler(IMediaLibrary repository)
 {
     public async Task<MediaAssetsPageDto> HandleAsync(
         string? search,

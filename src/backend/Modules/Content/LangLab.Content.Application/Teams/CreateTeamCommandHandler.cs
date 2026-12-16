@@ -27,11 +27,11 @@ public sealed class CreateTeamCommandHandler(
 
         var now = clock.UtcNow;
         var team = Team.Create(ownerUserId, request.Name, request.TargetLanguage, request.SeatLimit, null, now);
-        var owner = TeamMember.Create(team.Id, ownerUserId, ownerDisplayName, ownerEmail, "Owner", now);
+        var owner = TeamMember.Create(team.Id, ownerUserId, ownerDisplayName, ownerEmail, TeamRoles.Owner, now);
 
         await repository.AddTeamAsync(team, owner, ct);
         await repository.SaveChangesAsync(ct);
 
-        return new TeamSummaryDto(team.Id, team.Name, team.TargetLanguage, team.SeatLimit, 1, "Owner", team.CreatedAtUtc);
+        return new TeamSummaryDto(team.Id, team.Name, team.TargetLanguage, team.SeatLimit, 1, TeamRoles.Owner, team.CreatedAtUtc);
     }
 }

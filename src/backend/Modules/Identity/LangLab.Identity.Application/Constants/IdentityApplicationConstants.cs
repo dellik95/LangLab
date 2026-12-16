@@ -16,6 +16,7 @@ public static class IdentityApplicationConstants
 public static class OutboxMessageTypes
 {
     public const string ActivationEmail = "identity.email.activation";
+    public const string StudyReminder = "identity.email.daily_study";
     public const string PasswordResetEmail = "identity.email.password_reset";
 }
 

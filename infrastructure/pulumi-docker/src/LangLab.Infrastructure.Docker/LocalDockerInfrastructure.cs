@@ -452,7 +452,8 @@ public static class LocalDockerInfrastructure
                 cfg.TtsApiKey.Apply(k => $"Speech__ApiKey={k}"),
                 "Speech__DefaultSpanishVoice=es_ES-davefx-medium",
                 $"Speech__PublicBlobBaseUrl=http://127.0.0.1:{cfg.AzuritePort}",
-                $"Billing__Provider={cfg.BillingProvider}"
+                $"Billing__Provider={cfg.BillingProvider}",
+                $"Billing__Stripe__PublishableKey={cfg.StripePublishableKey}"
             };
 
             if (cfg.EnableOllama)

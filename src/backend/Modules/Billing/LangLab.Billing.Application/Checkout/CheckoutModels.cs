@@ -1,9 +1,16 @@
+using System.Text.Json.Serialization;
+
 namespace LangLab.Billing.Application;
+
+public static class CheckoutHeaders
+{
+    public const string IdempotencyKey = "Idempotency-Key";
+}
 
 public sealed record BillingStatusDto(
     string Provider,
     bool PaymentsEnabled,
-    bool IsDevMode);
+    bool EmbeddedCheckoutEnabled);
 
 public sealed record VatBreakdownDto(
     string CountryCode,
@@ -20,13 +27,18 @@ public sealed record CreateCheckoutRequest(
     string? VatNumber = null,
     bool WithdrawalWaiverAccepted = true,
     string? SuccessUrl = null,
-    string? CancelUrl = null);
+    string? CancelUrl = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool Embedded = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool DarkMode = false);
+
+public sealed record EmbeddedCheckoutDto(string PublishableKey, string ClientSecret)
+{
+    public override string ToString() => nameof(EmbeddedCheckoutDto);
+}
 
 public sealed record CheckoutSessionResponseDto(
     string Provider,
     string SessionId,
-    string CheckoutUrl,
-    bool IsDevMode,
-    VatBreakdownDto VatBreakdown);
-
-public sealed record CompleteDevCheckoutRequest(string SessionId);
+    string? CheckoutUrl,
+    VatBreakdownDto VatBreakdown,
+    EmbeddedCheckoutDto? EmbeddedCheckout = null);

@@ -7,6 +7,10 @@ using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Content.Domain.Teams;
+using LangLab.Content.Domain.Leaderboards;
+using LangLab.Content.Domain.Offline;
 using LangLab.Content.Infrastructure.Retention;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
@@ -22,6 +26,48 @@ namespace LangLab.Api.Tests;
 
 public sealed class PrivacyAndTelemetryTests
 {
+    [Fact]
+    public async Task EarlierReceipts_ExpandCoverageOnce_AndPreserveAnotherLearner()
+    {
+        var now = DateTimeOffset.UtcNow;
+        var (identity, content, ai, _, _, _) = CreateHarness(now);
+        await using var identityScope = identity;
+        await using var contentScope = content;
+        await using var aiScope = ai;
+        var request = Guid.NewGuid();
+        var user = Guid.NewGuid();
+        var other = Guid.NewGuid();
+        var team = Guid.NewGuid();
+        content.Add(new DeletionReceipt(request, 5, 0));
+        ai.Add(new DeletionReceipt(request, 3, 0));
+        foreach (var owner in new[] { user, other })
+        {
+            content.TeamMembers.Add(TeamMember.Create(team, owner, "Test", $"{owner:N}@example.org", "Member", now));
+            content.OfflineSyncEvents.Add(OfflineSyncEvent.Create(owner, owner.ToString(), Guid.NewGuid(), "lesson_progress", "Applied", null, now));
+            content.LeaderboardOptIns.Add(LeaderboardOptIn.Create(owner, "es", true, "student", now));
+            var parent = AgentWorkflowRun.Start(owner, "parent", "practice", "es", 100, "trace", now);
+            var child = AgentWorkflowRun.Start(owner, "child", "practice", "es", 100, "trace", now, parent.Id);
+            child.Complete("Completed", "[]", 10, now);
+            ai.AddRange(parent, child);
+        }
+        await content.SaveChangesAsync();
+        await ai.SaveChangesAsync();
+        foreach (var handler in new IDataRetentionHandler[] { new ContentDataRetentionHandler(content), new AiDataRetentionHandler(ai) })
+        {
+            var first = await handler.DeleteOrAnonymizeUserDataAsync(request, user, now);
+            Assert.Equal(first, await handler.DeleteOrAnonymizeUserDataAsync(request, user, now));
+        }
+        content.ChangeTracker.Clear();
+        ai.ChangeTracker.Clear();
+        Assert.Equal(other, (await content.TeamMembers.SingleAsync()).UserId);
+        Assert.Equal(other, (await content.OfflineSyncEvents.SingleAsync()).UserId);
+        Assert.Equal(other, (await content.LeaderboardOptIns.SingleAsync()).UserId);
+        Assert.Equal(2, await ai.AgentWorkflowRuns.CountAsync());
+        Assert.All(await ai.AgentWorkflowRuns.ToListAsync(), x => Assert.Equal(other, x.UserId));
+        Assert.Equal(8, (await content.Set<DeletionReceipt>().SingleAsync()).RecordsDeleted);
+        Assert.Equal(5, (await ai.Set<DeletionReceipt>().SingleAsync()).RecordsDeleted);
+    }
+
     private sealed class TestClock(DateTimeOffset now) : IClock
     {
         public DateTimeOffset UtcNow { get; set; } = now;

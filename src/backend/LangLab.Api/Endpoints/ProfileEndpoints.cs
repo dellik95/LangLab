@@ -16,7 +16,7 @@ public static class ProfileEndpoints
         app.MapGet(MeProfileRoute, async (
             string? targetLanguage,
             ICurrentUser currentUser,
-            GetOrCreateProfileCommandHandler handler,
+            GetProfileQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {

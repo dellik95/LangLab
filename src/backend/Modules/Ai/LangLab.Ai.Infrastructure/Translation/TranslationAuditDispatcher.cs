@@ -1,71 +1,91 @@
+using System.Diagnostics;
 using System.Text.Json;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Ai.Infrastructure.Persistence.Configurations;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Identity.Contracts;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace LangLab.Ai.Infrastructure.Translation;
 
-public sealed class TranslationAuditDispatcher(AiDbContext db, IIdentityOperations identity)
+public sealed class TranslationAuditDispatcher(AiDbContext db, IIdentityOperations identity, IClock clock,
+    ILogger<TranslationAuditDispatcher> logger)
 {
-    public Task<List<Guid>> PendingAsync(CancellationToken ct) => db.OutboxMessages.AsNoTracking()
-        .Where(x => x.Type == nameof(TranslationChangeAudit) && x.ProcessedAtUtc == null)
-        .OrderBy(x => x.RetryCount).ThenBy(x => x.Id).Select(x => x.Id).Take(100).ToListAsync(ct);
+    private const int BatchSize = 100;
+    private const string InvalidPayload = "InvalidTranslationAuditPayload";
+    private static readonly TimeSpan[] Backoff =
+    [
+        TimeSpan.FromSeconds(30), TimeSpan.FromMinutes(2), TimeSpan.FromMinutes(10),
+        TimeSpan.FromMinutes(30), TimeSpan.FromHours(1)
+    ];
+
+    private IQueryable<OutboxMessage> Pending => db.OutboxMessages
+        .Where(m => m.Type == nameof(TranslationChangeAudit) && m.ProcessedAtUtc == null);
+
+    private IQueryable<OutboxMessage> Due(DateTimeOffset now) => Pending
+        .Where(m => m.Error != InvalidPayload &&
+            (EF.Property<DateTimeOffset?>(m, TranslationAuditSchedule.NextAttempt) == null ||
+             EF.Property<DateTimeOffset?>(m, TranslationAuditSchedule.NextAttempt) <= now));
+
+    public Task<List<Guid>> PendingAsync(CancellationToken ct) => Due(clock.UtcNow)
+        .OrderBy(m => m.RetryCount).ThenBy(m => m.OccurredAtUtc).ThenBy(m => m.Id)
+        .Select(m => m.Id).Take(BatchSize).ToListAsync(ct);
+
+    public async Task<(int Pending, int ForReview, TimeSpan OldestAge)> GetStatusAsync(CancellationToken ct)
+    {
+        var summary = await Pending.GroupBy(m => m.Type).Select(g => new
+        {
+            Total = g.Count(), Review = g.Count(m => m.Error == InvalidPayload), Oldest = g.Min(m => m.OccurredAtUtc)
+        }).SingleOrDefaultAsync(ct);
+        return summary == null ? default : (summary.Total, summary.Review, clock.UtcNow - summary.Oldest);
+    }
 
     public async Task DeliverAsync(Guid id, CancellationToken ct)
     {
-        var message = await db.OutboxMessages.SingleAsync(x => x.Id == id, ct);
-        if (message.ProcessedAtUtc.HasValue) return;
+        var message = await Due(clock.UtcNow).SingleOrDefaultAsync(m => m.Id == id, ct);
+        if (message == null) return;
+
+        var retry = db.Entry(message).Property<DateTimeOffset?>(TranslationAuditSchedule.NextAttempt);
+        var started = Stopwatch.GetTimestamp();
+        TranslationChangeAudit change;
         try
         {
-            var change = JsonSerializer.Deserialize<TranslationChangeAudit>(message.PayloadJson)
-                ?? throw new InvalidDataException("Missing translation change.");
+            change = JsonSerializer.Deserialize<TranslationChangeAudit>(message.PayloadJson)
+                ?? throw new JsonException();
+            if (change.ActorId == Guid.Empty || string.IsNullOrWhiteSpace(change.Operation)
+                || string.IsNullOrWhiteSpace(change.Resource) || string.IsNullOrWhiteSpace(change.TraceId))
+                throw new JsonException();
+        }
+        catch (JsonException)
+        {
+            message.Error = InvalidPayload;
+            retry.CurrentValue = null;
+            await db.SaveChangesAsync(ct);
+            logger.LogError("Translation audit event {EventId} needs payload review", id);
+            return;
+        }
+
+        try
+        {
+            // Identity deduplicates this ID, including a retry after the acknowledgement was lost.
             await identity.RecordTranslationChangeAsync(id, change, message.OccurredAtUtc, ct);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {
+            retry.CurrentValue = clock.UtcNow + Backoff[Math.Clamp(message.RetryCount, 0, Backoff.Length - 1)];
             message.RetryCount++;
             message.Error = ex.GetType().Name;
             await db.SaveChangesAsync(ct);
+            logger.LogWarning("Translation audit {EventId} attempt {Attempt} took {ElapsedMs}ms, next attempt {RetryAt}",
+                id, message.RetryCount, Stopwatch.GetElapsedTime(started).TotalMilliseconds, retry.CurrentValue);
             throw;
         }
 
-        message.ProcessedAtUtc = DateTimeOffset.UtcNow;
+        message.ProcessedAtUtc = clock.UtcNow;
         message.Error = null;
+        retry.CurrentValue = null;
         await db.SaveChangesAsync(ct);
-    }
-}
-
-internal sealed class TranslationAuditWorker(IServiceScopeFactory scopes, ILogger<TranslationAuditWorker> logger) : BackgroundService
-{
-    protected override async Task ExecuteAsync(CancellationToken ct)
-    {
-        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(10));
-        while (await timer.WaitForNextTickAsync(ct))
-        {
-            try
-            {
-                await using var scope = scopes.CreateAsyncScope();
-                var ids = await scope.ServiceProvider.GetRequiredService<TranslationAuditDispatcher>().PendingAsync(ct);
-                foreach (var id in ids)
-                {
-                    try
-                    {
-                        await using var delivery = scopes.CreateAsyncScope();
-                        await delivery.ServiceProvider.GetRequiredService<TranslationAuditDispatcher>().DeliverAsync(id, ct);
-                    }
-                    catch (Exception ex) when (!ct.IsCancellationRequested)
-                    {
-                        logger.LogError(ex, "Translation audit delivery {EventId} failed", id);
-                    }
-                }
-            }
-            catch (Exception ex) when (!ct.IsCancellationRequested)
-            {
-                logger.LogError(ex, "Could not read the translation audit outbox");
-            }
-        }
     }
 }

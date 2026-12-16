@@ -66,6 +66,16 @@ public sealed class CourseModule : AuditableEntity<Guid>
         return Success.Value;
     }
 
+    public void Archive()
+    {
+        if (Status == PublicationStatus.Archived) return;
+        Status = PublicationStatus.Archived;
+        Version++;
+    }
+
+    // Change the parent rowversion even for two simultaneous appends to an empty module.
+    public void RecordLessonOrderChange() => Version++;
+
     public void SetPosition(int newPosition)
     {
         Position = newPosition;

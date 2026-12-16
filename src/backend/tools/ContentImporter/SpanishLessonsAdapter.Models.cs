@@ -7,107 +7,6 @@ public sealed partial class SpanishLessonsAdapter
     private sealed record ModuleGrouping(string Key, int Position, string Title, string Summary, int StartUnit, int EndUnit);
 
     // Output schema: langlab.handbook.v1
-    private sealed record HandbookDocument(
-        string Schema,
-        string Location,
-        int EstimatedMinutes,
-        int XpReward,
-        IReadOnlyList<string> Objectives,
-        IReadOnlyList<HandbookSection> Sections,
-        HandbookPractice? Practice,
-        IReadOnlyList<HandbookQuizQuestion> Quiz,
-        IReadOnlyList<HandbookReviewList> ReviewLists,
-        HandbookMission? Mission,
-        string? HeroImageUrl = null,
-        IReadOnlyDictionary<string, HandbookLocalizedDocument>? Localizations = null);
-
-    private sealed record HandbookLocalizedDocument(
-        string Location,
-        IReadOnlyList<string> Objectives,
-        IReadOnlyList<HandbookSection> Sections,
-        HandbookPractice? Practice,
-        IReadOnlyList<HandbookQuizQuestion> Quiz,
-        IReadOnlyList<HandbookReviewList> ReviewLists,
-        HandbookMission? Mission);
-
-    private sealed record HandbookSection(
-        string Id,
-        string Label,
-        string Title,
-        string Description,
-        IReadOnlyList<HandbookBlock> Blocks,
-        IReadOnlyList<HandbookAlphabetLetter>? Letters);
-
-    private sealed record HandbookBlock(
-        string? Kind,
-        string Title,
-        IReadOnlyList<string> Notes,
-        IReadOnlyList<HandbookTable>? Tables,
-        IReadOnlyList<HandbookExample>? Examples,
-        IReadOnlyList<HandbookDialogueLine>? Dialogue,
-        HandbookCallout? Callout,
-        HandbookMedia? Media = null);
-
-    private sealed record HandbookMedia(
-        string MediaKind,
-        string Url,
-        string? Caption,
-        string? AltText);
-
-    private sealed record HandbookDialogueLine(
-        string Speaker,
-        string Target,
-        string Translation,
-        string? Note);
-
-    private sealed record HandbookCallout(
-        string Tone,
-        string Title,
-        string Body);
-
-    private sealed record HandbookTable(
-        IReadOnlyList<string> Headers,
-        IReadOnlyList<IReadOnlyList<string>> Rows,
-        IReadOnlyList<int>? ReadingColumns);
-
-    private sealed record HandbookExample(
-        string Target,
-        string Translation,
-        string? Phonetics,
-        string? Ipa);
-
-    private sealed record HandbookAlphabetLetter(
-        string Letter,
-        string Name,
-        string Word,
-        string Translation,
-        string Note);
-
-    private sealed record HandbookPractice(
-        IReadOnlyList<string> Words,
-        IReadOnlyList<HandbookPromptExercise> Translations,
-        IReadOnlyList<HandbookPromptExercise> Gaps);
-
-    private sealed record HandbookPromptExercise(
-        string Prompt,
-        string Solution,
-        string? Hint = null,
-        string? Explanation = null,
-        IReadOnlyList<string>? Accepted = null);
-
-    private sealed record HandbookQuizQuestion(
-        string Prompt,
-        IReadOnlyList<string> Options,
-        int Answer,
-        string Why);
-
-    private sealed record HandbookReviewList(string Title, IReadOnlyList<HandbookChecklistItem> Items);
-
-    private sealed record HandbookChecklistItem(string Term, string Meaning);
-
-    private sealed record HandbookMission(string Title, string Prompt, IReadOnlyList<string> Criteria);
-
-    // Input JSON contracts for Spanish-Lessons source files
     private sealed class CatalogUnitEntry
     {
         [JsonPropertyName("number")]
@@ -236,6 +135,10 @@ public sealed partial class SpanishLessonsAdapter
 
     private sealed class UnitDetailDocument
     {
+        public string? Schema { get; init; }
+        public int? Number { get; init; }
+        public string? Id { get; init; }
+
         [JsonPropertyName("place")]
         public string? Place { get; init; }
 
@@ -273,6 +176,7 @@ public sealed partial class SpanishLessonsAdapter
         public UnitMissionEntry? Mission { get; init; }
     }
 
+    [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
     private sealed class UnitPracticeEntry
     {
         [JsonPropertyName("words")]
@@ -354,126 +258,6 @@ public sealed partial class SpanishLessonsAdapter
         public string? Body { get; init; }
     }
 
-    private sealed class CoursesManifestDocument
-    {
-        [JsonPropertyName("courses")]
-        public List<ManifestCourseEntry>? Courses { get; init; }
-    }
-
-    private sealed class ManifestLocalizationEntry
-    {
-        [JsonPropertyName("title")]
-        public string? Title { get; init; }
-
-        [JsonPropertyName("summary")]
-        public string? Summary { get; init; }
-
-        [JsonPropertyName("program")]
-        public string? Program { get; init; }
-    }
-
-    private sealed class ManifestCourseEntry
-    {
-        [JsonPropertyName("sourceKey")]
-        public string? SourceKey { get; init; }
-
-        [JsonPropertyName("slug")]
-        public string Slug { get; init; } = string.Empty;
-
-        [JsonPropertyName("levelCode")]
-        public string LevelCode { get; init; } = "A1";
-
-        [JsonPropertyName("levelScale")]
-        public string? LevelScale { get; init; }
-
-        [JsonPropertyName("instructionLocale")]
-        public string? InstructionLocale { get; init; }
-
-        [JsonPropertyName("title")]
-        public string Title { get; init; } = string.Empty;
-
-        [JsonPropertyName("summary")]
-        public string Summary { get; init; } = string.Empty;
-
-        [JsonPropertyName("coverUrl")]
-        public string? CoverUrl { get; init; }
-
-        [JsonPropertyName("program")]
-        public string? Program { get; init; }
-
-        [JsonPropertyName("localizations")]
-        public Dictionary<string, ManifestLocalizationEntry>? Localizations { get; init; }
-
-        [JsonPropertyName("modules")]
-        public List<ManifestModuleEntry>? Modules { get; init; }
-    }
-
-    private sealed class ManifestModuleEntry
-    {
-        [JsonPropertyName("key")]
-        public string Key { get; init; } = string.Empty;
-
-        [JsonPropertyName("sourceKey")]
-        public string? SourceKey { get; init; }
-
-        [JsonPropertyName("position")]
-        public int? Position { get; init; }
-
-        [JsonPropertyName("title")]
-        public string Title { get; init; } = string.Empty;
-
-        [JsonPropertyName("summary")]
-        public string Summary { get; init; } = string.Empty;
-
-        [JsonPropertyName("localizations")]
-        public Dictionary<string, ManifestLocalizationEntry>? Localizations { get; init; }
-
-        [JsonPropertyName("lessons")]
-        public List<ManifestLessonEntry>? Lessons { get; init; }
-    }
-
-    private sealed class ManifestLessonEntry
-    {
-        [JsonPropertyName("number")]
-        public int? Number { get; init; }
-
-        [JsonPropertyName("id")]
-        public string? Id { get; init; }
-
-        [JsonPropertyName("sourceKey")]
-        public string? SourceKey { get; init; }
-
-        [JsonPropertyName("slug")]
-        public string? Slug { get; init; }
-
-        [JsonPropertyName("courseDocId")]
-        public string? CourseDocId { get; init; }
-
-        [JsonPropertyName("file")]
-        public string? File { get; init; }
-
-        [JsonPropertyName("localizedFiles")]
-        public Dictionary<string, string>? LocalizedFiles { get; init; }
-
-        [JsonPropertyName("title")]
-        public string Title { get; init; } = string.Empty;
-
-        [JsonPropertyName("summary")]
-        public string? Summary { get; init; }
-
-        [JsonPropertyName("place")]
-        public string? Place { get; init; }
-
-        [JsonPropertyName("heroImage")]
-        public string? HeroImage { get; init; }
-
-        [JsonPropertyName("isDemoPreview")]
-        public bool IsDemoPreview { get; init; }
-
-        [JsonPropertyName("localizations")]
-        public Dictionary<string, ManifestLocalizationEntry>? Localizations { get; init; }
-    }
-
     private sealed class BlockTableEntry
     {
         [JsonPropertyName("headers")]
@@ -494,7 +278,7 @@ public sealed partial class SpanishLessonsAdapter
         [JsonPropertyName("options")]
         public List<string>? Options { get; init; }
 
-        [JsonPropertyName("answer")]
+        [JsonRequired, JsonPropertyName("answer")]
         public int Answer { get; init; }
 
         [JsonPropertyName("why")]

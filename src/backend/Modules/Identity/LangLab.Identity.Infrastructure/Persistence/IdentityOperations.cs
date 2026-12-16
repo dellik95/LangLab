@@ -1,3 +1,4 @@
+using Microsoft.Data.SqlClient;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
@@ -22,14 +23,23 @@ public sealed class IdentityOperations(IdentityDbContext identityDb) : IIdentity
     public async Task RecordTranslationChangeAsync(Guid eventId, TranslationChangeAudit change, DateTimeOffset occurredAt, CancellationToken ct)
     {
         const string consumer = "TranslationChangeAudit";
-        await using var lease = await CacheGenerationLock.AcquireAsync(identityDb, $"audit:{eventId}", ct);
         if (await identityDb.ProcessedMessages.AnyAsync(x => x.MessageId == eventId && x.HandlerName == consumer, ct))
             return;
 
         identityDb.AuditEntries.Add(AuditEntry.Create(change.ActorId, null, AuditAction.TranslationChangeCommitted,
             null, JsonSerializer.Serialize(new { change.Operation, change.Resource }), change.TraceId, occurredAt));
         identityDb.ProcessedMessages.Add(new ProcessedMessage { MessageId = eventId, HandlerName = consumer, ProcessedAtUtc = DateTimeOffset.UtcNow });
-        await identityDb.SaveChangesAsync(ct);
+        try
+        {
+            await identityDb.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number)
+            && ex.Entries.Any(e => e.Entity is ProcessedMessage))
+        {
+            identityDb.ChangeTracker.Clear();
+            if (!await identityDb.ProcessedMessages.AnyAsync(x => x.MessageId == eventId && x.HandlerName == consumer, ct))
+                throw;
+        }
     }
 
     public async Task AuditTranslationAsync(Guid actor, string method, string? path, string traceId, CancellationToken ct)

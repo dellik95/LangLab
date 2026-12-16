@@ -36,7 +36,10 @@ public sealed record ImportedCourseInput(
     IReadOnlyList<ImportedModuleInput> Modules,
     string? CoverUrl = null,
     string? Program = null,
-    IReadOnlyDictionary<string, LocalizedMetadataInput>? Localizations = null);
+    IReadOnlyDictionary<string, LocalizedMetadataInput>? Localizations = null)
+{
+    public IReadOnlyList<string> ArchiveSourceKeys { get; init; } = [];
+}
 public sealed record ImportSummaryReport(
     string Adapter,
     string TargetLanguage,
@@ -48,4 +51,23 @@ public sealed record ImportSummaryReport(
     int SkippedLessons,
     int ConflictCount,
     IReadOnlyList<string> Warnings,
-    IReadOnlyList<string> Errors);
+    IReadOnlyList<string> Errors)
+{
+    public IReadOnlyList<ImportDecision> Decisions { get; init; } = [];
+}
+
+[System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ImportAction>))]
+public enum ImportAction
+{
+    CreateCourse,
+    CreateModule,
+    Conflict,
+    MoveModule,
+    CreateLesson,
+    SkipLesson,
+    UpdateLesson,
+    ArchiveLesson,
+    ArchiveModule
+}
+
+public sealed record ImportDecision(string SourceKey, ImportAction Action);

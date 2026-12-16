@@ -1,12 +1,13 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL, buildApiUrl } from '../api/api-config';
+import { injectApiUrl } from '../api/api-config';
+import { API_ROUTES, HTTP_HEADERS } from '../constants/app.constants';
 
 export interface BillingStatusDto {
   readonly provider: string;
   readonly paymentsEnabled: boolean;
-  readonly isDevMode: boolean;
+  readonly embeddedCheckoutEnabled?: boolean;
 }
 
 export interface BillingPlanDto {
@@ -35,21 +36,39 @@ export interface CreateCheckoutRequest {
   readonly countryCode?: string | null;
   readonly vatNumber?: string | null;
   readonly withdrawalWaiverAccepted: boolean;
+  readonly embedded?: boolean;
+  readonly darkMode?: boolean;
+}
+
+export interface EmbeddedCheckoutDto {
+  readonly publishableKey: string;
+  readonly clientSecret: string;
 }
 
 export interface CheckoutSessionResponseDto {
   readonly provider: string;
   readonly sessionId: string;
-  readonly checkoutUrl: string;
-  readonly isDevMode: boolean;
+  readonly checkoutUrl: string | null;
+  readonly embeddedCheckout?: EmbeddedCheckoutDto | null;
   readonly vatBreakdown: VatBreakdownDto;
 }
+
+export const SUBSCRIPTION_STATUS = {
+  incomplete: 'Incomplete',
+  active: 'Active',
+  trialing: 'Trialing',
+  pastDue: 'PastDue',
+  canceled: 'Canceled',
+  refunded: 'Refunded',
+} as const;
+
+export type SubscriptionStatus = typeof SUBSCRIPTION_STATUS[keyof typeof SUBSCRIPTION_STATUS];
 
 export interface SubscriptionDto {
   readonly id: string;
   readonly planCode: string;
   readonly billingCycle: string;
-  readonly status: string;
+  readonly status: SubscriptionStatus;
   readonly provider: string;
   readonly currentPeriodStartUtc: string;
   readonly currentPeriodEndUtc: string;
@@ -141,89 +160,75 @@ export interface PublicDemoTranslateResponse {
 @Service()
 export class BillingApiService {
   private readonly http = inject(HttpClient);
-  private readonly apiBaseUrl = inject(API_BASE_URL);
-
-  private url(path: string): string {
-    return buildApiUrl(this.apiBaseUrl, path);
-  }
+  private readonly url = injectApiUrl();
 
   getBillingStatus(): Observable<BillingStatusDto> {
-    return this.http.get<BillingStatusDto>(this.url('/api/billing/status'));
+    return this.http.get<BillingStatusDto>(this.url(API_ROUTES.billingStatus));
   }
 
   getPlans(): Observable<readonly BillingPlanDto[]> {
-    return this.http.get<readonly BillingPlanDto[]>(this.url('/api/billing/plans'));
+    return this.http.get<readonly BillingPlanDto[]>(this.url(API_ROUTES.billingPlans));
   }
 
-  createCheckout(request: CreateCheckoutRequest): Observable<CheckoutSessionResponseDto> {
-    return this.http.post<CheckoutSessionResponseDto>(this.url('/api/billing/checkout'), request);
-  }
-
-  completeDevCheckout(sessionId: string): Observable<SubscriptionDto> {
-    return this.http.post<SubscriptionDto>(this.url('/api/billing/checkout/dev-complete'), { sessionId });
+  createCheckout(request: CreateCheckoutRequest, idempotencyKey: string): Observable<CheckoutSessionResponseDto> {
+    return this.http.post<CheckoutSessionResponseDto>(this.url(API_ROUTES.billingCheckout), request, {
+      headers: { [HTTP_HEADERS.idempotencyKey]: idempotencyKey },
+    });
   }
 
   createPortalSession(): Observable<{ url: string; provider: string }> {
-    return this.http.post<{ url: string; provider: string }>(this.url('/api/billing/portal'), {});
+    return this.http.post<{ url: string; provider: string }>(this.url(API_ROUTES.billingPortal), {});
   }
 
   getMySubscription(): Observable<SubscriptionDto | null> {
-    return this.http.get<SubscriptionDto | null>(this.url('/api/me/subscription'));
-  }
-
-  cancelMySubscription(): Observable<SubscriptionDto> {
-    return this.http.post<SubscriptionDto>(this.url('/api/me/subscription/cancel'), {});
-  }
-
-  resumeMySubscription(): Observable<SubscriptionDto> {
-    return this.http.post<SubscriptionDto>(this.url('/api/me/subscription/resume'), {});
+    return this.http.get<SubscriptionDto | null>(this.url(API_ROUTES.meSubscription));
   }
 
   getMyInvoices(): Observable<readonly InvoiceDto[]> {
-    return this.http.get<readonly InvoiceDto[]>(this.url('/api/me/invoices'));
+    return this.http.get<readonly InvoiceDto[]>(this.url(API_ROUTES.meInvoices));
   }
 
   downloadInvoicePdf(invoiceId: string): Observable<Blob> {
-    return this.http.get(this.url(`/api/me/invoices/${encodeURIComponent(invoiceId)}/pdf`), {
+    return this.http.get(this.url(`${API_ROUTES.meInvoices}/${encodeURIComponent(invoiceId)}/pdf`), {
       responseType: 'blob',
     });
   }
 
   getAdminBillingOverview(): Observable<AdminBillingOverviewDto> {
-    return this.http.get<AdminBillingOverviewDto>(this.url('/api/admin/billing/overview'));
+    return this.http.get<AdminBillingOverviewDto>(this.url(API_ROUTES.adminBillingOverview));
   }
 
   adminRefundInvoice(invoiceId: string): Observable<InvoiceDto> {
     return this.http.post<InvoiceDto>(
-      this.url(`/api/admin/billing/invoices/${encodeURIComponent(invoiceId)}/refund`),
+      this.url(`${API_ROUTES.adminBillingInvoices}/${encodeURIComponent(invoiceId)}/refund`),
       {},
     );
   }
 
   // Notifications & Reminders (#52)
   getReminderPreferences(): Observable<ReminderPreferenceDto> {
-    return this.http.get<ReminderPreferenceDto>(this.url('/api/me/reminders'));
+    return this.http.get<ReminderPreferenceDto>(this.url(API_ROUTES.meReminders));
   }
 
   updateReminderPreferences(
     payload: Omit<ReminderPreferenceDto, 'activePushSubscriptions' | 'updatedAtUtc'>,
   ): Observable<ReminderPreferenceDto> {
-    return this.http.put<ReminderPreferenceDto>(this.url('/api/me/reminders'), payload);
+    return this.http.put<ReminderPreferenceDto>(this.url(API_ROUTES.meReminders), payload);
   }
 
   sendTestReminder(): Observable<TestReminderResultDto> {
-    return this.http.post<TestReminderResultDto>(this.url('/api/me/reminders/test'), {});
+    return this.http.post<TestReminderResultDto>(this.url(`${API_ROUTES.meReminders}/test`), {});
   }
 
   unsubscribeOneClick(token: string): Observable<UnsubscribeResultDto> {
     const params = new HttpParams().set('token', token);
-    return this.http.post<UnsubscribeResultDto>(this.url('/api/notifications/unsubscribe'), {}, { params });
+    return this.http.post<UnsubscribeResultDto>(this.url(API_ROUTES.unsubscribe), {}, { params });
   }
 
   // Public Demo (#54)
   getPublicLanguageDemo(codeOrSlug: string): Observable<PublicLanguageDemoResponse> {
     return this.http.get<PublicLanguageDemoResponse>(
-      this.url(`/api/public/demo/languages/${encodeURIComponent(codeOrSlug)}`),
+      this.url(`${API_ROUTES.publicLanguageDemo}/${encodeURIComponent(codeOrSlug)}`),
     );
   }
 
@@ -233,6 +238,6 @@ export class BillingApiService {
     targetLanguage: string;
     instructionLocale: string;
   }): Observable<PublicDemoTranslateResponse> {
-    return this.http.post<PublicDemoTranslateResponse>(this.url('/api/public/demo/translate'), payload);
+    return this.http.post<PublicDemoTranslateResponse>(this.url(API_ROUTES.publicDemoTranslation), payload);
   }
 }

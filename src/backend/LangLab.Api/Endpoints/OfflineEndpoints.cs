@@ -28,6 +28,7 @@ public static class OfflineEndpoints
         })
         .RequireAuthorization()
         .RequireEntitlement(EntitlementKeys.MobileOffline)
+        .Produces<OfflineCourseManifestDto>()
         .WithTags(ApiTags.Catalog);
 
         app.MapPost(SyncRoute, async (
@@ -44,6 +45,7 @@ public static class OfflineEndpoints
         })
         .RequireAuthorization()
         .RequireEntitlement(EntitlementKeys.MobileOffline)
+        .Produces<OfflineSyncBatchResponse>()
         .WithTags(ApiTags.Catalog);
 
         return app;

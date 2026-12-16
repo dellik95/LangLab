@@ -16,7 +16,7 @@ public sealed class EnrollInCourseCommandHandler(
         Guid courseId,
         CancellationToken cancellationToken = default)
     {
-        var course = await repository.FindPublishedCourseByIdWithGraphAsync(courseId, cancellationToken);
+        var course = await repository.FindPublishedCourseAsync(courseId, cancellationToken);
         if (course is null || course.Status != PublicationStatus.Published)
         {
             return (DomainFailure)new NotFoundFailure(ContentErrorCodes.CourseNotFound, "Course not found.");

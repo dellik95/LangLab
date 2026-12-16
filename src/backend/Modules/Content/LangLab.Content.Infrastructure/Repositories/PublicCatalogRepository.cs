@@ -4,20 +4,13 @@ using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Hybrid;
 
 namespace LangLab.Content.Infrastructure.Repositories;
 
 public sealed class PublicCatalogRepository(
     ContentDbContext dbContext,
-    HybridCache cache) : IPublicCatalogRepository, ILessonPlayerRepository
+    CatalogCache cache) : IPublicCatalogRepository, ILessonPlayerRepository
 {
-    private static readonly HybridCacheEntryOptions CatalogCacheOptions = new()
-    {
-        Expiration = TimeSpan.FromMinutes(5),
-        LocalCacheExpiration = TimeSpan.FromMinutes(2)
-    };
-
     public async Task<PagedPublicCatalogResponse> SearchPublishedAsync(
         CatalogCoursesQuery query,
         CancellationToken cancellationToken = default)
@@ -28,14 +21,13 @@ public sealed class PublicCatalogRepository(
             return await ExecuteSearchPublishedAsync(query, cancellationToken);
         }
 
-        var cacheKey = $"langlab:content:catalog:list:{query.TargetLanguage ?? ""}:{query.InstructionLocale ?? ""}:{query.LevelCode ?? ""}:{query.Program ?? ""}:{query.Locale ?? ""}:{query.Page}:{query.PageSize}";
+        var cacheKey = "list:" + Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(query)));
 
-        return await cache.GetOrCreateAsync(
+        return await cache.ReadAsync(
             cacheKey,
             async ct => await ExecuteSearchPublishedAsync(query, ct),
-            CatalogCacheOptions,
-            tags: [ContentCacheKeys.CatalogTag],
-            cancellationToken: cancellationToken);
+            cancellationToken);
     }
 
     private async Task<PagedPublicCatalogResponse> ExecuteSearchPublishedAsync(
@@ -80,12 +72,13 @@ public sealed class PublicCatalogRepository(
 
         var totalCount = await q.CountAsync(ct);
         var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)query.PageSize));
-        var skip = (query.Page - 1) * query.PageSize;
+        var skip = (int)Math.Min(int.MaxValue, ((long)query.Page - 1) * query.PageSize);
 
         // SQL projection avoids pulling large lesson TheoryText/ContentJson blobs into memory.
         var rows = await q
             .OrderBy(c => c.LevelCode)
             .ThenBy(c => c.Title)
+            .ThenBy(c => c.Id)
             .Skip(skip)
             .Take(query.PageSize)
             .Select(c => new
@@ -139,9 +132,9 @@ public sealed class PublicCatalogRepository(
         CancellationToken cancellationToken = default)
     {
         var normalizedLocale = string.IsNullOrWhiteSpace(locale) ? null : locale.Trim().ToLowerInvariant();
-        var cacheKey = $"langlab:content:catalog:slug:{slug}:{normalizedLocale ?? ""}";
+        var cacheKey = $"slug:{slug.Length}:{slug}:{normalizedLocale}";
 
-        return await cache.GetOrCreateAsync(
+        return await cache.ReadAsync(
             cacheKey,
             async ct =>
             {
@@ -159,8 +152,7 @@ public sealed class PublicCatalogRepository(
 
                 IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string> locMap =
                     new Dictionary<(string EntityType, Guid EntityId, string Field), string>();
-                if (normalizedLocale is not null &&
-                    !string.Equals(normalizedLocale, course.InstructionLocale, StringComparison.OrdinalIgnoreCase))
+                if (normalizedLocale is not null)
                 {
                     var ids = new List<Guid> { course.Id };
                     foreach (var m in course.Modules.Where(x => x.Status == PublicationStatus.Published))
@@ -178,6 +170,7 @@ public sealed class PublicCatalogRepository(
                 var modules = course.Modules
                     .Where(m => m.Status == PublicationStatus.Published)
                     .OrderBy(m => m.Position)
+                    .ThenBy(m => m.Id)
                     .Select(m => new PublicSyllabusModuleDto(
                         m.Id,
                         Resolve("Module", m.Id, "title", m.Title),
@@ -186,6 +179,7 @@ public sealed class PublicCatalogRepository(
                         m.Lessons
                             .Where(l => l.Status == PublicationStatus.Published)
                             .OrderBy(l => l.Position)
+                            .ThenBy(l => l.Id)
                             .Select(l => new PublicSyllabusLessonDto(
                                 l.Id,
                                 l.Slug,
@@ -209,9 +203,7 @@ public sealed class PublicCatalogRepository(
                     modules,
                     course.Program is null ? null : Resolve("Course", course.Id, "program", course.Program));
             },
-            CatalogCacheOptions,
-            tags: [ContentCacheKeys.CatalogTag],
-            cancellationToken: cancellationToken);
+            cancellationToken);
     }
 
     public async Task<Domain.Entities.Course?> FindPublishedCourseContainingLessonAsync(
@@ -272,40 +264,6 @@ public sealed class PublicCatalogRepository(
                   progress.IsCompleted &&
                   module.CourseId == courseId
             select progress.LessonId).ToListAsync(cancellationToken);
-    }
-
-    public async Task<Domain.Entities.LessonProgress> UpsertLessonProgressAsync(
-        Guid userId,
-        Guid lessonId,
-        int progressPercent,
-        bool isCompleted,
-        string stateJson,
-        DateTimeOffset nowUtc,
-        string? lastSectionId = null,
-        bool resetTrainer = false,
-        CancellationToken cancellationToken = default)
-    {
-        var existing = await dbContext.LessonProgresses
-            .SingleOrDefaultAsync(p => p.UserId == userId && p.LessonId == lessonId, cancellationToken);
-
-        if (existing is null)
-        {
-            var created = Domain.Entities.LessonProgress.Create(
-                userId,
-                lessonId,
-                progressPercent,
-                isCompleted,
-                stateJson,
-                nowUtc,
-                lastSectionId);
-            dbContext.LessonProgresses.Add(created);
-            await dbContext.SaveChangesAsync(cancellationToken);
-            return created;
-        }
-
-        existing.Update(progressPercent, isCompleted, stateJson, nowUtc, lastSectionId, resetTrainer: resetTrainer);
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return existing;
     }
 
     public async Task<IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>> FindLocalizedTextsAsync(

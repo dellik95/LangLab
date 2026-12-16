@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Helpers;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Enums;
@@ -35,10 +36,15 @@ public sealed class StartPrivateSessionCommandHandler(
                 AiErrorCodes.ExerciseSetInvalidState);
         }
 
-        // Idempotency: repeated start for the same job or same startRequestKey returns the exact same session (#41)
+        startRequestKey = string.IsNullOrWhiteSpace(startRequestKey) ? null : startRequestKey.Trim();
+        if (startRequestKey?.Length > AiLimits.RequestIdMaxLength)
+            return (DomainFailure)ValidationFailure.ForField("startRequestKey", "Start request key is too long.");
+
+        // Content owns the session. Replaying a lost response must address the same record.
+        var key = $"private-practice:v1:{userId:N}:{jobId:N}:{startRequestKey}";
+        var stableId = HashingHelpers.StableId(key);
         if (job.StartedSessionId.HasValue &&
-            (string.IsNullOrWhiteSpace(startRequestKey) ||
-             string.Equals(job.StartRequestKey, startRequestKey.Trim(), StringComparison.Ordinal)))
+            string.Equals(job.StartRequestKey, startRequestKey, StringComparison.Ordinal))
         {
             return new StartExerciseSetResponse(
                 job.Id,
@@ -69,7 +75,8 @@ public sealed class StartPrivateSessionCommandHandler(
                 userId,
                 job.TargetLanguage,
                 Mode: "ai-personal",
-                specs),
+                specs,
+                stableId),
             cancellationToken);
 
         job.RecordStartedSession(sessionId, startRequestKey);

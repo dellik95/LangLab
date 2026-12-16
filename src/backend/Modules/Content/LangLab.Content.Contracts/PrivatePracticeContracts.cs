@@ -20,7 +20,8 @@ public sealed record StartPrivatePracticeSessionCommand(
     Guid UserId,
     string TargetLanguage,
     string Mode,
-    IReadOnlyList<PrivateExerciseItemSpec> Items);
+    IReadOnlyList<PrivateExerciseItemSpec> Items,
+    Guid SessionId);
 
 public interface IPrivatePracticeSessionLauncher
 {

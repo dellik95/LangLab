@@ -47,7 +47,13 @@ pulumi up
 ## 2. Stripe Billing (Card, Apple Pay, Google Pay, Portal і Webhooks)
 
 ### 2.1. Активація Card, Apple Pay та Google Pay у Sandbox / Production
-LangLab використовує **Stripe Hosted Checkout** (`StripePaymentGateway`) без жорсткого `payment_method_types[]`, тому Stripe автоматично показує всі активні методи з **Payment Method Configuration** (Dynamic Payment Methods).
+LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і перехід до Stripe Hosted Checkout. Обидва режими використовують один обробник платежів і підписані події Stripe.
+
+Для вбудованої форми встановіть `Billing:Stripe:PublishableKey` з того самого акаунта й режиму, що й серверний ключ. У Docker Compose передайте `-StripePublishableKey` у локальний скрипт. Для наявного набору файлів один раз виконайте `./infrastructure/scripts/configure-local-secrets.ps1 -InitOnly`, щоб додати порожній файл без зміни попередніх значень. У Pulumi Azure і Docker публічному ключу відповідає параметр `stripePublishableKey`. Без нього й для клієнтів, які не запитують вбудовану форму, зберігається Hosted Checkout.
+
+Клієнт читає `embeddedCheckoutEnabled` з `GET /api/billing/status`. Якщо опцію ввімкнено, він передає `embedded=true` і поточну тему через `darkMode` у `POST /api/billing/checkout`. API створює [сесію Stripe](https://docs.stripe.com/api/checkout/sessions/create) з `ui_mode=embedded_page`, `redirect_on_completion=if_required` та локальним `return_url`. Фон, колір кнопки, заокруглення й шрифт задаються для окремої сесії. Stripe керує полями картки й може відкривати сторінку платіжного провайдера для додаткового підтвердження.
+
+Відповідь містить або `checkoutUrl`, або `embeddedCheckout` із публічним ключем і `clientSecret`. Секрет сесії передається лише Stripe.js і не записується в SQL, URL чи сховище браузера. Для повторного запиту того самого користувача з тим самим ключем API [читає прив’язану сесію](https://docs.stripe.com/api/checkout/sessions/retrieve). Для обмеженого ключа потрібен також дозвіл на читання Checkout Sessions. Завершення форми відкриває сторінку результату. Доступ змінюється після обробки підписаної події.
 
 1. У **Stripe Dashboard** (Test/Sandbox або Live) → **Settings → Payments → Payment methods** переконайся, що увімкнено:
    - **Cards**
@@ -62,9 +68,9 @@ LangLab використовує **Stripe Hosted Checkout** (`StripePaymentGatew
      -d "apple_pay[display_preference][preference]=on" `
      -d "google_pay[display_preference][preference]=on"
    ```
-3. **Прямий перехід і конфігурація сторінки оплати через Stripe Dashboard (мінімум полів):**
-   - Кнопка тарифу на `/pricing` **одразу перенаправляє користувача на Stripe Hosted Checkout (`checkout.stripe.com`)** без проміжних форм країни/VAT у LangLab.
-   - `StripePaymentGateway` навмисно **не хардкодить `payment_method_types`**, передає `billing_address_collection=auto` та `locale=auto`, тому зовнішній вигляд і методи оплати повністю керуються зі **Stripe Dashboard** без деплою коду:
+3. **Налаштування оплати**
+   - Кнопка тарифу на `/pricing` відкриває форму Stripe для обраного періоду. Адресу та податкові дані за потреби збирає Stripe.
+   - `StripePaymentGateway` передає `billing_address_collection=auto` та `locale=auto`. Доступні методи оплати й промокоди налаштовуються в Stripe Dashboard.
      - **Методи оплати:** **Settings → Payments → Payment methods** (вмикай/вимикай Card, Apple Pay, Google Pay, Link, BLIK, SEPA, Przelewy24, iDEAL тощо — зміни одразу з'являться на сторінці оплати).
      - **Брендинг сторінки:** **Settings → Branding** (логотип, іконка, кольори бренду й кнопок, шрифт, заокруглення).
      - **Промокоди:** **Product catalog → Coupons / Promotion codes** (`Billing:Stripe:AllowPromotionCodes=true` за замовчуванням).
@@ -76,7 +82,7 @@ LangLab використовує **Stripe Hosted Checkout** (`StripePaymentGatew
        - `Billing:Stripe:PhoneNumberCollectionEnabled` — `false` за замовчуванням.
        - `Billing:Stripe:RequireTermsOfServiceConsent` — `false` за замовчуванням (`true` вмикає чекбокс умов Stripe після вказання Terms URL у **Settings → Checkout and Payment Links**).
    - **Примітки щодо гаманців:**
-     - На `checkout.stripe.com` Apple Pay і Google Pay працюють **без реєстрації власного домену**.
+     - Для вбудованої форми [зареєструйте домени платіжних методів](https://docs.stripe.com/payments/payment-methods/pmd-registration) у відповідному середовищі Stripe. Перевірте доступність гаманців на цільовому пристрої.
      - **Apple Pay** відображається в Safari на macOS/iOS з доданою карткою в Wallet.
      - **Google Pay** відображається в Chrome/Edge із залогіненим Google-акаунтом і збереженою карткою.
    - Після завершення оплати `checkout.session.completed` автоматично підтягує `customer_details` (`country`, `name`, `email`, `tax_ids`) зі Stripe в `BillingCustomer` і формує інвойс.
@@ -93,29 +99,42 @@ LangLab використовує **Stripe Hosted Checkout** (`StripePaymentGatew
    ```powershell
    .\infrastructure\scripts\configure-local-secrets.ps1 `
      -StripeSecretKey "sk_test_<твій-ключ>" `
+     -StripePublishableKey "pk_test_<публічний-ключ>" `
      -UseStripeCli
-   docker restart langlab-app
+   docker compose -f infrastructure/local/docker-compose.yml --profile full up -d --build app
    ```
 3. Запусти локальний форвардинг webhook-ів:
    ```powershell
    stripe listen `
-     --events checkout.session.completed,invoice.paid,invoice.payment_failed,customer.subscription.updated,customer.subscription.deleted,charge.refunded `
+     --events checkout.session.completed,checkout.session.async_payment_succeeded,invoice.paid,invoice.payment_failed,customer.subscription.updated,customer.subscription.deleted,charge.refunded `
      --forward-to http://localhost:5080/api/billing/webhooks/stripe
    ```
 4. Перевірка:
-   - `GET http://localhost:5080/api/billing/status` → `{"provider":"stripe","paymentsEnabled":true,"isDevMode":false}`
+   - `GET http://localhost:5080/api/billing/status` → `{"provider":"stripe","paymentsEnabled":true}`
    - `stripe trigger checkout.session.completed` → у логах `stripe listen` має бути `[200] POST http://localhost:5080/api/billing/webhooks/stripe`.
 
 #### У хмарі (Azure Dev / Staging / Prod через Pulumi)
 ```powershell
 .\infrastructure\scripts\configure-deployment-secrets.ps1 -Environment dev -SkipGitHub -SkipGoogle
 ```
-Скрипт автоматично створює Stripe Webhook Endpoint на `https://<ca-fqdn>/api/billing/webhooks/stripe` (для всіх 6 подій життєвого циклу підписки) і зберігає `stripeSecretKey` + `stripeWebhookSecret` у зашифрованих Pulumi-секретах → Azure Key Vault.
+Скрипт автоматично створює Stripe Webhook Endpoint на `https://<ca-fqdn>/api/billing/webhooks/stripe` (для всіх 7 подій життєвого циклу підписки) і зберігає `stripeSecretKey` + `stripeWebhookSecret` у зашифрованих Pulumi-секретах → Azure Key Vault.
+
+Для приймання оплат потрібні обидва секрети `Billing:Stripe:SecretKey` і `Billing:Stripe:WebhookSecret`. За відсутності одного з них API повертає `paymentsEnabled=false`. Для наявних webhook endpoints перевірте підписку на всі перелічені події. Зміни у скрипті створення діють лише для нових endpoints. Для наскрізної перевірки оформіть підписку через сторінку тарифів у Stripe Sandbox. Подія з `stripe trigger` не пов’язана з локальною сесією.
+
+#### Повтор Checkout і звірка подій
+
+1. Перед випуском застосуйте міграцію Billing `20261214192454_PersistCheckoutIntentsAndWebhookRetries`. Оновіть клієнт і API разом. Якщо в базі є наміри Checkout або незавершена звірка з новими даними, відкат міграції зупиниться з помилкою SQL `51007`. Збережіть історію й виправте код на сумісній схемі.
+2. Для кожної нової спроби оплати передайте один `Idempotency-Key` у `POST /api/billing/checkout`. Рекомендовано UUID. Допускається від 1 до 255 видимих ASCII-символів без пробілів і ком. Angular зберігає ключ у `sessionStorage` для користувача, тарифу, періоду й режиму Checkout. Для вбудованої форми ключ фіксує тему першого запиту. Якщо сховище недоступне, повтор можливий до перезавантаження сторінки.
+3. Після втрати відповіді або `409 billing.checkout_in_progress` повторіть запит з тим самим ключем і параметрами. Після аварійної зупинки обробника зачекайте до двох хвилин. Один намір завжди має один [ключ Stripe](https://docs.stripe.com/api/idempotent_requests). LangLab відтворює результат до 23 годин або до ранішого завершення сесії. Прострочений ключ не створює нової сесії. Планове очищення прибирає URL та залишкову масковану IP-адресу.
+4. Для `billing.checkout_confirmed` перевірте статус підписки у профілі. Для `billing.checkout_expired` і `billing.checkout_key_conflict` перевірте попередню оплату перед початком нового Checkout. Заміна ключа створює окремий намір.
+5. Дозвольте серверному ключу Stripe читати [події Events API](https://docs.stripe.com/api/events/retrieve). Воркер вибирає до 16 квитанцій `PendingReconciliation` кожні 15 секунд. Перед запитом зберігає номер спроби й час наступної перевірки. Інтервал зростає від 15 секунд. Після збою інша репліка продовжує за цим розкладом. Для `PendingPlanSync` доставку прав повторює Outbox.
+6. Переглядайте [ConsistencyReport.sql](../src/backend/diagnostics/ConsistencyReport.sql) після міграції та при розборі збоїв. Якщо `RequiresReview = 1`, звірте ідентифікатор, тип і об’єкт події зі Stripe та зв’язок з локальною угодою. Причиною може бути відсутність події, розбіжність даних або вичерпання 16 спроб. Stripe надає доступ до подій за останні 30 днів. Для наміру без сесії шукайте в Stripe метадані `checkoutIntentId` за локальним ID без дефісів. Після усунення причини можна повторно доставити початкову підписану подію. Не надавайте доступ вручну за фактом перенаправлення браузера.
 
 ### 2.4. Підтримувані події Stripe Webhooks (`PaymentWebhookHandler`)
 | Подія Stripe | Дія в LangLab |
 | --- | --- |
-| `checkout.session.completed` | Прив'язує `cus_...` і `sub_...`, активує підписку, формує EU VAT інвойс, миттєво видає платні права доступу |
+| `checkout.session.completed` | За підтвердженої оплати або нульової суми без необхідності оплати пов’язує угоду й рахунок та ставить оновлення доступу в Outbox. За статусу `unpaid` очікує наступної події. |
+| `checkout.session.async_payment_succeeded` | Підтверджує [відкладений платіж](https://docs.stripe.com/api/events/types). Повторна подія для вже активованої сесії не дублює рахунок. |
 | `invoice.paid` | Оновлює період активної підписки після рекурентного списання |
 | `invoice.payment_failed` | Переводить підписку у `PastDue` з 5-денним grace period |
 | `customer.subscription.updated` | Синхронізує `cancel_at_period_end`, статус (`active`/`past_due`/`canceled`) та дати періоду |
@@ -187,6 +206,16 @@ docker restart langlab-app
 | Embeddings (`IEmbeddingGenerator`) | `Ai:Embeddings:Provider=OpenAiCompatible` (`langlab-embed`, 768-dim) | `Ai:Embeddings:Provider=AzureOpenAI` (`text-embedding-3-small`, 1536-dim) |
 | VectorStore (`VectorStore`) | `Knowledge:Provider=InMemory` (`InMemoryVectorStore` + переданий `IEmbeddingGenerator`) | `Knowledge:Provider=CosmosNoSql` (`CosmosVectorStore` — чисте сховище + переданий `IEmbeddingGenerator`) |
 | RAG Search | Hybrid RRF (k=60): VectorStore cosine + SQL full-text, `<untrusted_lesson_source>` | Hybrid RRF (k=60): Cosmos VectorStore + SQL full-text |
+
+### Переклад з локальною моделлю
+
+Для запиту з `lessonId` обробник `POST /api/lexemes/lookup` спершу шукає повний текст картки в опублікованому уроці для заданої мови. Він читає приклади, списки повторення й абетку потрібної локалізації та повертає `source=Lesson`. Для такої картки збережена відповідь AI не використовується. Якщо картки немає, обробник перевіряє словники й лише потім звертається до перекладача.
+
+AI-перекладач передає [JSON Schema до Ollama](https://docs.ollama.com/capabilities/structured-outputs) через сумісний з OpenAI endpoint. Для іншого сервера потрібна підтримка `response_format.type=json_schema`. Мова перекладу керує полем `translation`, а `instructionLocale` визначає мову пояснень. Валідація структури не гарантує точності перекладу.
+
+Якщо провайдер повертає некоректну або обрізану відповідь, API повертає HTTP 502. Для недоступного провайдера передбачено HTTP 503, для вичерпаного часу очікування HTTP 504. Для діагностики зіставте `traceId` і `code` з журналом виконань AI.
+
+Щоб перевірити генерацію, запис у тимчасову SQL-базу та повторне читання, запустіть `LiveProvider_PersistsAndReusesTranslation` з `LANGLAB_LIVE_TRANSLATION_PROVIDER=AI`, `Ai__Provider=OpenAiCompatible`, `Ai__OpenAiCompatible__Endpoint=http://localhost:11434/v1` і `Ai__OpenAiCompatible__Model=langlab-chat`. Для запуску з хоста потрібні Docker, завантажена модель та достатній `Ai__MinTimeoutSeconds` (локально 120).
 
 ### Реіндексація бази знань (RAG)
 ```powershell

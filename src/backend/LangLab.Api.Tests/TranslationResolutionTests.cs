@@ -3,6 +3,8 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Translation;
 using LangLab.Identity.Contracts;
 using LangLab.Ai.Domain.Entities;
@@ -16,11 +18,13 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Testcontainers.MsSql;
 using Xunit;
 
 namespace LangLab.Api.Tests;
 
+[Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed class TranslationResolutionTests : IAsyncLifetime
 {
     private readonly MsSqlContainer sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
@@ -147,6 +151,30 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task ConcurrentDistinctMisses_CannotBothSpendAzureBudget()
+    {
+        cloud.GoogleAvailable = true;
+        await using var a = CreateApp();
+        await using var b = CreateApp();
+        using var first = await LoginAsync(a, "admin");
+        using var second = await LoginAsync(b, "admin");
+        using var scope = a.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var azure = await db.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Azure");
+        azure.MonthlyCharacterLimit = 3;
+        await db.SaveChangesAsync();
+
+        var results = await Task.WhenAll(
+            TranslateAsync(first, new TranslateTextRequest("en", "es", "one", "A1")),
+            TranslateAsync(second, new TranslateTextRequest("en", "es", "two", "A1")));
+        Assert.Single(results, x => x.Provider == "Azure");
+        Assert.Single(results, x => x.Provider == "Google");
+        Assert.Equal(3, (await db.Set<TranslationAttempt>().SingleAsync(x => x.Provider == "Azure")).Characters);
+        Assert.Equal(2, cloud.Calls);
+        Assert.False(await db.Set<LangLab.BuildingBlocks.Infrastructure.Persistence.PendingGeneration>().AnyAsync());
+    }
+
+    [Fact]
     public async Task PartialBatch_RetriesOnlyMissingRows_EnforcesCharacterBudgetAndUniqueIndex()
     {
         cloud.EmptyAzureResultFor = "two";
@@ -186,6 +214,7 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
     }
 
     [LiveProviderFact]
+    [Trait(TestCategories.LiveProvider, TestCategories.Required)]
     public async Task LiveProvider_PersistsAndReusesTranslation()
     {
         var name = Environment.GetEnvironmentVariable("LANGLAB_LIVE_TRANSLATION_PROVIDER")!;
@@ -200,7 +229,14 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
         var first = await TranslateAsync(admin, request);
         Assert.False(first.FromIdempotentCache);
         var row = await db.TranslationEntries.AsNoTracking().SingleAsync();
-        Assert.Equal(name == "AI" ? "AzureOpenAI" : name, row.Provider);
+        var expectedProvider = name;
+        if (name == TranslationProviderNames.Ai)
+        {
+            Assert.True(scope.ServiceProvider.GetRequiredService<AiProviderRegistration>().ChatConfigured);
+            expectedProvider = scope.ServiceProvider.GetRequiredService<IOptions<AiGatewayOptions>>().Value.Provider;
+        }
+        Assert.Equal(expectedProvider, row.Provider);
+        Assert.False(string.IsNullOrWhiteSpace(first.Translation));
         var second = await TranslateAsync(admin, request);
         Assert.True(second.FromIdempotentCache);
         Assert.Equal(first.EntryId, second.EntryId);

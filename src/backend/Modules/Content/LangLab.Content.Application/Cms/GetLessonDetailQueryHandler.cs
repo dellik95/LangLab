@@ -4,7 +4,7 @@ using static LangLab.Content.Application.Cms.LessonRevisionMapping;
 
 namespace LangLab.Content.Application.Cms;
 
-public sealed class GetLessonDetailQueryHandler(ICmsRepository repository)
+public sealed class GetLessonDetailQueryHandler(ILessonEditor repository)
 {
     public async Task<Outcome<LessonCmsDetailDto>> HandleAsync(
         Guid lessonId,

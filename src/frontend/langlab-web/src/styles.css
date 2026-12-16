@@ -3,6 +3,7 @@
 :root {
   /* Sunny Mediterranean / Andalusian Light Palette (WCAG AA Verified) */
   --color-primary: #c84b24;
+  --color-primary-solid: var(--color-primary);
   --color-primary-start: #d95b2b;
   --color-primary-end: #b9382c;
   --color-primary-hover: #a63918;
@@ -56,6 +57,7 @@
 [data-theme='dark'] {
   /* Warm Seville Night Dark Palette (WCAG AA Verified) */
   --color-primary: #d95a2e;
+  --color-primary-solid: var(--color-primary-hover);
   --color-primary-start: #e46b3c;
   --color-primary-end: #c4432a;
   --color-primary-hover: #c04a21;

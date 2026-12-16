@@ -21,5 +21,5 @@ public interface IEntitlementChecker
 {
     Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(Guid userId, CancellationToken cancellationToken = default);
     Task<EntitlementCheckResult> CheckAsync(Guid userId, string entitlementKey, CancellationToken cancellationToken = default);
-    void InvalidateCache(Guid userId);
+    Task InvalidateCacheAsync(Guid userId);
 }

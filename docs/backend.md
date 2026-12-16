@@ -111,27 +111,30 @@ sequenceDiagram
     participant Client as Angular SPA
     participant Api as AiEndpoints / AiTutorHub
     participant Runner as AgentRunner
-    participant Repo as EfAiRepository (256-stripe lock)
-    participant LLM as AzureAgentFrameworkProvider / MockLlmProvider
+    participant Repo as EfAiRepository
+    participant LLM as AgentFrameworkChatProvider / MockLlmProvider
 
-    Client->>Api: Запит + X-Idempotency-Key
-    Api->>Runner: ExecuteAsync(request, traceId)
-    Runner->>Runner: 1. Input Moderation & Prompt Injection Guard
-    Runner->>Repo: 2. TryReserveBudgetAsync (ідемпотентність + квота токенів/витрат)
-    alt Повторний requestId (Committed)
-        Repo-->>Runner: IdempotentReplay (cached ResultJson)
-        Runner-->>Client: Миттєва відповідь без виклику LLM
-    else Бюджет зарезервовано
-        Runner->>Runner: 3. Завантаження активної версії AgentVersion + рендер промпта
-        Runner->>LLM: 4. CompleteStructuredAsync (JSON schema)
-        LLM-->>Runner: Відповідь + фактичні Input/Output токени
-        Runner->>Runner: 5. Output Safety & System-Prompt Leak Check
-        Runner->>Repo: 6. CommitReservationAsync + AiExecutionLog
-        Runner-->>Client: Результат + оновлена квота
+    Client->>Api: Запит та його ідентифікатор
+    Api->>Runner: RunStructuredAsync
+    Runner->>Runner: Версія агента, шаблон, вхідна модерація
+    Runner->>Repo: TryReserveBudgetAsync
+    alt Той самий запит уже завершено
+        Repo-->>Runner: Збережений результат
+        Runner-->>Client: Відповідь із квитанції
+    else Та сама спроба ще виконується
+        Runner-->>Client: 409 ai.request_in_progress
+    else Створено резерв
+        Runner->>LLM: CompleteStructuredAsync
+        LLM-->>Runner: Відповідь та фактичне споживання
+        Runner->>Runner: Перевірка безпеки та схеми
+        Runner->>Repo: CommitReservationAsync
+        Runner-->>Client: Перевірений результат
     end
 ```
 
-> **Concurrency без витоків пам’яті:** `EfAiRepository` використовує фіксований 256-елементний пул `SemaphoreSlim` (хеш за `userId:agentKey:periodKey`) замість нескінченного словника, і робить `ReloadAsync` при конфліктах оновлення.
+Квота й резерв змінюються разом з оптимістичною перевіркою версії. Збій журналу після успішного commit не скасовує списання. У Tutor та Roleplay паралельний повтор залишає першу спробу активною. При відповіді провайдера `429 ai.provider_rate_limited` резерв звільняється. Повтор того самого повідомлення створить нову спробу. Після завершення Roleplay клієнт може отримати попередню відповідь за тим самим ID і текстом.
+
+Аудит перекладів використовує Outbox модуля Ai. Перед розгортанням API застосуйте `LinkTurnsAndTrackVectorDelivery`, потім `ScheduleTranslationAudit`. Воркери звіряють час наступної спроби в SQL. Identity розпізнає повтор за ID події.
 
 ---
 
@@ -168,3 +171,7 @@ flowchart LR
 ### CLI-інструменти (`src/backend/tools/`)
 - **`LangLab.Migrator`** — застосовує міграції всіх 4 `DbContext` і запускає ідемпотентні сідери (ролі, мови, плани, AI-агенти, bootstrap admin).
 - **`LangLab.ContentImporter`** — імпортує та збагачує курси/модулі/уроки/вправи/лексеми з `SeedData/spanish/` (підтримує `--dry-run`, `--publish`, `--level`, `--connection` і токен Azure Entra ID через `LANGLAB_SQL_ACCESS_TOKEN`).
+
+  Режим `--dry-run` показує ті самі рішення для каталогу, що й запис на незміненій базі. Курси, модулі, уроки й локалізації фіксуються однією транзакцією. Збагачення вправами й лексемами запускається після її завершення. Після переривання повторіть команду з тим самим пакетом.
+
+  Відсутність уроку або модуля у файлі не архівує його. Для архівування вкажіть `archiveSourceKeys` у відповідному елементі `courses.json`. Для модуля додайте також ключі всіх його активних уроків. Перевірте список у попередньому перегляді. Фільтр окремого рівня вимикає архівування. Для окремого пакета локальні ресурси мають бути в `public` поряд із маніфестом. У репозиторії також перевіряється `src/frontend/langlab-web/public`.

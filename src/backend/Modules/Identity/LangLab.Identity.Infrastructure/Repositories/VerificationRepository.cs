@@ -9,23 +9,10 @@ namespace LangLab.Identity.Infrastructure.Repositories;
 
 public sealed class VerificationRepository(IdentityDbContext dbContext) : IVerificationRepository
 {
-    public async Task<(SecurityToken Token, User User)?> FindVerificationTokenWithUserAsync(
+    public Task<(SecurityToken Token, User User)?> FindVerificationTokenWithUserAsync(
         string tokenHash,
-        CancellationToken cancellationToken = default)
-    {
-        var token = await dbContext.SecurityTokens
-            .SingleOrDefaultAsync(t => t.TokenHash == tokenHash, cancellationToken);
-
-        if (token is null)
-        {
-            return null;
-        }
-
-        var user = await dbContext.Users
-            .SingleOrDefaultAsync(u => u.Id == token.UserId, cancellationToken);
-
-        return user is null ? null : (token, user);
-    }
+        CancellationToken cancellationToken = default) =>
+        SecurityTokenLookup.FindAsync(dbContext, tokenHash, cancellationToken);
 
     public Task<User?> FindPendingUserByNormalizedEmailAsync(
         string normalizedEmail,

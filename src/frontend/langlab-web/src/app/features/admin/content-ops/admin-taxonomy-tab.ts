@@ -1,10 +1,8 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  M4Wave10ApiService,
-  TranslationFieldPairDto,
-} from '../../../core/m4/m4-wave10-api.service';
+import { TaxonomyApiService } from '../../../core/content/taxonomy-api.service';
+import { ContentTranslationsApiService, TranslationFieldPairDto } from '../../../core/content/content-translations-api.service';
 import {
   UiAlert,
   UiBadge,
@@ -198,7 +196,8 @@ import {
   `,
 })
 export class AdminTaxonomyTabComponent {
-  private readonly api = inject(M4Wave10ApiService);
+  private readonly taxonomyApi = inject(TaxonomyApiService);
+  private readonly contentTranslationsApi = inject(ContentTranslationsApiService);
 
   protected readonly newCategoryName = signal('');
   protected readonly newTagName = signal('');
@@ -213,12 +212,12 @@ export class AdminTaxonomyTabComponent {
     { value: 'uk', label: 'Українська (uk)' },
   ];
 
-  protected readonly categoriesRes = resource({ loader: () => firstValueFrom(this.api.listCategories()) });
-  protected readonly tagsRes = resource({ loader: () => firstValueFrom(this.api.listTags()) });
-  protected readonly coursesRes = resource({ loader: () => firstValueFrom(this.api.listTaxonomyCourses()) });
+  protected readonly categoriesRes = resource({ loader: () => firstValueFrom(this.taxonomyApi.listCategories()) });
+  protected readonly tagsRes = resource({ loader: () => firstValueFrom(this.taxonomyApi.listTags()) });
+  protected readonly coursesRes = resource({ loader: () => firstValueFrom(this.taxonomyApi.listTaxonomyCourses()) });
   protected readonly translationsRes = resource({
     params: () => this.targetLocale(),
-    loader: ({ params }) => firstValueFrom(this.api.getTranslations(params)),
+    loader: ({ params }) => firstValueFrom(this.contentTranslationsApi.getTranslations(params)),
   });
 
   protected readonly categories = computed(() => this.categoriesRes.value() ?? []);
@@ -254,7 +253,7 @@ export class AdminTaxonomyTabComponent {
     if (!this.newCategoryName().trim()) return;
     this.busy.set(true);
     try {
-      await firstValueFrom(this.api.createCategory({ name: this.newCategoryName().trim() }));
+      await firstValueFrom(this.taxonomyApi.createCategory({ name: this.newCategoryName().trim() }));
       this.newCategoryName.set('');
       this.categoriesRes.reload();
       this.feedbackTone.set('success');
@@ -265,7 +264,7 @@ export class AdminTaxonomyTabComponent {
   }
 
   protected async deleteCategory(id: string): Promise<void> {
-    await firstValueFrom(this.api.deleteCategory(id));
+    await firstValueFrom(this.taxonomyApi.deleteCategory(id));
     this.categoriesRes.reload();
     this.coursesRes.reload();
   }
@@ -274,7 +273,7 @@ export class AdminTaxonomyTabComponent {
     if (!this.newTagName().trim()) return;
     this.busy.set(true);
     try {
-      await firstValueFrom(this.api.createTag({ name: this.newTagName().trim() }));
+      await firstValueFrom(this.taxonomyApi.createTag({ name: this.newTagName().trim() }));
       this.newTagName.set('');
       this.tagsRes.reload();
       this.feedbackTone.set('success');
@@ -285,13 +284,13 @@ export class AdminTaxonomyTabComponent {
   }
 
   protected async deleteTag(id: string): Promise<void> {
-    await firstValueFrom(this.api.deleteTag(id));
+    await firstValueFrom(this.taxonomyApi.deleteTag(id));
     this.tagsRes.reload();
     this.coursesRes.reload();
   }
 
   protected async setCourseCategory(courseId: string, catId: string): Promise<void> {
-    await firstValueFrom(this.api.assignCourseCategory(courseId, catId || null));
+    await firstValueFrom(this.taxonomyApi.assignCourseCategory(courseId, catId || null));
     this.coursesRes.reload();
     this.categoriesRes.reload();
     this.feedbackTone.set('success');
@@ -300,13 +299,13 @@ export class AdminTaxonomyTabComponent {
 
   protected async attachTagToCourse(courseId: string, tagId: string): Promise<void> {
     if (!tagId) return;
-    await firstValueFrom(this.api.assignTag('Course', courseId, tagId));
+    await firstValueFrom(this.taxonomyApi.assignTag('Course', courseId, tagId));
     this.coursesRes.reload();
     this.tagsRes.reload();
   }
 
   protected async removeTagFromCourse(courseId: string, tagId: string): Promise<void> {
-    await firstValueFrom(this.api.removeTagAssignment('Course', courseId, tagId));
+    await firstValueFrom(this.taxonomyApi.removeTagAssignment('Course', courseId, tagId));
     this.coursesRes.reload();
     this.tagsRes.reload();
   }
@@ -314,7 +313,7 @@ export class AdminTaxonomyTabComponent {
   protected async saveTranslation(row: TranslationFieldPairDto): Promise<void> {
     const val = this.draftValue(row);
     await firstValueFrom(
-      this.api.upsertTranslation({
+      this.contentTranslationsApi.upsertTranslation({
         entityType: row.entityType,
         entityId: row.entityId,
         field: row.field,

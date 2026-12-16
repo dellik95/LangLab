@@ -1,7 +1,5 @@
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace LangLab.BuildingBlocks.Domain.Helpers;
 
@@ -32,23 +30,14 @@ public static class LanguageNormalization
 
 public static class HashingHelpers
 {
+    private const int GuidByteCount = 16;
+
+    public static Guid StableId(string key) =>
+        new(SHA256.HashData(Encoding.UTF8.GetBytes(key)).AsSpan(0, GuidByteCount));
+
     public static string Sha256Hex(string input)
     {
         var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(input));
         return Convert.ToHexString(bytes).ToLowerInvariant();
     }
-}
-
-public static class LangLabJsonOptions
-{
-    public static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web)
-    {
-        PropertyNameCaseInsensitive = true
-    };
-
-    public static readonly JsonSerializerOptions WebWithStringEnums = new(JsonSerializerDefaults.Web)
-    {
-        PropertyNameCaseInsensitive = true,
-        Converters = { new JsonStringEnumConverter() }
-    };
 }

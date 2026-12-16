@@ -22,7 +22,14 @@
       </div>
     </div>
   </ll-card>
-} @else if (loading() && !dueQueue()) {
+} @else if (pendingCompletion() && !ratingBusy()) {
+  <ll-state-box
+    kind="error"
+    [title]="'common.errorGeneric' | t"
+    [actionLabel]="'common.retry' | t"
+    (action)="finishSession()"
+  />
+} @else if (pendingCompletion() || (loading() && !dueQueue())) {
   <ll-state-box kind="loading" [title]="'common.loading' | t" />
 } @else if (!currentCard()) {
   <ll-state-box

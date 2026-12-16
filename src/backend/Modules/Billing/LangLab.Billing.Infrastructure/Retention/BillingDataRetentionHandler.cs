@@ -1,4 +1,5 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +8,10 @@ namespace LangLab.Billing.Infrastructure.Retention;
 
 public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : IDataRetentionHandler
 {
+    private const int MinBatchSize = 50;
+    private const int MaxBatchSize = 2000;
+    private const int ProcessedWebhookRetentionDays = 180;
+
     public string ModuleName => "Billing";
 
     public async Task<DataPurgeResult> PurgeExpiredDataAsync(
@@ -15,20 +20,27 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
         CancellationToken cancellationToken = default)
     {
         // Retain tax invoices for 10 years per EU VAT law; purge old webhook event logs > 180 days
-        var webhookCutoff = nowUtc.AddDays(-180);
+        var webhookCutoff = nowUtc.AddDays(-ProcessedWebhookRetentionDays);
+        var batchSize = Math.Clamp(policy.BatchSize, MinBatchSize, MaxBatchSize);
         var oldEvents = await dbContext.WebhookEvents
-            .Where(w => w.ProcessedAtUtc < webhookCutoff)
+            .Where(w => w.Status == BillingWebhookEvent.Processed && w.ProcessedAtUtc < webhookCutoff)
             .OrderBy(w => w.ProcessedAtUtc)
-            .Take(Math.Clamp(policy.BatchSize, 50, 2000))
+            .Take(batchSize)
             .ToListAsync(cancellationToken);
 
-        if (oldEvents.Count > 0)
+        var expiredIntents = await dbContext.CheckoutIntents
+            .Where(x => x.RetryUntilUtc <= nowUtc && (x.CheckoutUrl != null || x.MaskedIp != null))
+            .OrderBy(x => x.RetryUntilUtc)
+            .Take(batchSize).ToListAsync(cancellationToken);
+        foreach (var intent in expiredIntents) intent.ForgetTransientData();
+
+        if (oldEvents.Count > 0 || expiredIntents.Count > 0)
         {
             dbContext.WebhookEvents.RemoveRange(oldEvents);
             await dbContext.SaveChangesAsync(cancellationToken);
         }
 
-        return new DataPurgeResult(ModuleName, oldEvents.Count, 0);
+        return new DataPurgeResult(ModuleName, oldEvents.Count, expiredIntents.Count);
     }
 
     public async Task<UserDataExportSection> ExportUserDataAsync(Guid userId, CancellationToken cancellationToken = default)
@@ -66,12 +78,21 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
             anonymized++;
         }
 
+        var intents = await dbContext.CheckoutIntents
+            .Where(x => x.UserId == userId && (x.CheckoutUrl != null || x.MaskedIp != null))
+            .ToListAsync(cancellationToken);
+        foreach (var intent in intents)
+        {
+            intent.ForgetTransientData();
+            anonymized++;
+        }
+
         var activeSubs = await dbContext.Subscriptions
             .Where(s => s.UserId == userId)
             .ToListAsync(cancellationToken);
         foreach (var sub in activeSubs)
         {
-            sub.CancelImmediately(nowUtc);
+            sub.RequestCancellationForDeletion(requestId, nowUtc);
         }
 
         // Preserve EU tax invoices for 10-year statutory retention while scrubbing personal data (#120)
@@ -84,8 +105,9 @@ public sealed class BillingDataRetentionHandler(BillingDbContext dbContext) : ID
             anonymized++;
         }
 
-        dbContext.Add(new DeletionReceipt(requestId, 0, anonymized));
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return new UserDeletionResult(ModuleName, 0, anonymized);
+        var updated = new DeletionReceipt(requestId, 0, anonymized);
+        dbContext.Add(updated);
+        var saved = await dbContext.SaveDeletionAsync(updated, cancellationToken);
+        return new UserDeletionResult(ModuleName, saved.RecordsDeleted, saved.RecordsAnonymized);
     }
 }

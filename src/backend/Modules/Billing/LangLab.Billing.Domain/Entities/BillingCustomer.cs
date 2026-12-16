@@ -1,3 +1,4 @@
+using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Primitives;
 
@@ -6,7 +7,7 @@ namespace LangLab.Billing.Domain.Entities;
 public sealed class BillingCustomer : Entity<Guid>
 {
     public Guid UserId { get; private set; }
-    public string Provider { get; private set; } = "dev";
+    public string Provider { get; private set; } = string.Empty;
     public string ExternalCustomerId { get; private set; } = string.Empty;
     public string CountryCode { get; private set; } = "UA";
     public string? VatNumber { get; private set; }
@@ -16,7 +17,24 @@ public sealed class BillingCustomer : Entity<Guid>
     public DateTimeOffset CreatedAtUtc { get; private set; }
     public DateTimeOffset UpdatedAtUtc { get; private set; }
 
+    private const string StripeCustomerPrefix = "cus_";
+    private const int LegacyPlaceholderLength = 20;
+
     private BillingCustomer() { }
+
+    public static string PendingReference(Guid userId) => $"pending_{userId:N}";
+
+    public string? LinkedCustomerId(string provider)
+    {
+        if (Provider != BillingProviders.Stripe || !Provider.Equals(provider, StringComparison.OrdinalIgnoreCase)
+            || !ExternalCustomerId.StartsWith(StripeCustomerPrefix, StringComparison.Ordinal)
+            || ExternalCustomerId.Length == StripeCustomerPrefix.Length)
+            return null;
+
+        // Older pending accounts used a truncated user ID that looked like a Stripe customer.
+        var legacyReference = $"{StripeCustomerPrefix}{UserId:N}"[..LegacyPlaceholderLength];
+        return ExternalCustomerId == legacyReference ? null : ExternalCustomerId;
+    }
 
     public static BillingCustomer Create(
         Guid userId,

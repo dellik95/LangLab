@@ -41,7 +41,7 @@ public sealed class UpdateUiLocaleCommandHandler(
             await repository.SaveChangesAsync(cancellationToken);
         }
 
-        sessionProfileReader?.InvalidateCache(userId);
+        if (sessionProfileReader is not null) await sessionProfileReader.InvalidateCacheAsync(userId);
         return new UpdateUiLocaleResponse(profile.UiLocale, profile.Version);
     }
 }

@@ -5,16 +5,14 @@ using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.Constants;
 using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Reminders;
+using LangLab.Identity.Domain.Entities;
+using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
-using MailKit;
-using MailKit.Net.Smtp;
-using MailKit.Security;
+using LangLab.Identity.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using MimeKit;
 
 namespace LangLab.Identity.Infrastructure.Email;
 
@@ -30,63 +28,148 @@ public sealed class IdentityOutboxProcessor(
 
     public async Task<int> ProcessPendingBatchAsync(CancellationToken cancellationToken = default)
     {
+        var now = clock.UtcNow;
         var pending = await dbContext.OutboxMessages
-            .Where(m => m.ProcessedAtUtc == null && m.RetryCount < IdentityApplicationConstants.MaxOutboxRetries)
-            .OrderBy(m => m.OccurredAtUtc)
+            .Where(m => m.ProcessedAtUtc == null &&
+                (EF.Property<DateTimeOffset?>(m, EmailDeliveryPolicy.LeaseExpiryColumn) == null ||
+                 EF.Property<DateTimeOffset?>(m, EmailDeliveryPolicy.LeaseExpiryColumn) <= now) &&
+                (m.RetryCount < IdentityApplicationConstants.MaxOutboxRetries ||
+                 dbContext.SystemJobRuns.Any(j => j.Id == m.Id && (j.Status == nameof(SystemJobStatus.Queued) || j.Status == nameof(SystemJobStatus.Running)))))
+            .OrderBy(m => m.OccurredAtUtc).ThenBy(m => m.Id)
             .Take(IdentityApplicationConstants.MaxOutboxBatchSize)
             .ToListAsync(cancellationToken);
 
-        var processedCount = 0;
-
+        if (pending.Count == 0) return 0;
+        var ids = pending.Select(m => m.Id).ToArray();
+        var processed = await dbContext.ProcessedMessages.AsNoTracking()
+            .Where(p => ids.Contains(p.MessageId) && p.HandlerName == EmailHandlerName)
+            .Select(p => p.MessageId).ToHashSetAsync(cancellationToken);
+        var jobs = await dbContext.SystemJobRuns.Where(j => ids.Contains(j.Id))
+            .ToDictionaryAsync(j => j.Id, cancellationToken);
+        logger.LogInformation("Email batch size {Count}, oldest pending age {AgeSeconds}s",
+            pending.Count, (now - pending[0].OccurredAtUtc).TotalSeconds);
+        var count = 0;
         foreach (var message in pending)
         {
-            var alreadyHandled = await dbContext.ProcessedMessages.AsNoTracking()
-                .AnyAsync(p => p.MessageId == message.Id && p.HandlerName == EmailHandlerName, cancellationToken);
+            if (await ProcessAsync(message, jobs.GetValueOrDefault(message.Id), processed.Contains(message.Id), cancellationToken)) count++;
+        }
 
-            if (alreadyHandled)
-            {
-                message.ProcessedAtUtc = clock.UtcNow;
-                await dbContext.SaveChangesAsync(cancellationToken);
-                continue;
-            }
+        return count;
+    }
 
+    private async Task<bool> ProcessAsync(OutboxMessage message, SystemJobRun? job, bool handled, CancellationToken ct)
+    {
+        var entry = dbContext.Entry(message);
+        var lease = entry.Property<Guid?>(EmailDeliveryPolicy.LeaseIdColumn);
+        var expiry = entry.Property<DateTimeOffset?>(EmailDeliveryPolicy.LeaseExpiryColumn);
+        var dispatch = entry.Property<bool?>(EmailDeliveryPolicy.DispatchStartedColumn);
+        var uncertain = dispatch.CurrentValue == true && job?.Status != nameof(SystemJobStatus.Queued);
+        lease.CurrentValue = Guid.NewGuid();
+        expiry.CurrentValue = clock.UtcNow + EmailDeliveryPolicy.LeaseDuration;
+        dispatch.CurrentValue = uncertain;
+        job?.Start(clock.UtcNow);
+        try
+        {
+            await dbContext.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            entry.State = EntityState.Detached;
+            if (job is not null) dbContext.Entry(job).State = EntityState.Detached;
+            return false;
+        }
+
+        string? failure = null;
+        ReminderDelivery? delivery = null;
+        if (!handled && uncertain)
+        {
+            failure = EmailDeliveryPolicy.Uncertain;
+        }
+        else if (!handled)
+        {
             try
             {
-                var email = BuildEmail(message);
-                if (email is not null)
+                TransactionalEmailMessage? email;
+                if (message.Type == OutboxMessageTypes.StudyReminder)
                 {
-                    await emailSender.SendAsync(email, cancellationToken);
+                    (email, delivery) = await PrepareReminderAsync(message, ct);
+                }
+                else
+                {
+                    email = BuildEmail(message);
                 }
 
-                var now = clock.UtcNow;
-                message.ProcessedAtUtc = now;
-                message.Error = null;
-                dbContext.ProcessedMessages.Add(new ProcessedMessage
+                if (email is not null)
                 {
-                    MessageId = message.Id,
-                    HandlerName = EmailHandlerName,
-                    ProcessedAtUtc = now
-                });
-
-                await dbContext.SaveChangesAsync(cancellationToken);
-                processedCount++;
+                    dispatch.CurrentValue = true;
+                    await dbContext.SaveChangesAsync(ct);
+                    using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    timeout.CancelAfter(EmailDeliveryPolicy.SendTimeout);
+                    await emailSender.SendAsync(email with { MessageId = $"{message.Id:N}@{EmailDeliveryPolicy.MessageIdDomain}" }, timeout.Token);
+                }
+            }
+            catch (DbUpdateException)
+            {
+                throw;
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
             }
             catch (Exception ex)
             {
-                message.RetryCount++;
-                message.Error = ex.GetType().Name;
-                await dbContext.SaveChangesAsync(cancellationToken);
-
-                logger.LogWarning(
-                    "Outbox message {MessageId} of type {MessageType} failed attempt {RetryCount}: {ErrorType}",
-                    message.Id,
-                    message.Type,
-                    message.RetryCount,
-                    ex.GetType().Name);
+                failure = ex is IOException or OperationCanceledException or TimeoutException
+                    ? EmailDeliveryPolicy.Uncertain : ex.GetType().Name;
             }
         }
 
-        return processedCount;
+        var now = clock.UtcNow;
+        if (failure is null)
+        {
+            message.ProcessedAtUtc = now;
+            message.Error = null;
+            if (delivery is not null) dbContext.ReminderDeliveries.Add(delivery);
+            if (!handled)
+                dbContext.ProcessedMessages.Add(new ProcessedMessage
+                    { MessageId = message.Id, HandlerName = EmailHandlerName, ProcessedAtUtc = now });
+        }
+        else
+        {
+            message.RetryCount++;
+            message.Error = failure;
+            if (failure == EmailDeliveryPolicy.Uncertain) message.RetryCount = IdentityApplicationConstants.MaxOutboxRetries;
+            if (message.RetryCount >= IdentityApplicationConstants.MaxOutboxRetries && job is null)
+            {
+                job = SystemJobRun.Create(SystemJobRun.EmailDelivery, SystemJobRun.EmailBusinessKey(message.Id), SystemJobRun.NotificationQueue,
+                    nameof(SystemJobStatus.Failed), message.RetryCount, failure, message.Id.ToString("N"), message.OccurredAtUtc, now, message.Id);
+                dbContext.SystemJobRuns.Add(job);
+            }
+            logger.LogWarning("Outbox {MessageId} delivery failed with {Error}", message.Id, failure);
+        }
+
+        job?.Finish(now, failure);
+        lease.CurrentValue = null;
+        expiry.CurrentValue = null;
+        dispatch.CurrentValue = null;
+        // Never reinterpret a lost acknowledgement as a pre-send failure.
+        await dbContext.SaveChangesAsync(CancellationToken.None);
+        return failure is null && !handled;
+    }
+
+    private async Task<(TransactionalEmailMessage?, ReminderDelivery?)> PrepareReminderAsync(
+        OutboxMessage message, CancellationToken ct)
+    {
+        var payload = JsonSerializer.Deserialize<StudyReminder>(message.PayloadJson)
+            ?? throw new JsonException("Missing reminder.");
+        var pref = await dbContext.ReminderPreferences.AsNoTracking()
+            .SingleOrDefaultAsync(p => p.UserId == payload.UserId && p.EmailEnabled, ct);
+        if (pref is null || message.OccurredAtUtc < clock.UtcNow - EmailDeliveryPolicy.ReminderLifetime) return (null, null);
+        var recipient = await new RemindersRepository(dbContext).FindUserRecipientAsync(payload.UserId, ct);
+        if (recipient is not { } target) return (null, null);
+        var url = publicAppOptions.Value.BaseUrl;
+        var email = RemindersRules.BuildStudyReminderEmail(target.Email, target.DisplayName, target.UiLocale,
+            url, RemindersRules.BuildUnsubscribeUrl(url, pref.UnsubscribeToken));
+        return (email, ReminderDelivery.ForStudyEmail(payload.UserId, payload.ScheduledDate, clock.UtcNow));
     }
 
     private TransactionalEmailMessage? BuildEmail(OutboxMessage message)

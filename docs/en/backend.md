@@ -99,25 +99,30 @@ sequenceDiagram
     participant Client as Angular SPA
     participant Api as AiEndpoints / AiTutorHub
     participant Runner as AgentRunner
-    participant Repo as EfAiRepository (256-stripe lock)
-    participant LLM as AzureAgentFrameworkProvider / MockLlmProvider
+    participant Repo as EfAiRepository
+    participant LLM as AgentFrameworkChatProvider / MockLlmProvider
 
-    Client->>Api: Request + X-Idempotency-Key
-    Api->>Runner: ExecuteAsync(request, traceId)
-    Runner->>Runner: 1. Input Moderation & Prompt Injection Guard
-    Runner->>Repo: 2. TryReserveBudgetAsync (idempotency + token/spend quota)
-    alt Idempotent replay (Committed)
-        Repo-->>Runner: IdempotentReplay (cached ResultJson)
-        Runner-->>Client: Cached response with 0 LLM calls
+    Client->>Api: Request and request ID
+    Api->>Runner: RunStructuredAsync
+    Runner->>Runner: Resolve agent version, render prompt and moderate input
+    Runner->>Repo: TryReserveBudgetAsync
+    alt Same request already committed
+        Repo-->>Runner: Stored result
+        Runner-->>Client: Replay receipt
+    else Same attempt still running
+        Runner-->>Client: 409 ai.request_in_progress
     else Budget reserved
-        Runner->>Runner: 3. Load active AgentVersion + render prompt
-        Runner->>LLM: 4. CompleteStructuredAsync (JSON schema)
-        LLM-->>Runner: Response + actual token usage
-        Runner->>Runner: 5. Output Safety & System-Prompt Leak Check
-        Runner->>Repo: 6. CommitReservationAsync + AiExecutionLog
-        Runner-->>Client: Result + updated quota
+        Runner->>LLM: CompleteStructuredAsync
+        LLM-->>Runner: Response and actual usage
+        Runner->>Runner: Validate safety and schema
+        Runner->>Repo: CommitReservationAsync
+        Runner-->>Client: Validated result
     end
 ```
+
+The quota and reservation change together using optimistic concurrency. A logging failure after commit leaves the charge intact. In Tutor and Roleplay, a concurrent duplicate leaves the first attempt active. A provider response of `429 ai.provider_rate_limited` releases the reservation. Retrying the same message starts a new attempt. A completed Roleplay session can replay the reply for the original message ID and text.
+
+Translation audits use the Ai outbox. Apply `LinkTurnsAndTrackVectorDelivery` followed by `ScheduleTranslationAudit` before deploying the API. Workers read the next attempt time from SQL. Identity deduplicates deliveries by event ID.
 
 ---
 
@@ -150,3 +155,7 @@ flowchart LR
 - **`DataRetentionHostedService`** — purges expired tokens, sessions, and export archives according to GDPR retention schedules.
 - **`ReminderDispatchHostedService`** — evaluates user study reminder schedules every 15 minutes with timezone & midnight-wraparound handling and per-user fault isolation.
 - **`LangLab.Migrator` & `LangLab.ContentImporter`** — idempotent database migration/seeding and JSON curriculum ingestion (supporting Entra ID tokens via `LANGLAB_SQL_ACCESS_TOKEN`).
+
+  With an unchanged database, `--dry-run` reports the same catalog decisions as the write operation. One transaction covers courses, modules, lessons and localized metadata. Exercise and vocabulary enrichment runs after commit. If interrupted, rerun with the same package.
+
+  Omitting a module or lesson keeps it intact. To archive entries, list their keys in `archiveSourceKeys` on the corresponding course in `courses.json`. When retiring a module, include all its active lesson keys. Review the preview first. A single-level filter disables archiving. Standalone packages must include local assets under `public` next to the manifest. A repository checkout also supports `src/frontend/langlab-web/public`.

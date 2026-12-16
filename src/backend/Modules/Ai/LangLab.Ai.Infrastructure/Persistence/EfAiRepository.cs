@@ -1,22 +1,16 @@
 using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Ai.Infrastructure.Persistence;
 
 public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
 {
-    // Bounded striped semaphore pool prevents unbounded memory growth while serializing per-(user, agent, bucket) quota mutations.
-    private static readonly SemaphoreSlim[] QuotaLockPool = Enumerable.Range(0, 256)
-        .Select(static _ => new SemaphoreSlim(1, 1))
-        .ToArray();
-
-    private static SemaphoreSlim AcquireLockStripe(string lockKey)
-    {
-        var hash = StringComparer.Ordinal.GetHashCode(lockKey);
-        return QuotaLockPool[(hash & int.MaxValue) % QuotaLockPool.Length];
-    }
+    private const int MaxAttempts = 6;
 
     public async Task<AgentVersion?> GetActiveAgentVersionAsync(
         string agentKey,
@@ -57,7 +51,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
             await dbContext.SaveChangesAsync(cancellationToken);
             return created;
         }
-        catch (DbUpdateException)
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
         {
             dbContext.Entry(created).State = EntityState.Detached;
             return await dbContext.AiQuotas
@@ -70,6 +64,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
     public async Task<BudgetReservationResult> TryReserveBudgetAsync(
         Guid userId,
         string requestId,
+        string requestHash,
         string agentKey,
         string periodKey,
         int estimatedTokens,
@@ -81,194 +76,144 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
         CancellationToken cancellationToken = default)
     {
         var normalizedKey = agentKey.Trim().ToLowerInvariant();
-        var lockKey = $"{userId:N}:{normalizedKey}:{periodKey}";
-        var gate = AcquireLockStripe(lockKey);
+        requestId = requestId.Trim();
+        estimatedCostUsd = decimal.Ceiling(estimatedCostUsd * AiLimits.MicroDollarsPerDollar) / AiLimits.MicroDollarsPerDollar;
+        await ReleaseExpiredAsync(nowUtc, userId, AiLimits.ReservationCleanupBatch, cancellationToken);
 
-        await gate.WaitAsync(cancellationToken);
-        try
+        for (var attempt = 0; attempt < MaxAttempts; attempt++)
         {
-            var existingReservation = await dbContext.UsageReservations
-                .AsNoTracking()
-                .FirstOrDefaultAsync(
-                    r => r.UserId == userId && r.RequestId == requestId,
-                    cancellationToken);
-
-            if (existingReservation is not null)
+            var existing = await dbContext.UsageReservations.AsNoTracking()
+                .SingleOrDefaultAsync(r => r.UserId == userId && r.RequestId == requestId, cancellationToken);
+            if (existing is not null)
             {
-                if (existingReservation.State == ReservationState.Committed)
-                {
-                    return new BudgetReservationResult(
-                        BudgetReservationStatus.IdempotentReplay,
-                        existingReservation,
-                        existingReservation.ResultJson);
-                }
+                if (existing.AgentKey != normalizedKey || existing.RequestHash != requestHash)
+                    return new(BudgetReservationStatus.RequestConflict, null, null);
 
-                if (existingReservation.State == ReservationState.Reserved)
+                return existing.State switch
                 {
-                    return new BudgetReservationResult(
-                        BudgetReservationStatus.InProgressDuplicate,
-                        existingReservation,
-                        null);
-                }
+                    ReservationState.Committed => new(BudgetReservationStatus.IdempotentReplay, existing, existing.ResultJson),
+                    ReservationState.Reserved => new(BudgetReservationStatus.InProgressDuplicate, existing, null),
+                    _ => new(BudgetReservationStatus.TerminalFailure, existing, null)
+                };
             }
 
-            const int maxAttempts = 3;
-            for (var attempt = 0; attempt < maxAttempts; attempt++)
-            {
-                var quota = await GetOrCreateQuotaAsync(
-                    userId,
-                    normalizedKey,
-                    periodKey,
-                    defaultTokenLimit,
-                    defaultSpendCapUsd,
-                    nowUtc,
-                    cancellationToken);
+            var quota = await GetOrCreateQuotaAsync(userId, normalizedKey, periodKey, defaultTokenLimit,
+                defaultSpendCapUsd, nowUtc, cancellationToken);
+            if (quota.IsSpendCapReached(estimatedCostUsd))
+                return new(BudgetReservationStatus.SpendCapExceeded, null, null, RetryAfterSeconds: AiLimits.SpendCapRetrySeconds);
+            if (!quota.CanReserve(estimatedTokens, estimatedCostUsd))
+                return new(BudgetReservationStatus.TokenQuotaExceeded, null, null, RetryAfterSeconds: AiLimits.TokenLimitRetrySeconds);
 
-                if (quota.IsSpendCapReached(estimatedCostUsd))
-                {
-                    return new BudgetReservationResult(
-                        BudgetReservationStatus.SpendCapExceeded,
-                        null,
-                        null,
-                        RetryAfterSeconds: 3600);
-                }
-
-                if (!quota.CanReserve(estimatedTokens, estimatedCostUsd))
-                {
-                    return new BudgetReservationResult(
-                        BudgetReservationStatus.TokenQuotaExceeded,
-                        null,
-                        null,
-                        RetryAfterSeconds: 60);
-                }
-
-                quota.Reserve(estimatedTokens, nowUtc);
-                var reservation = UsageReservation.Create(
-                    userId,
-                    requestId,
-                    normalizedKey,
-                    periodKey,
-                    estimatedTokens,
-                    traceId,
-                    nowUtc);
-
-                dbContext.UsageReservations.Add(reservation);
-
-                try
-                {
-                    await dbContext.SaveChangesAsync(cancellationToken);
-                    return new BudgetReservationResult(BudgetReservationStatus.Reserved, reservation, null);
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    dbContext.Entry(reservation).State = EntityState.Detached;
-                    await dbContext.Entry(quota).ReloadAsync(cancellationToken);
-                }
-                catch (DbUpdateException)
-                {
-                    dbContext.Entry(reservation).State = EntityState.Detached;
-                    await dbContext.Entry(quota).ReloadAsync(cancellationToken);
-                    var replay = await dbContext.UsageReservations
-                        .AsNoTracking()
-                        .FirstOrDefaultAsync(r => r.UserId == userId && r.RequestId == requestId, cancellationToken);
-                    if (replay is not null && replay.State == ReservationState.Committed)
-                    {
-                        return new BudgetReservationResult(BudgetReservationStatus.IdempotentReplay, replay, replay.ResultJson);
-                    }
-                    throw;
-                }
-            }
-
-            return new BudgetReservationResult(BudgetReservationStatus.TokenQuotaExceeded, null, null, RetryAfterSeconds: 60);
+            quota.Reserve(estimatedTokens, estimatedCostUsd, nowUtc);
+            var reservation = UsageReservation.Create(userId, requestId, normalizedKey, periodKey,
+                estimatedTokens, estimatedCostUsd, requestHash, traceId, nowUtc);
+            dbContext.UsageReservations.Add(reservation);
+            if (await TrySaveBudgetAsync(quota, reservation, cancellationToken))
+                return new(BudgetReservationStatus.Reserved, reservation, null);
         }
-        finally
-        {
-            gate.Release();
-        }
+
+        return new(BudgetReservationStatus.ConcurrentUpdate, null, null);
     }
 
-    public async Task CommitReservationAsync(
-        Guid reservationId,
-        int actualTokens,
-        decimal actualCostUsd,
-        string serializedResultJson,
-        DateTimeOffset nowUtc,
-        CancellationToken cancellationToken = default)
-    {
-        var reservation = await dbContext.UsageReservations.FirstOrDefaultAsync(r => r.Id == reservationId, cancellationToken);
-        if (reservation is null)
-        {
-            return;
-        }
+    public Task<UsageReservation?> ReadReservationAsync(Guid id, CancellationToken ct) =>
+        dbContext.UsageReservations.AsNoTracking().SingleOrDefaultAsync(r => r.Id == id, ct);
 
-        var lockKey = $"{reservation.UserId:N}:{reservation.AgentKey}:{reservation.Bucket}";
-        var gate = AcquireLockStripe(lockKey);
-        await gate.WaitAsync(cancellationToken);
-        try
-        {
-            var quota = await dbContext.AiQuotas.FirstOrDefaultAsync(
-                q => q.UserId == reservation.UserId && q.AgentKey == reservation.AgentKey && q.PeriodKey == reservation.Bucket,
-                cancellationToken);
-
-            quota?.Commit(reservation.ReservedTokens, actualTokens, actualCostUsd, nowUtc);
-            reservation.MarkCommitted(serializedResultJson, nowUtc);
-            await dbContext.SaveChangesAsync(cancellationToken);
-        }
-        finally
-        {
-            gate.Release();
-        }
-    }
+    public Task<bool> CommitReservationAsync(
+        Guid reservationId, int actualTokens, decimal actualCostUsd, string serializedResultJson,
+        DateTimeOffset nowUtc, CancellationToken cancellationToken = default) =>
+        FinishAsync(reservationId, ReservationState.Committed, nowUtc, actualTokens, actualCostUsd,
+            serializedResultJson, cancellationToken);
 
     public async Task ReleaseReservationAsync(
-        Guid reservationId,
-        ReservationState terminalState,
-        DateTimeOffset nowUtc,
+        Guid reservationId, ReservationState terminalState, DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
-        var reservation = await dbContext.UsageReservations.FirstOrDefaultAsync(r => r.Id == reservationId, cancellationToken);
-        if (reservation is null)
-        {
-            return;
-        }
+        if (terminalState is not (ReservationState.Failed or ReservationState.Released))
+            throw new ArgumentOutOfRangeException(nameof(terminalState));
 
-        var lockKey = $"{reservation.UserId:N}:{reservation.AgentKey}:{reservation.Bucket}";
-        var gate = AcquireLockStripe(lockKey);
-        await gate.WaitAsync(cancellationToken);
-        try
-        {
-            var quota = await dbContext.AiQuotas.FirstOrDefaultAsync(
-                q => q.UserId == reservation.UserId && q.AgentKey == reservation.AgentKey && q.PeriodKey == reservation.Bucket,
-                cancellationToken);
+        await FinishAsync(reservationId, terminalState, nowUtc, 0, 0m, null, cancellationToken);
+    }
 
-            quota?.Release(reservation.ReservedTokens, nowUtc);
-            if (terminalState == ReservationState.Failed)
+    internal async Task ReleaseExpiredAsync(DateTimeOffset now, Guid? userId, int limit, CancellationToken ct)
+    {
+        var cutoff = now - AiLimits.ReservationLifetime;
+        var expired = await dbContext.UsageReservations.AsNoTracking()
+            .Where(r => r.State == ReservationState.Reserved && r.UpdatedAtUtc < cutoff &&
+                (userId == null || r.UserId == userId))
+            .OrderBy(r => r.UpdatedAtUtc).Select(r => r.Id).Take(limit).ToArrayAsync(ct);
+        foreach (var id in expired)
+            await ReleaseReservationAsync(id, ReservationState.Failed, now, ct);
+    }
+
+    private async Task<bool> FinishAsync(Guid id, ReservationState target, DateTimeOffset now,
+        int tokens, decimal cost, string? json, CancellationToken ct)
+    {
+        for (var attempt = 0; attempt < MaxAttempts; attempt++)
+        {
+            // Read the balance before the state. If another finalizer wins between the
+            // reads, its terminal state prevents subtracting from the newer balance twice.
+            var quota = await (from r in dbContext.UsageReservations
+                               join q in dbContext.AiQuotas
+                                   on new { r.UserId, r.AgentKey, Period = r.Bucket }
+                                   equals new { q.UserId, q.AgentKey, Period = q.PeriodKey }
+                               where r.Id == id
+                               select q).SingleOrDefaultAsync(ct);
+            if (quota is null) return false;
+            var reservation = await dbContext.UsageReservations.SingleOrDefaultAsync(r => r.Id == id, ct);
+            if (reservation is null) return false;
+            await dbContext.Entry(reservation).ReloadAsync(ct);
+            if (dbContext.Entry(reservation).State == EntityState.Detached) return false;
+            if (reservation.State != ReservationState.Reserved) return reservation.State == target;
+
+            if (target == ReservationState.Committed)
             {
-                reservation.MarkFailed(nowUtc);
+                quota.Commit(reservation.ReservedTokens, reservation.ReservedUsd, tokens, cost, now);
+                reservation.MarkCommitted(json!, now);
             }
             else
             {
-                reservation.MarkReleased(nowUtc);
+                quota.Release(reservation.ReservedTokens, reservation.ReservedUsd, now);
+                if (target == ReservationState.Failed) reservation.MarkFailed(now);
+                else reservation.MarkReleased(now);
             }
 
-            await dbContext.SaveChangesAsync(cancellationToken);
+            if (await TrySaveBudgetAsync(quota, reservation, ct)) return true;
         }
-        finally
+
+        throw new DbUpdateConcurrencyException("Could not finalize the AI reservation after bounded retries.");
+    }
+
+    private async Task<bool> TrySaveBudgetAsync(AiQuota quota, UsageReservation reservation, CancellationToken ct)
+    {
+        try
         {
-            gate.Release();
+            await dbContext.SaveChangesAsync(ct);
+            return true;
+        }
+        catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
+            ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
+        {
+            dbContext.Entry(quota).State = EntityState.Detached;
+            dbContext.Entry(reservation).State = EntityState.Detached;
+            return false;
+        }
+        catch
+        {
+            dbContext.Entry(quota).State = EntityState.Detached;
+            dbContext.Entry(reservation).State = EntityState.Detached;
+            throw;
         }
     }
 
     public async Task AddExecutionLogAsync(AiExecutionLog log, CancellationToken cancellationToken = default)
     {
         dbContext.AiExecutionLogs.Add(log);
-        await dbContext.SaveChangesAsync(cancellationToken);
-    }
-
-    public async Task AddTranslationEntryAsync(TranslationEntry entry, CancellationToken cancellationToken = default)
-    {
-        dbContext.TranslationEntries.Add(entry);
-        await dbContext.SaveChangesAsync(cancellationToken);
+        try { await dbContext.SaveChangesAsync(cancellationToken); }
+        catch
+        {
+            dbContext.Entry(log).State = EntityState.Detached;
+            throw;
+        }
     }
 
     public async Task<IReadOnlyList<TranslationEntry>> GetUserTranslationsAsync(

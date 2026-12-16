@@ -23,7 +23,8 @@ public sealed record AgentRunRequest(
     string UntrustedUserText,
     string? ExtraPromptMetadata = null,
     int EstimatedTokens = 800,
-    int MaxOutputTokens = 700);
+    int MaxOutputTokens = 700,
+    bool RequireNativeSchema = false);
 public sealed record AgentRunResult<TOutput>(
     TOutput Output,
     string Model,

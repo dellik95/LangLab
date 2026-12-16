@@ -19,6 +19,7 @@ public sealed class GenerateStudyPlanCommandHandler(
     IPublishedLessonCatalogReader catalogReader,
     IClock clock)
 {
+    private const int PromptLessonLimit = 16;
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         PropertyNameCaseInsensitive = true
@@ -57,7 +58,7 @@ public sealed class GenerateStudyPlanCommandHandler(
         var publishedLessons = await catalogReader.GetPublishedLessonsAsync(targetLang, cancellationToken);
         var publishedById = publishedLessons.ToDictionary(l => l.LessonId);
 
-        var prioritizedLessons = PrioritizeLessonsByLevelAndGoals(publishedLessons, levelCode, effectiveGoals, locale);
+        var prioritizedLessons = PrioritizeLessonsByLevelAndGoals(publishedLessons, levelCode, effectiveGoals);
         var catalogMetadata = BuildCatalogMetadata(targetLang, locale, levelCode, dailyMinutes, focusGoal, effectiveGoals, prioritizedLessons);
 
         var nowUtc = clock.UtcNow;
@@ -105,7 +106,7 @@ public sealed class GenerateStudyPlanCommandHandler(
         var validatedItems = ValidateAndClampSchedule(
             output.Items ?? [],
             publishedById,
-            publishedLessons,
+            prioritizedLessons,
             dailyMinutes,
             fromDate,
             locale);
@@ -196,7 +197,7 @@ public sealed class GenerateStudyPlanCommandHandler(
             sb.AppendLine($"LEARNER_TOPICS={LearningGoalCatalog.FormatTopicsSummary(effectiveGoals, locale)}");
         }
         sb.AppendLine("PUBLISHED_LESSONS (prioritized for level and goals):");
-        foreach (var l in publishedLessons.Take(16))
+        foreach (var l in publishedLessons.Take(PromptLessonLimit))
         {
             sb.AppendLine($"- {l.LessonId} | {l.LevelCode} | {l.LessonTitle} ({l.EstimatedMinutes}m)");
         }
@@ -206,10 +207,9 @@ public sealed class GenerateStudyPlanCommandHandler(
     private static IReadOnlyList<PublishedLessonRefDto> PrioritizeLessonsByLevelAndGoals(
         IReadOnlyList<PublishedLessonRefDto> lessons,
         string levelCode,
-        IReadOnlyList<LearningGoal> effectiveGoals,
-        string locale) =>
+        IReadOnlyList<LearningGoal> effectiveGoals) =>
         lessons
-            .OrderByDescending(l => string.Equals(l.LevelCode, levelCode, StringComparison.OrdinalIgnoreCase) ? 2 : 0)
+            .OrderByDescending(l => string.Equals(l.LevelCode, levelCode, StringComparison.OrdinalIgnoreCase))
             .ThenByDescending(l => LearningGoalCatalog.ScoreRelevance(l.LessonTitle, effectiveGoals))
             .ToArray();
 

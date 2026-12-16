@@ -137,6 +137,12 @@ public sealed class Lesson : AuditableEntity<Guid>
         Version++;
     }
 
+    public void MoveByEditor(Guid moduleId, int position)
+    {
+        MoveToModule(moduleId, position);
+        SourceManaged = false;
+    }
+
     public void MoveToModule(Guid newModuleId, int newPosition)
     {
         ModuleId = newModuleId;
@@ -175,6 +181,14 @@ public sealed class Lesson : AuditableEntity<Guid>
         Status = PublicationStatus.Published;
         ReviewStatus = LessonReviewStatus.Approved;
         PublishedRevisionId = revisionId;
+        Version++;
+    }
+
+    public void Archive()
+    {
+        if (Status == PublicationStatus.Archived) return;
+        Status = PublicationStatus.Archived;
+        IsDemoPreview = false;
         Version++;
     }
 

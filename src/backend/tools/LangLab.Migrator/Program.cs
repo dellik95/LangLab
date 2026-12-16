@@ -31,7 +31,39 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 try
 {
-    Console.WriteLine("Applying Identity module migrations...");
+    await RunStageAsync("Identity", ApplyIdentityAsync);
+    await RunStageAsync("Content", ApplyContentAsync);
+    await RunStageAsync("AI", ApplyAiAsync);
+    await RunStageAsync("Billing", ApplyBillingAsync);
+
+    Console.WriteLine("All module migrations applied successfully.");
+    return ExitSuccess;
+}
+catch (Exception ex)
+{
+    Console.Error.WriteLine($"Migration failed ({ex.GetType().Name}).");
+    return ExitFailure;
+}
+
+
+static async Task RunStageAsync(string name, Func<Task> apply)
+{
+    var timer = System.Diagnostics.Stopwatch.StartNew();
+    Console.WriteLine($"Starting {name} migrations and initialization.");
+    try
+    {
+        await apply();
+        Console.WriteLine($"Completed {name} in {timer.ElapsedMilliseconds} ms.");
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"{name} failed after {timer.ElapsedMilliseconds} ms ({ex.GetType().Name}).");
+        throw;
+    }
+}
+
+async Task ApplyIdentityAsync()
+{
     var identityOptions = new DbContextOptionsBuilder<IdentityDbContext>()
         .UseSqlServer(connectionString, sql =>
             sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name))
@@ -65,13 +97,14 @@ try
                     Console.WriteLine("Administrator bootstrap skipped (already exists).");
                     break;
                 default:
-                    Console.Error.WriteLine("Administrator bootstrap validation failed.");
-                    return ExitFailure;
+                    throw new InvalidOperationException("Administrator bootstrap validation failed.");
             }
         }
     }
+}
 
-    Console.WriteLine("Applying Content module migrations...");
+async Task ApplyContentAsync()
+{
     var contentOptions = new DbContextOptionsBuilder<ContentDbContext>()
         .UseSqlServer(connectionString, sql =>
             sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name))
@@ -92,14 +125,16 @@ try
             Console.WriteLine($"Seeded {seededLexemes} Spanish lexemes into the vocabulary bank.");
         }
 
-        var seededWave5 = await Wave5ContentSeeder.SeedAsync(contentDb);
-        if (seededWave5 > 0)
+        var seededGrammarAndRewards = await GrammarAndRewardsSeeder.SeedAsync(contentDb);
+        if (seededGrammarAndRewards > 0)
         {
-            Console.WriteLine($"Seeded {seededWave5} Wave 5 grammar topics, achievements, challenges, and reward rules.");
+            Console.WriteLine($"Seeded {seededGrammarAndRewards} grammar topics, achievements, challenges, and reward rules.");
         }
     }
+}
 
-    Console.WriteLine("Applying AI module migrations...");
+async Task ApplyAiAsync()
+{
     var aiOptions = new DbContextOptionsBuilder<AiDbContext>()
         .UseSqlServer(connectionString, sql =>
             sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name))
@@ -114,8 +149,10 @@ try
             Console.WriteLine($"Seeded {seededAgents} AI agent configuration(s).");
         }
     }
+}
 
-    Console.WriteLine("Applying Billing module migrations...");
+async Task ApplyBillingAsync()
+{
     var billingOptions = new DbContextOptionsBuilder<BillingDbContext>()
         .UseSqlServer(connectionString, sql =>
             sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name))
@@ -125,12 +162,4 @@ try
     {
         await billingDb.Database.MigrateAsync();
     }
-
-    Console.WriteLine("All module migrations applied successfully.");
-    return ExitSuccess;
-}
-catch (Exception ex)
-{
-    Console.Error.WriteLine($"Migration failed: {ex.Message}");
-    return ExitFailure;
 }

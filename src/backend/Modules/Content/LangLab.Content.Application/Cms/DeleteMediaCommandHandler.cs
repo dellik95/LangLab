@@ -4,7 +4,7 @@ using LangLab.Content.Domain.Constants;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class DeleteMediaCommandHandler(
-    ICmsRepository repository,
+    IMediaLibrary repository,
     IMediaStorageService storage)
 {
     public async Task<CommandOutcome> HandleAsync(
@@ -17,12 +17,14 @@ public sealed class DeleteMediaCommandHandler(
             return (DomainFailure)new NotFoundFailure(ContentErrorCodes.MediaAssetNotFound, "Media asset not found.");
         }
 
-        if (asset.ImageBase64 is null)
-        {
-            await storage.DeleteAsync(asset.StorageKey, cancellationToken);
-        }
+        if (await repository.IsReferencedAsync(asset.PublicUrl, cancellationToken))
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.MediaAssetReferenced,
+                "This media is referenced by a course, lesson or revision.");
+
         await repository.RemoveMediaAssetAsync(asset, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
+        if (asset.ImageBase64 is null)
+            await storage.DeleteAsync(asset.StorageKey, CancellationToken.None);
 
         return Success.Value;
     }

@@ -27,19 +27,14 @@ public sealed class GetCourseManifestQueryHandler(
         }
 
         var now = clock.UtcNow;
-        var manifestVersion = source.PublishedLessons.Count == 0
-            ? 1
-            : source.PublishedLessons.Sum(l => Math.Max(1, l.RevisionNumber));
-
-        var canonicalPayload = JsonSerializer.Serialize(new
-        {
-            source.CourseId,
-            source.Slug,
-            source.LevelCode,
-            manifestVersion,
-            lessons = source.PublishedLessons.Select(l => new { l.LessonId, l.RevisionNumber, l.Title, l.ContentJson })
-        });
-        var checksum = ComputeSha256(canonicalPayload);
+        // All delivered content, including module metadata and locale, but never the issue time.
+        var checksum = ComputeSha256(JsonSerializer.Serialize(source));
+        // Keep the numeric wire format. Equality is determined by the full checksum.
+        // Seven hex digits fit in a positive signed Int32 on every runtime.
+        const int versionHexDigits = 7;
+        const int hexadecimal = 16;
+        const int firstManifestVersion = 1;
+        var manifestVersion = Math.Max(firstManifestVersion, Convert.ToInt32(checksum[..versionHexDigits], hexadecimal));
 
         return new OfflineCourseManifestDto(
             source.CourseId,
@@ -55,6 +50,7 @@ public sealed class GetCourseManifestQueryHandler(
             source.CoverUrl,
             source.InstructionLocale,
             source.LevelScale,
-            source.Program);
+            source.Program,
+            await repository.LoadTrainerGenerationsAsync(userId, source.PublishedLessons.Select(x => x.LessonId).ToArray(), ct));
     }
 }

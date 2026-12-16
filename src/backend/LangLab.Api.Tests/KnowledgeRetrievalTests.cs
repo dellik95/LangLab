@@ -3,6 +3,7 @@ using LangLab.Ai.Application.Workflows;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Content.Contracts;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -12,12 +13,35 @@ using Xunit;
 
 namespace LangLab.Api.Tests;
 
+[Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed class KnowledgeRetrievalTests
 {
+    private sealed class TestCatalog : ILessonIndexSource
+    {
+        public List<KnowledgeIndexDocument> Documents { get; } = [];
+
+        public IAsyncEnumerable<IndexableLesson> ReadLessonsForIndexAsync(CancellationToken ct) =>
+            ReadCandidateLessonsAsync(Documents.Select(d => d.LessonId).ToArray(), ct);
+
+        public async IAsyncEnumerable<IndexableLesson> ReadCandidateLessonsAsync(Guid[] lessonIds,
+            [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken ct)
+        {
+            await Task.Yield();
+            foreach (var doc in Documents.Where(d => lessonIds.Contains(d.LessonId)))
+            {
+                ct.ThrowIfCancellationRequested();
+                yield return new IndexableLesson(doc.CourseId, doc.LessonId, doc.RevisionId, doc.TargetLanguage,
+                    doc.InstructionLocale, doc.LevelCode, true, doc.Visibility, doc.Title, doc.FullText);
+            }
+        }
+    }
+
     private sealed class TestVectorIndex : IKnowledgeVectorIndex
     {
         public Guid[] Hits { get; set; } = [];
         public int Queries { get; private set; }
+        public Task<IReadOnlyList<KnowledgeChunk>> FindDriftAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct)
+            => Task.FromResult<IReadOnlyList<KnowledgeChunk>>([]);
         public Task EnsureAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct) => Task.CompletedTask;
         public Task RemoveAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct) => Task.CompletedTask;
         public Task<IReadOnlyList<Guid>> SearchAsync(string query, string language, bool premium, int limit, CancellationToken ct)
@@ -46,10 +70,13 @@ public sealed class KnowledgeRetrievalTests
         await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
         await sql.StartAsync();
         var vectors = new TestVectorIndex();
+        var catalog = new TestCatalog();
         await using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseSetting("ConnectionStrings:DefaultConnection", sql.GetConnectionString());
-            builder.ConfigureServices(services => services.AddSingleton<IKnowledgeVectorIndex>(vectors));
+            builder.ConfigureServices(services => services
+                .AddSingleton<IKnowledgeVectorIndex>(vectors)
+                .AddSingleton<ILessonIndexSource>(catalog));
         });
         using var scope = app.Services.CreateScope();
         var services = scope.ServiceProvider;
@@ -62,15 +89,17 @@ public sealed class KnowledgeRetrievalTests
         var premiumLessonId = Guid.NewGuid();
         var revId = Guid.NewGuid();
 
-        await svc.UpsertLessonAsync(new KnowledgeIndexDocument(
+        catalog.Documents.Add(new KnowledgeIndexDocument(
             courseId, publicLessonId, revId, "es", "uk", "A1", "Public",
             "Ser vs Estar Basics",
             "Use ser for permanent identity and professions. Use estar for location and temporary emotions like estoy cansado."));
 
-        await svc.UpsertLessonAsync(new KnowledgeIndexDocument(
+        catalog.Documents.Add(new KnowledgeIndexDocument(
             courseId, premiumLessonId, Guid.NewGuid(), "es", "uk", "B2", "Premium",
             "Subjunctive Advanced Triggers",
             "El subjuntivo is triggered by doubt, wishes, and emotions such as espero que vengas."));
+
+        foreach (var document in catalog.Documents) await svc.UpsertLessonAsync(document);
 
         // Free user finds public Ser vs Estar with exact revisionId, does NOT see Premium subjunctive
         var hitsFree = await svc.SearchAsync("ser estar location", "es", includePremium: false);

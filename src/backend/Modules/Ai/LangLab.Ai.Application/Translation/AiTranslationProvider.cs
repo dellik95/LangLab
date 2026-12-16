@@ -11,7 +11,7 @@ namespace LangLab.Ai.Application.Translation;
 
 public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlementChecker entitlements) : ITranslationProvider
 {
-    public string Name => "AI";
+    public string Name => TranslationProviderNames.Ai;
 
     public async Task<IReadOnlyList<Outcome<AgentRunResult<TranslationAgentOutput>>>> GenerateBatchAsync(
         Guid userId, IReadOnlyList<TranslateTextRequest> inputs, string traceId, TranslationProviderSettings settings, CancellationToken ct)
@@ -38,11 +38,11 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
         var levelCode = request.LevelCode!;
         var text = request.Text;
         var requestId = Guid.NewGuid().ToString("N");
-        var learningTargetLanguage = sourceLang == "es" || targetLang == "es" ? "es" : targetLang;
-        var instructionLangDisplay = instructionLocale == "uk"
-            ? "Ukrainian (українська мова, uk)"
-            : "English (en)";
-        var metadata = $"Direction: {sourceLang} -> {targetLang}. Instruction locale for all explanations: {instructionLocale} ({instructionLangDisplay}). MANDATORY: Write explanation, grammarBreakdown.meaning, grammarBreakdown.grammarNote, relatedExpressions.translation, relatedExpressions.usageHint, usageNote, and example glosses strictly in {instructionLangDisplay}. Learner level: CEFR {levelCode}.";
+        var metadata = $"Direction: {sourceLang} -> {targetLang}. " +
+            $"Translate from {LanguageName(sourceLang)} into {LanguageName(targetLang)}. " +
+            $"The translation field must contain only the natural equivalent in {LanguageName(targetLang)}. " +
+            $"Instruction locale for all explanations: {instructionLocale} ({LanguageName(instructionLocale)}). " +
+            "For a single word give one grammar item, at most one related expression and one short example.";
         if (!string.IsNullOrWhiteSpace(request.Context))
         {
             text = System.Text.Json.JsonSerializer.Serialize(new { sourceText = text, situation = request.Context });
@@ -56,8 +56,8 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
                 requestId,
                 correlationId,
                 new PromptRenderParameters(
-                    TargetLanguage: learningTargetLanguage,
-                    TargetVariant: learningTargetLanguage == "es" ? "es-ES" : learningTargetLanguage,
+                    TargetLanguage: targetLang,
+                    TargetVariant: targetLang == "es" ? "es-ES" : targetLang,
                     InstructionLocale: instructionLocale,
                     LevelScale: "CEFR",
                     LevelCode: levelCode),
@@ -65,9 +65,17 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
                 UntrustedUserText: text,
                 ExtraPromptMetadata: metadata,
                 EstimatedTokens: Math.Clamp(text.Length * 4 + 350, 400, 1800),
-                MaxOutputTokens: 700),
+                MaxOutputTokens: 700,
+                RequireNativeSchema: true),
             output => !string.IsNullOrWhiteSpace(output.Translation) && output.Translation.Length <= AiLimits.TranslationOutputMaxLength && !string.IsNullOrWhiteSpace(output.Explanation),
             cancellationToken);
-
     }
+
+    private static string LanguageName(string code) => code switch
+    {
+        "uk" => "Ukrainian (українська мова, Cyrillic)",
+        "en" => "English",
+        "es" => "Spanish",
+        _ => code
+    };
 }

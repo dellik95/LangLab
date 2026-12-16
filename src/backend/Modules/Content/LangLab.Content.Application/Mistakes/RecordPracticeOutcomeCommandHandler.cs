@@ -16,40 +16,9 @@ public sealed class RecordPracticeOutcomeCommandHandler(IMistakeRepository mista
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
-        var existing = await mistakeRepository.FindAsync(
-            userId,
-            targetLanguage,
-            MistakeSourceType.PracticeExercise,
-            exerciseId,
-            cancellationToken);
-
-        if (!isCorrect)
-        {
-            if (existing is null)
-            {
-                await mistakeRepository.AddAsync(
-                    UserMistake.Create(
-                        userId,
-                        targetLanguage,
-                        MistakeSourceType.PracticeExercise,
-                        exerciseId,
-                        promptPreview,
-                        expectedAnswer,
-                        submittedAnswer,
-                        nowUtc),
-                    cancellationToken);
-            }
-            else
-            {
-                existing.RecordMistake(promptPreview, expectedAnswer, submittedAnswer, nowUtc);
-            }
-
+        var outcome = new MistakeOutcome(userId, targetLanguage, MistakeSourceType.PracticeExercise,
+            exerciseId, promptPreview, expectedAnswer, submittedAnswer, Failed: !isCorrect);
+        if (await outcome.StageAsync(mistakeRepository, nowUtc, cancellationToken))
             await mistakeRepository.SaveChangesAsync(cancellationToken);
-        }
-        else if (existing is { IsActive: true })
-        {
-            existing.RecordCorrectReview(nowUtc);
-            await mistakeRepository.SaveChangesAsync(cancellationToken);
-        }
     }
 }

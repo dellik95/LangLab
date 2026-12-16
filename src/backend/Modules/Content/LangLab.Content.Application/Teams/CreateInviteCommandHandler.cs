@@ -22,7 +22,7 @@ public sealed class CreateInviteCommandHandler(
         }
 
         var membership = await repository.FindActiveMembershipAsync(teamId, actingUserId, ct);
-        if (membership is null || membership.Role is not ("Owner" or "Manager"))
+        if (membership is null || membership.Role is not (TeamRoles.Owner or TeamRoles.Manager))
         {
             return (DomainFailure)new ForbiddenFailure("TEAM_FORBIDDEN", "Only team owners or managers can invite members.");
         }

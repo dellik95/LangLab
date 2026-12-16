@@ -29,6 +29,7 @@ public interface ITaxonomyRepository
         bool publishedOnly,
         CancellationToken ct = default);
 
+    Task<TranslationSource?> FindTranslationSourceAsync(string type, Guid id, CancellationToken ct);
     Task<IReadOnlyList<TranslationFieldPairDto>> GetCourseTranslationsAsync(
         Guid? courseId,
         string targetLocale,

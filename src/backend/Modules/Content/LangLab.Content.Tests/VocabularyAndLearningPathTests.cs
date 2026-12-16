@@ -1,12 +1,11 @@
-using LangLab.Content.Application.Vocabulary.LearningPaths;
-using LangLab.Content.Application.Vocabulary.Lexemes;
-using LangLab.Content.Application.Vocabulary.Lookup;
-using LangLab.Content.Application.Vocabulary.PersonalDictionary;
-using LangLab.Content.Application.Vocabulary.Reviews;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Progress;
+using LangLab.Content.Application.Vocabulary.LearningPaths;
+using LangLab.Content.Application.Vocabulary.Lexemes;
+using LangLab.Content.Application.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Vocabulary.Reviews;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
@@ -89,7 +88,9 @@ public sealed class VocabularyAndLearningPathTests
 
         // Duplicate requestId returns identical result without re-scheduling
         var ratedDup = Assert.IsType<RateReviewCardResponse>((await rateCardCommand.HandleAsync(
-            userA, word1.Id, new RateReviewCardRequest("req-srs-1", SrsRating.Again))).Value);
+            userA, word1.Id, new RateReviewCardRequest("req-srs-1", SrsRating.Easy))).Value);
+        var changed = await rateCardCommand.HandleAsync(userA, word1.Id, new RateReviewCardRequest("req-srs-1", SrsRating.Again));
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(changed.Value).Value);
         Assert.True(ratedDup.DuplicateRequest);
         Assert.Equal(SrsRating.Easy, ratedDup.Rating);
 
@@ -146,24 +147,29 @@ public sealed class VocabularyAndLearningPathTests
         public override DateTimeOffset GetUtcNow() => utcNow;
     }
 
-    private sealed class InMemoryVocabularyRepo(List<Course> courses) : IVocabularyReviewRepository, ILexemeLookupRepository, ILexemeCatalogRepository, IPersonalDictionaryRepository, ILearningPathRepository
+    private sealed class InMemoryVocabularyRepo(List<Course> courses) : IVocabularyReviewRepository, ILexemeCatalogRepository, IPersonalDictionaryRepository, ILearningPathRepository
     {
         public List<CourseEnrollment> Enrollments { get; } = [];
         public List<Lexeme> Lexemes { get; } = [];
         public List<UserWord> UserWords { get; } = [];
         public List<WordReviewEvent> ReviewEvents { get; } = [];
 
-        public Task<Course?> FindPublishedCourseByIdWithGraphAsync(Guid courseId, CancellationToken ct = default) =>
+        public Task<Course?> FindPublishedCourseAsync(Guid courseId, CancellationToken ct = default) =>
             Task.FromResult(courses.SingleOrDefault(c => c.Id == courseId && c.Status == PublicationStatus.Published));
-        public Task<IReadOnlyList<Course>> GetPublishedCoursesWithGraphByLanguageAsync(LanguageCode lang, CancellationToken ct = default) =>
-            Task.FromResult<IReadOnlyList<Course>>(courses.Where(c => c.TargetLanguage == lang).ToList());
+        public Task<IReadOnlyList<PathCourse>> GetPublishedPathsAsync(LanguageCode lang, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<PathCourse>>(courses.Where(c => c.TargetLanguage == lang)
+                .Select(c => new PathCourse(c.Id, c.Slug, c.Title, c.Summary, c.LevelCode,
+                    c.Modules.Where(m => m.Status == PublicationStatus.Published)
+                        .Select(m => new PathModule(m.Id, m.Title, m.Summary, m.Position,
+                            m.Lessons.Where(l => l.Status == PublicationStatus.Published)
+                                .Select(l => new PathLesson(l.Id, l.Slug, l.Title, l.Summary, l.Position)).ToList())).ToList())).ToList());
         public Task<IReadOnlyList<CourseEnrollment>> GetUserEnrollmentsAsync(Guid userId, CancellationToken ct = default) =>
             Task.FromResult<IReadOnlyList<CourseEnrollment>>(Enrollments.Where(e => e.UserId == userId).ToList());
         public Task<CourseEnrollment?> FindEnrollmentAsync(Guid userId, Guid courseId, CancellationToken ct = default) =>
             Task.FromResult(Enrollments.SingleOrDefault(e => e.UserId == userId && e.CourseId == courseId));
         public Task AddEnrollmentAsync(CourseEnrollment enrollment, CancellationToken ct = default) { Enrollments.Add(enrollment); return Task.CompletedTask; }
-        public Task<IReadOnlyList<LessonProgress>> GetUserLessonProgressesAsync(Guid userId, IReadOnlyCollection<Guid> ids, CancellationToken ct = default) =>
-            Task.FromResult<IReadOnlyList<LessonProgress>>([]);
+        public Task<IReadOnlyList<PathProgress>> GetUserLessonProgressesAsync(Guid userId, IReadOnlyCollection<Guid> ids, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<PathProgress>>([]);
 
         public Task<IReadOnlyList<Lexeme>> SearchLexemesAsync(LanguageCode lang, string? query, int limit, CancellationToken ct = default) =>
             Task.FromResult<IReadOnlyList<Lexeme>>(Lexemes.Where(l => l.TargetLanguage == lang).Take(limit).ToList());
@@ -191,6 +197,7 @@ public sealed class VocabularyAndLearningPathTests
         public Task<WordReviewEvent?> FindReviewEventByRequestIdAsync(Guid userId, string requestId, CancellationToken ct = default) =>
             Task.FromResult(ReviewEvents.SingleOrDefault(e => e.UserId == userId && e.RequestId == requestId));
         public Task AddReviewEventAsync(WordReviewEvent ev, CancellationToken ct = default) { ReviewEvents.Add(ev); return Task.CompletedTask; }
+        public Task<bool> TrySaveReviewAsync(CancellationToken ct) => Task.FromResult(true);
         public Task SaveChangesAsync(CancellationToken ct = default) => Task.CompletedTask;
     }
 
@@ -205,7 +212,7 @@ public sealed class VocabularyAndLearningPathTests
         public Task<LessonProgress?> FindLessonProgressAsync(Guid userId, Guid lessonId, CancellationToken ct = default) => Task.FromResult<LessonProgress?>(null);
         public Task<IReadOnlyList<LessonProgress>> GetUserLessonProgressesAsync(Guid userId, IReadOnlyCollection<Guid> ids, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LessonProgress>>([]);
         public Task AddLessonProgressAsync(LessonProgress progress, CancellationToken ct = default) => Task.CompletedTask;
-        public Task<bool> HasActivityEventAsync(string eventId, CancellationToken ct = default) => Task.FromResult(_activities.Any(a => a.EventId == eventId));
+        public Task<LearningActivity?> FindActivityAsync(Guid userId, string eventId, CancellationToken ct = default) => Task.FromResult(_activities.SingleOrDefault(a => a.UserId == userId && a.EventId == eventId));
         public Task AddActivityAsync(LearningActivity activity, CancellationToken ct = default) { _activities.Add(activity); return Task.CompletedTask; }
         public Task<IReadOnlyList<LearningActivity>> GetActivitiesInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LearningActivity>>([]);
         public Task<IReadOnlyList<LearningActivity>> GetRecentActivitiesAsync(Guid userId, LanguageCode lang, int limit, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LearningActivity>>([]);

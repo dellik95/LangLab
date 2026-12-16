@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using LangLab.Ai.Domain.Constants;
 using LangLab.Api.Constants;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
@@ -87,6 +88,30 @@ public sealed class ApiContractTests
         Assert.Contains(
             logCollector.Messages,
             m => m.Contains(traceId, StringComparison.Ordinal) && m.Contains(ApiRoutes.HealthLive, StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData(AiErrorCodes.SchemaValidationFailed, StatusCodes.Status502BadGateway)]
+    [InlineData(AiErrorCodes.OutputTruncated, StatusCodes.Status502BadGateway)]
+    [InlineData(AiErrorCodes.ProviderUnavailable, StatusCodes.Status503ServiceUnavailable)]
+    [InlineData(AiErrorCodes.TranslationUnavailable, StatusCodes.Status503ServiceUnavailable)]
+    [InlineData(AiErrorCodes.TranslationProviderUnavailable, StatusCodes.Status503ServiceUnavailable)]
+    [InlineData(AiErrorCodes.ProviderTimeout, StatusCodes.Status504GatewayTimeout)]
+    [InlineData(AiErrorCodes.InvalidCachedResult, StatusCodes.Status500InternalServerError)]
+    public async Task OutcomeMapper_DistinguishesUpstreamFailuresFromInternalErrors(string code, int expectedStatus)
+    {
+        using var services = new ServiceCollection().AddLogging().BuildServiceProvider();
+        var context = new DefaultHttpContext { RequestServices = services };
+        context.Response.Body = new MemoryStream();
+        DomainFailure failure = new UnexpectedFailure(code, "Request failed.");
+        await failure.ToProblemResult(context).ExecuteAsync(context);
+
+        Assert.Equal(expectedStatus, context.Response.StatusCode);
+        context.Response.Body.Position = 0;
+        var problem = await JsonSerializer.DeserializeAsync<JsonElement>(context.Response.Body);
+        Assert.Equal(expectedStatus, problem.GetProperty("status").GetInt32());
+        Assert.Equal(code, problem.GetProperty(ProblemDetailsConstants.CodeExtension).GetString());
+        Assert.True(problem.TryGetProperty(ProblemDetailsConstants.TraceIdExtension, out _));
     }
 
     [Fact]

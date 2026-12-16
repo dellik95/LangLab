@@ -4,8 +4,6 @@ namespace LangLab.Content.Application.AdminCourses;
 
 public static class AdminModulesRules
 {
-    public const int ReorderTempOffset = 100_000;
-
     public static AdminModuleDetailDto MapModule(CourseModule module) =>
         new(
             module.Id,

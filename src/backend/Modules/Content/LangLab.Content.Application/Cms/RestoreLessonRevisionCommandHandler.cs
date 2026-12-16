@@ -7,14 +7,15 @@ using static LangLab.Content.Application.Cms.LessonRevisionMapping;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class RestoreLessonRevisionCommandHandler(
-    ICmsRepository repository,
+    ILessonEditor repository,
     IClock clock)
 {
     public async Task<Outcome<LessonCmsDetailDto>> HandleAsync(
         Guid lessonId,
         Guid revisionId,
         Guid actorUserId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        int? expectedVersion = null)
     {
         var ctx = await repository.FindLessonWithContextAsync(lessonId, cancellationToken);
         if (ctx is null)
@@ -29,6 +30,10 @@ public sealed class RestoreLessonRevisionCommandHandler(
         }
 
         var (lesson, _, course) = ctx.Value;
+        if (expectedVersion is int version && version != lesson.Version)
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.LessonVersionConflict, "Lesson has changed.");
+        if (await LessonBlocksValidator.ValidateAsync(revision.ContentJson, repository, cancellationToken) is { } invalid)
+            return (DomainFailure)ValidationFailure.ForField("contentJson", invalid, ContentErrorCodes.LessonInvalidBlocks);
         lesson.UpdateContentBlocks(
             revision.ContentJson,
             revision.Title,

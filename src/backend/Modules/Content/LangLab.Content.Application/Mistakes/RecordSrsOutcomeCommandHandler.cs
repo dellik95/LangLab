@@ -15,40 +15,9 @@ public sealed class RecordSrsOutcomeCommandHandler(IMistakeRepository mistakeRep
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
-        var existing = await mistakeRepository.FindAsync(
-            userId,
-            targetLanguage,
-            MistakeSourceType.SrsCard,
-            userWordId,
-            cancellationToken);
-
-        if (failed)
-        {
-            if (existing is null)
-            {
-                await mistakeRepository.AddAsync(
-                    UserMistake.Create(
-                        userId,
-                        targetLanguage,
-                        MistakeSourceType.SrsCard,
-                        userWordId,
-                        lemma,
-                        translation,
-                        submittedAnswer: null,
-                        nowUtc),
-                    cancellationToken);
-            }
-            else
-            {
-                existing.RecordMistake(lemma, translation, submittedAnswer: null, nowUtc);
-            }
-
+        var outcome = new MistakeOutcome(userId, targetLanguage, MistakeSourceType.SrsCard,
+            userWordId, lemma, translation, Submitted: null, Failed: failed);
+        if (await outcome.StageAsync(mistakeRepository, nowUtc, cancellationToken))
             await mistakeRepository.SaveChangesAsync(cancellationToken);
-        }
-        else if (existing is { IsActive: true })
-        {
-            existing.RecordCorrectReview(nowUtc);
-            await mistakeRepository.SaveChangesAsync(cancellationToken);
-        }
     }
 }

@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Progress;
 using System.Reflection;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
@@ -49,14 +50,18 @@ public sealed class LessonPlayerHandlerTests
 
         var userId = Guid.CreateVersion7();
         var repository = new SingleCourseRepository(course);
-        var saveProgressCommand = new SaveProgressCommandHandler(repository);
+        var progress = new StudentProgressHandlerTests.InMemoryStudentProgressRepository(
+            [StudentProgressHandlerTests.BuildLessonMeta(lesson1.Id, "Lesson", 1, 1)]);
+        repository.Progresses = progress.Progresses;
+        var prefs = new StudentLearningPreferences("UTC", "es", 15);
+        var saveProgressCommand = new SaveProgressCommandHandler(new LessonProgressWriter(progress, new StudentRewards(progress)));
         var getPublishedLessonQuery = new GetPublishedLessonQueryHandler(repository);
         var getCourseProgressQuery = new GetCourseProgressQueryHandler(repository);
 
         var saveOutcome = await saveProgressCommand.HandleAsync(
             userId,
             lesson1.Id,
-            new SaveLessonProgressRequest(100, true, """{"completedSections":["sec-1"]}""", "handbook-sec-1"));
+            new SaveLessonProgressRequest(100, true, """{"completedSections":["sec-1"]}""", "handbook-sec-1"), prefs);
         var saved = Assert.IsType<LessonProgressDto>(saveOutcome.Value);
         Assert.True(saved.IsCompleted);
         Assert.Equal(100, saved.ProgressPercent);
@@ -76,10 +81,10 @@ public sealed class LessonPlayerHandlerTests
         Assert.Equal(50, courseProgress.ProgressPercent);
 
         var partial = new SaveLessonProgressRequest(67, false, """{"matchGameDone":false}""", "handbook-games");
-        var lateSave = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial);
+        var lateSave = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial, prefs);
         Assert.True(Assert.IsType<LessonProgressDto>(lateSave.Value).IsCompleted);
 
-        var reset = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial with { ResetTrainer = true });
+        var reset = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial with { ResetTrainer = true }, prefs);
         var reopened = Assert.IsType<LessonProgressDto>(reset.Value);
         Assert.False(reopened.IsCompleted);
         Assert.Null(reopened.CompletedAtUtc);
@@ -167,7 +172,7 @@ public sealed class LessonPlayerHandlerTests
         Course course,
         IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>? localizedTexts = null) : ILessonPlayerRepository
     {
-        private readonly Dictionary<(Guid UserId, Guid LessonId), LessonProgress> _progress = new();
+        public List<LessonProgress> Progresses { get; set; } = [];
 
         public Task<IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>> FindLocalizedTextsAsync(
             IReadOnlyCollection<Guid> entityIds,
@@ -182,32 +187,10 @@ public sealed class LessonPlayerHandlerTests
             Task.FromResult<Course?>(string.Equals(course.Slug, slug, StringComparison.OrdinalIgnoreCase) ? course : null);
 
         public Task<LessonProgress?> FindLessonProgressAsync(Guid userId, Guid lessonId, CancellationToken cancellationToken = default) =>
-            Task.FromResult(_progress.GetValueOrDefault((userId, lessonId)));
+            Task.FromResult(Progresses.SingleOrDefault(p => p.UserId == userId && p.LessonId == lessonId));
 
         public Task<IReadOnlyList<Guid>> FindCompletedLessonIdsForCourseAsync(Guid userId, Guid courseId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<Guid>>(
-                _progress.Values.Where(p => p.UserId == userId && p.IsCompleted).Select(p => p.LessonId).ToArray());
-
-        public Task<LessonProgress> UpsertLessonProgressAsync(
-            Guid userId,
-            Guid lessonId,
-            int progressPercent,
-            bool isCompleted,
-            string stateJson,
-            DateTimeOffset nowUtc,
-            string? lastSectionId = null,
-            bool resetTrainer = false,
-            CancellationToken cancellationToken = default)
-        {
-            if (_progress.TryGetValue((userId, lessonId), out var existing))
-            {
-                existing.Update(progressPercent, isCompleted, stateJson, nowUtc, lastSectionId, resetTrainer: resetTrainer);
-                return Task.FromResult(existing);
-            }
-
-            var created = LessonProgress.Create(userId, lessonId, progressPercent, isCompleted, stateJson, nowUtc, lastSectionId);
-            _progress[(userId, lessonId)] = created;
-            return Task.FromResult(created);
-        }
+                Progresses.Where(p => p.UserId == userId && p.IsCompleted).Select(p => p.LessonId).ToArray());
     }
 }

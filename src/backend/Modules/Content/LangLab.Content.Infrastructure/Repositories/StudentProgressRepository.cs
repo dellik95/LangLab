@@ -93,12 +93,11 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
         return Task.CompletedTask;
     }
 
-    public Task<bool> HasActivityEventAsync(
-        string eventId,
+    public Task<LearningActivity?> FindActivityAsync(Guid userId, string eventId,
         CancellationToken cancellationToken = default) =>
         dbContext.LearningActivities
             .AsNoTracking()
-            .AnyAsync(a => a.EventId == eventId, cancellationToken);
+            .SingleOrDefaultAsync(a => a.UserId == userId && a.EventId == eventId, cancellationToken);
 
     public Task AddActivityAsync(
         LearningActivity activity,
@@ -233,4 +232,6 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
         dbContext.SaveChangesAsync(cancellationToken);
+
+    public Task<bool> TrySaveProgressAsync(CancellationToken ct) => dbContext.TrySaveProgressAsync(ct);
 }

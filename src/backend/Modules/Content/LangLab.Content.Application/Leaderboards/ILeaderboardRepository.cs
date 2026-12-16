@@ -10,7 +10,7 @@ public interface ILeaderboardRepository
         string targetLanguage,
         DateTimeOffset fromUtc,
         DateTimeOffset toUtc,
-        IReadOnlyCollection<Guid>? restrictToUserIds,
+        Guid? teamId,
         CancellationToken ct);
     Task<int> GetUserPeriodXpAsync(Guid userId, string targetLanguage, DateTimeOffset fromUtc, DateTimeOffset toUtc, CancellationToken ct);
     Task<IReadOnlyList<GroupChallenge>> ListTeamChallengesAsync(Guid teamId, CancellationToken ct);

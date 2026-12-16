@@ -9,8 +9,7 @@ namespace LangLab.Identity.Application.SystemOps;
 
 public sealed class UpdateFeatureFlagCommandHandler(
     ISystemOpsRepository repository,
-    IClock clock,
-    SystemDefaults systemDefaults)
+    IClock clock)
 {
     public async Task<Outcome<FeatureFlagDto>> HandleAsync(
         string key,
@@ -19,7 +18,8 @@ public sealed class UpdateFeatureFlagCommandHandler(
         string traceId,
         CancellationToken ct = default)
     {
-        await systemDefaults.EnsureDefaultOperationalSeedsAsync(ct);
+        if (!IsSupportedFlag(key.Trim()))
+            return (DomainFailure)ValidationFailure.ForField("key", "Unsupported feature flag.");
         var flag = await repository.FindFeatureFlagAsync(key.Trim(), ct);
         if (flag is null)
         {

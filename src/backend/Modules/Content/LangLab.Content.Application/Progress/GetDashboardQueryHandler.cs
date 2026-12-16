@@ -1,6 +1,7 @@
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
+using static LangLab.Content.Application.Progress.RewardProjections;
 using static LangLab.Content.Application.Progress.StudentRewards;
 
 namespace LangLab.Content.Application.Progress;

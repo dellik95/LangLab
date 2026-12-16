@@ -19,7 +19,7 @@ import { SessionCoordinator } from '../../../core/session/session-coordinator.se
           [attr.aria-pressed]="i18n.locale() === option"
           (click)="selectLocale(option)"
           class="px-2.5 py-1 rounded-full transition-colors cursor-pointer"
-          [class.bg-[var(--color-primary)]]="i18n.locale() === option"
+          [class.bg-[var(--color-primary-solid)]]="i18n.locale() === option"
           [class.text-white]="i18n.locale() === option"
           [class.text-[var(--color-text-secondary)]]="i18n.locale() !== option"
         >

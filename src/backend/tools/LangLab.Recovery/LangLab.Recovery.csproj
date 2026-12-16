@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LangLab.Recovery</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\LangLab.BuildingBlocks.Infrastructure\LangLab.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Identity\LangLab.Identity.Infrastructure\LangLab.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Content\LangLab.Content.Infrastructure\LangLab.Content.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Ai\LangLab.Ai.Infrastructure\LangLab.Ai.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Billing\LangLab.Billing.Infrastructure\LangLab.Billing.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../diagnostics/ConsistencyReport.sql" LogicalName="ConsistencyReport.sql" />
+  </ItemGroup>
+</Project>

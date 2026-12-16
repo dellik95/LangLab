@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { newActionId } from '../api/action-id';
 import { DestroyRef, inject, Service, signal } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
@@ -13,6 +14,8 @@ import type {
   PublishedLessonDto,
   SaveLessonProgressPayload,
 } from '../../features/catalog/catalog-api.service';
+
+export const INITIAL_TRAINER_GENERATION = '00000000-0000-0000-0000-000000000000';
 
 export interface OfflineLessonPackageDto {
   readonly lessonId: string;
@@ -30,6 +33,7 @@ export interface OfflineLessonPackageDto {
 }
 
 export interface OfflineCourseManifestDto {
+  readonly trainerGenerations?: Readonly<Record<string, string>>;
   readonly courseId: string;
   readonly courseSlug: string;
   readonly courseTitle: string;
@@ -47,6 +51,7 @@ export interface OfflineCourseManifestDto {
 }
 
 export interface LocalOfflineLessonProgress {
+  readonly trainerGeneration?: string;
   readonly progressPercent: number;
   readonly isCompleted: boolean;
   readonly stateJson: string;
@@ -65,6 +70,7 @@ export interface StoredOfflinePackage {
 }
 
 export interface OfflineQueuedAction {
+  readonly expectedGeneration?: string;
   readonly resetTrainer?: boolean;
   readonly clientEventId: string;
   readonly userId: string;
@@ -83,7 +89,7 @@ export interface OfflineQueuedAction {
 export interface OfflineSyncItemResultDto {
   readonly clientEventId: string;
   readonly lessonId: string;
-  readonly status: 'Applied' | 'Duplicate' | 'RevokedAccess' | 'StaleRevision' | 'Invalid';
+  readonly status: 'Applied' | 'Duplicate' | 'RevokedAccess' | 'StaleRevision' | 'Invalid' | 'Conflict';
   readonly reason: string | null;
 }
 
@@ -211,6 +217,7 @@ export class OfflineStorageService {
         resetTrainer: a.resetTrainer,
         activeDurationSec: a.activeDurationSec,
         expectedRevisionNumber: a.expectedRevisionNumber,
+        expectedGeneration: a.expectedGeneration,
         occurredAtUtc: a.occurredAtUtc,
         stateJson: a.stateJson ?? null,
         lastSectionId: a.lastSectionId ?? null,
@@ -229,11 +236,19 @@ export class OfflineStorageService {
     const mergedProgress: Record<string, LocalOfflineLessonProgress> = {
       ...(existing?.localProgress ?? {}),
     };
+    const queued = new Set((await this.listPendingActions(userId)).map(action => action.lessonId));
+    for (const [id, progress] of Object.entries(mergedProgress)) {
+      const current = manifest.trainerGenerations?.[id] ?? INITIAL_TRAINER_GENERATION;
+      if (!queued.has(id) && (progress.trainerGeneration ?? INITIAL_TRAINER_GENERATION) !== current) {
+        delete mergedProgress[id];
+      }
+    }
     const nowIso = new Date().toISOString();
     if (completedLessonIds) {
       for (const lessonId of completedLessonIds) {
         if (!mergedProgress[lessonId]) {
           mergedProgress[lessonId] = {
+            trainerGeneration: manifest.trainerGenerations?.[lessonId],
             progressPercent: 100,
             isCompleted: true,
             stateJson: '{}',
@@ -484,11 +499,16 @@ export class OfflineStorageService {
       const prevLesson = idx > 0 ? pkg.manifest.lessons[idx - 1] : null;
       const nextLesson = idx + 1 < pkg.manifest.lessons.length ? pkg.manifest.lessons[idx + 1] : null;
       const localMap = pkg.localProgress ?? {};
-      const local = localMap[lessonId];
+      const generation = pkg.manifest.trainerGenerations?.[lessonId];
+      const local = localMap[lessonId] ?? (generation ? {
+        trainerGeneration: generation, progressPercent: 0, isCompleted: false, stateJson: '{}',
+        lastSectionId: null, updatedAtUtc: pkg.downloadedAtUtc, completedAtUtc: null,
+      } : null);
       const progress: LessonProgressDto | null = local
         ? {
             lessonId,
             progressPercent: local.progressPercent,
+            trainerGeneration: local.trainerGeneration ?? generation,
             isCompleted: local.isCompleted,
             stateJson: local.stateJson,
             updatedAtUtc: local.updatedAtUtc,
@@ -532,9 +552,12 @@ export class OfflineStorageService {
     payload: SaveLessonProgressPayload,
     activeDurationSec = 0,
   ): Promise<void> {
-    const nowIso = new Date().toISOString();
+    const nowIso = payload.occurredAtUtc ?? new Date().toISOString();
+    const eventId = payload.eventId ?? newActionId();
     const packages = await this.listPackagesForUser(userId);
     let matchedLesson: OfflineLessonPackageDto | null = null;
+    let updatedEntry: StoredOfflinePackage | undefined;
+    let expectedGeneration = payload.expectedGeneration;
 
     for (const pkg of packages) {
       const found = pkg.manifest.lessons.find((l) => l.lessonId === lessonId);
@@ -542,12 +565,14 @@ export class OfflineStorageService {
       matchedLesson = found;
 
       const existingLocal = pkg.localProgress?.[lessonId];
+      expectedGeneration ??= existingLocal?.trainerGeneration ?? pkg.manifest.trainerGenerations?.[lessonId] ?? INITIAL_TRAINER_GENERATION;
       const isCompleted = payload.isCompleted || (!payload.resetTrainer && !!existingLocal?.isCompleted);
-      const updatedEntry: StoredOfflinePackage = {
+      updatedEntry = {
         ...pkg,
         localProgress: {
           ...(pkg.localProgress ?? {}),
           [lessonId]: {
+              trainerGeneration: payload.resetTrainer ? eventId : expectedGeneration,
             progressPercent: payload.progressPercent,
             isCompleted,
             stateJson: payload.stateJson,
@@ -558,25 +583,12 @@ export class OfflineStorageService {
         },
       };
 
-      const db = await this.openDb();
-      if (db) {
-        try {
-          await new Promise<void>((resolve, reject) => {
-            const tx = db.transaction(STORE_PACKAGES, 'readwrite');
-            tx.objectStore(STORE_PACKAGES).put(updatedEntry);
-            tx.oncomplete = () => resolve();
-            tx.onerror = () => reject(tx.error);
-          });
-        } finally {
-          db.close();
-        }
-      }
       break;
     }
 
-    const eventId = `off-${lessonId.slice(0, 8)}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     await this.enqueueAction({
       clientEventId: eventId,
+      expectedGeneration: expectedGeneration ?? INITIAL_TRAINER_GENERATION,
       userId,
       lessonId,
       lessonTitle: matchedLesson?.title ?? 'Lesson',
@@ -584,20 +596,21 @@ export class OfflineStorageService {
       progressPercent: payload.progressPercent,
       isCompleted: payload.isCompleted,
       resetTrainer: payload.resetTrainer,
-      activeDurationSec: Math.max(0, Math.round(activeDurationSec)),
+      activeDurationSec: Math.max(0, Math.round(payload.activeDurationSec ?? activeDurationSec)),
       expectedRevisionNumber: matchedLesson?.revisionNumber ?? 0,
       occurredAtUtc: nowIso,
       stateJson: payload.stateJson,
       lastSectionId: payload.lastSectionId ?? null,
-    });
+    }, updatedEntry);
   }
 
-  async enqueueAction(action: OfflineQueuedAction): Promise<void> {
+  private async enqueueAction(action: OfflineQueuedAction, updatedEntry?: StoredOfflinePackage): Promise<void> {
     const db = await this.openDb();
     if (!db) return;
     try {
       await new Promise<void>((resolve, reject) => {
-        const tx = db.transaction(STORE_ACTIONS, 'readwrite');
+        const tx = db.transaction([STORE_ACTIONS, STORE_PACKAGES], 'readwrite');
+        if (updatedEntry) tx.objectStore(STORE_PACKAGES).put(updatedEntry);
         tx.objectStore(STORE_ACTIONS).put(action);
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);

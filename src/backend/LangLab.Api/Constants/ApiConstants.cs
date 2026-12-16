@@ -44,6 +44,10 @@ public static class HealthStatusValues
     public const string Healthy = "Healthy";
     public const string Degraded = "Degraded";
     public const string Unhealthy = "Unhealthy";
+    public const string Unavailable = "Unavailable";
+    public const string Disabled = "Disabled";
+    public const string Unconfigured = "Unconfigured";
+    public const string Configured = "Configured";
     public const string DatabaseCheckName = "sqlserver";
     public const string ReadyTag = "ready";
 }
@@ -69,6 +73,9 @@ public static class ProblemDetailsConstants
     public const string NotFoundType = "https://langlab.eu/problems/not-found";
     public const string ConflictType = "https://langlab.eu/problems/conflict";
     public const string RateLimitedType = "https://langlab.eu/problems/too-many-requests";
+    public const string BadGatewayType = "https://langlab.eu/problems/bad-gateway";
+    public const string UnavailableType = "https://langlab.eu/problems/service-unavailable";
+    public const string GatewayTimeoutType = "https://langlab.eu/problems/gateway-timeout";
     public const string ServerErrorType = "https://langlab.eu/problems/internal-error";
 
     public const string ValidationTitle = "Validation error";
@@ -77,5 +84,8 @@ public static class ProblemDetailsConstants
     public const string NotFoundTitle = "Resource not found";
     public const string ConflictTitle = "Conflict";
     public const string RateLimitedTitle = "Too many requests";
+    public const string BadGatewayTitle = "Invalid upstream response";
+    public const string UnavailableTitle = "Service unavailable";
+    public const string GatewayTimeoutTitle = "Gateway timeout";
     public const string ServerErrorTitle = "Internal server error";
 }

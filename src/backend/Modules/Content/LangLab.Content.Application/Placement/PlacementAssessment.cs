@@ -384,9 +384,9 @@ internal static class PlacementAssessment
             }
         }
 
-        var strengths = DeserializeOrEmpty<string>(attempt.StrengthsJson);
-        var focusAreas = DeserializeOrEmpty<string>(attempt.FocusAreasJson);
-        var breakdown = DeserializeOrEmpty<AdaptivePlacementBandScoreDto>(attempt.BreakdownJson);
+        var strengths = StoredList.Read<string>(attempt.StrengthsJson, JsonOptions);
+        var focusAreas = StoredList.Read<string>(attempt.FocusAreasJson, JsonOptions);
+        var breakdown = StoredList.Read<AdaptivePlacementBandScoreDto>(attempt.BreakdownJson, JsonOptions);
 
         return new PlacementAttemptDto(
             attempt.Id,
@@ -573,18 +573,6 @@ internal static class PlacementAssessment
         }
 
         return matches;
-    }
-
-    internal static IReadOnlyList<T> DeserializeOrEmpty<T>(string json)
-    {
-        try
-        {
-            return JsonSerializer.Deserialize<List<T>>(string.IsNullOrWhiteSpace(json) ? "[]" : json, JsonOptions) ?? [];
-        }
-        catch (JsonException)
-        {
-            return [];
-        }
     }
 
     internal static string NormalizeLanguage(string? language) =>

@@ -5,13 +5,12 @@ using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Hybrid;
 
 namespace LangLab.Content.Infrastructure.Cms;
 
 public sealed class CmsRepository(
     ContentDbContext dbContext,
-    HybridCache cache) : ICmsRepository
+    CatalogCache cache) : ICmsRepository
 {
     public async Task<(Lesson Lesson, CourseModule Module, Course Course)?> FindLessonWithContextAsync(
         Guid lessonId,
@@ -91,6 +90,14 @@ public sealed class CmsRepository(
             .AsNoTracking()
             .FirstOrDefaultAsync(r => r.LessonId == lessonId && r.Id == revisionId, cancellationToken);
     }
+
+    public Task<bool> IsPersistedAsync(Guid assetId, CancellationToken ct) =>
+        dbContext.MediaAssets.AsNoTracking().AnyAsync(a => a.Id == assetId, ct);
+
+    public async Task<bool> IsReferencedAsync(string url, CancellationToken ct) =>
+        await dbContext.Lessons.AnyAsync(l => l.ContentJson != null && l.ContentJson.Contains(url), ct) ||
+        await dbContext.LessonRevisions.AnyAsync(r => r.ContentJson != null && r.ContentJson.Contains(url), ct) ||
+        await dbContext.Courses.AnyAsync(c => c.CoverUrl == url, ct);
 
     public Task AddMediaAssetAsync(MediaAsset asset, CancellationToken cancellationToken = default)
     {
@@ -364,11 +371,19 @@ public sealed class CmsRepository(
         return Task.CompletedTask;
     }
 
-    public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
-        dbContext.SaveChangesAsync(cancellationToken);
+    public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        try { await dbContext.SaveChangesAsync(cancellationToken); }
+        catch (DbUpdateException ex) when (ex.InnerException is Microsoft.Data.SqlClient.SqlException sql &&
+            LangLab.BuildingBlocks.Infrastructure.Persistence.SqlServerErrors.IsUniqueViolation(sql.Number) &&
+            ex.Entries.Any(e => e.Entity is LessonRevision or Lesson or CourseModule or Course))
+        {
+            throw new DbUpdateConcurrencyException("Another editor saved the same content.", ex);
+        }
+    }
 
     public async Task InvalidateCatalogCacheAsync(CancellationToken cancellationToken = default)
     {
-        await cache.RemoveByTagAsync(ContentCacheKeys.CatalogTag, cancellationToken);
+        await cache.InvalidateAsync();
     }
 }

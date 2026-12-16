@@ -1,14 +1,11 @@
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Enums;
-using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using static LangLab.Billing.Application.BillingProjections;
 
 namespace LangLab.Billing.Application.Subscriptions;
 
 public sealed class CancelMySubscriptionCommandHandler(
-    IBillingRepository repository,
-    IClock clock)
+    ISubscriptionStore repository)
 {
     public async Task<Outcome<SubscriptionDto>> HandleAsync(Guid userId, CancellationToken cancellationToken = default)
     {
@@ -18,8 +15,7 @@ public sealed class CancelMySubscriptionCommandHandler(
             return (DomainFailure)new NotFoundFailure(BillingErrorCodes.SubscriptionNotFound, "No active subscription found.");
         }
 
-        sub.ScheduleCancelAtPeriodEnd(clock.UtcNow);
-        await repository.SaveChangesAsync(cancellationToken);
-        return MapSubscription(sub);
+        return (DomainFailure)new ConflictFailure(BillingErrorCodes.PortalRequired,
+            "Manage this subscription through the payment provider portal.");
     }
 }

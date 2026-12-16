@@ -4,10 +4,8 @@ import { extractApiError } from '../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { CatalogApiService } from '../catalog/catalog-api.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import {
-  M4Wave11ApiService,
-  TeamInviteCreatedDto,
-} from '../../core/m4/m4-wave11-api.service';
+import { TeamsApiService, TeamInviteCreatedDto } from '../../core/teams/teams-api.service';
+import { TeamChallengesApiService } from '../../core/teams/team-challenges-api.service';
 import { SessionStore } from '../../core/session/session.store';
 import {
   UiAlert,
@@ -260,7 +258,8 @@ import {
   `,
 })
 export class TeamsPage {
-  private readonly api = inject(M4Wave11ApiService);
+  private readonly teamsApi = inject(TeamsApiService);
+  private readonly teamChallengesApi = inject(TeamChallengesApiService);
   private readonly catalogApi = inject(CatalogApiService);
   private readonly session = inject(SessionStore);
 
@@ -284,7 +283,7 @@ export class TeamsPage {
   ];
 
   private readonly teamsResource = resource({
-    loader: () => firstValueFrom(this.api.listMyTeams()),
+    loader: () => firstValueFrom(this.teamsApi.listMyTeams()),
   });
 
   private readonly coursesResource = resource({
@@ -306,12 +305,12 @@ export class TeamsPage {
 
   private readonly progressResource = resource({
     params: () => this.activeTeamId(),
-    loader: ({ params }) => (params ? firstValueFrom(this.api.getTeamProgress(params)) : Promise.resolve(null)),
+    loader: ({ params }) => (params ? firstValueFrom(this.teamsApi.getTeamProgress(params)) : Promise.resolve(null)),
   });
 
   private readonly challengesResource = resource({
     params: () => this.activeTeamId(),
-    loader: ({ params }) => (params ? firstValueFrom(this.api.listTeamChallenges(params)) : Promise.resolve([])),
+    loader: ({ params }) => (params ? firstValueFrom(this.teamChallengesApi.listTeamChallenges(params)) : Promise.resolve([])),
   });
 
   protected readonly progress = computed(() => this.progressResource.value() ?? null);
@@ -336,7 +335,7 @@ export class TeamsPage {
     try {
       const seats = Math.max(1, Number(this.newTeamSeats()) || 10);
       const created = await firstValueFrom(
-        this.api.createTeam(this.newTeamName().trim(), this.session.user()?.activeTargetLanguage ?? 'es', seats),
+        this.teamsApi.createTeam(this.newTeamName().trim(), this.session.user()?.activeTargetLanguage ?? 'es', seats),
       );
       this.newTeamName.set('');
       this.selectedTeamId.set(created.id);
@@ -356,7 +355,7 @@ export class TeamsPage {
     this.busy.set(true);
     this.feedback.set(null);
     try {
-      const inv = await firstValueFrom(this.api.createInvite(teamId, this.inviteEmail().trim()));
+      const inv = await firstValueFrom(this.teamsApi.createInvite(teamId, this.inviteEmail().trim()));
       this.createdInvite.set(inv);
       this.inviteEmail.set('');
       this.feedbackTone.set('success');
@@ -372,7 +371,7 @@ export class TeamsPage {
     this.busy.set(true);
     this.feedback.set(null);
     try {
-      const team = await firstValueFrom(this.api.acceptInvite(this.acceptToken().trim()));
+      const team = await firstValueFrom(this.teamsApi.acceptInvite(this.acceptToken().trim()));
       this.acceptToken.set('');
       this.selectedTeamId.set(team.id);
       this.teamsResource.reload();
@@ -390,7 +389,7 @@ export class TeamsPage {
     if (!teamId) return;
     this.busy.set(true);
     try {
-      await firstValueFrom(this.api.removeMember(teamId, userId));
+      await firstValueFrom(this.teamsApi.removeMember(teamId, userId));
       this.progressResource.reload();
       this.teamsResource.reload();
     } catch (err: unknown) {
@@ -406,7 +405,7 @@ export class TeamsPage {
     if (!teamId || !courseId) return;
     this.busy.set(true);
     try {
-      await firstValueFrom(this.api.assignCourse(teamId, courseId));
+      await firstValueFrom(this.teamsApi.assignCourse(teamId, courseId));
       this.progressResource.reload();
       this.feedbackTone.set('success');
       this.feedback.set('Курс призначено команді.');
@@ -423,7 +422,7 @@ export class TeamsPage {
     this.busy.set(true);
     try {
       await firstValueFrom(
-        this.api.createTeamChallenge(
+        this.teamChallengesApi.createTeamChallenge(
           teamId,
           this.challengeTitle().trim(),
           this.challengeMetric() === 'lessons' ? 'lessons' : 'xp',

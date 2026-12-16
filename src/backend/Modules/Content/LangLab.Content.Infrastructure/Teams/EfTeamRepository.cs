@@ -1,7 +1,9 @@
-using System.Data;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.Data.SqlClient;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Teams;
 using LangLab.Content.Domain.Teams;
+using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -40,7 +42,7 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
         var roleMap = myMemberships.ToDictionary(m => m.TeamId, m => m.Role);
 
         return teams
-            .Select(t => (t, roleMap.GetValueOrDefault(t.Id, "Member"), counts.GetValueOrDefault(t.Id, 0)))
+            .Select(t => (t, roleMap.GetValueOrDefault(t.Id, TeamRoles.Member), counts.GetValueOrDefault(t.Id, 0)))
             .ToList();
     }
 
@@ -103,8 +105,15 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
             .ToDictionaryAsync(c => c.Id, ct);
     }
 
-    public Task<bool> CourseExistsAsync(Guid courseId, CancellationToken ct) =>
-        db.Courses.AsNoTracking().AnyAsync(c => c.Id == courseId, ct);
+    public async Task<bool> CourseExistsAsync(Guid courseId, Guid teamId, CancellationToken ct)
+    {
+        var target = await db.Teams.Where(t => t.Id == teamId).Select(t => t.TargetLanguage).SingleOrDefaultAsync(ct);
+        if (target is null) return false;
+        var language = LanguageCode.FromTrusted(target);
+        return await db.Courses.AnyAsync(c => c.Id == courseId && c.TargetLanguage == language
+            && c.Status == PublicationStatus.Published && c.Modules.Any(m => m.Status == PublicationStatus.Published
+                && m.Lessons.Any(l => l.Status == PublicationStatus.Published)), ct);
+    }
 
     public async Task<IReadOnlyDictionary<Guid, MemberActivitySlice>> ComputeMembershipBoundedActivityAsync(
         IReadOnlyList<TeamMember> members,
@@ -125,6 +134,8 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
 
         var progressRows = await db.LessonProgresses
             .AsNoTracking()
+            .Where(p => db.Lessons.Any(l => l.Id == p.LessonId && db.Modules.Any(m => m.Id == l.ModuleId
+                && db.Courses.Any(c => c.Id == m.CourseId && c.TargetLanguage == lang))))
             .Where(p => userIds.Contains(p.UserId) && p.IsCompleted && p.CompletedAtUtc != null && p.CompletedAtUtc >= minJoin && p.CompletedAtUtc <= nowUtc)
             .Select(p => new { p.UserId, CompletedAtUtc = p.CompletedAtUtc!.Value })
             .ToListAsync(ct);
@@ -145,18 +156,21 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
     }
 
     public async Task<IReadOnlyDictionary<Guid, int>> CountCourseCompletionsByMembersAsync(
-        IReadOnlyCollection<Guid> courseIds,
+        IReadOnlyList<TeamCourseAssignment> assignments,
         IReadOnlyList<TeamMember> members,
         DateTimeOffset nowUtc,
         CancellationToken ct)
     {
-        if (courseIds.Count == 0 || members.Count == 0) return new Dictionary<Guid, int>();
+        if (assignments.Count == 0 || members.Count == 0) return new Dictionary<Guid, int>();
+        var courseIds = assignments.Select(a => a.CourseId).Distinct().ToArray();
 
         var userIds = members.Select(m => m.UserId).Distinct().ToList();
         var courseLessonMap = await db.Modules
             .AsNoTracking()
-            .Where(m => courseIds.Contains(m.CourseId))
-            .SelectMany(m => m.Lessons.Select(l => new { m.CourseId, LessonId = l.Id }))
+            .Where(m => courseIds.Contains(m.CourseId) && m.Status == PublicationStatus.Published
+                && db.Courses.Any(c => c.Id == m.CourseId && c.Status == PublicationStatus.Published))
+            .SelectMany(m => m.Lessons.Where(l => l.Status == PublicationStatus.Published)
+                .Select(l => new { m.CourseId, LessonId = l.Id }))
             .ToListAsync(ct);
 
         var allLessonIds = courseLessonMap.Select(x => x.LessonId).Distinct().ToList();
@@ -164,13 +178,13 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
 
         var completed = await db.LessonProgresses
             .AsNoTracking()
-            .Where(p => userIds.Contains(p.UserId) && allLessonIds.Contains(p.LessonId) && p.IsCompleted)
-            .Select(p => new { p.UserId, p.LessonId })
+            .Where(p => userIds.Contains(p.UserId) && allLessonIds.Contains(p.LessonId) && p.IsCompleted && p.CompletedAtUtc <= nowUtc)
+            .Select(p => new { p.UserId, p.LessonId, p.CompletedAtUtc })
             .ToListAsync(ct);
 
         var completedByUser = completed
             .GroupBy(x => x.UserId)
-            .ToDictionary(g => g.Key, g => g.Select(x => x.LessonId).ToHashSet());
+            .ToDictionary(g => g.Key, g => g.ToDictionary(x => x.LessonId, x => x.CompletedAtUtc));
 
         var counts = new Dictionary<Guid, int>();
         foreach (var courseId in courseIds)
@@ -182,8 +196,11 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
                 continue;
             }
 
+            var assignment = assignments.Single(a => a.CourseId == courseId);
             var completedMembers = members.Count(m =>
-                completedByUser.TryGetValue(m.UserId, out var set) && lessonsForCourse.IsSubsetOf(set));
+                completedByUser.TryGetValue(m.UserId, out var set) && lessonsForCourse.All(id =>
+                    set.TryGetValue(id, out var date) && date >= assignment.CreatedAtUtc
+                    && date >= m.JoinedAtUtc && date <= (m.RemovedAtUtc ?? nowUtc)));
             counts[courseId] = completedMembers;
         }
 
@@ -199,46 +216,33 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
         DateTimeOffset nowUtc,
         CancellationToken ct)
     {
-        await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+        if (invitation.TeamId != team.Id || !invitation.IsUsableAt(nowUtc)) return false;
+        var activeCount = await CountActiveMembersAsync(team.Id, ct);
+        if (activeCount >= team.SeatLimit) return false;
+
+        var existing = await db.TeamMembers
+            .Where(m => m.TeamId == team.Id && m.UserId == userId)
+            .OrderByDescending(m => m.JoinedAtUtc)
+            .FirstOrDefaultAsync(ct);
+        if (existing is { IsActive: true }) return false;
+        if (existing is null)
+            db.TeamMembers.Add(TeamMember.Create(team.Id, userId, displayName, email, TeamRoles.Member, nowUtc));
+        else
+            existing.Reactivate(displayName, email, TeamRoles.Member, nowUtc);
+
+        invitation.MarkAccepted(nowUtc);
+        // Include the capacity row in the same commit, even if its limit is unchanged.
+        // SQL Server advances RowVersion, so two snapshots cannot both spend the final seat.
+        db.Entry(team).Property(t => t.SeatLimit).IsModified = true;
         try
         {
-            var freshInvite = await db.TeamInvitations.FirstOrDefaultAsync(i => i.Id == invitation.Id, ct);
-            if (freshInvite is null || !freshInvite.IsUsableAt(nowUtc))
-            {
-                await tx.RollbackAsync(ct);
-                return false;
-            }
-
-            var activeCount = await db.TeamMembers.CountAsync(m => m.TeamId == team.Id && m.RemovedAtUtc == null, ct);
-            if (activeCount >= team.SeatLimit)
-            {
-                await tx.RollbackAsync(ct);
-                return false;
-            }
-
-            var existingMember = await db.TeamMembers.FirstOrDefaultAsync(m => m.TeamId == team.Id && m.UserId == userId, ct);
-            if (existingMember is null)
-            {
-                await db.TeamMembers.AddAsync(TeamMember.Create(team.Id, userId, displayName, email, "Member", nowUtc), ct);
-            }
-            else if (!existingMember.IsActive)
-            {
-                existingMember.Reactivate(displayName, email, "Member", nowUtc);
-            }
-            else
-            {
-                await tx.RollbackAsync(ct);
-                return false;
-            }
-
-            freshInvite.MarkAccepted(nowUtc);
             await db.SaveChangesAsync(ct);
-            await tx.CommitAsync(ct);
             return true;
         }
-        catch (DbUpdateConcurrencyException)
+        catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
+            ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
         {
-            await tx.RollbackAsync(ct);
+            db.ChangeTracker.Clear();
             return false;
         }
     }

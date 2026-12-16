@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Domain.Entities;
@@ -9,8 +10,6 @@ namespace LangLab.Identity.Infrastructure.Repositories;
 
 public sealed class RegistrationRepository(IdentityDbContext dbContext) : IRegistrationRepository
 {
-    private const int SqlServerUniqueIndexViolation = 2601;
-    private const int SqlServerUniqueConstraintViolation = 2627;
 
     public Task<bool> ExistsByNormalizedEmailAsync(string normalizedEmail, CancellationToken cancellationToken = default) =>
         dbContext.Users.AsNoTracking().AnyAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken);
@@ -64,5 +63,5 @@ public sealed class RegistrationRepository(IdentityDbContext dbContext) : IRegis
 
     private static bool IsUniqueConstraintViolation(DbUpdateException ex) =>
         ex.InnerException is SqlException sqlEx &&
-        (sqlEx.Number == SqlServerUniqueIndexViolation || sqlEx.Number == SqlServerUniqueConstraintViolation);
+        SqlServerErrors.IsUniqueViolation(sqlEx.Number);
 }

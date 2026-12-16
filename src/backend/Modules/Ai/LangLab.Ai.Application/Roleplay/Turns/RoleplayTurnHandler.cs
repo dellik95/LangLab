@@ -1,16 +1,16 @@
-using LangLab.Ai.Application.Tutor;
-using static LangLab.Ai.Application.Roleplay.RoleplayProjection;
 using System.Text;
 using System.Text.Json;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
+using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
+using static LangLab.Ai.Application.Roleplay.RoleplayProjection;
 
 namespace LangLab.Ai.Application.Roleplay.Turns;
 
@@ -42,15 +42,6 @@ public sealed class RoleplayTurnHandler(
                 "You do not have access to this roleplay session.");
         }
 
-        if (session.Status == RoleplaySessionStatus.Completed)
-        {
-            return (DomainFailure)new ConflictFailure(
-                AiErrorCodes.RoleplayAlreadyFinished,
-                session.InstructionLocale == "en"
-                    ? "This roleplay session is already completed. Start a new scenario to practice again."
-                    : "Цей рольовий діалог уже завершено. Почніть новий сценарій для наступної практики.");
-        }
-
         var scenario = RoleplayScenarioCatalog.FindById(session.ScenarioId);
         if (scenario is null)
         {
@@ -69,7 +60,7 @@ public sealed class RoleplayTurnHandler(
 
         var conversation = await tutorRepository.FindConversationByIdAsync(
             session.ConversationId,
-            includeMessages: true,
+            includeMessages: false,
             cancellationToken);
 
         if (conversation is null)
@@ -79,59 +70,35 @@ public sealed class RoleplayTurnHandler(
                 "Backing roleplay conversation was not found.");
         }
 
-        // Idempotency check
-        var existingUserMessage = await tutorRepository.FindMessageByClientIdAsync(
-            conversation.Id,
-            clientMessageId,
-            cancellationToken);
-
-        if (existingUserMessage is not null && existingUserMessage.State == AiMessageState.Completed)
+        async Task<AiMessage[]> ReadTranscriptAsync()
         {
-            var existingAssistant = await tutorRepository.FindAssistantReplyAfterAsync(
-                conversation.Id,
-                existingUserMessage.Sequence,
-                cancellationToken);
-
-            if (existingAssistant is not null)
-            {
-                var allMsgs = conversation.Messages.OrderBy(m => m.Sequence).ToArray();
-                return new SendRoleplayMessageResponse(
-                    MapDetail(session, scenario, allMsgs),
-                    MapMessage(existingUserMessage),
-                    MapMessage(existingAssistant),
-                    FromIdempotentCache: true);
-            }
+            var detail = await tutorRepository.FindConversationByIdAsync(session.ConversationId,
+                includeMessages: true, cancellationToken);
+            return detail?.Messages.OrderBy(m => m.Sequence).ToArray() ?? [];
         }
 
-        var nowUtc = clock.UtcNow;
-        var isRetry = existingUserMessage is not null;
-        AiMessage userMessage;
+        ConflictFailure? closed = session.Status == RoleplaySessionStatus.Completed
+            ? new ConflictFailure(
+                AiErrorCodes.RoleplayAlreadyFinished,
+                session.InstructionLocale == "en"
+                    ? "This roleplay session is already completed. Start a new scenario to practice again."
+                    : "Цей рольовий діалог уже завершено. Почніть новий сценарій для наступної практики.")
+            : null;
 
-        if (existingUserMessage is not null)
-        {
-            userMessage = existingUserMessage;
-            userMessage.MarkPendingForRetry();
-            await tutorRepository.SaveChangesAsync(cancellationToken);
-        }
-        else
-        {
-            var nextSeq = await tutorRepository.GetNextSequenceAsync(conversation.Id, cancellationToken);
-            userMessage = AiMessage.CreateUser(conversation.Id, nextSeq, content, clientMessageId, nowUtc);
-            await tutorRepository.AddMessageAsync(userMessage, cancellationToken);
-            conversation.UpdateSummary(null, content, Math.Max(conversation.MessageCount + 1, nextSeq), nowUtc);
-            await tutorRepository.SaveChangesAsync(cancellationToken);
-        }
+        var accepted = await ConversationTurn.AcceptAsync(tutorRepository, conversation, clientMessageId,
+            content, null, clock.UtcNow, cancellationToken, closed);
+        if (accepted.Value is DomainFailure conflict) return conflict;
+        var turn = (ConversationTurn)accepted.Value;
+        var userMessage = turn.User;
+        if (turn.Reply is { } reply)
+            return new SendRoleplayMessageResponse(MapDetail(session, scenario, await ReadTranscriptAsync()),
+                MapMessage(userMessage), MapMessage(reply), true);
 
         var alreadyCompleted = ParseStringSet(session.CompletedMissionsJson);
-        var scenarioContext = BuildScenarioPromptMetadata(scenario, session, conversation, userMessage.Sequence, alreadyCompleted);
-
-        var gatewayRequestId = isRetry
-            ? $"roleplay:{sessionId:N}:{clientMessageId}:retry:{nowUtc.ToUnixTimeMilliseconds()}"
-            : $"roleplay:{sessionId:N}:{clientMessageId}";
-        if (gatewayRequestId.Length > AiLimits.RequestIdMaxLength)
-        {
-            gatewayRequestId = gatewayRequestId[..AiLimits.RequestIdMaxLength];
-        }
+        var history = await tutorRepository.GetHistoryAsync(conversation.Id, userMessage.Sequence,
+            AiLimits.TutorHistoryContextWindow, cancellationToken);
+        var scenarioContext = BuildScenarioPromptMetadata(scenario, session, history, alreadyCompleted);
+        var gatewayRequestId = turn.RequestId("roleplay", sessionId);
 
         var promptParams = new PromptRenderParameters(
             TargetLanguage: session.TargetLanguage,
@@ -156,11 +123,7 @@ public sealed class RoleplayTurnHandler(
             cancellationToken);
 
         if (runOutcome.Value is DomainFailure failure)
-        {
-            userMessage.MarkFailed(failure.GetCode(), traceId);
-            await tutorRepository.SaveChangesAsync(CancellationToken.None);
-            return failure;
-        }
+            return await turn.RecordFailureAsync(tutorRepository, failure, traceId);
 
         var runResult = (AgentRunResult<RoleplayTurnOutput>)runOutcome.Value;
         var output = runResult.Output;
@@ -196,20 +159,14 @@ public sealed class RoleplayTurnHandler(
             runResult.TraceId,
             completedAtUtc);
 
+        assistantMessage.BindReply(userMessage);
         await tutorRepository.AddMessageAsync(assistantMessage, cancellationToken);
         conversation.UpdateSummary(null, output.Reply.Trim(), Math.Max(conversation.MessageCount + 1, assistantSeq), completedAtUtc);
         session.UpdateCompletedMissions(JsonSerializer.Serialize(mergedMissions.ToArray(), JsonOptions), completedAtUtc);
-        await roleplayRepository.SaveChangesAsync(cancellationToken);
-
-        var refreshedMessages = conversation.Messages
-            .Where(m => m.Id != userMessage.Id && m.Id != assistantMessage.Id)
-            .Append(userMessage)
-            .Append(assistantMessage)
-            .OrderBy(m => m.Sequence)
-            .ToArray();
+        if (!await tutorRepository.TrySaveTurnAsync(cancellationToken)) return ConversationTurn.Changed();
 
         return new SendRoleplayMessageResponse(
-            MapDetail(session, scenario, refreshedMessages),
+            MapDetail(session, scenario, await ReadTranscriptAsync()),
             MapMessage(userMessage),
             MapMessage(assistantMessage),
             FromIdempotentCache: runResult.FromIdempotentCache);
@@ -218,8 +175,7 @@ public sealed class RoleplayTurnHandler(
     private static string BuildScenarioPromptMetadata(
         RoleplayScenarioDefinition scenario,
         RoleplaySession session,
-        AiConversation conversation,
-        int currentSequence,
+        IReadOnlyList<AiMessage> recent,
         IReadOnlySet<string> completedMissions)
     {
         var sb = new StringBuilder();
@@ -236,13 +192,7 @@ public sealed class RoleplayTurnHandler(
             sb.AppendLine($"- [{status}] {m.Id}: {m.LabelEn}");
         }
 
-        var recent = conversation.Messages
-            .Where(m => m.Sequence < currentSequence && m.State == AiMessageState.Completed)
-            .OrderBy(m => m.Sequence)
-            .TakeLast(AiLimits.TutorHistoryContextWindow)
-            .ToArray();
-
-        if (recent.Length > 0)
+        if (recent.Count > 0)
         {
             sb.AppendLine("RECENT_TURNS:");
             foreach (var msg in recent)

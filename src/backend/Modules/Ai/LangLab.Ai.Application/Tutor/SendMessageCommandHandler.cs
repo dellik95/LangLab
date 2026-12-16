@@ -41,12 +41,8 @@ public sealed class SendMessageCommandHandler(
         var clientMessageId = string.IsNullOrWhiteSpace(request.ClientMessageId)
             ? Guid.NewGuid().ToString("N")
             : request.ClientMessageId.Trim();
-        if (clientMessageId.Length > AiLimits.RequestIdMaxLength)
-        {
-            clientMessageId = clientMessageId[..AiLimits.RequestIdMaxLength];
-        }
 
-        var conversation = await repository.FindConversationByIdAsync(conversationId, includeMessages: true, cancellationToken);
+        var conversation = await repository.FindConversationByIdAsync(conversationId, includeMessages: false, cancellationToken);
         if (conversation is null)
         {
             return (DomainFailure)new NotFoundFailure(AiErrorCodes.ConversationNotFound, "AI conversation not found.");
@@ -57,74 +53,17 @@ public sealed class SendMessageCommandHandler(
             return (DomainFailure)new ForbiddenFailure(AiErrorCodes.ConversationForbidden, "You do not have access to this conversation.");
         }
 
-        // 1. Idempotency / Retry check by (ConversationId, ClientMessageId) (#40)
-        var existingUserMessage = await repository.FindMessageByClientIdAsync(conversationId, clientMessageId, cancellationToken);
-        if (existingUserMessage is not null)
-        {
-            if (existingUserMessage.State == AiMessageState.Completed)
-            {
-                var existingReply = await repository.FindAssistantReplyAfterAsync(conversationId, existingUserMessage.Sequence, cancellationToken);
-                if (existingReply is not null)
-                {
-                    return new SendTutorMessageResponse(
-                        MapSummary(conversation),
-                        MapMessage(existingUserMessage),
-                        MapMessage(existingReply),
-                        FromIdempotentCache: true);
-                }
-            }
-            else if (existingUserMessage.State == AiMessageState.Pending)
-            {
-                return (DomainFailure)new ConflictFailure(
-                    AiErrorCodes.ProviderRateLimited,
-                    "This message is already being processed.");
-            }
-        }
+        var accepted = await ConversationTurn.AcceptAsync(repository, conversation, clientMessageId,
+            content, BuildTitleFromFirstMessage(content), clock.UtcNow, cancellationToken);
+        if (accepted.Value is DomainFailure conflict) return conflict;
+        var turn = (ConversationTurn)accepted.Value;
+        var userMessage = turn.User;
+        if (turn.Reply is { } reply)
+            return new SendTutorMessageResponse(MapSummary(conversation), MapMessage(userMessage), MapMessage(reply), true);
 
-        if (existingUserMessage is null && conversation.Messages.Count >= AiLimits.TutorMaxMessagesPerConversation)
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "conversation",
-                conversation.InstructionLocale == "uk"
-                    ? "Досягнуто ліміту повідомлень у цьому діалозі. Створіть нову бесіду."
-                    : "This conversation reached its message limit. Please start a new conversation.",
-                AiErrorCodes.ConversationHistoryLimit);
-        }
-
-        var nowUtc = clock.UtcNow;
-        AiMessage userMessage;
-        var isRetry = existingUserMessage is not null;
-
-        if (existingUserMessage is not null)
-        {
-            userMessage = existingUserMessage;
-            userMessage.MarkPendingForRetry();
-            await repository.SaveChangesAsync(cancellationToken);
-        }
-        else
-        {
-            var nextSeq = await repository.GetNextSequenceAsync(conversationId, cancellationToken);
-            userMessage = AiMessage.CreateUser(conversationId, nextSeq, content, clientMessageId, nowUtc);
-            await repository.AddMessageAsync(userMessage, cancellationToken);
-            conversation.UpdateSummary(
-                conversation.MessageCount == 0 ? BuildTitleFromFirstMessage(content) : null,
-                content,
-                conversation.Messages.Count + 1,
-                nowUtc);
-            await repository.SaveChangesAsync(cancellationToken);
-        }
-
-        // 2. Build bounded conversation history context
-        var historyMetadata = BuildHistoryMetadata(conversation, userMessage.Sequence);
-
-        // On retry after failure, derive a fresh gateway requestId so previous failed reservation doesn't block retry
-        var gatewayRequestId = isRetry
-            ? $"tutor:{conversationId:N}:{clientMessageId}:retry:{nowUtc.ToUnixTimeMilliseconds()}"
-            : $"tutor:{conversationId:N}:{clientMessageId}";
-        if (gatewayRequestId.Length > AiLimits.RequestIdMaxLength)
-        {
-            gatewayRequestId = gatewayRequestId[..AiLimits.RequestIdMaxLength];
-        }
+        var history = await repository.GetHistoryAsync(conversationId, userMessage.Sequence, AiLimits.TutorHistoryContextWindow, cancellationToken);
+        var historyMetadata = BuildHistoryMetadata(conversation, history);
+        var gatewayRequestId = turn.RequestId("tutor", conversationId);
 
         var promptParams = new PromptRenderParameters(
             TargetLanguage: conversation.TargetLanguage,
@@ -149,11 +88,7 @@ public sealed class SendMessageCommandHandler(
             cancellationToken);
 
         if (runOutcome.Value is DomainFailure failure)
-        {
-            userMessage.MarkFailed(failure.GetCode(), traceId);
-            await repository.SaveChangesAsync(CancellationToken.None);
-            return failure;
-        }
+            return await turn.RecordFailureAsync(repository, failure, traceId);
 
         var runResult = (AgentRunResult<TutorAgentOutput>)runOutcome.Value;
         var output = runResult.Output;
@@ -179,13 +114,14 @@ public sealed class SendMessageCommandHandler(
             runResult.TraceId,
             completedAtUtc);
 
+        assistantMessage.BindReply(userMessage);
         await repository.AddMessageAsync(assistantMessage, cancellationToken);
         conversation.UpdateSummary(
             null,
             output.Reply,
             Math.Max(conversation.MessageCount + 1, assistantSequence),
             completedAtUtc);
-        await repository.SaveChangesAsync(cancellationToken);
+        if (!await repository.TrySaveTurnAsync(cancellationToken)) return ConversationTurn.Changed();
 
         return new SendTutorMessageResponse(
             MapSummary(conversation),
@@ -197,7 +133,7 @@ public sealed class SendMessageCommandHandler(
     private static bool ValidateTutorOutput(TutorAgentOutput output) =>
         !string.IsNullOrWhiteSpace(output.Reply);
 
-    private static string BuildHistoryMetadata(AiConversation conversation, int currentUserSequence)
+    private static string BuildHistoryMetadata(AiConversation conversation, IReadOnlyList<AiMessage> history)
     {
         var sb = new StringBuilder();
         sb.AppendLine($"Tutor mode: {conversation.Mode}");
@@ -205,12 +141,7 @@ public sealed class SendMessageCommandHandler(
         sb.AppendLine($"Instruction locale for all explanations: {conversation.InstructionLocale}");
         sb.AppendLine($"Student CEFR level: {conversation.LevelCode}");
 
-        var recent = conversation.Messages
-            .Where(m => m.Sequence < currentUserSequence && m.State == AiMessageState.Completed)
-            .OrderByDescending(m => m.Sequence)
-            .Take(AiLimits.TutorHistoryContextWindow)
-            .OrderBy(m => m.Sequence)
-            .ToArray();
+        var recent = history.ToArray();
 
         if (recent.Length > 0)
         {

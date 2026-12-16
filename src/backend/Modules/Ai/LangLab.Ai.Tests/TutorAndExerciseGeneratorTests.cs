@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
@@ -51,7 +52,7 @@ public sealed class TutorAndExerciseGeneratorTests
         TutorActions Tutor,
         ExerciseActions Generator,
         MockLlmProvider Provider,
-        StubPrivateSessionLauncher Launcher)> CreateHarnessAsync()
+        StubPrivateSessionLauncher Launcher)> CreateHarnessAsync(IAiChatProvider? customProvider = null)
     {
         var dbOptions = new DbContextOptionsBuilder<AiDbContext>()
             .UseInMemoryDatabase($"AiTutorGenTests_{Guid.NewGuid():N}")
@@ -78,7 +79,7 @@ public sealed class TutorAndExerciseGeneratorTests
 
         var runner = new AgentRunner(
             aiRepo,
-            provider,
+            customProvider ?? provider,
             new RuleBasedAiContentModerator(),
             new PromptTemplateRenderer(),
             options,
@@ -96,6 +97,72 @@ public sealed class TutorAndExerciseGeneratorTests
             new SubmitForEditorialReviewCommandHandler(genRepo));
 
         return (db, tutor, generator, provider, launcher);
+    }
+
+    private sealed class PausedProvider : IAiChatProvider
+    {
+        public MockLlmProvider Inner { get; } = new();
+        public string ProviderName => Inner.ProviderName;
+        public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public TaskCompletionSource Resume { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public async Task<AiProviderResponse<T>> CompleteStructuredAsync<T>(AiProviderRequest request,
+            CancellationToken cancellationToken = default) where T : notnull
+        {
+            Started.SetResult();
+            await Resume.Task.WaitAsync(cancellationToken);
+            return await Inner.CompleteStructuredAsync<T>(request, cancellationToken);
+        }
+    }
+
+    [Fact]
+    public async Task Parallel_delivery_keeps_the_owners_turn_pending_and_charges_once()
+    {
+        var provider = new PausedProvider();
+        var (db, tutor, _, _, _) = await CreateHarnessAsync(provider);
+        await using var disposable = db;
+        var user = Guid.NewGuid();
+        var created = await tutor.CreateConversation.HandleAsync(user, new CreateAiConversationRequest("es", "uk", "B1", "grammar"));
+        var id = Assert.IsType<AiConversationSummaryDto>(created.Value).Id;
+        var request = new SendTutorMessageRequest("Hola, soy en Madrid hoy!", "parallel");
+        var first = tutor.SendMessage.HandleAsync(user, id, request, "first");
+        await provider.Started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        try
+        {
+            var duplicate = await tutor.SendMessage.HandleAsync(user, id, request, "duplicate");
+            Assert.Equal(AiErrorCodes.RequestInProgress, Assert.IsType<DomainFailure>(duplicate.Value).GetCode());
+            Assert.Equal(AiMessageState.Pending, (await db.AiMessages.AsNoTracking().SingleAsync()).State);
+        }
+        finally
+        {
+            provider.Resume.TrySetResult();
+        }
+        Assert.IsType<SendTutorMessageResponse>((await first).Value);
+        Assert.Equal(1, provider.Inner.CallCount);
+        Assert.Equal(ReservationState.Committed, (await db.UsageReservations.AsNoTracking().SingleAsync()).State);
+    }
+
+    [Fact]
+    public async Task Tutor_retries_the_same_client_message_after_a_real_provider_rate_limit()
+    {
+        var user = Guid.NewGuid();
+        var (db, tutor, _, mock, _) = await CreateHarnessAsync();
+        var created = await tutor.CreateConversation.HandleAsync(user, new CreateAiConversationRequest("es", "uk", "B1", "grammar"));
+        var id = Assert.IsType<AiConversationSummaryDto>(created.Value).Id;
+        var request = new SendTutorMessageRequest("Hola, soy en Madrid hoy!", "retry-me");
+        await using var disposable = db;
+        mock.FaultMode = MockLlmFaultMode.RateLimited;
+        var limited = await tutor.SendMessage.HandleAsync(user, id, request, "limited");
+        Assert.IsType<TooManyRequestsFailure>(Assert.IsType<DomainFailure>(limited.Value).Value);
+        db.ChangeTracker.Clear();
+        mock.FaultMode = MockLlmFaultMode.None;
+        var result = await tutor.SendMessage.HandleAsync(user, id, request, "retried");
+        Assert.IsType<SendTutorMessageResponse>(result.Value);
+        var repeated = await tutor.SendMessage.HandleAsync(user, id, request, "delivered");
+        Assert.True(Assert.IsType<SendTutorMessageResponse>(repeated.Value).FromIdempotentCache);
+        Assert.Equal(2, mock.CallCount);
+        Assert.Equal(1, (await db.AiMessages.AsNoTracking().SingleAsync(m => m.ClientMessageId == "retry-me")).Attempt);
+        Assert.Equal(2, await db.UsageReservations.CountAsync());
     }
 
     [Fact]

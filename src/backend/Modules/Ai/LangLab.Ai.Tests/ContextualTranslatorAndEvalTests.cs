@@ -24,7 +24,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
         public Task<EntitlementCheckResult> CheckAsync(Guid userId, string entitlementKey, CancellationToken cancellationToken = default) =>
             Task.FromResult(new EntitlementCheckResult(true, "test", "test", entitlementKey, "test"));
         public Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(Guid userId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public void InvalidateCache(Guid userId) { }
+        public Task InvalidateCacheAsync(Guid userId) => Task.CompletedTask;
     }
 
     [GeneratedRegex(@"[\u0400-\u04FF]")]
@@ -69,7 +69,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
         var store = new TranslationStore(db, new Microsoft.Extensions.Caching.Memory.MemoryCache(new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions()),
             new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         var handler = new TranslationActions(
-            new TranslateCommandHandler(new ResolveTranslationBatchCommandHandler(store, repo, new TranslationGeneration([new AiTranslationProvider(runner, new TestEntitlements())], store, clock))),
+            new TranslateCommandHandler(new ResolveTranslationBatchCommandHandler(store, new TranslationGeneration([new AiTranslationProvider(runner, new TestEntitlements())], store, clock))),
             new GetTranslationHistoryQueryHandler(repo),
             new DeleteHistoryItemCommandHandler(repo));
         return (handler, provider, db);
@@ -78,7 +78,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
     [Fact]
     public async Task TranslateAsync_SupportsBothDirections_AndIsolatesHistoryPerOwner()
     {
-        var (handler, _, _) = await CreateTranslatorAsync();
+        var (handler, provider, db) = await CreateTranslatorAsync();
         var alice = Guid.NewGuid();
         var bob = Guid.NewGuid();
 
@@ -88,6 +88,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
             "trace-t-1");
 
         var res1 = Assert.IsType<TranslationResultDto>(ukToEs.Value);
+        Assert.True(provider.LastRequestRequiredNativeSchema);
         Assert.Contains("Normalmente desayuno", res1.Translation);
         Assert.NotEmpty(res1.Explanation);
         Assert.NotEmpty(res1.RelatedExpressions);
@@ -99,6 +100,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
 
         var res2 = Assert.IsType<TranslationResultDto>(esToUk.Value);
         Assert.Contains("забронювати", res2.Translation);
+        Assert.Equal("uk", (await db.AiExecutionLogs.SingleAsync(x => x.TraceId == "trace-t-2")).TargetLanguage);
 
         var aliceHistory = await handler.GetHistory.HandleAsync(alice);
         var bobHistory = await handler.GetHistory.HandleAsync(bob);

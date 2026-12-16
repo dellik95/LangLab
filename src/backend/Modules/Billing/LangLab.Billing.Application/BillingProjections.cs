@@ -24,7 +24,8 @@ internal static class BillingProjections
 
     internal static SubscriptionDto MapSubscription(Subscription s) => new(
         s.Id, s.PlanCode, s.BillingCycle.ToString(), s.Status.ToString(), s.Provider,
-        s.CurrentPeriodStartUtc, s.CurrentPeriodEndUtc, s.GracePeriodEndUtc, s.CancelAtPeriodEnd, s.CanceledAtUtc);
+        s.CurrentPeriodStartUtc, s.CurrentPeriodEndUtc, s.GracePeriodEndUtc, s.CancelAtPeriodEnd, s.CanceledAtUtc,
+        CancellationPending: s.CancellationRequestId.HasValue && s.Status != Domain.Enums.SubscriptionStatus.Canceled);
 
     internal static InvoiceDto MapInvoice(Invoice i) => new(
         i.Id, i.InvoiceNumber, i.Kind.ToString(), i.RelatedInvoiceId, i.PlanCode, i.Currency,

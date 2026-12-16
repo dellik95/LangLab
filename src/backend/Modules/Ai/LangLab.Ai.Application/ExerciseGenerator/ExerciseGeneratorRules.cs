@@ -22,6 +22,7 @@ internal static class ExerciseGeneratorRules
 
         foreach (var item in output.Exercises)
         {
+            if (item is null) return false;
             var canonicalType = CanonicalizeTypeName(item.ExerciseType ?? string.Empty);
             if (enforceSingleType && !string.Equals(canonicalType, requestedType, StringComparison.OrdinalIgnoreCase))
             {
@@ -85,6 +86,7 @@ internal static class ExerciseGeneratorRules
             case "FillInBlank":
                 {
                     var sentence = item.Sentence?.Trim() ?? string.Empty;
+                    if (item.AcceptedBlanks?.Any(slot => slot is null) == true) return false;
                     var blanks = item.AcceptedBlanks?
                         .Select(slot => slot
                             .Select(v => v?.Trim() ?? string.Empty)

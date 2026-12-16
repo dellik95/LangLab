@@ -35,7 +35,7 @@ flowchart LR
 | **Мовне демо** | `/learn/:languageSlug` | Демо-урок без реєстрації + гостьовий контекстний перекладач із rate limiting |
 | **Публічний каталог** | `/courses`, `/courses/:slug` | Огляд опублікованих курсів із фільтрами за рівнем і **програмою** (`Course.Program`) |
 | **Автентифікація** | `/auth/login`, `/auth/register` | Повноекранний Day/Night спліт-екран, Email+пароль, Google OIDC, MFA (TOTP) |
-| **Тарифи та білінг** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Premium (Pro)`, `Team` (місячна/річна оплата), ПДВ ЄС, PDF-рахунки, Stripe / Dev checkout |
+| **Тарифи та білінг** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Premium (Pro)`, `Team` (місячна/річна оплата), ПДВ ЄС, PDF-рахунки, Stripe Checkout |
 
 ### Публічний лендинг (Світла і Темна теми)
 ![Лендинг LangLab — світла тема](screenshots/landing-light.png)

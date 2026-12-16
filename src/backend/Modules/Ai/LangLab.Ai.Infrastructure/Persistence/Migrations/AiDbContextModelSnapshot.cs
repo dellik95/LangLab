@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208215442_CoverAnalyticsReportQueries";
+    public override string LastMigrationId => "20261215084351_ScheduleTranslationAudit";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -288,6 +288,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(16)");
 
                 b.Property<int>("MessageCount")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
 
                 b.Property<string>("Mode")
@@ -424,6 +425,12 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<int>("Attempt")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasDefaultValue(0);
+
                 b.Property<string>("ClientMessageId")
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
@@ -453,6 +460,9 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
 
+                b.Property<Guid?>("ReplyToMessageId")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Role")
                     .IsRequired()
                     .HasMaxLength(24)
@@ -462,6 +472,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 b.Property<string>("State")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -471,6 +482,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(128)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("ReplyToMessageId")
+                    .IsUnique()
+                    .HasFilter("[ReplyToMessageId] IS NOT NULL");
 
                 b.HasIndex("ConversationId", "ClientMessageId")
                     .IsUnique()
@@ -507,6 +522,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("ReservedTokens")
                     .HasColumnType("int");
+
+                b.Property<decimal>("ReservedUsd")
+                    .HasPrecision(10, 6)
+                    .HasColumnType("decimal(10,6)");
 
                 b.Property<byte[]>("RowVersion")
                     .IsConcurrencyToken()
@@ -718,6 +737,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -745,6 +765,8 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("UserId", "RequestId")
                     .IsUnique();
+
+                b.HasIndex("Status", "CreatedAtUtc", "Id");
 
                 b.ToTable("GenerationJobs", "ai");
             });
@@ -776,6 +798,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(16)");
 
                 b.Property<bool>("IsActive")
+                    .IsConcurrencyToken()
                     .HasColumnType("bit");
 
                 b.Property<Guid>("LessonId")
@@ -808,6 +831,11 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<bool>("VectorSynced")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(false);
+
                 b.Property<string>("Visibility")
                     .IsRequired()
                     .HasMaxLength(24)
@@ -816,6 +844,9 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("TextHash");
+
+                b.HasIndex("LessonId", "Id")
+                    .HasFilter("[VectorSynced] = 0");
 
                 b.HasIndex("LessonId", "IsActive");
 
@@ -1289,6 +1320,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .HasColumnType("nvarchar(450)");
 
+                b.Property<Guid>("AdmissionRevision")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<bool>("AllowFallback")
                     .HasColumnType("bit");
 
@@ -1340,6 +1375,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "Azure",
+                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1357,6 +1393,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "Google",
+                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1374,6 +1411,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "AI",
+                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1409,6 +1447,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset>("CreatedAtUtc")
                     .HasColumnType("datetimeoffset");
 
+                b.Property<string>("RequestHash")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
                 b.Property<string>("RequestId")
                     .IsRequired()
                     .HasMaxLength(128)
@@ -1417,10 +1459,15 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("ReservedTokens")
                     .HasColumnType("int");
 
+                b.Property<decimal>("ReservedUsd")
+                    .HasPrecision(10, 6)
+                    .HasColumnType("decimal(10,6)");
+
                 b.Property<string>("ResultJson")
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("State")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -1437,6 +1484,8 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.HasKey("Id");
+
+                b.HasIndex("State", "UpdatedAtUtc");
 
                 b.HasIndex("UserId", "RequestId")
                     .IsUnique();
@@ -1556,10 +1605,15 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<DateTimeOffset?>("ProcessedAtUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<int>("RetryCount")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
+
+                b.Property<DateTimeOffset?>("TranslationRetryAtUtc")
+                    .HasColumnType("datetimeoffset");
 
                 b.Property<string>("Type")
                     .IsRequired()
@@ -1573,6 +1627,9 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .HasFilter("[DedupeKey] IS NOT NULL");
 
                 b.HasIndex("ProcessedAtUtc");
+
+                b.HasIndex("Type", "TranslationRetryAtUtc")
+                    .HasFilter("[ProcessedAtUtc] IS NULL");
 
                 b.ToTable("OutboxMessages", "ai");
             });
@@ -1609,6 +1666,27 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("DeletionReceipts", "ai");
+            });
+
+        modelBuilder.Entity("LangLab.BuildingBlocks.Infrastructure.Persistence.PendingGeneration", b =>
+            {
+                b.Property<string>("Digest")
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
+                b.Property<Guid>("AttemptId")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("ExpiresAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.HasKey("Digest");
+
+                b.HasIndex("ExpiresAtUtc");
+
+                b.ToTable("PendingTranslationGenerations", "ai");
             });
 
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.AgentEvalRun", b =>

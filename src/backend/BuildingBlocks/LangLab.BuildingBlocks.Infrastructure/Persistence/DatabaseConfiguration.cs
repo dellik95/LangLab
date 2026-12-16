@@ -1,4 +1,4 @@
-using LangLab.BuildingBlocks.Infrastructure.Outbox;
+using LangLab.BuildingBlocks.Infrastructure.Persistence.Configurations;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.BuildingBlocks.Infrastructure.Persistence;
@@ -8,6 +8,9 @@ public static class DatabaseConfiguration
     public const string DefaultConnectionName = "DefaultConnection";
     public const string OutboxMessagesTable = "OutboxMessages";
     public const string ProcessedMessagesTable = "ProcessedMessages";
+    // EF sentinel must sit outside persisted enum values, including the zero-valued state.
+    public const int UnsetEnumValue = -1;
+    public const int Sha256HexLength = 64;
     public const int OutboxTypeMaxLength = 256;
     public const int OutboxDedupeKeyMaxLength = 128;
     public const int OutboxErrorMaxLength = 2000;
@@ -17,23 +20,8 @@ public static class DatabaseConfiguration
 
     public static void ConfigureOutboxTables(this ModelBuilder modelBuilder, string schema)
     {
-        modelBuilder.Entity<OutboxMessage>(entity =>
-        {
-            entity.ToTable(OutboxMessagesTable, schema);
-            entity.HasKey(x => x.Id);
-            entity.Property(x => x.Type).HasMaxLength(OutboxTypeMaxLength).IsRequired();
-            entity.Property(x => x.PayloadJson).IsRequired();
-            entity.Property(x => x.Error).HasMaxLength(OutboxErrorMaxLength);
-            entity.Property(x => x.DedupeKey).HasMaxLength(OutboxDedupeKeyMaxLength);
-            entity.HasIndex(x => x.ProcessedAtUtc);
-            entity.HasIndex(x => x.DedupeKey).IsUnique().HasFilter("[DedupeKey] IS NOT NULL");
-        });
+        modelBuilder.ApplyConfiguration(new OutboxMessageConfiguration(schema));
 
-        modelBuilder.Entity<ProcessedMessage>(entity =>
-        {
-            entity.ToTable(ProcessedMessagesTable, schema);
-            entity.HasKey(x => new { x.MessageId, x.HandlerName });
-            entity.Property(x => x.HandlerName).HasMaxLength(HandlerNameMaxLength).IsRequired();
-        });
+        modelBuilder.ApplyConfiguration(new ProcessedMessageConfiguration(schema));
     }
 }

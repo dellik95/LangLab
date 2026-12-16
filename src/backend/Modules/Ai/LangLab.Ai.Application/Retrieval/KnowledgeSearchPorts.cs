@@ -11,6 +11,7 @@ public interface IKnowledgeSearchReader
 
 public interface IKnowledgeVectorIndex
 {
+    Task<IReadOnlyList<KnowledgeChunk>> FindDriftAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct);
     Task EnsureAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct);
     Task RemoveAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct);
     Task<IReadOnlyList<Guid>> SearchAsync(string query, string language, bool premium, int limit, CancellationToken ct);

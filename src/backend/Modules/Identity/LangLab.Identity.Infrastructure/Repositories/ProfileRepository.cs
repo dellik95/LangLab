@@ -1,3 +1,5 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.Data.SqlClient;
 using LangLab.Identity.Application.Profile;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -21,4 +23,20 @@ public sealed class ProfileRepository(IdentityDbContext dbContext) : IProfileRep
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
         dbContext.SaveChangesAsync(cancellationToken);
+
+    public async Task<bool> TrySaveProfileAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
+            ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number)
+            && ex.Entries.Any(e => e.Entity is UserLanguageProfile))
+        {
+            dbContext.ChangeTracker.Clear();
+            return false;
+        }
+    }
 }

@@ -1,11 +1,11 @@
-using LangLab.Identity.Application.Security.ExternalLogins;
-using LangLab.Identity.Application.Security.Mfa;
 using FluentValidation;
 using LangLab.Identity.Application.AdminUsers;
 using LangLab.Identity.Application.PasswordRecovery;
 using LangLab.Identity.Application.Profile;
 using LangLab.Identity.Application.Register;
 using LangLab.Identity.Application.Reminders;
+using LangLab.Identity.Application.Security.ExternalLogins;
+using LangLab.Identity.Application.Security.Mfa;
 using LangLab.Identity.Application.Sessions;
 using LangLab.Identity.Application.SystemOps;
 using LangLab.Identity.Application.Verification;
@@ -39,13 +39,14 @@ public static class DependencyInjection
         services.AddScoped<GetRolesOverviewQueryHandler>();
         services.AddScoped<GrantScopedRoleCommandHandler>();
         services.AddScoped<RevokeScopedRoleCommandHandler>();
-        services.AddScoped<GetOrCreateProfileCommandHandler>();
+        services.AddScoped<GetProfileQueryHandler>();
         services.AddScoped<UpdateProfileCommandHandler>();
         services.AddScoped<UpdateUiLocaleCommandHandler>();
         services.AddScoped<GetOrCreatePreferenceCommandHandler>();
         services.AddScoped<UpdatePreferenceCommandHandler>();
         services.AddScoped<RegisterPushSubscriptionCommandHandler>();
         services.AddScoped<DeletePushSubscriptionCommandHandler>();
+        services.AddScoped<DispatchDueReminders>();
         services.AddScoped<SendTestReminderCommandHandler>();
         services.AddScoped<UnsubscribeByTokenCommandHandler>();
         services.AddScoped<TryCreateChallengeIfMfaEnabledCommandHandler>();
@@ -68,7 +69,6 @@ public static class DependencyInjection
         services.AddScoped<UpdateFeatureFlagCommandHandler>();
         services.AddScoped<ListSystemJobsCommandHandler>();
         services.AddScoped<RetryJobCommandHandler>();
-        services.AddScoped<SystemDefaults>();
         return services;
     }
 }

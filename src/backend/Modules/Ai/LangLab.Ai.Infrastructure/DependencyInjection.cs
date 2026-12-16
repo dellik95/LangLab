@@ -1,15 +1,14 @@
-using LangLab.Ai.Application.Admin;
-using LangLab.Ai.Application.Speaking;
-using LangLab.Ai.Application.StudyPlanner;
-using LangLab.Ai.Application.Writing;
-using LangLab.Ai.Application.Roleplay;
-using LangLab.Ai.Application.ExerciseGenerator;
-using LangLab.Ai.Application.Tutor;
-using LangLab.Ai.Application.Translation;
-using LangLab.Ai.Infrastructure.Translation;
 using LangLab.Ai.Application;
 using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Admin;
+using LangLab.Ai.Application.ExerciseGenerator;
 using LangLab.Ai.Application.Retrieval;
+using LangLab.Ai.Application.Roleplay;
+using LangLab.Ai.Application.Speaking;
+using LangLab.Ai.Application.StudyPlanner;
+using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Application.Tutor;
+using LangLab.Ai.Application.Writing;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Infrastructure.AgentFramework;
 using LangLab.Ai.Infrastructure.Options;
@@ -18,8 +17,9 @@ using LangLab.Ai.Infrastructure.Retention;
 using LangLab.Ai.Infrastructure.Retrieval;
 using LangLab.Ai.Infrastructure.Testing;
 using LangLab.Ai.Infrastructure.Tokenization;
-using LangLab.Identity.Contracts.Privacy;
+using LangLab.Ai.Infrastructure.Translation;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -34,8 +34,11 @@ public static class DependencyInjection
         IConfiguration configuration)
     {
         services.AddScoped<LangLab.Ai.Contracts.IAiAnalyticsReader, LangLab.Ai.Infrastructure.Persistence.AiAnalyticsReader>();
+        services.AddSingleton<ITranslationEndpointPolicy, TranslationEndpoints>();
         services.AddScoped<TranslationAuditDispatcher>();
         services.AddHostedService<TranslationAuditWorker>();
+        services.AddScoped<ExerciseJobRecovery>();
+        services.AddHostedService<ExerciseJobRecoveryWorker>();
         services.AddScoped<ITranslationAdministrationStore, TranslationAdministrationStore>();
         services.AddScoped<LangLab.Ai.Contracts.IAiOperations, LangLab.Ai.Infrastructure.Persistence.AiOperations>();
         services.AddAiApplication();
@@ -68,6 +71,9 @@ public static class DependencyInjection
         services.AddSingleton<IAiModelResolver, AiModelResolver>();
         services.AddSingleton<AiRetryPolicy>();
         services.AddKnowledgeVectorStore(configuration);
+        services.AddScoped<KnowledgeVectorDelivery>();
+        if (services.Any(s => s.ServiceType == typeof(IKnowledgeVectorIndex)))
+            services.AddHostedService<KnowledgeVectorWorker>();
         services.AddScoped<IKnowledgeRepository, EfKnowledgeRepository>();
         services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
         services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
@@ -77,7 +83,11 @@ public static class DependencyInjection
 
         var hasRealChatClient = AiClientRegistration.TryAddConfiguredChatClient(services, configuredOptions);
 
-        if (hasRealChatClient || configuration.GetValue<bool>("Translation:AllowTestProvider"))
+        var aiTranslationEnabled = hasRealChatClient || configuration.GetValue<bool>(AiProviderRegistration.AllowTestProviderKey);
+        services.AddSingleton(new AiProviderRegistration(hasRealChatClient,
+            string.Equals(configuredOptions.Provider, AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase),
+            aiTranslationEnabled));
+        if (aiTranslationEnabled)
         {
             services.AddScoped<ITranslationProvider, AiTranslationProvider>();
         }

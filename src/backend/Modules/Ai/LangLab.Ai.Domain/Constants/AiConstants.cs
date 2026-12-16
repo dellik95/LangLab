@@ -20,6 +20,12 @@ public static class AiAgentKeys
 
 public static class AiErrorCodes
 {
+    public const string InvalidCachedResult = "ai.cache_invalid";
+    public const string RequestConflict = "ai.request_conflict";
+    public const string RequestClosed = "ai.request_closed";
+    public const string GenerationExists = "ai.generation_exists";
+    public const string ConcurrentQuotaUpdate = "ai.concurrent";
+    public const string ReservationExpired = "ai.reservation_expired";
     public const string InvalidLanguagePair = "ai.invalid_language_pair";
     public const string TextRequired = "ai.text_required";
     public const string TextTooLong = "ai.text_too_long";
@@ -31,9 +37,14 @@ public static class AiErrorCodes
     public const string PromptInjectionBlocked = "ai.prompt_injection_blocked";
     public const string SchemaValidationFailed = "ai.schema_validation_failed";
     public const string ProviderTimeout = "ai.provider_timeout";
+    public const string OutputTruncated = "ai.output_truncated";
+    public const string Cancelled = "ai.cancelled";
+    public const string RequestInProgress = "ai.request_in_progress";
     public const string ProviderRateLimited = "ai.provider_rate_limited";
     public const string ProviderUnavailable = "ai.provider_unavailable";
     public const string NonEuRegionRejected = "ai.non_eu_region_rejected";
+    public const string TranslationUnavailable = "translation_unavailable";
+    public const string TranslationProviderUnavailable = "translation_provider_unavailable";
     public const string TranslationNotFound = "ai.translation_not_found";
     public const string ConversationNotFound = "ai.conversation_not_found";
     public const string ConversationForbidden = "ai.conversation_forbidden";
@@ -68,6 +79,17 @@ public static class AiErrorCodes
 
 public static class AiLimits
 {
+    public const int GenerationPromptTokens = 1_200;
+    public const int GenerationTokensPerExercise = 250;
+    public const int GenerationMaxOutputTokens = 2_000;
+    public const int CostDecimalPlaces = 6;
+    public const decimal MicroDollarsPerDollar = 1_000_000m;
+    public const int ProviderRetrySeconds = 30;
+    public const int SpendCapRetrySeconds = 3_600;
+    public const int TokenLimitRetrySeconds = 60;
+    public const int ReservationCleanupBatch = 20;
+    public static readonly TimeSpan ReservationRetention = TimeSpan.FromDays(30);
+    public static readonly TimeSpan ReservationLifetime = TimeSpan.FromHours(1);
     public const int AgentKeyMaxLength = 64;
     public const int ProviderMaxLength = 64;
     public const int ModelMaxLength = 128;

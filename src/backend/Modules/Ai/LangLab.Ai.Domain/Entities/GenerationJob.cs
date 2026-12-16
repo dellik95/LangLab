@@ -33,6 +33,9 @@ public sealed class GenerationJob : Entity<Guid>
 
     public IReadOnlyCollection<GeneratedExercise> Exercises => _exercises.AsReadOnly();
 
+    public const string AgentRequestPrefix = "exgen:";
+    public string AgentRequestId() => $"{AgentRequestPrefix}{Id:N}";
+
     public static GenerationJob Create(
         Guid userId,
         string requestId,
@@ -63,7 +66,7 @@ public sealed class GenerationJob : Entity<Guid>
         _exercises.Add(exercise);
     }
 
-    public void MarkCompleted(string promptVersion, string model, string traceId, DateTimeOffset nowUtc)
+    public void MarkCompleted(string? promptVersion, string? model, string traceId, DateTimeOffset nowUtc)
     {
         Status = GenerationJobStatus.Completed;
         PromptVersion = promptVersion;
@@ -94,9 +97,6 @@ public sealed class GenerationJob : Entity<Guid>
     public void RecordStartedSession(Guid sessionId, string? startRequestKey)
     {
         StartedSessionId = sessionId;
-        if (!string.IsNullOrWhiteSpace(startRequestKey))
-        {
-            StartRequestKey = startRequestKey.Trim();
-        }
+        StartRequestKey = string.IsNullOrWhiteSpace(startRequestKey) ? null : startRequestKey.Trim();
     }
 }

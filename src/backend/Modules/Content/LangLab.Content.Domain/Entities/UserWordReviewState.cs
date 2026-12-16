@@ -13,6 +13,7 @@ public sealed class UserWordReviewState
     private UserWordReviewState() { }
 
     public Guid UserWordId { get; private set; }
+    public int Version { get; private set; }
     public string AlgorithmVersion { get; private set; } = VocabularyLimits.Fsrs5AlgorithmVersion;
     public SrsCardState State { get; private set; } = SrsCardState.New;
     public DateTimeOffset DueAtUtc { get; private set; }
@@ -47,6 +48,7 @@ public sealed class UserWordReviewState
     public Fsrs5ScheduleResult ApplyRating(SrsRating rating, DateTimeOffset nowUtc)
     {
         var result = Fsrs5Scheduler.Schedule(ToFsrs5State(), rating, nowUtc);
+        Version = checked(Version + 1);
         State = result.NextState.State;
         Stability = result.NextState.Stability;
         Difficulty = result.NextState.Difficulty;

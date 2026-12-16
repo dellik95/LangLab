@@ -15,5 +15,3 @@ public sealed record InvoiceDto(
     string CustomerName,
     string Status,
     DateTimeOffset IssuedAtUtc);
-
-public sealed record AdminRefundRequest(string? Reason);
