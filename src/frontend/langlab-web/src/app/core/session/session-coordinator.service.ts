@@ -2,9 +2,9 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, finalize, firstValueFrom, Observable, of, shareReplay, tap, throwError } from 'rxjs';
-import { ApiErrorKind, isApiError } from '../api/api-error.model';
+import { ApiErrorKind, isApiError, normalizeHttpError } from '../api/api-error.model';
 import { AuthApiService } from '../auth/auth-api.service';
-import { DEFAULT_LOCALES } from '../constants/app.constants';
+import { DEFAULT_LOCALES, HttpStatus } from '../constants/app.constants';
 import { I18nStore, UiLocale } from '../i18n/i18n.store';
 import { OfflineStorageService } from '../offline/offline-storage.service';
 import { ProfileApiService } from '../profile/profile-api.service';
@@ -32,7 +32,7 @@ export class SessionCoordinator {
   private readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);
 
-  private inflightRefresh$: Observable<AuthSessionDto> | null = null;
+  private inflightRefresh?: { generation: number; result: Observable<AuthSessionDto> };
 
   establishOnlineSession(session: AuthSessionDto): void {
     this.sessionStore.setSession(session);
@@ -67,25 +67,48 @@ export class SessionCoordinator {
     });
   }
 
-  refreshSingleFlight(): Observable<AuthSessionDto> {
-    if (!this.inflightRefresh$) {
-      this.inflightRefresh$ = this.authApi.refresh().pipe(
-        tap((session) => this.establishOnlineSession(session)),
-        catchError((error) => {
-          if (!isNetworkFailure(error)) {
-            void this.offlineStorage.clearAllPrivateData();
-            this.sessionStore.clearSession();
-          }
-          return throwError(() => error);
-        }),
-        finalize(() => {
-          this.inflightRefresh$ = null;
-        }),
-        shareReplay(1),
-      );
+  expireSession(expectedToken: string | null): void {
+    if (expectedToken !== this.sessionStore.accessToken()) return;
+    const redirect = this.sessionStore.isAuthenticated() && !this.router.url.startsWith('/auth/');
+    this.sessionStore.clearSession();
+    void this.offlineStorage.clearAllPrivateData();
+    if (redirect) {
+      void this.router.navigate(['/auth/login'], {
+        queryParams: { returnUrl: this.router.url },
+      });
     }
+  }
 
-    return this.inflightRefresh$;
+  refreshSingleFlight(): Observable<AuthSessionDto> {
+    const generation = this.sessionStore.sessionGeneration();
+    if (this.inflightRefresh?.generation === generation) return this.inflightRefresh.result;
+
+    const token = this.sessionStore.accessToken();
+    const stillCurrent = () =>
+      this.sessionStore.sessionGeneration() === generation && this.sessionStore.accessToken() === token;
+    const result = this.authApi.refresh().pipe(
+      // Only rejection of the refresh credentials expires the shared session.
+      catchError((error: unknown) => {
+        const { status } = normalizeHttpError(error);
+        if (stillCurrent() && (status === HttpStatus.Unauthorized || status === HttpStatus.Forbidden)) {
+          this.expireSession(token);
+        }
+        return throwError(() => error);
+      }),
+      tap((session) => {
+        const current = this.sessionStore.user();
+        if (!stillCurrent() || (current && current.id !== session.user.id)) {
+          throw new Error('Session changed during refresh');
+        }
+        this.establishOnlineSession(session);
+      }),
+      finalize(() => {
+        if (this.inflightRefresh?.result === result) this.inflightRefresh = undefined;
+      }),
+      shareReplay(1),
+    );
+    this.inflightRefresh = { generation, result };
+    return result;
   }
 
   async tryRestoreSession(): Promise<boolean> {
