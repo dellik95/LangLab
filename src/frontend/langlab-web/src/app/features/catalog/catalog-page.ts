@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, effect, inject, resource, signal } from '@angular/core';
+import { Component, computed, effect, inject, resource, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -7,7 +7,7 @@ import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { getGoalLabelKey } from '../../core/learning/goal-matching';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
-import { ProfileApiService } from '../../core/profile/profile-api.service';
+import { injectCatalogGoals } from './catalog-goals';
 import { CourseProgressItemDto } from '../../core/progress/progress.models';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
@@ -98,7 +98,6 @@ const UPCOMING_COURSES: readonly UpcomingCoursePreview[] = [
 })
 export class CatalogPage {
   private readonly api = inject(CatalogApiService);
-  private readonly profileApi = inject(ProfileApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nStore);
@@ -106,13 +105,13 @@ export class CatalogPage {
   private readonly progressStore = inject(StudentProgressStore);
   protected readonly offlineStorage = inject(OfflineStorageService);
   protected readonly goalLabelKey = getGoalLabelKey;
-  protected readonly userGoals = signal<readonly string[]>([]);
 
   private readonly queryParamMap = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
   });
 
   protected readonly isPublicPreview = Boolean(this.route.snapshot.data['publicPreview']);
+  protected readonly userGoals = injectCatalogGoals(this.isPublicPreview);
 
   protected readonly searchText = signal(this.route.snapshot.queryParamMap.get('q') ?? '');
   protected readonly selectedLevel = signal(this.route.snapshot.queryParamMap.get('level') ?? '');
@@ -133,17 +132,10 @@ export class CatalogPage {
         this.page.set(1);
       }
     });
-    // Load active courses progress so started courses can resume directly where the learner left off
     effect(() => {
-      const user = this.session.user();
-      if (user && !this.isPublicPreview && this.progressStore.activeCourses().length === 0) {
-        void this.progressStore.loadDashboard(user.activeTargetLanguage);
-      }
-      if (user && !this.isPublicPreview && this.offlineStorage.isOnline()) {
-        this.profileApi.getProfile().subscribe({
-          next: (p) => this.userGoals.set(p.activeLanguageProfile?.goals ?? []),
-          error: () => this.userGoals.set([]),
-        });
+      const context = this.session.learningContext();
+      if (context && !this.isPublicPreview) {
+        untracked(() => void this.progressStore.ensureDashboard(context.language));
       }
     });
   }
@@ -225,14 +217,17 @@ export class CatalogPage {
       page: this.page(),
       pageSize: CATALOG_PAGE_SIZE,
       isOnline: this.offlineStorage.isOnline(),
+      offlineOwner: !this.isPublicPreview && this.session.hasOfflineAccess() ? this.session.learningContext()?.userId : undefined,
     }),
-    loader: async ({ params }) => {
+    loader: async ({ params, abortSignal }) => {
       const loadOfflineFallback = async () => {
-        const userId = this.session.user()?.id;
-        if (!userId || !this.session.hasOfflineAccess()) {
+        const userId = params.offlineOwner;
+        if (!userId || abortSignal.aborted) {
           return null;
         }
         const pkgs = await this.offlineStorage.listPackagesForUser(userId);
+        abortSignal.throwIfAborted();
+        if (params.isOnline && !pkgs.length) return null;
         let cards = this.offlineStorage.buildCatalogCardsFromPackages(pkgs);
         if (params.search) {
           const needle = params.search.toLowerCase();
@@ -271,6 +266,11 @@ export class CatalogPage {
         if (fallback) return fallback;
       }
 
+      // A downloaded manifest is unusable on the first offline visit without the lazy route.
+      if (params.isOnline && params.offlineOwner) {
+        void import('./course-detail-page').catch(() => undefined);
+      }
+
       try {
         const res = await firstValueFrom(
           this.api.queryCourses({
@@ -283,6 +283,7 @@ export class CatalogPage {
             pageSize: params.pageSize,
           }),
         );
+        abortSignal.throwIfAborted();
         this.loadedFromOfflineCache.set(false);
 
         const nextPrograms = Array.from(
@@ -296,12 +297,9 @@ export class CatalogPage {
           this.discoveredPrograms.set(nextPrograms);
         }
 
-        // Automatically cache, refresh & prune offline courses in the background for Pro+ users
-        const userId = this.session.user()?.id;
+        const userId = params.offlineOwner;
         if (
-          userId &&
-          !this.isPublicPreview &&
-          this.session.hasOfflineAccess() &&
+          userId && !abortSignal.aborted &&
           !params.search &&
           !params.levelCode &&
           !params.program &&
@@ -320,7 +318,7 @@ export class CatalogPage {
   });
 
   protected readonly items = computed(() => {
-    const all = this.coursesResource.value()?.items ?? [];
+    const all = this.coursesResource.hasValue() ? this.coursesResource.value().items : [];
     if (this.offlineOnly() && !this.loadedFromOfflineCache()) {
       const downloaded = this.offlineStorage.downloadedCourseIds();
       return all.filter((c) => downloaded.has(c.id));
@@ -333,7 +331,7 @@ export class CatalogPage {
   protected readonly totalLessons = computed(() =>
     this.items().reduce((acc, c) => acc + c.lessonCount, 0),
   );
-  protected readonly totalPages = computed(() => this.coursesResource.value()?.totalPages ?? 1);
+  protected readonly totalPages = computed(() => this.coursesResource.hasValue() ? this.coursesResource.value().totalPages : 1);
   protected readonly hasActiveFilters = computed(
     () =>
       this.searchText().trim().length > 0 ||
