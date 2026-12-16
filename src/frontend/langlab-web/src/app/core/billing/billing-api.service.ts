@@ -104,6 +104,7 @@ export interface AdminBillingOverviewDto {
 }
 
 export interface ReminderPreferenceDto {
+  readonly availableDays: readonly string[];
   readonly emailEnabled: boolean;
   readonly pushEnabled: boolean;
   readonly preferredLocalTime: string;
@@ -211,7 +212,9 @@ export class BillingApiService {
   }
 
   updateReminderPreferences(
-    payload: Omit<ReminderPreferenceDto, 'activePushSubscriptions' | 'updatedAtUtc'>,
+    payload: Omit<ReminderPreferenceDto, 'activePushSubscriptions' | 'updatedAtUtc' | 'availableDays'> & {
+      readonly expectedUpdatedAtUtc: string;
+    },
   ): Observable<ReminderPreferenceDto> {
     return this.http.put<ReminderPreferenceDto>(this.url(API_ROUTES.meReminders), payload);
   }

@@ -1,4 +1,4 @@
-import { A11yModule } from '@angular/cdk/a11y';
+import { UiModal } from '../../../shared/ui/confirm-dialog/ui-modal';
 import { Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -16,11 +16,8 @@ import {
 
 @Component({
   selector: 'll-vocabulary-add-word-modal',
-  host: {
-    '(document:keydown.escape)': 'onEscape()',
-  },
   imports: [
-    A11yModule,
+    UiModal,
     CharPaletteInput,
     TranslatePipe,
     UiAlert,
@@ -31,19 +28,7 @@ import {
   ],
   template: `
     @if (open()) {
-      <div
-        class="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-[2px] p-4 overflow-y-auto"
-        (click)="close()"
-      >
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="add-word-modal-title"
-          cdkTrapFocus
-          cdkTrapFocusAutoCapture
-          class="w-full max-w-xl rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 sm:p-6 shadow-2xl space-y-5 my-auto"
-          (click)="$event.stopPropagation()"
-        >
+      <ll-modal labelledBy="add-word-modal-title" [wide]="true" [busy]="saving()" (dismissed)="close()">
           <!-- Modal Header -->
           <div class="flex items-start justify-between gap-3 border-b border-[var(--color-border)] pb-4">
             <div class="flex items-start gap-3 min-w-0">
@@ -155,8 +140,7 @@ import {
               </ll-button>
             </div>
           </form>
-        </div>
-      </div>
+      </ll-modal>
     }
   `,
 })
@@ -185,12 +169,6 @@ export class VocabularyAddWordModal {
     { value: 'adverb', label: this.i18n.translate('vocab.posAdverb') },
     { value: 'phrase', label: this.i18n.translate('vocab.posPhrase') },
   ]);
-
-  protected onEscape(): void {
-    if (this.open() && !this.saving()) {
-      this.close();
-    }
-  }
 
   protected close(): void {
     if (this.saving()) return;

@@ -50,6 +50,7 @@ export class AiSpeakingPage implements OnInit, OnDestroy {
   private readonly languageStore = inject(LanguageRegistryStore);
   private readonly aiApi = inject(AiApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly language = computed(() =>
     this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
   );

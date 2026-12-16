@@ -98,7 +98,7 @@
         </div>
 
         <div class="space-y-1">
-          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">Free</h2>
+          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ 'controls.free' | t }}</h2>
           <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
             {{ 'pricing.freeDesc' | t }}
           </p>
@@ -175,7 +175,7 @@
         </div>
 
         <div class="space-y-1">
-          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">Premium</h2>
+          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ 'controls.premium' | t }}</h2>
           <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
             {{ 'pricing.premiumDesc' | t }}
           </p>
@@ -266,7 +266,7 @@
         </div>
 
         <div class="space-y-1">
-          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">Team</h2>
+          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ 'controls.team' | t }}</h2>
           <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
             {{ 'pricing.teamDesc' | t }}
           </p>
@@ -345,12 +345,13 @@
 
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-sm">
+        <caption class="sr-only">{{ 'pricing.compareTitle' | t }}</caption>
         <thead>
           <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)]/70 text-xs uppercase tracking-wider text-[var(--color-text-secondary)]">
             <th scope="col" class="px-6 py-3.5 font-bold">{{ 'pricing.colFeature' | t }}</th>
-            <th scope="col" class="px-6 py-3.5 font-bold">Free</th>
-            <th scope="col" class="px-6 py-3.5 font-bold text-[var(--color-primary-on-soft)]">Premium</th>
-            <th scope="col" class="px-6 py-3.5 font-bold">Team</th>
+            <th scope="col" class="px-6 py-3.5 font-bold">{{ 'controls.free' | t }}</th>
+            <th scope="col" class="px-6 py-3.5 font-bold text-[var(--color-primary-on-soft)]">{{ 'controls.premium' | t }}</th>
+            <th scope="col" class="px-6 py-3.5 font-bold">{{ 'controls.team' | t }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[var(--color-border)]">

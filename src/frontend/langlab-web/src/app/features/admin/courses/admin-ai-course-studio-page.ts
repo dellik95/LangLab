@@ -212,7 +212,7 @@ interface AudienceCardOption {
                     <ll-select inputId="ai-lang" [options]="languageOptions()" [(value)]="targetLanguage" />
                   </ll-field>
                   <ll-field [label]="'admin.instructionLocale' | t" fieldId="ai-locale">
-                    <ll-select inputId="ai-locale" [options]="localeOptions" [(value)]="instructionLocale" />
+                    <ll-select inputId="ai-locale" [options]="localeOptions()" [(value)]="instructionLocale" />
                   </ll-field>
                 </div>
 
@@ -221,7 +221,7 @@ interface AudienceCardOption {
                     <ll-select inputId="ai-level" [options]="levelOptions()" [(value)]="levelCode" />
                   </ll-field>
                   <ll-field [label]="'studio.styleLabel' | t" fieldId="ai-style">
-                    <ll-select inputId="ai-style" [options]="styleOptions" [(value)]="pedagogicalStyle" />
+                    <ll-select inputId="ai-style" [options]="styleOptions()" [(value)]="pedagogicalStyle" />
                   </ll-field>
                 </div>
 
@@ -423,19 +423,18 @@ export class AdminAiCourseStudioPage {
     { value: 'business', labelKey: 'studio.audBusiness', descKey: 'studio.audBusinessDesc', icon: 'target' },
   ];
 
-  protected readonly localeOptions: readonly UiSelectOption[] = [
-    { value: 'uk', label: 'Українська (uk)' },
-    { value: 'en', label: 'English (en)' },
-  ];
+  protected readonly localeOptions = computed(() => this.languageStore.instructionLocales().map(value => ({
+    value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value,
+  })));
 
   protected readonly levelOptions = this.languageStore.levelOptions;
 
-  protected readonly styleOptions: readonly UiSelectOption[] = [
-    { value: 'playful', label: 'Ігровий та живий' },
-    { value: 'practical', label: 'Практичний на щодень' },
-    { value: 'travel-culture', label: 'Подорожі та культура' },
-    { value: 'academic', label: 'Структурований академічний' },
-  ];
+  protected readonly styleOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'playful', label: this.i18n.translate('editor.playful') },
+    { value: 'practical', label: this.i18n.translate('editor.practical') },
+    { value: 'travel-culture', label: this.i18n.translate('editor.travel') },
+    { value: 'academic', label: this.i18n.translate('editor.academic') },
+  ]);
 
   protected readonly languageOptions = computed<readonly UiSelectOption[]>(() => {
     const langs = this.languageStore.languages();
@@ -517,7 +516,7 @@ export class AdminAiCourseStudioPage {
         this.sourceTitle.set(file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '));
       }
       this.feedbackTone.set('success');
-      this.feedback.set(`Успішно оброблено ${res.fileName}: витягнуто ${res.unitCount} ${res.unitLabel}.`);
+      this.feedback.set(this.i18n.translate('notices.processed', { name: res.fileName, count: res.unitCount, unit: res.unitLabel }));
     } catch (err: unknown) {
       this.showError(err);
     } finally {
@@ -657,6 +656,6 @@ export class AdminAiCourseStudioPage {
 
   private showError(err: unknown): void {
     this.feedbackTone.set('error');
-    this.feedback.set(extractApiError(err, 'Помилка виконання запиту.'));
+    this.feedback.set(extractApiError(err, this.i18n.translate('common.errorGeneric')));
   }
 }

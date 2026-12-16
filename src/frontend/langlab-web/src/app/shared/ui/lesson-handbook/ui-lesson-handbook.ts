@@ -1,3 +1,5 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
+import { UiTabs, UiTabItem } from '../tabs/ui-tabs';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
@@ -41,7 +43,6 @@ const HERO_IMAGES = [
   '/images/onboarding-arch.jpg',
 ] as const;
 
-type PracticeTab = 'reading' | 'gaps' | 'translations';
 
 @Component({
   selector: 'll-lesson-handbook',
@@ -53,6 +54,7 @@ type PracticeTab = 'reading' | 'gaps' | 'translations';
     UiAudioControls,
     UiBadge,
     UiButton,
+    UiTabs,
     UiCheckbox,
     UiFlashcardDeck,
     UiIcon,
@@ -89,7 +91,20 @@ export class UiLessonHandbook {
   protected readonly settingsOpen = signal(false);
   protected readonly selectedLetterIndex = signal(0);
   private readonly sectionCollapseOverrides = signal<ReadonlyMap<string, boolean>>(new Map());
-  protected readonly activePracticeTab = signal<PracticeTab>('reading');
+  private readonly i18n = inject(I18nStore);
+  protected readonly activePracticeTab = signal<string>('reading');
+  protected readonly practiceTabs = computed<UiTabItem[]>(() => {
+    const practice = this.handbook().practice;
+    const tabs: UiTabItem[] = [];
+    if (!practice) return tabs;
+    if (practice.words.length) tabs.push({ id: 'reading', icon: '🔊',
+      label: this.i18n.translate('lesson.tabReading'), badge: practice.words.length });
+    if (practice.gaps.length) tabs.push({ id: 'gaps', icon: '🧩',
+      label: this.i18n.translate('lesson.tabGaps'), badge: `${this.state().gapSolved.length}/${practice.gaps.length}` });
+    if (practice.translations.length) tabs.push({ id: 'translations', icon: '🌐',
+      label: this.i18n.translate('lesson.tabTranslations'), badge: `${this.state().translationSolved.length}/${practice.translations.length}` });
+    return tabs;
+  });
   protected readonly revealedTranslations = signal<ReadonlySet<number>>(new Set());
   protected readonly revealedGaps = signal<ReadonlySet<number>>(new Set());
   protected readonly activeGapIndex = signal<number | null>(null);
@@ -120,12 +135,6 @@ export class UiLessonHandbook {
       this.revealedTranslations.set(new Set());
       this.revealedGaps.set(new Set());
 
-      const p = this.handbook().practice;
-      if (p) {
-        if (p.words.length > 0) this.activePracticeTab.set('reading');
-        else if (p.gaps.length > 0) this.activePracticeTab.set('gaps');
-        else if (p.translations.length > 0) this.activePracticeTab.set('translations');
-      }
     });
   }
 

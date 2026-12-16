@@ -1,4 +1,5 @@
-import { Component, computed, ElementRef, inject, input, output } from '@angular/core';
+import { WordSurface } from '../word-context-menu/word-surface';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { Router } from '@angular/router';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -12,15 +13,13 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
   selector: 'll-word-popover',
   host: {
     class: 'block',
-    '(document:keydown.escape)': 'onEscape()',
-    '(document:mousedown)': 'onDocumentClick($event)',
   },
-  imports: [TranslatePipe, UiBadge, UiIcon, UiSpeakButton],
+  imports: [WordSurface, TranslatePipe, UiBadge, UiIcon, UiSpeakButton],
   template: `
     <div
-      role="dialog"
+      role="dialog" llWordSurface (dismissed)="closed.emit()"
       [attr.aria-label]="('ux.wordPopoverTitle' | t) + ': ' + term()"
-      class="w-[min(312px,calc(100vw-24px))] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-2xl text-left space-y-3"
+      class="w-[min(312px,calc(100vw-24px))] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 shadow-2xl text-left space-y-3"
     >
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0 space-y-0.5">
@@ -110,7 +109,6 @@ import { UiSpeakButton } from '../speak-button/ui-speak-button';
   `,
 })
 export class UiWordPopover {
-  private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly router = inject(Router, { optional: true });
   private readonly sessionStore = inject(SessionStore);
   private readonly i18n = inject(I18nStore);
@@ -141,14 +139,5 @@ export class UiWordPopover {
     });
   }
 
-  protected onEscape(): void {
-    this.closed.emit();
-  }
 
-  protected onDocumentClick(event: MouseEvent): void {
-    const target = event.target as Node | null;
-    if (target && !this.hostRef.nativeElement.contains(target)) {
-      this.closed.emit();
-    }
-  }
 }

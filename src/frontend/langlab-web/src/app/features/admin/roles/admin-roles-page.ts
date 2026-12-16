@@ -1,3 +1,4 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
@@ -66,14 +67,15 @@ import {
           </h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
+              <caption class="sr-only">{{ 'admin.roleMatrixTitle' | t }}</caption>
               <thead class="border-b border-[var(--color-border)] text-xs uppercase text-[var(--color-text-secondary)]">
                 <tr>
-                  <th scope="col" class="py-2.5 pr-4">Role</th>
-                  <th scope="col" class="py-2.5 pr-4">CMS Edit</th>
-                  <th scope="col" class="py-2.5 pr-4">CMS Review</th>
-                  <th scope="col" class="py-2.5 pr-4">Publish</th>
-                  <th scope="col" class="py-2.5 pr-4">Support &amp; Audit</th>
-                  <th scope="col" class="py-2.5">Global Admin</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.role' | t }}</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.cmsEdit' | t }}</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.cmsReview' | t }}</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.publish' | t }}</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.audit' | t }}</th>
+                  <th scope="col" class="py-2.5">{{ 'controls.global' | t }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[var(--color-border)]">
@@ -157,12 +159,13 @@ import {
           } @else {
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs sm:text-sm">
+                <caption class="sr-only">{{ 'admin.activeRoleAssignmentsTitle' | t }}</caption>
                 <thead class="border-b border-[var(--color-border)] text-xs uppercase text-[var(--color-text-secondary)]">
                   <tr>
-                    <th scope="col" class="py-2.5 pr-4">User</th>
-                    <th scope="col" class="py-2.5 pr-4">Role</th>
-                    <th scope="col" class="py-2.5 pr-4">Scope</th>
-                    <th scope="col" class="py-2.5 pr-4">Granted</th>
+                    <th scope="col" class="py-2.5 pr-4">{{ 'controls.user' | t }}</th>
+                    <th scope="col" class="py-2.5 pr-4">{{ 'controls.role' | t }}</th>
+                    <th scope="col" class="py-2.5 pr-4">{{ 'controls.scope' | t }}</th>
+                    <th scope="col" class="py-2.5 pr-4">{{ 'controls.granted' | t }}</th>
                     <th scope="col" class="py-2.5 text-right">{{ 'common.actions' | t }}</th>
                   </tr>
                 </thead>
@@ -181,7 +184,7 @@ import {
                       <td class="py-2.5 pr-4 font-mono text-xs">
                         {{ a.scopeType }}{{ a.scopeId ? ':' + a.scopeId : '' }}
                       </td>
-                      <td class="py-2.5 pr-4 text-xs">{{ a.grantedAtUtc | date : 'short' }}</td>
+                      <td class="py-2.5 pr-4 text-xs">{{ a.grantedAtUtc | date : 'short' : undefined : formatLocale() }}</td>
                       <td class="py-2.5 text-right">
                         <ll-button
                           variant="danger"
@@ -203,6 +206,8 @@ import {
   `,
 })
 export class AdminRolesPage {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly api = inject(AdminUsersApiService);
   protected readonly rolesResource = rxResource({
     stream: () => forkJoin({

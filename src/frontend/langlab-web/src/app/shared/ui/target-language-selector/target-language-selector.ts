@@ -8,10 +8,11 @@ import { LanguageRegistryStore } from '../../../core/languages/language-registry
     @if (registry.hasMultipleLanguages()) {
       <div class="space-y-1">
         <label [attr.for]="selectId()" class="block text-xs font-semibold text-[var(--color-text-secondary)]">
-          {{ label() }}
+          {{ label() ?? i18n.translate('profile.activeLanguage') }}
         </label>
         <select
           [id]="selectId()"
+          [disabled]="disabled()"
           [value]="selected()"
           (change)="onChange($event)"
           class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]"
@@ -27,10 +28,11 @@ import { LanguageRegistryStore } from '../../../core/languages/language-registry
 })
 export class TargetLanguageSelector {
   protected readonly registry = inject(LanguageRegistryStore);
-  private readonly i18n = inject(I18nStore);
+  protected readonly i18n = inject(I18nStore);
 
   readonly selectId = input('target-language-select');
-  readonly label = input('Target language');
+  readonly disabled = input(false);
+  readonly label = input<string>();
   readonly allLabel = input<string>();
   readonly selected = model<string>('');
 

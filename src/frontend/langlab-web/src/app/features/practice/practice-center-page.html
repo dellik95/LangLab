@@ -183,7 +183,7 @@
                         <span class="truncate">{{ formatSessionMode(s.mode) }}</span>
                       </div>
                       <div class="text-[11px] text-[var(--color-text-secondary)]">
-                        {{ s.startedAtUtc | date : 'short' }}
+                        {{ s.startedAtUtc | date : 'short' : undefined : formatLocale() }}
                       </div>
                     </div>
 

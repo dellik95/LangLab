@@ -1,34 +1,25 @@
-import { A11yModule } from '@angular/cdk/a11y';
-import { Component, computed, input, output } from '@angular/core';
+import { UiModal } from './ui-modal';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { Component, input, output } from '@angular/core';
 import { UiButton } from '../button/ui-button';
 
 @Component({
   selector: 'll-confirm-dialog',
-  imports: [A11yModule, UiButton],
+  imports: [UiModal, TranslatePipe, UiButton],
   templateUrl: './ui-confirm-dialog.html',
-  host: {
-    '(document:keydown.escape)': 'onEscape()',
-  },
 })
 export class UiConfirmDialog {
   readonly open = input(false);
   readonly title = input.required<string>();
   readonly message = input.required<string>();
-  readonly confirmLabel = input('Confirm');
-  readonly cancelLabel = input('Cancel');
+  readonly confirmLabel = input('');
+  readonly cancelLabel = input('');
   readonly destructive = input(false);
   readonly loading = input(false);
 
   readonly confirmed = output<void>();
   readonly cancelled = output<void>();
 
-  protected readonly titleId = computed(
-    () => `dialog-title-${this.title().toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-  );
-
-  protected onEscape(): void {
-    if (this.open() && !this.loading()) {
-      this.cancelled.emit();
-    }
-  }
+  private static sequence = 0;
+  protected readonly titleId = 'll-confirm-title-' + ++UiConfirmDialog.sequence;
 }

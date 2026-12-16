@@ -1,4 +1,5 @@
-import { Component, computed, effect, inject, resource, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { extractApiError } from '../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
@@ -193,7 +194,8 @@ export class LanguageLandingPage {
   private readonly i18n = inject(I18nStore);
   private readonly seo = inject(SeoMetaService);
 
-  protected readonly languageSlug = signal(this.route.snapshot.paramMap.get('languageSlug') ?? 'spanish');
+  private readonly parameters = toSignal(this.route.paramMap, { initialValue: this.route.snapshot.paramMap });
+  protected readonly languageSlug = computed(() => this.parameters().get('languageSlug') ?? '');
   protected readonly guestInput = signal('Привіт, як справи?');
   protected readonly translating = signal(false);
   protected readonly translation = signal<PublicDemoTranslateResponse | null>(null);
@@ -205,12 +207,12 @@ export class LanguageLandingPage {
     'I would like a coffee with milk, please.',
   ] as const;
 
-  protected readonly demoResource = resource({
+  protected readonly demoResource = rxResource({
     params: () => ({ slug: this.languageSlug(), locale: this.i18n.locale() }),
-    loader: ({ params }) => firstValueFrom(this.api.getPublicLanguageDemo(params.slug)),
+    stream: ({ params }) => this.api.getPublicLanguageDemo(params.slug),
   });
 
-  protected readonly demo = computed(() => this.demoResource.value() ?? null);
+  protected readonly demo = computed(() => this.demoResource.hasValue() ? this.demoResource.value() : null);
   protected readonly handbookDoc = computed(() =>
     parseHandbookJson(this.demo()?.demoLesson?.contentJson ?? null, this.i18n.locale()),
   );
@@ -218,13 +220,7 @@ export class LanguageLandingPage {
   constructor() {
     effect(() => {
       const d = this.demo();
-      if (d) {
-        this.seo.apply({
-          title: `Learn ${d.nativeName} Online (CEFR A1–C2) — LangLab`,
-          description: `Interactive ${d.nativeName} mini-lesson, AI contextual translator, and structured CEFR courses on LangLab.`,
-          canonicalPath: `/learn/${d.slug}`,
-        });
-      }
+      this.seo.demo.set(d ? { slug: this.languageSlug(), language: d.nativeName } : null);
     });
   }
 

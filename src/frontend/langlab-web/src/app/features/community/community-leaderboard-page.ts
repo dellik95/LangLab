@@ -1,3 +1,4 @@
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { Component, computed, effect, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { extractApiError } from '../../core/api/api-error.model';
@@ -134,7 +135,7 @@ import {
                       <div class="font-bold text-[var(--color-text-primary)] truncate">
                         {{ row.publicAlias }}
                         @if (row.isCurrentUser) {
-                          <ll-badge tone="primary">You</ll-badge>
+                          <ll-badge tone="primary">{{ 'controls.you' | t }}</ll-badge>
                         }
                       </div>
                       <div class="text-[11px] text-[var(--color-text-secondary)]">{{ row.league }}</div>
@@ -155,6 +156,7 @@ import {
   `,
 })
 export class CommunityLeaderboardPage {
+  private readonly i18n = inject(I18nStore);
   private readonly leaderboardApi = inject(LeaderboardApiService);
   private readonly teamsApi = inject(TeamsApiService);
   private readonly session = inject(SessionStore);
@@ -224,8 +226,8 @@ export class CommunityLeaderboardPage {
       this.feedbackTone.set('success');
       this.feedback.set(
         updated.isOptedIn
-          ? `Участь у рейтингу увімкнено під псевдонімом «${updated.publicAlias}».`
-          : 'Вас приховано з публічних таблиць рейтингу.',
+          ? this.i18n.translate('notices.leaderOn', { alias: updated.publicAlias })
+          : this.i18n.translate('notices.leaderOff'),
       );
     } catch (err: unknown) {
       this.feedbackTone.set('error');

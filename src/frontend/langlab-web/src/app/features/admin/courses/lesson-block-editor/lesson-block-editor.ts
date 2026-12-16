@@ -76,6 +76,7 @@ type PreviewDevice = 'desktop' | 'mobile';
 export class LessonBlockEditorComponent {
   private readonly cmsApi = inject(AdminCmsApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly session = inject(SessionStore);
 
   readonly lessonId = input<string>('preview-lesson');
@@ -129,32 +130,32 @@ export class LessonBlockEditorComponent {
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
 
-  protected readonly calloutToneOptions: readonly UiSelectOption[] = [
-    { value: 'tip', label: 'Порада / Tip' },
-    { value: 'culture', label: 'Культура / Culture' },
-    { value: 'grammar', label: 'Граматика / Grammar' },
-    { value: 'warning', label: 'Увага / Warning' },
-  ];
+  protected readonly calloutToneOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'tip', label: this.i18n.translate('editor.hint') },
+    { value: 'culture', label: this.i18n.translate('editor.culture') },
+    { value: 'grammar', label: this.i18n.translate('editor.grammar') },
+    { value: 'warning', label: this.i18n.translate('editor.warning') },
+  ]);
 
-  protected readonly mediaKindOptions: readonly UiSelectOption[] = [
-    { value: 'image', label: 'Зображення (Image)' },
-    { value: 'audio', label: 'Аудіо (Audio)' },
-    { value: 'video', label: 'Відео (Video Link)' },
-  ];
+  protected readonly mediaKindOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'image', label: this.i18n.translate('editor.image') },
+    { value: 'audio', label: this.i18n.translate('editor.audio') },
+    { value: 'video', label: this.i18n.translate('editor.video') },
+  ]);
 
-  protected readonly audienceOptions: readonly UiSelectOption[] = [
-    { value: 'kids', label: 'Діти (7–12)' },
-    { value: 'teens', label: 'Підлітки (13–17)' },
-    { value: 'adults', label: 'Дорослі' },
-    { value: 'business', label: 'Бізнес' },
-  ];
+  protected readonly audienceOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'kids', label: this.i18n.translate('editor.kids') },
+    { value: 'teens', label: this.i18n.translate('editor.teens') },
+    { value: 'adults', label: this.i18n.translate('editor.adults') },
+    { value: 'business', label: this.i18n.translate('editor.business') },
+  ]);
 
-  protected readonly styleOptions: readonly UiSelectOption[] = [
-    { value: 'playful', label: 'Ігровий та живий' },
-    { value: 'practical', label: 'Практичний на щодень' },
-    { value: 'travel-culture', label: 'Подорожі та культура' },
-    { value: 'academic', label: 'Структурований академічний' },
-  ];
+  protected readonly styleOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'playful', label: this.i18n.translate('editor.playful') },
+    { value: 'practical', label: this.i18n.translate('editor.practical') },
+    { value: 'travel-culture', label: this.i18n.translate('editor.travel') },
+    { value: 'academic', label: this.i18n.translate('editor.academic') },
+  ]);
 
   protected readonly detailResource = resource({
     params: () => (this.embeddedMode() ? null : this.lessonId()),
@@ -271,7 +272,7 @@ export class LessonBlockEditorComponent {
       const n = d.sections.length + 1;
       const blk = cloneHandbookEditable({
         ...createEmptyHandbookDocument(),
-        sections: [{ id: `sec-${n}`, label: `0${n}`, title: `Розділ ${n}`, description: '', blocks: [createDefaultBlock('theory')] }],
+        sections: [{ id: `sec-${n}`, label: `0${n}`, title: this.i18n.translate('editor.sectionName', { index: n }), description: '', blocks: [createDefaultBlock('theory')] }],
       }).sections[0];
       d.sections.push(blk);
       this.activeSectionIndex.set(d.sections.length - 1);
@@ -311,7 +312,7 @@ export class LessonBlockEditorComponent {
         d.sections.push({
           id: 'sec-1',
           label: '01',
-          title: this.title() || 'Розділ 1',
+          title: this.title() || this.i18n.translate('editor.sectionName', { index: 1 }),
           description: '',
           blocks: [],
           letters: [],
@@ -361,11 +362,11 @@ export class LessonBlockEditorComponent {
         this.expandedBlockId.set(createdId);
         this.showTemplatesDrawer.set(false);
         this.feedbackTone.set('success');
-        this.feedback.set(`Вставлено шаблон «${tpl.name}».`);
+        this.feedback.set(this.i18n.translate('editor.inserted', { name: tpl.name }));
       }
     } catch {
       this.feedbackTone.set('error');
-      this.feedback.set('Не вдалося розібрати JSON шаблону.');
+      this.feedback.set(this.i18n.translate('editor.json'));
     }
   }
 
@@ -413,7 +414,7 @@ export class LessonBlockEditorComponent {
       if (!src) return;
       const copy = structuredClone(src);
       copy.id = createBlockUid();
-      copy.title = `${copy.title} (копія)`;
+      copy.title = this.i18n.translate('editor.copy', { title: copy.title });
       dupId = copy.id;
       d.sections[secIdx].blocks.splice(blkIdx + 1, 0, copy);
     });
@@ -510,7 +511,7 @@ export class LessonBlockEditorComponent {
   // Callout
   protected ensureCallout(secIdx: number, blkIdx: number): void {
     this.commitDoc((d) => {
-      d.sections[secIdx].blocks[blkIdx].callout ??= { tone: 'tip', title: 'Порада', body: '' };
+      d.sections[secIdx].blocks[blkIdx].callout ??= { tone: 'tip', title: this.i18n.translate('editor.hint'), body: '' };
     });
   }
 
@@ -575,8 +576,8 @@ export class LessonBlockEditorComponent {
   protected addTable(secIdx: number, blkIdx: number): void {
     this.commitDoc((d) => {
       d.sections[secIdx].blocks[blkIdx].tables.push({
-        headers: ['Колонка 1', 'Колонка 2'],
-        rows: [['Значення 1', 'Значення 2']],
+        headers: [this.i18n.translate('editor.columnName', { index: "1" }), this.i18n.translate('editor.columnName', { index: "2" })],
+        rows: [[this.i18n.translate('editor.cell', { index: "1" }), this.i18n.translate('editor.cell', { index: "2" })]],
       });
     });
   }
@@ -603,7 +604,7 @@ export class LessonBlockEditorComponent {
   protected addTableColumn(secIdx: number, blkIdx: number, tIdx: number): void {
     this.commitDoc((d) => {
       const tbl = d.sections[secIdx].blocks[blkIdx].tables[tIdx];
-      tbl.headers.push(`Кол. ${tbl.headers.length + 1}`);
+      tbl.headers.push(this.i18n.translate('editor.columnName', { index: tbl.headers.length + 1 }));
       tbl.rows.forEach((r) => r.push(''));
     });
   }
@@ -650,7 +651,7 @@ export class LessonBlockEditorComponent {
 
   protected addGapExercise(): void {
     this.commitDoc((d) => {
-      d.practice.gaps.push({ prompt: 'Речення з ___', solution: '' });
+      d.practice.gaps.push({ prompt: this.i18n.translate('editor.gap'), solution: '' });
     });
   }
 
@@ -686,7 +687,7 @@ export class LessonBlockEditorComponent {
 
   protected addQuizQuestion(): void {
     this.commitDoc((d) => {
-      d.quiz.push({ prompt: '', options: ['Варіант A', 'Варіант B', 'Варіант C'], answer: 0, why: '' });
+      d.quiz.push({ prompt: '', options: [this.i18n.translate('editor.option', { index: "A" }), this.i18n.translate('editor.option', { index: "B" }), this.i18n.translate('editor.option', { index: "C" })], answer: 0, why: '' });
     });
   }
 
@@ -768,7 +769,7 @@ export class LessonBlockEditorComponent {
   // --- Save Custom Block Template ---
   protected openSaveTemplate(blk: EditableHandbookBlock): void {
     this.saveTemplateModalBlock.set(blk);
-    this.newTemplateName.set(blk.title || 'Мій кастомний блок');
+    this.newTemplateName.set(blk.title || this.i18n.translate('editor.custom'));
     this.newTemplateDesc.set('');
   }
 
@@ -790,7 +791,7 @@ export class LessonBlockEditorComponent {
       this.saveTemplateModalBlock.set(null);
       this.templatesResource.reload();
       this.feedbackTone.set('success');
-      this.feedback.set('Кастомний шаблон блоку збережено в бібліотеку.');
+      this.feedback.set(this.i18n.translate('editor.savedTemplate'));
     } catch (err: unknown) {
       this.handleError(err);
     } finally {
@@ -819,7 +820,7 @@ export class LessonBlockEditorComponent {
       this.aiUploadedFileName.set(`${extracted.fileName} (${extracted.unitCount} ${extracted.unitLabel})`);
       this.aiSourceText.set(extracted.extractedText);
       this.feedbackTone.set('info');
-      this.feedback.set(`Витягнуто ${extracted.characterCount} символів із ${extracted.fileName}. Натисніть «Згенерувати блоки».`);
+      this.feedback.set(this.i18n.translate('editor.extracted', { count: extracted.characterCount, name: extracted.fileName }));
     } catch (err: unknown) {
       this.handleError(err);
     } finally {
@@ -835,7 +836,7 @@ export class LessonBlockEditorComponent {
     try {
       const res = await firstValueFrom(
         this.cmsApi.generateLessonBlocks({
-          topicOrTitle: this.title().trim() || 'Інтерактивний урок',
+          topicOrTitle: this.title().trim() || this.i18n.translate('editor.lesson'),
           sourceText: this.aiSourceText().trim(),
           targetLanguage: this.targetLanguage(),
           instructionLocale: this.i18n.locale(),
@@ -855,7 +856,7 @@ export class LessonBlockEditorComponent {
       }
       this.showAiGenerator.set(false);
       this.feedbackTone.set('success');
-      this.feedback.set(`AI (${res.modelName}) згенерував структуру блоків уроку. Перевірте прев’ю та збережіть ревізію.`);
+      this.feedback.set(this.i18n.translate('editor.generated', { model: res.modelName }));
     } catch (err: unknown) {
       this.handleError(err);
     } finally {
@@ -885,7 +886,7 @@ export class LessonBlockEditorComponent {
         }),
       );
       this.feedbackTone.set('success');
-      this.feedback.set('Зміни збережено та створено нову ревізію уроку.');
+      this.feedback.set(this.i18n.translate('editor.saved'));
       this.detailResource.reload();
       this.revisionsResource.reload();
       this.saved.emit(updated);
@@ -901,7 +902,7 @@ export class LessonBlockEditorComponent {
     try {
       const updated = await firstValueFrom(this.cmsApi.restoreLessonRevision(this.lessonId(), revisionId));
       this.feedbackTone.set('success');
-      this.feedback.set('Ревізію відновлено.');
+      this.feedback.set(this.i18n.translate('editor.restored'));
       this.detailResource.reload();
       this.revisionsResource.reload();
       this.saved.emit(updated);
@@ -915,25 +916,25 @@ export class LessonBlockEditorComponent {
   protected async submitForReview(): Promise<void> {
     await this.runWorkflowAction(
       () => this.cmsApi.submitLessonForReview(this.lessonId()),
-      'Урок передано на рев’ю.',
+      this.i18n.translate('editor.review'),
     );
   }
 
   protected async approveReview(): Promise<void> {
-    await this.runWorkflowAction(() => this.cmsApi.approveLessonReview(this.lessonId(), null), 'Рев’ю затверджено.');
+    await this.runWorkflowAction(() => this.cmsApi.approveLessonReview(this.lessonId(), null), this.i18n.translate('editor.approved'));
   }
 
   protected async rejectReview(): Promise<void> {
     await this.runWorkflowAction(
-      () => this.cmsApi.rejectLessonReview(this.lessonId(), 'Потрібне доопрацювання блоків.'),
-      'Урок повернуто на доопрацювання.',
+      () => this.cmsApi.rejectLessonReview(this.lessonId(), this.i18n.translate('editor.revisionReason')),
+      this.i18n.translate('editor.rejected'),
     );
   }
 
   protected async publishCms(): Promise<void> {
     await this.runWorkflowAction(
       () => this.cmsApi.publishLessonCms(this.lessonId()),
-      'Урок опубліковано з фіксацією снапшота.',
+      this.i18n.translate('editor.publishedNotice'),
     );
   }
 
@@ -956,6 +957,6 @@ export class LessonBlockEditorComponent {
 
   private handleError(err: unknown): void {
     this.feedbackTone.set('error');
-    this.feedback.set(extractApiError(err, 'Помилка виконання операції.'));
+    this.feedback.set(extractApiError(err, this.i18n.translate('editor.error')));
   }
 }

@@ -1,13 +1,15 @@
+import { validZone, zoneOptions } from '../../core/profile/timezone';
+import { form, FormField, submit, validate } from '@angular/forms/signals';
+import { rebaseDraft, toProfileDraft, toProfileRequest } from './profile-draft';
 import { LanguageRegistryStore } from '../../core/languages/language-registry.store';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { SessionProfile } from '../../core/session/session-profile';
 import { ApiErrorKind, isApiError } from '../../core/api/api-error.model';
-import { I18nStore, isUiLocale, UiLocale } from '../../core/i18n/i18n.store';
+import { I18nStore, isUiLocale } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import {
-  UiThemeValue,
   UserProfileDto,
 } from '../../core/profile/profile-api.service';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
@@ -37,22 +39,12 @@ import { ProfileNotificationsTab } from './components/profile-notifications-tab'
 import { ProfilePrivacyTab } from './components/profile-privacy-tab';
 import { ProfileSecurityTab } from './components/profile-security-tab';
 
-interface ProfileFormModel {
-  readonly displayName: string;
-  readonly uiLocale: UiLocale;
-  readonly theme: UiThemeValue;
-  readonly timezone: string;
-  readonly levelCode: string;
-  readonly dailyMinutes: number;
-}
-
-const TIMEZONES = ['UTC', ...Intl.supportedValuesOf('timeZone')].map(value => ({ value, label: value }));
-
 const VALID_TABS = new Set(['account', 'learning', 'billing', 'notifications', 'security', 'privacy']);
 
 @Component({
   selector: 'll-profile-page',
   imports: [
+    FormField,
     NgOptimizedImage,
     ProfileBillingTab,
     ProfileNotificationsTab,
@@ -112,14 +104,8 @@ export class ProfilePage implements OnInit {
     { id: 'privacy', iconName: 'lock', label: this.i18n.translate('privacy.tabPrivacy') },
   ]);
 
-  protected readonly timezoneOptions = computed<readonly UiSelectOption[]>(() => {
-    const currentTz = this.model().timezone?.trim();
-    if (!currentTz || TIMEZONES.some((t) => t.value === currentTz)) {
-      return TIMEZONES;
-    }
-    return [{ value: currentTz, label: currentTz }, ...TIMEZONES];
-  });
-
+  protected readonly timezoneOptions = computed(() => zoneOptions(this.model().timezone));
+  protected readonly conflict = signal(false);
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
   protected readonly savedNotice = signal(false);
@@ -128,21 +114,19 @@ export class ProfilePage implements OnInit {
   protected readonly email = signal('');
   protected readonly version = signal(1);
 
-  private readonly snapshot = signal<ProfileFormModel>({
-    displayName: '',
-    uiLocale: 'uk',
-    theme: 'System',
-    timezone: 'UTC',
-    levelCode: '',
-    dailyMinutes: this.languageStore.data()?.defaultDailyMinutes ?? 0,
+  private readonly snapshot = signal(toProfileDraft());
+  protected readonly model = signal(toProfileDraft());
+  protected readonly fields = form(this.model, path => {
+    validate(path.displayName, ({ value }) => value().trim() ? null : { kind: 'required' });
+    validate(path.timezone, ({ value }) => validZone(value()) ? null : { kind: 'timezone' });
+    validate(path.uiLocale, ({ value }) => isUiLocale(value()) ? null : { kind: 'locale' });
+    validate(path.levelCode, ({ value }) => !value() || value() === this.snapshot().levelCode || this.languageStore.levels().includes(value())
+      ? null : { kind: 'level' });
+    validate(path.dailyMinutes, ({ value }) => value() === this.snapshot().dailyMinutes || this.languageStore.dailyMinutes().includes(Number(value()))
+      ? null : { kind: 'minutes' });
   });
-
-  protected readonly model = signal<ProfileFormModel>({ ...this.snapshot() });
-
-  protected readonly isDirty = computed(
-    () => JSON.stringify(this.model()) !== JSON.stringify(this.snapshot()),
-  );
-  protected readonly isFormInvalid = computed(() => !this.model().displayName.trim());
+  protected readonly isDirty = computed(() => JSON.stringify(this.model()) !== JSON.stringify(this.snapshot()));
+  protected readonly isFormInvalid = computed(() => !this.fields().valid() || this.conflict());
 
   constructor() {
     effect(() => {
@@ -175,37 +159,26 @@ export class ProfilePage implements OnInit {
     }
   }
 
-  protected updateDisplayName(val: string): void {
-    this.model.update((m) => ({ ...m, displayName: val }));
-  }
-
-  protected updateUiLocale(val: string): void {
-    const locale: UiLocale = val === 'en' ? 'en' : 'uk';
-    this.model.update((m) => ({ ...m, uiLocale: locale }));
-  }
-
-  protected updateTheme(val: string): void {
-    const theme: UiThemeValue = val === 'Light' || val === 'Dark' ? val : 'System';
-    this.model.update((m) => ({ ...m, theme }));
-  }
-
-  protected updateTimezone(val: string): void {
-    this.model.update((m) => ({ ...m, timezone: val }));
-  }
-
-  protected updateLevelCode(val: string): void {
-    this.model.update((m) => ({ ...m, levelCode: val }));
-  }
-
-  protected updateDailyMinutes(val: string): void {
-    const minutes = Number.parseInt(val, 10);
-    if (Number.isFinite(minutes)) {
-      this.model.update((m) => ({ ...m, dailyMinutes: minutes }));
+  protected async reloadProfile(): Promise<void> {
+    if (this.saving()) return;
+    this.saving.set(true);
+    try {
+      const current = await this.profile.read();
+      if (!current) return;
+      const draft = rebaseDraft(this.snapshot(), this.model(), toProfileDraft(current));
+      this.applyServerProfile(current);
+      this.model.set(draft);
+      this.errorMessage.set(null);
+    } catch {
+      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+    } finally {
+      this.saving.set(false);
     }
   }
 
   protected onCancel(): void {
-    this.model.set({ ...this.snapshot() });
+    this.fields().reset({ ...this.snapshot() });
+    if (this.conflict()) void this.reloadProfile();
     this.errorMessage.set(null);
     this.savedNotice.set(false);
   }
@@ -216,6 +189,10 @@ export class ProfilePage implements OnInit {
       return;
     }
 
+    await submit(this.fields, { action: () => this.persistProfile() });
+  }
+
+  private async persistProfile(): Promise<void> {
     this.saving.set(true);
     this.savedNotice.set(false);
     this.errorMessage.set(null);
@@ -223,17 +200,11 @@ export class ProfilePage implements OnInit {
 
     try {
       const current = this.model();
-      const updated = await this.profile.save({
-        expectedVersion: this.version(),
-        displayName: current.displayName.trim(),
-        uiLocale: current.uiLocale === this.snapshot().uiLocale ? undefined : current.uiLocale,
-        theme: current.theme,
-        timezone: current.timezone.trim(),
-        levelCode: current.levelCode || undefined,
-        dailyMinutes: current.dailyMinutes,
-      });
+      const updated = await this.profile.save(toProfileRequest(current, this.snapshot(), this.version()));
       if (!updated) return;
+      const draft = rebaseDraft(current, this.model(), toProfileDraft(updated));
       this.applyServerProfile(updated);
+      this.model.set(draft);
       this.themeService.setTheme(current.theme);
 
       this.savedNotice.set(true);
@@ -241,9 +212,10 @@ export class ProfilePage implements OnInit {
     } catch (error: unknown) {
       if (isApiError(error)) {
         this.traceId.set(error.traceId);
+        this.conflict.set(error.kind === ApiErrorKind.Conflict);
         this.errorMessage.set(
           error.kind === ApiErrorKind.Conflict
-            ? this.i18n.translate('common.errorConflict')
+            ? this.i18n.translate('forms.conflict')
             : error.detail || this.i18n.translate('common.errorGeneric'),
         );
       } else {
@@ -257,15 +229,9 @@ export class ProfilePage implements OnInit {
   private applyServerProfile(profile: UserProfileDto): void {
     this.email.set(profile.email);
     this.version.set(profile.version);
-    const next: ProfileFormModel = {
-      displayName: profile.displayName,
-      uiLocale: profile.uiLocale === 'en' ? 'en' : 'uk',
-      theme: profile.theme,
-      timezone: profile.timezone || 'UTC',
-      levelCode: profile.activeLanguageProfile.levelCode ?? this.languageStore.levels()[0] ?? '',
-      dailyMinutes: profile.activeLanguageProfile.dailyMinutes,
-    };
+    this.conflict.set(false);
+    const next = toProfileDraft(profile);
     this.snapshot.set(next);
-    this.model.set({ ...next });
+    this.fields().reset({ ...next });
   }
 }

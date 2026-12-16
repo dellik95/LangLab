@@ -49,6 +49,7 @@ export class AiTutorPage implements OnInit, OnDestroy {
   private readonly aiApi = inject(AiApiService);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly language = computed(() =>
     this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
   );

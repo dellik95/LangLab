@@ -131,6 +131,10 @@ it('preserves a missing selection, skips disabled options and cancels keyboard n
   press('Escape');
   expect(host.data().level).toBe('start');
   press('ArrowDown');
+  press('Tab');
+  expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  expect(host.data().level).toBe('start');
+  press('ArrowDown');
   press('Enter');
   expect(host.data().level).toBe('end');
   expect(document.activeElement).toBe(trigger);

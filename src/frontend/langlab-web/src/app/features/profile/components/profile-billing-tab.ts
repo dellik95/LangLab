@@ -1,3 +1,4 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -30,7 +31,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
               @if (canManageSubscription()) {
                 <p class="text-xs text-[var(--color-text-secondary)]">
                   {{ sub.status }} · {{ sub.billingCycle }} · {{ 'billing.periodUntil' | t }}
-                  <strong>{{ sub.currentPeriodEndUtc | date: 'mediumDate' }}</strong>
+                  <strong>{{ sub.currentPeriodEndUtc | date: 'mediumDate' : undefined : formatLocale() }}</strong>
                   @if (sub.cancelAtPeriodEnd) {
                     · <span class="text-[var(--color-warning)] font-semibold">{{ 'billing.cancelingAtEnd' | t }}</span>
                   }
@@ -81,15 +82,16 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
 
           <div class="overflow-x-auto">
             <table class="w-full text-xs">
+              <caption class="sr-only">{{ 'billing.invoicesTitle' | t }}</caption>
               <thead>
                 <tr class="border-b border-[var(--color-border)] text-left text-[var(--color-text-secondary)]">
-                  <th class="py-2 pr-3">#</th>
-                  <th class="py-2 pr-3">{{ 'billing.invoiceKind' | t }}</th>
-                  <th class="py-2 pr-3">{{ 'admin.planColumn' | t }}</th>
-                  <th class="py-2 pr-3 text-right">VAT</th>
-                  <th class="py-2 pr-3 text-right">Total</th>
-                  <th class="py-2 pr-3">{{ 'common.status' | t }}</th>
-                  <th class="py-2 text-right">PDF</th>
+                  <th scope="col" class="py-2 pr-3">#</th>
+                  <th scope="col" class="py-2 pr-3">{{ 'billing.invoiceKind' | t }}</th>
+                  <th scope="col" class="py-2 pr-3">{{ 'admin.planColumn' | t }}</th>
+                  <th scope="col" class="py-2 pr-3 text-right">{{ 'controls.vat' | t }}</th>
+                  <th scope="col" class="py-2 pr-3 text-right">{{ 'controls.total' | t }}</th>
+                  <th scope="col" class="py-2 pr-3">{{ 'common.status' | t }}</th>
+                  <th scope="col" class="py-2 text-right">PDF</th>
                 </tr>
               </thead>
               <tbody>
@@ -101,10 +103,10 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
                     </td>
                     <td class="py-2.5 pr-3 uppercase font-semibold">{{ inv.planCode }}</td>
                     <td class="py-2.5 pr-3 text-right font-mono">
-                      {{ inv.vatRatePercent }}% (€{{ inv.vatAmountCents / 100 | number: '1.2-2' }})
+                      {{ inv.vatRatePercent }}% (€{{ inv.vatAmountCents / 100 | number: '1.2-2' : formatLocale() }})
                     </td>
                     <td class="py-2.5 pr-3 text-right font-mono font-bold">
-                      €{{ inv.totalCents / 100 | number: '1.2-2' }}
+                      €{{ inv.totalCents / 100 | number: '1.2-2' : formatLocale() }}
                     </td>
                     <td class="py-2.5 pr-3">
                       <ll-badge [tone]="inv.status === 'Paid' ? 'success' : 'neutral'" [dot]="true">{{ inv.status }}</ll-badge>
@@ -132,6 +134,8 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
   `,
 })
 export class ProfileBillingTab {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly billingApi = inject(BillingApiService);
   protected readonly session = inject(SessionStore);
 

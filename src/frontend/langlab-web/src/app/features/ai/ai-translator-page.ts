@@ -46,6 +46,7 @@ export class AiTranslatorPage implements OnInit {
   private readonly aiApi = inject(AiApiService);
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly route = inject(ActivatedRoute, { optional: true });
 
   protected readonly activeTab = signal<string>('translator');

@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { email as emailValidator, form, FormField, minLength, required, validate } from '@angular/forms/signals';
+import { apply, form, FormField, required, validate } from '@angular/forms/signals';
+import { authFailure, authFieldError, emailRules, passwordRules, submitAuth } from '../auth-form';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
@@ -9,7 +10,6 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField } from '../../../shared/ui';
 import { GoogleSignInButton } from '../components/google-signin-button';
 
-const PASSWORD_MIN_LENGTH = 10;
 
 @Component({
   selector: 'll-register-page',
@@ -21,7 +21,7 @@ export class RegisterPage {
   private readonly i18n = inject(I18nStore);
 
   protected readonly showPassword = signal(false);
-  protected readonly submitting = signal(false);
+  protected readonly submitting = computed(() => this.registerForm().submitting() || this.registerForm().pending());
   protected readonly submitted = signal(false);
   protected readonly requiresEmailVerification = signal(true);
   protected readonly resending = signal(false);
@@ -39,21 +39,11 @@ export class RegisterPage {
   });
 
   protected readonly registerForm = form(this.model, (path) => {
-    required(path.displayName, { message: this.i18n.translate('auth.validationDisplayName') });
-    required(path.email, { message: this.i18n.translate('auth.validationEmail') });
-    emailValidator(path.email, { message: this.i18n.translate('auth.validationEmail') });
-    required(path.password, { message: this.i18n.translate('auth.validationPasswordLength') });
-    minLength(path.password, PASSWORD_MIN_LENGTH, {
-      message: this.i18n.translate('auth.validationPasswordLength'),
-    });
-    validate(path.confirmPassword, ({ value, valueOf }) =>
-      value() !== valueOf(path.password)
-        ? { kind: 'mismatch', message: this.i18n.translate('auth.validationPasswordMismatch') }
-        : null,
-    );
-    validate(path.acceptedConsent, ({ value }) =>
-      value() ? null : { kind: 'consentRequired', message: this.i18n.translate('auth.validationConsent') },
-    );
+    apply(path.email, emailRules);
+    apply(path, passwordRules);
+    validate(path.displayName, ({ value }) => value().trim() ? null :
+      { kind: 'required', message: 'auth.validationDisplayName' });
+    required(path.acceptedConsent, { message: 'auth.validationConsent' });
   });
 
   protected readonly displayNameError = computed(() =>
@@ -76,53 +66,42 @@ export class RegisterPage {
     this.showPassword.update((v) => !v);
   }
 
-  protected setAcceptedConsent(checked: boolean): void {
-    this.model.update((m) => ({ ...m, acceptedConsent: checked }));
-    this.registerForm.acceptedConsent().markAsTouched();
-  }
-
   protected async onSubmit(event: Event): Promise<void> {
-    event.preventDefault();
-    if (this.submitting()) {
-      return;
-    }
-
-    this.markAllTouched();
-    this.formError.set(null);
-    this.traceId.set(null);
-    this.serverFieldErrors.set({});
-
-    if (this.registerForm().invalid()) {
-      return;
-    }
-
-    this.submitting.set(true);
-    try {
-      const value = this.model();
-      const response = await firstValueFrom(
-        this.authApi.register({
-          email: value.email.trim(),
-          password: value.password,
-          displayName: value.displayName.trim(),
-          uiLocale: this.i18n.locale(),
-          acceptedPrivacyVersion: LEGAL_DOCUMENT_VERSIONS.privacy,
-          acceptedTermsVersion: LEGAL_DOCUMENT_VERSIONS.terms,
-          confirmedMinimumAge: value.acceptedConsent,
-        }),
-      );
-      this.requiresEmailVerification.set(response.status !== 'Active');
-      this.submitted.set(true);
-    } catch (error: unknown) {
-      if (isApiError(error)) {
-        this.formError.set(error.detail || this.i18n.translate('common.errorGeneric'));
-        this.traceId.set(error.traceId);
-        this.serverFieldErrors.set(error.fieldErrors);
-      } else {
-        this.formError.set(this.i18n.translate('common.errorGeneric'));
+    await submitAuth(event, this.registerForm, async () => {
+      this.formError.set(null);
+      this.traceId.set(null);
+      this.serverFieldErrors.set({});
+      try {
+        const value = this.model();
+        const response = await firstValueFrom(
+          this.authApi.register({
+            email: value.email.trim(),
+            password: value.password,
+            displayName: value.displayName.trim(),
+            uiLocale: this.i18n.locale(),
+            acceptedPrivacyVersion: LEGAL_DOCUMENT_VERSIONS.privacy,
+            acceptedTermsVersion: LEGAL_DOCUMENT_VERSIONS.terms,
+            confirmedMinimumAge: value.acceptedConsent,
+          }),
+        );
+        this.requiresEmailVerification.set(response.status !== 'Active');
+        this.submitted.set(true);
+      } catch (error: unknown) {
+        if (isApiError(error)) {
+          this.formError.set(authFailure(error, this.i18n));
+          this.traceId.set(error.traceId);
+          this.serverFieldErrors.set(error.fieldErrors);
+          for (const key of ['displayName', 'email', 'password', 'acceptedConsent'] as const) {
+            if (error.fieldErrors[key === 'acceptedConsent' ? 'confirmedMinimumAge' : key]) {
+              this.registerForm[key]().focusBoundControl();
+              break;
+            }
+          }
+        } else {
+          this.formError.set(this.i18n.translate('common.errorGeneric'));
+        }
       }
-    } finally {
-      this.submitting.set(false);
-    }
+    });
   }
 
   protected async onResend(): Promise<void> {
@@ -131,20 +110,17 @@ export class RegisterPage {
     }
 
     this.resending.set(true);
+    this.formError.set(null);
+    this.resendSuccess.set(false);
     try {
       await firstValueFrom(this.authApi.resendVerification(this.model().email.trim()));
       this.resendSuccess.set(true);
+    } catch (error) {
+      this.formError.set(authFailure(error, this.i18n));
+      this.traceId.set(isApiError(error) ? error.traceId : null);
     } finally {
       this.resending.set(false);
     }
-  }
-
-  private markAllTouched(): void {
-    this.registerForm.displayName().markAsTouched();
-    this.registerForm.email().markAsTouched();
-    this.registerForm.password().markAsTouched();
-    this.registerForm.confirmPassword().markAsTouched();
-    this.registerForm.acceptedConsent().markAsTouched();
   }
 
   private resolveFieldError(
@@ -155,6 +131,6 @@ export class RegisterPage {
     if (serverMsg) {
       return serverMsg;
     }
-    return fieldState.touched() && fieldState.invalid() ? (fieldState.errors()[0]?.message ?? null) : null;
+    return authFieldError(fieldState, this.i18n);
   }
 }

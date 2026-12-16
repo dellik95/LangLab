@@ -2,7 +2,7 @@
   @if (lessonResource.isLoading()) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else if (lesson(); as item) {
-    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--color-text-secondary)]">
+    <nav [attr.aria-label]="'controls.breadcrumb' | t" class="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--color-text-secondary)]">
       <div class="flex flex-wrap items-center gap-2">
         <a routerLink="/app/courses" class="hover:text-[var(--color-primary)]">
           {{ 'catalog.title' | t }}
@@ -135,7 +135,7 @@
         }
 
         <nav
-          aria-label="Lesson navigation"
+          [attr.aria-label]="'controls.lessons' | t"
           class="flex flex-wrap items-center justify-between gap-3 pt-2"
         >
           @if (item.previousLessonId; as prevId) {
@@ -275,7 +275,7 @@
                   >
                     <span class="truncate">{{ secIdx + 1 }}. {{ sec.title }}</span>
                     @if (completedSectionIds().has(sec.id)) {
-                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
                     }
                   </button>
                 }
@@ -293,7 +293,7 @@
                   >
                     <span class="truncate">🃏 {{ 'lesson.flashcardsTitle' | t }}</span>
                     @if (flashcardsCompleted()) {
-                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
                     }
                   </button>
                 }
@@ -311,7 +311,7 @@
                   >
                     <span class="truncate">🎮 {{ 'lesson.gamesSectionTitle' | t }}</span>
                     @if (liveLessonState().matchGameDone && liveLessonState().sentenceGameDone) {
-                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
                     }
                   </button>
                 }

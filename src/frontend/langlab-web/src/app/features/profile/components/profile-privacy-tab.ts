@@ -57,10 +57,10 @@ import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink } from 
                     {{ req.type === 'Export' ? ('privacy.typeExport' | t) : ('privacy.typeDelete' | t) }}
                   </ll-badge>
                   <span class="font-semibold text-[var(--color-text-primary)]">
-                    {{ req.createdAtUtc | date : 'short' }}
+                    {{ req.createdAtUtc | date : 'short' : undefined : formatLocale() }}
                   </span>
                   <span class="text-[var(--color-text-secondary)]">
-                    · {{ req.isExpired ? ('privacy.statusExpired' | t) : (('privacy.expiresLabel' | t) + ': ' + (req.expiresAtUtc | date : 'shortDate')) }}
+                    · {{ req.isExpired ? ('privacy.statusExpired' | t) : (('privacy.expiresLabel' | t) + ': ' + (req.expiresAtUtc | date : 'shortDate' : undefined : formatLocale())) }}
                   </span>
                 </div>
 
@@ -167,6 +167,7 @@ export class ProfilePrivacyTab implements OnInit {
   private readonly privacyApi = inject(PrivacyApiService);
   private readonly coordinator = inject(SessionCoordinator);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly router = inject(Router);
 
   protected readonly requests = signal<readonly DataRequestDto[]>([]);

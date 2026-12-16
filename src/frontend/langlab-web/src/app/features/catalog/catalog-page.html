@@ -42,7 +42,7 @@
             width="460"
             height="220"
             priority
-            alt="Sunny Spanish courtyard archway"
+            alt=""
             class="h-full w-full object-cover"
           />
         </div>
@@ -83,7 +83,7 @@
             type="button"
             (click)="viewMode.set('grid')"
             [attr.aria-pressed]="viewMode() === 'grid'"
-            aria-label="Grid view"
+            [attr.aria-label]="'controls.grid' | t"
             class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
             [class.bg-[var(--color-primary-soft)]]="viewMode() === 'grid'"
             [class.text-[var(--color-primary-on-soft)]]="viewMode() === 'grid'"
@@ -95,7 +95,7 @@
             type="button"
             (click)="viewMode.set('list')"
             [attr.aria-pressed]="viewMode() === 'list'"
-            aria-label="List view"
+            [attr.aria-label]="'controls.list' | t"
             class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
             [class.bg-[var(--color-primary-soft)]]="viewMode() === 'list'"
             [class.text-[var(--color-primary-on-soft)]]="viewMode() === 'list'"
@@ -222,7 +222,7 @@
   }
 
   @if (totalPages() > 1) {
-    <nav aria-label="Catalog pagination" class="flex items-center justify-center gap-3 pt-2">
+    <nav [attr.aria-label]="'controls.pages' | t" class="flex items-center justify-center gap-3 pt-2">
       <ll-button
         variant="secondary"
         size="sm"

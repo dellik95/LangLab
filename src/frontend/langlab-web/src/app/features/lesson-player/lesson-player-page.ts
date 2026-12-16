@@ -84,18 +84,11 @@ export class LessonPlayerPage {
   protected readonly submittingIssue = signal(false);
   protected readonly issueSubmittedNotice = signal<string | null>(null);
   protected readonly issueCategoryOptions = computed<readonly UiSelectOption[]>(() =>
-    this.i18n.locale() === 'en'
-      ? [
-          { value: 'Typo', label: 'Typo / Spelling' },
-          { value: 'Translation', label: 'Inaccurate translation' },
-          { value: 'Audio', label: 'Audio / pronunciation issue' },
-          { value: 'Exercise', label: 'Exercise error' },
-        ]
-      : [
-          { value: 'Typo', label: 'Помилка / Описка' },
-          { value: 'Translation', label: 'Неточний переклад' },
-          { value: 'Audio', label: 'Проблема з озвучкою' },
-          { value: 'Exercise', label: 'Помилка у вправі' },
+    [
+          { value: 'Typo', label: this.i18n.translate('controls.typo') },
+          { value: 'Translation', label: this.i18n.translate('controls.translation') },
+          { value: 'Audio', label: this.i18n.translate('controls.audio') },
+          { value: 'Exercise', label: this.i18n.translate('controls.exercise') },
         ],
   );
 
@@ -110,9 +103,7 @@ export class LessonPlayerPage {
       this.issueDescription.set('');
       this.showIssueForm.set(false);
       this.issueSubmittedNotice.set(
-        this.i18n.locale() === 'en'
-          ? 'Thank you! Your report has been sent to our editorial team.'
-          : 'Дякуємо! Повідомлення передано редакційній команді.',
+        this.i18n.translate('notices.reported'),
       );
     } finally {
       this.submittingIssue.set(false);
