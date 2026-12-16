@@ -35,27 +35,31 @@ export class GrammarPage {
   protected readonly levels = computed(() => ['ALL', ...new Set(this.dbTopics().map(topic => topic.levelCode))]);
   protected readonly categories = computed(() => ['ALL', ...new Set(this.dbTopics().map(topic => topic.category))]);
 
-  protected readonly selectedLevel = signal<string>('ALL');
-  protected readonly selectedCategory = signal<string>('ALL');
-  protected readonly searchQuery = signal<string>('');
+  private readonly context = computed(() => this.sessionStore.learningContext());
+  protected readonly selectedLevel = linkedSignal({ source: this.context, computation: (): string => 'ALL' });
+  protected readonly selectedCategory = linkedSignal({ source: this.context, computation: (): string => 'ALL' });
+  protected readonly searchQuery = linkedSignal({ source: this.context, computation: (): string => '' });
   protected readonly startingPractice = signal(false);
-  private readonly practiceError = signal<string | null>(null);
+  private readonly practiceError = linkedSignal({ source: this.context, computation: (): string | null => null });
   private readonly topics = rxResource({
-    params: () => ({ language: this.sessionStore.learningContext()?.language }),
-    stream: ({ params }) => this.grammarApi.listGrammarTopics(params),
+    params: () => ({ language: this.context()?.language, generation: this.context()?.generation }),
+    stream: ({ params }) => this.grammarApi.listGrammarTopics({ language: params.language }),
   });
   protected readonly loading = this.topics.isLoading;
-  protected readonly dbTopics = computed(() => this.topics.hasValue() ? this.topics.value() : []);
-  protected readonly selectedSlug = linkedSignal<string | null>(() => this.dbTopics()[0]?.slug ?? null);
+  protected readonly dbTopics = computed(() => this.topics.hasValue()
+    ? this.topics.value().filter(topic => !this.context()?.language || topic.targetLanguage === this.context()?.language) : []);
+  protected readonly selectedSlug = linkedSignal<string | null>(() => this.filteredDbTopics()[0]?.slug ?? null);
   private readonly detail = rxResource({
     params: () => {
       const slug = this.selectedSlug();
-      return slug ? { slug, language: this.sessionStore.learningContext()?.language } : undefined;
+      return slug ? { slug, language: this.context()?.language, generation: this.context()?.generation } : undefined;
     },
     stream: ({ params }) => this.grammarApi.getGrammarTopic(params.slug, params.language),
   });
   protected readonly loadingDetail = this.detail.isLoading;
-  protected readonly activeDbTopic = computed(() => this.detail.hasValue() ? this.detail.value() : null);
+  protected readonly activeDbTopic = computed(() => this.detail.hasValue() &&
+    (!this.context()?.language || this.detail.value().targetLanguage === this.context()?.language) &&
+    this.detail.value().slug === this.selectedSlug() ? this.detail.value() : null);
   protected readonly errorMessage = computed(() => this.practiceError() ?? (this.topics.error() || this.detail.error() ? 'common.errorGeneric' : null));
 
   protected readonly isEnglish = computed(() => this.i18n.locale() === 'en');
@@ -112,15 +116,17 @@ export class GrammarPage {
   }
 
   protected async onStartTopicPractice(slug: string): Promise<void> {
-    if (this.startingPractice()) return;
+    const owner = this.context();
+    if (this.startingPractice() || this.activeDbTopic()?.slug !== slug) return;
     this.startingPractice.set(true);
     this.practiceError.set(null);
     try {
       const lang = this.activeDbTopic()?.targetLanguage ?? this.sessionStore.learningContext()?.language;
       const session = await firstValueFrom(this.grammarApi.startGrammarPractice(slug, lang));
+      if (owner !== this.context() || slug !== this.selectedSlug()) return;
       await this.router.navigate(['/app/practice/session', session.sessionId]);
     } catch {
-      this.practiceError.set('practice.startError');
+      if (owner === this.context() && slug === this.selectedSlug()) this.practiceError.set('practice.startError');
     } finally {
       this.startingPractice.set(false);
     }

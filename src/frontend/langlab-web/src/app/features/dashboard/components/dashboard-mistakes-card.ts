@@ -1,16 +1,21 @@
-import { Component, computed, inject, input, resource, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { MistakesApiService } from '../../../core/practice/mistakes-api.service';
-import { UiBadge, UiButton, UiCard, UiIcon, UiLink } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon, UiLink, UiStateBox } from '../../../shared/ui';
 
 @Component({
   selector: 'll-dashboard-mistakes-card',
   host: { class: 'block' },
-  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiIcon, UiLink],
+  imports: [TranslatePipe, UiBadge, UiButton, UiCard, UiIcon, UiLink, UiStateBox],
   template: `
-    @if (queue(); as data) {
+    @if (queueResource.isLoading()) {
+      <ll-state-box kind="loading" [title]="'common.loading' | t" />
+    } @else if (queueResource.error()) {
+      <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="queueResource.reload()" />
+    } @else if (queue(); as data) {
       @if (data.recommendMicroSession) {
         <ll-card padding="lg">
           <div class="flex flex-wrap items-center justify-between gap-4">
@@ -66,12 +71,12 @@ export class DashboardMistakesCard {
 
   protected readonly starting = signal(false);
 
-  protected readonly queueResource = resource({
+  protected readonly queueResource = rxResource({
     params: () => this.targetLanguage(),
-    loader: ({ params }) => firstValueFrom(this.mistakesApi.getMistakes(params, 10)),
+    stream: ({ params }) => this.mistakesApi.getMistakes(params, 10),
   });
 
-  protected readonly queue = computed(() => this.queueResource.value() ?? null);
+  protected readonly queue = computed(() => this.queueResource.hasValue() ? this.queueResource.value() : null);
 
   protected async startMicroSession(): Promise<void> {
     if (this.starting()) return;

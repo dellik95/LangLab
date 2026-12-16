@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { AchievementsApiService } from '../../core/learning/achievements-api.service';
 import { AchievementsPage } from './achievements-page';
@@ -116,5 +116,20 @@ describe('AchievementsPage', () => {
 
     expect(fixture.nativeElement.textContent as string).toContain(streak);
     expect(fixture.nativeElement.textContent as string).not.toContain(first);
+  });
+
+  it('keeps zero-activity achievements available if the daily challenge fails', async () => {
+    TestBed.configureTestingModule({ providers: [
+      { provide: AchievementsApiService, useValue: {
+        getAchievements: () => of({ totalXp: 0, totalCount: 0, unlockedCount: 0, levelXpTarget: 0, achievements: [] }),
+        getTodayChallenges: () => throwError(() => new Error('offline')),
+      } },
+    ] });
+    const fixture = TestBed.createComponent(AchievementsPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.componentInstance['levelProgressPercent']()).toBe(0);
+    expect(fixture.componentInstance['daily'].error()).toBeTruthy();
+    expect(fixture.componentInstance['awards'].hasValue()).toBe(true);
   });
 });

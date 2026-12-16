@@ -1,0 +1,37 @@
+@let p = progress();
+@if (feedback(); as message) {
+  <ll-alert [tone]="feedbackTone()" [message]="message" />
+}
+<ll-card>
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-base font-extrabold text-[var(--color-text-primary)]">
+        {{ 'm4.teamMembersTitle' | t }}
+      </h3>
+      <ll-badge tone="primary">{{ p.team.myRole }}</ll-badge>
+    </div>
+
+    @if (canManage()) { <ll-team-invite [progress]="p" /> }
+
+    <div class="space-y-2">
+      @for (m of p.members; track m.userId) {
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] p-3 text-xs">
+          <div>
+            <div class="font-bold text-[var(--color-text-primary)]">{{ m.displayName }}</div>
+            <div class="text-[var(--color-text-secondary)]">{{ m.email }} · {{ m.joinedAtUtc | date: 'shortDate' : undefined : formatLocale() }}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <ll-badge tone="neutral">{{ m.role }}</ll-badge>
+            <ll-badge tone="primary">{{ m.periodXp }} XP</ll-badge>
+            <ll-badge tone="success">{{ m.completedLessons }} {{ 'progress.lessonsShort' | t }}</ll-badge>
+            @if (canManage() && m.role !== 'Owner') {
+              <ll-button size="sm" variant="ghost" [disabled]="busy()" (clicked)="removeMember(m.userId)">
+                <ll-icon name="trash" [size]="14" />
+              </ll-button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</ll-card>
