@@ -1,5 +1,13 @@
 import { HttpClient } from '@angular/common/http';
-import { newActionId } from '../api/action-id';
+import { OfflineDatabase, STORE_CABINET_CACHE } from './offline-database';
+import { OfflinePackages } from './offline-packages';
+import { OfflineProgressQueue, SyncIssue } from './offline-progress-queue';
+import { OfflineSyncCoordinator } from './offline-sync-coordinator';
+import {
+  INITIAL_TRAINER_GENERATION, OfflineCourseManifestDto, OfflineLessonPackageDto, OfflineQueuedAction,
+  OfflineSessionSnapshot, OfflineSyncBatchResponse, StoredOfflinePackage,
+} from './offline.models';
+export * from './offline.models';
 import { DestroyRef, inject, Service, signal } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 import { normalizeHttpError } from '../api/api-error.model';
@@ -17,109 +25,7 @@ import type {
   SaveLessonProgressPayload,
 } from '../../features/catalog/catalog-api.service';
 
-export const INITIAL_TRAINER_GENERATION = '00000000-0000-0000-0000-000000000000';
-
-export interface OfflineLessonPackageDto {
-  readonly lessonId: string;
-  readonly moduleId: string;
-  readonly moduleTitle: string;
-  readonly modulePosition: number;
-  readonly lessonPosition: number;
-  readonly slug: string;
-  readonly title: string;
-  readonly summary: string;
-  readonly theoryText: string;
-  readonly examplesText: string;
-  readonly contentJson: string | null;
-  readonly revisionNumber: number;
-}
-
-export interface OfflineCourseManifestDto {
-  readonly trainerGenerations?: Readonly<Record<string, string>>;
-  readonly courseId: string;
-  readonly courseSlug: string;
-  readonly courseTitle: string;
-  readonly targetLanguage: string;
-  readonly levelCode: string;
-  readonly manifestVersion: number;
-  readonly checksumSha256: string;
-  readonly generatedAtUtc: string;
-  readonly lessons: readonly OfflineLessonPackageDto[];
-  readonly summary?: string;
-  readonly coverUrl?: string | null;
-  readonly instructionLocale?: string;
-  readonly levelScale?: string;
-  readonly program?: string | null;
-}
-
-export interface LocalOfflineLessonProgress {
-  readonly trainerGeneration?: string;
-  readonly progressPercent: number;
-  readonly isCompleted: boolean;
-  readonly stateJson: string;
-  readonly lastSectionId: string | null;
-  readonly updatedAtUtc: string;
-  readonly completedAtUtc: string | null;
-}
-
-export interface StoredOfflinePackage {
-  readonly storageKey: string; // `${userId}:${courseId}`
-  readonly userId: string;
-  readonly courseId: string;
-  readonly downloadedAtUtc: string;
-  readonly manifest: OfflineCourseManifestDto;
-  readonly localProgress?: Readonly<Record<string, LocalOfflineLessonProgress>>;
-}
-
-export interface OfflineQueuedAction {
-  readonly expectedGeneration?: string;
-  readonly resetTrainer?: boolean;
-  readonly clientEventId: string;
-  readonly userId: string;
-  readonly lessonId: string;
-  readonly lessonTitle: string;
-  readonly kind: 'lesson_progress' | 'exercise_attempt';
-  readonly progressPercent: number;
-  readonly isCompleted: boolean;
-  readonly activeDurationSec: number;
-  readonly expectedRevisionNumber: number;
-  readonly occurredAtUtc: string;
-  readonly stateJson?: string | null;
-  readonly lastSectionId?: string | null;
-}
-
-export interface OfflineSyncItemResultDto {
-  readonly clientEventId: string;
-  readonly lessonId: string;
-  readonly status: 'Applied' | 'Duplicate' | 'RevokedAccess' | 'StaleRevision' | 'Invalid' | 'Conflict';
-  readonly reason: string | null;
-}
-
-export interface OfflineSyncBatchResponse {
-  readonly appliedCount: number;
-  readonly duplicateCount: number;
-  readonly rejectedCount: number;
-  readonly results: readonly OfflineSyncItemResultDto[];
-}
-
-export interface OfflineSessionSnapshot {
-  readonly user: AuthenticatedUserDto;
-  readonly cachedAtUtc: string;
-  readonly expiresAtUtc: string;
-}
-
-interface CabinetCacheRecord<T = unknown> {
-  readonly key: string;
-  readonly value: T;
-  readonly updatedAtUtc: string;
-}
-
 const COURSE_ACCESS_DENIED = 'OFFLINE_ACCESS_DENIED';
-const DB_NAME = 'langlab_offline_v1';
-const DB_VERSION = 2;
-const STORE_PACKAGES = 'packages';
-const STORE_ACTIONS = 'pendingActions';
-const STORE_CABINET_CACHE = 'cabinetCache';
 const SESSION_SNAPSHOT_KEY = 'offline-session';
 const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const AUTO_REFRESH_TTL_MS = 15 * 60 * 1000;
@@ -147,15 +53,22 @@ export class OfflineStorageService {
   readonly downloadedCourseIds = signal<ReadonlySet<string>>(new Set());
   readonly syncingCourseIds = signal<ReadonlySet<string>>(new Set());
   readonly pendingSyncCount = signal<number>(0);
-  readonly syncing = signal<boolean>(false);
-  readonly lastSyncError = signal<string | null>(null);
+  private readonly db = new OfflineDatabase();
+  private readonly packages = new OfflinePackages(this.db);
+  private readonly queue = new OfflineProgressQueue(this.db);
+  private readonly sync = new OfflineSyncCoordinator(this.queue);
+  readonly syncing = this.sync.syncing;
+  readonly storageFailed = signal(false);
+  readonly lastSyncError = this.sync.lastSyncError;
+  readonly issues = signal<readonly { status: SyncIssue; count: number }[]>([]);
+  private hydration = 0;
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly inFlightDownloads = new Map<string, Promise<StoredOfflinePackage | null>>();
 
   constructor() {
     if (typeof window !== 'undefined') {
-      const onOnline = () => this.isOnline.set(true);
+      const onOnline = () => { this.lastSyncError.set(null); this.isOnline.set(true); };
       const onOffline = () => this.isOnline.set(false);
       window.addEventListener('online', onOnline);
       window.addEventListener('offline', onOffline);
@@ -166,32 +79,6 @@ export class OfflineStorageService {
     }
   }
 
-  private openDb(): Promise<IDBDatabase | null> {
-    if (typeof indexedDB === 'undefined') {
-      return Promise.resolve(null);
-    }
-
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = () => {
-        const db = req.result;
-        if (!db.objectStoreNames.contains(STORE_PACKAGES)) {
-          const pkgStore = db.createObjectStore(STORE_PACKAGES, { keyPath: 'storageKey' });
-          pkgStore.createIndex('byUser', 'userId', { unique: false });
-        }
-        if (!db.objectStoreNames.contains(STORE_ACTIONS)) {
-          const actStore = db.createObjectStore(STORE_ACTIONS, { keyPath: 'clientEventId' });
-          actStore.createIndex('byUser', 'userId', { unique: false });
-        }
-        if (!db.objectStoreNames.contains(STORE_CABINET_CACHE)) {
-          db.createObjectStore(STORE_CABINET_CACHE, { keyPath: 'key' });
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
   private canStore(userId: string, version: number): boolean {
     return version === this.storageVersion && this.session.user()?.id === userId && this.session.hasOfflineAccess();
   }
@@ -199,11 +86,14 @@ export class OfflineStorageService {
   async hydrateIndex(userId: string): Promise<void> {
     const version = this.storageVersion;
     try {
-      const [pkgs, queue] = await Promise.all([
+      const request = ++this.hydration;
+      const [pkgs, queue, issues] = await Promise.all([
         this.listPackagesForUser(userId),
         this.listPendingActions(userId),
+        this.queue.issues(userId),
       ]);
-      if (!this.canStore(userId, version)) return;
+      if (!this.canStore(userId, version) || request !== this.hydration) return;
+      this.issues.set((Object.keys(issues) as SyncIssue[]).map(status => ({ status, count: issues[status]! })));
       this.downloadedCourseIds.set(new Set(pkgs.map((p) => p.courseId)));
       this.pendingSyncCount.set(queue.length);
     } catch {
@@ -236,29 +126,6 @@ export class OfflineStorageService {
     });
   }
 
-  // Read the latest package and its queue in the same transaction that writes them.
-  // Never keep a transaction open while waiting on HTTP.
-  private async updatePackage<T>(
-    userId: string,
-    version: number,
-    update: (packages: IDBObjectStore, actions: IDBObjectStore, finish: (value: T) => void) => void,
-  ): Promise<T | null> {
-    const db = await this.openDb();
-    if (!db) return null;
-    try {
-      if (!this.canStore(userId, version)) return null;
-      return await new Promise<T | null>((resolve, reject) => {
-        const tx = db.transaction([STORE_PACKAGES, STORE_ACTIONS], 'readwrite');
-        let result: T | null = null;
-        tx.oncomplete = () => resolve(result);
-        tx.onabort = () => reject(tx.error);
-        update(tx.objectStore(STORE_PACKAGES), tx.objectStore(STORE_ACTIONS), value => result = value);
-      });
-    } finally {
-      db.close();
-    }
-  }
-
   async downloadAndStoreCourse(
     userId: string,
     courseId: string,
@@ -269,64 +136,10 @@ export class OfflineStorageService {
     const manifest = await firstValueFrom(this.fetchCourseManifest(courseId));
     if (manifest.courseId !== courseId || !this.canStore(userId, version)) return null;
 
-    const entry = await this.updatePackage<StoredOfflinePackage>(userId, version, (packages, actions, finish) => {
-      const current = packages.get(`${userId}:${courseId}`);
-      const pending = actions.index('byUser').getAll(userId);
-      pending.onsuccess = () => {
-        const merged = this.mergeManifest(userId, manifest, current.result, pending.result, completedLessonIds);
-        packages.put(merged);
-        finish(merged);
-      };
-    });
-
+    const entry = await this.packages.save(userId, manifest, () => this.canStore(userId, version), completedLessonIds);
     if (!entry || !this.canStore(userId, version)) return null;
     this.downloadedCourseIds.update((prev) => new Set([...prev, courseId]));
     return entry;
-  }
-
-  private mergeManifest(
-    userId: string,
-    manifest: OfflineCourseManifestDto,
-    existing: StoredOfflinePackage | undefined,
-    pending: readonly OfflineQueuedAction[],
-    completedLessonIds?: readonly string[],
-  ): StoredOfflinePackage {
-    const courseId = manifest.courseId;
-    const mergedProgress: Record<string, LocalOfflineLessonProgress> = {
-      ...(existing?.localProgress ?? {}),
-    };
-    const queued = new Set(pending.map(action => action.lessonId));
-    for (const [id, progress] of Object.entries(mergedProgress)) {
-      const current = manifest.trainerGenerations?.[id] ?? INITIAL_TRAINER_GENERATION;
-      if (!queued.has(id) && (progress.trainerGeneration ?? INITIAL_TRAINER_GENERATION) !== current) {
-        delete mergedProgress[id];
-      }
-    }
-    const nowIso = new Date().toISOString();
-    if (completedLessonIds) {
-      for (const lessonId of completedLessonIds) {
-        if (!mergedProgress[lessonId]) {
-          mergedProgress[lessonId] = {
-            trainerGeneration: manifest.trainerGenerations?.[lessonId],
-            progressPercent: 100,
-            isCompleted: true,
-            stateJson: '{}',
-            lastSectionId: null,
-            updatedAtUtc: nowIso,
-            completedAtUtc: nowIso,
-          };
-        }
-      }
-    }
-
-    return {
-      storageKey: `${userId}:${courseId}`,
-      userId,
-      courseId,
-      downloadedAtUtc: nowIso,
-      manifest,
-      localProgress: mergedProgress,
-    };
   }
 
   /**
@@ -407,19 +220,8 @@ export class OfflineStorageService {
     }
   }
 
-  async getPackageByCourseId(userId: string, courseId: string): Promise<StoredOfflinePackage | null> {
-    const db = await this.openDb();
-    if (!db) return null;
-    try {
-      return await new Promise<StoredOfflinePackage | null>((resolve, reject) => {
-        const tx = db.transaction(STORE_PACKAGES, 'readonly');
-        const req = tx.objectStore(STORE_PACKAGES).get(`${userId}:${courseId}`);
-        req.onsuccess = () => resolve((req.result as StoredOfflinePackage | undefined) ?? null);
-        req.onerror = () => reject(req.error);
-      });
-    } finally {
-      db.close();
-    }
+  getPackageByCourseId(userId: string, courseId: string): Promise<StoredOfflinePackage | null> {
+    return this.packages.get(userId, courseId);
   }
 
   async getPackageBySlug(userId: string, slug: string): Promise<StoredOfflinePackage | null> {
@@ -428,42 +230,14 @@ export class OfflineStorageService {
     return packages.find((p) => p.manifest.courseSlug.toLowerCase() === normalized) ?? null;
   }
 
-  async listPackagesForUser(userId: string): Promise<readonly StoredOfflinePackage[]> {
-    const db = await this.openDb();
-    if (!db) return [];
-    try {
-      return await new Promise<readonly StoredOfflinePackage[]>((resolve, reject) => {
-        const tx = db.transaction(STORE_PACKAGES, 'readonly');
-        const index = tx.objectStore(STORE_PACKAGES).index('byUser');
-        const req = index.getAll(userId);
-        req.onsuccess = () => resolve((req.result as StoredOfflinePackage[]) ?? []);
-        req.onerror = () => reject(req.error);
-      });
-    } finally {
-      db.close();
-    }
+  listPackagesForUser(userId: string): Promise<readonly StoredOfflinePackage[]> {
+    return this.packages.list(userId);
   }
 
   async deletePackage(userId: string, courseId: string): Promise<void> {
-    const db = await this.openDb();
-    if (db) {
-      try {
-        await new Promise<void>((resolve, reject) => {
-          const tx = db.transaction(STORE_PACKAGES, 'readwrite');
-          tx.objectStore(STORE_PACKAGES).delete(`${userId}:${courseId}`);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } finally {
-        db.close();
-      }
-    }
-
-    this.downloadedCourseIds.update((prev) => {
-      const next = new Set(prev);
-      next.delete(courseId);
-      return next;
-    });
+    const version = this.storageVersion;
+    await this.queue.settle(userId, () => this.canStore(userId, version), [], courseId);
+    if (this.canStore(userId, version)) await this.hydrateIndex(userId);
   }
 
   buildCatalogCardsFromPackages(packages: readonly StoredOfflinePackage[]): readonly PublicCourseCardDto[] {
@@ -585,129 +359,40 @@ export class OfflineStorageService {
     payload: SaveLessonProgressPayload,
     activeDurationSec = 0,
   ): Promise<void> {
-    const nowIso = payload.occurredAtUtc ?? new Date().toISOString();
-    const eventId = payload.eventId ?? newActionId();
     const version = this.storageVersion;
-    await this.updatePackage(userId, version, (packages, actions, finish) => {
-      const read = packages.index('byUser').getAll(userId);
-      read.onsuccess = () => {
-        const stored: StoredOfflinePackage[] = read.result;
-        const pkg = stored.find(p => p.manifest.lessons.some(l => l.lessonId === lessonId));
-        const lesson = pkg?.manifest.lessons.find(l => l.lessonId === lessonId);
-        const previous = pkg?.localProgress?.[lessonId];
-        const expectedGeneration = payload.expectedGeneration ?? previous?.trainerGeneration
-          ?? pkg?.manifest.trainerGenerations?.[lessonId] ?? INITIAL_TRAINER_GENERATION;
-        if (pkg) {
-          const isCompleted = payload.isCompleted || (!payload.resetTrainer && !!previous?.isCompleted);
-          const progress: LocalOfflineLessonProgress = {
-            trainerGeneration: payload.resetTrainer ? eventId : expectedGeneration,
-            progressPercent: payload.progressPercent,
-            isCompleted,
-            stateJson: payload.stateJson,
-            lastSectionId: payload.lastSectionId ?? previous?.lastSectionId ?? null,
-            updatedAtUtc: nowIso,
-            completedAtUtc: isCompleted ? previous?.completedAtUtc ?? nowIso : null,
-          };
-          packages.put({ ...pkg, localProgress: { ...pkg.localProgress, [lessonId]: progress } });
-        }
-        actions.put({
-          clientEventId: eventId,
-          expectedGeneration,
-          userId,
-          lessonId,
-          lessonTitle: lesson?.title ?? 'Lesson',
-          kind: 'lesson_progress',
-          progressPercent: payload.progressPercent,
-          isCompleted: payload.isCompleted,
-          resetTrainer: payload.resetTrainer,
-          activeDurationSec: Math.max(0, Math.round(payload.activeDurationSec ?? activeDurationSec)),
-          expectedRevisionNumber: lesson?.revisionNumber ?? 0,
-          occurredAtUtc: nowIso,
-          stateJson: payload.stateJson,
-          lastSectionId: payload.lastSectionId ?? null,
-        } satisfies OfflineQueuedAction);
-        finish(true);
-      };
-    });
-
-    if (!this.canStore(userId, version)) return;
-    const pending = await this.listPendingActions(userId);
-    if (this.canStore(userId, version)) this.pendingSyncCount.set(pending.length);
+    const current = () => this.canStore(userId, version);
+    try {
+      const saved = await this.queue.save(userId, lessonId, payload, activeDurationSec, current);
+      if (!saved) throw new Error('Offline progress could not be committed');
+      if (current()) this.storageFailed.set(false);
+    } catch (error) {
+      if (current()) this.storageFailed.set(true);
+      throw error;
+    }
+    if (!current()) return;
+    const pending = await this.queue.list(userId);
+    if (current()) this.pendingSyncCount.set(pending.length);
   }
 
-  async listPendingActions(userId: string): Promise<readonly OfflineQueuedAction[]> {
-    const db = await this.openDb();
-    if (!db) return [];
-    try {
-      return await new Promise<readonly OfflineQueuedAction[]>((resolve, reject) => {
-        const tx = db.transaction(STORE_ACTIONS, 'readonly');
-        const index = tx.objectStore(STORE_ACTIONS).index('byUser');
-        const req = index.getAll(userId);
-        req.onsuccess = () => resolve((req.result as OfflineQueuedAction[]) ?? []);
-        req.onerror = () => reject(req.error);
-      });
-    } finally {
-      db.close();
-    }
+  listPendingActions(userId: string): Promise<readonly OfflineQueuedAction[]> {
+    return this.queue.list(userId);
   }
 
-  async removePendingActions(eventIds: readonly string[]): Promise<void> {
-    if (eventIds.length === 0) return;
-    const db = await this.openDb();
-    if (!db) return;
-    try {
-      await new Promise<void>((resolve, reject) => {
-        const tx = db.transaction(STORE_ACTIONS, 'readwrite');
-        const store = tx.objectStore(STORE_ACTIONS);
-        for (const id of eventIds) {
-          store.delete(id);
-        }
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    } finally {
-      db.close();
-    }
+  syncPendingActions(userId: string): Promise<OfflineSyncBatchResponse | null> {
+    const version = this.storageVersion;
+    const generation = this.session.sessionGeneration();
+    const current = () => this.canStore(userId, version) && generation === this.session.sessionGeneration()
+      && this.session.mode() === 'online';
+    if (!this.isOnline()) return Promise.resolve(null);
+    return this.sync.sync(userId, current, batch => this.postSyncBatch(batch), () => this.hydrateIndex(userId));
   }
 
-  async syncPendingActions(userId: string): Promise<OfflineSyncBatchResponse | null> {
-    if (!this.isOnline() || this.syncing()) {
-      return null;
-    }
-
-    const actions = await this.listPendingActions(userId);
-    if (actions.length === 0) {
-      this.pendingSyncCount.set(0);
-      return null;
-    }
-
-    this.syncing.set(true);
-    this.lastSyncError.set(null);
-    try {
-      const ordered = [...actions].sort((a, b) => a.occurredAtUtc.localeCompare(b.occurredAtUtc));
-      const results: OfflineSyncItemResultDto[] = [];
-      let appliedCount = 0;
-      let duplicateCount = 0;
-      let rejectedCount = 0;
-      const batchSize = 100;
-      for (let start = 0; start < ordered.length; start += batchSize) {
-        const batch = await firstValueFrom(this.postSyncBatch(ordered.slice(start, start + batchSize)));
-        await this.removePendingActions(batch.results.map(result => result.clientEventId));
-        results.push(...batch.results);
-        appliedCount += batch.appliedCount;
-        duplicateCount += batch.duplicateCount;
-        rejectedCount += batch.rejectedCount;
-      }
-      const remaining = await this.listPendingActions(userId);
-      this.pendingSyncCount.set(remaining.length);
-      return { appliedCount, duplicateCount, rejectedCount, results };
-    } catch (err: unknown) {
-      const e = err as { detail?: string; message?: string };
-      this.lastSyncError.set(e?.detail ?? e?.message ?? 'Offline sync failed');
-      return null;
-    } finally {
-      this.syncing.set(false);
-    }
+  async dismissIssues(): Promise<void> {
+    const userId = this.session.user()?.id;
+    const version = this.storageVersion;
+    if (!userId) return;
+    await this.queue.dismiss(userId, () => this.canStore(userId, version));
+    if (this.canStore(userId, version)) await this.hydrateIndex(userId);
   }
 
   async saveOfflineSessionSnapshot(user: AuthenticatedUserDto): Promise<void> {
@@ -755,67 +440,24 @@ export class OfflineStorageService {
     this.syncingCourseIds.set(new Set());
     this.downloadedCourseIds.set(new Set());
     this.pendingSyncCount.set(0);
-    this.lastSyncError.set(null);
-
-    const db = await this.openDb();
-    if (!db) return;
-    try {
-      await new Promise<void>((resolve, reject) => {
-        const stores = [STORE_PACKAGES, STORE_ACTIONS, STORE_CABINET_CACHE].filter((s) =>
-          db.objectStoreNames.contains(s),
-        );
-        const tx = db.transaction(stores, 'readwrite');
-        for (const s of stores) {
-          tx.objectStore(s).clear();
-        }
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    } catch {
-      // ignore IndexedDB cleanup failure during logout
-    } finally {
-      db.close();
-    }
+    this.sync.reset();
+    this.storageFailed.set(false);
+    this.issues.set([]);
+    await this.db.clear().catch(() => this.storageFailed.set(true));
   }
 
   private async putCacheRecord<T>(key: string, value: T): Promise<void> {
-    const db = await this.openDb();
-    if (!db) return;
-    try {
-      const record: CabinetCacheRecord<T> = {
-        key,
-        value,
-        updatedAtUtc: new Date().toISOString(),
-      };
-      await new Promise<void>((resolve, reject) => {
-        const tx = db.transaction(STORE_CABINET_CACHE, 'readwrite');
-        tx.objectStore(STORE_CABINET_CACHE).put(record);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    } catch {
-      // ignore storage quota errors
-    } finally {
-      db.close();
-    }
+    const version = this.storageVersion;
+    const userId = this.session.user()?.id;
+    if (!userId) return;
+    await this.db.write(() => this.canStore(userId, version), (_packages, _actions, cache) => {
+      cache.put({ key, value, updatedAtUtc: new Date().toISOString() });
+    }).catch(() => undefined); // A quota error must not break online navigation.
   }
 
   private async getCacheRecord<T>(key: string): Promise<T | null> {
-    const db = await this.openDb();
-    if (!db) return null;
-    try {
-      const record = await new Promise<CabinetCacheRecord<T> | undefined>((resolve, reject) => {
-        const tx = db.transaction(STORE_CABINET_CACHE, 'readonly');
-        const req = tx.objectStore(STORE_CABINET_CACHE).get(key);
-        req.onsuccess = () => resolve(req.result as CabinetCacheRecord<T> | undefined);
-        req.onerror = () => reject(req.error);
-      });
-      return record?.value ?? null;
-    } catch {
-      return null;
-    } finally {
-      db.close();
-    }
+    const record = await this.db.read(STORE_CABINET_CACHE, store => store.get(key)).catch(() => null);
+    return record?.value ?? null;
   }
 
   private buildSyllabusModules(lessons: readonly OfflineLessonPackageDto[]): readonly PublicSyllabusModuleDto[] {

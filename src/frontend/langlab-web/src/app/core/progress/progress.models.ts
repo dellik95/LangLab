@@ -135,3 +135,15 @@ export interface LessonCompletionResultDto {
   readonly updatedAtUtc: string;
   readonly completedAtUtc: string | null;
 }
+
+export interface SaveLessonProgressPayload {
+  readonly expectedGeneration?: string;
+  readonly eventId?: string;
+  readonly occurredAtUtc?: string;
+  readonly activeDurationSec?: number;
+  readonly resetTrainer?: boolean;
+  readonly progressPercent: number;
+  readonly isCompleted: boolean;
+  readonly stateJson: string;
+  readonly lastSectionId?: string | null;
+}

@@ -484,7 +484,12 @@ export class LessonPlayerPage {
       };
       const persistOffline = async () => {
         if (!userId || !this.sessionStore.hasOfflineAccess()) return;
-        await this.offlineStorage.saveLocalLessonProgress(userId, currentLessonId, payload);
+        try {
+          await this.offlineStorage.saveLocalLessonProgress(userId, currentLessonId, payload);
+        } catch {
+          // The shell reports failed storage. Keep the buffered duration and generation for retry.
+          return;
+        }
         this.bufferedActiveSec = Math.max(0, this.bufferedActiveSec - payload.activeDurationSec);
         if (event.resetTrainer) this.generations.set(generationKey, eventId);
       };

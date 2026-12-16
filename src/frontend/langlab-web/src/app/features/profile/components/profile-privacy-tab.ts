@@ -6,7 +6,7 @@ import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { DataRequestDto, PrivacyApiService } from '../../../core/profile/privacy-api.service';
-import { SessionStore } from '../../../core/session/session.store';
+import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
 import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink } from '../../../shared/ui';
 
 @Component({
@@ -165,7 +165,7 @@ import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink } from 
 })
 export class ProfilePrivacyTab implements OnInit {
   private readonly privacyApi = inject(PrivacyApiService);
-  private readonly sessionStore = inject(SessionStore);
+  private readonly coordinator = inject(SessionCoordinator);
   private readonly i18n = inject(I18nStore);
   private readonly router = inject(Router);
 
@@ -234,7 +234,7 @@ export class ProfilePrivacyTab implements OnInit {
     this.error.set(null);
     try {
       await firstValueFrom(this.privacyApi.requestAccountDeletion(this.confirmPassword()));
-      this.sessionStore.clearSession();
+      await this.coordinator.clearSession();
       await this.router.navigate(['/']);
     } catch (err: unknown) {
       this.handleError(err);

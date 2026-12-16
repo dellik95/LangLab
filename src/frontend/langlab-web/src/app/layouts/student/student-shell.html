@@ -1,4 +1,26 @@
 <ll-app-shell brandLink="/app" [navAriaLabel]="'nav.dashboard' | t" [hasMobileBottomNav]="true">
+  <ng-container pageNotice>
+    @if (sessionStore.hasOfflineAccess()) {
+      @if (offlineStorage.storageFailed()) {
+        <p role="alert" class="mb-3 rounded-xl border p-3">{{ 'offline.storageFailed' | t }}</p>
+      }
+      @if (offlineStorage.lastSyncError(); as error) {
+        <p role="alert" class="mb-3 rounded-xl border p-3">
+          {{ error | t }}
+          <button type="button" class="ml-2 underline" [disabled]="!offlineStorage.isOnline() || offlineStorage.syncing()"
+                  (click)="triggerManualSync()">{{ 'common.retry' | t }}</button>
+        </p>
+      }
+      @if (offlineStorage.issues().length) {
+        <div role="status" class="mb-3 rounded-xl border p-3">
+          @for (issue of offlineStorage.issues(); track issue.status) {
+            <p>{{ ('offline.' + issue.status) | t }} ({{ issue.count }})</p>
+          }
+          <button type="button" class="underline" (click)="offlineStorage.dismissIssues()">{{ 'common.close' | t }}</button>
+        </div>
+      }
+    }
+  </ng-container>
   <!-- Grouped, Cleanly Scannable Sidebar Navigation -->
   <ng-container sidebarNav>
     <!-- Group 1: Learning -->

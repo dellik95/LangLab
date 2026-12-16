@@ -4,8 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApiErrorKind, isApiError } from '../../../core/api/api-error.model';
 import { AuthApiService } from '../../../core/auth/auth-api.service';
-import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
-import { I18nStore, UiLocale } from '../../../core/i18n/i18n.store';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { MfaApiService } from '../../../core/auth/mfa-api.service';
 import { AuthSessionDto, sanitizeLocalReturnUrl } from '../../../core/session/session.store';
@@ -156,10 +155,6 @@ export class LoginPage implements OnInit {
 
   private async completeLoginSession(session: AuthSessionDto): Promise<void> {
     this.sessionCoordinator.establishOnlineSession(session);
-    const userLocale: UiLocale =
-      session.user.uiLocale === DEFAULT_LOCALES.en ? DEFAULT_LOCALES.en : DEFAULT_LOCALES.uk;
-    this.i18n.setLocale(userLocale);
-
     const rawReturnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
     const defaultDest = session.user.onboardingCompleted ? '/app' : '/app/onboarding';
     const destination = sanitizeLocalReturnUrl(rawReturnUrl, defaultDest);
