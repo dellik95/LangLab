@@ -13,7 +13,10 @@ public sealed record ReminderPreferenceDto(
     string QuietHoursStart,
     string QuietHoursEnd,
     int ActivePushSubscriptions,
-    DateTimeOffset UpdatedAtUtc);
+    DateTimeOffset UpdatedAtUtc)
+{
+    public IReadOnlyList<string> AvailableDays => ReminderSchedule.DayCodes;
+}
 public sealed record UpdateReminderPreferenceRequest(
     bool EmailEnabled,
     bool PushEnabled,
@@ -23,7 +26,8 @@ public sealed record UpdateReminderPreferenceRequest(
     bool StreakRiskEnabled,
     bool SrsDueEnabled,
     string QuietHoursStart,
-    string QuietHoursEnd);
+    string QuietHoursEnd,
+    DateTimeOffset? ExpectedUpdatedAtUtc = null);
 public sealed record RegisterPushSubscriptionRequest(
     string Endpoint,
     string P256dh,

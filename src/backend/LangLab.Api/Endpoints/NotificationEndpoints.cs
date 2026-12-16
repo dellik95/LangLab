@@ -31,11 +31,12 @@ public static class NotificationEndpoints
             UpdateReminderPreferenceRequest request,
             ICurrentUser currentUser,
             UpdatePreferenceCommandHandler handler,
+            HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var dto = await handler.HandleAsync(userId, request, ct);
-            return Results.Ok(dto);
+            var outcome = await handler.HandleAsync(userId, request, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
         .WithName("UpdateMyReminderPreferences")
