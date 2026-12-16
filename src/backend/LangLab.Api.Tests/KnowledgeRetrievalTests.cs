@@ -1,13 +1,17 @@
+using CommunityToolkit.VectorData.AzureCosmosDB;
 using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Application.Workflows;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Entities;
+using LangLab.Ai.Infrastructure;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Content.Contracts;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.VectorData;
 using Testcontainers.MsSql;
 using Xunit;
 
@@ -52,16 +56,22 @@ public sealed class KnowledgeRetrievalTests
     }
 
     [Fact]
-    public void CosmosConnectorCanResolveTheConfiguredCollectionWithoutCloudCredentials()
+    public async Task CosmosConnectorCanResolveTheConfiguredCollectionWithoutCloudCredentials()
     {
-        using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        // Exercise the real AI registrations without starting SQL-backed hosted workers.
+        using var configuration = new ConfigurationManager
         {
-            builder.UseSetting("Knowledge:CosmosEndpoint", "https://cosmos.example.invalid/");
-            builder.UseSetting("Knowledge:EmbeddingDeployment", "text-embedding-3-small");
-            builder.UseSetting("Ai:AzureOpenAI:Endpoint", "https://embedding.example.invalid/");
-        });
-        using var scope = app.Services.CreateScope();
-        Assert.NotNull(scope.ServiceProvider.GetRequiredService<IKnowledgeVectorIndex>());
+            ["Knowledge:CosmosEndpoint"] = "https://cosmos.example.invalid/",
+            ["Knowledge:EmbeddingDeployment"] = "text-embedding-3-small",
+            ["Ai:AzureOpenAI:Endpoint"] = "https://embedding.example.invalid/"
+        };
+        await using var services = new ServiceCollection()
+            .AddLogging()
+            .AddAiModule(configuration)
+            .BuildServiceProvider(validateScopes: true);
+
+        Assert.IsType<CosmosVectorStore>(services.GetRequiredService<VectorStore>());
+        Assert.NotNull(services.GetRequiredService<IKnowledgeVectorIndex>());
     }
 
     [Fact]
