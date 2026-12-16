@@ -11,6 +11,10 @@ public static class ReminderSchedule
     public static readonly TimeSpan DispatchWindow = TimeSpan.FromMinutes(15);
     private const int DayAbbreviationLength = 3;
 
+    public static IReadOnlyList<string> DayCodes { get; } = Enum.GetValues<DayOfWeek>()
+        .OrderBy(day => day == DayOfWeek.Sunday ? int.MaxValue : (int)day)
+        .Select(day => day.ToString()[..DayAbbreviationLength]).ToArray();
+
     public static DateOnly? DueDate(DateTimeOffset now, string timezone, string time, string days)
     {
         if (!TimeZoneInfo.TryFindSystemTimeZoneById(timezone, out var zone) ||

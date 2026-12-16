@@ -216,6 +216,42 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Concurrent_reminder_edits_allow_one_writer_and_reject_a_stale_opt_in()
+    {
+        var options = new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options;
+        await using var check = new IdentityDbContext(options);
+        await check.Database.MigrateAsync();
+        var now = new TestClock().UtcNow;
+        var user = User.Register(Email.FromTrusted("test@example.com"), "hash", "Test", "uk", "es");
+        check.Users.Add(user);
+        var original = ReminderPreference.CreateDefault(user.Id, "UTC", now);
+        check.ReminderPreferences.Add(original);
+        await check.SaveChangesAsync();
+
+        await using var first = new IdentityDbContext(options);
+        await using var second = new IdentityDbContext(options);
+        var a = await first.ReminderPreferences.SingleAsync(x => x.UserId == user.Id);
+        var b = await second.ReminderPreferences.SingleAsync(x => x.UserId == user.Id);
+        a.Update(true, false, "12:30", "UTC", "Mon", true, true, "22:00", "08:00", now);
+        b.Update(true, false, "13:45", "UTC", "Tue", true, true, "22:00", "08:00", now);
+        var results = await Task.WhenAll(
+            new RemindersRepository(first).TryUpdatePreferenceAsync(a, now, default),
+            new RemindersRepository(second).TryUpdatePreferenceAsync(b, now, default));
+        Assert.Single(results, saved => saved);
+
+        await check.Entry(original).ReloadAsync();
+        var beforeUnsubscribe = original.UpdatedAtUtc;
+        Assert.True(beforeUnsubscribe > now);
+        original.UnsubscribeAllEmail(now);
+        await check.SaveChangesAsync();
+        Assert.False(await new RemindersRepository(first).TryUpdatePreferenceAsync(a, beforeUnsubscribe, default));
+        await check.Entry(original).ReloadAsync();
+        Assert.False(original.EmailEnabled);
+    }
+
+    [Fact]
     public async Task Concurrent_reminder_scheduling_and_consumers_claim_one_delivery()
     {
         var options = new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
