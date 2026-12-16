@@ -5,6 +5,8 @@
   "scripts": {
     "test:a11y": "playwright test a11y",
     "test:e2e": "playwright test acceptance",
+    "test:mocked": "playwright test --config playwright.mocked.config.ts",
+    "test:stack": "playwright test acceptance a11y/authenticated.spec.ts",
     "test": "playwright test"
   },
   "devDependencies": {
