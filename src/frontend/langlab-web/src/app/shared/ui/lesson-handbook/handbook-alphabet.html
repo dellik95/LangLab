@@ -1,0 +1,68 @@
+<div class="space-y-4">
+  <div class="flex flex-wrap gap-2">
+    @for (ltr of letters(); track ltr.letter; let ltrIdx = $index) {
+      <button
+        type="button"
+        (click)="selectedLetterIndex.set(ltrIdx)"
+        class="h-11 min-w-11 px-3 rounded-xl border font-extrabold text-sm transition-all cursor-pointer"
+        [class.border-[var(--color-primary)]]="selectedLetterIndex() === ltrIdx"
+        [class.bg-[var(--color-primary)]]="selectedLetterIndex() === ltrIdx"
+        [class.text-white]="selectedLetterIndex() === ltrIdx"
+        [class.shadow-xs]="selectedLetterIndex() === ltrIdx"
+        [class.border-[var(--color-border)]]="selectedLetterIndex() !== ltrIdx"
+        [class.bg-[var(--color-surface-canvas)]]="selectedLetterIndex() !== ltrIdx"
+        [class.text-[var(--color-text-primary)]]="selectedLetterIndex() !== ltrIdx"
+        [class.hover:border-[var(--color-primary)]]="selectedLetterIndex() !== ltrIdx"
+      >
+        {{ ltr.letter }}
+      </button>
+    }
+  </div>
+
+  @if (selectedLetter(); as activeLtr) {
+    <div class="rounded-2xl border border-[var(--color-primary)]/25 bg-[var(--color-pastel-lavender)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="h-16 w-16 shrink-0 rounded-2xl bg-[var(--color-primary)] text-white flex items-center justify-center text-3xl font-extrabold shadow-xs">
+          {{ activeLtr.letter }}
+        </div>
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
+              {{ activeLtr.name }}
+            </span>
+            <span aria-hidden="true">·</span>
+            <ll-interactive-text
+              [text]="activeLtr.word"
+              [targetLanguage]="targetLanguage()"
+              [lessonId]="lessonId()"
+              class="text-lg font-extrabold text-[var(--color-text-primary)]"
+            />
+            <span class="text-sm text-[var(--color-text-secondary)]">— {{ activeLtr.translation }}</span>
+          </div>
+          @if (activeLtr.note) {
+            <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">{{ activeLtr.note }}</p>
+          }
+        </div>
+      </div>
+
+      @if (speechSupported()) {
+        <button
+          type="button"
+          (click)="speak(activeLtr.word)"
+          [attr.aria-pressed]="isSpeaking(activeLtr.word)"
+          class="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold cursor-pointer shrink-0 transition-colors"
+          [class.border-[var(--color-danger)]/50]="isSpeaking(activeLtr.word)"
+          [class.bg-[var(--color-danger-soft)]]="isSpeaking(activeLtr.word)"
+          [class.text-[var(--color-danger)]]="isSpeaking(activeLtr.word)"
+          [class.bg-[var(--color-surface-card)]]="!isSpeaking(activeLtr.word)"
+          [class.border-[var(--color-border)]]="!isSpeaking(activeLtr.word)"
+          [class.text-[var(--color-primary)]]="!isSpeaking(activeLtr.word)"
+          [class.hover:bg-[var(--color-primary-soft)]]="!isSpeaking(activeLtr.word)"
+        >
+          <span aria-hidden="true">{{ isSpeaking(activeLtr.word) ? '⏹' : '🔊' }}</span>
+          <span>{{ (isSpeaking(activeLtr.word) ? 'lesson.stopAudio' : 'lesson.listen') | t }}</span>
+        </button>
+      }
+    </div>
+  }
+</div>

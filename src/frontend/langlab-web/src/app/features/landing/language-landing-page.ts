@@ -153,7 +153,7 @@ import { UiLessonHandbook } from '../../shared/ui/lesson-handbook/ui-lesson-hand
 
             @if (handbookDoc(); as doc) {
               @defer (on viewport) {
-                <ll-lesson-handbook
+                <ll-lesson-handbook mode="demo"
                   [handbook]="doc"
                   [title]="lesson.title"
                   [summary]="lesson.summary"

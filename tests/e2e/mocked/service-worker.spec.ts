@@ -75,7 +75,9 @@ test('a failed update and two tabs preserve the previous shell and a cold offlin
   let context = await launch();
   try {
     const page = context.pages()[0];
-    await seedDownloads(page);
+    await seedDownloads(page, JSON.stringify({
+      sections: [], practice: { words: [], translations: [], gaps: [{ prompt: 'Offline question', solution: 'Hola' }] },
+    }));
     await page.evaluate(() => caches.open('other-application').then(() => undefined));
     await page.goto('/app/courses');
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
@@ -120,6 +122,14 @@ test('a failed update and two tabs preserve the previous shell and a cold offlin
     const names = await cold.evaluate(() => caches.keys());
     expect(names).toContain('other-application');
     expect(names).not.toContain('langlab-shell-initial');
+    await cold.goto('/app/lessons/l-c13');
+    const answer = cold.getByRole('textbox', { name: 'Offline question' });
+    await answer.fill('Hola');
+    await cold.getByRole('button', { name: 'Перевірити', exact: true }).click();
+    await expect(cold.getByText('Прогрес у черзі синхронізації')).toBeVisible();
+    await cold.reload();
+    await expect(answer).toHaveValue('Hola');
+    await expect(cold.getByText('Прогрес у черзі синхронізації')).toBeVisible();
     await context.setOffline(false);
     await cold.goto('/app/courses');
     await expect(cold.locator('ll-catalog-page')).toBeVisible();

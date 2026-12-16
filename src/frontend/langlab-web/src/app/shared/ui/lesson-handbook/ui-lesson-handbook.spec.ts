@@ -6,6 +6,23 @@ import { parseHandbookJson } from './handbook.models';
 import { UiLessonHandbook } from './ui-lesson-handbook';
 
 describe('lesson table audio and word menus', () => {
+  it('renders the matching game after an examples-only block without notes', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(UiLessonHandbook);
+    const examples = ['Hola', 'Adiós', 'Gracias'].map(target => ({ target, translation: target + '!' }));
+    const handbook = parseHandbookJson(JSON.stringify({
+      sections: [{ id: 'greetings', title: 'Greetings', blocks: [{ title: 'Examples', examples }] }],
+    }));
+    fixture.componentRef.setInput('lessonId', 'lesson-greetings');
+    fixture.componentRef.setInput('title', 'Greetings');
+    fixture.componentRef.setInput('handbook', handbook);
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    expect(host.querySelector('ll-handbook-examples')?.textContent).toContain('Gracias');
+    expect(host.querySelector('ll-word-match-game button')).not.toBeNull();
+  });
+
   it('only activates Spanish examples and reads the Spanish side of each bilingual cell', () => {
     const spoken: string[] = [];
     TestBed.configureTestingModule({
