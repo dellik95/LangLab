@@ -1,3 +1,7 @@
+import { LessonCmsDetailDto, LessonEditingApiService } from '../lesson-editing-api.service';
+import { LessonRevisionsApiService } from '../lesson-revisions-api.service';
+import { MediaAssetDto, MediaApiService } from '../../media/media-api.service';
+import { CustomBlockTemplateDto, CourseStudioApiService } from '../course-studio-api.service';
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, CdkDropListGroup, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { PublicationStatusValue } from '../admin-courses-api.service';
 import { DatePipe } from '@angular/common';
@@ -12,6 +16,8 @@ import {
   HandbookBlockKind,
   HandbookCalloutTone,
   parseHandbookJson,
+} from '../../../../shared/ui/lesson-handbook/handbook.models';
+import {
   UiAlert,
   UiBadge,
   UiButton,
@@ -21,17 +27,11 @@ import {
   UiIcon,
   UiIconName,
   UiInput,
-  UiLessonHandbook,
   UiSelect,
   UiSelectOption,
   UiTextarea,
 } from '../../../../shared/ui';
-import {
-  AdminCmsApiService,
-  CustomBlockTemplateDto,
-  LessonCmsDetailDto,
-  MediaAssetDto,
-} from '../../admin-cms-api.service';
+import { UiLessonHandbook } from '../../../../shared/ui/lesson-handbook/ui-lesson-handbook';
 import {
   blockKindIcon,
   cloneHandbookEditable,
@@ -74,7 +74,10 @@ type PreviewDevice = 'desktop' | 'mobile';
   templateUrl: './lesson-block-editor.html',
 })
 export class LessonBlockEditorComponent {
-  private readonly cmsApi = inject(AdminCmsApiService);
+  private readonly lessonEditingApi = inject(LessonEditingApiService);
+  private readonly lessonRevisionsApi = inject(LessonRevisionsApiService);
+  private readonly courseStudioApi = inject(CourseStudioApiService);
+  private readonly mediaApi = inject(MediaApiService);
   private readonly i18n = inject(I18nStore);
   protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly session = inject(SessionStore);
@@ -159,24 +162,24 @@ export class LessonBlockEditorComponent {
 
   protected readonly detailResource = resource({
     params: () => (this.embeddedMode() ? null : this.lessonId()),
-    loader: ({ params }) => (params ? firstValueFrom(this.cmsApi.getLessonDetail(params)) : Promise.resolve(null)),
+    loader: ({ params }) => (params ? firstValueFrom(this.lessonEditingApi.getLessonDetail(params)) : Promise.resolve(null)),
   });
 
   protected readonly revisionsResource = resource({
     params: () => (this.embeddedMode() ? null : this.lessonId()),
-    loader: ({ params }) => (params ? firstValueFrom(this.cmsApi.getLessonRevisions(params)) : Promise.resolve([])),
+    loader: ({ params }) => (params ? firstValueFrom(this.lessonRevisionsApi.getLessonRevisions(params)) : Promise.resolve([])),
   });
 
   protected readonly templatesResource = resource({
     params: () => this.targetLanguage(),
-    loader: ({ params }) => firstValueFrom(this.cmsApi.listBlockTemplates(params)),
+    loader: ({ params }) => firstValueFrom(this.courseStudioApi.listBlockTemplates(params)),
   });
 
   protected readonly mediaResource = resource({
     params: () => (this.mediaPickerTarget() ? this.targetLanguage() : null),
     loader: ({ params }) =>
       params
-        ? firstValueFrom(this.cmsApi.queryMedia({ page: 1, pageSize: 30 })).then((p) => p.items)
+        ? firstValueFrom(this.mediaApi.queryMedia({ page: 1, pageSize: 30 })).then((p) => p.items)
         : Promise.resolve([] as readonly MediaAssetDto[]),
   });
 
@@ -779,7 +782,7 @@ export class LessonBlockEditorComponent {
     this.busy.set(true);
     try {
       await firstValueFrom(
-        this.cmsApi.createBlockTemplate({
+        this.courseStudioApi.createBlockTemplate({
           name: this.newTemplateName().trim(),
           description: this.newTemplateDesc().trim() || null,
           category: blk.kind,
@@ -801,7 +804,7 @@ export class LessonBlockEditorComponent {
 
   protected async deleteCustomTemplate(id: string): Promise<void> {
     try {
-      await firstValueFrom(this.cmsApi.deleteBlockTemplate(id));
+      await firstValueFrom(this.courseStudioApi.deleteBlockTemplate(id));
       this.templatesResource.reload();
     } catch (err: unknown) {
       this.handleError(err);
@@ -816,7 +819,7 @@ export class LessonBlockEditorComponent {
     this.aiBusy.set(true);
     this.feedback.set(null);
     try {
-      const extracted = await firstValueFrom(this.cmsApi.extractStudioSource(file));
+      const extracted = await firstValueFrom(this.courseStudioApi.extractStudioSource(file));
       this.aiUploadedFileName.set(`${extracted.fileName} (${extracted.unitCount} ${extracted.unitLabel})`);
       this.aiSourceText.set(extracted.extractedText);
       this.feedbackTone.set('info');
@@ -835,7 +838,7 @@ export class LessonBlockEditorComponent {
     this.feedback.set(null);
     try {
       const res = await firstValueFrom(
-        this.cmsApi.generateLessonBlocks({
+        this.courseStudioApi.generateLessonBlocks({
           topicOrTitle: this.title().trim() || this.i18n.translate('editor.lesson'),
           sourceText: this.aiSourceText().trim(),
           targetLanguage: this.targetLanguage(),
@@ -873,7 +876,7 @@ export class LessonBlockEditorComponent {
       const serialized = this.viewMode() === 'json' ? this.contentJson().trim() : serializeEditableHandbook(this.doc());
       this.contentJson.set(serialized);
       const updated = await firstValueFrom(
-        this.cmsApi.saveLessonBlocks(this.lessonId(), {
+        this.lessonEditingApi.saveLessonBlocks(this.lessonId(), {
           title: this.title().trim() || null,
           summary: this.summary().trim() || null,
           theoryText: this.theoryText(),
@@ -900,7 +903,7 @@ export class LessonBlockEditorComponent {
   protected async restoreRevision(revisionId: string): Promise<void> {
     this.busy.set(true);
     try {
-      const updated = await firstValueFrom(this.cmsApi.restoreLessonRevision(this.lessonId(), revisionId));
+      const updated = await firstValueFrom(this.lessonRevisionsApi.restoreLessonRevision(this.lessonId(), revisionId));
       this.feedbackTone.set('success');
       this.feedback.set(this.i18n.translate('editor.restored'));
       this.detailResource.reload();
@@ -915,30 +918,30 @@ export class LessonBlockEditorComponent {
 
   protected async submitForReview(): Promise<void> {
     await this.runWorkflowAction(
-      () => this.cmsApi.submitLessonForReview(this.lessonId()),
+      () => this.lessonRevisionsApi.submitLessonForReview(this.lessonId()),
       this.i18n.translate('editor.review'),
     );
   }
 
   protected async approveReview(): Promise<void> {
-    await this.runWorkflowAction(() => this.cmsApi.approveLessonReview(this.lessonId(), null), this.i18n.translate('editor.approved'));
+    await this.runWorkflowAction(() => this.lessonRevisionsApi.approveLessonReview(this.lessonId(), null), this.i18n.translate('editor.approved'));
   }
 
   protected async rejectReview(): Promise<void> {
     await this.runWorkflowAction(
-      () => this.cmsApi.rejectLessonReview(this.lessonId(), this.i18n.translate('editor.revisionReason')),
+      () => this.lessonRevisionsApi.rejectLessonReview(this.lessonId(), this.i18n.translate('editor.revisionReason')),
       this.i18n.translate('editor.rejected'),
     );
   }
 
   protected async publishCms(): Promise<void> {
     await this.runWorkflowAction(
-      () => this.cmsApi.publishLessonCms(this.lessonId()),
+      () => this.lessonRevisionsApi.publishLessonCms(this.lessonId()),
       this.i18n.translate('editor.publishedNotice'),
     );
   }
 
-  private async runWorkflowAction(call: () => ReturnType<AdminCmsApiService['publishLessonCms']>, msg: string): Promise<void> {
+  private async runWorkflowAction(call: () => ReturnType<LessonRevisionsApiService['publishLessonCms']>, msg: string): Promise<void> {
     this.busy.set(true);
     this.feedback.set(null);
     try {

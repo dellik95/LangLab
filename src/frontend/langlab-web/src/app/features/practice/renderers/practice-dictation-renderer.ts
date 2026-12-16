@@ -3,7 +3,8 @@ import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../../core/practice/practice-api.service';
 import { SpeechService } from '../../../core/speech/speech.service';
-import { CharPaletteInput, UiAlert } from '../../../shared/ui';
+import { CharPaletteInput } from '../../../shared/ui/char-palette-input/char-palette-input';
+import { UiAlert } from '../../../shared/ui';
 
 @Component({
   selector: 'll-practice-dictation-renderer',

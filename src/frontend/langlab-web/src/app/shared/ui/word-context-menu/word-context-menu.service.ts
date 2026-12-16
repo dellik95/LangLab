@@ -1,13 +1,5 @@
-import { Service, signal } from '@angular/core';
-
-export interface WordContextMenuState {
-  readonly word: string;
-  readonly targetLanguage: string;
-  readonly contextSentence: string;
-  readonly lessonId: string | null;
-  readonly x: number;
-  readonly y: number;
-}
+import { inject, Service } from '@angular/core';
+import { WordContextMenuState, WordMenuSelection } from './word-menu-selection';
 
 const TRIM_SINGLE_WORD_PUNCT_REGEX = /^[\s¡¿.,!?;:«»"'()[\]{}—–-]+|[\s¡¿.,!?;:«»"'()[\]{}—–-]+$/g;
 const TRIM_PHRASE_EDGE_REGEX = /^[\s«»"'()[\]{}—–-]+|[\s«»"'()[\]{}—–,;:-]+$/g;
@@ -55,7 +47,8 @@ interface CaretApis {
 
 @Service()
 export class WordContextMenuService {
-  readonly state = signal<WordContextMenuState | null>(null);
+  private readonly selection = inject(WordMenuSelection);
+  readonly state = this.selection.state;
 
   open(next: WordContextMenuState): void {
     const cleaned = this.cleanWord(next.word);
@@ -69,7 +62,7 @@ export class WordContextMenuService {
   }
 
   close(): void {
-    this.state.set(null);
+    this.selection.close();
   }
 
   cleanWord(raw: string): string {

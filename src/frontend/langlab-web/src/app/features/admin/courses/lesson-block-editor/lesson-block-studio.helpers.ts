@@ -13,8 +13,8 @@ import {
   HandbookReviewList,
   HandbookSection,
   HandbookTable,
-  UiIconName,
-} from '../../../../shared/ui';
+} from '../../../../shared/ui/lesson-handbook/handbook.models';
+import { UiIconName } from '../../../../shared/ui';
 
 export interface PaletteBlockPreset {
   readonly kind: HandbookBlockKind;

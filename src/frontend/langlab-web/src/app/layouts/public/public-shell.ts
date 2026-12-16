@@ -2,7 +2,8 @@ import { Component, ElementRef, inject, signal, viewChild } from '@angular/core'
 import { RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
-import { BrandLogo, LocaleSwitcher, ThemeSwitcher, UiIcon, UiLink } from '../../shared/ui';
+import { BrandLogo, LocaleSwitcher, ThemeSwitcher } from '../../shared/ui/shell';
+import { UiIcon, UiLink } from '../../shared/ui';
 
 @Component({
   selector: 'll-public-shell',

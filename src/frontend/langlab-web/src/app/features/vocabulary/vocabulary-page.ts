@@ -1,3 +1,4 @@
+import { rxResource } from '@angular/core/rxjs-interop';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
@@ -5,15 +6,7 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
 import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
 import { LessonLexemeItemDto } from '../../core/vocabulary/vocabulary.models';
-import {
-  UiAlert,
-  UiButton,
-  UiIcon,
-  UiPageHeader,
-  UiStatCard,
-  UiTabItem,
-  UiTabs,
-} from '../../shared/ui';
+import { UiAlert, UiButton, UiIcon, UiPageHeader, UiStatCard, UiTabItem, UiTabs } from '../../shared/ui';
 import { VocabularyAddWordModal } from './components/vocabulary-add-word-modal';
 import { VocabularyDictionaryTab } from './components/vocabulary-dictionary-tab';
 import { VocabularyFlashcardsTab } from './components/vocabulary-flashcards-tab';
@@ -69,29 +62,27 @@ export class VocabularyPage {
     loader: ({ params }) => firstValueFrom(this.vocabApi.getDictionary(params)),
   });
 
-  protected readonly dueQueueResource = resource({
+  protected readonly dueQueueResource = rxResource({
     params: () =>
-      this.sessionStore.hasSrsFlashcards()
+      this.activeTab() === 'flashcards' && this.sessionStore.hasSrsFlashcards()
         ? {
             language: this.activeLanguage(),
             tick: this.refreshTick(),
           }
         : undefined,
-    loader: ({ params }) => firstValueFrom(this.vocabApi.getDueReviews(params.language, 20)),
+    stream: ({ params }) => this.vocabApi.getDueReviews(params.language, 20),
   });
 
-  protected readonly curatedLexemesResource = resource({
-    params: () => ({
-      language: this.activeLanguage(),
-      tick: this.refreshTick(),
-    }),
-    loader: ({ params }) => firstValueFrom(this.vocabApi.getCuratedLexemes(params.language)),
+  protected readonly curatedLexemesResource = rxResource({
+    params: () => this.activeTab() === 'lists'
+      ? { language: this.activeLanguage(), tick: this.refreshTick() } : undefined,
+    stream: ({ params }) => this.vocabApi.getCuratedLexemes(params.language),
   });
 
   protected readonly dictionary = computed(() => this.dictionaryResource.value() ?? null);
-  protected readonly dueQueue = computed(() => this.dueQueueResource.value() ?? null);
+  protected readonly dueQueue = computed(() => this.dueQueueResource.hasValue() ? this.dueQueueResource.value() : null);
   protected readonly curatedLexemes = computed<readonly LessonLexemeItemDto[]>(
-    () => this.curatedLexemesResource.value() ?? [],
+    () => this.curatedLexemesResource.hasValue() ? this.curatedLexemesResource.value() : [],
   );
 
   protected readonly tabs = computed<readonly UiTabItem[]>(() => {
@@ -103,7 +94,7 @@ export class VocabularyPage {
         id: 'flashcards',
         icon: '🗂️',
         label: this.i18n.translate('vocab.tabFlashcards'),
-        badge: this.dueQueue()?.totalDueCount ?? 0,
+        badge: this.dueQueue()?.totalDueCount ?? this.dictionary()?.summary.dueCount ?? 0,
       });
     }
     items.push({ id: 'lists', icon: '✨', label: this.i18n.translate('vocab.tabWordLists') });

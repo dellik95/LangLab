@@ -57,31 +57,55 @@
     }
     @case ('flashcards') {
       @if (sessionStore.hasSrsFlashcards()) {
-        <ll-vocabulary-flashcards-tab
-          [activeLanguage]="activeLanguage()"
-          [dueQueue]="dueQueue()"
-          [loading]="dueQueueResource.isLoading()"
-          (queueRefreshRequested)="refreshTick.set(refreshTick() + 1)"
-          (sessionCompleted)="refreshTick.set(refreshTick() + 1)"
-          (switchToDictionary)="onTabChange('dictionary')"
-          (importStarterRequested)="onImportStarterPack()"
-          (errorOccurred)="onError($event)"
-        />
+        @defer (on immediate) {
+          @if (dueQueueResource.error()) {
+            <ll-button variant="secondary" (clicked)="dueQueueResource.reload()">{{ 'common.retry' | t }}</ll-button>
+          } @else {
+            <ll-vocabulary-flashcards-tab
+              [activeLanguage]="activeLanguage()"
+              [dueQueue]="dueQueue()"
+              [loading]="dueQueueResource.isLoading()"
+              (queueRefreshRequested)="refreshTick.set(refreshTick() + 1)"
+              (sessionCompleted)="refreshTick.set(refreshTick() + 1)"
+              (switchToDictionary)="onTabChange('dictionary')"
+              (importStarterRequested)="onImportStarterPack()"
+              (errorOccurred)="onError($event)"
+            />
+          }
+        } @placeholder {
+          <div class="min-h-24" aria-busy="true"></div>
+        } @error {
+          <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+        }
       }
     }
     @case ('lists') {
-      <ll-vocabulary-lists-tab
-        [lexemes]="curatedLexemes()"
-        [loading]="curatedLexemesResource.isLoading()"
-        (saveLexeme)="onSaveCuratedLexeme($event)"
-      />
+      @defer (on immediate) {
+        @if (curatedLexemesResource.error()) {
+          <ll-button variant="secondary" (clicked)="curatedLexemesResource.reload()">{{ 'common.retry' | t }}</ll-button>
+        } @else {
+          <ll-vocabulary-lists-tab
+            [lexemes]="curatedLexemes()"
+            [loading]="curatedLexemesResource.isLoading()"
+            (saveLexeme)="onSaveCuratedLexeme($event)"
+          />
+        }
+      } @placeholder {
+        <div class="min-h-24" aria-busy="true"></div>
+      } @error {
+        <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+      }
     }
   }
   </ll-tabs>
 
-  <ll-vocabulary-add-word-modal
-    [(open)]="showAddForm"
-    [activeLanguage]="activeLanguage()"
-    (saved)="onDictionaryChanged('vocab.wordAdded')"
-  />
+  @defer (when showAddForm()) {
+    <ll-vocabulary-add-word-modal
+      [(open)]="showAddForm"
+      [activeLanguage]="activeLanguage()"
+      (saved)="onDictionaryChanged('vocab.wordAdded')"
+    />
+  } @error {
+    <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+  }
 </section>

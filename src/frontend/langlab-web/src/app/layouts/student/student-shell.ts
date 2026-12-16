@@ -7,7 +7,9 @@ import { OfflineStorageService } from '../../core/offline/offline-storage.servic
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionCoordinator } from '../../core/session/session-coordinator.service';
 import { SessionStore } from '../../core/session/session.store';
-import { UiAppShell, UiIcon, UiLink, WordContextMenuService } from '../../shared/ui';
+import { UiAppShell } from '../../shared/ui/shell';
+import { UiIcon, UiLink } from '../../shared/ui';
+import { WordContextMenuService } from '../../shared/ui/word-context-menu/word-context-menu.service';
 
 @Component({
   selector: 'll-student-shell',
@@ -96,7 +98,7 @@ export class StudentShell {
 
     if (
       target.closest(
-        'll-lesson-handbook table, ll-interactive-text, input, textarea, select, [contenteditable="true"], ll-word-context-menu, ll-word-popover, [role="dialog"], nav, header',
+        'll-lesson-handbook table, ll-interactive-text, input, textarea, select, [contenteditable="true"], ll-word-context-menu, [role="dialog"], nav, header',
       )
     ) {
       return;

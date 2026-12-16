@@ -103,7 +103,10 @@ describe('VocabularyPage', () => {
     expect(fixture.nativeElement.querySelectorAll('ll-select').length).toBeGreaterThanOrEqual(2);
 
     const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
+    expect(fixture.nativeElement.querySelector('ll-vocabulary-flashcards-tab')).toBeNull();
     tabs[1].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     expect((fixture.nativeElement.textContent as string)).toContain('FSRS-5');
@@ -207,7 +210,10 @@ describe('VocabularyPage', () => {
         b.querySelector('ll-icon') !== null && (b.textContent ?? '').trim().length > 0 && !b.className.includes('bg-[var(--color-surface-card)]'),
     );
     expect(addBtn).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('ll-vocabulary-add-word-modal')).toBeNull();
     addBtn!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     // Opens inside a modal dialog with styled ll-select (no native <select>)

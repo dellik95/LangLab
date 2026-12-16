@@ -1,7 +1,8 @@
 import { Component, computed, input, OnDestroy, output, signal } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ExerciseTypeValue } from '../../../core/practice/practice.models';
-import { UiBadge, UiCheckbox, UiSpeakButton } from '../../../shared/ui';
+import { UiBadge, UiCheckbox } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 export interface OpenAiAnswerDraft {
   readonly text: string;

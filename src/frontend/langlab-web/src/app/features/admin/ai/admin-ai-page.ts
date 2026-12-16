@@ -74,7 +74,15 @@ import {
         [items]="tabs()"
         [(activeId)]="activeTab">
 
-      @if (activeTab() === 'translations') { <ll-translation-management /> }
+      @if (activeTab() === 'translations') {
+        @defer (on immediate) {
+          <ll-translation-management />
+        } @loading {
+          <p role="status">{{ 'common.loading' | t }}</p>
+        } @error {
+          <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+        }
+      }
 
       <!-- TAB 1: AGENTS & VERSIONS (#97 [AG1]) -->
       @if (activeTab() === 'agents') {
@@ -859,6 +867,7 @@ export class AdminAiPage {
   });
 
   private readonly knowledgeStatsResource = rxResource({
+    params: () => this.activeTab() === 'knowledge' ? true : undefined,
     stream: () => this.knowledgeApi.getKnowledgeStats(),
   });
 
@@ -883,34 +892,35 @@ export class AdminAiPage {
   }
 
   private readonly agentDetailResource = rxResource({
-    params: () => this.selectedAgentKey() || undefined,
+    params: () => this.activeTab() === 'agents' || this.activeTab() === 'playground'
+      ? this.selectedAgentKey() || undefined : undefined,
     stream: ({ params }) => this.api.getAgentDetail(params),
   });
 
   private readonly usageResource = rxResource({
-    params: () => ({
+    params: () => this.activeTab() === 'logs' ? ({
       period: this.logsPeriod() as '7d' | '30d' | '90d',
       agentKey: this.logsAgentFilter(),
       targetLanguage: this.logsLangFilter(),
-    }),
+    }) : undefined,
     stream: ({ params }) => this.api.getUsageSummary(params.period, params.agentKey, params.targetLanguage),
   });
 
   private readonly logsResource = rxResource({
-    params: () => ({
+    params: () => this.activeTab() === 'logs' ? ({
       period: this.logsPeriod(),
       agentKey: this.logsAgentFilter(),
       targetLanguage: this.logsLangFilter(),
       traceId: this.logsTraceSearch(),
-    }),
+    }) : undefined,
     stream: ({ params }) => this.api.queryLogs(params),
   });
 
   private readonly reportsResource = rxResource({
-    params: () => ({
+    params: () => this.activeTab() === 'reports' ? ({
       status: this.reportsStatusFilter(),
       agentKey: this.reportsAgentFilter(),
-    }),
+    }) : undefined,
     stream: ({ params }) => this.api.querySafetyReports(params),
   });
 

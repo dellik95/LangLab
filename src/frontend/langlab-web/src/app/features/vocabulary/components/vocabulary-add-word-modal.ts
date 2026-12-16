@@ -4,15 +4,8 @@ import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
-import {
-  CharPaletteInput,
-  UiAlert,
-  UiButton,
-  UiField,
-  UiIcon,
-  UiSelect,
-  UiSelectOption,
-} from '../../../shared/ui';
+import { CharPaletteInput } from '../../../shared/ui/char-palette-input/char-palette-input';
+import { UiAlert, UiButton, UiField, UiIcon, UiSelect, UiSelectOption } from '../../../shared/ui';
 
 @Component({
   selector: 'll-vocabulary-add-word-modal',

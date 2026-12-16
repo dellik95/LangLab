@@ -10,17 +10,8 @@ import {
   ExerciseDifficultyValue,
   ExerciseTypeValue,
 } from '../../../core/practice/practice.models';
-import {
-  CharPaletteInput,
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiField,
-  UiPageHeader,
-  UiSelect,
-  UiStateBox,
-} from '../../../shared/ui';
+import { CharPaletteInput } from '../../../shared/ui/char-palette-input/char-palette-input';
+import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiPageHeader, UiSelect, UiStateBox } from '../../../shared/ui';
 
 @Component({
   selector: 'll-admin-exercises-page',

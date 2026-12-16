@@ -14,6 +14,7 @@ import {
   refreshTokenInterceptor,
 } from './core/api/api-interceptors';
 import { SessionCoordinator } from './core/session/session-coordinator.service';
+import { I18nStore } from './core/i18n/i18n.store';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -32,9 +33,10 @@ export const appConfig: ApplicationConfig = {
       if (!isDevMode() && typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
         void navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => undefined);
       }
-      return inject(SessionCoordinator)
-        .tryRestoreSession()
-        .then(() => undefined);
+      const i18n = inject(I18nStore);
+      const session = inject(SessionCoordinator);
+      void i18n.ready();
+      return session.tryRestoreSession().then(() => i18n.ready());
     }),
   ],
 };

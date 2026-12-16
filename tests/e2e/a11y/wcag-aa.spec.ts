@@ -44,6 +44,7 @@ for (const theme of ['Light', 'Dark'] as const) {
           await expect(page.locator('html')).toHaveAttribute('data-theme', theme.toLowerCase());
           await expect(page.locator('ll-locale-switcher button[aria-pressed="true"]').first()).toHaveText(locale.toUpperCase());
           if (routePath === '/') {
+            await page.locator('#showcase-heading').scrollIntoViewIfNeeded();
             await expect(page.getByRole('tab', { selected: true })).toHaveText(
               locale === 'uk' ? 'Плеєр уроку' : 'Lesson Player',
             );

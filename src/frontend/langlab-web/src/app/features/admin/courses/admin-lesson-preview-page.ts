@@ -2,7 +2,10 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { LessonReader, parseHandbookJson, UiIcon, UiLessonHandbook, UiStateBox } from '../../../shared/ui';
+import { LessonReader } from '../../../shared/ui/lesson-reader/lesson-reader';
+import { parseHandbookJson } from '../../../shared/ui/lesson-handbook/handbook.models';
+import { UiIcon, UiStateBox } from '../../../shared/ui';
+import { UiLessonHandbook } from '../../../shared/ui/lesson-handbook/ui-lesson-handbook';
 import { AdminCoursesApiService } from './admin-courses-api.service';
 
 @Component({

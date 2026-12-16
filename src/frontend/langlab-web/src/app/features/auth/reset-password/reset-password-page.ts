@@ -7,7 +7,8 @@ import { isApiError } from '../../../core/api/api-error.model';
 import { AuthApiService } from '../../../core/auth/auth-api.service';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { AuthSplitLayout, UiAlert, UiButton, UiField } from '../../../shared/ui';
+import { AuthSplitLayout } from '../../../shared/ui/shell';
+import { UiAlert, UiButton, UiField } from '../../../shared/ui';
 
 
 @Component({

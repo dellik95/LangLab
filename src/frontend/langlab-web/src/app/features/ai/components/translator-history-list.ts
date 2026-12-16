@@ -3,7 +3,8 @@ import { DatePipe } from '@angular/common';
 import { inject, Component, input, output } from '@angular/core';
 import { TranslationHistoryItemDto } from '../../../core/ai/ai.models';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiBadge, UiCard, UiIcon, UiSpeakButton, UiStateBox } from '../../../shared/ui';
+import { UiBadge, UiCard, UiIcon, UiStateBox } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-translator-history-list',

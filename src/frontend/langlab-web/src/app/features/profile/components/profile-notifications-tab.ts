@@ -7,16 +7,7 @@ import { normalizeHttpError } from '../../../core/api/api-error.model';
 import { rebaseDraft, toReminderDraft, toReminderRequest, validTime } from '../profile-draft';
 import { BillingApiService, ReminderPreferenceDto } from '../../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  UiAlert,
-  UiButton,
-  UiCard,
-  UiCheckbox,
-  UiField,
-  UiIcon,
-  UiInput,
-  UiSelect,
-} from '../../../shared/ui';
+import { UiAlert, UiButton, UiCard, UiCheckbox, UiField, UiIcon, UiInput, UiSelect } from '../../../shared/ui';
 
 @Component({
   selector: 'll-profile-notifications-tab',

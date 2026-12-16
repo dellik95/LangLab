@@ -5,15 +5,7 @@ import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { BillingApiService, InvoiceDto } from '../../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiIcon,
-  UiPageHeader,
-  UiStatCard,
-} from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } from '../../../shared/ui';
 
 @Component({
   selector: 'll-admin-settings-page',

@@ -5,10 +5,9 @@ import { catchError, finalize, firstValueFrom, Observable, of, shareReplay, tap,
 import { ApiErrorKind, isApiError, normalizeHttpError } from '../api/api-error.model';
 import { AuthApiService } from '../auth/auth-api.service';
 import { HttpStatus } from '../constants/app.constants';
-import { UiLocale } from '../i18n/i18n.store';
-import { OfflineStorageService } from '../offline/offline-storage.service';
-import { StudentProgressStore } from '../progress/student-progress.store';
-import { SessionProfile } from './session-profile';
+import { OfflineSessionCache } from '../offline/offline-session-cache';
+import { SessionInvalidation } from './session-invalidation';
+import { SessionLocale } from './session-locale';
 import { AuthenticatedUserDto, AuthSessionDto, SessionStore } from './session.store';
 
 function isNetworkFailure(error: unknown): boolean {
@@ -27,9 +26,10 @@ function isNetworkFailure(error: unknown): boolean {
 @Service()
 export class SessionCoordinator {
   private readonly authApi = inject(AuthApiService);
-  private readonly profile = inject(SessionProfile);
+  private readonly locale = inject(SessionLocale);
   private readonly injector = inject(Injector);
-  private readonly offlineStorage = inject(OfflineStorageService);
+  private readonly invalidation = inject(SessionInvalidation);
+  private readonly offlineStorage = inject(OfflineSessionCache);
   private readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);
 
@@ -44,7 +44,7 @@ export class SessionCoordinator {
     const previous = this.sessionStore.user();
     const previousAccess = this.sessionStore.hasOfflineAccess();
     this.sessionStore.setSession(session, newLogin);
-    if (newLogin || !previous) this.profile.reset(session.user.uiLocale);
+    if (newLogin || !previous) this.locale.reset(session.user.uiLocale);
     this.syncAccess(previous, previousAccess, newLogin);
   }
 
@@ -52,14 +52,25 @@ export class SessionCoordinator {
     const user = this.sessionStore.user();
     if (!user) return;
     if (previous && (newLogin || previousAccess !== this.sessionStore.hasOfflineAccess() ||
-        previous.planCode !== user.planCode)) this.injector.get(StudentProgressStore).reset();
+        previous.planCode !== user.planCode)) this.invalidation.progress.next();
 
     if ((previous && previous.id !== user.id) || !this.sessionStore.hasOfflineAccess()) {
       void this.offlineStorage.clearAllPrivateData();
     }
     if (this.sessionStore.hasOfflineAccess()) {
       void this.offlineStorage.saveOfflineSessionSnapshot(user);
-      void this.offlineStorage.hydrateIndex(user.id);
+      void this.hydrateIndex(user.id);
+    }
+  }
+
+  private async hydrateIndex(userId: string): Promise<void> {
+    const generation = this.sessionStore.sessionGeneration();
+    try {
+      const { OfflineStorageService } = await import('../offline/offline-storage.service');
+      if (this.sessionStore.sessionGeneration() !== generation || !this.sessionStore.hasOfflineAccess()) return;
+      await this.injector.get(OfflineStorageService).hydrateIndex(userId);
+    } catch {
+      // Loading an optional package index must not block authentication.
     }
   }
 
@@ -81,14 +92,10 @@ export class SessionCoordinator {
     this.syncAccess(current, previousAccess, false);
   }
 
-  changeUiLocale(locale: UiLocale): Promise<void> {
-    return this.profile.changeUiLocale(locale);
-  }
-
   clearSession(): Promise<void> {
     this.sessionStore.clearSession();
-    this.profile.reset();
-    this.injector.get(StudentProgressStore).reset();
+    this.locale.reset();
+    this.invalidation.progress.next();
     return this.offlineStorage.clearAllPrivateData();
   }
 
@@ -190,8 +197,8 @@ export class SessionCoordinator {
       }
 
       this.sessionStore.setOfflineSession(snapshot.user);
-      this.profile.reset(snapshot.user.uiLocale);
-      await this.offlineStorage.hydrateIndex(snapshot.user.id);
+      this.locale.reset(snapshot.user.uiLocale);
+      await this.hydrateIndex(snapshot.user.id);
       return true;
     } catch {
       this.sessionStore.markInitialized();

@@ -1,9 +1,10 @@
+import { rxResource } from '@angular/core/rxjs-interop';
+import { TeamCourses } from '../../core/teams/team-courses';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, resource, signal } from '@angular/core';
 import { extractApiError } from '../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
-import { CatalogApiService } from '../catalog/catalog-api.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { TeamsApiService, TeamInviteCreatedDto } from '../../core/teams/teams-api.service';
 import { TeamChallengesApiService } from '../../core/teams/team-challenges-api.service';
@@ -190,7 +191,11 @@ import {
                 @if (p.team.myRole === 'Owner' || p.team.myRole === 'Manager') {
                   <div class="flex items-end gap-2">
                     <div class="flex-1">
-                      <ll-select size="sm" [options]="courseOptions()" [(value)]="selectedCourseId" />
+                      @if (coursesResource.error()) {
+                        <ll-button variant="secondary" (clicked)="coursesResource.reload()">{{ 'common.retry' | t }}</ll-button>
+                      } @else {
+                        <ll-select size="sm" [options]="courseOptions()" [(value)]="selectedCourseId" />
+                      }
                     </div>
                     <ll-button size="sm" variant="primary" [loading]="busy()" [disabled]="!selectedCourseId()" (clicked)="assignCourse()">
                       {{ 'common.add' | t }}
@@ -263,7 +268,7 @@ export class TeamsPage {
   protected readonly formatLocale = this.i18n.intlLocale;
   private readonly teamsApi = inject(TeamsApiService);
   private readonly teamChallengesApi = inject(TeamChallengesApiService);
-  private readonly catalogApi = inject(CatalogApiService);
+  private readonly teamCourses = inject(TeamCourses);
   private readonly session = inject(SessionStore);
 
   protected readonly newTeamName = signal('');
@@ -272,7 +277,6 @@ export class TeamsPage {
   protected readonly selectedTeamId = signal<string | null>(null);
   protected readonly inviteEmail = signal('');
   protected readonly createdInvite = signal<TeamInviteCreatedDto | null>(null);
-  protected readonly selectedCourseId = signal('');
   protected readonly challengeTitle = signal('');
   protected readonly challengeMetric = signal('xp');
   protected readonly challengeTarget = signal('500');
@@ -287,20 +291,6 @@ export class TeamsPage {
 
   private readonly teamsResource = resource({
     loader: () => firstValueFrom(this.teamsApi.listMyTeams()),
-  });
-
-  private readonly coursesResource = resource({
-    loader: () =>
-      firstValueFrom(
-        this.catalogApi.queryCourses({
-          search: null,
-          targetLanguage: this.session.user()?.activeTargetLanguage ?? 'es',
-          instructionLocale: null,
-          levelCode: null,
-          page: 1,
-          pageSize: 50,
-        }),
-      ),
   });
 
   protected readonly teams = computed(() => this.teamsResource.value() ?? []);
@@ -319,8 +309,21 @@ export class TeamsPage {
   protected readonly progress = computed(() => this.progressResource.value() ?? null);
   protected readonly challenges = computed(() => this.challengesResource.value() ?? []);
 
+  protected readonly selectedCourseId = linkedSignal(() => {
+    this.activeTeamId();
+    return '';
+  });
+  protected readonly coursesResource = rxResource({
+    params: () => {
+      const team = this.teams().find(item => item.id === this.activeTeamId());
+      return team && (team.myRole === 'Owner' || team.myRole === 'Manager')
+        ? { teamId: team.id, language: team.targetLanguage } : undefined;
+    },
+    stream: ({ params }) => this.teamCourses.forLanguage(params.language),
+  });
+
   protected readonly courseOptions = computed<readonly UiSelectOption[]>(() =>
-    (this.coursesResource.value()?.items ?? []).map((c) => ({
+    (this.coursesResource.hasValue() ? this.coursesResource.value() : []).map((c) => ({
       value: c.id,
       label: c.title,
       badge: c.levelCode,
@@ -405,7 +408,7 @@ export class TeamsPage {
   protected async assignCourse(): Promise<void> {
     const teamId = this.activeTeamId();
     const courseId = this.selectedCourseId();
-    if (!teamId || !courseId) return;
+    if (!teamId || !courseId || !this.courseOptions().some(item => item.value === courseId)) return;
     this.busy.set(true);
     try {
       await firstValueFrom(this.teamsApi.assignCourse(teamId, courseId));

@@ -3,7 +3,8 @@ import { I18nStore } from '../../../core/i18n/i18n.store';
 import { Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { TranslationLangCode, TranslationResultDto } from '../../../core/ai/ai.models';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-translator-workspace-card',

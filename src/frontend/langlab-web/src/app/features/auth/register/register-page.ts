@@ -7,7 +7,8 @@ import { isApiError } from '../../../core/api/api-error.model';
 import { AuthApiService, LEGAL_DOCUMENT_VERSIONS } from '../../../core/auth/auth-api.service';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField } from '../../../shared/ui';
+import { AuthSplitLayout } from '../../../shared/ui/shell';
+import { UiAlert, UiButton, UiCheckbox, UiField } from '../../../shared/ui';
 import { GoogleSignInButton } from '../components/google-signin-button';
 
 

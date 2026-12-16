@@ -1,17 +1,11 @@
 import { WordSurface } from './word-context-menu/word-surface';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  parseHandbookJson,
-  UiAlert,
-  UiConfirmDialog,
-  UiField,
-  UiFlashcardDeck,
-  UiPillFilter,
-  UiProgressRing,
-  UiSentenceBuilder,
-  UiWordMatchGame,
-} from './index';
+import { parseHandbookJson } from './lesson-handbook/handbook.models';
+import { UiAlert, UiConfirmDialog, UiField, UiPillFilter, UiProgressRing } from './index';
+import { UiFlashcardDeck } from './flashcard-deck/ui-flashcard-deck';
+import { UiSentenceBuilder } from './sentence-builder/ui-sentence-builder';
+import { UiWordMatchGame } from './word-match-game/ui-word-match-game';
 
 @Component({
   imports: [UiField, UiAlert, UiConfirmDialog, UiPillFilter],

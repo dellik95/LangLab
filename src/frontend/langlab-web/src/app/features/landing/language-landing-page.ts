@@ -7,19 +7,10 @@ import { BillingApiService, PublicDemoTranslateResponse } from '../../core/billi
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SeoMetaService } from '../../core/seo/seo-meta.service';
-import {
-  LessonReader,
-  parseHandbookJson,
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiIcon,
-  UiLessonHandbook,
-  UiLink,
-  UiStateBox,
-  UiTextarea,
-} from '../../shared/ui';
+import { LessonReader } from '../../shared/ui/lesson-reader/lesson-reader';
+import { parseHandbookJson } from '../../shared/ui/lesson-handbook/handbook.models';
+import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiLink, UiStateBox, UiTextarea } from '../../shared/ui';
+import { UiLessonHandbook } from '../../shared/ui/lesson-handbook/ui-lesson-handbook';
 
 @Component({
   selector: 'll-language-landing-page',
@@ -140,7 +131,7 @@ import {
 
         <!-- Interactive Guest Mini-Lesson (reusing <ll-lesson-handbook>) -->
         @if (d.demoLesson; as lesson) {
-          <div class="space-y-4">
+          <div class="space-y-4" id="demo-lesson">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-xl font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
@@ -161,24 +152,36 @@ import {
             </div>
 
             @if (handbookDoc(); as doc) {
-              <ll-lesson-handbook
-                [handbook]="doc"
-                [title]="lesson.title"
-                [summary]="lesson.summary"
-                [moduleTitle]="lesson.courseTitle"
-                [targetLanguage]="d.code"
-                [lessonId]="lesson.lessonId"
-              />
+              @defer (on viewport) {
+                <ll-lesson-handbook
+                  [handbook]="doc"
+                  [title]="lesson.title"
+                  [summary]="lesson.summary"
+                  [moduleTitle]="lesson.courseTitle"
+                  [targetLanguage]="d.code"
+                  [lessonId]="lesson.lessonId"
+                />
+              } @placeholder {
+                <div class="min-h-24" aria-busy="true"></div>
+              } @error {
+                <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+              }
             } @else {
-              <ll-lesson-reader
-                [title]="lesson.title"
-                [summary]="lesson.summary"
-                [moduleTitle]="lesson.courseTitle"
-                [targetLanguage]="d.code"
-                [theoryText]="lesson.theoryText"
-                [examplesText]="lesson.examplesText"
-                [previewMode]="true"
-              />
+              @defer (on viewport) {
+                <ll-lesson-reader
+                  [title]="lesson.title"
+                  [summary]="lesson.summary"
+                  [moduleTitle]="lesson.courseTitle"
+                  [targetLanguage]="d.code"
+                  [theoryText]="lesson.theoryText"
+                  [examplesText]="lesson.examplesText"
+                  [previewMode]="true"
+                />
+              } @placeholder {
+                <div class="min-h-24" aria-busy="true"></div>
+              } @error {
+                <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+              }
             }
           </div>
         }

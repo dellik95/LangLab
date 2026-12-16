@@ -28,14 +28,23 @@ const learning = new Set();
 for (const entry of [
   'layouts/student/student.routes', 'features/catalog/catalog-page', 'features/catalog/course-detail-page',
   'features/lesson-player/lesson-player-page', 'features/dashboard/student-dashboard-page',
+  'core/offline/offline-storage.service', 'shared/ui/word-context-menu/ui-word-context-menu',
+  'shared/ui/lesson-handbook/ui-lesson-handbook', 'shared/ui/lesson-reader/lesson-reader',
 ]) collect(learning, 'src/app/' + entry + '.ts');
 for (const file of shell) learning.delete(file);
+
+const locales = {};
+for (const [locale, data] of Object.entries({ uk: 'uk', en: 'en-GB' })) {
+  const files = new Set(['/i18n/' + locale + '.json']);
+  collect(files, 'node_modules/@angular/common/locales/' + data + '.js');
+  locales[locale] = [...files].filter(path => !shell.has(path));
+}
 
 const images = readdirSync(join(root, 'images')).filter(file => /\.(?:webp|jpe?g|png|svg|avif)$/i.test(file))
   .map(file => '/images/' + file).sort();
 const worker = readFileSync('public/sw.js', 'utf8');
 const hash = createHash('sha256').update(worker);
-for (const file of [...shell, ...learning, ...images]) hash.update(file).update(readFileSync(join(root, file)));
-const build = { version: hash.digest('hex'), main, shell: [...shell], learning: [...learning], images };
+for (const file of [...shell, ...learning, ...Object.values(locales).flat(), ...images]) hash.update(file).update(readFileSync(join(root, file)));
+const build = { version: hash.digest('hex'), main, shell: [...shell], learning: [...learning], locales, images };
 writeFileSync(join(root, 'sw.js'), worker.replace('const BUILD = null;', 'const BUILD = ' + JSON.stringify(build) + ';'));
-console.log('Versioned offline assets:', shell.size, 'shell,', learning.size, 'learning,', images.length, 'on demand');
+console.log('Versioned offline assets:', shell.size, 'shell,', learning.size, 'offline learning,', images.length, 'images on demand');

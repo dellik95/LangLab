@@ -1,3 +1,5 @@
+import { PublishedCoursesApiService } from '../../core/content/published-courses-api.service';
+import type { PublicSyllabusLessonDto, PublicSyllabusModuleDto } from '../../core/content/course.models';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, effect, inject, linkedSignal, resource } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -11,11 +13,6 @@ import { injectCatalogGoals } from './catalog-goals';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
 import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import { UiBadge, UiCard, UiIcon, UiLink, UiStateBox } from '../../shared/ui';
-import {
-  CatalogApiService,
-  PublicSyllabusLessonDto,
-  PublicSyllabusModuleDto,
-} from './catalog-api.service';
 
 @Component({
   selector: 'll-course-detail-page',
@@ -24,7 +21,7 @@ import {
 })
 export class CourseDetailPage {
   private readonly route = inject(ActivatedRoute);
-  private readonly api = inject(CatalogApiService);
+  private readonly api = inject(PublishedCoursesApiService);
   private readonly i18n = inject(I18nStore);
   protected readonly session = inject(SessionStore);
   protected readonly offlineStorage = inject(OfflineStorageService);

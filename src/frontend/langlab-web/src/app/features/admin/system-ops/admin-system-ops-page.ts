@@ -1,6 +1,7 @@
+import { rxResource } from '@angular/core/rxjs-interop';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -295,22 +296,37 @@ export class AdminSystemOpsPage {
     { id: 'storage', label: this.i18n.translate('controls.storage'), iconName: 'folder' },
   ]);
 
-  private readonly healthResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.getSystemHealth()) });
-  private readonly storageResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.getSystemStorage()) });
-  private readonly jobsResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.listSystemJobs(30)) });
-  private readonly flagsResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.listFeatureFlags()) });
-  private readonly settingsResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.listSystemSettings()) });
-  private readonly auditResource = resource({
-    params: () => this.auditTraceFilter(),
-    loader: ({ params }) => firstValueFrom(this.systemOperationsApi.listSystemAudit(params, 50)),
+  private readonly healthResource = rxResource({
+    params: () => this.activeTab() === 'health' ? true : undefined,
+    stream: () => this.systemOperationsApi.getSystemHealth(),
+  });
+  private readonly storageResource = rxResource({
+    params: () => this.activeTab() === 'storage' ? true : undefined,
+    stream: () => this.systemOperationsApi.getSystemStorage(),
+  });
+  private readonly jobsResource = rxResource({
+    params: () => this.activeTab() === 'jobs' ? true : undefined,
+    stream: () => this.systemOperationsApi.listSystemJobs(30),
+  });
+  private readonly flagsResource = rxResource({
+    params: () => this.activeTab() === 'config' ? true : undefined,
+    stream: () => this.systemOperationsApi.listFeatureFlags(),
+  });
+  private readonly settingsResource = rxResource({
+    params: () => this.activeTab() === 'config' ? true : undefined,
+    stream: () => this.systemOperationsApi.listSystemSettings(),
+  });
+  private readonly auditResource = rxResource({
+    params: () => this.activeTab() === 'audit' ? this.auditTraceFilter() : undefined,
+    stream: ({ params }) => this.systemOperationsApi.listSystemAudit(params, 50),
   });
 
-  protected readonly health = computed(() => this.healthResource.value() ?? null);
-  protected readonly storage = computed(() => this.storageResource.value() ?? null);
-  protected readonly jobs = computed(() => this.jobsResource.value() ?? []);
-  protected readonly flags = computed(() => this.flagsResource.value() ?? []);
-  protected readonly settings = computed(() => this.settingsResource.value() ?? []);
-  protected readonly auditEntries = computed(() => this.auditResource.value() ?? []);
+  protected readonly health = computed(() => this.healthResource.hasValue() ? this.healthResource.value() : null);
+  protected readonly storage = computed(() => this.storageResource.hasValue() ? this.storageResource.value() : null);
+  protected readonly jobs = computed(() => this.jobsResource.hasValue() ? this.jobsResource.value() : []);
+  protected readonly flags = computed(() => this.flagsResource.hasValue() ? this.flagsResource.value() : []);
+  protected readonly settings = computed(() => this.settingsResource.hasValue() ? this.settingsResource.value() : []);
+  protected readonly auditEntries = computed(() => this.auditResource.hasValue() ? this.auditResource.value() : []);
 
   protected reloadAll(): void {
     this.healthResource.reload();

@@ -2,7 +2,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { injectApiUrl } from '../api/api-config';
-import { API_ROUTES, HTTP_HEADERS } from '../constants/app.constants';
+import { API_ROUTES } from '../constants/api-routes';
+import { HTTP_HEADERS } from '../constants/app.constants';
 
 export interface BillingStatusDto {
   readonly provider: string;

@@ -3,7 +3,8 @@ import { computed, inject, Service, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { SessionStore } from '../session/session.store';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
-import { API_ROUTES, STORAGE_KEYS } from '../constants/app.constants';
+import { API_ROUTES } from '../constants/api-routes';
+import { STORAGE_KEYS } from '../constants/app.constants';
 
 export type SpeechSpeed = 0.75 | 1;
 

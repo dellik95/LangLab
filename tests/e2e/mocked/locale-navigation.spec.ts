@@ -6,6 +6,7 @@ test('keyboard tabs and localized metadata follow navigation without retaining q
   await page.route('**/api/**', route => route.fulfill({ status: 401, json: {} }));
   await page.route('**/api/languages/options', route => route.fulfill({ json: learningOptions }));
   await page.goto('/?lang=en');
+  await page.locator('#showcase-heading').scrollIntoViewIfNeeded();
   const tabs = page.getByRole('tab');
   await tabs.first().focus();
   await page.keyboard.press('End');

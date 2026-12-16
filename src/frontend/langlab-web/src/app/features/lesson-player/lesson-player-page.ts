@@ -1,3 +1,5 @@
+import { PublishedLessonsApiService } from '../../core/content/published-lessons-api.service';
+import { LessonReportsApiService } from '../../core/content/lesson-reports-api.service';
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, resource, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -18,26 +20,26 @@ import {
   handbookFlashcards,
   LessonProgressChangeEvent,
   LessonProgressState,
-  LessonReader,
   parseHandbookJson,
   parseProgressState,
+} from '../../shared/ui/lesson-handbook/handbook.models';
+import { LessonReader } from '../../shared/ui/lesson-reader/lesson-reader';
+import {
   UiAlert,
   UiBadge,
   UiButton,
   UiCard,
   UiField,
   UiIcon,
-  UiInteractiveText,
-  UiLessonHandbook,
   UiLink,
   UiSelect,
   UiSelectOption,
-  UiSpeakButton,
   UiStateBox,
   UiTextarea,
 } from '../../shared/ui';
-import { AdminCmsApiService } from '../admin/admin-cms-api.service';
-import { CatalogApiService } from '../catalog/catalog-api.service';
+import { UiInteractiveText } from '../../shared/ui/word-popover/ui-interactive-text';
+import { UiLessonHandbook } from '../../shared/ui/lesson-handbook/ui-lesson-handbook';
+import { UiSpeakButton } from '../../shared/ui/speak-button/ui-speak-button';
 
 const PROGRESS_DEBOUNCE_MS = 350;
 const ACTIVE_TICK_MS = 5000;
@@ -68,13 +70,13 @@ const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
 })
 export class LessonPlayerPage {
   private readonly route = inject(ActivatedRoute);
-  private readonly api = inject(CatalogApiService);
+  private readonly api = inject(PublishedLessonsApiService);
   private readonly progressApi = inject(ProgressApiService);
   private readonly progressStore = inject(StudentProgressStore);
   private readonly sessionStore = inject(SessionStore);
   protected readonly offlineStorage = inject(OfflineStorageService);
   private readonly vocabApi = inject(VocabularyApiService);
-  private readonly cmsApi = inject(AdminCmsApiService);
+  private readonly lessonReportsApi = inject(LessonReportsApiService);
   private readonly i18n = inject(I18nStore);
   private readonly document = inject(DOCUMENT);
 
@@ -99,7 +101,7 @@ export class LessonPlayerPage {
     this.submittingIssue.set(true);
     this.issueSubmittedNotice.set(null);
     try {
-      await firstValueFrom(this.cmsApi.reportStudentLessonIssue(id, this.issueCategory(), desc));
+      await firstValueFrom(this.lessonReportsApi.reportStudentLessonIssue(id, this.issueCategory(), desc));
       this.issueDescription.set('');
       this.showIssueForm.set(false);
       this.issueSubmittedNotice.set(
@@ -143,6 +145,8 @@ export class LessonPlayerPage {
   protected readonly lessonResource = resource({
     params: () => ({ id: this.lessonId(), locale: this.i18n.locale(), isOnline: this.offlineStorage.isOnline() }),
     loader: async ({ params }) => {
+      // Fetch the handbook in parallel with the lesson. The deferred view owns retry and error UI.
+      void import('../../shared/ui/lesson-handbook/ui-lesson-handbook').catch(() => undefined);
       const loadOffline = async () => {
         const userId = this.sessionStore.user()?.id;
         if (!userId || !this.sessionStore.hasOfflineAccess()) return null;

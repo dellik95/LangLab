@@ -51,7 +51,7 @@ describe('UiInteractiveText', () => {
   });
 
   it('recognizes Spanish phrases vs Ukrainian prose and preserves multi-word phrase punctuation', () => {
-    const service = new WordContextMenuService();
+    const service = TestBed.inject(WordContextMenuService);
 
     expect(service.isTargetLanguageText('¿Cómo está usted?', 'es')).toBe(true);
     expect(service.isTargetLanguageText('Que tengas un buen día', 'es')).toBe(true);

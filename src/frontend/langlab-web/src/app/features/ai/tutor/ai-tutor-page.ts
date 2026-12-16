@@ -15,17 +15,13 @@ import {
   TutorVocabItemDto,
 } from '../../../core/ai/ai.models';
 import { isApiError } from '../../../core/api/api-error.model';
-import { API_ROUTES } from '../../../core/constants/app.constants';
+import { API_ROUTES } from '../../../core/constants/api-routes';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../../core/session/session.store';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
-import {
-  UiAlert,
-  UiIcon,
-  UiSpeakButton,
-  UiStateBox,
-} from '../../../shared/ui';
+import { UiAlert, UiIcon, UiStateBox } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 import { AiRagWorkflowPanelComponent } from '../components/ai-rag-workflow-panel';
 import { AiToolsNav } from '../components/ai-tools-nav';
 

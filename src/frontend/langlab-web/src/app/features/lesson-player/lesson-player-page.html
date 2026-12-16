@@ -49,30 +49,42 @@
     <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_280px] items-start">
       <div class="space-y-6 min-w-0">
         @if (handbook(); as hb) {
-          <ll-lesson-handbook
-            [lessonId]="item.id"
-            [title]="item.title"
-            [summary]="item.summary"
-            [moduleTitle]="item.moduleTitle"
-            [targetLanguage]="item.targetLanguage"
-            [handbook]="hb"
-            [initialStateJson]="item.progress?.stateJson ?? null"
-            [initialCompleted]="item.progress?.isCompleted ?? false"
-            [savingProgress]="savingProgress()"
-            [nextLessonId]="item.nextLessonId"
-            (progressChange)="onProgressChange($event)"
-          />
+          @defer (on immediate) {
+            <ll-lesson-handbook
+              [lessonId]="item.id"
+              [title]="item.title"
+              [summary]="item.summary"
+              [moduleTitle]="item.moduleTitle"
+              [targetLanguage]="item.targetLanguage"
+              [handbook]="hb"
+              [initialStateJson]="item.progress?.stateJson ?? null"
+              [initialCompleted]="item.progress?.isCompleted ?? false"
+              [savingProgress]="savingProgress()"
+              [nextLessonId]="item.nextLessonId"
+              (progressChange)="onProgressChange($event)"
+            />
+          } @placeholder {
+            <div class="min-h-24" aria-busy="true"></div>
+          } @error {
+            <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+          }
         } @else {
-          <ll-lesson-reader
-            [title]="item.title"
-            [summary]="item.summary"
-            [moduleTitle]="item.moduleTitle"
-            [targetLanguage]="item.targetLanguage"
-            [theoryText]="item.theoryText"
-            [examplesText]="item.examplesText"
-            [previewMode]="false"
-            [showPracticeInput]="true"
-          />
+          @defer (on immediate) {
+            <ll-lesson-reader
+              [title]="item.title"
+              [summary]="item.summary"
+              [moduleTitle]="item.moduleTitle"
+              [targetLanguage]="item.targetLanguage"
+              [theoryText]="item.theoryText"
+              [examplesText]="item.examplesText"
+              [previewMode]="false"
+              [showPracticeInput]="true"
+            />
+          } @placeholder {
+            <div class="min-h-24" aria-busy="true"></div>
+          } @error {
+            <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+          }
         }
 
         <!-- Unified Lesson Lexemes Vocabulary Strip (#21 + #113 + #34) -->

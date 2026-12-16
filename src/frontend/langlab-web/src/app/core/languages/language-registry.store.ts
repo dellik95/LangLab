@@ -5,7 +5,7 @@ import { fromEvent } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { GeneratorExerciseType, TutorMode, WritingType } from '../ai/ai.models';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
-import { API_ROUTES } from '../constants/app.constants';
+import { API_ROUTES } from '../constants/api-routes';
 
 export interface LanguageProfileDto {
   readonly code: string;

@@ -1,7 +1,9 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { SessionLocale } from './session-locale';
 import { inject, Service, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore, UiLocale } from '../i18n/i18n.store';
-import { OfflineStorageService } from '../offline/offline-storage.service';
+import { OfflineSessionCache } from '../offline/offline-session-cache';
 import { PatchUserProfileDto, ProfileApiService, UserProfileDto } from '../profile/profile-api.service';
 import { SessionStore } from './session.store';
 
@@ -13,21 +15,22 @@ function asLocale(value: string): UiLocale {
 export class SessionProfile {
   private readonly session = inject(SessionStore);
   private readonly api = inject(ProfileApiService);
-  private readonly offline = inject(OfflineStorageService);
+  private readonly offline = inject(OfflineSessionCache);
   private readonly i18n = inject(I18nStore);
   private tail?: Promise<void>;
   private revision = 0;
-  private confirmed = this.i18n.locale();
-  readonly failedLocale = signal<UiLocale | null>(null);
+  private confirmed = asLocale(this.session.user()?.uiLocale ?? this.i18n.locale());
+  private readonly locale = inject(SessionLocale);
+  readonly failedLocale = this.locale.failedLocale;
   readonly savedLocale = signal<{ locale: UiLocale; version: number } | null>(null);
 
-  reset(locale?: string): void {
-    this.tail = undefined;
-    this.revision++;
-    this.failedLocale.set(null);
-    this.savedLocale.set(null);
-    this.confirmed = locale ? asLocale(locale) : this.i18n.locale();
-    if (locale) this.i18n.setLocale(this.confirmed);
+  constructor() {
+    this.locale.resetProfile.pipe(takeUntilDestroyed()).subscribe(locale => {
+      this.tail = undefined;
+      this.revision++;
+      this.savedLocale.set(null);
+      this.confirmed = locale;
+    });
   }
 
   private applyLocale(locale: UiLocale): void {
@@ -49,11 +52,15 @@ export class SessionProfile {
     return result;
   }
 
-  changeUiLocale(locale: UiLocale): Promise<void> {
+  async changeUiLocale(locale: UiLocale): Promise<void> {
     const generation = this.session.sessionGeneration();
     const revision = ++this.revision;
     this.failedLocale.set(null);
-    this.applyLocale(locale);
+    const loaded = this.i18n.setLocale(locale);
+    if (this.i18n.locale() !== locale) {
+      if (!await loaded || revision !== this.revision || generation !== this.session.sessionGeneration()) return;
+    }
+    this.session.patchUserUiLocale(locale);
     if (this.session.mode() !== 'online') {
       this.confirmed = locale;
       this.snapshot();

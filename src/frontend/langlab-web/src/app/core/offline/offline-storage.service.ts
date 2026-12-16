@@ -1,11 +1,15 @@
+import { cacheOfflineAssets } from './offline-assets';
+import type { CourseSnapshot, PublicCourseCardDto, PublicSyllabusModuleDto, PublicCourseDetailDto, LessonProgressDto, CourseProgressSummaryDto, PublishedLessonDto } from '../content/course.models';
+import type { SaveLessonProgressPayload } from '../progress/progress.models';
 import { HttpClient } from '@angular/common/http';
-import { OfflineDatabase, STORE_CABINET_CACHE } from './offline-database';
+import { OfflineSessionCache } from './offline-session-cache';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { OfflinePackages } from './offline-packages';
 import { OfflineProgressQueue, SyncIssue } from './offline-progress-queue';
 import { OfflineSyncCoordinator } from './offline-sync-coordinator';
 import {
   INITIAL_TRAINER_GENERATION, OfflineCourseManifestDto, OfflineLessonPackageDto, OfflineQueuedAction,
-  OfflineSessionSnapshot, OfflineSyncBatchResponse, StoredOfflinePackage,
+  OfflineSyncBatchResponse, StoredOfflinePackage,
 } from './offline.models';
 export * from './offline.models';
 import { DestroyRef, inject, Service, signal } from '@angular/core';
@@ -14,33 +18,25 @@ import { normalizeHttpError } from '../api/api-error.model';
 import { HttpStatus } from '../constants/app.constants';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
 import { DashboardDto } from '../progress/progress.models';
-import { AuthenticatedUserDto, ENTITLEMENT_KEYS, IDENTITY_ROLES, PLAN_CODES, SessionStore } from '../session/session.store';
-import type {
-  CourseProgressSummaryDto,
-  LessonProgressDto,
-  PublicCourseCardDto,
-  PublicCourseDetailDto,
-  PublicSyllabusModuleDto,
-  PublishedLessonDto,
-  SaveLessonProgressPayload,
-} from '../../features/catalog/catalog-api.service';
+import { SessionStore } from '../session/session.store';
+
+function courseSnapshot(manifest: OfflineCourseManifestDto): CourseSnapshot {
+  return {
+    id: manifest.courseId,
+    slug: manifest.courseSlug,
+    targetLanguage: manifest.targetLanguage,
+    instructionLocale: manifest.instructionLocale ?? 'uk',
+    levelScale: manifest.levelScale ?? 'CEFR',
+    levelCode: manifest.levelCode,
+    program: manifest.program ?? null,
+    title: manifest.courseTitle,
+    summary: manifest.summary ?? '',
+    coverUrl: manifest.coverUrl ?? null,
+  };
+}
 
 const COURSE_ACCESS_DENIED = 'OFFLINE_ACCESS_DENIED';
-const SESSION_SNAPSHOT_KEY = 'offline-session';
-const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const AUTO_REFRESH_TTL_MS = 15 * 60 * 1000;
-
-function hasUserOfflineEntitlement(user: AuthenticatedUserDto): boolean {
-  const isAdmin = user.roles.some(
-    (r) => r.toLowerCase() === IDENTITY_ROLES.administrator.toLowerCase(),
-  );
-  if (isAdmin) return true;
-  if (user.entitlements && Object.prototype.hasOwnProperty.call(user.entitlements, ENTITLEMENT_KEYS.mobileOffline)) {
-    return Boolean(user.entitlements[ENTITLEMENT_KEYS.mobileOffline]);
-  }
-  const normalizedPlan = (user.planCode ?? PLAN_CODES.free).toLowerCase();
-  return normalizedPlan === PLAN_CODES.premium || normalizedPlan === PLAN_CODES.team;
-}
 
 @Service()
 export class OfflineStorageService {
@@ -53,12 +49,13 @@ export class OfflineStorageService {
   readonly downloadedCourseIds = signal<ReadonlySet<string>>(new Set());
   readonly syncingCourseIds = signal<ReadonlySet<string>>(new Set());
   readonly pendingSyncCount = signal<number>(0);
-  private readonly db = new OfflineDatabase();
+  private readonly cache = inject(OfflineSessionCache);
+  private readonly db = this.cache.db;
   private readonly packages = new OfflinePackages(this.db);
   private readonly queue = new OfflineProgressQueue(this.db);
   private readonly sync = new OfflineSyncCoordinator(this.queue);
   readonly syncing = this.sync.syncing;
-  readonly storageFailed = signal(false);
+  readonly storageFailed = this.cache.storageFailed;
   readonly lastSyncError = this.sync.lastSyncError;
   readonly issues = signal<readonly { status: SyncIssue; count: number }[]>([]);
   private hydration = 0;
@@ -67,6 +64,15 @@ export class OfflineStorageService {
   private readonly inFlightDownloads = new Map<string, Promise<StoredOfflinePackage | null>>();
 
   constructor() {
+    this.cache.cleared.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.storageVersion++;
+      this.inFlightDownloads.clear();
+      this.syncingCourseIds.set(new Set());
+      this.downloadedCourseIds.set(new Set());
+      this.pendingSyncCount.set(0);
+      this.sync.reset();
+      this.issues.set([]);
+    });
     if (typeof window !== 'undefined') {
       const onOnline = () => { this.lastSyncError.set(null); this.isOnline.set(true); };
       const onOffline = () => this.isOnline.set(false);
@@ -94,6 +100,7 @@ export class OfflineStorageService {
       ]);
       if (!this.canStore(userId, version) || request !== this.hydration) return;
       this.issues.set((Object.keys(issues) as SyncIssue[]).map(status => ({ status, count: issues[status]! })));
+      if (pkgs.length) cacheOfflineAssets('learning');
       this.downloadedCourseIds.set(new Set(pkgs.map((p) => p.courseId)));
       this.pendingSyncCount.set(queue.length);
     } catch {
@@ -138,6 +145,7 @@ export class OfflineStorageService {
 
     const entry = await this.packages.save(userId, manifest, () => this.canStore(userId, version), completedLessonIds);
     if (!entry || !this.canStore(userId, version)) return null;
+    cacheOfflineAssets('learning');
     this.downloadedCourseIds.update((prev) => new Set([...prev, courseId]));
     return entry;
   }
@@ -208,7 +216,7 @@ export class OfflineStorageService {
   }
 
   // A filtered or paginated result never authorizes deletion of other downloads.
-  async autoSyncCatalogCourses(userId: string, visibleCourses: readonly PublicCourseCardDto[]): Promise<void> {
+  async autoSyncCatalogCourses(userId: string, visibleCourses: readonly Pick<CourseSnapshot, 'id'>[]): Promise<void> {
     const version = this.storageVersion;
     for (const course of visibleCourses) {
       if (!this.isOnline() || !this.canStore(userId, version)) break;
@@ -244,16 +252,7 @@ export class OfflineStorageService {
     return packages.map((pkg) => {
       const moduleIds = new Set(pkg.manifest.lessons.map((l) => l.moduleId));
       return {
-        id: pkg.manifest.courseId,
-        slug: pkg.manifest.courseSlug,
-        targetLanguage: pkg.manifest.targetLanguage,
-        instructionLocale: pkg.manifest.instructionLocale ?? 'uk',
-        levelScale: pkg.manifest.levelScale ?? 'CEFR',
-        levelCode: pkg.manifest.levelCode,
-        program: pkg.manifest.program ?? null,
-        title: pkg.manifest.courseTitle,
-        summary: pkg.manifest.summary ?? '',
-        coverUrl: pkg.manifest.coverUrl ?? null,
+        ...courseSnapshot(pkg.manifest),
         moduleCount: moduleIds.size,
         lessonCount: pkg.manifest.lessons.length,
       };
@@ -263,16 +262,7 @@ export class OfflineStorageService {
   buildCourseDetailFromPackage(pkg: StoredOfflinePackage): PublicCourseDetailDto {
     const syllabus = this.buildSyllabusModules(pkg.manifest.lessons);
     return {
-      id: pkg.manifest.courseId,
-      slug: pkg.manifest.courseSlug,
-      targetLanguage: pkg.manifest.targetLanguage,
-      instructionLocale: pkg.manifest.instructionLocale ?? 'uk',
-      levelScale: pkg.manifest.levelScale ?? 'CEFR',
-      levelCode: pkg.manifest.levelCode,
-      program: pkg.manifest.program ?? null,
-      title: pkg.manifest.courseTitle,
-      summary: pkg.manifest.summary ?? '',
-      coverUrl: pkg.manifest.coverUrl ?? null,
+      ...courseSnapshot(pkg.manifest),
       modules: syllabus,
     };
   }
@@ -395,69 +385,16 @@ export class OfflineStorageService {
     if (this.canStore(userId, version)) await this.hydrateIndex(userId);
   }
 
-  async saveOfflineSessionSnapshot(user: AuthenticatedUserDto): Promise<void> {
-    if (!hasUserOfflineEntitlement(user)) {
-      await this.clearAllPrivateData();
-      return;
-    }
-
-    const now = Date.now();
-    const snapshot: OfflineSessionSnapshot = {
-      user,
-      cachedAtUtc: new Date(now).toISOString(),
-      expiresAtUtc: new Date(now + SESSION_TTL_MS).toISOString(),
-    };
-    await this.putCacheRecord(SESSION_SNAPSHOT_KEY, snapshot);
-  }
-
-  async readOfflineSessionSnapshot(): Promise<OfflineSessionSnapshot | null> {
-    const snapshot = await this.getCacheRecord<OfflineSessionSnapshot>(SESSION_SNAPSHOT_KEY);
-    if (!snapshot) return null;
-
-    if (Date.now() > Date.parse(snapshot.expiresAtUtc) || !hasUserOfflineEntitlement(snapshot.user)) {
-      await this.clearAllPrivateData();
-      return null;
-    }
-
-    return snapshot;
-  }
-
   async saveDashboardSnapshot(userId: string, dashboard: DashboardDto): Promise<void> {
-    await this.putCacheRecord(`dashboard:${userId}`, dashboard);
+    await this.cache.putCacheRecord(`dashboard:${userId}`, dashboard);
   }
 
   async readDashboardSnapshot(userId: string): Promise<DashboardDto | null> {
-    return this.getCacheRecord<DashboardDto>(`dashboard:${userId}`);
+    return this.cache.getCacheRecord<DashboardDto>(`dashboard:${userId}`);
   }
 
-  /**
-   * Privacy requirement (#55 [X06]): logout or subscription downgrade MUST wipe all private offline packages,
-   * queued actions, and cached cabinet/session snapshots from IndexedDB.
-   */
-  async clearAllPrivateData(): Promise<void> {
-    this.storageVersion++;
-    this.inFlightDownloads.clear();
-    this.syncingCourseIds.set(new Set());
-    this.downloadedCourseIds.set(new Set());
-    this.pendingSyncCount.set(0);
-    this.sync.reset();
-    this.storageFailed.set(false);
-    this.issues.set([]);
-    await this.db.clear().catch(() => this.storageFailed.set(true));
-  }
-
-  private async putCacheRecord<T>(key: string, value: T): Promise<void> {
-    const version = this.storageVersion;
-    const userId = this.session.user()?.id;
-    if (!userId) return;
-    await this.db.write(() => this.canStore(userId, version), (_packages, _actions, cache) => {
-      cache.put({ key, value, updatedAtUtc: new Date().toISOString() });
-    }).catch(() => undefined); // A quota error must not break online navigation.
-  }
-
-  private async getCacheRecord<T>(key: string): Promise<T | null> {
-    const record = await this.db.read(STORE_CABINET_CACHE, store => store.get(key)).catch(() => null);
-    return record?.value ?? null;
+  clearAllPrivateData(): Promise<void> {
+    return this.cache.clearAllPrivateData();
   }
 
   private buildSyllabusModules(lessons: readonly OfflineLessonPackageDto[]): readonly PublicSyllabusModuleDto[] {

@@ -1,7 +1,8 @@
 import { Component, input, output, signal } from '@angular/core';
 import { RelatedExpressionDto, TranslationResultDto } from '../../../core/ai/ai.models';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-translator-insights-panel',

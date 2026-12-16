@@ -1,24 +1,35 @@
 import { Component, inject } from '@angular/core';
+import { I18nStore } from './core/i18n/i18n.store';
 import { SeoMetaService } from './core/seo/seo-meta.service';
-import { SessionProfile } from './core/session/session-profile';
-import { TranslatePipe } from './core/i18n/translate.pipe';
+import { SessionLocale } from './core/session/session-locale';
+import { LocaleRetry } from './shared/ui/locale-switcher/locale-retry';
 import { RouterOutlet } from '@angular/router';
-import { WordContextMenuService } from './shared/ui/word-context-menu/word-context-menu.service';
+import { WordMenuSelection } from './shared/ui/word-context-menu/word-menu-selection';
 import { UiWordContextMenu } from './shared/ui/word-context-menu/ui-word-context-menu';
 
 @Component({
   selector: 'll-root',
-  imports: [RouterOutlet, UiWordContextMenu, TranslatePipe],
+  imports: [RouterOutlet, UiWordContextMenu, LocaleRetry],
   template: `
-    <router-outlet />
-    @if (profile.failedLocale(); as locale) {
-      <div role="alert" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[var(--color-surface-card)] p-4 text-sm shadow-lg">
-        {{ 'common.localeSaveFailed' | t }}
-        <button type="button" class="ml-2 underline" (click)="profile.changeUiLocale(locale)">{{ 'common.retry' | t }}</button>
-        <button type="button" class="ml-2 underline" (click)="profile.failedLocale.set(null)">{{ 'common.close' | t }}</button>
-      </div>
+    @if (i18n.dictionary()) {
+      <router-outlet />
     }
-    @if (menu.state()) { <ll-word-context-menu /> }
+    @if (!i18n.dictionary() && i18n.loadFailure(); as locale) {
+      <button type="button" (click)="i18n.setLocale(locale)">
+        {{ locale === 'uk' ? 'Спробувати знову' : 'Try again' }}
+      </button>
+    } @else {
+      @defer (when i18n.loadFailure() || sessionLocale.failedLocale()) {
+        <ll-locale-retry />
+      }
+    }
+    @defer (when menu.state()) {
+      @if (menu.state()) { <ll-word-context-menu /> }
+    } @error {
+      @if (menu.state()) {
+        <button type="button" class="fixed bottom-4 left-4 z-50" (click)="menu.close()">{{ i18n.translate('common.errorGeneric') }} ×</button>
+      }
+    }
   `,
 })
 export class App {
@@ -26,6 +37,7 @@ export class App {
     inject(SeoMetaService).bind();
   }
 
-  protected readonly profile = inject(SessionProfile);
-  protected readonly menu = inject(WordContextMenuService);
+  protected readonly i18n = inject(I18nStore);
+  protected readonly sessionLocale = inject(SessionLocale);
+  protected readonly menu = inject(WordMenuSelection);
 }

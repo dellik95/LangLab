@@ -77,12 +77,18 @@
       (reportRequested)="onSubmitReport($event)"
     />
   } @else {
-    <ll-translator-history-list
-      [items]="history()"
-      [loading]="historyLoading()"
-      (loadRequested)="onLoadHistoryItem($event)"
-      (deleteRequested)="onDeleteHistoryItem($event)"
-    />
+    @defer (on immediate) {
+      <ll-translator-history-list
+        [items]="history()"
+        [loading]="historyLoading()"
+        (loadRequested)="onLoadHistoryItem($event)"
+        (deleteRequested)="onDeleteHistoryItem($event)"
+      />
+    } @placeholder {
+      <p role="status">{{ 'common.loading' | t }}</p>
+    } @error {
+      <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+    }
   }
       </ll-tabs>
     </div>

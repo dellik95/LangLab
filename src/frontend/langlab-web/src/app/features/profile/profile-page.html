@@ -79,11 +79,29 @@
               }
             </div>
             @if (activeTab() === 'billing') {
-              <ll-profile-billing-tab />
+              @defer (on immediate) {
+                <ll-profile-billing-tab />
+              } @placeholder {
+                <div class="min-h-24" aria-busy="true"></div>
+              } @error {
+                <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+              }
             } @else if (activeTab() === 'privacy') {
-              <ll-profile-privacy-tab />
+              @defer (on immediate) {
+                <ll-profile-privacy-tab />
+              } @placeholder {
+                <div class="min-h-24" aria-busy="true"></div>
+              } @error {
+                <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+              }
             } @else if (activeTab() === 'security') {
-              <ll-profile-security-tab />
+              @defer (on immediate) {
+                <ll-profile-security-tab />
+              } @placeholder {
+                <div class="min-h-24" aria-busy="true"></div>
+              } @error {
+                <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+              }
             } @else if (activeTab() !== 'notifications') {
               <form (submit)="onSave($event)" class="space-y-7" novalidate>
                 @if (savedNotice()) {

@@ -1,8 +1,8 @@
+import { PublishedCoursesApiService, CatalogCoursesQueryDto, PagedPublicCatalogDto } from '../../core/content/published-courses-api.service';
 import { ParamMap } from '@angular/router';
 import { firstValueFrom, fromEvent, Observable, takeUntil } from 'rxjs';
 import { normalizeHttpError } from '../../core/api/api-error.model';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
-import { CatalogApiService, CatalogCoursesQueryDto, PagedPublicCatalogDto } from './catalog-api.service';
 
 const CATALOG_PAGE_SIZE = 12;
 
@@ -41,7 +41,7 @@ export function canUseOfflineFallback(error: unknown): boolean {
   return status === 0 || status >= 500;
 }
 
-export async function loadCatalog(api: CatalogApiService, offline: OfflineStorageService,
+export async function loadCatalog(api: PublishedCoursesApiService, offline: OfflineStorageService,
                                   params: CatalogRequest, signal: AbortSignal) {
   const { q, level, language, program, page } = params.filters;
   const query: CatalogCoursesQueryDto = {
