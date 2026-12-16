@@ -1,76 +1,71 @@
-const SHELL_CACHE = 'langlab-shell-v3';
-const SHELL_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-  '/favicon.ico',
-  '/i18n/uk.json',
-  '/i18n/en.json',
-  '/images/course-cover-spain.jpg',
-  '/images/course-cover-spain-night.jpg',
-  '/images/onboarding-arch.jpg',
-  '/images/onboarding-arch-night.jpg',
-  '/images/hero-spain.jpg',
-  '/images/hero-spain-night.jpg',
-  '/images/auth-tower.jpg',
-  '/images/auth-tower-night.jpg',
-];
+// The production build supplies only public files discovered in the Angular build.
+const BUILD = null;
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) =>
-      Promise.allSettled(SHELL_ASSETS.map((url) => cache.add(url))),
-    ),
-  );
-  self.skipWaiting();
-});
+if (BUILD) {
+  const prefix = 'langlab-shell-';
+  const name = prefix + BUILD.version;
+  const required = new Set([...BUILD.shell, ...BUILD.learning]);
+  const images = new Set(BUILD.images);
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== SHELL_CACHE).map((k) => caches.delete(k))),
-    ),
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-
-  const url = new URL(req.url);
-
-  // Never cache authenticated API or SignalR hub traffic in CacheStorage;
-  // private offline data lives exclusively in user-scoped IndexedDB (wiped on logout/downgrade).
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/hubs/')) {
-    return;
+  function cacheable(response) {
+    return response.ok && response.type === 'basic' && !response.redirected &&
+      !/private|no-store/i.test(response.headers.get('cache-control') ?? '');
   }
 
-  // Only handle same-origin app shell, lazy chunks, i18n JSON, and local images
-  if (url.origin !== self.location.origin) {
-    return;
+  async function install() {
+    const cache = await caches.open(name);
+    try {
+      await Promise.all([...required].map(async path => {
+        const response = await fetch(path, { credentials: 'omit', cache: 'no-store' });
+        const type = response.headers.get('content-type') ?? '';
+        if (!cacheable(response) || (path.endsWith('.js') && !type.includes('javascript')) ||
+            (path.endsWith('.css') && !type.includes('text/css')) ||
+            (path === '/index.html' && !(await response.clone().text()).includes(BUILD.main))) {
+          throw new Error('Missing offline asset: ' + path);
+        }
+        await cache.put(path, response);
+      }));
+    } catch (error) {
+      await caches.delete(name);
+      throw error;
+    }
   }
 
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res.ok && res.type === 'basic') {
-          const clone = res.clone();
-          caches.open(SHELL_CACHE).then((cache) => cache.put(req, clone)).catch(() => undefined);
-        }
-        return res;
-      })
-      .catch(async () => {
-        const cached = await caches.match(req, { ignoreSearch: req.mode === 'navigate' });
-        if (cached) return cached;
+  // Let the browser wait for existing tabs to close before retiring their hashed assets.
+  self.addEventListener('install', event => event.waitUntil(install()));
+  self.addEventListener('activate', event => event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== name).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })()));
 
-        if (req.mode === 'navigate') {
-          const indexFallback =
-            (await caches.match('/index.html')) || (await caches.match('/'));
-          if (indexFallback) return indexFallback;
-        }
+  self.addEventListener('fetch', event => {
+    const request = event.request;
+    const url = new URL(request.url);
+    if (request.method !== 'GET' || url.origin !== self.location.origin ||
+        request.headers.has('authorization') || request.headers.has('range')) return;
 
-        return new Response('Offline', { status: 503, statusText: 'Offline' });
-      }),
-  );
-});
+    const path = url.pathname;
+    const appNavigation = request.mode === 'navigate' &&
+      (path === '/' || path === '/app' || path.startsWith('/app/') || path === '/courses' || path.startsWith('/courses/'));
+    if (appNavigation || (!url.search && required.has(path))) {
+      // Navigation never writes personalized URLs to shared storage.
+      event.respondWith(caches.open(name).then(async cache =>
+        (await cache.match(appNavigation ? '/index.html' : path)) ?? fetch(request)));
+      return;
+    }
+    if (url.search || !images.has(path)) return;
+    const cached = caches.open(name).then(cache => cache.match(path));
+    const reply = cached.then(hit => hit ?? fetch(path, { credentials: 'omit' }));
+    // Clone before returning the body to the page and keep the write alive.
+    const save = reply.then(response => {
+      if (!cacheable(response) || !response.headers.get('content-type')?.startsWith('image/')) return;
+      const copy = response.clone();
+      return cached.then(async hit => {
+        if (!hit) await (await caches.open(name)).put(path, copy);
+      });
+    });
+    event.waitUntil(save.catch(() => undefined));
+    event.respondWith(reply);
+  });
+}
