@@ -2,6 +2,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
+  isDevMode,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
@@ -28,8 +29,8 @@ export const appConfig: ApplicationConfig = {
       ]),
     ),
     provideAppInitializer(() => {
-      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
-        void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+      if (!isDevMode() && typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
+        void navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => undefined);
       }
       return inject(SessionCoordinator)
         .tryRestoreSession()
