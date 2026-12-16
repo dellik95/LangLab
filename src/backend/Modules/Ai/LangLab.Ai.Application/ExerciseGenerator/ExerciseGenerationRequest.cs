@@ -11,26 +11,9 @@ namespace LangLab.Ai.Application.ExerciseGenerator;
 internal sealed record ExerciseGenerationRequest(string RequestId, string TargetLanguage, string InstructionLocale,
     string LevelCode, string Topic, string ExerciseType, int Count)
 {
-    private const string DefaultLevel = "A2";
-    private const string Mixed = "Mixed";
-    private static readonly HashSet<string> SupportedLevels = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "A1", "A2", "B1", "B2", "C1", "C2"
-    };
-
     private static readonly HashSet<string> SupportedTargetLanguages = new(StringComparer.OrdinalIgnoreCase)
     {
         DefaultLocales.Spanish
-    };
-
-    private static readonly HashSet<string> SupportedRequestTypes = new(StringComparer.OrdinalIgnoreCase)
-    {
-        Mixed,
-        "MultipleChoice",
-        "FillInBlank",
-        "TrueFalse",
-        "Translation",
-        "WordOrder"
     };
 
     internal static Outcome<ExerciseGenerationRequest> Normalize(GenerateExerciseSetRequest request)
@@ -73,17 +56,17 @@ internal sealed record ExerciseGenerationRequest(string RequestId, string Target
             : DefaultLocales.Ukrainian;
 
         var levelCode = string.IsNullOrWhiteSpace(request.LevelCode)
-            ? DefaultLevel
+            ? AiLearningDefaults.Level
             : request.LevelCode.Trim().ToUpperInvariant();
-        if (!SupportedLevels.Contains(levelCode))
+        if (!ProficiencyLevels.IsCefr(levelCode))
         {
             return (DomainFailure)ValidationFailure.ForField("levelCode", $"Unsupported CEFR level '{levelCode}'.");
         }
 
         var requestedType = string.IsNullOrWhiteSpace(request.ExerciseType)
-            ? Mixed
+            ? AiLearningDefaults.ExerciseType
             : CanonicalizeTypeName(request.ExerciseType.Trim());
-        if (!SupportedRequestTypes.Contains(requestedType))
+        if (!AiLearningDefaults.ExerciseTypes.Contains(requestedType, StringComparer.OrdinalIgnoreCase))
         {
             return (DomainFailure)ValidationFailure.ForField(
                 "exerciseType",

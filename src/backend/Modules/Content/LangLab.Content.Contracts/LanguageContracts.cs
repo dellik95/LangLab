@@ -19,3 +19,8 @@ public interface ILanguageRegistryReader
     Task<IReadOnlyList<LanguageProfileDto>> GetActiveLanguagesAsync(CancellationToken cancellationToken = default);
     Task<LanguageProfileDto?> FindActiveByCodeAsync(string code, CancellationToken cancellationToken = default);
 }
+
+public interface IPublishedProgramReader
+{
+    Task<string[]> GetPublishedProgramsAsync(CancellationToken cancellationToken);
+}
