@@ -7,7 +7,7 @@ using static LangLab.Content.Application.Cms.BlockTemplateMapping;
 namespace LangLab.Content.Application.Cms;
 
 public sealed class CreateBlockTemplateCommandHandler(
-    ICmsRepository cmsRepository,
+    IBlockTemplates cmsRepository,
     IClock clock)
 {
     public async Task<Outcome<CustomBlockTemplateDto>> HandleAsync(

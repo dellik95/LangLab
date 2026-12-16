@@ -37,6 +37,18 @@ public sealed class UserLanguageStats : Entity<Guid>, ILanguageScoped
         UpdatedAtUtc = nowUtc
     };
 
+    // Historical logs can be incomplete after retention. Never subtract from a confirmed aggregate.
+    public void RestoreMinimumTotals(int points, int lessons, int seconds, DateTimeOffset now)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(points);
+        ArgumentOutOfRangeException.ThrowIfNegative(lessons);
+        ArgumentOutOfRangeException.ThrowIfNegative(seconds);
+        TotalXp = Math.Max(TotalXp, points);
+        CompletedLessonsCount = Math.Max(CompletedLessonsCount, lessons);
+        TotalStudySeconds = Math.Max(TotalStudySeconds, seconds);
+        UpdatedAtUtc = now;
+    }
+
     public void ApplyXp(int delta, DateTimeOffset nowUtc)
     {
         if (delta > 0)

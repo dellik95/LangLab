@@ -8,16 +8,6 @@ public interface ILessonPlayerRepository
     Task<Course?> FindPublishedCourseBySlugAsync(string slug, CancellationToken cancellationToken = default);
     Task<LessonProgress?> FindLessonProgressAsync(Guid userId, Guid lessonId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<Guid>> FindCompletedLessonIdsForCourseAsync(Guid userId, Guid courseId, CancellationToken cancellationToken = default);
-    Task<LessonProgress> UpsertLessonProgressAsync(
-        Guid userId,
-        Guid lessonId,
-        int progressPercent,
-        bool isCompleted,
-        string stateJson,
-        DateTimeOffset nowUtc,
-        string? lastSectionId = null,
-        bool resetTrainer = false,
-        CancellationToken cancellationToken = default);
 
     Task<IReadOnlyDictionary<(string EntityType, Guid EntityId, string Field), string>> FindLocalizedTextsAsync(
         IReadOnlyCollection<Guid> entityIds,

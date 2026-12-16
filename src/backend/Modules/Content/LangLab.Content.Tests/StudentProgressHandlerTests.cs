@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Domain.Constants;
@@ -11,6 +12,58 @@ public sealed class StudentProgressHandlerTests
     private static readonly StudentLearningPreferences DefaultPrefs =
         new("Europe/Kyiv", "es", DailyMinutes: 15);
 
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(60, 60)]
+    [InlineData(299, 299)]
+    [InlineData(300, 300)]
+    [InlineData(301, 300)]
+    [InlineData(900, 300)]
+    public async Task Completion_replay_is_scoped_to_learner_and_preserves_all_three_totals(int duration, int expected)
+    {
+        var lesson = Guid.NewGuid();
+        var repo = new InMemoryStudentProgressRepository([BuildLessonMeta(lesson, "Lesson", 1, 1)]);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo));
+        var change = new LessonChange(lesson, 100, true, duration, "quiz", "{}", "event-1");
+        foreach (var user in new[] { Guid.NewGuid(), Guid.NewGuid() })
+        {
+            for (var i = 0; i < 2; i++)
+            {
+                var result = await writer.SaveAsync(user, change, DefaultPrefs, default);
+                Assert.IsType<LessonWriteResult>(result.Value);
+            }
+
+            var conflict = await writer.SaveAsync(user, change with { Section = "other" }, DefaultPrefs, default);
+            Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(conflict.Value).Value);
+            Assert.Equal(expected, repo.Progresses.Single(p => p.UserId == user).ActiveDurationSec);
+            Assert.Equal(expected, repo.Stats.Single(p => p.UserId == user).TotalStudySeconds);
+            Assert.Equal(expected, repo.Activities.Single(p => p.UserId == user).DurationSec);
+            await writer.SaveAsync(user, change with { EventId = "event-2" }, DefaultPrefs, default);
+            Assert.Equal(expected * 2, repo.Progresses.Single(p => p.UserId == user).ActiveDurationSec);
+            Assert.Equal(expected * 2, repo.Stats.Single(p => p.UserId == user).TotalStudySeconds);
+        }
+    }
+
+    [Fact]
+    public async Task Older_offline_actions_cannot_reopen_or_complete_a_new_attempt()
+    {
+        var now = DateTimeOffset.UtcNow;
+        var lesson = Guid.NewGuid();
+        var user = Guid.NewGuid();
+        var repo = new InMemoryStudentProgressRepository([BuildLessonMeta(lesson, "Lesson", 1, 1)]);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo));
+        var action = new LessonChange(lesson, 100, true, 60, "quiz", "{}", "event-1", false, now.AddMinutes(-3));
+        await writer.SaveAsync(user, action, DefaultPrefs, default);
+        var reset = action with { EventId = "reset", Complete = false, Percent = 0, Reset = true, Duration = 0 };
+        var stale = await writer.SaveAsync(user, reset with { OccurredAtUtc = now.AddMinutes(-4) }, DefaultPrefs, default);
+        Assert.IsType<DomainFailure>(stale.Value);
+        Assert.True(repo.Progresses.Single().IsCompleted);
+        await writer.SaveAsync(user, reset with { OccurredAtUtc = now }, DefaultPrefs, default);
+        var late = await writer.SaveAsync(user, action with { EventId = "event-2" }, DefaultPrefs, default);
+        Assert.IsType<DomainFailure>(late.Value);
+        Assert.False(repo.Progresses.Single().IsCompleted);
+    }
+
     [Fact]
     public async Task CompleteLessonAsync_IsIdempotentAndAwardsXpOnlyOnce()
     {
@@ -18,7 +71,7 @@ public sealed class StudentProgressHandlerTests
         var userId = Guid.CreateVersion7();
         var fakeRepo = new InMemoryStudentProgressRepository([BuildLessonMeta(lessonId, "Saludos", 1, 1)]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 12, 0, 0, TimeSpan.Zero));
-        var handler = new CompleteLessonCommandHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
+        var handler = new CompleteLessonCommandHandler(new LessonProgressWriter(fakeRepo, new StudentRewards(fakeRepo, clock)));
 
         var firstOutcome = await handler.HandleAsync(
             userId,
@@ -55,7 +108,7 @@ public sealed class StudentProgressHandlerTests
         var userId = Guid.CreateVersion7();
         var fakeRepo = new InMemoryStudentProgressRepository([BuildLessonMeta(lessonId, "Alfabeto", 1, 1)]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 14, 0, 0, TimeSpan.Zero));
-        var handler = new RecordPositionCommandHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
+        var handler = new RecordPositionCommandHandler(new LessonProgressWriter(fakeRepo, new StudentRewards(fakeRepo, clock)));
         var prefs = new StudentLearningPreferences("Europe/Kyiv", "es", DailyMinutes: 5); // 300s goal
 
         // Pass 999 seconds (idle spike) -> clamped to MaxActiveIntervalSeconds (300s), meets 5-min goal -> +10 XP
@@ -72,11 +125,11 @@ public sealed class StudentProgressHandlerTests
         Assert.True(first.DailyGoalMetToday);
         Assert.Equal(XpRulesV1.DailyGoalMetXp, first.DailyGoalBonusXp);
 
-        // Replay exact same eventId with lower progressPercent -> non-regressive progress, no duplicate seconds/XP
+        // Exact replay must not change progress, seconds or XP.
         var duplicateOutcome = await handler.HandleAsync(
             userId,
             lessonId,
-            new RecordLessonPositionRequest("sec-intro", ActiveDurationSec: 120, ProgressPercent: 20, EventId: "evt-1"),
+            new RecordLessonPositionRequest("sec-theory", ActiveDurationSec: 999, ProgressPercent: 60, EventId: "evt-1"),
             prefs);
         var duplicate = Assert.IsType<LessonPositionResultDto>(duplicateOutcome.Value);
 
@@ -122,7 +175,7 @@ public sealed class StudentProgressHandlerTests
             BuildLessonMeta(lesson2Id, "Урок 2", 1, 2, courseId, moduleId)
         ]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 12, 0, 0, TimeSpan.Zero));
-        var completeLessonCommand = new CompleteLessonCommandHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
+        var completeLessonCommand = new CompleteLessonCommandHandler(new LessonProgressWriter(fakeRepo, new StudentRewards(fakeRepo, clock)));
         var getDashboardQuery = new GetDashboardQueryHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
 
         await completeLessonCommand.HandleAsync(userId, lesson1Id, new CompleteLessonRequest(120), DefaultPrefs);
@@ -137,7 +190,7 @@ public sealed class StudentProgressHandlerTests
         Assert.Equal(1, dashboard.Rewards.CurrentStreak);
     }
 
-    private static PublishedLessonMeta BuildLessonMeta(
+    internal static PublishedLessonMeta BuildLessonMeta(
         Guid lessonId,
         string title,
         int modulePosition,
@@ -164,7 +217,7 @@ public sealed class StudentProgressHandlerTests
         public override DateTimeOffset GetUtcNow() => utcNow;
     }
 
-    private sealed class InMemoryStudentProgressRepository(IReadOnlyList<PublishedLessonMeta> lessons)
+    internal sealed class InMemoryStudentProgressRepository(IReadOnlyList<PublishedLessonMeta> lessons)
         : IStudentProgressRepository
     {
         public List<LessonProgress> Progresses { get; } = [];
@@ -192,8 +245,8 @@ public sealed class StudentProgressHandlerTests
             return Task.CompletedTask;
         }
 
-        public Task<bool> HasActivityEventAsync(string eventId, CancellationToken cancellationToken = default) =>
-            Task.FromResult(Activities.Any(a => a.EventId == eventId));
+        public Task<LearningActivity?> FindActivityAsync(Guid userId, string eventId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Activities.SingleOrDefault(a => a.UserId == userId && a.EventId == eventId));
 
         public Task AddActivityAsync(LearningActivity activity, CancellationToken cancellationToken = default)
         {

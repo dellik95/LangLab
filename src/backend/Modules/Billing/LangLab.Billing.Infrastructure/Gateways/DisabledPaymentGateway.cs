@@ -1,17 +1,16 @@
-using System.Net.Http.Headers;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
 using LangLab.Billing.Application;
-using Microsoft.Extensions.Options;
+using LangLab.Billing.Domain.Constants;
 
 namespace LangLab.Billing.Infrastructure.Gateways;
 
 public sealed class DisabledPaymentGateway : IPaymentGateway
 {
-    public string ProviderName => "stripe_unconfigured";
-    public bool IsDevMode => false;
+    public string ProviderName => BillingProviders.Unconfigured;
     public bool IsEnabled => false;
+    public bool SupportsEmbeddedCheckout => false;
+
+    public Task<PaymentGatewayCheckoutResult> GetEmbeddedCheckoutAsync(string sessionId, CancellationToken cancellationToken) =>
+        throw new InvalidOperationException("Embedded checkout is disabled.");
 
     public Task<PaymentGatewayCheckoutResult> CreateCheckoutSessionAsync(
         PaymentGatewayCheckoutRequest request,
@@ -22,7 +21,7 @@ public sealed class DisabledPaymentGateway : IPaymentGateway
         string externalCustomerId,
         string returnUrl,
         CancellationToken cancellationToken = default) =>
-        Task.FromResult(returnUrl);
+        throw new InvalidOperationException("The billing portal is disabled because Stripe is not configured.");
 
     public bool VerifyWebhookSignature(string rawPayload, string? signatureHeader) => false;
 }

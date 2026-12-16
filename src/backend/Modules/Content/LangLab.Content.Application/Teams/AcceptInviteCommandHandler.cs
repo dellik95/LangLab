@@ -1,3 +1,4 @@
+using LangLab.Content.Domain.Teams;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using static LangLab.Content.Application.Teams.TeamInviteToken;
@@ -57,6 +58,6 @@ public sealed class AcceptInviteCommandHandler(
         }
 
         var activeCount = await repository.CountActiveMembersAsync(team.Id, ct);
-        return new TeamSummaryDto(team.Id, team.Name, team.TargetLanguage, team.SeatLimit, activeCount, "Member", team.CreatedAtUtc);
+        return new TeamSummaryDto(team.Id, team.Name, team.TargetLanguage, team.SeatLimit, activeCount, TeamRoles.Member, team.CreatedAtUtc);
     }
 }

@@ -5,14 +5,20 @@ namespace LangLab.Content.Infrastructure.Cms;
 
 public sealed class LocalMediaStorageService : IMediaStorageService
 {
+    private const int StreamBufferBytes = 81920;
     private readonly string _rootPath;
+
+    public static string ResolveRootPath(IConfiguration configuration)
+    {
+        var configured = configuration["Media:LocalStoragePath"];
+        return string.IsNullOrWhiteSpace(configured)
+            ? Path.Combine(AppContext.BaseDirectory, "App_Data", "media")
+            : configured;
+    }
 
     public LocalMediaStorageService(IConfiguration configuration)
     {
-        var configured = configuration["Media:LocalStoragePath"];
-        _rootPath = string.IsNullOrWhiteSpace(configured)
-            ? Path.Combine(AppContext.BaseDirectory, "App_Data", "media")
-            : configured;
+        _rootPath = ResolveRootPath(configuration);
         Directory.CreateDirectory(_rootPath);
     }
 
@@ -29,8 +35,19 @@ public sealed class LocalMediaStorageService : IMediaStorageService
             Directory.CreateDirectory(dir);
         }
 
-        await using var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
-        await content.CopyToAsync(fileStream, cancellationToken);
+        var temporary = fullPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            await using (var file = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None,
+                bufferSize: StreamBufferBytes, useAsync: true))
+                await content.CopyToAsync(file, cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            File.Move(temporary, fullPath);
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
         return storageKey;
     }
 

@@ -1,4 +1,8 @@
+using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Domain.Entities;
+using LangLab.Ai.Domain.Enums;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +11,7 @@ namespace LangLab.Ai.Infrastructure.Retention;
 
 public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetentionHandler
 {
+    public const string DeletionCoverage = "ai.user-deletion.v2";
     public string ModuleName => "Ai";
 
     public async Task<DataPurgeResult> PurgeExpiredDataAsync(
@@ -14,10 +19,11 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken = default)
     {
-        var deleted = 0;
         var batchSize = Math.Clamp(policy.BatchSize, 50, 2000);
+        var deleted = await GenerationWork.PurgeExpiredAsync(dbContext, nowUtc, batchSize, cancellationToken);
         var translationCutoff = nowUtc.AddDays(-Math.Max(1, policy.AiTranslationHistoryDays));
-        var reservationCutoff = nowUtc.AddDays(-30);
+        var reservationCutoff = nowUtc - AiLimits.ReservationRetention;
+        await new EfAiRepository(dbContext).ReleaseExpiredAsync(nowUtc, null, batchSize, cancellationToken);
 
         // 1. Purge translation history older than 180 days (#117)
         var oldTranslations = await dbContext.TranslationEntries
@@ -46,7 +52,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         }
 
         var oldJobs = await dbContext.GenerationJobs
-            .Where(j => j.CreatedAtUtc < translationCutoff)
+            .Where(j => j.Status != GenerationJobStatus.Pending && j.CreatedAtUtc < translationCutoff)
             .OrderBy(j => j.CreatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);
@@ -94,9 +100,12 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
             deleted++;
         }
 
-        // 2. Purge old idempotency reservations (>30 days)
+        // Keep the paid result until its matching exercise job is finalized.
         var oldReservations = await dbContext.UsageReservations
-            .Where(r => r.CreatedAtUtc < reservationCutoff)
+            .Where(r => r.State != ReservationState.Reserved && r.UpdatedAtUtc < reservationCutoff)
+            .Where(r => r.AgentKey != AiAgentKeys.ExerciseGenerator || r.State != ReservationState.Committed ||
+                !dbContext.GenerationJobs.Any(j => j.UserId == r.UserId && j.Status == GenerationJobStatus.Pending &&
+                    r.RequestId == GenerationJob.AgentRequestPrefix + j.Id.ToString().Replace("-", "").ToLower()))
             .OrderBy(r => r.CreatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);
@@ -169,7 +178,10 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         {
             translations,
             quotas,
-            safetyReports = reports
+            safetyReports = reports,
+            workflows = await dbContext.AgentWorkflowRuns.AsNoTracking().Where(x => x.UserId == userId)
+                .Select(x => new { x.Id, x.WorkflowKind, x.TargetLanguage, x.Status, x.TotalTokens, x.CreatedAtUtc, x.CompletedAtUtc })
+                .ToListAsync(cancellationToken)
         });
     }
 
@@ -180,11 +192,17 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         CancellationToken cancellationToken = default)
     {
         var receipt = await dbContext.Set<DeletionReceipt>().FindAsync([requestId], cancellationToken);
-        if (receipt is not null)
+        const string coverage = DeletionCoverage;
+        if (receipt is not null && await dbContext.ProcessedMessages.AnyAsync(
+            x => x.MessageId == requestId && x.HandlerName == coverage, cancellationToken))
             return new UserDeletionResult(ModuleName, receipt.RecordsDeleted, receipt.RecordsAnonymized);
 
-        var deleted = 0;
-        var anonymized = 0;
+        var deleted = receipt?.RecordsDeleted ?? 0;
+        var anonymized = receipt?.RecordsAnonymized ?? 0;
+
+        var workflows = await dbContext.AgentWorkflowRuns.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        dbContext.AgentWorkflowRuns.RemoveRange(workflows);
+        deleted += workflows.Count;
 
         var translations = await dbContext.TranslationEntries.Where(t => t.UserId == userId).ToListAsync(cancellationToken);
         if (translations.Count > 0) { dbContext.TranslationEntries.RemoveRange(translations); deleted += translations.Count; }
@@ -221,11 +239,16 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         foreach (var log in logs)
         {
             dbContext.Entry(log).Property(x => x.UserId).CurrentValue = Guid.Empty;
+            dbContext.Entry(log).Property(x => x.TraceId).CurrentValue = string.Empty;
+            dbContext.Entry(log).Property(x => x.RequestId).CurrentValue = log.Id.ToString("N");
             anonymized++;
         }
 
-        dbContext.Add(new DeletionReceipt(requestId, deleted, anonymized));
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return new UserDeletionResult(ModuleName, deleted, anonymized);
+        var updated = new DeletionReceipt(requestId, deleted, anonymized);
+        if (receipt is null) dbContext.Add(updated);
+        else dbContext.Entry(receipt).CurrentValues.SetValues(updated);
+        dbContext.ProcessedMessages.Add(new ProcessedMessage { MessageId = requestId, HandlerName = coverage, ProcessedAtUtc = nowUtc });
+        var saved = await dbContext.SaveDeletionAsync(updated, cancellationToken, coverage);
+        return new UserDeletionResult(ModuleName, saved.RecordsDeleted, saved.RecordsAnonymized);
     }
 }

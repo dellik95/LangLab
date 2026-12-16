@@ -27,8 +27,7 @@ public interface IStudentProgressRepository
         LessonProgress progress,
         CancellationToken cancellationToken = default);
 
-    Task<bool> HasActivityEventAsync(
-        string eventId,
+    Task<LearningActivity?> FindActivityAsync(Guid userId, string eventId,
         CancellationToken cancellationToken = default);
 
     Task AddActivityAsync(
@@ -92,4 +91,10 @@ public interface IStudentProgressRepository
         CancellationToken cancellationToken = default);
 
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
+
+    async Task<bool> TrySaveProgressAsync(CancellationToken ct)
+    {
+        await SaveChangesAsync(ct);
+        return true;
+    }
 }

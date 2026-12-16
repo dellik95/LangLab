@@ -13,8 +13,8 @@ internal static class GrammarRules
 
     internal static GrammarTopicDetailDto MapDetail(GrammarTopic t)
     {
-        var rules = DeserializeOrEmpty<GrammarRuleItemDto>(t.RulesJson);
-        var mistakes = DeserializeOrEmpty<GrammarCommonMistakeDto>(t.CommonMistakesJson);
+        var rules = StoredList.Read<GrammarRuleItemDto>(t.RulesJson, JsonOptions);
+        var mistakes = StoredList.Read<GrammarCommonMistakeDto>(t.CommonMistakesJson, JsonOptions);
         var examples = t.Examples
             .OrderBy(e => e.Position)
             .Select(e => new GrammarExampleDto(e.Id, e.TargetText, e.TranslationUk, e.TranslationEn, e.NoteUk, e.NoteEn))
@@ -38,18 +38,6 @@ internal static class GrammarRules
             examples,
             t.ExerciseLinks.Count,
             t.Status);
-    }
-
-    internal static IReadOnlyList<T> DeserializeOrEmpty<T>(string json)
-    {
-        try
-        {
-            return JsonSerializer.Deserialize<List<T>>(string.IsNullOrWhiteSpace(json) ? "[]" : json, JsonOptions) ?? [];
-        }
-        catch (JsonException)
-        {
-            return [];
-        }
     }
 
     internal static string NormalizeLanguage(string? language) =>

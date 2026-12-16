@@ -68,6 +68,7 @@ export interface PublicCourseDetailDto {
 }
 
 export interface LessonProgressDto {
+  readonly trainerGeneration?: string;
   readonly lessonId: string;
   readonly progressPercent: number;
   readonly isCompleted: boolean;
@@ -79,6 +80,10 @@ export interface LessonProgressDto {
 }
 
 export interface SaveLessonProgressPayload {
+  readonly expectedGeneration?: string;
+  readonly eventId?: string;
+  readonly occurredAtUtc?: string;
+  readonly activeDurationSec?: number;
   readonly resetTrainer?: boolean;
   readonly progressPercent: number;
   readonly isCompleted: boolean;

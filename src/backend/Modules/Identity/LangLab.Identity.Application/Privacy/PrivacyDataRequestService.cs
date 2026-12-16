@@ -3,12 +3,12 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.Identity.Contracts.Privacy;
 using LangLab.Identity.Application.Abstractions;
+using LangLab.Identity.Contracts.Privacy;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
-using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace LangLab.Identity.Application.Privacy;
 
@@ -20,11 +20,8 @@ public sealed class PrivacyDataRequestService(
     IClock clock,
     ILogger<PrivacyDataRequestService> logger)
 {
-    private static readonly JsonSerializerOptions ExportJsonOptions = new(JsonSerializerDefaults.Web)
-    {
-        WriteIndented = true,
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-    };
+    private readonly PrivacyExports exports = new(requests, retentionHandlers, retentionOptions, clock);
+    private readonly DeletionCoordinator deletions = new(requests, retentionHandlers, clock);
 
     public async Task<IReadOnlyList<DataRequestDto>> ListOwnAsync(
         Guid userId,
@@ -53,8 +50,6 @@ public sealed class PrivacyDataRequestService(
         CancellationToken cancellationToken = default)
     {
         var nowUtc = clock.UtcNow;
-        await using var lease = input.Type == DataRequestType.Delete
-            ? await requests.LockDeletionAsync(userId, cancellationToken) : null;
         var user = await requests.FindUserAsync(userId, cancellationToken);
 
         if (user is null || user.Status == UserStatus.Deleted)
@@ -66,49 +61,7 @@ public sealed class PrivacyDataRequestService(
 
         if (input.Type == DataRequestType.Export)
         {
-            var sections = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
-            foreach (var handler in retentionHandlers)
-            {
-                var section = await handler.ExportUserDataAsync(userId, cancellationToken);
-                sections[section.ModuleName] = section.Data;
-            }
-
-            var archive = new
-            {
-                schemaVersion = "1.0",
-                exportedAtUtc = nowUtc,
-                ownerId = userId,
-                retentionPolicyDays = new
-                {
-                    aiTranslationHistory = retentionOptions.Value.AiTranslationHistoryDays,
-                    pronunciationAudio = retentionOptions.Value.PronunciationAudioDays,
-                    dataExportArchive = retentionOptions.Value.DataExportArchiveDays,
-                    expiredAuthTokensGrace = retentionOptions.Value.ExpiredAuthTokensGraceDays,
-                    securityAuditLogs = retentionOptions.Value.SecurityAuditLogDays
-                },
-                modules = sections
-            };
-
-            var payloadJson = JsonSerializer.Serialize(archive, ExportJsonOptions);
-            var downloadToken = Convert.ToHexString(RandomNumberGenerator.GetBytes(24)).ToLowerInvariant();
-            var request = DataRequest.CreateExport(
-                userId,
-                downloadToken,
-                payloadJson,
-                nowUtc,
-                retentionOptions.Value.DataExportArchiveDays);
-
-            requests.Add(request);
-            requests.Audit(AuditEntry.Create(
-                userId,
-                userId,
-                AuditAction.DataExportRequested,
-                null,
-                JsonSerializer.Serialize(new { requestId = request.Id, expiresAtUtc = request.ExpiresAtUtc }),
-                traceId,
-                nowUtc));
-
-            await requests.SaveChangesAsync(cancellationToken);
+            var request = await exports.CreateAsync(userId, nowUtc, traceId, cancellationToken);
             return (MapDto(request, nowUtc), null, PrivacyResultKind.Created);
         }
 
@@ -124,14 +77,19 @@ public sealed class PrivacyDataRequestService(
         {
             deletion = DataRequest.CreateDeletion(userId, nowUtc);
             user.Block();
-            requests.Add(deletion);
-            await requests.SaveChangesAsync(cancellationToken);
+            if (!await requests.TryStartDeletionAsync(deletion, cancellationToken))
+            {
+                var winner = await requests.FindOwnAsync(userId, deletion.Id, cancellationToken);
+                if (winner is null) return (null, "Account not found.", PrivacyResultKind.Missing);
+                return (MapDto(winner, clock.UtcNow), null, winner.Status == DataRequestStatus.Completed
+                    ? PrivacyResultKind.Completed : PrivacyResultKind.Accepted);
+            }
         }
 
         var pending = MapDto(deletion, nowUtc);
         try
         {
-            await CompleteDeletionAsync(deletion, traceId, cancellationToken);
+            deletion = await deletions.CompleteAsync(deletion, traceId, cancellationToken);
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
@@ -143,68 +101,12 @@ public sealed class PrivacyDataRequestService(
 
     public async Task ResumeDeletionAsync(Guid owner, CancellationToken ct)
     {
-        await using var lease = await requests.LockDeletionAsync(owner, ct);
         if (await requests.FindPendingDeletionAsync(owner, ct) is { } deletion)
-            await CompleteDeletionAsync(deletion, deletion.Id.ToString(), ct);
+            await deletions.CompleteAsync(deletion, deletion.Id.ToString(), ct);
     }
 
-    private async Task CompleteDeletionAsync(DataRequest deletion, string traceId, CancellationToken ct)
-    {
-        var summary = new List<UserDeletionResult>();
-        foreach (var handler in retentionHandlers.OrderBy(h => h.ModuleName == "Identity"))
-        {
-            summary.Add(await handler.DeleteOrAnonymizeUserDataAsync(deletion.Id, deletion.OwnerId, deletion.CreatedAtUtc, ct));
-        }
-
-        var now = clock.UtcNow;
-        deletion.CompleteDeletion(now);
-        requests.Audit(AuditEntry.Create(deletion.OwnerId, deletion.OwnerId, AuditAction.AccountDeleted, null,
-            JsonSerializer.Serialize(new { requestId = deletion.Id, modules = summary }), traceId, now));
-        await requests.SaveChangesAsync(ct);
-    }
-
-    public async Task<DataRequestDownloadResult> DownloadExportAsync(
-        Guid userId,
-        Guid requestId,
-        string? token,
-        CancellationToken cancellationToken = default)
-    {
-        var nowUtc = clock.UtcNow;
-        var req = await requests.FindOwnAsync(userId, requestId, cancellationToken);
-
-        if (req is null || req.OwnerId != userId)
-        {
-            return new DataRequestDownloadResult(PrivacyResultKind.Missing, ErrorMessage: "Data request not found.");
-        }
-
-        if (req.Type != DataRequestType.Export)
-        {
-            return new DataRequestDownloadResult(PrivacyResultKind.Invalid, ErrorMessage: "This request is not a data export.");
-        }
-
-        if (req.IsExpired(nowUtc) || string.IsNullOrWhiteSpace(req.PayloadJson))
-        {
-            if (req.Status != DataRequestStatus.Expired || req.PayloadJson is not null)
-            {
-                req.ExpirePayload();
-                await requests.SaveChangesAsync(cancellationToken);
-            }
-            return new DataRequestDownloadResult(PrivacyResultKind.Expired, ErrorMessage: "Export link has expired.");
-        }
-
-        var providedToken = token?.Trim();
-        if (string.IsNullOrWhiteSpace(req.DownloadToken)
-            || string.IsNullOrWhiteSpace(providedToken)
-            || !CryptographicOperations.FixedTimeEquals(
-                Encoding.UTF8.GetBytes(req.DownloadToken),
-                Encoding.UTF8.GetBytes(providedToken)))
-        {
-            return new DataRequestDownloadResult(PrivacyResultKind.Forbidden, ErrorMessage: "Invalid export token.");
-        }
-
-        var fileName = $"langlab-data-export-{req.CreatedAtUtc:yyyyMMdd}.json";
-        return new DataRequestDownloadResult(PrivacyResultKind.Completed, req.PayloadJson, fileName);
-    }
+    public Task<DataRequestDownloadResult> DownloadExportAsync(Guid userId, Guid requestId, string? token,
+        CancellationToken cancellationToken = default) => exports.DownloadExportAsync(userId, requestId, token, cancellationToken);
 
     private static DataRequestDto MapDto(DataRequest req, DateTimeOffset nowUtc)
     {

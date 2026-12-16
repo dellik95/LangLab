@@ -9,8 +9,7 @@ namespace LangLab.Identity.Application.SystemOps;
 
 public sealed class UpdateSettingCommandHandler(
     ISystemOpsRepository repository,
-    IClock clock,
-    SystemDefaults systemDefaults)
+    IClock clock)
 {
     public async Task<Outcome<SystemSettingDto>> HandleAsync(
         string key,
@@ -24,7 +23,8 @@ public sealed class UpdateSettingCommandHandler(
             return (DomainFailure)ValidationFailure.ForField("key", "Setting key is required.");
         }
 
-        await systemDefaults.EnsureDefaultOperationalSeedsAsync(ct);
+        if (IsLegacySetting(key))
+            return (DomainFailure)ValidationFailure.ForField("key", "This setting is managed by deployment configuration.");
         var now = clock.UtcNow;
         var existing = await repository.FindSettingAsync(key.Trim(), ct);
         if (existing is null)

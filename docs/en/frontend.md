@@ -107,7 +107,6 @@ sequenceDiagram
 
 ### Shared API Utilities (`core/api/`)
 - **`extractApiError(error, fallback)`** ([`api-error.model.ts`](../../src/frontend/langlab-web/src/app/core/api/api-error.model.ts)) — canonical error message extractor supporting normalized `ApiError`, raw `HttpErrorResponse`, and `Error`.
-- **`toHttpParams(record)`** & **`PagedResult<T>`** ([`http-helpers.ts`](../../src/frontend/langlab-web/src/app/core/api/http-helpers.ts)) — shared query-parameter builder and generic pagination DTO.
 - **All singleton services** use Angular v22 `@Service()` and `inject()`.
 
 ---

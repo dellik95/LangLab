@@ -16,7 +16,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208215034_RecordDeletionReceipts";
+    public override string LastMigrationId => "20261214192454_PersistCheckoutIntentsAndWebhookRetries";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -176,6 +176,23 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("LangLab.Billing.Domain.Entities.BillingPlanState", b =>
+            {
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("LatestMessageId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<long>("Revision")
+                    .IsConcurrencyToken()
+                    .HasColumnType("bigint");
+
+                b.HasKey("UserId");
+
+                b.ToTable("PlanStates", "billing");
+            });
+
         modelBuilder.Entity("LangLab.Billing.Domain.Entities.BillingWebhookEvent", b =>
             {
                 b.Property<Guid>("Id")
@@ -192,10 +209,16 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
 
+                b.Property<DateTimeOffset?>("NextReconciliationAtUtc")
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<string>("PayloadHash")
                     .IsRequired()
                     .HasMaxLength(64)
                     .HasColumnType("nvarchar(64)");
+
+                b.Property<Guid?>("PendingPlanSubscriptionId")
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<DateTimeOffset>("ProcessedAtUtc")
                     .HasColumnType("datetimeoffset");
@@ -205,17 +228,105 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
 
+                b.Property<int>("ReconciliationAttempts")
+                    .IsConcurrencyToken()
+                    .HasColumnType("int");
+
+                b.Property<bool>("RequiresReview")
+                    .IsConcurrencyToken()
+                    .HasColumnType("bit");
+
+                b.Property<string>("SignedObjectHash")
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
 
                 b.HasKey("Id");
 
+                b.HasIndex("ProcessedAtUtc", "Id")
+                    .HasFilter("[Status] = N'PendingPlanSync' AND [PendingPlanSubscriptionId] IS NOT NULL");
+
                 b.HasIndex("Provider", "ExternalEventId")
                     .IsUnique();
 
+                b.HasIndex("Provider", "NextReconciliationAtUtc", "Id")
+                    .HasFilter("[Status] = N'PendingReconciliation' AND [RequiresReview] = 0");
+
                 b.ToTable("WebhookEvents", "billing");
+            });
+
+        modelBuilder.Entity("LangLab.Billing.Domain.Entities.CheckoutIntent", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("AttemptUntilUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("CheckoutUrl")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("CountryCode")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("KeyHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
+                b.Property<string>("MaskedIp")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("RequestHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(64)");
+
+                b.Property<DateTimeOffset>("RetryUntilUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<bool>("ReverseChargeApplied")
+                    .HasColumnType("bit");
+
+                b.Property<int>("SubtotalCents")
+                    .HasColumnType("int");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("VatAmountCents")
+                    .HasColumnType("int");
+
+                b.Property<decimal>("VatRatePercent")
+                    .HasPrecision(5, 2)
+                    .HasColumnType("decimal(5,2)");
+
+                b.Property<Guid>("Version")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("RetryUntilUtc");
+
+                b.HasIndex("UserId", "KeyHash")
+                    .IsUnique();
+
+                b.ToTable("CheckoutIntents", "billing");
             });
 
         modelBuilder.Entity("LangLab.Billing.Domain.Entities.Invoice", b =>
@@ -273,10 +384,15 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
 
+                b.Property<int>("RefundedCents")
+                    .IsConcurrencyToken()
+                    .HasColumnType("int");
+
                 b.Property<Guid?>("RelatedInvoiceId")
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -302,6 +418,9 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("ExternalPaymentId")
+                    .HasFilter("[ExternalPaymentId] IS NOT NULL AND [Kind] = N'Invoice'");
+
                 b.HasIndex("InvoiceNumber")
                     .IsUnique();
 
@@ -322,12 +441,21 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(24)");
 
                 b.Property<bool>("CancelAtPeriodEnd")
+                    .IsConcurrencyToken()
                     .HasColumnType("bit");
 
                 b.Property<DateTimeOffset?>("CanceledAtUtc")
                     .HasColumnType("datetimeoffset");
 
+                b.Property<int>("CancellationAttempts")
+                    .HasColumnType("int");
+
+                b.Property<Guid?>("CancellationRequestId")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("CheckoutSessionId")
+                    .IsConcurrencyToken()
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
 
@@ -335,17 +463,28 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetimeoffset");
 
                 b.Property<DateTimeOffset>("CurrentPeriodEndUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<DateTimeOffset>("CurrentPeriodStartUtc")
                     .HasColumnType("datetimeoffset");
 
                 b.Property<string>("ExternalSubscriptionId")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
 
+                b.Property<DateTimeOffset?>("GraceExpiredAtUtc")
+                    .IsConcurrencyToken()
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<DateTimeOffset?>("GracePeriodEndUtc")
+                    .IsConcurrencyToken()
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<DateTimeOffset?>("NextCancellationAttemptUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<string>("PlanCode")
@@ -359,6 +498,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(32)");
 
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -371,7 +511,16 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("CheckoutSessionId");
+                b.HasIndex("NextCancellationAttemptUtc");
+
+                b.HasIndex("Provider", "CheckoutSessionId")
+                    .IsUnique()
+                    .HasFilter("[CheckoutSessionId] IS NOT NULL");
+
+                b.HasIndex("Provider", "ExternalSubscriptionId")
+                    .IsUnique();
+
+                b.HasIndex("Status", "GracePeriodEndUtc");
 
                 b.HasIndex("UserId", "CreatedAtUtc");
 
@@ -440,6 +589,9 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(2000)
                     .HasColumnType("nvarchar(2000)");
 
+                b.Property<DateTimeOffset?>("NextAttemptUtc")
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<DateTimeOffset>("OccurredAtUtc")
                     .HasColumnType("datetimeoffset");
 
@@ -448,9 +600,16 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<DateTimeOffset?>("ProcessedAtUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
+                b.Property<bool>("RequiresReview")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(false);
+
                 b.Property<int>("RetryCount")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
 
                 b.Property<string>("Type")
@@ -465,6 +624,9 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     .HasFilter("[DedupeKey] IS NOT NULL");
 
                 b.HasIndex("ProcessedAtUtc");
+
+                b.HasIndex("Type", "NextAttemptUtc", "OccurredAtUtc")
+                    .HasFilter("[ProcessedAtUtc] IS NULL AND [RequiresReview] = 0");
 
                 b.ToTable("OutboxMessages", "billing");
             });
@@ -501,6 +663,17 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("DeletionReceipts", "billing");
+            });
+
+        modelBuilder.Entity("LangLab.Billing.Domain.Entities.CheckoutIntent", b =>
+            {
+                b.HasOne("LangLab.Billing.Domain.Entities.Subscription", "Subscription")
+                    .WithOne()
+                    .HasForeignKey("LangLab.Billing.Domain.Entities.CheckoutIntent", "Id")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Subscription");
             });
 #pragma warning restore 612, 618
     }

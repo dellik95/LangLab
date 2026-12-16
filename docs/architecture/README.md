@@ -34,7 +34,7 @@ flowchart TB
     Media[("Media Storage\nLocal App_Data / Azure Blob")]
     ExtAI["Azure OpenAI (swedencentral)\nабо MockLlmProvider у Dev"]
     ExtTTS["Piper Neural TTS (Dev)\nабо Azure AI Speech (Prod)"]
-    Stripe["Stripe API / Webhooks\nабо DevPaymentGateway"]
+    Stripe["Stripe API / Webhooks"]
     SMTP["SMTP / Mailpit (Dev)"]
     OTel["OpenTelemetry -> Application Insights / OTLP"]
 
@@ -79,24 +79,26 @@ flowchart BT
     Api --> Contracts
 ```
 
-### Автоматично перевірювані правила ізоляції (`LangLab.ArchitectureTests`)
+<a id="module-boundaries"></a>
+### Межі модулів і відповідальність за дані
 
-Тести у [`ModularMonolithArchitectureTests.cs`](../../tests/architecture/LangLab.ArchitectureTests/ModularMonolithArchitectureTests.cs) (**7/7 PASS** у CI) гарантують:
-1. **`*.Domain`** не залежить від `Application`, `Infrastructure`, `LangLab.Api`, `EF Core`, `ASP.NET Core`.
-2. **`*.Application`** не залежить від `Infrastructure`, `LangLab.Api`, `EF Core`.
-3. **Повна ізоляція між усіма 4 модулями**:
-   - `Identity` ↛ внутрішні шари `Content`, `Ai`, `Billing`
-   - `Content` ↛ внутрішні шари `Identity`, `Ai`, `Billing`
-   - `Ai` ↛ внутрішні шари `Identity`, `Content`, `Billing`
-   - `Billing` ↛ внутрішні шари `Identity`, `Content`, `Ai`
-4. Міжмодульна взаємодія відбувається **виключно** через `*.Contracts` (наприклад, `IUserLearningContextReader`, `IUserBillingPlanSync`, `ILanguageRegistryReader`, `IPrivatePracticeSessionLauncher`) або на рівні композиції в `LangLab.Api` (наприклад, `AdminAnalyticsService`, `PrivacyDataRequestService`).
+[Архітектурні тести](../../tests/architecture/LangLab.ArchitectureTests) перевіряють посилання між збірками, залежності HTTP-обробників і власників схем EF. Domain не залежить від Application, Infrastructure чи API. Application отримує доступ до сховища через інтерфейси свого модуля. Інші модулі використовують публічні контракти власника.
+
+| Модуль | Відповідальність | Межа взаємодії |
+|---|---|---|
+| Identity | Облікові записи, навчальні налаштування, права та запити на видалення | Надає контекст через `IUserLearningContextReader`. Під час видалення кожен модуль зберігає власну квитанцію. |
+| Content | Публікація, прогрес, навчальні сесії та озвучення | Передає опубліковані матеріали через Content.Contracts. Власник уроку перевіряє видимість усього шляху до нього. |
+| Ai | Діалоги, резерви, переклади та індекс знань | Аудит перекладу зберігається разом зі зміною. Identity розпізнає повтор за ідентифікатором події. |
+| Billing | Угоди, фінансові документи і розрахунок тарифу | Billing фіксує зміну тарифу й Outbox разом. Identity застосовує редакцію через `IUserBillingPlanSync` і підтверджує її в Inbox. |
+
+При конфлікті версії повторно читайте стан у модулі-власнику. Для звірки між схемами використовуйте [діагностику й відновлення](../../src/backend/diagnostics/README.md).
 
 ---
 
 ## 3. Ключові архітектурні рішення
 
 - **Один контейнер для API + SPA:** у продакшені Angular 22 збирається у `wwwroot/` контейнера `LangLab.Api`. Це прибирає CORS-складність, окремий Nginx-контейнер та подвійний деплой.
-- **Спільні `BuildingBlocks`:** базові примітиви `Entity<TId>`, `Outcome<T>` / `DomainFailure`, `IClock`, `ICurrentUser`, `IEntitlementChecker`, `SharedHelpers` (`LanguageNormalization`, `HashingHelpers`, `LangLabJsonOptions`), та провайдер-агностичний `LangLabDbContextExtensions.AddLangLabInterceptors()` для єдиного підключення інтерсепторів в усіх 4 `DbContext`.
+- **Спільні `BuildingBlocks`:** базові примітиви `Entity<TId>`, `Outcome<T>` / `DomainFailure`, `IClock`, `ICurrentUser`, `IEntitlementChecker`, `LanguageNormalization`, `HashingHelpers`, та провайдер-агностичний `LangLabDbContextExtensions.AddLangLabInterceptors()` для єдиного підключення інтерсепторів в усіх 4 `DbContext`.
 - **Безпека за замовчуванням:** короткоживучий Access JWT (15 хв) + `HttpOnly` Refresh Cookie з ротацією сімейств токенів і `CredentialsVersion`, `OriginCsrfEndpointFilter`, `RequireAuthenticatedUserEndpointFilter`, `RequireEntitlement`, rate limiting із довіреними приватними підмережами проксі.
 - **Offline-first PWA для Pro+:** автоматичне фонове кешування опублікованих курсів у `IndexedDB` з TTL-оновленням, очищенням видалених курсів і чергою синхронізації прогресу без ручних кнопок.
 

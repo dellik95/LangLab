@@ -1,127 +1,95 @@
+using System.Data.Common;
 using System.Diagnostics;
-using System.Net.Sockets;
 using LangLab.Ai.Contracts;
-using LangLab.Content.Contracts;
-using LangLab.Identity.Contracts;
+using LangLab.Ai.Domain.Constants;
+using LangLab.Api.Constants;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.Content.Contracts;
+using LangLab.Content.Infrastructure.Cms;
+using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Health;
 
-public sealed class SystemOperationsReader(IIdentityOperations identity, ICatalogStatistics catalog, IAiOperations ai,
-    IConfiguration config, IClock clock)
+public sealed class SystemOperationsReader(
+    IIdentityOperations identity,
+    ICatalogStatistics catalog,
+    IAiOperations ai,
+    OptionalDependencyChecks optional,
+    IConfiguration config,
+    IClock clock)
 {
+    private const string Database = "SQL Server";
+
     public async Task<SystemHealthSnapshotDto> GetHealthAsync(CancellationToken ct)
     {
-        var checks = new List<DependencyHealthDto>();
-
-        // 1. SQL Server live probe
-        var sw = Stopwatch.StartNew();
-        try
+        ct.ThrowIfCancellationRequested();
+        var sql = await CheckDatabaseAsync(ct);
+        var checks = new List<DependencyHealthDto> { sql };
+        checks.AddRange(await optional.ReadAsync(ct));
+        if (sql.Status == HealthStatusValues.Healthy)
         {
-            var canConnect = await identity.CanConnectAsync(ct);
-            sw.Stop();
-            checks.Add(new DependencyHealthDto("SQL Server", canConnect ? "Healthy" : "Unavailable", sw.ElapsedMilliseconds, canConnect ? "Connected" : "Cannot connect"));
-        }
-        catch (Exception ex)
-        {
-            sw.Stop();
-            checks.Add(new DependencyHealthDto("SQL Server", "Unavailable", sw.ElapsedMilliseconds, ex.Message));
-        }
-
-        // 2. Redis TCP probe
-        checks.Add(await ProbeTcpAsync("Redis Cache", "localhost", 6379, ct));
-
-        // 3. SMTP / Mailpit TCP probe
-        var smtpHost = config["Smtp:Host"] ?? "localhost";
-        var smtpPort = int.TryParse(config["Smtp:Port"], out var p) ? p : 1025;
-        checks.Add(await ProbeTcpAsync("SMTP / Mailpit", smtpHost, smtpPort, ct));
-
-        // 4. Piper TTS HTTP probe
-        checks.Add(await ProbeTcpAsync("Piper TTS", "localhost", 5002, ct));
-
-        if (checks[0].Status == "Healthy")
-        {
-            var providers = await ai.GetProviderStatusesAsync(ct);
-            foreach (var provider in providers)
+            try
             {
-                var configured = provider.Name switch
-                {
-                    "Azure" => !string.IsNullOrWhiteSpace(config["Translation:Azure:Key"]),
-                    "Google" => !string.IsNullOrWhiteSpace(config["Translation:Google:Project"]),
-                    _ => !string.IsNullOrWhiteSpace(config["Ai:AzureOpenAi:Endpoint"]) || config.GetValue<bool>("Translation:AllowTestProvider")
-                };
-                var last = provider.LastStatus;
-                var status = !provider.Enabled ? "Disabled" : !configured ? "Unconfigured" :
-                    last is null or "pending" ? "Configured" : last == "success" ? "Healthy" : "Degraded";
-                checks.Add(new DependencyHealthDto($"Translation · {provider.Name}", status, 0, last ?? status));
+                var providers = await ai.GetProviderStatusesAsync(ct);
+                checks.AddRange(providers.Select(TranslationStatus));
+            }
+            catch (Exception ex) when (ex is DbException or TimeoutException)
+            {
+                checks.Add(new("Translation", HealthStatusValues.Unavailable, 0, "Provider status unavailable"));
             }
         }
 
-        // 5. Azure OpenAI configuration check
-        var aiEndpoint = config["Ai:AzureOpenAi:Endpoint"] ?? config["AzureOpenAi:Endpoint"];
-        var hasAzure = !string.IsNullOrWhiteSpace(aiEndpoint) && string.Equals(config["Ai:Provider"], "AzureOpenAI", StringComparison.OrdinalIgnoreCase);
-        checks.Add(new DependencyHealthDto(
-            "Azure OpenAI",
-            hasAzure ? "Healthy" : "Degraded",
-            1,
-            hasAzure ? $"Configured ({config["Ai:AzureOpenAi:DeploymentName"] ?? "gpt-4.1-nano"})" : "Fallback MockLlmProvider active"));
+        ct.ThrowIfCancellationRequested();
+        var degraded = checks.Any(c => c.Status is HealthStatusValues.Unavailable
+            or HealthStatusValues.Degraded or HealthStatusValues.Unconfigured);
+        return new(degraded ? HealthStatusValues.Degraded : HealthStatusValues.Healthy, clock.UtcNow, checks);
+    }
 
-        var overall = checks.Any(c => c.Status == "Unavailable")
-            ? "Degraded"
-            : checks.Any(c => c.Status == "Degraded")
-                ? "Degraded"
-                : "Healthy";
+    private async Task<DependencyHealthDto> CheckDatabaseAsync(CancellationToken ct)
+    {
+        var timer = Stopwatch.StartNew();
+        try
+        {
+            if (await identity.CanConnectAsync(ct))
+                return new(Database, HealthStatusValues.Healthy, timer.ElapsedMilliseconds, "Connected");
+        }
+        catch (Exception ex) when (ex is DbException or TimeoutException or InvalidOperationException)
+        {
+            // Diagnostics must not expose connection details or exception messages.
+        }
 
-        return new(overall, clock.UtcNow, checks);
+        ct.ThrowIfCancellationRequested();
+        return new(Database, HealthStatusValues.Unavailable, timer.ElapsedMilliseconds, "Connection failed");
+    }
+
+    private static DependencyHealthDto TranslationStatus(TranslationProviderStatus provider)
+    {
+        var state = provider switch
+        {
+            { Enabled: false } => HealthStatusValues.Disabled,
+            { Configured: false } => HealthStatusValues.Unconfigured,
+            { LastStatus: null or TranslationAttemptStatus.Pending } => HealthStatusValues.Configured,
+            { LastStatus: TranslationAttemptStatus.Success } => HealthStatusValues.Healthy,
+            _ => HealthStatusValues.Degraded
+        };
+        return new($"Translation · {provider.Name}", state, 0, state);
     }
 
     public async Task<SystemStorageSnapshotDto> GetStorageAsync(CancellationToken ct)
     {
-        var configuredMedia = config["Media:LocalStoragePath"];
-        var mediaDir = string.IsNullOrWhiteSpace(configuredMedia)
-            ? Path.Combine(AppContext.BaseDirectory, "App_Data", "media")
-            : configuredMedia;
-        long mediaBytes = 0;
-        var mediaFiles = 0;
-        if (Directory.Exists(mediaDir))
-        {
-            foreach (var file in Directory.EnumerateFiles(mediaDir, "*", SearchOption.AllDirectories))
-            {
-                mediaFiles++;
-                mediaBytes += new FileInfo(file).Length;
-            }
-        }
-
+        ct.ThrowIfCancellationRequested();
+        var mediaDir = LocalMediaStorageService.ResolveRootPath(config);
+        var (mediaBytes, mediaFiles) = MediaStorageUsage.Measure(mediaDir, ct);
         var identityCounts = await identity.GetCountsAsync(ct);
         var catalogCounts = await catalog.GetCountsAsync(ct);
-        var snapshot = new SystemStorageSnapshotDto(
+        return new SystemStorageSnapshotDto(
             mediaBytes,
             mediaFiles,
             identityCounts.Users,
             catalogCounts.Courses,
             catalogCounts.Lessons,
             await ai.CountActiveKnowledgeChunksAsync(ct),
-            identityCounts.AuditEntries);
-
-        return snapshot;
-    }
-
-    private static async Task<DependencyHealthDto> ProbeTcpAsync(string name, string host, int port, CancellationToken ct)
-    {
-        var sw = Stopwatch.StartNew();
-        try
-        {
-            using var client = new TcpClient();
-            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeoutCts.CancelAfter(TimeSpan.FromMilliseconds(900));
-            await client.ConnectAsync(host, port, timeoutCts.Token);
-            sw.Stop();
-            return new DependencyHealthDto(name, "Healthy", sw.ElapsedMilliseconds, $"{host}:{port} reachable");
-        }
-        catch (Exception ex)
-        {
-            sw.Stop();
-            return new DependencyHealthDto(name, "Unavailable", sw.ElapsedMilliseconds, $"{host}:{port} unreachable ({ex.GetType().Name})");
-        }
+            identityCounts.AuditEntries,
+            clock.UtcNow);
     }
 }

@@ -1,3 +1,9 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.BuildingBlocks.Domain.Helpers;
+using System.Text.Json;
+using LangLab.BuildingBlocks.Infrastructure.Outbox;
+using LangLab.Identity.Application.Constants;
+using Microsoft.Data.SqlClient;
 using LangLab.Identity.Application.Reminders;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -101,4 +107,32 @@ public sealed class RemindersRepository(IdentityDbContext dbContext) : IReminder
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
         dbContext.SaveChangesAsync(cancellationToken);
+
+    public async Task EnqueueStudyReminderAsync(Guid userId, DateOnly localDate, DateTimeOffset now, CancellationToken ct)
+    {
+        var date = ReminderDelivery.DateKey(localDate);
+        var key = $"study:{userId:N}:{date}";
+        var id = HashingHelpers.StableId(key);
+        if (await dbContext.OutboxMessages.AnyAsync(m => m.Id == id, ct) ||
+            await dbContext.ReminderDeliveries.AnyAsync(d => d.UserId == userId &&
+                d.ReminderType == ReminderDelivery.DailyStudy && d.LocalDate == date, ct)) return;
+        var message = new OutboxMessage
+        {
+            Id = id,
+            Type = OutboxMessageTypes.StudyReminder,
+            OccurredAtUtc = now,
+            DedupeKey = key,
+            PayloadJson = JsonSerializer.Serialize(new StudyReminder(userId, localDate))
+        };
+        dbContext.OutboxMessages.Add(message);
+        try
+        {
+            await dbContext.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
+        {
+            dbContext.Entry(message).State = EntityState.Detached;
+            if (!await dbContext.OutboxMessages.AnyAsync(m => m.Id == id, ct)) throw;
+        }
+    }
 }

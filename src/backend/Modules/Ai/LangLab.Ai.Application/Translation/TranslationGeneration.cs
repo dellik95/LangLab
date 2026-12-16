@@ -13,6 +13,8 @@ public sealed class TranslationGeneration(
     ITranslationStore store,
     IClock clock)
 {
+    private const int ProviderBatchSize = 10;
+
     public static bool IsLanguageCode(string? code) =>
         code is { Length: >= 2 and <= AiLimits.LanguageCodeMaxLength } &&
         System.Text.RegularExpressions.Regex.IsMatch(code, "^[a-z]{2,3}(-[a-z0-9]{2,8})?$");
@@ -29,7 +31,7 @@ public sealed class TranslationGeneration(
         IReadOnlyList<TranslateTextRequest> requests, string traceId, string? selectedProvider,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken ct)
     {
-        DomainFailure unavailable = new UnexpectedFailure("translation_unavailable", "Translation providers are unavailable.");
+        DomainFailure unavailable = new UnexpectedFailure(AiErrorCodes.TranslationUnavailable, "Translation providers are unavailable.");
         var attempted = new HashSet<string>();
         var pending = requests.ToDictionary(Key, _ => unavailable);
         var configured = await store.GetProvidersAsync(ct);
@@ -41,7 +43,7 @@ public sealed class TranslationGeneration(
             var languages = settings.Languages.Split(',', StringSplitOptions.TrimEntries);
             var groups = requests.Where(x => pending.ContainsKey(Key(x)) && languages.Contains(x.SourceLanguage) && languages.Contains(x.TargetLanguage)
                 && (settings.AllowFallback || !attempted.Contains(Key(x))) && provider.Supports(x)).GroupBy(x => (x.SourceLanguage, x.TargetLanguage));
-            foreach (var batch in groups.SelectMany(group => group.Chunk(10)))
+            foreach (var batch in groups.SelectMany(group => group.Chunk(ProviderBatchSize)))
             {
                 ct.ThrowIfCancellationRequested();
                 foreach (var input in batch)

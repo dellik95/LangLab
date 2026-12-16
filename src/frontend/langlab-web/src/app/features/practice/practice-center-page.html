@@ -13,7 +13,7 @@
           (click)="selectedLevel.set(lvl)"
           [attr.aria-pressed]="selectedLevel() === lvl"
           class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
-          [class.bg-[var(--color-primary)]]="selectedLevel() === lvl"
+          [class.bg-[var(--color-primary-solid)]]="selectedLevel() === lvl"
           [class.text-white]="selectedLevel() === lvl"
           [class.text-[var(--color-text-secondary)]]="selectedLevel() !== lvl"
         >

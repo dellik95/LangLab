@@ -14,15 +14,24 @@ public sealed class CatalogOperations(
     public async Task<(int Courses, int Lessons)> GetCountsAsync(CancellationToken ct) =>
         (await contentDb.Courses.CountAsync(ct), await contentDb.Lessons.CountAsync(ct));
 
-    public async IAsyncEnumerable<IndexableLesson> ReadLessonsForIndexAsync([EnumeratorCancellation] CancellationToken ct)
+    public IAsyncEnumerable<IndexableLesson> ReadLessonsForIndexAsync(CancellationToken ct) =>
+        ReadIndexSourceAsync(null, ct);
+
+    public IAsyncEnumerable<IndexableLesson> ReadCandidateLessonsAsync(Guid[] lessonIds, CancellationToken ct) =>
+        ReadIndexSourceAsync(lessonIds, ct);
+
+    private async IAsyncEnumerable<IndexableLesson> ReadIndexSourceAsync(
+        Guid[]? lessonIds, [EnumeratorCancellation] CancellationToken ct)
     {
         var lessons = from course in contentDb.Courses.AsNoTracking()
                       from module in course.Modules
                       from lesson in module.Lessons
+                      where lessonIds == null || lessonIds.Contains(lesson.Id)
                       orderby lesson.Id
                       select new { CourseId = course.Id, CourseTitle = course.Title, course.TargetLanguage,
                           course.InstructionLocale, course.LevelCode, lesson.Id, lesson.PublishedRevisionId,
-                          Published = course.Status == PublicationStatus.Published && lesson.Status == PublicationStatus.Published,
+                          Published = course.Status == PublicationStatus.Published && module.Status == PublicationStatus.Published
+                              && lesson.Status == PublicationStatus.Published,
                           lesson.Title, lesson.Summary, lesson.TheoryText, lesson.ExamplesText, lesson.ContentJson };
         await foreach (var lesson in lessons.AsAsyncEnumerable().WithCancellation(ct))
         {

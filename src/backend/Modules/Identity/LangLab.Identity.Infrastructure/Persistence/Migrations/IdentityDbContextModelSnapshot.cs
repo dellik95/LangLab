@@ -16,7 +16,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208215033_RecordDeletionReceipts";
+    public override string LastMigrationId => "20261214140356_SeparateManualPlanGrants";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -38,6 +38,16 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
 
+                b.Property<bool?>("EmailDispatchStarted")
+                    .HasColumnType("bit");
+
+                b.Property<Guid?>("EmailLeaseId")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset?>("EmailLeaseUntilUtc")
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<string>("Error")
                     .HasMaxLength(2000)
                     .HasColumnType("nvarchar(2000)");
@@ -50,9 +60,11 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<DateTimeOffset?>("ProcessedAtUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<int>("RetryCount")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
 
                 b.Property<string>("Type")
@@ -782,6 +794,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<int>("Attempt")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
 
                 b.Property<string>("BusinessKey")
@@ -810,6 +823,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetimeoffset");
 
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -867,6 +881,12 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<long>("BillingPlanRevision")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint")
+                    .HasDefaultValue(0L);
+
                 b.Property<DateTimeOffset>("CreatedAtUtc")
                     .HasColumnType("datetimeoffset");
 
@@ -888,6 +908,15 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 b.Property<DateTimeOffset?>("LockoutEndUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("ManualPlanCode")
+                    .IsConcurrencyToken()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTimeOffset?>("ManualPlanUntilUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<string>("NormalizedEmail")

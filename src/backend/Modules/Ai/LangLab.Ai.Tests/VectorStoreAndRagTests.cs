@@ -60,7 +60,9 @@ public sealed class VectorStoreAndRagTests
             "Etre et Avoir", "Коли вживати ser замість estar (французький тест ізоляції).",
             "hash-fr", "[]", FixedNow);
 
+        Assert.Same(publicAllowed, Assert.Single(await index.FindDriftAsync([publicAllowed], default)));
         await index.EnsureAsync([premiumCloser, publicAllowed, frenchIsolated], CancellationToken.None);
+        Assert.Empty(await index.FindDriftAsync([publicAllowed], default));
         Assert.True(logger.Messages.Count == 0, string.Join(" | ", logger.Messages));
 
         // 1. Free user (premium=false) requesting top=1 MUST receive allowed Public Spanish chunk, NEVER closer Premium or French chunk.
@@ -83,6 +85,8 @@ public sealed class VectorStoreAndRagTests
         var afterDelete = await index.SearchAsync("Коли вживати ser замість estar?", "es", premium: true, limit: 2, CancellationToken.None);
         Assert.DoesNotContain(premiumCloser.Id, afterDelete);
         Assert.Contains(publicAllowed.Id, afterDelete);
+        publicAllowed.Deactivate();
+        Assert.Same(publicAllowed, Assert.Single(await index.FindDriftAsync([publicAllowed], default)));
     }
 
     [Fact]
@@ -273,6 +277,66 @@ public sealed class VectorStoreAndRagTests
 
         public object? GetService(Type serviceType, object? serviceKey = null) => null;
         public void Dispose() { }
+    }
+
+    [Fact]
+    public async Task Restart_recovers_missing_vectors_and_obsolete_ids_after_an_empty_revision()
+    {
+        var options = new DbContextOptionsBuilder<AiDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
+        var index = new UnreliableIndex();
+        var lesson = Guid.NewGuid();
+        var document = new KnowledgeIndexDocument(Guid.NewGuid(), lesson, Guid.NewGuid(), "es", "uk",
+            "A1", "Public", "Verbs", "Aprendo los verbos españoles.");
+        KnowledgeRetrievalService Writer(AiDbContext db) =>
+            new(new EfKnowledgeRepository(db), new FixedClock(FixedNow), new InMemoryHybridSearchReader(db), index);
+        await using (var db = new AiDbContext(options))
+            await Assert.ThrowsAsync<IOException>(() => Writer(db).UpsertLessonAsync(document));
+        await using (var db = new AiDbContext(options))
+        {
+            var delivery = new KnowledgeVectorDelivery(new EfKnowledgeRepository(db), index);
+            Assert.Equal(1, await delivery.PreviewAsync(default));
+            index.Fail = false;
+            Assert.Equal(1, await delivery.DeliverAsync(null, default));
+            var activeId = Assert.Single(index.Ids);
+            index.Ids.Clear();
+            Assert.Equal(1, (await delivery.ReconcilePageAsync(null, default)).Differences);
+            Assert.Empty(index.Ids);
+            await delivery.ReconcilePageAsync(null, default, repair: true);
+            Assert.Equal(activeId, Assert.Single(index.Ids));
+            Assert.Equal(0, (await delivery.ReconcilePageAsync(null, default)).Differences);
+            index.Fail = true;
+            await Assert.ThrowsAsync<IOException>(() => Writer(db).UpsertLessonAsync(document with { FullText = "" }));
+            Assert.False(await db.KnowledgeChunks.AnyAsync(c => c.IsActive));
+        }
+        await using (var db = new AiDbContext(options))
+        {
+            index.Fail = false;
+            Assert.Equal(0, await Writer(db).ArchiveLessonAsync(lesson));
+            Assert.Empty(index.Ids);
+            Assert.False(await db.KnowledgeChunks.AnyAsync(c => !c.VectorSynced));
+        }
+    }
+
+    private sealed class UnreliableIndex : IKnowledgeVectorIndex
+    {
+        public HashSet<Guid> Ids { get; } = [];
+        public bool Fail { get; set; } = true;
+        public Task<IReadOnlyList<KnowledgeChunk>> FindDriftAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct)
+            => Task.FromResult<IReadOnlyList<KnowledgeChunk>>(chunks.Where(c => Ids.Contains(c.Id) != c.IsActive).ToList());
+        public Task EnsureAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct)
+        {
+            if (Fail) throw new IOException();
+            Ids.UnionWith(chunks.Select(c => c.Id));
+            return Task.CompletedTask;
+        }
+        public Task RemoveAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct)
+        {
+            if (Fail) throw new IOException();
+            Ids.ExceptWith(chunks.Select(c => c.Id));
+            return Task.CompletedTask;
+        }
+        public Task<IReadOnlyList<Guid>> SearchAsync(string query, string language, bool premium, int limit, CancellationToken ct)
+            => Task.FromResult<IReadOnlyList<Guid>>(Ids.ToList());
     }
 
     private sealed class InMemoryHybridSearchReader(AiDbContext db) : IKnowledgeSearchReader

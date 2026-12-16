@@ -8,6 +8,9 @@ public static class ContentSchema
 
 public static class ContentLimits
 {
+    public const int ProgressWriteAttempts = 4;
+    public const int OfflineBatchMaxSize = 100;
+    public const int OfflineEventIdMinLength = 4;
     public const int LanguageCodeMaxLength = 16;
     public const int DefaultVariantMaxLength = 32;
     public const int NativeNameMaxLength = 64;
@@ -59,6 +62,13 @@ public static class SpanishLanguageSeed
 
 public static class ContentErrorCodes
 {
+    public const string TranslationTargetMissing = "content.translation_target_missing";
+    public const string ProgressConcurrent = "progress.concurrent";
+    public const string ProgressEventReused = "progress.event_reused";
+    public const string ProgressStale = "progress.stale";
+    public const string OfflineConcurrent = "offline.concurrent";
+    public const string ReviewStale = "review.stale";
+    public const string ReviewRequestConflict = "review.request_conflict";
     public const string LanguageNotFound = "content.language.not_found";
     public const string LanguageDisabled = "content.language.disabled";
     public const string CourseNotFound = "content.course.not_found";
@@ -94,6 +104,7 @@ public static class ContentErrorCodes
     public const string LessonRevisionNotFound = "content.lesson.revision_not_found";
     public const string LessonInvalidBlocks = "content.lesson.invalid_blocks";
     public const string LessonReviewWorkflowInvalid = "content.lesson.review_workflow_invalid";
+    public const string MediaAssetReferenced = "content.media.referenced";
     public const string MediaAssetNotFound = "content.media.not_found";
     public const string MediaInvalidFile = "content.media.invalid_file";
     public const string MediaVirusScanFailed = "content.media.scan_failed";

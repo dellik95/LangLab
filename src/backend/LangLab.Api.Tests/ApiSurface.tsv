@@ -1,0 +1,847 @@
+source	method	path	name	access	limit	body	responses
+route	DELETE	/api/admin/cms/block-templates/{templateId:guid}	DeleteCustomBlockTemplate	ContentEdit||			-
+route	DELETE	/api/admin/content/categories/{id:guid}		ContentEdit||			-
+route	DELETE	/api/admin/content/tags/assign		ContentEdit||			-
+route	DELETE	/api/admin/content/tags/{id:guid}		ContentEdit||			-
+route	DELETE	/api/admin/grammar/{id:guid}	DeleteAdminGrammarTopic	AdminOnly||			-
+route	DELETE	/api/admin/lessons/{id:guid}	DeleteAdminLesson	ContentEdit||			-
+route	DELETE	/api/admin/media/{id:guid}	DeleteAdminMediaAsset	ContentEdit||			-
+route	DELETE	/api/admin/modules/{id:guid}	DeleteAdminModule	ContentEdit||			-
+route	DELETE	/api/admin/users/{id:guid}/roles/{assignmentId:guid}	RevokeScopedRole	AdminOnly||			-
+route	DELETE	/api/ai/conversations/{id:guid}	DeleteAiConversation	AuthenticatedUser||			-
+route	DELETE	/api/ai/speech-attempts/{id:guid}/audio	DeleteAiSpeechAttemptAudio	AuthenticatedUser||			-
+route	DELETE	/api/me/push-subscriptions	DeletePushSubscription	authenticated||			-
+route	DELETE	/api/me/security/external-logins/{id:guid}		authenticated||			-
+route	DELETE	/api/me/sessions/{id:guid}	RevokeMySession	AuthenticatedUser||			-
+route	DELETE	/api/me/translations/{id:guid}	DeleteMyTranslation	AuthenticatedUser||			-
+route	DELETE	/api/me/words/{id:guid}	DeleteUserWord	AuthenticatedUser||			-
+route	DELETE	/api/public/demo/translate		anonymous	public-demo		-
+route	DELETE	/api/teams/{id:guid}/members/{userId:guid}		authenticated||			-
+route	GET	/api/admin/ai/agents	GetAdminAiAgents	AdminOnly||			-
+route	GET	/api/admin/ai/agents/{agentKey}	GetAdminAiAgentDetail	AdminOnly||			-
+route	GET	/api/admin/ai/knowledge/stats		AdminOnly||			-
+route	GET	/api/admin/ai/logs	GetAdminAiExecutionLogs	AdminOnly||			-
+route	GET	/api/admin/ai/reports	GetAdminAiSafetyReports	AdminOnly||			-
+route	GET	/api/admin/ai/translations/providers		AdminOnly||			-
+route	GET	/api/admin/ai/translations/usage		AdminOnly||			-
+route	GET	/api/admin/ai/translations/{id:guid}/history		AdminOnly||			-
+route	GET	/api/admin/ai/usage/summary	GetAdminAiUsageSummary	AdminOnly||			-
+route	GET	/api/admin/analytics/overview	GetAdminAnalyticsOverview	AdminConsoleAccess||			-
+route	GET	/api/admin/audit-logs	GetAdminAuditLogs	SupportRead||			-
+route	GET	/api/admin/billing/overview	GetAdminBillingOverview	AdminOnly||			-
+route	GET	/api/admin/cms/block-templates	ListCustomBlockTemplates	ContentEdit||			-
+route	GET	/api/admin/content/categories		ContentEdit||			-
+route	GET	/api/admin/content/courses/{courseId:guid}/export	ExportAdminCoursePackage	ContentEdit||			-
+route	GET	/api/admin/content/health	GetAdminContentHealth	ContentEdit||			-
+route	GET	/api/admin/content/import-jobs	GetAdminContentImportJobs	ContentEdit||			-
+route	GET	/api/admin/content/reports	GetAdminContentIssueReports	ContentEdit||			-
+route	GET	/api/admin/content/tags		ContentEdit||			-
+route	GET	/api/admin/content/taxonomy-courses		ContentEdit||			-
+route	GET	/api/admin/content/translations		ContentEdit||			-
+route	GET	/api/admin/courses	GetAdminCourses	ContentEdit||			-
+route	GET	/api/admin/courses/{id:guid}	GetAdminCourseById	ContentEdit||			-
+route	GET	/api/admin/exercises	SearchAdminExercises	ContentEdit||			-
+route	GET	/api/admin/exercises/{id:guid}	GetAdminExerciseById	ContentEdit||			-
+route	GET	/api/admin/gamification/rules	GetAdminRewardRuleVersions	AdminOnly||			-
+route	GET	/api/admin/lessons/{id:guid}	GetAdminLessonDetail	ContentEdit||			-
+route	GET	/api/admin/lessons/{id:guid}/lexemes	GetAdminLessonLexemes	AdminOnly||			-
+route	GET	/api/admin/lessons/{id:guid}/preview	PreviewAdminLesson	ContentEdit||			-
+route	GET	/api/admin/lessons/{id:guid}/revisions	GetAdminLessonRevisions	ContentEdit||			-
+route	GET	/api/admin/lexemes	SearchAdminLexemes	AdminOnly||			-
+route	GET	/api/admin/media	GetAdminMediaAssets	ContentEdit||			-
+route	GET	/api/admin/roles	GetAdminRolesOverview	AdminConsoleAccess||			-
+route	GET	/api/admin/system/audit		SupportRead||			-
+route	GET	/api/admin/system/feature-flags		SupportRead||			-
+route	GET	/api/admin/system/health		SupportRead||			-
+route	GET	/api/admin/system/jobs		SupportRead||			-
+route	GET	/api/admin/system/settings		SupportRead||			-
+route	GET	/api/admin/system/storage		SupportRead||			-
+route	GET	/api/admin/users	GetAdminUsers	SupportRead||			-
+route	GET	/api/admin/users/{id:guid}	GetAdminUserDetail	SupportRead||			-
+route	GET	/api/ai/conversations	ListAiConversations	AuthenticatedUser||			-
+route	GET	/api/ai/conversations/{id:guid}/messages	GetAiConversationMessages	AuthenticatedUser||			-
+route	GET	/api/ai/exercise-sets	ListAiExerciseSets	AuthenticatedUser||			-
+route	GET	/api/ai/exercise-sets/{id:guid}	GetAiExerciseSet	AuthenticatedUser||			-
+route	GET	/api/ai/knowledge/search	SearchAiKnowledge	authenticated||			-
+route	GET	/api/ai/placement-test	GetAiPlacementTest	AuthenticatedUser||			-
+route	GET	/api/ai/quota	GetAiQuota	AuthenticatedUser||			-
+route	GET	/api/ai/roleplays	ListAiRoleplaySessions	AuthenticatedUser||			-
+route	GET	/api/ai/roleplays/scenarios	ListAiRoleplayScenarios	AuthenticatedUser||			-
+route	GET	/api/ai/roleplays/{id:guid}	GetAiRoleplaySession	AuthenticatedUser||			-
+route	GET	/api/ai/speech-attempts	ListAiSpeechAttempts	AuthenticatedUser||			-
+route	GET	/api/ai/speech-attempts/prompts	ListAiSpeakingPrompts	AuthenticatedUser||			-
+route	GET	/api/ai/speech-attempts/{id:guid}	GetAiSpeechAttempt	AuthenticatedUser||			-
+route	GET	/api/ai/speech-attempts/{id:guid}/audio	GetAiSpeechAttemptAudio	AuthenticatedUser||			-
+route	GET	/api/ai/writing-reviews	ListAiWritingReviews	AuthenticatedUser||			-
+route	GET	/api/ai/writing-reviews/{id:guid}	GetAiWritingReview	AuthenticatedUser||			-
+route	GET	/api/audio/lexemes/{id:guid}	GetLexemeAudio	AuthenticatedUser||			-
+route	GET	/api/auth/oidc/google/authorize		anonymous			-
+route	GET	/api/auth/oidc/google/callback		anonymous			-
+route	GET	/api/auth/oidc/providers		anonymous			-
+route	GET	/api/billing/plans	GetBillingPlans	anonymous			-
+route	GET	/api/billing/status	GetBillingStatus	anonymous			-
+route	GET	/api/courses	GetPublicCourses	anonymous			-
+route	GET	/api/courses/taxonomy	GetPublicTaxonomyCatalog	anonymous			-
+route	GET	/api/courses/{slug}	GetPublicCourseBySlug	anonymous			-
+route	GET	/api/courses/{slug}/progress	GetMyCourseProgress	AuthenticatedUser||			-
+route	GET	/api/exercise-sessions/{id:guid}	GetExerciseSession	AuthenticatedUser||			-
+route	GET	/api/exercise-sessions/{id:guid}/items/{itemId:guid}/audio	GetDictationItemAudio	AuthenticatedUser||			-
+route	GET	/api/exercise-sessions/{id:guid}/items/{itemId:guid}/transcript	GetDictationItemTranscript	AuthenticatedUser||			-
+route	GET	/api/grammar	ListGrammarTopics	AuthenticatedUser||			-
+route	GET	/api/grammar/{slug}	GetGrammarTopic	AuthenticatedUser||			-
+route	GET	/api/languages	GetActiveLanguages				-
+route	GET	/api/leaderboards		authenticated||			-
+route	GET	/api/lessons/{id:guid}	GetPublishedLessonById	AuthenticatedUser||			-
+route	GET	/api/lessons/{id:guid}/vocabulary	GetLessonVocabulary	AuthenticatedUser||			-
+route	GET	/api/lexemes	GetCuratedLexemes	AuthenticatedUser||			-
+route	GET	/api/me	GetCurrentUser	authenticated||			-
+route	GET	/api/me/achievements	GetMyAchievements	AuthenticatedUser||			-
+route	GET	/api/me/challenges/today	GetMyTodayChallenges	AuthenticatedUser||			-
+route	GET	/api/me/courses/{id:guid}/path	GetMyCoursePath	AuthenticatedUser||			-
+route	GET	/api/me/dashboard	GetMyDashboard	AuthenticatedUser||			-
+route	GET	/api/me/data-requests	ListMyDataRequests	AuthenticatedUser||			-
+route	GET	/api/me/data-requests/{id:guid}	GetMyDataRequest	AuthenticatedUser||			-
+route	GET	/api/me/data-requests/{id:guid}/download	DownloadMyDataExport	AuthenticatedUser||			-
+route	GET	/api/me/entitlements	GetMyEntitlements	authenticated||			-
+route	GET	/api/me/invoices	GetMyInvoices	authenticated||			-
+route	GET	/api/me/invoices/{id:guid}/pdf	DownloadMyInvoicePdf	authenticated||			-
+route	GET	/api/me/leaderboard-preference		authenticated||			-
+route	GET	/api/me/learning-path	GetMyLearningPath	AuthenticatedUser||			-
+route	GET	/api/me/mistakes	GetMyMistakes	AuthenticatedUser||			-
+route	GET	/api/me/offline/courses/{courseId:guid}/manifest		authenticated||			-
+route	GET	/api/me/placement/latest	GetLatestAdaptivePlacement	AuthenticatedUser||			-
+route	GET	/api/me/profile	GetMyProfile	AuthenticatedUser||			-
+route	GET	/api/me/progress	GetMyProgressOverview	AuthenticatedUser||			-
+route	GET	/api/me/reminders	GetMyReminderPreferences	authenticated||			-
+route	GET	/api/me/reviews/due	GetDueReviews	AuthenticatedUser||			-
+route	GET	/api/me/rewards/summary	GetMyRewardsSummary	AuthenticatedUser||			-
+route	GET	/api/me/security/external-logins		authenticated||			-
+route	GET	/api/me/security/mfa		authenticated||			-
+route	GET	/api/me/sessions	ListMyActiveSessions	AuthenticatedUser||			-
+route	GET	/api/me/study-plans/current	GetCurrentStudyPlan	AuthenticatedUser||			-
+route	GET	/api/me/subscription	GetMySubscription	authenticated||			-
+route	GET	/api/me/translations	GetMyTranslations	AuthenticatedUser||			-
+route	GET	/api/me/words	GetMyDictionary	AuthenticatedUser||			-
+route	GET	/api/media/{id:guid}	GetMediaAssetBinary	anonymous			-
+route	GET	/api/notifications/unsubscribe	OneClickUnsubscribeGet	anonymous			-
+route	GET	/api/practice/overview	GetPracticeOverview	AuthenticatedUser||			-
+route	GET	/api/public/demo/languages/{code}	GetPublicLanguageDemo	anonymous			-
+route	GET	/api/speech/voices	GetSpeechVoices	AuthenticatedUser||			-
+route	GET	/api/teams		authenticated||			-
+route	GET	/api/teams/{id:guid}/challenges		authenticated||			-
+route	GET	/api/teams/{id:guid}/progress		authenticated||			-
+route	GET	/health/live	HealthLive				-
+route	GET	/health/ready	HealthReady				-
+route	GET	/openapi/{documentName}.json					-
+route	PATCH	/api/admin/ai/agents/{agentKey}/toggle	ToggleAdminAiAgent	AdminOnly||		ToggleAgentRequest	-
+route	PATCH	/api/admin/ai/reports/{reportId:guid}	UpdateAdminAiSafetyReportStatus	AdminOnly||		UpdateAiSafetyReportStatusRequest	-
+route	PATCH	/api/admin/content/courses/category		ContentEdit||		AssignCourseCategoryRequest	-
+route	PATCH	/api/admin/content/reports/{reportId:guid}	UpdateAdminContentIssueReport	ContentEdit||		UpdateContentIssueStatusRequest	-
+route	PATCH	/api/admin/content/translations		ContentEdit||		UpsertTranslationRequest	-
+route	PATCH	/api/admin/courses/{id:guid}/status	ChangeAdminCourseStatus	ContentEdit||		ChangeCourseStatusRequest	-
+route	PATCH	/api/admin/media/{id:guid}	UpdateAdminMediaMetadata	ContentEdit||		UpdateMediaMetadataRequest	-
+route	PATCH	/api/admin/system/feature-flags/{key}		AdminOnly||		UpdateFeatureFlagRequest	-
+route	PATCH	/api/admin/system/settings/{key}		AdminOnly||		UpdateSystemSettingRequest	-
+route	PATCH	/api/admin/users/{id:guid}	UpdateAdminUser	AdminOnly||		UpdateAdminUserRequest	-
+route	PATCH	/api/me/lessons/{id:guid}/position	RecordMyLessonPosition	AuthenticatedUser||		RecordLessonPositionRequest	-
+route	PATCH	/api/me/profile	PatchMyProfile	AuthenticatedUser||		PatchUserProfileRequest	-
+route	PATCH	/api/me/words/{id:guid}	PatchUserWord	AuthenticatedUser||		PatchUserWordRequest	-
+route	POST	/api/admin/ai/agents/{agentKey}/rollback	RollbackAdminAiAgent	AdminOnly||		RollbackAgentRequest	-
+route	POST	/api/admin/ai/agents/{agentKey}/versions	CreateAdminAiAgentVersion	AdminOnly||		CreateAgentVersionRequest	-
+route	POST	/api/admin/ai/agents/{agentKey}/versions/{versionId:guid}/evaluate	EvaluateAdminAiAgentVersion	AdminOnly||		EvaluateAgentVersionRequest	-
+route	POST	/api/admin/ai/agents/{agentKey}/versions/{versionId:guid}/publish	PublishAdminAiAgentVersion	AdminOnly||			-
+route	POST	/api/admin/ai/knowledge/reindex		AdminOnly||			-
+route	POST	/api/admin/ai/playground/run	RunAdminAiPlayground	AdminOnly||		PlaygroundRunRequest	-
+route	POST	/api/admin/ai/translations/providers/{name}/test		AdminOnly||			-
+route	POST	/api/admin/ai/translations/search		AdminOnly||		TranslationSearch	-
+route	POST	/api/admin/ai/translations/standard		AdminOnly||		StandardTranslation	-
+route	POST	/api/admin/ai/translations/{id:guid}/{action}		AdminOnly||		TranslationChange	-
+route	POST	/api/admin/billing/invoices/{id:guid}/refund	AdminRefundInvoice	AdminOnly||			-
+route	POST	/api/admin/cms/block-templates	CreateCustomBlockTemplate	ContentEdit||		SaveCustomBlockTemplateRequestDto	-
+route	POST	/api/admin/cms/studio/commit-course-blueprint	CommitAiCourseBlueprint	ContentEdit||		CommitCourseBlueprintRequestDto	-
+route	POST	/api/admin/cms/studio/extract-source	ExtractStudioSourceDocument	ContentEdit||			-
+route	POST	/api/admin/cms/studio/generate-course-blueprint	GenerateAiCourseBlueprint	ContentEdit||		GenerateCourseBlueprintRequestDto	-
+route	POST	/api/admin/cms/studio/generate-lesson-blocks	GenerateAiLessonBlocks	ContentEdit||		GenerateLessonBlocksRequestDto	-
+route	POST	/api/admin/content/categories		ContentEdit||		CreateCategoryRequest	-
+route	POST	/api/admin/content/import	ImportAdminCoursePackage	ContentEdit||		ImportCoursePackageRequest	-
+route	POST	/api/admin/content/tags		ContentEdit||		CreateTagRequest	-
+route	POST	/api/admin/content/tags/assign		ContentEdit||		AssignTagRequest	-
+route	POST	/api/admin/courses	CreateAdminCourse	ContentEdit||		CreateCourseRequest	-
+route	POST	/api/admin/courses/{courseId:guid}/modules	CreateAdminModule	ContentEdit||		CreateModuleRequest	-
+route	POST	/api/admin/exercises	CreateAdminExercise	ContentEdit||		CreateAdminExerciseRequest	-
+route	POST	/api/admin/gamification/rules	CreateAdminRewardRuleVersion	AdminOnly||		CreateRewardRuleVersionRequest	-
+route	POST	/api/admin/grammar	CreateAdminGrammarTopic	AdminOnly||		CreateGrammarTopicRequest	-
+route	POST	/api/admin/lessons/{id:guid}/approve	ApproveAdminLessonReview	ContentReview||		ReviewDecisionRequest	-
+route	POST	/api/admin/lessons/{id:guid}/move	MoveAdminLesson	ContentEdit||		MoveLessonRequest	-
+route	POST	/api/admin/lessons/{id:guid}/publish	PublishAdminLessonCms	ContentPublish||			-
+route	POST	/api/admin/lessons/{id:guid}/reject	RejectAdminLessonReview	ContentReview||		ReviewDecisionRequest	-
+route	POST	/api/admin/lessons/{id:guid}/revisions/{revisionId:guid}/restore	RestoreAdminLessonRevision	ContentEdit||			-
+route	POST	/api/admin/lessons/{id:guid}/submit-review	SubmitAdminLessonForReview	ContentEdit||			-
+route	POST	/api/admin/lexemes	CreateAdminLexeme	AdminOnly||		CreateAdminLexemeRequest	-
+route	POST	/api/admin/media	UploadAdminMediaAsset	ContentEdit||			-
+route	POST	/api/admin/modules/{moduleId:guid}/lessons	CreateAdminLesson	ContentEdit||		CreateLessonRequest	-
+route	POST	/api/admin/speech/prewarm-course/{courseId:guid}	PrewarmCourseSpeechAudio	AdminOnly||			-
+route	POST	/api/admin/system/jobs/{id:guid}/retry		AdminOnly||			-
+route	POST	/api/admin/users/{id:guid}/revoke-sessions	RevokeAdminUserSessions	SupportRead||			-
+route	POST	/api/admin/users/{id:guid}/roles	GrantScopedRole	AdminOnly||		GrantScopedRoleRequest	-
+route	POST	/api/ai/conversations	CreateAiConversation	AuthenticatedUser||		CreateAiConversationRequest	-
+route	POST	/api/ai/conversations/{id:guid}/messages	SendAiTutorMessage	AuthenticatedUser||		SendTutorMessageRequest	-
+route	POST	/api/ai/exercise-sets	GenerateAiExerciseSet	AuthenticatedUser||		GenerateExerciseSetRequest	-
+route	POST	/api/ai/exercise-sets/{id:guid}/start	StartAiExerciseSetSession	AuthenticatedUser||		StartExerciseSetRequest	-
+route	POST	/api/ai/exercise-sets/{id:guid}/submit-review	SubmitAiExerciseSetForReview	AuthenticatedUser||			-
+route	POST	/api/ai/placement-test/evaluate	EvaluateAiPlacementTest	AuthenticatedUser||		EvaluatePlacementRequest	-
+route	POST	/api/ai/reports	SubmitAiSafetyReport	AuthenticatedUser||		SubmitAiReportRequest	-
+route	POST	/api/ai/roleplays	StartAiRoleplaySession	AuthenticatedUser||		StartRoleplayRequest	-
+route	POST	/api/ai/roleplays/{id:guid}/finish	FinishAiRoleplaySession	AuthenticatedUser||			-
+route	POST	/api/ai/roleplays/{id:guid}/messages	SendAiRoleplayMessage	AuthenticatedUser||		SendRoleplayMessageRequest	-
+route	POST	/api/ai/speech-attempts	CreateAiSpeechAttempt	AuthenticatedUser||		CreateSpeechAttemptRequest	-
+route	POST	/api/ai/translations	CreateAiTranslation	AuthenticatedUser||		TranslateTextRequest	-
+route	POST	/api/ai/translations/batch	BatchTranslate	AuthenticatedUser||		TranslateTextRequest[]	-
+route	POST	/api/ai/workflows/explain-and-practice	RunExplainAndPracticeWorkflow	authenticated||		ExplainAndPracticeWorkflowRequest	-
+route	POST	/api/ai/writing-reviews	CreateAiWritingReview	AuthenticatedUser||		CreateWritingReviewRequest	-
+route	POST	/api/auth/forgot-password	ForgotPassword		public-auth	ForgotPasswordRequest	-
+route	POST	/api/auth/login	Login		public-auth	LoginRequest	-
+route	POST	/api/auth/logout	Logout				-
+route	POST	/api/auth/mfa/verify			public-auth	VerifyMfaLoginRequest	-
+route	POST	/api/auth/oidc/{provider}/callback		authenticated||		OidcCallbackRequest	-
+route	POST	/api/auth/oidc/{provider}/start					-
+route	POST	/api/auth/refresh	RefreshSession				-
+route	POST	/api/auth/register	RegisterUser		public-auth	RegisterUserRequest	-
+route	POST	/api/auth/resend-verification	ResendVerification		public-auth	ResendVerificationRequest	-
+route	POST	/api/auth/reset-password	ResetPassword		public-auth	ResetPasswordRequest	-
+route	POST	/api/auth/verify-email	VerifyEmail			VerifyEmailRequest	-
+route	POST	/api/billing/checkout	CreateBillingCheckoutSession	authenticated||		CreateCheckoutRequest	-
+route	POST	/api/billing/portal	CreateBillingPortalSession	authenticated||			-
+route	POST	/api/billing/webhooks/{provider}	HandleBillingWebhook	anonymous			-
+route	POST	/api/exercise-sessions	StartExerciseSession	AuthenticatedUser||		StartExerciseSessionRequest	-
+route	POST	/api/exercise-sessions/{id:guid}/answers	SubmitExerciseSessionAnswer	AuthenticatedUser||		SubmitSessionAnswerRequest	-
+route	POST	/api/exercise-sessions/{id:guid}/complete	CompleteExerciseSession	AuthenticatedUser||			-
+route	POST	/api/exercise-sessions/{id:guid}/retry-errors	RetryExerciseSessionErrors	AuthenticatedUser||			-
+route	POST	/api/exercise-sessions/{id:guid}/skip	SkipExerciseSessionItem	AuthenticatedUser||		SkipSessionItemRequest	-
+route	POST	/api/exercises/{id:guid}/check	CheckSingleExercise	AuthenticatedUser||		CheckExerciseRequest	-
+route	POST	/api/grammar/{slug}/practice	StartGrammarTopicPractice	AuthenticatedUser||			-
+route	POST	/api/lessons/{lessonId:guid}/reports	ReportStudentLessonIssue	authenticated||		ReportContentIssueRequest	-
+route	POST	/api/lexemes/lookup	LookupLexeme	AuthenticatedUser||		LookupRequest	-
+route	POST	/api/me/data-requests	CreateMyDataRequest	AuthenticatedUser||		CreateDataRequestInput	-
+route	POST	/api/me/enrollments	EnrollInCourse	AuthenticatedUser||		EnrollCourseRequest	-
+route	POST	/api/me/lessons/{id:guid}/complete	CompleteMyLesson	AuthenticatedUser||		CompleteLessonRequest	-
+route	POST	/api/me/mistakes/session	StartMistakesMicroSession	AuthenticatedUser||		StartMistakesSessionRequest	-
+route	POST	/api/me/offline/sync		authenticated||		OfflineSyncBatchRequest	-
+route	POST	/api/me/placement	StartAdaptivePlacement	AuthenticatedUser||		StartPlacementAttemptRequest	-
+route	POST	/api/me/placement/{id:guid}/answers	SubmitAdaptivePlacementAnswer	AuthenticatedUser||		SubmitPlacementAnswerRequest	-
+route	POST	/api/me/placement/{id:guid}/finish	FinishAdaptivePlacement	AuthenticatedUser||		FinishPlacementAttemptRequest	-
+route	POST	/api/me/push-subscriptions	RegisterPushSubscription	authenticated||		RegisterPushSubscriptionRequest	-
+route	POST	/api/me/reminders/test	SendTestStudyReminder	authenticated||			-
+route	POST	/api/me/reviews/complete-session	CompleteSrsReviewSession	AuthenticatedUser||		CompleteSrsSessionRequest	-
+route	POST	/api/me/reviews/{id:guid}/rate	RateReviewCard	AuthenticatedUser||		RateReviewCardRequest	-
+route	POST	/api/me/security/mfa/confirm		authenticated||		ConfirmMfaEnrollRequest	-
+route	POST	/api/me/security/mfa/disable		authenticated||		DisableMfaRequest	-
+route	POST	/api/me/security/mfa/enroll		authenticated||		BeginMfaEnrollRequest	-
+route	POST	/api/me/sessions/revoke-all	RevokeAllMySessions	AuthenticatedUser||		RevokeAllSessionsRequest	-
+route	POST	/api/me/study-plans/generate	GenerateStudyPlan	AuthenticatedUser||		GenerateStudyPlanRequest	-
+route	POST	/api/me/study-plans/items/{itemId:guid}/toggle	ToggleStudyPlanItem	AuthenticatedUser||			-
+route	POST	/api/me/study-plans/{id:guid}/accept	AcceptStudyPlan	AuthenticatedUser||			-
+route	POST	/api/me/subscription/cancel	CancelMySubscription	authenticated||			-
+route	POST	/api/me/subscription/resume	ResumeMySubscription	authenticated||			-
+route	POST	/api/me/words	SaveUserWord	AuthenticatedUser||		SaveUserWordRequest	-
+route	POST	/api/me/words/import-starter	ImportStarterWords	AuthenticatedUser||			-
+route	POST	/api/notifications/unsubscribe	OneClickUnsubscribePost	anonymous			-
+route	POST	/api/public/demo/translate	PublicDemoTranslate	anonymous	public-demo	PublicDemoTranslateRequest	-
+route	POST	/api/speech/synthesize	SynthesizeSpeech	AuthenticatedUser||		SynthesizeSpeechRequest	-
+route	POST	/api/team-invites/accept		authenticated||		AcceptTeamInviteRequest	-
+route	POST	/api/teams		authenticated||		CreateTeamRequest	-
+route	POST	/api/teams/{id:guid}/assignments		authenticated||		AssignTeamCourseRequest	-
+route	POST	/api/teams/{id:guid}/challenges		authenticated||		CreateGroupChallengeRequest	-
+route	POST	/api/teams/{id:guid}/invites		authenticated||		CreateTeamInviteRequest	-
+route	PUT	/api/admin/ai/agents/{agentKey}/versions/{versionId:guid}	UpdateAdminAiAgentDraftVersion	AdminOnly||		CreateAgentVersionRequest	-
+route	PUT	/api/admin/ai/translations/providers/{name}		AdminOnly||		TranslationProviderConfiguration	-
+route	PUT	/api/admin/courses/{courseId:guid}/modules/reorder	ReorderAdminModules	ContentEdit||		ReorderModulesRequest	-
+route	PUT	/api/admin/courses/{id:guid}	UpdateAdminCourse	ContentEdit||		UpdateCourseRequest	-
+route	PUT	/api/admin/exercises/{id:guid}	UpdateAdminExercise	ContentEdit||		UpdateAdminExerciseRequest	-
+route	PUT	/api/admin/grammar/{id:guid}	UpdateAdminGrammarTopic	AdminOnly||		UpdateGrammarTopicRequest	-
+route	PUT	/api/admin/lessons/{id:guid}	UpdateAdminLesson	ContentEdit||		UpdateLessonRequest	-
+route	PUT	/api/admin/lessons/{id:guid}/blocks	SaveAdminLessonBlocks	ContentEdit||		SaveLessonBlocksRequest	-
+route	PUT	/api/admin/lessons/{id:guid}/exercises	ReplaceLessonExercises	ContentEdit||		ReplaceLessonExercisesRequest	-
+route	PUT	/api/admin/lessons/{id:guid}/lexemes	ReplaceAdminLessonLexemes	AdminOnly||		ReplaceLessonLexemesRequest	-
+route	PUT	/api/admin/modules/{id:guid}	UpdateAdminModule	ContentEdit||		UpdateModuleRequest	-
+route	PUT	/api/admin/modules/{moduleId:guid}/lessons/reorder	ReorderAdminModuleLessons	ContentEdit||		ReorderLessonsRequest	-
+route	PUT	/api/lessons/{id:guid}/progress	SaveMyLessonProgress	AuthenticatedUser||		SaveLessonProgressRequest	-
+route	PUT	/api/me/leaderboard-preference		authenticated||		UpdateLeaderboardPreferenceRequest	-
+route	PUT	/api/me/locale	UpdateMyUiLocale	AuthenticatedUser||		UpdateUiLocaleRequest	-
+route	PUT	/api/me/reminders	UpdateMyReminderPreferences	authenticated||		UpdateReminderPreferenceRequest	-
+route	QUERY	/api/admin/courses	QueryAdminCourses	ContentEdit||		AdminCoursesQuery	-
+route	QUERY	/api/admin/users	QueryAdminUsers	AdminOnly||		AdminUsersQuery	-
+route	QUERY	/api/courses	QueryPublicCourses	anonymous		CatalogCoursesQuery	-
+openapi	DELETE	/api/admin/cms/block-templates/{templateId}	DeleteCustomBlockTemplate	-	-	-	200|F01C42B319C3B700E732B624C168A795F3422655969878056C7DD063DCEE44A8
+openapi	DELETE	/api/admin/content/categories/{id}		-	-	-	200|7D8998A457B62A04C8DB01FEDA4462111E6634D8246146EBBB8D243EF277CDDC
+openapi	DELETE	/api/admin/content/tags/assign		-	-	-	200|CA836FE0F292B15CEBC26B29ECD8E8E06BC75E269931CBF6F04F1619C7AE37D2
+openapi	DELETE	/api/admin/content/tags/{id}		-	-	-	200|7D8998A457B62A04C8DB01FEDA4462111E6634D8246146EBBB8D243EF277CDDC
+openapi	DELETE	/api/admin/grammar/{id}	DeleteAdminGrammarTopic	-	-	-	204,404|31ED267B9003C5C4CB03B481E3183C9205A988E3BE889D29D9B23BB8600BF21E
+openapi	DELETE	/api/admin/lessons/{id}	DeleteAdminLesson	-	-	-	204,404|21389595BBFBC0C3793D4ECB259C755EDB63047225521FD107BD97E03079C187
+openapi	DELETE	/api/admin/media/{id}	DeleteAdminMediaAsset	-	-	-	200|1FFA65B4E422D63A166D80C0172B6E211996F2668A58E0282DD0028DDA877815
+openapi	DELETE	/api/admin/modules/{id}	DeleteAdminModule	-	-	-	204,404|7E6C180178D0CA4B851CCBADF121071DC7C6F4DFF6A04A03A728D8B2AC1006F0
+openapi	DELETE	/api/admin/users/{id}/roles/{assignmentId}	RevokeScopedRole	-	-	-	204,404,409|0C96E1326F547FDD24BE9B16032F7F09037A16EFE97DE69DD69F3221FEA3A3D7
+openapi	DELETE	/api/ai/conversations/{id}	DeleteAiConversation	-	-	-	204,403,404|7EA1EB932E2F8F74C67FF2ACE92C1A7DA6EEC0190A87DEC3C08D6C5ECCE23195
+openapi	DELETE	/api/ai/speech-attempts/{id}/audio	DeleteAiSpeechAttemptAudio	-	-	-	200,403,404|67BF7B31FFC886BD3299D83209809B8671B43BE3BAC9BD74C28AFCBD4D3BDF36
+openapi	DELETE	/api/me/push-subscriptions	DeletePushSubscription	-	-	-	200|11853B90FF54E835231C29F3E3B4B56EDF81AB3DB15CE33D4EBF3969EBDC9F6B
+openapi	DELETE	/api/me/security/external-logins/{id}		-	-	-	200|EB09BC652226D9D7D0ECDE335DB9E3889FCA636AB21365360964C8DC41DE32EC
+openapi	DELETE	/api/me/sessions/{id}	RevokeMySession	-	-	-	204,404|5044814F03DBDA526E9D55FF2889A294EC87A8C9973EF7CD534AC8C35162F6A5
+openapi	DELETE	/api/me/translations/{id}	DeleteMyTranslation	-	-	-	204,404|B59AAB17F818635A49440280A9D3955E965F31FE955DD91F868E73733E70CA69
+openapi	DELETE	/api/me/words/{id}	DeleteUserWord	-	-	-	204,403,404|C72F0BEC7F15E997674FE0D02D10595CC442373E62C45298CDE1E6885021C01B
+openapi	DELETE	/api/public/demo/translate		-	-	-	200|2946060911836CD132744A83FFA78018C12A8EBD161E88FA922A7ACCD2769B7B
+openapi	DELETE	/api/teams/{id}/members/{userId}		-	-	-	403|583FCE04482A0DF0D562508B6C3F824AB3B5EEA6F6D563A17D50C7DB6A0D1B61
+openapi	GET	/api/admin/ai/agents	GetAdminAiAgents	-	-	-	200|C824FA9B1EF9A5EC2F4F89CC3F9FEC82CF79BEF88DD3F5D564AD44B5CB97FE23
+openapi	GET	/api/admin/ai/agents/{agentKey}	GetAdminAiAgentDetail	-	-	-	200|F23D2F0ABB3D468130DE275E466716D87D6785DD53710C62D691356D97943AF9
+openapi	GET	/api/admin/ai/knowledge/stats		-	-	-	200|3F9421590840358DC90A026D87BD80465A835299D9145EECB9CD3B8B7A786ED0
+openapi	GET	/api/admin/ai/logs	GetAdminAiExecutionLogs	-	-	-	200|A5E9DF36241004C5975A180ABA78FF529B6EAEFDFD1C9ADCBD4D0FEFFE114ED3
+openapi	GET	/api/admin/ai/reports	GetAdminAiSafetyReports	-	-	-	200|1C462DAA4454CB282A58749D35A7FA837618C1F186CADC755FF011F6B386D81F
+openapi	GET	/api/admin/ai/translations/providers		-	-	-	200|2F3517A214F2C427ABDD01CA0EFE294360B43EE8BB7358F4A53D12329CA94644
+openapi	GET	/api/admin/ai/translations/usage		-	-	-	200|68E75D60916BEBBBFACAA0F6C75FF101893A4637BD50B0008F8136AD22FB8387
+openapi	GET	/api/admin/ai/translations/{id}/history		-	-	-	200|428FA8E5B6A45C469EFE45C30B41218A0341BD8DC7DDA32B15FA7E3ACA8E37EF
+openapi	GET	/api/admin/ai/usage/summary	GetAdminAiUsageSummary	-	-	-	200|249BA56D8AED9F7B801D634803B33D28E317871C5D3C05744A1C674FC43DE8BD
+openapi	GET	/api/admin/analytics/overview	GetAdminAnalyticsOverview	-	-	-	200|0EDEB264FE12F11DD5C70E792A0DF1080C99F0B5E5CDF4D3172EA58BC460BAA7
+openapi	GET	/api/admin/audit-logs	GetAdminAuditLogs	-	-	-	200|FC18A005EE960CAABA99AB25EE95DEED7B5DDA7F9D757E0BDE07862AE5EED5DA
+openapi	GET	/api/admin/billing/overview	GetAdminBillingOverview	-	-	-	200|287E629C63E1140E30379CC2AC7F8ECF32020CA4361A244E175F66D6891E0EEF
+openapi	GET	/api/admin/cms/block-templates	ListCustomBlockTemplates	-	-	-	200|CA3F55934C91A5F48E947665D6F9672EF42DE7E8F9A27B431E30F653B6EB9B87
+openapi	GET	/api/admin/content/categories		-	-	-	200|943BA295BA8D85369CD5DA0B1FC1D642F770AE2E6299C5688342769761BF503F
+openapi	GET	/api/admin/content/courses/{courseId}/export	ExportAdminCoursePackage	-	-	-	200|515780B1DD5CD8526EF5A0B9854FB79D1461EB8E207E6899D785FEE185F0DB94
+openapi	GET	/api/admin/content/health	GetAdminContentHealth	-	-	-	200|B415468D5C743F4E486EB0E67F6D072768D93ED1F0611E1BBAD19015EA15C9CA
+openapi	GET	/api/admin/content/import-jobs	GetAdminContentImportJobs	-	-	-	200|386D1F855E7AB0444E62D2D57CBF251E09FDE5F8D24F17804472A95F65C37738
+openapi	GET	/api/admin/content/reports	GetAdminContentIssueReports	-	-	-	200|D63C69F04C11C8B66EC5FC9E01A81C0587575183E581D646321419D7451C4107
+openapi	GET	/api/admin/content/tags		-	-	-	200|943BA295BA8D85369CD5DA0B1FC1D642F770AE2E6299C5688342769761BF503F
+openapi	GET	/api/admin/content/taxonomy-courses		-	-	-	200|836D7388B69665259A702B59715238F31E83EC72C4CAAA37C9588ED277893BA2
+openapi	GET	/api/admin/content/translations		-	-	-	200|472A975C50EB724CB1BC76CB03772B02BD0CED56080FAA8983CF13D1060345B5
+openapi	GET	/api/admin/courses	GetAdminCourses	-	-	-	200|9FFD7092A6337E4B1D374E588E792B5819836D42D4D4A11F2C41442ED4BC933C
+openapi	GET	/api/admin/courses/{id}	GetAdminCourseById	-	-	-	200,404|C1B4230C044C1603D0ED5B077460F5BEEF29ED3E6F347418F71A24C8F566C46E
+openapi	GET	/api/admin/exercises	SearchAdminExercises	-	-	-	200|EB853B1187AAA120370343D908B539FE70AE02FDC1DB7CCA5200A6D8AEFE0879
+openapi	GET	/api/admin/exercises/{id}	GetAdminExerciseById	-	-	-	200,404|BD3857EA620AF3E11E66757B683E29B577A817E7EE91694E5C3B4D43CA9C4A50
+openapi	GET	/api/admin/gamification/rules	GetAdminRewardRuleVersions	-	-	-	200|7EF3677266A4860DBA13B4DB664B94D5D771448FC071CD563AB577E3586E6467
+openapi	GET	/api/admin/lessons/{id}	GetAdminLessonDetail	-	-	-	200|5F95DF67A7E5684524AC25C70067777BE9F89543283D0507DDAA6200828320AC
+openapi	GET	/api/admin/lessons/{id}/lexemes	GetAdminLessonLexemes	-	-	-	200|C1403B80A965C80449C8241743894CEE69288E6CE3AAD6928EAD2A022880027A
+openapi	GET	/api/admin/lessons/{id}/preview	PreviewAdminLesson	-	-	-	200,404|0FDE45D224D5D108F9E47E51EF83D2A28DAD16514BF61796C2EB0BB45BCB00BF
+openapi	GET	/api/admin/lessons/{id}/revisions	GetAdminLessonRevisions	-	-	-	200|D79D9443B95FE908A1712FB5730DC0071C90A47C490BA8B318EDB078B6C439F9
+openapi	GET	/api/admin/lexemes	SearchAdminLexemes	-	-	-	200|A28B64417B5762E4DA800CD4E1BE984D2D1CFD7EA07BC90D584C3D8987461397
+openapi	GET	/api/admin/media	GetAdminMediaAssets	-	-	-	200|1424F1FB03A168DAA4582CC3B1D747B3061DBB8583D05CF239F06D5F39DE51FE
+openapi	GET	/api/admin/roles	GetAdminRolesOverview	-	-	-	200|7CEDA8E42391D4C4DEABBBFDBE6A8D2033CBF7DF60E1F7E0878F02D342C0F93C
+openapi	GET	/api/admin/system/audit		-	-	-	200|B3E854C43D132106AACFFB8E179AD390E703A870032171CFEC9CEE7F922100A3
+openapi	GET	/api/admin/system/feature-flags		-	-	-	200|A6534AE974081698F6314A06B3FA29EA9C184C0271634B4CC59838874B588F2B
+openapi	GET	/api/admin/system/health		-	-	-	200|8A470D881682072B08ECE176E57E39679EDCA438ED06B9441F4E25E1C4DA9D9D
+openapi	GET	/api/admin/system/jobs		-	-	-	200|EFCA75D85F4911BD4EF6F523A2CACF923AEAE669ABF4834A43F3D7D7044875A4
+openapi	GET	/api/admin/system/settings		-	-	-	200|A6534AE974081698F6314A06B3FA29EA9C184C0271634B4CC59838874B588F2B
+openapi	GET	/api/admin/system/storage		-	-	-	200|0E7BFE345BC4E28A178DCF6217D5CCB50205B80778F11002005B51F043F90CE7
+openapi	GET	/api/admin/users	GetAdminUsers	-	-	-	200|9AB831B854113EDFD31AA821A11EB8885464DCAED2E902884A08840DB6C0A458
+openapi	GET	/api/admin/users/{id}	GetAdminUserDetail	-	-	-	200,404|83F2915F67BE648C9DF3C79A3DB6FB79F088B6A770C144EBE7762C7C46658243
+openapi	GET	/api/ai/conversations	ListAiConversations	-	-	-	200,403|3C4908840914759FA24B30FA4631CC9801C05570BEAC28E3ED36E26DE382D937
+openapi	GET	/api/ai/conversations/{id}/messages	GetAiConversationMessages	-	-	-	200,403,404|810504C39AE4B69C4A2140FD09B1B7688721AF0450D8592E259BADD94B275844
+openapi	GET	/api/ai/exercise-sets	ListAiExerciseSets	-	-	-	200,403|496D529BCEC51EC4FDDE970A40DA94E03A4F3106D830DFA60CD8B3F45A6B9E0D
+openapi	GET	/api/ai/exercise-sets/{id}	GetAiExerciseSet	-	-	-	200,403,404|DE9E4B12A1B604A385C6DBB0B9DC619D0DFB6B8F770BEF6044A4B048ADE5258E
+openapi	GET	/api/ai/knowledge/search	SearchAiKnowledge	-	-	-	200|EADB433CDBED055FDB6EF820BDF11E164C51E5800BA4901480F56B9E7E9D7E26
+openapi	GET	/api/ai/placement-test	GetAiPlacementTest	-	-	-	200|4F37768F821B80944B0DB1607234196CC45603EF7BD28A4954B6528F7E3AB31A
+openapi	GET	/api/ai/quota	GetAiQuota	-	-	-	200|F7EA475080649BB3468DD297FF5593F2A78FF85583B920B7BB026845A2A2D7D8
+openapi	GET	/api/ai/roleplays	ListAiRoleplaySessions	-	-	-	200,403|4889F83AFD4C371C3ED2D263F6DADED64B64C4714A9AF87EEFC2BEB0436B9E75
+openapi	GET	/api/ai/roleplays/scenarios	ListAiRoleplayScenarios	-	-	-	200,403|758D434A281982CD5CD00C1C157337B1F60A10EF69DD6D605A79791CE9C82491
+openapi	GET	/api/ai/roleplays/{id}	GetAiRoleplaySession	-	-	-	200,403,404|3E50B5E43677530B4821B259D7F2EEE86C6A9A5C29C72508B4E4242F5022F162
+openapi	GET	/api/ai/speech-attempts	ListAiSpeechAttempts	-	-	-	200,403|D6ECC158CFF6F363DD331CA5C4829B7B33D332C2DF712EE735FCD296C4A92C3D
+openapi	GET	/api/ai/speech-attempts/prompts	ListAiSpeakingPrompts	-	-	-	200,403|CE579E744B9D2F0A2D1F93430138CD758DB7351265478C9062D24FD56579E15C
+openapi	GET	/api/ai/speech-attempts/{id}	GetAiSpeechAttempt	-	-	-	200,403,404|15E35E5F46F084D3756E06F978ED899BFF9E17EC45E66F9ED193BDB3CCDB00A4
+openapi	GET	/api/ai/speech-attempts/{id}/audio	GetAiSpeechAttemptAudio	-	-	-	200,403,404|50AB3620DB38C8289537EEF10D9E59E148812FB42BBCE9B46F7E9AE3A59F3F05
+openapi	GET	/api/ai/writing-reviews	ListAiWritingReviews	-	-	-	200,403|12A01AF0AA58B0C5D4C790A469CC1D65F3BF8C5CF14CDD8D4DE96985F314DE9C
+openapi	GET	/api/ai/writing-reviews/{id}	GetAiWritingReview	-	-	-	200,403,404|B85FC62251B71F456A2D5CF4CCE65FAA81DDA1CA9E9779176023E93DFC850154
+openapi	GET	/api/audio/lexemes/{id}	GetLexemeAudio	-	-	-	200,404,503|C45E50EC171E76816DCA59906F75E348658FBDA0743750D20C8E7091D927148F
+openapi	GET	/api/auth/oidc/google/authorize		-	-	-	200|83871E5A265969BE6F24C20A4270A5102995B3A1FCF972D55A0919C86EFA571B
+openapi	GET	/api/auth/oidc/google/callback		-	-	-	200|A3F36E086C8BBB7A5A977748568B88064C3FFE3956B6D8AB6043DB88E455D37E
+openapi	GET	/api/auth/oidc/providers		-	-	-	200|20F47069E2A60F98DFC3CBE2D8CE831D37427B45F2FA9CCC7E648985D2407DAE
+openapi	GET	/api/billing/plans	GetBillingPlans	-	-	-	200|390DF52BBDE64448EDF99384AE3B3F7D47639AC9A70C2CB48E62A297BF6895F5
+openapi	GET	/api/billing/status	GetBillingStatus	-	-	-	200|A1ACCD68F68161D707FF0744F4114C3ABC9FB15CF402D275C3D87675109397D1
+openapi	GET	/api/courses	GetPublicCourses	-	-	-	200|7A2DD8D8BCAE4F8BEC0E713B25ACA326D591928D691027D6A2942DFE10034DC1
+openapi	GET	/api/courses/taxonomy	GetPublicTaxonomyCatalog	-	-	-	200|D4696AA951198AD3EE4E1D0EAA91060D1594A755FB5D6DE09C37A1C5454E00B5
+openapi	GET	/api/courses/{slug}	GetPublicCourseBySlug	-	-	-	200,404|90EC97905F7012E6B3D71222AE24BAE164C0020C569DCE6412C15B08327D4C5B
+openapi	GET	/api/courses/{slug}/progress	GetMyCourseProgress	-	-	-	200,401,404|976A479936341F8C805AD943B7603E1A3D414F8AA161D014AE21D84516BA7E5A
+openapi	GET	/api/exercise-sessions/{id}	GetExerciseSession	-	-	-	200,401,403,404|04D353DAEDC836A9A93C9B26C6C1E40489806DEB1C4554EAF9602C58A6BB990A
+openapi	GET	/api/exercise-sessions/{id}/items/{itemId}/audio	GetDictationItemAudio	-	-	-	200,404,503|3972999616868088B2DC46347DB5D1A3B6F9841487DF792BA5D1967834DA60F3
+openapi	GET	/api/exercise-sessions/{id}/items/{itemId}/transcript	GetDictationItemTranscript	-	-	-	200,401,403,404|77B12A6D0D89C70095BCCA113DA40AE399619B134D128F67595CD086C388446F
+openapi	GET	/api/grammar	ListGrammarTopics	-	-	-	200|00D7A11F9FADE3668EC6CFCFE16C4C9F14B94FFD0A7382511E77520D62969633
+openapi	GET	/api/grammar/{slug}	GetGrammarTopic	-	-	-	200,404|CD725BDCE27299E7BB20F24D0861766AEE09EEAE4D2BD63A1C5F260710996583
+openapi	GET	/api/languages	GetActiveLanguages	-	-	-	200|9A4EBE988027917C5F192C03E3D3B153FCCB7CC9CC925EFBE9090D74C6342394
+openapi	GET	/api/leaderboards		-	-	-	200|406599620DD2569D5A807D1FDA83FF37BFACCAAA5473AE2517EEC61C87454758
+openapi	GET	/api/lessons/{id}	GetPublishedLessonById	-	-	-	200,401,404|E1C5BE657446D3D44B56F3BB3AF79AC347014453787AF39697CCD44B1FA591EB
+openapi	GET	/api/lessons/{id}/vocabulary	GetLessonVocabulary	-	-	-	200,404|2EFF6D2FB5523E9D1B0A6CC6DB337162A8C54861989DF086705134A976F747A3
+openapi	GET	/api/lexemes	GetCuratedLexemes	-	-	-	200|2783355B94BF3ECD2010F849B2FEC4444A8C1DDFCEF514E0E7EF29762B0A8D7E
+openapi	GET	/api/me	GetCurrentUser	-	-	-	200,401|878D3EBE6667B89465549B303C24F18C935B6AEFE32AB8786F4167CEFF419FBD
+openapi	GET	/api/me/achievements	GetMyAchievements	-	-	-	200|0C93053FE75A920E18DD134D812EC18086332A2A2F0075FF8A260584FE0111B3
+openapi	GET	/api/me/challenges/today	GetMyTodayChallenges	-	-	-	200|BEE67AB11E0DCF1C29BA77CD545D8A243E4563E521DB8257D24EAC347D63C67B
+openapi	GET	/api/me/courses/{id}/path	GetMyCoursePath	-	-	-	200,404|B630692159459F37740CDED7E7037084A66FAC2C580E15ECDD5BF59719C5F1AC
+openapi	GET	/api/me/dashboard	GetMyDashboard	-	-	-	200,401|5ABE3198CC881B67B81C264222C194AD77555208C820BDCEB83667047E0DA3DC
+openapi	GET	/api/me/data-requests	ListMyDataRequests	-	-	-	200|302E39FA0977B954F8C3AE15879D9D1B2A673021D46F8FAD65178C0EC2534B5E
+openapi	GET	/api/me/data-requests/{id}	GetMyDataRequest	-	-	-	200,404|F472CFE51556188A256489992A91493FC7383C186498DEB7D05FF3CB2CF22368
+openapi	GET	/api/me/data-requests/{id}/download	DownloadMyDataExport	-	-	-	200,404,410|B2986F09C627A066740D3F062816BCDECAF10EA50FFCE1B36953D435036990EE
+openapi	GET	/api/me/entitlements	GetMyEntitlements	-	-	-	200,401|E27BE4AECA9CE1C6141B999CA06EC1530AA8CCDEFE1F67B954B435EC810E1D2D
+openapi	GET	/api/me/invoices	GetMyInvoices	-	-	-	200|ED025F4EC91F47DADBFB7F550508B365DCA492CFDB9CF4A1DDF1C7D4A1415EA4
+openapi	GET	/api/me/invoices/{id}/pdf	DownloadMyInvoicePdf	-	-	-	200|50BB58007F008A40DAA570FCB0C6F8E294725EC2BDEAEAA1E1DE064CED1ADCB4
+openapi	GET	/api/me/leaderboard-preference		-	-	-	200|1766846CD760F1389B8728569E5178E1317FFA8142D829139ABCCF8146261578
+openapi	GET	/api/me/learning-path	GetMyLearningPath	-	-	-	200|061527D467B3A49B524FE760BEF8BA7F979E2D41023561D45852CFC0B90EC0AF
+openapi	GET	/api/me/mistakes	GetMyMistakes	-	-	-	200,403|6AC94CB78FFDA56B95A4D4E557AD934C4EC8881F7E71C1F14045ADB90B913740
+openapi	GET	/api/me/offline/courses/{courseId}/manifest		-	-	-	200,403|CC53CDAED9D2B21CE083720832249FABCEA86036BD13F26DD3A3750BC21D3902
+openapi	GET	/api/me/placement/latest	GetLatestAdaptivePlacement	-	-	-	200,204|C2A59E34F82F527FDCD993DA4279D632F9BC01CEAE83B16C91E2F324351C97CD
+openapi	GET	/api/me/profile	GetMyProfile	-	-	-	200|46316F5208EC01B5DD739D56D7837FE5687D490ECACD4AC28EF936655FA29A48
+openapi	GET	/api/me/progress	GetMyProgressOverview	-	-	-	200,401|4397664A5F0F5A3A7D7CB348716C97DBC39CC980411A513DDD68CF0EB71A6270
+openapi	GET	/api/me/reminders	GetMyReminderPreferences	-	-	-	200|E39D1DC2DD6F2F4CC666B665D7C695FCE3FA21AC521168011D5ABE6849FC5C5A
+openapi	GET	/api/me/reviews/due	GetDueReviews	-	-	-	200,403|4A361BB5E184A5E805159707B08E12C255882A4B05334C7D525F6A48F253879F
+openapi	GET	/api/me/rewards/summary	GetMyRewardsSummary	-	-	-	200,401|8514599C23F051ED903479C96E21ECF8284857B5A60E72DB9208C876691903D1
+openapi	GET	/api/me/security/external-logins		-	-	-	200|20F47069E2A60F98DFC3CBE2D8CE831D37427B45F2FA9CCC7E648985D2407DAE
+openapi	GET	/api/me/security/mfa		-	-	-	200|20F47069E2A60F98DFC3CBE2D8CE831D37427B45F2FA9CCC7E648985D2407DAE
+openapi	GET	/api/me/sessions	ListMyActiveSessions	-	-	-	200|FA7E8FD86B18AD8E0F947E177B73A4F413B7DD621036558EFB54B46F5440F0CF
+openapi	GET	/api/me/study-plans/current	GetCurrentStudyPlan	-	-	-	200,403|86AADFEABA285EC273035567DCF3A8C3658C368A6F2AE4BFB6CE0C3B24024FA5
+openapi	GET	/api/me/subscription	GetMySubscription	-	-	-	200|F34541C4884DF77721AC61482907019EEC13BC48034A890EDA7BC7EB58CD1126
+openapi	GET	/api/me/translations	GetMyTranslations	-	-	-	200|2C9732761CEF1B3BDFB244EEB84E93C5B63CB78365F76E58DC69FD013F2FC93E
+openapi	GET	/api/me/words	GetMyDictionary	-	-	-	200|3F81AD137378FC0EBF7E7F2B399CAEDA760FDD03E62EA293D54545DC5BE94E79
+openapi	GET	/api/media/{id}	GetMediaAssetBinary	-	-	-	200|E2D9D4B14701D3C6B70060A1294874F38E1A180D1CF2ABDAB856153CB106CFBC
+openapi	GET	/api/notifications/unsubscribe	OneClickUnsubscribeGet	-	-	-	200|68158F6BD3C6E29E1B5FD2BFB05329055AF06CEB8DD443D00A44D97ADA6B392A
+openapi	GET	/api/practice/overview	GetPracticeOverview	-	-	-	200,401|14296082F413E527077FD18A44170D6B105D8180456CA8A44B1EF03001BD646A
+openapi	GET	/api/public/demo/languages/{code}	GetPublicLanguageDemo	-	-	-	200|0984AC7318B1DAF1D1DE0707377C0E99FF6634026EE5232E1DE68A5377AA58B5
+openapi	GET	/api/speech/voices	GetSpeechVoices	-	-	-	200|1B17D3A8933E0E5A5457D435DA2C3B865C38980A477977548AB51BEDF3901D3F
+openapi	GET	/api/teams		-	-	-	200|744D2A685DCC607E9CE8DC8BF47F903924A4923926502B9E2785C746E0E9559D
+openapi	GET	/api/teams/{id}/challenges		-	-	-	200|89C2A4C32619A95D31B8C7C1805FCF33E7B88F5CFDB8C9EB9BE7A041DE4E2854
+openapi	GET	/api/teams/{id}/progress		-	-	-	200|6421AD20F50EBC2936BCD48EFBB81489965FE3AB231610599EA275630734E37A
+openapi	GET	/health/live	HealthLive	-	-	-	200|F6C273312F079248E96516952796B76B150E981A6E5182D5562DA4D8C5C4B167
+openapi	GET	/health/ready	HealthReady	-	-	-	200|69614315F0B24F62209E73E76636A5E502A7EC032D5E2BD61B99FE68DD878D59
+openapi	PATCH	/api/admin/ai/agents/{agentKey}/toggle	ToggleAdminAiAgent	-	-	FD39509E9E5C7DD5677E4BFD37A9988DA266C2F87612D830B82FB00F495A4E1A	200|D2F72BE9BC6C78441739686CF9D2457E1F7C9D9C3434FF19E64D5823E0C47CE9
+openapi	PATCH	/api/admin/ai/reports/{reportId}	UpdateAdminAiSafetyReportStatus	-	-	9944C80F07AD6752FED0CCFBBDCFAF09406AE002FF07169BA0E0637C74BD842D	200|3873E467830F93531D808BAB9BE4DA00B9979FC9E43ABCA38720DC7DFEB43C1D
+openapi	PATCH	/api/admin/content/courses/category		-	-	460E641861064CFA56FFBAC3F1072EDC9B050FC56077ED7F379BF859EADD612B	200|77A58E535EDE0708D5AA32204B05C756DC0319D4E3FAC82B750304E8BB2F0168
+openapi	PATCH	/api/admin/content/reports/{reportId}	UpdateAdminContentIssueReport	-	-	19F0B5F552F85614AC9AC670E5D57BC8A81606734FD9AA59579BA67BDC60C1A3	200|7889321AECC4F3C3A506A79E9F0F8719799E1A4FE550C42EE7E297283481E00A
+openapi	PATCH	/api/admin/content/translations		-	-	F360AEC50D57896430FC74B87CD6221EE25A6C4AAF6B80F04CA6C3BA20C430E9	200|19A250BA494C2FF55BEA6F36645B4C120DDE966805E0AB8F666BD960F26D55DB
+openapi	PATCH	/api/admin/courses/{id}/status	ChangeAdminCourseStatus	-	-	1B9596B9CA38904C7C8F3C112FB2B88796900BBC8AF3ECCB6DB41D85028B8F91	200,409|BB8DDF8929681CA095DDC67F549A6F197D6CD8FD970418D4DDE3D1000F364C48
+openapi	PATCH	/api/admin/media/{id}	UpdateAdminMediaMetadata	-	-	D82347C6415350D529494A7B597968F1E5F2CC7D4C4CBD0584A216A4FAA991EF	200|73CDAC9895CB58C28A83BE24F9C882EFCDE589F9952FD97AD34F62AE2BFB1D00
+openapi	PATCH	/api/admin/system/feature-flags/{key}		-	-	CD76116E581E61392484B19FDD0F5B566F57B872B27518C400F487813380DD03	200|B9FFAA342D50E8242E704D0F2E175A28A87255ABD1CE1EE06B1667DCDB23CED6
+openapi	PATCH	/api/admin/system/settings/{key}		-	-	92BBFB827E5DBE994B42660356E8A32E09C440AEB19D7137936B099FA8475277	200|5A652226040E6055D861C381CB43A1153D1FB1FA22D11234AB70865DBD8233EF
+openapi	PATCH	/api/admin/users/{id}	UpdateAdminUser	-	-	C5EC9B813EE33F5B20469185DDC9649FB27E38BDAFC4BBEF8E72983671F0542E	200,404,409|C98CDD497D11251667257FC6612347800C691AB7E1E8A501C8475035739B6604
+openapi	PATCH	/api/me/lessons/{id}/position	RecordMyLessonPosition	-	-	12D70D00B0FC2A7CB0F8B740588E4CDB86CE2A723F37F07BA6410DE3DF3B371F	200,401,404|85015213BE01603E913D3C8B695B70CCC5997AEDE4AB2035ECCE1389A0B345BD
+openapi	PATCH	/api/me/profile	PatchMyProfile	-	-	1CF4146DB8E05F939294853C14FBEA667C77F55D8649472E4B12F21E0B3E4DD2	200,400,409|3BEC475335448D98A6E112A72C4975DA25AB4EAE019361993D8D8AA64FC5EC66
+openapi	PATCH	/api/me/words/{id}	PatchUserWord	-	-	82241261D2F15C275FDC8CC52B3872167260143BBDBA27302BB9806A291B8AAD	200,403,404|A4F61A61675DEF3C7B56D66FDACDB34982334AF65B542731FF33F216384649F0
+openapi	POST	/api/admin/ai/agents/{agentKey}/rollback	RollbackAdminAiAgent	-	-	083444B7E9C1BFC2C0F3CCFAC7E4B4925E79C8737DA107309D25A1BD13C792D8	200|9B9BEDC98AC3B136399B32E450E3BB3FC239A08C595732DC722E6A5C30306DEF
+openapi	POST	/api/admin/ai/agents/{agentKey}/versions	CreateAdminAiAgentVersion	-	-	0BF19951AEA59D719EE708C6296191CD3F6192A081566C2B70ACD64EE6CD0818	201|BAC1204964FDA468FAD9300A7A75FB47FF8B0A5867F4652024C90B875134B630
+openapi	POST	/api/admin/ai/agents/{agentKey}/versions/{versionId}/evaluate	EvaluateAdminAiAgentVersion	-	-	5D49F29825F0DA6857BE065BDEB1CA8BC95242E86F23A9D5283B9B2E94F70E52	200|1D72D60AF8DAF3EBFFF8A0235B6BBF4EA11216A721BD9932F0C0E81D299CE7BC
+openapi	POST	/api/admin/ai/agents/{agentKey}/versions/{versionId}/publish	PublishAdminAiAgentVersion	-	-	-	200|4F3B303A1922EAA369A0974049B7D9C75E3B3AC5D9B2E43F30C294C91D0A17BA
+openapi	POST	/api/admin/ai/knowledge/reindex		-	-	-	200|3F9421590840358DC90A026D87BD80465A835299D9145EECB9CD3B8B7A786ED0
+openapi	POST	/api/admin/ai/playground/run	RunAdminAiPlayground	-	-	86C61558363AC36A33A7D25ED3443EE19F0DEB7E114669177375BC0B3B98DF57	200|0783FFA68DC7B79A38D1B4F26D5DBF976313654EC5AF1CA24EA263927AC7E4C9
+openapi	POST	/api/admin/ai/translations/providers/{name}/test		-	-	-	200|DDAA93C7FA6B0C42CB8AF2369F57F70FDF5AB5D14294F0794B5334D142A2C098
+openapi	POST	/api/admin/ai/translations/search		-	-	C0801EA9C16A396AA0E04A5F52A489A360813BD6A524C61FBE4C7D5BB8DEF065	200|FE49EA3E1E00740BE636E123EE4F17D707ACFD7360468FAB0D3A0A72E95576BC
+openapi	POST	/api/admin/ai/translations/standard		-	-	B77DD90195DC9384030455746107B04EF7E287F1A4E6AFCB6912CE286FAF40E9	200|4332C638BE39D48A3F369C2AD5A526D74D509A6D023D43E4787172ACECCA3307
+openapi	POST	/api/admin/ai/translations/{id}/{action}		-	-	75177CE2B30AB22A7263BF3359A03619AA4DBA56E4494768B885878BBBE58967	200|240003C5D9E6CD533CAB5A844FB4E208BFCE785E7AF46B669ECBC472FE5FAF27
+openapi	POST	/api/admin/billing/invoices/{id}/refund	AdminRefundInvoice	-	-	-	200|3EDB7374522639F0C9B986836D6CF6B71EE97D7F08C823543A0F458E46B02134
+openapi	POST	/api/admin/cms/block-templates	CreateCustomBlockTemplate	-	-	7F412C04F4F17932FA81FC571196DCE7B7500BBE01BCF9AAA480217D592A3303	200|31D537A59553E57798C04764352921B2DAAE195709B50086D3291F713836A2E9
+openapi	POST	/api/admin/cms/studio/commit-course-blueprint	CommitAiCourseBlueprint	-	-	1EC7D8B939E8CE48291F11E959F5CF216D5D8DE156967AECABAB3C9CF62EBD38	200|8344B8D03815286A2E9D88FC5427987BD783F6516FC4969F58FCD2B3553D21AD
+openapi	POST	/api/admin/cms/studio/extract-source	ExtractStudioSourceDocument	-	-	-	200|CD1494D6B4D8ED0C84B90C6C4F4608C841DA12C836993B8246F2A0BFE0CF3DAF
+openapi	POST	/api/admin/cms/studio/generate-course-blueprint	GenerateAiCourseBlueprint	-	-	8FE7513F7A826C17891A54330CDF2FEEA501D0962C217736D23BD8F7E6C64B60	200|1AF80546DA4839F5940775772D52D4A8FD801E13903995C6E289A56FEB9A2701
+openapi	POST	/api/admin/cms/studio/generate-lesson-blocks	GenerateAiLessonBlocks	-	-	6FD06CFE808644CD40D07C741D7BAAE4AFE01F8ABCCCA665550BF3621D0339E1	200|AA17FEEE5B6C1256BF699E2F169A8DC2332859D99A99BD766B73A016AB2900B1
+openapi	POST	/api/admin/content/categories		-	-	58D56B635CF7EE9E84458EF14C9597879569EB39204BB073826DE95CC6B2AF96	200|8E3AFE470D8482FC56F1B29372367130A79E40070FE808DAF1E6A16439F74050
+openapi	POST	/api/admin/content/import	ImportAdminCoursePackage	-	-	F84C828EFCBFE2B2F8B59BC2BF2A28AFB47835D15CBDD541B6C430AD21C4DD65	200|34EFF17C13B75FC9D6E64E9011CE919F4B00BCC5F738CF262B3357C1B16E5B6E
+openapi	POST	/api/admin/content/tags		-	-	E615853481F5461B1B3B51D560B8FB2A662D5DCD7C050D6F6EB365C746702B9E	200|E68D4FA4A593BD8340150BD262A700F35666ED3C06E76BEBF1C78E3438E39113
+openapi	POST	/api/admin/content/tags/assign		-	-	79E5040C26B4FCEFEAC018D5F8F92069565B4B78091D94F98EC3649E33F0E93E	200|80217E552AA293027B0D02C8469742693583B4162789DF5FACA13C54BE80F4F9
+openapi	POST	/api/admin/courses	CreateAdminCourse	-	-	35E4AAB6480A4EC9BA0C8EB801CB8AD3EFBC0E41B29CDEA4EC227AA8EEB1E6F7	201,400,409|99F3509943D613439F2C6C8D8AA372E6866ABE8E0040A08F7231EC265DBD7515
+openapi	POST	/api/admin/courses/{courseId}/modules	CreateAdminModule	-	-	568B4DB1BB2AC638BC2A59140D9B60FA4F2EC06279E550FB69B1935CEFC61888	201,400,404|798C523D20BDA77F419F6D459E4E615076A50ACF377CF9D3AFAED51D05584C5A
+openapi	POST	/api/admin/exercises	CreateAdminExercise	-	-	14776835A30457857DB8BFC4AFABF6835CB1F8F726939DEAF8E6FCACFF6A3C02	201,400|680370D31F343248AE9F310490431DF7FC6B04702206F3A075EEF47FEAAB03E1
+openapi	POST	/api/admin/gamification/rules	CreateAdminRewardRuleVersion	-	-	B8FD88793B783DC8DBA7C5B4655E28B00B0E15A2697E15C6EEEAD79D9B66AC24	201|440975A1693AB614436C8485215EEB9C4BA894AA3BD11A432779A9B119239247
+openapi	POST	/api/admin/grammar	CreateAdminGrammarTopic	-	-	F5B740FD3CEEEC7A342DDFC6AD94F276B1FEABC124CC95FF1D88E28074E78938	201,400,409|9834D5D020D03FA6B97028BAE6C4A828F7442A98AB85EA75A93F08CDB5196107
+openapi	POST	/api/admin/lessons/{id}/approve	ApproveAdminLessonReview	-	-	DE9E1D2B7BC4F1FB4407934815242C3C0C9268B65A5CDE410FD49E2CCB503DA0	200|BCB477DAE56988A7C02AAD00E816E32889FB36571C83A5CFA8A8AAD95E2BD6E8
+openapi	POST	/api/admin/lessons/{id}/move	MoveAdminLesson	-	-	AF32E0098093B424C6F35BD83FACCED815CB3BEF10308D482DB8B436165BFC45	200|3FA7B598E8FBFDAC50364B6D15387283022DBD655C27E8BF93AD40227900F0ED
+openapi	POST	/api/admin/lessons/{id}/publish	PublishAdminLessonCms	-	-	-	200|DA056D5FAE2F7CCEFDFE0DBB98D30977C82B1EA800F41104B80D94A786817708
+openapi	POST	/api/admin/lessons/{id}/reject	RejectAdminLessonReview	-	-	52DAF1B6C6F1FBDECD4409F8A1546BAB8889A9726BCE0A2787162603C961F214	200|27D404C7B75475A1D7CA376C7B0140E77945BA8F634F3C4495F709334ACDDE02
+openapi	POST	/api/admin/lessons/{id}/revisions/{revisionId}/restore	RestoreAdminLessonRevision	-	-	-	200|A139D53157F0478B87D0F0FAC5A07855F26C14C4CD171F701AABB7B35CDD7C81
+openapi	POST	/api/admin/lessons/{id}/submit-review	SubmitAdminLessonForReview	-	-	-	200|3BD719A096A334C407C77E85C10207889D152424EA74E28872C18B7431B9007E
+openapi	POST	/api/admin/lexemes	CreateAdminLexeme	-	-	78D623B39327A59AEDEBB46B411FC8696336AAC98F2FC1F9A323C5BC496E48A6	201,400,409|4408A17DED4D27686D0C1395DBAB712691C3A4AC2B59FAC6FEEE6A5D60D5F475
+openapi	POST	/api/admin/media	UploadAdminMediaAsset	-	-	-	201|499EEC50E24907A5DC6666EFAA903DA5052D9EA0F221E9082D5D7EFE6C578927
+openapi	POST	/api/admin/modules/{moduleId}/lessons	CreateAdminLesson	-	-	A3A0EA8DD539596C93AF0BDDB05465C062DB94EFD87E7C8EDAF8583C9AE67FF8	201,400,404,409|A78AD57B1CBF0E643E91F3A83234745CE6845AFC3A90674F0B6C319A9FF03FA7
+openapi	POST	/api/admin/speech/prewarm-course/{courseId}	PrewarmCourseSpeechAudio	-	-	-	200|11927E6DABBF12587F59DE0255F4409A980ED9756454261572D59B10F76845E6
+openapi	POST	/api/admin/system/jobs/{id}/retry		-	-	-	200|DEC646A9393366FD92D908C79B4DD35D1DB43FA3893719DD79A64B7ADFC44878
+openapi	POST	/api/admin/users/{id}/revoke-sessions	RevokeAdminUserSessions	-	-	-	200,404|A07AFF7AB3A1993903C0DEFE4BEFD1EA63F66C783B7F5CA30CAD3A3F4F0D4A67
+openapi	POST	/api/admin/users/{id}/roles	GrantScopedRole	-	-	7574476E5B7A8CB159F723CE2F71190A47027E2DCD19C53A7A5392BAB4096513	201,400,404,409|63D6CB9E6A2B4BF8B4B78E748CC76CB82CE41283F8BF5D96D312A9CE9D135205
+openapi	POST	/api/ai/conversations	CreateAiConversation	-	-	8D3E336511CCB66039AC25C6CDE7F6AA98147E8DA89D8EE22C88C0BB46A4E7C1	201,400,403|288D36AF8C1902B34AB2D4E048EE5D2A465B9DD3AE971B7BA8847632C1342CE0
+openapi	POST	/api/ai/conversations/{id}/messages	SendAiTutorMessage	-	-	539B39C6B8B0C9C636349F42DC4422080D261097EC984F0EE6520466B1026E9F	200,400,403,404,429|00014B91B20F889EC501B813A4596176DB79AFB3711A1E0D937D7D09F3ACC797
+openapi	POST	/api/ai/exercise-sets	GenerateAiExerciseSet	-	-	1AC1556EBCCF39061D235AF5B184AD24F558201C8ACBB9FD3810B94DA9AD3D52	201,400,403,429|D6F076EB86226ED3B7504CE1DBC3650311591D18FFFBBC3785963D076EEEDBF0
+openapi	POST	/api/ai/exercise-sets/{id}/start	StartAiExerciseSetSession	-	-	5B91C4FBEABD6E7BB3A60165030572AD75DDF5C76E1FAF99F1D884D72AE9F706	200,400,403,404|74257F7EB92691BB6B2B2A115039784429BBDC125C3C6BABCBE97BE42116FB99
+openapi	POST	/api/ai/exercise-sets/{id}/submit-review	SubmitAiExerciseSetForReview	-	-	-	200,400,403,404|8268E6ABD880DB66609092C66DA4988BC85AD59BE2721E468125F88B454C2D6C
+openapi	POST	/api/ai/placement-test/evaluate	EvaluateAiPlacementTest	-	-	DB4CD5D0314264CB610C876CD840A3E994A03EA709A03A6C2346176FB64FD3F5	200,400|50AE4C599C104FDD608012A7AD641993DBBFCF027A7725168980C9D4772D0B39
+openapi	POST	/api/ai/reports	SubmitAiSafetyReport	-	-	E2826D73780AE5BE9F01422947E432E6FA91F42A14F9AB868BD15CECB9BD7471	201,400|DF6111CD6CFAC8C8268B06409F877BEEFD010746744946C45F0FE52D2A446010
+openapi	POST	/api/ai/roleplays	StartAiRoleplaySession	-	-	761F7754D32FE416058E12EEA63D42603A711EA7CC343F6DAC63191F1E35B431	201,403,404|1EEEAE0EC8C30BC9A90FFA36451ECB9EDEEEB6574C37D8B57D204CF404522CDB
+openapi	POST	/api/ai/roleplays/{id}/finish	FinishAiRoleplaySession	-	-	-	200,403,404|AE8761D56FD2AD43AAC6CB514E3E77C072A7BF8696FF9AE21DB06C2A94B3F092
+openapi	POST	/api/ai/roleplays/{id}/messages	SendAiRoleplayMessage	-	-	446C906666EC76B0CCCB096EAA2797A32B1120075287A4714260A8873C444818	200,400,403,404,409,429|2B28D59048D2A37BB540B43CBF74F3E9CB174E492CE2144377EA68D8386BCC41
+openapi	POST	/api/ai/speech-attempts	CreateAiSpeechAttempt	-	-	8D7A04C8D9AFD67F5EA1450C067502B70C99C3BE8DE9047CE900C9B2C43E99EF	201,400,403,429|69A1B528677994A541CB7F9226DC2640BBB1DB504B704558FD24EB61E06EB8C4
+openapi	POST	/api/ai/translations	CreateAiTranslation	-	-	C27B99A147A582F058A28006AA962BA8811A7EBA2450A03EA3057CE105411258	200,400,429|41CA0C3B635B364CD4B0768BE8A2A2A903EC2AB741F482A447161A85D22536F5
+openapi	POST	/api/ai/translations/batch	BatchTranslate	-	-	6A7A0E9EC08578DFA92D61C73E1F0B55DFAC561359724C3D42FBB278077FCF28	200|B0099B13716792D12767D2FBF0DC74A69F335AF94DB769C66F5CB671C4F10B6A
+openapi	POST	/api/ai/workflows/explain-and-practice	RunExplainAndPracticeWorkflow	-	-	BFF6537E847B95AC378A509168E929088ADF4ACBE87D8E685B804AA1D37F9232	200|3859694A65051E3C18D452416AA9F99D7119E2810B042C266194E06D55C9D5A1
+openapi	POST	/api/ai/writing-reviews	CreateAiWritingReview	-	-	B5B74D3513476CC500FB78066CA029E3D120944610665A2918FB8D000F631BA1	201,400,403,429|81D5655B3098F51535FCC897DBAAB6B5EF34FB1E3B94B79ECB9D1CD8550D02D5
+openapi	POST	/api/auth/forgot-password	ForgotPassword	-	-	83EADA2E9E9FCA3CD6D0DDEAA8EB08CCAFE04A1B106B360BF5C90E4F1B1DEEC8	202,400|00D8455E9CAB76C1E7757E4FE523054C51323F2070178A340D4236E774EC8553
+openapi	POST	/api/auth/login	Login	-	-	69F6897A1123A7F8FAD83FDB8A1EB050F28F7F619B507F2FD2C03E34934B67CB	200,400,401,429|CA0B76F001BC8869570A76AA7BAD92B61E7E60209E2F76653EC4EA44CADEFB59
+openapi	POST	/api/auth/logout	Logout	-	-	-	204,403|674B65CCAD0B71475A45FD3DC2B6AFECFF95C3E213EA853CA8959F05968ADC74
+openapi	POST	/api/auth/mfa/verify		-	-	ADB97DAAD5AE72B38056757D7EE5523DD9F7F4E7465B0E015E61AD56D5E3D550	200|B1E4799B39A953F284E59BC4218C57E4E20C8C550D90295F3E57D62B15877291
+openapi	POST	/api/auth/oidc/{provider}/callback		-	-	EDAA5D22B9D74F0C00F4F6E4C024E748ACBC55003129DD0FFB0E875E71472FA2	200|A0E1F30E7B53D57580F45B98B13B4D171110831454AA2DA6A724F15D16A41FD0
+openapi	POST	/api/auth/oidc/{provider}/start		-	-	-	200|4FF43B944079F95C3C95615B4754925BE4B05C21921A3297427E23DA0C855A35
+openapi	POST	/api/auth/refresh	RefreshSession	-	-	-	200,401,403|11DC56C84BBD0933BE1E09D7DDB9E3069669887FF2FB102A6A40E4C2665DFEB6
+openapi	POST	/api/auth/register	RegisterUser	-	-	6A4E2BB139A8950E98685A25B15F90F009E3D7A3624A6B846536DDDAE4A04FEF	202,400|CD725CEA5E0A1809C9AC3CDCB6CEE04C01B92D376AB1A2A75A7D9CA2AE28A162
+openapi	POST	/api/auth/resend-verification	ResendVerification	-	-	436E52BA4758173F9228AAEC1C3282636B3897A35BF012D09A3E374467986C3B	202,400|6D58D22A591792D0B32F5E348D57148464F9CFEBC3AD7AE818CED4D7F32EA0A0
+openapi	POST	/api/auth/reset-password	ResetPassword	-	-	7799265CB31F40A493A8F2482A5F1ABE7A61DC2C34EE7738D5201F726A19FD60	200,400|4CDA715EEF66E72595AE35272DAB2ADF8EF740F4152304430EDF6F52AD9A57F0
+openapi	POST	/api/auth/verify-email	VerifyEmail	-	-	3157EF234AA3426DA0F8D7CD50D2241CF9A4FF149BBE3689B45D806DA670C55A	200,400|AFB08AB250F0EA9F0C19F6C64EB7C023F92202FFD52764B01A8CF0A623C00BEF
+openapi	POST	/api/billing/checkout	CreateBillingCheckoutSession	-	-	FC795EE7D3E9170F1F1790C29305F72A9AEB46C6885CD297AB0C5E0263911274	200|BF784EAB3E90CBC969110864628AA735057EC18E4776FC52724295A3AB2BACA5
+openapi	POST	/api/billing/portal	CreateBillingPortalSession	-	-	-	200|F2B6EE156C973F2EC37D35CC9D11B25D526AD964FB2FC8BFBB6F724FA0F62DF6
+openapi	POST	/api/billing/webhooks/{provider}	HandleBillingWebhook	-	-	-	200|F369C048F48633D4D4CF49BE361431D8D71BA1288FCDE28C62F3F0311589F4D8
+openapi	POST	/api/exercise-sessions	StartExerciseSession	-	-	E75F9A6D03A2EB9A8326B4562522EF699A626F6E0D1D883F02EFDD18D1A99EDF	201,401,404|1A91C78D024A9402EF5F9B7189AEE17CE2FFC06D2F1D8D604631E335428E0E22
+openapi	POST	/api/exercise-sessions/{id}/answers	SubmitExerciseSessionAnswer	-	-	E96EDF547FC79DB46CA5DBB2D2BBC767916707A56ABA063497C3E9D302615972	200,400,401,403,404,409|04A287C286E6B454E722B1F57E74339DC03CBE259F345CCD05ACE0CFCDEF0C4E
+openapi	POST	/api/exercise-sessions/{id}/complete	CompleteExerciseSession	-	-	-	200,401,403,404|0DB2654276EFFA5D293437CFD5173D971BC3F988AA62494526C75F0AC5C00CD9
+openapi	POST	/api/exercise-sessions/{id}/retry-errors	RetryExerciseSessionErrors	-	-	-	201,400,401,403,404|B4B3754FF56A73F7568EAAA04C7B3612CE536B3390F646874E00D6D019CAFE59
+openapi	POST	/api/exercise-sessions/{id}/skip	SkipExerciseSessionItem	-	-	94D66FD607C4279957942F0BA519E64BAEAD5B5E0BFE53ACEA21A082862F769A	200,401,403,404,409|2A68BA23491FBC5831C4507A5BAEC60A900632BC85DFE6EAD270B8A012BA92ED
+openapi	POST	/api/exercises/{id}/check	CheckSingleExercise	-	-	BD2B0BEAEE2A07B543D717F141F5B8BB6E8597FEAD8279F67C04BE4738055E95	200,400,404,409|0FF9FFEDE716C4A20CD5F04EE0F3D9AF0833BBDA8C2FE2C52FA72EC9ED32CF2D
+openapi	POST	/api/grammar/{slug}/practice	StartGrammarTopicPractice	-	-	-	201,404|16390FCD04A034E5B02472207658954B383842602A29FE3218EA2EB5929C3CBA
+openapi	POST	/api/lessons/{lessonId}/reports	ReportStudentLessonIssue	-	-	8659566BC14C7747291C110A5F5E3F2D6194E6F8B89596DD6F63173BC8ECCFBF	200|DF0DE28F24B20FD19382A5C3A483E17067E3849F376962B120278AFDF08F308D
+openapi	POST	/api/lexemes/lookup	LookupLexeme	-	-	E5DF27F4066EF70642BEA9A4E5C604EA38E001D0DAFAE937E6350420B2A2EC90	200,400,403|1F0CA435D31703F839197A2C676F83B22CCFF6B6B36992DA47227F1D6BF107E7
+openapi	POST	/api/me/data-requests	CreateMyDataRequest	-	-	A57674D5B07218518E24DC08AA9EF7ADCFFC9BA386BA4C50A15430785A291540	200,201,202,400|8C317FBE624FBC91D8E300248F36272AFD1B5026DCEBD310AAB8E21B38C5F9D9
+openapi	POST	/api/me/enrollments	EnrollInCourse	-	-	384792B0093488A77786B0682AC0FE1783110AD7260A1A252E0F0BF352F02CBC	200,404|52423D402E850CFAC92AD113A7F860327D11282B94057BBD6070FE6BDFEA82EF
+openapi	POST	/api/me/lessons/{id}/complete	CompleteMyLesson	-	-	E29D30E001F55F7AC7806B69C3BD2D887FB3972839887ABCBE03DC35ACCCB577	200,400,401,404|51AA27EFFEBDBFA7DBB42A5AA420A80BBC6CFD1D940AE87A2A5BC546B938291E
+openapi	POST	/api/me/mistakes/session	StartMistakesMicroSession	-	-	EA191F44730DFA2592F81D09619FF9CF09B096A3A2C4629A89071F5C8F11A214	201,403,404|1BCCAFEAE86326682806F0110F71FF8CFC8AB04F178C0F8A82D4406889F21936
+openapi	POST	/api/me/offline/sync		-	-	E0D4D19819EC9EF4F234800582C0105F564F3484A291DD920F1CCD2C5423118B	200,403|6E7A13DF7C8113532CC715754E9A12F05A7712EA7D76404E57B868FC7C3CA882
+openapi	POST	/api/me/placement	StartAdaptivePlacement	-	-	165358C119EBF7A8259CBC3F9698A25384D5922C6503E06EE3E30E19EE11A06E	200|31FDB38977FAB6936674AEE14D57D334BF9484DC25C2863D637DF7D3060781B7
+openapi	POST	/api/me/placement/{id}/answers	SubmitAdaptivePlacementAnswer	-	-	FBBBD56ADBC6A8A1F6BEC323C3DE24A4A03178B51FF9DFCA64E2DFA831F6067A	200,400,403,404,409|018FEAA24148CB9D92FB575601BF7D0874C019B50B7678AE2FCD8DA864E53FB4
+openapi	POST	/api/me/placement/{id}/finish	FinishAdaptivePlacement	-	-	DC09B27A08BC617878DF63DECA74D377BAD51A9C0A64493153395FECD2E1C488	200,403,404|5F4E20EAEAD8979E5782AA126323F64228886205EE4A95FDBC7F9F709774A5A6
+openapi	POST	/api/me/push-subscriptions	RegisterPushSubscription	-	-	1C95F43265A7223AA28534B78D105FFF57466B1B3EA7FE4E33B57449AE9FD2A1	200|04C365D60A35D82D52E2957C1FCA702D5460532C3AD18E15CC21E34F4211741C
+openapi	POST	/api/me/reminders/test	SendTestStudyReminder	-	-	-	200|9BF5BCF81677308E1A34A4555443EDD9EC9054F7D75BA383B2F1734610758EEF
+openapi	POST	/api/me/reviews/complete-session	CompleteSrsReviewSession	-	-	CE03A8CCB3B941E4740C92DB59541E2022C6EA33269C5A5471839F4E6B33F5AB	200,403|699E295E0DD8F2B1F4BCF10C25799AAEF1104215D4FCB3B9E3E4EE95E5B17C0C
+openapi	POST	/api/me/reviews/{id}/rate	RateReviewCard	-	-	19BAA7B4FD7957A78E57EA042B239B808B097938C83DE677747EE3337D5265AF	200,400,403,404|9BB49F06D44B00E5F4C9D05ED66978E8EDA34E962DA302F371D9FCD916F6F72C
+openapi	POST	/api/me/security/mfa/confirm		-	-	46EE5F2E72D0515FA1F9F9D069A3118529160FB395EBB3B0558564C0A9877903	200|A3F12C10DCA2BD1E8D201B010247EDB8730F0D5848192610FC67147540B44463
+openapi	POST	/api/me/security/mfa/disable		-	-	50FDC7FC7BAB8CF941BD1A335DE0B099A5CC709A8D77833734C045F22357FBDD	200|2D872E89D9CB2EF5721D597F62948EEACA83927806A924ACEC3754D6771D1474
+openapi	POST	/api/me/security/mfa/enroll		-	-	EFE0A1EB372AD551077EEC2CC852A87FD80861D72C4C3ADF5989D55423B2A600	200|D2E0DE436C98524B660BE079A892010D1111ACF7746687FC9F034DC20CF9F73F
+openapi	POST	/api/me/sessions/revoke-all	RevokeAllMySessions	-	-	2D3BEBA97F61788D6C8669E500AE37F44DF82ED4E4D36AF10725C8DF8CACB500	200|A5E00FEDB2F13322A6173AF8EAF299EB81F26F68CEC43979B14301F3C069887A
+openapi	POST	/api/me/study-plans/generate	GenerateStudyPlan	-	-	4BC014AB0101FE8C6C1958FC6F9D68BA290A4513BB96F2730584924BFD7EEEB4	201,400,403,429|12F5AD455BB6FD3D0B8259A05E94C10973992DB6A301C26237BB6B03A0A5D394
+openapi	POST	/api/me/study-plans/items/{itemId}/toggle	ToggleStudyPlanItem	-	-	-	200,403,404|95C9169B31C9E614A33BC1B0BAAE3A4F129AA4B02DDA17713C84CDC3F28949AD
+openapi	POST	/api/me/study-plans/{id}/accept	AcceptStudyPlan	-	-	-	200,403,404|DD4AF443E0C511F4B2B6E745176A48CAC88AB71EC8E733C110679049AB6E4073
+openapi	POST	/api/me/subscription/cancel	CancelMySubscription	-	-	-	200|D1C598F9C03563DD02D3F4203DB133ECCBFECCE016D61F86A7C73BED8E148E79
+openapi	POST	/api/me/subscription/resume	ResumeMySubscription	-	-	-	200|A263CA13F18EF910F5141C008CEDEDFE93561828771ADDB6ADEE0191891DF167
+openapi	POST	/api/me/words	SaveUserWord	-	-	B05A754C709516B65786FD5E4E34348B9B00857C26B50780B8B48BBA1478820F	201,400|6D5E2FD0FACFDAA871B0CD91FB1396C98466BB791CD0FD77633111C4B42E72A5
+openapi	POST	/api/me/words/import-starter	ImportStarterWords	-	-	-	200|E6752804238D5AFCD8AE65CF90EC3FC3ED9A571F76A76FCD4AA580951E36D15B
+openapi	POST	/api/notifications/unsubscribe	OneClickUnsubscribePost	-	-	-	200|A58D05001C4A4DEA45A82931AFE554416D36653871BABF7701D36D5766229888
+openapi	POST	/api/public/demo/translate	PublicDemoTranslate	-	-	A05C050726110E03D37C094F2FCAF866F388D92A529F56E13375092C8B01B47A	200|310D627140FA476BEE5C4CC972C6743AD58011586A3AD3B0CB513DE9FB6510E6
+openapi	POST	/api/speech/synthesize	SynthesizeSpeech	-	-	610D27C0073FFD067F07E9BD1D6263E85A01717165B7548A17B4B23FD4B3518F	200,400,503|C330DD0DE123C08EF2431BABB232949A35B3AE40C6933B2F1B19662B43B12404
+openapi	POST	/api/team-invites/accept		-	-	AC5E32A69DC4CDDC6F2B76DD1A6B0B0DDD858827B0873BE67A17646459597C1F	200|3AA0B020DF2AD074C0E2F523C16340DA99639160FDB99116457DDB3DE8C014F6
+openapi	POST	/api/teams		-	-	6182D452142346465B13DE7A232E79F515540E18EB8A23075DB60432B33004B4	403|95EB3F2015B8D28561076520C9D1E6B3A2108B668EDA57B16D6B82614D3E27A2
+openapi	POST	/api/teams/{id}/assignments		-	-	1B5F1AABF9DC1F6AF8E840DF339470DB8B2EF6D60922B0309887099A30B5176F	403|1037C1C554AA728A077D220B1E7B7B3CBE20DB468CFD757576EF31301FB52D78
+openapi	POST	/api/teams/{id}/challenges		-	-	2D685ED0D7A3A13BE4D8E68AF9C0893C1AC9F58EB809357BD6D5EB9B82941B9E	200|1CDA9262E3B7D11288284A71B5DD95CF830A87954E3EE665D002EE8CEE0A3B07
+openapi	POST	/api/teams/{id}/invites		-	-	955BBF9F4F0CE289C8137F3B79C5EA445ED39BBA966E893F278D90927853FBA6	403|D000E3DAB99E4FBC7500619BE7EDFA16A4261F7273FA1E411DE9D0B237CC0F42
+openapi	PUT	/api/admin/ai/agents/{agentKey}/versions/{versionId}	UpdateAdminAiAgentDraftVersion	-	-	0BF19951AEA59D719EE708C6296191CD3F6192A081566C2B70ACD64EE6CD0818	200|117507165B0AC38B50CBE96BA6AC8362727006881AE9962B27FCFD8958F1A539
+openapi	PUT	/api/admin/ai/translations/providers/{name}		-	-	ED240866998226081C05D35929B9237FC4FEAFBFEA1A68AA84E10CE8667AAF93	200|534B594229DD631F68A2240C078F17BF7CE16ACA8603636C24B9BF2AC1175F5E
+openapi	PUT	/api/admin/courses/{courseId}/modules/reorder	ReorderAdminModules	-	-	5D976E1A7328CC4C7C6DD78845E924868E46C0C8CE372F7E3AB2A7D807CDE7ED	200,400,404|C916049F9A11EB723417A544EFDB4FBB1486175C5B5FA594887A7D28D6F5580D
+openapi	PUT	/api/admin/courses/{id}	UpdateAdminCourse	-	-	1BDB6B4656136B47A0D06C9A10AF86B0D77575FF05675726A3B70187150E8E4D	200,400,409|EC777D2548D3B2331AC6AF49ED9860B326592558387FB2F365F80B228D807E0A
+openapi	PUT	/api/admin/exercises/{id}	UpdateAdminExercise	-	-	2B8CA4C212A1253D5F815713DE6931D7C34DC08CA6B1B8CF6F97140E1D3845E3	200,400,404,409|D765B444A0287A9A62D32637270965DD1266CBF4CF70CA92AD4FBC62875FA0DF
+openapi	PUT	/api/admin/grammar/{id}	UpdateAdminGrammarTopic	-	-	73E4F9075277C47190C6DA059CA6D3CC0A1A02260F32B3EEA7D093473877F762	200,404|F92B30F2455172FDBC5F9D7E03621A924B2454C8E0E215F12AAC5AF84121D7A4
+openapi	PUT	/api/admin/lessons/{id}	UpdateAdminLesson	-	-	05C0A5AC6DED595A0C627D6821AD9932B9A5253736B8142509B9E178F0D4CB84	200,400,404,409|3BC22426B237E4E1D82839A3F72F051FF8DCBE0ACD00480342E14A94DCB25C4C
+openapi	PUT	/api/admin/lessons/{id}/blocks	SaveAdminLessonBlocks	-	-	0F9159BBC89AAC94046EE154E8BCF1279AFFC7149C9D607AD75542B08573DE28	200|509207CB9B2345F594A61D2F14EF3C3AD4C7FC64FEF8F8BA08D98D8CF7A73AD6
+openapi	PUT	/api/admin/lessons/{id}/exercises	ReplaceLessonExercises	-	-	DAB3663F9D511231E2512363169DFA67E2AB94CB977EA84F716AAF01C6EA4C57	204,404|2391297BE7C8E69D5BCB043C553C031ACB82400DDC4E56A727E48FD16691CCB0
+openapi	PUT	/api/admin/lessons/{id}/lexemes	ReplaceAdminLessonLexemes	-	-	EB6C4D2F87C0EEE04F40CBC7F8BE7603318496AFE454FEC6DDFB94CD4422811C	204|05F149D0BD9CB8953C29335D207B5E2DA96D6B8AAD06962A4169795CB183889F
+openapi	PUT	/api/admin/modules/{id}	UpdateAdminModule	-	-	3E389DAC0F613C14480A9A1215A5E87EF82BB287ED7BA86D21E153B1CEB47689	200,400,404,409|5AF203776C0741A728C0EC5B4EA230DE040F1B9D34C812184999AEEFA838E3D2
+openapi	PUT	/api/admin/modules/{moduleId}/lessons/reorder	ReorderAdminModuleLessons	-	-	9EE698E039649E71095E0CCBBE38BD8BFCE40E3A127CE1F40911DAAE481569F3	200|0601368C3C58C2A60FD0D5BC7DF141410B1096B811AE2617826FFF61AA9D7F71
+openapi	PUT	/api/lessons/{id}/progress	SaveMyLessonProgress	-	-	DF799120D72186D2EA27F48A2A79570D22022BC2E66C500E3A590E97CB4C6661	200,400,401,404|EC175A5B3456B89AA97F113B40CE74CF006EA57C6BC61FC118933806A0B25FDF
+openapi	PUT	/api/me/leaderboard-preference		-	-	A18B48CB24C5A1BE8D84AF0EFFB7EADB718C64684253A4EECBA1589ECE093F83	200|0CDEEE57D9A867BA016A74FEEC33E4AE42E08A2467DDE5DBD3709C2ACE4CD633
+openapi	PUT	/api/me/locale	UpdateMyUiLocale	-	-	3D884C4BD080004464D73FECD7CFF4B65174DB87EAE2E193BCB42D346959678A	200,400|16DC3FAE2243A570B099BCEF4D9139EF58D3564757B8DBF7742518B9AD2D7622
+openapi	PUT	/api/me/reminders	UpdateMyReminderPreferences	-	-	1FF00E0D6559C9581862D9214CA39656157D44B21BD9CCF47DB3A5001FABA6F9	200|DDA8FE3C9EC6C1C73C456CE40A82549A7BFD0653DC218FFFF0CE4A9F7286B882
+openapi	QUERY	/api/admin/courses	QueryAdminCourses	-	-	0FD165C1D5E3B6E7855E845D0B2F31EC020BC12A2DB3C60D0D09284D942F5A51	200|C9C388EAE28717B6F5C2F2CF4EEF23141B18B28AB021B6EF716B997C35DF0CAE
+openapi	QUERY	/api/admin/users	QueryAdminUsers	-	-	A43EDC0416D1077CAE00BA84D504C35EA80CF102DB9CEB72E1F52586EA2C9DED	200|3321AE78063D57705BC4A1B09E0D7DE5AC308BF037AFB3F1B8501CB1C3FA21C6
+openapi	QUERY	/api/courses	QueryPublicCourses	-	-	65EF1931FFF6C6AAD1B9ED91E52A658CF57B2F777A8616787150E76826BB55CF	200|8EED4129002BE789E6B7929558CECC02234CEFB0157F06AC37D24396DD7C07EA
+schema	AccentPolicy	E94F05C6E5E21BB679785556B64A06532A2FD4CC0BF01895C5C689DC9C1BC447
+schema	AcceptTeamInviteRequest	12301804D01BB9AC868EF15E0A58DF8973064472C5A8DF3DAF52FCC9757CBE97
+schema	AchievementsOverviewDto	7D48061930CEE1EB527C81C7DA4A0C2382C24259FB68F6BFFB21EB77EE2B1E21
+schema	AdaptivePlacementBandScoreDto	D5AD980932A4C0573E7390364896CAB591496199146C3BF8A1B3C63AB8D65741
+schema	AdaptivePlacementQuestionDto	DF9EE815249D6772B874FBB4A68110F4EADAF6E48F59C40C4F4862CB31D7BDF9
+schema	AdminAgentDetailDto	C91EC61C83B9F18658135B45C2B8CD5A8D2E67F0D701565BE31048E69507C280
+schema	AdminAgentEvalCaseDto	4821C197E50E34EE1083C60C9929DB476B8D194D9A01DBBF0A7E3D2B5A9BF8E0
+schema	AdminAgentEvalRunDto	957C0CD9F4A503D6D4C48F7585A610235B7110D3882299500F60ABEF7E6975D6
+schema	AdminAgentVersionDto	115C1951E6003CFDF1C0BC737C9E09EF8284E1BA7ADB3B0DCCA368A69265675C
+schema	AdminAiAgentSummaryDto	CF6A6CF5BF81A836EEDB844C67831A3EEA840B1A1BB9CD060B30140988BF21EF
+schema	AdminAiBreakdownItemDto	8125F3339BC844B051355641B1774C7A0C14A1A1E792030BE90F36C9C7B738B1
+schema	AdminAiDailyUsageDto	C5BBE0F4D109C20FF2EBB43426F59E7BA19514F2298020E6037EDD8FFC3285F1
+schema	AdminAiExecutionLogDto	D4CD045AC3C6E6BB247F5EAE5E821A514130A6C73A3F67C7A57C1B50CD5121FE
+schema	AdminAiExecutionLogsPageDto	3549B7DC775476622343B3E15156196FEFC4C5E3258940ED8E3FDA8E87675FAF
+schema	AdminAiSafetyReportDto	AC672160DE89B830E7606E63610041EDC579A0C3F1BE322B36786A0876E8AEF8
+schema	AdminAiSafetyReportsPageDto	61D7C91651AA8A2094318CD4D55E7439EA9645A0CB1A3E84B21B40CA32AB9503
+schema	AdminAiUsageSummaryDto	CDA79C12F368C8D3CE41B2C7733F8711CDC1F735DDA946D48EE3E3602207C5BB
+schema	AdminAnalyticsOverviewDto	F7E7710472F872BBB596F83977BB03AAC7F8750BB78D91AE7B9CFD5A1FBF8931
+schema	AdminCourseDetailDto	0988D9D3DFD0569D36A03034A82FFAAF5C80C3A5CD133D42DA0150D3C076C6DD
+schema	AdminCourseSummaryDto	E5BC4900A4F75DFCAB2FACBED1DC403C59978852CA29303F2E66C1812D9CCFF9
+schema	AdminCoursesQuery	7510B75A6A3E8CED5414BA2EDA72F7089B25E79D1D6AF2FF1E3FF86F92F2FC15
+schema	AdminExerciseDto	C9AB370A79B27AB0E05302EB51CD292CF5D2912BA457DCF65B9511F94EA4B641
+schema	AdminLessonDetailDto	08C3F8A34417275D1B82FCB8FDD81F2A160F9A374B4FE49955869EE00C53B8DC
+schema	AdminLessonPreviewDto	CF060B71B8BA4E239BB9793F0128D00769522506FD5459CADC2400B1C38D424A
+schema	AdminLexemeDto	F0877391DD4D7CDD7CBDBAC3C66A773163E2DA0D346C2E9D04A32BBBCC4FB39C
+schema	AdminModuleDetailDto	B034BA5AF6F1719CC6E82FA1C4221EDAFD04CBE001296E82DFA38C6D7BD441D3
+schema	AdminRoleAssignmentOverviewDto	264AE56A3485F94A7E3CCDAAEB2D0EF9C1FF289C3939EFEB41564D6ECEEE9E9E
+schema	AdminRolesOverviewDto	E43BDFD6725E08F42FEC5E1E368500E368D70E72EB2C886808E07E3C72E5B49E
+schema	AdminUserDetailDto	AE78BFC2E7C7FC4A090F0ADF109A92D0078096231A090928DCE5BFA6BE9FC37E
+schema	AdminUserLanguageProfileDto	9076A5F67BF474B7D7509E395BDFC05FDF7A1DE52AE36ABCD41F61103991EA4B
+schema	AdminUserSessionItemDto	A5E832F62FDE1C490947D28F92179C9FD98B51D3D3E95C2F12FFD9CA1C1C774C
+schema	AdminUserSummaryDto	9BA16F59190D9706678BF2D8751F0A4EE75ABA0F83A1E84864E47E3DC58DCD66
+schema	AdminUsersQuery	50D16B6DF2DF53EC2317B5A586E891061A899D2C1D520829CD947C2A8E887C7F
+schema	AiAgentUsageSummaryDto	E43A672B37B5B5D6DA6FFA702FC3E516A324CD7B5197222535E898EC3B57FC26
+schema	AiConversationDetailDto	ED0D96C80043CFA866F4732B87AB4E2D1FE545BF2693569CAA4AA37AADDA0EDC
+schema	AiConversationSummaryDto	51B281A76BF1D7031AF50DF63B265508149E9FAC58DF44F4F221D2EF42643D81
+schema	AiMessageDto	9784050E301DC983532B34A1540D0081E3D9A11A2004F68DA1EA50085FBD82D5
+schema	AiQuotaSummaryDto	2826ECF517FAB148F80A08DFF486547F4F5A8F301F78D7B68F0081BB2655F556
+schema	AiReportDto	4F53D87DAF7D56CC9F81BB9FC92477A19D9366192C8EBBFA9F48FAB39FF12B09
+schema	AnalyticsKpiDto	3C177407651CA6C0BE5619DBE3AFE9C9F5C6271C78E1268A5B5272870A29CE68
+schema	AssignCourseCategoryRequest	697403DACFD3641D67D850A03B13A92315B7D62BD8C73F1D9A862D619762F728
+schema	AssignTagRequest	43A4676532E29E45ED97BF5A07AB0D947B6ED9924D89EE7AD2B41F909A2F93A5
+schema	AssignTeamCourseRequest	3692362924D86F6AAAC07509FA764CA64A2C69F09D47886D1A1E34CA1EDE72F4
+schema	AuditLogEntryDto	CB0EEA0CB31AF9CB158EE43F8F9FD4883397218CB709EDE7A9E380BA4E6BF121
+schema	AuthSessionResponse	C67490828C3985F576D8B5E230195471BA27DD9A330986FF8FAD3FF2B7378E78
+schema	AuthenticatedUserDto	124505653A91B6668F203B73FCA7921BCF5D1B24E8447F2E383658E8CC1C9F4D
+schema	BeginMfaEnrollRequest	32AA9D6EDD4313D3B26571D1E30DABAFD842C4097AA433F03948F9C2B795C420
+schema	BillingStatusDto	808524903107342FB66BF858CAB80285C6267F50BABD868B5DB61CBF30F8A547
+schema	BlueprintLessonDto	9CDF8BA9CA15656AC71A4A2B75A19533F35016D86CD4DB5BC9FBFD41578CB0A2
+schema	BlueprintModuleDto	49E268D831D8D24608729620107448DF0298C154821416CEB3832970D0F16E29
+schema	CatalogCoursesQuery	1CFF51935AFAE58E958C616B25A71ECBD2923EC93FE13DFD176FEA6CE6306B96
+schema	CefrCohortDto	9ACA84D53120B20813AE3D70DEE14DC9F2EB7007FE38C291ACF354A7CD9C1323
+schema	CefrLevelNodeDto	D908B32827747C3910D45730532C15BC86A6BB5CE4770F2067F7C882639E6440
+schema	ChangeCourseStatusRequest	066AFC3B1E9E566CE06AD1E489F4C050F5BBF522595FE04339D46B00A4087B70
+schema	CheckExerciseRequest	5FC084D3AD8919BD1745323E4796178A5D6FCABBCD31188CEDA73856B9A51A54
+schema	CheckoutSessionResponseDto	9E0DFC56F7F1577621CF5CAB659E9893A4FE109CFDEE9AFA515B732B0C545BFC
+schema	CommitCourseBlueprintRequestDto	AD4C6D8455D34901687BD2C9420AD7D399412A009F3E59225E2636E349A4B9E1
+schema	CompleteLessonRequest	C0FA794A52412EE4C32AB1DEF40E5C815F5F69262166612F5596401DDD9EE80A
+schema	CompleteSessionResponse	1CC773B615E625B10E1A715AB0A5165947DE6A0D835A83C20E6163386E63094F
+schema	CompleteSrsSessionRequest	018D77ADC04BB0519B4E2A7F1C7121096616CCC27A50CB79F9AB20ADC7372593
+schema	CompleteSrsSessionResponse	B04694CAA0631F153C17D6A534353342D516E7D3AB54F1C06BAC45CCF6AA48C4
+schema	ConfirmMfaEnrollRequest	C2F3B18BBE7F116416628359DB4856C8986843B87808FCC25C5BBABA4359304D
+schema	CourseEnrollmentDto	66ABAF7E7F850EEC3BA9E781BC2011C418397304B92C15781BDE30995152D74C
+schema	CourseProgressItemDto	ABF190A9F96E27256AEF1A2282FB561560F3CC3D70DBD8F62C70AC39B7B12957
+schema	CourseProgressSummaryDto	C85B4900FBE631204D52DDF3FE3193A1ED07F3DCD2419D9E590E5CD1BA134CA1
+schema	CreateAdminExerciseRequest	2087F20936F392743B17A38B156105348EB9BC04957B3BF7E48B067A292F858A
+schema	CreateAdminLexemeRequest	E9B3EC3F178F97276C7E7C66D8A7CB443AF8A6B05364FF0811B311FD4BBB6E65
+schema	CreateAgentVersionRequest	898894582451F62E3B327CB4230670CE34EE33E7CCC706E5403B3C2F0B37F337
+schema	CreateAiConversationRequest	7A2390188C04FFC6A4B99C1D8D430F3943EB390DA5604C1A1668C1411C4EC77A
+schema	CreateCategoryRequest	98F6AC1D0C77623CBCE8A89653A627D5B410B1149EF3700ADE80747A52C4E642
+schema	CreateCheckoutRequest	41EB150F217F891B890F3414ADF8A41FD37007AB89A3D821E5856683422D153C
+schema	CreateCourseRequest	7CF67A6BBD6C9B4C14E01EABC9459BC5B6C534F7FB26F98E3A947C87AED36290
+schema	CreateDataRequestInput	731315D01CB8FF24D960FBC8AC3A92AB7AD1DAAF64A7F6FE66A9BFD828D7A611
+schema	CreateGrammarTopicRequest	A74910CBAB3E1DD18C1DCEDAFC3EAB76C83CE22C0F4CC1951C7BE49BD0324A71
+schema	CreateGroupChallengeRequest	17282BEB1A48C9693ACBFE6CE4DBBB60B33686390E11545C492688017A762B01
+schema	CreateLessonRequest	051B426592575EEBD93F8BFC9290D2F1217A71CFA986CCC73FF6F0C188806656
+schema	CreateModuleRequest	D5969B792B7C4337ECCD7B02766B46192A61FD71589DCFD19776EA23FF5A0D6E
+schema	CreateRewardRuleVersionRequest	B5B905737F4666F88271F437E6E943168529E203528D9A2D82EA1415372F55C2
+schema	CreateSpeechAttemptRequest	B4117C46808B0E1B1A5225D3CC175F6F48A0437C99B920B337C0B44A18F58C95
+schema	CreateTagRequest	A13715B5298096D646C59B46B820574E9160CC480D0FF8D5D621A7C19ED1B7CB
+schema	CreateTeamInviteRequest	CFDB685573BAAC57879BA1EA6C8D21792554A5A9505481923B4E8320EFB22DA3
+schema	CreateTeamRequest	D12ACC23C85F3E1D7A2ACEC400C8248792E78E692A47E67691ADE812C9B8F8B3
+schema	CreateWritingReviewRequest	4B8E2198432C9983747BCBABAD70B34DD3D25AEA5792420B6A74E8223B619B78
+schema	DailyChallengeDto	680FA8137BBD61D212540CA1616B848D1559EF6237D4AA51AFB8A0477D43D633
+schema	DailySeriesPointDto	5643EC7DCE99F6F33A9CF9079BF0998112AB1376692D3E62555CAA1DFB78D06A
+schema	DashboardDto	7C43C48858F17FF201542955D30D78B4E17FA3D9D9285887C05CF1E4C4B74CFF
+schema	DataRequestDto	DD1C18E31C6BEDF9DF170E3E72AFAB1AF7BA82C34A8B45CFAD95914BAFF3D23F
+schema	DataRequestType	CBD46804A4FA72F5CE9AD626E194E24BE68E6936189A30898D992EEAB028CAAD
+schema	DependencyHealthDto	3620BDDF8A0152BF5A11B040B412EADDD1FB6EA2AD1B84FD0E7AB39AF1FFB8CF
+schema	DictationTranscriptDto	95051C816C4CF466E96AC74AB35CCDAC3025415C3CC03052C533FE3E8669410B
+schema	DictionaryResponseDto	6344CC224F92B5E733FD6618173B7E57FB1F0327479FA7C3A566631C1C355FAD
+schema	DictionarySummaryDto	9DD6DA96C0F0F8413EB96122340EB8CEE55690B8DB0AC0AB2BA39E27FAE3D363
+schema	DisableMfaRequest	32AA9D6EDD4313D3B26571D1E30DABAFD842C4097AA433F03948F9C2B795C420
+schema	DueReviewCardDto	6802A74312FFA841DA8952ABA09D6E401BF919F301EA00584EB2886B76640DB0
+schema	DueReviewsQueueDto	18FF2D0EC6E1E3BD61956F341457A694A82E00ED511A19CB82FF806A3EC21464
+schema	EmbeddedCheckoutDto	39E45E2A881E123CE9BFBD4315F6DFD9625E8A8E34EF4BB8A5F077BC0C1DFA9E
+schema	EnrollCourseRequest	1F568B36CDCF04807DA370FFFADE922172C46660D8B3C6E09685BB12177D9E93
+schema	EvaluateAgentVersionRequest	A7D467B8F34410E7724DE1A9417A9E968FFBEF465BFCAFD78C35CE1C9BE85E28
+schema	EvaluatePlacementRequest	5E239717616AA59A8CA22B1129C2C68560C15B5849020B367DA2CA853278E7C3
+schema	ExerciseDifficulty	240CB399AF822F280AF2CC8D7F6256B120D16F594A11B308C8A70E8C3371997F
+schema	ExerciseSessionDto	AE596B1F29705B74B8E496B8C4F3EAACBD8051A9F5B9776239F433D2BBDC8D73
+schema	ExerciseSessionItemDto	A600B2B11C30ECF9A9166B3B52F733F7514C11309A5C05A79231130D2F20E489
+schema	ExerciseSessionStatus	B4F585ED44883149DBC0282F2C6F0048EC6491B6967A0A31DF3DDEFBCC8D19DD
+schema	ExerciseSetDetailDto	9565F66DDC5F6F4FAE0BCA6CCDF80A3137CAC7A3046F02B53E7065CBB1C44E1B
+schema	ExerciseSetSummaryDto	0061071CAE36FF11F0D8DA72F844F3FF1015540690973D9CFAB09C95966AC208
+schema	ExerciseType	B64662047AD66E774DAACA6CB3FC4D0085A30B119EB06D2420CE9F0C8AE311BC
+schema	ExplainAndPracticeWorkflowRequest	5FF2B4C46B0C59343F56866AFF4E86E805B1E0A354D5C208E601198031BB348C
+schema	FinishPlacementAttemptRequest	56CD36B2B1DEBAC58E365DCB390E0E1376AEE9BECBA24F17F3BB299A9CCAEA43
+schema	ForgotPasswordRequest	5AF5E128AC1675FD3233C302849D5E4B9CCC275D78841419FEF9EC59ADD27CC2
+schema	GenerateCourseBlueprintRequestDto	7DE485AD1604E5CBF326EB8732FD19FFD84E7148E0F5ADB8E2AFD0AF068EBB5D
+schema	GenerateExerciseSetRequest	019342EE6EEA963147A42FC67940C37FFF4DF53743513ABEE2FAD23E8F4A0DD3
+schema	GenerateLessonBlocksRequestDto	505FA2C9582B65F80315C20BDEC39A2D850C37F692ED57C9B57A08BD0135B055
+schema	GenerateStudyPlanRequest	A4FBCF38577D6E77E95237EB29FCC59478F0CD9AE5866077AF3AB3E41B097A40
+schema	GeneratedExercisePreviewDto	1D7FA6991FBFC1902573CC0B7D65983CF010F4D77596830C45C1D5F55D377D63
+schema	GradeItemFeedbackDto	E43353C020B6C2CA09F4352C3C26C9DDAE4A5A80FFD2C20AE0FEC62C239A22EA
+schema	GradeResultDto	E2A146D4FA98FDAE0AE732BFDE83EB4CE9686DCC3ADA0E39E865352D36D0DD92
+schema	GradeRubricCriterionDto	197146E847A046E8E9286617608D4FC25C8D6FE9DB85CD8742174BCA43EE8DE7
+schema	GrammarCommonMistakeDto	6C49570C3C6B1E96FF6375510326D489B5449F299DBCF2FEBBE5F4C34C461C28
+schema	GrammarExampleDto	00AED8F3027FBDF9C659AB7D077CD3D86A1C551995EE1838D2AEDC1038523C71
+schema	GrammarRuleItemDto	E688F5EC8675816640F89336054372668FD49B95890B31D490F51F7BBF3F6CA2
+schema	GrammarTopicDetailDto	70436728F09957274D61CCA4ED1BD8A7F8796378B50F00B0CADA7587B66E03EE
+schema	GrammarTopicSummaryDto	D50831C859A9408287960D389E938D379B40D0CC85928D5C5791BDA28C82E07C
+schema	GrantScopedRoleRequest	34EFA4498C51D84803C023F49DEDA55FBDF472417DD24191FC54384A2D41AB4A
+schema	ImportCoursePackageRequest	2CE1DC0496826C25507D7B6A1E8D71B23C93EE87BE07F4B7D3BC6013E776FBE6
+schema	JsonElement	44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A
+schema	LanguageProfileDto	93F1FCD1DE766A5F24258982843BA8622FB96B102C019DE6AA0337BA031FE392
+schema	LearningPathDto	8EFFCD37349C09FC122D1AE83C9023DDAB4E0251C254EECD19CC2C437A2DD427
+schema	LearningPathLessonItemDto	E06D3C8B4F736C1E09652D34263A056074CE4FC7B89BF198A4141F2719505BA0
+schema	LearningPathModuleDto	60743BCA9A1F56FF701C7E45B446EF45DBD15A6A2E1A34DB974FA204ED86DBD3
+schema	LessonCompletionResultDto	B400876F4249C7CAD3B355B333CE75C15128405122BED1CED8DF7A5F90FBA358
+schema	LessonLexemeBindingItem	968636B6355E4FE549AC7D558D8E90E8F49925703995024044485EE0E5BF0C54
+schema	LessonLexemeItemDto	93F8689BF54E3095A1E7F1FF5C2ABC9BA2A70A1E299C6E1362CF0AA27E62ABBF
+schema	LessonPositionResultDto	C9C983708DC8CB0498EF915B85CA14271BDDF2382BCA5A83F2F06F997CD59564
+schema	LessonProgressDto	2C3A478A62025BF69B49E7A3EAF617AA133D3FCD906D6D393BFD0102B0E0B43F
+schema	LessonReviewStatus	82277CBA265E190392BA429A057A76D5263CC4DCB8736B1C1E02D10F4478EAE5
+schema	LexemeLookupDto	0DA1B86DB257432BFCD8F60BFEBD0EB893339D80ED1BEDB0156FC0387EDB8215
+schema	LoginRequest	DF971978A3843937873957C0E6640A15329BE84E902AB20D2FDB48B82E4FBD6A
+schema	LookupRequest	17481A4311522FEA92B4AEC45E648A3AEAB2AD07561F014C10D74052C881495F
+schema	MediaAssetDto	E0A95571662DF07FC8DC866EE29C9DFD7F30AE14C05B29502AEF59163E156963
+schema	MediaAssetsPageDto	6F3B71130ECF597E983EE63FC8C0B2D000CDF6CCA70255080E21B8CF063431BF
+schema	MistakeSourceType	6B24EEADA22F0EB76087BF7E380EB34A87A063C34E26438CE7754D6B27BB91C0
+schema	MistakesQueueDto	91128B0065AFDB69EF376BBEED4E81E7E06934C8A0460F0CE074AF03F44A7E94
+schema	MoveLessonRequest	027623DFCC8A77ECD13948564F11B2AF4A780F7869801D04F48AD6EE15EF20B8
+schema	NextLessonRecommendationDto	6EE9020B7F790FC7FB799208D2292941B17A8AF8DD8BBD074CAAC04AB2FEEB93
+schema	OfflineCourseManifestDto	3F55876C5AFDEA8FF0664076E6DF6B7152E20993484FA22345820146F022B63C
+schema	OfflineLessonPackageDto	7602FBBCE95034307A6258FE96A8551B52B5E754825C94A36B7C7F60E5A9A54F
+schema	OfflineSyncActionItem	EB4C17EC0D65D1F50723188438AF6AC5F752EAB794CB3BF168F9183A6C60CD63
+schema	OfflineSyncBatchRequest	265820478825AEB61968DA0BD49A5548E4E4BBAD24F8F4D41619E23B404F5E21
+schema	OfflineSyncBatchResponse	F7D50936AA3D07BFB979873470D722A1F752AAAFBBA54727843FAED7C35E08B5
+schema	OfflineSyncItemResultDto	9F488BDF8859DC5DCA7B095511364C0DA60DDA693FA0C59DDF16976AC51A3261
+schema	OidcCallbackRequest	113E3EB6EEFC6C72A84EAF5FD3B682E7ACB8919030E813A544A2CA23046ADAA3
+schema	OnboardingStep	D9C89FEDD4EDA3DA09FF06A1A6E3D9125057D3FAEAD1BFC9BEB60E4CA165F57E
+schema	PagedAdminExercisesResponse	0D5A79C51F5A4A26AE76C2CB83366E6E57EB777027DCA0C10FA96F079F3BC33C
+schema	PagedAuditLogsResponse	E0FE0218024491E309ECF1DCD2FB5834B0032F73E25A1426728F95FF90DE2A9B
+schema	PagedCoursesResponse	82225BF5289396CC3B26C5211BBA51D606ED30B3692CC27378A980A9146EFEE9
+schema	PagedPublicCatalogResponse	1E5922E83348C83E46A0D9FAB1E1D50205E1396A0B1ED4E60C30F1678FDB16DC
+schema	PagedUsersResponse	56A98FDCE70E658A267C2F4ACE185AE04C7723C1BBF8C734DD61C5D8892D023E
+schema	PatchUserProfileRequest	399EE72FC24F931760F2AEFB502F304C7C1714331937521F1FA12EB6A4E319A2
+schema	PatchUserWordRequest	681315B271ABEEE2D6127C218F4AFB0601B4E90028DE250442BF57F512EFB4F7
+schema	PlacementAnswerSubmission	742A5D0E4211918B036DF64AB3161B0A441B47890680AA41F3F2EAF06F521DD9
+schema	PlacementAttemptDto	0487C7AF76BBCC519ED43F917371FD337BD55881DB1F037FB5D6C54379AA36C7
+schema	PlacementAttemptStatus	B4F585ED44883149DBC0282F2C6F0048EC6491B6967A0A31DF3DDEFBCC8D19DD
+schema	PlacementEvaluationResultDto	4DE83E0825F16BF328056A3BDA7A7BB88CE15CC58C4D542EA4B797F2C0585DDA
+schema	PlacementLevelBreakdownDto	D5AD980932A4C0573E7390364896CAB591496199146C3BF8A1B3C63AB8D65741
+schema	PlacementQuestionDto	ED9F382766EF22AC2E6793D66E0F04595196072F2ADD651C905D5C924A44EE64
+schema	PlacementTestDto	A75F977B5B9F3C8C5D2CD7E0CF158BE73352D2751EF3B24F69754E567466180A
+schema	PlaygroundRunRequest	FE2BC8BDCF73E9BDA21DEA20C636C6BB3174F7A127636183FE964DB61F7293D3
+schema	PlaygroundRunResultDto	2D4B61815FB5FF05D47602F9E341F3EAB55AC55B7521B2422AB40630D2D52B6B
+schema	PracticeModeSummaryDto	1897A58B72FF43AA95E3238C95A85263D467A98948DBDD70F1A69B5ED070192E
+schema	PracticeOverviewDto	852FD2B95B2DC22F692B2179F158543FF90A1AF97B8CE3FF2D40966FB7ABDBC5
+schema	ProblemDetails	16A47E6BD620189743AC22F14F91F1EA422D2245BFE489F957FC832C680960A3
+schema	PronunciationFeedbackItemDto	CF94AE49D1CEFE002FC74C7E491F70A0697E9068C1AB3CF2C221F274B8905D65
+schema	ProviderUsage	6AE13CAA4FC77B9A80A3B8E9ABC91C93335A986670B0FC0F51D63BA514C7E75D
+schema	PublicCourseCardDto	123EA081A9019C777E20239AD6F1AC3399D60B4F7DA12C564E2CBED69370E4D7
+schema	PublicCourseDetailDto	47BF96084E80C4BE7329270F74BC1CA1B7AC1263326D6D917497CEB0A9D2C4D5
+schema	PublicDemoTranslateRequest	FB21227889DB4B80636298ED7E833D410C86C5A89FFF89FFE1C32331D66698E3
+schema	PublicExercisePromptDto	C9DCE0063D3A681216EAE985831B99BD0AB3D0D6E3FCAAD16C9FC546FD96BA6A
+schema	PublicSyllabusLessonDto	ACC260D415F462306E2878909A13873B8C10E0CF8E2F29CC7C1849A7E5220852
+schema	PublicSyllabusModuleDto	986A88E57BBBBA7CC338F478C0D4ED24B85999D10C4D18300718EE5A0955FAA9
+schema	PublicationStatus	D4DE371DD52208F8D22FA6C138B7FD65ED2B788A62617CC50D6529316EA1E7FF
+schema	PublishedLessonDto	416D5F3B7E1E713E16EECA53952FA0AA1C65CC9CABF415705AA1DCF5368E8009
+schema	RateReviewCardRequest	FA8B399AD96F92191B107924057F8ABF8B0D50A74E72FC2B069CAE74BF3366F7
+schema	RateReviewCardResponse	B874DDAFA1D8A2E64DEE1E351DDCBC8B873DDDA0872B839FC8FC8F605130E456
+schema	RecentActivityItemDto	BC12385E1C7830A0CC8634BDCF8689DEA44080B87664C8DF08231499FAC6C1E2
+schema	RecentPracticeSessionDto	7326CE4664CBE5BBE2FADE0E04D6C7F69D7B6DAB0DCC232CFC8257AD1C341804
+schema	RecordLessonPositionRequest	C8966D7D6BE52DCE4158A14155E8A9265598F04BB9B77180B464E5291052BB47
+schema	RegisterAcceptedResponse	886D79DAF31E1BAA7AF19EA3D6A1DEF7BFDA5B6E348A9AF5F0BA3C5D28A40D58
+schema	RegisterPushSubscriptionRequest	87D27F7B8DFCB93FA13F1DE99D3D602B443091A78B9B119E8E08A66087D007D7
+schema	RegisterUserRequest	5598225C525CDC928DCD86FA03261E5D33288B759A981CAC12B1A91284EE32DE
+schema	RelatedExpressionDto	4020FBB0C25242BF0DF5762AB06A2FA4C560AB62275E890DE7CF849D53E3799E
+schema	ReorderLessonsRequest	BEF2A8454C4096A5D06B4BE517F7FD97FC0ADB554B2FBA0726955D42A18E7D01
+schema	ReorderModulesRequest	2730B51B558107469338F60B1A8E543DC2F1CED2BD1FE6769267B3A447CF3C3F
+schema	ReplaceLessonExercisesRequest	0A6C24258BC4234F2824EA53EA90918C993CC79FFC8ACD36DB2AAF8994B46C48
+schema	ReplaceLessonLexemesRequest	76E32F6A5EAD979818BFD797DD9DEFD7EB4AC614678F953CE18B212C75F9F869
+schema	ReportContentIssueRequest	792C187119679FE8335AA3D24B6E12CF66AF4B3BC42C41FC536D262FD070DA7F
+schema	ResendVerificationRequest	5AF5E128AC1675FD3233C302849D5E4B9CCC275D78841419FEF9EC59ADD27CC2
+schema	ResetPasswordRequest	81B82AC55D19251CA0E80F571D29A1D29FBCF36821CFF4D63EBFE8E17597F90A
+schema	ResetPasswordResponse	886D79DAF31E1BAA7AF19EA3D6A1DEF7BFDA5B6E348A9AF5F0BA3C5D28A40D58
+schema	ReviewDecisionRequest	404A963028780C6441D9DC5DE8397CCB1A31E6AC3A4180FF3B945851C70D1CBA
+schema	RevokeAllSessionsRequest	AB2254C04BA56B491ED090D23C70CF99619777AF80D3C69D9ECC6BDB08988FFB
+schema	RevokeAllSessionsResponse	F9CF143ABEB6CD673322A51985DD6A4B77E0D9081C2B463AE07B8A8F34585160
+schema	RewardRuleVersionDto	AFC2295FCAF8AD5D3020173EBF66757A361BCBE3134952FC8C4B22FD3FB3AA3A
+schema	RewardsSummaryDto	4027B79055E5B14D6AA4C0B376CF5876ACB72EDC6E849BAC3C7B59F22878CB17
+schema	RoleDefinitionDto	8ABC5FFE0093BDDBC2111AA6F1A03A76E2E9E0881FB8FDD233F46E786F1AE162
+schema	RoleScopeType	A79D843BA9ABE544E3FA3C882603C004D59E277033E78BB2B35D22354C920F9F
+schema	RoleplayMissionDto	6051CFB5FA2E21780340A24071E8C051905C29A63D973B4294B23DA9B91DED91
+schema	RoleplayScenarioDto	B1EB4E29354D4DAFCFB551A118E7CABB7EC0E516273321A1CDC8D894D4F6F707
+schema	RoleplaySessionDetailDto	54C5AB42327F4A4CD764DA45D0CF82182C89761219D783E80B5BD8A9FFA4292D
+schema	RoleplaySessionSummaryDto	62EAEB405CAA2DEAEB6260AA097A6259CBAE3C7B5A27E7B1C984890C0CEEA498
+schema	RoleplaySummaryDto	B2489321A27B9DED8D6D522E5FBB8A2DAB78F0B347BC4D5892DAD0330B35CDDC
+schema	RollbackAgentRequest	C3C63A91D10D2015D9A713A624A54DF64AD6A726DD015BB2059CE19D2707EE96
+schema	SaveCustomBlockTemplateRequestDto	F9109C77605DEE99A49C2E17D7F66D5054943738E0A50E0F5AD657DFCC146C8E
+schema	SaveLessonBlocksRequest	D94F563A4F1FA88F992231B6B76624A76CDC65ACD7AE4BF6EAF469714C061285
+schema	SaveLessonProgressRequest	ACC2AE2271E53BCEBCB84BD090D473B040989C2CB03BA5C53744FCAC36E3E3E3
+schema	SaveUserWordRequest	1DE42CA3E5A2D2E413BB7C5B201A62464CCB62AF92261F6134962EBA78DD75B2
+schema	ScopedRoleAssignmentDto	5A3270D24A816BD402EEBDF40264F4A21EBF0400FDA1D8E5B20C833EAF02F0C4
+schema	SendRoleplayMessageRequest	44C822EA99064BAB0FDC42143107369B25EF5C39D22DCD0A3740A0249A299193
+schema	SendRoleplayMessageResponse	F3E6A867B1657E7D24C67822701EF71B83E922AEA5A91FE17308A62D3522A37C
+schema	SendTutorMessageRequest	44C822EA99064BAB0FDC42143107369B25EF5C39D22DCD0A3740A0249A299193
+schema	SendTutorMessageResponse	2AB914D9E82405C8A0FBE1AD6ED0F170698D9A0FE06A85F4E0BC769F77FBE54B
+schema	SkillProgressDto	096BFBE88F7B0D0E1022D3FBF89DC43112C046DE4AE08FA877100E142F0A1B5B
+schema	SkipSessionItemRequest	3B88154B28ECF8CD962953092C125189E6C7951D69A9DC25F535A363B7CC5F75
+schema	SkipSessionItemResponse	2994F6A08B7F3198A811626AA27BB94A01D78D8FFBCF19EB6F1301D6DF0ECB2F
+schema	SpeakingPromptDto	CE39DED8F858D455621EDDA1E423E63CA96DBCF0B437807CD8E33C3D8F0C79C4
+schema	SpeechAttemptDto	FCD7B61831909D96B766755DC34CAA95F53B5C6989C358B44018A18795D78E96
+schema	SpeechAttemptSummaryDto	9599472CA6E1189074F559FCEAB1FDD8AA5865B5B4ACEC7AD2F1FAFD75E40CDD
+schema	SpeechPlaybackUrl	E6DD21166E9A8D8A49E38724F0AD3FA6FFF6EE9AB58CBC55961E3115D8153E48
+schema	SpeechPrewarmResultDto	E945F2A1E142D40CEDCE9150BBC663AA5CD7B54C8D878640176831A89268C0F5
+schema	SpeechVoiceOptionDto	68783347B761C583CB575E287C3DF15DDE528EA7769F3FB5C9D5F6580273F760
+schema	SpeechVoicesResponseDto	F6377D9D0E6956B14124A996B33C46783B5BF4213F713E2519249BDED1714B63
+schema	SrsCardState	878641AA8B91EBF9074692C82BDEEF0BCFB637ECF5C5DD7C0E6A4DB54496D908
+schema	SrsIntervalPreviewDto	AC25EF68B02D23506210804C9A1939D1EB66D36E1B424BBE2ED2F91F11D9154F
+schema	SrsRating	B7556B8A690330529F288C1F450AD35071C80F3D2558B6547A82322BE4869E5A
+schema	StandardTranslation	C382926A93E492CAC5B530A45FCFEDA028A79B2176125DDADDAFDDDBFA687BED
+schema	StartExerciseSessionRequest	B9FFA629815D445BA3E2DCA9BB30CDC55FC1F2A8C509253DFB2C8CE5D62BD249
+schema	StartExerciseSetRequest	669F3AFE1AF098F90BA890B61D6EDE67D2C5E4ED3D43901A363F0598D27D4002
+schema	StartExerciseSetResponse	3E42C748A064F8774B3BC7D09CE4A824031E4F54D4CF481036A7E9DC7126CA8C
+schema	StartMistakesSessionRequest	975A9DF874174105D3105FAB84FD8C3360F452F04EA423C2AEB65AC19575914D
+schema	StartPlacementAttemptRequest	759B596B1BC690DEB60C3B9745C1AFD70F4A16201CC6B0D96D50886D74223D52
+schema	StartRoleplayRequest	6D3470417095E322CC35E49C13923871480BE0B6FAE4A990604EF109457E3B6F
+schema	StudentProgressOverviewDto	8079F11E6FABEF54B8CCE0B6F80AA23931352B73F8C1EC3BBCB7C3E684A7367B
+schema	StudyPlanDto	A1ABCAC8647EB5F965CEB3979A75AC9615F19841618940111D06EFC7BFF64DF7
+schema	StudyPlanItemDto	3EC444413F8F160E8F7A89544EE215AC9537C6AE322C3767EAA8173165131219
+schema	StudyPlansOverviewDto	763CA96B8577EF1EF6C4ED39D3A8CC95A0DA0484E0F824FB47A073462D7F2524
+schema	SubmitAiReportRequest	CB301980A6C2B8F5594255E159B12E484D1AACEAB840896892FE4CA38FA03846
+schema	SubmitPlacementAnswerRequest	FFCE568B9398F5786D6CF5F1428A7EDCB12D45871C16366B340E6B3497720FF1
+schema	SubmitSessionAnswerRequest	316A769229A00BCEDA68D4D4B198571116A027A73086211B9144438C1BA39AD7
+schema	SubmitSessionAnswerResponse	D01038F874A199E6F684888D1C555FBE6B9617F37A9226637759C8561B240661
+schema	SynthesizeSpeechRequest	212A77C0DC669A011659DBA30ED67F92EFFA496DD5053CA685BE6228FC08354B
+schema	SystemHealthSnapshotDto	F9F7FDCA891FD0347A73DB0A2C35F584382AAF5042508F834A7B502873E30B39
+schema	SystemStorageSnapshotDto	6E75A991933C14A547F5885E19754F65C127A9C4ADC6B5E9D0FF583CC4E4D029
+schema	TodayChallengesDto	4BC1439523D6FDDCC6ED4AFBA9C8E752F347461F8E859CD92B8205DA43ACFEC6
+schema	ToggleAgentRequest	40C3E21BFA6669698A01363AE336324CCBEC5B9BEE4528D53BC61CC54190F15D
+schema	TopCourseAnalyticsDto	160C04D08E5D17753711E5E0638CD4536AC85F530B4923C6ED690FE7061DD89C
+schema	TranslateTextRequest	0715E47BC48CD3C7750EAE1A907E5D3C2BF3C77547C4E7B6014764FBD518BEEC
+schema	TranslationBreakdownItemDto	6C56F62A34484A92BCD2DC6B80812EEF04EF54A22E5EC1571D5D72703D4FC506
+schema	TranslationChange	797AA7FBBA4A679310B3B69440B04B0C814F9D5684AC52A3697239842249F489
+schema	TranslationDirection	39D7DC0952531A5ED2FD14C93AD9160F7FEEB87F9F064B928C9D29DC1C20D701
+schema	TranslationHistoryItemDto	E91254270E00574821ACAEC9E3232F07BDF269E6F80E4BEE0D3D1D2A00A680D2
+schema	TranslationPage	71A93EB51F0B2839BF2F6E0C39F9C0CBC6CFD9120C4E9B4A0C7A36E6C3A087AF
+schema	TranslationProviderConfiguration	86F65C2F180EB5D10DF0F39E84E49E42D9959F9212E2B11C3FB42EF26B4F1047
+schema	TranslationResultDto	1414F9F980F7FF70CD5795C9C926277403FF0B84EB32D057A87D02FB2F422672
+schema	TranslationRow	E16F5D88CCD78E3FEE96FD650127D52C47180659B60DC85CB90BEC76B1353FCD
+schema	TranslationSearch	7C5E16A72CB9EF8A46A9364BA17F373F9B20DE55024CB09115F0940F5413A880
+schema	TutorCorrectionDto	17344D223EDBF2D84BD18BF9D30E8FF36B4CE2C050268619A782C5AA08583A37
+schema	TutorVocabItemDto	999B17B13C5A1D41AC349AEE0FF9EF5CB6F9F81BF429011124F6422623C5118C
+schema	UiTheme	C536F084DE32E44FACA53A216339DDFDAF2B4588A37A58E82A6E3A81FB5B4088
+schema	UpdateAdminExerciseRequest	54070F9329B5CAC91A1504D674399A8F054D776AEAC3D0670C0460860FB855CB
+schema	UpdateAdminUserRequest	BF74117F7FBC91D6F738EBBF570349EC6D29FE8D35D9AD41ECC701566E3E395C
+schema	UpdateAiSafetyReportStatusRequest	53444DA3FA00981D1C726F0B8B7EABCF839B246FFFDE4503F49D5664D0A7D39A
+schema	UpdateContentIssueStatusRequest	53444DA3FA00981D1C726F0B8B7EABCF839B246FFFDE4503F49D5664D0A7D39A
+schema	UpdateCourseRequest	325DC73D570EC5D408043DA5304A2F70688252424B71E946294654304D3F58B8
+schema	UpdateFeatureFlagRequest	1DE6110669A2BC319BD1F7C4AC0C1493CB090001AB53018831FC411519256B96
+schema	UpdateGrammarTopicRequest	2B71A0512D77771A108CE9930860F77E1307F83A2F8A67439A17686AF1EC264B
+schema	UpdateLeaderboardPreferenceRequest	200294A376E59336BA4A53A9BC10B03150ACEB06348C229AFEF2508D50B830D4
+schema	UpdateLessonRequest	026D093310747ECE987750B320F19FF90D7B421AA8C11542284923400F991F0A
+schema	UpdateMediaMetadataRequest	AF3C81A4290821EC1AC5F34E89E2DCE758190B5DAF3543CF0E86E39F537CA479
+schema	UpdateModuleRequest	57663FEA72E0A4708C33A9B238E7BD32E55D26AF35CF97AAAD90AC6CC6B756CA
+schema	UpdateReminderPreferenceRequest	5B9D673E2B7A1BF075FC6AFA1213E0AAC638C2BB9122081E750A1FB80E21827C
+schema	UpdateSystemSettingRequest	1D2214AE8E95E1BA541899CC04F99B1962DA4137F861ABE83C5E4A74FED3DEC9
+schema	UpdateUiLocaleRequest	712B03BFC9259D8072569DE22002647BCD24F939EA0CB4F07D31297264F259E8
+schema	UpdateUiLocaleResponse	B47529F208059DF154E75E41A5F86EDE9ACF727ECAC12AB5CFC311E44DCD270E
+schema	UpsertGrammarExampleRequest	6C8165380D6D8609E4BCCF55B31DF1080054101647C9A10A2995BF3D78A7E4CC
+schema	UpsertTranslationRequest	FADBA4D657BA29DAC118A2AEC01C7FBB4F4E5A1F557CEA7999C431047EEC75FB
+schema	UserAchievementDto	ED373CF9C9B2F66B74780D383602782DC2F2133DFE581D6E8D5D19B0494B5C55
+schema	UserEntitlementSnapshot	F2AD24C04ACCC01B5906569CE4AEDAF02475B81C6C7A6A8FB92F7965BFBDE95D
+schema	UserLanguageProfileDto	1F00419916E5DB7E4074061E76A220D171E060F4EDFD73C0A91089DA91EAA76A
+schema	UserMistakeDto	364F9B603C8EA8B811A2E20695908B0028129290E898DC502E9D63B658777646
+schema	UserProfileDto	8763F427537921AA78A956286B2AB204F72EFE3CEB91F74B8B189C3343ABF05A
+schema	UserSessionDto	373F99FACA9DF2288ACE9DB5D06B0D8A93DFDA4FEE3966CF9021D249A1C504E0
+schema	UserStatus	27AB19859093DE460889192B32FB8613BF8EECC5270B09F9DCFA32C248AAE400
+schema	UserWordDto	97FC8ADAA1628DD250D9605ED521E20E8E2A5495D5186511A892720F7B63E55A
+schema	VatBreakdownDto	C176612AB16075863DF972A60FAD2EB51B2DC680062CA5D29D66B866200BCBBB
+schema	VerifyEmailRequest	12301804D01BB9AC868EF15E0A58DF8973064472C5A8DF3DAF52FCC9757CBE97
+schema	VerifyEmailResponse	886D79DAF31E1BAA7AF19EA3D6A1DEF7BFDA5B6E348A9AF5F0BA3C5D28A40D58
+schema	VerifyMfaLoginRequest	2B8265FB484C74730B7514A9EE61A3A1272B7133C020CED5BF692053ADBB46F1
+schema	WeeklyActivityDayDto	325D2CCB1EF13FDE3FEC41F4E53FB492FC226FB08AA62EDC469B87D67D773269
+schema	WordSourceType	E05B1F3A19D2623661E47C1613ACB74591672A00EB6E8997FE64EF6536C04754
+schema	WritingAnnotationDto	C47041DFB85CE0C8804851FC5F705CA9E59CEE5720E837B2D966EEB004FB02C6
+schema	WritingReviewDto	78C6B216C5EA553F00DEC021FE242F0828E0464D659FAFF8D48904242F794B56
+schema	WritingReviewSummaryDto	3C4A19657C002E2D5F8B69C286C72DAEA48AF252617C4DEDAE07CF94AADCD5DB

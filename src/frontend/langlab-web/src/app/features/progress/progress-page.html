@@ -8,7 +8,7 @@
         (click)="setPeriod(7)"
         [attr.aria-pressed]="periodDays() === 7"
         class="rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer"
-        [class.bg-[var(--color-primary)]]="periodDays() === 7"
+        [class.bg-[var(--color-primary-solid)]]="periodDays() === 7"
         [class.text-white]="periodDays() === 7"
         [class.text-[var(--color-text-secondary)]]="periodDays() !== 7"
       >
@@ -19,7 +19,7 @@
         (click)="setPeriod(30)"
         [attr.aria-pressed]="periodDays() === 30"
         class="rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer"
-        [class.bg-[var(--color-primary)]]="periodDays() === 30"
+        [class.bg-[var(--color-primary-solid)]]="periodDays() === 30"
         [class.text-white]="periodDays() === 30"
         [class.text-[var(--color-text-secondary)]]="periodDays() !== 30"
       >

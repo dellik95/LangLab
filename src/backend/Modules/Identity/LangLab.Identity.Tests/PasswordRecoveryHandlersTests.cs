@@ -30,7 +30,7 @@ public sealed class PasswordRecoveryHandlersTests
 
         var user = User.Register(Email.FromTrusted("recover@langlab.eu"), hasher.HashPassword("OldPassword123"), "Recover", DefaultLocales.Ukrainian, DefaultLocales.Spanish);
         user.ConfirmEmail(FixedNow);
-        var oldSession = RefreshSession.Create(user.Id, Guid.CreateVersion7(), "old-session-hash", FixedNow.AddDays(7), "browser-1");
+        var oldSession = RefreshSession.Create(user.Id, Guid.CreateVersion7(), "old-session-hash", FixedNow.AddDays(7), "browser-1", FixedNow);
         const string rawResetToken = "reset-secret-token";
         var resetToken = SecurityToken.Create(user.Id, SecurityTokenPurpose.ResetPassword, crypto.ComputeSha256Hex(rawResetToken), FixedNow.AddHours(2));
 

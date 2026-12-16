@@ -62,11 +62,13 @@ public sealed class AiGatewayTests
         int monthlyTokenLimit = 10_000,
         decimal monthlySpendCapUsd = 5.00m,
         string region = "swedencentral",
-        bool enforceEu = true)
+        bool enforceEu = true,
+        Microsoft.EntityFrameworkCore.Diagnostics.SaveChangesInterceptor? fault = null)
     {
         var dbName = $"AiTests_{Guid.NewGuid():N}";
         var dbOptions = new DbContextOptionsBuilder<AiDbContext>()
             .UseInMemoryDatabase(dbName)
+            .AddInterceptors(fault == null ? [] : new Microsoft.EntityFrameworkCore.Diagnostics.IInterceptor[] { fault })
             .Options;
 
         var db = new AiDbContext(dbOptions);
@@ -94,6 +96,58 @@ public sealed class AiGatewayTests
             NullLogger<AgentRunner>.Instance);
 
         return (db, runner, provider, options);
+    }
+
+    [Fact]
+    public void AgentDeadline_RecognizesWrappedTransportTimeoutAndPreservesCallerCancellation()
+    {
+        var timeout = AgentFailure.Map(new HttpRequestException("Transport closed"), "uk", cancelled: false, deadlineReached: true);
+        Assert.Equal(AiErrorCodes.ProviderTimeout, timeout.Code);
+        Assert.Equal(AiExecutionStatus.TimedOut, timeout.Status);
+
+        var cancelled = AgentFailure.Map(new OperationCanceledException(), "en", cancelled: true, deadlineReached: true);
+        Assert.Equal(AiErrorCodes.Cancelled, cancelled.Code);
+        Assert.Equal(ReservationState.Released, cancelled.State);
+    }
+
+    [Fact]
+    public async Task Lost_commit_acknowledgement_and_log_failure_do_not_charge_twice()
+    {
+        var faults = new LostAcknowledgement();
+        var (db, runner, provider, _) = await CreateHarnessAsync(fault: faults);
+        var request = BuildRequest(Guid.NewGuid(), "lost-ack");
+        var first = await runner.RunStructuredAsync<TranslationAgentOutput>(request, _ => true);
+        Assert.IsType<AgentRunResult<TranslationAgentOutput>>(first.Value);
+        Assert.True(faults.Triggered);
+        db.ChangeTracker.Clear();
+        var replay = await runner.RunStructuredAsync<TranslationAgentOutput>(request, _ => true);
+        Assert.True(Assert.IsType<AgentRunResult<TranslationAgentOutput>>(replay.Value).FromIdempotentCache);
+        Assert.Equal(1, provider.CallCount);
+        Assert.Empty(db.AiExecutionLogs);
+        Assert.Equal(ReservationState.Committed, (await db.UsageReservations.SingleAsync()).State);
+    }
+
+    private sealed class LostAcknowledgement : Microsoft.EntityFrameworkCore.Diagnostics.SaveChangesInterceptor
+    {
+        public bool Triggered { get; private set; }
+        public override ValueTask<int> SavedChangesAsync(Microsoft.EntityFrameworkCore.Diagnostics.SaveChangesCompletedEventData data,
+            int result, CancellationToken cancellationToken = default)
+        {
+            if (!Triggered && data.Context!.ChangeTracker.Entries<UsageReservation>().Any(r => r.Entity.State == ReservationState.Committed))
+            {
+                Triggered = true;
+                throw new IOException();
+            }
+            return ValueTask.FromResult(result);
+        }
+
+        public override ValueTask<Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<int>> SavingChangesAsync(
+            Microsoft.EntityFrameworkCore.Diagnostics.DbContextEventData data, Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<int> result,
+            CancellationToken cancellationToken = default)
+        {
+            if (data.Context!.ChangeTracker.Entries<AiExecutionLog>().Any()) throw new IOException();
+            return ValueTask.FromResult(result);
+        }
     }
 
     private static AgentRunRequest BuildRequest(Guid userId, string requestId, string text = "Привіт, як справи?", int estimatedTokens = 500) =>
@@ -249,6 +303,36 @@ public sealed class AiGatewayTests
         Assert.Equal(firstRes.Output.Translation, secondRes.Output.Translation);
         Assert.Equal(1, provider.CallCount); // Provider invoked ONLY once!
         Assert.Equal(1, await db.AiExecutionLogs.CountAsync());
+    }
+
+    [Fact]
+    public async Task Replay_with_changed_input_cannot_read_the_original_response()
+    {
+        var (_, runner, provider, _) = await CreateHarnessAsync();
+        var user = Guid.NewGuid();
+        await runner.RunStructuredAsync<TranslationAgentOutput>(BuildRequest(user, "same"), _ => true);
+        var other = await runner.RunStructuredAsync<TranslationAgentOutput>(BuildRequest(user, "same", "Інший текст"), _ => true);
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(other.Value).Value);
+        Assert.Equal(1, provider.CallCount);
+    }
+
+    [Fact]
+    public async Task An_abandoned_reservation_releases_its_original_month_and_does_not_reopen_the_key()
+    {
+        var (db, _, _, _) = await CreateHarnessAsync();
+        var repo = new EfAiRepository(db);
+        var user = Guid.NewGuid();
+        var now = new DateTimeOffset(2026, 12, 31, 23, 55, 0, TimeSpan.Zero);
+        Task<BudgetReservationResult> Reserve(string key, DateTimeOffset time) =>
+            repo.TryReserveBudgetAsync(user, key, key, "test", time.ToString("yyyy-MM"), 10, 0.6m,
+                100, 1m, "trace", time);
+        var first = await Reserve("a", now);
+        Assert.Equal(BudgetReservationStatus.SpendCapExceeded, (await Reserve("b", now)).Status);
+        Assert.Equal(BudgetReservationStatus.Reserved, (await Reserve("b", now.AddHours(2))).Status);
+        Assert.Equal(BudgetReservationStatus.TerminalFailure, (await Reserve("a", now.AddHours(2))).Status);
+        Assert.False(await repo.CommitReservationAsync(first.Reservation!.Id, 20, 1m, "{}", now.AddHours(2)));
+        Assert.Equal(0m, (await db.AiQuotas.SingleAsync(q => q.PeriodKey == "2026-12")).ReservedUsd);
+        Assert.Equal(0.6m, (await db.AiQuotas.SingleAsync(q => q.PeriodKey == "2027-01")).ReservedUsd);
     }
 
     [Fact]

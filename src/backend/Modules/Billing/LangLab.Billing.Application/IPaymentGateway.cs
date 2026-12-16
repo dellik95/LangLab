@@ -1,12 +1,12 @@
-using LangLab.Billing.Domain.Entities;
-
 namespace LangLab.Billing.Application;
 
 public interface IPaymentGateway
 {
     string ProviderName { get; }
-    bool IsDevMode { get; }
     bool IsEnabled => true;
+    bool SupportsEmbeddedCheckout { get; }
+
+    Task<PaymentGatewayCheckoutResult> GetEmbeddedCheckoutAsync(string sessionId, CancellationToken cancellationToken);
 
     Task<PaymentGatewayCheckoutResult> CreateCheckoutSessionAsync(
         PaymentGatewayCheckoutRequest request,

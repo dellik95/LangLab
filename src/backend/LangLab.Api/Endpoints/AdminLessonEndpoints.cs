@@ -90,7 +90,7 @@ public static class AdminLessonEndpoints
         .Produces<AdminLessonPreviewDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status404NotFound);
 
-        // Wave 8 CMS: Reorder, Move (cross-language blocked), Block Editor, Revisions & Review Workflow
+        // CMS: Reorder, Move (cross-language blocked), Block Editor, Revisions & Review Workflow
         app.MapPut(ModuleLessonsReorderRoute, async (
             Guid moduleId,
             ReorderLessonsRequest request,
@@ -163,6 +163,7 @@ public static class AdminLessonEndpoints
 
         app.MapPost(LessonRestoreRevisionRoute, async (
             Guid id,
+            int? expectedVersion,
             Guid revisionId,
             ICurrentUser currentUser,
             RestoreLessonRevisionCommandHandler handler,
@@ -170,7 +171,7 @@ public static class AdminLessonEndpoints
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.HandleAsync(id, revisionId, actorId, ct);
+            var outcome = await handler.HandleAsync(id, revisionId, actorId, ct, expectedVersion);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -179,13 +180,14 @@ public static class AdminLessonEndpoints
 
         app.MapPost(LessonSubmitReviewRoute, async (
             Guid id,
+            int? expectedVersion,
             ICurrentUser currentUser,
             SubmitForReviewCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } actorId) return Results.Unauthorized();
-            var outcome = await handler.HandleAsync(id, actorId, ct);
+            var outcome = await handler.HandleAsync(id, actorId, ct, expectedVersion);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
@@ -226,13 +228,14 @@ public static class AdminLessonEndpoints
 
         app.MapPost(LessonPublishCmsRoute, async (
             Guid id,
+            int? expectedVersion,
             ICurrentUser currentUser,
             PublishLessonCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } publisherId) return Results.Unauthorized();
-            var outcome = await handler.HandleAsync(id, publisherId, ct);
+            var outcome = await handler.HandleAsync(id, publisherId, ct, expectedVersion);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.ContentPublish)

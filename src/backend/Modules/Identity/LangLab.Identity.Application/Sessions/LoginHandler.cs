@@ -1,12 +1,12 @@
-using LangLab.BuildingBlocks.Application.Validation;
-using LangLab.Identity.Application.Security.Mfa;
 using FluentValidation;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.Validation;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Identity.Application.Abstractions;
 using LangLab.Identity.Application.Constants;
+using LangLab.Identity.Application.Security.Mfa;
 using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
@@ -85,55 +85,34 @@ public sealed class LoginHandler(
                     nowUtc,
                     string.Empty,
                     nowUtc,
-                    BuildUserDto(user, roles),
+                    BuildUserDto(user, roles, nowUtc),
                     MfaRequired: true,
                     MfaChallengeToken: mfaToken);
             }
         }
-        var familyId = Guid.CreateVersion7();
-        var accessToken = jwtTokenService.IssueAccessToken(user, roles, familyId);
-        var rawRefreshToken = cryptoTokenService.GenerateOpaqueToken();
-        var refreshHash = cryptoTokenService.ComputeSha256Hex(rawRefreshToken);
         var refreshDays = request.RememberMe
-            ? IdentityApplicationConstants.RefreshTokenDefaultDays * 2
+            ? SessionIssuance.RememberedPasswordDays
             : IdentityApplicationConstants.RefreshTokenDefaultDays;
-        var refreshExpiresAtUtc = nowUtc.AddDays(refreshDays);
-
-        var session = RefreshSession.Create(
-            user.Id,
-            familyId,
-            refreshHash,
-            refreshExpiresAtUtc,
-            string.IsNullOrWhiteSpace(deviceInfo) ? "unknown" : deviceInfo,
-            nowUtc,
-            rawIp);
-
-        await repository.AddRefreshSessionAsync(session, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
-
-        return new AuthTokenPair(
-            accessToken.Token,
-            accessToken.ExpiresAtUtc,
-            rawRefreshToken,
-            refreshExpiresAtUtc,
-            BuildUserDto(user, roles));
+        return await SessionIssuance.IssueAsync(user, roles, cryptoTokenService, jwtTokenService,
+            repository, repository.SaveChangesAsync, nowUtc, refreshDays,
+            string.IsNullOrWhiteSpace(deviceInfo) ? "unknown" : deviceInfo, rawIp, cancellationToken);
     }
 
     public static IReadOnlyList<string> ExtractRoles(User user) =>
         user.RoleAssignments
-            .Where(ra => ra.Role is not null)
+            .Where(ra => ra.Role is not null && ra.ScopeType == RoleScopeType.Global)
             .Select(ra => ra.Role!.Code)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToArray();
 
-    public static AuthenticatedUserDto BuildUserDto(User user, IReadOnlyList<string> roles)
+    public static AuthenticatedUserDto BuildUserDto(User user, IReadOnlyList<string> roles, DateTimeOffset nowUtc)
     {
         var activeLang = user.Profile?.ActiveTargetLanguage ?? DefaultLocales.Spanish;
         var langProfile = user.LanguageProfiles.FirstOrDefault(lp =>
             string.Equals(lp.TargetLanguage.Value, activeLang, StringComparison.OrdinalIgnoreCase));
 
         var isAdmin = roles.Any(r => string.Equals(r, IdentityRoles.Administrator, StringComparison.OrdinalIgnoreCase));
-        var normalizedPlan = PlanCodes.Normalize(user.PlanCode);
+        var normalizedPlan = user.EffectivePlan(nowUtc);
         var entitlements = PlanEntitlementMatrix.ResolveEntitlements(normalizedPlan, isAdmin);
 
         var scopedRoles = user.RoleAssignments

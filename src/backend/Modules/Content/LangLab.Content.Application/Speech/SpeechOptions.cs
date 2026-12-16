@@ -1,7 +1,3 @@
-using LangLab.BuildingBlocks.Domain.Helpers;
-using LangLab.Content.Contracts;
-using Microsoft.Extensions.Options;
-
 namespace LangLab.Content.Application.Speech;
 
 public sealed class SpeechOptions
@@ -19,4 +15,16 @@ public sealed class SpeechOptions
     public string? AzureRegion { get; set; }
     public string? AzureKey { get; set; }
     public string DefaultSpanishVoice { get; set; } = DefaultPiperSpanishVoice;
+
+    public bool IsConfigured => Provider switch
+    {
+        SpeechProviderKind.OpenAiCompatible => TryGetEndpoint(out _),
+        SpeechProviderKind.AzureSpeech => !string.IsNullOrWhiteSpace(AzureRegion) && !string.IsNullOrWhiteSpace(AzureKey),
+        _ => false
+    };
+
+    public bool TryGetEndpoint([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out Uri? uri) =>
+        Uri.TryCreate(Endpoint, UriKind.Absolute, out uri)
+        && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+        && !string.IsNullOrWhiteSpace(uri.Host) && uri.Port > 0;
 }

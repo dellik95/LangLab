@@ -35,7 +35,7 @@ flowchart LR
 | **Language Demo** | `/learn/:languageSlug` | Interactive demo lesson without sign-up + rate-limited guest contextual translator |
 | **Public Catalog** | `/courses`, `/courses/:slug` | Filterable catalog by level and **Program** (`Course.Program`), with open demo preview lessons |
 | **Authentication** | `/auth/login`, `/auth/register` | Full-bleed Day/Night split layout, Email+Password, Google OIDC, MFA (TOTP) |
-| **Pricing & Billing** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Premium (Pro)`, `Team` (monthly/annual), EU VAT calculation, PDF invoices, Stripe / Dev checkout |
+| **Pricing & Billing** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Premium (Pro)`, `Team` (monthly/annual), EU VAT calculation, PDF invoices, Stripe Checkout |
 
 ### Public Landing (Light & Dark Themes)
 ![LangLab Landing — Light Theme](../screenshots/landing-light.png)

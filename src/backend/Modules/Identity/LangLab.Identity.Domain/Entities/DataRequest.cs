@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Helpers;
 using LangLab.BuildingBlocks.Domain.Primitives;
 using LangLab.Identity.Domain.Enums;
 
@@ -43,7 +44,8 @@ public sealed class DataRequest : Entity<Guid>
     {
         return new DataRequest
         {
-            Id = Guid.CreateVersion7(),
+            // One deletion per account lifetime. Existing requests keep their original ids.
+            Id = HashingHelpers.StableId($"identity:delete:v1:{ownerId:N}"),
             OwnerId = ownerId,
             Type = DataRequestType.Delete,
             Status = DataRequestStatus.Pending,

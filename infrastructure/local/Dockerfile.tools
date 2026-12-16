@@ -1,6 +1,6 @@
 # Multi-stage Dockerfile for LangLab database initialization tools:
 #   - target `migrator` : applies EF Core migrations across all 4 modules and bootstraps initial admin
-#   - target `importer` : idempotently imports & publishes Spanish A1/A2/B1 courses (24 modules, 93 lessons)
+#   - target `importer` : validates and publishes the Spanish A1/A2/B1 courses
 
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
@@ -22,4 +22,5 @@ FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS importer
 WORKDIR /app
 COPY --from=build /out/importer ./
 COPY src/backend/tools/ContentImporter/SeedData/spanish ./SeedData/spanish
+COPY src/frontend/langlab-web/public/images ./SeedData/spanish/public/images
 ENTRYPOINT ["dotnet", "LangLab.ContentImporter.dll", "--source", "/app/SeedData/spanish", "--publish"]

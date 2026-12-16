@@ -11,6 +11,10 @@ import { SessionStore } from '../session/session.store';
 import { I18nStore } from './i18n.store';
 
 describe('I18nStore', () => {
+  afterEach(() => {
+    localStorage.removeItem(STORAGE_KEYS.uiLocale);
+  });
+
   beforeEach(() => {
     localStorage.removeItem(STORAGE_KEYS.uiLocale);
     TestBed.configureTestingModule({});

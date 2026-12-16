@@ -12,6 +12,8 @@ public sealed record PublishedLessonRefDto(
 /// <summary>
 /// Cross-module read-only contract allowing AI Study Planner (#43) to validate generated
 /// lesson references strictly against published courses and lessons.
+/// Return all published references in stable catalog order. The planner ranks the complete
+/// set by level and learning goals before applying the prompt budget.
 /// </summary>
 public interface IPublishedLessonCatalogReader
 {

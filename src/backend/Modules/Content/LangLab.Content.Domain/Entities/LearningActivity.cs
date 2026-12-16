@@ -19,6 +19,7 @@ public sealed class LearningActivity : Entity<Guid>, ILanguageScoped
     public DateOnly LocalDate { get; private set; }
     public string Timezone { get; private set; } = "UTC";
     public int DurationSec { get; private set; }
+    public string? PayloadHash { get; private set; }
     public string EventId { get; private set; } = string.Empty;
 
     public static LearningActivity Create(
@@ -30,9 +31,11 @@ public sealed class LearningActivity : Entity<Guid>, ILanguageScoped
         DateOnly localDate,
         string timezone,
         int durationSec,
-        string eventId) => new()
+        string eventId,
+        string? payloadHash = null) => new()
     {
         Id = Guid.CreateVersion7(),
+        PayloadHash = payloadHash,
         UserId = userId,
         LessonId = lessonId,
         TargetLanguage = targetLanguage,

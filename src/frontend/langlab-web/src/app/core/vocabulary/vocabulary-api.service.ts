@@ -93,10 +93,11 @@ export class VocabularyApiService {
     userWordId: string,
     requestId: string,
     rating: SrsRatingValue,
+    expectedVersion?: number,
   ): Observable<RateReviewCardResponse> {
     return this.http.post<RateReviewCardResponse>(
       `${API_ROUTES.meReviews}/${encodeURIComponent(userWordId)}/rate`,
-      { requestId, rating },
+      { requestId, rating, expectedVersion },
     );
   }
 

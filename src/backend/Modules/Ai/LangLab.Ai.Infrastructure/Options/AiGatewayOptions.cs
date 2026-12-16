@@ -24,7 +24,8 @@ public sealed class AiGatewayOptions : IAiGatewayOptions
 {
     public const string SectionName = "Ai";
 
-    public string Provider { get; set; } = "Mock";
+    public const string MockProvider = "Mock";
+    public string Provider { get; set; } = MockProvider;
     public string Region { get; set; } = "swedencentral";
     public bool EnforceEuResidency { get; set; } = true;
     public int DefaultMonthlyTokenLimit { get; set; } = AiLimits.DefaultMonthlyTokenLimit;

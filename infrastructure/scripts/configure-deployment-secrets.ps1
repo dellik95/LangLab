@@ -44,10 +44,12 @@ function Assert-Success([string]$Action) {
     if ($LASTEXITCODE -ne 0) { throw "$Action (код $LASTEXITCODE)." }
 }
 
-function Read-RequiredSecretPlain([string]$Prompt) {
+function Read-RequiredSecretPlain([string]$Prompt, [switch]$PreserveWhitespace) {
     do { $sec = Read-Host $Prompt -AsSecureString } until ($sec.Length -gt 0)
     try {
-        return [Net.NetworkCredential]::new('', $sec).Password.Trim()
+        $plain = [Net.NetworkCredential]::new('', $sec).Password
+        if ($PreserveWhitespace) { return $plain }
+        return $plain.Trim()
     } finally {
         $sec.Dispose()
     }
@@ -55,7 +57,7 @@ function Read-RequiredSecretPlain([string]$Prompt) {
 
 function Set-MissingGitHubSecret([string]$Name, [string[]]$Existing, [string[]]$Scope) {
     if ($Existing -contains $Name) { return }
-    $plain = Read-RequiredSecretPlain "Введіть чинне значення GitHub secret $Name"
+    $plain = Read-RequiredSecretPlain "Введіть чинне значення GitHub secret $Name" -PreserveWhitespace
     $plain | gh secret set $Name --repo $Repository @Scope
     Assert-Success "Не вдалося зберегти GitHub secret $Name"
 }
@@ -64,6 +66,7 @@ function Resolve-PublicAppUrl([uri]$CurrentUrl) {
     if ($CurrentUrl) { return $CurrentUrl }
     $appArgs = @('--resource-group', "rg-langlab-$Environment", '--name', "ca-langlab-$Environment-api")
     $url = (az containerapp show @appArgs --query "properties.template.containers[?name=='langlab-api'].env[] | [?name=='PublicApp__BaseUrl'].value | [0]" -o tsv 2>$null)
+    Assert-Success 'Не вдалося прочитати PublicApp__BaseUrl. Увійдіть через az login або задайте -PublicAppUrl'
     if ($url) { $url = $url.Trim() }
     if (-not $url) {
         $fqdn = (az containerapp show @appArgs --query 'properties.configuration.ingress.fqdn' -o tsv)
@@ -186,7 +189,7 @@ try {
     $env:AZURE_STORAGE_KEY = $storageKey.Trim()
 
     if ([string]::IsNullOrEmpty($env:PULUMI_CONFIG_PASSPHRASE)) {
-        $env:PULUMI_CONFIG_PASSPHRASE = Read-RequiredSecretPlain "Введіть PULUMI_CONFIG_PASSPHRASE для стеку $Environment"
+        $env:PULUMI_CONFIG_PASSPHRASE = Read-RequiredSecretPlain "Введіть PULUMI_CONFIG_PASSPHRASE для стеку $Environment" -PreserveWhitespace
         $promptedPassphrase = $true
     }
 
@@ -286,6 +289,9 @@ try {
                                 '--url', $webhookUrl,
                                 '--description', "LangLab $Environment",
                                 '--enabled-events', 'checkout.session.completed',
+                                '--enabled-events', 'checkout.session.async_payment_succeeded',
+                                '--enabled-events', 'invoice.paid',
+                                '--enabled-events', 'customer.subscription.updated',
                                 '--enabled-events', 'invoice.payment_failed',
                                 '--enabled-events', 'customer.subscription.deleted',
                                 '--enabled-events', 'charge.refunded',

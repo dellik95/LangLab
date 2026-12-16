@@ -5,12 +5,8 @@ import { firstValueFrom } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../../../core/api/api-config';
 import { API_ROUTES } from '../../../core/constants/app.constants';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  ExternalLoginDto,
-  M4Wave12ApiService,
-  MfaEnrollSetupDto,
-  MfaStatusDto,
-} from '../../../core/m4/m4-wave12-api.service';
+import { MfaApiService, MfaEnrollSetupDto, MfaStatusDto } from '../../../core/auth/mfa-api.service';
+import { ExternalLoginsApiService, ExternalLoginDto } from '../../../core/auth/external-logins-api.service';
 import {
   UiAlert,
   UiBadge,
@@ -250,7 +246,8 @@ export interface UserSessionItem {
 export class ProfileSecurityTab implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly apiBaseUrl = inject(API_BASE_URL);
-  private readonly secApi = inject(M4Wave12ApiService);
+  private readonly mfaApi = inject(MfaApiService);
+  private readonly externalLoginsApi = inject(ExternalLoginsApiService);
 
   protected readonly loading = signal(true);
   protected readonly sessions = signal<readonly UserSessionItem[]>([]);
@@ -277,8 +274,8 @@ export class ProfileSecurityTab implements OnInit {
   private async loadSecurityState(): Promise<void> {
     try {
       const [status, logins] = await Promise.all([
-        firstValueFrom(this.secApi.getMfaStatus()),
-        firstValueFrom(this.secApi.listExternalLogins()),
+        firstValueFrom(this.mfaApi.getMfaStatus()),
+        firstValueFrom(this.externalLoginsApi.listExternalLogins()),
       ]);
       this.mfaStatus.set(status);
       this.externalLogins.set(logins);
@@ -291,7 +288,7 @@ export class ProfileSecurityTab implements OnInit {
     this.mfaBusy.set(true);
     this.mfaMessage.set(null);
     try {
-      const setup = await firstValueFrom(this.secApi.beginMfaEnroll(this.mfaPassword()));
+      const setup = await firstValueFrom(this.mfaApi.beginMfaEnroll(this.mfaPassword()));
       this.enrollSetup.set(setup);
       this.mfaPassword.set('');
       this.mfaTone.set('info');
@@ -307,7 +304,7 @@ export class ProfileSecurityTab implements OnInit {
     this.mfaBusy.set(true);
     this.mfaMessage.set(null);
     try {
-      const res = await firstValueFrom(this.secApi.confirmMfaEnroll(this.totpCode().trim()));
+      const res = await firstValueFrom(this.mfaApi.confirmMfaEnroll(this.totpCode().trim()));
       this.freshRecoveryCodes.set(res.recoveryCodes);
       this.enrollSetup.set(null);
       this.totpCode.set('');
@@ -325,7 +322,7 @@ export class ProfileSecurityTab implements OnInit {
     this.mfaBusy.set(true);
     this.mfaMessage.set(null);
     try {
-      const status = await firstValueFrom(this.secApi.disableMfa(this.mfaPassword()));
+      const status = await firstValueFrom(this.mfaApi.disableMfa(this.mfaPassword()));
       this.mfaStatus.set(status);
       this.freshRecoveryCodes.set([]);
       this.mfaPassword.set('');
@@ -342,7 +339,7 @@ export class ProfileSecurityTab implements OnInit {
     this.mfaBusy.set(true);
     this.mfaMessage.set(null);
     try {
-      const start = await firstValueFrom(this.secApi.startOidc(provider));
+      const start = await firstValueFrom(this.externalLoginsApi.startOidc(provider));
       this.mfaTone.set('info');
       this.mfaMessage.set(`OIDC handshake (${start.provider.toUpperCase()}) ініційовано з перевіркою state=${start.state.slice(0, 8)}...`);
     } catch (err: unknown) {
@@ -355,7 +352,7 @@ export class ProfileSecurityTab implements OnInit {
   protected async unlinkExternal(id: string): Promise<void> {
     this.mfaBusy.set(true);
     try {
-      await firstValueFrom(this.secApi.unlinkExternalLogin(id));
+      await firstValueFrom(this.externalLoginsApi.unlinkExternalLogin(id));
       await this.loadSecurityState();
     } catch (err: unknown) {
       this.showMfaError(err);

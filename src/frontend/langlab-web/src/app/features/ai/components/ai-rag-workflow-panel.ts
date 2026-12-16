@@ -5,10 +5,7 @@ import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  ExplainAndPracticeWorkflowResponse,
-  M4Wave10ApiService,
-} from '../../../core/m4/m4-wave10-api.service';
+import { KnowledgeApiService, ExplainAndPracticeWorkflowResponse } from '../../../core/ai/knowledge-api.service';
 import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../shared/ui';
 
 @Component({
@@ -124,7 +121,7 @@ export class AiRagWorkflowPanelComponent {
   private readonly session = inject(SessionStore);
   protected readonly searchOnly = computed(() => !this.session.hasEntitlement(ENTITLEMENT_KEYS.aiTutor)
     || !this.session.hasEntitlement(ENTITLEMENT_KEYS.aiExerciseGenerator));
-  private readonly api = inject(M4Wave10ApiService);
+  private readonly knowledgeApi = inject(KnowledgeApiService);
   private readonly i18n = inject(I18nStore);
 
   protected readonly topicQuery = signal('');
@@ -138,7 +135,7 @@ export class AiRagWorkflowPanelComponent {
     this.error.set(null);
     try {
       const res = await firstValueFrom(
-        this.api.runExplainAndPractice({
+        this.knowledgeApi.runExplainAndPractice({
           topicQuery: this.topicQuery().trim(),
           targetLanguage: this.session.user()?.activeTargetLanguage ?? 'es',
           instructionLocale: this.i18n.locale(),

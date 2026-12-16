@@ -2,18 +2,17 @@ using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Domain.Tax;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.BuildingBlocks.Domain.Constants;
-using LangLab.Identity.Contracts;
 
 namespace LangLab.Billing.Application.Payments;
 
-public sealed class PaymentSettlement(IBillingRepository repository, IUserBillingPlanSync planSync, IClock clock)
+public sealed class PaymentSettlement(IPaymentStore repository, IBillingPlanDispatcher dispatcher, IClock clock)
 {
-    internal async Task ActivateSubscriptionAndIssueInvoiceAsync(
+    internal async Task<bool> TryStageActivationAsync(
         Subscription subscription,
+        string externalSubscriptionId,
         string externalPaymentRef,
+        int grossCents,
         CancellationToken cancellationToken,
-        string? externalSubscriptionId = null,
         string? externalCustomerId = null,
         string? customerCountryCode = null,
         string? customerVatNumber = null,
@@ -22,14 +21,12 @@ public sealed class PaymentSettlement(IBillingRepository repository, IUserBillin
     {
         var nowUtc = clock.UtcNow;
         var periodEnd = subscription.BillingCycle == BillingCycle.Annual ? nowUtc.AddYears(1) : nowUtc.AddMonths(1);
-        var resolvedSubId = !string.IsNullOrWhiteSpace(externalSubscriptionId)
-            ? externalSubscriptionId.Trim()
-            : $"sub_{subscription.Id:N}"[..24];
-        subscription.Activate(resolvedSubId, nowUtc, periodEnd, nowUtc);
-
-        var plan = await repository.FindPlanByCodeAsync(subscription.PlanCode, cancellationToken);
         var customer = await repository.FindCustomerByUserIdAsync(subscription.UserId, cancellationToken);
-        if (customer is not null)
+        if (customer?.LinkedCustomerId(subscription.Provider) is { } linked && linked != externalCustomerId)
+            return false;
+
+        subscription.Activate(externalSubscriptionId, nowUtc, periodEnd, nowUtc);
+        if (customer is { IsAnonymized: false })
         {
             if (!string.IsNullOrWhiteSpace(externalCustomerId))
             {
@@ -49,7 +46,6 @@ public sealed class PaymentSettlement(IBillingRepository repository, IUserBillin
                     nowUtc);
             }
         }
-        var grossCents = plan?.GetAmountCents(subscription.BillingCycle) ?? 999;
         var vat = EuVatCalculator.CalculateFromGrossCents(grossCents, customer?.CountryCode, customer?.VatNumber);
         var invNum = await repository.NextInvoiceNumberAsync(nowUtc.Year, cancellationToken);
 
@@ -70,35 +66,29 @@ public sealed class PaymentSettlement(IBillingRepository repository, IUserBillin
             issuedAtUtc: nowUtc);
 
         await repository.AddInvoiceAsync(invoice, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
-
-        // Immediately grant entitlements & invalidate cache (#100, #101)
-        await planSync.SyncUserPlanAsync(subscription.UserId, subscription.PlanCode, cancellationToken);
+        return true;
     }
 
-    internal async Task<Invoice?> IssueRefundAsync(Guid invoiceId, CancellationToken cancellationToken)
+    internal async Task<Invoice> StageRefundAsync(Invoice invoice, Subscription? subscription, int cumulativeCents, CancellationToken cancellationToken)
     {
-        var invoice = await repository.FindInvoiceByIdAsync(invoiceId, cancellationToken);
-        if (invoice is null || invoice.Kind != InvoiceKind.Invoice || invoice.Status == InvoiceStatus.Refunded)
-        {
-            return null;
-        }
-
         var nowUtc = clock.UtcNow;
-        invoice.MarkRefunded();
 
         var creditNoteNum = await repository.NextInvoiceNumberAsync(nowUtc.Year, cancellationToken);
-        var creditNote = Invoice.CreateCreditNote(creditNoteNum, invoice, nowUtc);
+        var creditNote = invoice.ApplyRefund(creditNoteNum, cumulativeCents, nowUtc);
         await repository.AddInvoiceAsync(creditNote, cancellationToken);
 
-        if (invoice.SubscriptionId.HasValue)
-        {
-            var sub = await repository.FindSubscriptionByIdAsync(invoice.SubscriptionId.Value, cancellationToken);
-            sub?.MarkRefunded(nowUtc);
-        }
-
-        // Immediately revoke paid entitlements on refund (#120)
-        await planSync.SyncUserPlanAsync(invoice.UserId, PlanCodes.Free, cancellationToken);
+        if (cumulativeCents == invoice.TotalCents) subscription?.MarkRefunded(nowUtc);
         return creditNote;
     }
+
+    internal async Task<bool> CommitAsync(Guid? subscriptionId, Guid messageId, CancellationToken cancellationToken)
+    {
+        if (subscriptionId is { } id)
+            await repository.StagePlanChangeAsync(id, messageId, clock.UtcNow, cancellationToken);
+
+        return await repository.TrySaveSettlementAsync(cancellationToken);
+    }
+
+    internal Task<bool> DeliverAsync(Guid messageId, CancellationToken cancellationToken) =>
+        dispatcher.TryDeliverAsync(messageId, cancellationToken);
 }

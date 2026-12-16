@@ -16,13 +16,13 @@ public sealed class GetLearningPathQueryHandler(ILearningPathRepository reposito
         CancellationToken cancellationToken = default)
     {
         var lang = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
-        var courses = await repository.GetPublishedCoursesWithGraphByLanguageAsync(lang, cancellationToken);
+        var courses = await repository.GetPublishedPathsAsync(lang, cancellationToken);
         var enrollments = await repository.GetUserEnrollmentsAsync(userId, cancellationToken);
         var enrolledCourseIds = enrollments.Select(e => e.CourseId).ToHashSet();
 
         var allLessonIds = courses
-            .SelectMany(c => c.Modules.Where(m => m.Status == PublicationStatus.Published))
-            .SelectMany(m => m.Lessons.Where(l => l.Status == PublicationStatus.Published))
+            .SelectMany(c => c.Modules)
+            .SelectMany(m => m.Lessons)
             .Select(l => l.Id)
             .Distinct()
             .ToArray();
@@ -36,7 +36,7 @@ public sealed class GetLearningPathQueryHandler(ILearningPathRepository reposito
             ? new Dictionary<Guid, int>()
             : await repository.GetLexemeCountsByLessonIdsAsync(allLessonIds, cancellationToken);
 
-        Course? activeCourse = null;
+        PathCourse? activeCourse = null;
         if (!string.IsNullOrWhiteSpace(courseSlug))
         {
             activeCourse = courses.FirstOrDefault(c =>
@@ -57,10 +57,10 @@ public sealed class GetLearningPathQueryHandler(ILearningPathRepository reposito
 
     private static LearningPathDto BuildLearningPathDto(
         string targetLanguage,
-        IReadOnlyList<Course> courses,
-        Course? activeCourse,
+        IReadOnlyList<PathCourse> courses,
+        PathCourse? activeCourse,
         HashSet<Guid> enrolledCourseIds,
-        IReadOnlyDictionary<Guid, LessonProgress> progressByLesson,
+        IReadOnlyDictionary<Guid, PathProgress> progressByLesson,
         IReadOnlyDictionary<Guid, int> lexemeCounts)
     {
         var levelNodes = new List<CefrLevelNodeDto>(CefrLevelsOrder.Length);
@@ -74,8 +74,7 @@ public sealed class GetLearningPathQueryHandler(ILearningPathRepository reposito
             }
 
             var visLessons = matched.Modules
-                .Where(m => m.Status == PublicationStatus.Published)
-                .SelectMany(m => m.Lessons.Where(l => l.Status == PublicationStatus.Published))
+                .SelectMany(m => m.Lessons)
                 .ToArray();
             var completed = visLessons.Count(l => progressByLesson.TryGetValue(l.Id, out var p) && p.IsCompleted);
             var pct = visLessons.Length == 0 ? 0 : (int)Math.Round((completed * 100.0) / visLessons.Length, MidpointRounding.AwayFromZero);
@@ -111,7 +110,6 @@ public sealed class GetLearningPathQueryHandler(ILearningPathRepository reposito
         }
 
         var publishedModules = activeCourse.Modules
-            .Where(m => m.Status == PublicationStatus.Published)
             .OrderBy(m => m.Position)
             .ToArray();
 
@@ -126,7 +124,6 @@ public sealed class GetLearningPathQueryHandler(ILearningPathRepository reposito
         foreach (var module in publishedModules)
         {
             var visibleLessons = module.Lessons
-                .Where(l => l.Status == PublicationStatus.Published)
                 .OrderBy(l => l.Position)
                 .ToArray();
 

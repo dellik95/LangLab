@@ -3,11 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import {
-  GrammarTopicDetailDto,
-  GrammarTopicSummaryDto,
-  Wave5LearningApiService,
-} from '../../core/learning/wave5-learning-api.service';
+import { GrammarApiService, GrammarTopicDetailDto, GrammarTopicSummaryDto } from '../../core/learning/grammar-api.service';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
 import {
   UiAlert,
@@ -43,7 +39,7 @@ import { GrammarTopic, SPANISH_GRAMMAR_TOPICS } from './grammar-topics.data';
 export class GrammarPage implements OnInit {
   private readonly i18n = inject(I18nStore);
   private readonly router = inject(Router);
-  private readonly learningApi = inject(Wave5LearningApiService, { optional: true });
+  private readonly grammarApi = inject(GrammarApiService, { optional: true });
   protected readonly sessionStore = inject(SessionStore);
 
   protected readonly levels = ['ALL', 'A1', 'A2', 'B1'] as const;
@@ -106,18 +102,18 @@ export class GrammarPage implements OnInit {
   );
 
   ngOnInit(): void {
-    if (this.learningApi) {
+    if (this.grammarApi) {
       void this.loadTopics();
     }
   }
 
   protected async loadTopics(): Promise<void> {
-    if (!this.learningApi) return;
+    if (!this.grammarApi) return;
     this.loading.set(true);
     this.errorMessage.set(null);
     try {
       const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
-      const list = await firstValueFrom(this.learningApi.listGrammarTopics({ language: lang }));
+      const list = await firstValueFrom(this.grammarApi.listGrammarTopics({ language: lang }));
       this.dbTopics.set(list);
       if (list.length > 0) {
         await this.selectDbTopic(list[0].slug);
@@ -130,13 +126,13 @@ export class GrammarPage implements OnInit {
   }
 
   protected async selectDbTopic(slug: string): Promise<void> {
-    if (!this.learningApi) return;
+    if (!this.grammarApi) return;
     this.selectedSlug.set(slug);
     this.loadingDetail.set(true);
     this.errorMessage.set(null);
     try {
       const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
-      const detail = await firstValueFrom(this.learningApi.getGrammarTopic(slug, lang));
+      const detail = await firstValueFrom(this.grammarApi.getGrammarTopic(slug, lang));
       this.activeDbTopic.set(detail);
     } catch {
       this.errorMessage.set('common.errorGeneric');
@@ -146,12 +142,12 @@ export class GrammarPage implements OnInit {
   }
 
   protected async onStartTopicPractice(slug: string): Promise<void> {
-    if (!this.learningApi || this.startingPractice()) return;
+    if (!this.grammarApi || this.startingPractice()) return;
     this.startingPractice.set(true);
     this.errorMessage.set(null);
     try {
       const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
-      const session = await firstValueFrom(this.learningApi.startGrammarPractice(slug, lang));
+      const session = await firstValueFrom(this.grammarApi.startGrammarPractice(slug, lang));
       await this.router.navigate(['/app/practice/session', session.sessionId]);
     } catch {
       this.errorMessage.set('practice.startError');

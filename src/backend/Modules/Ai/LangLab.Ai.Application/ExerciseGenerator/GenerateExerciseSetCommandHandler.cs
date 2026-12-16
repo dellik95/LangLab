@@ -3,7 +3,6 @@ using LangLab.Ai.Application.Prompts;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
-using LangLab.Ai.Domain.Enums;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using static LangLab.Ai.Application.ExerciseGenerator.ExerciseGeneratorRules;
@@ -15,147 +14,23 @@ public sealed class GenerateExerciseSetCommandHandler(
     IExerciseGeneratorRepository repository,
     IClock clock)
 {
-    private static readonly HashSet<string> SupportedLevels = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "A1", "A2", "B1", "B2", "C1", "C2"
-    };
-
-    private static readonly HashSet<string> SupportedTargetLanguages = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "es"
-    };
-
-    private static readonly HashSet<string> SupportedRequestTypes = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "Mixed",
-        "MultipleChoice",
-        "FillInBlank",
-        "TrueFalse",
-        "Translation",
-        "WordOrder"
-    };
-
     public async Task<Outcome<ExerciseSetDetailDto>> HandleAsync(
         Guid userId,
         GenerateExerciseSetRequest request,
         string traceId,
         CancellationToken cancellationToken = default)
     {
-        var topic = (request.Topic ?? string.Empty).Trim();
-        if (string.IsNullOrWhiteSpace(topic))
-        {
-            return (DomainFailure)ValidationFailure.ForField("topic", "Topic is required.", AiErrorCodes.TextRequired);
-        }
+        var normalized = ExerciseGenerationRequest.Normalize(request);
+        if (normalized.Value is DomainFailure invalid) return invalid;
+        var input = (ExerciseGenerationRequest)normalized.Value;
+        var existingJob = await repository.FindJobByRequestIdAsync(userId, input.RequestId, cancellationToken);
+        if (existingJob is not null) return input.Replay(existingJob);
 
-        if (topic.Length > AiLimits.ExerciseTopicMaxLength)
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "topic",
-                $"Topic must not exceed {AiLimits.ExerciseTopicMaxLength} characters.",
-                AiErrorCodes.TextTooLong);
-        }
+        var job = input.Start(userId, clock.UtcNow);
+        if (!await repository.TryCreateJobAsync(job, cancellationToken))
+            return input.Replay(await repository.FindJobByRequestIdAsync(userId, input.RequestId, cancellationToken));
 
-        var count = request.Count;
-        if (count < AiLimits.ExerciseMinCount || count > AiLimits.ExerciseMaxCount)
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "count",
-                $"Count must be between {AiLimits.ExerciseMinCount} and {AiLimits.ExerciseMaxCount}.");
-        }
-
-        var targetLang = string.IsNullOrWhiteSpace(request.TargetLanguage)
-            ? "es"
-            : request.TargetLanguage.Trim().ToLowerInvariant();
-        if (!SupportedTargetLanguages.Contains(targetLang))
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "targetLanguage",
-                $"Unsupported target language '{targetLang}'.",
-                AiErrorCodes.InvalidLanguagePair);
-        }
-
-        var instructionLocale = string.Equals(request.InstructionLocale, "en", StringComparison.OrdinalIgnoreCase)
-            ? "en"
-            : "uk";
-
-        var levelCode = string.IsNullOrWhiteSpace(request.LevelCode)
-            ? "A2"
-            : request.LevelCode.Trim().ToUpperInvariant();
-        if (!SupportedLevels.Contains(levelCode))
-        {
-            return (DomainFailure)ValidationFailure.ForField("levelCode", $"Unsupported CEFR level '{levelCode}'.");
-        }
-
-        var requestedType = string.IsNullOrWhiteSpace(request.ExerciseType)
-            ? "Mixed"
-            : CanonicalizeTypeName(request.ExerciseType.Trim());
-        if (!SupportedRequestTypes.Contains(requestedType))
-        {
-            return (DomainFailure)ValidationFailure.ForField(
-                "exerciseType",
-                $"Unsupported exercise type '{request.ExerciseType}'.");
-        }
-
-        var requestId = string.IsNullOrWhiteSpace(request.RequestId)
-            ? Guid.NewGuid().ToString("N")
-            : request.RequestId.Trim();
-        if (requestId.Length > AiLimits.RequestIdMaxLength)
-        {
-            requestId = requestId[..AiLimits.RequestIdMaxLength];
-        }
-
-        // Idempotent replay by (UserId, RequestId)
-        var existingJob = await repository.FindJobByRequestIdAsync(userId, requestId, cancellationToken);
-        if (existingJob is not null && existingJob.Status == GenerationJobStatus.Completed)
-        {
-            return MapDetail(existingJob);
-        }
-
-        var nowUtc = clock.UtcNow;
-        var job = GenerationJob.Create(
-            userId,
-            requestId,
-            targetLang,
-            instructionLocale,
-            levelCode,
-            topic,
-            requestedType,
-            count,
-            nowUtc);
-
-        await repository.AddJobAsync(job, cancellationToken);
-        await repository.SaveChangesAsync(cancellationToken);
-
-        var promptParams = new PromptRenderParameters(
-            TargetLanguage: targetLang,
-            TargetVariant: "es-ES",
-            InstructionLocale: instructionLocale,
-            LevelScale: "CEFR",
-            LevelCode: levelCode);
-
-        var metadata = $"""
-            Requested exercise count: {count}
-            Requested exercise type: {requestedType}
-            Target language: {targetLang}
-            Instruction locale for all explanations: {instructionLocale}
-            Student CEFR level: {levelCode}
-            """;
-
-        var runOutcome = await agentRunner.RunStructuredAsync<ExerciseGeneratorAgentOutput>(
-            new AgentRunRequest(
-                UserId: userId,
-                AgentKey: AiAgentKeys.ExerciseGenerator,
-                RequestId: $"exgen:{requestId}",
-                CorrelationId: traceId,
-                PromptParameters: promptParams,
-                UserInputLabel: "EXERCISE_TOPIC",
-                UntrustedUserText: topic,
-                ExtraPromptMetadata: metadata,
-                EstimatedTokens: 1200 + (count * 250),
-                MaxOutputTokens: 2000),
-            schemaValidator: output => ValidateGeneratedSet(output, count, requestedType),
-            cancellationToken);
-
+        var runOutcome = await GenerateAsync(userId, job, traceId, cancellationToken);
         if (runOutcome.Value is DomainFailure failure)
         {
             var failureCode = failure.GetCode();
@@ -168,45 +43,55 @@ public sealed class GenerateExerciseSetCommandHandler(
                 job.MarkFailed(failureCode, traceId, clock.UtcNow);
             }
 
-            await repository.SaveChangesAsync(CancellationToken.None);
+            if (!await repository.TryFinishJobAsync(job, CancellationToken.None))
+                return input.Replay(await repository.FindJobByRequestIdAsync(userId, input.RequestId, cancellationToken));
             return failure;
         }
 
         var runResult = (AgentRunResult<ExerciseGeneratorAgentOutput>)runOutcome.Value;
-        var attribution = $"ai:{AiAgentKeys.ExerciseGenerator}:{runResult.PromptVersion}";
+        var valid = ExerciseSetCompletion.TryComplete(job, runResult.Output, runResult.PromptVersion,
+            runResult.Model, runResult.TraceId, clock.UtcNow);
+        if (!await repository.TryFinishJobAsync(job, cancellationToken))
+            return input.Replay(await repository.FindJobByRequestIdAsync(userId, input.RequestId, cancellationToken));
 
-        var validatedEntities = new List<GeneratedExercise>(count);
-        for (var i = 0; i < runResult.Output.Exercises.Count; i++)
-        {
-            var item = runResult.Output.Exercises[i];
-            if (!TryNormalizeExercise(job.Id, i + 1, topic, item, attribution, out var entity))
-            {
-                job.MarkValidationFailed(
-                    AiErrorCodes.SchemaValidationFailed,
-                    runResult.PromptVersion,
-                    runResult.Model,
-                    runResult.TraceId,
-                    clock.UtcNow);
-                await repository.SaveChangesAsync(CancellationToken.None);
-                return (DomainFailure)new UnexpectedFailure(
-                    AiErrorCodes.SchemaValidationFailed,
-                    instructionLocale == "uk"
-                        ? "AI згенерував некоректне завдання. Набір відхилено — спробуйте ще раз."
-                        : "AI generated an invalid exercise item. The set was rejected — please try again.");
-            }
-
-            validatedEntities.Add(entity);
-        }
-
-        foreach (var ex in validatedEntities)
-        {
-            job.AddExercise(ex);
-        }
-
-        await repository.AddExercisesAsync(validatedEntities, cancellationToken);
-        job.MarkCompleted(runResult.PromptVersion, runResult.Model, runResult.TraceId, clock.UtcNow);
-        await repository.SaveChangesAsync(cancellationToken);
-
+        if (!valid)
+            return (DomainFailure)new UnexpectedFailure(AiErrorCodes.SchemaValidationFailed, job.InstructionLocale == "uk"
+                ? "AI згенерував некоректне завдання. Набір відхилено — спробуйте ще раз."
+                : "AI generated an invalid exercise item. The set was rejected — please try again.");
         return MapDetail(job);
+    }
+
+    private Task<Outcome<AgentRunResult<ExerciseGeneratorAgentOutput>>> GenerateAsync(
+        Guid userId, GenerationJob job, string traceId, CancellationToken cancellationToken)
+    {
+        var promptParams = new PromptRenderParameters(
+            TargetLanguage: job.TargetLanguage,
+            TargetVariant: "es-ES",
+            InstructionLocale: job.InstructionLocale,
+            LevelScale: "CEFR",
+            LevelCode: job.LevelCode);
+
+        var metadata = $"""
+            Requested exercise count: {job.RequestedCount}
+            Requested exercise type: {job.ExerciseType}
+            Target language: {job.TargetLanguage}
+            Instruction locale for all explanations: {job.InstructionLocale}
+            Student CEFR level: {job.LevelCode}
+            """;
+
+        return agentRunner.RunStructuredAsync<ExerciseGeneratorAgentOutput>(
+            new AgentRunRequest(
+                UserId: userId,
+                AgentKey: AiAgentKeys.ExerciseGenerator,
+                RequestId: job.AgentRequestId(),
+                CorrelationId: traceId,
+                PromptParameters: promptParams,
+                UserInputLabel: "EXERCISE_TOPIC",
+                UntrustedUserText: job.Topic,
+                ExtraPromptMetadata: metadata,
+                EstimatedTokens: AiLimits.GenerationPromptTokens + (job.RequestedCount * AiLimits.GenerationTokensPerExercise),
+                MaxOutputTokens: AiLimits.GenerationMaxOutputTokens),
+            schemaValidator: output => ValidateGeneratedSet(output, job.RequestedCount, job.ExerciseType),
+            cancellationToken);
     }
 }

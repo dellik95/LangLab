@@ -24,7 +24,8 @@ public sealed record DueReviewCardDto(
     int Repetitions,
     int Lapses,
     DateTimeOffset DueAtUtc,
-    SrsIntervalPreviewDto Intervals);
+    SrsIntervalPreviewDto Intervals,
+    int Version = 0);
 
 public sealed record DueReviewsQueueDto(
     string TargetLanguage,
@@ -35,7 +36,8 @@ public sealed record DueReviewsQueueDto(
 
 public sealed record RateReviewCardRequest(
     string RequestId,
-    SrsRating Rating);
+    SrsRating Rating,
+    int? ExpectedVersion = null);
 
 public sealed record RateReviewCardResponse(
     Guid UserWordId,
@@ -45,7 +47,8 @@ public sealed record RateReviewCardResponse(
     DateTimeOffset PreviousDueAtUtc,
     DateTimeOffset NextDueAtUtc,
     double NewIntervalDays,
-    bool DuplicateRequest);
+    bool DuplicateRequest,
+    int? Version = null);
 
 public sealed record CompleteSrsSessionRequest(
     string SessionKey,

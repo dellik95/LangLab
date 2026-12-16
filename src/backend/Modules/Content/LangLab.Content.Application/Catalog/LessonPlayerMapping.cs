@@ -12,6 +12,7 @@ internal static class LessonPlayerMapping
             progress.StateJson,
             progress.UpdatedAtUtc,
             progress.CompletedAtUtc,
+            progress.TrainerGeneration,
             progress.LastSectionId,
             progress.ActiveDurationSec);
 }

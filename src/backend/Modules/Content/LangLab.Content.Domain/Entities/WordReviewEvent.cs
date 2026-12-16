@@ -21,6 +21,9 @@ public sealed class WordReviewEvent : Entity<Guid>
     public DateTimeOffset NextDueAtUtc { get; private set; }
     public double NewIntervalDays { get; private set; }
     public DateTimeOffset ReviewedAtUtc { get; private set; }
+    public int? ExpectedVersion { get; private set; }
+    public int? ResultVersion { get; private set; }
+    public SrsCardState? NextState { get; private set; }
 
     public static WordReviewEvent Create(
         Guid userId,
@@ -30,7 +33,10 @@ public sealed class WordReviewEvent : Entity<Guid>
         DateTimeOffset previousDueAtUtc,
         DateTimeOffset nextDueAtUtc,
         double newIntervalDays,
-        DateTimeOffset reviewedAtUtc) => new()
+        DateTimeOffset reviewedAtUtc,
+        int? expectedVersion = null,
+        int? resultVersion = null,
+        SrsCardState? nextState = null) => new()
     {
         Id = Guid.CreateVersion7(),
         UserId = userId,
@@ -41,6 +47,9 @@ public sealed class WordReviewEvent : Entity<Guid>
         PreviousDueAtUtc = previousDueAtUtc,
         NextDueAtUtc = nextDueAtUtc,
         NewIntervalDays = newIntervalDays,
-        ReviewedAtUtc = reviewedAtUtc
+        ReviewedAtUtc = reviewedAtUtc,
+        ExpectedVersion = expectedVersion,
+        ResultVersion = resultVersion,
+        NextState = nextState
     };
 }

@@ -16,6 +16,9 @@ public sealed class UpdateAdminUserCommandHandler(
     IClock clock,
     IEntitlementChecker? entitlementChecker = null)
 {
+    private const int MaxPlanReasonLength = 400;
+    private const string DefaultPlanReason = "Administrative plan assignment";
+
     public async Task<Outcome<AdminUserSummaryDto>> HandleAsync(
         Guid targetUserId,
         UpdateAdminUserRequest request,
@@ -100,19 +103,32 @@ public sealed class UpdateAdminUserCommandHandler(
                 return (DomainFailure)ValidationFailure.ForField("planCode", "Unsupported plan code. Allowed: free, premium, team.");
             }
 
-            user.ChangePlan(request.PlanCode);
+            if (request.PlanUntilUtc <= nowUtc || request.PlanReason?.Length > MaxPlanReasonLength ||
+                (request.PlanUntilUtc is not null && string.IsNullOrWhiteSpace(request.PlanReason)))
+                return (DomainFailure)ValidationFailure.ForField("planUntilUtc", "Temporary access requires a future deadline and a reason.");
+
+            var prior = JsonSerializer.Serialize(new { user.ManualPlanCode, user.ManualPlanUntilUtc });
+            user.SetManualPlan(request.PlanCode, request.PlanUntilUtc);
+            var grant = JsonSerializer.Serialize(new
+            {
+                user.ManualPlanCode, user.ManualPlanUntilUtc,
+                Reason = request.PlanReason?.Trim() ?? DefaultPlanReason
+            });
+            await repository.AddAuditEntryAsync(
+                AuditEntry.Create(actorId, user.Id, AuditAction.UserPlanChanged, prior, grant, traceId, nowUtc),
+                cancellationToken);
         }
 
         if (auditAction.HasValue)
         {
-            var newSnapshot = JsonSerializer.Serialize(new { role = targetRole, status = user.Status.ToString(), planCode = user.PlanCode });
+            var newSnapshot = JsonSerializer.Serialize(new { role = targetRole, status = user.Status.ToString(), planCode = user.EffectivePlan(nowUtc) });
             await repository.AddAuditEntryAsync(
                 AuditEntry.Create(actorId, user.Id, auditAction.Value, oldSnapshot, newSnapshot, traceId, nowUtc),
                 cancellationToken);
         }
 
         await repository.SaveChangesAsync(cancellationToken);
-        entitlementChecker?.InvalidateCache(user.Id);
+        if (entitlementChecker is not null) await entitlementChecker.InvalidateCacheAsync(user.Id);
 
         return new AdminUserSummaryDto(
             user.Id,
@@ -123,6 +139,6 @@ public sealed class UpdateAdminUserCommandHandler(
             user.Profile?.ActiveTargetLanguage ?? DefaultLocales.Spanish,
             user.CredentialsVersion,
             user.CreatedAtUtc,
-            user.PlanCode);
+            user.EffectivePlan(nowUtc));
     }
 }

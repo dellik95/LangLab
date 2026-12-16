@@ -25,7 +25,9 @@ param(
     [switch]$UseStripeCli,
     [switch]$SkipPulumi,
     [string]$PulumiStack = "local",
-    [string]$PulumiPassphrase = "langlab-local-dev"
+    [string]$PulumiPassphrase = "langlab-local-dev",
+    [ValidatePattern('^(?:pk_(?:test|live)_[A-Za-z0-9]+)?$')]
+    [string]$StripePublishableKey
 )
 
 Set-StrictMode -Version Latest
@@ -42,6 +44,7 @@ $allSecretFiles = @(
     "Oidc__Google__ClientSecret",
     "Translation__Google__Project",
     "Translation__Google__ServiceAccountJson",
+    "Billing__Stripe__PublishableKey",
     "Billing__Stripe__SecretKey",
     "Billing__Stripe__WebhookSecret"
 )
@@ -95,6 +98,7 @@ Write-SecretFile "Oidc__Google__ClientId" $GoogleClientId
 Write-SecretFile "Oidc__Google__ClientSecret" $GoogleClientSecret
 Write-SecretFile "Translation__Google__Project" $GoogleTranslationProject
 Write-SecretFile "Translation__Google__ServiceAccountJson" $googleSaJson
+Write-SecretFile "Billing__Stripe__PublishableKey" $StripePublishableKey
 Write-SecretFile "Billing__Stripe__SecretKey" $StripeSecretKey
 Write-SecretFile "Billing__Stripe__WebhookSecret" $StripeWebhookSecret
 
@@ -121,6 +125,7 @@ if (-not $SkipPulumi -and (Get-Command pulumi -ErrorAction SilentlyContinue) -an
         Set-PulumiConfig "googleOidcClientSecret" $GoogleClientSecret $true
         Set-PulumiConfig "googleTranslationProject" $GoogleTranslationProject $false
         Set-PulumiConfig "googleTranslationServiceAccountJson" $googleSaJson $true
+        Set-PulumiConfig "stripePublishableKey" $StripePublishableKey $false
         Set-PulumiConfig "stripeSecretKey" $StripeSecretKey $true
         Set-PulumiConfig "stripeWebhookSecret" $StripeWebhookSecret $true
         if (-not [string]::IsNullOrWhiteSpace($StripeSecretKey)) {

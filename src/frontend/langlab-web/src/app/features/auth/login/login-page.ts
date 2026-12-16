@@ -7,7 +7,7 @@ import { AuthApiService } from '../../../core/auth/auth-api.service';
 import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { I18nStore, UiLocale } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { M4Wave12ApiService } from '../../../core/m4/m4-wave12-api.service';
+import { MfaApiService } from '../../../core/auth/mfa-api.service';
 import { AuthSessionDto, sanitizeLocalReturnUrl } from '../../../core/session/session.store';
 import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
 import { AuthSplitLayout, UiAlert, UiButton, UiCheckbox, UiField, UiIcon, UiInput } from '../../../shared/ui';
@@ -20,7 +20,7 @@ import { GoogleSignInButton } from '../components/google-signin-button';
 })
 export class LoginPage implements OnInit {
   private readonly authApi = inject(AuthApiService);
-  private readonly mfaApi = inject(M4Wave12ApiService);
+  private readonly mfaApi = inject(MfaApiService);
   private readonly sessionCoordinator = inject(SessionCoordinator);
   private readonly i18n = inject(I18nStore);
   private readonly route = inject(ActivatedRoute);

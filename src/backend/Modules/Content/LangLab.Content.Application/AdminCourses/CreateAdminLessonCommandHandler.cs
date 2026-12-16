@@ -38,6 +38,9 @@ public sealed class CreateAdminLessonCommandHandler(IAdminContentRepository repo
             ? request.Position.Value
             : await repository.GetNextLessonPositionAsync(moduleId, cancellationToken);
 
+        if (module.Lessons.Any(l => l.Position == position))
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.ModuleVersionConflict, "Lesson position is occupied.");
+
         var contentError = await LessonBlocksValidator.ValidateAsync(request.ContentJson, cms, cancellationToken);
         if (contentError is not null) return (DomainFailure)ValidationFailure.ForField("contentJson", contentError);
 
@@ -56,6 +59,7 @@ public sealed class CreateAdminLessonCommandHandler(IAdminContentRepository repo
         }
 
         var lesson = (Lesson)lessonOutcome.Value!;
+        module.RecordLessonOrderChange();
         await repository.AddLessonAsync(lesson, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
         await repository.InvalidateCatalogCacheAsync(cancellationToken);

@@ -42,7 +42,7 @@ flowchart LR
    - Для платних фіч додавайте `.RequireEntitlement(EntitlementKeys.*)`.
    - Усі помилки повертайте через `Outcome<T>` → `outcome.ToHttpResult(httpContext, ...)` (RFC 7807 `ProblemDetails` із `ApiOutcomeMapper.ResolveTraceId(httpContext)`).
    - Усі асинхронні маршрути мають приймати `CancellationToken ct`.
-5. **Спільні утиліти:** використовуйте `LanguageNormalization.Normalize()`, `HashingHelpers.Sha256Hex()`, `LangLabJsonOptions.Web` замість локальних копій.
+5. **Спільні утиліти:** використовуйте `LanguageNormalization.Normalize()` та `HashingHelpers.Sha256Hex()` замість локальних копій.
 
 ### Як додати EF Core міграцію (приклад для модуля `Content`)
 
@@ -70,7 +70,6 @@ dotnet run --project src/backend/tools/LangLab.Migrator/LangLab.Migrator.csproj
 2. **Робота з HTTP та помилками:**
    - Використовуйте відносні `/api/...` шляхи (інтерсептор `localeAndAuthInterceptor` сам додасть `API_BASE_URL`).
    - Для витягування тексту помилки завжди використовуйте `extractApiError(err, fallback)` із [`api-error.model.ts`](../src/frontend/langlab-web/src/app/core/api/api-error.model.ts).
-   - Для query-параметрів і пагінації використовуйте `toHttpParams()` та `PagedResult<T>` із [`http-helpers.ts`](../src/frontend/langlab-web/src/app/core/api/http-helpers.ts).
 3. **Дизайн, теми та доступність (WCAG 2.1 AA):**
    - Використовуйте CSS-токени з [`styles.css`](../src/frontend/langlab-web/src/styles.css) (ніяких хардкоджених фіолетових/індиго градієнтів чи сирих Unicode-емодзі замість `<ll-icon>`).
    - Для іспанського контенту проставляйте `lang="es"` або використовуйте `<ll-target-text>`.

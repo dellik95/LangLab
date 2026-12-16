@@ -8,7 +8,11 @@ public sealed record BillingPlanDto(
     int MonthlyPriceCents,
     int AnnualPriceCents,
     IReadOnlyList<string> Features,
-    int DisplayOrder);
+    int DisplayOrder)
+{
+    public IReadOnlyDictionary<string, bool> Entitlements =>
+        LangLab.BuildingBlocks.Domain.Constants.PlanEntitlementMatrix.ResolveEntitlements(Code);
+}
 
 public sealed record AdminBillingOverviewDto(
     IReadOnlyList<BillingPlanDto> Plans,

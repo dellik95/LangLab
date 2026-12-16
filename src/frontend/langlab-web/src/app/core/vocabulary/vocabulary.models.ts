@@ -145,6 +145,7 @@ export interface SrsIntervalPreviewDto {
 }
 
 export interface DueReviewCardDto {
+  readonly version?: number;
   readonly userWordId: string;
   readonly targetLanguage: string;
   readonly lemma: string;
@@ -172,6 +173,7 @@ export interface DueReviewsQueueDto {
 }
 
 export interface RateReviewCardResponse {
+  readonly version?: number;
   readonly userWordId: string;
   readonly rating: SrsRatingValue;
   readonly algorithmVersion: string;

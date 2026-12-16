@@ -1,10 +1,15 @@
+import { ViewportScroller } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { vi } from 'vitest';
+import { loadStripe } from '@stripe/stripe-js/pure';
+import type { Stripe } from '@stripe/stripe-js';
 import { PLAN_CODES, SessionStore } from '../../core/session/session.store';
 import { PricingPage } from './pricing-page';
+
+vi.mock('@stripe/stripe-js/pure', () => ({ loadStripe: vi.fn() }));
 
 describe('PricingPage (#50)', () => {
   it('renders Free, Premium, Team plans and toggles monthly/annual pricing with aria-pressed', () => {
@@ -76,7 +81,7 @@ describe('PricingPage (#50)', () => {
     expect(cards[2].textContent ?? '').not.toContain('Поточний тариф');
   });
 
-  it('redirects directly to Stripe Checkout on plan click without an intermediate Country/VAT form', async () => {
+  function prepareCheckout(embeddedCheckoutEnabled = false) {
     TestBed.configureTestingModule({
       imports: [PricingPage],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -106,11 +111,84 @@ describe('PricingPage (#50)', () => {
 
     fixture.detectChanges();
     httpMock.match((r) => r.url.includes('/api/billing/plans') || r.url.includes('/api/billing/status')).forEach((r) =>
-      r.flush(r.request.url.includes('/status') ? { provider: 'stripe', paymentsEnabled: true, isDevMode: false } : []),
+      r.flush(r.request.url.includes('/status') ? { provider: 'stripe', paymentsEnabled: true, embeddedCheckoutEnabled } : []),
     );
+    fixture.detectChanges();
 
     const cards = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('article')) as HTMLElement[];
     const premiumButton = cards[1].querySelector('button') as HTMLButtonElement;
+    return { premiumButton, fixture, httpMock, redirectSpy };
+  }
+
+  it('keeps the key while processing, starts a new intent after expiry and opens billing on confirmation', async () => {
+    const { premiumButton, fixture, httpMock, redirectSpy } = prepareCheckout();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const post = () => {
+      premiumButton.click();
+      fixture.detectChanges();
+      return httpMock.expectOne({ method: 'POST', url: '/api/billing/checkout' });
+    };
+    const conflict = { status: 409, statusText: 'Conflict' };
+    const first = post();
+    const key = first.request.headers.get('Idempotency-Key');
+    first.flush({ code: 'billing.checkout_in_progress' }, conflict);
+    await vi.waitFor(() => expect(premiumButton.disabled).toBe(false));
+    const retry = post();
+    expect(retry.request.headers.get('Idempotency-Key')).toBe(key);
+    retry.flush({ code: 'billing.checkout_expired' }, conflict);
+    await vi.waitFor(() => expect(premiumButton.disabled).toBe(false));
+    const next = post();
+    expect(next.request.headers.get('Idempotency-Key')).not.toBe(key);
+    next.flush({ code: 'billing.checkout_confirmed' }, conflict);
+    await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith(['/app/profile'], { queryParams: { tab: 'billing' } }));
+    expect(redirectSpy).not.toHaveBeenCalled();
+    httpMock.verify();
+  });
+
+  it('mounts Stripe in the page, resumes after back, and navigates only on completion', async () => {
+    const { fixture, httpMock, premiumButton, redirectSpy } = prepareCheckout(true);
+    await fixture.whenStable();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition').mockImplementation(() => {});
+    const mount = vi.fn();
+    const destroy = vi.fn();
+    let complete!: () => void;
+    const createEmbeddedCheckoutPage = vi.fn(async (options: { onComplete: () => void }) => {
+      complete = options.onComplete;
+      return { mount, destroy };
+    });
+    vi.mocked(loadStripe).mockResolvedValue({ createEmbeddedCheckoutPage } as unknown as Stripe);
+    const embeddedCheckout = { publishableKey: 'pk_test_example', clientSecret: 'cs_example_secret_fixture' };
+    const open = async (button: HTMLButtonElement, mounts: number) => {
+      button.click();
+      const request = httpMock.expectOne('/api/billing/checkout');
+      expect(request.request.body.embedded).toBe(true);
+      request.flush({ sessionId: 'cs_example', checkoutUrl: null, embeddedCheckout });
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(mount).toHaveBeenCalledTimes(mounts);
+      });
+      return request.request.headers.get('Idempotency-Key');
+    };
+    const key = await open(premiumButton, 1);
+    expect(loadStripe).toHaveBeenCalledWith(embeddedCheckout.publishableKey);
+    expect(createEmbeddedCheckoutPage).toHaveBeenCalledWith(expect.objectContaining({ clientSecret: embeddedCheckout.clientSecret }));
+    expect(JSON.stringify(sessionStorage)).not.toContain(embeddedCheckout.clientSecret);
+    expect(navigate).not.toHaveBeenCalled();
+    fixture.nativeElement.querySelector('ll-embedded-checkout header button').click();
+    fixture.detectChanges();
+    expect(destroy).toHaveBeenCalledTimes(1);
+    expect(await open(fixture.nativeElement.querySelectorAll('article')[1].querySelector('button'), 2)).toBe(key);
+    complete();
+    expect(navigate).toHaveBeenCalledWith(['/pricing/success'], { queryParams: { session_id: 'cs_example' } });
+    expect(redirectSpy).not.toHaveBeenCalled();
+    fixture.destroy();
+    expect(destroy).toHaveBeenCalledTimes(2);
+    httpMock.verify();
+  });
+
+  it('retries a lost response with the same key and redirects directly to Stripe Checkout', async () => {
+    const { premiumButton, fixture, httpMock, redirectSpy } = prepareCheckout();
     premiumButton.click();
     fixture.detectChanges();
 
@@ -119,7 +197,14 @@ describe('PricingPage (#50)', () => {
     expect(fixture.nativeElement.querySelector('#checkout-country')).toBeNull();
     expect(fixture.nativeElement.querySelector('#checkout-vat')).toBeNull();
 
-    const checkoutReq = httpMock.expectOne((r) => r.method === 'POST' && r.url.includes('/api/billing/checkout'));
+    const first = httpMock.expectOne({ method: 'POST', url: '/api/billing/checkout' });
+    const firstKey = first.request.headers.get('Idempotency-Key');
+    expect(firstKey).toBeTruthy();
+    first.error(new ProgressEvent('error'));
+    await vi.waitFor(() => expect(premiumButton.disabled).toBe(false));
+    premiumButton.click();
+    const checkoutReq = httpMock.expectOne({ method: 'POST', url: '/api/billing/checkout' });
+    expect(checkoutReq.request.headers.get('Idempotency-Key')).toBe(firstKey);
     expect(checkoutReq.request.body).toEqual({
       planCode: 'premium',
       billingCycle: 'monthly',
@@ -129,7 +214,6 @@ describe('PricingPage (#50)', () => {
       provider: 'stripe',
       sessionId: 'cs_test_direct_123',
       checkoutUrl: 'https://checkout.stripe.com/c/pay/cs_test_direct_123',
-      isDevMode: false,
       vatBreakdown: {
         countryCode: 'UA',
         vatRatePercent: 20,

@@ -5,7 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.ContentImporter;
 
-public sealed class EfContentImportRepository(ContentDbContext dbContext) : IContentImportRepository
+public sealed class EfContentImportRepository(ContentDbContext dbContext,
+    LangLab.Content.Infrastructure.Languages.CatalogCache catalog) : IContentImportRepository
 {
     public Task<ImportMap?> FindImportMapAsync(string sourceKey, CancellationToken cancellationToken = default) =>
         dbContext.ImportMaps.SingleOrDefaultAsync(m => m.SourceKey == sourceKey, cancellationToken);
@@ -114,6 +115,35 @@ public sealed class EfContentImportRepository(ContentDbContext dbContext) : ICon
         return maps.GroupBy(m => m.TargetId).ToDictionary(g => g.Key, g => g.First());
     }
 
-    public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
-        dbContext.SaveChangesAsync(cancellationToken);
+    private bool changed;
+
+    public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        changed |= await dbContext.SaveChangesAsync(cancellationToken) > 0;
+    }
+
+    public async Task ExecuteAtomicallyAsync(Func<CancellationToken, Task> apply, CancellationToken cancellationToken)
+    {
+        changed = false;
+        try
+        {
+            await using var tx = await dbContext.Database.BeginTransactionAsync(cancellationToken);
+            await apply(cancellationToken);
+            await tx.CommitAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
+            ex.InnerException is Microsoft.Data.SqlClient.SqlException sql &&
+            LangLab.BuildingBlocks.Infrastructure.Persistence.SqlServerErrors.IsUniqueViolation(sql.Number))
+        {
+            throw new ImportConflictException(ex);
+        }
+        finally
+        {
+            // Neither temporary positions nor stale original versions may survive a failed attempt.
+            dbContext.ChangeTracker.Clear();
+        }
+        if (changed) await catalog.InvalidateAsync();
+    }
 }
+
+internal sealed class ImportConflictException(Exception inner) : Exception("Concurrent catalog change.", inner);
