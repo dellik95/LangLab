@@ -264,10 +264,14 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
         Assert.Equal(2, cloud.Calls);
 
         Assert.Equal(HttpStatusCode.Forbidden, (await alice.GetAsync(Admin + "/providers")).StatusCode);
-        var settings = (await admin.GetFromJsonAsync<List<TranslationProviderSettings>>(Admin + "/providers"))!;
-        var azure = settings.Single(x => x.Name == "Azure");
-        azure.Enabled = false;
+        var settings = (await admin.GetFromJsonAsync<List<System.Text.Json.Nodes.JsonObject>>(Admin + "/providers"))!;
+        var azure = settings.Single(x => x["name"]!.GetValue<string>() == "Azure");
+        azure["original"] = azure.DeepClone();
+        azure["enabled"] = false;
         (await admin.PutAsJsonAsync(Admin + "/providers/Azure", azure)).EnsureSuccessStatusCode();
+        azure["enabled"] = true;
+        using var stale = await admin.PutAsJsonAsync(Admin + "/providers/Azure", azure);
+        Assert.Equal(HttpStatusCode.Conflict, stale.StatusCode);
         await Task.Delay(1100);
         Assert.Equal(results[0].EntryId, (await TranslateAsync(alice, request)).EntryId);
         Assert.Equal(HttpStatusCode.Forbidden, (await alice.PostAsJsonAsync(Route, request with { Text = "new" })).StatusCode);

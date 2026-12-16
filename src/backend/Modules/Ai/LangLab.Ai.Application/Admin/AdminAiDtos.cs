@@ -1,3 +1,5 @@
+using LangLab.Ai.Domain.Constants;
+
 namespace LangLab.Ai.Application.Admin;
 
 public sealed record AdminAiAgentSummaryDto(
@@ -74,7 +76,15 @@ public sealed record AdminAgentDetailDto(
     string AgentKey,
     bool IsEnabled,
     IReadOnlyList<AdminAgentVersionDto> Versions,
-    IReadOnlyList<AdminAgentEvalRunDto> RecentEvalRuns);
+    IReadOnlyList<AdminAgentEvalRunDto> RecentEvalRuns)
+{
+    public float MinTemperature => AgentGenerationLimits.MinTemperature;
+    public float MaxTemperature => AgentGenerationLimits.MaxTemperature;
+    public float DefaultTemperature => AgentGenerationLimits.DefaultTemperature;
+    public int MinOutputTokens => AgentGenerationLimits.MinOutputTokens;
+    public int MaxOutputTokens => AgentGenerationLimits.MaxOutputTokens;
+    public int DefaultOutputTokens => AgentGenerationLimits.DefaultOutputTokens;
+}
 
 public sealed record CreateAgentVersionRequest(
     string Provider,

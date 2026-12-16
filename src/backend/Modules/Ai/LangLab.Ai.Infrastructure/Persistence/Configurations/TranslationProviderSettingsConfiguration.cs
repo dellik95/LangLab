@@ -1,3 +1,4 @@
+using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -7,7 +8,6 @@ namespace LangLab.Ai.Infrastructure.Persistence.Configurations;
 internal sealed class TranslationProviderSettingsConfiguration : IEntityTypeConfiguration<TranslationProviderSettings>
 {
     private const int PricePerMillionPrecision = 12;
-    private const int PricePerMillionScale = 4;
 
     private const string AzureProvider = "Azure";
     private const string GoogleProvider = "Google";
@@ -21,7 +21,7 @@ internal sealed class TranslationProviderSettingsConfiguration : IEntityTypeConf
     {
         entity.HasKey(x => x.Name);
         entity.Property(x => x.AdmissionRevision).IsConcurrencyToken();
-        entity.Property(x => x.PricePerMillion).HasPrecision(PricePerMillionPrecision, PricePerMillionScale);
+        entity.Property(x => x.PricePerMillion).HasPrecision(PricePerMillionPrecision, AiLimits.TranslationPriceScale);
         entity.HasData(
             new TranslationProviderSettings { Name = AzureProvider, Priority = AzurePriority, MonthlyCharacterLimit = AzureMonthlyCharacterLimit },
             new TranslationProviderSettings { Name = GoogleProvider, Priority = GooglePriority },

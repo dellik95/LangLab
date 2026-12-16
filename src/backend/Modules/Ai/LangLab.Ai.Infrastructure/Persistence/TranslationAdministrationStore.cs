@@ -24,15 +24,16 @@ public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslatio
         if (source != null) query = query.Where(x => x.SourceLanguage == source);
         if (target != null) query = query.Where(x => x.TargetLanguage == target);
         if (provider != null) query = query.Where(x => x.Provider == provider);
-        if (type == "standard") query = query.Where(x => x.UserId == Guid.Empty);
-        if (type == "private") query = query.Where(x => x.UserId != Guid.Empty);
+        if (type == TranslationAdminOptions.Standard) query = query.Where(x => x.UserId == Guid.Empty);
+        if (type == TranslationAdminOptions.Private) query = query.Where(x => x.UserId != Guid.Empty);
         if (contentType != null) query = query.Where(x => x.ContentType == contentType);
         if (from != null) query = query.Where(x => x.CreatedAtUtc >= from);
         if (until != null) query = query.Where(x => x.CreatedAtUtc < until);
         var count = await query.CountAsync(ct);
-        var ordered = sort switch { "text" => query.OrderBy(x => x.SourceText), "oldest" => query.OrderBy(x => x.CreatedAtUtc),
+        var ordered = sort switch { TranslationAdminOptions.ByText => query.OrderBy(x => x.SourceText), TranslationAdminOptions.Oldest => query.OrderBy(x => x.CreatedAtUtc),
             _ => query.OrderByDescending(x => x.CreatedAtUtc) };
-        var items = await ordered.ThenBy(x => x.Id).Skip((Math.Clamp(page ?? 1, 1, 1000000) - 1) * 25).Take(25)
+        var pageSize = TranslationAdminValidator.Options.PageSize;
+        var items = await ordered.ThenBy(x => x.Id).Skip((Math.Clamp(page ?? 1, 1, 1000000) - 1) * pageSize).Take(pageSize)
             .Select(x => new TranslationRow(x.Id, x.SourceText, x.TranslatedText, x.SourceLanguage, x.TargetLanguage,
                 x.Context, x.Provider, x.Model, x.LevelCode, x.InstructionLocale, x.Revision, x.IsManual,
                 x.CreatedAtUtc, x.UpdatedAtUtc, x.UserId == Guid.Empty)).ToListAsync(ct);
@@ -44,13 +45,17 @@ public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslatio
     public Task<string?> GetHistoryAsync(Guid id, CancellationToken ct) =>
         db.TranslationEntries.Where(x => x.Id == id).Select(x => x.ChangeHistoryJson).FirstOrDefaultAsync(ct);
 
-    public async Task<bool> UpdateProviderAsync(TranslationProviderConfiguration input, CancellationToken ct)
+    public async Task<ProviderUpdateResult> UpdateProviderAsync(TranslationProviderUpdate input, CancellationToken ct)
     {
         var config = await db.Set<TranslationProviderSettings>().FindAsync([input.Name], ct);
-        if (config is null) return false;
+        if (config is null) return ProviderUpdateResult.Missing;
+        // AdmissionRevision also advances on ordinary translation requests. Compare only editable settings
+        // since the initial read, then let EF check AdmissionRevision for concurrent writes during this save.
+        if (input.Original is { } original && original != TranslationProviderConfiguration.From(config))
+            return ProviderUpdateResult.Conflict;
         db.Entry(config).CurrentValues.SetValues(input);
         config.AdvanceRevision();
-        return true;
+        return ProviderUpdateResult.Updated;
     }
 
     public void Add(TranslationEntry entry) => db.Add(entry);
