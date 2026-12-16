@@ -1,11 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { AchievementsApiService } from '../../core/learning/achievements-api.service';
 import { AchievementsPage } from './achievements-page';
 
 describe('AchievementsPage', () => {
-  it('AchievementsPage renders KPI cards, daily challenges, and filters achievements by category', async () => {
+  it.each([
+    { locale: 'uk', challenge: 'Здобудьте 30 XP сьогодні', streak: 'Ритм 3 дні', first: 'Перший крок' },
+    { locale: 'en', challenge: 'Earn 30 XP Today', streak: '3-Day Rhythm', first: 'First Step' },
+  ] as const)('renders challenges and filters achievements in $locale', async ({ locale, challenge, streak, first }) => {
     const learningStub = {
       getAchievements: () =>
         of({
@@ -99,17 +103,18 @@ describe('AchievementsPage', () => {
       providers: [provideRouter([]), { provide: AchievementsApiService, useValue: learningStub }],
     });
 
+    TestBed.inject(I18nStore).setLocale(locale);
     const fixture = TestBed.createComponent(AchievementsPage);
     fixture.detectChanges();
-    await new Promise((r) => setTimeout(r, 0));
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.textContent as string).toContain('Здобудьте 30 XP сьогодні');
+    await expect.poll(() => {
+      fixture.detectChanges();
+      return fixture.nativeElement.textContent as string;
+    }).toContain(challenge);
     const filterBtns = fixture.nativeElement.querySelectorAll('[role="group"] button') as NodeListOf<HTMLButtonElement>;
     filterBtns[2].click(); // Consistency / Streaks
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent as string).toContain('Ритм 3 дні');
-    expect(fixture.nativeElement.textContent as string).not.toContain('Перший крок');
+    expect(fixture.nativeElement.textContent as string).toContain(streak);
+    expect(fixture.nativeElement.textContent as string).not.toContain(first);
   });
 });
