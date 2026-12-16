@@ -1,7 +1,9 @@
-import { linkedSignal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { I18nStore } from '../../../core/i18n/i18n.store';
+import { parseNumberInput } from '../../../shared/ui/input/number-input';
 import { TranslationManagement } from './translation-management';
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, computed, effect, inject, resource, signal } from '@angular/core';
+import { Component, computed, effect, inject, linkedSignal, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -349,11 +351,15 @@ import {
                 </div>
 
                 <div class="grid gap-3 sm:grid-cols-3">
-                  <ll-field [label]="'admin.aiTemperature' | t" fieldId="pg-temp">
-                    <ll-input inputId="pg-temp" type="number" step="0.05" min="0" max="1.5" [(value)]="draftTemperature" />
+                  <ll-field [label]="'admin.aiTemperature' | t" fieldId="pg-temp"
+                    [errorMessage]="agentDetail() && temperature() === null
+                      ? ('common.numberRange' | t: { min: agentDetail()!.minTemperature, max: agentDetail()!.maxTemperature }) : null">
+                    <ll-input inputId="pg-temp" type="number" step="any" [min]="agentDetail()?.minTemperature" [max]="agentDetail()?.maxTemperature" [(value)]="draftTemperature" />
                   </ll-field>
-                  <ll-field [label]="'admin.aiMaxTokens' | t" fieldId="pg-max-tokens">
-                    <ll-input inputId="pg-max-tokens" type="number" min="64" max="4096" [(value)]="draftMaxTokens" />
+                  <ll-field [label]="'admin.aiMaxTokens' | t" fieldId="pg-max-tokens"
+                    [errorMessage]="agentDetail() && outputTokens() === null
+                      ? ('common.integerRange' | t: { min: agentDetail()!.minOutputTokens, max: agentDetail()!.maxOutputTokens }) : null">
+                    <ll-input inputId="pg-max-tokens" type="number" [min]="agentDetail()?.minOutputTokens" [max]="agentDetail()?.maxOutputTokens" [(value)]="draftMaxTokens" />
                   </ll-field>
                   <ll-field [label]="'admin.aiNotes' | t" fieldId="pg-notes">
                     <ll-input inputId="pg-notes" [(value)]="draftNotes" [placeholder]="'admin.aiNotesPlaceholder' | t" />
@@ -380,7 +386,7 @@ import {
 
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)]">
                   <div class="flex flex-wrap items-center gap-2">
-                    <ll-button variant="primary" [loading]="busy()" (clicked)="saveDraftVersion()">
+                    <ll-button variant="primary" [loading]="busy()" [disabled]="!generationSettings()" (clicked)="saveDraftVersion()">
                       <ll-icon name="check" [size]="15" />
                       {{ (editingDraftId() ? 'admin.aiUpdateDraft' : 'admin.aiSaveNewDraft') | t }}
                     </ll-button>
@@ -428,7 +434,7 @@ import {
                     <ll-select inputId="pg-lang" [options]="languageOptions()" [(value)]="pgTargetLanguage" />
                   </ll-field>
                   <ll-field [label]="'admin.courseInstructionLocale' | t" fieldId="pg-locale">
-                    <ll-select inputId="pg-locale" [options]="localeOptions" [(value)]="pgInstructionLocale" />
+                    <ll-select inputId="pg-locale" [options]="localeOptions()" [(value)]="pgInstructionLocale" />
                   </ll-field>
                   <ll-field [label]="'admin.courseLevel' | t" fieldId="pg-level">
                     <ll-select inputId="pg-level" [options]="levelOptions()" [(value)]="pgLevelCode" />
@@ -444,7 +450,7 @@ import {
                   />
                 </ll-field>
 
-                <ll-button variant="primary" [loading]="runningPlayground()" (clicked)="executePlayground()">
+                <ll-button variant="primary" [loading]="runningPlayground()" [disabled]="!generationSettings()" (clicked)="executePlayground()">
                   <ll-icon name="play" [size]="15" />
                   {{ 'admin.aiRunPlayground' | t }}
                 </ll-button>
@@ -772,7 +778,12 @@ export class AdminAiPage {
   private readonly knowledgeApi = inject(KnowledgeApiService);
 
   protected readonly activeTab = signal<string>('agents');
-  protected readonly selectedAgentKey = signal<string>('translator');
+  private readonly i18n = inject(I18nStore);
+  protected readonly selectedAgentKey = linkedSignal({
+    source: () => this.agents(),
+    computation: (agents, previous): string =>
+      agents.find(agent => agent.agentKey === previous?.value)?.agentKey ?? agents[0]?.agentKey ?? '',
+  });
   protected readonly busy = signal(false);
   protected readonly runningPlayground = signal(false);
   protected readonly evaluatingVersionId = signal<string | null>(null);
@@ -783,15 +794,16 @@ export class AdminAiPage {
   protected readonly editingDraftId = signal<string | null>(null);
   protected readonly draftModel = signal('gpt-4.1-nano');
   protected readonly draftPromptVersion = signal('');
-  protected readonly draftTemperature = signal('0.2');
-  protected readonly draftMaxTokens = signal('700');
+  protected readonly draftTemperature = signal('');
+  protected readonly draftMaxTokens = signal('');
   protected readonly draftNotes = signal('');
   protected readonly draftTemplate = signal('');
   protected readonly draftLanguageOverrides = signal('{}');
 
   // Playground state
-  protected readonly pgTargetLanguage = linkedSignal(() => this.languages.defaultLanguage()?.code ?? '');
-  protected readonly pgInstructionLocale = signal('uk');
+  protected readonly pgTargetLanguage = this.languages.languageSelection();
+  protected readonly pgInstructionLocale = signal<string>(this.i18n.locale());
+  protected readonly levelOptions = this.languages.levelOptions;
   protected readonly pgLevelCode = this.languages.levelSelection();
   protected readonly pgSampleInput = signal('Привіт, як справи?');
   protected readonly playgroundResult = signal<PlaygroundRunResultDto | null>(null);
@@ -820,12 +832,9 @@ export class AdminAiPage {
     { value: 'gpt-4.1', label: 'gpt-4.1', badge: 'Quality' },
   ];
 
-  protected readonly localeOptions: readonly UiSelectOption[] = [
-    { value: 'uk', label: 'Українська (uk)' },
-    { value: 'en', label: 'English (en)' },
-  ];
-
-  protected readonly levelOptions = this.languages.levelOptions;
+  protected readonly localeOptions = computed(() => this.languages.instructionLocales().map(value => ({
+    value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value,
+  })));
 
   protected readonly periodOptions: readonly UiSelectOption[] = [
     { value: '7d', label: '7 днів / 7d' },
@@ -841,15 +850,15 @@ export class AdminAiPage {
     { value: 'Dismissed', label: 'Dismissed' },
   ];
 
-  private readonly agentsResource = resource({
-    loader: () => firstValueFrom(this.api.listAgents()),
+  private readonly agentsResource = rxResource({
+    stream: () => this.api.listAgents(),
   });
 
-  private readonly knowledgeStatsResource = resource({
-    loader: () => firstValueFrom(this.knowledgeApi.getKnowledgeStats()),
+  private readonly knowledgeStatsResource = rxResource({
+    stream: () => this.knowledgeApi.getKnowledgeStats(),
   });
 
-  protected readonly knowledgeStats = computed(() => this.knowledgeStatsResource.value() ?? null);
+  protected readonly knowledgeStats = computed(() => this.knowledgeStatsResource.hasValue() ? this.knowledgeStatsResource.value() : null);
 
   protected async reindexKnowledge(): Promise<void> {
     this.busy.set(true);
@@ -869,44 +878,43 @@ export class AdminAiPage {
     }
   }
 
-  private readonly agentDetailResource = resource({
-    params: () => this.selectedAgentKey(),
-    loader: ({ params }) => firstValueFrom(this.api.getAgentDetail(params)),
+  private readonly agentDetailResource = rxResource({
+    params: () => this.selectedAgentKey() || undefined,
+    stream: ({ params }) => this.api.getAgentDetail(params),
   });
 
-  private readonly usageResource = resource({
+  private readonly usageResource = rxResource({
     params: () => ({
       period: this.logsPeriod() as '7d' | '30d' | '90d',
       agentKey: this.logsAgentFilter(),
       targetLanguage: this.logsLangFilter(),
     }),
-    loader: ({ params }) =>
-      firstValueFrom(this.api.getUsageSummary(params.period, params.agentKey, params.targetLanguage)),
+    stream: ({ params }) => this.api.getUsageSummary(params.period, params.agentKey, params.targetLanguage),
   });
 
-  private readonly logsResource = resource({
+  private readonly logsResource = rxResource({
     params: () => ({
       period: this.logsPeriod(),
       agentKey: this.logsAgentFilter(),
       targetLanguage: this.logsLangFilter(),
       traceId: this.logsTraceSearch(),
     }),
-    loader: ({ params }) => firstValueFrom(this.api.queryLogs(params)),
+    stream: ({ params }) => this.api.queryLogs(params),
   });
 
-  private readonly reportsResource = resource({
+  private readonly reportsResource = rxResource({
     params: () => ({
       status: this.reportsStatusFilter(),
       agentKey: this.reportsAgentFilter(),
     }),
-    loader: ({ params }) => firstValueFrom(this.api.querySafetyReports(params)),
+    stream: ({ params }) => this.api.querySafetyReports(params),
   });
 
-  protected readonly agents = computed(() => this.agentsResource.value() ?? []);
-  protected readonly agentDetail = computed(() => this.agentDetailResource.value() ?? null);
-  protected readonly usageSummary = computed(() => this.usageResource.value() ?? null);
-  protected readonly logsPage = computed(() => this.logsResource.value() ?? null);
-  protected readonly reportsPage = computed(() => this.reportsResource.value() ?? null);
+  protected readonly agents = computed(() => this.agentsResource.hasValue() ? this.agentsResource.value() : []);
+  protected readonly agentDetail = computed(() => this.agentDetailResource.hasValue() ? this.agentDetailResource.value() : null);
+  protected readonly usageSummary = computed(() => this.usageResource.hasValue() ? this.usageResource.value() : null);
+  protected readonly logsPage = computed(() => this.logsResource.hasValue() ? this.logsResource.value() : null);
+  protected readonly reportsPage = computed(() => this.reportsResource.hasValue() ? this.reportsResource.value() : null);
 
   protected readonly editingDraftVersion = computed(() => {
     const id = this.editingDraftId();
@@ -927,15 +935,28 @@ export class AdminAiPage {
     ...this.agents().map((a) => ({ value: a.agentKey, label: a.agentKey })),
   ]);
 
-  protected readonly languageOptions = computed<readonly UiSelectOption[]>(() => {
-    const langs = this.languages.languages();
-    return langs.map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` }));
-  });
+  protected readonly languageOptions = this.languages.languageOptions;
 
   protected readonly languageFilterOptions = computed<readonly UiSelectOption[]>(() => [
     { value: 'all', label: 'Усі мови / All languages' },
     ...this.languageOptions(),
   ]);
+
+  protected readonly temperature = computed(() => {
+    const limits = this.agentDetail();
+    return limits && parseNumberInput(this.draftTemperature(), { min: limits.minTemperature, max: limits.maxTemperature });
+  });
+  protected readonly outputTokens = computed(() => {
+    const limits = this.agentDetail();
+    return limits && parseNumberInput(this.draftMaxTokens(), {
+      min: limits.minOutputTokens, max: limits.maxOutputTokens, integer: true,
+    });
+  });
+  protected readonly generationSettings = computed(() => {
+    const temperature = this.temperature();
+    const maxOutputTokens = this.outputTokens();
+    return temperature === null || maxOutputTokens === null ? null : { temperature, maxOutputTokens };
+  });
 
   private lastPopulatedAgentKey: string | null = null;
 
@@ -947,6 +968,9 @@ export class AdminAiPage {
         const active = detail.versions.find((v) => v.isActive) ?? detail.versions[0];
         if (active) {
           this.populateDraftFields(active, active.status === 'Draft' ? active.id : null);
+        } else {
+          this.draftTemperature.set(String(detail.defaultTemperature));
+          this.draftMaxTokens.set(String(detail.defaultOutputTokens));
         }
       }
     });
@@ -996,6 +1020,8 @@ export class AdminAiPage {
   }
 
   protected async saveDraftVersion(): Promise<void> {
+    const settings = this.generationSettings();
+    if (!settings) return;
     this.busy.set(true);
     this.feedbackMessage.set(null);
     try {
@@ -1008,8 +1034,7 @@ export class AdminAiPage {
         systemPromptTemplate: this.draftTemplate(),
         enabledToolsJson: '[]',
         languageOverridesJson: this.draftLanguageOverrides() || '{}',
-        temperature: Number(this.draftTemperature()) || 0.2,
-        maxOutputTokens: Number(this.draftMaxTokens()) || 700,
+        ...settings,
         timeoutSeconds: 30,
         inputPricePer1kTokensUsd: 0.0001,
         outputPricePer1kTokensUsd: 0.0004,
@@ -1033,6 +1058,8 @@ export class AdminAiPage {
   }
 
   protected async executePlayground(): Promise<void> {
+    const settings = this.generationSettings();
+    if (!settings) return;
     this.runningPlayground.set(true);
     this.feedbackMessage.set(null);
     try {
@@ -1043,8 +1070,7 @@ export class AdminAiPage {
           systemPromptTemplate: this.draftTemplate() || null,
           languageOverridesJson: this.draftLanguageOverrides() || null,
           model: this.draftModel(),
-          temperature: Number(this.draftTemperature()) || 0.2,
-          maxOutputTokens: Number(this.draftMaxTokens()) || 700,
+          ...settings,
           targetLanguage: this.pgTargetLanguage(),
           targetVariant: null,
           instructionLocale: this.pgInstructionLocale(),

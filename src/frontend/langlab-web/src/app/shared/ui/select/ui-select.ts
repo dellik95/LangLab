@@ -1,4 +1,6 @@
-import { Component, computed, ElementRef, inject, input, model, signal } from '@angular/core';
+import { UiFormControl } from '../field/ui-form-control';
+import type { FormValueControl } from '@angular/forms/signals';
+import { afterRenderEffect, Component, computed, ElementRef, inject, input, linkedSignal, model, signal } from '@angular/core';
 import { UiIcon, UiIconName } from '../icon/ui-icon';
 
 export interface UiSelectOption {
@@ -20,13 +22,19 @@ export interface UiSelectOption {
   template: `
     <button
       type="button"
-      [id]="inputId() || null"
+      #nativeControl
+      [attr.id]="id()"
       [disabled]="disabled()"
       role="combobox"
       aria-haspopup="listbox"
       [attr.aria-expanded]="isOpen()"
-      [attr.aria-controls]="listboxId()"
+      [attr.aria-activedescendant]="activeOptionId()"
+      [attr.aria-controls]="isOpen() ? listboxId() : null"
       [attr.aria-label]="ariaLabel()"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-invalid]="isInvalid() || missingOption() || null"
+      [attr.aria-required]="isRequired() || null"
+      [attr.aria-readonly]="readonly() || null"
       class="flex w-full items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] text-left font-medium text-[var(--color-text-primary)] shadow-2xs transition-all hover:border-[var(--color-primary)]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/30 focus-visible:border-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer"
       [class]="size() === 'sm' ? 'px-3 py-1.5 text-xs min-h-[34px]' : 'px-3.5 py-2 text-sm min-h-[40px]'"
       (click)="toggle($event)"
@@ -44,7 +52,7 @@ export interface UiSelectOption {
             </span>
           }
         } @else {
-          <span class="truncate text-[var(--color-text-muted)]">{{ placeholder() || '—' }}</span>
+          <span class="truncate text-[var(--color-text-muted)]">{{ missingOption() ? value() : placeholder() || '—' }}</span>
         }
       </span>
 
@@ -66,6 +74,11 @@ export interface UiSelectOption {
           <button
             type="button"
             role="option"
+            [id]="optionId($index)"
+            tabindex="-1"
+            (mousedown)="$event.preventDefault()"
+            [class.ring-2]="activeIndex() === $index"
+            [class.ring-inset]="activeIndex() === $index"
             [disabled]="opt.disabled"
             [attr.aria-selected]="opt.value === value()"
             class="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
@@ -100,66 +113,101 @@ export interface UiSelectOption {
     }
   `,
 })
-export class UiSelect {
+export class UiSelect extends UiFormControl implements FormValueControl<string> {
   private static nextId = 0;
-  private readonly hostRef = inject(ElementRef<HTMLElement>);
+  private readonly hostRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly options = input.required<readonly UiSelectOption[]>();
   readonly value = model<string>('');
   readonly placeholder = input<string>('');
-  readonly disabled = input<boolean>(false);
-  readonly inputId = input<string>('');
-  readonly ariaLabel = input<string | null>(null);
   readonly size = input<'sm' | 'md'>('md');
   readonly icon = input<UiIconName | null>(null);
 
-  protected readonly isOpen = signal(false);
+  private readonly expanded = signal(false);
+  protected readonly isOpen = computed(() => this.expanded() && !this.disabled() && !this.readonly());
   protected readonly listboxId = signal(`ll-select-listbox-${++UiSelect.nextId}`);
-
   protected readonly selectedOption = computed(() =>
-    this.options().find((o) => o.value === this.value()) ?? null,
+    this.options().find(option => option.value === this.value()) ?? null,
   );
+  // A refresh may temporarily omit a saved value. Never change the caller's model on a read.
+  protected readonly missingOption = computed(() => !!this.value() && !this.selectedOption());
+  protected readonly activeIndex = linkedSignal(() => {
+    if (!this.isOpen()) return -1;
+    const selected = this.options().findIndex(option => option.value === this.value() && !option.disabled);
+    return selected >= 0 ? selected : this.options().findIndex(option => !option.disabled);
+  });
+  protected readonly activeOptionId = computed(() =>
+    this.isOpen() && this.activeIndex() >= 0 ? this.optionId(this.activeIndex()) : null);
+
+  constructor() {
+    super();
+    afterRenderEffect(() => {
+      const id = this.activeOptionId();
+      if (id) this.hostRef.nativeElement.querySelector<HTMLElement>('#' + id)?.scrollIntoView?.({ block: 'nearest' });
+    });
+  }
+
+  protected optionId(index: number): string {
+    return this.listboxId() + '-option-' + index;
+  }
 
   protected toggle(event: MouseEvent): void {
     event.stopPropagation();
-    if (this.disabled()) return;
-    this.isOpen.update((v) => !v);
+    if (this.disabled() || this.readonly()) return;
+    this.expanded.update(open => !open);
   }
 
   protected close(): void {
-    this.isOpen.set(false);
+    this.expanded.set(false);
   }
 
-  protected selectOption(opt: UiSelectOption, event: MouseEvent): void {
+  protected selectOption(option: UiSelectOption, event: Event): void {
     event.stopPropagation();
-    if (opt.disabled) return;
-    this.value.set(opt.value);
-    this.isOpen.set(false);
+    if (option.disabled || this.disabled() || this.readonly()) return;
+    this.value.set(option.value);
+    this.focus();
+    this.close();
   }
 
   protected onTriggerKeydown(event: KeyboardEvent): void {
-    if (this.disabled()) return;
-    const opts = this.options().filter((o) => !o.disabled);
-    if (opts.length === 0) return;
-
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (this.disabled() || this.readonly() || event.isComposing) return;
+    if (event.key === 'Tab') {
+      this.close();
+      return;
+    }
+    const options = this.options();
+    if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      const idx = opts.findIndex((o) => o.value === this.value());
-      const nextIdx =
-        event.key === 'ArrowDown'
-          ? (idx + 1) % opts.length
-          : (idx - 1 + opts.length) % opts.length;
-      this.value.set(opts[nextIdx].value);
-    } else if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      this.isOpen.update((v) => !v);
+      if (!this.isOpen()) this.expanded.set(true);
+      else {
+        const active = options[this.activeIndex()];
+        if (active) this.selectOption(active, event);
+      }
+      return;
+    }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const enabled = options.map((_, index) => index).filter(index => !options[index].disabled);
+    if (!enabled.length) return;
+    const open = this.isOpen();
+    this.expanded.set(true);
+    const current = enabled.indexOf(this.activeIndex());
+    const last = enabled.length - 1;
+    if (event.key === 'Home') this.activeIndex.set(enabled[0]);
+    else if (event.key === 'End') this.activeIndex.set(enabled[last]);
+    else if (!open && !this.selectedOption()) this.activeIndex.set(enabled[event.key === 'ArrowUp' ? last : 0]);
+    else {
+      const delta = event.key === 'ArrowDown' ? 1 : -1;
+      this.activeIndex.set(enabled[(current + delta + enabled.length) % enabled.length]);
     }
   }
 
+  protected override onFocusOut(event: FocusEvent): void {
+    if (!this.hostRef.nativeElement.contains(event.relatedTarget as Node | null)) this.close();
+    super.onFocusOut(event);
+  }
+
   protected onDocumentClick(event: MouseEvent): void {
-    if (!this.isOpen()) return;
-    if (!this.hostRef.nativeElement.contains(event.target as Node)) {
-      this.isOpen.set(false);
-    }
+    if (this.isOpen() && !this.hostRef.nativeElement.contains(event.target as Node)) this.close();
   }
 }

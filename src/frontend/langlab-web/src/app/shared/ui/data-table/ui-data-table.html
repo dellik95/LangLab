@@ -32,7 +32,7 @@
         <ll-button
           variant="secondary"
           size="sm"
-          [disabled]="page() <= 1"
+          [disabled]="paginationDisabled() || page() <= 1"
           (clicked)="pageChange.emit(page() - 1)"
         >
           {{ prevLabel() }}
@@ -40,7 +40,7 @@
         <ll-button
           variant="secondary"
           size="sm"
-          [disabled]="page() >= totalPages()"
+          [disabled]="paginationDisabled() || page() >= totalPages()"
           (clicked)="pageChange.emit(page() + 1)"
         >
           {{ nextLabel() }}

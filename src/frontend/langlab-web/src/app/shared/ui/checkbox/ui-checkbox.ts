@@ -1,3 +1,5 @@
+import { UiFormControl } from '../field/ui-form-control';
+import type { FormCheckboxControl } from '@angular/forms/signals';
 import { Component, input, model } from '@angular/core';
 import { UiIcon } from '../icon/ui-icon';
 
@@ -19,13 +21,18 @@ export type CheckboxSize = 'sm' | 'md';
     >
       <span class="relative inline-flex shrink-0 items-center justify-center" [class]="variant() === 'switch' ? 'mt-0.5' : 'mt-0.5'">
         <input
-          [id]="inputId() || null"
+          #nativeControl
+          [attr.id]="id()"
           type="checkbox"
           class="peer sr-only"
           [checked]="checked()"
           [disabled]="disabled()"
           [attr.aria-label]="ariaLabel()"
-          [attr.aria-invalid]="invalid() || null"
+          [attr.aria-describedby]="describedBy()"
+          [attr.aria-invalid]="isInvalid() || null"
+          [required]="isRequired()"
+          [attr.aria-readonly]="readonly() || null"
+          (click)="onClick($event)"
           (change)="onNativeChange($event)"
         />
 
@@ -103,7 +110,7 @@ export type CheckboxSize = 'sm' | 'md';
     </label>
   `,
 })
-export class UiCheckbox {
+export class UiCheckbox extends UiFormControl implements FormCheckboxControl {
   readonly checked = model<boolean>(false);
   readonly variant = input<CheckboxVariant>('checkbox');
   readonly tone = input<CheckboxTone>('primary');
@@ -111,12 +118,13 @@ export class UiCheckbox {
   readonly layout = input<'inline' | 'between'>('inline');
   readonly label = input<string>('');
   readonly description = input<string>('');
-  readonly disabled = input<boolean>(false);
-  readonly invalid = input<boolean>(false);
-  readonly inputId = input<string>('');
-  readonly ariaLabel = input<string | null>(null);
+
+  protected onClick(event: Event): void {
+    if (this.readonly()) event.preventDefault();
+  }
 
   protected onNativeChange(event: Event): void {
+    if (this.readonly() || this.disabled()) return;
     const next = (event.target as HTMLInputElement).checked;
     this.checked.set(next);
   }
