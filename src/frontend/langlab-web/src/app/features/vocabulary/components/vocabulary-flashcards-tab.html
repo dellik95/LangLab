@@ -22,6 +22,13 @@
       </div>
     </div>
   </ll-card>
+} @else if (pendingRating(); as pending) {
+  @if (ratingBusy()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else {
+    <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t"
+      (action)="rateCurrentCard(pending.rating)" />
+  }
 } @else if (pendingCompletion() && !ratingBusy()) {
   <ll-state-box
     kind="error"
@@ -84,9 +91,9 @@
         tabindex="0"
         [attr.aria-pressed]="cardFlipped()"
         [attr.aria-label]="(cardFlipped() ? 'vocab.hideAnswerBtn' : 'vocab.showAnswerBtn') | t"
-        (pointerdown)="onCardPointerDown($event)"
-        (click)="onCardClick($event)"
-        (keydown.enter)="onCardEnter($event)"
+        (pointerdown)="gesture.onCardPointerDown($event)"
+        (click)="gesture.onCardClick($event)"
+        (keydown.enter)="gesture.onCardEnter($event)"
         class="ll-flip-scene cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
       >
         <div class="ll-flip-card" [class.is-flipped]="cardFlipped()">

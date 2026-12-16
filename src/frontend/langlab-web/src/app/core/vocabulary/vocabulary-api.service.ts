@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
-import { Observable } from 'rxjs';
+import { inject, Service, signal } from '@angular/core';
+import { Observable, tap } from 'rxjs';
 import { API_ROUTES } from '../constants/api-routes';
 import {
   CompleteSrsSessionResponse,
@@ -19,6 +19,11 @@ import {
 @Service()
 export class VocabularyApiService {
   private readonly http = inject(HttpClient);
+  private readonly revisions = signal<ReadonlyMap<string, number>>(new Map());
+
+  revision(language: string): number {
+    return this.revisions().get(language) ?? 0;
+  }
 
   enrollInCourse(courseId: string): Observable<CourseEnrollmentDto> {
     return this.http.post<CourseEnrollmentDto>(API_ROUTES.meEnrollments, { courseId });
@@ -63,7 +68,11 @@ export class VocabularyApiService {
   }
 
   saveWord(request: SaveUserWordRequest): Observable<UserWordDto> {
-    return this.http.post<UserWordDto>(API_ROUTES.meWords, request);
+    return this.http.post<UserWordDto>(API_ROUTES.meWords, request).pipe(
+      tap(word => this.revisions.update(values => new Map(values).set(
+        word.targetLanguage, (values.get(word.targetLanguage) ?? 0) + 1,
+      ))),
+    );
   }
 
   importStarterPack(language?: string): Observable<{ readonly added: number }> {
