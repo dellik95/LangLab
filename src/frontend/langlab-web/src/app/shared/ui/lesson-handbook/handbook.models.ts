@@ -76,6 +76,7 @@ export interface HandbookSection {
 }
 
 export interface HandbookPromptExercise {
+  readonly id?: string;
   readonly prompt: string;
   readonly solution: string;
   readonly hint?: string | null;
@@ -90,6 +91,7 @@ export interface HandbookPractice {
 }
 
 export interface HandbookQuizQuestion {
+  readonly id?: string;
   readonly prompt: string;
   readonly options: readonly string[];
   readonly answer: number;
@@ -222,21 +224,7 @@ export interface LessonProgressChangeEvent {
   readonly lastSectionId?: string | null;
 }
 
-export const EMPTY_PROGRESS_STATE: LessonProgressState = {
-  completedSections: [],
-  studiedWords: [],
-  quizAnswers: {},
-  gapInputs: {},
-  gapSolved: [],
-  translationInputs: {},
-  translationSolved: [],
-  checklistDone: [],
-  missionCriteria: [],
-  missionText: '',
-  matchGameDone: false,
-  sentenceGameDone: false,
-  lastAnchorId: null,
-};
+export { EMPTY_PROGRESS_STATE, parseProgressState } from './lesson-state';
 
 export function parseHandbookJson(
   raw: string | null | undefined,
@@ -276,38 +264,6 @@ export function parseHandbookJson(
     };
   } catch {
     return null;
-  }
-}
-
-export function parseProgressState(raw: string | null | undefined): LessonProgressState {
-  if (!raw || raw.trim().length === 0) {
-    return { ...EMPTY_PROGRESS_STATE };
-  }
-  try {
-    const parsed = JSON.parse(raw) as Partial<LessonProgressState>;
-    return {
-      completedSections: Array.isArray(parsed.completedSections) ? parsed.completedSections : [],
-      studiedWords: Array.isArray(parsed.studiedWords) ? parsed.studiedWords : [],
-      quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === 'object' ? parsed.quizAnswers : {},
-      gapInputs: parsed.gapInputs && typeof parsed.gapInputs === 'object' ? parsed.gapInputs : {},
-      gapSolved: Array.isArray(parsed.gapSolved) ? parsed.gapSolved : [],
-      translationInputs: parsed.translationInputs && typeof parsed.translationInputs === 'object' ? parsed.translationInputs : {},
-      translationSolved: Array.isArray(parsed.translationSolved) ? parsed.translationSolved : [],
-      checklistDone: Array.isArray(parsed.checklistDone) ? parsed.checklistDone : [],
-      missionCriteria: Array.isArray(parsed.missionCriteria) ? parsed.missionCriteria : [],
-      missionText: typeof parsed.missionText === 'string' ? parsed.missionText : '',
-      matchAttempt: parsed.matchAttempt?.answers && typeof parsed.matchAttempt.answers === 'object'
-        ? parsed.matchAttempt : undefined,
-      sentenceAttempt: parsed.sentenceAttempt?.answers && typeof parsed.sentenceAttempt.answers === 'object'
-        ? parsed.sentenceAttempt : undefined,
-      matchGameDone: Boolean(parsed.matchGameDone),
-      sentenceGameDone: Boolean(parsed.sentenceGameDone),
-      lastAnchorId: typeof parsed.lastAnchorId === 'string' && parsed.lastAnchorId.trim().length > 0
-        ? parsed.lastAnchorId.trim()
-        : null,
-    };
-  } catch {
-    return { ...EMPTY_PROGRESS_STATE };
   }
 }
 
