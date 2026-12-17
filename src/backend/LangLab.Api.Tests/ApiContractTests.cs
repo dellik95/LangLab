@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Data.Common;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -10,6 +11,7 @@ using LangLab.Api.Http;
 using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -89,6 +91,49 @@ public sealed class ApiContractTests
             logCollector.Messages,
             m => m.Contains(traceId, StringComparison.Ordinal) && m.Contains(ApiRoutes.HealthLive, StringComparison.Ordinal));
     }
+
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    public async Task Request_abort_is_distinct_from_an_internal_failure(bool disconnected, bool databaseFailure)
+    {
+        var logs = new InMemoryLoggerProvider();
+        await using var factory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder => builder.ConfigureLogging(logging => logging.AddProvider(logs)));
+        var pipeline = new ApplicationBuilder(factory.Services);
+        pipeline.UseMiddleware<RequestTraceLoggingMiddleware>();
+        pipeline.UseExceptionHandler();
+        pipeline.Run(_ => throw (databaseFailure ? new QueryException() : new OperationCanceledException()));
+
+        using var scope = factory.Services.CreateScope();
+        var context = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
+        context.Request.Method = HttpMethods.Get;
+        context.Request.Path = "/api/admin/ai/reports";
+        context.RequestAborted = new CancellationToken(canceled: disconnected);
+        context.Response.Body = new MemoryStream();
+        await pipeline.Build()(context);
+
+        var expected = disconnected ? StatusCodes.Status499ClientClosedRequest : StatusCodes.Status500InternalServerError;
+        Assert.Equal(expected, context.Response.StatusCode);
+        Assert.Contains(logs.Messages, message => message.Contains($"GET {context.Request.Path} responded {expected} "));
+        if (disconnected)
+        {
+            Assert.Empty(logs.Errors);
+            Assert.Equal(0, context.Response.Body.Length);
+            Assert.Null(context.Response.ContentType);
+        }
+        else
+        {
+            Assert.Contains(logs.Errors, message => message.Contains("status=500"));
+            context.Response.Body.Position = 0;
+            var problem = await JsonSerializer.DeserializeAsync<JsonElement>(context.Response.Body);
+            Assert.Equal(expected, problem.GetProperty("status").GetInt32());
+        }
+    }
+
+    private sealed class QueryException : DbException;
 
     [Theory]
     [InlineData(AiErrorCodes.SchemaValidationFailed, StatusCodes.Status502BadGateway)]
@@ -182,11 +227,13 @@ public sealed class ApiContractTests
     {
         public ConcurrentBag<string> Messages { get; } = [];
 
-        public ILogger CreateLogger(string categoryName) => new CollectorLogger(Messages);
+        public ConcurrentBag<string> Errors { get; } = [];
+
+        public ILogger CreateLogger(string categoryName) => new CollectorLogger(Messages, Errors);
 
         public void Dispose() { }
 
-        private sealed class CollectorLogger(ConcurrentBag<string> messages) : ILogger
+        private sealed class CollectorLogger(ConcurrentBag<string> messages, ConcurrentBag<string> errors) : ILogger
         {
             public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
             public bool IsEnabled(LogLevel logLevel) => true;
@@ -198,7 +245,9 @@ public sealed class ApiContractTests
                 Exception? exception,
                 Func<TState, Exception?, string> formatter)
             {
-                messages.Add(formatter(state, exception));
+                var message = formatter(state, exception);
+                messages.Add(message);
+                if (logLevel >= LogLevel.Error) errors.Add(message);
             }
         }
     }

@@ -17,8 +17,16 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
         Exception exception,
         CancellationToken cancellationToken)
     {
-        if (httpContext.Response.HasStarted || (exception is OperationCanceledException && httpContext.RequestAborted.IsCancellationRequested))
+        if (httpContext.Response.HasStarted)
             return false;
+
+        // A cancelled database command can surface as a provider exception.
+        // Leave the 499 to request tracing without writing to a closed connection.
+        if (httpContext.RequestAborted.IsCancellationRequested)
+        {
+            httpContext.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
+            return true;
+        }
 
         var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
         httpContext.Response.Headers[ApiHeaders.TraceId] = traceId;
