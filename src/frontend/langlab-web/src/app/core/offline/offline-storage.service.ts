@@ -8,7 +8,7 @@ import { OfflinePackages } from './offline-packages';
 import { OfflineProgressQueue, SyncIssue } from './offline-progress-queue';
 import { OfflineSyncCoordinator } from './offline-sync-coordinator';
 import {
-  INITIAL_TRAINER_GENERATION, OfflineCourseManifestDto, OfflineLessonPackageDto, OfflineQueuedAction,
+  OfflineCourseManifestDto, OfflineLessonPackageDto, OfflineQueuedAction,
   OfflineSyncBatchResponse, StoredOfflinePackage,
 } from './offline.models';
 export * from './offline.models';
