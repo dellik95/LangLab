@@ -1,0 +1,52 @@
+<section class="space-y-6">
+  <ll-page-header [title]="'admin.aiOpsTitle' | t" [subtitle]="'admin.aiOpsSubtitle' | t">
+    <ll-icon headerIcon name="bot" [size]="22" />
+    <ll-button
+      [hidden]="selection.activeTab() === 'translations'"
+      headerActions
+      variant="secondary"
+      size="sm"
+      (clicked)="reloadAll()"
+    >
+      <ll-icon name="refresh" [size]="15" />
+      {{ 'common.refresh' | t }}
+    </ll-button>
+  </ll-page-header>
+
+  <ll-tabs
+    [ariaLabel]="'nav.adminAi' | t"
+    [items]="selection.tabs()"
+    [activeId]="selection.activeTab()"
+    (activeIdChange)="selection.open($event)"
+  >
+    @if (selection.agentsResource.error() || selection.agentDetailResource.error()) {
+      <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+    }
+    @switch (selection.activeTab()) {
+      @case ('agents') {
+        <ll-agent-versions />
+      }
+      @case ('playground') {
+        <ll-agent-playground />
+      }
+      @case ('reports') {
+        <ll-ai-reports />
+      }
+      @case ('logs') {
+        <ll-ai-logs />
+      }
+      @case ('knowledge') {
+        <ll-ai-knowledge />
+      }
+      @case ('translations') {
+        @defer (on immediate) {
+          <ll-translation-management />
+        } @loading {
+          <p role="status">{{ 'common.loading' | t }}</p>
+        } @error {
+          <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+        }
+      }
+    }
+  </ll-tabs>
+</section>

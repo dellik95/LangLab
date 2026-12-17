@@ -1,0 +1,320 @@
+@let blk = block();
+<div class="p-3.5 space-y-3.5">
+  <ll-field [label]="'studio.blockTitleLabel' | t" [fieldId]="'blk-title-' + blk.id">
+    <ll-input
+      [inputId]="'blk-title-' + blk.id"
+      size="sm"
+      [value]="blk.title"
+      (valueChange)="updateBlockTitle($event)"
+    />
+  </ll-field>
+
+  <!-- Notes Section (Theory / Pronunciation / Vocabulary / Custom / any block with notes) -->
+  @if (
+    blk.kind === 'theory' ||
+    blk.kind === 'pronunciation' ||
+    blk.kind === 'custom' ||
+    blk.notes.length > 0
+  ) {
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+          {{ 'studio.notesLabel' | t }}
+        </span>
+        <ll-button size="sm" variant="ghost" (clicked)="addBlockNote()">
+          <ll-icon name="plus" [size]="12" />
+          {{ 'studio.addNoteBtn' | t }}
+        </ll-button>
+      </div>
+      @for (note of blk.notes; track $index; let nIdx = $index) {
+        <div class="flex items-start gap-1.5">
+          <ll-textarea [rows]="2" [value]="note" (valueChange)="updateBlockNote(nIdx, $event)" />
+          <ll-button size="sm" variant="ghost" (clicked)="removeBlockNote(nIdx)">
+            <ll-icon name="x" [size]="13" />
+          </ll-button>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Callout Editor -->
+  @if (blk.kind === 'callout' || blk.callout) {
+    <div
+      class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5"
+    >
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">{{
+          'editor.hint' | t
+        }}</span>
+        @if (blk.kind === 'custom' && blk.callout) {
+          <ll-button size="sm" variant="ghost" (clicked)="removeCallout()">
+            <ll-icon name="x" [size]="12" />
+          </ll-button>
+        }
+      </div>
+      <div class="grid gap-2 sm:grid-cols-2">
+        <ll-select
+          size="sm"
+          [options]="calloutToneOptions()"
+          [value]="blk.callout?.tone || 'tip'"
+          (valueChange)="updateCallout('tone', $event)"
+        />
+        <ll-input
+          size="sm"
+          [value]="blk.callout?.title || ''"
+          (valueChange)="updateCallout('title', $event)"
+          [placeholder]="'editor.tipTitle' | t"
+        />
+      </div>
+      <ll-textarea
+        [rows]="2"
+        [value]="blk.callout?.body || ''"
+        (valueChange)="updateCallout('body', $event)"
+        [placeholder]="'editor.tipBody' | t"
+      />
+    </div>
+  }
+
+  <!-- Media Editor -->
+  @if (blk.kind === 'media' || blk.media) {
+    <div
+      class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">{{
+          'editor.media' | t
+        }}</span>
+        <ll-button size="sm" variant="secondary" (clicked)="store.mediaPickerTarget.set(blk.id)">
+          <ll-icon name="image" [size]="13" />
+          {{ 'studio.pickFromMediaLibrary' | t }}
+        </ll-button>
+      </div>
+      <div class="grid gap-2 sm:grid-cols-2">
+        <ll-select
+          size="sm"
+          [options]="mediaKindOptions()"
+          [value]="blk.media?.mediaKind || 'image'"
+          (valueChange)="updateMedia('mediaKind', $event)"
+        />
+        <ll-input
+          size="sm"
+          [value]="blk.media?.url || ''"
+          (valueChange)="updateMedia('url', $event)"
+          [placeholder]="'editor.url' | t"
+        />
+      </div>
+      <div class="grid gap-2 sm:grid-cols-2">
+        <ll-input
+          size="sm"
+          [value]="blk.media?.caption || ''"
+          (valueChange)="updateMedia('caption', $event)"
+          [placeholder]="'editor.caption' | t"
+        />
+        <ll-input
+          size="sm"
+          [value]="blk.media?.altText || ''"
+          (valueChange)="updateMedia('altText', $event)"
+          [placeholder]="'editor.alt' | t"
+        />
+      </div>
+    </div>
+  }
+
+  <!-- Vocabulary / Examples Editor -->
+  @if (blk.kind === 'vocabulary' || blk.kind === 'pronunciation' || blk.examples.length > 0) {
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+          {{ 'studio.examplesLabel' | t }} ({{ blk.examples.length }})
+        </span>
+        <ll-button size="sm" variant="secondary" (clicked)="addExample()">
+          <ll-icon name="plus" [size]="12" />
+          {{ 'studio.addPhraseBtn' | t }}
+        </ll-button>
+      </div>
+      @for (ex of blk.examples; track $index; let exIdx = $index) {
+        <div
+          class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-1.5"
+        >
+          <div class="grid gap-2 sm:grid-cols-2">
+            <ll-input
+              size="sm"
+              [value]="ex.target"
+              (valueChange)="updateExample(exIdx, 'target', $event)"
+              [placeholder]="'editor.phrase' | t"
+            />
+            <ll-input
+              size="sm"
+              [value]="ex.translation"
+              (valueChange)="updateExample(exIdx, 'translation', $event)"
+              [placeholder]="'editor.translation' | t"
+            />
+          </div>
+          <div class="flex items-center gap-2">
+            <ll-input
+              size="sm"
+              [value]="ex.phonetics"
+              (valueChange)="updateExample(exIdx, 'phonetics', $event)"
+              [placeholder]="'editor.phonetics' | t"
+            />
+            <ll-input
+              size="sm"
+              [value]="ex.ipa"
+              (valueChange)="updateExample(exIdx, 'ipa', $event)"
+              placeholder="IPA /.../"
+            />
+            <ll-button size="sm" variant="ghost" (clicked)="removeExample(exIdx)">
+              <ll-icon name="trash" [size]="13" />
+            </ll-button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Dialogue Editor -->
+  @if (blk.kind === 'dialogue' || blk.dialogue.length > 0) {
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+          {{ 'studio.dialogueLinesLabel' | t }} ({{ blk.dialogue.length }})
+        </span>
+        <ll-button size="sm" variant="secondary" (clicked)="addDialogueLine()">
+          <ll-icon name="plus" [size]="12" />
+          {{ 'studio.addLineBtn' | t }}
+        </ll-button>
+      </div>
+      @for (line of blk.dialogue; track $index; let dIdx = $index) {
+        <div
+          class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-1.5"
+        >
+          <div class="grid gap-2 sm:grid-cols-3">
+            <ll-input
+              size="sm"
+              [value]="line.speaker"
+              (valueChange)="updateDialogueLine(dIdx, 'speaker', $event)"
+              [placeholder]="'editor.speaker' | t"
+            />
+            <div class="sm:col-span-2">
+              <ll-input
+                size="sm"
+                [value]="line.target"
+                (valueChange)="updateDialogueLine(dIdx, 'target', $event)"
+                [placeholder]="'editor.line' | t"
+              />
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <ll-input
+              size="sm"
+              [value]="line.translation"
+              (valueChange)="updateDialogueLine(dIdx, 'translation', $event)"
+              [placeholder]="'editor.lineTranslation' | t"
+            />
+            <ll-input
+              size="sm"
+              [value]="line.note"
+              (valueChange)="updateDialogueLine(dIdx, 'note', $event)"
+              [placeholder]="'editor.comment' | t"
+            />
+            <ll-button size="sm" variant="ghost" (clicked)="removeDialogueLine(dIdx)">
+              <ll-icon name="trash" [size]="13" />
+            </ll-button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Grammar Table Editor -->
+  @if (blk.kind === 'grammar-table' || blk.tables.length > 0) {
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]"
+          >{{ 'editor.tables' | t }} ({{ blk.tables.length }})</span
+        >
+        <ll-button size="sm" variant="secondary" (clicked)="addTable()">
+          <ll-icon name="plus" [size]="12" />
+          {{ 'editor.table' | t }}
+        </ll-button>
+      </div>
+      @for (tbl of blk.tables; track $index; let tIdx = $index) {
+        <div
+          class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-2 overflow-x-auto"
+        >
+          <div class="flex items-center gap-1.5">
+            @for (h of tbl.headers; track $index; let hIdx = $index) {
+              <ll-input
+                size="sm"
+                [value]="h"
+                (valueChange)="updateTableHeader(tIdx, hIdx, $event)"
+                [placeholder]="'editor.header' | t"
+              />
+            }
+            <ll-button
+              size="sm"
+              variant="ghost"
+              (clicked)="addTableColumn(tIdx)"
+              [title]="'editor.column' | t"
+            >
+              <ll-icon name="plus" [size]="12" />
+            </ll-button>
+          </div>
+          @for (row of tbl.rows; track $index; let rIdx = $index) {
+            <div class="flex items-center gap-1.5">
+              @for (cell of row; track $index; let cIdx = $index) {
+                <ll-input
+                  size="sm"
+                  [value]="cell"
+                  (valueChange)="updateTableCell(tIdx, rIdx, cIdx, $event)"
+                  [placeholder]="'editor.value' | t"
+                />
+              }
+              <ll-button size="sm" variant="ghost" (clicked)="removeTableRow(tIdx, rIdx)">
+                <ll-icon name="x" [size]="12" />
+              </ll-button>
+            </div>
+          }
+          <ll-button size="sm" variant="secondary" (clicked)="addTableRow(tIdx)">
+            <ll-icon name="plus" [size]="12" />
+            {{ 'editor.row' | t }}
+          </ll-button>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Custom Block Composer Quick-Add Parts -->
+  @if (blk.kind === 'custom') {
+    <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--color-border)]">
+      <span class="text-[11px] font-bold text-[var(--color-text-muted)] mr-1">{{
+        'editor.element' | t
+      }}</span>
+      @if (!blk.callout) {
+        <ll-button size="sm" variant="secondary" (clicked)="ensureCallout()">{{
+          'editor.addCallout' | t
+        }}</ll-button>
+      }
+      @if (!blk.media) {
+        <ll-button size="sm" variant="secondary" (clicked)="ensureMedia()">{{
+          'editor.addMedia' | t
+        }}</ll-button>
+      }
+      @if (blk.examples.length === 0) {
+        <ll-button size="sm" variant="secondary" (clicked)="addExample()">{{
+          'editor.addVocab' | t
+        }}</ll-button>
+      }
+      @if (blk.dialogue.length === 0) {
+        <ll-button size="sm" variant="secondary" (clicked)="addDialogueLine()">{{
+          'editor.addDialogue' | t
+        }}</ll-button>
+      }
+      @if (blk.tables.length === 0) {
+        <ll-button size="sm" variant="secondary" (clicked)="addTable()">{{
+          'editor.addTable' | t
+        }}</ll-button>
+      }
+    </div>
+  }
+</div>

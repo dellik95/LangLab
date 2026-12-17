@@ -1,3 +1,4 @@
+import { PendingRows } from '../pending-rows';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
@@ -123,7 +124,7 @@ import {
                     @if (sessionStore.isAdmin() && role.roleCode !== 'Student') {
                       <button
                         type="button"
-                        (click)="onRevokeRole(role.id)"
+                        [disabled]="pending.has(role.id)" (click)="onRevokeRole(role.id)"
                         class="text-xs font-bold text-[var(--color-danger)] hover:underline cursor-pointer"
                       >
                         {{ 'security.revokeBtn' | t }}
@@ -230,6 +231,7 @@ export class AdminUserDetailPage implements OnInit {
   protected readonly sessionStore = inject(SessionStore);
 
   protected readonly loading = signal(true);
+  protected readonly pending = new PendingRows();
   protected readonly revoking = signal(false);
   protected readonly detail = signal<AdminUserDetailDto | null>(null);
   protected readonly error = signal<string | null>(null);
@@ -266,6 +268,7 @@ export class AdminUserDetailPage implements OnInit {
   }
 
   protected async onRevokeAllSessions(): Promise<void> {
+    if (this.revoking() || !confirm(this.i18n.translate('editor.revokeSessions'))) return;
     this.revoking.set(true);
     this.notice.set(null);
     try {
@@ -283,6 +286,8 @@ export class AdminUserDetailPage implements OnInit {
   }
 
   protected async onRevokeRole(assignmentId: string): Promise<void> {
+    if (this.pending.has(assignmentId) || !confirm(this.i18n.translate('editor.revokeRole'))) return;
+    this.pending.start(assignmentId);
     this.notice.set(null);
     this.error.set(null);
     try {
@@ -294,6 +299,8 @@ export class AdminUserDetailPage implements OnInit {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
       }
+    } finally {
+      this.pending.finish(assignmentId);
     }
   }
 }

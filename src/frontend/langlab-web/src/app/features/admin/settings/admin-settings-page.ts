@@ -1,6 +1,6 @@
 import { InvoiceDownload } from '../../../core/billing/invoice-download';
 import { I18nStore } from '../../../core/i18n/i18n.store';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
@@ -10,7 +10,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
 
 @Component({
   selector: 'll-admin-settings-page',
-  imports: [DatePipe, DecimalPipe, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard],
+  imports: [DatePipe, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard],
   template: `
     <section class="space-y-6">
       <ll-page-header
@@ -31,7 +31,9 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
         <ll-alert [tone]="feedbackTone()" [message]="fb" />
       }
 
-      @if (overview(); as data) {
+      @if (overviewResource.error()) {
+        <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+      } @else if (overview(); as data) {
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <ll-stat-card [value]="data.paymentProvider.toUpperCase()" [label]="'admin.billingProviderKpi' | t" tone="primary">
             <ll-icon statIcon name="credit-card" [size]="20" />
@@ -40,7 +42,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
             <ll-icon statIcon name="users" [size]="20" />
           </ll-stat-card>
           <ll-stat-card
-            [value]="'€' + (data.totalPaidRevenueCents / 100 | number: '1.2-2' : formatLocale())"
+            [value]="revenue()"
             [label]="'admin.billingRevenueKpi' | t"
             tone="sky"
           >
@@ -66,8 +68,8 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
                     <ll-badge tone="primary">{{ plan.code }}</ll-badge>
                   </div>
                   <div class="text-xl font-extrabold text-[var(--color-text-primary)]">
-                    €{{ plan.monthlyPriceCents / 100 | number: '1.2-2' : formatLocale() }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">/mo</span>
-                    · €{{ plan.annualPriceCents / 100 | number: '1.2-2' : formatLocale() }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">/yr</span>
+                    {{ amount(plan.monthlyPriceCents, plan.currency) }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">{{ 'pricing.monthly' | t }}</span>
+                    · {{ amount(plan.annualPriceCents, plan.currency) }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">{{ 'pricing.annual' | t }}</span>
                   </div>
                   <div class="flex flex-wrap gap-1 pt-1">
                     @for (f of plan.features; track f) {
@@ -112,7 +114,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
                       </td>
                       <td class="py-2.5 pr-3">{{ inv.customerName }}</td>
                       <td class="py-2.5 pr-3">{{ inv.countryCode }} ({{ inv.vatRatePercent }}%)</td>
-                      <td class="py-2.5 pr-3 text-right font-mono font-bold">€{{ inv.totalCents / 100 | number: '1.2-2' : formatLocale() }}</td>
+                      <td class="py-2.5 pr-3 text-right font-mono font-bold">{{ amount(inv.totalCents, inv.currency) }}</td>
                       <td class="py-2.5 pr-3">
                         <ll-badge [tone]="inv.status === 'Paid' ? 'success' : 'neutral'" [dot]="true">{{ inv.status }}</ll-badge>
                       </td>
@@ -162,9 +164,22 @@ export class AdminSettingsPage {
     loader: () => firstValueFrom(this.billingApi.getAdminBillingOverview()),
   });
 
-  protected readonly overview = computed(() => this.overviewResource.value() ?? null);
+  protected readonly overview = computed(() => this.overviewResource.hasValue() ? this.overviewResource.value() : null);
+
+  protected amount(cents: number, currency: string) {
+    return new Intl.NumberFormat(this.formatLocale(), { style: 'currency', currency }).format(cents / 100);
+  }
+
+  protected readonly revenue = computed(() => {
+    const data = this.overview();
+    if (!data) return '—';
+    const currencies = new Set([...data.plans, ...data.recentInvoices].map(row => row.currency.toUpperCase()));
+    const currency = currencies.size === 1 ? currencies.values().next().value : null;
+    return currency ? this.amount(data.totalPaidRevenueCents, currency) : '—';
+  });
 
   protected async issueRefund(inv: InvoiceDto): Promise<void> {
+    if (this.refundingId() || !confirm(this.i18n.translate('editor.refund', { invoice: inv.invoiceNumber }))) return;
     this.refundingId.set(inv.id);
     this.feedback.set(null);
     try {
@@ -174,7 +189,7 @@ export class AdminSettingsPage {
       this.overviewResource.reload();
     } catch (err: unknown) {
       this.feedbackTone.set('error');
-      this.feedback.set(extractApiError(err, 'Refund failed.'));
+      this.feedback.set(extractApiError(err, this.i18n.translate('common.errorGeneric')));
     } finally {
       this.refundingId.set(null);
     }

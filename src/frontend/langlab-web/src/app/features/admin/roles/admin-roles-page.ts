@@ -1,3 +1,4 @@
+import { PendingRows } from '../pending-rows';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
@@ -189,7 +190,7 @@ import {
                         <ll-button
                           variant="danger"
                           size="sm"
-                          (clicked)="onRevoke(a.userId, a.assignmentId)"
+                          [loading]="pending.has(a.assignmentId)" (clicked)="onRevoke(a.userId, a.assignmentId)"
                         >
                           {{ 'security.revokeBtn' | t }}
                         </ll-button>
@@ -216,6 +217,7 @@ export class AdminRolesPage {
     }),
   });
   protected readonly loading = this.rolesResource.isLoading;
+  protected readonly pending = new PendingRows();
   protected readonly saving = signal(false);
   protected readonly overview = computed(() => this.rolesResource.hasValue() ? this.rolesResource.value().overview : null);
   protected readonly users = computed(() => this.rolesResource.hasValue() ? this.rolesResource.value().users.items : []);
@@ -254,7 +256,7 @@ export class AdminRolesPage {
   protected readonly roleSelectOptions = computed(() =>
     this.matrix().filter(role => role.isStaff).map(role => ({ value: role.code, label: role.name })));
   protected readonly roleFilterOptions = computed(() => [
-    { value: '', label: 'All roles' },
+    { value: '', label: this.i18n.translate('editor.allRoles') },
     ...this.roleSelectOptions(),
   ]);
   protected readonly scopeTypeOptions = computed(() =>
@@ -263,17 +265,23 @@ export class AdminRolesPage {
     this.users().some(user => user.id === this.selectedUserId()) &&
     this.roleSelectOptions().some(role => role.value === this.selectedRoleCode()) &&
     !!this.overview()?.scopeTypes.includes(this.selectedScopeType()) &&
-    this.scopeId() !== '');
+    (this.selectedScopeType() === 'Global' ||
+     (this.selectedScopeType() === 'Course' && !!this.scopeId()) ||
+     (this.selectedScopeType() === 'Language' && this.registry.languageOptions().some(l => l.value === this.scopeId()))));
 
   protected onScopeTypeChange(value: string): void {
     const scope = this.overview()?.scopeTypes.find(item => item === value);
-    if (scope) this.selectedScopeType.set(scope);
+    if (scope && this.selectedScopeType() !== scope) {
+      this.scopeIdInput.set('');
+      this.selectedScopeType.set(scope);
+    }
   }
 
   protected async onGrant(event: Event): Promise<void> {
     event.preventDefault();
     if (!this.canGrant()) return;
     this.saving.set(true);
+    this.traceId.set(null);
     this.error.set(null);
     this.notice.set(null);
     try {
@@ -290,13 +298,16 @@ export class AdminRolesPage {
       if (isApiError(err)) {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
-      }
+      } else this.error.set(this.i18n.translate('common.errorGeneric'));
     } finally {
       this.saving.set(false);
     }
   }
 
   protected async onRevoke(userId: string, assignmentId: string): Promise<void> {
+    if (this.pending.has(assignmentId) || !confirm(this.i18n.translate('editor.revokeRole'))) return;
+    this.pending.start(assignmentId);
+    this.traceId.set(null);
     this.error.set(null);
     this.notice.set(null);
     try {
@@ -307,7 +318,9 @@ export class AdminRolesPage {
       if (isApiError(err)) {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
-      }
+      } else this.error.set(this.i18n.translate('common.errorGeneric'));
+    } finally {
+      this.pending.finish(assignmentId);
     }
   }
 }

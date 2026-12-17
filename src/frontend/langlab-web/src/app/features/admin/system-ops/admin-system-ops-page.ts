@@ -1,8 +1,10 @@
+import { PendingRows } from '../pending-rows';
+import { acceptsSetting, type SettingDraft } from './setting-draft';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { extractApiError } from '../../../core/api/api-error.model';
+import { extractApiError, normalizeHttpError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { DependencyStatus, SystemOperationsApiService, FeatureFlagDto, SystemJobRunDto, SystemSettingDto } from '../../../core/admin/system-operations-api.service';
@@ -109,7 +111,7 @@ import {
                       <div class="text-[var(--color-danger)]">{{ job.errorMessage }}</div>
                     }
                   </div>
-                  <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="retryJob(job)">
+                  <ll-button size="sm" variant="secondary" [disabled]="pending.has(job.id)" (clicked)="retryJob(job)">
                     <ll-icon name="rotate-ccw" [size]="13" />
                     {{ 'm4.retryJobBtn' | t }}
                   </ll-button>
@@ -143,8 +145,8 @@ import {
                       variant="switch"
                       size="sm"
                       [checked]="flag.enabled"
-                      [disabled]="busy()"
-                      [label]="flag.enabled ? 'Enabled' : 'Disabled'"
+                      [disabled]="pending.has(flag.key)"
+                      [label]="(flag.enabled ? 'translations.enabled' : 'translations.disabled') | t"
                       (checkedChange)="toggleFlag(flag, $event)"
                     />
                   </div>
@@ -175,11 +177,15 @@ import {
                       <div class="flex-1">
                         <ll-input
                           size="sm"
-                          [value]="settingDraftValue(setting)"
-                          (valueChange)="setDraftValue(setting.key, $event)"
+                          [value]="settingDraftValue(setting)" [type]="setting.isSecret ? 'password' : 'text'"
+                          [disabled]="pending.has(setting.key)"
+                          (valueChange)="setDraftValue(setting, $event)"
                         />
                       </div>
-                      <ll-button size="sm" variant="primary" [disabled]="busy()" (clicked)="saveSetting(setting)">
+                      @if (hasDraft(setting.key)) {
+                        <ll-button size="sm" variant="ghost" [disabled]="pending.has(setting.key)" (clicked)="discard(setting.key)">{{ 'common.cancel' | t }}</ll-button>
+                      }
+                      <ll-button size="sm" variant="primary" [disabled]="pending.has(setting.key) || !hasDraft(setting.key)" (clicked)="saveSetting(setting)">
                         {{ 'common.save' | t }}
                       </ll-button>
                     </div>
@@ -283,10 +289,10 @@ export class AdminSystemOpsPage {
   };
   protected readonly activeTab = signal('health');
   protected readonly auditTraceFilter = signal('');
-  protected readonly busy = signal(false);
+  protected readonly pending = new PendingRows();
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
-  private readonly drafts = signal<Record<string, string>>({});
+  private readonly drafts = signal(new Map<string, SettingDraft>());
 
   protected readonly tabs = computed<readonly UiTabItem[]>(() => [
     { id: 'health', label: this.i18n.translate('controls.deps'), iconName: 'activity' },
@@ -338,48 +344,70 @@ export class AdminSystemOpsPage {
   }
 
   protected settingDraftValue(s: SystemSettingDto): string {
-    return this.drafts()[s.key] ?? s.displayValue;
+    return this.drafts().get(s.key)?.value ?? (s.isSecret ? '' : s.displayValue);
   }
 
-  protected setDraftValue(key: string, val: string): void {
-    this.drafts.update((d) => ({ ...d, [key]: val }));
+  protected setDraftValue(setting: SystemSettingDto, value: string) {
+    this.drafts.update(rows => new Map(rows).set(setting.key, {
+      value, version: rows.get(setting.key)?.version ?? setting.version,
+    }));
+  }
+
+  protected hasDraft(key: string) { return this.drafts().has(key); }
+
+  protected discard(key: string) {
+    this.drafts.update(rows => {
+      const next = new Map(rows);
+      next.delete(key);
+      return next;
+    });
   }
 
   protected async toggleFlag(flag: FeatureFlagDto, enabled: boolean): Promise<void> {
-    this.busy.set(true);
+    if (!this.pending.start(flag.key)) return;
     this.feedback.set(null);
     try {
       const updated = await firstValueFrom(this.systemOperationsApi.updateFeatureFlag(flag.key, enabled, flag.version));
       this.flagsResource.reload();
-      this.storageResource.reload();
       this.feedbackTone.set('success');
       this.feedback.set(this.i18n.translate('notices.flag', { key: updated.key, version: updated.version }));
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(flag.key);
     }
   }
 
   protected async saveSetting(setting: SystemSettingDto): Promise<void> {
-    this.busy.set(true);
+    const draft = this.drafts().get(setting.key);
+    if (!draft) return;
+    if (draft.version !== setting.version || !acceptsSetting(setting, draft.value)) {
+      this.feedbackTone.set('error');
+      this.feedback.set(this.i18n.translate(draft.version !== setting.version ? 'editor.settingConflict' : 'editor.settingInvalid'));
+      return;
+    }
+    if (!this.pending.start(setting.key)) return;
     this.feedback.set(null);
     try {
-      const val = this.settingDraftValue(setting);
-      const updated = await firstValueFrom(this.systemOperationsApi.updateSystemSetting(setting.key, val, setting.version));
+      const updated = await firstValueFrom(this.systemOperationsApi.updateSystemSetting(setting.key, draft.value, draft.version));
+      this.discard(setting.key);
       this.settingsResource.reload();
-      this.storageResource.reload();
       this.feedbackTone.set('success');
       this.feedback.set(this.i18n.translate('notices.setting', { key: updated.key, version: updated.version }));
     } catch (err: unknown) {
-      this.showError(err);
+      if (normalizeHttpError(err).status === 409) {
+        this.settingsResource.reload();
+        this.feedbackTone.set('error');
+        this.feedback.set(this.i18n.translate('editor.settingConflict'));
+      } else this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(setting.key);
     }
   }
 
   protected async retryJob(job: SystemJobRunDto): Promise<void> {
-    this.busy.set(true);
+    if (this.pending.has(job.id) || !confirm(this.i18n.translate('editor.retryJob', { key: job.businessKey }))) return;
+    if (!this.pending.start(job.id)) return;
     this.feedback.set(null);
     try {
       const res = await firstValueFrom(this.systemOperationsApi.retrySystemJob(job.id));
@@ -393,7 +421,7 @@ export class AdminSystemOpsPage {
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(job.id);
     }
   }
 
@@ -405,6 +433,6 @@ export class AdminSystemOpsPage {
 
   private showError(err: unknown): void {
     this.feedbackTone.set('error');
-    this.feedback.set(extractApiError(err, 'Operation failed.'));
+    this.feedback.set(extractApiError(err, this.i18n.translate('common.errorGeneric')));
   }
 }

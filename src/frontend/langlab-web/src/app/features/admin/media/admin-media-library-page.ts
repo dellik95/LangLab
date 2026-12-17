@@ -1,6 +1,8 @@
+import { PendingRows } from '../pending-rows';
+import { AdminPager, adminList } from '../admin-list';
+import { mediaAccept, maxAltLength, mediaPayload, validMedia } from './media-upload';
 import { MediaAssetDto, MediaApiService } from './media-api.service';
 import { I18nStore } from '../../../core/i18n/i18n.store';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
@@ -24,6 +26,7 @@ import {
 @Component({
   selector: 'll-admin-media-library-page',
   imports: [
+    AdminPager,
     DatePipe,
     TranslatePipe,
     UiAlert,
@@ -53,16 +56,12 @@ import {
           <input
             type="file"
             class="sr-only"
-            accept="image/png,image/jpeg,image/webp,audio/mpeg,audio/wav,audio/ogg,audio/webm,application/pdf"
+            [accept]="mediaAccept" [disabled]="uploading()"
             (change)="onFileSelected($event)"
           />
         </label>
       </ll-page-header>
 
-      @if (mediaResource.error()) {
-        <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
-        <ll-button variant="secondary" (clicked)="mediaResource.reload()">{{ 'common.retry' | t }}</ll-button>
-      }
       @if (feedback(); as fb) {
         <ll-alert [tone]="feedbackTone()" [message]="fb" />
       }
@@ -145,7 +144,7 @@ import {
                     <ll-button size="sm" variant="ghost" (clicked)="editingId.set(null)">
                       {{ 'common.cancel' | t }}
                     </ll-button>
-                    <ll-button size="sm" variant="primary" [loading]="busy()" (clicked)="saveMetadata(asset)">
+                    <ll-button size="sm" variant="primary" [loading]="pending.has(asset.id)" (clicked)="saveMetadata(asset)">
                       {{ 'common.save' | t }}
                     </ll-button>
                   </div>
@@ -162,7 +161,7 @@ import {
                       {{ 'common.edit' | t }}
                     </ll-button>
                   </div>
-                  <ll-button size="sm" variant="danger" [disabled]="busy()" (clicked)="deleteAsset(asset)">
+                  <ll-button size="sm" variant="danger" [disabled]="pending.has(asset.id)" (clicked)="deleteAsset(asset)">
                     <ll-icon name="trash" [size]="13" />
                   </ll-button>
                 </div>
@@ -175,6 +174,8 @@ import {
           </div>
         }
       </div>
+      <ll-admin-pager [data]="mediaResource.result()" [loading]="mediaResource.loading()" [failed]="mediaResource.error()"
+        (go)="mediaResource.page.set($event)" (retry)="mediaResource.reload()" />
     </section>
   `,
 })
@@ -197,7 +198,9 @@ export class AdminMediaLibraryPage {
   protected readonly editingId = signal<string | null>(null);
   protected readonly editAltText = signal('');
   protected readonly editTranscript = signal('');
-  protected readonly busy = signal(false);
+  protected readonly pending = new PendingRows();
+  protected readonly uploading = signal(false);
+  protected readonly mediaAccept = mediaAccept;
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
 
@@ -221,30 +224,33 @@ export class AdminMediaLibraryPage {
     ...this.languageOptions(),
   ]);
 
-  protected readonly mediaResource = rxResource({
-    params: () => ({
-      search: this.search(),
-      kind: this.kindFilter(),
-      language: this.langFilter(),
-    }),
-    stream: ({ params }) => this.mediaApi.queryMedia(params),
-  });
+  protected readonly mediaResource = adminList(() => ({
+    search: this.search().trim(), kind: this.kindFilter(), language: this.langFilter(),
+  }), params => this.mediaApi.queryMedia(params));
 
-  protected readonly assets = computed(() => this.mediaResource.hasValue() ? this.mediaResource.value().items : []);
+  protected readonly assets = computed(() => this.mediaResource.result()?.items ?? []);
+
+  private validAlt(text: string) {
+    if (text.trim().length <= maxAltLength) return true;
+    this.feedbackTone.set('error');
+    this.feedback.set(this.i18n.translate('editor.altLimit', { count: maxAltLength }));
+    return false;
+  }
 
   protected async onFileSelected(event: Event): Promise<void> {
     const inputEl = event.target as HTMLInputElement;
     const file = inputEl.files?.[0];
-    if (!file) return;
-
-    this.busy.set(true);
+    inputEl.value = '';
+    if (!file || this.uploading() || !this.validAlt(this.uploadAltText())) return;
+    if (!validMedia(file)) {
+      this.feedbackTone.set('error');
+      this.feedback.set(this.i18n.translate('editor.invalidMedia'));
+      return;
+    }
+    this.uploading.set(true);
     this.feedback.set(null);
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-      if (this.uploadAltText().trim()) formData.append('altText', this.uploadAltText().trim());
-      if (this.uploadLanguage()) formData.append('language', this.uploadLanguage());
-
+      const formData = mediaPayload(file, this.uploadAltText(), this.uploadLanguage());
       const uploaded = await firstValueFrom(this.mediaApi.uploadMedia(formData));
       this.uploadAltText.set('');
       this.feedbackTone.set('success');
@@ -253,8 +259,7 @@ export class AdminMediaLibraryPage {
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      inputEl.value = '';
-      this.busy.set(false);
+      this.uploading.set(false);
     }
   }
 
@@ -265,7 +270,7 @@ export class AdminMediaLibraryPage {
   }
 
   protected async saveMetadata(asset: MediaAssetDto): Promise<void> {
-    this.busy.set(true);
+    if (asset.id !== this.editingId() || !this.validAlt(this.editAltText()) || !this.pending.start(asset.id)) return;
     try {
       await firstValueFrom(
         this.mediaApi.updateMediaMetadata(asset.id, {
@@ -275,17 +280,18 @@ export class AdminMediaLibraryPage {
           subtitlesVtt: asset.subtitlesVtt,
         }),
       );
-      this.editingId.set(null);
+      if (this.editingId() === asset.id) this.editingId.set(null);
       this.mediaResource.reload();
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(asset.id);
     }
   }
 
   protected async deleteAsset(asset: MediaAssetDto): Promise<void> {
-    this.busy.set(true);
+    if (this.pending.has(asset.id) || !confirm(this.i18n.translate('editor.deleteMedia', { name: asset.fileName }))) return;
+    this.pending.start(asset.id);
     try {
       await firstValueFrom(this.mediaApi.deleteMedia(asset.id));
       this.feedbackTone.set('info');
@@ -294,7 +300,7 @@ export class AdminMediaLibraryPage {
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(asset.id);
     }
   }
 
@@ -312,6 +318,6 @@ export class AdminMediaLibraryPage {
 
   private showError(err: unknown): void {
     this.feedbackTone.set('error');
-    this.feedback.set(extractApiError(err, 'Upload failed.'));
+    this.feedback.set(extractApiError(err, this.i18n.translate('common.errorGeneric')));
   }
 }
