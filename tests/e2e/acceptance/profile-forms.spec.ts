@@ -105,3 +105,37 @@ for (const theme of ['Light', 'Dark']) {
     await expect(trigger).toBeFocused();
   });
 }
+
+for (const path of ['/app/profile', '/admin/courses']) {
+  test('keyboard access to the page and mobile drawer on ' + path, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(path);
+    await expect(page.locator('#app-sidebar-nav')).toBeVisible();
+    await page.keyboard.press('Tab');
+    const skip = page.locator('a[href="#main-content"]');
+    await expect(skip).toBeFocused();
+    await expect(skip).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#main-content')).toBeFocused();
+    expect(new URL(page.url()).pathname).toBe(path);
+
+    await page.setViewportSize({ width: 360, height: 480 });
+    const toggle = page.locator('[aria-controls="app-sidebar-nav"]');
+    await toggle.press('Enter');
+    const drawer = page.locator('#app-sidebar-nav');
+    await expect(drawer.locator(':focus')).toHaveCount(1);
+    const first = drawer.getByRole('link').first();
+    await first.press('Shift+Tab');
+    await expect(drawer.locator(':focus')).toHaveCount(1);
+    await page.keyboard.press('Tab');
+    await expect(first).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(toggle).toBeFocused();
+    await expect(drawer).toBeHidden();
+    await toggle.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(drawer).toBeVisible();
+  });
+}

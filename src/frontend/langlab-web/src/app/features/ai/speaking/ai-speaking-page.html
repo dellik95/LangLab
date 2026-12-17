@@ -110,7 +110,7 @@
                       <ll-badge tone="primary">{{ prompt.levelCode }}</ll-badge>
                       <span class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ prompt.category }}</span>
                     </div>
-                    <p [attr.lang]="language()" class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)] leading-snug pt-1">
+                    <p [attr.lang]="language()" [attr.dir]="direction()" class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)] leading-snug pt-1">
                       {{ prompt.targetText }}
                     </p>
                     <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
@@ -143,7 +143,7 @@
 
               <!-- Mic Permission Denied Banner -> Clear Text Fallback Instructions (#90 criterion #1) -->
               @if (capture.state() === 'error') {
-                <div class="rounded-2xl border border-[var(--color-warning)]/40 bg-[var(--color-warning-soft)]/50 p-4 space-y-2 text-xs sm:text-sm">
+                <div role="alert" class="rounded-2xl border border-[var(--color-warning)]/40 bg-[var(--color-warning-soft)]/50 p-4 space-y-2 text-xs sm:text-sm">
                   <p class="font-bold text-[var(--color-text-primary)]">
                     {{ 'ai.speakingMicDeniedTitle' | t }}
                   </p>

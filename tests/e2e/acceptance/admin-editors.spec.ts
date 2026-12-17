@@ -38,9 +38,29 @@ test('lesson revisions keep the second editor draft on conflict', async ({ page,
     expect(response.status()).toBe(201);
     return (await response.json()).id as string;
   };
+  const slug = 'editor-' + Date.now();
+  const courseTitle = 'Block editor ' + slug;
   const course = await post('courses', {
-    slug: 'editor-' + Date.now(), title: 'Block editor', summary: 'Test course', targetLanguage: 'es',
+    slug, title: courseTitle, summary: 'Test course', targetLanguage: 'es',
     instructionLocale: 'uk', levelScale: 'CEFR', levelCode: 'A1',
+  });
+  await test.step('the archive dialog traps focus and Escape leaves the course unchanged', async () => {
+    await page.goto('/admin/courses');
+    const table = page.getByRole('table');
+    await expect(table).toHaveAccessibleName(/.+/);
+    await expect(table.locator('thead th:not([scope=col])')).toHaveCount(0);
+    const archive = table.getByRole('row').filter({ hasText: courseTitle })
+      .getByRole('button', { name: 'Архівувати' });
+    await archive.press('Enter');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toHaveAccessibleName('Підтвердження дії');
+    await expect(dialog.getByRole('button').first()).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(dialog.getByRole('button').last()).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(dialog.getByRole('button').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(archive).toBeFocused();
   });
   const moduleId = await post('courses/' + course + '/modules', { title: 'Intro', summary: 'Intro' });
   const lesson = await post('modules/' + moduleId + '/lessons', {

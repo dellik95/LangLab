@@ -16,7 +16,8 @@ import {
 import { SessionProfile } from '../../core/session/session-profile';
 import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import { TargetLanguageSelector } from '../../shared/ui/shell';
-import { UiAlert, UiBadge, UiButton, UiField, UiSelectionCard, UiStateBox } from '../../shared/ui';
+import { TargetLangDirective } from '../../shared/ui/target-text/target-text';
+import { UiAlert, UiBadge, UiButton, UiField, UiFieldControl, UiSelectionCard, UiStateBox } from '../../shared/ui';
 
 const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
   NotStarted: 1,
@@ -32,11 +33,13 @@ const STEP_MAP: Readonly<Record<OnboardingStepValue, number>> = {
   imports: [
     NgOptimizedImage,
     ThemeImagePipe,
+    TargetLangDirective,
     TranslatePipe,
     UiAlert,
     UiBadge,
     UiButton,
     UiField,
+    UiFieldControl,
     UiSelectionCard,
     UiStateBox,
     TargetLanguageSelector,

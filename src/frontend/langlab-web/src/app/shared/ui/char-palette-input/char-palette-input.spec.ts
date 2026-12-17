@@ -94,6 +94,28 @@ describe('TargetText & CharPaletteInput (#105)', () => {
     expect(input.selectionStart).toBe(5);
   });
 
+  it('moves a single tab stop through the configured palette and resets it on language change', () => {
+    const fixture = TestBed.createComponent(PaletteHost);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    const active = () => el.querySelector<HTMLButtonElement>('[role="toolbar"] button[tabindex="0"]')!;
+    const press = (key: string, character: string) => {
+      active().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      fixture.detectChanges();
+      expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
+      expect(active().textContent?.trim()).toBe(character);
+      expect(document.activeElement).toBe(active());
+    };
+    press('End', '¡');
+    press('ArrowRight', 'ñ');
+    press('ArrowLeft', '¡');
+    press('Home', 'ñ');
+    press('ArrowRight', 'á');
+    fixture.componentInstance.lang.set('de');
+    fixture.detectChanges();
+    expect(active().textContent?.trim()).toBe('ä');
+  });
+
   it('switches palette characters when targetLanguage changes', () => {
     const fixture = TestBed.createComponent(PaletteHost);
     fixture.componentInstance.lang.set('de');

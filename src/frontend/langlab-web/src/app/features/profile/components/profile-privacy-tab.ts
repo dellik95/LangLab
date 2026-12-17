@@ -144,7 +144,7 @@ import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink } from 
                 type="button"
                 [disabled]="!acknowledgeConsequences() || confirmPassword().length === 0 || deleting()"
                 (click)="onConfirmDelete()"
-                class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-danger)] px-4 py-2 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-danger-solid)] px-4 py-2 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50 cursor-pointer"
               >
                 <ll-icon name="trash" [size]="14" />
                 <span>{{ deleting() ? ('common.loading' | t) : ('privacy.deleteConfirmBtn' | t) }}</span>

@@ -129,6 +129,7 @@
           @if (topic.rules.length > 0) {
             <div class="w-full overflow-x-auto rounded-2xl border border-[var(--color-border)]">
               <table class="w-full text-left border-collapse text-sm">
+                <caption class="sr-only">{{ isEnglish() ? topic.titleEn : topic.titleUk }}</caption>
                 <thead>
                   <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-xs uppercase tracking-wider text-[var(--color-text-secondary)]">
                     <th scope="col" class="px-4 py-3 font-bold w-[28%]">{{ 'grammar.ruleCol' | t }}</th>

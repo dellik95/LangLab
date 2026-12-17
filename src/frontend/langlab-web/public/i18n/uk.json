@@ -190,6 +190,7 @@
     "consentAnd": "та",
     "validationEmail": "Введіть коректну електронну пошту.",
     "validationPasswordLength": "Пароль має містити щонайменше 10 символів.",
+    "validationConfirmPassword": "Повторіть пароль.",
     "validationPasswordMismatch": "Паролі не збігаються.",
     "validationConsent": "Необхідно прийняти Умови використання та Політику приватності.",
     "validationDisplayName": "Вкажіть ваше ім’я.",
@@ -366,7 +367,7 @@
     "flashcardsSubtitle": "Перевертайте картки, слухайте вимову та позначайте вивчені фрази.",
     "flashcardSwipeHint": "Гортайте свайпом. Торкніться картки, щоб перевернути.",
     "flashcardHint": "Натисніть на картку або Пробіл",
-    "flashcardFront": "Іспанською",
+    "flashcardFront": "Оригінал",
     "flashcardBack": "Переклад",
     "flashcardTapFlip": "Натисніть, щоб перевернути",
     "flashcardFlipBtn": "Перевернути",
@@ -604,6 +605,7 @@
     "kpi_billingRevenueEur": "Дохід білінгу (EUR)"
   },
   "dashboard": {
+    "greeting": "Привіт, {{name}}!",
     "streakLabel": "Поточна серія",
     "streakValue": "7 днів",
     "xpLabel": "Усього досвіду",
@@ -1808,6 +1810,7 @@
     "deleteTemplate": "Видалити шаблон зі списку? Уже створені блоки залишаться в уроках.",
     "restoreWarning": "Відновлення ревізії замінить поточну чернетку уроку. Продовжити?",
     "invalidMedia": "Виберіть непорожній файл підтримуваного типу розміром до 10 МіБ.",
+    "requiredField": "Заповніть це поле.",
     "courseRequired": "Заповніть назву, ідентифікатор, мови та рівень курсу.",
     "altLimit": "Опис задовгий. Максимум {{count}} символів.",
     "deleteMedia": "Видалити файл «{{name}}» з медіатеки?",

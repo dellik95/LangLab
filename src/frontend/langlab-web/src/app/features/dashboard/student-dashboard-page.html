@@ -7,7 +7,7 @@
         <span>{{ activeLanguage().toUpperCase() }} · {{ 'nav.dashboard' | t }}</span>
       </div>
       <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
-        <span lang="es">¡Hola</span>, {{ displayName() }}!
+        {{ 'dashboard.greeting' | t : { name: displayName() } }}
       </h1>
       <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] max-w-xl">
         {{ 'catalog.subtitle' | t }}

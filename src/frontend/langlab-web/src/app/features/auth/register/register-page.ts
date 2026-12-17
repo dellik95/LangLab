@@ -8,13 +8,13 @@ import { AuthApiService, LEGAL_DOCUMENT_VERSIONS } from '../../../core/auth/auth
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { AuthSplitLayout } from '../../../shared/ui/shell';
-import { UiAlert, UiButton, UiCheckbox, UiField } from '../../../shared/ui';
+import { UiAlert, UiButton, UiCheckbox, UiField, UiFieldControl } from '../../../shared/ui';
 import { GoogleSignInButton } from '../components/google-signin-button';
 
 
 @Component({
   selector: 'll-register-page',
-  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, GoogleSignInButton, UiCheckbox, UiField, UiButton, UiAlert],
+  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, GoogleSignInButton, UiCheckbox, UiField, UiFieldControl, UiButton, UiAlert],
   templateUrl: './register-page.html',
 })
 export class RegisterPage {

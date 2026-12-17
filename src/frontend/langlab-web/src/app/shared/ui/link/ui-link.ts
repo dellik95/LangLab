@@ -16,7 +16,7 @@ export type LinkSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Readonly<Record<LinkVariant, string>> = {
   primary:
-    'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] via-[var(--color-primary)] to-[var(--color-primary-end)] text-white font-bold [box-shadow:var(--shadow-primary-glow)] hover:brightness-105 active:scale-[0.98] transition-all duration-150',
+    'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-solid)] to-[var(--color-primary-end)] text-[var(--color-on-primary-solid)] font-bold [box-shadow:var(--shadow-primary-glow)] hover:brightness-95 active:scale-[0.98] transition-all duration-150',
   secondary:
     'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-text-primary)] font-semibold [box-shadow:var(--shadow-xs),var(--surface-sheen)] hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary-soft)]/60 hover:text-[var(--color-primary-on-soft)] active:scale-[0.98] transition-all duration-150',
   outline:

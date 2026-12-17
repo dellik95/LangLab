@@ -11,12 +11,12 @@ import { MfaApiService } from '../../../core/auth/mfa-api.service';
 import { AuthSessionDto, sanitizeLocalReturnUrl } from '../../../core/session/session.store';
 import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
 import { AuthSplitLayout } from '../../../shared/ui/shell';
-import { UiAlert, UiButton, UiCheckbox, UiField, UiIcon, UiInput } from '../../../shared/ui';
+import { UiAlert, UiButton, UiCheckbox, UiField, UiFieldControl, UiIcon, UiInput } from '../../../shared/ui';
 import { GoogleSignInButton } from '../components/google-signin-button';
 
 @Component({
   selector: 'll-login-page',
-  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, GoogleSignInButton, UiCheckbox, UiField, UiButton, UiAlert, UiIcon, UiInput],
+  imports: [RouterLink, FormField, TranslatePipe, AuthSplitLayout, GoogleSignInButton, UiCheckbox, UiField, UiFieldControl, UiButton, UiAlert, UiIcon, UiInput],
   templateUrl: './login-page.html',
 })
 export class LoginPage implements OnInit {

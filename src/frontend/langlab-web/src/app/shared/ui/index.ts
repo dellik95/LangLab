@@ -12,7 +12,7 @@ export { UiConfirmDialog } from './confirm-dialog/ui-confirm-dialog';
 export { UiDataTable } from './data-table/ui-data-table';
 export { UiFeatureCard } from './feature-card/ui-feature-card';
 export type { FeatureAccent } from './feature-card/ui-feature-card';
-export { UiField } from './field/ui-field';
+export { UiField, UiFieldControl } from './field/ui-field';
 export { UiHint } from './hint/ui-hint';
 export { UiIcon } from './icon/ui-icon';
 export type { UiIconName } from './icon/ui-icon';

@@ -46,6 +46,7 @@
         [errorMessage]="displayNameError()"
       >
         <input
+          llFieldControl
           id="reg-name"
           type="text"
           autocomplete="name"
@@ -62,6 +63,7 @@
         [errorMessage]="emailError()"
       >
         <input
+          llFieldControl
           id="reg-email"
           type="email"
           autocomplete="email"
@@ -79,6 +81,7 @@
       >
         <div class="relative">
           <input
+            llFieldControl
             id="reg-password"
             [type]="showPassword() ? 'text' : 'password'"
             autocomplete="new-password"
@@ -102,6 +105,7 @@
         [errorMessage]="confirmPasswordError()"
       >
         <input
+          llFieldControl
           id="reg-confirm-password"
           [type]="showPassword() ? 'text' : 'password'"
           autocomplete="new-password"
@@ -113,6 +117,7 @@
       <div class="space-y-1">
         <ll-checkbox
           inputId="reg-consent"
+          [ariaDescribedBy]="consentError() ? 'reg-consent-error' : null"
           size="sm"
           [formField]="registerForm.acceptedConsent"
         >
@@ -127,7 +132,7 @@
             </a>.
           </span>
         </ll-checkbox>
-        <div role="status" aria-live="polite">
+        <div id="reg-consent-error" role="status">
           @if (consentError()) {
             <p class="text-xs font-medium text-[var(--color-danger)]">{{ consentError() }}</p>
           }

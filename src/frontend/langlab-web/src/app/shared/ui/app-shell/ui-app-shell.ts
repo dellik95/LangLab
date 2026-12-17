@@ -1,4 +1,5 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { CdkTrapFocus } from '@angular/cdk/a11y';
+import { afterRenderEffect, Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
@@ -13,6 +14,7 @@ import { UserAvatar } from '../user-avatar/user-avatar';
 @Component({
   selector: 'll-app-shell',
   imports: [
+    CdkTrapFocus,
     BrandLogo,
     LocaleSwitcher,
     RouterLink,
@@ -26,6 +28,7 @@ import { UserAvatar } from '../user-avatar/user-avatar';
   ],
   templateUrl: './ui-app-shell.html',
   host: {
+    '(window:resize)': 'onResize()',
     '(document:keydown.escape)': 'closeDrawer()',
   },
 })
@@ -44,12 +47,25 @@ export class UiAppShell {
 
   protected readonly drawerOpen = signal(false);
 
-  protected toggleDrawer(): void {
-    this.drawerOpen.update((v) => !v);
+  private readonly drawerToggle = viewChild.required<ElementRef<HTMLButtonElement>>('drawerToggle');
+  private readonly drawerClose = viewChild.required<ElementRef<HTMLButtonElement>>('drawerClose');
+
+  constructor() {
+    afterRenderEffect(() => {
+      if (this.drawerOpen()) this.drawerClose().nativeElement.focus();
+    });
+  }
+
+  protected onResize(): void {
+    if (this.drawerOpen() && !this.drawerToggle().nativeElement.getClientRects().length) {
+      this.drawerOpen.set(false);
+    }
   }
 
   protected closeDrawer(): void {
+    if (!this.drawerOpen()) return;
     this.drawerOpen.set(false);
+    this.drawerToggle().nativeElement.focus();
   }
 
   protected logout(): void {

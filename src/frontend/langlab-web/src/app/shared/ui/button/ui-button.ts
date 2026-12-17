@@ -5,13 +5,13 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Readonly<Record<ButtonVariant, string>> = {
   primary:
-    'bg-gradient-to-r from-[var(--color-primary-start)] via-[var(--color-primary)] to-[var(--color-primary-end)] text-white hover:brightness-105 [box-shadow:var(--shadow-primary-glow)] active:scale-[0.98]',
+    'bg-gradient-to-r from-[var(--color-primary-solid)] to-[var(--color-primary-end)] text-[var(--color-on-primary-solid)] hover:brightness-95 [box-shadow:var(--shadow-primary-glow)] active:scale-[0.98]',
   secondary:
     'bg-[var(--color-surface-card)] text-[var(--color-text-primary)] border border-[var(--color-border)] [box-shadow:var(--shadow-xs),var(--surface-sheen)] hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary-soft)]/55 active:scale-[0.98]',
   ghost:
     'bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-primary-soft)] active:scale-[0.98]',
   danger:
-    'bg-[var(--color-danger)] text-white hover:brightness-105 shadow-sm active:scale-[0.98]',
+    'bg-[var(--color-danger-solid)] text-white hover:brightness-95 shadow-sm active:scale-[0.98]',
 };
 
 const SIZE_CLASSES: Readonly<Record<ButtonSize, string>> = {

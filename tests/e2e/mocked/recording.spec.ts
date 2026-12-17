@@ -1,12 +1,8 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { user } from './catalog-fixture';
 import { learningOptions } from './learning-options';
 
-test.use({
-  launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
-});
-
-test('Chromium records playable audio only with consent and stops tracks when leaving', async ({ page }) => {
+async function speakingApi(page: Page) {
   const student = { ...user, planCode: 'premium', entitlements: { 'ai.pronunciation': true } };
   const path = '/api/ai/speech-attempts';
   const unexpected: string[] = [];
@@ -29,6 +25,33 @@ test('Chromium records playable audio only with consent and stops tracks when le
     unexpected.push(url.pathname);
     return route.fulfill({ status: 404, json: {} });
   });
+  return unexpected;
+}
+
+test.use({
+  channel: 'chromium',
+  launchOptions: { args: ['--use-fake-device-for-media-stream'] },
+  permissions: [],
+});
+
+test('Chromium denial announces the fallback and allows typing without any recording', async ({ page }) => {
+  const unexpected = await speakingApi(page);
+  await page.goto('/app/ai/speaking');
+  await page.getByRole('checkbox', { name: /Згода на обробку голосу/ }).press('Space');
+  const start = page.getByRole('button', { name: /Записати голос/ });
+  await expect(start).toBeEnabled();
+  await start.press('Enter');
+  await expect(page.getByRole('alert')).toContainText('Немає доступу до мікрофона');
+  await expect(page.locator('audio[src^="blob:"]')).toHaveCount(0);
+  const fallback = page.locator('#speaking-text-fallback');
+  await fallback.fill('Gracias');
+  await expect(page.locator('form:has(#speaking-text-fallback) button[type=submit]')).toBeEnabled();
+  expect(unexpected).toEqual([]);
+});
+
+test('Chromium records playable audio only with consent and stops tracks when leaving', async ({ page }) => {
+  const unexpected = await speakingApi(page);
+  await page.context().grantPermissions(['microphone']);
   await page.addInitScript(() => {
     const tracks: MediaStreamTrack[] = [];
     const open = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);

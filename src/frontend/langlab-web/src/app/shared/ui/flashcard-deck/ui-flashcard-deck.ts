@@ -148,12 +148,4 @@ export class UiFlashcardDeck {
     }
     this.next();
   }
-
-  protected onSpeak(event: Event): void {
-    event.stopPropagation();
-    const card = this.currentCard();
-    if (card) {
-      this.speakRequested.emit(card.target);
-    }
-  }
 }

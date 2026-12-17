@@ -25,6 +25,7 @@ import {
   UiLink,
   UiStateBox,
 } from '../../shared/ui';
+import { TargetLangDirective } from '../../shared/ui/target-text/target-text';
 import { UiInteractiveText } from '../../shared/ui/word-popover/ui-interactive-text';
 import { UiLessonHandbook } from '../../shared/ui/lesson-handbook/ui-lesson-handbook';
 import { UiSpeakButton } from '../../shared/ui/speak-button/ui-speak-button';
@@ -41,6 +42,7 @@ import { UiSpeakButton } from '../../shared/ui/speak-button/ui-speak-button';
     UiButton,
     UiCard,
     UiIcon,
+    TargetLangDirective,
     UiInteractiveText,
     UiLessonHandbook,
     UiLink,

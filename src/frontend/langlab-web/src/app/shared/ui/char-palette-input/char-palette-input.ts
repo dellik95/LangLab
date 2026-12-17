@@ -1,9 +1,11 @@
-import { Component, computed, ElementRef, inject, input, model, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, linkedSignal, model, viewChild, viewChildren } from '@angular/core';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 
 @Component({
   selector: 'll-char-palette-input',
+  imports: [TranslatePipe],
   templateUrl: './char-palette-input.html',
 })
 export class CharPaletteInput {
@@ -13,12 +15,30 @@ export class CharPaletteInput {
   readonly inputId = input('target-answer-input');
   readonly label = input<string | null>(null);
   readonly placeholder = input('');
-  readonly paletteAriaLabel = input('Special characters');
   readonly targetLanguage = input<string>(DEFAULT_LOCALES.defaultTarget);
   readonly value = model<string>('');
 
   protected readonly profile = computed(() => this.registry.findByCode(this.targetLanguage()));
   protected readonly specialChars = computed(() => this.profile().specialChars);
+
+  protected readonly activeIndex = linkedSignal({ source: this.specialChars, computation: () => 0 });
+  private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('character');
+
+  protected navigate(event: KeyboardEvent, index: number): void {
+    const count = this.specialChars().length;
+    const step = this.profile().writingDirection === 'rtl' ? -1 : 1;
+    let next: number;
+    switch (event.key) {
+      case 'Home': next = 0; break;
+      case 'End': next = count - 1; break;
+      case 'ArrowLeft': next = (index - step + count) % count; break;
+      case 'ArrowRight': next = (index + step + count) % count; break;
+      default: return;
+    }
+    event.preventDefault();
+    this.activeIndex.set(next);
+    this.buttons()[next].nativeElement.focus();
+  }
 
   protected onInput(event: Event): void {
     const target = event.target as HTMLInputElement;

@@ -7,7 +7,7 @@ export const learningOptions = {
   dailyMinutes: [10, 20], defaultDailyMinutes: 10, defaultAiLevel: 'B1',
   levelScale: 'CEFR', instructionLocales: ['uk', 'en'],
   languages: [
-    { code: 'es', nativeName: 'Español', isEnabled: true, displayNames: {}, specialChars: ['ñ'], writingDirection: 'ltr' },
+    { code: 'es', nativeName: 'Español', isEnabled: true, displayNames: {}, specialChars: ['ñ', 'á', 'é', 'í', 'ó', 'ú', 'ü', '¿', '¡'], writingDirection: 'ltr' },
     { code: 'de', nativeName: 'Deutsch', isEnabled: true, displayNames: {}, specialChars: ['ß'], writingDirection: 'ltr' },
   ],
 };

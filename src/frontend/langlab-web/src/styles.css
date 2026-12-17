@@ -35,6 +35,7 @@
   --color-warning: #b45309;
   --color-warning-soft: #fef3d4;
   --color-danger: #dc2626;
+  --color-danger-solid: #c52525;
   --color-danger-soft: #fee8e8;
   --color-sky: #0369a1;
   --color-sky-soft: #e6f4fb;
@@ -213,7 +214,7 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

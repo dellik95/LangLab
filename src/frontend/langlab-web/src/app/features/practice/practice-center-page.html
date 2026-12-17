@@ -38,7 +38,7 @@
         <div class="space-y-2.5 max-w-xl">
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-block rounded-full bg-white/18 backdrop-blur-xs px-3 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-white/25">
-              <span lang="es">¡Practiquemos español!</span>
+              {{ 'nav.practice' | t }} · {{ activeLanguage().toUpperCase() }}
             </span>
             <span class="inline-block rounded-full bg-white/18 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold ring-1 ring-white/20">
               {{ data.totalExercisesAvailable }} {{ 'practice.exercisesCountUnit' | t }}

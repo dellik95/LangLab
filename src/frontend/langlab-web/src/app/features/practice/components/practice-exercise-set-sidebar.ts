@@ -29,7 +29,7 @@ import { UiCard } from '../../../shared/ui';
                   class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
                   [class.bg-[var(--color-success)]]="step.isAnswered && step.isCorrect"
                   [class.text-white]="step.isAnswered || idx === currentIndex()"
-                  [class.bg-[var(--color-danger)]]="step.isAnswered && !step.isCorrect"
+                  [class.bg-[var(--color-danger-solid)]]="step.isAnswered && !step.isCorrect"
                   [class.bg-[var(--color-primary)]]="!step.isAnswered && idx === currentIndex()"
                   [class.bg-[var(--color-surface-subtle)]]="!step.isAnswered && idx !== currentIndex()"
                 >
