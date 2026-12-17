@@ -9,12 +9,12 @@ public sealed class CompleteLessonCommandHandler(LessonProgressWriter writer)
         Guid userId,
         Guid lessonId,
         CompleteLessonRequest request,
-        StudentLearningPreferences preferences,
         CancellationToken cancellationToken = default)
     {
         var change = new LessonChange(lessonId, ContentLimits.MaxProgressPercent, true, request.ActiveDurationSec,
-            request.LastSectionId, request.StateJson, request.EventId);
-        var result = await writer.SaveAsync(userId, change, preferences, cancellationToken);
+            request.LastSectionId, request.StateJson, request.EventId, OccurredAtUtc: request.OccurredAtUtc,
+            ExpectedGeneration: request.ExpectedGeneration, ExpectedLessonVersion: request.ExpectedLessonVersion);
+        var result = await writer.SaveAsync(userId, change, cancellationToken);
         if (result.Value is DomainFailure error) return error;
         var saved = (LessonWriteResult)result.Value!;
         return saved.Completion;

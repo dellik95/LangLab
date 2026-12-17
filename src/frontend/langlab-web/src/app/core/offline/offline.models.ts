@@ -15,6 +15,7 @@ export interface OfflineLessonPackageDto {
   readonly examplesText: string;
   readonly contentJson: string | null;
   readonly revisionNumber: number;
+  readonly lessonVersion?: number;
 }
 
 export interface OfflineCourseManifestDto {
@@ -36,6 +37,7 @@ export interface OfflineCourseManifestDto {
 }
 
 export interface LocalOfflineLessonProgress {
+  readonly eventId?: string;
   readonly trainerGeneration?: string;
   readonly progressPercent: number;
   readonly isCompleted: boolean;
@@ -50,6 +52,7 @@ export interface StoredOfflinePackage {
   readonly userId: string;
   readonly courseId: string;
   readonly downloadedAtUtc: string;
+  readonly needsRefresh?: boolean;
   readonly manifest: OfflineCourseManifestDto;
   readonly localProgress?: Readonly<Record<string, LocalOfflineLessonProgress>>;
 }
@@ -67,6 +70,7 @@ export interface OfflineQueuedAction {
   readonly isCompleted: boolean;
   readonly activeDurationSec: number;
   readonly expectedRevisionNumber: number;
+  readonly expectedLessonVersion?: number;
   readonly occurredAtUtc: string;
   readonly stateJson?: string | null;
   readonly lastSectionId?: string | null;

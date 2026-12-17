@@ -40,6 +40,9 @@ public sealed class AcceptInviteCommandHandler(
             return (DomainFailure)ValidationFailure.ForField("token", "This invitation has expired or been revoked.");
         }
 
+        if (!string.Equals(invite.Email, email.Trim(), StringComparison.OrdinalIgnoreCase))
+            return (DomainFailure)new ForbiddenFailure("TEAM_INVITE_RECIPIENT", "Sign in with the invited email address.");
+
         var team = await repository.FindTeamAsync(invite.TeamId, ct);
         if (team is null)
         {

@@ -44,7 +44,7 @@ public sealed class RetryJobCommandHandler(
         await repository.AddAuditEntryAsync(
             AuditEntry.Create(actorId, job.Id, AuditAction.SystemJobRetried, oldJson, newJson, traceId, now),
             ct);
-        if (!await repository.TrySaveRetryAsync(ct))
+        if (!await repository.TrySaveChangesAsync(ct))
             return (DomainFailure)new ConflictFailure("job.concurrent", "Another operator already updated this job.");
 
         return new RetryJobResultDto(job.Id, job.BusinessKey, job.Status, job.Attempt, WasIdempotentNoOp: false);

@@ -133,8 +133,10 @@ FROM [identity].[DataRequests] d
 CROSS JOIN (VALUES ('ai'), ('content')) AS m(ModuleName)
 WHERE d.Type = 'Delete' AND d.Status = 'Completed' AND
     ((m.ModuleName = 'ai' AND NOT EXISTS (SELECT 1 FROM [ai].[ProcessedMessages] p
+        JOIN [ai].[DeletionReceipts] r ON r.Id = p.MessageId
         WHERE p.MessageId = d.Id AND p.HandlerName = 'ai.user-deletion.v2'))
     OR (m.ModuleName = 'content' AND NOT EXISTS (SELECT 1 FROM [content].[ProcessedMessages] p
+        JOIN [content].[DeletionReceipts] r ON r.Id = p.MessageId
         WHERE p.MessageId = d.Id AND p.HandlerName = 'content.user-deletion.v2')));
 
 SELECT 'EmailDelivery' AS Finding, Id AS MessageId, OccurredAtUtc, RetryCount, EmailLeaseUntilUtc

@@ -12,6 +12,8 @@ using LangLab.Content.Domain.Teams;
 using LangLab.Content.Domain.Leaderboards;
 using LangLab.Content.Domain.Offline;
 using LangLab.Content.Infrastructure.Retention;
+using LangLab.BuildingBlocks.Infrastructure.Outbox;
+using LangLab.Identity.Application.Constants;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -26,6 +28,38 @@ namespace LangLab.Api.Tests;
 
 public sealed class PrivacyAndTelemetryTests
 {
+    [Fact]
+    public async Task Deletion_removes_owned_mail_and_cannot_be_undone_by_an_old_activation()
+    {
+        var now = DateTimeOffset.UtcNow;
+        var (identity, content, ai, _, _, _) = CreateHarness(now);
+        await using var identityScope = identity;
+        await using var contentScope = content;
+        await using var aiScope = ai;
+        var user = User.Register(Email.FromTrusted("test@example.com"), "hash", "Test", "uk", "es");
+        identity.Add(user);
+        var other = Guid.NewGuid();
+        foreach (var id in new[] { user.Id, other })
+        {
+            identity.OutboxMessages.Add(new OutboxMessage
+            {
+                Type = OutboxMessageTypes.ActivationEmail, PayloadJson = "{}", OccurredAtUtc = now,
+                DedupeKey = OutboxMessageTypes.ActivationPrefix(id) + "test"
+            });
+        }
+        await identity.SaveChangesAsync();
+
+        var handler = new IdentityDataRetentionHandler(identity);
+        var request = Guid.NewGuid();
+        var result = await handler.DeleteOrAnonymizeUserDataAsync(request, user.Id, now);
+        Assert.Equal(result, await handler.DeleteOrAnonymizeUserDataAsync(request, user.Id, now));
+        Assert.Equal(OutboxMessageTypes.ActivationPrefix(other) + "test", (await identity.OutboxMessages.SingleAsync()).DedupeKey);
+        var deleted = await identity.Users.SingleAsync(u => u.Id == user.Id);
+        deleted.ConfirmEmail(now);
+        deleted.Block();
+        Assert.Equal(UserStatus.Deleted, deleted.Status);
+    }
+
     [Fact]
     public async Task EarlierReceipts_ExpandCoverageOnce_AndPreserveAnotherLearner()
     {

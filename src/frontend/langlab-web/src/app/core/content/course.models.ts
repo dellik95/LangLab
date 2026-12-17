@@ -58,6 +58,7 @@ export interface CourseProgressSummaryDto {
 }
 
 export interface PublishedLessonDto {
+  readonly lessonVersion?: number;
   readonly id: string;
   readonly courseId: string;
   readonly courseSlug: string;

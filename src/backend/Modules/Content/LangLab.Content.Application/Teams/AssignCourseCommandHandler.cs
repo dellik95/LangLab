@@ -28,7 +28,8 @@ public sealed class AssignCourseCommandHandler(
         if (await access.IsReadOnlyAsync(team, ct))
             return (DomainFailure)TeamWriteAccess.ReadOnly();
 
-        if (!await repository.CourseExistsAsync(request.CourseId, teamId, ct))
+        var courses = await repository.GetCoursesInfoAsync([request.CourseId], team.TargetLanguage, ct);
+        if (!courses.TryGetValue(request.CourseId, out var course))
         {
             return (DomainFailure)new NotFoundFailure("Course", request.CourseId.ToString());
         }
@@ -44,13 +45,12 @@ public sealed class AssignCourseCommandHandler(
             existing.UpdateDueDate(request.DueAtUtc);
         }
 
-        await repository.SaveChangesAsync(ct);
-        var info = await repository.GetCoursesInfoAsync([request.CourseId], ct);
-        var course = info.TryGetValue(request.CourseId, out var c)
-            ? c
-            : new CourseBasicInfo(request.CourseId, "Course", "A1");
-        var activeCount = await repository.CountActiveMembersAsync(teamId, ct);
+        if (!await repository.TrySaveTeamAsync(ct))
+            return (DomainFailure)new ConflictFailure("TEAM_ASSIGNMENT_CHANGED", "Assignment changed. Reload the team.");
 
-        return new TeamAssignmentDto(existing.Id, course.Id, course.Title, course.LevelCode, existing.DueAtUtc, 0, activeCount);
+        var members = await repository.ListActiveMembersAsync(teamId, ct);
+        var counts = await repository.CountCourseCompletionsByMembersAsync([existing], members, clock.UtcNow, ct);
+        return new TeamAssignmentDto(existing.Id, course.Id, course.Title, course.LevelCode, existing.DueAtUtc,
+            counts.GetValueOrDefault(course.Id), members.Count);
     }
 }

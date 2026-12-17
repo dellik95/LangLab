@@ -104,7 +104,8 @@ public sealed class PublicCatalogRepository(
                 c.Summary,
                 c.CoverUrl,
                 c.Program,
-                ModulesCount = c.Modules.Count(m => m.Status == PublicationStatus.Published),
+                ModulesCount = c.Modules.Count(m => m.Status == PublicationStatus.Published &&
+                    m.Lessons.Any(l => l.Status == PublicationStatus.Published)),
                 LessonsCount = c.Modules
                     .Where(m => m.Status == PublicationStatus.Published)
                     .SelectMany(m => m.Lessons)
@@ -273,7 +274,9 @@ public sealed class PublicCatalogRepository(
             join module in dbContext.Modules.AsNoTracking() on lesson.ModuleId equals module.Id
             where progress.UserId == userId &&
                   progress.IsCompleted &&
-                  module.CourseId == courseId
+                  module.CourseId == courseId &&
+                  module.Status == PublicationStatus.Published &&
+                  lesson.Status == PublicationStatus.Published
             select progress.LessonId).ToListAsync(cancellationToken);
     }
 

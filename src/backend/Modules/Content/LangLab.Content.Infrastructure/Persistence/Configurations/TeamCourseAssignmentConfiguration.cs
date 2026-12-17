@@ -12,6 +12,7 @@ internal sealed class TeamCourseAssignmentConfiguration : IEntityTypeConfigurati
     {
         entity.ToTable(TableName);
         entity.HasKey(x => x.Id);
+        entity.Property(x => x.DueAtUtc).IsConcurrencyToken();
         entity.HasIndex(x => new { x.TeamId, x.CourseId }).IsUnique();
     }
 }

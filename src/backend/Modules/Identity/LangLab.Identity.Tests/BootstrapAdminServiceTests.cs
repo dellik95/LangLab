@@ -1,4 +1,5 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Bootstrap;
@@ -19,10 +20,8 @@ public sealed class BootstrapAdminServiceTests
             .Options;
 
         await using var db = new IdentityDbContext(dbOptions);
-        var service = new BootstrapAdminService(
-            db,
-            new AspNetPasswordHasherService(),
-            new FixedClock(new DateTimeOffset(2026, 12, 1, 10, 0, 0, TimeSpan.Zero)));
+        var clock = new FixedClock(new DateTimeOffset(2026, 12, 1, 10, 0, 0, TimeSpan.Zero));
+        var service = new BootstrapAdminService(db, new AspNetPasswordHasherService(), clock);
 
         var first = await service.EnsureFirstAdminAsync(
             new BootstrapAdminInput("admin@langlab.eu", "AdminPass12345!", "Root Admin"));
@@ -32,7 +31,12 @@ public sealed class BootstrapAdminServiceTests
             new BootstrapAdminInput("admin2@langlab.eu", "AdminPass12345!", "Second Admin"));
         Assert.Equal(BootstrapAdminStatus.SkippedAlreadyExists, Assert.IsType<BootstrapAdminStatus>(second.Value));
 
-        Assert.Single(db.Users);
+        db.ChangeTracker.Clear();
+        var user = await db.Users.SingleAsync();
+        Assert.Equal(PlanCodes.Free, user.PlanCode);
+        Assert.Equal(PlanCodes.Pro, user.ManualPlanCode);
+        Assert.Equal(0, user.BillingPlanRevision);
+        Assert.Equal(PlanCodes.Pro, user.EffectivePlan(clock.UtcNow));
         var audit = Assert.Single(db.AuditEntries);
         Assert.Equal(AuditAction.AdminBootstrapped, audit.Action);
         Assert.DoesNotContain("AdminPass12345!", audit.NewValueJson ?? string.Empty);

@@ -10,7 +10,7 @@ public sealed class DispatchDueReminders(IRemindersRepository repo, IClock clock
         foreach (var (pref, _, _, _) in await repo.GetEmailEnabledPreferencesAsync(ct))
         {
             var date = ReminderSchedule.DueDate(nowUtc, pref.Timezone, pref.PreferredLocalTime, pref.DaysOfWeekCsv);
-            if (date.HasValue)
+            if (date.HasValue && !ReminderSchedule.IsQuiet(nowUtc, pref))
                 await repo.EnqueueStudyReminderAsync(pref.UserId, date.Value, nowUtc, ct);
         }
     }

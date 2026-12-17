@@ -23,18 +23,32 @@ public sealed class UpdateSettingCommandHandler(
             return (DomainFailure)ValidationFailure.ForField("key", "Setting key is required.");
         }
 
+        key = key.Trim();
+        if (key.Length > SystemSetting.KeyMaxLength)
+            return (DomainFailure)ValidationFailure.ForField("key", "Setting key is too long.");
+        if (request.Category?.Trim().Length > SystemSetting.CategoryMaxLength)
+            return (DomainFailure)ValidationFailure.ForField("category", "Setting category is too long.");
+        if (request.Value?.Length > SystemSetting.TypedValueMaxLength)
+            return (DomainFailure)ValidationFailure.ForField("value", "Setting value is too long.");
+
         if (IsLegacySetting(key))
             return (DomainFailure)ValidationFailure.ForField("key", "This setting is managed by deployment configuration.");
         var now = clock.UtcNow;
-        var existing = await repository.FindSettingAsync(key.Trim(), ct);
+        var existing = await repository.FindSettingAsync(key, ct);
         if (existing is null)
         {
-            var created = SystemSetting.Create(key.Trim(), request.Category ?? "General", request.Value ?? string.Empty, request.IsSecret ?? false, now, actorId);
+            if (request.ExpectedVersion != 0)
+                return (DomainFailure)new ConflictFailure("SETTING_VERSION_CONFLICT", "The setting no longer exists.");
+            if (request.IsSecret == true && (string.IsNullOrWhiteSpace(request.Value) || request.Value == MaskedSecretValue))
+                return (DomainFailure)ValidationFailure.ForField("value", "Enter a new secret value.");
+
+            var created = SystemSetting.Create(key, request.Category ?? "General", request.Value ?? string.Empty, request.IsSecret ?? false, now, actorId);
             await repository.AddSettingAsync(created, ct);
             await repository.AddAuditEntryAsync(
                 AuditEntry.Create(actorId, null, AuditAction.SystemSettingChanged, null, SerializeAuditValue(created.Key, created.IsSecret ? MaskedSecretValue : created.TypedValue, created.Version), traceId, now),
                 ct);
-            await repository.SaveChangesAsync(ct);
+            if (!await repository.TrySaveChangesAsync(ct))
+                return (DomainFailure)new ConflictFailure("SETTING_VERSION_CONFLICT", "Another admin created this setting.");
             return ToDto(created);
         }
 
@@ -44,6 +58,9 @@ public sealed class UpdateSettingCommandHandler(
                 "SETTING_VERSION_CONFLICT",
                 $"Setting '{existing.Key}' was modified by another admin (expected v{request.ExpectedVersion}, actual v{existing.Version}). Reload and retry.");
         }
+
+        if (existing.IsSecret && (string.IsNullOrWhiteSpace(request.Value) || request.Value == MaskedSecretValue))
+            return (DomainFailure)ValidationFailure.ForField("value", "Enter a new secret value.");
 
         var oldSafe = existing.IsSecret ? MaskedSecretValue : existing.TypedValue;
         var oldVersion = existing.Version;
@@ -60,7 +77,8 @@ public sealed class UpdateSettingCommandHandler(
                 traceId,
                 now),
             ct);
-        await repository.SaveChangesAsync(ct);
+        if (!await repository.TrySaveChangesAsync(ct))
+            return (DomainFailure)new ConflictFailure("SETTING_VERSION_CONFLICT", "Reload the setting before editing it.");
         return ToDto(existing);
     }
 

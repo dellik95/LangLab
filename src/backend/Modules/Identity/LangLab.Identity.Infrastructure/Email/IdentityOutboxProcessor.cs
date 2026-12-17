@@ -30,7 +30,7 @@ public sealed class IdentityOutboxProcessor(
     {
         var now = clock.UtcNow;
         var pending = await dbContext.OutboxMessages
-            .Where(m => m.ProcessedAtUtc == null &&
+            .Where(m => m.ProcessedAtUtc == null && OutboxMessageTypes.EmailTypes.Contains(m.Type) &&
                 (EF.Property<DateTimeOffset?>(m, EmailDeliveryPolicy.LeaseExpiryColumn) == null ||
                  EF.Property<DateTimeOffset?>(m, EmailDeliveryPolicy.LeaseExpiryColumn) <= now) &&
                 (m.RetryCount < IdentityApplicationConstants.MaxOutboxRetries ||
@@ -118,7 +118,8 @@ public sealed class IdentityOutboxProcessor(
             }
             catch (Exception ex)
             {
-                failure = ex is IOException or OperationCanceledException or TimeoutException
+                failure = dispatch.CurrentValue == true && ex is IOException or OperationCanceledException or
+                    TimeoutException or System.Net.Sockets.SocketException or MailKit.Net.Smtp.SmtpProtocolException
                     ? EmailDeliveryPolicy.Uncertain : ex.GetType().Name;
             }
         }
@@ -163,7 +164,10 @@ public sealed class IdentityOutboxProcessor(
             ?? throw new JsonException("Missing reminder.");
         var pref = await dbContext.ReminderPreferences.AsNoTracking()
             .SingleOrDefaultAsync(p => p.UserId == payload.UserId && p.EmailEnabled, ct);
-        if (pref is null || message.OccurredAtUtc < clock.UtcNow - EmailDeliveryPolicy.ReminderLifetime) return (null, null);
+        var now = clock.UtcNow;
+        if (pref is null || message.OccurredAtUtc < now - EmailDeliveryPolicy.ReminderLifetime ||
+            ReminderSchedule.DueDate(message.OccurredAtUtc, pref.Timezone, pref.PreferredLocalTime, pref.DaysOfWeekCsv) != payload.ScheduledDate ||
+            ReminderSchedule.IsQuiet(now, pref)) return (null, null);
         var recipient = await new RemindersRepository(dbContext).FindUserRecipientAsync(payload.UserId, ct);
         if (recipient is not { } target) return (null, null);
         var url = publicAppOptions.Value.BaseUrl;

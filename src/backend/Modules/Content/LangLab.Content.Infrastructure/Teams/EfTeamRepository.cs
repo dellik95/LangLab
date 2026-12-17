@@ -95,24 +95,18 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
 
     public async Task<IReadOnlyDictionary<Guid, CourseBasicInfo>> GetCoursesInfoAsync(
         IReadOnlyCollection<Guid> courseIds,
+        string targetLanguage,
         CancellationToken ct)
     {
         if (courseIds.Count == 0) return new Dictionary<Guid, CourseBasicInfo>();
+        var language = LanguageCode.FromTrusted(targetLanguage);
         return await db.Courses
             .AsNoTracking()
-            .Where(c => courseIds.Contains(c.Id))
+            .Where(c => courseIds.Contains(c.Id) && c.TargetLanguage == language && c.Status == PublicationStatus.Published &&
+                c.Modules.Any(m => m.Status == PublicationStatus.Published &&
+                    m.Lessons.Any(l => l.Status == PublicationStatus.Published)))
             .Select(c => new CourseBasicInfo(c.Id, c.Title, c.LevelCode))
             .ToDictionaryAsync(c => c.Id, ct);
-    }
-
-    public async Task<bool> CourseExistsAsync(Guid courseId, Guid teamId, CancellationToken ct)
-    {
-        var target = await db.Teams.Where(t => t.Id == teamId).Select(t => t.TargetLanguage).SingleOrDefaultAsync(ct);
-        if (target is null) return false;
-        var language = LanguageCode.FromTrusted(target);
-        return await db.Courses.AnyAsync(c => c.Id == courseId && c.TargetLanguage == language
-            && c.Status == PublicationStatus.Published && c.Modules.Any(m => m.Status == PublicationStatus.Published
-                && m.Lessons.Any(l => l.Status == PublicationStatus.Published)), ct);
     }
 
     public async Task<IReadOnlyDictionary<Guid, MemberActivitySlice>> ComputeMembershipBoundedActivityAsync(
@@ -140,15 +134,17 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
             .Select(p => new { p.UserId, CompletedAtUtc = p.CompletedAtUtc!.Value })
             .ToListAsync(ct);
 
+        var xpByMember = xpRows.ToLookup(x => x.UserId);
+        var lessonsByMember = progressRows.ToLookup(x => x.UserId);
         var result = new Dictionary<Guid, MemberActivitySlice>(members.Count);
         foreach (var member in members)
         {
             var upperBound = member.RemovedAtUtc ?? nowUtc;
-            var xp = xpRows
-                .Where(x => x.UserId == member.UserId && x.OccurredAtUtc >= member.JoinedAtUtc && x.OccurredAtUtc <= upperBound)
+            var xp = xpByMember[member.UserId]
+                .Where(x => x.OccurredAtUtc >= member.JoinedAtUtc && x.OccurredAtUtc <= upperBound)
                 .Sum(x => x.Delta);
-            var lessons = progressRows
-                .Count(p => p.UserId == member.UserId && p.CompletedAtUtc >= member.JoinedAtUtc && p.CompletedAtUtc <= upperBound);
+            var lessons = lessonsByMember[member.UserId]
+                .Count(p => p.CompletedAtUtc >= member.JoinedAtUtc && p.CompletedAtUtc <= upperBound);
             result[member.UserId] = new MemberActivitySlice(member.UserId, xp, lessons);
         }
 
@@ -187,16 +183,17 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
             .ToDictionary(g => g.Key, g => g.ToDictionary(x => x.LessonId, x => x.CompletedAtUtc));
 
         var counts = new Dictionary<Guid, int>();
-        foreach (var courseId in courseIds)
+        var lessonsByCourse = courseLessonMap.ToLookup(x => x.CourseId, x => x.LessonId);
+        foreach (var assignment in assignments)
         {
-            var lessonsForCourse = courseLessonMap.Where(x => x.CourseId == courseId).Select(x => x.LessonId).ToHashSet();
-            if (lessonsForCourse.Count == 0)
+            var courseId = assignment.CourseId;
+            var lessonsForCourse = lessonsByCourse[courseId].ToArray();
+            if (lessonsForCourse.Length == 0)
             {
                 counts[courseId] = 0;
                 continue;
             }
 
-            var assignment = assignments.Single(a => a.CourseId == courseId);
             var completedMembers = members.Count(m =>
                 completedByUser.TryGetValue(m.UserId, out var set) && lessonsForCourse.All(id =>
                     set.TryGetValue(id, out var date) && date >= assignment.CreatedAtUtc
@@ -234,6 +231,11 @@ public sealed class EfTeamRepository(ContentDbContext db) : ITeamRepository
         // Include the capacity row in the same commit, even if its limit is unchanged.
         // SQL Server advances RowVersion, so two snapshots cannot both spend the final seat.
         db.Entry(team).Property(t => t.SeatLimit).IsModified = true;
+        return await TrySaveTeamAsync(ct);
+    }
+
+    public async Task<bool> TrySaveTeamAsync(CancellationToken ct)
+    {
         try
         {
             await db.SaveChangesAsync(ct);

@@ -52,7 +52,7 @@ public sealed class ResendVerificationHandler(
                 newToken,
                 OutboxMessageTypes.ActivationEmail,
                 payload,
-                $"activation-resend:{user.Id}:{newToken.Id}",
+                $"{OutboxMessageTypes.ResendPrefix(user.Id)}{newToken.Id}",
                 nowUtc,
                 cancellationToken);
         }

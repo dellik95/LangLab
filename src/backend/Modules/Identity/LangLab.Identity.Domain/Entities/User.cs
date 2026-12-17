@@ -69,7 +69,8 @@ public sealed class User : AuditableAggregateRoot<Guid>
             PasswordHash = passwordHash,
             EmailConfirmedAtUtc = nowUtc,
             Status = UserStatus.Active,
-            PlanCode = PlanCodes.Pro,
+            // Bootstrap access is independent of the billing projection.
+            ManualPlanCode = PlanCodes.Pro,
             CredentialsVersion = 1,
             Profile = UserProfile.CreateDefault(userId, displayName, DefaultLocales.Ukrainian, DefaultLocales.Spanish)
         };
@@ -167,7 +168,7 @@ public sealed class User : AuditableAggregateRoot<Guid>
 
     public CommandOutcome ConfirmEmail(DateTimeOffset confirmedAtUtc)
     {
-        if (Status == UserStatus.Blocked)
+        if (Status is UserStatus.Blocked or UserStatus.Deleted)
         {
             return (DomainFailure)new ForbiddenFailure(ErrorCodes.Forbidden, "Account is blocked.");
         }
@@ -204,6 +205,8 @@ public sealed class User : AuditableAggregateRoot<Guid>
 
     public CommandOutcome Block()
     {
+        if (Status == UserStatus.Deleted)
+            return (DomainFailure)new ForbiddenFailure(ErrorCodes.Forbidden, "Account is unavailable.");
         if (Status == UserStatus.Blocked)
         {
             return Success.Value;
