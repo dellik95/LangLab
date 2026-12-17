@@ -2,7 +2,7 @@ import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { StudyPlanApi } from '../../../core/ai/study-plan-api.service';
 import type { StudyPlanItemDto } from '../../../core/ai/ai.models';
 import { SessionStore } from '../../../core/session/session.store';
 import { learningDay } from '../../../core/learning/learning-day';
@@ -16,7 +16,7 @@ import { UiStateBox, UiCard, UiLink, UiBadge, UiIcon, UiCheckbox, UiAlert } from
   templateUrl: './dashboard-plan.html',
 })
 export class DashboardPlan {
-  private readonly api = inject(AiApiService);
+  private readonly api = inject(StudyPlanApi);
   private readonly session = inject(SessionStore);
   private readonly day = learningDay();
   protected readonly plan = rxResource({

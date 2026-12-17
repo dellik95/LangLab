@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { AiApiService } from '../../core/ai/ai-api.service';
+import { StudyPlanApi } from '../../core/ai/study-plan-api.service';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
 import { MistakesApiService } from '../../core/practice/mistakes-api.service';
 import { ProfileApiService } from '../../core/profile/profile-api.service';
@@ -18,7 +18,7 @@ describe('student dashboard sections', () => {
       activeCourses: [], recentActivity: [], weeklyActivity: [],
     }));
     TestBed.configureTestingModule({ providers: [
-      provideRouter([]), { provide: AiApiService, useValue: { getCurrentStudyPlan: failed } },
+      provideRouter([]), { provide: StudyPlanApi, useValue: { getCurrentStudyPlan: failed } },
       { provide: MistakesApiService, useValue: { getMistakes: failed } },
       { provide: ProfileApiService, useValue: { getProfile: failed } },
       { provide: OfflineStorageService, useValue: { isOnline: () => true, saveDashboardSnapshot: vi.fn() } },

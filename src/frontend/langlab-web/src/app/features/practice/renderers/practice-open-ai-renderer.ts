@@ -1,4 +1,5 @@
-import { Component, computed, input, OnDestroy, output, signal } from '@angular/core';
+import { AudioCapture } from '../../../core/speech/audio-capture';
+import { Component, computed, DestroyRef, effect, inject, input, output, untracked } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ExerciseTypeValue } from '../../../core/practice/practice.models';
 import { UiBadge, UiCheckbox } from '../../../shared/ui';
@@ -60,7 +61,7 @@ export interface OpenAiAnswerDraft {
           @if (!recording()) {
             <button
               type="button"
-              [disabled]="disabled() || !draft().consentGranted"
+              [disabled]="disabled() || !draft().consentGranted || capture.state() === 'requesting'"
               (click)="startRecording()"
               class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-white hover:opacity-95 disabled:opacity-45 cursor-pointer"
             >
@@ -70,7 +71,7 @@ export interface OpenAiAnswerDraft {
           } @else {
             <button
               type="button"
-              (click)="stopRecording()"
+              (click)="capture.stop()"
               class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-danger)] px-4 py-2 text-xs font-bold text-white cursor-pointer"
             >
               <span aria-hidden="true">⏹</span>
@@ -124,7 +125,7 @@ export interface OpenAiAnswerDraft {
     </div>
   `,
 })
-export class PracticeOpenAiRenderer implements OnDestroy {
+export class PracticeOpenAiRenderer {
   readonly exerciseType = input.required<ExerciseTypeValue>();
   readonly payload = input.required<Record<string, unknown>>();
   readonly targetLanguage = input<string>('es');
@@ -132,11 +133,22 @@ export class PracticeOpenAiRenderer implements OnDestroy {
   readonly draft = input.required<OpenAiAnswerDraft>();
   readonly draftChange = output<OpenAiAnswerDraft>();
 
-  protected readonly recording = signal(false);
-  protected readonly micError = signal<string | null>(null);
+  protected readonly capture = new AudioCapture();
+  protected readonly recording = computed(() => this.capture.state() === 'recording');
+  protected readonly micError = computed(() =>
+    this.capture.state() === 'error' ? 'practice.micUnavailableFallback' : null);
 
-  private mediaRecorder: MediaRecorder | null = null;
-  private recordedChunks: Blob[] = [];
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.capture.dispose());
+    effect(() => {
+      if (this.disabled() || !this.draft().consentGranted) untracked(() => this.capture.reset());
+    });
+    effect(onCleanup => {
+      this.payload();
+      this.targetLanguage();
+      onCleanup(() => this.capture.reset());
+    });
+  }
 
   protected readonly npcLine = computed(() => {
     const p = this.payload();
@@ -167,60 +179,28 @@ export class PracticeOpenAiRenderer implements OnDestroy {
     return t ? t.split(/\s+/).length : 0;
   });
 
-  ngOnDestroy(): void {
-    this.stopRecording();
-  }
-
   protected onTextInput(text: string): void {
     this.draftChange.emit({ ...this.draft(), text });
   }
 
   protected onConsentChange(consentGranted: boolean): void {
-    this.draftChange.emit({ ...this.draft(), consentGranted });
+    if (!consentGranted) this.capture.reset();
+    this.draftChange.emit(consentGranted ? { ...this.draft(), consentGranted } : {
+      ...this.draft(), consentGranted, audioBase64: null, audioContentType: null,
+    });
   }
 
-  protected async startRecording(): Promise<void> {
-    this.micError.set(null);
-    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
-      this.micError.set('practice.micUnavailableFallback');
-      return;
-    }
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorder = new MediaRecorder(stream);
-      this.recordedChunks = [];
-      recorder.ondataavailable = (ev) => {
-        if (ev.data.size > 0) this.recordedChunks.push(ev.data);
-      };
-      recorder.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const mime = recorder.mimeType || 'audio/webm';
-        const blob = new Blob(this.recordedChunks, { type: mime });
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64 = typeof reader.result === 'string' ? reader.result : null;
-          this.draftChange.emit({
-            ...this.draft(),
-            audioBase64: base64,
-            audioContentType: mime.split(';')[0],
-          });
-        };
-        reader.readAsDataURL(blob);
-      };
-      recorder.start();
-      this.mediaRecorder = recorder;
-      this.recording.set(true);
-    } catch {
-      this.micError.set('practice.micUnavailableFallback');
-    }
+  protected startRecording() {
+    if (this.disabled() || !this.draft().consentGranted) return;
+    const prompt = this.payload();
+    this.draftChange.emit({ ...this.draft(), audioBase64: null, audioContentType: null });
+    void this.capture.start(() => void this.saveRecording(prompt));
   }
 
-  protected stopRecording(): void {
-    if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
-      this.mediaRecorder.stop();
-    }
-    this.mediaRecorder = null;
-    this.recording.set(false);
+  private async saveRecording(prompt: Record<string, unknown>) {
+    const audioBase64 = await this.capture.read();
+    if (!audioBase64 || prompt !== this.payload() || this.disabled() || !this.draft().consentGranted) return;
+    this.draftChange.emit({ ...this.draft(), audioBase64, audioContentType: this.capture.blob()?.type });
+    this.capture.reset();
   }
 }

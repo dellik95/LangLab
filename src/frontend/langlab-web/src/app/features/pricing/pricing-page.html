@@ -47,20 +47,23 @@
         "
       >
         <span>{{ 'pricing.annual' | t }}</span>
-        <span
-          [class]="
-            billingCycle() === 'annual'
-              ? 'rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold text-white'
-              : 'rounded-full bg-[var(--color-accent-warm-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--color-accent-warm-text)]'
-          "
-        >
-          {{ 'pricing.save20' | t }}
-        </span>
       </button>
     </div>
   </header>
 
-  @if (!paymentsEnabled()) {
+  @if (pricing.error()) {
+    <div class="max-w-3xl mx-auto space-y-3">
+      <ll-alert tone="error" [message]="'billing.plansUnavailable' | t" />
+      <ll-button (clicked)="pricing.reload()">{{ 'common.retry' | t }}</ll-button>
+    </div>
+  } @else if (pricing.isLoading()) {
+    <p role="status" class="text-center">{{ 'common.loading' | t }}</p>
+  } @else if (paymentsEnabled() && sessionStore.isAuthenticated()) {
+    <div class="max-w-3xl mx-auto">
+      <ll-checkbox inputId="checkout-waiver" [checked]="consent()" [disabled]="!!checkingOutPlan()"
+        (checkedChange)="consent.set($event)">{{ 'billing.withdrawalWaiverText' | t }}</ll-checkbox>
+    </div>
+  } @else if (!paymentsEnabled()) {
     <div class="max-w-3xl mx-auto">
       <ll-alert tone="info" [message]="'billing.paymentsDisabledNotice' | t" />
     </div>
@@ -105,7 +108,7 @@
         </div>
 
         <div class="flex items-baseline gap-1.5">
-          <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">€0</span>
+          <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">{{ price(free()) }}</span>
           <span class="text-sm text-[var(--color-text-secondary)]">/ {{ 'pricing.perMonth' | t }}</span>
         </div>
 
@@ -184,13 +187,13 @@
         <div class="space-y-1">
           <div class="flex items-baseline gap-1.5">
             <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
-              {{ premiumPrice() }}
+              {{ price(premium()) }}
             </span>
             <span class="text-sm text-[var(--color-text-secondary)]">/ {{ 'pricing.perMonth' | t }}</span>
           </div>
           @if (billingCycle() === 'annual') {
             <p class="text-xs font-medium text-[var(--color-text-secondary)]">
-              {{ 'pricing.billedAnnuallyPremium' | t }}
+              {{ 'pricing.billedAnnuallyPremium' | t: { amount: price(premium(), true) } }}
             </p>
           }
         </div>
@@ -233,7 +236,7 @@
       } @else {
         <button
           type="button"
-          [disabled]="billingStatus() === undefined || !paymentsEnabled() || checkingOutPlan() !== null"
+          [disabled]="blocked() || !premium()"
           (click)="onRequestPaidPlan('premium')"
           class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white [box-shadow:var(--shadow-primary-glow)] hover:brightness-105 transition-all cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
         >
@@ -275,13 +278,13 @@
         <div class="space-y-1">
           <div class="flex items-baseline gap-1.5">
             <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
-              {{ teamPrice() }}
+              {{ price(team()) }}
             </span>
             <span class="text-sm text-[var(--color-text-secondary)]">/ {{ 'pricing.perUserMonth' | t }}</span>
           </div>
           @if (billingCycle() === 'annual') {
             <p class="text-xs font-medium text-[var(--color-text-secondary)]">
-              {{ 'pricing.billedAnnuallyTeam' | t }}
+              {{ 'pricing.billedAnnuallyTeam' | t: { amount: price(team(), true) } }}
             </p>
           }
         </div>
@@ -312,7 +315,7 @@
       } @else {
         <button
           type="button"
-          [disabled]="billingStatus() === undefined || !paymentsEnabled() || checkingOutPlan() !== null"
+          [disabled]="blocked() || !team()"
           (click)="onRequestPaidPlan('team')"
           class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
         >

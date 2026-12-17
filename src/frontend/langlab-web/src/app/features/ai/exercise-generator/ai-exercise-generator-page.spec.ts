@@ -1,10 +1,11 @@
+import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { learningOptionsFixture } from '../../../core/languages/learning-options.fixture';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { ExerciseGeneratorApi } from '../../../core/ai/exercise-api.service';
 import { AiQuotaSummaryDto, ExerciseSetDetailDto } from '../../../core/ai/ai.models';
 import { AiExerciseGeneratorPage } from './ai-exercise-generator-page';
 
@@ -71,7 +72,7 @@ describe('AiExerciseGeneratorPage (#41 [A04])', () => {
       imports: [AiExerciseGeneratorPage],
       providers: [
         provideRouter([]), provideHttpClient(), provideHttpClientTesting(),
-        { provide: AiApiService, useValue: aiStub },
+        { provide: ExerciseGeneratorApi, useValue: aiStub }, { provide: AiUsageApi, useValue: aiStub },
       ],
     });
 

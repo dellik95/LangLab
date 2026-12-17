@@ -11,8 +11,14 @@ import { PricingPage } from './pricing-page';
 
 vi.mock('@stripe/stripe-js/pure', () => ({ loadStripe: vi.fn() }));
 
+const plans = [
+  { code: 'free', currency: 'EUR', monthlyPriceCents: 0, annualPriceCents: 0 },
+  { code: 'premium', name: 'Premium', currency: 'EUR', monthlyPriceCents: 1345, annualPriceCents: 11040 },
+  { code: 'team', name: 'Team', currency: 'EUR', monthlyPriceCents: 2399, annualPriceCents: 21060 },
+];
+
 describe('PricingPage (#50)', () => {
-  it('renders Free, Premium, Team plans and toggles monthly/annual pricing with aria-pressed', () => {
+  it('renders Free, Premium, Team plans and toggles monthly/annual pricing with aria-pressed', async () => {
     TestBed.configureTestingModule({
       imports: [PricingPage],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -21,10 +27,15 @@ describe('PricingPage (#50)', () => {
     const fixture = TestBed.createComponent(PricingPage);
     fixture.detectChanges();
 
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/billing/status').flush({ paymentsEnabled: true });
+    http.expectOne('/api/billing/plans').flush(plans);
+    await fixture.whenStable();
+    fixture.detectChanges();
     const textBefore = fixture.nativeElement.textContent as string;
-    expect(textBefore).toContain('€0');
-    expect(textBefore).toContain('€9.99');
-    expect(textBefore).toContain('€19.99');
+    expect(textBefore).toMatch(/€|EUR/);
+    expect(textBefore).toMatch(/13[,.]45/);
+    expect(textBefore).toMatch(/23[,.]99/);
 
     const toggleButtons = fixture.nativeElement.querySelectorAll('[role="group"] button') as NodeListOf<HTMLButtonElement>;
     expect(toggleButtons.length).toBe(2);
@@ -36,8 +47,8 @@ describe('PricingPage (#50)', () => {
 
     expect(toggleButtons[1].getAttribute('aria-pressed')).toBe('true');
     const textAfter = fixture.nativeElement.textContent as string;
-    expect(textAfter).toContain('€7.99');
-    expect(textAfter).toContain('€15.99');
+    expect(textAfter).toMatch(/9[,.]20/);
+    expect(textAfter).toMatch(/17[,.]55/);
   });
 
   it('marks ONLY Premium as current plan and Free as included when user has Premium', () => {
@@ -81,7 +92,7 @@ describe('PricingPage (#50)', () => {
     expect(cards[2].textContent ?? '').not.toContain('Поточний тариф');
   });
 
-  function prepareCheckout(embeddedCheckoutEnabled = false) {
+  async function prepareCheckout(embeddedCheckoutEnabled = false) {
     TestBed.configureTestingModule({
       imports: [PricingPage],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -111,17 +122,23 @@ describe('PricingPage (#50)', () => {
 
     fixture.detectChanges();
     httpMock.match((r) => r.url.includes('/api/billing/plans') || r.url.includes('/api/billing/status')).forEach((r) =>
-      r.flush(r.request.url.includes('/status') ? { provider: 'stripe', paymentsEnabled: true, embeddedCheckoutEnabled } : []),
+      r.flush(r.request.url.includes('/status') ? { provider: 'stripe', paymentsEnabled: true, embeddedCheckoutEnabled } : plans),
     );
+    await fixture.whenStable();
     fixture.detectChanges();
 
     const cards = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('article')) as HTMLElement[];
     const premiumButton = cards[1].querySelector('button') as HTMLButtonElement;
+    expect(premiumButton.disabled).toBe(true);
+    premiumButton.click();
+    httpMock.expectNone('/api/billing/checkout');
+    fixture.nativeElement.querySelector('#checkout-waiver').click();
+    fixture.detectChanges();
     return { premiumButton, fixture, httpMock, redirectSpy };
   }
 
   it('keeps the key while processing, starts a new intent after expiry and opens billing on confirmation', async () => {
-    const { premiumButton, fixture, httpMock, redirectSpy } = prepareCheckout();
+    const { premiumButton, fixture, httpMock, redirectSpy } = await prepareCheckout();
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const post = () => {
       premiumButton.click();
@@ -146,7 +163,7 @@ describe('PricingPage (#50)', () => {
   });
 
   it('mounts Stripe in the page, resumes after back, and navigates only on completion', async () => {
-    const { fixture, httpMock, premiumButton, redirectSpy } = prepareCheckout(true);
+    const { fixture, httpMock, premiumButton, redirectSpy } = await prepareCheckout(true);
     await fixture.whenStable();
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition').mockImplementation(() => {});
@@ -187,8 +204,19 @@ describe('PricingPage (#50)', () => {
     httpMock.verify();
   });
 
+  it('ignores a checkout redirect arriving after navigation away', async () => {
+    const { premiumButton, fixture, httpMock, redirectSpy } = await prepareCheckout();
+    premiumButton.click();
+    const request = httpMock.expectOne({ method: 'POST', url: '/api/billing/checkout' });
+    fixture.destroy();
+    request.flush({ sessionId: 'cs_example', checkoutUrl: 'https://checkout.stripe.com/example' });
+    await Promise.resolve();
+    expect(redirectSpy).not.toHaveBeenCalled();
+    httpMock.verify();
+  });
+
   it('retries a lost response with the same key and redirects directly to Stripe Checkout', async () => {
-    const { premiumButton, fixture, httpMock, redirectSpy } = prepareCheckout();
+    const { premiumButton, fixture, httpMock, redirectSpy } = await prepareCheckout();
     premiumButton.click();
     fixture.detectChanges();
 

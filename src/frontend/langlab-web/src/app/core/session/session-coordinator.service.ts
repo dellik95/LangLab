@@ -74,15 +74,15 @@ export class SessionCoordinator {
     }
   }
 
-  async reloadAccess(): Promise<void> {
+  async reloadAccess(): Promise<boolean> {
     const generation = this.sessionStore.sessionGeneration();
     const token = this.sessionStore.accessToken();
-    if (!token) return;
+    if (!token) return false;
     const revision = this.accessRevision;
     const updated = await firstValueFrom(this.authApi.getMe());
     const current = this.sessionStore.user();
     if (!current || updated.id !== current.id || generation !== this.sessionStore.sessionGeneration() ||
-        revision !== this.accessRevision) return;
+        revision !== this.accessRevision) return false;
     this.accessRevision++;
     const previousAccess = this.sessionStore.hasOfflineAccess();
     this.sessionStore.updateUser({
@@ -90,6 +90,7 @@ export class SessionCoordinator {
       planCode: updated.planCode, entitlements: updated.entitlements,
     });
     this.syncAccess(current, previousAccess, false);
+    return true;
   }
 
   clearSession(): Promise<void> {

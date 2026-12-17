@@ -63,20 +63,12 @@
             </div>
           </div>
 
-          @if (quota(); as q) {
-            <span
-              class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)]"
-              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString(formatLocale())"
-            >
-              <ll-icon name="shield" [size]="13" class="text-[var(--color-primary-on-soft)]" />
-              <span>EU · {{ compactRemainingTokens() }}</span>
-            </span>
-          }
+          <ll-ai-quota [quota]="quota()" />
         </header>
 
-        @if (errorMessage(); as err) {
+        @if (errors.message(); as err) {
           <div class="px-6 pt-4">
-            <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
+            <ll-alert tone="error" [message]="err" [traceId]="errors.traceId()" />
           </div>
         }
 
@@ -140,7 +132,7 @@
             <textarea
               id="writing-source-input"
               rows="5"
-              [attr.lang]="language()"
+              [attr.lang]="language()" [attr.dir]="direction()" spellcheck="false"
               [value]="sourceText()"
               (input)="onTextInput($event)"
               [placeholder]="'ai.writingPlaceholder' | t"
@@ -148,7 +140,7 @@
             ></textarea>
 
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-1" role="toolbar" [attr.aria-label]="'ai.spanishCharsLabel' | t">
+              <div class="flex flex-wrap items-center gap-1" role="toolbar" [attr.aria-label]="'lesson.specialCharsLabel' | t">
                 @for (ch of specialChars(); track ch) {
                   <button
                     type="button"

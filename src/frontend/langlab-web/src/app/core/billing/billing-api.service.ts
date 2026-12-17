@@ -76,6 +76,7 @@ export interface SubscriptionDto {
   readonly gracePeriodEndUtc: string | null;
   readonly cancelAtPeriodEnd: boolean;
   readonly canceledAtUtc: string | null;
+  readonly planSyncPending?: boolean | null;
 }
 
 export interface InvoiceDto {
@@ -182,8 +183,9 @@ export class BillingApiService {
     return this.http.post<{ url: string; provider: string }>(this.url(API_ROUTES.billingPortal), {});
   }
 
-  getMySubscription(): Observable<SubscriptionDto | null> {
-    return this.http.get<SubscriptionDto | null>(this.url(API_ROUTES.meSubscription));
+  getMySubscription(checkoutSessionId?: string): Observable<SubscriptionDto | null> {
+    const params = checkoutSessionId ? new HttpParams().set('checkoutSessionId', checkoutSessionId) : undefined;
+    return this.http.get<SubscriptionDto | null>(this.url(API_ROUTES.meSubscription), { params });
   }
 
   getMyInvoices(): Observable<readonly InvoiceDto[]> {
