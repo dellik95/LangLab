@@ -6,7 +6,7 @@ DECLARE @reservationLifetimeMinutes int = 60;
 
 -- Billing projection lag, including accounts created before the first plan outbox message.
 WITH Paid AS (
-    SELECT UserId, MAX(CASE PlanCode WHEN 'team' THEN 2 WHEN 'premium' THEN 1 ELSE 0 END) AS Tier
+    SELECT UserId, MAX(CASE PlanCode WHEN 'team' THEN 3 WHEN 'ultra' THEN 2 WHEN 'pro' THEN 1 WHEN 'premium' THEN 1 ELSE 0 END) AS Tier
     FROM [billing].[Subscriptions]
     WHERE CancellationRequestId IS NULL
       AND (Status IN ('Active','Trialing') OR (Status = 'PastDue' AND GracePeriodEndUtc > @now))
@@ -14,7 +14,7 @@ WITH Paid AS (
 ), Expected AS (
     SELECT u.Id, u.PlanCode, u.ManualPlanCode, u.ManualPlanUntilUtc, u.BillingPlanRevision,
            p.Revision, p.LatestMessageId,
-           CASE paid.Tier WHEN 2 THEN 'team' WHEN 1 THEN 'premium' ELSE 'free' END AS BillingPlan
+           CASE paid.Tier WHEN 3 THEN 'team' WHEN 2 THEN 'ultra' WHEN 1 THEN 'pro' ELSE 'free' END AS BillingPlan
     FROM [identity].[Users] u
     LEFT JOIN Paid ON paid.UserId = u.Id
     LEFT JOIN [billing].[PlanStates] p ON p.UserId = u.Id
@@ -23,7 +23,7 @@ WITH Paid AS (
 SELECT 'BillingPlan' AS Finding, Id AS UserId, PlanCode, BillingPlan, ManualPlanCode, ManualPlanUntilUtc,
        BillingPlanRevision, Revision, LatestMessageId
 FROM Expected
-WHERE PlanCode <> BillingPlan OR BillingPlanRevision <> COALESCE(Revision, 0);
+WHERE (CASE PlanCode WHEN 'premium' THEN 'pro' ELSE PlanCode END) <> BillingPlan OR BillingPlanRevision <> COALESCE(Revision, 0);
 
 -- Protected operations use Identity SQL directly. Compare that projection to the source revision.
 SELECT 'BillingLag' AS Finding, COALESCE(MAX(p.Revision - u.BillingPlanRevision), CONVERT(bigint, 0)) AS MaxPlanRevisionLag
@@ -35,6 +35,8 @@ SELECT 'Subscription' AS Finding, Id AS SubscriptionId, UserId, Status, Cancella
        NextCancellationAttemptUtc, GracePeriodEndUtc
 FROM [billing].[Subscriptions]
 WHERE Status = 'Incomplete' OR (Status IN ('Active','Trialing') AND CurrentPeriodEndUtc <= @now)
+   OR (Provider = 'stripe' AND Status IN ('Active','Trialing','PastDue')
+       AND (ExternalSubscriptionId LIKE 'sub[_]pending%' OR ExternalSubscriptionId NOT LIKE 'sub[_]%'))
    OR (Status = 'PastDue' AND GracePeriodEndUtc <= @now AND GraceExpiredAtUtc IS NULL)
    OR (CancellationRequestId IS NOT NULL AND Status <> 'Canceled');
 

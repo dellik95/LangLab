@@ -73,7 +73,7 @@ public sealed partial class BillingWebhookSqlTests
         await using var services = Services();
         var worker = services.GetRequiredService<BillingPlanWorker>();
         Assert.True(await worker.RunOnceAsync(default) >= 1);
-        await AssertConfirmedAsync(user, messageId, "premium", 1);
+        await AssertConfirmedAsync(user, messageId, "pro", 1);
 
         using var stopped = new CancellationTokenSource();
         stopped.Cancel();
@@ -105,7 +105,7 @@ public sealed partial class BillingWebhookSqlTests
         }
 
         await services.GetRequiredService<BillingPlanWorker>().RunOnceAsync(default);
-        await AssertConfirmedAsync(user, id, "premium", 1);
+        await AssertConfirmedAsync(user, id, "pro", 1);
         var after = (await before.Users.AsNoTracking().SingleAsync(u => u.Id == user)).RowVersion;
         Assert.Equal(version, after);
     }
@@ -149,7 +149,7 @@ public sealed partial class BillingWebhookSqlTests
         Assert.Equal(0, await worker.RunOnceAsync(default));
         clock.UtcNow = clock.UtcNow.AddMinutes(1);
         Assert.Equal(1, await worker.RunOnceAsync(default));
-        await AssertConfirmedAsync(user, id, "premium", 1);
+        await AssertConfirmedAsync(user, id, "pro", 1);
     }
 
     [Fact]
@@ -258,7 +258,7 @@ public sealed partial class BillingWebhookSqlTests
 
         await worker.RunOnceAsync(default);
         await using var identity = database.OpenIdentity();
-        Assert.Equal("premium", (await identity.Users.AsNoTracking().SingleAsync(u => u.Id == user)).PlanCode);
+        Assert.Equal("pro", (await identity.Users.AsNoTracking().SingleAsync(u => u.Id == user)).PlanCode);
         clock.UtcNow = clock.UtcNow.AddMinutes(1);
         await Task.WhenAll(worker.RunOnceAsync(default), worker.RunOnceAsync(default));
         await worker.RunOnceAsync(default);

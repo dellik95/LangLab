@@ -40,7 +40,7 @@ public sealed class StudyPlanTests
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 11, 0, 0, TimeSpan.Zero));
         var runner = new AgentRunner(new EfAiRepository(db), new MockLlmProvider(), new RuleBasedAiContentModerator(),
             new PromptTemplateRenderer(), new AiGatewayOptions { Provider = "Mock", Region = "swedencentral" },
-            clock, NullLogger<AgentRunner>.Instance);
+            clock, NullLogger<AgentRunner>.Instance, new TestEntitlements());
         var service = new GenerateStudyPlanCommandHandler(runner, new EfStudyPlanRepository(db), new StubCatalogReader(lessons), clock);
         var generated = await service.HandleAsync(Guid.NewGuid(), new GenerateStudyPlanRequest("es", "uk", "B1"),
             15, "es", "planning");
@@ -70,7 +70,7 @@ public sealed class StudyPlanTests
             new PromptTemplateRenderer(),
             options,
             clock,
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         var generateStudyPlanCommand = new GenerateStudyPlanCommandHandler(runner, new EfStudyPlanRepository(db), new StubCatalogReader([publishedLesson1, publishedLesson2]), clock);
         var acceptStudyPlanCommand = new AcceptStudyPlanCommandHandler(new EfStudyPlanRepository(db), clock);

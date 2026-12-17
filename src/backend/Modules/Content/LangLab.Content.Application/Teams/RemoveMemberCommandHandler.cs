@@ -6,7 +6,8 @@ namespace LangLab.Content.Application.Teams;
 
 public sealed class RemoveMemberCommandHandler(
     ITeamRepository repository,
-    IClock clock)
+    IClock clock,
+    TeamWriteAccess access)
 {
     public async Task<Outcome<bool>> HandleAsync(
         Guid teamId,
@@ -19,6 +20,13 @@ public sealed class RemoveMemberCommandHandler(
         {
             return (DomainFailure)new ForbiddenFailure("TEAM_FORBIDDEN", "Only team owners or managers can remove members.");
         }
+
+        var team = await repository.FindTeamAsync(teamId, ct);
+        if (team is null)
+            return (DomainFailure)new NotFoundFailure("Team", teamId.ToString());
+
+        if (await access.IsReadOnlyAsync(team, ct))
+            return (DomainFailure)TeamWriteAccess.ReadOnly();
 
         var target = await repository.FindActiveMembershipAsync(teamId, targetUserId, ct);
         if (target is null)

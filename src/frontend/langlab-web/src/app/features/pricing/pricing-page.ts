@@ -7,20 +7,12 @@ import { normalizeHttpError } from '../../core/api/api-error.model';
 import { CHECKOUT_ERRORS, CheckoutAttempt } from '../../core/billing/checkout-attempt';
 import { BillingApiService, BillingPlanDto, EmbeddedCheckoutDto } from '../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { PLAN_CODES, SessionStore } from '../../core/session/session.store';
+import { ENTITLEMENT_KEYS, PLAN_CODES, SessionStore } from '../../core/session/session.store';
 import { ThemeService } from '../../core/theme/theme.service';
 import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon } from '../../shared/ui';
 import { EmbeddedCheckout } from './embedded-checkout';
 
 type BillingCycle = 'monthly' | 'annual';
-
-interface ComparisonRow {
-  readonly featureKey: string;
-  readonly freeKey: string;
-  readonly premiumKey: string;
-  readonly teamKey: string;
-  readonly freeIncluded: boolean;
-}
 
 @Component({
   selector: 'll-pricing-page',
@@ -48,7 +40,7 @@ export class PricingPage {
     stream: () => forkJoin({ status: this.billingApi.getBillingStatus(), plans: this.billingApi.getPlans() }),
   });
   private readonly catalog = computed(() => this.pricing.hasValue() ? this.pricing.value() : null);
-  protected readonly checkingOutPlan = signal<'premium' | 'team' | null>(null);
+  protected readonly checkingOutPlan = signal<string | null>(null);
   protected readonly checkoutError = signal<string | null>(null);
   protected readonly paymentsEnabled = computed(() => this.catalog()?.status.paymentsEnabled === true);
   protected readonly blocked = computed(() => !this.paymentsEnabled() || this.checkingOutPlan() !== null ||
@@ -79,16 +71,15 @@ export class PricingPage {
     this.sessionStore.isAuthenticated() ? this.sessionStore.planCode() : null,
   );
 
-  protected readonly premium = computed(() => this.plan(PLAN_CODES.premium));
-  protected readonly team = computed(() => this.plan(PLAN_CODES.team));
-  protected readonly free = computed(() => this.plan(PLAN_CODES.free));
+  protected readonly plans = computed(() => this.catalog()?.plans ?? []);
+  protected readonly contact = computed(() => this.catalog()?.status.teamContactEmail);
+  protected readonly planCodes = PLAN_CODES;
+  protected readonly quotaFormat = computed(() => new Intl.NumberFormat(this.i18n.intlLocale()));
+  protected readonly freeFeatures = ['pricing.freeBullet1', 'pricing.freeBullet2', 'pricing.freeBullet3'];
+  protected readonly paidFeatures = ['pricing.allCourses', 'pricing.allTools', 'pricing.premiumBullet3', 'pricing.premiumBullet6'];
+  protected readonly teamFeatures = ['pricing.teamBullet2', 'pricing.teamBullet3', 'pricing.personalQuota'];
 
-  private plan(code: string): BillingPlanDto | undefined {
-    return this.catalog()?.plans.find(plan => plan.code === code);
-  }
-
-  protected price(plan: BillingPlanDto | undefined, annualTotal = false): string {
-    if (!plan) return '—';
+  protected price(plan: BillingPlanDto, annualTotal = false): string {
     const monthsPerYear = 12;
     const centsPerUnit = 100;
     const cents = annualTotal ? plan.annualPriceCents : this.billingCycle() === 'annual'
@@ -98,76 +89,23 @@ export class PricingPage {
     }).format(cents / centsPerUnit);
   }
 
-  protected readonly isFreeCurrent = computed(() => this.currentPlan() === PLAN_CODES.free);
-  protected readonly isPremiumCurrent = computed(() => this.currentPlan() === PLAN_CODES.premium);
-  protected readonly isTeamCurrent = computed(() => this.currentPlan() === PLAN_CODES.team);
-
-  protected readonly comparisonRows: readonly ComparisonRow[] = [
-    {
-      featureKey: 'pricing.cmpCourses',
-      freeKey: 'pricing.cmpCoursesFree',
-      premiumKey: 'pricing.cmpCoursesPaid',
-      teamKey: 'pricing.cmpCoursesPaid',
-      freeIncluded: true,
-    },
-    {
-      featureKey: 'pricing.cmpPractice',
-      freeKey: 'pricing.cmpPracticeFree',
-      premiumKey: 'pricing.cmpPracticePaid',
-      teamKey: 'pricing.cmpPracticePaid',
-      freeIncluded: true,
-    },
-    {
-      featureKey: 'pricing.cmpVocab',
-      freeKey: 'pricing.cmpVocabFree',
-      premiumKey: 'pricing.cmpVocabPaid',
-      teamKey: 'pricing.cmpVocabPaid',
-      freeIncluded: true,
-    },
-    {
-      featureKey: 'pricing.cmpSrs',
-      freeKey: 'pricing.cmpNotIncluded',
-      premiumKey: 'pricing.cmpSrsPaid',
-      teamKey: 'pricing.cmpSrsPaid',
-      freeIncluded: false,
-    },
-    {
-      featureKey: 'pricing.cmpAiTools',
-      freeKey: 'pricing.cmpNotIncluded',
-      premiumKey: 'pricing.cmpAiPremium',
-      teamKey: 'pricing.cmpAiTeam',
-      freeIncluded: false,
-    },
-    {
-      featureKey: 'pricing.cmpAnalytics',
-      freeKey: 'pricing.cmpAnalyticsFree',
-      premiumKey: 'pricing.cmpAnalyticsPremium',
-      teamKey: 'pricing.cmpAnalyticsTeam',
-      freeIncluded: true,
-    },
-    {
-      featureKey: 'pricing.cmpOffline',
-      freeKey: 'pricing.cmpNotIncluded',
-      premiumKey: 'pricing.cmpOfflinePaid',
-      teamKey: 'pricing.cmpOfflinePaid',
-      freeIncluded: false,
-    },
-    {
-      featureKey: 'pricing.cmpTeam',
-      freeKey: 'pricing.cmpNotIncluded',
-      premiumKey: 'pricing.cmpNotIncluded',
-      teamKey: 'pricing.cmpTeamIncluded',
-      freeIncluded: false,
-    },
+  protected readonly comparisonRows = [
+    { label: 'pricing.cmpCourses', key: ENTITLEMENT_KEYS.coursesAllLevels, basic: 'pricing.cmpCoursesFree', paid: 'pricing.cmpCoursesPaid' },
+    { label: 'pricing.cmpPractice', key: ENTITLEMENT_KEYS.practiceUnlimited, basic: 'pricing.cmpPracticeFree', paid: 'pricing.cmpPracticePaid' },
+    { label: 'pricing.cmpVocab', key: ENTITLEMENT_KEYS.vocabTapTranslate, basic: 'pricing.cmpVocabFree', paid: 'pricing.cmpVocabPaid' },
+    { label: 'pricing.cmpSrs', key: ENTITLEMENT_KEYS.srsFlashcards, basic: 'pricing.cmpNotIncluded', paid: 'pricing.cmpSrsPaid' },
+    { label: 'pricing.cmpAnalytics', key: ENTITLEMENT_KEYS.analyticsAdvanced, basic: 'pricing.cmpAnalyticsFree', paid: 'pricing.cmpAnalyticsPremium' },
+    { label: 'pricing.cmpOffline', key: ENTITLEMENT_KEYS.mobileOffline, basic: 'pricing.cmpNotIncluded', paid: 'pricing.cmpOfflinePaid' },
+    { label: 'pricing.cmpTeam', key: ENTITLEMENT_KEYS.teamManage, basic: 'pricing.cmpNotIncluded', paid: 'pricing.cmpTeamIncluded' },
   ];
 
   protected setBillingCycle(cycle: BillingCycle): void {
     if (!this.checkingOutPlan()) this.billingCycle.set(cycle);
   }
 
-  protected async onRequestPaidPlan(plan: 'premium' | 'team'): Promise<void> {
-    const requested = this.plan(plan);
-    if (!requested || this.blocked()) return;
+  protected async onRequestPaidPlan(plan: string): Promise<void> {
+    const requested = this.plans().find(item => item.code === plan);
+    if (!requested || requested.requiresQuote || !requested.monthlyPriceCents || this.blocked()) return;
     const user = this.sessionStore.user();
     if (!user || !this.sessionStore.isAuthenticated()) {
       const returnUrl = this.router.serializeUrl(this.router.createUrlTree(['/pricing'], {

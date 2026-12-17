@@ -6,7 +6,6 @@ import { API_ROUTES } from '../../../core/constants/api-routes';
 import { ScopedRoleAssignmentDto } from '../../../core/session/session.store';
 
 export type UserStatusValue = 'Pending' | 'Active' | 'Blocked';
-export type UserPlanValue = 'free' | 'premium' | 'team';
 
 export interface AdminUserSummaryDto {
   readonly id: string;
@@ -17,7 +16,7 @@ export interface AdminUserSummaryDto {
   readonly activeTargetLanguage: string;
   readonly credentialsVersion: number;
   readonly createdAtUtc: string;
-  readonly planCode?: UserPlanValue;
+  readonly planCode?: string;
 }
 
 export interface PagedUsersDto {
@@ -39,7 +38,7 @@ export interface UpdateAdminUserDto {
   readonly role?: string;
   readonly status?: UserStatusValue;
   readonly expectedCredentialsVersion: number;
-  readonly planCode?: UserPlanValue;
+  readonly planCode?: string;
 }
 
 export interface AdminUserLanguageProfileDto {

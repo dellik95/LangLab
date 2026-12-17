@@ -20,17 +20,23 @@ internal sealed class BillingPlanConfiguration : IEntityTypeConfiguration<Billin
     private const int FreeDisplayOrder = 1;
     private const string FreeFeatures = """["courses.a1_a2","practice.basic","vocab.basic","streak.1_freeze"]""";
 
-    private static readonly Guid PremiumId = Guid.Parse("20000000-0000-0000-0000-000000000002");
-    private const int PremiumMonthlyCents = 999;
-    private const int PremiumAnnualCents = 9588;
-    private const int PremiumDisplayOrder = 2;
-    private const string PremiumFeatures = """["courses.all_levels","practice.unlimited","srs.fsrs5","ai.all_tools","streak.2_freezes"]""";
+    private static readonly Guid ProId = Guid.Parse("20000000-0000-0000-0000-000000000002");
+    private const int ProMonthlyCents = 999;
+    private const int ProAnnualCents = 9588;
+    private const int ProDisplayOrder = 2;
+    private const string ProFeatures = """["courses.all_levels","practice.unlimited","srs.fsrs5","ai.all_tools","streak.2_freezes"]""";
+
+    private static readonly Guid UltraId = Guid.Parse("20000000-0000-0000-0000-000000000004");
+    private const int UltraMonthlyCents = 1999;
+    private const int UltraAnnualCents = 19188;
+    private const int UltraDisplayOrder = 3;
+    private const string UltraFeatures = """["courses.all_levels","practice.unlimited","srs.fsrs5","ai.all_tools","ai.extended_quota","streak.2_freezes"]""";
 
     private static readonly Guid TeamId = Guid.Parse("20000000-0000-0000-0000-000000000003");
-    private const int TeamMonthlyCents = 1999;
-    private const int TeamAnnualCents = 19188;
-    private const int TeamDisplayOrder = 3;
-    private const string TeamFeatures = """["courses.all_levels","practice.unlimited","srs.fsrs5","ai.extended_quota","team.reports"]""";
+    private const int TeamMonthlyCents = 0;
+    private const int TeamAnnualCents = 0;
+    private const int TeamDisplayOrder = 4;
+    private const string TeamFeatures = """["courses.all_levels","practice.unlimited","srs.fsrs5","ai.all_tools","ai.extended_quota","streak.2_freezes","team.reports"]""";
 
     public void Configure(EntityTypeBuilder<BillingPlan> entity)
     {
@@ -47,8 +53,10 @@ internal sealed class BillingPlanConfiguration : IEntityTypeConfiguration<Billin
         entity.HasData(
             BillingPlan.Create(FreeId, PlanCodes.Free, PlanCodes.GetDisplayName(PlanCodes.Free),
                 FreeMonthlyCents, FreeAnnualCents, FreeFeatures, FreeDisplayOrder),
-            BillingPlan.Create(PremiumId, PlanCodes.Premium, PlanCodes.GetDisplayName(PlanCodes.Premium),
-                PremiumMonthlyCents, PremiumAnnualCents, PremiumFeatures, PremiumDisplayOrder),
+            BillingPlan.Create(ProId, PlanCodes.Pro, PlanCodes.GetDisplayName(PlanCodes.Pro),
+                ProMonthlyCents, ProAnnualCents, ProFeatures, ProDisplayOrder),
+            BillingPlan.Create(UltraId, PlanCodes.Ultra, PlanCodes.GetDisplayName(PlanCodes.Ultra),
+                UltraMonthlyCents, UltraAnnualCents, UltraFeatures, UltraDisplayOrder),
             BillingPlan.Create(TeamId, PlanCodes.Team, PlanCodes.GetDisplayName(PlanCodes.Team),
                 TeamMonthlyCents, TeamAnnualCents, TeamFeatures, TeamDisplayOrder));
     }

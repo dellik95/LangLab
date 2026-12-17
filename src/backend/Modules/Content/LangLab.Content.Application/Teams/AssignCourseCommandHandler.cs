@@ -6,7 +6,8 @@ namespace LangLab.Content.Application.Teams;
 
 public sealed class AssignCourseCommandHandler(
     ITeamRepository repository,
-    IClock clock)
+    IClock clock,
+    TeamWriteAccess access)
 {
     public async Task<Outcome<TeamAssignmentDto>> HandleAsync(
         Guid teamId,
@@ -19,6 +20,13 @@ public sealed class AssignCourseCommandHandler(
         {
             return (DomainFailure)new ForbiddenFailure("TEAM_FORBIDDEN", "Only team owners or managers can assign courses.");
         }
+
+        var team = await repository.FindTeamAsync(teamId, ct);
+        if (team is null)
+            return (DomainFailure)new NotFoundFailure("Team", teamId.ToString());
+
+        if (await access.IsReadOnlyAsync(team, ct))
+            return (DomainFailure)TeamWriteAccess.ReadOnly();
 
         if (!await repository.CourseExistsAsync(request.CourseId, teamId, ct))
         {

@@ -4,6 +4,7 @@ using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Domain.Tax;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 
 namespace LangLab.Billing.Application.Checkout;
@@ -46,14 +47,21 @@ public sealed class CreateCheckoutSessionCommandHandler(
 
         var nowUtc = clock.UtcNow;
         var intent = await repository.FindCheckoutAsync(userId, identity.KeyHash, cancellationToken);
-        if (intent is not null && await ReplayOrConflictAsync(intent, identity, cancellationToken) is { } replay) return replay;
+        if (intent is not null && intent.RequestHash != identity.RequestHash) return KeyConflict();
 
         var planCode = request.PlanCode?.Trim().ToLowerInvariant() ?? string.Empty;
-        var plan = await repository.FindPlanByCodeAsync(planCode, cancellationToken);
+        var plan = PlanCodes.IsValid(planCode)
+            ? await repository.FindPlanByCodeAsync(PlanCodes.Normalize(planCode), cancellationToken)
+            : null;
         if (plan is null)
         {
             return (DomainFailure)new NotFoundFailure(BillingErrorCodes.PlanNotFound, $"Billing plan '{planCode}' not found.");
         }
+
+        if (plan.RequiresQuote)
+            return (DomainFailure)ValidationFailure.ForField("planCode", "This plan requires a quote.", BillingErrorCodes.QuoteRequired);
+
+        if (intent is not null && await ReplayOrConflictAsync(intent, identity, cancellationToken) is { } replay) return replay;
 
         var cycle = string.Equals(request.BillingCycle?.Trim(), nameof(BillingCycle.Annual), StringComparison.OrdinalIgnoreCase)
             ? BillingCycle.Annual
@@ -114,7 +122,7 @@ public sealed class CreateCheckoutSessionCommandHandler(
         var cancelUrl = ResolveSafeRedirectUrl(request.CancelUrl, baseUrl, defaultCancelUrl);
 
         var gatewayRequest = new PaymentGatewayCheckoutRequest(
-            intent.Id, userId, userEmail, customer.BillingName, plan.Code, plan.Name,
+            intent.Id, userId, userEmail, customer.BillingName, intent.Subscription.PlanCode, plan.Name,
             cycle, vat.TotalCents, plan.Currency, vat.CountryCode,
             successUrl, cancelUrl, cycle == BillingCycle.Annual ? plan.StripeAnnualPriceId : plan.StripeMonthlyPriceId,
             customer.LinkedCustomerId(paymentGateway.ProviderName), request.Embedded, request.DarkMode);

@@ -88,7 +88,7 @@ public sealed class ViewAndAuditAdminUserCommandHandler(
             user.Email,
             user.Profile?.DisplayName ?? user.Email,
             user.Status,
-            user.PlanCode,
+            user.EffectivePlan(nowUtc),
             user.Profile?.UiLocale ?? DefaultLocales.Ukrainian,
             user.Profile?.ActiveTargetLanguage ?? DefaultLocales.Spanish,
             user.Profile?.Timezone ?? "UTC",

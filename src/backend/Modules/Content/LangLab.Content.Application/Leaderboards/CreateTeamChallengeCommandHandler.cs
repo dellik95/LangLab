@@ -8,7 +8,8 @@ namespace LangLab.Content.Application.Leaderboards;
 public sealed class CreateTeamChallengeCommandHandler(
     ILeaderboardRepository repository,
     ITeamRepository teamRepository,
-    IClock clock)
+    IClock clock,
+    TeamWriteAccess access)
 {
     public async Task<Outcome<GroupChallengeDto>> HandleAsync(
         Guid teamId,
@@ -32,6 +33,9 @@ public sealed class CreateTeamChallengeCommandHandler(
         {
             return (DomainFailure)new NotFoundFailure("Team", teamId.ToString());
         }
+
+        if (await access.IsReadOnlyAsync(team, ct))
+            return (DomainFailure)TeamWriteAccess.ReadOnly();
 
         var now = clock.UtcNow;
         var duration = Math.Clamp(request.DurationDays, 1, 60);

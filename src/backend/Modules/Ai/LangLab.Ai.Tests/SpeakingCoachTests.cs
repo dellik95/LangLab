@@ -45,7 +45,7 @@ public sealed class SpeakingCoachTests
             new PromptTemplateRenderer(),
             options,
             clock,
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         var attempts = new EfSpeechAttemptRepository(db);
         return (db, new SpeakingActions(

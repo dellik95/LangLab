@@ -84,6 +84,14 @@ public sealed partial class BillingWebhookSqlTests
         login.EnsureSuccessStatusCode();
         var token = (await login.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("accessToken").GetString();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        var plans = await client.GetFromJsonAsync<BillingPlanDto[]>("/api/billing/plans");
+        Assert.NotNull(plans);
+        Assert.Equal(["free", "pro", "ultra", "team"], plans.Select(p => p.Code));
+        Assert.Equal([0, 100_000, 300_000, 500_000], plans.Select(p => p.MonthlyTokensPerAgent));
+        Assert.Equal([0, 999, 1999, 0], plans.Select(p => p.MonthlyPriceCents));
+        Assert.Equal([0, 9588, 19188, 0], plans.Select(p => p.AnnualPriceCents));
+        Assert.Equal("team", Assert.Single(plans, p => p.RequiresQuote).Code);
+        Assert.Equal("team", Assert.Single(plans, p => p.Entitlements["team.manage"]).Code);
         var checkout = new CreateCheckoutRequest("premium", "monthly", "DE", Embedded: embedded, DarkMode: embedded);
         using var missing = await client.PostAsJsonAsync(route, checkout);
         Assert.Equal(HttpStatusCode.BadRequest, missing.StatusCode);
@@ -91,6 +99,13 @@ public sealed partial class BillingWebhookSqlTests
         using var ambiguous = await client.PostAsJsonAsync(route, checkout);
         Assert.Equal(HttpStatusCode.BadRequest, ambiguous.StatusCode);
         Assert.Equal(0, calls);
+        client.DefaultRequestHeaders.Remove(header);
+        client.DefaultRequestHeaders.Add(header, "team-quote");
+        using var quote = await client.PostAsJsonAsync(route, checkout with { PlanCode = "Team" });
+        Assert.Equal(HttpStatusCode.BadRequest, quote.StatusCode);
+        Assert.Contains("billing.quote_required", await quote.Content.ReadAsStringAsync());
+        Assert.Equal(0, calls);
+        Assert.Empty(await billing.CheckoutIntents.ToListAsync());
         client.DefaultRequestHeaders.Remove(header);
         client.DefaultRequestHeaders.Add(header, "http-checkout");
         using var success = await client.PostAsJsonAsync(route, checkout);

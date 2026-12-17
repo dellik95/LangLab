@@ -1,5 +1,5 @@
 import { rxResource } from '@angular/core/rxjs-interop';
-import { BillingAccess, grantsAccess } from '../../../core/billing/billing-access';
+import { BillingAccess, coversSubscription, grantsAccess } from '../../../core/billing/billing-access';
 import { InvoiceDownload } from '../../../core/billing/invoice-download';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe, DecimalPipe } from '@angular/common';
@@ -165,7 +165,7 @@ export class ProfileBillingTab {
   protected readonly subResource = rxResource({
     params: this.session.sessionGeneration,
     stream: () => this.billingApi.getMySubscription().pipe(switchMap(sub => {
-      if (sub && grantsAccess(sub) && sub.planSyncPending === false && sub.planCode !== this.session.planCode()) {
+      if (sub && grantsAccess(sub) && sub.planSyncPending === false && !coversSubscription(this.session.planCode(), sub.planCode)) {
         return this.access.refresh(sub).then(() => sub);
       }
       return of(sub);
@@ -180,7 +180,7 @@ export class ProfileBillingTab {
   protected readonly invoices = computed(() => this.invoicesResource.hasValue() ? this.invoicesResource.value() : []);
   protected readonly syncPending = computed(() => {
     const sub = this.subscription();
-    return sub && (sub.planSyncPending || (grantsAccess(sub) && sub.planCode && sub.planCode !== this.session.planCode()));
+    return sub && (sub.planSyncPending || (grantsAccess(sub) && sub.planCode && !coversSubscription(this.session.planCode(), sub.planCode)));
   });
 
   protected readonly canManageSubscription = computed(() => {

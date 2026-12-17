@@ -91,7 +91,7 @@ public sealed partial class MigrationsIntegrationTests
         const string period = "2026-12";
         const string agent = AiAgentKeys.ExerciseGenerator;
         var quota = AiQuota.Create(user.Id, agent, period, 1000, 10m, now);
-        quota.Reserve(100, 2m, now);
+        quota.Reserve(100, 2m, now, quota.MonthlyTokenLimit);
         ai.AiQuotas.Add(quota);
         ai.UsageReservations.Add(UsageReservation.Create(user.Id, "key", agent, period, 20, 1m, "hash", "trace", now));
         ai.TranslationEntries.Add(TranslationEntry.Create(user.Id, "first", "uk", "es", "uk", "A1", "Так", "Sí", "{}", "trace", now));
@@ -142,12 +142,15 @@ public sealed partial class MigrationsIntegrationTests
         await identity.SaveChangesAsync();
         identity.ChangeTracker.Clear();
         var subscription = Subscription.CreatePending(user.Id, "premium", BillingCycle.Monthly, BillingProviders.Stripe, "cs_recovery", now);
-        subscription.Activate("sub_recovery", now, now.AddMonths(1), now);
+        subscription.Activate("sub_pending_legacy", now, now.AddMonths(1), now);
         billing.Subscriptions.Add(subscription);
         await billing.SaveChangesAsync();
 
         var runner = new RecoveryRunner(connection);
         var target = new RecoveryTarget(RecoveryArea.Billing, user.Id);
+        Assert.Equal(RecoveryStatus.NeedsReview, (await runner.RunAsync(target)).Status);
+        subscription.Activate("sub_recovery", now, now.AddMonths(1), now);
+        await billing.SaveChangesAsync();
         var plan = await runner.RunAsync(target);
         Assert.Equal(RecoveryStatus.Preview, plan.Status);
         Assert.False(await billing.OutboxMessages.AnyAsync());
@@ -162,7 +165,7 @@ public sealed partial class MigrationsIntegrationTests
         var receiver = new UserBillingPlanSyncService(identity, clock, checker);
         var dispatcher = new BillingPlanDispatcher(billing, receiver, clock, NullLogger<BillingPlanDispatcher>.Instance);
         Assert.True(await dispatcher.TryDeliverAsync((await billing.PlanStates.SingleAsync()).LatestMessageId, default));
-        Assert.Equal("premium", (await identity.Users.AsNoTracking().SingleAsync()).PlanCode);
+        Assert.Equal("pro", (await identity.Users.AsNoTracking().SingleAsync()).PlanCode);
         Assert.Equal(RecoveryStatus.NoChange, (await runner.RunAsync(target)).Status);
     }
 }

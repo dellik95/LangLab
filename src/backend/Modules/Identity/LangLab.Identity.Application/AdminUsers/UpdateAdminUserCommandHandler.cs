@@ -100,7 +100,7 @@ public sealed class UpdateAdminUserCommandHandler(
         {
             if (!PlanCodes.IsValid(request.PlanCode))
             {
-                return (DomainFailure)ValidationFailure.ForField("planCode", "Unsupported plan code. Allowed: free, premium, team.");
+                return (DomainFailure)ValidationFailure.ForField("planCode", "Unsupported plan code.");
             }
 
             if (request.PlanUntilUtc <= nowUtc || request.PlanReason?.Length > MaxPlanReasonLength ||

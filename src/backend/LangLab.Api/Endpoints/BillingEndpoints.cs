@@ -41,6 +41,7 @@ public static class BillingEndpoints
             return Results.Ok(plans);
         })
         .AllowAnonymous()
+        .Produces<IReadOnlyList<BillingPlanDto>>()
         .WithName("GetBillingPlans")
         .WithTags(ApiTags.Billing);
 

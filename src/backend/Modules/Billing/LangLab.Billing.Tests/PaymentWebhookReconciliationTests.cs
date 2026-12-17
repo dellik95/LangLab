@@ -45,9 +45,11 @@ public sealed class PaymentWebhookReconciliationTests
         var state = BillingPlanState.ForUser(userId);
         Assert.Equal("team", state.Advance(Guid.NewGuid(), ["team", "premium"]));
         Assert.Equal("team", state.Advance(Guid.NewGuid(), ["premium", "team"]));
-        Assert.Equal("premium", state.Advance(Guid.NewGuid(), ["premium"]));
+        Assert.Equal("pro", state.Advance(Guid.NewGuid(), ["premium"]));
+        Assert.Equal("ultra", state.Advance(Guid.NewGuid(), ["premium", "ultra", "pro"]));
+        Assert.Equal("team", state.Advance(Guid.NewGuid(), ["team", "ultra"]));
         Assert.Equal("free", state.Advance(Guid.NewGuid(), []));
-        Assert.Equal(4, state.Revision);
+        Assert.Equal(6, state.Revision);
         Assert.True(BillingPlanState.GrantsAccess(SubscriptionStatus.PastDue, Now.AddMinutes(1), Now));
         Assert.False(BillingPlanState.GrantsAccess(SubscriptionStatus.PastDue, Now, Now));
     }
@@ -128,7 +130,7 @@ public sealed class PaymentWebhookReconciliationTests
         Assert.Equal(-999, credit.TotalCents);
         Assert.Equal(InvoiceStatus.Paid, (await db.Invoices.SingleAsync(i => i.InvoiceNumber == "B")).Status);
         Assert.Equal(2, await db.WebhookEvents.CountAsync());
-        Assert.Equal(["premium"], sync.Calls);
+        Assert.Equal(["pro"], sync.Calls);
     }
 
     [Fact]
@@ -137,7 +139,7 @@ public sealed class PaymentWebhookReconciliationTests
         await SeedAsync();
         await SendAsync("evt_unknown", "customer.subscription.deleted", new { id = "sub_unknown" });
         await SendAsync("evt_cancel", "customer.subscription.deleted", new { id = "sub_A" });
-        Assert.Equal(["premium"], sync.Calls);
+        Assert.Equal(["pro"], sync.Calls);
         sync.ShouldFail = true;
         var result = await SendAsync("evt_cancel_b", "customer.subscription.deleted", new { id = "sub_B" });
         Assert.Equal("PendingPlanSync", result.Status);
@@ -215,7 +217,7 @@ public sealed class PaymentWebhookReconciliationTests
         Assert.True(sub.CancelAtPeriodEnd);
         Assert.Equal(next, sub.CurrentPeriodEndUtc);
         Assert.Equal(SubscriptionStatus.Active, sub.Status);
-        Assert.Equal(["premium"], sync.Calls);
+        Assert.Equal(["pro"], sync.Calls);
     }
 
     [Theory]
@@ -328,7 +330,7 @@ public sealed class PaymentWebhookReconciliationTests
         await using var db = new BillingDbContext(options);
         Assert.Equal(1, await db.Invoices.CountAsync());
         Assert.Equal("Processed", (await db.WebhookEvents.SingleAsync()).Status);
-        Assert.Equal(["premium", "premium"], sync.Calls);
+        Assert.Equal(["pro", "pro"], sync.Calls);
         Assert.NotNull((await db.OutboxMessages.SingleAsync()).ProcessedAtUtc);
         Assert.False(await new EfBillingRepository(db).IsPlanSyncPendingAsync(userId, default));
     }

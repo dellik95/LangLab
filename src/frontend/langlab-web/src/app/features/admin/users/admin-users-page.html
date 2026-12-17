@@ -85,10 +85,10 @@
             <div class="w-32">
               <ll-select
                 size="sm"
-                [options]="planOptions"
+                [options]="planOptions()"
                 [value]="user.planCode ?? 'free'"
                 (valueChange)="onPlanValueChange(user, $event)"
-                [disabled]="saving()"
+                [disabled]="saving() || !planOptions().length"
                 [ariaLabel]="('admin.planColumn' | t) + ': ' + user.displayName"
               />
             </div>

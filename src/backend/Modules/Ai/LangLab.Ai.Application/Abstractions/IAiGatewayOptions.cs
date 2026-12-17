@@ -1,9 +1,9 @@
 using LangLab.Ai.Domain.Entities;
-using LangLab.Ai.Domain.Enums;
+using LangLab.BuildingBlocks.Application.Abstractions;
 
 namespace LangLab.Ai.Application.Abstractions;
 
-public interface IAiGatewayOptions
+public interface IAiGatewayOptions : IPlanTokenLimits
 {
     string Provider { get; }
     string Region { get; }

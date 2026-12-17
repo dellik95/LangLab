@@ -148,7 +148,7 @@ public sealed class AiAgentAdministrationTests
             new PromptTemplateRenderer(),
             new AiGatewayOptions { Region = "swedencentral", EnforceEuResidency = true },
             clock,
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         var runOutcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
             new AgentRunRequest(

@@ -112,7 +112,7 @@ public sealed class SubscriptionBillingTests
         });
         await webhook.HandleAsync(StripeFixture.Provider, completed, StripeFixture.Sign(completed));
         Assert.Equal(SubscriptionStatus.Active, subscription.Status);
-        Assert.Equal("premium", planSync.Plans[userId]);
+        Assert.Equal("pro", planSync.Plans[userId]);
 
         var invoices = await getMyInvoicesQuery.HandleAsync(userId);
         var invoice = Assert.Single(invoices);
@@ -177,7 +177,7 @@ public sealed class SubscriptionBillingTests
         var planSync = new FakePlanSync();
         var repo = new EfBillingRepository(db);
         var clock = new FixedClock(DateTimeOffset.UtcNow);
-        var getBillingStatusQuery = new GetBillingStatusQueryHandler(new DisabledPaymentGateway());
+        var getBillingStatusQuery = new GetBillingStatusQueryHandler(new DisabledPaymentGateway(), new TeamSalesContact("test@example.com"));
         var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DisabledPaymentGateway(), clock);
         var userId = Guid.CreateVersion7();
 

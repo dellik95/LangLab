@@ -12,13 +12,14 @@ import { PricingPage } from './pricing-page';
 vi.mock('@stripe/stripe-js/pure', () => ({ loadStripe: vi.fn() }));
 
 const plans = [
-  { code: 'free', currency: 'EUR', monthlyPriceCents: 0, annualPriceCents: 0 },
-  { code: 'premium', name: 'Premium', currency: 'EUR', monthlyPriceCents: 1345, annualPriceCents: 11040 },
-  { code: 'team', name: 'Team', currency: 'EUR', monthlyPriceCents: 2399, annualPriceCents: 21060 },
+  { code: 'free', name: 'Free', currency: 'EUR', monthlyPriceCents: 0, annualPriceCents: 0, entitlements: {} },
+  { code: 'pro', name: 'Pro', currency: 'EUR', monthlyPriceCents: 1345, annualPriceCents: 11040, monthlyTokensPerAgent: 12345, entitlements: {} },
+  { code: 'ultra', name: 'Ultra', currency: 'EUR', monthlyPriceCents: 2399, annualPriceCents: 21060, monthlyTokensPerAgent: 34567, entitlements: {} },
+  { code: 'team', name: 'Team', requiresQuote: true, monthlyTokensPerAgent: 56789, entitlements: { 'team.manage': true } },
 ];
 
 describe('PricingPage (#50)', () => {
-  it('renders Free, Premium, Team plans and toggles monthly/annual pricing with aria-pressed', async () => {
+  it('renders Free, Pro, Ultra and Team plans and toggles monthly/annual pricing with aria-pressed', async () => {
     TestBed.configureTestingModule({
       imports: [PricingPage],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -51,7 +52,7 @@ describe('PricingPage (#50)', () => {
     expect(textAfter).toMatch(/17[,.]55/);
   });
 
-  it('marks ONLY Premium as current plan and Free as included when user has Premium', () => {
+  it('marks only Pro as current and Free as included', async () => {
     TestBed.configureTestingModule({
       imports: [PricingPage],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -69,27 +70,46 @@ describe('PricingPage (#50)', () => {
         uiLocale: 'uk',
         activeTargetLanguage: 'es',
         onboardingCompleted: true,
-        planCode: PLAN_CODES.premium,
+        planCode: PLAN_CODES.pro,
       },
     });
 
     const fixture = TestBed.createComponent(PricingPage);
     fixture.detectChanges();
 
-    const cards = Array.from(
-      (fixture.nativeElement as HTMLElement).querySelectorAll('article'),
-    ) as HTMLElement[];
-    expect(cards.length).toBe(3);
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/billing/status').flush({ paymentsEnabled: true, teamContactEmail: 'test@example.com' });
+    http.expectOne('/api/billing/plans').flush(plans);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('article');
+    expect(cards.length).toBe(4);
+    expect(cards[2].textContent).toMatch(/34[\s,]?567/);
+    expect(cards[3].querySelector('button')).toBeNull();
+    expect(cards[3].querySelector('a')?.href).toBe('mailto:test@example.com');
+    expect(cards[3].textContent).not.toContain('€');
 
     // Card 0 = Free (must NOT say Поточний тариф!)
     expect(cards[0].textContent ?? '').not.toContain('Поточний тариф');
     expect(cards[0].textContent ?? '').toContain('Входить у ваш тариф');
 
-    // Card 1 = Premium (MUST say Поточний тариф!)
+    // Card 1 = Pro (MUST say Поточний тариф!)
     expect(cards[1].textContent ?? '').toContain('Поточний тариф');
 
-    // Card 2 = Team (must NOT say Поточний тариф!)
+    // Card 2 = Ultra (must NOT say Поточний тариф!)
     expect(cards[2].textContent ?? '').not.toContain('Поточний тариф');
+  });
+
+  it('uses the selected Ultra offer and never sends the quote-only plan to checkout', async () => {
+    const { fixture, httpMock } = await prepareCheckout(true);
+    await fixture.componentInstance['onRequestPaidPlan']('team');
+    httpMock.expectNone('/api/billing/checkout');
+    fixture.nativeElement.querySelectorAll('article')[2].querySelector('button').click();
+    const checkout = httpMock.expectOne('/api/billing/checkout');
+    expect(checkout.request.body.planCode).toBe('ultra');
+    checkout.flush({}, { status: 400, statusText: 'Bad Request' });
+    await fixture.whenStable();
+    httpMock.verify();
   });
 
   async function prepareCheckout(embeddedCheckoutEnabled = false) {
@@ -234,7 +254,7 @@ describe('PricingPage (#50)', () => {
     const checkoutReq = httpMock.expectOne({ method: 'POST', url: '/api/billing/checkout' });
     expect(checkoutReq.request.headers.get('Idempotency-Key')).toBe(firstKey);
     expect(checkoutReq.request.body).toEqual({
-      planCode: 'premium',
+      planCode: 'pro',
       billingCycle: 'monthly',
       withdrawalWaiverAccepted: true,
     });

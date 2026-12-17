@@ -6,14 +6,7 @@ namespace LangLab.Ai.Application.Abstractions;
 public interface IAiBudget
 {
     Task<UsageReservation?> ReadReservationAsync(Guid id, CancellationToken ct);
-    Task<AiQuota> GetOrCreateQuotaAsync(
-        Guid userId,
-        string agentKey,
-        string periodKey,
-        int defaultTokenLimit,
-        decimal defaultSpendCapUsd,
-        DateTimeOffset nowUtc,
-        CancellationToken cancellationToken = default);
+    Task<AiQuota?> ReadQuotaAsync(Guid userId, string agentKey, string periodKey, CancellationToken ct);
 
     Task<BudgetReservationResult> TryReserveBudgetAsync(
         Guid userId,
@@ -23,7 +16,7 @@ public interface IAiBudget
         string periodKey,
         int estimatedTokens,
         decimal estimatedCostUsd,
-        int defaultTokenLimit,
+        int monthlyTokenLimit,
         decimal defaultSpendCapUsd,
         string traceId,
         DateTimeOffset nowUtc,
