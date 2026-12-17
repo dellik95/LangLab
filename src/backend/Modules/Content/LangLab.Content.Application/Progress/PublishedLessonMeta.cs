@@ -16,4 +16,5 @@ public sealed record PublishedLessonMeta(
     string CourseLevelCode,
     string? CourseCoverUrl,
     string TargetLanguage,
-    string? ContentJson);
+    string? ContentJson,
+    int LessonVersion = 0);

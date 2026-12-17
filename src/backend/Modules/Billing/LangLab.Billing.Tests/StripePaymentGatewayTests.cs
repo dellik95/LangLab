@@ -267,7 +267,7 @@ public sealed class StripePaymentGatewayTests
         Assert.Equal("DE", linkedCustomer!.CountryCode);
         Assert.Equal("DE123456789", linkedCustomer.VatNumber);
         Assert.Equal("Maria Garcia", linkedCustomer.BillingName);
-        Assert.Equal("premium", planSync.LastPlanCode);
+        Assert.Equal("pro", planSync.LastPlanCode);
 
         // 2. invoice.payment_failed matches sub_real_999 -> marks PastDue
         var failPayload = """

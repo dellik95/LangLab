@@ -90,7 +90,6 @@ public static class ProgressEndpoints
             Guid id,
             RecordLessonPositionRequest request,
             ICurrentUser currentUser,
-            IUserLearningContextReader contextReader,
             RecordPositionCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -100,9 +99,7 @@ public static class ProgressEndpoints
                 return Results.Unauthorized();
             }
 
-            var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
-            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var outcome = await handler.HandleAsync(userId, id, request, prefs, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -116,7 +113,6 @@ public static class ProgressEndpoints
             Guid id,
             CompleteLessonRequest? request,
             ICurrentUser currentUser,
-            IUserLearningContextReader contextReader,
             CompleteLessonCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -126,9 +122,7 @@ public static class ProgressEndpoints
                 return Results.Unauthorized();
             }
 
-            var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
-            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var outcome = await handler.HandleAsync(userId, id, request ?? new CompleteLessonRequest(), prefs, ct);
+            var outcome = await handler.HandleAsync(userId, id, request ?? new CompleteLessonRequest(), ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

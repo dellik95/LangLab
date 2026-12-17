@@ -20,6 +20,8 @@ internal sealed partial class KnowledgeRevisionWriter(
         var hashes = parts.Select(part => KnowledgeChunker.Fingerprint(document.TargetLanguage, document.Title, part)).ToArray();
         if (existing.Count == hashes.Length && existing.All(c => c.CourseId == document.CourseId &&
             c.RevisionId == document.RevisionId && c.Visibility == document.Visibility &&
+            c.TargetLanguage == document.TargetLanguage && c.Title == document.Title &&
+            c.TextHash == KnowledgeChunker.Fingerprint(c.TargetLanguage, c.Title, c.ContentText) &&
             c.InstructionLocale == document.InstructionLocale && c.LevelCode == document.LevelCode) &&
             existing.Select(c => c.TextHash).Order().SequenceEqual(hashes.Order()))
         {

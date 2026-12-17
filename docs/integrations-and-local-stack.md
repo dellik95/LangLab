@@ -93,6 +93,8 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
 
 ### 2.3. Підключення секретів і Webhooks
 
+Ціну Team узгоджують окремо. Вкажіть адресу для звернень у `Billing__TeamContactEmail` (типово `teams@langlab.eu`). Checkout приймає Pro та Ultra. Щомісячні квоти окремого агента задають `Ai__DefaultMonthlyTokenLimit` для Pro, `Ai__UltraMonthlyTokenLimit` для Ultra та `Ai__TeamMonthlyTokenLimit` для власника Team. Учасники зберігають власні квоти. Див. [правила тарифів](architecture/README.md#plan-policy).
+
 #### Локально (Docker Compose + Pulumi Docker + Stripe CLI)
 1. Авторизуйся у Stripe CLI: `stripe login`
 2. Запиши ключі в локальні секрети (автоматично зчитує `whsec_...` зі Stripe CLI):
@@ -103,10 +105,10 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
      -UseStripeCli
    docker compose -f infrastructure/local/docker-compose.yml --profile full up -d --build app
    ```
-3. Запусти локальний форвардинг webhook-ів:
+3. Запусти локальне пересилання подій. У PowerShell візьми весь список `--events` в одинарні лапки, щоб CLI отримав один аргумент.
    ```powershell
    stripe listen `
-     --events checkout.session.completed,checkout.session.async_payment_succeeded,invoice.paid,invoice.payment_failed,customer.subscription.updated,customer.subscription.deleted,charge.refunded `
+     --events 'checkout.session.completed,checkout.session.async_payment_succeeded,invoice.paid,invoice.payment_failed,customer.subscription.updated,customer.subscription.deleted,charge.refunded' `
      --forward-to http://localhost:5080/api/billing/webhooks/stripe
    ```
 4. Перевірка:

@@ -69,6 +69,16 @@ public sealed partial class MigrationsIntegrationTests
         var candidates = await new PublishedLessonCatalogReader(db).GetPublishedLessonsAsync("es");
         Assert.Equal(lessons.Take(published).Select(l => l.Id), candidates.Select(c => c.LessonId));
         Assert.Empty(db.ChangeTracker.Entries());
+
+        var draft = await db.Lessons.SingleAsync(l => l.Id == lessons[published].Id);
+        db.LessonRevisions.Add(LessonRevision.Create(draft.Id, "es", 1, draft.Title, "", "Theory", "",
+            null, null, false, null, DateTimeOffset.UtcNow));
+        await db.SaveChangesAsync();
+        await admin.RemoveLessonAsync(draft);
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+        Assert.Equal(PublicationStatus.Archived, (await db.Lessons.SingleAsync(l => l.Id == draft.Id)).Status);
+        Assert.True(await db.LessonRevisions.AnyAsync(r => r.LessonId == draft.Id));
     }
 
     [Fact]

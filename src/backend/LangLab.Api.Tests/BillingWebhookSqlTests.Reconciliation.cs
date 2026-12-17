@@ -81,7 +81,7 @@ public sealed partial class BillingWebhookSqlTests
         Assert.Equal(2, await db.WebhookEvents.CountAsync(e => e.Status == BillingWebhookEvent.Processed));
         Assert.Equal(invoice, (await db.Invoices.SingleAsync()).ExternalPaymentId);
         Assert.Equal(1, (await db.PlanStates.SingleAsync()).Revision);
-        Assert.Equal(["premium"], sync.Plans);
+        Assert.Equal(["pro"], sync.Plans);
     }
 
     [Theory]
@@ -229,7 +229,7 @@ public sealed partial class BillingWebhookSqlTests
         Assert.Null(processed.NextReconciliationAtUtc);
         Assert.False(processed.RequiresReview);
         Assert.Single(await db.Invoices.ToListAsync());
-        Assert.Equal(["premium"], sync.Plans);
+        Assert.Equal(["pro"], sync.Plans);
         Assert.Equal(1, (await db.PlanStates.SingleAsync()).Revision);
     }
 

@@ -16,7 +16,7 @@ flowchart LR
     Dash["Кабінет студента (/app)\nАктивний курс · План дня · Streak · XP"]
     Learn["Уроки-підручники (/app/lessons/:id)\nБлоки · Аудіо TTS · Tap-to-Translate"]
     Practice["Практика & Словник\n13 режимів вправ · Помилки · FSRS-5"]
-    AI["AI-студія (Pro/Team)\nТьютор · Перекладач · Діалоги · Письмо · Вимова"]
+    AI["AI-студія (Pro/Ultra/Team)\nТьютор · Перекладач · Діалоги · Письмо · Вимова"]
     Social["Мотивація & Спільнота\nДосягнення · Ліги · Команди"]
 
     Guest --> Auth --> Onb --> Dash
@@ -35,7 +35,7 @@ flowchart LR
 | **Мовне демо** | `/learn/:languageSlug` | Демо-урок без реєстрації + гостьовий контекстний перекладач із rate limiting |
 | **Публічний каталог** | `/courses`, `/courses/:slug` | Огляд опублікованих курсів із фільтрами за рівнем і **програмою** (`Course.Program`) |
 | **Автентифікація** | `/auth/login`, `/auth/register` | Повноекранний Day/Night спліт-екран, Email+пароль, Google OIDC, MFA (TOTP) |
-| **Тарифи та білінг** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Premium (Pro)`, `Team` (місячна/річна оплата), ПДВ ЄС, PDF-рахунки, Stripe Checkout |
+| **Тарифи та білінг** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Pro` та `Ultra` (місячна/річна оплата), `Team` (ціна за домовленістю), ПДВ ЄС, PDF-рахунки, Stripe Checkout |
 
 ### Публічний лендинг (Світла і Темна теми)
 ![Лендинг LangLab — світла тема](screenshots/landing-light.png)
@@ -56,7 +56,7 @@ flowchart LR
 ### 3.2. Каталог курсів із Програмами та автоматичним Offline (`/app/courses`)
 - **Кілька програм на одному рівні (`Course.Program`):** наприклад *«Повна базова програма»* (A1), *«Життя та подорожі»* (A2), *«Кар’єра та вільне спілкування»* (B1) — без зайвого акценту на CEFR.
 - **Навігація:** клік по картці → `courses/{slug}`; клік по CTA → одразу активний урок (*«Продовжити»*) для розпочатого курсу.
-- **Автоматичний Offline (PWA):** для Pro/Team підписників курси кешуються й оновлюються в `IndexedDB` автоматично у фоні (відображається лише охайна позначка `Offline`).
+- **Автоматичний Offline (PWA):** для Pro/Ultra/Team підписників курси кешуються й оновлюються в `IndexedDB` автоматично у фоні (відображається лише охайна позначка `Offline`).
 
 ![Каталог курсів LangLab](screenshots/catalog-light.png)
 ![Сторінка курсу з модулями та Offline статусом](screenshots/course-detail-light.png)

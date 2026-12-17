@@ -60,7 +60,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
               <ll-icon name="layers" [size]="17" class="text-[var(--color-primary)]" />
               {{ 'admin.billingPlansTitle' | t }}
             </h2>
-            <div class="grid gap-3 md:grid-cols-3">
+            <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
               @for (plan of data.plans; track plan.id) {
                 <div class="rounded-xl border border-[var(--color-border)] p-4 space-y-2">
                   <div class="flex items-center justify-between">
@@ -68,8 +68,12 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
                     <ll-badge tone="primary">{{ plan.code }}</ll-badge>
                   </div>
                   <div class="text-xl font-extrabold text-[var(--color-text-primary)]">
+                    @if (plan.requiresQuote) {
+                      {{ 'pricing.byAgreement' | t }}
+                    } @else {
                     {{ amount(plan.monthlyPriceCents, plan.currency) }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">{{ 'pricing.monthly' | t }}</span>
                     · {{ amount(plan.annualPriceCents, plan.currency) }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">{{ 'pricing.annual' | t }}</span>
+                    }
                   </div>
                   <div class="flex flex-wrap gap-1 pt-1">
                     @for (f of plan.features; track f) {

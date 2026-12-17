@@ -7,10 +7,13 @@ public static class CheckoutHeaders
     public const string IdempotencyKey = "Idempotency-Key";
 }
 
+public sealed record TeamSalesContact(string Email);
+
 public sealed record BillingStatusDto(
     string Provider,
     bool PaymentsEnabled,
-    bool EmbeddedCheckoutEnabled);
+    bool EmbeddedCheckoutEnabled,
+    string TeamContactEmail);
 
 public sealed record VatBreakdownDto(
     string CountryCode,

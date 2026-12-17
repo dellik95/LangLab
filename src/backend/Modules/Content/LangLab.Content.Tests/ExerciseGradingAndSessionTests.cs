@@ -128,7 +128,7 @@ public sealed class ExerciseGradingAndSessionTests
 
         var exRepo = new InMemoryExerciseRepo(exercises);
         var progressRepo = new StubProgressRepo();
-        var progressHandler = new RecordPracticeCompletionCommandHandler(new StudentRewards(progressRepo));
+        var progressHandler = new RecordPracticeCompletionCommandHandler(new StudentRewards(progressRepo), progressRepo);
         var startPracticeSessionCommand = new StartPracticeSessionCommandHandler(exRepo);
         var getPracticeSessionQuery = new RefreshPracticeSessionCommandHandler(exRepo);
         var submitPracticeAnswerCommand = new SubmitPracticeAnswerCommandHandler(exRepo, _grader);

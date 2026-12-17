@@ -32,7 +32,7 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
              course.LevelCode,
              course.CoverUrl,
              course.TargetLanguage.Value,
-             lesson.ContentJson))
+             lesson.ContentJson, lesson.Version))
         .SingleOrDefaultAsync(cancellationToken);
 
     public async Task<IReadOnlyList<PublishedLessonMeta>> GetPublishedLessonsByLanguageAsync(
@@ -59,7 +59,7 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
                    course.LevelCode,
                    course.CoverUrl,
                    course.TargetLanguage.Value,
-                   lesson.ContentJson))
+                   lesson.ContentJson, lesson.Version))
         .ToListAsync(cancellationToken);
 
     public Task<LessonProgress?> FindLessonProgressAsync(

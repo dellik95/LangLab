@@ -1,29 +1,49 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Application.Progress;
+using LangLab.Content.Domain.Constants;
+using LangLab.Content.Domain.Enums;
 
 namespace LangLab.Content.Application.Vocabulary.Reviews;
 
-public sealed class CompleteSrsSessionCommandHandler(RecordSrsSessionCompletionCommandHandler progressHandler)
+public sealed class CompleteSrsSessionCommandHandler(StudentRewards rewards, IStudentProgressRepository repository)
 {
-    public async Task<CompleteSrsSessionResponse> HandleAsync(
+    public async Task<Outcome<CompleteSrsSessionResponse>> HandleAsync(
         Guid userId,
         CompleteSrsSessionRequest request,
         StudentLearningPreferences preferences,
         CancellationToken cancellationToken = default)
     {
-        var (xpAwarded, dailyGoalBonus, totalXp, currentStreak) =
-            await progressHandler.HandleAsync(
-                userId,
-                request.SessionKey,
-                preferences.ActiveTargetLanguage,
-                request.DurationSeconds,
-                preferences,
-                cancellationToken);
+        var key = request.SessionKey?.Trim();
+        var activityId = $"srs:{userId:N}:{key}";
+        if (string.IsNullOrEmpty(key) || activityId.Length > ContentLimits.EventIdMaxLength)
+            return (DomainFailure)ValidationFailure.ForField("sessionKey", "A valid session key is required.");
+        if (request.ReviewedCount <= 0)
+            return (DomainFailure)ValidationFailure.ForField("reviewedCount", "Review at least one card.");
 
-        return new CompleteSrsSessionResponse(
-            Math.Max(0, request.ReviewedCount),
-            xpAwarded,
-            dailyGoalBonus,
-            totalXp,
-            currentStreak);
+        var language = preferences.ActiveTargetLanguage;
+        var hash = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
+            new { language, request.ReviewedCount, request.DurationSeconds })));
+        for (var attempt = 0; attempt < ContentLimits.ProgressWriteAttempts; attempt++)
+        {
+            var result = await rewards.StageRewardedActivityAsync(
+                userId, null, language, XpEventType.SrsSessionCompleted, XpRulesV1.SrsSessionCompletedXp,
+                $"srs-session:{key}", activityId, request.DurationSeconds, preferences, cancellationToken, hash);
+
+            if (result.XpAwarded == 0)
+            {
+                var previous = await repository.FindActivityAsync(userId, activityId, cancellationToken);
+                if (previous?.PayloadHash is { } existing && existing != hash)
+                    return (DomainFailure)new ConflictFailure(ContentErrorCodes.ReviewRequestConflict,
+                        "Session key already used with different inputs.");
+            }
+            else if (!await repository.TrySaveProgressAsync(cancellationToken)) continue;
+
+            return new CompleteSrsSessionResponse(request.ReviewedCount, result.XpAwarded, result.DailyGoalBonusXp,
+                result.TotalXp, result.CurrentStreak);
+        }
+
+        return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressConcurrent, "Retry with the same session key.");
     }
 }

@@ -105,15 +105,17 @@ public sealed partial class BillingWebhookSqlTests
             calls++;
             await using var db = database.Open();
             var intent = await db.CheckoutIntents.AsNoTracking().SingleAsync(x => x.UserId == user, ct);
-            object Session(Guid owner, string currency = "eur") => new
+            object Session(Guid owner, string currency = "eur", int amount = 999) => new
             {
                 id = $"cs_{key}", client_reference_id = owner.ToString(),
-                metadata = new { checkoutIntentId = intent.Id.ToString("N"), userId = owner.ToString(), planCode = "premium" },
-                payment_status = "paid", amount_total = 999, currency,
+                metadata = new { checkoutIntentId = intent.Id.ToString("N"), userId = owner.ToString(), planCode = "pro" },
+                payment_status = "paid", amount_total = amount, currency,
                 subscription = $"sub_{key}", invoice = $"in_{key}", customer = $"cus_{key}"
             };
             var mismatch = await SendAsync($"evt_invalid_{key}", "checkout.session.completed", Session(Guid.NewGuid()));
             Assert.Equal(BillingWebhookEvent.PendingReconciliation, Assert.IsType<WebhookHandleResultDto>(mismatch.Value).Status);
+            var underpaid = await SendAsync($"evt_underpaid_{key}", "checkout.session.completed", Session(user, amount: 1));
+            Assert.Equal(BillingWebhookEvent.PendingReconciliation, Assert.IsType<WebhookHandleResultDto>(underpaid.Value).Status);
             var invalid = await SendAsync($"evt_invalid_payment_{key}", "checkout.session.completed", Session(user, "usd"));
             Assert.Equal(BillingWebhookEvent.PendingReconciliation, Assert.IsType<WebhookHandleResultDto>(invalid.Value).Status);
             Assert.False(await db.WithdrawalConsents.AnyAsync(x => x.UserId == user, ct));
@@ -129,7 +131,7 @@ public sealed partial class BillingWebhookSqlTests
         Assert.Equal(SubscriptionStatus.Active, (await verify.Subscriptions.SingleAsync(x => x.UserId == user)).Status);
         Assert.Equal(1, await verify.Invoices.CountAsync(x => x.UserId == user));
         Assert.Equal(1, await verify.WithdrawalConsents.CountAsync(x => x.UserId == user));
-        Assert.Equal(["premium"], sync.Plans);
+        Assert.Equal(["pro"], sync.Plans);
     }
 
     [Fact]

@@ -3,7 +3,6 @@ using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Application.AdminCourses;
 using LangLab.Content.Application.Catalog;
-using LangLab.Content.Application.Progress;
 using LangLab.Content.Domain.Constants;
 using LangLab.Identity.Contracts;
 
@@ -118,7 +117,6 @@ public static class CatalogEndpoints
             Guid id,
             SaveLessonProgressRequest request,
             ICurrentUser currentUser,
-            IUserLearningContextReader contextReader,
             SaveProgressCommandHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
@@ -128,9 +126,7 @@ public static class CatalogEndpoints
                 return Results.Unauthorized();
             }
 
-            var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
-            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
-            var outcome = await handler.HandleAsync(userId, id, request, prefs, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct);
 
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })

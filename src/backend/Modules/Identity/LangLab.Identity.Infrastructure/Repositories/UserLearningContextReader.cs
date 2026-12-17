@@ -45,8 +45,10 @@ public sealed class UserLearningContextReader(IdentityDbContext dbContext) : IUs
             })
             .ToListAsync(cancellationToken);
 
-        var matched = languageProfiles.FirstOrDefault(lp =>
-            string.Equals(lp.TargetLanguage, activeLanguage, StringComparison.OrdinalIgnoreCase));
+        var matches = languageProfiles.Where(lp =>
+            string.Equals(lp.TargetLanguage.Trim(), activeLanguage, StringComparison.OrdinalIgnoreCase)).Take(2).ToArray();
+        // Ambiguous legacy rows need reconciliation. Do not mix goals from an arbitrary record.
+        var matched = matches.Length == 1 ? matches[0] : null;
 
         var goalMinutes = matched is not null && matched.DailyMinutes > 0
             ? matched.DailyMinutes

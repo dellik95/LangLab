@@ -12,7 +12,7 @@ public sealed class Invoice : Entity<Guid>
     public Guid? RelatedInvoiceId { get; private set; }
     public Guid UserId { get; private set; }
     public Guid? SubscriptionId { get; private set; }
-    public string PlanCode { get; private set; } = "premium";
+    public string PlanCode { get; private set; } = string.Empty;
     public string Currency { get; private set; } = BillingCurrency;
     public int SubtotalCents { get; private set; }
     public decimal VatRatePercent { get; private set; }

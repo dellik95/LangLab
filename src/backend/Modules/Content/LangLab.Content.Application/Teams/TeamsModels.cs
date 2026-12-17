@@ -48,7 +48,8 @@ public sealed record TeamProgressDto(
     IReadOnlyList<TeamMemberDto> Members,
     IReadOnlyList<TeamAssignmentDto> Assignments,
     int TotalPeriodXp,
-    int TotalCompletedLessons);
+    int TotalCompletedLessons,
+    bool IsReadOnly);
 public sealed record MemberActivitySlice(
     Guid UserId,
     int PeriodXp,

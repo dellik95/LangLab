@@ -100,7 +100,7 @@ public sealed class RegisterUserHandler(
             rawToken,
             expiresAtUtc));
 
-        var dedupeKey = $"activation:{user.Id}:{verificationToken.Id}";
+        var dedupeKey = $"{OutboxMessageTypes.ActivationPrefix(user.Id)}{verificationToken.Id}";
 
         // Atomic write: user + role + consents + security token + outbox message in one SaveChangesAsync
         // If a concurrent request inserted the same normalized email first, returns false and we stay neutral (202).

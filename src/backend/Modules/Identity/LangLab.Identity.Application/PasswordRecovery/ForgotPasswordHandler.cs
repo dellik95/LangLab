@@ -54,7 +54,7 @@ public sealed class ForgotPasswordHandler(
                 token,
                 OutboxMessageTypes.PasswordResetEmail,
                 payload,
-                $"password-reset:{user.Id}:{token.Id}",
+                $"{OutboxMessageTypes.PasswordResetPrefix(user.Id)}{token.Id}",
                 nowUtc,
                 cancellationToken);
         }

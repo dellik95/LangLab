@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Domain.Teams;
@@ -8,7 +9,8 @@ namespace LangLab.Content.Application.Teams;
 
 public sealed class CreateInviteCommandHandler(
     ITeamRepository repository,
-    IClock clock)
+    IClock clock,
+    TeamWriteAccess access)
 {
     public async Task<Outcome<TeamInviteCreatedDto>> HandleAsync(
         Guid teamId,
@@ -16,10 +18,7 @@ public sealed class CreateInviteCommandHandler(
         CreateTeamInviteRequest request,
         CancellationToken ct = default)
     {
-        if (string.IsNullOrWhiteSpace(request.Email) || !request.Email.Contains('@'))
-        {
-            return (DomainFailure)ValidationFailure.ForField("email", "Please provide a valid email address.");
-        }
+        if (Email.Create(request.Email).Value is DomainFailure invalid) return invalid;
 
         var membership = await repository.FindActiveMembershipAsync(teamId, actingUserId, ct);
         if (membership is null || membership.Role is not (TeamRoles.Owner or TeamRoles.Manager))
@@ -32,6 +31,9 @@ public sealed class CreateInviteCommandHandler(
         {
             return (DomainFailure)new NotFoundFailure("Team", teamId.ToString());
         }
+
+        if (await access.IsReadOnlyAsync(team, ct))
+            return (DomainFailure)TeamWriteAccess.ReadOnly();
 
         var activeCount = await repository.CountActiveMembersAsync(teamId, ct);
         if (activeCount >= team.SeatLimit)

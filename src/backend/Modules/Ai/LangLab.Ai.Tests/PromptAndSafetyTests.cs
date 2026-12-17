@@ -75,7 +75,7 @@ public sealed class PromptAndSafetyTests
             new PromptTemplateRenderer(),
             new AiGatewayOptions { Region = "swedencentral", EnforceEuResidency = true },
             new FixedClock(DateTimeOffset.UtcNow),
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         var outcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
             new AgentRunRequest(
@@ -109,7 +109,7 @@ public sealed class PromptAndSafetyTests
             new PromptTemplateRenderer(),
             new AiGatewayOptions { Region = "swedencentral", EnforceEuResidency = true },
             new FixedClock(DateTimeOffset.UtcNow),
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         // 1. Safe educational containment when provider respects boundary
         var safeOutcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
@@ -159,7 +159,7 @@ public sealed class PromptAndSafetyTests
             new PromptTemplateRenderer(),
             new AiGatewayOptions { Region = "eastus", EnforceEuResidency = true },
             new FixedClock(DateTimeOffset.UtcNow),
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         var outcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
             new AgentRunRequest(

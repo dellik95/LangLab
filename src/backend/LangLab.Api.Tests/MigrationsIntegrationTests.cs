@@ -216,6 +216,28 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Concurrent_setting_updates_preserve_the_first_committed_value()
+    {
+        var options = new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options;
+        await using var first = new IdentityDbContext(options);
+        await first.Database.MigrateAsync();
+        var now = DateTimeOffset.UtcNow;
+        var setting = SystemSetting.Create("test.setting", "General", "initial", false, now);
+        first.SystemSettings.Add(setting);
+        await first.SaveChangesAsync();
+
+        await using var second = new IdentityDbContext(options);
+        var stale = await second.SystemSettings.SingleAsync(s => s.Key == setting.Key);
+        setting.UpdateValue("winner", Guid.NewGuid(), now);
+        stale.UpdateValue("loser", Guid.NewGuid(), now);
+        Assert.True(await new EfSystemOpsRepository(first).TrySaveChangesAsync(default));
+        Assert.False(await new EfSystemOpsRepository(second).TrySaveChangesAsync(default));
+        Assert.Equal("winner", (await second.SystemSettings.AsNoTracking().SingleAsync(s => s.Key == setting.Key)).TypedValue);
+    }
+
+    [Fact]
     public async Task Concurrent_reminder_edits_allow_one_writer_and_reject_a_stale_opt_in()
     {
         var options = new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
@@ -259,9 +281,10 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
                 sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options;
         await using var check = new IdentityDbContext(options);
         await check.Database.MigrateAsync();
-        var clock = new TestClock();
+        var clock = new TestClock { UtcNow = new DateTimeOffset(2026, 12, 14, 19, 0, 0, TimeSpan.Zero) };
         var sender = new TestEmailSender();
         var user = User.Register(Email.FromTrusted("test@example.org"), "hash", "Test", "uk", "es");
+        user.ConfirmEmail(clock.UtcNow);
         check.Users.Add(user);
         var preference = ReminderPreference.CreateDefault(user.Id, "UTC", clock.UtcNow);
         check.ReminderPreferences.Add(preference);
@@ -292,7 +315,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
 
     private sealed class TestClock : IClock
     {
-        public DateTimeOffset UtcNow { get; } = DateTimeOffset.UtcNow;
+        public DateTimeOffset UtcNow { get; init; } = DateTimeOffset.UtcNow;
     }
 
     private sealed class TestEmailSender : IEmailSender
@@ -404,10 +427,9 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         {
             await using var db = new ContentDbContext(options);
             var repo = new StudentProgressRepository(db);
-            var writer = new LessonProgressWriter(repo, new StudentRewards(repo));
+            var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LearningContext(dailyMinutes: 5));
             var outcome = await writer.SaveAsync(userId,
-                new LessonChange(id, 100, true, 180, "quiz", "{}", id.ToString()),
-                new StudentLearningPreferences("UTC", "es", 5), default);
+                new LessonChange(id, 100, true, 180, "quiz", "{}", id.ToString()), default);
             Assert.IsType<LessonWriteResult>(outcome.Value);
         }
 

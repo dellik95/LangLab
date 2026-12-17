@@ -56,7 +56,7 @@ sequenceDiagram
 | **Path Traversal Guard** | [`LocalMediaStorageService.cs`](../../src/backend/Modules/Content/LangLab.Content.Infrastructure/Cms/LocalMediaStorageService.cs) | Full-path resolution with mandatory trailing `Path.DirectorySeparatorChar` on `fullRoot` |
 | **SSML Injection Guard** | [`SpeechSynthesisService.cs`](../../src/backend/LangLab.Api/Speech/SpeechSynthesisService.cs) | `SecurityElement.Escape()` on speech text, `xmlLang`, and `voice` before Azure Speech SSML generation |
 | **Stripe Webhook Replay Guard** | [`PaymentGateways.cs`](../../src/backend/Modules/Billing/LangLab.Billing.Infrastructure/Gateways/PaymentGateways.cs) | Constant-time HMAC-SHA256 verification + 5-minute timestamp tolerance (`<= 300s`) + `BillingWebhookEvents` deduplication |
-| **Open Redirect Guard** | [`BillingHandler.cs`](../../src/backend/Modules/Billing/LangLab.Billing.Application/BillingHandler.cs) | Validates `SuccessUrl` / `CancelUrl` against `PublicApp:BaseUrl` origin before calling payment gateway |
+| **Open Redirect Guard** | [`CreateCheckoutSessionCommandHandler.cs`](../../src/backend/Modules/Billing/LangLab.Billing.Application/Checkout/CreateCheckoutSessionCommandHandler.cs) | Validates `SuccessUrl` / `CancelUrl` against `PublicApp:BaseUrl` origin before calling payment gateway |
 | **Sanitized Logging** | [`PrivacyLogSanitizer`](../../src/backend/LangLab.Api/Telemetry/LangLabTelemetry.cs) | Redacts JWTs, `Authorization`, `password`, `secret`, `token`, and `apikey` values across HTTP and exception logs |
 | **OpenAPI Exposure** | `Program.cs` | `MapOpenApi()` enabled only in `Development` / `Testing` or via explicit `OpenApi:Enabled=true` |
 
@@ -79,18 +79,21 @@ sequenceDiagram
 
 ## 4. Plan Entitlements Matrix (`IEntitlementChecker`)
 
-| Entitlement (`EntitlementKeys`) | `free` | `pro` (Premium) | `team` |
-|---|:---:|:---:|:---:|
-| Core courses, lessons, base practice, vocabulary | Yes | Yes | Yes |
-| Unlimited practice & Mistakes Review (`practice.unlimited`) | No | Yes | Yes |
-| Automatic PWA Offline Mode (`mobile.offline`) | No | Yes | Yes |
-| Generate a new AI translation (`ai.translator`) | No | Yes | Yes |
-| AI Tutor & Study Plan (`ai.tutor`) | No | Yes | Yes |
-| AI Exercise Generator (`ai.exercise_generator`) | No | Yes | Yes |
-| AI Roleplay (`ai.roleplay`) | No | Yes | Yes |
-| AI Writing Review (`ai.writing_review`) | No | Yes | Yes |
-| Speaking Coach (`ai.pronunciation`) | No | Yes | Yes |
-| Team & Seat Management (`teams.manage`) | No | No | Yes |
+| Entitlement (`EntitlementKeys`) | `free` | `pro` | `ultra` | `team` |
+|---|:---:|:---:|:---:|:---:|
+| Core courses, lessons, base practice, vocabulary | Yes | Yes | Yes | Yes |
+| Unlimited practice & Mistakes Review (`practice.unlimited`) | No | Yes | Yes | Yes |
+| Automatic PWA Offline Mode (`mobile.offline`) | No | Yes | Yes | Yes |
+| Generate a new AI translation (`ai.translator`) | No | Yes | Yes | Yes |
+| AI Tutor & Study Plan (`ai.tutor`) | No | Yes | Yes | Yes |
+| AI Exercise Generator (`ai.exercise_generator`) | No | Yes | Yes | Yes |
+| AI Roleplay (`ai.roleplay`) | No | Yes | Yes | Yes |
+| AI Writing Review (`ai.writing_review`) | No | Yes | Yes | Yes |
+| Speaking Coach (`ai.pronunciation`) | No | Yes | Yes | Yes |
+| Team & Seat Management (`team.manage`) | No | No | No | Yes |
+| Monthly tokens per paid AI agent | 0 | 100,000 | 300,000 | 500,000 for the owner |
+
+> Members retain their own quotas. After the owner loses team management access, the team is read-only until access is restored. Billing delivers versioned plan changes to Identity through its outbox.
 
 ---
 

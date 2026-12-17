@@ -5,6 +5,10 @@ namespace LangLab.Identity.Application.Profile;
 
 internal static class ProfileMapping
 {
+    internal static UserLanguageProfile[] MatchingProfiles(User user, string language) =>
+        user.LanguageProfiles.Where(lp => string.Equals(lp.TargetLanguage.Value.Trim(), language.Trim(),
+            StringComparison.OrdinalIgnoreCase)).Take(2).ToArray();
+
     internal static UserProfileDto MapDto(User user, UserProfile profile, UserLanguageProfile langProfile)
     {
         var goals = JsonSerializer.Deserialize<List<string>>(langProfile.GoalsJson) ?? [];

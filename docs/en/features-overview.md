@@ -16,7 +16,7 @@ flowchart LR
     Dash["Student Dashboard (/app)\nActive Course · Today's Plan · Streak · XP"]
     Learn["Handbook Lessons (/app/lessons/:id)\nStructured Blocks · TTS · Tap-to-Translate"]
     Practice["Practice & Vocabulary\n13 Modes · Mistakes · FSRS-5"]
-    AI["AI Studio (Pro/Team)\nTutor · Translator · Roleplay · Writing · Speaking"]
+    AI["AI Studio (Pro/Ultra/Team)\nTutor · Translator · Roleplay · Writing · Speaking"]
     Social["Motivation & Community\nAchievements · Leagues · Teams"]
 
     Guest --> Auth --> Onb --> Dash
@@ -35,7 +35,7 @@ flowchart LR
 | **Language Demo** | `/learn/:languageSlug` | Interactive demo lesson without sign-up + rate-limited guest contextual translator |
 | **Public Catalog** | `/courses`, `/courses/:slug` | Filterable catalog by level and **Program** (`Course.Program`), with open demo preview lessons |
 | **Authentication** | `/auth/login`, `/auth/register` | Full-bleed Day/Night split layout, Email+Password, Google OIDC, MFA (TOTP) |
-| **Pricing & Billing** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Premium (Pro)`, `Team` (monthly/annual), EU VAT calculation, PDF invoices, Stripe Checkout |
+| **Pricing & Billing** | `/pricing`, `/pricing/success`, `/pricing/cancel` | `Free`, `Pro` and `Ultra` (monthly/annual), `Team` (custom quote), EU VAT calculation, PDF invoices, Stripe Checkout |
 
 ### Public Landing (Light & Dark Themes)
 ![LangLab Landing — Light Theme](../screenshots/landing-light.png)
@@ -56,7 +56,7 @@ Resume current course, today's AI study plan tasks (`/app/ai/study-plan`), XP, l
 ### 3.2. Course Catalog with Programs & Automatic Offline (`/app/courses`)
 - **Multiple Programs per Level (`Course.Program`):** Coexisting tracks at the same level (e.g., *"Повна базова програма"*, *"Життя та подорожі"*, *"Кар’єра та вільне спілкування"*) without over-emphasizing CEFR labels.
 - **Navigation:** Card click opens `courses/{slug}`; CTA button jumps directly into the active/next lesson (*Continue*) once started.
-- **Automatic Offline Mode (PWA):** For Pro/Team subscribers, published courses cache and refresh automatically in `IndexedDB` in the background, showing only the clean `Offline` badge.
+- **Automatic Offline Mode (PWA):** For Pro/Ultra/Team subscribers, published courses cache and refresh automatically in `IndexedDB` in the background, showing only the clean `Offline` badge.
 
 ![LangLab Course Catalog](../screenshots/catalog-light.png)
 ![LangLab Course Detail with Modules & Offline Badge](../screenshots/course-detail-light.png)

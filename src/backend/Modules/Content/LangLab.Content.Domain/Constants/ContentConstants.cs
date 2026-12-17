@@ -6,6 +6,13 @@ public static class ContentSchema
     public const string MigrationsHistoryTable = "__EFMigrationsHistory";
 }
 
+public static class CourseAccess
+{
+    public static bool IsFreeLevel(string level) =>
+        string.Equals(level, "A1", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(level, "A2", StringComparison.OrdinalIgnoreCase);
+}
+
 public static class ContentLimits
 {
     public const int ProgressWriteAttempts = 4;

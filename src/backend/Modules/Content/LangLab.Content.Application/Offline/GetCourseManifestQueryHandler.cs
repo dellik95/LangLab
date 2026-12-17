@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LangLab.Content.Domain.Constants;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using static LangLab.Content.Application.Offline.OfflineSyncRules;
@@ -18,7 +19,7 @@ public sealed class GetCourseManifestQueryHandler(
         var source = await repository.LoadCourseForManifestAsync(courseId, ct);
         if (source is null || !source.IsPublished)
         {
-            return (DomainFailure)new NotFoundFailure("Course", courseId.ToString());
+            return (DomainFailure)new NotFoundFailure(ContentErrorCodes.CourseNotFound, "Course not found.");
         }
 
         if (!HasCourseLevelAccess(source.LevelCode, hasAllLevelsEntitlement))

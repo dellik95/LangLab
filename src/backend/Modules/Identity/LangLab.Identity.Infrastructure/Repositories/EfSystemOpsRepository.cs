@@ -1,3 +1,6 @@
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Identity.Application.Constants;
+using Microsoft.Data.SqlClient;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Application.SystemOps;
 using LangLab.Identity.Domain.Entities;
@@ -27,7 +30,7 @@ public sealed class EfSystemOpsRepository(IdentityDbContext db) : ISystemOpsRepo
         db.FeatureFlags.AddAsync(flag, ct).AsTask();
 
     public async Task<IReadOnlyList<SystemJobRun>> ListJobRunsAsync(int limit, CancellationToken ct) =>
-        await db.SystemJobRuns.OrderByDescending(j => j.StartedAtUtc).Take(limit).ToListAsync(ct);
+        await db.SystemJobRuns.OrderByDescending(j => j.StartedAtUtc).ThenBy(j => j.Id).Take(limit).ToListAsync(ct);
 
     public Task<SystemJobRun?> FindJobRunAsync(Guid id, CancellationToken ct) =>
         db.SystemJobRuns.FirstOrDefaultAsync(j => j.Id == id, ct);
@@ -41,19 +44,21 @@ public sealed class EfSystemOpsRepository(IdentityDbContext db) : ISystemOpsRepo
     public Task AddAuditEntryAsync(AuditEntry entry, CancellationToken ct) =>
         db.AuditEntries.AddAsync(entry, ct).AsTask();
 
-    public Task SaveChangesAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
 
     public Task<bool> CanRetryEmailAsync(Guid id, CancellationToken ct) =>
-        db.OutboxMessages.AsNoTracking().AnyAsync(m => m.Id == id && m.ProcessedAtUtc == null, ct);
+        db.OutboxMessages.AsNoTracking().AnyAsync(m => m.Id == id && m.ProcessedAtUtc == null &&
+            OutboxMessageTypes.EmailTypes.Contains(m.Type), ct);
 
-    public async Task<bool> TrySaveRetryAsync(CancellationToken ct)
+    public async Task<bool> TrySaveChangesAsync(CancellationToken ct)
     {
         try
         {
             await db.SaveChangesAsync(ct);
             return true;
         }
-        catch (DbUpdateConcurrencyException)
+        catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException ||
+            ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number) &&
+            ex.Entries.Any(e => e.Entity is SystemSetting))
         {
             db.ChangeTracker.Clear();
             return false;

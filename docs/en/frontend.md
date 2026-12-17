@@ -126,7 +126,7 @@ sequenceDiagram
 
 ## 5. PWA & Automatic Offline Mode (`OfflineStorageService`)
 
-Offline courses are embedded directly inside the main student cabinet for **Pro / Premium / Team** (`mobile.offline`) subscribers with zero manual cache buttons:
+Offline courses are embedded directly inside the main student cabinet for **Pro / Ultra / Team** (`mobile.offline`) subscribers with zero manual cache buttons:
 
 ```mermaid
 flowchart TB

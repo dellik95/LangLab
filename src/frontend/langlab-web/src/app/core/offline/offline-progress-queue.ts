@@ -35,13 +35,22 @@ export class OfflineProgressQueue {
        activeDurationSec: number, current: () => boolean) {
     const nowIso = payload.occurredAtUtc ?? new Date().toISOString();
     const eventId = payload.eventId ?? newActionId();
+    const duration = Math.max(0, Math.round(payload.activeDurationSec ?? activeDurationSec));
     return this.db.write<boolean>(current, (packages, actions, _cache, finish) => {
       const event = actions.get(eventId);
       const queued = actions.index('byUser').getAll(userId);
       const read = packages.index('byUser').getAll(userId);
       read.onsuccess = () => {
         if (event.result) {
-          if (event.result.userId !== userId || event.result.lessonId !== lessonId) {
+          const original: OfflineQueuedAction = event.result;
+          if (original.userId !== userId || original.lessonId !== lessonId ||
+              original.progressPercent !== payload.progressPercent || original.isCompleted !== payload.isCompleted ||
+              original.stateJson !== payload.stateJson || original.lastSectionId !== (payload.lastSectionId ?? null) ||
+              !!original.resetTrainer !== !!payload.resetTrainer ||
+              original.activeDurationSec !== duration ||
+              (payload.expectedGeneration !== undefined && original.expectedGeneration !== payload.expectedGeneration) ||
+              (payload.expectedLessonVersion !== undefined && original.expectedLessonVersion !== payload.expectedLessonVersion) ||
+              (payload.occurredAtUtc !== undefined && original.occurredAtUtc !== payload.occurredAtUtc)) {
             actions.transaction.abort();
             return;
           }
@@ -54,11 +63,15 @@ export class OfflineProgressQueue {
         const previous = pkg?.localProgress?.[lessonId];
         const expectedGeneration = payload.expectedGeneration ?? previous?.trainerGeneration
           ?? pkg?.manifest.trainerGenerations?.[lessonId] ?? INITIAL_TRAINER_GENERATION;
-        if (pkg) {
-          const isCompleted = payload.isCompleted || (!payload.resetTrainer && !!previous?.isCompleted);
+        const matchesVersion = payload.expectedLessonVersion === undefined ||
+          payload.expectedLessonVersion === lesson?.lessonVersion;
+        if (pkg && matchesVersion) {
+          const isCompleted = payload.isCompleted || payload.progressPercent >= 100 ||
+            (!payload.resetTrainer && !!previous?.isCompleted);
           const progress: LocalOfflineLessonProgress = {
+            eventId,
             trainerGeneration: payload.resetTrainer ? eventId : expectedGeneration,
-            progressPercent: payload.progressPercent,
+            progressPercent: isCompleted ? 100 : Math.max(payload.progressPercent, payload.resetTrainer ? 0 : previous?.progressPercent ?? 0),
             isCompleted,
             stateJson: payload.stateJson,
             lastSectionId: payload.lastSectionId ?? previous?.lastSectionId ?? null,
@@ -78,8 +91,9 @@ export class OfflineProgressQueue {
           progressPercent: payload.progressPercent,
           isCompleted: payload.isCompleted,
           resetTrainer: payload.resetTrainer,
-          activeDurationSec: Math.max(0, Math.round(payload.activeDurationSec ?? activeDurationSec)),
-          expectedRevisionNumber: lesson?.revisionNumber ?? 0,
+          activeDurationSec: duration,
+          expectedRevisionNumber: matchesVersion ? lesson?.revisionNumber ?? 0 : 0,
+          expectedLessonVersion: payload.expectedLessonVersion ?? lesson?.lessonVersion,
           occurredAtUtc: nowIso,
           stateJson: payload.stateJson,
           lastSectionId: payload.lastSectionId ?? null,
@@ -102,7 +116,20 @@ export class OfflineProgressQueue {
         const revokedLessons = new Set(results.filter(r => r.status === 'RevokedAccess').map(r => r.lessonId));
         const removed: string[] = [];
         for (const pkg of stored.result as StoredOfflinePackage[]) {
-          if (pkg.courseId !== deniedCourse && !pkg.manifest.lessons.some(l => revokedLessons.has(l.lessonId))) continue;
+          if (pkg.courseId !== deniedCourse && !pkg.manifest.lessons.some(l => revokedLessons.has(l.lessonId))) {
+            // A response for an older event must not discard an edit made during sync.
+            const localProgress = { ...pkg.localProgress };
+            let rejected = false;
+            for (const [lessonId, latest] of Object.entries(localProgress)) {
+              const status = latest.eventId && statuses.get(latest.eventId);
+              if (status && status !== 'Applied' && status !== 'Duplicate') {
+                delete localProgress[lessonId];
+                rejected = true;
+              }
+            }
+            if (rejected) packages.put({ ...pkg, localProgress, needsRefresh: true });
+            continue;
+          }
           for (const lesson of pkg.manifest.lessons) revokedLessons.add(lesson.lessonId);
           removed.push(pkg.courseId);
           packages.delete(pkg.storageKey);

@@ -34,6 +34,11 @@ public sealed class ProfileHandlerTests
 
         var handler = new UpdateProfileCommandHandler(new ProfileRepository(db), new SpanishOnlyRegistry(), new FixedClock(FixedNow));
 
+        var invalidZone = await handler.HandleAsync(user.Id,
+            new PatchUserProfileRequest(ExpectedVersion: 1, Timezone: "Invalid/Zone"));
+        Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(invalidZone.Value).Value);
+        Assert.Empty(user.LanguageProfiles);
+
         // Partial step 1 save
         var step1 = Assert.IsType<UserProfileDto>((await handler.HandleAsync(
             user.Id,
@@ -99,6 +104,17 @@ public sealed class ProfileHandlerTests
         var esReloaded = Assert.IsType<UserProfileDto>((await getProfileQuery.HandleAsync(user.Id, "es")).Value);
         Assert.Equal("B1", esReloaded.ActiveLanguageProfile.LevelCode);
         Assert.Equal(20, esReloaded.ActiveLanguageProfile.DailyMinutes);
+
+        // Simulate legacy duplicates which predate the uniqueness constraint.
+        db.UserLanguageProfiles.Add(UserLanguageProfile.Create(user.Id, LanguageCode.FromTrusted("es"), DefaultLocales.CefrScale));
+        await db.SaveChangesAsync();
+        var ambiguous = await getProfileQuery.HandleAsync(user.Id, " ES ");
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(ambiguous.Value).Value);
+        var rejected = await updateProfileCommand.HandleAsync(user.Id,
+            new PatchUserProfileRequest(ExpectedVersion: enUpdated.Version, ActiveTargetLanguage: "es", DailyMinutes: 10));
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(rejected.Value).Value);
+        Assert.Equal("en", user.Profile!.ActiveTargetLanguage);
+        Assert.False(db.ChangeTracker.HasChanges());
     }
 
     [Fact]

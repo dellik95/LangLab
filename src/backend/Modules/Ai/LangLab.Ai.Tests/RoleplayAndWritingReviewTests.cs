@@ -63,7 +63,7 @@ public sealed class RoleplayAndWritingReviewTests
             new PromptTemplateRenderer(),
             options,
             clock,
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         var sessions = new SessionActions(
             new StartRoleplaySessionCommandHandler(roleplayRepo, tutorRepo, clock),

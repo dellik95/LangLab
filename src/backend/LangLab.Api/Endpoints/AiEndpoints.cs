@@ -1,3 +1,4 @@
+using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
@@ -145,7 +146,7 @@ public static partial class AiEndpoints
 
         group.MapGet(QuotaRoute, async (
             string? agentKey,
-            GetOrCreateAiQuotaCommandHandler handler,
+            GetAiQuotaQueryHandler handler,
             HttpContext httpContext,
             CancellationToken ct) =>
         {

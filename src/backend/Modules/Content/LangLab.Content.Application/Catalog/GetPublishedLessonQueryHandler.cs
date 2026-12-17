@@ -26,6 +26,7 @@ public sealed class GetPublishedLessonQueryHandler(
         var publishedModules = course.Modules
             .Where(m => m.Status == PublicationStatus.Published)
             .OrderBy(m => m.Position)
+            .ThenBy(m => m.Id)
             .ToArray();
 
         var normalizedLocale = !string.IsNullOrWhiteSpace(locale)
@@ -63,6 +64,7 @@ public sealed class GetPublishedLessonQueryHandler(
             var visibleLessons = module.Lessons
                 .Where(l => l.Status == PublicationStatus.Published)
                 .OrderBy(l => l.Position)
+                .ThenBy(l => l.Id)
                 .ToArray();
 
             if (visibleLessons.Length == 0)
@@ -132,6 +134,7 @@ public sealed class GetPublishedLessonQueryHandler(
             nextId,
             syllabus,
             progressDto,
-            completedLessonIds);
+            completedLessonIds,
+            currentLesson.Version);
     }
 }

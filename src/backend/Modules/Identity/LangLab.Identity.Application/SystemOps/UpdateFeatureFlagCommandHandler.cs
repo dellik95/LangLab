@@ -18,6 +18,9 @@ public sealed class UpdateFeatureFlagCommandHandler(
         string traceId,
         CancellationToken ct = default)
     {
+        if (request.Description?.Length > FeatureFlag.DescriptionMaxLength)
+            return (DomainFailure)ValidationFailure.ForField("description", "Feature flag description is too long.");
+
         if (!IsSupportedFlag(key.Trim()))
             return (DomainFailure)ValidationFailure.ForField("key", "Unsupported feature flag.");
         var flag = await repository.FindFeatureFlagAsync(key.Trim(), ct);
@@ -41,7 +44,8 @@ public sealed class UpdateFeatureFlagCommandHandler(
         await repository.AddAuditEntryAsync(
             AuditEntry.Create(actorId, null, AuditAction.FeatureFlagChanged, oldJson, newJson, traceId, now),
             ct);
-        await repository.SaveChangesAsync(ct);
+        if (!await repository.TrySaveChangesAsync(ct))
+            return (DomainFailure)new ConflictFailure("FLAG_VERSION_CONFLICT", "Reload the feature flag before editing it.");
         return ToFlagDto(flag);
     }
 }

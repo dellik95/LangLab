@@ -47,7 +47,7 @@ public sealed class GenerationRecoveryTests
             var job = GenerationJob.Create(user, key, "es", "uk", "A2", "travel", "MultipleChoice", 1, old);
             db.GenerationJobs.Add(job);
             var reservation = UsageReservation.Create(user, job.AgentRequestId(), agent, period, 20, 1m, "hash", "trace", started);
-            if (json is null) quota.Reserve(20, 1m, started);
+            if (json is null) quota.Reserve(20, 1m, started, quota.MonthlyTokenLimit);
             else reservation.MarkCommitted(json, started);
             db.UsageReservations.Add(reservation);
             return job;
@@ -95,7 +95,7 @@ public sealed class GenerationRecoveryTests
         {
             var job = GenerationJob.Create(user, $"live-{i}", "es", "uk", "A2", "travel", "TrueFalse", 1, old);
             db.GenerationJobs.Add(job);
-            quota.Reserve(1, 1m, clock.UtcNow);
+            quota.Reserve(1, 1m, clock.UtcNow, quota.MonthlyTokenLimit);
             db.UsageReservations.Add(UsageReservation.Create(user, job.AgentRequestId(), agent, period,
                 1, 1m, "hash", "trace", clock.UtcNow));
         }

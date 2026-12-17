@@ -1,4 +1,5 @@
 using LangLab.Api.Constants;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Application.Leaderboards;
@@ -93,6 +94,7 @@ public static class LeaderboardEndpoints
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/teams/{id}/challenges/{dto.Id}", dto));
         })
         .RequireAuthorization()
+        .RequireEntitlement(EntitlementKeys.TeamManage)
         .WithTags(ApiTags.Community);
 
         return app;

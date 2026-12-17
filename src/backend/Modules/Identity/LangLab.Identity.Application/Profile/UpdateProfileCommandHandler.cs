@@ -45,6 +45,11 @@ public sealed class UpdateProfileCommandHandler(
         if (validation is not null)
             return (DomainFailure)validation;
 
+        var matches = MatchingProfiles(user, effectiveTargetLanguage);
+        if (matches.Length > 1)
+            return (DomainFailure)new ConflictFailure(IdentityErrorCodes.ProfileVersionConflict,
+                "Multiple profiles for one language require review.");
+
         var normalizedUiLocale = request.UiLocale?.Trim().ToLowerInvariant();
         var normalizedNative = request.NativeLanguage?.Trim().ToLowerInvariant();
 
@@ -56,9 +61,7 @@ public sealed class UpdateProfileCommandHandler(
             request.Theme,
             request.ActiveTargetLanguage is not null ? effectiveTargetLanguage : null);
 
-        var langProfile = user.LanguageProfiles.FirstOrDefault(lp =>
-            string.Equals(lp.TargetLanguage.Value, effectiveTargetLanguage, StringComparison.OrdinalIgnoreCase));
-
+        var langProfile = matches.SingleOrDefault();
         if (langProfile is null)
         {
             langProfile = UserLanguageProfile.Create(

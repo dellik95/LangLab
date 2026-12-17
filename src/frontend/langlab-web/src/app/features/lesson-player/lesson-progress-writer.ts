@@ -17,6 +17,7 @@ export interface LessonOwner {
   readonly userId: string;
   readonly lessonId: string;
   readonly session: number;
+  readonly lessonVersion?: number;
 }
 interface Snapshot extends LessonProgressChangeEvent {
   readonly positionOnly: boolean;
@@ -155,7 +156,7 @@ export class LessonProgressWriter {
 
   open(owner: LessonOwner, progress: LessonProgressDto | null, queued = false): LessonAttempt {
     const previous = this.attempts.get(owner.lessonId);
-    if (previous && this.current(previous.owner) && previous.status() === 'failed') return previous;
+    if (previous && previous.owner.lessonVersion === owner.lessonVersion && this.current(previous.owner) && previous.status() === 'failed') return previous;
     const timestamp = () => {
       this.lastTime = Math.max(Date.now(), this.lastTime + 1);
       return new Date(this.lastTime).toISOString();
@@ -176,12 +177,13 @@ export class LessonProgressWriter {
 
   private async persist(owner: LessonOwner, snapshot: Snapshot): Promise<'saved' | 'queued'> {
     if (!this.current(owner)) throw new Error('Session changed');
-    const { positionOnly, ...payload } = snapshot;
+    const { positionOnly, ...change } = snapshot;
+    const payload = { ...change, expectedLessonVersion: owner.lessonVersion };
     // A heartbeat must never overwrite answers submitted by another tab.
     if (positionOnly) {
-      const { eventId, activeDurationSec, lastSectionId } = payload;
+      const { eventId, activeDurationSec, lastSectionId, occurredAtUtc, expectedGeneration } = payload;
       const result = await firstValueFrom(this.positions.recordLessonPosition(owner.lessonId, {
-        eventId, activeDurationSec, lastSectionId,
+        eventId, activeDurationSec, lastSectionId, occurredAtUtc, expectedGeneration, expectedLessonVersion: owner.lessonVersion,
       }));
       if (result.dailyGoalBonusXp > 0 && this.current(owner)) void this.rewards.loadRewards(this.session.user()?.activeTargetLanguage);
       return 'saved';

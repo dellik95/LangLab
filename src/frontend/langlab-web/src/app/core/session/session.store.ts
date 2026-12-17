@@ -29,11 +29,19 @@ export interface ScopedRoleAssignmentDto {
 
 export const PLAN_CODES = {
   free: 'free',
-  premium: 'premium',
+  pro: 'pro',
+  ultra: 'ultra',
   team: 'team',
 } as const;
 
 export type PlanCode = (typeof PLAN_CODES)[keyof typeof PLAN_CODES];
+
+export function normalizePlan(value?: string): PlanCode {
+  const code = value?.toLowerCase();
+  if (code === 'premium' || code === PLAN_CODES.pro) return PLAN_CODES.pro;
+  if (code === PLAN_CODES.ultra || code === PLAN_CODES.team) return code;
+  return PLAN_CODES.free;
+}
 
 export const ENTITLEMENT_KEYS = {
   coursesAllLevels: 'courses.all_levels',
@@ -83,12 +91,12 @@ function resolveEntitlement(
     return Boolean(user.entitlements[key]);
   }
 
-  const normalizedPlan = (user.planCode ?? PLAN_CODES.free).toLowerCase();
+  const normalizedPlan = normalizePlan(user.planCode);
   if (key === ENTITLEMENT_KEYS.teamManage) {
     return normalizedPlan === PLAN_CODES.team;
   }
 
-  return normalizedPlan === PLAN_CODES.premium || normalizedPlan === PLAN_CODES.team;
+  return normalizedPlan !== PLAN_CODES.free;
 }
 
 export interface AuthSessionDto {
@@ -159,12 +167,7 @@ export const SessionStore = signalStore(
     const canViewSupport = computed(() =>
       hasAnyRole([IDENTITY_ROLES.administrator, IDENTITY_ROLES.support]),
     );
-    const planCode = computed<PlanCode>(() => {
-      const raw = (user()?.planCode ?? PLAN_CODES.free).toLowerCase();
-      if (raw === PLAN_CODES.premium) return PLAN_CODES.premium;
-      if (raw === PLAN_CODES.team) return PLAN_CODES.team;
-      return PLAN_CODES.free;
-    });
+    const planCode = computed(() => normalizePlan(user()?.planCode));
 
     return {
       mode: computed(() => !user() ? 'guest' : isOfflineSession() ? 'offline' : 'online'),
@@ -179,7 +182,7 @@ export const SessionStore = signalStore(
       ),
       planCode,
       isPremiumOrHigher: computed(
-        () => isAdmin() || planCode() === PLAN_CODES.premium || planCode() === PLAN_CODES.team,
+        () => isAdmin() || planCode() !== PLAN_CODES.free,
       ),
       hasOfflineAccess: computed(() =>
         resolveEntitlement(user(), isAdmin(), ENTITLEMENT_KEYS.mobileOffline),

@@ -5,7 +5,7 @@ import { extractApiError } from '../../core/api/api-error.model';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { TeamsApiService, TeamSummaryDto } from '../../core/teams/teams-api.service';
-import { SessionStore } from '../../core/session/session.store';
+import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
 import { UiAlert, UiButton, UiCard, UiField, UiIcon, UiInput, UiPageHeader, UiStatCard, UiStateBox } from '../../shared/ui';
 import { TeamList } from './team-list';
 import { TeamMembers } from './team-members';
@@ -24,6 +24,7 @@ export class TeamsPage {
   private readonly i18n = inject(I18nStore);
   private readonly teamsApi = inject(TeamsApiService);
   private readonly session = inject(SessionStore);
+  protected readonly canCreate = computed(() => this.session.hasEntitlement(ENTITLEMENT_KEYS.teamManage));
   private readonly context = this.session.learningContext;
   protected readonly newTeamName = linkedSignal({ source: this.context, computation: () => '' });
   protected readonly newTeamSeats = linkedSignal({ source: this.context, computation: () => String(DEFAULT_SEATS) });
@@ -60,7 +61,7 @@ export class TeamsPage {
   protected createTeam() {
     const name = this.newTeamName().trim();
     const seats = Number(this.newTeamSeats());
-    if (!name || !Number.isInteger(seats) || seats <= 0) return;
+    if (!this.canCreate() || !name || !Number.isInteger(seats) || seats <= 0) return;
     return this.join(() => firstValueFrom(this.teamsApi.createTeam(name, this.context()!.language, seats)), false);
   }
 

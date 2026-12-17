@@ -122,13 +122,14 @@ public sealed class EntitlementEnforcementTests
         var root = doc.RootElement;
         Assert.Equal(EntitlementKeys.EntitlementRequiredErrorCode, root.GetProperty("code").GetString());
         Assert.Equal(entitlementKey, root.GetProperty("requiredEntitlement").GetString());
-        Assert.Equal("Premium", root.GetProperty("requiredPlan").GetString());
+        Assert.Equal("Pro", root.GetProperty("requiredPlan").GetString());
         Assert.Equal(PlanCodes.Free, root.GetProperty("currentPlan").GetString());
         Assert.Equal("trace-entitlement-403", root.GetProperty("traceId").GetString());
     }
 
     [Theory]
-    [InlineData(PlanCodes.Premium, false)]
+    [InlineData(PlanCodes.Pro, false)]
+    [InlineData(PlanCodes.Ultra, false)]
     [InlineData(PlanCodes.Team, false)]
     [InlineData(PlanCodes.Free, true)]
     public async Task RequireEntitlementFilter_PremiumTeamOrAdmin_AllowsAccess(string planCode, bool isAdmin)
@@ -165,7 +166,7 @@ public sealed class EntitlementEnforcementTests
     {
         await using var db = CreateIdentityDb();
         using var cache = new MemoryCache(new MemoryCacheOptions());
-        var admin = await SeedUserAsync(db, "admin@langlab.local", PlanCodes.Premium, isAdmin: true);
+        var admin = await SeedUserAsync(db, "admin@langlab.local", PlanCodes.Pro, isAdmin: true);
         var student = await SeedUserAsync(db, "student@langlab.local", PlanCodes.Free, isAdmin: false);
 
         var checker = new UserEntitlementChecker(db, cache);
@@ -185,17 +186,17 @@ public sealed class EntitlementEnforcementTests
                 Role: null,
                 Status: null,
                 ExpectedCredentialsVersion: student.CredentialsVersion,
-                PlanCode: PlanCodes.Premium),
+                PlanCode: PlanCodes.Pro),
             admin.Id,
             traceId: "trace-plan-upgrade");
 
         var updated = Assert.IsType<AdminUserSummaryDto>(outcome.Value);
-        Assert.Equal(PlanCodes.Premium, updated.PlanCode);
+        Assert.Equal(PlanCodes.Pro, updated.PlanCode);
 
         // Entitlement cache must be invalidated immediately so Premium access works right away
         var after = await checker.CheckAsync(student.Id, EntitlementKeys.AiTutor);
         Assert.True(after.IsAllowed);
-        Assert.Equal(PlanCodes.Premium, after.CurrentPlanCode);
+        Assert.Equal(PlanCodes.Pro, after.CurrentPlanCode);
 
         // Team-only feature remains denied on Premium
         var teamCheck = await checker.CheckAsync(student.Id, EntitlementKeys.TeamManage);

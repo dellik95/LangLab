@@ -23,6 +23,7 @@ public static class DependencyInjection
     {
         services.AddScoped<LangLab.Billing.Contracts.IBillingAnalyticsReader, LangLab.Billing.Infrastructure.Persistence.BillingAnalyticsReader>();
         services.AddBillingApplication();
+        services.AddSingleton(new TeamSalesContact(configuration["Billing:TeamContactEmail"] ?? "teams@langlab.eu"));
         services.AddSingleton<IInvoicePdfRenderer, InvoicePdfRenderer>();
         services.Configure<BillingOptions>(configuration.GetSection(BillingOptions.SectionName));
         services.AddHttpClient(StripePaymentGateway.ClientName).RemoveAllLoggers()

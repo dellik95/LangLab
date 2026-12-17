@@ -4,6 +4,8 @@ using LangLab.Content.Application.Leaderboards;
 using LangLab.Content.Application.Teams;
 using LangLab.Content.Domain.Leaderboards;
 using LangLab.Content.Domain.Teams;
+using LangLab.BuildingBlocks.Domain.Constants;
+using LangLab.Identity.Contracts.Authorization;
 using Xunit;
 
 namespace LangLab.Content.Tests;
@@ -13,6 +15,23 @@ public sealed class TeamsAndLeaderboardsTests
     private sealed class FakeClock(DateTimeOffset now) : IClock
     {
         public DateTimeOffset UtcNow { get; set; } = now;
+    }
+
+    private sealed class TeamEntitlements : IEntitlementChecker
+    {
+        public Guid? DowngradedOwner { get; set; }
+        public Task<EntitlementCheckResult> CheckAsync(Guid userId, string entitlementKey, CancellationToken cancellationToken = default)
+        {
+            Assert.Equal(EntitlementKeys.TeamManage, entitlementKey);
+            var allowed = userId != DowngradedOwner;
+            var plan = allowed ? PlanCodes.Team : PlanCodes.Ultra;
+            return Task.FromResult(new EntitlementCheckResult(allowed, plan, PlanCodes.GetDisplayName(plan), entitlementKey, "Team"));
+        }
+
+        public Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(Guid userId, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
+
+        public Task InvalidateCacheAsync(Guid userId) => Task.CompletedTask;
     }
 
     private sealed class InMemoryTeamRepo : ITeamRepository
@@ -42,8 +61,8 @@ public sealed class TeamsAndLeaderboardsTests
         public Task<TeamCourseAssignment?> FindAssignmentAsync(Guid teamId, Guid courseId, CancellationToken ct) => Task.FromResult(Assignments.FirstOrDefault(a => a.TeamId == teamId && a.CourseId == courseId));
         public Task AddAssignmentAsync(TeamCourseAssignment assignment, CancellationToken ct) { Assignments.Add(assignment); return Task.CompletedTask; }
         public Task<IReadOnlyList<TeamCourseAssignment>> ListAssignmentsAsync(Guid teamId, CancellationToken ct) => Task.FromResult<IReadOnlyList<TeamCourseAssignment>>(Assignments.Where(a => a.TeamId == teamId).ToList());
-        public Task<IReadOnlyDictionary<Guid, CourseBasicInfo>> GetCoursesInfoAsync(IReadOnlyCollection<Guid> courseIds, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, CourseBasicInfo>>(courseIds.ToDictionary(id => id, id => new CourseBasicInfo(id, "Spanish A1", "A1")));
-        public Task<bool> CourseExistsAsync(Guid courseId, Guid teamId, CancellationToken ct) => Task.FromResult(true);
+        public Task<IReadOnlyDictionary<Guid, CourseBasicInfo>> GetCoursesInfoAsync(IReadOnlyCollection<Guid> courseIds, string targetLanguage, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, CourseBasicInfo>>(courseIds.ToDictionary(id => id, id => new CourseBasicInfo(id, "Spanish A1", "A1")));
+        public Task<bool> TrySaveTeamAsync(CancellationToken ct) => Task.FromResult(true);
         public Task<IReadOnlyDictionary<Guid, MemberActivitySlice>> ComputeMembershipBoundedActivityAsync(IReadOnlyList<TeamMember> members, string targetLanguage, DateTimeOffset nowUtc, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, MemberActivitySlice>>(Slices);
         public Task<IReadOnlyDictionary<Guid, int>> CountCourseCompletionsByMembersAsync(IReadOnlyList<TeamCourseAssignment> assignments, IReadOnlyList<TeamMember> members, DateTimeOffset nowUtc, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, int>>(new Dictionary<Guid, int>());
         public Task<bool> TryAcceptInvitationAtomicallyAsync(TeamInvitation invitation, Team team, Guid userId, string displayName, string email, DateTimeOffset nowUtc, CancellationToken ct)
@@ -83,15 +102,57 @@ public sealed class TeamsAndLeaderboardsTests
     }
 
     [Fact]
+    public async Task Downgrade_preserves_history_and_freezes_every_write_until_the_owner_renews()
+    {
+        var clock = new FakeClock(new DateTimeOffset(2026, 12, 17, 12, 0, 0, TimeSpan.Zero));
+        var repo = new InMemoryTeamRepo();
+        var leaderboard = new InMemoryLeaderboardRepo();
+        var grants = new TeamEntitlements();
+        var access = new TeamWriteAccess(grants);
+        var owner = Guid.NewGuid();
+        var manager = Guid.NewGuid();
+        var invitee = Guid.NewGuid();
+        var team = Assert.IsType<TeamSummaryDto>((await new CreateTeamCommandHandler(repo, clock)
+            .HandleAsync(owner, "Owner", "owner@example.com", new CreateTeamRequest("Study"))).Value);
+        repo.Members.Add(TeamMember.Create(team.Id, manager, "Manager", "manager@example.com", TeamRoles.Manager, clock.UtcNow));
+        var invites = new CreateInviteCommandHandler(repo, clock, access);
+        var accept = new AcceptInviteCommandHandler(repo, clock, access);
+        var progress = new GetTeamProgressQueryHandler(repo, clock, access);
+        var invite = Assert.IsType<TeamInviteCreatedDto>((await invites.HandleAsync(team.Id, manager, new("test@example.com"))).Value);
+        grants.DowngradedOwner = owner;
+
+        static void ReadOnly(object? result) =>
+            Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(result).Value);
+
+        ReadOnly((await invites.HandleAsync(team.Id, manager, new("other@example.com"))).Value);
+        ReadOnly((await accept.HandleAsync(invitee, "Student", invite.Email, new(invite.RawToken))).Value);
+        ReadOnly((await new AssignCourseCommandHandler(repo, clock, access).HandleAsync(team.Id, manager, new(Guid.NewGuid()))).Value);
+        ReadOnly((await new RemoveMemberCommandHandler(repo, clock, access).HandleAsync(team.Id, owner, manager)).Value);
+        ReadOnly((await new CreateTeamChallengeCommandHandler(leaderboard, repo, clock, access)
+            .HandleAsync(team.Id, manager, new("Goal", "xp", 500))).Value);
+        var report = Assert.IsType<TeamProgressDto>((await progress.HandleAsync(team.Id, manager)).Value);
+        Assert.True(report.IsReadOnly);
+        Assert.Equal(2, report.Members.Count);
+        Assert.Single(repo.Invitations);
+        Assert.Empty(repo.Assignments);
+        Assert.Empty(leaderboard.Challenges);
+
+        grants.DowngradedOwner = null;
+        Assert.False(Assert.IsType<TeamProgressDto>((await progress.HandleAsync(team.Id, owner)).Value).IsReadOnly);
+        Assert.IsType<TeamSummaryDto>((await accept.HandleAsync(invitee, "Student", invite.Email, new(invite.RawToken))).Value);
+    }
+
+    [Fact]
     public async Task TeamInvite_EnforcesSeatLimit_SingleUse_AndImmediateRemovalIsolation()
     {
         var clock = new FakeClock(new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero));
         var repo = new InMemoryTeamRepo();
+        var access = new TeamWriteAccess(new TeamEntitlements());
         var createTeamCommand = new CreateTeamCommandHandler(repo, clock);
-        var createInviteCommand = new CreateInviteCommandHandler(repo, clock);
-        var acceptInviteCommand = new AcceptInviteCommandHandler(repo, clock);
-        var getTeamProgressQuery = new GetTeamProgressQueryHandler(repo, clock);
-        var removeMemberCommand = new RemoveMemberCommandHandler(repo, clock);
+        var createInviteCommand = new CreateInviteCommandHandler(repo, clock, access);
+        var acceptInviteCommand = new AcceptInviteCommandHandler(repo, clock, access);
+        var getTeamProgressQuery = new GetTeamProgressQueryHandler(repo, clock, access);
+        var removeMemberCommand = new RemoveMemberCommandHandler(repo, clock, access);
 
         var ownerId = Guid.CreateVersion7();
         var user2Id = Guid.CreateVersion7();
@@ -101,6 +162,8 @@ public sealed class TeamsAndLeaderboardsTests
         var inv1 = (TeamInviteCreatedDto)(await createInviteCommand.HandleAsync(created.Id, ownerId, new CreateTeamInviteRequest("u2@x.com"))).Value!;
 
         // User 2 accepts invite -> fills seat 2/2
+        var wrongRecipient = await acceptInviteCommand.HandleAsync(user3Id, "Other", "test@example.com", new AcceptTeamInviteRequest(inv1.RawToken));
+        Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(wrongRecipient.Value).Value);
         var accept1 = await acceptInviteCommand.HandleAsync(user2Id, "User 2", "u2@x.com", new AcceptTeamInviteRequest(inv1.RawToken));
         Assert.IsType<TeamSummaryDto>(accept1.Value);
 

@@ -5,6 +5,7 @@ import { expect, test } from '@playwright/test';
 const PUBLIC_ROUTES = [
   '/',
   '/courses',
+  '/pricing',
   '/auth/login',
   '/auth/register',
   '/auth/forgot-password',
@@ -21,6 +22,17 @@ test.beforeEach(async ({ page }) => {
     const path = new URL(route.request().url()).pathname;
     if (path === '/api/languages/options') return route.fulfill({ json: learningOptions });
     if (path === '/api/auth/refresh') return route.fulfill({ status: 401, json: {} });
+    if (path === '/api/billing/status') {
+      return route.fulfill({ json: { paymentsEnabled: true, teamContactEmail: 'test@example.com' } });
+    }
+    if (path === '/api/billing/plans') {
+      return route.fulfill({ json: [
+        { code: 'free', name: 'Free', monthlyPriceCents: 0 },
+        { code: 'pro', name: 'Pro', monthlyPriceCents: 999, monthlyTokensPerAgent: 100000 },
+        { code: 'ultra', name: 'Ultra', monthlyPriceCents: 1999, monthlyTokensPerAgent: 300000 },
+        { code: 'team', name: 'Team', requiresQuote: true, monthlyTokensPerAgent: 500000 },
+      ].map(plan => ({ ...plan, currency: 'EUR', entitlements: {} })) });
+    }
     if (path === '/api/courses') {
       return route.fulfill({ json: { items: [], page: 1, totalPages: 1, totalCount: 0 } });
     }
@@ -48,6 +60,13 @@ for (const theme of ['Light', 'Dark'] as const) {
             await expect(page.getByRole('tab', { selected: true })).toHaveText(
               locale === 'uk' ? 'Плеєр уроку' : 'Lesson Player',
             );
+          }
+          if (routePath === '/pricing') {
+            const cards = page.locator('article');
+            await expect(cards).toHaveCount(4);
+            await expect(cards.nth(2)).toContainText('Ultra');
+            await expect(cards.last().getByRole('link')).toHaveAttribute('href', 'mailto:test@example.com');
+            await expect(cards.last().getByRole('button')).toHaveCount(0);
           }
           if (routePath === '/courses') {
             await expect(page.locator('ll-pill-filter button[aria-pressed="true"]').first()).toBeVisible();

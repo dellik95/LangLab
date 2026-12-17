@@ -1,5 +1,6 @@
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Domain.Constants;
+using LangLab.Content.Domain.Enums;
 
 namespace LangLab.Content.Application.AdminCourses;
 
@@ -19,10 +20,10 @@ public sealed class DeleteAdminModuleCommandHandler(IAdminContentRepository repo
         await repository.RemoveModuleAsync(module, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
 
-        var remaining = await repository.GetCourseModulesOrderedAsync(courseId, cancellationToken);
-        if (remaining.Count > 0)
+        if (module.Status != PublicationStatus.Archived)
         {
-            await repository.ReorderModulesAsync(remaining, cancellationToken);
+            var remaining = await repository.GetCourseModulesOrderedAsync(courseId, cancellationToken);
+            if (remaining.Count > 0) await repository.ReorderModulesAsync(remaining, cancellationToken);
         }
 
         await repository.InvalidateCatalogCacheAsync(cancellationToken);

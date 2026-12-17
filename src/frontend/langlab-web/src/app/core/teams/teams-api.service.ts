@@ -43,6 +43,7 @@ export interface TeamAssignmentDto {
 }
 
 export interface TeamProgressDto {
+  readonly isReadOnly: boolean;
   readonly team: TeamSummaryDto;
   readonly members: readonly TeamMemberDto[];
   readonly assignments: readonly TeamAssignmentDto[];

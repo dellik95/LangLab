@@ -5,7 +5,8 @@ namespace LangLab.Content.Application.Teams;
 
 public sealed class GetTeamProgressQueryHandler(
     ITeamRepository repository,
-    IClock clock)
+    IClock clock,
+    TeamWriteAccess access)
 {
     public async Task<Outcome<TeamProgressDto>> HandleAsync(
         Guid teamId,
@@ -29,8 +30,9 @@ public sealed class GetTeamProgressQueryHandler(
         var activityByUser = await repository.ComputeMembershipBoundedActivityAsync(members, team.TargetLanguage, now, ct);
         var assignments = await repository.ListAssignmentsAsync(teamId, ct);
         var courseIds = assignments.Select(a => a.CourseId).Distinct().ToList();
-        var courseMap = await repository.GetCoursesInfoAsync(courseIds, ct);
-        var completionMap = await repository.CountCourseCompletionsByMembersAsync(assignments, members, now, ct);
+        var courseMap = await repository.GetCoursesInfoAsync(courseIds, team.TargetLanguage, ct);
+        var visible = assignments.Where(a => courseMap.ContainsKey(a.CourseId)).ToArray();
+        var completionMap = await repository.CountCourseCompletionsByMembersAsync(visible, members, now, ct);
 
         var memberDtos = members
             .Select(m =>
@@ -44,12 +46,10 @@ public sealed class GetTeamProgressQueryHandler(
             .ThenBy(m => m.JoinedAtUtc)
             .ToList();
 
-        var assignmentDtos = assignments
+        var assignmentDtos = visible
             .Select(a =>
             {
-                var info = courseMap.TryGetValue(a.CourseId, out var ci)
-                    ? ci
-                    : new CourseBasicInfo(a.CourseId, "Course", "A1");
+                var info = courseMap[a.CourseId];
                 var completed = completionMap.TryGetValue(a.CourseId, out var cnt) ? cnt : 0;
                 return new TeamAssignmentDto(a.Id, a.CourseId, info.Title, info.LevelCode, a.DueAtUtc, completed, members.Count);
             })
@@ -61,6 +61,7 @@ public sealed class GetTeamProgressQueryHandler(
             memberDtos,
             assignmentDtos,
             memberDtos.Sum(m => m.PeriodXp),
-            memberDtos.Sum(m => m.CompletedLessons));
+            memberDtos.Sum(m => m.CompletedLessons),
+            await access.IsReadOnlyAsync(team, ct));
     }
 }
