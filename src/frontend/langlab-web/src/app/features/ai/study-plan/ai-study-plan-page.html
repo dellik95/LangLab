@@ -28,9 +28,9 @@
           <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
           <ll-button variant="secondary" (clicked)="languageStore.reload()">{{ 'common.retry' | t }}</ll-button>
         }
-        @if (errorMessage(); as err) {
+        @if (errors.message(); as err) {
           <div class="px-6 pt-4">
-            <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
+            <ll-alert tone="error" [message]="err" [traceId]="errors.traceId()" />
           </div>
         }
         @if (infoBanner(); as notice) {

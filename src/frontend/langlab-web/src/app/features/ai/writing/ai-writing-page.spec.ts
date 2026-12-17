@@ -1,7 +1,8 @@
+import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { WritingApi } from '../../../core/ai/writing-api.service';
 import { WritingReviewDto } from '../../../core/ai/ai.models';
 import { AiWritingPage } from './ai-writing-page';
 
@@ -46,7 +47,7 @@ describe('AiWritingPage (#89 [AI2])', () => {
 
     TestBed.configureTestingModule({
       imports: [AiWritingPage],
-      providers: [provideRouter([]), { provide: AiApiService, useValue: aiStub }],
+      providers: [provideRouter([]), { provide: WritingApi, useValue: aiStub }, { provide: AiUsageApi, useValue: aiStub }],
     });
 
     const fixture = TestBed.createComponent(AiWritingPage);

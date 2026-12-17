@@ -1,16 +1,19 @@
+import { rxResource } from '@angular/core/rxjs-interop';
+import { AiQuota } from '../components/ai-quota';
+import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
 import { SessionStore } from '../../../core/session/session.store';
 import { LanguageRegistryStore, optionSelection } from '../../../core/languages/language-registry.store';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { WritingApi } from '../../../core/ai/writing-api.service';
 import {
-  AiQuotaSummaryDto,
   WritingAnnotationCategory,
   WritingAnnotationDto,
   WritingReviewDto,
   WritingReviewSummaryDto,
 } from '../../../core/ai/ai.models';
-import { isApiError } from '../../../core/api/api-error.model';
+import { aiErrors } from '../ai-error';
+import { aiContext, aiHistory } from '../ai-tool';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiAlert, UiBadge, UiButton, UiIcon, UiStateBox } from '../../../shared/ui';
@@ -28,6 +31,7 @@ export interface HighlightSegment {
 @Component({
   selector: 'll-ai-writing-page',
   imports: [
+    AiQuota,
     AiToolsNav,
     TranslatePipe,
     UiAlert,
@@ -39,15 +43,18 @@ export interface HighlightSegment {
   ],
   templateUrl: './ai-writing-page.html',
 })
-export class AiWritingPage implements OnInit {
+export class AiWritingPage {
   private readonly languageStore = inject(LanguageRegistryStore);
   private readonly sessionStore = inject(SessionStore);
-  private readonly aiApi = inject(AiApiService);
+  private readonly usage = inject(AiUsageApi);
+  private readonly aiApi = inject(WritingApi);
   private readonly i18n = inject(I18nStore);
   protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly language = computed(() =>
     this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
   );
+  protected readonly direction = computed(() => this.languageStore.findByCode(this.language()).writingDirection);
+  private readonly context = aiContext(this.language);
 
   protected readonly writingTypes = this.languageStore.writingTypes;
   protected readonly levels = this.languageStore.levels;
@@ -57,19 +64,23 @@ export class AiWritingPage implements OnInit {
 
   protected readonly selectedType = optionSelection(this.writingTypes);
   protected readonly selectedLevel = this.languageStore.levelSelection(true);
-  protected readonly sourceText = signal('');
-  protected readonly sourceVersion = signal(1);
+  protected readonly sourceText = this.context.local('');
+  protected readonly sourceVersion = this.context.local(1);
 
-  protected readonly currentReview = signal<WritingReviewDto | null>(null);
-  protected readonly recentReviews = signal<readonly WritingReviewSummaryDto[]>([]);
-  protected readonly selectedAnnotationIndex = signal<number | null>(null);
-  protected readonly quota = signal<AiQuotaSummaryDto | null>(null);
+  protected readonly currentReview = this.context.local<WritingReviewDto | null>(null);
+  private readonly history = aiHistory(this.context, () => this.aiApi.listWritingReviews());
+  protected readonly recentReviews = this.history.items;
+  protected readonly selectedAnnotationIndex = this.context.local<number | null>(null);
+  private readonly quotaSource = rxResource({
+    params: this.context.key,
+    stream: () => this.usage.getQuota('writing-coach'),
+  });
+  protected readonly quota = computed(() => this.quotaSource.hasValue() ? this.quotaSource.value() : null);
 
-  protected readonly reviewing = signal(false);
-  protected readonly loadingHistory = signal(false);
-  protected readonly copied = signal(false);
-  protected readonly errorMessage = signal<string | null>(null);
-  protected readonly errorTraceId = signal<string | null>(null);
+  protected readonly reviewing = this.context.local(false);
+  protected readonly loadingHistory = this.history.loading;
+  protected readonly copied = this.context.local(false);
+  protected readonly errors = aiErrors(this.context.key, () => this.history.error());
 
   protected readonly sampleTexts: readonly { readonly id: string; readonly labelKey: string; readonly text: string }[] = [
     {
@@ -143,14 +154,7 @@ export class AiWritingPage implements OnInit {
     return trimmed ? trimmed.split(/\s+/).length : 0;
   });
 
-  protected readonly compactRemainingTokens = computed(() => {
-    const tokens = this.quota()?.remainingTokens ?? 0;
-    return tokens >= 1000 ? `${(tokens / 1000).toFixed(1)}k` : String(tokens);
-  });
 
-  ngOnInit(): void {
-    void this.loadInitialData();
-  }
 
   protected onTextInput(event: Event): void {
     const next = (event.target as HTMLTextAreaElement).value;
@@ -207,10 +211,10 @@ export class AiWritingPage implements OnInit {
     }
 
     this.reviewing.set(true);
-    this.errorMessage.set(null);
-    this.errorTraceId.set(null);
+    this.errors.clear();
     this.selectedAnnotationIndex.set(null);
 
+    const valid = this.context.begin();
     try {
       const review = await firstValueFrom(
         this.aiApi.createWritingReview({
@@ -222,30 +226,33 @@ export class AiWritingPage implements OnInit {
           sourceVersion: this.sourceVersion(),
         }),
       );
+      if (!valid()) return;
       this.currentReview.set(review);
       if (review.annotations.length > 0) {
         this.selectedAnnotationIndex.set(0);
       }
-      void this.refreshHistory();
-      void this.loadQuota();
+      this.history.reload();
+      this.quotaSource.reload();
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     } finally {
-      this.reviewing.set(false);
+      if (valid()) this.reviewing.set(false);
     }
   }
 
   protected async onSelectHistoryReview(summary: WritingReviewSummaryDto): Promise<void> {
-    this.errorMessage.set(null);
-    this.errorTraceId.set(null);
+    if (this.reviewing()) return;
+    this.errors.clear();
+    const valid = this.context.begin();
     try {
       const review = await firstValueFrom(this.aiApi.getWritingReview(summary.id));
+      if (!valid()) return;
       this.currentReview.set(review);
       this.sourceText.set(review.sourceText);
       this.sourceVersion.set(review.sourceVersion);
       this.selectedAnnotationIndex.set(review.annotations.length > 0 ? 0 : null);
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     }
   }
 
@@ -260,49 +267,6 @@ export class AiWritingPage implements OnInit {
       setTimeout(() => this.copied.set(false), 1800);
     } catch {
       // Clipboard API unavailable
-    }
-  }
-
-  private async loadInitialData(): Promise<void> {
-    this.loadingHistory.set(true);
-    try {
-      const [history] = await Promise.all([
-        firstValueFrom(this.aiApi.listWritingReviews(20)),
-        this.loadQuota(),
-      ]);
-      this.recentReviews.set(history);
-    } catch {
-      // Non-critical history preload
-    } finally {
-      this.loadingHistory.set(false);
-    }
-  }
-
-  private async refreshHistory(): Promise<void> {
-    try {
-      const history = await firstValueFrom(this.aiApi.listWritingReviews(20));
-      this.recentReviews.set(history);
-    } catch {
-      // Non-blocking history refresh
-    }
-  }
-
-  private async loadQuota(): Promise<void> {
-    try {
-      const q = await firstValueFrom(this.aiApi.getQuota('writing-coach'));
-      this.quota.set(q);
-    } catch {
-      // Non-critical quota indicator
-    }
-  }
-
-  private applyError(err: unknown): void {
-    if (isApiError(err)) {
-      this.errorMessage.set(err.detail || this.i18n.translate('common.errorGeneric'));
-      this.errorTraceId.set(err.traceId);
-    } else {
-      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
-      this.errorTraceId.set(null);
     }
   }
 }

@@ -1,0 +1,61 @@
+<section class="max-w-xl mx-auto px-4 py-16">
+  <ll-card>
+    @if (status() === 'returned' || status() === 'waiting') {
+      <div role="status">
+        <ll-state-box kind="loading" [title]="(status() === 'returned' ? 'billing.checkoutReturned' : 'billing.processingCheckout') | t" />
+      </div>
+    } @else if (status() === 'active') {
+      <div class="text-center space-y-4 py-4">
+        <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-success)]/15 text-[var(--color-success)]">
+          <ll-icon name="check-circle" [size]="28" />
+        </span>
+        <h1 class="text-2xl font-extrabold text-[var(--color-text-primary)]">
+          {{ 'billing.checkoutSuccessTitle' | t }}
+        </h1>
+        <p class="text-sm text-[var(--color-text-secondary)]">
+          {{ 'billing.checkoutSuccessDesc' | t }}
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a
+            routerLink="/app/profile"
+            [queryParams]="{ tab: 'billing' }"
+            class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:opacity-95"
+          >
+            {{ 'billing.viewInvoicesBtn' | t }}
+          </a>
+          <ll-link to="/app" variant="secondary" size="md">
+            {{ 'nav.dashboard' | t }}
+          </ll-link>
+        </div>
+      </div>
+    } @else if (status() === 'cancel') {
+      <div class="text-center space-y-4 py-4">
+        <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-warning)]/15 text-[var(--color-warning)]">
+          <ll-icon name="alert-triangle" [size]="28" />
+        </span>
+        <h1 class="text-2xl font-extrabold text-[var(--color-text-primary)]">
+          {{ 'billing.checkoutCanceledTitle' | t }}
+        </h1>
+        <p class="text-sm text-[var(--color-text-secondary)]">
+          {{ 'billing.checkoutCanceledDesc' | t }}
+        </p>
+        <a routerLink="/pricing" class="inline-flex text-sm font-bold text-[var(--color-primary)] hover:underline">
+          ← {{ 'nav.pricing' | t }}
+        </a>
+      </div>
+    } @else {
+      <div class="space-y-4 py-2">
+        @if (status() === 'pending') {
+          <ll-alert tone="info" [message]="'billing.checkoutPending' | t" />
+        } @else {
+          <ll-alert tone="error" [message]="(status() === 'missing' ? 'billing.checkoutMissing' : 'billing.checkoutFailed') | t" />
+        }
+        @if (status() !== 'missing') {
+          <ll-button (clicked)="retry()">{{ 'billing.checkAgain' | t }}</ll-button>
+        }
+        <a routerLink="/app/profile" [queryParams]="{ tab: 'billing' }"
+          class="block text-sm font-bold text-[var(--color-primary)] hover:underline">{{ 'billing.subscriptionTitle' | t }}</a>
+      </div>
+    }
+  </ll-card>
+</section>

@@ -5,7 +5,7 @@ import { SessionStore } from '../../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { StudyPlanApi } from '../../../core/ai/study-plan-api.service';
 import { StudyPlansOverviewDto } from '../../../core/ai/ai.models';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { AiStudyPlanPage } from './ai-study-plan-page';
@@ -63,7 +63,7 @@ describe('AiStudyPlanPage', () => {
 
     TestBed.configureTestingModule({
       imports: [AiStudyPlanPage],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), { provide: AiApiService, useValue: aiStub }],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), { provide: StudyPlanApi, useValue: aiStub }],
     });
 
     TestBed.inject(SessionStore).setSession({

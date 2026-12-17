@@ -1,9 +1,10 @@
+import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
 import { vi } from 'vitest';
 import { SessionStore } from '../../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { RoleplayApi } from '../../../core/ai/roleplay-api.service';
 import {
   RoleplayScenarioDto,
   RoleplaySessionDetailDto,
@@ -82,7 +83,7 @@ describe('AiRoleplayPage (#88 [AI1])', () => {
     const listRoleplayScenarios = vi.fn(() => of([]));
     TestBed.configureTestingModule({
       imports: [AiRoleplayPage],
-      providers: [provideRouter([]), { provide: AiApiService, useValue: {
+      providers: [provideRouter([]), { provide: AiUsageApi, useValue: { getQuota: () => of(null) } }, { provide: RoleplayApi, useValue: {
         listRoleplayScenarios, listRoleplaySessions: () => of([]), getQuota: () => of(null),
       } }],
     });
@@ -146,7 +147,7 @@ describe('AiRoleplayPage (#88 [AI1])', () => {
 
     TestBed.configureTestingModule({
       imports: [AiRoleplayPage],
-      providers: [provideRouter([]), { provide: AiApiService, useValue: aiStub }],
+      providers: [provideRouter([]), { provide: RoleplayApi, useValue: aiStub }, { provide: AiUsageApi, useValue: aiStub }],
     });
 
     TestBed.inject(SessionStore).setSession({

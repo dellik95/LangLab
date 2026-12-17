@@ -1,3 +1,4 @@
+import { InvoiceDownload } from '../../../core/billing/invoice-download';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
@@ -23,6 +24,9 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
         </ll-button>
       </ll-page-header>
 
+      @if (download.failed()) {
+        <ll-alert tone="error" [message]="'billing.invoiceDownloadError' | t" />
+      }
       @if (feedback(); as fb) {
         <ll-alert [tone]="feedbackTone()" [message]="fb" />
       }
@@ -115,7 +119,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
                       <td class="py-2.5 pr-3 text-[var(--color-text-muted)]">{{ inv.issuedAtUtc | date: 'short' : undefined : formatLocale() }}</td>
                       <td class="py-2.5 text-right">
                         <div class="inline-flex items-center gap-1.5">
-                          <ll-button size="sm" variant="secondary" (clicked)="downloadPdf(inv)">
+                          <ll-button size="sm" variant="secondary" [disabled]="!!download.busy()" (clicked)="download.save(inv)">
                             <ll-icon name="download" [size]="13" />
                             PDF
                           </ll-button>
@@ -147,6 +151,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } 
 export class AdminSettingsPage {
   private readonly i18n = inject(I18nStore);
   protected readonly formatLocale = this.i18n.intlLocale;
+  protected readonly download = new InvoiceDownload();
   private readonly billingApi = inject(BillingApiService);
 
   protected readonly refundingId = signal<string | null>(null);
@@ -173,15 +178,5 @@ export class AdminSettingsPage {
     } finally {
       this.refundingId.set(null);
     }
-  }
-
-  protected async downloadPdf(inv: InvoiceDto): Promise<void> {
-    const blob = await firstValueFrom(this.billingApi.downloadInvoicePdf(inv.id));
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${inv.invoiceNumber}.pdf`;
-    a.click();
-    URL.revokeObjectURL(url);
   }
 }

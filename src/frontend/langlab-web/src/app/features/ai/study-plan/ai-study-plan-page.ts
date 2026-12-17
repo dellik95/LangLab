@@ -1,16 +1,17 @@
 import { rxResource } from '@angular/core/rxjs-interop';
 import { SessionStore } from '../../../core/session/session.store';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { StudyPlanApi } from '../../../core/ai/study-plan-api.service';
 import {
   StudyPlanDto,
   StudyPlanItemDto,
   StudyPlansOverviewDto,
 } from '../../../core/ai/ai.models';
-import { isApiError } from '../../../core/api/api-error.model';
+import { aiErrors } from '../ai-error';
+import { aiContext } from '../ai-tool';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiAlert, UiBadge, UiButton, UiIcon, UiStateBox } from '../../../shared/ui';
@@ -40,22 +41,23 @@ export interface StudyPlanDayGroup {
 export class AiStudyPlanPage {
   protected readonly languageStore = inject(LanguageRegistryStore);
   private readonly sessionStore = inject(SessionStore);
-  private readonly aiApi = inject(AiApiService);
+  private readonly aiApi = inject(StudyPlanApi);
   private readonly i18n = inject(I18nStore);
   protected readonly language = computed(() =>
     this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
   );
+  private readonly context = aiContext(this.language);
 
   protected readonly levels = this.languageStore.levels;
   protected readonly minuteOptions = this.languageStore.dailyMinutes;
 
   protected readonly selectedLevel = this.languageStore.levelSelection(true);
   protected readonly selectedMinutes = this.languageStore.dailyMinutesSelection();
-  protected readonly focusGoal = signal('');
+  protected readonly focusGoal = this.context.local('');
 
   private readonly content = rxResource({
-    params: () => this.language() || undefined,
-    stream: ({ params }) => this.aiApi.getCurrentStudyPlan(params),
+    params: () => this.language() ? this.context.key() : undefined,
+    stream: ({ params }) => this.aiApi.getCurrentStudyPlan(params.language),
   });
   protected readonly overview = linkedSignal<StudyPlansOverviewDto>(() =>
     this.content.hasValue() ? this.content.value() : { activePlan: null, draftPlan: null });
@@ -63,13 +65,10 @@ export class AiStudyPlanPage {
     this.content.hasValue() && this.content.value().activePlan ? 'active' : 'draft');
 
   protected readonly loading = this.content.isLoading;
-  protected readonly generating = signal(false);
-  protected readonly accepting = signal(false);
-  private readonly commandError = signal<string | null>(null);
-  protected readonly errorMessage = computed(() => this.commandError() ??
-    (this.content.error() ? this.i18n.translate('common.errorGeneric') : null));
-  protected readonly errorTraceId = signal<string | null>(null);
-  protected readonly infoBanner = signal<string | null>(null);
+  protected readonly generating = this.context.local(false);
+  protected readonly accepting = this.context.local(false);
+  protected readonly errors = aiErrors(this.context.key, () => this.content.error());
+  protected readonly infoBanner = this.context.local<string | null>(null);
 
   protected readonly displayedPlan = computed<StudyPlanDto | null>(() => {
     const ov = this.overview();
@@ -113,15 +112,15 @@ export class AiStudyPlanPage {
   }
 
   protected readonly canGenerate = computed(() => !!this.languageStore.data() && !!this.language() &&
-    !!this.selectedLevel() && !this.generating());
+    !!this.selectedLevel() && !this.generating() && !this.accepting() && !this.loading());
 
   protected async onGenerate(): Promise<void> {
     if (!this.canGenerate()) return;
     this.generating.set(true);
-    this.commandError.set(null);
-    this.errorTraceId.set(null);
+    this.errors.clear();
     this.infoBanner.set(null);
 
+    const valid = this.context.capture();
     try {
       const ov = await firstValueFrom(
         this.aiApi.generateStudyPlan({
@@ -132,45 +131,49 @@ export class AiStudyPlanPage {
           focusGoal: this.focusGoal().trim() || null,
         }),
       );
+      if (!valid()) return;
       this.overview.set(ov);
       if (ov.draftPlan) {
         this.viewingTab.set('draft');
       }
       this.infoBanner.set(this.i18n.translate('ai.planGeneratedNotice'));
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     } finally {
-      this.generating.set(false);
+      if (valid()) this.generating.set(false);
     }
   }
 
   protected async onAcceptDraft(planId: string): Promise<void> {
-    if (this.accepting()) return;
+    if (this.accepting() || this.generating()) return;
     this.accepting.set(true);
-    this.commandError.set(null);
-    this.errorTraceId.set(null);
+    this.errors.clear();
 
+    const valid = this.context.capture();
     try {
       const ov = await firstValueFrom(this.aiApi.acceptStudyPlan(planId));
+      if (!valid()) return;
       this.overview.set(ov);
       this.viewingTab.set('active');
       this.infoBanner.set(this.i18n.translate('ai.planAcceptedNotice'));
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     } finally {
-      this.accepting.set(false);
+      if (valid()) this.accepting.set(false);
     }
   }
 
   protected async onToggleItem(item: StudyPlanItemDto): Promise<void> {
+    const valid = this.context.capture();
     try {
       const updated = await firstValueFrom(this.aiApi.toggleStudyPlanItem(item.id));
+      if (!valid()) return;
       this.overview.update((ov) => ({
         activePlan: this.replaceItem(ov.activePlan, updated),
         draftPlan: this.replaceItem(ov.draftPlan, updated),
       }));
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     }
   }
 
@@ -200,13 +203,4 @@ export class AiStudyPlanPage {
     };
   }
 
-  private applyError(err: unknown): void {
-    if (isApiError(err)) {
-      this.commandError.set(err.detail || this.i18n.translate('common.errorGeneric'));
-      this.errorTraceId.set(err.traceId);
-    } else {
-      this.commandError.set(this.i18n.translate('common.errorGeneric'));
-      this.errorTraceId.set(null);
-    }
-  }
 }

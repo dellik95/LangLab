@@ -1,8 +1,10 @@
+import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
 import { SessionStore } from '../../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { of, Subject } from 'rxjs';
+import { TutorTransport } from './tutor-transport';
+import { TutorApi } from '../../../core/ai/tutor-api.service';
 import {
   AiConversationSummaryDto,
   AiQuotaSummaryDto,
@@ -88,8 +90,9 @@ describe('AiTutorPage (#40 [A03])', () => {
       imports: [AiTutorPage],
       providers: [
         provideRouter([]),
-        { provide: SessionStore, useValue: { user: () => null, learningContext: () => ({ language: 'es' }), hasEntitlement: () => false } },
-        { provide: AiApiService, useValue: { listConversations } },
+        { provide: SessionStore, useValue: { user: () => null, sessionGeneration: () => 0, learningContext: () => ({ language: 'es' }), hasEntitlement: () => false } },
+        { provide: TutorApi, useValue: { listConversations } },
+        { provide: AiUsageApi, useValue: {} },
       ],
     });
     const fixture = TestBed.createComponent(AiTutorPage);
@@ -116,9 +119,9 @@ describe('AiTutorPage (#40 [A03])', () => {
       imports: [AiTutorPage],
       providers: [
         provideRouter([]),
-        { provide: SessionStore, useValue: { user: () => null, learningContext: () => ({ language: 'es' }), isAuthenticated: () => true,
+        { provide: SessionStore, useValue: { user: () => null, sessionGeneration: () => 0, learningContext: () => ({ language: 'es' }), isAuthenticated: () => true,
           accessToken: () => null, hasEntitlement: () => true } },
-        { provide: AiApiService, useValue: aiStub },
+        { provide: TutorApi, useValue: aiStub }, { provide: AiUsageApi, useValue: aiStub },
         { provide: VocabularyApiService, useValue: { saveWord: () => of({}) } },
       ],
     });
@@ -146,5 +149,38 @@ describe('AiTutorPage (#40 [A03])', () => {
     expect(text).toContain('¡Muy buen intento!');
     expect(text).toContain('estoy en');
     expect(text).toContain('por supuesto');
+  });
+
+  it('ignores a late A reply, removes duplicates and keeps B ordered by sequence', async () => {
+    const late = new Subject<string | SendTutorMessageResponse>();
+    const second = { ...sampleConv, id: 'B', title: 'Second' };
+    const messages = [sampleReply.assistantMessage, sampleReply.userMessage, sampleReply.userMessage]
+      .map(msg => ({ ...msg, conversationId: 'B' }));
+    const usage = { getQuota: () => of(sampleQuota) };
+    const api = {
+      listConversations: () => of([sampleConv, second]),
+      getConversationMessages: (id: string) => of(id === 'B'
+        ? { conversation: second, messages } : { conversation: sampleConv, messages: [] }),
+    };
+    TestBed.configureTestingModule({ providers: [
+      provideRouter([]), { provide: TutorApi, useValue: api }, { provide: AiUsageApi, useValue: usage },
+      { provide: TutorTransport, useValue: { send: () => late } },
+      { provide: SessionStore, useValue: { user: () => null, sessionGeneration: () => 1,
+        learningContext: () => ({ language: 'es' }), isAuthenticated: () => true, hasEntitlement: () => true } },
+    ] });
+    const fixture = TestBed.createComponent(AiTutorPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const dialog = fixture.componentInstance['dialog'];
+    dialog.draft.set('Hola');
+    dialog.send();
+    late.next('partial');
+    expect(dialog.partial()).toBe('partial');
+    dialog.select(second);
+    late.next(sampleReply);
+    expect(late.observed).toBe(false);
+    expect(dialog.partial()).toBe('');
+    expect(dialog.active()?.id).toBe('B');
+    expect(dialog.messages().map(m => m.id)).toEqual(['m1', 'm2']);
   });
 });
