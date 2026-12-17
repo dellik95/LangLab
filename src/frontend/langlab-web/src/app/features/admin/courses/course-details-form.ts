@@ -1,36 +1,16 @@
-import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { courseFields, type CourseFormModel } from './course-draft';
+import { imageAccept, mediaPayload, validMedia } from '../media/media-upload';
+import { MediaApiService } from '../media/media-api.service';
+import { Component, computed, DestroyRef, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
-import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
-import { UiAlert, UiButton, UiField, UiInput, UiSelect, UiSelectOption, UiTextarea } from '../../../shared/ui';
-import { AdminCmsApiService } from '../admin-cms-api.service';
+import { UiAlert, UiButton, UiField, UiInput, UiSelect, UiTextarea } from '../../../shared/ui';
 import { AdminCourseDetailDto, AdminCoursesApiService } from './admin-courses-api.service';
 
-const DEFAULT_LEVEL_SCALE = 'CEFR';
-const COURSE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
-const PROGRAM_PRESETS = [
-  'Повна базова програма',
-  'Життя та подорожі',
-  'Кар’єра та вільне спілкування',
-  'Розмовний інтенсив',
-  'Іспанська для бізнесу',
-  'Експрес-курс',
-] as const;
-
-interface CourseFormModel {
-  slug: string;
-  targetLanguage: string;
-  instructionLocale: string;
-  levelCode: string;
-  program: string;
-  coverUrl: string;
-  title: string;
-  summary: string;
-}
 
 @Component({
   selector: 'll-course-details-form',
@@ -42,39 +22,56 @@ export class CourseDetailsForm {
   readonly saved = output<void>();
   readonly cancelled = output<void>();
   private readonly api = inject(AdminCoursesApiService);
-  private readonly mediaApi = inject(AdminCmsApiService);
+  private readonly mediaApi = inject(MediaApiService);
   private readonly i18n = inject(I18nStore);
   private readonly languageStore = inject(LanguageRegistryStore);
-  protected readonly programPresets = PROGRAM_PRESETS;
+  private readonly destroy = inject(DestroyRef);
+  protected readonly imageAccept = imageAccept;
+  protected readonly programPresets = this.languageStore.programs;
   protected readonly saving = signal(false);
   protected readonly uploadingCover = signal(false);
-  protected readonly errorMessage = signal<string | null>(null);
-  protected readonly formModel = linkedSignal<CourseFormModel>(() => {
-    const course = this.editingCourse();
-    return { slug: course?.slug ?? '', targetLanguage: course?.targetLanguage ?? DEFAULT_LOCALES.defaultTarget,
-      instructionLocale: course?.instructionLocale ?? this.i18n.locale(), levelCode: course?.levelCode ?? 'A1',
-      program: course?.program ?? '', coverUrl: course?.coverUrl ?? '', title: course?.title ?? '', summary: course?.summary ?? '' };
+  protected readonly errorMessage = linkedSignal({
+    source: () => this.editingCourse()?.id,
+    computation: (): string | null => null,
   });
-  protected readonly languageSelectOptions = computed<readonly UiSelectOption[]>(() => {
-    const langs = this.languageStore.languages();
-    if (langs.length === 0) {
-      return [{ value: 'es', label: 'Español (es)' }];
-    }
-    return langs.map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` }));
+  private readonly submitted = linkedSignal({
+    source: () => this.editingCourse()?.id,
+    computation: () => false,
   });
+  protected readonly formModel = linkedSignal<AdminCourseDetailDto | null, CourseFormModel & { baseVersion?: number }>({
+    source: this.editingCourse,
+    computation: (course, previous) => {
+      const sameCourse = previous && previous.source?.id === course?.id;
+      if (sameCourse && previous.value.baseVersion !== undefined) return previous.value;
+      const values = previous?.source === course ? previous.value : course;
+      return {
+        slug: values?.slug ?? '',
+        targetLanguage: values?.targetLanguage || this.languageStore.defaultLanguage()?.code || '',
+        instructionLocale: values?.instructionLocale || this.i18n.locale(),
+        levelCode: values?.levelCode || this.languageStore.levels()[0] || '',
+        program: values?.program ?? '',
+        coverUrl: values?.coverUrl ?? '',
+        title: values?.title ?? '',
+        summary: values?.summary ?? '',
+      };
+    },
+  });
+  protected readonly languageSelectOptions = this.languageStore.languageOptions;
+  protected readonly levelSelectOptions = this.languageStore.levelOptions;
 
-  protected readonly levelSelectOptions: readonly UiSelectOption[] = COURSE_LEVELS.map((level) => ({
-    value: level,
-    label: level,
-  }));
+  protected readonly instructionLocaleOptions = computed(() => this.languageStore.instructionLocales().map(value => ({
+    value, label: new Intl.DisplayNames([this.i18n.locale()], { type: 'language' }).of(value) ?? value,
+  })));
 
-  protected readonly instructionLocaleOptions: readonly UiSelectOption[] = [
-    { value: 'uk', label: 'Українська (uk)' },
-    { value: 'en', label: 'English (en)' },
-  ];
+  protected requiredError(field: keyof CourseFormModel): string | null {
+    if (!this.submitted() || (field === 'slug' && this.editingCourse())) return null;
+    return this.formModel()[field].trim() ? null : this.i18n.translate('editor.requiredField');
+  }
 
   protected updateField<K extends keyof CourseFormModel>(field: K, value: CourseFormModel[K]): void {
-    this.formModel.update((prev) => ({ ...prev, [field]: value }));
+    this.formModel.update(prev => ({
+      ...prev, [field]: value, baseVersion: prev.baseVersion ?? this.editingCourse()?.version,
+    }));
   }
 
   protected async chooseCover(event: Event): Promise<void> {
@@ -85,10 +82,15 @@ export class CourseDetailsForm {
 
     this.uploadingCover.set(true);
     this.errorMessage.set(null);
-    const data = new FormData();
-    data.append('file', file);
+    const owner = this.editingCourse()?.id;
+    const original = this.formModel().coverUrl;
     try {
-      const asset = await firstValueFrom(this.mediaApi.uploadMedia(data));
+      if (!validMedia(file, true)) {
+        this.errorMessage.set(this.i18n.translate('editor.invalidMedia'));
+        return;
+      }
+      const asset = await firstValueFrom(this.mediaApi.uploadMedia(mediaPayload(file)));
+      if (this.destroy.destroyed || owner !== this.editingCourse()?.id || this.formModel().coverUrl !== original) return;
       if (asset.kind.toLowerCase() !== 'image') {
         this.errorMessage.set(this.i18n.translate('admin.courseCoverImageRequired'));
         return;
@@ -109,47 +111,29 @@ export class CourseDetailsForm {
       return;
     }
 
+    this.submitted.set(true);
     const value = this.formModel();
-    if (!value.title.trim() || (!this.editingCourse() && !value.slug.trim())) {
+    const editing = this.editingCourse();
+    const scale = editing?.levelScale || this.languageStore.languages().find(lang => lang.code === value.targetLanguage)?.levelScale ||
+      this.languageStore.data()?.levelScale || '';
+    const fields = courseFields(value, scale);
+    if (!fields || (!editing && !value.slug.trim())) {
+      this.errorMessage.set(this.i18n.translate('editor.courseRequired'));
       return;
     }
-
     this.saving.set(true);
     this.errorMessage.set(null);
-
-
     try {
-      const editing = this.editingCourse();
       if (editing) {
-        await firstValueFrom(
-          this.api.updateCourse(editing.id, {
-            title: value.title.trim(),
-            summary: value.summary.trim(),
-            levelScale: editing.levelScale || DEFAULT_LEVEL_SCALE,
-            levelCode: value.levelCode,
-            program: value.program.trim() || null,
-            instructionLocale: value.instructionLocale,
-            coverUrl: value.coverUrl.trim() || null,
-            expectedVersion: editing.version,
-          }),
-        );
+        await firstValueFrom(this.api.updateCourse(editing.id, {
+          ...fields, expectedVersion: value.baseVersion ?? editing.version,
+        }));
       } else {
-        await firstValueFrom(
-          this.api.createCourse({
-            slug: value.slug.trim().toLowerCase(),
-            coverUrl: value.coverUrl.trim() || null,
-            targetLanguage: value.targetLanguage,
-            instructionLocale: value.instructionLocale,
-            levelScale: DEFAULT_LEVEL_SCALE,
-            levelCode: value.levelCode,
-            program: value.program.trim() || null,
-            title: value.title.trim(),
-            summary: value.summary.trim(),
-          }),
-        );
+        await firstValueFrom(this.api.createCourse({
+          ...fields, slug: value.slug.trim().toLowerCase(), targetLanguage: value.targetLanguage,
+        }));
       }
-
-      this.saved.emit();
+      if (!this.destroy.destroyed && this.formModel() === value) this.saved.emit();
     } catch (error: unknown) {
       if (isApiError(error)) {
         this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));

@@ -19,7 +19,7 @@
           width="420"
           height="500"
           priority
-          alt="Andalusian sunlit courtyard with bougainvillea"
+          alt=""
           class="w-full h-72 object-cover"
         />
       </aside>
@@ -27,7 +27,7 @@
       <!-- Right Interactive Stepper + Selection Cards -->
       <div class="lg:col-span-8 p-6 sm:p-10 space-y-7">
         <header class="space-y-5">
-          <ol class="grid grid-cols-4" aria-label="Onboarding progress">
+          <ol class="grid grid-cols-4" [attr.aria-label]="'forms.steps' | t">
             @for (idx of stepNumbers; track idx) {
               <li class="flex flex-col items-center gap-1.5 text-center" [attr.aria-current]="step() === idx ? 'step' : null">
                 <div class="flex items-center w-full">
@@ -98,17 +98,19 @@
 
         <ll-target-language-selector
           [label]="'profile.activeLanguage' | t"
-          [(selected)]="activeTargetLanguage"
+          [selected]="activeTargetLanguage()"
+          [disabled]="busy()"
+          (selectedChange)="setTargetLanguage($event)"
         />
 
         @switch (step()) {
           @case (1) {
             <h2 class="text-lg font-bold">{{ 'onboarding.goalsTitle' | t }}</h2>
             <div class="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3">
-              @for (goal of goalOptions; track goal.id; let idx = $index) {
+              @for (goal of goalOptions(); track goal.id) {
                 <ll-selection-card
-                  [icon]="['✈️', '💼', '🎓', '🏡', '🎭'][idx] || '✨'"
-                  [label]="goal.labelKey | t"
+                  [icon]="goal.icon"
+                  [label]="goal.label"
                   [selected]="selectedGoals().includes(goal.id)"
                   (toggled)="toggleGoal(goal.id)"
                 />
@@ -125,30 +127,30 @@
               </div>
 
               <!-- AI Placement Test Banner / Interactive Quiz / Result Card -->
-              @if (placementOpen()) {
+              @if (placement.placementOpen()) {
                 <div class="rounded-2xl border-2 border-[var(--color-primary)]/40 bg-[var(--color-surface-subtle)] p-5 space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                       <ll-badge tone="primary">✨ AI</ll-badge>
-                      @if (placementTotal() > 0) {
+                      @if (placement.placementTotal() > 0) {
                         <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
-                          {{ 'onboarding.placementQuestionProgress' | t : { current: currentPlacementQuestion() ? placementAnsweredCount() + 1 : placementTotal(), total: placementTotal() } }}
+                          {{ 'onboarding.placementQuestionProgress' | t : { current: placement.currentPlacementQuestion() ? placement.placementAnsweredCount() + 1 : placement.placementTotal(), total: placement.placementTotal() } }}
                         </span>
                       }
                     </div>
-                    <ll-button variant="ghost" size="sm" [disabled]="placementEvaluating()" (clicked)="closePlacementTest()">
+                    <ll-button variant="ghost" size="sm" [disabled]="placement.placementEvaluating()" (clicked)="placement.closePlacementTest()">
                       {{ 'onboarding.placementCloseCta' | t }}
                     </ll-button>
                   </div>
 
-                  @if (placementLoading()) {
+                  @if (placement.placementLoading()) {
                     <ll-state-box kind="loading" [title]="'common.loading' | t" />
-                  } @else if (currentPlacementQuestion(); as question) {
+                  } @else if (placement.currentPlacementQuestion(); as question) {
                     <!-- Progress bar -->
-                    <div class="h-1.5 w-full rounded-full bg-[var(--color-border)] overflow-hidden" role="progressbar" [attr.aria-valuenow]="placementProgressPercent()" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-1.5 w-full rounded-full bg-[var(--color-border)] overflow-hidden" role="progressbar" [attr.aria-valuenow]="placement.placementProgressPercent()" aria-valuemin="0" aria-valuemax="100">
                       <div
                         class="h-full rounded-full bg-[var(--color-primary)] transition-all duration-300"
-                        [style.width.%]="placementProgressPercent()"
+                        [style.width.%]="placement.placementProgressPercent()"
                       ></div>
                     </div>
 
@@ -163,7 +165,7 @@
                       </p>
 
                       @if (question.context) {
-                        <p lang="es" class="text-lg">{{ question.context }}</p>
+                        <p [llTargetLang]="activeTargetLanguage()" class="text-lg">{{ question.context }}</p>
                       }
                       @if (question.options.length) {
                         <div class="grid gap-2.5 sm:grid-cols-2">
@@ -171,18 +173,18 @@
                             <button
                               type="button"
                               class="w-full rounded-xl border-2 px-4 py-3 text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
-                              lang="es"
+                              [llTargetLang]="activeTargetLanguage()"
                               [class.min-h-20]="question.kind === 'cards'"
                               [class.text-left]="question.kind !== 'cards'"
                               [class.text-center]="question.kind === 'cards'"
-                              [attr.aria-pressed]="selectedAdaptiveOption() === optIdx"
-                              [class.border-[var(--color-primary)]]="selectedAdaptiveOption() === optIdx"
-                              [class.bg-[var(--color-primary-soft)]]="selectedAdaptiveOption() === optIdx"
-                              [class.text-[var(--color-primary)]]="selectedAdaptiveOption() === optIdx"
-                              [class.border-[var(--color-border)]]="selectedAdaptiveOption() !== optIdx"
-                              [class.bg-[var(--color-surface-card)]]="selectedAdaptiveOption() !== optIdx"
-                              [class.text-[var(--color-text-primary)]]="selectedAdaptiveOption() !== optIdx"
-                              (click)="selectedAdaptiveOption.set(optIdx)"
+                              [attr.aria-pressed]="placement.selectedAdaptiveOption() === optIdx"
+                              [class.border-[var(--color-primary)]]="placement.selectedAdaptiveOption() === optIdx"
+                              [class.bg-[var(--color-primary-soft)]]="placement.selectedAdaptiveOption() === optIdx"
+                              [class.text-[var(--color-primary)]]="placement.selectedAdaptiveOption() === optIdx"
+                              [class.border-[var(--color-border)]]="placement.selectedAdaptiveOption() !== optIdx"
+                              [class.bg-[var(--color-surface-card)]]="placement.selectedAdaptiveOption() !== optIdx"
+                              [class.text-[var(--color-text-primary)]]="placement.selectedAdaptiveOption() !== optIdx"
+                              (click)="placement.selectedAdaptiveOption.set(optIdx)"
                             >
                               {{ opt }}
                             </button>
@@ -190,35 +192,35 @@
                         </div>
 
                       } @else {
-                        <textarea #answerInput aria-labelledby="placement-prompt" lang="es" maxlength="1200"
-                          [rows]="question.kind === 'gap' ? 2 : 5" [value]="responseText()"
-                          (input)="responseText.set(answerInput.value)"
+                        <textarea #answerInput aria-labelledby="placement-prompt" [llTargetLang]="activeTargetLanguage()" maxlength="1200"
+                          [rows]="question.kind === 'gap' ? 2 : 5" [value]="placement.responseText()"
+                          (input)="placement.responseText.set(answerInput.value)"
                           class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3 text-base"></textarea>
                       }
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)]">
                       <span class="text-xs text-[var(--color-text-secondary)]">
-                        {{ 'onboarding.placementAnsweredCount' | t : { answered: placementAnsweredCount(), total: placementTotal() } }}
+                        {{ 'onboarding.placementAnsweredCount' | t : { answered: placement.placementAnsweredCount(), total: placement.placementTotal() } }}
                       </span>
 
                       <div class="flex flex-wrap items-center gap-2">
                         @if (question.canSkip) {
-                          <ll-button variant="ghost" size="sm" [disabled]="placementEvaluating()" (clicked)="nextPlacementQuestion(true)">
+                          <ll-button variant="ghost" size="sm" [disabled]="placement.placementEvaluating()" (clicked)="placement.nextPlacementQuestion(true)">
                             {{ 'onboarding.placementSkipAnswer' | t }}
                           </ll-button>
                         }
                           <ll-button
                             size="sm"
-                            [loading]="placementEvaluating()"
-                            [disabled]="!canSubmitAnswer()"
-                            (clicked)="nextPlacementQuestion()"
+                            [loading]="placement.placementEvaluating()"
+                            [disabled]="!placement.canSubmitAnswer()"
+                            (clicked)="placement.nextPlacementQuestion()"
                           >
                             {{ 'onboarding.placementNextQuestion' | t }} →
                           </ll-button>
                       </div>
                     </div>
-                  } @else if (adaptiveAttempt()?.readyToFinish) {
+                  } @else if (placement.adaptiveAttempt()?.readyToFinish) {
                     <div class="space-y-4">
                       <div class="space-y-1.5">
                         <label for="placement-self-note-final" class="block text-xs font-semibold text-[var(--color-text-secondary)]">
@@ -227,8 +229,8 @@
                         <textarea
                           id="placement-self-note-final" maxlength="500"
                           rows="2"
-                          [value]="placementSelfNote()"
-                          (input)="onPlacementSelfNoteInput($event)"
+                          [value]="placement.placementSelfNote()"
+                          (input)="placement.onPlacementSelfNoteInput($event)"
                           [placeholder]="'onboarding.placementSelfNotePlaceholder' | t"
                           class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm text-[var(--color-text-primary)]"
                         ></textarea>
@@ -236,17 +238,17 @@
                       <div class="flex justify-end">
                         <ll-button
                           size="sm"
-                          [loading]="placementEvaluating()"
-                          (clicked)="submitPlacementTest()"
+                          [loading]="placement.placementEvaluating()"
+                          (clicked)="placement.submitPlacementTest()"
                         >
-                          {{ (placementEvaluating() ? 'onboarding.placementEvaluating' : 'onboarding.placementSubmitCta') | t }} ✨
+                          {{ (placement.placementEvaluating() ? 'onboarding.placementEvaluating' : 'onboarding.placementSubmitCta') | t }} ✨
                         </ll-button>
                       </div>
                     </div>
                   }
                 </div>
               } @else {
-                @if (placementResult(); as result) {
+                @if (placement.placementResult(); as result) {
                   <div class="rounded-2xl border-2 border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)]/50 p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                       <div class="flex flex-wrap items-center gap-2">
@@ -257,7 +259,7 @@
                           {{ 'onboarding.placementResultScore' | t : { correct: result.correctCount, total: result.totalQuestions, percent: result.scorePercent } }}
                         </ll-badge>
                       </div>
-                      <ll-button variant="secondary" size="sm" (clicked)="startPlacementTest(true)">
+                      <ll-button variant="secondary" size="sm" (clicked)="placement.startPlacementTest(true)">
                         {{ 'onboarding.placementRetakeCta' | t }}
                       </ll-button>
                     </div>
@@ -313,18 +315,18 @@
                         {{ 'onboarding.placementBannerSubtitle' | t }}
                       </p>
                     </div>
-                    <ll-button variant="secondary" size="sm" class="shrink-0" (clicked)="startPlacementTest()">
+                    <ll-button variant="secondary" size="sm" class="shrink-0" (clicked)="placement.startPlacementTest()">
                       {{ 'onboarding.placementStartCta' | t }} ✨
                     </ll-button>
                   </div>
                 }
 
                 <div class="grid gap-3.5 sm:grid-cols-3">
-                  @for (level of cefrLevels; track level; let idx = $index) {
+                  @for (level of cefrLevels(); track level; let idx = $index) {
                     <ll-selection-card
-                      [icon]="['🌱', '🌿', '🌳', '🔥', '⭐', '👑'][idx]"
+                      [icon]="['🌱', '🌿', '🌳', '🔥', '⭐', '👑'][idx] ?? '⭐'"
                       [label]="level"
-                      [description]="('landing.level' + level) | t"
+                      [description]="levelDescription(level)"
                       [selected]="selectedLevel() === level"
                       (toggled)="selectedLevel.set(level)"
                     />
@@ -337,10 +339,10 @@
           @case (3) {
             <h2 class="text-lg font-bold">{{ 'onboarding.interestsTitle' | t }}</h2>
             <div class="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3">
-              @for (interest of interestOptions; track interest.id; let idx = $index) {
+              @for (interest of interestOptions(); track interest.id) {
                 <ll-selection-card
-                  [icon]="['🥘', '🎬', '💻', '🗺️', '☕', '📊'][idx] || '✨'"
-                  [label]="interest.labelKey | t"
+                  [icon]="interest.icon"
+                  [label]="interest.label"
                   [selected]="selectedInterests().includes(interest.id)"
                   (toggled)="toggleInterest(interest.id)"
                 />
@@ -354,7 +356,7 @@
             <div class="space-y-3">
               <p class="text-sm font-medium">{{ 'onboarding.dailyMinutesLabel' | t }}</p>
               <div class="grid gap-2.5 grid-cols-2 sm:grid-cols-5">
-                @for (mins of allowedDailyMinutes; track mins) {
+                @for (mins of allowedDailyMinutes(); track mins) {
                   <ll-selection-card
                     icon="⏱️"
                     [label]="mins + ' ' + ('onboarding.minutesSuffix' | t)"
@@ -373,17 +375,22 @@
                   (change)="onLocaleSelect($event)"
                   class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2.5 text-sm"
                 >
-                  <option value="uk">Українська (UK)</option>
-                  <option value="en">English (EN)</option>
+                      @for (locale of locales(); track locale.value) {
+                        <option [value]="locale.value">{{ locale.name }}</option>
+                      }
                 </select>
               </ll-field>
 
-              <ll-field fieldId="onboard-tz" [label]="'onboarding.timezoneLabel' | t">
+              <ll-field fieldId="onboard-tz" [label]="'onboarding.timezoneLabel' | t"
+                        [errorMessage]="timezoneValid() ? null : ('forms.zone' | t)">
                 <input
+                  llFieldControl
                   id="onboard-tz"
                   type="text"
                   [value]="timezone()"
                   (input)="onTimezoneInput($event)"
+                  (keydown)="onTimezoneKeydown($event)"
+                  [readOnly]="busy()"
                   class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2.5 text-sm"
                 />
               </ll-field>
@@ -394,16 +401,16 @@
         <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--color-border)]">
           <div class="flex items-center gap-2">
             @if (step() > 1) {
-              <ll-button variant="secondary" [disabled]="saving()" (clicked)="goBack()">
+              <ll-button variant="secondary" [disabled]="busy()" (clicked)="goBack()">
                 ← {{ 'common.back' | t }}
               </ll-button>
             }
-            <ll-button variant="ghost" [disabled]="saving()" (clicked)="skipOnboarding()">
+            <ll-button variant="ghost" [disabled]="busy()" (clicked)="skipOnboarding()">
               {{ 'common.skip' | t }}
             </ll-button>
           </div>
 
-          <ll-button [loading]="saving()" [disabled]="placementOpen() || placementEvaluating()" (clicked)="saveAndContinue()">
+          <ll-button [loading]="saving()" [disabled]="!canContinue()" (clicked)="saveAndContinue()">
             {{ (step() === 4 ? 'common.finish' : 'common.next') | t }} →
           </ll-button>
         </div>

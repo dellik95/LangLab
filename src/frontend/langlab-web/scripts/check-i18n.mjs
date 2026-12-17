@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const i18nDir = resolve(process.cwd(), 'public', 'i18n');
@@ -42,7 +42,29 @@ const ukKeys = flattenKeys(uk);
 const enKeys = flattenKeys(en);
 const errors = [];
 
+function placeholders(value) {
+  return [...new Set([...value.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map(match => match[1]))].sort().join(',');
+}
+
+// Check literal UI keys only. Course content and API data are not translation keys.
+const source = resolve(process.cwd(), 'src', 'app');
+if (existsSync(source)) {
+  for (const file of readdirSync(source, { recursive: true })) {
+    if (!/\.(?:html|ts)$/.test(file) || /\.(?:fixture|spec)\.ts$/.test(file)) continue;
+    const text = readFileSync(resolve(source, file), 'utf8');
+    const literals = /['"]([\w-]+(?:\.[\w-]+)+)['"]\s*\|\s*t\b|\.translate\(\s*['"]([\w-]+(?:\.[\w-]+)+)['"]\s*[,)]/g;
+    for (const match of text.matchAll(literals)) {
+      const key = match[1] ?? match[2];
+      if (!ukKeys.has(key) && !enKeys.has(key)) errors.push(`Missing UI key in ${file}: ${key}`);
+    }
+  }
+}
+
 for (const [key, value] of ukKeys) {
+  const other = enKeys.get(key);
+  if (typeof other === 'string' && typeof value === 'string' && placeholders(value) !== placeholders(other)) {
+    errors.push(`Different placeholders in ${key}: uk [${placeholders(value)}], en [${placeholders(other)}]`);
+  }
   if (!enKeys.has(key)) {
     errors.push(`Missing in en.json: ${key}`);
   }

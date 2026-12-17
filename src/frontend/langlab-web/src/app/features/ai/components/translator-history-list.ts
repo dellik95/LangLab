@@ -1,8 +1,10 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { inject, Component, input, output } from '@angular/core';
 import { TranslationHistoryItemDto } from '../../../core/ai/ai.models';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiBadge, UiCard, UiIcon, UiSpeakButton, UiStateBox } from '../../../shared/ui';
+import { UiBadge, UiCard, UiIcon, UiStateBox } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-translator-history-list',
@@ -29,7 +31,7 @@ import { UiBadge, UiCard, UiIcon, UiSpeakButton, UiStateBox } from '../../../sha
                   </ll-badge>
                   <ll-badge tone="neutral">{{ item.levelCode }}</ll-badge>
                   <span class="text-[var(--color-text-secondary)]">
-                    {{ item.createdAtUtc | date : 'short' }}
+                    {{ item.createdAtUtc | date : 'short' : undefined : formatLocale() }}
                   </span>
                 </div>
 
@@ -72,6 +74,8 @@ import { UiBadge, UiCard, UiIcon, UiSpeakButton, UiStateBox } from '../../../sha
   `,
 })
 export class TranslatorHistoryList {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   readonly items = input<readonly TranslationHistoryItemDto[]>([]);
   readonly loading = input(false);
   readonly loadRequested = output<TranslationHistoryItemDto>();

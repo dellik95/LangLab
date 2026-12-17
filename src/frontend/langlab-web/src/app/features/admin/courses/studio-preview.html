@@ -1,0 +1,149 @@
+<div class="grid gap-6 xl:grid-cols-12 items-start">
+  <!-- Left: Generated Course Tree (Modules -> Lessons) -->
+  <div class="xl:col-span-4 space-y-3">
+    @for (mod of blueprint()!.modules; track $index; let mIdx = $index) {
+      <ll-card>
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <ll-badge tone="primary">M{{ mIdx + 1 }}</ll-badge>
+            <ll-input
+              size="sm"
+              [value]="mod.title"
+              (valueChange)="updateModuleTitle(mIdx, $event)"
+            />
+          </div>
+          <div class="space-y-1.5">
+            @for (les of mod.lessons; track $index; let lIdx = $index) {
+              <button
+                type="button"
+                (click)="selectLesson(mIdx, lIdx)"
+                class="w-full rounded-xl border px-3 py-2.5 text-left transition-all flex items-center justify-between gap-2 cursor-pointer"
+                [class]="
+                  selectedModuleIdx() === mIdx && selectedLessonIdx() === lIdx
+                    ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)]/45 font-bold text-[var(--color-text-primary)]'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]/50'
+                "
+              >
+                <span class="min-w-0">
+                  <span class="block text-xs font-bold text-[var(--color-text-primary)] truncate">
+                    {{ mIdx + 1 }}.{{ lIdx + 1 }} {{ les.title }}
+                  </span>
+                  <span class="block text-[11px] text-[var(--color-text-muted)] truncate">{{
+                    les.summary
+                  }}</span>
+                </span>
+                @if (generation.failed(mIdx, lIdx)) {
+                  <span>{{ 'editor.failedLesson' | t }}</span>
+                } @else if (
+                  generation.current()?.lesson === lIdx && generation.current()?.module === mIdx
+                ) {
+                  <span>{{ 'common.loading' | t }}</span>
+                } @else if (les.contentJson) {
+                  <ll-icon name="check" [size]="14" />
+                }
+                <ll-icon name="chevron-right" [size]="14" class="shrink-0" />
+              </button>
+            }
+          </div>
+        </div>
+      </ll-card>
+    }
+  </div>
+
+  <!-- Right: Live Student Preview OR Embedded Visual Block Studio for Selected Lesson -->
+  <div class="xl:col-span-8 min-w-0 space-y-4">
+    @if (activeLesson(); as les) {
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div
+          class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-0.5 text-xs font-bold"
+        >
+          <button
+            type="button"
+            (click)="lessonPaneMode.set('preview')"
+            class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 cursor-pointer"
+            [class]="
+              lessonPaneMode() === 'preview'
+                ? 'bg-[var(--color-primary)] text-white'
+                : 'text-[var(--color-text-secondary)]'
+            "
+          >
+            <ll-icon name="eye" [size]="14" />
+            {{ 'studio.studentPreviewTab' | t }}
+          </button>
+          <button
+            type="button"
+            (click)="lessonPaneMode.set('edit')"
+            class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 cursor-pointer"
+            [class]="
+              lessonPaneMode() === 'edit'
+                ? 'bg-[var(--color-primary)] text-white'
+                : 'text-[var(--color-text-secondary)]'
+            "
+          >
+            <ll-icon name="edit" [size]="14" />
+            {{ 'studio.editBlocksTab' | t }}
+          </button>
+        </div>
+
+        <ll-input
+          size="sm"
+          class="max-w-xs"
+          [value]="les.title"
+          (valueChange)="updateActiveLessonField('title', $event)"
+        />
+      </div>
+
+      @if (!les.contentJson) {
+        @if (generation.failed(selectedModuleIdx(), selectedLessonIdx())) {
+          <ll-button
+            [disabled]="generation.busy()"
+            (clicked)="retry.emit({ module: selectedModuleIdx(), lesson: selectedLessonIdx() })"
+          >
+            {{ 'common.retry' | t }}
+          </ll-button>
+        } @else {
+          <p role="status">{{ 'studio.lessonPending' | t }}</p>
+        }
+      } @else if (lessonPaneMode() === 'preview') {
+        @if (activeHandbook(); as hb) {
+          <div
+            class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4"
+          >
+            @defer (on immediate) {
+              <ll-lesson-handbook
+                [handbook]="hb"
+                [title]="les.title"
+                [summary]="les.summary"
+                [moduleTitle]="activeModule()?.title || ''"
+                [targetLanguage]="blueprint()!.targetLanguage"
+                [lessonId]="'preview-' + selectedModuleIdx() + '-' + selectedLessonIdx()"
+              />
+            } @placeholder {
+              <div class="min-h-24" aria-busy="true"></div>
+            } @error {
+              <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+            }
+          </div>
+        }
+      } @else {
+        @defer (on immediate) {
+          <ll-lesson-block-editor
+            [lessonId]="'preview-' + selectedModuleIdx() + '-' + selectedLessonIdx()"
+            [embeddedMode]="true"
+            [externalTitle]="les.title"
+            [externalSummary]="les.summary"
+            [externalContentJson]="les.contentJson"
+            [targetLanguage]="blueprint()!.targetLanguage"
+            [levelCode]="blueprint()!.levelCode"
+            [moduleTitle]="activeModule()?.title || ''"
+            (contentJsonChange)="updateActiveLessonField('contentJson', $event)"
+          />
+        } @placeholder {
+          <div class="min-h-24" aria-busy="true"></div>
+        } @error {
+          <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+        }
+      }
+    }
+  </div>
+</div>

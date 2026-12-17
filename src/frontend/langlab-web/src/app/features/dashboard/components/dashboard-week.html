@@ -1,0 +1,87 @@
+<div class="lg:col-span-4 min-w-0 flex">
+  <ll-card class="w-full h-full">
+    <div class="h-full flex flex-col justify-between space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]">
+            <ll-icon name="activity" [size]="15" />
+          </span>
+          <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+            {{ 'dashboard.weeklyActivity' | t }}
+          </h2>
+        </div>
+        <ll-badge tone="primary">+{{ weeklyXpTotal() }} XP</ll-badge>
+      </div>
+
+      <div
+        class="grid grid-cols-7 gap-2 items-end h-40 pt-5"
+        role="img"
+        [attr.aria-label]="'dashboard.weeklyActivity' | t"
+      >
+        @for (bar of weeklyBars(); track bar.date) {
+          <div
+            class="group/bar flex flex-col items-center gap-1.5 h-full justify-end"
+            [title]="bar.date + ': ' + bar.xpEarned + ' XP · ' + bar.studyMinutes + ' ' + ('progress.minShort' | t)"
+          >
+            <span class="text-[10px] font-bold tabular-nums text-[var(--color-primary-on-soft)] opacity-0 group-hover/bar:opacity-100 transition-opacity leading-none">
+              {{ bar.xpEarned > 0 ? bar.xpEarned : '' }}
+            </span>
+            <div
+              class="w-full max-w-7 rounded-t-lg rounded-b-sm transition-all duration-300"
+              [style.height.%]="bar.heightPercent"
+              [class.bg-gradient-to-t]="bar.isToday || bar.goalMet"
+              [class.from-[var(--color-primary)]]="bar.isToday || bar.goalMet"
+              [class.to-[var(--color-primary-end)]]="bar.isToday || bar.goalMet"
+              [class.shadow-[0_4px_12px_-2px_rgba(200,75,36,0.42)]]="bar.isToday"
+              [class.bg-[var(--color-primary-soft)]]="!bar.isToday && !bar.goalMet && bar.hasActivity"
+              [class.bg-[var(--color-surface-subtle)]]="!bar.hasActivity"
+            ></div>
+            <span
+              class="text-[11px] leading-none"
+              [class.font-extrabold]="bar.isToday"
+              [class.text-[var(--color-primary-on-soft)]]="bar.isToday"
+              [class.font-medium]="!bar.isToday"
+              [class.text-[var(--color-text-secondary)]]="!bar.isToday"
+            >
+              {{ ('progress.day_' + bar.dayKey) | t }}
+            </span>
+          </div>
+        }
+      </div>
+
+      <!-- Accessible data table alternative for screen readers (WCAG 2.1 AA) -->
+      <table class="sr-only">
+        <caption>{{ 'dashboard.weeklyActivity' | t }}</caption>
+        <thead>
+          <tr>
+            <th>{{ 'progress.colDate' | t }}</th>
+            <th>{{ 'progress.colMinutes' | t }}</th>
+            <th>{{ 'progress.colLessons' | t }}</th>
+            <th>XP</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (bar of weeklyBars(); track bar.date) {
+            <tr>
+              <td>{{ bar.date }}</td>
+              <td>{{ bar.studyMinutes }}</td>
+              <td>{{ bar.lessonsCompleted }}</td>
+              <td>{{ bar.xpEarned }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="flex items-center justify-between pt-3 border-t border-[var(--color-border)] text-xs">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-text-secondary)]">
+          <ll-icon name="snowflake" [size]="14" class="text-[var(--color-sky)]" />
+          <span>{{ 'progress.freezesCount' | t : { count: progressStore.streakFreezes(), max: progressStore.maxStreakFreezes() } }}</span>
+        </span>
+        <ll-link to="/app/progress" variant="inline">
+          <span class="text-xs">{{ 'nav.progress' | t }}</span>
+          <ll-icon name="arrow-right" [size]="13" />
+        </ll-link>
+      </div>
+    </div>
+  </ll-card>
+</div>

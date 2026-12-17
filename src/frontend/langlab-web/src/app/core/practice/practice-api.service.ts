@@ -2,7 +2,7 @@ import type { SpeechPlaybackUrl } from '../speech/speech.service';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_ROUTES } from '../constants/app.constants';
+import { API_ROUTES } from '../constants/api-routes';
 import {
   AdminExerciseDto,
   CompleteSessionResponse,

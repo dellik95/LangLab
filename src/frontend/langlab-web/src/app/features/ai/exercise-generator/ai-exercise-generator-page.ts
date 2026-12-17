@@ -1,30 +1,28 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { newActionId } from '../../../core/api/action-id';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { AiQuota } from '../components/ai-quota';
+import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
+import { SessionStore } from '../../../core/session/session.store';
+import { LanguageRegistryStore, optionSelection } from '../../../core/languages/language-registry.store';
+import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { ExerciseGeneratorApi } from '../../../core/ai/exercise-api.service';
 import {
-  AiQuotaSummaryDto,
-  CefrLevel,
   ExerciseSetDetailDto,
   ExerciseSetSummaryDto,
-  GeneratorExerciseType,
 } from '../../../core/ai/ai.models';
-import { isApiError } from '../../../core/api/api-error.model';
+import { aiErrors } from '../ai-error';
+import { aiContext, aiHistory } from '../ai-tool';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiIcon,
-  UiPageHeader,
-  UiStateBox,
-} from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiIcon, UiPageHeader, UiStateBox } from '../../../shared/ui';
 import { AiToolsNav } from '../components/ai-tools-nav';
 
 @Component({
   selector: 'll-ai-exercise-generator-page',
   imports: [
+    AiQuota,
     AiToolsNav,
     TranslatePipe,
     UiAlert,
@@ -36,39 +34,51 @@ import { AiToolsNav } from '../components/ai-tools-nav';
   ],
   templateUrl: './ai-exercise-generator-page.html',
 })
-export class AiExerciseGeneratorPage implements OnInit {
-  private readonly aiApi = inject(AiApiService);
+export class AiExerciseGeneratorPage {
+  protected readonly languageStore = inject(LanguageRegistryStore);
+  private readonly sessionStore = inject(SessionStore);
+  private readonly usage = inject(AiUsageApi);
+  private readonly aiApi = inject(ExerciseGeneratorApi);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
+  protected readonly language = computed(() =>
+    this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
+  );
+  private readonly context = aiContext(this.language);
   private readonly router = inject(Router);
 
-  protected readonly levels: readonly CefrLevel[] = ['A1', 'A2', 'B1', 'B2'];
-  protected readonly exerciseTypes: readonly GeneratorExerciseType[] = [
-    'Mixed',
-    'MultipleChoice',
-    'FillInBlank',
-    'TrueFalse',
-    'Translation',
-    'WordOrder',
-  ];
-  protected readonly counts: readonly number[] = [3, 5, 8, 10];
+  protected readonly levels = this.languageStore.levels;
+  protected readonly exerciseTypes = this.languageStore.exerciseTypes;
+  protected readonly counts = this.languageStore.exerciseCounts;
 
-  protected readonly topic = signal('');
-  protected readonly selectedLevel = signal<CefrLevel>('A2');
-  protected readonly selectedType = signal<GeneratorExerciseType>('Mixed');
-  protected readonly selectedCount = signal<number>(5);
+  protected readonly topic = this.context.local('');
+  protected readonly selectedLevel = this.languageStore.levelSelection(true);
+  protected readonly selectedType = optionSelection(this.exerciseTypes);
+  protected readonly selectedCount = linkedSignal({
+    source: this.languageStore.data,
+    computation: (options, previous): number => {
+      const current = previous?.value;
+      return typeof current === 'number' && options && current >= options.exerciseMinCount && current <= options.exerciseMaxCount
+        ? current : options?.defaultExerciseCount ?? 0;
+    },
+  });
 
-  protected readonly generating = signal(false);
-  protected readonly startingSession = signal(false);
-  protected readonly submittingReview = signal(false);
-  protected readonly loadingHistory = signal(false);
+  protected readonly generating = this.context.local(false);
+  protected readonly startingSession = this.context.local(false);
+  protected readonly submittingReview = this.context.local(false);
 
-  protected readonly currentSet = signal<ExerciseSetDetailDto | null>(null);
-  protected readonly recentSets = signal<readonly ExerciseSetSummaryDto[]>([]);
-  protected readonly quota = signal<AiQuotaSummaryDto | null>(null);
+  protected readonly currentSet = this.context.local<ExerciseSetDetailDto | null>(null);
+  private readonly history = aiHistory(this.context, () => this.aiApi.listExerciseSets(15));
+  protected readonly loadingHistory = this.history.loading;
+  protected readonly recentSets = this.history.items;
+  private readonly quotaSource = rxResource({
+    params: this.context.key,
+    stream: () => this.usage.getQuota('exercise-generator'),
+  });
+  protected readonly quota = computed(() => this.quotaSource.hasValue() ? this.quotaSource.value() : null);
 
-  protected readonly errorMessage = signal<string | null>(null);
-  protected readonly errorTraceId = signal<string | null>(null);
-  protected readonly infoBanner = signal<string | null>(null);
+  protected readonly errors = aiErrors(this.context.key, () => this.history.error());
+  protected readonly infoBanner = this.context.local<string | null>(null);
 
   protected readonly sampleTopics = computed(() =>
     this.i18n.locale() === 'en'
@@ -76,102 +86,107 @@ export class AiExerciseGeneratorPage implements OnInit {
       : ['Ser vs Estar', 'У кав’ярні та ресторані', 'Щоденна рутина (зворотні дієслова)', 'Подорожі та транспорт', 'Минулий час Pretérito Indefinido'],
   );
 
-  protected readonly compactRemainingTokens = computed(() => {
-    const tokens = this.quota()?.remainingTokens ?? 0;
-    return tokens >= 1000 ? `${(tokens / 1000).toFixed(1)}k` : String(tokens);
-  });
 
-  ngOnInit(): void {
-    void this.loadInitial();
-  }
 
   protected onTopicInput(event: Event): void {
     this.topic.set((event.target as HTMLInputElement).value);
   }
 
+  private readonly busy = computed(() => this.generating() || this.submittingReview() || this.startingSession());
+  protected readonly canGenerate = computed(() => !!this.languageStore.data() && !!this.language() &&
+    !!this.selectedLevel() && !this.busy());
+
   protected async onGenerate(): Promise<void> {
-    if (this.generating()) {
+    if (!this.canGenerate()) {
       return;
     }
 
     const trimmedTopic = this.topic().trim();
     if (!trimmedTopic) {
-      this.errorMessage.set(this.i18n.translate('ai.genTopicRequired'));
+      this.errors.validation('ai.genTopicRequired');
       return;
     }
 
-    this.errorMessage.set(null);
-    this.errorTraceId.set(null);
+    this.errors.clear();
     this.infoBanner.set(null);
     this.generating.set(true);
 
+    const valid = this.context.begin();
     try {
       const result = await firstValueFrom(
         this.aiApi.generateExerciseSet({
           topic: trimmedTopic,
-          targetLanguage: 'es',
+          targetLanguage: this.language(),
           instructionLocale: this.i18n.locale(),
           levelCode: this.selectedLevel(),
           exerciseType: this.selectedType(),
           count: this.selectedCount(),
-          requestId: this.createIdempotencyKey('gen'),
+          requestId: newActionId(),
         }),
       );
+      if (!valid()) return;
       this.currentSet.set(result);
-      this.recentSets.update((list) => [result.job, ...list.filter((j) => j.id !== result.job.id)]);
-      void this.loadQuota();
+      this.history.reload();
+      this.quotaSource.reload();
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     } finally {
-      this.generating.set(false);
+      if (valid()) this.generating.set(false);
     }
   }
 
   protected async onSelectRecentSet(summary: ExerciseSetSummaryDto): Promise<void> {
-    this.errorMessage.set(null);
+    if (this.busy()) return;
+    this.errors.clear();
+    const valid = this.context.begin();
     try {
       const detail = await firstValueFrom(this.aiApi.getExerciseSet(summary.id));
+      if (!valid()) return;
       this.currentSet.set(detail);
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     }
   }
 
   protected async onStartPrivateSession(): Promise<void> {
     const active = this.currentSet();
-    if (!active || this.startingSession()) {
+    if (!active || this.busy()) {
       return;
     }
 
-    this.errorMessage.set(null);
+    this.errors.clear();
     this.startingSession.set(true);
+    const valid = this.context.begin();
     try {
       const startKey = `start-${active.job.id}`;
       const response = await firstValueFrom(this.aiApi.startExerciseSetSession(active.job.id, startKey));
+      if (!valid()) return;
       await this.router.navigate(['/app/practice/session', response.sessionId]);
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     } finally {
-      this.startingSession.set(false);
+      if (valid()) this.startingSession.set(false);
     }
   }
 
   protected async onSubmitForEditorialReview(): Promise<void> {
     const active = this.currentSet();
-    if (!active || this.submittingReview()) {
+    if (!active || this.busy()) {
       return;
     }
 
-    this.errorMessage.set(null);
+    this.errors.clear();
     this.submittingReview.set(true);
+    const valid = this.context.begin();
     try {
       const updated = await firstValueFrom(this.aiApi.submitExerciseSetForReview(active.job.id));
+      if (!valid()) return;
       this.currentSet.set(updated);
       this.infoBanner.set(this.i18n.translate('ai.genSubmittedReview'));
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     } finally {
-      this.submittingReview.set(false);
+      if (valid()) this.submittingReview.set(false);
     }
   }
 
@@ -201,47 +216,5 @@ export class AiExerciseGeneratorPage implements OnInit {
       return tokens.filter((t): t is string => typeof t === 'string');
     }
     return [];
-  }
-
-  private async loadInitial(): Promise<void> {
-    this.loadingHistory.set(true);
-    try {
-      const [sets] = await Promise.all([
-        firstValueFrom(this.aiApi.listExerciseSets(15)),
-        this.loadQuota(),
-      ]);
-      this.recentSets.set(sets);
-    } catch {
-      // Non-critical initial history load
-    } finally {
-      this.loadingHistory.set(false);
-    }
-  }
-
-  private async loadQuota(): Promise<void> {
-    try {
-      const q = await firstValueFrom(this.aiApi.getQuota('exercise-generator'));
-      this.quota.set(q);
-    } catch {
-      // Non-critical
-    }
-  }
-
-  private applyError(err: unknown): void {
-    if (isApiError(err)) {
-      this.errorMessage.set(err.detail || this.i18n.translate('common.errorGeneric'));
-      this.errorTraceId.set(err.traceId);
-    } else {
-      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
-      this.errorTraceId.set(null);
-    }
-  }
-
-  private createIdempotencyKey(prefix: string): string {
-    const rand =
-      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID()
-        : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    return `${prefix}-${rand}`;
   }
 }

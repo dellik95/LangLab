@@ -7,8 +7,6 @@ namespace LangLab.Content.Application.Vocabulary.LearningPaths;
 
 public sealed class GetLearningPathQueryHandler(ILearningPathRepository repository)
 {
-    private static readonly string[] CefrLevelsOrder = ["A1", "A2", "B1", "B2", "C1", "C2"];
-
     public async Task<LearningPathDto> HandleAsync(
         Guid userId,
         string targetLanguageCode,
@@ -63,8 +61,8 @@ public sealed class GetLearningPathQueryHandler(ILearningPathRepository reposito
         IReadOnlyDictionary<Guid, PathProgress> progressByLesson,
         IReadOnlyDictionary<Guid, int> lexemeCounts)
     {
-        var levelNodes = new List<CefrLevelNodeDto>(CefrLevelsOrder.Length);
-        foreach (var lvl in CefrLevelsOrder)
+        var levelNodes = new List<CefrLevelNodeDto>(ProficiencyLevels.Cefr.Count);
+        foreach (var lvl in ProficiencyLevels.Cefr)
         {
             var matched = courses.FirstOrDefault(c => string.Equals(c.LevelCode, lvl, StringComparison.OrdinalIgnoreCase));
             if (matched is null)

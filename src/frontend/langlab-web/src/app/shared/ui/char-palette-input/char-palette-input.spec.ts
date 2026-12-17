@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { Component, signal } from '@angular/core';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { ApplicationRef, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { TargetText } from '../target-text/target-text';
@@ -30,8 +30,14 @@ describe('TargetText & CharPaletteInput (#105)', () => {
       providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
-    const store = TestBed.inject(LanguageRegistryStore);
-    store.setLanguagesForTesting([
+    TestBed.inject(LanguageRegistryStore);
+    TestBed.tick();
+    TestBed.inject(HttpTestingController).expectOne('/api/languages/options').flush({
+      goals: ['travel'], interests: ['daily-life'],
+      tutorModes: ['grammar'], writingTypes: ['email'], exerciseTypes: ['Mixed'],
+      exerciseMinCount: 1, exerciseMaxCount: 4, defaultExerciseCount: 3,
+      levels: ['A1'], levelScale: 'CEFR', defaultAiLevel: 'A1', programs: [], dailyMinutes: [15], defaultDailyMinutes: 15,
+      instructionLocales: ['uk', 'en'], languages: [
       {
         code: 'es',
         defaultVariant: 'es-ES',
@@ -60,7 +66,8 @@ describe('TargetText & CharPaletteInput (#105)', () => {
         sttLocale: 'de-DE',
         normalizationProfile: 'de-default',
       },
-    ]);
+    ] });
+    await TestBed.inject(ApplicationRef).whenStable();
   });
 
   it('sets lang/dir on target text and inserts special character at caret without losing position', () => {
@@ -85,6 +92,27 @@ describe('TargetText & CharPaletteInput (#105)', () => {
 
     expect(fixture.componentInstance.answer()).toBe('españa');
     expect(input.selectionStart).toBe(5);
+  });
+
+  it('moves a single tab stop through the configured palette and resets it on language change', () => {
+    const fixture = TestBed.createComponent(PaletteHost);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    const active = () => el.querySelector<HTMLButtonElement>('[role="toolbar"] button[tabindex="0"]')!;
+    const press = (key: string, character: string) => {
+      active().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
+      expect(active().textContent?.trim()).toBe(character);
+      expect(document.activeElement).toBe(active());
+    };
+    press('End', '¡');
+    press('ArrowRight', 'ñ');
+    press('ArrowLeft', '¡');
+    press('Home', 'ñ');
+    press('ArrowRight', 'á');
+    fixture.componentInstance.lang.set('de');
+    fixture.detectChanges();
+    expect(active().textContent?.trim()).toBe('ä');
   });
 
   it('switches palette characters when targetLanguage changes', () => {

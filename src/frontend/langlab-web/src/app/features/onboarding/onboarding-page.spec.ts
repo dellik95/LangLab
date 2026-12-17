@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { firstValueFrom, of } from 'rxjs';
@@ -93,6 +94,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
       imports: [OnboardingPage],
       providers: [
         provideRouter([]),
+        provideHttpClient(),
         { provide: ProfileApiService, useValue: profileApiMock },
         { provide: PlacementApiService, useValue: learningApiMock },
       ],
@@ -103,6 +105,12 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
     const router = TestBed.inject(Router);
     const navigateSpy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
     const sessionStore = TestBed.inject(SessionStore);
+    sessionStore.setSession({
+      accessToken: 'test', expiresAtUtc: '', user: {
+        id: 'u-1', displayName: 'Student', email: 'test@example.com', roles: ['Student'],
+        uiLocale: 'uk', activeTargetLanguage: 'es', onboardingCompleted: false,
+      },
+    });
     const fixture = TestBed.createComponent(OnboardingPage);
     return { fixture, profileApiMock, learningApiMock, navigateSpy, sessionStore };
   }
@@ -112,7 +120,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
     await fixture.componentInstance.ngOnInit();
     fixture.detectChanges();
 
-    const connectors = fixture.nativeElement.querySelectorAll('ol[aria-label="Onboarding progress"] li span.h-0\\.5');
+    const connectors = fixture.nativeElement.querySelectorAll('ol[aria-label] li span.h-0\\.5');
     // 4 steps -> 3 gaps = 6 half-line segments (step1: right, step2: left+right, step3: left+right, step4: left)
     expect(connectors.length).toBe(6);
   });
@@ -120,6 +128,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
   it('runs persistent adaptive placement test on step 2 and applies recommended CEFR level', async () => {
     const { fixture, learningApiMock } = setup();
     const cmp = fixture.componentInstance as unknown as {
+      placement: import('./onboarding-placement').OnboardingPlacement;
       ngOnInit: () => Promise<void>;
       startPlacementTest: () => Promise<void>;
       selectedAdaptiveOption: { set: (idx: number) => void };
@@ -130,16 +139,16 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
     };
 
     await cmp.ngOnInit();
-    await cmp.startPlacementTest();
+    await cmp.placement.startPlacementTest();
     expect(learningApiMock.startOrResumePlacement).toHaveBeenCalledTimes(1);
 
-    cmp.selectedAdaptiveOption.set(1);
-    await cmp.nextPlacementQuestion();
+    cmp.placement.selectedAdaptiveOption.set(1);
+    await cmp.placement.nextPlacementQuestion();
     expect(learningApiMock.submitPlacementAnswer).toHaveBeenCalledWith('att-1', 'es-a2-1', 1, undefined, false);
 
-    await cmp.submitPlacementTest();
+    await cmp.placement.submitPlacementTest();
     expect(learningApiMock.finishPlacement).toHaveBeenCalledTimes(1);
-    expect(cmp.placementResult()?.recommendedLevel).toBe('B1');
+    expect(cmp.placement.placementResult()?.recommendedLevel).toBe('B1');
     expect(cmp.selectedLevel()).toBe('B1');
   });
 
@@ -153,17 +162,61 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
         prompt: 'Завершіть фразу', context: 'Si pudiera viajar mañana, …', options: [] },
     }));
     const cmp = fixture.componentInstance as unknown as {
-      ngOnInit(): Promise<void>; startPlacementTest(): Promise<void>; nextPlacementQuestion(): Promise<void>;
+      placement: import('./onboarding-placement').OnboardingPlacement;
+      ngOnInit(): Promise<void>;
+      selectedLevel: () => string;
     };
     await cmp.ngOnInit();
-    await cmp.startPlacementTest();
+    await cmp.placement.startPlacementTest();
     fixture.detectChanges();
     const input = fixture.nativeElement.querySelector('textarea[lang="es"]') as HTMLTextAreaElement;
     expect(fixture.nativeElement.textContent).toContain('Si pudiera viajar mañana');
     input.value = 'iría a Sevilla.';
     input.dispatchEvent(new Event('input'));
-    await cmp.nextPlacementQuestion();
+    await cmp.placement.nextPlacementQuestion();
     expect(learningApiMock.submitPlacementAnswer).toHaveBeenCalledWith('att-1', 'mix-6', null, 'iría a Sevilla.', false);
+  });
+
+  it('keeps choices on back, ignores repeated submits and sends only the active step', async () => {
+    const { fixture, profileApiMock } = setup({ activeLanguageProfile: {
+      ...sampleProfile.activeLanguageProfile, onboardingStep: 'NotStarted',
+    } });
+    const page = fixture.componentInstance as unknown as {
+      ngOnInit(): Promise<void>; step(): number; toggleGoal(value: string): void; selectedGoals(): string[];
+      saveAndContinue(): Promise<void>; goBack(): void;
+    };
+    await page.ngOnInit();
+    page.toggleGoal('study');
+    const saving = page.saveAndContinue();
+    page.goBack();
+    await Promise.all([saving, page.saveAndContinue()]);
+    expect(profileApiMock.patchProfile).toHaveBeenCalledTimes(1);
+    expect(profileApiMock.patchProfile).toHaveBeenCalledWith({
+      expectedVersion: 1, activeTargetLanguage: 'es', goals: ['travel', 'study'], onboardingStep: 'Goals',
+    });
+    expect(page.step()).toBe(2);
+    page.goBack();
+    expect(page.step()).toBe(1);
+    expect(page.selectedGoals()).toEqual(['travel', 'study']);
+  });
+
+  it('blocks invalid time zones and clears placement when switching language', async () => {
+    const { fixture, profileApiMock } = setup({ activeLanguageProfile: {
+      ...sampleProfile.activeLanguageProfile, onboardingStep: 'Interests',
+    } });
+    const page = fixture.componentInstance as unknown as {
+      ngOnInit(): Promise<void>; step(): number; timezone: { set(zone: string): void };
+      saveAndContinue(): Promise<void>; setTargetLanguage(code: string): void;
+      placement: { responseText: { (): string; set(text: string): void } };
+    };
+    await page.ngOnInit();
+    page.timezone.set('Missing/City');
+    await page.saveAndContinue();
+    expect(profileApiMock.patchProfile).not.toHaveBeenCalled();
+    page.placement.responseText.set('Spanish answer');
+    page.setTargetLanguage('fr');
+    expect(page.placement.responseText()).toBe('');
+    expect(page.step()).toBe(1);
   });
 
   it('navigates to /app (student dashboard) when skipping or finishing onboarding', async () => {

@@ -24,8 +24,9 @@ public static class TranslationAdministration
             return await next(ctx);
         });
 
+        group.MapGet("/options", () => TranslationAdminValidator.Options);
         group.MapGet("/providers", (GetTranslationProvidersQueryHandler handler, CancellationToken ct) => handler.HandleAsync(ct));
-        group.MapPut("/providers/{name}", async (string name, TranslationProviderConfiguration input, SetTranslationProviderCommandHandler handler,
+        group.MapPut("/providers/{name}", async (string name, TranslationProviderUpdate input, SetTranslationProviderCommandHandler handler,
             HttpContext http, CancellationToken ct) => (await handler.HandleAsync(name, input, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct)).ToHttpResult(http, Results.NoContent));
         group.MapPost("/providers/{name}/test", async (string name, HttpContext http, GenerateTranslationCommandHandler handler, CancellationToken ct) =>
         {

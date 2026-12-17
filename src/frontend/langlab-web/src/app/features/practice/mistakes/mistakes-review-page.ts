@@ -1,3 +1,4 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -37,6 +38,8 @@ import {
   templateUrl: './mistakes-review-page.html',
 })
 export class MistakesReviewPage {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly mistakesApi = inject(MistakesApiService);
   private readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);

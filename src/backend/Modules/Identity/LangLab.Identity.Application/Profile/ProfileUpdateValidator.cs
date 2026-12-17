@@ -29,9 +29,9 @@ internal static class ProfileUpdateValidator
         }
 
         if (request.LevelCode is not null &&
-            !OnboardingConstants.AllowedCefrLevels.Contains(request.LevelCode.Trim().ToUpperInvariant()))
+            !ProficiencyLevels.Cefr.Contains(request.LevelCode.Trim().ToUpperInvariant()))
         {
-            fieldErrors[FieldNames.LevelCode] = [$"Level code must be one of: {string.Join(", ", OnboardingConstants.AllowedCefrLevels)}."];
+            fieldErrors[FieldNames.LevelCode] = [$"Level code must be one of: {string.Join(", ", ProficiencyLevels.Cefr)}."];
         }
 
         if (!languageEnabled)

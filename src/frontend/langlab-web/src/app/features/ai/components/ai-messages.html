@@ -1,0 +1,121 @@
+@for (msg of messages(); track msg.id) {
+  @if (msg.role === 'User') {
+    <!-- User Message Bubble: Soft Pastel Lavender matching ai-tutor-uk.png & ai-tutor-en.png -->
+    <div class="flex flex-col items-end gap-1">
+      <div
+        [class]="
+          (msg.state === 'Failed' || msg.state === 'Cancelled')
+            ? 'max-w-[82%] rounded-2xl rounded-tr-md border border-[var(--color-danger)] bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-text-primary)]'
+            : 'max-w-[82%] rounded-2xl rounded-tr-md bg-[var(--color-primary-soft)] px-4 py-3 text-sm text-[var(--color-text-primary)]'
+        "
+      >
+        <p [attr.lang]="language()" [attr.dir]="direction()" class="whitespace-pre-wrap leading-relaxed">{{ msg.content }}</p>
+        <p class="mt-1 text-right text-[11px] text-[var(--color-text-secondary)]">
+          {{ msg.createdAtUtc | date : 'HH:mm' : undefined : formatLocale() }}
+        </p>
+      </div>
+
+      @if ((msg.state === 'Failed' || msg.state === 'Cancelled')) {
+        <div class="flex items-center gap-2 text-xs text-[var(--color-danger)]">
+          <span>{{ 'ai.tutorSendFailed' | t }}</span>
+          <button
+            type="button"
+            (click)="retry.emit(msg)"
+            class="inline-flex items-center gap-1 font-semibold underline cursor-pointer"
+          >
+            <ll-icon name="refresh" [size]="12" />
+            <span>{{ 'ai.tutorRetry' | t }}</span>
+          </button>
+        </div>
+      }
+    </div>
+  } @else {
+    <!-- Assistant Message Bubble: Circular Purple Avatar + Soft Gray-Lavender Card -->
+    <div class="flex items-start gap-3.5 max-w-[92%]">
+      <span
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-xs mt-0.5"
+        aria-hidden="true"
+      >
+        <ll-icon name="sparkles" [size]="16" />
+      </span>
+
+      <div class="flex-1 min-w-0 rounded-2xl rounded-tl-md bg-[var(--color-surface-subtle)] px-5 py-4 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <p [attr.lang]="language()" [attr.dir]="direction()" class="text-sm sm:text-[15px] text-[var(--color-text-primary)] whitespace-pre-wrap leading-relaxed">
+            {{ msg.content }}
+          </p>
+          <ll-speak-button [text]="msg.content" [lang]="language()" />
+        </div>
+
+        @if (msg.explanation) {
+          <div class="rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border)]/80 px-3.5 py-2.5 text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            {{ msg.explanation }}
+          </div>
+        }
+
+        @if (msg.corrections.length > 0) {
+          <div class="rounded-xl border border-[var(--color-warning)]/35 bg-[var(--color-warning-soft)]/50 px-3.5 py-2.5 space-y-1.5">
+            <p class="text-xs font-bold text-[var(--color-text-primary)]">
+              {{ 'ai.tutorCorrectionsTitle' | t }}
+            </p>
+            @for (c of msg.corrections; track c.original + c.corrected) {
+              <div class="text-xs space-y-0.5">
+                <p>
+                  <span [attr.lang]="language()" [attr.dir]="direction()" class="line-through text-[var(--color-danger)]">{{ c.original }}</span>
+                  <span class="mx-1.5">→</span>
+                  <span [attr.lang]="language()" [attr.dir]="direction()" class="font-bold text-[var(--color-success)]">{{ c.corrected }}</span>
+                </p>
+                <p class="text-[var(--color-text-secondary)]">{{ c.reason }}</p>
+              </div>
+            }
+          </div>
+        }
+
+        @if (msg.tips.length > 0) {
+          <ul class="space-y-1 pt-0.5">
+            @for (tip of msg.tips; track tip) {
+              <li class="flex items-start gap-2 text-xs text-[var(--color-text-secondary)]">
+                <ll-icon name="lightbulb" [size]="14" class="text-[var(--color-warning)] shrink-0 mt-0.5" />
+                <span>{{ tip }}</span>
+              </li>
+            }
+          </ul>
+        }
+
+        @if (tutorActions() && msg.usefulVocabulary.length > 0) {
+          <div class="flex flex-wrap gap-2 pt-1">
+            @for (item of msg.usefulVocabulary; track item.term) {
+              <div class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-2.5 py-1.5 text-xs">
+                <span [attr.lang]="language()" [attr.dir]="direction()" class="font-bold text-[var(--color-text-primary)]">{{ item.term }}</span>
+                <span class="text-[var(--color-text-secondary)]">— {{ item.translation }}</span>
+                <button
+                  type="button"
+                  (click)="save.emit(item)"
+                  [disabled]="savedTerms().has(item.term)"
+                  class="rounded-md bg-[var(--color-primary-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--color-primary-on-soft)] hover:bg-[var(--color-primary)] hover:text-white disabled:opacity-50 transition-colors cursor-pointer"
+                >
+                  {{ savedTerms().has(item.term) ? ('ai.savedShort' | t) : ('ai.saveWordShort' | t) }}
+                </button>
+              </div>
+            }
+          </div>
+        }
+
+        <div class="flex items-center justify-between pt-1 text-[11px] text-[var(--color-text-muted)]">
+          <span>{{ msg.createdAtUtc | date : 'HH:mm' : undefined : formatLocale() }}</span>
+          @if (tutorActions() && msg.traceId) {
+            <button
+              type="button"
+              (click)="report.emit(msg)"
+              [disabled]="reportedTraceIds().has(msg.traceId)"
+              class="inline-flex items-center gap-1 hover:text-[var(--color-danger)] disabled:opacity-50 cursor-pointer"
+            >
+              <ll-icon name="flag" [size]="12" />
+              <span>{{ 'ai.reportResponse' | t }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+}

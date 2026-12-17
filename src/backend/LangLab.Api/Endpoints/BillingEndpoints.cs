@@ -107,10 +107,11 @@ public static class BillingEndpoints
         app.MapGet(MySubscriptionRoute, async (
             ICurrentUser currentUser,
             GetMySubscriptionQueryHandler handler,
+            string? checkoutSessionId,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var sub = await handler.HandleAsync(userId, ct);
+            var sub = await handler.HandleAsync(userId, ct, checkoutSessionId);
             return Results.Ok(sub);
         })
         .RequireAuthorization()

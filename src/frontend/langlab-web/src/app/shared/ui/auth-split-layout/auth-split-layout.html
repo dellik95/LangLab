@@ -6,7 +6,7 @@
         [ngSrc]="scenicImage() | themeImg"
         fill
         priority
-        alt="Spanish architecture illustration"
+        alt=""
         class="object-cover transition-opacity duration-500"
       />
 
@@ -80,7 +80,7 @@
             </span>
             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/16 backdrop-blur-md px-3 py-1 text-xs font-bold text-white ring-1 ring-white/22">
               <ll-icon name="cloud-check" [size]="13" />
-              <span>Offline PWA</span>
+              <span>{{ 'controls.offline' | t }}</span>
             </span>
           </div>
         }

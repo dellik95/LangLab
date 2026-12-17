@@ -1,0 +1,282 @@
+@for (sec of handbook().sections; track sec.id; let secIndex = $index) {
+  <section
+    [id]="'handbook-' + sec.id"
+    class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-5"
+  >
+    <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div class="flex items-start gap-2.5 min-w-0 sm:flex-1 sm:gap-3.5">
+        <span
+          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold"
+          [class.bg-[var(--color-success-soft)]]="isSectionCompleted(sec.id)"
+          [class.text-[var(--color-success)]]="isSectionCompleted(sec.id)"
+          [class.bg-[var(--color-primary-soft)]]="!isSectionCompleted(sec.id)"
+          [class.text-[var(--color-primary)]]="!isSectionCompleted(sec.id)"
+        >
+          {{ isSectionCompleted(sec.id) ? '✓' : secIndex + 1 }}
+        </span>
+        <div class="space-y-1 min-w-0">
+          <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+            {{ sec.title }}
+          </h2>
+          @if (sec.description) {
+            <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+              {{ sec.description }}
+            </p>
+          }
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          (click)="toggleSectionCompleted(sec.id)"
+          [attr.aria-pressed]="isSectionCompleted(sec.id)"
+          class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+          [class.border-[var(--color-success)]]="isSectionCompleted(sec.id)"
+          [class.bg-[var(--color-success-soft)]]="isSectionCompleted(sec.id)"
+          [class.text-[var(--color-success)]]="isSectionCompleted(sec.id)"
+          [class.border-[var(--color-border)]]="!isSectionCompleted(sec.id)"
+          [class.bg-[var(--color-surface-canvas)]]="!isSectionCompleted(sec.id)"
+          [class.text-[var(--color-text-secondary)]]="!isSectionCompleted(sec.id)"
+          [class.hover:border-[var(--color-primary)]]="!isSectionCompleted(sec.id)"
+        >
+          <span>{{ (isSectionCompleted(sec.id) ? 'lesson.sectionDone' : 'lesson.markSectionDone') | t }}</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="toggleSectionCollapsed(sec.id)"
+          [attr.aria-expanded]="!isSectionCollapsed(sec.id)"
+          [attr.aria-label]="sec.title"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-xs text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] cursor-pointer transition-transform"
+          [class.rotate-180]="isSectionCollapsed(sec.id)"
+        >
+          ▾
+        </button>
+      </div>
+    </div>
+
+    @if (!isSectionCollapsed(sec.id)) {
+      <div class="space-y-5 pt-4 border-t border-[var(--color-border)]">
+        <!-- Interactive 27-Letter Alphabet Explorer -->
+        @if (sec.letters && sec.letters.length > 0) {
+          <ll-handbook-alphabet [context]="context()" [letters]="sec.letters" />
+        }
+
+        <!-- Content Blocks -->
+        @for (block of sec.blocks; track block.id ?? block) {
+          <div class="space-y-4">
+            @if (block.title && block.title !== sec.title) {
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-[var(--color-text-primary)] flex items-center gap-2 min-w-0">
+                  <span class="inline-block h-2 w-2 rounded-full bg-[var(--color-primary)] shrink-0" aria-hidden="true"></span>
+                  <span>{{ block.title }}</span>
+                </h3>
+              </div>
+            }
+
+            @if (block.notes && block.notes.length > 0) {
+              <div class="rounded-2xl px-4 py-3.5 text-sm leading-relaxed border bg-[var(--color-pastel-lavender)] border-[var(--color-primary)]/20">
+                <div class="flex items-start gap-2.5">
+                  <ll-icon name="book-open" [size]="17" class="text-[var(--color-primary)] mt-0.5 shrink-0" />
+                  <div class="space-y-2.5 min-w-0 flex-1 text-[var(--color-text-primary)]">
+                    @for (note of block.notes; track $index) {
+                      <p>{{ note }}</p>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- Callout / Tip / Culture / Warning Box -->
+            @if (block.callout; as callout) {
+              <div class="rounded-2xl border p-4 flex items-start gap-3" [class]="calloutClasses(callout.tone)">
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-surface-card)]/90 text-[var(--color-primary)] shadow-2xs">
+                  <ll-icon [name]="calloutIcon(callout.tone)" [size]="18" />
+                </span>
+                <div class="space-y-1 min-w-0 flex-1">
+                  @if (callout.title) {
+                    <div class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ callout.title }}</div>
+                  }
+                  <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">{{ callout.body }}</p>
+                </div>
+              </div>
+            }
+
+            <!-- Media Block (Image / Audio / Video) -->
+            @if (block.media; as media) {
+              @if (media.url) {
+                <figure class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] overflow-hidden">
+                  @if (media.mediaKind === 'image') {
+                    <img
+                      [src]="media.url"
+                      [alt]="media.altText || media.caption || block.title"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full max-h-80 object-cover"
+                    />
+                  } @else if (media.mediaKind === 'audio') {
+                    <div class="p-4 flex items-center gap-3">
+                      <ll-icon name="play" [size]="18" class="text-[var(--color-primary)] shrink-0" />
+                      <audio controls [src]="media.url" class="w-full h-10"></audio>
+                    </div>
+                  } @else {
+                    <div class="p-4 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-2.5 text-sm font-semibold text-[var(--color-text-primary)]">
+                        <ll-icon name="play" [size]="18" class="text-[var(--color-primary)]" />
+                        <span>{{ media.caption || block.title }}</span>
+                      </div>
+                      <a
+                        [href]="media.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-white"
+                      >
+                        <ll-icon name="external-link" [size]="13" />
+                        {{ 'controls.open' | t }}
+                      </a>
+                    </div>
+                  }
+                  @if (media.caption) {
+                    <figcaption class="px-4 py-2.5 text-xs text-[var(--color-text-secondary)] border-t border-[var(--color-border)]">
+                      {{ media.caption }}
+                    </figcaption>
+                  }
+                </figure>
+              }
+            }
+
+            <!-- Interactive Dialogue / Roleplay Script -->
+            @if (block.dialogue && block.dialogue.length > 0) {
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 space-y-3">
+                @for (line of block.dialogue; track line; let dIdx = $index) {
+                  <div
+                    class="flex items-start gap-3"
+                    [class]="dIdx % 2 === 1 ? 'flex-row-reverse text-right' : ''"
+                  >
+                    <span
+                      class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-extrabold"
+                      [class]="
+                        dIdx % 2 === 1
+                          ? 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]'
+                          : 'bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                      "
+                      [attr.title]="line.speaker"
+                    >
+                      {{ speakerInitials(line.speaker) }}
+                    </span>
+
+                    <div
+                      class="max-w-[82%] rounded-2xl border px-4 py-3 space-y-1 shadow-2xs"
+                      [class]="
+                        dIdx % 2 === 1
+                          ? 'border-[var(--color-border)] bg-[var(--color-surface-card)]'
+                          : 'border-[var(--color-primary)]/20 bg-[var(--color-pastel-lavender)]'
+                      "
+                    >
+                      <div
+                        class="flex items-center gap-2 text-[11px] font-bold text-[var(--color-text-secondary)]"
+                        [class]="dIdx % 2 === 1 ? 'justify-end' : 'justify-between'"
+                      >
+                        <span>{{ line.speaker }}</span>
+                        @if (speechSupported()) {
+                          <button
+                            type="button"
+                            (click)="speak(line.target)"
+                            [attr.aria-pressed]="isSpeaking(line.target)"
+                            [attr.aria-label]="('lesson.listen' | t) + ': ' + line.target"
+                            class="inline-flex h-6 w-6 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer"
+                          >
+                            <ll-icon [name]="isSpeaking(line.target) ? 'x' : 'play'" [size]="11" />
+                          </button>
+                        }
+                      </div>
+
+                      <div class="text-sm sm:text-base font-bold text-[var(--color-text-primary)]">
+                        <ll-interactive-text
+                          [text]="line.target"
+                          [targetLanguage]="targetLanguage()"
+                          [lessonId]="lessonId()"
+                        />
+                      </div>
+                      @if (line.translation) {
+                        <p class="text-xs text-[var(--color-text-secondary)]">{{ line.translation }}</p>
+                      }
+                      @if (line.note) {
+                        <p class="text-[11px] italic text-[var(--color-primary)] pt-0.5">{{ line.note }}</p>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (block.tables && block.tables.length > 0) {
+              @for (tbl of block.tables; track tbl) {
+                <div class="overflow-x-auto rounded-2xl border border-[var(--color-border)]">
+                  <table class="w-full text-left text-sm border-collapse">
+                    <caption class="sr-only">{{ block.title || sec.title }}</caption>
+                    @if (tbl.headers && tbl.headers.length > 0) {
+                      <thead class="bg-[var(--color-surface-canvas)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)] border-b border-[var(--color-border)]">
+                        <tr>
+                          @for (head of tbl.headers; track $index) {
+                            <th scope="col" class="px-4 py-3">{{ head }}</th>
+                          }
+                        </tr>
+                      </thead>
+                    }
+                    <tbody class="divide-y divide-[var(--color-border)] bg-[var(--color-surface-card)]">
+                      @for (row of tbl.rows; track row) {
+                        <tr class="hover:bg-[var(--color-surface-canvas)]/60">
+                          @for (cell of row; track $index; let cIdx = $index) {
+                            <td class="px-4 py-2.5 align-middle" [class.font-bold]="cIdx === 0" [class.text-[var(--color-primary)]]="cIdx === 0">
+                              @if (readingText(cell, tbl, cIdx); as term) {
+                                <div class="flex items-center justify-between gap-2">
+                                  <span><ll-interactive-text
+                                    [text]="term"
+                                    [targetLanguage]="targetLanguage()"
+                                    [lessonId]="lessonId()"
+                                  />{{ cell.slice(cell.indexOf(term) + term.length) }}</span>
+                                  @if (speechSupported()) {
+                                    <button
+                                      type="button"
+                                      (click)="speak(term)"
+                                      [attr.aria-pressed]="isSpeaking(term)"
+                                      [attr.aria-label]="isSpeaking(term) ? ('lesson.stopAudio' | t) : (('lesson.listen' | t) + ': ' + term)"
+                                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer"
+                                      [class.border-[var(--color-danger)]/50]="isSpeaking(term)"
+                                      [class.bg-[var(--color-danger-soft)]]="isSpeaking(term)"
+                                      [class.text-[var(--color-danger)]]="isSpeaking(term)"
+                                      [class.border-[var(--color-border)]]="!isSpeaking(term)"
+                                      [class.bg-[var(--color-surface-canvas)]]="!isSpeaking(term)"
+                                      [class.text-[var(--color-text-secondary)]]="!isSpeaking(term)"
+                                      [class.hover:bg-[var(--color-primary-soft)]]="!isSpeaking(term)"
+                                      [class.hover:text-[var(--color-primary)]]="!isSpeaking(term)"
+                                    >
+                                      <ll-icon [name]="isSpeaking(term) ? 'square' : 'volume'" [size]="13" />
+                                    </button>
+                                  }
+                                </div>
+                              } @else {
+                                {{ cell }}
+                              }
+                            </td>
+                          }
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+            }
+
+            @if (block.examples && block.examples.length > 0) {
+              <ll-handbook-examples [context]="context()" [examples]="block.examples"
+                [sectionId]="sec.id" (action)="action.emit($event)" />
+            }
+          </div>
+        }
+      </div>
+    }
+  </section>
+}

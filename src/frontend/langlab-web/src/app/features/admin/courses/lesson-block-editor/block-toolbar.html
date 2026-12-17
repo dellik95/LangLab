@@ -1,0 +1,228 @@
+<ll-card>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span
+        class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+      >
+        <ll-icon name="layers" [size]="20" />
+      </span>
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-extrabold text-sm text-[var(--color-text-primary)]">
+            {{ store.title() || ('studio.untitledLesson' | t) }}
+          </span>
+          @if (!embeddedMode() && lessonDetail(); as detail) {
+            <ll-badge [tone]="detail.status === 'Published' ? 'success' : 'warning'" [dot]="true">
+              {{ detail.status }}
+            </ll-badge>
+            <ll-badge [tone]="reviewTone(detail.reviewStatus)">
+              {{ detail.reviewStatus }}
+            </ll-badge>
+          }
+        </div>
+        <p class="text-[11px] text-[var(--color-text-secondary)]">
+          {{ 'studio.visualBuilderSubtitle' | t }}
+        </p>
+      </div>
+    </div>
+
+    <!-- View Mode Switcher + Quick Tools -->
+    <div class="flex flex-wrap items-center gap-2">
+      <div
+        class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5 text-xs font-semibold"
+        role="group"
+        [attr.aria-label]="'controls.preview' | t"
+      >
+        <button
+          type="button"
+          (click)="viewMode.set('split')"
+          class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
+          [class]="
+            viewMode() === 'split'
+              ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+              : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+          "
+        >
+          <ll-icon name="layers" [size]="13" />
+          <span>{{ 'studio.modeSplit' | t }}</span>
+        </button>
+        <button
+          type="button"
+          (click)="viewMode.set('studio')"
+          class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
+          [class]="
+            viewMode() === 'studio'
+              ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+              : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+          "
+        >
+          <ll-icon name="edit" [size]="13" />
+          <span>{{ 'studio.modeEditor' | t }}</span>
+        </button>
+        <button
+          type="button"
+          (click)="viewMode.set('preview')"
+          class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
+          [class]="
+            viewMode() === 'preview'
+              ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+              : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+          "
+        >
+          <ll-icon name="eye" [size]="13" />
+          <span>{{ 'studio.modePreview' | t }}</span>
+        </button>
+        <button
+          type="button"
+          (click)="viewMode.set('json')"
+          class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
+          [class]="
+            viewMode() === 'json'
+              ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+              : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+          "
+        >
+          <ll-icon name="code" [size]="13" />
+          <span>JSON</span>
+        </button>
+      </div>
+
+      <ll-button
+        size="sm"
+        variant="secondary"
+        (clicked)="store.showAiGenerator.set(!store.showAiGenerator())"
+      >
+        <ll-icon name="sparkles" [size]="14" />
+        {{ 'studio.aiGenerateLessonBtn' | t }}
+      </ll-button>
+
+      <ll-button
+        size="sm"
+        variant="secondary"
+        (clicked)="store.showTemplatesDrawer.set(!store.showTemplatesDrawer())"
+      >
+        <ll-icon name="folder" [size]="14" />
+        {{ 'studio.customTemplatesBtn' | t }}
+      </ll-button>
+
+      @if (!embeddedMode()) {
+        <ll-button size="sm" variant="secondary" (clicked)="showRevisions.set(!showRevisions())">
+          <ll-icon name="clock" [size]="14" />
+          {{ 'admin.cmsRevisionsBtn' | t }}
+        </ll-button>
+
+        @if (lessonDetail(); as detail) {
+          @if (detail.reviewStatus === 'Draft' || detail.reviewStatus === 'Rejected') {
+            <ll-button
+              size="sm"
+              variant="secondary"
+              [disabled]="busy()"
+              (clicked)="workflow.emit('submit')"
+            >
+              <ll-icon name="rocket" [size]="14" />
+              {{ 'admin.cmsSubmitReview' | t }}
+            </ll-button>
+          }
+          @if (detail.reviewStatus === 'InReview') {
+            <ll-button
+              size="sm"
+              variant="primary"
+              [disabled]="busy()"
+              (clicked)="workflow.emit('approve')"
+            >
+              <ll-icon name="check-circle" [size]="14" />
+              {{ 'admin.cmsApproveReview' | t }}
+            </ll-button>
+            <ll-button
+              size="sm"
+              variant="danger"
+              [disabled]="busy()"
+              (clicked)="workflow.emit('reject')"
+            >
+              <ll-icon name="x-circle" [size]="14" />
+              {{ 'admin.cmsRejectReview' | t }}
+            </ll-button>
+          }
+          @if (detail.reviewStatus !== 'Rejected') {
+            <ll-button
+              size="sm"
+              variant="primary"
+              [disabled]="busy()"
+              (clicked)="workflow.emit('publish')"
+            >
+              <ll-icon name="check" [size]="14" />
+              {{ 'admin.publish' | t }}
+            </ll-button>
+          }
+        }
+      }
+    </div>
+  </div>
+</ll-card>
+@if (!embeddedMode() && showRevisions()) {
+  @if (revisions.error()) {
+    <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+    <ll-button (clicked)="revisions.reload()">{{ 'common.retry' | t }}</ll-button>
+  } @else if (revisions.isLoading()) {
+    <p role="status">{{ 'common.loading' | t }}</p>
+  } @else {
+    <ll-card>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3
+            class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+          >
+            <ll-icon name="clock" [size]="16" class="text-[var(--color-primary)]" />
+            {{ 'admin.cmsRevisionHistoryTitle' | t }}
+          </h3>
+          <ll-button size="sm" variant="ghost" (clicked)="showRevisions.set(false)">
+            <ll-icon name="x" [size]="14" />
+          </ll-button>
+        </div>
+        <div class="space-y-2 max-h-56 overflow-y-auto">
+          @for (rev of revisions.value() ?? []; track rev.id) {
+            <div
+              class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] px-3 py-2 text-xs"
+            >
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold">{{
+                    'editor.revisionNumber' | t: { number: rev.revisionNumber }
+                  }}</span>
+                  @if (rev.isPublishedSnapshot) {
+                    <ll-badge tone="success">{{ 'editor.published' | t }}</ll-badge>
+                  }
+                  <span class="text-[var(--color-text-secondary)]">{{
+                    rev.changeSummary || rev.title
+                  }}</span>
+                </div>
+                @if (rev.contentJson) {
+                  <details>
+                    <summary class="cursor-pointer">{{ 'admin.cmsHandbookJsonLabel' | t }}</summary>
+                    <pre class="whitespace-pre-wrap break-all">{{ rev.contentJson }}</pre>
+                  </details>
+                }
+                <div class="text-[11px] text-[var(--color-text-muted)]">
+                  {{ rev.createdAtUtc | date: 'short' : undefined : formatLocale() }}
+                </div>
+              </div>
+              <ll-button
+                size="sm"
+                variant="secondary"
+                [disabled]="busy()"
+                (clicked)="restore.emit(rev.id)"
+              >
+                <ll-icon name="rotate-ccw" [size]="13" />
+                {{ 'admin.cmsRestoreRevision' | t }}
+              </ll-button>
+            </div>
+          } @empty {
+            <p class="text-xs text-[var(--color-text-muted)] py-3 text-center">
+              {{ 'common.noResults' | t }}
+            </p>
+          }
+        </div>
+      </div>
+    </ll-card>
+  }
+}

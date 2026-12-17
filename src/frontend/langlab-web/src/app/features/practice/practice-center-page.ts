@@ -1,8 +1,10 @@
+import { rxResource } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
+import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../core/practice/practice-api.service';
 import { ExerciseTypeValue, PracticeModeSummaryDto } from '../../core/practice/practice.models';
@@ -41,6 +43,7 @@ import {
 export class PracticeCenterPage {
   private readonly practiceApi = inject(PracticeApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);
 
@@ -49,15 +52,18 @@ export class PracticeCenterPage {
   protected readonly startError = signal<string | null>(null);
 
   protected readonly activeLanguage = computed(
-    () => this.sessionStore.user()?.activeTargetLanguage ?? 'es',
+    () => this.sessionStore.user()?.activeTargetLanguage ?? DEFAULT_LOCALES.defaultTarget,
   );
 
-  protected readonly overviewResource = resource({
+  protected readonly overviewResource = rxResource({
     params: () => this.activeLanguage(),
-    loader: ({ params }) => firstValueFrom(this.practiceApi.getOverview(params)),
+    stream: ({ params }) => this.practiceApi.getOverview(params),
   });
 
-  protected readonly overview = computed(() => this.overviewResource.value() ?? null);
+  protected readonly overview = computed(() => this.overviewResource.hasValue() ? this.overviewResource.value() : null);
+  protected readonly levelFilters = computed(() => [
+    null, ...new Set((this.overview()?.modes ?? []).flatMap(mode => mode.levels)),
+  ]);
   protected readonly skillModes = computed<readonly PracticeModeSummaryDto[]>(() =>
     (this.overview()?.modes ?? []).filter((m) => m.exerciseType !== null),
   );

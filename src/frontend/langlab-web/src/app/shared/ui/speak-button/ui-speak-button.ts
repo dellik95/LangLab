@@ -59,7 +59,7 @@ export class UiSpeakButton {
   private readonly speech = inject(SpeechService);
 
   readonly text = input.required<string>();
-  readonly lang = input('es-ES');
+  readonly lang = input<string>();
   readonly variant = input<'icon' | 'pill'>('icon');
   readonly size = input<'xs' | 'sm' | 'md'>('sm');
   readonly label = input<string | null>(null);

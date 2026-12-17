@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
@@ -11,19 +12,6 @@ public sealed class CreateConversationCommandHandler(
     IAiTutorRepository repository,
     IClock clock)
 {
-    private static readonly HashSet<string> SupportedModes = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "practice",
-        "grammar",
-        "conversation",
-        "correction"
-    };
-
-    private static readonly HashSet<string> SupportedLevels = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "A1", "A2", "B1", "B2", "C1", "C2"
-    };
-
     private static readonly HashSet<string> SupportedTargetLanguages = new(StringComparer.OrdinalIgnoreCase)
     {
         "es"
@@ -41,8 +29,8 @@ public sealed class CreateConversationCommandHandler(
     {
         var targetLang = NormalizeOrDefault(request.TargetLanguage, "es");
         var instructionLocale = NormalizeOrDefault(request.InstructionLocale, "uk");
-        var levelCode = NormalizeOrDefault(request.LevelCode, "A2").ToUpperInvariant();
-        var mode = NormalizeOrDefault(request.Mode, "practice");
+        var levelCode = NormalizeOrDefault(request.LevelCode, AiLearningDefaults.Level).ToUpperInvariant();
+        var mode = NormalizeOrDefault(request.Mode, AiLearningDefaults.TutorMode);
 
         if (!SupportedTargetLanguages.Contains(targetLang))
         {
@@ -57,12 +45,12 @@ public sealed class CreateConversationCommandHandler(
             instructionLocale = "uk";
         }
 
-        if (!SupportedLevels.Contains(levelCode))
+        if (!ProficiencyLevels.IsCefr(levelCode))
         {
             levelCode = "A2";
         }
 
-        if (!SupportedModes.Contains(mode))
+        if (!AiLearningDefaults.TutorModes.Contains(mode, StringComparer.OrdinalIgnoreCase))
         {
             return (DomainFailure)ValidationFailure.ForField(
                 "mode",

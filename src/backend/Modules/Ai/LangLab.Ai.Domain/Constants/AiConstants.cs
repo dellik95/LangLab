@@ -6,6 +6,39 @@ public static class AiSchema
     public const string MigrationsHistoryTable = "__EFMigrationsHistory";
 }
 
+public static class TranslationContentTypes
+{
+    public const string Word = "word";
+    public const string Phrase = "phrase";
+    public const string Sentence = "sentence";
+    public const string Block = "block";
+    public static IReadOnlyList<string> All { get; } = [Word, Phrase, Sentence, Block];
+}
+
+public static class AgentGenerationLimits
+{
+    public const float MinTemperature = 0f;
+    public const float MaxTemperature = 1.5f;
+    public const float DefaultTemperature = 0.2f;
+    public const int MinOutputTokens = 64;
+    public const int MaxOutputTokens = 4096;
+    public const int DefaultOutputTokens = 700;
+}
+
+public static class AiLearningDefaults
+{
+    public const string Level = "A2";
+    public const string TutorMode = "practice";
+    public const string WritingType = "essay";
+    public const string ExerciseType = "Mixed";
+    public const int ExerciseCount = 5;
+
+    public static IReadOnlyList<string> TutorModes { get; } = [TutorMode, "grammar", "conversation", "correction"];
+    public static IReadOnlyList<string> WritingTypes { get; } = [WritingType, "email", "message", "story"];
+    public static IReadOnlyList<string> ExerciseTypes { get; } =
+        [ExerciseType, "MultipleChoice", "FillInBlank", "TrueFalse", "Translation", "WordOrder"];
+}
+
 public static class AiAgentKeys
 {
     public const string Translator = "translator";
@@ -79,6 +112,7 @@ public static class AiErrorCodes
 
 public static class AiLimits
 {
+    public const int TranslationPriceScale = 4;
     public const int GenerationPromptTokens = 1_200;
     public const int GenerationTokensPerExercise = 250;
     public const int GenerationMaxOutputTokens = 2_000;

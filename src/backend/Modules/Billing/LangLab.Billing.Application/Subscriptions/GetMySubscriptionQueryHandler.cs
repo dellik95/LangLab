@@ -4,10 +4,21 @@ namespace LangLab.Billing.Application.Subscriptions;
 
 public sealed class GetMySubscriptionQueryHandler(ISubscriptionStore repository)
 {
-    public async Task<SubscriptionDto?> HandleAsync(Guid userId, CancellationToken cancellationToken = default)
+    public async Task<SubscriptionDto?> HandleAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default,
+        string? checkoutSessionId = null)
     {
         var sub = await repository.FindLatestSubscriptionForUserAsync(userId, cancellationToken);
-        return sub is null ? null : MapSubscription(sub) with
+        // An older active subscription must never confirm a different, pending checkout.
+        if (sub is null || (checkoutSessionId is not null &&
+            (string.IsNullOrWhiteSpace(checkoutSessionId) ||
+             !string.Equals(sub.CheckoutSessionId, checkoutSessionId, StringComparison.Ordinal))))
+        {
+            return null;
+        }
+
+        return MapSubscription(sub) with
         {
             PlanSyncPending = await repository.IsPlanSyncPendingAsync(userId, cancellationToken)
         };

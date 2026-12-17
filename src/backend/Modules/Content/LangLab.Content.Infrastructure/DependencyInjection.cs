@@ -67,6 +67,7 @@ public static class DependencyInjection
         services.AddScoped<IPublishedLessonCatalogReader, PublishedLessonCatalogReader>();
         services.AddScoped<IAdminContentRepository, AdminContentRepository>();
         services.AddScoped<IPublicCatalogRepository, PublicCatalogRepository>();
+        services.AddScoped<IPublishedProgramReader, PublicCatalogRepository>();
         services.AddScoped<ILessonPlayerRepository, PublicCatalogRepository>();
         services.AddScoped<IStudentProgressRepository, StudentProgressRepository>();
         services.AddScoped<IExerciseRepository, ExerciseRepository>();

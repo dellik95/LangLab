@@ -51,7 +51,7 @@
               [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
               fill
               priority
-              alt="Mediterranean Spanish street learning illustration"
+              alt=""
               class="object-cover transition-opacity duration-500"
             />
           </div>
@@ -96,7 +96,7 @@
               <ll-icon name="sparkles" [size]="18" />
             </span>
             <div class="leading-snug">
-              <div class="text-xs font-extrabold text-[var(--color-text-primary)]">AI Tutor</div>
+              <div class="text-xs font-extrabold text-[var(--color-text-primary)]">{{ 'controls.tutor' | t }}</div>
               <div class="text-[11px] text-[var(--color-text-secondary)]">
                 <ll-target-text targetLanguage="es">{{ 'landing.floatingAiGreeting' | t }}</ll-target-text>
               </div>
@@ -129,7 +129,7 @@
         </span>
         <div>
           <div class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ 'nav.aiTutor' | t }}</div>
-          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">24/7 AI Tutor & Practice</div>
+          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">{{ 'controls.always' | t }}</div>
         </div>
       </div>
 
@@ -143,7 +143,7 @@
         </span>
         <div>
           <div class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ 'landing.feature2Title' | t }}</div>
-          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">5 – 30 min / day</div>
+          <div class="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">{{ duration() }}</div>
         </div>
       </div>
 
@@ -215,184 +215,13 @@
     </p>
   </div>
 
-  <div class="flex flex-wrap items-center justify-center gap-2" role="tablist" [attr.aria-label]="'landing.showcaseTitle' | t">
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="activeShowcase() === 'lesson'"
-      (click)="selectShowcase('lesson')"
-      class="ll-choice rounded-full px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer border"
-      [class.border-[var(--color-primary)]]="activeShowcase() === 'lesson'"
-      [class.shadow-sm]="activeShowcase() === 'lesson'"
-      [class.bg-[var(--color-surface-card)]]="activeShowcase() !== 'lesson'"
-      [class.text-[var(--color-text-primary)]]="activeShowcase() !== 'lesson'"
-      [class.border-[var(--color-border)]]="activeShowcase() !== 'lesson'"
-    >
-      {{ 'landing.showcaseTabLesson' | t }}
-    </button>
-
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="activeShowcase() === 'catalog'"
-      (click)="selectShowcase('catalog')"
-      class="ll-choice rounded-full px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer border"
-      [class.border-[var(--color-primary)]]="activeShowcase() === 'catalog'"
-      [class.shadow-sm]="activeShowcase() === 'catalog'"
-      [class.bg-[var(--color-surface-card)]]="activeShowcase() !== 'catalog'"
-      [class.text-[var(--color-text-primary)]]="activeShowcase() !== 'catalog'"
-      [class.border-[var(--color-border)]]="activeShowcase() !== 'catalog'"
-    >
-      {{ 'landing.showcaseTabCatalog' | t }}
-    </button>
-
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="activeShowcase() === 'dashboard'"
-      (click)="selectShowcase('dashboard')"
-      class="ll-choice rounded-full px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer border"
-      [class.border-[var(--color-primary)]]="activeShowcase() === 'dashboard'"
-      [class.shadow-sm]="activeShowcase() === 'dashboard'"
-      [class.bg-[var(--color-surface-card)]]="activeShowcase() !== 'dashboard'"
-      [class.text-[var(--color-text-primary)]]="activeShowcase() !== 'dashboard'"
-      [class.border-[var(--color-border)]]="activeShowcase() !== 'dashboard'"
-    >
-      {{ 'landing.showcaseTabDashboard' | t }}
-    </button>
-  </div>
-
-  <div class="overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-lg">
-    <div class="flex items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-5 py-3">
-      <span class="h-3 w-3 rounded-full bg-rose-400" aria-hidden="true"></span>
-      <span class="h-3 w-3 rounded-full bg-amber-400" aria-hidden="true"></span>
-      <span class="h-3 w-3 rounded-full bg-emerald-400" aria-hidden="true"></span>
-      <span class="ml-3 rounded-lg bg-[var(--color-surface-card)] border border-[var(--color-border)] px-3 py-1 text-xs text-[var(--color-text-secondary)]">
-        app.langlab.eu
-      </span>
-    </div>
-
-    <div class="p-6 sm:p-8 bg-[var(--color-surface-canvas)]">
-      @switch (activeShowcase()) {
-        @case ('lesson') {
-          <div class="space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="space-y-1">
-                <ll-badge tone="warm">A2 · Unidad 4</ll-badge>
-                <h3 class="text-xl font-extrabold text-[var(--color-text-primary)]">
-                  {{ 'landing.showcaseLessonHeading' | t }}
-                </h3>
-              </div>
-              <ll-badge tone="primary">ES</ll-badge>
-            </div>
-
-            <div class="grid gap-5 md:grid-cols-2">
-              <div class="rounded-2xl border border-[#F5A623]/30 bg-[var(--color-accent-warm-soft)] p-5 space-y-2">
-                <div class="text-sm font-bold text-[var(--color-text-primary)]">{{ 'lesson.theory' | t }}</div>
-                <p class="text-sm text-[var(--color-text-primary)] leading-relaxed">
-                  {{ 'landing.showcaseLessonTheory' | t }}
-                </p>
-              </div>
-
-              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-5 space-y-3">
-                <div class="text-sm font-bold text-[var(--color-text-primary)]">{{ 'lesson.examples' | t }}</div>
-                <div class="rounded-xl bg-[var(--color-surface-canvas)] p-3 border border-[var(--color-border)]">
-                  <p class="text-sm font-semibold text-[var(--color-text-primary)]">
-                    <ll-target-text targetLanguage="es">{{ 'landing.showcaseLessonEx1' | t }}</ll-target-text>
-                  </p>
-                  <p class="text-xs text-[var(--color-text-secondary)] mt-0.5">{{ 'landing.showcaseLessonEx1Tr' | t }}</p>
-                </div>
-                <div class="rounded-xl bg-[var(--color-surface-canvas)] p-3 border border-[var(--color-border)]">
-                  <p class="text-sm font-semibold text-[var(--color-text-primary)]">
-                    <ll-target-text targetLanguage="es">{{ 'landing.showcaseLessonEx2' | t }}</ll-target-text>
-                  </p>
-                  <p class="text-xs text-[var(--color-text-secondary)] mt-0.5">{{ 'landing.showcaseLessonEx2Tr' | t }}</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 flex flex-wrap items-center justify-between gap-3">
-              <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
-                {{ 'lesson.specialCharsLabel' | t }}:
-              </span>
-              <div class="flex flex-wrap gap-1.5" aria-hidden="true">
-                @for (ch of spanishChars; track ch) {
-                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-sm font-semibold">
-                    {{ ch }}
-                  </span>
-                }
-              </div>
-            </div>
-          </div>
-        }
-
-        @case ('catalog') {
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]">
-              <div class="relative h-36">
-                <img
-                  [ngSrc]="'/images/course-cover-spain.jpg' | themeImg"
-                  width="360"
-                  height="180"
-                  alt="Spanish A1 course preview"
-                  class="w-full h-full object-cover"
-                />
-                <div class="absolute top-3 left-3"><ll-badge tone="success">A1</ll-badge></div>
-              </div>
-              <div class="p-4 space-y-2">
-                <h3 class="font-bold text-[var(--color-text-primary)]">{{ 'landing.showcaseCatalogCard1' | t }}</h3>
-                <p class="text-xs text-[var(--color-text-secondary)]">{{ 'landing.showcaseCatalogCard1Desc' | t }}</p>
-              </div>
-            </div>
-
-            <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]">
-              <div class="relative h-36">
-                <img
-                  [ngSrc]="'/images/auth-tower.jpg' | themeImg"
-                  width="360"
-                  height="180"
-                  alt="Spanish A2 course preview"
-                  class="w-full h-full object-cover"
-                />
-                <div class="absolute top-3 left-3"><ll-badge tone="sky">A2</ll-badge></div>
-              </div>
-              <div class="p-4 space-y-2">
-                <h3 class="font-bold text-[var(--color-text-primary)]">{{ 'landing.showcaseCatalogCard2' | t }}</h3>
-                <p class="text-xs text-[var(--color-text-secondary)]">{{ 'landing.showcaseCatalogCard2Desc' | t }}</p>
-              </div>
-            </div>
-          </div>
-        }
-
-        @case ('dashboard') {
-          <div class="grid gap-5 md:grid-cols-12 items-center">
-            <div class="md:col-span-7 rounded-2xl bg-gradient-to-br from-[#B53720] via-[#CE4F24] to-[#E27B29] p-6 text-white space-y-3 shadow-md">
-              <span class="inline-block rounded-full bg-white/18 px-3 py-1 text-xs font-semibold">
-                {{ 'landing.showcaseDashboardPlan' | t }}
-              </span>
-              <h3 class="text-2xl font-extrabold">{{ 'landing.showcaseDashboardGreeting' | t }}</h3>
-              <p class="text-sm text-amber-50/95">{{ 'landing.feature2Desc' | t }}</p>
-              <a
-                routerLink="/auth/register"
-                class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#9E3415] shadow-xs hover:bg-amber-50 transition-colors"
-              >
-                {{ 'landing.primaryCta' | t }} →
-              </a>
-            </div>
-            <div class="md:col-span-5 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]">
-              <img
-                [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
-                width="360"
-                height="240"
-                alt="Andalusian archway preview"
-                class="w-full h-52 object-cover"
-              />
-            </div>
-          </div>
-        }
-      }
-    </div>
-  </div>
+@defer (on viewport) {
+      <ll-landing-showcase />
+    } @placeholder {
+      <div class="min-h-96" aria-busy="true"></div>
+    } @error {
+      <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+    }
 </section>
 
 <!-- 3. Platform Features Grid (6 cards) -->
@@ -493,7 +322,7 @@
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      @for (lvl of cefrRoadmap; track lvl.code) {
+      @for (lvl of cefrRoadmap(); track lvl.code) {
         <a
           routerLink="/courses"
           [queryParams]="{ level: lvl.code }"
@@ -504,7 +333,7 @@
             <span class="text-sm font-bold text-[var(--color-primary)] group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
           </div>
           <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-            {{ lvl.descriptionKey | t }}
+            {{ lvl.description }}
           </p>
         </a>
       }
@@ -541,13 +370,17 @@
 
       <div class="hidden lg:block lg:col-span-4">
         <div class="overflow-hidden rounded-2xl ring-2 ring-white/30 shadow-xl">
-          <img
-            [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
-            width="360"
-            height="280"
-            alt="Andalusian courtyard archway"
-            class="w-full h-56 object-cover"
-          />
+          @defer (on viewport) {
+            <img
+              [ngSrc]="'/images/onboarding-arch.jpg' | themeImg"
+              width="360"
+              height="280"
+              alt=""
+              class="w-full h-56 object-cover"
+            />
+          } @placeholder {
+            <div class="h-56" aria-hidden="true"></div>
+          }
         </div>
       </div>
     </div>

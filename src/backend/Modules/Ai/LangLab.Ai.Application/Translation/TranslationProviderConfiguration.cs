@@ -2,7 +2,7 @@ using LangLab.Ai.Domain.Entities;
 
 namespace LangLab.Ai.Application.Translation;
 
-public sealed record TranslationProviderConfiguration
+public record TranslationProviderConfiguration
 {
     public required string Name { get; init; }
     public bool Enabled { get; init; } = true;
@@ -36,4 +36,10 @@ public sealed record TranslationProviderConfiguration
         MonthlyCharacterLimit = settings.MonthlyCharacterLimit,
         PricePerMillion = settings.PricePerMillion
     };
+}
+
+public sealed record TranslationProviderUpdate : TranslationProviderConfiguration
+{
+    // Old clients submit the flat configuration. New editors also supply their unmodified baseline.
+    public TranslationProviderConfiguration? Original { get; init; }
 }

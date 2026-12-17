@@ -13,7 +13,7 @@
           {{ ('practice.mode_' + s.mode) | t }}
         </span>
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-2.5">
-          <span lang="es">¡Práctica completada!</span>
+          {{ 'progress.activityPracticeCompleted' | t }}
           <ll-icon name="trophy" [size]="26" class="text-amber-200" />
         </h1>
         <p class="text-xs sm:text-sm text-amber-50/90 leading-relaxed">
@@ -111,7 +111,7 @@
                     @if (it.prompt.type === 'TrueFalse') {
                       — <span>{{ canon === 'true' ? ('practice.trueOption' | t) : ('practice.falseOption' | t) }}</span>
                     } @else {
-                      — <span lang="es">{{ canon }}</span>
+                      — <span [llTargetLang]="s.targetLanguage">{{ canon }}</span>
                     }
                   }
                 </span>
@@ -141,7 +141,7 @@
                     @if (it.prompt.type === 'TrueFalse') {
                       <strong class="text-[var(--color-text-primary)]">{{ canon === 'true' ? ('practice.trueOption' | t) : ('practice.falseOption' | t) }}</strong>
                     } @else {
-                      <strong lang="es" class="text-[var(--color-text-primary)]">{{ canon }}</strong>
+                      <strong [llTargetLang]="s.targetLanguage" class="text-[var(--color-text-primary)]">{{ canon }}</strong>
                     }
                   </div>
                 }

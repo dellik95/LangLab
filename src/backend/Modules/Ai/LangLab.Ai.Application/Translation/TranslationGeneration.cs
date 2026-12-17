@@ -15,9 +15,10 @@ public sealed class TranslationGeneration(
 {
     private const int ProviderBatchSize = 10;
 
+    internal const string LanguagePattern = "^[a-z]{2,3}(-[a-z0-9]{2,8})?$";
     public static bool IsLanguageCode(string? code) =>
         code is { Length: >= 2 and <= AiLimits.LanguageCodeMaxLength } &&
-        System.Text.RegularExpressions.Regex.IsMatch(code, "^[a-z]{2,3}(-[a-z0-9]{2,8})?$");
+        System.Text.RegularExpressions.Regex.IsMatch(code, LanguagePattern);
 
     internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {

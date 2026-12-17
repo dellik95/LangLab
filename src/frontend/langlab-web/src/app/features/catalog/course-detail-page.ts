@@ -1,7 +1,10 @@
+import { PublishedCoursesApiService } from '../../core/content/published-courses-api.service';
+import type { PublicSyllabusLessonDto, PublicSyllabusModuleDto } from '../../core/content/course.models';
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, effect, inject, linkedSignal, resource, signal } from '@angular/core';
+import { Component, computed, effect, inject, linkedSignal, resource } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { canUseOfflineFallback, readCatalogResponse } from './catalog-query';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { matchesAnyGoal } from '../../core/learning/goal-matching';
@@ -10,11 +13,6 @@ import { injectCatalogGoals } from './catalog-goals';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
 import { ThemeImagePipe } from '../../core/theme/theme-image.pipe';
 import { UiBadge, UiCard, UiIcon, UiLink, UiStateBox } from '../../shared/ui';
-import {
-  CatalogApiService,
-  PublicSyllabusLessonDto,
-  PublicSyllabusModuleDto,
-} from './catalog-api.service';
 
 @Component({
   selector: 'll-course-detail-page',
@@ -23,72 +21,68 @@ import {
 })
 export class CourseDetailPage {
   private readonly route = inject(ActivatedRoute);
-  private readonly api = inject(CatalogApiService);
+  private readonly api = inject(PublishedCoursesApiService);
   private readonly i18n = inject(I18nStore);
   protected readonly session = inject(SessionStore);
   protected readonly offlineStorage = inject(OfflineStorageService);
 
   protected readonly offlineFeatureKey = ENTITLEMENT_KEYS.mobileOffline;
-  protected readonly slug = signal(this.route.snapshot.paramMap.get('slug') ?? '');
-  protected readonly loadedFromOfflineCache = signal(false);
+  private readonly routeParams = toSignal(this.route.paramMap, { initialValue: this.route.snapshot.paramMap });
+  private readonly request = computed(() => ({
+    slug: this.routeParams().get('slug') ?? '',
+    locale: this.i18n.locale(),
+    isOnline: this.offlineStorage.isOnline(),
+    owner: this.session.learningContext(),
+    offlineOwner: this.session.hasOfflineAccess() ? this.session.user()?.id : undefined,
+  }));
 
   protected readonly courseResource = resource({
-    params: () => ({ slug: this.slug(), locale: this.i18n.locale(), isOnline: this.offlineStorage.isOnline() }),
-    loader: async ({ params }) => {
-      const loadOffline = async () => {
-        const userId = this.session.user()?.id;
-        if (!userId || !this.session.hasOfflineAccess()) return null;
-        const pkg = await this.offlineStorage.getPackageBySlug(userId, params.slug);
-        if (!pkg) return null;
-        this.loadedFromOfflineCache.set(true);
-        return this.offlineStorage.buildCourseDetailFromPackage(pkg);
+    params: this.request,
+    loader: async ({ params, abortSignal }) => {
+      const cached = async () => {
+        if (!params.offlineOwner) return null;
+        const pkg = await this.offlineStorage.getPackageBySlug(params.offlineOwner, params.slug);
+        abortSignal.throwIfAborted();
+        return pkg ? { detail: this.offlineStorage.buildCourseDetailFromPackage(pkg), cached: true } : null;
       };
-
       if (!params.isOnline) {
-        const cached = await loadOffline();
-        if (cached) return cached;
+        const result = await cached();
+        if (result) return result;
       }
-
       try {
-        const detail = await firstValueFrom(this.api.getCourseBySlug(params.slug));
-        this.loadedFromOfflineCache.set(false);
-        return detail;
-      } catch (err) {
-        const cached = await loadOffline();
-        if (cached) return cached;
-        throw err;
+        const detail = await readCatalogResponse(this.api.getCourseBySlug(params.slug), abortSignal);
+        return { detail, cached: false };
+      } catch (error) {
+        abortSignal.throwIfAborted();
+        if (!canUseOfflineFallback(error)) throw error;
+        const result = await cached();
+        if (!result) throw error;
+        return result;
       }
     },
   });
 
   protected readonly progressResource = resource({
-    params: () => ({
-      slug: this.session.isAuthenticated() ? this.slug() : '',
-      isOnline: this.offlineStorage.isOnline(),
-    }),
-    loader: async ({ params }) => {
-      if (!params.slug) return null;
-
-      const loadOfflineProgress = async () => {
-        const userId = this.session.user()?.id;
-        if (!userId || !this.session.hasOfflineAccess()) return null;
-        const pkg = await this.offlineStorage.getPackageBySlug(userId, params.slug);
-        return pkg ? this.offlineStorage.buildCourseProgressFromPackage(pkg) : null;
-      };
-
-      if (!params.isOnline) {
-        return loadOfflineProgress();
+    params: () => this.session.isAuthenticated() ? this.request() : undefined,
+    loader: async ({ params, abortSignal }) => {
+      if (params.isOnline) {
+        try {
+          return await readCatalogResponse(this.api.getCourseProgress(params.slug), abortSignal);
+        } catch (error) {
+          abortSignal.throwIfAborted();
+          if (!canUseOfflineFallback(error)) throw error;
+        }
       }
-
-      try {
-        return await firstValueFrom(this.api.getCourseProgress(params.slug));
-      } catch {
-        return loadOfflineProgress();
-      }
+      if (!params.offlineOwner) return null;
+      const pkg = await this.offlineStorage.getPackageBySlug(params.offlineOwner, params.slug);
+      abortSignal.throwIfAborted();
+      return pkg ? this.offlineStorage.buildCourseProgressFromPackage(pkg) : null;
     },
   });
 
-  protected readonly course = computed(() => this.courseResource.hasValue() ? this.courseResource.value() : null);
+  private readonly result = computed(() => this.courseResource.hasValue() ? this.courseResource.value() : null);
+  protected readonly loadedFromOfflineCache = computed(() => this.result()?.cached ?? false);
+  protected readonly course = computed(() => this.result()?.detail ?? null);
   protected readonly courseProgress = computed(() => this.progressResource.hasValue() ? this.progressResource.value() : null);
   protected readonly isOfflineDownloaded = computed(() => {
     const id = this.course()?.id;

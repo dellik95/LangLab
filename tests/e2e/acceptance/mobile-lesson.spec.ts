@@ -52,6 +52,7 @@ for (const student of [false, true]) {
         } }));
       }
       await page.goto(student ? '/app/lessons/demo' : '/learn/spanish');
+      if (!student) await page.locator('#demo-lesson').scrollIntoViewIfNeeded();
       const board = page.locator('ll-word-match-game');
       await expect(board).toBeVisible();
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);

@@ -2,7 +2,7 @@ import { Component, inject, output } from '@angular/core';
 import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { I18nStore, UiLocale } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
+import { SessionProfile } from '../../../core/session/session-profile';
 
 @Component({
   selector: 'll-locale-switcher',
@@ -29,18 +29,14 @@ import { SessionCoordinator } from '../../../core/session/session-coordinator.se
 })
 export class LocaleSwitcher {
   protected readonly i18n = inject(I18nStore);
-  private readonly sessionCoordinator = inject(SessionCoordinator, { optional: true });
+  private readonly profile = inject(SessionProfile);
   protected readonly locales: readonly UiLocale[] = [DEFAULT_LOCALES.uk, DEFAULT_LOCALES.en];
 
   readonly localeChanged = output<UiLocale>();
 
   protected selectLocale(locale: UiLocale): void {
-    if (this.i18n.locale() !== locale) {
-      if (this.sessionCoordinator) {
-        this.sessionCoordinator.changeUiLocale(locale);
-      } else {
-        this.i18n.setLocale(locale);
-      }
+    if (this.i18n.requestedLocale() !== locale) {
+      void this.profile.changeUiLocale(locale);
       this.localeChanged.emit(locale);
     }
   }

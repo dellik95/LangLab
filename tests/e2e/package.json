@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "test:perf": "playwright test --config playwright.perf.config.ts",
     "test:a11y": "playwright test a11y",
     "test:e2e": "playwright test acceptance",
     "test:mocked": "playwright test --config playwright.mocked.config.ts",

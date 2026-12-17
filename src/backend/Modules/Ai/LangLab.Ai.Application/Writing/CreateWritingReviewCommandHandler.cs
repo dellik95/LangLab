@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Constants;
 using System.Text.Json;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
@@ -15,16 +16,6 @@ public sealed class CreateWritingReviewCommandHandler(
     IWritingReviewRepository repository,
     IClock clock)
 {
-    private static readonly HashSet<string> SupportedWritingTypes = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "essay", "email", "message", "story"
-    };
-
-    private static readonly HashSet<string> SupportedLevels = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "A1", "A2", "B1", "B2", "C1", "C2"
-    };
-
     public async Task<Outcome<WritingReviewDto>> HandleAsync(
         Guid userId,
         CreateWritingReviewRequest request,
@@ -37,12 +28,12 @@ public sealed class CreateWritingReviewCommandHandler(
             return (DomainFailure)invalid;
 
         var locale = string.Equals(request.InstructionLocale?.Trim(), "en", StringComparison.OrdinalIgnoreCase) ? "en" : "uk";
-        var levelCode = SupportedLevels.Contains(request.LevelCode?.Trim() ?? string.Empty)
+        var levelCode = ProficiencyLevels.IsCefr(request.LevelCode?.Trim() ?? string.Empty)
             ? request.LevelCode!.Trim().ToUpperInvariant()
-            : "A2";
-        var writingType = SupportedWritingTypes.Contains(request.WritingType?.Trim() ?? string.Empty)
+            : AiLearningDefaults.Level;
+        var writingType = AiLearningDefaults.WritingTypes.Contains(request.WritingType?.Trim(), StringComparer.OrdinalIgnoreCase)
             ? request.WritingType!.Trim().ToLowerInvariant()
-            : "essay";
+            : AiLearningDefaults.WritingType;
         var sourceVersion = Math.Max(1, request.SourceVersion);
 
         var requestId = string.IsNullOrWhiteSpace(request.RequestId)

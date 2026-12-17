@@ -26,8 +26,12 @@ public sealed class SendTestReminderCommandHandler(
         if (pref is null)
         {
             pref = ReminderPreference.CreateDefault(userId, user.Value.Timezone, clock.UtcNow);
-            await repository.AddPreferenceAsync(pref, cancellationToken);
-            await repository.SaveChangesAsync(cancellationToken);
+            if (!await repository.TryCreatePreferenceAsync(pref, cancellationToken))
+            {
+                pref = await repository.FindPreferenceByUserIdAsync(userId, cancellationToken);
+                if (pref is null)
+                    return (DomainFailure)new ConflictFailure("reminders.conflict", "Reminder settings have changed.");
+            }
         }
 
         var unsubscribeUrl = BuildUnsubscribeUrl(publicBaseUrl, pref.UnsubscribeToken);

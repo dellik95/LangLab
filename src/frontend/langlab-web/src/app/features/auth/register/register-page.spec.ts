@@ -1,9 +1,10 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LEGAL_DOCUMENT_VERSIONS } from '../../../core/auth/auth-api.service';
-import { API_ROUTES } from '../../../core/constants/app.constants';
+import { SESSION_API_ROUTES } from '../../../core/constants/app.constants';
 import { RegisterPage } from './register-page';
 
 describe('RegisterPage (#63, #109)', () => {
@@ -12,6 +13,22 @@ describe('RegisterPage (#63, #109)', () => {
       imports: [RegisterPage],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
+  });
+
+  it('focuses the first invalid field after Enter and re-localizes the error', () => {
+    const view = TestBed.createComponent(RegisterPage);
+    const http = TestBed.inject(HttpTestingController);
+    view.detectChanges();
+    http.expectOne('/api/auth/oidc/providers').flush({});
+    const el: HTMLElement = view.nativeElement;
+    el.querySelector('form')!.requestSubmit();
+    view.detectChanges();
+    expect(document.activeElement).toBe(el.querySelector('#reg-name'));
+    const i18n = TestBed.inject(I18nStore);
+    i18n.setLocale('en');
+    view.detectChanges();
+    expect(el.textContent).toContain(i18n.translate('auth.validationDisplayName'));
+    http.verify();
   });
 
   it('does not submit when passwords do not match or GDPR consent is unchecked', () => {
@@ -29,14 +46,14 @@ describe('RegisterPage (#63, #109)', () => {
     // Consent not checked -> blocked
     el.querySelector('form')!.dispatchEvent(new Event('submit'));
     fixture.detectChanges();
-    httpTesting.expectNone(API_ROUTES.authRegister);
+    httpTesting.expectNone(SESSION_API_ROUTES.authRegister);
 
     // Mismatched password with consent checked -> blocked
     toggleCheckbox(el, '#reg-consent');
     setInput(el, '#reg-confirm-password', 'DifferentPass123');
     el.querySelector('form')!.dispatchEvent(new Event('submit'));
     fixture.detectChanges();
-    httpTesting.expectNone(API_ROUTES.authRegister);
+    httpTesting.expectNone(SESSION_API_ROUTES.authRegister);
 
     httpTesting.verify();
   });
@@ -58,7 +75,7 @@ describe('RegisterPage (#63, #109)', () => {
     formEl.dispatchEvent(new Event('submit'));
     formEl.dispatchEvent(new Event('submit'));
 
-    const req = httpTesting.expectOne(API_ROUTES.authRegister);
+    const req = httpTesting.expectOne(SESSION_API_ROUTES.authRegister);
     expect(req.request.body.confirmPassword).toBeUndefined();
     expect(req.request.body.acceptedPrivacyVersion).toBe(LEGAL_DOCUMENT_VERSIONS.privacy);
     expect(req.request.body.acceptedTermsVersion).toBe(LEGAL_DOCUMENT_VERSIONS.terms);

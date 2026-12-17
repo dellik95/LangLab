@@ -19,10 +19,38 @@ public sealed class RemindersRepository(IdentityDbContext dbContext) : IReminder
     public Task<ReminderPreference?> FindPreferenceByUnsubscribeTokenAsync(string token, CancellationToken cancellationToken = default) =>
         dbContext.ReminderPreferences.FirstOrDefaultAsync(p => p.UnsubscribeToken == token, cancellationToken);
 
-    public Task AddPreferenceAsync(ReminderPreference preference, CancellationToken cancellationToken = default)
+    public async Task<bool> TryCreatePreferenceAsync(ReminderPreference preference, CancellationToken cancellationToken)
     {
         dbContext.ReminderPreferences.Add(preference);
-        return Task.CompletedTask;
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
+        {
+            dbContext.Entry(preference).State = EntityState.Detached;
+            return false;
+        }
+    }
+
+    public async Task<bool> TryUpdatePreferenceAsync(ReminderPreference preference, DateTimeOffset original, CancellationToken cancellationToken)
+    {
+        // Keep the entire version check in the UPDATE. A concurrent unsubscribe must win over a stale form.
+        dbContext.Entry(preference).State = EntityState.Detached;
+        return await dbContext.ReminderPreferences
+            .Where(item => item.Id == preference.Id && item.UpdatedAtUtc == original)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(x => x.EmailEnabled, preference.EmailEnabled)
+                .SetProperty(x => x.PushEnabled, preference.PushEnabled)
+                .SetProperty(x => x.PreferredLocalTime, preference.PreferredLocalTime)
+                .SetProperty(x => x.Timezone, preference.Timezone)
+                .SetProperty(x => x.DaysOfWeekCsv, preference.DaysOfWeekCsv)
+                .SetProperty(x => x.StreakRiskEnabled, preference.StreakRiskEnabled)
+                .SetProperty(x => x.SrsDueEnabled, preference.SrsDueEnabled)
+                .SetProperty(x => x.QuietHoursStart, preference.QuietHoursStart)
+                .SetProperty(x => x.QuietHoursEnd, preference.QuietHoursEnd)
+                .SetProperty(x => x.UpdatedAtUtc, preference.UpdatedAtUtc), cancellationToken) == 1;
     }
 
     public Task<int> CountPushSubscriptionsAsync(Guid userId, CancellationToken cancellationToken = default) =>

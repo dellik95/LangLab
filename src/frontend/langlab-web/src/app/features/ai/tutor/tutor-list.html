@@ -1,0 +1,55 @@
+<div class="border-t border-[var(--color-border)] pt-3.5 space-y-2.5">
+  <div class="flex items-center justify-between px-2">
+    <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+      {{ 'ai.tutorHistory' | t }}
+    </h3>
+    <button
+      type="button"
+      (click)="create.emit()"
+      [title]="'ai.tutorNewChat' | t"
+      [attr.aria-label]="'ai.tutorNewChat' | t"
+      class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[var(--color-primary-on-soft)] hover:bg-[var(--color-primary-soft)] transition-colors cursor-pointer"
+    >
+      <ll-icon name="plus" [size]="14" />
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p class="px-2 text-xs text-[var(--color-text-secondary)]">{{ 'common.loading' | t }}</p>
+  } @else if (conversations().length === 0) {
+    <p class="px-2 text-xs text-[var(--color-text-secondary)] leading-relaxed">
+      {{ 'ai.tutorNoConversations' | t }}
+    </p>
+  } @else {
+    <ul class="space-y-1 max-h-[300px] overflow-y-auto pr-0.5">
+      @for (conv of conversations(); track conv.id) {
+        <li>
+          <div
+            [class]="
+              activeId() === conv.id
+                ? 'group flex items-center justify-between gap-2 rounded-xl bg-[var(--color-primary-soft)]/70 px-2.5 py-2 cursor-pointer'
+                : 'group flex items-center justify-between gap-2 rounded-xl hover:bg-[var(--color-surface-subtle)] px-2.5 py-2 cursor-pointer'
+            "
+          >
+            <button type="button" class="min-w-0 flex-1 text-start" (click)="selected.emit(conv)">
+              <span class="block text-xs font-semibold text-[var(--color-text-primary)] truncate">
+                {{ conv.title.startsWith('RAG: ') ? conv.title.slice(5) : conv.title }}
+              </span>
+              <span class="block text-[11px] text-[var(--color-text-secondary)]">
+                {{ conv.levelCode }} · {{ 'ai.tutorMode_' + conv.mode | t }}
+              </span>
+            </button>
+            <button
+              type="button"
+              (click)="remove.emit(conv)"
+              [attr.aria-label]="'ai.tutorDeleteChat' | t"
+              class="rounded-md p-1 text-[var(--color-text-muted)] opacity-70 hover:opacity-100 hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-card)] cursor-pointer"
+            >
+              <ll-icon name="trash" [size]="13" />
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>

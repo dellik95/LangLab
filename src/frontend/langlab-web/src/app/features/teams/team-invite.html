@@ -1,0 +1,18 @@
+@if (feedback(); as message) {
+  <ll-alert [tone]="feedbackTone()" [message]="message" />
+}
+<div class="flex flex-wrap items-end gap-2 pb-3 border-b border-[var(--color-border)]">
+  <div class="flex-1 min-w-[200px]">
+    <ll-input size="sm" [(value)]="inviteEmail" [placeholder]="'m4.inviteEmailPlaceholder' | t" icon="mail" />
+  </div>
+  <ll-button size="sm" variant="primary" [loading]="busy()" [disabled]="!inviteEmail().includes('@')" (clicked)="sendInvite()">
+    <ll-icon name="plus" [size]="14" />
+    {{ 'm4.sendInviteBtn' | t }}
+  </ll-button>
+</div>
+@if (createdInvite(); as inv) {
+  <div class="rounded-xl border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)]/30 p-3 space-y-1 text-xs">
+    <div class="font-bold text-[var(--color-text-primary)]">{{ 'm4.inviteReadyLabel' | t }} ({{ inv.email }})</div>
+    <div class="font-mono break-all text-[var(--color-primary)]">{{ inv.rawToken }}</div>
+  </div>
+}

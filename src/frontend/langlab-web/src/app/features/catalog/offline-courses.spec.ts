@@ -1,13 +1,15 @@
+import { PublishedCoursesApiService } from '../../core/content/published-courses-api.service';
+import type { PublicCourseDetailDto, PublishedLessonDto } from '../../core/content/course.models';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
+import { ProfileApiService } from '../../core/profile/profile-api.service';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { OfflineStorageService, StoredOfflinePackage } from '../../core/offline/offline-storage.service';
 import { ENTITLEMENT_KEYS, PLAN_CODES, SessionStore } from '../../core/session/session.store';
-import { CatalogApiService, PublicCourseDetailDto } from './catalog-api.service';
 import { CourseDetailPage } from './course-detail-page';
 
 const SAMPLE_COURSE: PublicCourseDetailDto = {
@@ -46,12 +48,13 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
         provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
+        { provide: ProfileApiService, useValue: { getProfile: () => of({ activeLanguageProfile: { goals: [] } }) } },
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { paramMap: convertToParamMap({ slug: 'spanish-starter-a1' }) } },
+          useValue: { paramMap: of(convertToParamMap({ slug: 'spanish-starter-a1' })), snapshot: { paramMap: convertToParamMap({ slug: 'spanish-starter-a1' }) } },
         },
         {
-          provide: CatalogApiService,
+          provide: PublishedCoursesApiService,
           useValue: {
             getCourseBySlug: () => of(SAMPLE_COURSE),
             getCourseProgress: () =>
@@ -143,12 +146,13 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
         provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
+        { provide: ProfileApiService, useValue: { getProfile: () => of({ activeLanguageProfile: { goals: [] } }) } },
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { paramMap: convertToParamMap({ slug: 'spanish-starter-a1' }) } },
+          useValue: { paramMap: of(convertToParamMap({ slug: 'spanish-starter-a1' })), snapshot: { paramMap: convertToParamMap({ slug: 'spanish-starter-a1' }) } },
         },
         {
-          provide: CatalogApiService,
+          provide: PublishedCoursesApiService,
           useValue: {
             getCourseBySlug: () => of({ ...SAMPLE_COURSE, program: 'Повна базова програма' }),
             getCourseProgress: () =>

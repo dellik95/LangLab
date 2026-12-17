@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, Directive, inject, input } from '@angular/core';
 
 @Component({
   selector: 'll-field',
@@ -25,7 +25,6 @@ import { Component, computed, input } from '@angular/core';
       <div
         [id]="errorId()"
         role="status"
-        aria-live="polite"
         class="min-h-0"
       >
         @if (errorMessage()) {
@@ -46,5 +45,18 @@ export class UiField {
 
   protected readonly hasError = computed(() => Boolean(this.errorMessage()));
   protected readonly hintId = computed(() => `${this.fieldId()}-hint`);
+  readonly descriptionId = computed(() => this.hasError() ? this.errorId() : this.hint() ? this.hintId() : null);
   protected readonly errorId = computed(() => `${this.fieldId()}-error`);
+}
+
+@Directive({
+  selector: 'input[llFieldControl]',
+  host: {
+    '[attr.aria-describedby]': 'field.descriptionId()',
+    '[attr.aria-invalid]': 'field.errorMessage() ? true : null',
+    '[attr.aria-required]': 'field.required() || null',
+  },
+})
+export class UiFieldControl {
+  protected readonly field = inject(UiField);
 }

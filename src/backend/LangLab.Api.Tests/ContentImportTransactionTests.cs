@@ -22,11 +22,9 @@ public sealed class ContentImportTransactionTests
     [Fact]
     public async Task Reorder_rolls_back_after_first_save_and_rejects_a_stale_plan()
     {
-        await using var container = OperatingSystem.IsWindows() ? null :
-            new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
-        if (container != null) await container.StartAsync();
-        var connection = container?.GetConnectionString() ??
-            $@"Server=(localdb)\MSSQLLocalDB;Database=Import_{Guid.NewGuid():N};Integrated Security=true;TrustServerCertificate=true";
+        await using var container = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await container.StartAsync();
+        var connection = container.GetConnectionString();
         ContentDbContext Open(params IInterceptor[] interceptors) => new(
             new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(connection,
                 s => s.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name))
@@ -43,34 +41,27 @@ public sealed class ContentImportTransactionTests
                 .RunAsync(new Package(swap), "", SpanishLanguageSeed.Code, dryRun: false);
 
         await using var setup = Open();
-        try
+        await setup.Database.MigrateAsync();
+        Assert.Empty((await Import(setup, false)).Errors);
+        async Task<string[]> Order()
         {
-            await setup.Database.MigrateAsync();
-            Assert.Empty((await Import(setup, false)).Errors);
-            async Task<string[]> Order()
-            {
-                await using var read = Open();
-                var modules = await read.Modules.AsNoTracking().OrderBy(m => m.Position).ToArrayAsync();
-                Assert.Equal([1, 2], modules.Select(m => m.Position));
-                return modules.Select(m => m.Title).ToArray();
-            }
-
-            await using var broken = Open(new FailAfterSave());
-            await Assert.ThrowsAsync<IOException>(() => Import(broken));
-            Assert.Empty(broken.ChangeTracker.Entries());
-            Assert.Equal(["First", "Second"], await Order());
-
-            // The first importer has already read its versions when the second one commits.
-            await using var other = Open();
-            await using var stale = Open(new BeforeSave(async () => Assert.Empty((await Import(other)).Errors)));
-            Assert.NotEmpty((await Import(stale)).Errors);
-            Assert.Equal(["Second", "First"], await Order());
-            Assert.Equal(2, (await Import(broken)).SkippedLessons);
+            await using var read = Open();
+            var modules = await read.Modules.AsNoTracking().OrderBy(m => m.Position).ToArrayAsync();
+            Assert.Equal([1, 2], modules.Select(m => m.Position));
+            return modules.Select(m => m.Title).ToArray();
         }
-        finally
-        {
-            if (container == null) await setup.Database.EnsureDeletedAsync();
-        }
+
+        await using var broken = Open(new FailAfterSave());
+        await Assert.ThrowsAsync<IOException>(() => Import(broken));
+        Assert.Empty(broken.ChangeTracker.Entries());
+        Assert.Equal(["First", "Second"], await Order());
+
+        // The first importer has already read its versions when the second one commits.
+        await using var other = Open();
+        await using var stale = Open(new BeforeSave(async () => Assert.Empty((await Import(other)).Errors)));
+        Assert.NotEmpty((await Import(stale)).Errors);
+        Assert.Equal(["Second", "First"], await Order());
+        Assert.Equal(2, (await Import(broken)).SkippedLessons);
     }
 
     private sealed class BeforeSave(Func<Task> compete) : SaveChangesInterceptor

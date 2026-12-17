@@ -1,4 +1,4 @@
-export type TranslationLangCode = 'uk' | 'en' | 'es';
+export type TranslationLangCode = string;
 
 export interface TranslateTextRequest {
   readonly sourceLanguage: TranslationLangCode;
@@ -97,7 +97,7 @@ export interface AiQuotaSummaryDto {
 // --- AI Tutor (#40 [A03]) ---
 
 export type TutorMode = 'practice' | 'grammar' | 'conversation' | 'correction';
-export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2';
+export type CefrLevel = string;
 
 export interface CreateAiConversationRequest {
   readonly targetLanguage?: string | null;

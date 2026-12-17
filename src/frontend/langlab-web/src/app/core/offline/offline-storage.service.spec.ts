@@ -1,12 +1,12 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { IDBFactory } from 'fake-indexeddb';
+import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { of, Subject, throwError } from 'rxjs';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { HttpErrorResponse } from '@angular/common/http';
 import { SessionStore } from '../session/session.store';
-import { OfflineCourseManifestDto, OfflineStorageService, StoredOfflinePackage } from './offline-storage.service';
+import { OfflineCourseManifestDto, OfflineStorageService, OfflineSyncBatchResponse, StoredOfflinePackage } from './offline-storage.service';
 
 describe('offline trainer attempts', () => {
   it('uses the owner’s generation without local progress and preserves it when posting a reset', async () => {
@@ -113,5 +113,104 @@ describe('offline package refresh', () => {
     expect(await refresh).toBeNull();
     expect(await service.listPackagesForUser('alice')).toEqual([]);
     expect(service.downloadedCourseIds().size).toBe(0);
+  });
+
+  const progress = { progressPercent: 40, isCompleted: false, stateJson: '{}' };
+
+  it('coalesces concurrent sync and retries only the unfinished batch after a restart', async () => {
+    await service.downloadAndStoreCourse('alice', 'c1');
+    const occurredAtUtc = new Date().toISOString();
+    const ids = Array.from({ length: 101 }, () => crypto.randomUUID());
+    await Promise.all(ids.map(eventId => service.saveLocalLessonProgress('alice', 'a', { ...progress, eventId, occurredAtUtc })));
+    const post = vi.spyOn(service, 'postSyncBatch').mockImplementationOnce(batch => of({
+      results: batch.map(({ clientEventId, lessonId }) => ({ clientEventId, lessonId, status: 'Applied' as const, reason: null })),
+      appliedCount: batch.length, duplicateCount: 0, rejectedCount: 0,
+    })).mockReturnValueOnce(throwError(() => new Error('network')));
+    const first = service.syncPendingActions('alice');
+    expect(service.syncPendingActions('alice')).toBe(first);
+    await first;
+    expect(post).toHaveBeenCalledTimes(2);
+    expect(post.mock.calls[0][0].map(a => a.clientEventId)).toEqual(ids.slice(0, 100));
+    expect(service.pendingSyncCount()).toBe(1);
+    expect(service.lastSyncError()).toBeTruthy();
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    session = TestBed.inject(SessionStore);
+    service = TestBed.inject(OfflineStorageService);
+    signIn('alice');
+    const retry = vi.spyOn(service, 'postSyncBatch').mockReturnValue(of({
+      results: [{ clientEventId: ids[100], lessonId: 'a', status: 'Duplicate', reason: null }],
+      appliedCount: 0, duplicateCount: 1, rejectedCount: 0,
+    }));
+    expect((await service.syncPendingActions('alice'))?.duplicateCount).toBe(1);
+    expect(retry.mock.calls[0][0].map(a => a.clientEventId)).toEqual([ids[100]]);
+    expect(service.pendingSyncCount()).toBe(0);
+  });
+
+  it('persists terminal outcomes separately and purges the revoked package without a retry loop', async () => {
+    await service.downloadAndStoreCourse('alice', 'c1');
+    const statuses = ['StaleRevision', 'Invalid', 'Conflict', 'RevokedAccess'] as const;
+    for (const _ of statuses) await service.saveLocalLessonProgress('alice', 'a', progress);
+    const post = vi.spyOn(service, 'postSyncBatch').mockImplementation(batch => of({
+      results: batch.map(({ clientEventId, lessonId }, i) => ({ clientEventId, lessonId, status: statuses[i], reason: null })),
+      appliedCount: 0, duplicateCount: 0, rejectedCount: statuses.length,
+    }));
+    await service.syncPendingActions('alice');
+    await service.syncPendingActions('alice');
+    expect(post).toHaveBeenCalledOnce();
+    expect(new Set(service.issues().map(i => i.status))).toEqual(new Set(statuses));
+    expect(await service.listPackagesForUser('alice')).toEqual([]);
+    await service.dismissIssues();
+    expect(service.issues()).toEqual([]);
+  });
+
+  it('ignores a batch response after logout and never sends it as the next user', async () => {
+    await service.saveLocalLessonProgress('alice', 'a', progress);
+    const delayed = new Subject<OfflineSyncBatchResponse>();
+    const post = vi.spyOn(service, 'postSyncBatch').mockReturnValue(delayed);
+    const work = service.syncPendingActions('alice');
+    await vi.waitFor(() => expect(post).toHaveBeenCalledOnce());
+    session.clearSession();
+    await service.clearAllPrivateData();
+    signIn('bob');
+    delayed.next({ results: [], appliedCount: 0, duplicateCount: 0, rejectedCount: 0 });
+    expect(await work).toBeNull();
+    expect(await service.syncPendingActions('alice')).toBeNull();
+    expect(service.issues()).toEqual([]);
+    expect(service.lastSyncError()).toBeNull();
+    expect(service.syncing()).toBe(false);
+  });
+
+  it('reports absent and forbidden storage without claiming to have saved', async () => {
+    for (const db of [undefined, { open() { throw new DOMException('denied', 'SecurityError'); } }]) {
+      vi.stubGlobal('indexedDB', db);
+      await expect(service.saveLocalLessonProgress('alice', 'a', progress)).rejects.toThrow();
+      expect(service.storageFailed()).toBe(true);
+      expect(service.pendingSyncCount()).toBe(0);
+    }
+  });
+
+  it('keeps the original event when an action is retried or its identifier collides', async () => {
+    const action = { ...progress, eventId: 'original' };
+    await service.saveLocalLessonProgress('alice', 'a', action);
+    await service.saveLocalLessonProgress('alice', 'a', action);
+    await expect(service.saveLocalLessonProgress('alice', 'b', action)).rejects.toThrow();
+    expect(await service.listPendingActions('alice')).toMatchObject([{ clientEventId: 'original', lessonId: 'a' }]);
+  });
+
+  it('rolls back both progress and action when storage quota aborts a write', async () => {
+    await service.downloadAndStoreCourse('alice', 'c1');
+    const put = IDBObjectStore.prototype.put;
+    const spy = vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (this: IDBObjectStore, value: unknown) {
+      const result = put.call(this, value);
+      if (this.name === 'pendingActions') this.transaction.abort();
+      return result;
+    });
+    try {
+      await expect(service.saveLocalLessonProgress('alice', 'a', progress)).rejects.toThrow();
+      expect(await service.listPendingActions('alice')).toEqual([]);
+      expect((await service.getPackageByCourseId('alice', 'c1'))?.localProgress).toEqual({});
+    } finally { spy.mockRestore(); }
   });
 });

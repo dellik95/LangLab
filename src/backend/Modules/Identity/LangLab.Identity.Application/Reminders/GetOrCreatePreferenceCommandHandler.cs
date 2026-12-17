@@ -17,8 +17,9 @@ public sealed class GetOrCreatePreferenceCommandHandler(
         {
             var user = await repository.FindUserRecipientAsync(userId, cancellationToken);
             pref = ReminderPreference.CreateDefault(userId, user?.Timezone, clock.UtcNow);
-            await repository.AddPreferenceAsync(pref, cancellationToken);
-            await repository.SaveChangesAsync(cancellationToken);
+            if (!await repository.TryCreatePreferenceAsync(pref, cancellationToken))
+                pref = await repository.FindPreferenceByUserIdAsync(userId, cancellationToken)
+                    ?? throw new InvalidOperationException("The concurrent reminder update could not be read.");
         }
 
         var pushCount = await repository.CountPushSubscriptionsAsync(userId, cancellationToken);

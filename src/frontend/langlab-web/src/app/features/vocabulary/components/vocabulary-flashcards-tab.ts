@@ -1,35 +1,26 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { SessionStore } from '../../../core/session/session.store';
+import { reviewInterval } from '../review-interval';
+import { CardGesture, reviewShortcut } from '../review-controls';
+import { ReviewSession } from '../review-session';
+import { Component, computed, DestroyRef, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { newActionId } from '../../../core/api/action-id';
 import { normalizeHttpError } from '../../../core/api/api-error.model';
-import { HttpStatus } from '../../../core/constants/app.constants';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { StudentProgressStore } from '../../../core/progress/student-progress.store';
 import { SpeechService } from '../../../core/speech/speech.service';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
 import {
-  CompleteSrsSessionResponse,
   DueReviewCardDto,
   DueReviewsQueueDto,
   SrsRatingValue,
 } from '../../../core/vocabulary/vocabulary.models';
-import {
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiIcon,
-  UiProgressBar,
-  UiSpeakButton,
-  UiStateBox,
-} from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon, UiProgressBar, UiStateBox } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 type CardDisplayMode = 'classic' | 'cloze';
-const DRAG_THRESHOLD_PX = 5;
-const MIN_SESSION_SECONDS = 15;
-const MILLISECONDS_PER_SECOND = 1000;
 
 @Component({
+  styleUrl: '../../../shared/ui/flashcard-deck/flip.css',
   selector: 'll-vocabulary-flashcards-tab',
   host: {
     class: 'block',
@@ -48,8 +39,10 @@ const MILLISECONDS_PER_SECOND = 1000;
   templateUrl: './vocabulary-flashcards-tab.html',
 })
 export class VocabularyFlashcardsTab {
-  private pendingRating?: { cardId: string; version?: number; rating: SrsRatingValue; requestId: string };
-  private readonly document = inject(DOCUMENT);
+  private readonly session = inject(SessionStore);
+  private readonly destroy = inject(DestroyRef);
+  protected readonly gesture = new CardGesture(() => this.flipCard());
+  protected readonly formatDaysInterval = reviewInterval();
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly progressStore = inject(StudentProgressStore);
   private readonly speech = inject(SpeechService);
@@ -65,19 +58,25 @@ export class VocabularyFlashcardsTab {
   readonly errorOccurred = output<string>();
 
   protected readonly cardMode = signal<CardDisplayMode>('classic');
-  protected readonly cardIndex = signal(0);
-  protected readonly cardFlipped = signal(false);
-  protected readonly ratingBusy = signal(false);
-  protected readonly reviewedInSession = signal(0);
-  protected readonly srsSessionDone = signal<CompleteSrsSessionResponse | null>(null);
-
-  protected readonly pendingCompletion = signal<{ key: string; count: number; seconds: number } | null>(null);
-  private srsSessionKey = newActionId();
-  private srsStartedAt = Date.now();
-  private pointerDownPos: { x: number; y: number } | null = null;
+  private readonly scope = computed(() => ({
+    user: this.session.user()?.id, generation: this.session.sessionGeneration(), language: this.activeLanguage(),
+  }));
+  private readonly review = computed(() => {
+    const scope = this.scope();
+    return new ReviewSession(scope.user ? 'langlab:review:' + scope.user + ':' + scope.language : null);
+  });
+  protected readonly cardIndex = linkedSignal({ source: () => [this.scope(), this.dueQueue()], computation: () => 0 });
+  protected readonly cardFlipped = linkedSignal({ source: () => this.currentCard(), computation: () => false });
+  protected readonly ratingBusy = computed(() => this.review().busy());
+  protected readonly reviewedInSession = computed(() => this.review().pending().count);
+  protected readonly srsSessionDone = computed(() => this.review().done());
+  protected readonly pendingCompletion = computed(() => this.review().pending().completion ?? null);
+  protected readonly pendingRating = computed(() => this.review().pending().rating);
 
   protected readonly currentCard = computed<DueReviewCardDto | null>(() => {
-    const cards = this.dueQueue()?.cards ?? [];
+    const queue = this.dueQueue();
+    if (queue?.targetLanguage && queue.targetLanguage !== this.activeLanguage()) return null;
+    const cards = queue?.cards ?? [];
     const idx = this.cardIndex();
     return idx >= 0 && idx < cards.length ? cards[idx] : null;
   });
@@ -98,164 +97,68 @@ export class VocabularyFlashcardsTab {
     this.cardFlipped.update((v) => !v);
   }
 
-  protected onCardPointerDown(event: PointerEvent): void {
-    if (event.button !== 0) return;
-    this.pointerDownPos = { x: event.clientX, y: event.clientY };
-  }
-
-  protected onCardClick(event: MouseEvent): void {
-    const target = event.target as HTMLElement | null;
-    if (
-      target?.closest(
-        'button, a, input, textarea, select, ll-speak-button, [data-no-flip], [role="menuitem"], [role="dialog"]',
-      )
-    ) {
-      this.pointerDownPos = null;
-      return;
-    }
-
-    if (this.pointerDownPos) {
-      const dx = Math.abs(event.clientX - this.pointerDownPos.x);
-      const dy = Math.abs(event.clientY - this.pointerDownPos.y);
-      this.pointerDownPos = null;
-      if (dx > DRAG_THRESHOLD_PX || dy > DRAG_THRESHOLD_PX) {
-        return;
-      }
-    }
-
-    const selectedText = this.document.defaultView?.getSelection()?.toString().trim() ?? '';
-    if (selectedText.length > 0) {
-      return;
-    }
-
-    this.flipCard();
-  }
-
-  protected onCardEnter(event: Event): void {
-    const target = event.target as HTMLElement | null;
-    if (target?.closest('button, a, input, textarea, select')) {
-      return;
-    }
-    event.preventDefault();
-    this.flipCard();
-  }
-
   protected async rateCurrentCard(rating: SrsRatingValue): Promise<void> {
+    const review = this.review();
     const card = this.currentCard();
-    const totalCards = this.dueQueue()?.cards.length ?? 0;
-    if (!card || this.ratingBusy() || this.pendingCompletion() || this.srsSessionDone()) return;
-
-    const pending = this.pendingRating;
-    const attempt = pending && pending.cardId === card.userWordId && pending.version === card.version && pending.rating === rating
-      ? pending
-      : { cardId: card.userWordId, version: card.version, rating, requestId: newActionId() };
-    this.pendingRating = attempt;
-    this.ratingBusy.set(true);
+    const pending = this.pendingRating();
+    if (review.busy() || this.pendingCompletion() || review.done() || (!card && !pending)) return;
+    if (pending && pending.rating !== rating) return;
+    const queue = this.dueQueue();
+    const action = pending ?? review.begin(card!, rating, this.cardIndex() + 1 === queue?.cards.length);
+    review.busy.set(true);
     try {
-      await firstValueFrom(this.vocabApi.rateCard(attempt.cardId, attempt.requestId, rating, attempt.version));
-      this.pendingRating = undefined;
-      this.reviewedInSession.update((n) => n + 1);
-
-      const nextIndex = this.cardIndex() + 1;
-      this.cardFlipped.set(false);
-
-      if (nextIndex < totalCards) {
-        this.cardIndex.set(nextIndex);
+      await firstValueFrom(this.vocabApi.rateCard(action.cardId, action.requestId, action.rating, action.version));
+      if (this.destroy.destroyed || review !== this.review()) return;
+      review.rated();
+      if (!action.last) {
+        if (queue === this.dueQueue() && action.cardId === card?.userWordId && action.version === card.version) {
+          this.cardIndex.update(i => i + 1);
+        } else this.queueRefreshRequested.emit();
         return;
       }
-
-      this.pendingCompletion.set({
-        key: this.srsSessionKey,
-        count: this.reviewedInSession(),
-        seconds: Math.max(MIN_SESSION_SECONDS, Math.round((Date.now() - this.srsStartedAt) / MILLISECONDS_PER_SECOND)),
-      });
     } catch (error) {
-      if (normalizeHttpError(error).status === HttpStatus.Conflict) {
-        this.pendingRating = undefined;
-        this.cardIndex.set(0);
-        this.cardFlipped.set(false);
+      if (this.destroy.destroyed || review !== this.review()) return;
+      const { status } = normalizeHttpError(error);
+      if (status >= 400 && status < 500 && status !== 408 && status !== 429) {
+        review.restart();
         this.queueRefreshRequested.emit();
       }
       this.errorOccurred.emit('common.errorGeneric');
       return;
-    } finally {
-      this.ratingBusy.set(false);
-    }
+    } finally { review.busy.set(false); }
     await this.finishSession();
   }
 
   protected async finishSession(): Promise<void> {
+    const review = this.review();
     const completion = this.pendingCompletion();
-    if (!completion || this.ratingBusy()) return;
-    this.ratingBusy.set(true);
+    if (!completion || review.busy()) return;
+    review.busy.set(true);
     try {
       const completed = await firstValueFrom(
         this.vocabApi.completeSrsSession(completion.key, completion.count, completion.seconds),
       );
-      this.srsSessionDone.set(completed);
-      this.pendingCompletion.set(null);
+      if (this.destroy.destroyed || review !== this.review()) return;
+      review.completed(completed);
       this.sessionCompleted.emit();
       void this.progressStore.loadRewards(this.activeLanguage());
     } catch {
-      // The final rating is already saved. Offer to retry only the original session summary.
-      this.errorOccurred.emit('common.errorGeneric');
-    } finally {
-      this.ratingBusy.set(false);
-    }
+      if (!this.destroy.destroyed && review === this.review()) this.errorOccurred.emit('common.errorGeneric');
+    } finally { review.busy.set(false); }
   }
 
   protected restartQueue(): void {
-    this.cardIndex.set(0);
-    this.cardFlipped.set(false);
-    this.reviewedInSession.set(0);
-    this.srsSessionDone.set(null);
-    this.srsSessionKey = newActionId();
-    this.srsStartedAt = Date.now();
-    this.sessionCompleted.emit();
-  }
-
-  protected formatDaysInterval(days: number): string {
-    if (days < 1) {
-      return `${Math.max(1, Math.round(days * 24 * 60))} хв`;
-    }
-    return `${Math.round(days * 10) / 10} дн.`;
+    this.review().restart();
+    this.queueRefreshRequested.emit();
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
-    if (this.srsSessionDone() || this.pendingCompletion()) return;
-    const target = event.target as HTMLElement | null;
-    if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA') return;
-
-    const card = this.currentCard();
-    if (!card) return;
-
-    if (event.code === 'Space') {
-      event.preventDefault();
-      this.flipCard();
-      return;
-    }
-
-    if (event.key.toLowerCase() === 'r') {
-      event.preventDefault();
-      const text = this.speakableCardText();
-      if (text) {
-        void this.speech.speak(text, 'es-ES');
-      }
-      return;
-    }
-
-    if (this.cardFlipped() && !this.ratingBusy()) {
-      const ratingMap: Record<string, SrsRatingValue> = {
-        '1': 'Again',
-        '2': 'Hard',
-        '3': 'Good',
-        '4': 'Easy',
-      };
-      const rating = ratingMap[event.key];
-      if (rating) {
-        event.preventDefault();
-        void this.rateCurrentCard(rating);
-      }
-    }
+    if (!this.currentCard() || this.ratingBusy() || this.srsSessionDone() || this.pendingCompletion() || this.pendingRating()) return;
+    const command = reviewShortcut(event);
+    if (!command) return;
+    event.preventDefault();
+    if (command === 'flip') this.flipCard();
+    else if (command === 'speak') void this.speech.speak(this.speakableCardText(), this.activeLanguage());
+    else if (this.cardFlipped()) void this.rateCurrentCard(command);
   }
 }

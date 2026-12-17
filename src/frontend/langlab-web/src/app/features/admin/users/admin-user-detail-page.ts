@@ -1,3 +1,5 @@
+import { PendingRows } from '../pending-rows';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -5,16 +7,8 @@ import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SessionStore } from '../../../core/session/session.store';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiLink,
-  UiPageHeader,
-  UiStateBox,
-  UserAvatar,
-} from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiLink, UiPageHeader, UiStateBox } from '../../../shared/ui';
+import { UserAvatar } from '../../../shared/ui/shell';
 import {
   AdminUserDetailDto,
   AdminUsersApiService,
@@ -70,20 +64,20 @@ import {
               </h2>
               <dl class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
                 <div>
-                  <dt class="text-[var(--color-text-secondary)]">UI Locale</dt>
+                  <dt class="text-[var(--color-text-secondary)]">{{ 'controls.uiLocale' | t }}</dt>
                   <dd class="font-bold text-[var(--color-text-primary)]">{{ u.uiLocale }}</dd>
                 </div>
                 <div>
-                  <dt class="text-[var(--color-text-secondary)]">Timezone</dt>
+                  <dt class="text-[var(--color-text-secondary)]">{{ 'controls.timezone' | t }}</dt>
                   <dd class="font-bold text-[var(--color-text-primary)]">{{ u.timezone }}</dd>
                 </div>
                 <div>
-                  <dt class="text-[var(--color-text-secondary)]">Target Language</dt>
+                  <dt class="text-[var(--color-text-secondary)]">{{ 'controls.target' | t }}</dt>
                   <dd class="font-bold text-[var(--color-text-primary)]">{{ u.activeTargetLanguage }}</dd>
                 </div>
                 <div>
-                  <dt class="text-[var(--color-text-secondary)]">Created</dt>
-                  <dd class="font-bold text-[var(--color-text-primary)]">{{ u.createdAtUtc | date : 'medium' }}</dd>
+                  <dt class="text-[var(--color-text-secondary)]">{{ 'controls.created' | t }}</dt>
+                  <dd class="font-bold text-[var(--color-text-primary)]">{{ u.createdAtUtc | date : 'medium' : undefined : formatLocale() }}</dd>
                 </div>
               </dl>
 
@@ -96,7 +90,7 @@ import {
                     @for (lp of u.languageProfiles; track lp.targetLanguage) {
                       <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] px-3 py-2 text-xs">
                         <span class="font-extrabold uppercase">{{ lp.targetLanguage }}</span>
-                        <ll-badge tone="primary">{{ lp.levelCode ?? 'A1' }}</ll-badge>
+                        <ll-badge tone="primary">{{ lp.levelCode ?? '—' }}</ll-badge>
                         <span class="text-[var(--color-text-secondary)]">{{ lp.dailyMinutes }}m/day · {{ lp.onboardingStep }}</span>
                       </div>
                     }
@@ -130,7 +124,7 @@ import {
                     @if (sessionStore.isAdmin() && role.roleCode !== 'Student') {
                       <button
                         type="button"
-                        (click)="onRevokeRole(role.id)"
+                        [disabled]="pending.has(role.id)" (click)="onRevokeRole(role.id)"
                         class="text-xs font-bold text-[var(--color-danger)] hover:underline cursor-pointer"
                       >
                         {{ 'security.revokeBtn' | t }}
@@ -166,12 +160,13 @@ import {
             } @else {
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs sm:text-sm">
+                  <caption class="sr-only">{{ 'security.sessionsTitle' | t }}</caption>
                   <thead class="border-b border-[var(--color-border)] text-xs uppercase text-[var(--color-text-secondary)]">
                     <tr>
-                      <th scope="col" class="py-2 pr-4">Device</th>
+                      <th scope="col" class="py-2 pr-4">{{ 'controls.device' | t }}</th>
                       <th scope="col" class="py-2 pr-4">IP</th>
                       <th scope="col" class="py-2 pr-4">{{ 'security.lastActive' | t }}</th>
-                      <th scope="col" class="py-2">Expires</th>
+                      <th scope="col" class="py-2">{{ 'controls.expires' | t }}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-[var(--color-border)]">
@@ -179,8 +174,8 @@ import {
                       <tr>
                         <td class="py-2.5 pr-4 font-semibold">{{ s.deviceSummary }}</td>
                         <td class="py-2.5 pr-4 font-mono text-xs">{{ s.maskedIp ?? '—' }}</td>
-                        <td class="py-2.5 pr-4">{{ s.lastActiveAtUtc | date : 'short' }}</td>
-                        <td class="py-2.5">{{ s.expiresAtUtc | date : 'short' }}</td>
+                        <td class="py-2.5 pr-4">{{ s.lastActiveAtUtc | date : 'short' : undefined : formatLocale() }}</td>
+                        <td class="py-2.5">{{ s.expiresAtUtc | date : 'short' : undefined : formatLocale() }}</td>
                       </tr>
                     }
                   </tbody>
@@ -199,12 +194,13 @@ import {
 
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
+                <caption class="sr-only">{{ 'admin.auditTrailTitle' | t }}</caption>
                 <thead class="border-b border-[var(--color-border)] uppercase text-[var(--color-text-secondary)]">
                   <tr>
-                    <th scope="col" class="py-2 pr-4">Action</th>
-                    <th scope="col" class="py-2 pr-4">Actor</th>
-                    <th scope="col" class="py-2 pr-4">Trace ID</th>
-                    <th scope="col" class="py-2">Timestamp</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'controls.action' | t }}</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'controls.actor' | t }}</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'controls.trace' | t }}</th>
+                    <th scope="col" class="py-2">{{ 'controls.timestamp' | t }}</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[var(--color-border)]">
@@ -215,7 +211,7 @@ import {
                       </td>
                       <td class="py-2.5 pr-4">{{ log.actorEmail ?? 'system' }}</td>
                       <td class="py-2.5 pr-4 font-mono text-[11px] text-[var(--color-text-secondary)]">{{ log.traceId }}</td>
-                      <td class="py-2.5">{{ log.createdAtUtc | date : 'medium' }}</td>
+                      <td class="py-2.5">{{ log.createdAtUtc | date : 'medium' : undefined : formatLocale() }}</td>
                     </tr>
                   }
                 </tbody>
@@ -228,11 +224,14 @@ import {
   `,
 })
 export class AdminUserDetailPage implements OnInit {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(AdminUsersApiService);
   protected readonly sessionStore = inject(SessionStore);
 
   protected readonly loading = signal(true);
+  protected readonly pending = new PendingRows();
   protected readonly revoking = signal(false);
   protected readonly detail = signal<AdminUserDetailDto | null>(null);
   protected readonly error = signal<string | null>(null);
@@ -269,6 +268,7 @@ export class AdminUserDetailPage implements OnInit {
   }
 
   protected async onRevokeAllSessions(): Promise<void> {
+    if (this.revoking() || !confirm(this.i18n.translate('editor.revokeSessions'))) return;
     this.revoking.set(true);
     this.notice.set(null);
     try {
@@ -286,6 +286,8 @@ export class AdminUserDetailPage implements OnInit {
   }
 
   protected async onRevokeRole(assignmentId: string): Promise<void> {
+    if (this.pending.has(assignmentId) || !confirm(this.i18n.translate('editor.revokeRole'))) return;
+    this.pending.start(assignmentId);
     this.notice.set(null);
     this.error.set(null);
     try {
@@ -297,6 +299,8 @@ export class AdminUserDetailPage implements OnInit {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
       }
+    } finally {
+      this.pending.finish(assignmentId);
     }
   }
 }

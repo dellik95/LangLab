@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, untracked } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { firstValueFrom, catchError, of } from 'rxjs';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -7,7 +7,9 @@ import { OfflineStorageService } from '../../core/offline/offline-storage.servic
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionCoordinator } from '../../core/session/session-coordinator.service';
 import { SessionStore } from '../../core/session/session.store';
-import { UiAppShell, UiIcon, UiLink, WordContextMenuService } from '../../shared/ui';
+import { UiAppShell } from '../../shared/ui/shell';
+import { UiIcon, UiLink } from '../../shared/ui';
+import { WordContextMenuService } from '../../shared/ui/word-context-menu/word-context-menu.service';
 
 @Component({
   selector: 'll-student-shell',
@@ -50,8 +52,8 @@ export class StudentShell {
 
       const wasOfflineSession = this.sessionStore.isOfflineSession();
       const pending = this.offlineStorage.pendingSyncCount();
-      if (wasOfflineSession || pending > 0) {
-        void this.reconnectAndSync(user.id, user.activeTargetLanguage, wasOfflineSession);
+      if (wasOfflineSession || (pending > 0 && !this.offlineStorage.lastSyncError())) {
+        untracked(() => void this.reconnectAndSync(user.id, user.activeTargetLanguage, wasOfflineSession));
       }
     });
   }
@@ -69,15 +71,18 @@ export class StudentShell {
     targetLanguage: string,
     needsAuthRefresh: boolean,
   ): Promise<void> {
+    const generation = this.sessionStore.sessionGeneration();
+    const current = () => this.sessionStore.sessionGeneration() === generation &&
+      this.sessionStore.user()?.id === userId && this.sessionStore.hasOfflineAccess() &&
+      this.sessionStore.mode() === 'online';
     if (needsAuthRefresh) {
       await firstValueFrom(this.sessionCoordinator.refreshSingleFlight().pipe(catchError(() => of(null))));
     }
 
-    if (!this.sessionStore.isAuthenticated() || this.sessionStore.isOfflineSession()) {
-      return;
-    }
+    if (!current()) return;
 
     const report = await this.offlineStorage.syncPendingActions(userId);
+    if (!current()) return;
     if (report && report.appliedCount > 0) {
       void this.progressStore.loadDashboard(targetLanguage);
     } else if (needsAuthRefresh) {
@@ -93,7 +98,7 @@ export class StudentShell {
 
     if (
       target.closest(
-        'll-lesson-handbook table, ll-interactive-text, input, textarea, select, [contenteditable="true"], ll-word-context-menu, ll-word-popover, [role="dialog"], nav, header',
+        'll-lesson-handbook table, ll-interactive-text, input, textarea, select, [contenteditable="true"], ll-word-context-menu, [role="dialog"], nav, header',
       )
     ) {
       return;

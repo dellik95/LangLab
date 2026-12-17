@@ -2,7 +2,7 @@
   @if (lessonResource.isLoading()) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else if (lesson(); as item) {
-    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--color-text-secondary)]">
+    <nav [attr.aria-label]="'controls.breadcrumb' | t" class="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--color-text-secondary)]">
       <div class="flex flex-wrap items-center gap-2">
         <a routerLink="/app/courses" class="hover:text-[var(--color-primary)]">
           {{ 'catalog.title' | t }}
@@ -21,7 +21,7 @@
         }
       </div>
 
-      @if (resumedFromAnchor()) {
+      @if (viewport.resumedFromAnchor()) {
         <div
           role="status"
           class="inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary-on-soft)]"
@@ -29,14 +29,14 @@
           <span>📍 {{ 'lesson.resumedPositionNotice' | t }}</span>
           <button
             type="button"
-            (click)="scrollToTop()"
+            (click)="viewport.scrollToTop()"
             class="underline underline-offset-2 font-bold hover:opacity-80 cursor-pointer"
           >
             {{ 'lesson.backToTop' | t }}
           </button>
           <button
             type="button"
-            (click)="dismissResumedBanner()"
+            (click)="viewport.dismissResumedBanner()"
             [attr.aria-label]="'common.close' | t"
             class="ml-0.5 opacity-70 hover:opacity-100 cursor-pointer"
           >
@@ -48,34 +48,62 @@
 
     <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_280px] items-start">
       <div class="space-y-6 min-w-0">
+        @if (attempt()?.status() === 'failed' || attempt()?.status() === 'conflict') {
+          <div class="space-y-2">
+            @if (attempt()?.status() === 'conflict') {
+              <ll-alert tone="error" [message]="'lesson.progressConflict' | t" />
+              <ll-button (clicked)="lessonResource.reload()">{{ 'common.retry' | t }}</ll-button>
+            } @else {
+              <ll-alert tone="error" [message]="'lesson.progressFailed' | t" />
+              <ll-button (clicked)="attempt()?.retry()">{{ 'common.retry' | t }}</ll-button>
+            }
+          </div>
+        }
         @if (handbook(); as hb) {
-          <ll-lesson-handbook
-            [lessonId]="item.id"
-            [title]="item.title"
-            [summary]="item.summary"
-            [moduleTitle]="item.moduleTitle"
-            [targetLanguage]="item.targetLanguage"
-            [handbook]="hb"
-            [initialStateJson]="item.progress?.stateJson ?? null"
-            [initialCompleted]="item.progress?.isCompleted ?? false"
-            [savingProgress]="savingProgress()"
-            [nextLessonId]="item.nextLessonId"
-            (progressChange)="onProgressChange($event)"
-          />
+          @defer (on immediate) {
+            <ll-lesson-handbook
+              [lessonId]="item.id"
+              [title]="item.title"
+              [summary]="item.summary"
+              [moduleTitle]="item.moduleTitle"
+              [targetLanguage]="item.targetLanguage"
+              [handbook]="hb"
+              [initialStateJson]="item.progress?.stateJson ?? null"
+              [initialCompleted]="item.progress?.isCompleted ?? false"
+              [mode]="'student'"
+              [saveStatus]="attempt()?.status() ?? 'idle'"
+              [nextLessonId]="item.nextLessonId"
+              (progressChange)="onProgressChange($event)"
+            />
+          } @placeholder {
+            <div class="min-h-24" aria-busy="true"></div>
+          } @error {
+            <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+          }
         } @else {
-          <ll-lesson-reader
-            [title]="item.title"
-            [summary]="item.summary"
-            [moduleTitle]="item.moduleTitle"
-            [targetLanguage]="item.targetLanguage"
-            [theoryText]="item.theoryText"
-            [examplesText]="item.examplesText"
-            [previewMode]="false"
-            [showPracticeInput]="true"
-          />
+          @defer (on immediate) {
+            <ll-lesson-reader
+              [title]="item.title"
+              [summary]="item.summary"
+              [moduleTitle]="item.moduleTitle"
+              [targetLanguage]="item.targetLanguage"
+              [theoryText]="item.theoryText"
+              [examplesText]="item.examplesText"
+              [previewMode]="false"
+              [showPracticeInput]="true"
+            />
+          } @placeholder {
+            <div class="min-h-24" aria-busy="true"></div>
+          } @error {
+            <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+          }
         }
 
         <!-- Unified Lesson Lexemes Vocabulary Strip (#21 + #113 + #34) -->
+        @if (data.lexemes.error() || data.saveFailed()) {
+          <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+          <ll-button (clicked)="data.lexemes.reload()">{{ 'common.retry' | t }}</ll-button>
+        }
         @if (lessonLexemes().length > 0) {
           <div id="handbook-vocabulary" class="scroll-mt-24">
             <ll-card padding="lg">
@@ -97,10 +125,11 @@
                       <div class="flex items-center gap-2">
                         <ll-speak-button
                           [text]="lex.lemma"
+                          [lang]="item.targetLanguage"
                           size="xs"
                           [ariaLabel]="('lesson.listen' | t) + ': ' + lex.lemma"
                         />
-                        <span class="text-sm font-extrabold text-[var(--color-text-primary)]" lang="es">
+                        <span class="text-sm font-extrabold text-[var(--color-text-primary)]" [llTargetLang]="item.targetLanguage">
                           {{ lex.lemma }}
                         </span>
                       </div>
@@ -135,7 +164,7 @@
         }
 
         <nav
-          aria-label="Lesson navigation"
+          [attr.aria-label]="'controls.lessons' | t"
           class="flex flex-wrap items-center justify-between gap-3 pt-2"
         >
           @if (item.previousLessonId; as prevId) {
@@ -162,50 +191,8 @@
           </div>
         </nav>
 
-        @if (issueSubmittedNotice(); as notice) {
-          <ll-alert tone="success" [message]="notice" />
-        }
-
-        @if (showIssueForm()) {
-          <ll-card>
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-                  <ll-icon name="flag" [size]="15" class="text-[var(--color-primary)]" />
-                  {{ 'lesson.reportIssueTitle' | t }}
-                </h3>
-                <ll-button variant="ghost" size="sm" (clicked)="showIssueForm.set(false)">
-                  <ll-icon name="x" [size]="14" />
-                </ll-button>
-              </div>
-              <div class="grid gap-3 sm:grid-cols-3">
-                <ll-field [label]="'lesson.reportCategoryLabel' | t" fieldId="issue-cat">
-                  <ll-select inputId="issue-cat" [options]="issueCategoryOptions()" [(value)]="issueCategory" />
-                </ll-field>
-                <div class="sm:col-span-2">
-                  <ll-field [label]="'lesson.reportDescLabel' | t" fieldId="issue-desc">
-                    <ll-textarea
-                      inputId="issue-desc"
-                      [rows]="2"
-                      [(value)]="issueDescription"
-                      [placeholder]="'lesson.reportDescPlaceholder' | t"
-                    />
-                  </ll-field>
-                </div>
-              </div>
-              <div class="flex justify-end">
-                <ll-button
-                  variant="primary"
-                  size="sm"
-                  [loading]="submittingIssue()"
-                  [disabled]="issueDescription().trim().length < 5"
-                  (clicked)="submitLessonIssue()"
-                >
-                  {{ 'lesson.reportSubmitBtn' | t }}
-                </ll-button>
-              </div>
-            </div>
-          </ll-card>
+        @defer (when showIssueForm()) {
+          <ll-lesson-report [lessonId]="item.id" [(showIssueForm)]="showIssueForm" />
         }
       </div>
 
@@ -220,8 +207,8 @@
               <div class="flex items-center justify-between gap-2 text-xs font-bold">
                 <button
                   type="button"
-                  (click)="mobileOutlineOpen.set(!mobileOutlineOpen())"
-                  [attr.aria-expanded]="mobileOutlineOpen()"
+                  (click)="viewport.mobileOutlineOpen.set(!viewport.mobileOutlineOpen())"
+                  [attr.aria-expanded]="viewport.mobileOutlineOpen()"
                   class="xl:hidden flex-1 flex items-center justify-between gap-2 text-left cursor-pointer"
                 >
                   <span class="uppercase tracking-wide text-[var(--color-text-secondary)]">
@@ -231,7 +218,7 @@
                     <span>{{ liveLessonPercent() }}%</span>
                     <span
                       class="text-[11px] opacity-80 transition-transform"
-                      [class.rotate-180]="mobileOutlineOpen()"
+                      [class.rotate-180]="viewport.mobileOutlineOpen()"
                       aria-hidden="true"
                     >
                       ▾
@@ -257,7 +244,7 @@
             <!-- In-Lesson Quick Navigation (collapsible on < xl, always open on xl+) -->
             <div
               class="space-y-4"
-              [class.hidden]="!mobileOutlineOpen()"
+              [class.hidden]="!viewport.mobileOutlineOpen()"
               [class.xl:block]="true"
             >
               @if (handbook(); as hb) {
@@ -265,17 +252,17 @@
                 @for (sec of hb.sections; track sec.id; let secIdx = $index) {
                   <button
                     type="button"
-                    (click)="scrollToAnchor('handbook-' + sec.id)"
+                    (click)="viewport.scrollToAnchor('handbook-' + sec.id)"
                     class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
-                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-' + sec.id"
-                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-' + sec.id"
-                    [class.font-semibold]="activeOutlineId() === 'handbook-' + sec.id"
-                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-' + sec.id"
-                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-' + sec.id"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-' + sec.id"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-' + sec.id"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-' + sec.id"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-' + sec.id"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-' + sec.id"
                   >
                     <span class="truncate">{{ secIdx + 1 }}. {{ sec.title }}</span>
                     @if (completedSectionIds().has(sec.id)) {
-                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
                     }
                   </button>
                 }
@@ -283,17 +270,17 @@
                 @if (flashcards().length > 0) {
                   <button
                     type="button"
-                    (click)="scrollToAnchor('handbook-flashcards')"
+                    (click)="viewport.scrollToAnchor('handbook-flashcards')"
                     class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
-                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-flashcards'"
-                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-flashcards'"
-                    [class.font-semibold]="activeOutlineId() === 'handbook-flashcards'"
-                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-flashcards'"
-                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-flashcards'"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-flashcards'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-flashcards'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-flashcards'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-flashcards'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-flashcards'"
                   >
                     <span class="truncate">🃏 {{ 'lesson.flashcardsTitle' | t }}</span>
                     @if (flashcardsCompleted()) {
-                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
                     }
                   </button>
                 }
@@ -301,17 +288,17 @@
                 @if (handbookHasGames()) {
                   <button
                     type="button"
-                    (click)="scrollToAnchor('handbook-games')"
+                    (click)="viewport.scrollToAnchor('handbook-games')"
                     class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
-                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-games'"
-                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-games'"
-                    [class.font-semibold]="activeOutlineId() === 'handbook-games'"
-                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-games'"
-                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-games'"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-games'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-games'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-games'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-games'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-games'"
                   >
                     <span class="truncate">🎮 {{ 'lesson.gamesSectionTitle' | t }}</span>
                     @if (liveLessonState().matchGameDone && liveLessonState().sentenceGameDone) {
-                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" aria-label="Completed">✓</span>
+                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
                     }
                   </button>
                 }
@@ -319,13 +306,13 @@
                 @if (handbookHasPractice()) {
                   <button
                     type="button"
-                    (click)="scrollToAnchor('handbook-practice')"
+                    (click)="viewport.scrollToAnchor('handbook-practice')"
                     class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
-                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-practice'"
-                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-practice'"
-                    [class.font-semibold]="activeOutlineId() === 'handbook-practice'"
-                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-practice'"
-                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-practice'"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-practice'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-practice'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-practice'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-practice'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-practice'"
                   >
                     <span class="truncate">✏️ {{ 'lesson.practiceSectionTitle' | t }}</span>
                   </button>
@@ -334,13 +321,13 @@
                 @if (hb.quiz.length > 0) {
                   <button
                     type="button"
-                    (click)="scrollToAnchor('handbook-quiz')"
+                    (click)="viewport.scrollToAnchor('handbook-quiz')"
                     class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
-                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-quiz'"
-                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-quiz'"
-                    [class.font-semibold]="activeOutlineId() === 'handbook-quiz'"
-                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-quiz'"
-                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-quiz'"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-quiz'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-quiz'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-quiz'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-quiz'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-quiz'"
                   >
                     <span class="truncate">✅ {{ 'lesson.quizSectionTitle' | t }}</span>
                     <span class="shrink-0 text-[11px] font-semibold text-[var(--color-text-secondary)]">
@@ -352,13 +339,13 @@
                 @if (hb.reviewLists.length > 0) {
                   <button
                     type="button"
-                    (click)="scrollToAnchor('handbook-review')"
+                    (click)="viewport.scrollToAnchor('handbook-review')"
                     class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
-                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-review'"
-                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-review'"
-                    [class.font-semibold]="activeOutlineId() === 'handbook-review'"
-                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-review'"
-                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-review'"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-review'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-review'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-review'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-review'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-review'"
                   >
                     <span class="truncate">📋 {{ 'lesson.reviewChecklistsTitle' | t }}</span>
                   </button>
@@ -367,13 +354,13 @@
                 @if (hb.mission) {
                   <button
                     type="button"
-                    (click)="scrollToAnchor('handbook-mission')"
+                    (click)="viewport.scrollToAnchor('handbook-mission')"
                     class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
-                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-mission'"
-                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-mission'"
-                    [class.font-semibold]="activeOutlineId() === 'handbook-mission'"
-                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-mission'"
-                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-mission'"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-mission'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-mission'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-mission'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-mission'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-mission'"
                   >
                     <span class="truncate">🚀 {{ 'lesson.missionSectionTitle' | t }}</span>
                   </button>
@@ -382,13 +369,13 @@
                 @if (lessonLexemes().length > 0) {
                   <button
                     type="button"
-                    (click)="scrollToAnchor('handbook-vocabulary')"
+                    (click)="viewport.scrollToAnchor('handbook-vocabulary')"
                     class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
-                    [class.bg-[var(--color-primary-soft)]]="activeOutlineId() === 'handbook-vocabulary'"
-                    [class.text-[var(--color-primary)]]="activeOutlineId() === 'handbook-vocabulary'"
-                    [class.font-semibold]="activeOutlineId() === 'handbook-vocabulary'"
-                    [class.text-[var(--color-text-primary)]]="activeOutlineId() !== 'handbook-vocabulary'"
-                    [class.hover:bg-[var(--color-surface-canvas)]]="activeOutlineId() !== 'handbook-vocabulary'"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-vocabulary'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-vocabulary'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-vocabulary'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-vocabulary'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-vocabulary'"
                   >
                     <span class="truncate">📖 {{ 'vocab.lessonVocabTitle' | t }} ({{ lessonLexemes().length }})</span>
                   </button>
@@ -413,6 +400,9 @@
         </ll-card>
       </aside>
     </div>
+  } @else if (lessonResource.error()) {
+    <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+    <ll-button (clicked)="lessonResource.reload()">{{ 'common.retry' | t }}</ll-button>
   } @else {
     <ll-state-box kind="empty" [title]="'common.noResults' | t" />
   }

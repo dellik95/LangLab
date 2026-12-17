@@ -1,7 +1,8 @@
+import { AiUsageApi } from '../../core/ai/ai-usage-api.service';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { AiApiService } from '../../core/ai/ai-api.service';
+import { TranslationApi } from '../../core/ai/translation-api.service';
 import { AiQuotaSummaryDto, TranslationResultDto } from '../../core/ai/ai.models';
 import { ApiError, ApiErrorKind } from '../../core/api/api-error.model';
 import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
@@ -65,7 +66,7 @@ describe('AiTranslatorPage', () => {
       imports: [AiTranslatorPage],
       providers: [
         provideRouter([]),
-        { provide: AiApiService, useValue: aiStub },
+        { provide: TranslationApi, useValue: aiStub }, { provide: AiUsageApi, useValue: aiStub },
         { provide: VocabularyApiService, useValue: vocabStub },
       ],
     });
@@ -118,7 +119,7 @@ describe('AiTranslatorPage', () => {
       imports: [AiTranslatorPage],
       providers: [
         provideRouter([]),
-        { provide: AiApiService, useValue: aiStub },
+        { provide: TranslationApi, useValue: aiStub }, { provide: AiUsageApi, useValue: aiStub },
         { provide: VocabularyApiService, useValue: {} },
       ],
     });

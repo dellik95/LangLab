@@ -88,6 +88,7 @@
               </h1>
 
               <!-- Exercise Type Renderers -->
+              <div [attr.inert]="submitting() || uncertain() ? '' : null">
               @switch (item.prompt.type) {
                 @case ('MultipleChoice') {
                   <div class="space-y-2.5" role="radiogroup" [attr.aria-label]="item.prompt.prompt">
@@ -452,7 +453,9 @@
                 }
               }
 
+              </div>
               <!-- Graded Feedback Banner -->
+              @if (!uncertain()) {
               <ll-practice-feedback-banner
                 [feedback]="currentFeedback()"
                 [exerciseType]="item.prompt.type"
@@ -461,10 +464,11 @@
                 (skipRequested)="onSkipCurrentItem()"
               />
 
+              }
               <!-- Footer Action Buttons -->
               <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--color-border)]">
                 <div>
-                  @if (item.prompt.hasHint && item.prompt.hint && currentFeedback() === null) {
+                  @if (item.prompt.hasHint && item.prompt.hint && currentFeedback() === null && !uncertain() && !submitting() && !item.isAnswered) {
                     <ll-hint
                       [text]="item.prompt.hint"
                       [label]="'practice.showHintBtn' | t"
@@ -476,7 +480,9 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                  @if (currentFeedback() === null) {
+                  @if (uncertain()) {
+                    <ll-button [loading]="submitting()" (clicked)="onSubmit()">{{ 'common.retry' | t }}</ll-button>
+                  } @else if (currentFeedback() === null && !item.isAnswered) {
                     <ll-button
                       [disabled]="!canSubmit()"
                       [loading]="submitting()"
@@ -484,7 +490,7 @@
                     >
                       {{ 'lesson.checkAnswer' | t }}
                     </ll-button>
-                  } @else {
+                  } @else if (item.isAnswered) {
                     <ll-button
                       [loading]="completing()"
                       (clicked)="onNextOrFinish()"

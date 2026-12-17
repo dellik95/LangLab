@@ -1,0 +1,51 @@
+@if (media.error()) {
+  <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+  <ll-button (clicked)="media.reload()">{{ 'common.retry' | t }}</ll-button>
+} @else if (media.isLoading()) {
+  <p role="status">{{ 'common.loading' | t }}</p>
+} @else {
+  <ll-card>
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+          <ll-icon name="image" [size]="16" class="text-[var(--color-primary)]" />
+          {{ 'studio.pickMediaTitle' | t }}
+        </h3>
+        <ll-button size="sm" variant="ghost" (clicked)="store.mediaPickerTarget.set(null)">
+          <ll-icon name="x" [size]="14" />
+        </ll-button>
+      </div>
+      <div class="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-4 max-h-64 overflow-y-auto">
+        @for (asset of media.value() ?? []; track asset.id) {
+          <button
+            type="button"
+            (click)="pickMediaAsset(asset)"
+            class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 text-left hover:border-[var(--color-primary)] transition-colors space-y-1.5 cursor-pointer"
+          >
+            @if (asset.kind === 'Image') {
+              <img
+                [src]="asset.publicUrl"
+                [alt]="asset.altText || asset.fileName"
+                class="w-full h-20 object-cover rounded-lg"
+              />
+            } @else {
+              <div
+                class="h-20 rounded-lg bg-[var(--color-primary-soft)] flex items-center justify-center text-[var(--color-primary)]"
+              >
+                <ll-icon name="play" [size]="22" />
+              </div>
+            }
+            <div class="text-xs font-bold truncate text-[var(--color-text-primary)]">
+              {{ asset.fileName }}
+            </div>
+            <ll-badge tone="neutral">{{ asset.kind }}</ll-badge>
+          </button>
+        } @empty {
+          <p class="text-xs text-[var(--color-text-muted)] py-4 col-span-full text-center">
+            {{ 'common.noResults' | t }}
+          </p>
+        }
+      </div>
+    </div>
+  </ll-card>
+}

@@ -1,7 +1,10 @@
-import { Component, computed, input, model, output, signal } from '@angular/core';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
+import { I18nStore } from '../../../core/i18n/i18n.store';
+import { Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { TranslationLangCode, TranslationResultDto } from '../../../core/ai/ai.models';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiBadge, UiButton, UiCard, UiIcon, UiSpeakButton } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-translator-workspace-card',
@@ -31,32 +34,24 @@ export class TranslatorWorkspaceCard {
     () => this.sourceText().trim().length > 0 && this.sourceText().length <= 4000 && !this.translating(),
   );
 
-  protected readonly sourceOptions = computed<readonly TranslationLangCode[]>(() =>
-    this.targetLanguage() === 'es' ? ['uk', 'en'] : ['es'],
-  );
+  protected readonly registry = inject(LanguageRegistryStore);
+  private readonly i18n = inject(I18nStore);
+  protected readonly sourceOptions = computed(() => this.optionsFor(this.targetLanguage(), this.sourceLanguage()));
+  protected readonly targetOptions = computed(() => this.optionsFor(this.sourceLanguage(), this.targetLanguage()));
 
-  protected readonly targetOptions = computed<readonly TranslationLangCode[]>(() =>
-    this.sourceLanguage() === 'es' ? ['uk', 'en'] : ['es'],
-  );
+  private optionsFor(other: string, selected: string) {
+    const choices = this.registry.instructionLocales().includes(other)
+      ? this.registry.languages().map(language => language.code)
+      : this.registry.instructionLocales();
+    return [...new Set([...choices, selected])].filter(code => code && code !== other);
+  }
 
   protected onSourceLangChange(event: Event): void {
-    const val = (event.target as HTMLSelectElement).value as TranslationLangCode;
-    this.sourceLanguage.set(val);
-    if (val === 'es' && this.targetLanguage() === 'es') {
-      this.targetLanguage.set('uk');
-    } else if (val !== 'es') {
-      this.targetLanguage.set('es');
-    }
+    this.sourceLanguage.set((event.target as HTMLSelectElement).value);
   }
 
   protected onTargetLangChange(event: Event): void {
-    const val = (event.target as HTMLSelectElement).value as TranslationLangCode;
-    this.targetLanguage.set(val);
-    if (val === 'es' && this.sourceLanguage() === 'es') {
-      this.sourceLanguage.set('uk');
-    } else if (val !== 'es') {
-      this.sourceLanguage.set('es');
-    }
+    this.targetLanguage.set((event.target as HTMLSelectElement).value);
   }
 
   protected onSourceInput(event: Event): void {
@@ -86,14 +81,14 @@ export class TranslatorWorkspaceCard {
     }
   }
 
-  protected langLabelKey(code: TranslationLangCode): string {
-    switch (code) {
-      case 'es':
-        return 'ai.langEs';
-      case 'en':
-        return 'ai.langEn';
-      default:
-        return 'ai.langUk';
-    }
+  protected canSpeak(code: string): boolean {
+    return this.registry.languages().some(language => language.code === code);
+  }
+
+  protected languageLabel(code: string): string {
+    const language = this.registry.languages().find(lang => lang.code === code);
+    if (language) return language.displayNames?.[this.i18n.locale()] ?? language.nativeName;
+    try { return new Intl.DisplayNames([this.i18n.locale()], { type: 'language' }).of(code) ?? code; }
+    catch { return code; }
   }
 }

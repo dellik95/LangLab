@@ -7,20 +7,16 @@
         <ll-icon headerIcon name="bolt" [size]="22" />
 
         <div headerActions class="flex items-center gap-3">
-          @if (quota(); as q) {
-            <div
-              class="hidden sm:inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)]"
-              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString()"
-            >
-              <ll-icon name="shield" [size]="14" class="text-[var(--color-primary-on-soft)]" />
-              <span>EU · {{ compactRemainingTokens() }} tok</span>
-            </div>
-          }
+          <ll-ai-quota [quota]="quota()" />
         </div>
       </ll-page-header>
 
-  @if (errorMessage(); as err) {
-    <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
+  @if (languageStore.failed()) {
+    <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+    <ll-button variant="secondary" (clicked)="languageStore.reload()">{{ 'common.retry' | t }}</ll-button>
+  }
+  @if (errors.message(); as err) {
+    <ll-alert tone="error" [message]="err" [traceId]="errors.traceId()" />
   }
 
   @if (infoBanner(); as notice) {
@@ -64,7 +60,7 @@
             {{ 'ai.tutorLevelLabel' | t }}
           </span>
           <div class="grid grid-cols-4 gap-2">
-            @for (lvl of levels; track lvl) {
+            @for (lvl of levels(); track lvl) {
               <button
                 type="button"
                 (click)="selectedLevel.set(lvl)"
@@ -85,7 +81,7 @@
             {{ 'ai.genTypeLabel' | t }}
           </span>
           <div class="grid grid-cols-2 gap-2">
-            @for (exType of exerciseTypes; track exType) {
+            @for (exType of exerciseTypes(); track exType) {
               <button
                 type="button"
                 (click)="selectedType.set(exType)"
@@ -106,7 +102,7 @@
             {{ 'ai.genCountLabel' | t }}
           </span>
           <div class="grid grid-cols-4 gap-2">
-            @for (cnt of counts; track cnt) {
+            @for (cnt of counts(); track cnt) {
               <button
                 type="button"
                 (click)="selectedCount.set(cnt)"
@@ -127,7 +123,7 @@
           variant="primary"
           [fullWidth]="true"
           [loading]="generating()"
-          [disabled]="!topic().trim() || generating()"
+          [disabled]="!topic().trim() || !canGenerate()"
         >
           <ll-icon name="sparkles" [size]="16" />
           <span>{{ generating() ? ('ai.genGenerating' | t) : ('ai.genSubmit' | t) }}</span>
@@ -232,7 +228,7 @@
               <p class="text-sm font-semibold text-[var(--color-text-primary)]">{{ ex.prompt }}</p>
 
               @if (extractPreviewText(ex.payload); as previewLine) {
-                <p lang="es" class="text-sm italic text-[var(--color-text-secondary)] bg-[var(--color-surface-card)] rounded-lg px-3 py-2 border border-[var(--color-border)]">
+                <p [attr.lang]="language()" class="text-sm italic text-[var(--color-text-secondary)] bg-[var(--color-surface-card)] rounded-lg px-3 py-2 border border-[var(--color-border)]">
                   {{ previewLine }}
                 </p>
               }
@@ -242,7 +238,7 @@
                   <div class="flex flex-wrap gap-1.5 pt-1">
                     @for (opt of opts; track opt) {
                       <span
-                        lang="es"
+                        [attr.lang]="language()"
                         class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] px-2.5 py-1 text-xs text-[var(--color-text-primary)]"
                       >
                         {{ opt }}

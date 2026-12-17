@@ -1,0 +1,56 @@
+@if (plan.isLoading()) {
+  <ll-state-box kind="loading" [title]="'common.loading' | t" />
+} @else if (plan.error()) {
+  <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="plan.reload()" />
+}
+@if (saveFailed()) { <ll-alert tone="error" [message]="'common.errorGeneric' | t" /> }
+@if (todayStudyPlanItems().length > 0) {
+  <ll-card variant="tinted">
+    <div class="space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] ring-1 ring-inset ring-[var(--color-primary)]/18">
+            <ll-icon name="calendar" [size]="16" />
+          </span>
+          <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
+            {{ 'm4.todayStudyPlanTitle' | t }}
+          </h2>
+          @if (activeStudyPlan(); as sp) {
+            <ll-badge tone="primary">{{ sp.dailyMinutesBudget }} {{ 'progress.minShort' | t }}</ll-badge>
+          }
+        </div>
+        <ll-link to="/app/ai/study-plan" variant="inline">
+          <span class="text-xs">{{ 'nav.aiStudyPlan' | t }}</span>
+          <ll-icon name="arrow-right" [size]="13" />
+        </ll-link>
+      </div>
+
+      <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        @for (item of todayStudyPlanItems(); track item.id) {
+          <div class="flex items-start justify-between gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/90 p-3 shadow-xs transition-colors hover:border-[var(--color-primary)]/35">
+            <div class="min-w-0 flex-1 space-y-1">
+              <ll-checkbox
+                size="sm"
+                [checked]="item.isCompleted"
+                [disabled]="!!togglingPlanItemId()"
+                [label]="item.title"
+                (checkedChange)="togglePlanItem(item)"
+              />
+              <div class="flex items-center gap-2 pl-7 text-[11px] text-[var(--color-text-secondary)]">
+                <span class="inline-flex items-center gap-1 tabular-nums">
+                  <ll-icon name="clock" [size]="11" />
+                  {{ item.minutes }} {{ 'progress.minShort' | t }}
+                </span>
+                @if (item.routePath) {
+                  <a [routerLink]="item.routePath" class="font-bold text-[var(--color-primary-on-soft)] hover:underline">
+                    {{ 'dashboard.continueCta' | t }}
+                  </a>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </ll-card>
+}

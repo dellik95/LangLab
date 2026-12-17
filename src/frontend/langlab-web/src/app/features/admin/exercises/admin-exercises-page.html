@@ -32,7 +32,7 @@
           </ll-field>
 
           <ll-field fieldId="ex-level" [label]="'admin.courseLevel' | t">
-            <ll-select inputId="ex-level" [options]="levelOptions" [value]="newLevel()" (valueChange)="newLevel.set($event)" />
+            <ll-select inputId="ex-level" [options]="levelOptions()" [value]="newLevel()" (valueChange)="newLevel.set($event)" />
           </ll-field>
 
           <ll-field fieldId="ex-accent" [label]="'admin.accentPolicy' | t">
@@ -103,18 +103,16 @@
           </div>
         } @else {
           <ll-char-palette-input
-            inputId="ex-sentence-es"
+            inputId="ex-sentence"
             [label]="'admin.exerciseSentence' | t"
-            placeholder="Yo ___ a las siete."
-            targetLanguage="es"
+            [targetLanguage]="targetLanguage()"
             [value]="newSentence()"
             (valueChange)="newSentence.set($event)"
           />
           <ll-char-palette-input
-            inputId="ex-answer-es"
+            inputId="ex-answer"
             [label]="'admin.exerciseAcceptedAnswers' | t"
-            placeholder="me levanto | me despierto"
-            targetLanguage="es"
+            [targetLanguage]="targetLanguage()"
             [value]="newAcceptedAnswer()"
             (valueChange)="newAcceptedAnswer.set($event)"
           />
@@ -143,7 +141,7 @@
         </div>
 
         <div class="flex justify-end">
-          <ll-button type="submit" [loading]="creating()">
+          <ll-button type="submit" [loading]="creating()" [disabled]="!targetLanguage()">
             {{ 'common.save' | t }}
           </ll-button>
         </div>

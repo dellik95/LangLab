@@ -4,7 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build --stats-json",
+    "postbuild": "node scripts/build-offline-shell.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "i18n:check": "node scripts/check-i18n.mjs && node --test scripts/check-i18n.test.mjs",

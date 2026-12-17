@@ -7,7 +7,7 @@
     </svg>
 
     <div headerActions class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1 gap-1" role="group" [attr.aria-label]="'admin.courseLevel' | t">
-      @for (lvl of [null, 'A1', 'A2', 'B1']; track lvl ?? 'all') {
+      @for (lvl of levelFilters(); track lvl ?? 'all') {
         <button
           type="button"
           (click)="selectedLevel.set(lvl)"
@@ -38,7 +38,7 @@
         <div class="space-y-2.5 max-w-xl">
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-block rounded-full bg-white/18 backdrop-blur-xs px-3 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-white/25">
-              <span lang="es">¡Practiquemos español!</span>
+              {{ 'nav.practice' | t }} · {{ activeLanguage().toUpperCase() }}
             </span>
             <span class="inline-block rounded-full bg-white/18 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold ring-1 ring-white/20">
               {{ data.totalExercisesAvailable }} {{ 'practice.exercisesCountUnit' | t }}
@@ -183,7 +183,7 @@
                         <span class="truncate">{{ formatSessionMode(s.mode) }}</span>
                       </div>
                       <div class="text-[11px] text-[var(--color-text-secondary)]">
-                        {{ s.startedAtUtc | date : 'short' }}
+                        {{ s.startedAtUtc | date : 'short' : undefined : formatLocale() }}
                       </div>
                     </div>
 

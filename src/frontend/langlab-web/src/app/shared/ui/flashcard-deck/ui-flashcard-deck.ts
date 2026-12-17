@@ -16,6 +16,7 @@ export interface FlashcardItem {
 }
 
 @Component({
+  styleUrl: './flip.css',
   selector: 'll-flashcard-deck',
   imports: [TargetText, TranslatePipe, UiBadge, UiButton],
   templateUrl: './ui-flashcard-deck.html',
@@ -146,13 +147,5 @@ export class UiFlashcardDeck {
       this.wordStudied.emit(card.target);
     }
     this.next();
-  }
-
-  protected onSpeak(event: Event): void {
-    event.stopPropagation();
-    const card = this.currentCard();
-    if (card) {
-      this.speakRequested.emit(card.target);
-    }
   }
 }

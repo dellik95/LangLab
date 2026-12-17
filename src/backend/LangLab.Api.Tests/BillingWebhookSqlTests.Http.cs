@@ -116,5 +116,14 @@ public sealed partial class BillingWebhookSqlTests
         var intent = await billing.CheckoutIntents.SingleAsync();
         if (embedded) Assert.Null(intent.CheckoutUrl);
         Assert.Equal(1, await billing.WithdrawalConsents.CountAsync());
+
+        using var matched = await client.GetAsync("/api/me/subscription?checkoutSessionId=cs_http");
+        matched.EnsureSuccessStatusCode();
+        var pending = await matched.Content.ReadFromJsonAsync<SubscriptionDto>();
+        Assert.Equal("Incomplete", pending?.Status);
+        using var unrelated = await client.GetAsync("/api/me/subscription?checkoutSessionId=other");
+        unrelated.EnsureSuccessStatusCode();
+        Assert.True(string.IsNullOrEmpty(await unrelated.Content.ReadAsStringAsync()));
+        Assert.Equal(1, calls);
     }
 }

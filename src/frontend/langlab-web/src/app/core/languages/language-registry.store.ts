@@ -1,9 +1,11 @@
-import { HttpClient } from '@angular/common/http';
-import { computed, inject } from '@angular/core';
-import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
-import { firstValueFrom } from 'rxjs';
+import { httpResource } from '@angular/common/http';
+import { computed, effect, inject, linkedSignal } from '@angular/core';
+import { signalStore, withComputed, withHooks, withMethods, withProps } from '@ngrx/signals';
+import { fromEvent } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import type { GeneratorExerciseType, TutorMode, WritingType } from '../ai/ai.models';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
-import { API_ROUTES, DEFAULT_LOCALES } from '../constants/app.constants';
+import { API_ROUTES } from '../constants/api-routes';
 
 export interface LanguageProfileDto {
   readonly code: string;
@@ -20,70 +22,153 @@ export interface LanguageProfileDto {
   readonly normalizationProfile: string;
 }
 
-const FALLBACK_SPANISH: LanguageProfileDto = {
-  code: DEFAULT_LOCALES.defaultTarget,
-  defaultVariant: 'es-ES',
-  nativeName: 'Español',
-  displayNames: { uk: 'Іспанська', en: 'Spanish' },
-  isEnabled: true,
-  levelScale: 'CEFR',
-  writingDirection: 'ltr',
-  accentColor: '#F5A623',
-  specialChars: ['ñ', 'á', 'é', 'í', 'ó', 'ú', 'ü', '¿', '¡'],
-  ttsVoice: 'es-ES-ElviraNeural',
-  sttLocale: 'es-ES',
-  normalizationProfile: 'es-default',
-};
-
-interface LanguageRegistryState {
+export interface LearningOptions {
   readonly languages: readonly LanguageProfileDto[];
-  readonly loaded: boolean;
-  readonly loading: boolean;
+  readonly programs: readonly string[];
+  readonly levels: readonly string[];
+  readonly levelScale: string;
+  readonly defaultAiLevel: string;
+  readonly tutorModes: readonly TutorMode[];
+  readonly writingTypes: readonly WritingType[];
+  readonly exerciseTypes: readonly GeneratorExerciseType[];
+  readonly exerciseMinCount: number;
+  readonly exerciseMaxCount: number;
+  readonly defaultExerciseCount: number;
+  readonly goals: readonly string[];
+  readonly interests: readonly string[];
+  readonly dailyMinutes: readonly number[];
+  readonly defaultDailyMinutes: number;
+  readonly instructionLocales: readonly string[];
 }
 
+const OPTIONS_KEY = 'langlab.learningOptions.v1';
+
+function isStringList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(item => typeof item === 'string' && item.trim().length > 0);
+}
+
+function parseOptions(value: unknown): LearningOptions {
+  const options = value as LearningOptions;
+  if (!Array.isArray(options?.languages) || !options.languages.every(l =>
+        typeof l?.code === 'string' && l.code.length > 0 && isStringList(l.specialChars)) ||
+      !isStringList(options.levels) || !options.levels.includes(options.defaultAiLevel) ||
+      !isStringList(options.tutorModes) || !options.tutorModes.length ||
+      !isStringList(options.writingTypes) || !options.writingTypes.length ||
+      !isStringList(options.exerciseTypes) || !options.exerciseTypes.length ||
+      !Number.isSafeInteger(options.exerciseMinCount) || options.exerciseMinCount < 1 ||
+      !Number.isSafeInteger(options.exerciseMaxCount) || !Number.isSafeInteger(options.defaultExerciseCount) ||
+      options.defaultExerciseCount < options.exerciseMinCount || options.defaultExerciseCount > options.exerciseMaxCount ||
+      !isStringList(options.programs) || !isStringList(options.goals) || !isStringList(options.interests) ||
+      !Array.isArray(options.dailyMinutes) || !options.dailyMinutes.every(n => Number.isInteger(n) && n > 0) ||
+      !options.dailyMinutes.includes(options.defaultDailyMinutes) ||
+      !isStringList(options.instructionLocales) || !options.levelScale) {
+    throw new Error('Invalid learning options');
+  }
+  return options;
+}
+
+export function optionSelection<T extends string>(choices: () => readonly T[]) {
+  return linkedSignal<readonly T[], T | undefined>({
+    source: choices,
+    computation: (items, previous) => items.find(item => item === previous?.value) ?? items[0],
+  });
+}
+
+function readLastOptions(): LearningOptions | undefined {
+  try {
+    const saved = localStorage.getItem(OPTIONS_KEY);
+    return saved ? parseOptions(JSON.parse(saved)) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+// Only public reference data is persisted. Account preferences and entitlements stay session-scoped.
 export const LanguageRegistryStore = signalStore(
   { providedIn: 'root' },
-  withState<LanguageRegistryState>({
-    languages: [FALLBACK_SPANISH],
-    loaded: false,
-    loading: false,
+  withProps(() => {
+    const url = buildApiUrl(inject(API_BASE_URL), API_ROUTES.learningOptions);
+    const _options = httpResource<LearningOptions>(() => url, { parse: parseOptions });
+    const cached = readLastOptions();
+    const data = linkedSignal<LearningOptions | undefined, LearningOptions | undefined>({
+      source: () => _options.hasValue() ? _options.value() : undefined,
+      computation: (next, previous) => next ?? previous?.value ?? cached,
+    }).asReadonly();
+    return { _options, data };
   }),
-  withComputed(({ languages }) => ({
-    hasMultipleLanguages: computed(() => languages().length > 1),
-    defaultLanguage: computed(() => languages()[0] ?? FALLBACK_SPANISH),
-  })),
-  withMethods((store) => {
-    const http = inject(HttpClient);
-    const apiBaseUrl = inject(API_BASE_URL);
-
+  withComputed(({ data, _options }) => {
+    const languages = computed(() => data()?.languages.filter(language => language.isEnabled) ?? []);
+    const levels = computed(() => data()?.levels ?? []);
     return {
-      async ensureLoaded(): Promise<void> {
-        if (store.loaded() || store.loading()) {
-          return;
-        }
-
-        patchState(store, { loading: true });
-        try {
-          const url = buildApiUrl(apiBaseUrl, API_ROUTES.languages);
-          const list = await firstValueFrom(http.get<LanguageProfileDto[]>(url));
-          patchState(store, {
-            languages: list.length > 0 ? list : [FALLBACK_SPANISH],
-            loaded: true,
-            loading: false,
-          });
-        } catch {
-          patchState(store, { loading: false });
-        }
-      },
-      findByCode(code: string): LanguageProfileDto {
-        return (
-          store.languages().find((l) => l.code.toLowerCase() === code.toLowerCase()) ??
-          FALLBACK_SPANISH
-        );
-      },
-      setLanguagesForTesting(languages: readonly LanguageProfileDto[]): void {
-        patchState(store, { languages, loaded: true, loading: false });
-      },
+      languages,
+      levels,
+      languageOptions: computed(() => languages().map(language => ({
+        value: language.code, label: language.nativeName + ' (' + language.code + ')',
+      }))),
+      levelOptions: computed(() => levels().map(value => ({ value, label: value }))),
+      tutorModes: computed(() => data()?.tutorModes ?? []),
+      writingTypes: computed(() => data()?.writingTypes ?? []),
+      exerciseTypes: computed(() => data()?.exerciseTypes ?? []),
+      exerciseCounts: computed(() => {
+        const options = data();
+        if (!options) return [];
+        const { exerciseMinCount, exerciseMaxCount } = options;
+        return Array.from({ length: exerciseMaxCount - exerciseMinCount + 1 }, (_, index) => exerciseMinCount + index);
+      }),
+      programs: computed(() => data()?.programs ?? []),
+      goals: computed(() => data()?.goals ?? []),
+      interests: computed(() => data()?.interests ?? []),
+      dailyMinutes: computed(() => data()?.dailyMinutes ?? []),
+      instructionLocales: computed(() => data()?.instructionLocales ?? []),
+      hasMultipleLanguages: computed(() => languages().length > 1),
+      defaultLanguage: computed(() => languages()[0]),
+      loading: _options.isLoading,
+      failed: computed(() => !!_options.error() && !data()),
     };
+  }),
+  withMethods(store => ({
+    reload: () => store._options.reload(),
+    dailyMinutesSelection() {
+      return linkedSignal<LearningOptions | undefined, number>({
+        source: store.data,
+        computation: (options, previous) => previous && options?.dailyMinutes.includes(previous.value)
+          ? previous.value : options?.defaultDailyMinutes ?? 0,
+      });
+    },
+    languageSelection() {
+      return linkedSignal<readonly LanguageProfileDto[], string>({
+        source: store.languages,
+        computation: (languages, previous) => {
+          const selected = languages.find(language => language.code === previous?.value);
+          return selected?.code ?? languages[0]?.code ?? '';
+        },
+      });
+    },
+    levelSelection(useAiDefault = false) {
+      return linkedSignal<LearningOptions | undefined, string>({
+        source: store.data,
+        computation: (options, previous) => {
+          if (!options) return '';
+          const preferred = previous?.value || (useAiDefault ? options.defaultAiLevel : '');
+          return options.levels.includes(preferred) ? preferred : options.levels[0] ?? '';
+        },
+      });
+    },
+    findByCode(code: string) {
+      return store.languages().find(l => l.code.toLowerCase() === code.toLowerCase()) ??
+        { code, writingDirection: 'ltr' as const, specialChars: [] as readonly string[] };
+    },
+  })),
+  withHooks({
+    onInit(store) {
+      effect(() => {
+        if (!store._options.hasValue()) return;
+        try { localStorage.setItem(OPTIONS_KEY, JSON.stringify(store._options.value())); }
+        catch { /* Optional public snapshot. Online controls still use the resource. */ }
+      });
+      if (typeof window !== 'undefined') {
+        fromEvent(window, 'online').pipe(takeUntilDestroyed()).subscribe(() => store.reload());
+      }
+    },
   }),
 );

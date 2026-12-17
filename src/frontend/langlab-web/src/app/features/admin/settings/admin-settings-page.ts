@@ -1,22 +1,16 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { InvoiceDownload } from '../../../core/billing/invoice-download';
+import { I18nStore } from '../../../core/i18n/i18n.store';
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { BillingApiService, InvoiceDto } from '../../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiIcon,
-  UiPageHeader,
-  UiStatCard,
-} from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } from '../../../shared/ui';
 
 @Component({
   selector: 'll-admin-settings-page',
-  imports: [DatePipe, DecimalPipe, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard],
+  imports: [DatePipe, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard],
   template: `
     <section class="space-y-6">
       <ll-page-header
@@ -30,11 +24,16 @@ import {
         </ll-button>
       </ll-page-header>
 
+      @if (download.failed()) {
+        <ll-alert tone="error" [message]="'billing.invoiceDownloadError' | t" />
+      }
       @if (feedback(); as fb) {
         <ll-alert [tone]="feedbackTone()" [message]="fb" />
       }
 
-      @if (overview(); as data) {
+      @if (overviewResource.error()) {
+        <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+      } @else if (overview(); as data) {
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <ll-stat-card [value]="data.paymentProvider.toUpperCase()" [label]="'admin.billingProviderKpi' | t" tone="primary">
             <ll-icon statIcon name="credit-card" [size]="20" />
@@ -43,7 +42,7 @@ import {
             <ll-icon statIcon name="users" [size]="20" />
           </ll-stat-card>
           <ll-stat-card
-            [value]="'€' + (data.totalPaidRevenueCents / 100 | number: '1.2-2')"
+            [value]="revenue()"
             [label]="'admin.billingRevenueKpi' | t"
             tone="sky"
           >
@@ -69,8 +68,8 @@ import {
                     <ll-badge tone="primary">{{ plan.code }}</ll-badge>
                   </div>
                   <div class="text-xl font-extrabold text-[var(--color-text-primary)]">
-                    €{{ plan.monthlyPriceCents / 100 | number: '1.2-2' }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">/mo</span>
-                    · €{{ plan.annualPriceCents / 100 | number: '1.2-2' }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">/yr</span>
+                    {{ amount(plan.monthlyPriceCents, plan.currency) }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">{{ 'pricing.monthly' | t }}</span>
+                    · {{ amount(plan.annualPriceCents, plan.currency) }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">{{ 'pricing.annual' | t }}</span>
                   </div>
                   <div class="flex flex-wrap gap-1 pt-1">
                     @for (f of plan.features; track f) {
@@ -93,16 +92,17 @@ import {
 
             <div class="overflow-x-auto">
               <table class="w-full text-xs">
+                <caption class="sr-only">{{ 'admin.billingRecentInvoicesTitle' | t }}</caption>
                 <thead>
                   <tr class="border-b border-[var(--color-border)] text-left text-[var(--color-text-secondary)]">
-                    <th class="py-2 pr-3">#</th>
-                    <th class="py-2 pr-3">{{ 'billing.invoiceKind' | t }}</th>
-                    <th class="py-2 pr-3">Customer</th>
-                    <th class="py-2 pr-3">Country / VAT</th>
-                    <th class="py-2 pr-3 text-right">Total</th>
-                    <th class="py-2 pr-3">{{ 'common.status' | t }}</th>
-                    <th class="py-2 pr-3">Issued</th>
-                    <th class="py-2 text-right">{{ 'common.actions' | t }}</th>
+                    <th scope="col" class="py-2 pr-3">#</th>
+                    <th scope="col" class="py-2 pr-3">{{ 'billing.invoiceKind' | t }}</th>
+                    <th scope="col" class="py-2 pr-3">{{ 'controls.customer' | t }}</th>
+                    <th scope="col" class="py-2 pr-3">Country / VAT</th>
+                    <th scope="col" class="py-2 pr-3 text-right">{{ 'controls.total' | t }}</th>
+                    <th scope="col" class="py-2 pr-3">{{ 'common.status' | t }}</th>
+                    <th scope="col" class="py-2 pr-3">{{ 'controls.issued' | t }}</th>
+                    <th scope="col" class="py-2 text-right">{{ 'common.actions' | t }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -114,14 +114,14 @@ import {
                       </td>
                       <td class="py-2.5 pr-3">{{ inv.customerName }}</td>
                       <td class="py-2.5 pr-3">{{ inv.countryCode }} ({{ inv.vatRatePercent }}%)</td>
-                      <td class="py-2.5 pr-3 text-right font-mono font-bold">€{{ inv.totalCents / 100 | number: '1.2-2' }}</td>
+                      <td class="py-2.5 pr-3 text-right font-mono font-bold">{{ amount(inv.totalCents, inv.currency) }}</td>
                       <td class="py-2.5 pr-3">
                         <ll-badge [tone]="inv.status === 'Paid' ? 'success' : 'neutral'" [dot]="true">{{ inv.status }}</ll-badge>
                       </td>
-                      <td class="py-2.5 pr-3 text-[var(--color-text-muted)]">{{ inv.issuedAtUtc | date: 'short' }}</td>
+                      <td class="py-2.5 pr-3 text-[var(--color-text-muted)]">{{ inv.issuedAtUtc | date: 'short' : undefined : formatLocale() }}</td>
                       <td class="py-2.5 text-right">
                         <div class="inline-flex items-center gap-1.5">
-                          <ll-button size="sm" variant="secondary" (clicked)="downloadPdf(inv)">
+                          <ll-button size="sm" variant="secondary" [disabled]="!!download.busy()" (clicked)="download.save(inv)">
                             <ll-icon name="download" [size]="13" />
                             PDF
                           </ll-button>
@@ -151,6 +151,9 @@ import {
   `,
 })
 export class AdminSettingsPage {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
+  protected readonly download = new InvoiceDownload();
   private readonly billingApi = inject(BillingApiService);
 
   protected readonly refundingId = signal<string | null>(null);
@@ -161,31 +164,34 @@ export class AdminSettingsPage {
     loader: () => firstValueFrom(this.billingApi.getAdminBillingOverview()),
   });
 
-  protected readonly overview = computed(() => this.overviewResource.value() ?? null);
+  protected readonly overview = computed(() => this.overviewResource.hasValue() ? this.overviewResource.value() : null);
+
+  protected amount(cents: number, currency: string) {
+    return new Intl.NumberFormat(this.formatLocale(), { style: 'currency', currency }).format(cents / 100);
+  }
+
+  protected readonly revenue = computed(() => {
+    const data = this.overview();
+    if (!data) return '—';
+    const currencies = new Set([...data.plans, ...data.recentInvoices].map(row => row.currency.toUpperCase()));
+    const currency = currencies.size === 1 ? currencies.values().next().value : null;
+    return currency ? this.amount(data.totalPaidRevenueCents, currency) : '—';
+  });
 
   protected async issueRefund(inv: InvoiceDto): Promise<void> {
+    if (this.refundingId() || !confirm(this.i18n.translate('editor.refund', { invoice: inv.invoiceNumber }))) return;
     this.refundingId.set(inv.id);
     this.feedback.set(null);
     try {
       const creditNote = await firstValueFrom(this.billingApi.adminRefundInvoice(inv.id));
       this.feedbackTone.set('success');
-      this.feedback.set(`Оформлено повернення за ${inv.invoiceNumber}. Створено Credit Note ${creditNote.invoiceNumber}.`);
+      this.feedback.set(this.i18n.translate('notices.refund', { invoice: inv.invoiceNumber, note: creditNote.invoiceNumber }));
       this.overviewResource.reload();
     } catch (err: unknown) {
       this.feedbackTone.set('error');
-      this.feedback.set(extractApiError(err, 'Refund failed.'));
+      this.feedback.set(extractApiError(err, this.i18n.translate('common.errorGeneric')));
     } finally {
       this.refundingId.set(null);
     }
-  }
-
-  protected async downloadPdf(inv: InvoiceDto): Promise<void> {
-    const blob = await firstValueFrom(this.billingApi.downloadInvoicePdf(inv.id));
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${inv.invoiceNumber}.pdf`;
-    a.click();
-    URL.revokeObjectURL(url);
   }
 }

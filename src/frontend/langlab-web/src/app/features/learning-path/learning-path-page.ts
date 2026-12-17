@@ -1,4 +1,5 @@
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
@@ -40,67 +41,62 @@ export class LearningPathPage {
   private readonly vocabApi = inject(VocabularyApiService);
   private readonly sessionStore = inject(SessionStore);
 
-  protected readonly selectedCourseSlug = signal<string | null>(null);
-  protected readonly expandedModuleIds = signal<ReadonlySet<string>>(new Set());
+  private readonly scope = computed(() => this.sessionStore.learningContext());
+  protected readonly selectedCourseSlug = linkedSignal({ source: this.scope, computation: (): string | null => null });
+  protected readonly enrollmentError = linkedSignal({ source: this.selectedCourseSlug, computation: () => false });
   protected readonly enrolling = signal(false);
-  protected readonly enrolledNotice = signal(false);
+  protected readonly enrolledNotice = linkedSignal({ source: this.scope, computation: () => false });
   protected readonly refreshTick = signal(0);
 
   protected readonly activeLanguage = computed(
     () => this.sessionStore.user()?.activeTargetLanguage ?? 'es',
   );
 
-  protected readonly pathResource = resource({
+  protected readonly pathResource = rxResource({
     params: () => ({
-      language: this.activeLanguage(),
+      language: this.activeLanguage(), session: this.sessionStore.sessionGeneration(),
       courseSlug: this.selectedCourseSlug(),
       tick: this.refreshTick(),
     }),
-    loader: ({ params }) =>
-      firstValueFrom(this.vocabApi.getLearningPath(params.language, params.courseSlug)),
+    stream: ({ params }) => this.vocabApi.getLearningPath(params.language, params.courseSlug),
   });
 
-  protected readonly path = computed(() => this.pathResource.value() ?? null);
+  protected readonly path = computed(() => this.pathResource.hasValue() ? this.pathResource.value() : null);
+  private readonly expanded = linkedSignal({
+    source: this.path,
+    computation: path => new Set(path?.modules.filter(mod => mod.status === 'Active').map(mod => mod.moduleId)),
+  });
 
   protected selectCourse(slug: string | null): void {
-    if (!slug) return;
+    if (!slug || !this.path()?.levels.some(level => level.courseSlug === slug)) return;
     this.enrolledNotice.set(false);
     this.selectedCourseSlug.set(slug);
-    this.expandedModuleIds.set(new Set());
   }
 
   protected isModuleExpanded(mod: LearningPathModuleDto): boolean {
-    const manual = this.expandedModuleIds();
-    if (manual.size === 0) {
-      return mod.status === 'Active';
-    }
-    return manual.has(mod.moduleId);
+    return this.expanded().has(mod.moduleId);
   }
 
-  protected toggleModule(moduleId: string): void {
-    const current = new Set(this.expandedModuleIds());
-    if (current.size === 0) {
-      const activeMod = this.path()?.modules.find((m) => m.status === 'Active');
-      if (activeMod && activeMod.moduleId !== moduleId) {
-        current.add(activeMod.moduleId);
-      }
-    }
-
-    if (current.has(moduleId)) {
-      current.delete(moduleId);
-    } else {
-      current.add(moduleId);
-    }
-    this.expandedModuleIds.set(current);
+  protected toggleModule(id: string): void {
+    if (!this.path()?.modules.some(mod => mod.moduleId === id)) return;
+    const next = new Set(this.expanded());
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    this.expanded.set(next);
   }
 
   protected async onEnroll(courseId: string): Promise<void> {
-    if (this.enrolling()) return;
+    if (this.enrolling() || courseId !== this.path()?.activeCourseId) return;
+    const path = this.path();
+    this.enrollmentError.set(false);
     this.enrolling.set(true);
     try {
       await firstValueFrom(this.vocabApi.enrollInCourse(courseId));
+      if (path !== this.path()) return;
       this.enrolledNotice.set(true);
       this.refreshTick.update((t) => t + 1);
+    } catch {
+      if (path === this.path()) this.enrollmentError.set(true);
     } finally {
       this.enrolling.set(false);
     }

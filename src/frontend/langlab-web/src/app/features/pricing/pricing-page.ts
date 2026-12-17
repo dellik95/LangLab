@@ -1,14 +1,15 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { I18nStore } from '../../core/i18n/i18n.store';
+import { Component, computed, DestroyRef, inject, linkedSignal, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, firstValueFrom, of } from 'rxjs';
+import { firstValueFrom, forkJoin } from 'rxjs';
 import { normalizeHttpError } from '../../core/api/api-error.model';
 import { CHECKOUT_ERRORS, CheckoutAttempt } from '../../core/billing/checkout-attempt';
 import { BillingApiService, BillingPlanDto, EmbeddedCheckoutDto } from '../../core/billing/billing-api.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PLAN_CODES, SessionStore } from '../../core/session/session.store';
 import { ThemeService } from '../../core/theme/theme.service';
-import { UiAlert, UiBadge, UiIcon } from '../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon } from '../../shared/ui';
 import { EmbeddedCheckout } from './embedded-checkout';
 
 type BillingCycle = 'monthly' | 'annual';
@@ -23,10 +24,11 @@ interface ComparisonRow {
 
 @Component({
   selector: 'll-pricing-page',
-  imports: [RouterLink, TranslatePipe, UiAlert, UiBadge, UiIcon, EmbeddedCheckout],
+  imports: [RouterLink, TranslatePipe, UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, EmbeddedCheckout],
   templateUrl: './pricing-page.html',
 })
-export class PricingPage implements OnInit {
+export class PricingPage {
+  private readonly destroy = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly checkout = new CheckoutAttempt();
@@ -34,12 +36,23 @@ export class PricingPage implements OnInit {
   private readonly billingApi = inject(BillingApiService);
   protected readonly sessionStore = inject(SessionStore);
 
-  protected readonly billingCycle = signal<BillingCycle>('monthly');
-  protected readonly livePlans = signal<readonly BillingPlanDto[]>([]);
+  private readonly i18n = inject(I18nStore);
+  protected readonly billingCycle = signal<BillingCycle>(
+    this.route.snapshot.queryParamMap.get('cycle') === 'annual' ? 'annual' : 'monthly',
+  );
+  protected readonly consent = linkedSignal({
+    source: () => [this.sessionStore.sessionGeneration(), this.billingCycle()],
+    computation: () => false,
+  });
+  protected readonly pricing = rxResource({
+    stream: () => forkJoin({ status: this.billingApi.getBillingStatus(), plans: this.billingApi.getPlans() }),
+  });
+  private readonly catalog = computed(() => this.pricing.hasValue() ? this.pricing.value() : null);
   protected readonly checkingOutPlan = signal<'premium' | 'team' | null>(null);
   protected readonly checkoutError = signal<string | null>(null);
-  protected readonly billingStatus = toSignal(this.billingApi.getBillingStatus().pipe(catchError(() => of(null))));
-  protected readonly paymentsEnabled = computed(() => this.billingStatus()?.paymentsEnabled ?? true);
+  protected readonly paymentsEnabled = computed(() => this.catalog()?.status.paymentsEnabled === true);
+  protected readonly blocked = computed(() => !this.paymentsEnabled() || this.checkingOutPlan() !== null ||
+    (this.sessionStore.isAuthenticated() && !this.consent()));
   private readonly embeddedSession = signal<{
     userId: string;
     session: EmbeddedCheckoutDto;
@@ -66,37 +79,24 @@ export class PricingPage implements OnInit {
     this.sessionStore.isAuthenticated() ? this.sessionStore.planCode() : null,
   );
 
-  private readonly premiumPlanDto = computed(() =>
-    this.livePlans().find((p) => p.code === PLAN_CODES.premium) ?? null,
-  );
+  protected readonly premium = computed(() => this.plan(PLAN_CODES.premium));
+  protected readonly team = computed(() => this.plan(PLAN_CODES.team));
+  protected readonly free = computed(() => this.plan(PLAN_CODES.free));
 
-  private readonly teamPlanDto = computed(() =>
-    this.livePlans().find((p) => p.code === PLAN_CODES.team) ?? null,
-  );
+  private plan(code: string): BillingPlanDto | undefined {
+    return this.catalog()?.plans.find(plan => plan.code === code);
+  }
 
-  protected readonly premiumPrice = computed(() => {
-    const dto = this.premiumPlanDto();
-    if (dto) {
-      const cents =
-        this.billingCycle() === 'annual'
-          ? Math.round(dto.annualPriceCents / 12)
-          : dto.monthlyPriceCents;
-      return `€${(cents / 100).toFixed(2)}`;
-    }
-    return this.billingCycle() === 'annual' ? '€7.99' : '€9.99';
-  });
-
-  protected readonly teamPrice = computed(() => {
-    const dto = this.teamPlanDto();
-    if (dto) {
-      const cents =
-        this.billingCycle() === 'annual'
-          ? Math.round(dto.annualPriceCents / 12)
-          : dto.monthlyPriceCents;
-      return `€${(cents / 100).toFixed(2)}`;
-    }
-    return this.billingCycle() === 'annual' ? '€15.99' : '€19.99';
-  });
+  protected price(plan: BillingPlanDto | undefined, annualTotal = false): string {
+    if (!plan) return '—';
+    const monthsPerYear = 12;
+    const centsPerUnit = 100;
+    const cents = annualTotal ? plan.annualPriceCents : this.billingCycle() === 'annual'
+      ? Math.round(plan.annualPriceCents / monthsPerYear) : plan.monthlyPriceCents;
+    return new Intl.NumberFormat(this.i18n.intlLocale(), {
+      style: 'currency', currency: plan.currency,
+    }).format(cents / centsPerUnit);
+  }
 
   protected readonly isFreeCurrent = computed(() => this.currentPlan() === PLAN_CODES.free);
   protected readonly isPremiumCurrent = computed(() => this.currentPlan() === PLAN_CODES.premium);
@@ -161,33 +161,25 @@ export class PricingPage implements OnInit {
     },
   ];
 
-  async ngOnInit(): Promise<void> {
-    try {
-      const plans = await firstValueFrom(this.billingApi.getPlans());
-      if (plans.length > 0) {
-        this.livePlans.set(plans);
-      }
-    } catch {
-      // Fallback to default static display prices
-    }
-  }
-
   protected setBillingCycle(cycle: BillingCycle): void {
-    this.billingCycle.set(cycle);
+    if (!this.checkingOutPlan()) this.billingCycle.set(cycle);
   }
 
   protected async onRequestPaidPlan(plan: 'premium' | 'team'): Promise<void> {
-    if (!this.paymentsEnabled() || this.billingStatus() === undefined || this.checkingOutPlan() !== null) {
-      return;
-    }
+    const requested = this.plan(plan);
+    if (!requested || this.blocked()) return;
     const user = this.sessionStore.user();
     if (!user || !this.sessionStore.isAuthenticated()) {
-      void this.router.navigate(['/auth/login'], { queryParams: { returnUrl: '/pricing' } });
+      const returnUrl = this.router.serializeUrl(this.router.createUrlTree(['/pricing'], {
+        queryParams: { cycle: this.billingCycle(), feature: this.requestedFeature() },
+      }));
+      void this.router.navigate(['/auth/login'], { queryParams: { returnUrl } });
       return;
     }
 
     const cycle = this.billingCycle();
-    const embedded = this.billingStatus()?.embeddedCheckoutEnabled;
+    const embedded = this.catalog()?.status.embeddedCheckoutEnabled;
+    const generation = this.sessionStore.sessionGeneration();
     const attempt = this.checkout.begin(user.id, plan, cycle, embedded ? this.theme.resolvedTheme() : undefined);
     this.checkingOutPlan.set(plan);
     this.checkoutError.set(null);
@@ -196,12 +188,12 @@ export class PricingPage implements OnInit {
         this.billingApi.createCheckout({
           planCode: plan,
           billingCycle: cycle,
-          withdrawalWaiverAccepted: true,
+          withdrawalWaiverAccepted: this.consent(),
           ...(embedded && { embedded, darkMode: attempt.darkMode }),
         }, attempt.key),
       );
 
-      if (this.sessionStore.user()?.id !== user.id) {
+      if (this.destroy.destroyed || this.sessionStore.sessionGeneration() !== generation || this.sessionStore.user()?.id !== user.id) {
         this.checkingOutPlan.set(null);
         return;
       }
@@ -209,7 +201,7 @@ export class PricingPage implements OnInit {
         this.embeddedSession.set({
           userId: user.id,
           session: res.embeddedCheckout,
-          planName: plan === PLAN_CODES.premium ? 'Premium' : 'Team',
+          planName: requested.name,
           cycle,
           sessionId: res.sessionId,
           finish: attempt.finish,
@@ -221,8 +213,9 @@ export class PricingPage implements OnInit {
       this.redirectToCheckout(res.checkoutUrl);
       attempt.finish();
     } catch (err: unknown) {
-      const { code, detail, title } = normalizeHttpError(err);
       this.checkingOutPlan.set(null);
+      if (this.destroy.destroyed || this.sessionStore.sessionGeneration() !== generation) return;
+      const { code, detail, title } = normalizeHttpError(err);
       if (code === CHECKOUT_ERRORS.confirmed) {
         attempt.finish();
         await this.router.navigate(['/app/profile'], { queryParams: { tab: 'billing' } });

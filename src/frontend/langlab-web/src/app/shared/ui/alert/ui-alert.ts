@@ -15,7 +15,6 @@ const ALERT_CLASSES: Readonly<Record<AlertTone, string>> = {
   template: `
     <div
       [attr.role]="tone() === 'error' ? 'alert' : 'status'"
-      [attr.aria-live]="tone() === 'error' ? 'assertive' : 'polite'"
       [class]="containerClasses()"
     >
       <div class="flex-1 space-y-1">

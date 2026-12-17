@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../../../core/api/api-config';
-import { API_ROUTES } from '../../../core/constants/app.constants';
+import { API_ROUTES } from '../../../core/constants/api-routes';
 import { ScopedRoleAssignmentDto } from '../../../core/session/session.store';
 
 export type UserStatusValue = 'Pending' | 'Active' | 'Blocked';
@@ -100,6 +100,12 @@ export interface AdminUserDetailDto {
 }
 
 export interface RoleDefinitionDto {
+  readonly isStaff: boolean;
+  readonly edit: boolean;
+  readonly review: boolean;
+  readonly publish: boolean;
+  readonly support: boolean;
+  readonly admin: boolean;
   readonly id: string;
   readonly code: string;
   readonly name: string;
@@ -118,6 +124,7 @@ export interface AdminRoleAssignmentOverviewDto {
 }
 
 export interface AdminRolesOverviewDto {
+  readonly scopeTypes: readonly GrantScopedRoleRequest['scopeType'][];
   readonly roles: readonly RoleDefinitionDto[];
   readonly assignments: readonly AdminRoleAssignmentOverviewDto[];
 }
