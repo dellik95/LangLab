@@ -22,11 +22,15 @@
   @if (specialChars().length > 0) {
     <div
       role="toolbar"
-      [attr.aria-label]="paletteAriaLabel()"
+      [attr.dir]="profile().writingDirection"
+      [attr.aria-label]="'lesson.specialCharsLabel' | t"
       class="flex flex-wrap gap-1.5"
     >
       @for (ch of specialChars(); track ch) {
         <button
+          #character
+          [attr.tabindex]="activeIndex() === $index ? 0 : -1"
+          (keydown)="navigate($event, $index)"
           type="button"
           [attr.lang]="profile().code"
           [attr.aria-label]="ch"

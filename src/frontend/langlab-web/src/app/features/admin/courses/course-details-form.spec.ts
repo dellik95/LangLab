@@ -43,3 +43,23 @@ it('holds edits and the original optimistic version on same-course refresh only'
   fixture.componentRef.setInput('editingCourse', { ...course, id: 'b' });
   expect(form.formModel().title).toBe('Initial');
 });
+
+it('links missing fields to their errors and clears them as the author fixes the form', () => {
+  TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+  const fixture = TestBed.createComponent(CourseDetailsForm);
+  const host: HTMLElement = fixture.nativeElement;
+  fixture.detectChanges();
+  host.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+  fixture.detectChanges();
+  const title = host.querySelector<HTMLInputElement>('#course-title')!;
+  expect(title.getAttribute('aria-invalid')).toBe('true');
+  expect(title.getAttribute('aria-describedby')).toBe('course-title-error');
+  expect(host.querySelector('#course-title-error')?.textContent?.trim()).toBeTruthy();
+  expect(host.querySelector('[role="alert"]')).toBeTruthy();
+  title.value = 'Greetings';
+  title.dispatchEvent(new Event('input'));
+  fixture.detectChanges();
+  expect(title.hasAttribute('aria-invalid')).toBe(false);
+  expect(title.hasAttribute('aria-describedby')).toBe(false);
+  expect(host.querySelector('#course-slug')?.getAttribute('aria-invalid')).toBe('true');
+});

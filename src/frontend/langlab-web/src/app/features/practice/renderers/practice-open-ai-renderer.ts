@@ -72,7 +72,7 @@ export interface OpenAiAnswerDraft {
             <button
               type="button"
               (click)="capture.stop()"
-              class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-danger)] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+              class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-danger-solid)] px-4 py-2 text-xs font-bold text-white cursor-pointer"
             >
               <span aria-hidden="true">⏹</span>
               <span>{{ 'practice.stopRecordingBtn' | t }}</span>

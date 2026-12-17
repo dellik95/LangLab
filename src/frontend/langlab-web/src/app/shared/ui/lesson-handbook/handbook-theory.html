@@ -215,6 +215,7 @@
               @for (tbl of block.tables; track tbl) {
                 <div class="overflow-x-auto rounded-2xl border border-[var(--color-border)]">
                   <table class="w-full text-left text-sm border-collapse">
+                    <caption class="sr-only">{{ block.title || sec.title }}</caption>
                     @if (tbl.headers && tbl.headers.length > 0) {
                       <thead class="bg-[var(--color-surface-canvas)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)] border-b border-[var(--color-border)]">
                         <tr>

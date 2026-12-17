@@ -30,7 +30,14 @@ export class CourseDetailsForm {
   protected readonly programPresets = this.languageStore.programs;
   protected readonly saving = signal(false);
   protected readonly uploadingCover = signal(false);
-  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly errorMessage = linkedSignal({
+    source: () => this.editingCourse()?.id,
+    computation: (): string | null => null,
+  });
+  private readonly submitted = linkedSignal({
+    source: () => this.editingCourse()?.id,
+    computation: () => false,
+  });
   protected readonly formModel = linkedSignal<AdminCourseDetailDto | null, CourseFormModel & { baseVersion?: number }>({
     source: this.editingCourse,
     computation: (course, previous) => {
@@ -55,6 +62,11 @@ export class CourseDetailsForm {
   protected readonly instructionLocaleOptions = computed(() => this.languageStore.instructionLocales().map(value => ({
     value, label: new Intl.DisplayNames([this.i18n.locale()], { type: 'language' }).of(value) ?? value,
   })));
+
+  protected requiredError(field: keyof CourseFormModel): string | null {
+    if (!this.submitted() || (field === 'slug' && this.editingCourse())) return null;
+    return this.formModel()[field].trim() ? null : this.i18n.translate('editor.requiredField');
+  }
 
   protected updateField<K extends keyof CourseFormModel>(field: K, value: CourseFormModel[K]): void {
     this.formModel.update(prev => ({
@@ -99,6 +111,7 @@ export class CourseDetailsForm {
       return;
     }
 
+    this.submitted.set(true);
     const value = this.formModel();
     const editing = this.editingCourse();
     const scale = editing?.levelScale || this.languageStore.languages().find(lang => lang.code === value.targetLanguage)?.levelScale ||

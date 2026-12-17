@@ -45,6 +45,7 @@ export class AdminExercisesPage {
 
   // Creator form signals
   protected readonly newType = signal<ExerciseTypeValue>('FillInBlank');
+  protected readonly targetLanguage = computed(() => this.languageStore.defaultLanguage()?.code ?? '');
   protected readonly newLevel = this.languageStore.levelSelection();
   protected readonly newDifficulty = signal<ExerciseDifficultyValue>('Easy');
   protected readonly newAccentPolicy = signal<AccentPolicyValue>('Lenient');
@@ -127,7 +128,8 @@ export class AdminExercisesPage {
 
   protected async onCreate(event: Event): Promise<void> {
     event.preventDefault();
-    if (this.creating()) return;
+    const targetLanguage = this.targetLanguage();
+    if (this.creating() || !targetLanguage) return;
 
     this.createError.set(null);
     this.createSuccess.set(false);
@@ -234,7 +236,7 @@ export class AdminExercisesPage {
     try {
       await firstValueFrom(
         this.practiceApi.createAdminExercise({
-          targetLanguage: this.languageStore.defaultLanguage()?.code ?? '',
+          targetLanguage,
           instructionLocale: 'uk',
           levelCode: this.newLevel(),
           type,

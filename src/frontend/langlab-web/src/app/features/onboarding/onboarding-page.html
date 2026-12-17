@@ -165,7 +165,7 @@
                       </p>
 
                       @if (question.context) {
-                        <p lang="es" class="text-lg">{{ question.context }}</p>
+                        <p [llTargetLang]="activeTargetLanguage()" class="text-lg">{{ question.context }}</p>
                       }
                       @if (question.options.length) {
                         <div class="grid gap-2.5 sm:grid-cols-2">
@@ -173,7 +173,7 @@
                             <button
                               type="button"
                               class="w-full rounded-xl border-2 px-4 py-3 text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
-                              lang="es"
+                              [llTargetLang]="activeTargetLanguage()"
                               [class.min-h-20]="question.kind === 'cards'"
                               [class.text-left]="question.kind !== 'cards'"
                               [class.text-center]="question.kind === 'cards'"
@@ -192,7 +192,7 @@
                         </div>
 
                       } @else {
-                        <textarea #answerInput aria-labelledby="placement-prompt" lang="es" maxlength="1200"
+                        <textarea #answerInput aria-labelledby="placement-prompt" [llTargetLang]="activeTargetLanguage()" maxlength="1200"
                           [rows]="question.kind === 'gap' ? 2 : 5" [value]="placement.responseText()"
                           (input)="placement.responseText.set(answerInput.value)"
                           class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3 text-base"></textarea>
@@ -384,6 +384,7 @@
               <ll-field fieldId="onboard-tz" [label]="'onboarding.timezoneLabel' | t"
                         [errorMessage]="timezoneValid() ? null : ('forms.zone' | t)">
                 <input
+                  llFieldControl
                   id="onboard-tz"
                   type="text"
                   [value]="timezone()"

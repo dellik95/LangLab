@@ -31,6 +31,7 @@
       [errorMessage]="emailError()"
     >
       <input
+        llFieldControl
         id="login-email"
         type="email"
         autocomplete="email"
@@ -48,6 +49,7 @@
     >
       <div class="relative">
         <input
+          llFieldControl
           id="login-password"
           [type]="showPassword() ? 'text' : 'password'"
           autocomplete="current-password"

@@ -44,7 +44,7 @@ export type CheckboxSize = 'sm' | 'md';
               (size() === 'sm' ? 'h-5 w-9 ' : 'h-6 w-11 ') +
               (checked()
                 ? tone() === 'danger'
-                  ? 'border-[var(--color-danger)] bg-[var(--color-danger)]'
+                  ? 'border-[var(--color-danger)] bg-[var(--color-danger-solid)]'
                   : 'border-[var(--color-primary)] bg-[var(--color-primary)]'
                 : 'border-[var(--color-border)] bg-[var(--color-surface-subtle)] group-hover:border-[var(--color-primary)]/60')
             "
@@ -69,7 +69,7 @@ export type CheckboxSize = 'sm' | 'md';
               (size() === 'sm' ? 'h-4 w-4 rounded-md ' : 'h-5 w-5 rounded-lg ') +
               (checked()
                 ? tone() === 'danger'
-                  ? 'border-[var(--color-danger)] bg-[var(--color-danger)] text-white shadow-xs'
+                  ? 'border-[var(--color-danger)] bg-[var(--color-danger-solid)] text-white shadow-xs'
                   : 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white shadow-xs'
                 : invalid()
                   ? 'border-[var(--color-danger)] bg-[var(--color-surface-card)] text-transparent'

@@ -11,6 +11,7 @@ export const emailRules = schema<string>(path => {
 export const passwordRules = schema<{ password: string; confirmPassword: string }>(path => {
   required(path.password, { message: 'auth.validationPasswordLength' });
   minLength(path.password, PASSWORD_MIN_LENGTH, { message: 'auth.validationPasswordLength' });
+  required(path.confirmPassword, { message: 'auth.validationConfirmPassword' });
   validate(path.confirmPassword, ({ value, valueOf }) => value() === valueOf(path.password)
     ? null : { kind: 'mismatch', message: 'auth.validationPasswordMismatch' });
 });

@@ -4,6 +4,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
+import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../core/practice/practice-api.service';
 import { ExerciseTypeValue, PracticeModeSummaryDto } from '../../core/practice/practice.models';
@@ -51,7 +52,7 @@ export class PracticeCenterPage {
   protected readonly startError = signal<string | null>(null);
 
   protected readonly activeLanguage = computed(
-    () => this.sessionStore.user()?.activeTargetLanguage ?? 'es',
+    () => this.sessionStore.user()?.activeTargetLanguage ?? DEFAULT_LOCALES.defaultTarget,
   );
 
   protected readonly overviewResource = rxResource({

@@ -190,6 +190,7 @@
     "consentAnd": "and",
     "validationEmail": "Enter a valid email address.",
     "validationPasswordLength": "Password must be at least 10 characters long.",
+    "validationConfirmPassword": "Enter your password again.",
     "validationPasswordMismatch": "Passwords do not match.",
     "validationConsent": "You must accept the Terms of Use and Privacy Policy.",
     "validationDisplayName": "Enter your name.",
@@ -366,7 +367,7 @@
     "flashcardsSubtitle": "Flip cards, listen to pronunciation, and mark phrases as learned.",
     "flashcardSwipeHint": "Swipe to browse. Tap the card to flip it.",
     "flashcardHint": "Click the card or press Space",
-    "flashcardFront": "Spanish",
+    "flashcardFront": "Original",
     "flashcardBack": "Translation",
     "flashcardTapFlip": "Tap to reveal translation",
     "flashcardFlipBtn": "Flip card",
@@ -604,6 +605,7 @@
     "kpi_billingRevenueEur": "Billing Revenue (EUR)"
   },
   "dashboard": {
+    "greeting": "Hello, {{name}}!",
     "streakLabel": "Current streak",
     "streakValue": "7 days",
     "xpLabel": "Total XP",
@@ -1808,6 +1810,7 @@
     "deleteTemplate": "Delete this template? Existing lesson blocks will remain unchanged.",
     "restoreWarning": "Restoring this revision replaces the current lesson draft. Continue?",
     "invalidMedia": "Choose a non-empty file of a supported type up to 10 MiB.",
+    "requiredField": "This field is required.",
     "courseRequired": "Enter the course title, slug, languages and level.",
     "altLimit": "Description too long. Maximum {{count}} characters.",
     "deleteMedia": "Delete “{{name}}” from the media library?",

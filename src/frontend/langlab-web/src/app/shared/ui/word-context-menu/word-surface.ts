@@ -25,8 +25,9 @@ export class WordSurface {
 
   protected onKey(event: KeyboardEvent): void {
     if (event.isComposing) return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
+    if (event.key === 'Escape' || (event.key === 'Tab' && !this.editing())) {
+      // Resume native Tab navigation from the trigger, not the floating menu at the end of the page.
+      if (event.key === 'Escape') event.preventDefault();
       event.stopPropagation();
       this.dismissed.emit();
       if (this.origin instanceof HTMLElement && this.origin.isConnected) this.origin.focus({ preventScroll: true });

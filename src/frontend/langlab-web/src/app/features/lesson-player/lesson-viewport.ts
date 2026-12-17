@@ -145,7 +145,7 @@ export class LessonViewport {
 
     const doScroll = () => {
       const el = this.document.getElementById(elementId);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el?.scrollIntoView({ behavior: this.scrollBehavior, block: 'start' });
     };
 
     if (wasMobileOpen) {
@@ -155,14 +155,18 @@ export class LessonViewport {
     }
   }
 
+  private get scrollBehavior(): ScrollBehavior {
+    return this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  }
+
   scrollToTop(): void {
     this.resumedFromAnchor.set(null);
     this.suppressObserverUntil = Date.now() + SCROLL_GRACE_MS;
     const main = this.document.getElementById('main-content');
     if (main && main.scrollHeight > main.clientHeight) {
-      main.scrollTo({ top: 0, behavior: 'smooth' });
+      main.scrollTo({ top: 0, behavior: this.scrollBehavior });
     } else {
-      this.document.defaultView?.scrollTo({ top: 0, behavior: 'smooth' });
+      this.document.defaultView?.scrollTo({ top: 0, behavior: this.scrollBehavior });
     }
   }
 

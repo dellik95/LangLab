@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, untracked } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { getGoalLabelKey, getGoalRecommendations } from '../../core/learning/goal-matching';
 import { learningDay } from '../../core/learning/learning-day';
@@ -36,7 +37,7 @@ export class StudentDashboardPage {
   protected readonly goalLabelKey = getGoalLabelKey;
 
   protected readonly displayName = computed(() => this.session.user()?.displayName ?? 'LangLab');
-  protected readonly activeLanguage = computed(() => this.session.user()?.activeTargetLanguage ?? 'es');
+  protected readonly activeLanguage = computed(() => this.session.user()?.activeTargetLanguage ?? DEFAULT_LOCALES.defaultTarget);
 
   constructor() {
     effect(() => {
