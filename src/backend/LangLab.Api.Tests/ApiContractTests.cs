@@ -100,14 +100,18 @@ public sealed class ApiContractTests
     public async Task Request_abort_is_distinct_from_an_internal_failure(bool disconnected, bool databaseFailure)
     {
         var logs = new InMemoryLoggerProvider();
-        await using var factory = new WebApplicationFactory<Program>()
-            .WithWebHostBuilder(builder => builder.ConfigureLogging(logging => logging.AddProvider(logs)));
-        var pipeline = new ApplicationBuilder(factory.Services);
+        var builder = WebApplication.CreateSlimBuilder();
+        builder.Logging.ClearProviders().AddProvider(logs);
+        builder.Services.AddProblemDetails();
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+        await using var app = builder.Build();
+
+        var pipeline = new ApplicationBuilder(app.Services);
         pipeline.UseMiddleware<RequestTraceLoggingMiddleware>();
         pipeline.UseExceptionHandler();
         pipeline.Run(_ => throw (databaseFailure ? new QueryException() : new OperationCanceledException()));
 
-        using var scope = factory.Services.CreateScope();
+        using var scope = app.Services.CreateScope();
         var context = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
         context.Request.Method = HttpMethods.Get;
         context.Request.Path = "/api/admin/ai/reports";
