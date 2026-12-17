@@ -1,0 +1,14 @@
+@if (teams().length > 0) {
+  <div class="flex flex-wrap items-center gap-2">
+    @for (team of teams(); track team.id) {
+      <ll-button
+        size="sm"
+        [variant]="selectedTeamId() === team.id ? 'primary' : 'secondary'"
+        (clicked)="selected.emit(team.id)"
+      >
+        <span>{{ team.name }}</span>
+        <span class="opacity-75">({{ team.activeMemberCount }}/{{ team.seatLimit }})</span>
+      </ll-button>
+    }
+  </div>
+}

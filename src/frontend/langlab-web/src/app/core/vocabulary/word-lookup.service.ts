@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { API_ROUTES } from '../constants/app.constants';
+import { API_ROUTES } from '../constants/api-routes';
 import { I18nStore } from '../i18n/i18n.store';
 import { VocabularyApiService } from './vocabulary-api.service';
 
@@ -51,7 +51,7 @@ export class WordLookupService {
         translation: dto.translation,
         example: contextSentence?.trim() || dto.contextExample || dto.lemma,
         topic: 'Lesson',
-        levelCode: dto.levelCode || 'A1',
+        levelCode: dto.levelCode,
         partOfSpeech: dto.partOfSpeech || 'word',
         sourceType: 'Lesson',
       }),

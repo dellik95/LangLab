@@ -53,6 +53,7 @@ public static class LegalDocumentVersions
 public static class OnboardingConstants
 {
     public static readonly int[] AllowedDailyMinutes = [5, 10, 15, 20, 30];
-    public static readonly string[] AllowedCefrLevels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+    public static IReadOnlyList<string> SuggestedGoals { get; } = ["travel", "work", "study", "relocation", "culture"];
+    public static IReadOnlyList<string> SuggestedInterests { get; } = ["food", "cinema", "tech", "travel", "daily-life", "business"];
     public const string DefaultTimezone = "UTC";
 }

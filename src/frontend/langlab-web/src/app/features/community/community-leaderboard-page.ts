@@ -1,4 +1,7 @@
-import { Component, computed, effect, inject, resource, signal } from '@angular/core';
+import { I18nStore } from '../../core/i18n/i18n.store';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { learningDay } from '../../core/learning/learning-day';
 import { firstValueFrom } from 'rxjs';
 import { extractApiError } from '../../core/api/api-error.model';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -17,7 +20,7 @@ import {
   UiPageHeader,
   UiSelect,
   UiSelectOption,
-  UiStatCard,
+  UiStatCard, UiStateBox,
 } from '../../shared/ui';
 
 @Component({
@@ -34,7 +37,7 @@ import {
     UiInput,
     UiPageHeader,
     UiSelect,
-    UiStatCard,
+    UiStatCard, UiStateBox,
   ],
   template: `
     <section class="space-y-6">
@@ -50,6 +53,11 @@ import {
       }
 
       <!-- Privacy Opt-In Card (Default OFF #53 [X04]) -->
+      @if (prefResource.isLoading()) {
+        <ll-state-box kind="loading" [title]="'common.loading' | t" />
+      } @else if (prefResource.error()) {
+        <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="prefResource.reload()" />
+      } @else {
       <ll-card>
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -89,9 +97,19 @@ import {
           </div>
         </div>
       </ll-card>
+      }
+      @if (teamsResource.isLoading()) {
+        <ll-state-box kind="loading" [title]="'common.loading' | t" />
+      } @else if (teamsResource.error()) {
+        <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="teamsResource.reload()" />
+      }
 
       <!-- Period & Scope Controls + League KPI -->
-      @if (board(); as b) {
+      @if (boardResource.isLoading()) {
+        <ll-state-box kind="loading" [title]="'common.loading' | t" />
+      } @else if (boardResource.error()) {
+        <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="boardResource.reload()" />
+      } @else if (board(); as b) {
         <div class="grid gap-4 sm:grid-cols-3">
           <ll-stat-card [value]="b.currentUserLeague" [label]="'m4.currentLeagueKpi' | t" tone="primary">
             <ll-icon statIcon name="flame" [size]="20" />
@@ -134,7 +152,7 @@ import {
                       <div class="font-bold text-[var(--color-text-primary)] truncate">
                         {{ row.publicAlias }}
                         @if (row.isCurrentUser) {
-                          <ll-badge tone="primary">You</ll-badge>
+                          <ll-badge tone="primary">{{ 'controls.you' | t }}</ll-badge>
                         }
                       </div>
                       <div class="text-[11px] text-[var(--color-text-secondary)]">{{ row.league }}</div>
@@ -155,79 +173,81 @@ import {
   `,
 })
 export class CommunityLeaderboardPage {
+  private readonly i18n = inject(I18nStore);
   private readonly leaderboardApi = inject(LeaderboardApiService);
   private readonly teamsApi = inject(TeamsApiService);
   private readonly session = inject(SessionStore);
 
   protected readonly lang = computed(() => this.session.user()?.activeTargetLanguage ?? 'es');
-  protected readonly optedIn = signal(false);
-  protected readonly publicAlias = signal('');
+  private readonly owner = computed(() => ({ language: this.lang(), session: this.session.sessionGeneration() }));
+  private readonly day = learningDay();
   protected readonly period = signal<'weekly' | 'monthly'>('weekly');
-  protected readonly scopeSelection = signal('global');
+  protected readonly scopeSelection = linkedSignal({ source: this.owner, computation: (): string => 'global' });
   protected readonly busy = signal(false);
-  protected readonly feedback = signal<string | null>(null);
+  protected readonly feedback = linkedSignal({ source: this.owner, computation: (): string | null => null });
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
 
-  private readonly prefResource = resource({
-    params: () => this.lang(),
-    loader: ({ params }) => firstValueFrom(this.leaderboardApi.getLeaderboardPreference(params)),
+  protected readonly prefResource = rxResource({
+    params: this.owner,
+    stream: ({ params }) => this.leaderboardApi.getLeaderboardPreference(params.language),
   });
-
-  private readonly teamsResource = resource({
-    loader: () => firstValueFrom(this.teamsApi.listMyTeams()),
+  private readonly preference = computed(() => this.prefResource.hasValue() ? this.prefResource.value() : null);
+  protected readonly optedIn = linkedSignal(() => this.preference()?.isOptedIn ?? false);
+  protected readonly publicAlias = linkedSignal(() => this.preference()?.publicAlias ?? '');
+  protected readonly teamsResource = rxResource({
+    params: this.owner, stream: () => this.teamsApi.listMyTeams(),
   });
 
   protected readonly scopeOptions = computed<readonly UiSelectOption[]>(() => [
     { value: 'global', label: 'Global (Opt-In)' },
-    ...(this.teamsResource.value() ?? []).map((t) => ({
+    ...(this.teamsResource.hasValue() ? this.teamsResource.value() : []).map((t) => ({
       value: `team:${t.id}`,
       label: `Team: ${t.name}`,
     })),
   ]);
 
-  private readonly boardResource = resource({
+  protected readonly boardResource = rxResource({
     params: () => ({
       period: this.period(),
       scopeRaw: this.scopeSelection(),
-      lang: this.lang(),
+      lang: this.lang(), day: this.day(), session: this.session.sessionGeneration(),
     }),
-    loader: ({ params }) => {
+    stream: ({ params }) => {
       const isTeam = params.scopeRaw.startsWith('team:');
       const scope: 'global' | 'team' = isTeam ? 'team' : 'global';
       const teamId = isTeam ? params.scopeRaw.slice(5) : null;
-      return firstValueFrom(this.leaderboardApi.getLeaderboard(params.period, scope, params.lang, teamId));
+      return this.leaderboardApi.getLeaderboard(params.period, scope, params.lang, teamId);
     },
   });
 
-  protected readonly board = computed(() => this.boardResource.value() ?? null);
-
-  constructor() {
-    effect(() => {
-      const pref = this.prefResource.value();
-      if (pref) {
-        this.optedIn.set(pref.isOptedIn);
-        this.publicAlias.set(pref.publicAlias);
-      }
-    });
-  }
+  protected readonly board = computed(() => {
+    if (!this.boardResource.hasValue()) return null;
+    const board = this.boardResource.value();
+    if (board.targetLanguage !== this.lang()) return null;
+    if (board.isCurrentUserOptedIn && this.preference()?.isOptedIn) return board;
+    return { ...board, currentUserRank: null, entries: board.entries.filter(row => !row.isCurrentUser) };
+  });
 
   protected async savePreference(): Promise<void> {
+    const owner = this.owner();
+    if (this.busy() || !this.preference()) return;
     this.busy.set(true);
     this.feedback.set(null);
     try {
       const updated = await firstValueFrom(
         this.leaderboardApi.updateLeaderboardPreference(this.lang(), this.optedIn(), this.publicAlias().trim()),
       );
-      this.optedIn.set(updated.isOptedIn);
-      this.publicAlias.set(updated.publicAlias);
+      if (owner !== this.owner()) return;
+      this.prefResource.set(updated);
       this.boardResource.reload();
       this.feedbackTone.set('success');
       this.feedback.set(
         updated.isOptedIn
-          ? `Участь у рейтингу увімкнено під псевдонімом «${updated.publicAlias}».`
-          : 'Вас приховано з публічних таблиць рейтингу.',
+          ? this.i18n.translate('notices.leaderOn', { alias: updated.publicAlias })
+          : this.i18n.translate('notices.leaderOff'),
       );
     } catch (err: unknown) {
+      if (owner !== this.owner()) return;
       this.feedbackTone.set('error');
       this.feedback.set(extractApiError(err, 'Failed to save preference.'));
     } finally {

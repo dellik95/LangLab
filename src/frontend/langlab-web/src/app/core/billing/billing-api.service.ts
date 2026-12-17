@@ -2,7 +2,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { injectApiUrl } from '../api/api-config';
-import { API_ROUTES, HTTP_HEADERS } from '../constants/app.constants';
+import { API_ROUTES } from '../constants/api-routes';
+import { HTTP_HEADERS } from '../constants/app.constants';
 
 export interface BillingStatusDto {
   readonly provider: string;
@@ -75,6 +76,7 @@ export interface SubscriptionDto {
   readonly gracePeriodEndUtc: string | null;
   readonly cancelAtPeriodEnd: boolean;
   readonly canceledAtUtc: string | null;
+  readonly planSyncPending?: boolean | null;
 }
 
 export interface InvoiceDto {
@@ -104,6 +106,7 @@ export interface AdminBillingOverviewDto {
 }
 
 export interface ReminderPreferenceDto {
+  readonly availableDays: readonly string[];
   readonly emailEnabled: boolean;
   readonly pushEnabled: boolean;
   readonly preferredLocalTime: string;
@@ -180,8 +183,9 @@ export class BillingApiService {
     return this.http.post<{ url: string; provider: string }>(this.url(API_ROUTES.billingPortal), {});
   }
 
-  getMySubscription(): Observable<SubscriptionDto | null> {
-    return this.http.get<SubscriptionDto | null>(this.url(API_ROUTES.meSubscription));
+  getMySubscription(checkoutSessionId?: string): Observable<SubscriptionDto | null> {
+    const params = checkoutSessionId ? new HttpParams().set('checkoutSessionId', checkoutSessionId) : undefined;
+    return this.http.get<SubscriptionDto | null>(this.url(API_ROUTES.meSubscription), { params });
   }
 
   getMyInvoices(): Observable<readonly InvoiceDto[]> {
@@ -211,7 +215,9 @@ export class BillingApiService {
   }
 
   updateReminderPreferences(
-    payload: Omit<ReminderPreferenceDto, 'activePushSubscriptions' | 'updatedAtUtc'>,
+    payload: Omit<ReminderPreferenceDto, 'activePushSubscriptions' | 'updatedAtUtc' | 'availableDays'> & {
+      readonly expectedUpdatedAtUtc: string;
+    },
   ): Observable<ReminderPreferenceDto> {
     return this.http.put<ReminderPreferenceDto>(this.url(API_ROUTES.meReminders), payload);
   }

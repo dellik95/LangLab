@@ -1,15 +1,18 @@
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
-import { BrandLogo, LocaleSwitcher, ThemeSwitcher, UiIcon, UiLink } from '../../shared/ui';
+import { BrandLogo, LocaleSwitcher, ThemeSwitcher } from '../../shared/ui/shell';
+import { UiIcon, UiLink } from '../../shared/ui';
 
 @Component({
   selector: 'll-public-shell',
-  imports: [BrandLogo, LocaleSwitcher, RouterOutlet, ThemeSwitcher, TranslatePipe, UiIcon, UiLink],
+  imports: [CdkTrapFocus, BrandLogo, LocaleSwitcher, RouterOutlet, ThemeSwitcher, TranslatePipe, UiIcon, UiLink],
   templateUrl: './public-shell.html',
   host: {
-    '(document:keydown.escape)': 'onEscape()',
+    '(window:resize)': 'onResize()',
+    '(document:keydown.escape)': 'closeMenu()',
   },
 })
 export class PublicShell {
@@ -17,15 +20,14 @@ export class PublicShell {
   protected readonly mobileMenuOpen = signal(false);
   private readonly menuToggleBtn = viewChild<ElementRef<HTMLButtonElement>>('menuToggleBtn');
 
-  protected toggleMenu(): void {
-    this.mobileMenuOpen.update((open) => !open);
+  protected onResize(): void {
+    if (this.mobileMenuOpen() && !this.menuToggleBtn()?.nativeElement.getClientRects().length) {
+      this.closeMenu();
+    }
   }
 
-  protected onEscape(): void {
-    if (this.mobileMenuOpen()) {
-      this.mobileMenuOpen.set(false);
-      this.menuToggleBtn()?.nativeElement.focus();
-    }
+  protected toggleMenu(): void {
+    this.mobileMenuOpen.update((open) => !open);
   }
 
   protected closeMenu(): void {

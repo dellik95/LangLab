@@ -1,0 +1,273 @@
+@if (editor.feedbackMessage(); as msg) {
+  <ll-alert [tone]="editor.feedbackTone()" [message]="msg" />
+}
+
+@if (editor.draft(); as draft) {
+  <div class="grid gap-5 lg:grid-cols-12">
+    <!-- Draft Editor -->
+    <div class="lg:col-span-7 space-y-4">
+      <ll-card>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2
+              class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+            >
+              <ll-icon name="sliders" [size]="18" class="text-[var(--color-primary)]" />
+              {{ 'admin.aiPromptEditorTitle' | t }}
+            </h2>
+            @if (draft.editingDraftId(); as draftId) {
+              <ll-badge tone="primary"
+                >{{ 'editor.draftId' | t }} · {{ draftId.slice(0, 8) }}</ll-badge
+              >
+            } @else {
+              <ll-badge tone="neutral">{{ 'admin.aiNewDraftMode' | t }}</ll-badge>
+            }
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-3">
+            <ll-field [label]="'admin.aiAgent' | t" fieldId="pg-agent">
+              <ll-select
+                inputId="pg-agent"
+                [options]="selection.agentSelectOptions()"
+                [value]="selection.selectedAgentKey()"
+                (valueChange)="selection.selectAgent($event)"
+              />
+            </ll-field>
+
+            <ll-field [label]="'admin.aiModel' | t" fieldId="pg-model">
+              <ll-select
+                inputId="pg-model"
+                [options]="editor.modelSelectOptions()"
+                [(value)]="draft.draftModel"
+              />
+            </ll-field>
+
+            <ll-field [label]="'admin.aiPromptVersion' | t" fieldId="pg-prompt-version">
+              <ll-input inputId="pg-prompt-version" [(value)]="draft.draftPromptVersion" />
+            </ll-field>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-3">
+            <ll-field
+              [label]="'admin.aiTemperature' | t"
+              fieldId="pg-temp"
+              [errorMessage]="
+                selection.agentDetail() && editor.temperature() === null
+                  ? ('common.numberRange'
+                    | t
+                      : {
+                          min: selection.agentDetail()!.minTemperature,
+                          max: selection.agentDetail()!.maxTemperature,
+                        })
+                  : null
+              "
+            >
+              <ll-input
+                inputId="pg-temp"
+                type="number"
+                step="any"
+                [min]="selection.agentDetail()?.minTemperature"
+                [max]="selection.agentDetail()?.maxTemperature"
+                [(value)]="draft.draftTemperature"
+              />
+            </ll-field>
+            <ll-field
+              [label]="'admin.aiMaxTokens' | t"
+              fieldId="pg-max-tokens"
+              [errorMessage]="
+                selection.agentDetail() && editor.outputTokens() === null
+                  ? ('common.integerRange'
+                    | t
+                      : {
+                          min: selection.agentDetail()!.minOutputTokens,
+                          max: selection.agentDetail()!.maxOutputTokens,
+                        })
+                  : null
+              "
+            >
+              <ll-input
+                inputId="pg-max-tokens"
+                type="number"
+                [min]="selection.agentDetail()?.minOutputTokens"
+                [max]="selection.agentDetail()?.maxOutputTokens"
+                [(value)]="draft.draftMaxTokens"
+              />
+            </ll-field>
+            <ll-field [label]="'admin.aiNotes' | t" fieldId="pg-notes">
+              <ll-input
+                inputId="pg-notes"
+                [(value)]="draft.draftNotes"
+                [placeholder]="'admin.aiNotesPlaceholder' | t"
+              />
+            </ll-field>
+          </div>
+
+          <ll-field
+            [label]="'admin.aiSystemPromptTemplate' | t"
+            fieldId="pg-template"
+            [hint]="'admin.aiPlaceholdersHint' | t"
+          >
+            <ll-textarea
+              inputId="pg-template"
+              [rows]="10"
+              [monospace]="true"
+              [(value)]="draft.draftTemplate"
+            />
+          </ll-field>
+
+          <ll-field [label]="'admin.aiLanguageOverridesJson' | t" fieldId="pg-overrides">
+            <ll-textarea
+              inputId="pg-overrides"
+              [rows]="3"
+              [monospace]="true"
+              [(value)]="draft.draftLanguageOverrides"
+            />
+          </ll-field>
+
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)]"
+          >
+            <div class="flex flex-wrap items-center gap-2">
+              <ll-button
+                variant="primary"
+                [loading]="editor.busy()"
+                [disabled]="!editor.generationSettings()"
+                (clicked)="editor.saveDraftVersion()"
+              >
+                <ll-icon name="check" [size]="15" />
+                {{ (draft.editingDraftId() ? 'admin.aiUpdateDraft' : 'admin.aiSaveNewDraft') | t }}
+              </ll-button>
+              @if (editor.editingDraftVersion(); as dv) {
+                <ll-button
+                  variant="secondary"
+                  [loading]="editor.evaluatingVersionId() === dv.id"
+                  [disabled]="editor.busy()"
+                  (clicked)="editor.runGoldenEval(dv)"
+                >
+                  <ll-icon name="check-circle" [size]="15" />
+                  {{ 'admin.aiRunGoldenEval' | t }}
+                </ll-button>
+                <ll-button
+                  variant="primary"
+                  [disabled]="editor.busy() || dv.evalStatus !== 'Passed'"
+                  (clicked)="editor.publishVersion(dv)"
+                >
+                  <ll-icon name="rocket" [size]="15" />
+                  {{ 'admin.publish' | t }}
+                </ll-button>
+              }
+            </div>
+            @if (editor.editingDraftVersion(); as dv) {
+              <ll-badge [tone]="editor.evalTone(dv.evalStatus)">
+                {{ 'editor.assessment' | t }} · {{ dv.evalStatus }}
+              </ll-badge>
+            }
+          </div>
+        </div>
+      </ll-card>
+    </div>
+
+    <!-- Interactive Playground Runner -->
+    <div class="lg:col-span-5 space-y-4">
+      <ll-card>
+        <div class="space-y-4">
+          <h2
+            class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+          >
+            <ll-icon name="terminal" [size]="18" class="text-[var(--color-primary)]" />
+            {{ 'admin.aiPlaygroundTitle' | t }}
+          </h2>
+
+          <div class="grid gap-3 sm:grid-cols-3 items-end">
+            <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="pg-lang">
+              <ll-select
+                inputId="pg-lang"
+                [options]="languageOptions()"
+                [(value)]="editor.pgTargetLanguage"
+              />
+            </ll-field>
+            <ll-field [label]="'admin.courseInstructionLocale' | t" fieldId="pg-locale">
+              <ll-select
+                inputId="pg-locale"
+                [options]="localeOptions()"
+                [(value)]="pgInstructionLocale"
+              />
+            </ll-field>
+            <ll-field [label]="'admin.courseLevel' | t" fieldId="pg-level">
+              <ll-select inputId="pg-level" [options]="levelOptions()" [(value)]="pgLevelCode" />
+            </ll-field>
+          </div>
+
+          <ll-field [label]="'admin.aiSampleInput' | t" fieldId="pg-sample">
+            <ll-textarea
+              inputId="pg-sample"
+              [rows]="3"
+              [(value)]="pgSampleInput"
+              [placeholder]="'admin.aiSampleInputPlaceholder' | t"
+            />
+          </ll-field>
+
+          <ll-button
+            variant="primary"
+            [loading]="runningPlayground()"
+            [disabled]="!editor.generationSettings()"
+            (clicked)="executePlayground()"
+          >
+            <ll-icon name="play" [size]="15" />
+            {{ 'admin.aiRunPlayground' | t }}
+          </ll-button>
+
+          @if (playgroundResult(); as res) {
+            <div class="space-y-3 pt-3 border-t border-[var(--color-border)]">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <ll-badge tone="primary">{{ res.model }}</ll-badge>
+                <ll-badge tone="neutral">{{ res.inputTokens + res.outputTokens }} tok</ll-badge>
+                <ll-badge tone="neutral">{{ res.durationMs }} ms</ll-badge>
+                <ll-badge tone="neutral"
+                  >€{{ res.costEur | number: '1.4-6' : formatLocale() }} / ${{
+                    res.costUsd | number: '1.4-6' : formatLocale()
+                  }}</ll-badge
+                >
+                <ll-badge
+                  [tone]="
+                    res.inputModerationAllowed && res.outputModerationAllowed ? 'success' : 'danger'
+                  "
+                >
+                  {{
+                    res.inputModerationAllowed && res.outputModerationAllowed
+                      ? 'Safety OK'
+                      : 'Moderated'
+                  }}
+                </ll-badge>
+              </div>
+
+              <div class="text-xs font-mono text-[var(--color-text-muted)]">
+                traceId: {{ res.traceId }} · override: {{ res.languageOverrideKey }}
+              </div>
+
+              <div class="space-y-1">
+                <div class="text-xs font-bold uppercase text-[var(--color-text-secondary)]">
+                  {{ 'admin.aiPlaygroundOutput' | t }}
+                </div>
+                <pre
+                  class="max-h-60 overflow-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 text-xs font-mono whitespace-pre-wrap"
+                  >{{ res.rawOutput }}</pre>
+              </div>
+
+              <details class="rounded-xl border border-[var(--color-border)] p-2.5 text-xs">
+                <summary class="cursor-pointer font-semibold text-[var(--color-text-secondary)]">
+                  {{ 'admin.aiRenderedSystemPrompt' | t }}
+                </summary>
+                <pre
+                  class="mt-2 max-h-48 overflow-auto whitespace-pre-wrap font-mono text-[11px] text-[var(--color-text-secondary)]"
+                  >{{ res.renderedSystemPrompt }}</pre>
+              </details>
+            </div>
+          }
+        </div>
+      </ll-card>
+    </div>
+  </div>
+} @else if (!selection.agentDetailResource.isLoading() && !selection.agentsResource.isLoading()) {
+  <p>{{ 'common.noResults' | t }}</p>
+}

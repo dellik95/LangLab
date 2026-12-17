@@ -1,6 +1,10 @@
+import { PendingRows } from '../pending-rows';
+import { acceptsSetting, type SettingDraft } from './setting-draft';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, resource, signal } from '@angular/core';
-import { extractApiError } from '../../../core/api/api-error.model';
+import { Component, computed, inject, signal } from '@angular/core';
+import { extractApiError, normalizeHttpError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { DependencyStatus, SystemOperationsApiService, FeatureFlagDto, SystemJobRunDto, SystemSettingDto } from '../../../core/admin/system-operations-api.service';
@@ -52,7 +56,7 @@ import {
         <ll-alert [tone]="feedbackTone()" [message]="fb" />
       }
 
-      <ll-tabs [items]="tabs" [(activeId)]="activeTab" />
+      <ll-tabs [ariaLabel]="'nav.adminSystemOps' | t" [items]="tabs()" [(activeId)]="activeTab">
 
       <!-- TAB 1: DEPENDENCY HEALTH -->
       @if (activeTab() === 'health') {
@@ -107,7 +111,7 @@ import {
                       <div class="text-[var(--color-danger)]">{{ job.errorMessage }}</div>
                     }
                   </div>
-                  <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="retryJob(job)">
+                  <ll-button size="sm" variant="secondary" [disabled]="pending.has(job.id)" (clicked)="retryJob(job)">
                     <ll-icon name="rotate-ccw" [size]="13" />
                     {{ 'm4.retryJobBtn' | t }}
                   </ll-button>
@@ -141,8 +145,8 @@ import {
                       variant="switch"
                       size="sm"
                       [checked]="flag.enabled"
-                      [disabled]="busy()"
-                      [label]="flag.enabled ? 'Enabled' : 'Disabled'"
+                      [disabled]="pending.has(flag.key)"
+                      [label]="(flag.enabled ? 'translations.enabled' : 'translations.disabled') | t"
                       (checkedChange)="toggleFlag(flag, $event)"
                     />
                   </div>
@@ -164,7 +168,7 @@ import {
                       <span class="font-mono font-bold text-[var(--color-text-primary)]">{{ setting.key }}</span>
                       <div class="flex items-center gap-1.5">
                         @if (setting.isSecret) {
-                          <ll-badge tone="warning">SECRET</ll-badge>
+                          <ll-badge tone="warning">{{ 'controls.secret' | t }}</ll-badge>
                         }
                         <ll-badge tone="neutral">v{{ setting.version }}</ll-badge>
                       </div>
@@ -173,11 +177,15 @@ import {
                       <div class="flex-1">
                         <ll-input
                           size="sm"
-                          [value]="settingDraftValue(setting)"
-                          (valueChange)="setDraftValue(setting.key, $event)"
+                          [value]="settingDraftValue(setting)" [type]="setting.isSecret ? 'password' : 'text'"
+                          [disabled]="pending.has(setting.key)"
+                          (valueChange)="setDraftValue(setting, $event)"
                         />
                       </div>
-                      <ll-button size="sm" variant="primary" [disabled]="busy()" (clicked)="saveSetting(setting)">
+                      @if (hasDraft(setting.key)) {
+                        <ll-button size="sm" variant="ghost" [disabled]="pending.has(setting.key)" (clicked)="discard(setting.key)">{{ 'common.cancel' | t }}</ll-button>
+                      }
+                      <ll-button size="sm" variant="primary" [disabled]="pending.has(setting.key) || !hasDraft(setting.key)" (clicked)="saveSetting(setting)">
                         {{ 'common.save' | t }}
                       </ll-button>
                     </div>
@@ -207,7 +215,7 @@ import {
             </ll-stat-card>
           </div>
           <p class="text-xs text-[var(--color-text-muted)]">
-            Media files: {{ s.mediaFilesCount }} · Courses: {{ s.coursesCount }} · Lessons: {{ s.lessonsCount }} · Checked: {{ s.checkedAtUtc | date: 'medium' }}
+            Media files: {{ s.mediaFilesCount }} · Courses: {{ s.coursesCount }} · Lessons: {{ s.lessonsCount }} · Checked: {{ s.checkedAtUtc | date: 'medium' : undefined : formatLocale() }}
           </p>
         }
       }
@@ -238,18 +246,18 @@ import {
                       <ll-badge tone="primary">{{ entry.action }}</ll-badge>
                       <span class="font-mono text-[11px] text-[var(--color-text-secondary)]">trace: {{ entry.traceId }}</span>
                     </div>
-                    <span class="text-[11px] text-[var(--color-text-muted)]">{{ entry.createdAtUtc | date: 'short' }}</span>
+                    <span class="text-[11px] text-[var(--color-text-muted)]">{{ entry.createdAtUtc | date: 'short' : undefined : formatLocale() }}</span>
                   </div>
                   @if (entry.oldValueJson || entry.newValueJson) {
                     <div class="grid gap-2 sm:grid-cols-2 font-mono text-[11px]">
                       @if (entry.oldValueJson) {
                         <div class="rounded-lg bg-[var(--color-surface-card)] border border-[var(--color-border)] p-2 break-all">
-                          <span class="font-bold text-[var(--color-text-muted)]">OLD: </span>{{ entry.oldValueJson }}
+                          <span class="font-bold text-[var(--color-text-muted)]">{{ 'controls.old' | t }} </span>{{ entry.oldValueJson }}
                         </div>
                       }
                       @if (entry.newValueJson) {
                         <div class="rounded-lg bg-[var(--color-surface-card)] border border-[var(--color-border)] p-2 break-all">
-                          <span class="font-bold text-[var(--color-primary)]">NEW: </span>{{ entry.newValueJson }}
+                          <span class="font-bold text-[var(--color-primary)]">{{ 'controls.new' | t }} </span>{{ entry.newValueJson }}
                         </div>
                       }
                     </div>
@@ -262,10 +270,13 @@ import {
           </div>
         </ll-card>
       }
+      </ll-tabs>
     </section>
   `,
 })
 export class AdminSystemOpsPage {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly systemOperationsApi = inject(SystemOperationsApiService);
 
   protected readonly healthTones: Readonly<Record<DependencyStatus, BadgeTone>> = {
@@ -278,35 +289,50 @@ export class AdminSystemOpsPage {
   };
   protected readonly activeTab = signal('health');
   protected readonly auditTraceFilter = signal('');
-  protected readonly busy = signal(false);
+  protected readonly pending = new PendingRows();
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
-  private readonly drafts = signal<Record<string, string>>({});
+  private readonly drafts = signal(new Map<string, SettingDraft>());
 
-  protected readonly tabs: readonly UiTabItem[] = [
-    { id: 'health', label: 'Залежності', iconName: 'activity' },
-    { id: 'jobs', label: 'Фонові завдання', iconName: 'cpu' },
-    { id: 'config', label: 'Фіче-флаги і налаштування', iconName: 'sliders' },
-    { id: 'audit', label: 'Аудит і TraceId', iconName: 'shield' },
-    { id: 'storage', label: 'Сховище', iconName: 'folder' },
-  ];
+  protected readonly tabs = computed<readonly UiTabItem[]>(() => [
+    { id: 'health', label: this.i18n.translate('controls.deps'), iconName: 'activity' },
+    { id: 'jobs', label: this.i18n.translate('controls.jobs'), iconName: 'cpu' },
+    { id: 'config', label: this.i18n.translate('controls.flags'), iconName: 'sliders' },
+    { id: 'audit', label: this.i18n.translate('controls.traces'), iconName: 'shield' },
+    { id: 'storage', label: this.i18n.translate('controls.storage'), iconName: 'folder' },
+  ]);
 
-  private readonly healthResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.getSystemHealth()) });
-  private readonly storageResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.getSystemStorage()) });
-  private readonly jobsResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.listSystemJobs(30)) });
-  private readonly flagsResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.listFeatureFlags()) });
-  private readonly settingsResource = resource({ loader: () => firstValueFrom(this.systemOperationsApi.listSystemSettings()) });
-  private readonly auditResource = resource({
-    params: () => this.auditTraceFilter(),
-    loader: ({ params }) => firstValueFrom(this.systemOperationsApi.listSystemAudit(params, 50)),
+  private readonly healthResource = rxResource({
+    params: () => this.activeTab() === 'health' ? true : undefined,
+    stream: () => this.systemOperationsApi.getSystemHealth(),
+  });
+  private readonly storageResource = rxResource({
+    params: () => this.activeTab() === 'storage' ? true : undefined,
+    stream: () => this.systemOperationsApi.getSystemStorage(),
+  });
+  private readonly jobsResource = rxResource({
+    params: () => this.activeTab() === 'jobs' ? true : undefined,
+    stream: () => this.systemOperationsApi.listSystemJobs(30),
+  });
+  private readonly flagsResource = rxResource({
+    params: () => this.activeTab() === 'config' ? true : undefined,
+    stream: () => this.systemOperationsApi.listFeatureFlags(),
+  });
+  private readonly settingsResource = rxResource({
+    params: () => this.activeTab() === 'config' ? true : undefined,
+    stream: () => this.systemOperationsApi.listSystemSettings(),
+  });
+  private readonly auditResource = rxResource({
+    params: () => this.activeTab() === 'audit' ? this.auditTraceFilter() : undefined,
+    stream: ({ params }) => this.systemOperationsApi.listSystemAudit(params, 50),
   });
 
-  protected readonly health = computed(() => this.healthResource.value() ?? null);
-  protected readonly storage = computed(() => this.storageResource.value() ?? null);
-  protected readonly jobs = computed(() => this.jobsResource.value() ?? []);
-  protected readonly flags = computed(() => this.flagsResource.value() ?? []);
-  protected readonly settings = computed(() => this.settingsResource.value() ?? []);
-  protected readonly auditEntries = computed(() => this.auditResource.value() ?? []);
+  protected readonly health = computed(() => this.healthResource.hasValue() ? this.healthResource.value() : null);
+  protected readonly storage = computed(() => this.storageResource.hasValue() ? this.storageResource.value() : null);
+  protected readonly jobs = computed(() => this.jobsResource.hasValue() ? this.jobsResource.value() : []);
+  protected readonly flags = computed(() => this.flagsResource.hasValue() ? this.flagsResource.value() : []);
+  protected readonly settings = computed(() => this.settingsResource.hasValue() ? this.settingsResource.value() : []);
+  protected readonly auditEntries = computed(() => this.auditResource.hasValue() ? this.auditResource.value() : []);
 
   protected reloadAll(): void {
     this.healthResource.reload();
@@ -318,48 +344,70 @@ export class AdminSystemOpsPage {
   }
 
   protected settingDraftValue(s: SystemSettingDto): string {
-    return this.drafts()[s.key] ?? s.displayValue;
+    return this.drafts().get(s.key)?.value ?? (s.isSecret ? '' : s.displayValue);
   }
 
-  protected setDraftValue(key: string, val: string): void {
-    this.drafts.update((d) => ({ ...d, [key]: val }));
+  protected setDraftValue(setting: SystemSettingDto, value: string) {
+    this.drafts.update(rows => new Map(rows).set(setting.key, {
+      value, version: rows.get(setting.key)?.version ?? setting.version,
+    }));
+  }
+
+  protected hasDraft(key: string) { return this.drafts().has(key); }
+
+  protected discard(key: string) {
+    this.drafts.update(rows => {
+      const next = new Map(rows);
+      next.delete(key);
+      return next;
+    });
   }
 
   protected async toggleFlag(flag: FeatureFlagDto, enabled: boolean): Promise<void> {
-    this.busy.set(true);
+    if (!this.pending.start(flag.key)) return;
     this.feedback.set(null);
     try {
       const updated = await firstValueFrom(this.systemOperationsApi.updateFeatureFlag(flag.key, enabled, flag.version));
       this.flagsResource.reload();
-      this.storageResource.reload();
       this.feedbackTone.set('success');
-      this.feedback.set(`Фіче-флаг ${updated.key} оновлено (v${updated.version}, запис аудиту створено).`);
+      this.feedback.set(this.i18n.translate('notices.flag', { key: updated.key, version: updated.version }));
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(flag.key);
     }
   }
 
   protected async saveSetting(setting: SystemSettingDto): Promise<void> {
-    this.busy.set(true);
+    const draft = this.drafts().get(setting.key);
+    if (!draft) return;
+    if (draft.version !== setting.version || !acceptsSetting(setting, draft.value)) {
+      this.feedbackTone.set('error');
+      this.feedback.set(this.i18n.translate(draft.version !== setting.version ? 'editor.settingConflict' : 'editor.settingInvalid'));
+      return;
+    }
+    if (!this.pending.start(setting.key)) return;
     this.feedback.set(null);
     try {
-      const val = this.settingDraftValue(setting);
-      const updated = await firstValueFrom(this.systemOperationsApi.updateSystemSetting(setting.key, val, setting.version));
+      const updated = await firstValueFrom(this.systemOperationsApi.updateSystemSetting(setting.key, draft.value, draft.version));
+      this.discard(setting.key);
       this.settingsResource.reload();
-      this.storageResource.reload();
       this.feedbackTone.set('success');
-      this.feedback.set(`Налаштування ${updated.key} збережено (v${updated.version}, аудит зафіксовано).`);
+      this.feedback.set(this.i18n.translate('notices.setting', { key: updated.key, version: updated.version }));
     } catch (err: unknown) {
-      this.showError(err);
+      if (normalizeHttpError(err).status === 409) {
+        this.settingsResource.reload();
+        this.feedbackTone.set('error');
+        this.feedback.set(this.i18n.translate('editor.settingConflict'));
+      } else this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(setting.key);
     }
   }
 
   protected async retryJob(job: SystemJobRunDto): Promise<void> {
-    this.busy.set(true);
+    if (this.pending.has(job.id) || !confirm(this.i18n.translate('editor.retryJob', { key: job.businessKey }))) return;
+    if (!this.pending.start(job.id)) return;
     this.feedback.set(null);
     try {
       const res = await firstValueFrom(this.systemOperationsApi.retrySystemJob(job.id));
@@ -367,13 +415,13 @@ export class AdminSystemOpsPage {
       this.feedbackTone.set('success');
       this.feedback.set(
         res.wasIdempotentNoOp
-          ? `Завдання ${res.businessKey} уже виконано успішно (ідемпотентний no-op).`
-          : `Завдання ${res.businessKey} повторно виконано (спроба #${res.attempt}).`,
+          ? this.i18n.translate('notices.jobDone', { key: res.businessKey })
+          : this.i18n.translate('notices.retried', { key: res.businessKey, count: res.attempt }),
       );
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(job.id);
     }
   }
 
@@ -385,6 +433,6 @@ export class AdminSystemOpsPage {
 
   private showError(err: unknown): void {
     this.feedbackTone.set('error');
-    this.feedback.set(extractApiError(err, 'Operation failed.'));
+    this.feedback.set(extractApiError(err, this.i18n.translate('common.errorGeneric')));
   }
 }

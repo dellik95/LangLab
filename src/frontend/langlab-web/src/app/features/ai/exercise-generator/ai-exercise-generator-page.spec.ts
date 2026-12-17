@@ -1,7 +1,11 @@
+import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { learningOptionsFixture } from '../../../core/languages/learning-options.fixture';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { ExerciseGeneratorApi } from '../../../core/ai/exercise-api.service';
 import { AiQuotaSummaryDto, ExerciseSetDetailDto } from '../../../core/ai/ai.models';
 import { AiExerciseGeneratorPage } from './ai-exercise-generator-page';
 
@@ -67,8 +71,8 @@ describe('AiExerciseGeneratorPage (#41 [A04])', () => {
     TestBed.configureTestingModule({
       imports: [AiExerciseGeneratorPage],
       providers: [
-        provideRouter([]),
-        { provide: AiApiService, useValue: aiStub },
+        provideRouter([]), provideHttpClient(), provideHttpClientTesting(),
+        { provide: ExerciseGeneratorApi, useValue: aiStub }, { provide: AiUsageApi, useValue: aiStub },
       ],
     });
 
@@ -81,6 +85,8 @@ describe('AiExerciseGeneratorPage (#41 [A04])', () => {
 
     const fixture = TestBed.createComponent(AiExerciseGeneratorPage);
     fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne('/api/languages/options').flush(learningOptionsFixture);
+    await fixture.whenStable();
     await fixture.whenStable();
     fixture.detectChanges();
 

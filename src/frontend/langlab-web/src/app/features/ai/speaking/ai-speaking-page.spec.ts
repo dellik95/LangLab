@@ -1,7 +1,9 @@
+import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
+import { SessionStore } from '../../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { SpeakingApi } from '../../../core/ai/speaking-api.service';
 import { SpeakingPromptDto, SpeechAttemptDto } from '../../../core/ai/ai.models';
 import { AiSpeakingPage } from './ai-speaking-page';
 
@@ -56,9 +58,15 @@ describe('AiSpeakingPage (#90 [AI3])', () => {
 
     TestBed.configureTestingModule({
       imports: [AiSpeakingPage],
-      providers: [provideRouter([]), { provide: AiApiService, useValue: aiStub }],
+      providers: [provideRouter([]), { provide: SpeakingApi, useValue: aiStub }, { provide: AiUsageApi, useValue: aiStub }],
     });
 
+    TestBed.inject(SessionStore).setSession({
+      accessToken: 'token', expiresAtUtc: '', user: {
+        id: 'student', email: 'learner@example.com', displayName: 'Student', roles: ['Student'],
+        uiLocale: 'uk', activeTargetLanguage: 'es', onboardingCompleted: true,
+      },
+    });
     const fixture = TestBed.createComponent(AiSpeakingPage);
     fixture.detectChanges();
     await new Promise((r) => setTimeout(r, 0));

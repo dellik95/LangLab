@@ -1,7 +1,11 @@
+import { PendingRows } from '../pending-rows';
+import { I18nStore } from '../../../core/i18n/i18n.store';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { firstValueFrom, forkJoin } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
@@ -18,9 +22,8 @@ import {
   UiStateBox,
 } from '../../../shared/ui';
 import {
-  AdminRolesOverviewDto,
   AdminUsersApiService,
-  AdminUserSummaryDto,
+  GrantScopedRoleRequest,
 } from '../users/admin-users-api.service';
 
 @Component({
@@ -46,6 +49,10 @@ import {
         <ll-icon headerIcon name="shield" [size]="22" />
       </ll-page-header>
 
+      @if (rolesResource.error()) {
+        <ll-state-box kind="error" [title]="'common.errorGeneric' | t"
+                      [actionLabel]="'common.retry' | t" (action)="rolesResource.reload()" />
+      }
       @if (error(); as err) {
         <ll-alert tone="error" [message]="err" [traceId]="traceId()" />
       }
@@ -61,18 +68,19 @@ import {
           </h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
+              <caption class="sr-only">{{ 'admin.roleMatrixTitle' | t }}</caption>
               <thead class="border-b border-[var(--color-border)] text-xs uppercase text-[var(--color-text-secondary)]">
                 <tr>
-                  <th scope="col" class="py-2.5 pr-4">Role</th>
-                  <th scope="col" class="py-2.5 pr-4">CMS Edit</th>
-                  <th scope="col" class="py-2.5 pr-4">CMS Review</th>
-                  <th scope="col" class="py-2.5 pr-4">Publish</th>
-                  <th scope="col" class="py-2.5 pr-4">Support &amp; Audit</th>
-                  <th scope="col" class="py-2.5">Global Admin</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.role' | t }}</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.cmsEdit' | t }}</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.cmsReview' | t }}</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.publish' | t }}</th>
+                  <th scope="col" class="py-2.5 pr-4">{{ 'controls.audit' | t }}</th>
+                  <th scope="col" class="py-2.5">{{ 'controls.global' | t }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[var(--color-border)]">
-                @for (row of matrix; track row.code) {
+                @for (row of matrix(); track row.code) {
                   <tr>
                     <td class="py-2.5 pr-4 font-extrabold text-[var(--color-text-primary)]">
                       <ll-badge [tone]="row.code === 'Administrator' ? 'primary' : 'neutral'">{{ row.code }}</ll-badge>
@@ -103,25 +111,24 @@ import {
             </ll-field>
 
             <ll-field [label]="'admin.roleColumn' | t" fieldId="role-code">
-              <ll-select inputId="role-code" [options]="roleSelectOptions" [(value)]="selectedRoleCode" />
+              <ll-select inputId="role-code" [options]="roleSelectOptions()" [(value)]="selectedRoleCode" />
             </ll-field>
 
             <ll-field [label]="'admin.scopeTypeLabel' | t" fieldId="role-scope">
-              <ll-select inputId="role-scope" [options]="scopeTypeOptions" [value]="selectedScopeType()" (valueChange)="onScopeTypeChange($event)" />
+              <ll-select inputId="role-scope" [options]="scopeTypeOptions()" [value]="selectedScopeType()" (valueChange)="onScopeTypeChange($event)" />
             </ll-field>
 
             <ll-field [label]="'admin.scopeIdLabel' | t" fieldId="role-scope-id">
-              <ll-input
-                inputId="role-scope-id"
-                [disabled]="selectedScopeType() === 'Global'"
-                [(value)]="scopeIdInput"
-                placeholder="es / course-id"
-              />
+              @if (selectedScopeType() === 'Language') {
+                <ll-select inputId="role-scope-id" [options]="registry.languageOptions()" [(value)]="scopeLanguage" />
+              } @else {
+                <ll-input inputId="role-scope-id" [disabled]="selectedScopeType() === 'Global'" [(value)]="scopeIdInput" />
+              }
             </ll-field>
           </div>
 
           <div class="flex justify-end">
-            <ll-button type="submit" [loading]="saving()" [disabled]="!selectedUserId()">
+            <ll-button type="submit" [loading]="saving()" [disabled]="!canGrant()">
               {{ 'admin.grantRoleBtn' | t }}
             </ll-button>
           </div>
@@ -139,7 +146,7 @@ import {
               <ll-select
                 size="sm"
                 icon="filter"
-                [options]="roleFilterOptions"
+                [options]="roleFilterOptions()"
                 [(value)]="filterRole"
                 [ariaLabel]="'admin.roleColumn' | t"
               />
@@ -153,12 +160,13 @@ import {
           } @else {
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs sm:text-sm">
+                <caption class="sr-only">{{ 'admin.activeRoleAssignmentsTitle' | t }}</caption>
                 <thead class="border-b border-[var(--color-border)] text-xs uppercase text-[var(--color-text-secondary)]">
                   <tr>
-                    <th scope="col" class="py-2.5 pr-4">User</th>
-                    <th scope="col" class="py-2.5 pr-4">Role</th>
-                    <th scope="col" class="py-2.5 pr-4">Scope</th>
-                    <th scope="col" class="py-2.5 pr-4">Granted</th>
+                    <th scope="col" class="py-2.5 pr-4">{{ 'controls.user' | t }}</th>
+                    <th scope="col" class="py-2.5 pr-4">{{ 'controls.role' | t }}</th>
+                    <th scope="col" class="py-2.5 pr-4">{{ 'controls.scope' | t }}</th>
+                    <th scope="col" class="py-2.5 pr-4">{{ 'controls.granted' | t }}</th>
                     <th scope="col" class="py-2.5 text-right">{{ 'common.actions' | t }}</th>
                   </tr>
                 </thead>
@@ -177,12 +185,12 @@ import {
                       <td class="py-2.5 pr-4 font-mono text-xs">
                         {{ a.scopeType }}{{ a.scopeId ? ':' + a.scopeId : '' }}
                       </td>
-                      <td class="py-2.5 pr-4 text-xs">{{ a.grantedAtUtc | date : 'short' }}</td>
+                      <td class="py-2.5 pr-4 text-xs">{{ a.grantedAtUtc | date : 'short' : undefined : formatLocale() }}</td>
                       <td class="py-2.5 text-right">
                         <ll-button
                           variant="danger"
                           size="sm"
-                          (clicked)="onRevoke(a.userId, a.assignmentId)"
+                          [loading]="pending.has(a.assignmentId)" (clicked)="onRevoke(a.userId, a.assignmentId)"
                         >
                           {{ 'security.revokeBtn' | t }}
                         </ll-button>
@@ -198,27 +206,39 @@ import {
     </section>
   `,
 })
-export class AdminRolesPage implements OnInit {
+export class AdminRolesPage {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly api = inject(AdminUsersApiService);
-
-  protected readonly matrix = [
-    { code: 'Administrator', edit: true, review: true, publish: true, support: true, admin: true },
-    { code: 'Publisher', edit: true, review: true, publish: true, support: false, admin: false },
-    { code: 'Reviewer', edit: false, review: true, publish: false, support: false, admin: false },
-    { code: 'Editor', edit: true, review: false, publish: false, support: false, admin: false },
-    { code: 'Support', edit: false, review: false, publish: false, support: true, admin: false },
-    { code: 'Student', edit: false, review: false, publish: false, support: false, admin: false },
-  ] as const;
-
-  protected readonly loading = signal(true);
+  protected readonly rolesResource = rxResource({
+    stream: () => forkJoin({
+      overview: this.api.getRolesOverview(),
+      users: this.api.queryUsers({ search: null, status: null, page: 1, pageSize: 50 }),
+    }),
+  });
+  protected readonly loading = this.rolesResource.isLoading;
+  protected readonly pending = new PendingRows();
   protected readonly saving = signal(false);
-  protected readonly overview = signal<AdminRolesOverviewDto | null>(null);
-  protected readonly users = signal<readonly AdminUserSummaryDto[]>([]);
+  protected readonly overview = computed(() => this.rolesResource.hasValue() ? this.rolesResource.value().overview : null);
+  protected readonly users = computed(() => this.rolesResource.hasValue() ? this.rolesResource.value().users.items : []);
+  protected readonly matrix = computed(() => this.overview()?.roles ?? []);
   protected readonly filterRole = signal('');
   protected readonly selectedUserId = signal('');
-  protected readonly selectedRoleCode = signal('Editor');
-  protected readonly selectedScopeType = signal<'Global' | 'Language' | 'Course'>('Language');
-  protected readonly scopeIdInput = signal('es');
+  protected readonly selectedRoleCode = signal('');
+  protected readonly selectedScopeType = linkedSignal<GrantScopedRoleRequest['scopeType']>(() => {
+    const types = this.overview()?.scopeTypes;
+    return types?.find(scope => scope === 'Language') ?? types?.[0] ?? 'Language';
+  });
+  protected readonly registry = inject(LanguageRegistryStore);
+  protected readonly scopeLanguage = this.registry.languageSelection();
+  protected readonly scopeIdInput = signal('');
+  protected readonly scopeId = computed(() => {
+    switch (this.selectedScopeType()) {
+      case 'Global': return null;
+      case 'Language': return this.scopeLanguage();
+      case 'Course': return this.scopeIdInput().trim();
+    }
+  });
   protected readonly error = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
@@ -233,59 +253,35 @@ export class AdminRolesPage implements OnInit {
     this.users().map((u) => ({ value: u.id, label: u.displayName, description: u.email })),
   );
 
-  protected readonly roleSelectOptions: readonly UiSelectOption[] = [
-    { value: 'Editor', label: 'Editor' },
-    { value: 'Reviewer', label: 'Reviewer' },
-    { value: 'Publisher', label: 'Publisher' },
-    { value: 'Support', label: 'Support' },
-    { value: 'Administrator', label: 'Administrator' },
-  ];
+  protected readonly roleSelectOptions = computed(() =>
+    this.matrix().filter(role => role.isStaff).map(role => ({ value: role.code, label: role.name })));
+  protected readonly roleFilterOptions = computed(() => [
+    { value: '', label: this.i18n.translate('editor.allRoles') },
+    ...this.roleSelectOptions(),
+  ]);
+  protected readonly scopeTypeOptions = computed(() =>
+    (this.overview()?.scopeTypes ?? []).map(value => ({ value, label: value })));
+  protected readonly canGrant = computed(() => !this.saving() && !this.loading() &&
+    this.users().some(user => user.id === this.selectedUserId()) &&
+    this.roleSelectOptions().some(role => role.value === this.selectedRoleCode()) &&
+    !!this.overview()?.scopeTypes.includes(this.selectedScopeType()) &&
+    (this.selectedScopeType() === 'Global' ||
+     (this.selectedScopeType() === 'Course' && !!this.scopeId()) ||
+     (this.selectedScopeType() === 'Language' && this.registry.languageOptions().some(l => l.value === this.scopeId()))));
 
-  protected readonly roleFilterOptions: readonly UiSelectOption[] = [
-    { value: '', label: 'All roles' },
-    ...this.roleSelectOptions,
-  ];
-
-  protected readonly scopeTypeOptions: readonly UiSelectOption[] = [
-    { value: 'Global', label: 'Global' },
-    { value: 'Language', label: 'Language' },
-    { value: 'Course', label: 'Course' },
-  ];
-
-  protected onScopeTypeChange(val: string): void {
-    this.selectedScopeType.set(val as 'Global' | 'Language' | 'Course');
-  }
-
-  async ngOnInit(): Promise<void> {
-    await this.reload();
-  }
-
-  protected async reload(): Promise<void> {
-    this.loading.set(true);
-    try {
-      const [rolesOv, usersPage] = await Promise.all([
-        firstValueFrom(this.api.getRolesOverview()),
-        firstValueFrom(this.api.queryUsers({ search: null, status: null, page: 1, pageSize: 50 })),
-      ]);
-      this.overview.set(rolesOv);
-      this.users.set(usersPage.items);
-      if (!this.selectedUserId() && usersPage.items.length > 0) {
-        this.selectedUserId.set(usersPage.items[0].id);
-      }
-    } catch (err: unknown) {
-      if (isApiError(err)) {
-        this.error.set(err.detail);
-        this.traceId.set(err.traceId);
-      }
-    } finally {
-      this.loading.set(false);
+  protected onScopeTypeChange(value: string): void {
+    const scope = this.overview()?.scopeTypes.find(item => item === value);
+    if (scope && this.selectedScopeType() !== scope) {
+      this.scopeIdInput.set('');
+      this.selectedScopeType.set(scope);
     }
   }
 
   protected async onGrant(event: Event): Promise<void> {
     event.preventDefault();
-    if (!this.selectedUserId() || this.saving()) return;
+    if (!this.canGrant()) return;
     this.saving.set(true);
+    this.traceId.set(null);
     this.error.set(null);
     this.notice.set(null);
     try {
@@ -293,33 +289,38 @@ export class AdminRolesPage implements OnInit {
         this.api.grantScopedRole(this.selectedUserId(), {
           roleCode: this.selectedRoleCode(),
           scopeType: this.selectedScopeType(),
-          scopeId: this.selectedScopeType() === 'Global' ? null : this.scopeIdInput().trim(),
+          scopeId: this.scopeId(),
         }),
       );
       this.notice.set('admin.scopedRoleGrantedNotice');
-      await this.reload();
+      this.rolesResource.reload();
     } catch (err: unknown) {
       if (isApiError(err)) {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
-      }
+      } else this.error.set(this.i18n.translate('common.errorGeneric'));
     } finally {
       this.saving.set(false);
     }
   }
 
   protected async onRevoke(userId: string, assignmentId: string): Promise<void> {
+    if (this.pending.has(assignmentId) || !confirm(this.i18n.translate('editor.revokeRole'))) return;
+    this.pending.start(assignmentId);
+    this.traceId.set(null);
     this.error.set(null);
     this.notice.set(null);
     try {
       await firstValueFrom(this.api.revokeScopedRole(userId, assignmentId));
       this.notice.set('admin.scopedRoleRevokedNotice');
-      await this.reload();
+      this.rolesResource.reload();
     } catch (err: unknown) {
       if (isApiError(err)) {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
-      }
+      } else this.error.set(this.i18n.translate('common.errorGeneric'));
+    } finally {
+      this.pending.finish(assignmentId);
     }
   }
 }

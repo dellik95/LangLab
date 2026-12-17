@@ -1,11 +1,17 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { WordContextMenuService } from '../word-context-menu/word-context-menu.service';
 
 const WORDS = /([\p{L}\p{M}]+(?:['’\-][\p{L}\p{M}]+)*)/gu;
 
 @Component({
   selector: 'll-interactive-text',
-  host: { class: 'inline select-text' },
+  host: {
+    class: 'inline select-text',
+    '[attr.lang]': 'targetLanguage()',
+    '[attr.dir]': 'direction()',
+  },
   template: `
     @for (token of tokens(); track $index) {
       @if (token.isWord) {
@@ -25,7 +31,9 @@ const WORDS = /([\p{L}\p{M}]+(?:['’\-][\p{L}\p{M}]+)*)/gu;
 export class UiInteractiveText {
   private readonly menu = inject(WordContextMenuService);
   readonly text = input.required<string>();
-  readonly targetLanguage = input('es');
+  private readonly registry = inject(LanguageRegistryStore);
+  readonly targetLanguage = input<string>(DEFAULT_LOCALES.defaultTarget);
+  protected readonly direction = computed(() => this.registry.findByCode(this.targetLanguage()).writingDirection);
   readonly lessonId = input<string | null>(null);
 
   protected readonly tokens = computed(() => this.text().split(WORDS).map((raw, index) => ({

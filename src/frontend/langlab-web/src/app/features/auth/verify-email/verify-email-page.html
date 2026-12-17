@@ -41,7 +41,8 @@
               />
             </ll-field>
 
-            @if (resendSent()) {
+            @if (resendFailed()) { <ll-alert tone="error" [message]="'common.errorGeneric' | t" [traceId]="traceId()" /> }
+      @if (resendSent()) {
               <ll-alert tone="success" [message]="'auth.resendSuccess' | t" />
             }
 

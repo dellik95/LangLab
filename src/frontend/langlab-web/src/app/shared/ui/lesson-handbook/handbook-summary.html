@@ -1,0 +1,41 @@
+<!-- 10. Lesson Completion Celebration Banner -->
+<section class="rounded-3xl border border-[var(--color-primary)]/25 bg-gradient-to-r from-[var(--color-pastel-lavender)] via-[var(--color-surface-card)] to-[var(--color-pastel-warm)] p-6 sm:p-8 shadow-xs">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div class="flex items-center gap-5">
+      <ll-progress-ring
+        [percent]="progressPercent()"
+        [size]="92"
+        [strokeWidth]="8"
+        [ariaLabel]="'lesson.progressLabel' | t"
+      />
+      <div class="space-y-1.5">
+        <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
+          {{ (isCompleted() ? 'lesson.completedBannerTitle' : 'lesson.finishBannerTitle') | t }}
+        </h2>
+        <p class="text-sm text-[var(--color-text-secondary)]">
+          {{ 'lesson.completedStats' | t: { done: completedActivities(), total: totalActivities(), xp: handbook().xpReward } }}
+        </p>
+        @if (handbook().quiz.length > 0 && quizScore().answered > 0) {
+          <p class="text-xs font-bold text-[var(--color-primary)]">
+            {{ 'lesson.quizAccuracy' | t: { correct: quizScore().correct, total: quizScore().total } }}
+          </p>
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      @if (!isCompleted()) {
+        <ll-button variant="primary" size="lg" (clicked)="markLessonCompleted()">
+          ✓ {{ 'lesson.completeLessonCta' | t }} (+{{ handbook().xpReward }} XP)
+        </ll-button>
+      } @else {
+        <ll-badge tone="success" [dot]="true">{{ 'lesson.completedBadge' | t }}</ll-badge>
+        @if (context().mode === 'student' && nextLessonId(); as nextId) {
+          <ll-link [to]="['/app/lessons', nextId]" variant="primary" size="lg">
+            {{ 'lesson.nextLesson' | t }} →
+          </ll-link>
+        }
+      }
+    </div>
+  </div>
+</section>

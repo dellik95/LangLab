@@ -288,6 +288,22 @@ public sealed class PaymentWebhookReconciliationTests
     }
 
     [Fact]
+    public async Task CheckoutConfirmation_RequiresCurrentUserAndExactEffectiveSession()
+    {
+        await SeedAsync();
+        await using var db = new BillingDbContext(options);
+        var query = new GetMySubscriptionQueryHandler(new EfBillingRepository(db));
+
+        var current = await query.HandleAsync(userId);
+        Assert.NotNull(current);
+        Assert.Equal(current, await query.HandleAsync(userId, checkoutSessionId: "cs_B"));
+        Assert.Null(await query.HandleAsync(userId, checkoutSessionId: "cs_A"));
+        Assert.Null(await query.HandleAsync(userId, checkoutSessionId: "cs_b"));
+        Assert.Null(await query.HandleAsync(userId, checkoutSessionId: ""));
+        Assert.Null(await query.HandleAsync(Guid.NewGuid(), checkoutSessionId: "cs_B"));
+    }
+
+    [Fact]
     public async Task SyncFailure_RedeliveryOnlyRetriesPlanDelivery()
     {
         await SeedAsync(pendingOnly: true);
@@ -302,7 +318,7 @@ public sealed class PaymentWebhookReconciliationTests
             Assert.Equal(1, message.RetryCount);
             Assert.Null(message.ProcessedAtUtc);
             var query = new GetMySubscriptionQueryHandler(new EfBillingRepository(afterCommit));
-            Assert.True((await query.HandleAsync(userId))!.PlanSyncPending);
+            Assert.True((await query.HandleAsync(userId, checkoutSessionId: "cs_A"))!.PlanSyncPending);
         }
         sync.ShouldFail = false;
         Assert.Equal("PendingPlanSync", (await SendAsync("evt_checkout", "checkout.session.completed", Checkout)).Status);

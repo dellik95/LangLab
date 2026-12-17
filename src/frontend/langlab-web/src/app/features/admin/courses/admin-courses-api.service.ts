@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../../../core/api/api-config';
-import { API_ROUTES } from '../../../core/constants/app.constants';
+import { API_ROUTES } from '../../../core/constants/api-routes';
 
 export type PublicationStatusValue = 'Draft' | 'Published' | 'Archived';
 

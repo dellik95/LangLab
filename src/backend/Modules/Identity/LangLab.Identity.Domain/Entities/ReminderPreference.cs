@@ -57,12 +57,12 @@ public sealed class ReminderPreference : Entity<Guid>
         SrsDueEnabled = srsDueEnabled;
         if (!string.IsNullOrWhiteSpace(quietHoursStart)) QuietHoursStart = quietHoursStart.Trim();
         if (!string.IsNullOrWhiteSpace(quietHoursEnd)) QuietHoursEnd = quietHoursEnd.Trim();
-        UpdatedAtUtc = nowUtc;
+        UpdatedAtUtc = nowUtc > UpdatedAtUtc ? nowUtc : UpdatedAtUtc.AddTicks(1);
     }
 
     public void UnsubscribeAllEmail(DateTimeOffset nowUtc)
     {
         EmailEnabled = false;
-        UpdatedAtUtc = nowUtc;
+        UpdatedAtUtc = nowUtc > UpdatedAtUtc ? nowUtc : UpdatedAtUtc.AddTicks(1);
     }
 }

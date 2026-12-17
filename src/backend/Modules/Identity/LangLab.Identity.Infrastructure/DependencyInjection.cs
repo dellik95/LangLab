@@ -113,10 +113,10 @@ public static class DependencyInjection
             .AddPolicy(AuthorizationPolicies.StudentOrAdmin, policy => policy.RequireRole(IdentityRoles.Student, IdentityRoles.Administrator))
             .AddPolicy(AuthorizationPolicies.AdminOnly, policy => policy.RequireRole(IdentityRoles.Administrator))
             .AddPolicy(AuthorizationPolicies.AdminConsoleAccess, policy => policy.RequireRole(IdentityRoles.AllStaffRoles))
-            .AddPolicy(AuthorizationPolicies.ContentEdit, policy => policy.RequireRole(IdentityRoles.Administrator, IdentityRoles.Editor, IdentityRoles.Publisher))
-            .AddPolicy(AuthorizationPolicies.ContentReview, policy => policy.RequireRole(IdentityRoles.Administrator, IdentityRoles.Reviewer, IdentityRoles.Publisher))
-            .AddPolicy(AuthorizationPolicies.ContentPublish, policy => policy.RequireRole(IdentityRoles.Administrator, IdentityRoles.Publisher))
-            .AddPolicy(AuthorizationPolicies.SupportRead, policy => policy.RequireRole(IdentityRoles.Administrator, IdentityRoles.Support));
+            .AddPolicy(AuthorizationPolicies.ContentEdit, policy => policy.RequireRole(IdentityRoles.ContentEditors))
+            .AddPolicy(AuthorizationPolicies.ContentReview, policy => policy.RequireRole(IdentityRoles.ContentReviewers))
+            .AddPolicy(AuthorizationPolicies.ContentPublish, policy => policy.RequireRole(IdentityRoles.ContentPublishers))
+            .AddPolicy(AuthorizationPolicies.SupportRead, policy => policy.RequireRole(IdentityRoles.SupportReaders));
 
         services.AddSingleton<IPasswordHasherService, AspNetPasswordHasherService>();
         services.AddSingleton<ICryptoTokenService, CryptoTokenService>();

@@ -1,0 +1,58 @@
+@if (errorMessage(); as message) {
+  <ll-alert tone="error" [message]="message" [traceId]="traceId()" />
+}
+<ll-card>
+  <form class="space-y-4" (submit)="saveModule($event)" novalidate>
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-lg font-semibold">
+        {{ (editingModule() ? 'common.edit' : 'admin.addModule') | t }}
+      </h2>
+      <ll-button variant="ghost" size="sm" [disabled]="saving()" (clicked)="cancelled.emit()">
+        <ll-icon name="x" [size]="15" />
+        {{ 'common.close' | t }}
+      </ll-button>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <ll-field [label]="'admin.moduleTitle' | t" fieldId="module-title" [required]="true">
+        <ll-input
+          inputId="module-title"
+          [value]="moduleModel().title"
+          (valueChange)="updateModuleField('title', $event)"
+        />
+      </ll-field>
+
+      @if (editingModule() !== null) {
+        <ll-field [label]="'common.status' | t" fieldId="module-status">
+          <ll-select
+            inputId="module-status"
+            [options]="pubStatusOptions()"
+            [value]="moduleModel().status"
+            (valueChange)="
+              ($event === 'Draft' || $event === 'Published' || $event === 'Archived') &&
+                updateModuleField('status', $event)
+            "
+          />
+        </ll-field>
+      }
+    </div>
+
+    <ll-field [label]="'admin.courseSummary' | t" fieldId="module-summary">
+      <ll-textarea
+        inputId="module-summary"
+        [rows]="2"
+        [value]="moduleModel().summary"
+        (valueChange)="updateModuleField('summary', $event)"
+      />
+    </ll-field>
+
+    <div class="flex justify-end gap-2">
+      <ll-button variant="secondary" [disabled]="saving()" (clicked)="cancelled.emit()">
+        {{ 'common.cancel' | t }}
+      </ll-button>
+      <ll-button type="submit" variant="primary" [loading]="saving()">
+        {{ 'common.save' | t }}
+      </ll-button>
+    </div>
+  </form>
+</ll-card>

@@ -1,7 +1,8 @@
 <div class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row ll-cabinet-canvas text-[var(--color-text-primary)]">
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-xl focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
+    (click)="$event.preventDefault(); mainContent.focus()"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-xl focus:bg-[var(--color-primary-solid)] focus:px-4 focus:py-2 focus:text-white"
   >
     {{ 'common.skipToContent' | t }}
   </a>
@@ -16,10 +17,11 @@
       <ll-locale-switcher class="hidden min-[400px]:block" />
       <button
         type="button"
+        #drawerToggle
         [attr.aria-expanded]="drawerOpen()"
         aria-controls="app-sidebar-nav"
         [attr.aria-label]="'nav.menu' | t"
-        (click)="toggleDrawer()"
+        (click)="drawerOpen.set(true)"
         class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-text-primary)] shadow-xs hover:border-[var(--color-primary)]/45 hover:bg-[var(--color-primary-soft)]/60 active:scale-95 transition-all cursor-pointer"
       >
         <ll-icon [name]="drawerOpen() ? 'x' : 'menu'" [size]="19" />
@@ -39,6 +41,7 @@
   <!-- Unified Sidebar (Slide-Over Drawer on < lg, Pinned Elevated Rail on lg+) -->
   <aside
     id="app-sidebar-nav"
+    [cdkTrapFocus]="drawerOpen()"
     class="fixed inset-y-0 left-0 z-50 w-[284px] max-w-[86vw] h-full overflow-y-auto shrink-0 border-r border-[var(--color-border)] p-4 flex flex-col justify-between gap-4 transition-transform duration-200 ease-out shadow-2xl lg:shadow-none lg:static lg:z-auto lg:w-[264px] lg:h-screen lg:translate-x-0 lg:visible lg:pointer-events-auto"
     [class.bg-[var(--color-admin-sidebar)]]="sidebarTone() === 'admin'"
     [class.bg-[var(--color-surface-card)]]="sidebarTone() !== 'admin'"
@@ -54,6 +57,7 @@
         <ll-brand-logo [link]="brandLink()" [subtitle]="brandSubtitle()" (navigated)="closeDrawer()" />
         <button
           type="button"
+          #drawerClose
           (click)="closeDrawer()"
           [attr.aria-label]="'common.close' | t"
           class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-primary)] cursor-pointer"
@@ -136,7 +140,7 @@
       </div>
     </header>
 
-    <main id="main-content" class="min-w-0 flex-1 lg:overflow-y-auto">
+    <main #mainContent id="main-content" tabindex="-1" class="min-w-0 flex-1 lg:overflow-y-auto">
       <div
         class="p-4 sm:p-6 lg:p-8 w-full min-w-0"
         [class.max-w-6xl]="sidebarTone() !== 'admin'"
@@ -144,6 +148,7 @@
         [class.pb-24]="hasMobileBottomNav()"
         [class.lg:pb-10]="hasMobileBottomNav()"
       >
+        <ng-content select="[pageNotice]" />
         <router-outlet />
       </div>
     </main>

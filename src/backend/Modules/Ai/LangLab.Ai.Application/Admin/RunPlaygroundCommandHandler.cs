@@ -3,6 +3,7 @@ using System.Text.Json;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Prompts;
 using LangLab.Ai.Application.Safety;
+using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using static LangLab.Ai.Application.Admin.AdminAiPlaygroundRules;
@@ -49,8 +50,8 @@ public sealed class RunPlaygroundCommandHandler(
             : version?.SystemPromptTemplate ?? string.Empty;
         var overridesJson = request.LanguageOverridesJson ?? version?.LanguageOverridesJson ?? "{}";
         var model = !string.IsNullOrWhiteSpace(request.Model) ? request.Model.Trim() : version?.Model ?? "gpt-4.1-nano";
-        var temperature = request.Temperature ?? version?.Temperature ?? 0.2f;
-        var maxOutputTokens = request.MaxOutputTokens ?? version?.MaxOutputTokens ?? 700;
+        var temperature = request.Temperature ?? version?.Temperature ?? AgentGenerationLimits.DefaultTemperature;
+        var maxOutputTokens = request.MaxOutputTokens ?? version?.MaxOutputTokens ?? AgentGenerationLimits.DefaultOutputTokens;
 
         var targetLanguage = string.IsNullOrWhiteSpace(request.TargetLanguage) ? "es" : request.TargetLanguage.Trim().ToLowerInvariant();
         var targetVariant = string.IsNullOrWhiteSpace(request.TargetVariant)
@@ -108,8 +109,8 @@ public sealed class RunPlaygroundCommandHandler(
                 CorrelationId: traceId,
                 InstructionLocale: instructionLocale,
                 EnabledTools: [],
-                Temperature: Math.Clamp(temperature, 0f, 1.5f),
-                MaxOutputTokens: Math.Clamp(maxOutputTokens, 64, 4096),
+                Temperature: Math.Clamp(temperature, AgentGenerationLimits.MinTemperature, AgentGenerationLimits.MaxTemperature),
+                MaxOutputTokens: Math.Clamp(maxOutputTokens, AgentGenerationLimits.MinOutputTokens, AgentGenerationLimits.MaxOutputTokens),
                 RequireJsonObject: true),
             cancellationToken);
 

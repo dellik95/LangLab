@@ -1,13 +1,15 @@
+import { validZone, zoneOptions } from '../../core/profile/timezone';
+import { form, FormField, submit, validate } from '@angular/forms/signals';
+import { rebaseDraft, toProfileDraft, toProfileRequest } from './profile-draft';
+import { LanguageRegistryStore } from '../../core/languages/language-registry.store';
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { SessionProfile } from '../../core/session/session-profile';
 import { ApiErrorKind, isApiError } from '../../core/api/api-error.model';
-import { I18nStore, UiLocale } from '../../core/i18n/i18n.store';
+import { I18nStore, isUiLocale } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import {
-  ProfileApiService,
-  UiThemeValue,
   UserProfileDto,
 } from '../../core/profile/profile-api.service';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
@@ -30,51 +32,19 @@ import {
   UiStateBox,
   UiTabItem,
   UiTabs,
-  UserAvatar,
 } from '../../shared/ui';
+import { UserAvatar } from '../../shared/ui/shell';
 import { ProfileBillingTab } from './components/profile-billing-tab';
 import { ProfileNotificationsTab } from './components/profile-notifications-tab';
 import { ProfilePrivacyTab } from './components/profile-privacy-tab';
 import { ProfileSecurityTab } from './components/profile-security-tab';
-
-interface ProfileFormModel {
-  readonly displayName: string;
-  readonly uiLocale: UiLocale;
-  readonly theme: UiThemeValue;
-  readonly timezone: string;
-  readonly levelCode: string;
-  readonly dailyMinutes: number;
-}
-
-const COMMON_TIMEZONES: readonly UiSelectOption[] = [
-  { value: 'Europe/Kyiv', label: '(UTC+02:00) Europe/Kyiv' },
-  { value: 'Europe/Madrid', label: '(UTC+01:00) Europe/Madrid' },
-  { value: 'Europe/Warsaw', label: '(UTC+01:00) Europe/Warsaw' },
-  { value: 'Europe/Berlin', label: '(UTC+01:00) Europe/Berlin' },
-  { value: 'Europe/Paris', label: '(UTC+01:00) Europe/Paris' },
-  { value: 'Europe/Rome', label: '(UTC+01:00) Europe/Rome' },
-  { value: 'Europe/Prague', label: '(UTC+01:00) Europe/Prague' },
-  { value: 'Europe/Vienna', label: '(UTC+01:00) Europe/Vienna' },
-  { value: 'Europe/London', label: '(UTC+00:00) Europe/London' },
-  { value: 'Europe/Lisbon', label: '(UTC+00:00) Europe/Lisbon' },
-  { value: 'UTC', label: '(UTC+00:00) UTC' },
-  { value: 'Europe/Athens', label: '(UTC+02:00) Europe/Athens' },
-  { value: 'Europe/Bucharest', label: '(UTC+02:00) Europe/Bucharest' },
-  { value: 'America/New_York', label: '(UTC-05:00) America/New_York' },
-  { value: 'America/Toronto', label: '(UTC-05:00) America/Toronto' },
-  { value: 'America/Chicago', label: '(UTC-06:00) America/Chicago' },
-  { value: 'America/Mexico_City', label: '(UTC-06:00) America/Mexico_City' },
-  { value: 'America/Los_Angeles', label: '(UTC-08:00) America/Los_Angeles' },
-  { value: 'America/Bogota', label: '(UTC-05:00) America/Bogota' },
-  { value: 'America/Argentina/Buenos_Aires', label: '(UTC-03:00) America/Buenos_Aires' },
-  { value: 'Asia/Tokyo', label: '(UTC+09:00) Asia/Tokyo' },
-];
 
 const VALID_TABS = new Set(['account', 'learning', 'billing', 'notifications', 'security', 'privacy']);
 
 @Component({
   selector: 'll-profile-page',
   imports: [
+    FormField,
     NgOptimizedImage,
     ProfileBillingTab,
     ProfileNotificationsTab,
@@ -100,27 +70,25 @@ const VALID_TABS = new Set(['account', 'learning', 'billing', 'notifications', '
   templateUrl: './profile-page.html',
 })
 export class ProfilePage implements OnInit {
+  private readonly languageStore = inject(LanguageRegistryStore);
   private readonly route = inject(ActivatedRoute);
-  private readonly profileApi = inject(ProfileApiService);
+  private readonly profile = inject(SessionProfile);
   protected readonly sessionStore = inject(SessionStore);
   protected readonly progressStore = inject(StudentProgressStore);
   private readonly i18n = inject(I18nStore);
   private readonly themeService = inject(ThemeService);
 
-  protected readonly cefrOptions: readonly UiSelectOption[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(
-    (lvl) => ({ value: lvl, label: lvl }),
-  );
-  protected readonly localeOptions: readonly UiSelectOption[] = [
-    { value: 'uk', label: 'Українська (UK)' },
-    { value: 'en', label: 'English (EN)' },
-  ];
+  protected readonly cefrOptions = this.languageStore.levelOptions;
+  protected readonly localeOptions = computed(() => this.languageStore.instructionLocales()
+    .filter(isUiLocale)
+    .map(value => ({ value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value })));
   protected readonly themeOptions = computed<readonly UiSelectOption[]>(() => [
     { value: 'System', label: this.i18n.translate('profile.themeSystem') },
     { value: 'Light', label: this.i18n.translate('profile.themeLight') },
     { value: 'Dark', label: this.i18n.translate('profile.themeDark') },
   ]);
   protected readonly dailyMinutesOptions = computed<readonly UiSelectOption[]>(() =>
-    [5, 10, 15, 20, 30].map((mins) => ({
+    this.languageStore.dailyMinutes().map((mins) => ({
       value: String(mins),
       label: `${mins} ${this.i18n.translate('onboarding.minutesSuffix')}`,
     })),
@@ -136,14 +104,8 @@ export class ProfilePage implements OnInit {
     { id: 'privacy', iconName: 'lock', label: this.i18n.translate('privacy.tabPrivacy') },
   ]);
 
-  protected readonly timezoneOptions = computed<readonly UiSelectOption[]>(() => {
-    const currentTz = this.model().timezone?.trim();
-    if (!currentTz || COMMON_TIMEZONES.some((t) => t.value === currentTz)) {
-      return COMMON_TIMEZONES;
-    }
-    return [{ value: currentTz, label: currentTz }, ...COMMON_TIMEZONES];
-  });
-
+  protected readonly timezoneOptions = computed(() => zoneOptions(this.model().timezone));
+  protected readonly conflict = signal(false);
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
   protected readonly savedNotice = signal(false);
@@ -152,21 +114,30 @@ export class ProfilePage implements OnInit {
   protected readonly email = signal('');
   protected readonly version = signal(1);
 
-  private readonly snapshot = signal<ProfileFormModel>({
-    displayName: '',
-    uiLocale: 'uk',
-    theme: 'System',
-    timezone: 'UTC',
-    levelCode: 'A1',
-    dailyMinutes: 15,
+  private readonly snapshot = signal(toProfileDraft());
+  protected readonly model = signal(toProfileDraft());
+  protected readonly fields = form(this.model, path => {
+    validate(path.displayName, ({ value }) => value().trim() ? null : { kind: 'required' });
+    validate(path.timezone, ({ value }) => validZone(value()) ? null : { kind: 'timezone' });
+    validate(path.uiLocale, ({ value }) => isUiLocale(value()) ? null : { kind: 'locale' });
+    validate(path.levelCode, ({ value }) => !value() || value() === this.snapshot().levelCode || this.languageStore.levels().includes(value())
+      ? null : { kind: 'level' });
+    validate(path.dailyMinutes, ({ value }) => value() === this.snapshot().dailyMinutes || this.languageStore.dailyMinutes().includes(Number(value()))
+      ? null : { kind: 'minutes' });
   });
+  protected readonly isDirty = computed(() => JSON.stringify(this.model()) !== JSON.stringify(this.snapshot()));
+  protected readonly isFormInvalid = computed(() => !this.fields().valid() || this.conflict());
 
-  protected readonly model = signal<ProfileFormModel>({ ...this.snapshot() });
-
-  protected readonly isDirty = computed(
-    () => JSON.stringify(this.model()) !== JSON.stringify(this.snapshot()),
-  );
-  protected readonly isFormInvalid = computed(() => !this.model().displayName.trim());
+  constructor() {
+    effect(() => {
+      const saved = this.profile.savedLocale();
+      if (!saved || this.loading() || this.version() + 1 !== saved.version) return;
+      const previous = this.snapshot().uiLocale;
+      this.version.set(saved.version);
+      this.snapshot.update(model => ({ ...model, uiLocale: saved.locale }));
+      this.model.update(model => model.uiLocale === previous ? { ...model, uiLocale: saved.locale } : model);
+    });
+  }
 
   async ngOnInit(): Promise<void> {
     const requestedTab = this.route.snapshot.queryParamMap.get('tab');
@@ -176,8 +147,8 @@ export class ProfilePage implements OnInit {
 
     void this.progressStore.loadRewards(this.sessionStore.user()?.activeTargetLanguage);
     try {
-      const profile = await firstValueFrom(this.profileApi.getProfile());
-      this.applyServerProfile(profile);
+      const profile = await this.profile.read();
+      if (profile) this.applyServerProfile(profile);
     } catch (error: unknown) {
       if (isApiError(error)) {
         this.errorMessage.set(error.detail);
@@ -188,37 +159,26 @@ export class ProfilePage implements OnInit {
     }
   }
 
-  protected updateDisplayName(val: string): void {
-    this.model.update((m) => ({ ...m, displayName: val }));
-  }
-
-  protected updateUiLocale(val: string): void {
-    const locale: UiLocale = val === 'en' ? 'en' : 'uk';
-    this.model.update((m) => ({ ...m, uiLocale: locale }));
-  }
-
-  protected updateTheme(val: string): void {
-    const theme: UiThemeValue = val === 'Light' || val === 'Dark' ? val : 'System';
-    this.model.update((m) => ({ ...m, theme }));
-  }
-
-  protected updateTimezone(val: string): void {
-    this.model.update((m) => ({ ...m, timezone: val }));
-  }
-
-  protected updateLevelCode(val: string): void {
-    this.model.update((m) => ({ ...m, levelCode: val }));
-  }
-
-  protected updateDailyMinutes(val: string): void {
-    const minutes = Number.parseInt(val, 10);
-    if (Number.isFinite(minutes)) {
-      this.model.update((m) => ({ ...m, dailyMinutes: minutes }));
+  protected async reloadProfile(): Promise<void> {
+    if (this.saving()) return;
+    this.saving.set(true);
+    try {
+      const current = await this.profile.read();
+      if (!current) return;
+      const draft = rebaseDraft(this.snapshot(), this.model(), toProfileDraft(current));
+      this.applyServerProfile(current);
+      this.model.set(draft);
+      this.errorMessage.set(null);
+    } catch {
+      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+    } finally {
+      this.saving.set(false);
     }
   }
 
   protected onCancel(): void {
-    this.model.set({ ...this.snapshot() });
+    this.fields().reset({ ...this.snapshot() });
+    if (this.conflict()) void this.reloadProfile();
     this.errorMessage.set(null);
     this.savedNotice.set(false);
   }
@@ -229,6 +189,10 @@ export class ProfilePage implements OnInit {
       return;
     }
 
+    await submit(this.fields, { action: () => this.persistProfile() });
+  }
+
+  private async persistProfile(): Promise<void> {
     this.saving.set(true);
     this.savedNotice.set(false);
     this.errorMessage.set(null);
@@ -236,39 +200,22 @@ export class ProfilePage implements OnInit {
 
     try {
       const current = this.model();
-      const updated = await firstValueFrom(
-        this.profileApi.patchProfile({
-          expectedVersion: this.version(),
-          displayName: current.displayName.trim(),
-          uiLocale: current.uiLocale,
-          theme: current.theme,
-          timezone: current.timezone.trim(),
-          levelCode: current.levelCode,
-          dailyMinutes: current.dailyMinutes,
-        }),
-      );
-
+      const updated = await this.profile.save(toProfileRequest(current, this.snapshot(), this.version()));
+      if (!updated) return;
+      const draft = rebaseDraft(current, this.model(), toProfileDraft(updated));
       this.applyServerProfile(updated);
-      this.i18n.setLocale(current.uiLocale);
+      this.model.set(draft);
       this.themeService.setTheme(current.theme);
-
-      const user = this.sessionStore.user();
-      if (user) {
-        this.sessionStore.updateUser({
-          ...user,
-          displayName: updated.displayName,
-          uiLocale: updated.uiLocale,
-        });
-      }
 
       this.savedNotice.set(true);
       void this.progressStore.loadRewards(updated.activeTargetLanguage);
     } catch (error: unknown) {
       if (isApiError(error)) {
         this.traceId.set(error.traceId);
+        this.conflict.set(error.kind === ApiErrorKind.Conflict);
         this.errorMessage.set(
           error.kind === ApiErrorKind.Conflict
-            ? this.i18n.translate('common.errorConflict')
+            ? this.i18n.translate('forms.conflict')
             : error.detail || this.i18n.translate('common.errorGeneric'),
         );
       } else {
@@ -282,15 +229,9 @@ export class ProfilePage implements OnInit {
   private applyServerProfile(profile: UserProfileDto): void {
     this.email.set(profile.email);
     this.version.set(profile.version);
-    const next: ProfileFormModel = {
-      displayName: profile.displayName,
-      uiLocale: profile.uiLocale === 'en' ? 'en' : 'uk',
-      theme: profile.theme,
-      timezone: profile.timezone || 'UTC',
-      levelCode: profile.activeLanguageProfile.levelCode ?? 'A1',
-      dailyMinutes: profile.activeLanguageProfile.dailyMinutes,
-    };
+    this.conflict.set(false);
+    const next = toProfileDraft(profile);
     this.snapshot.set(next);
-    this.model.set({ ...next });
+    this.fields().reset({ ...next });
   }
 }

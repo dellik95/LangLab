@@ -1,0 +1,77 @@
+<ll-card>
+  <div class="space-y-4">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+        <ll-icon name="sparkles" [size]="16" class="text-[var(--color-primary)]" />
+        {{ 'studio.aiLessonDrawerTitle' | t }}
+      </h3>
+      <ll-button size="sm" variant="ghost" (clicked)="store.showAiGenerator.set(false)">
+        <ll-icon name="x" [size]="14" />
+      </ll-button>
+    </div>
+
+    <div class="grid gap-3 md:grid-cols-3">
+      <div
+        class="rounded-2xl border border-dashed border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)]/25 p-3.5 flex flex-col justify-between gap-2"
+      >
+        <div class="space-y-1">
+          <div class="text-xs font-bold text-[var(--color-text-primary)] flex items-center gap-1.5">
+            <ll-icon name="upload" [size]="14" class="text-[var(--color-primary)]" />
+            {{ 'studio.uploadMaterialLabel' | t }}
+          </div>
+          <p class="text-[11px] text-[var(--color-text-secondary)]">
+            .pptx, .docx, .pdf, .md, .txt
+          </p>
+          @if (aiUploadedFileName(); as fname) {
+            <ll-badge tone="success">{{ fname }}</ll-badge>
+          }
+        </div>
+        <label
+          class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-bold text-[var(--color-primary)] hover:border-[var(--color-primary)] cursor-pointer"
+        >
+          <ll-icon name="file-text" [size]="13" />
+          <span>{{ 'studio.chooseFileBtn' | t }}</span>
+          <input
+            type="file"
+            accept=".pptx,.docx,.pdf,.md,.txt,.csv,.json"
+            class="sr-only"
+            (change)="onAiFileSelected($event)"
+          />
+        </label>
+      </div>
+
+      <ll-field [label]="'studio.audienceLabel' | t" fieldId="lesson-ai-aud">
+        <ll-select inputId="lesson-ai-aud" [options]="audienceOptions()" [(value)]="aiAudience" />
+      </ll-field>
+
+      <ll-field [label]="'studio.styleLabel' | t" fieldId="lesson-ai-style">
+        <ll-select inputId="lesson-ai-style" [options]="styleOptions()" [(value)]="aiStyle" />
+      </ll-field>
+    </div>
+
+    <ll-field [label]="'studio.sourceNotesLabel' | t" fieldId="lesson-ai-source">
+      <ll-textarea
+        inputId="lesson-ai-source"
+        [rows]="4"
+        [(value)]="aiSourceText"
+        [placeholder]="'studio.sourceNotesPlaceholder' | t"
+      />
+    </ll-field>
+
+    <div class="flex justify-end gap-2">
+      <ll-button size="sm" variant="secondary" (clicked)="store.showAiGenerator.set(false)">
+        {{ 'common.cancel' | t }}
+      </ll-button>
+      <ll-button
+        size="sm"
+        variant="primary"
+        [loading]="aiBusy()"
+        [disabled]="!aiSourceText().trim()"
+        (clicked)="generateBlocksWithAi()"
+      >
+        <ll-icon name="sparkles" [size]="14" />
+        {{ 'studio.runAiGenerateBtn' | t }}
+      </ll-button>
+    </div>
+  </div>
+</ll-card>

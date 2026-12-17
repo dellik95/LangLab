@@ -1,16 +1,11 @@
+import { WordSurface } from './word-context-menu/word-surface';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  parseHandbookJson,
-  UiAlert,
-  UiConfirmDialog,
-  UiField,
-  UiFlashcardDeck,
-  UiPillFilter,
-  UiProgressRing,
-  UiSentenceBuilder,
-  UiWordMatchGame,
-} from './index';
+import { parseHandbookJson } from './lesson-handbook/handbook.models';
+import { UiAlert, UiConfirmDialog, UiField, UiPillFilter, UiProgressRing } from './index';
+import { UiFlashcardDeck } from './flashcard-deck/ui-flashcard-deck';
+import { UiSentenceBuilder } from './sentence-builder/ui-sentence-builder';
+import { UiWordMatchGame } from './word-match-game/ui-word-match-game';
 
 @Component({
   imports: [UiField, UiAlert, UiConfirmDialog, UiPillFilter],
@@ -142,4 +137,42 @@ describe('Interactive Lesson UI Primitives', () => {
     const valid = parseHandbookJson(JSON.stringify({ schema: 'langlab.handbook.v1', sections: [], quiz: [] }));
     expect(valid?.schema).toBe('langlab.handbook.v1');
   });
+});
+
+@Component({
+  imports: [WordSurface],
+  template: `
+    <button id="origin" (click)="show.set(true)">Word</button>
+    @if (show()) {
+      <div llWordSurface role="menu" (dismissed)="show.set(false)">
+        <button role="menuitem">Save</button>
+        <button role="menuitem" disabled>Unavailable</button>
+        <button role="menuitem">Copy</button>
+      </div>
+    }
+  `,
+})
+class WordMenuHost {
+  readonly show = signal(false);
+}
+
+it('skips disabled word actions, returns focus on Escape and dismisses outside', () => {
+  const fixture = TestBed.createComponent(WordMenuHost);
+  fixture.detectChanges();
+  const origin: HTMLButtonElement = fixture.nativeElement.querySelector('#origin');
+  origin.focus();
+  origin.click();
+  fixture.detectChanges();
+  const items = fixture.nativeElement.querySelectorAll('[role=menuitem]');
+  expect(document.activeElement).toBe(items[0]);
+  items[0].dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowDown' }));
+  expect(document.activeElement).toBe(items[2]);
+  items[2].dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' }));
+  fixture.detectChanges();
+  expect(fixture.componentInstance.show()).toBe(false);
+  expect(document.activeElement).toBe(origin);
+  origin.click();
+  fixture.detectChanges();
+  document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  expect(fixture.componentInstance.show()).toBe(false);
 });

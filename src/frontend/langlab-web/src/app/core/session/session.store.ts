@@ -139,9 +139,11 @@ export const SessionStore = signalStore(
       const current = user();
       return current ? {
         userId: current.id, language: current.activeTargetLanguage, generation: sessionGeneration(),
+        plan: current.planCode, offline: resolveEntitlement(current, isAdmin(), ENTITLEMENT_KEYS.mobileOffline),
       } : null;
     }, {
-      equal: (a, b) => a?.userId === b?.userId && a?.language === b?.language && a?.generation === b?.generation,
+      equal: (a, b) => a?.userId === b?.userId && a?.language === b?.language && a?.generation === b?.generation &&
+        a?.plan === b?.plan && a?.offline === b?.offline,
     });
     const isAdmin = computed(() =>
       Boolean(user()?.roles.some((r) => r.toLowerCase() === IDENTITY_ROLES.administrator.toLowerCase())),
@@ -165,6 +167,7 @@ export const SessionStore = signalStore(
     });
 
     return {
+      mode: computed(() => !user() ? 'guest' : isOfflineSession() ? 'offline' : 'online'),
       isAuthenticated: computed(() => Boolean(user() && (accessToken() || isOfflineSession()))),
       isAdmin,
       learningContext,
@@ -208,9 +211,9 @@ export const SessionStore = signalStore(
     hasEntitlement(key: string): boolean {
       return resolveEntitlement(store.user(), store.isAdmin(), key);
     },
-    setSession(session: AuthSessionDto): void {
+    setSession(session: AuthSessionDto, newLogin = false): void {
       patchState(store, {
-        sessionGeneration: store.sessionGeneration() + Number(store.user()?.id !== session.user.id),
+        sessionGeneration: store.sessionGeneration() + Number(newLogin || store.user()?.id !== session.user.id),
         accessToken: session.accessToken,
         user: session.user,
         initialized: true,
@@ -227,7 +230,7 @@ export const SessionStore = signalStore(
       });
     },
     updateUser(user: AuthenticatedUserDto): void {
-      patchState(store, { user });
+      if (user.id === store.user()?.id) patchState(store, { user });
     },
     patchUserUiLocale(uiLocale: string): void {
       const current = store.user();

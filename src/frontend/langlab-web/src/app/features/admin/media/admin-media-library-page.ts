@@ -1,5 +1,11 @@
+import { PendingRows } from '../pending-rows';
+import { AdminPager, adminList } from '../admin-list';
+import { mediaAccept, maxAltLength, mediaPayload, validMedia } from './media-upload';
+import { MediaAssetDto, MediaApiService } from './media-api.service';
+import { I18nStore } from '../../../core/i18n/i18n.store';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -16,11 +22,11 @@ import {
   UiSelectOption,
   UiTextarea,
 } from '../../../shared/ui';
-import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
 
 @Component({
   selector: 'll-admin-media-library-page',
   imports: [
+    AdminPager,
     DatePipe,
     TranslatePipe,
     UiAlert,
@@ -50,7 +56,7 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
           <input
             type="file"
             class="sr-only"
-            accept="image/png,image/jpeg,image/webp,audio/mpeg,audio/wav,audio/ogg,audio/webm,application/pdf"
+            [accept]="mediaAccept" [disabled]="uploading()"
             (change)="onFileSelected($event)"
           />
         </label>
@@ -71,7 +77,7 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
             />
           </ll-field>
           <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="upload-lang">
-            <ll-select inputId="upload-lang" [options]="languageOptions" [(value)]="uploadLanguage" />
+            <ll-select inputId="upload-lang" [options]="languageOptions()" [(value)]="uploadLanguage" />
           </ll-field>
           <div class="text-xs text-[var(--color-text-secondary)]">
             {{ 'admin.mediaAllowedFormatsHint' | t }}
@@ -88,8 +94,8 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
           [(value)]="search"
           [placeholder]="'common.search' | t"
         />
-        <ll-select [options]="kindFilterOptions" [(value)]="kindFilter" icon="filter" />
-        <ll-select [options]="languageFilterOptions" [(value)]="langFilter" icon="globe" />
+        <ll-select [options]="kindFilterOptions()" [(value)]="kindFilter" icon="filter" />
+        <ll-select [options]="languageFilterOptions()" [(value)]="langFilter" icon="globe" />
       </div>
 
       <!-- Asset Grid -->
@@ -123,7 +129,7 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
                   <ll-badge tone="success">{{ asset.scanStatus }}</ll-badge>
                 </div>
                 <div class="text-xs text-[var(--color-text-secondary)]">
-                  {{ asset.kind }} · {{ formatSize(asset.sizeBytes) }} · {{ asset.createdAtUtc | date: 'shortDate' }}
+                  {{ asset.kind }} · {{ formatSize(asset.sizeBytes) }} · {{ asset.createdAtUtc | date: 'shortDate' : undefined : formatLocale() }}
                 </div>
                 @if (asset.altText) {
                   <p class="text-xs text-[var(--color-text-secondary)] truncate">Alt: {{ asset.altText }}</p>
@@ -133,12 +139,12 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
               @if (editingId() === asset.id) {
                 <div class="space-y-2.5 pt-2 border-t border-[var(--color-border)]">
                   <ll-input [(value)]="editAltText" [placeholder]="'admin.mediaAltPlaceholder' | t" size="sm" />
-                  <ll-textarea [(value)]="editTranscript" [rows]="2" placeholder="Transcript / WCAG 1.2.1..." />
+                  <ll-textarea [(value)]="editTranscript" [rows]="2" [placeholder]="'controls.transcript' | t" />
                   <div class="flex justify-end gap-1.5">
                     <ll-button size="sm" variant="ghost" (clicked)="editingId.set(null)">
                       {{ 'common.cancel' | t }}
                     </ll-button>
-                    <ll-button size="sm" variant="primary" [loading]="busy()" (clicked)="saveMetadata(asset)">
+                    <ll-button size="sm" variant="primary" [loading]="pending.has(asset.id)" (clicked)="saveMetadata(asset)">
                       {{ 'common.save' | t }}
                     </ll-button>
                   </div>
@@ -155,7 +161,7 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
                       {{ 'common.edit' | t }}
                     </ll-button>
                   </div>
-                  <ll-button size="sm" variant="danger" [disabled]="busy()" (clicked)="deleteAsset(asset)">
+                  <ll-button size="sm" variant="danger" [disabled]="pending.has(asset.id)" (clicked)="deleteAsset(asset)">
                     <ll-icon name="trash" [size]="13" />
                   </ll-button>
                 </div>
@@ -168,77 +174,92 @@ import { AdminCmsApiService, MediaAssetDto } from '../admin-cms-api.service';
           </div>
         }
       </div>
+      <ll-admin-pager [data]="mediaResource.result()" [loading]="mediaResource.loading()" [failed]="mediaResource.error()"
+        (go)="mediaResource.page.set($event)" (retry)="mediaResource.reload()" />
     </section>
   `,
 })
 export class AdminMediaLibraryPage {
-  private readonly cmsApi = inject(AdminCmsApiService);
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
+  private readonly mediaApi = inject(MediaApiService);
 
   protected readonly search = signal('');
   protected readonly kindFilter = signal('all');
   protected readonly langFilter = signal('all');
   protected readonly uploadAltText = signal('');
-  protected readonly uploadLanguage = signal('es');
+  private readonly registry = inject(LanguageRegistryStore);
+  protected readonly uploadLanguage = linkedSignal<readonly UiSelectOption[], string>({
+    source: () => this.languageOptions(),
+    computation: (options, previous) =>
+      options.find(option => option.value === previous?.value)?.value ?? options[0]?.value ?? '',
+  });
 
   protected readonly editingId = signal<string | null>(null);
   protected readonly editAltText = signal('');
   protected readonly editTranscript = signal('');
-  protected readonly busy = signal(false);
+  protected readonly pending = new PendingRows();
+  protected readonly uploading = signal(false);
+  protected readonly mediaAccept = mediaAccept;
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
 
-  protected readonly kindFilterOptions: readonly UiSelectOption[] = [
-    { value: 'all', label: 'Усі типи / All kinds' },
+  protected readonly kindFilterOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'all', label: this.i18n.translate('controls.allKinds') },
     { value: 'Image', label: 'Images' },
     { value: 'Audio', label: 'Audio' },
     { value: 'Document', label: 'Documents (PDF)' },
-  ];
+  ]);
 
-  protected readonly languageOptions: readonly UiSelectOption[] = [
-    { value: 'es', label: 'Español (es)' },
-    { value: 'en', label: 'English (en)' },
-    { value: 'uk', label: 'Українська (uk)' },
-  ];
-
-  protected readonly languageFilterOptions: readonly UiSelectOption[] = [
-    { value: 'all', label: 'Усі мови / All languages' },
-    ...this.languageOptions,
-  ];
-
-  private readonly mediaResource = resource({
-    params: () => ({
-      search: this.search(),
-      kind: this.kindFilter(),
-      language: this.langFilter(),
-    }),
-    loader: ({ params }) => firstValueFrom(this.cmsApi.queryMedia(params)),
+  protected readonly languageOptions = computed<readonly UiSelectOption[]>(() => {
+    const targets = this.registry.languageOptions();
+    const locales = this.registry.instructionLocales().filter(value => !targets.some(o => o.value === value));
+    return [...targets, ...locales.map(value => ({
+      value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value,
+    }))];
   });
 
-  protected readonly assets = computed(() => this.mediaResource.value()?.items ?? []);
+  protected readonly languageFilterOptions = computed(() => [
+    { value: 'all', label: this.i18n.translate('controls.allLanguages') },
+    ...this.languageOptions(),
+  ]);
+
+  protected readonly mediaResource = adminList(() => ({
+    search: this.search().trim(), kind: this.kindFilter(), language: this.langFilter(),
+  }), params => this.mediaApi.queryMedia(params));
+
+  protected readonly assets = computed(() => this.mediaResource.result()?.items ?? []);
+
+  private validAlt(text: string) {
+    if (text.trim().length <= maxAltLength) return true;
+    this.feedbackTone.set('error');
+    this.feedback.set(this.i18n.translate('editor.altLimit', { count: maxAltLength }));
+    return false;
+  }
 
   protected async onFileSelected(event: Event): Promise<void> {
     const inputEl = event.target as HTMLInputElement;
     const file = inputEl.files?.[0];
-    if (!file) return;
-
-    this.busy.set(true);
+    inputEl.value = '';
+    if (!file || this.uploading() || !this.validAlt(this.uploadAltText())) return;
+    if (!validMedia(file)) {
+      this.feedbackTone.set('error');
+      this.feedback.set(this.i18n.translate('editor.invalidMedia'));
+      return;
+    }
+    this.uploading.set(true);
     this.feedback.set(null);
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-      if (this.uploadAltText().trim()) formData.append('altText', this.uploadAltText().trim());
-      if (this.uploadLanguage()) formData.append('language', this.uploadLanguage());
-
-      const uploaded = await firstValueFrom(this.cmsApi.uploadMedia(formData));
+      const formData = mediaPayload(file, this.uploadAltText(), this.uploadLanguage());
+      const uploaded = await firstValueFrom(this.mediaApi.uploadMedia(formData));
       this.uploadAltText.set('');
       this.feedbackTone.set('success');
-      this.feedback.set(`Файл «${uploaded.fileName}» завантажено та перевірено (${uploaded.scanStatus}).`);
+      this.feedback.set(this.i18n.translate('notices.uploaded', { name: uploaded.fileName, status: uploaded.scanStatus }));
       this.mediaResource.reload();
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      inputEl.value = '';
-      this.busy.set(false);
+      this.uploading.set(false);
     }
   }
 
@@ -249,43 +270,44 @@ export class AdminMediaLibraryPage {
   }
 
   protected async saveMetadata(asset: MediaAssetDto): Promise<void> {
-    this.busy.set(true);
+    if (asset.id !== this.editingId() || !this.validAlt(this.editAltText()) || !this.pending.start(asset.id)) return;
     try {
       await firstValueFrom(
-        this.cmsApi.updateMediaMetadata(asset.id, {
+        this.mediaApi.updateMediaMetadata(asset.id, {
           altText: this.editAltText().trim() || null,
           language: asset.language,
           transcriptText: this.editTranscript().trim() || null,
           subtitlesVtt: asset.subtitlesVtt,
         }),
       );
-      this.editingId.set(null);
+      if (this.editingId() === asset.id) this.editingId.set(null);
       this.mediaResource.reload();
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(asset.id);
     }
   }
 
   protected async deleteAsset(asset: MediaAssetDto): Promise<void> {
-    this.busy.set(true);
+    if (this.pending.has(asset.id) || !confirm(this.i18n.translate('editor.deleteMedia', { name: asset.fileName }))) return;
+    this.pending.start(asset.id);
     try {
-      await firstValueFrom(this.cmsApi.deleteMedia(asset.id));
+      await firstValueFrom(this.mediaApi.deleteMedia(asset.id));
       this.feedbackTone.set('info');
-      this.feedback.set(`Файл «${asset.fileName}» видалено.`);
+      this.feedback.set(this.i18n.translate('notices.deleted', { name: asset.fileName }));
       this.mediaResource.reload();
     } catch (err: unknown) {
       this.showError(err);
     } finally {
-      this.busy.set(false);
+      this.pending.finish(asset.id);
     }
   }
 
   protected copyUrl(url: string): void {
     navigator.clipboard?.writeText(url);
     this.feedbackTone.set('info');
-    this.feedback.set(`Скопійовано URL: ${url}`);
+    this.feedback.set(this.i18n.translate('notices.copied', { url }));
   }
 
   protected formatSize(bytes: number): string {
@@ -296,6 +318,6 @@ export class AdminMediaLibraryPage {
 
   private showError(err: unknown): void {
     this.feedbackTone.set('error');
-    this.feedback.set(extractApiError(err, 'Upload failed.'));
+    this.feedback.set(extractApiError(err, this.i18n.translate('common.errorGeneric')));
   }
 }

@@ -1,3 +1,4 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -24,7 +25,7 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
         <ll-icon headerIcon name="bar-chart" [size]="22" />
 
         <div headerActions class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1" role="group" aria-label="Period">
+          <div class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-1" role="group" [attr.aria-label]="'controls.period' | t">
             @for (p of periods; track p) {
               <button
                 type="button"
@@ -73,13 +74,13 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
                 </div>
                 <div class="text-2xl font-extrabold text-[var(--color-text-primary)]">
                   @if (kpi.key === 'aiCostUsd') {
-                    \${{ kpi.value | number : '1.2-4' }}
+                    \${{ kpi.value | number : '1.2-4' : formatLocale() }}
                   } @else if (kpi.key === 'billingRevenueEur') {
-                    €{{ kpi.value | number : '1.2-2' }}
+                    €{{ kpi.value | number : '1.2-2' : formatLocale() }}
                   } @else if (kpi.key === 'avgPracticeScore') {
                     {{ kpi.value }}%
                   } @else {
-                    {{ kpi.value | number }}
+                    {{ kpi.value | number : undefined : formatLocale() }}
                   }
                 </div>
               </div>
@@ -112,7 +113,11 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
                       <div
                         class="w-full max-w-6 rounded-t-md bg-[var(--color-primary)] transition-all"
                         [style.height.%]="barHeight(pt.activeLearners + pt.registrations + pt.completedPractice)"
-                        [title]="pt.date + ': ' + pt.activeLearners + ' active, ' + pt.completedPractice + ' practice, ' + pt.registrations + ' new'"
+                        [title]="'admin.analyticsPoint' | t : {
+                          date: pt.date, active: pt.activeLearners.toLocaleString(formatLocale()),
+                          practice: pt.completedPractice.toLocaleString(formatLocale()),
+                          newUsers: pt.registrations.toLocaleString(formatLocale())
+                        }"
                       ></div>
                       <span class="text-[10px] text-[var(--color-text-muted)]">{{ pt.date.slice(5) }}</span>
                     </div>
@@ -122,13 +127,14 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
             } @else {
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
+                  <caption class="sr-only">{{ 'admin.dailyActivityTitle' | t }}</caption>
                   <thead class="border-b border-[var(--color-border)] uppercase text-[var(--color-text-secondary)]">
                     <tr>
-                      <th scope="col" class="py-2 pr-4">Date</th>
-                      <th scope="col" class="py-2 pr-4">New Users</th>
-                      <th scope="col" class="py-2 pr-4">Active Learners</th>
-                      <th scope="col" class="py-2 pr-4">Completed Lessons</th>
-                      <th scope="col" class="py-2">Practice Sessions</th>
+                      <th scope="col" class="py-2 pr-4">{{ 'controls.date' | t }}</th>
+                      <th scope="col" class="py-2 pr-4">{{ 'controls.newUsers' | t }}</th>
+                      <th scope="col" class="py-2 pr-4">{{ 'controls.active' | t }}</th>
+                      <th scope="col" class="py-2 pr-4">{{ 'controls.lessonsDone' | t }}</th>
+                      <th scope="col" class="py-2">{{ 'controls.sessions' | t }}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-[var(--color-border)]">
@@ -197,12 +203,13 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
                 </h2>
                 <div class="overflow-x-auto">
                   <table class="w-full text-left text-xs sm:text-sm">
+                    <caption class="sr-only">{{ 'admin.topCoursesTitle' | t }}</caption>
                     <thead class="border-b border-[var(--color-border)] text-xs uppercase text-[var(--color-text-secondary)]">
                       <tr>
-                        <th scope="col" class="py-2 pr-3">Course</th>
-                        <th scope="col" class="py-2 pr-3">Level</th>
-                        <th scope="col" class="py-2 pr-3">Enrollments</th>
-                        <th scope="col" class="py-2">Completion</th>
+                        <th scope="col" class="py-2 pr-3">{{ 'controls.course' | t }}</th>
+                        <th scope="col" class="py-2 pr-3">{{ 'controls.level' | t }}</th>
+                        <th scope="col" class="py-2 pr-3">{{ 'controls.enrollments' | t }}</th>
+                        <th scope="col" class="py-2">{{ 'controls.completion' | t }}</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-[var(--color-border)]">
@@ -230,13 +237,14 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
                 } @else {
                   <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs sm:text-sm">
+                      <caption class="sr-only">{{ 'admin.aiUsageSummaryTitle' | t }}</caption>
                       <thead class="border-b border-[var(--color-border)] text-xs uppercase text-[var(--color-text-secondary)]">
                         <tr>
-                          <th scope="col" class="py-2 pr-3">Agent</th>
-                          <th scope="col" class="py-2 pr-3">Requests</th>
-                          <th scope="col" class="py-2 pr-3">Tokens</th>
-                          <th scope="col" class="py-2 pr-3">Cost (USD)</th>
-                          <th scope="col" class="py-2">Avg ms</th>
+                          <th scope="col" class="py-2 pr-3">{{ 'controls.agent' | t }}</th>
+                          <th scope="col" class="py-2 pr-3">{{ 'controls.requests' | t }}</th>
+                          <th scope="col" class="py-2 pr-3">{{ 'controls.tokens' | t }}</th>
+                          <th scope="col" class="py-2 pr-3">{{ 'controls.cost' | t }}</th>
+                          <th scope="col" class="py-2">{{ 'controls.avg' | t }}</th>
                         </tr>
                       </thead>
                       <tbody class="divide-y divide-[var(--color-border)]">
@@ -244,8 +252,8 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
                           <tr>
                             <td class="py-2 pr-3 font-bold">{{ a.agentKey }}</td>
                             <td class="py-2 pr-3">{{ a.requests }}</td>
-                            <td class="py-2 pr-3">{{ a.totalTokens | number }}</td>
-                            <td class="py-2 pr-3">\${{ a.estimatedCostUsd | number : '1.4-4' }}</td>
+                            <td class="py-2 pr-3">{{ a.totalTokens | number : undefined : formatLocale() }}</td>
+                            <td class="py-2 pr-3">\${{ a.estimatedCostUsd | number : '1.4-4' : formatLocale() }}</td>
                             <td class="py-2">{{ a.averageLatencyMs }} ms</td>
                           </tr>
                         }
@@ -262,6 +270,8 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
   `,
 })
 export class AdminAnalyticsPage {
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly api = inject(AdminAnalyticsApiService);
   protected readonly languages = inject(LanguageRegistryStore);
 

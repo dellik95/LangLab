@@ -1,0 +1,242 @@
+<div cdkDropList (cdkDropListDropped)="onDropSection($event)" class="space-y-4">
+  @for (sec of store.doc().sections; track sec.id; let secIdx = $index) {
+    <div
+      cdkDrag
+      class="rounded-2xl border bg-[var(--color-surface-card)] shadow-2xs overflow-hidden transition-colors"
+      [class]="
+        store.activeSectionIndex() === secIdx
+          ? 'border-[var(--color-primary)]/50'
+          : 'border-[var(--color-border)]'
+      "
+    >
+      <!-- Section Header -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-2 bg-[var(--color-surface-canvas)]/70 px-4 py-3 border-b border-[var(--color-border)]"
+        (click)="store.activeSectionIndex.set(secIdx)"
+      >
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <span
+            cdkDragHandle
+            class="text-[var(--color-text-muted)] cursor-grab"
+            [title]="'editor.dragSection' | t"
+          >
+            <ll-icon name="grip-vertical" [size]="15" />
+          </span>
+          <ll-badge tone="primary">S{{ secIdx + 1 }}</ll-badge>
+          <div class="w-24">
+            <ll-input
+              size="sm"
+              [value]="sec.label"
+              (valueChange)="updateSectionField(secIdx, 'label', $event)"
+              placeholder="01"
+            />
+          </div>
+          <div class="flex-1">
+            <ll-input
+              size="sm"
+              [value]="sec.title"
+              (valueChange)="updateSectionField(secIdx, 'title', $event)"
+              [placeholder]="'studio.sectionTitlePlaceholder' | t"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          @if (store.doc().sections.length > 1) {
+            <ll-button size="sm" variant="ghost" (clicked)="removeSection(secIdx)">
+              <ll-icon name="trash" [size]="13" />
+            </ll-button>
+          }
+        </div>
+      </div>
+
+      <div class="p-3.5 space-y-3">
+        <ll-input
+          size="sm"
+          [value]="sec.description"
+          (valueChange)="updateSectionField(secIdx, 'description', $event)"
+          [placeholder]="'studio.sectionDescPlaceholder' | t"
+        />
+
+        <!-- Alphabet Letters Editor (when present in section) -->
+        @if (sec.letters.length > 0) {
+          <div
+            class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[var(--color-primary)] flex items-center gap-1.5">
+                <ll-icon name="globe" [size]="13" />
+                {{ 'studio.blockAlphabet' | t }} ({{ sec.letters.length }})
+              </span>
+              <ll-button size="sm" variant="secondary" (clicked)="addAlphabetLetter(secIdx)">
+                <ll-icon name="plus" [size]="12" />
+                {{ 'editor.letter' | t }}
+              </ll-button>
+            </div>
+            @for (ltr of sec.letters; track $index; let lIdx = $index) {
+              <div class="grid gap-1.5 sm:grid-cols-5 items-center">
+                <ll-input
+                  size="sm"
+                  [value]="ltr.letter"
+                  (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'letter', $event)"
+                  placeholder="A"
+                />
+                <ll-input
+                  size="sm"
+                  [value]="ltr.name"
+                  (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'name', $event)"
+                  [placeholder]="'editor.name' | t"
+                />
+                <ll-input
+                  size="sm"
+                  [value]="ltr.word"
+                  (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'word', $event)"
+                  [placeholder]="'editor.word' | t"
+                />
+                <ll-input
+                  size="sm"
+                  [value]="ltr.translation"
+                  (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'translation', $event)"
+                  [placeholder]="'editor.translation' | t"
+                />
+                <div class="flex items-center gap-1">
+                  <ll-input
+                    size="sm"
+                    [value]="ltr.note"
+                    (valueChange)="updateAlphabetLetter(secIdx, lIdx, 'note', $event)"
+                    [placeholder]="'editor.note' | t"
+                  />
+                  <ll-button
+                    size="sm"
+                    variant="ghost"
+                    (clicked)="removeAlphabetLetter(secIdx, lIdx)"
+                  >
+                    <ll-icon name="x" [size]="12" />
+                  </ll-button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Blocks Drop Zone inside Section -->
+        <div
+          [id]="'studio-sec-drop-' + sec.id"
+          cdkDropList
+          [cdkDropListData]="sec.blocks"
+          [cdkDropListConnectedTo]="store.sectionDropListIds()"
+          (cdkDropListDropped)="onDropBlock(secIdx, $event)"
+          class="space-y-2.5 min-h-[56px] rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-canvas)]/45 p-2.5"
+        >
+          @for (blk of sec.blocks; track blk.id; let blkIdx = $index) {
+            <div
+              cdkDrag
+              class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-2xs overflow-hidden"
+            >
+              <!-- Block Card Bar -->
+              <div
+                class="flex items-center justify-between gap-2 px-3 py-2 bg-[var(--color-surface-canvas)]/60 border-b border-[var(--color-border)]/70"
+              >
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <span cdkDragHandle class="text-[var(--color-text-muted)] cursor-grab">
+                    <ll-icon name="grip-vertical" [size]="14" />
+                  </span>
+                  <button
+                    type="button"
+                    (click)="toggleBlockExpanded(blk.id)"
+                    class="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer"
+                  >
+                    <ll-icon
+                      [name]="iconForKind(blk.kind)"
+                      [size]="14"
+                      class="text-[var(--color-primary)] shrink-0"
+                    />
+                    <ll-badge tone="neutral">{{ blk.kind }}</ll-badge>
+                    <span class="text-xs font-bold text-[var(--color-text-primary)] truncate">
+                      {{ blk.title || ('studio.untitledBlock' | t) }}
+                    </span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-0.5 shrink-0">
+                  <button
+                    type="button"
+                    (click)="moveBlock(secIdx, blkIdx, -1)"
+                    [disabled]="blkIdx === 0"
+                    class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer"
+                    [title]="'editor.up' | t"
+                  >
+                    <ll-icon name="arrow-up" [size]="13" />
+                  </button>
+                  <button
+                    type="button"
+                    (click)="moveBlock(secIdx, blkIdx, 1)"
+                    [disabled]="blkIdx === sec.blocks.length - 1"
+                    class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer"
+                    [title]="'editor.down' | t"
+                  >
+                    <ll-icon name="arrow-down" [size]="13" />
+                  </button>
+                  <button
+                    type="button"
+                    (click)="duplicateBlock(secIdx, blkIdx)"
+                    class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer"
+                    [title]="'editor.duplicate' | t"
+                  >
+                    <ll-icon name="copy" [size]="13" />
+                  </button>
+                  <button
+                    type="button"
+                    (click)="store.saveTemplateModalBlock.set(blk)"
+                    class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer"
+                    [title]="'editor.template' | t"
+                  >
+                    <ll-icon name="layers" [size]="13" />
+                  </button>
+                  <button
+                    type="button"
+                    (click)="removeBlock(secIdx, blkIdx)"
+                    class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-danger)] cursor-pointer"
+                    [title]="'editor.remove' | t"
+                  >
+                    <ll-icon name="trash" [size]="13" />
+                  </button>
+                  <button
+                    type="button"
+                    (click)="toggleBlockExpanded(blk.id)"
+                    class="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer"
+                  >
+                    <ll-icon
+                      [name]="store.selectedId() === blk.id ? 'chevron-up' : 'chevron-down'"
+                      [size]="14"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <!-- Expanded Block Visual Editor -->
+              @if (store.selectedId() === blk.id) {
+                @if (blk.opaque) {
+                  <p>{{ 'editor.unknownBlock' | t }}</p>
+                } @else {
+                  <ll-block-fields [block]="blk" />
+                }
+              }
+            </div>
+          } @empty {
+            <p class="py-5 text-center text-xs text-[var(--color-text-muted)]">
+              {{ 'studio.emptySectionDropHint' | t }}
+            </p>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<div class="flex justify-start">
+  <ll-button size="sm" variant="secondary" (clicked)="addSection()">
+    <ll-icon name="plus" [size]="14" />
+    {{ 'admin.cmsAddSection' | t }}
+  </ll-button>
+</div>

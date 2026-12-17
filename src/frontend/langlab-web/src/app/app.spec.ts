@@ -1,5 +1,7 @@
+import { learningOptionsFixture } from './core/languages/learning-options.fixture';
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { LanguageRegistryStore } from './core/languages/language-registry.store';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -56,6 +58,9 @@ describe('App Shell Routing & Guards (#58, #68)', () => {
   });
 
   it('opens the internal translator with the selected Spanish word', async () => {
+    TestBed.inject(LanguageRegistryStore);
+    TestBed.tick();
+    TestBed.inject(HttpTestingController).expectOne('/api/languages/options').flush(learningOptionsFixture);
     TestBed.inject(SessionStore).setSession({
       accessToken: 'jwt-student', expiresAtUtc: '2099-01-01T00:00:00Z',
       user: { id: 'u1', email: 'student@langlab.eu', displayName: 'Student',
@@ -64,6 +69,15 @@ describe('App Shell Routing & Guards (#58, #68)', () => {
     const fixture = TestBed.createComponent(App);
     const menu = TestBed.inject(WordContextMenuService);
     menu.open({ word: 'perro', targetLanguage: 'es', contextSentence: 'perro', lessonId: null, x: 10, y: 10 });
+    fixture.detectChanges();
+    await expect.poll(() => {
+      fixture.detectChanges();
+      return !!fixture.nativeElement.querySelector('[role="menu"] a');
+    }).toBe(true);
+    const lookup = TestBed.inject(HttpTestingController).expectOne('/api/lexemes/lookup');
+    expect(lookup.request.body).toMatchObject({ language: 'es', term: 'perro', locale: 'uk' });
+    lookup.flush({ term: 'perro', lemma: 'perro', translation: 'собака', source: 'Course' });
+    await fixture.whenStable();
     fixture.detectChanges();
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('[role="menu"] a');
     expect(link.getAttribute('href')).toBe('/app/ai/translator?text=perro&from=es&to=uk');

@@ -24,9 +24,13 @@
           </div>
         </header>
 
-        @if (errorMessage(); as err) {
+        @if (languageStore.failed()) {
+          <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+          <ll-button variant="secondary" (clicked)="languageStore.reload()">{{ 'common.retry' | t }}</ll-button>
+        }
+        @if (errors.message(); as err) {
           <div class="px-6 pt-4">
-            <ll-alert tone="error" [message]="err" [traceId]="errorTraceId()" />
+            <ll-alert tone="error" [message]="err" [traceId]="errors.traceId()" />
           </div>
         }
         @if (infoBanner(); as notice) {
@@ -41,7 +45,7 @@
               {{ 'ai.tutorLevelLabel' | t }}
             </span>
             <div class="grid grid-cols-4 gap-1.5">
-              @for (lvl of levels; track lvl) {
+              @for (lvl of levels(); track lvl) {
                 <button
                   type="button"
                   (click)="selectedLevel.set(lvl)"
@@ -63,7 +67,7 @@
               {{ 'ai.planDailyBudgetLabel' | t }}
             </span>
             <div class="grid grid-cols-4 gap-1.5">
-              @for (mins of minuteOptions; track mins) {
+              @for (mins of minuteOptions(); track mins) {
                 <button
                   type="button"
                   (click)="selectedMinutes.set(mins)"
@@ -100,7 +104,7 @@
               variant="primary"
               [fullWidth]="true"
               [loading]="generating()"
-              [disabled]="generating()"
+              [disabled]="!canGenerate()"
             >
               <ll-icon name="sparkles" [size]="15" />
               <span>{{ 'ai.planGenerateBtn' | t }}</span>

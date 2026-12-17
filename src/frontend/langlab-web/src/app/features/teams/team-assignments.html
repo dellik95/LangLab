@@ -1,0 +1,41 @@
+@let p = progress();
+@if (feedback(); as message) {
+  <ll-alert [tone]="feedbackTone()" [message]="message" />
+}
+<ll-card>
+  <div class="space-y-4">
+    <h3 class="text-base font-extrabold text-[var(--color-text-primary)]">
+      {{ 'm4.teamAssignmentsTitle' | t }}
+    </h3>
+    @if (canManage()) {
+      <div class="flex items-end gap-2">
+        <div class="flex-1">
+          @if (coursesResource.isLoading()) {
+              <ll-state-box kind="loading" [title]="'common.loading' | t" />
+            } @else if (coursesResource.error()) {
+            <ll-button variant="secondary" (clicked)="coursesResource.reload()">{{ 'common.retry' | t }}</ll-button>
+          } @else {
+            <ll-select size="sm" [options]="courseOptions()" [(value)]="selectedCourseId" />
+          }
+        </div>
+        <ll-button size="sm" variant="primary" [loading]="busy()" [disabled]="!selectedCourseId()" (clicked)="assignCourse()">
+          {{ 'common.add' | t }}
+        </ll-button>
+      </div>
+    }
+
+    <div class="space-y-2">
+      @for (a of p.assignments; track a.id) {
+        <div class="rounded-xl border border-[var(--color-border)] p-3 text-xs flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-[var(--color-text-primary)]">{{ a.courseTitle }}</div>
+            <div class="text-[var(--color-text-secondary)]">{{ a.levelCode }}</div>
+          </div>
+          <ll-badge tone="success">{{ a.assignedMembersCompleted }} / {{ a.totalActiveMembers }}</ll-badge>
+        </div>
+      } @empty {
+        <p class="text-xs text-[var(--color-text-muted)]">{{ 'common.noResults' | t }}</p>
+      }
+    </div>
+  </div>
+</ll-card>

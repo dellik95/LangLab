@@ -1,5 +1,6 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { email as emailValidator, form, FormField, required } from '@angular/forms/signals';
+import { apply, form, FormField } from '@angular/forms/signals';
+import { authFieldError, emailRules, submitAuth } from '../auth-form';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
@@ -22,18 +23,17 @@ export class VerifyEmailPage implements OnInit {
 
   protected readonly state = signal<VerifyState>('pending');
   protected readonly traceId = signal<string | null>(null);
-  protected readonly resending = signal(false);
+  protected readonly resending = computed(() => this.resendForm().submitting() || this.resendForm().pending());
+  protected readonly resendFailed = signal(false);
   protected readonly resendSent = signal(false);
 
   protected readonly resendModel = signal({ email: '' });
   protected readonly resendForm = form(this.resendModel, (path) => {
-    required(path.email, { message: this.i18n.translate('auth.validationEmail') });
-    emailValidator(path.email, { message: this.i18n.translate('auth.validationEmail') });
+    apply(path.email, emailRules);
   });
 
   protected readonly emailError = computed(() => {
-    const field = this.resendForm.email();
-    return field.touched() && field.invalid() ? (field.errors()[0]?.message ?? null) : null;
+    return authFieldError(this.resendForm.email(), this.i18n);
   });
 
   async ngOnInit(): Promise<void> {
@@ -55,18 +55,16 @@ export class VerifyEmailPage implements OnInit {
   }
 
   protected async onResend(event: Event): Promise<void> {
-    event.preventDefault();
-    this.resendForm.email().markAsTouched();
-    if (this.resendForm().invalid() || this.resending()) {
-      return;
-    }
-
-    this.resending.set(true);
-    try {
-      await firstValueFrom(this.authApi.resendVerification(this.resendModel().email));
-      this.resendSent.set(true);
-    } finally {
-      this.resending.set(false);
-    }
+    await submitAuth(event, this.resendForm, async () => {
+      this.resendFailed.set(false);
+      this.resendSent.set(false);
+      try {
+        await firstValueFrom(this.authApi.resendVerification(this.resendModel().email.trim()));
+        this.resendSent.set(true);
+      } catch (error) {
+        this.resendFailed.set(true);
+        this.traceId.set(isApiError(error) ? error.traceId : null);
+      }
+    });
   }
 }

@@ -1,3 +1,5 @@
+import { statusLabelKey, statusTone } from './course-status';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { CourseDetailsForm } from './course-details-form';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
@@ -8,7 +10,6 @@ import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ThemeImagePipe } from '../../../core/theme/theme-image.pipe';
 import {
-  BadgeTone,
   PillOption,
   UiAlert,
   UiBadge,
@@ -29,7 +30,6 @@ import {
 } from './admin-courses-api.service';
 
 const DEFAULT_PAGE_SIZE = 20;
-const COURSE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
 @Component({
   selector: 'll-admin-courses-page',
@@ -54,6 +54,7 @@ const COURSE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
   templateUrl: './admin-courses-page.html',
 })
 export class AdminCoursesPage {
+  private readonly languageStore = inject(LanguageRegistryStore);
   private readonly api = inject(AdminCoursesApiService);
   private readonly i18n = inject(I18nStore);
 
@@ -80,7 +81,7 @@ export class AdminCoursesPage {
 
   protected readonly levelFilterOptions = computed<readonly PillOption[]>(() => [
     { value: '', label: this.i18n.translate('catalog.allLevels') },
-    ...COURSE_LEVELS.map((level) => ({ value: level, label: level })),
+    ...this.languageStore.levelOptions(),
   ]);
 
   protected readonly coursesResource = resource({
@@ -124,27 +125,8 @@ export class AdminCoursesPage {
   protected openCreateForm(): void { this.showCreateForm.set(true); }
   protected closeForm(): void { this.showCreateForm.set(false); }
 
-  protected statusTone(status: PublicationStatusValue): BadgeTone {
-    switch (status) {
-      case 'Published':
-        return 'success';
-      case 'Archived':
-        return 'neutral';
-      default:
-        return 'warning';
-    }
-  }
-
-  protected statusLabelKey(status: PublicationStatusValue): string {
-    switch (status) {
-      case 'Published':
-        return 'admin.statusPublished';
-      case 'Archived':
-        return 'admin.statusArchived';
-      default:
-        return 'admin.statusDraft';
-    }
-  }
+  protected readonly statusTone = statusTone;
+  protected readonly statusLabelKey = statusLabelKey;
 
   protected promptStatusChange(
     course: AdminCourseSummaryDto,

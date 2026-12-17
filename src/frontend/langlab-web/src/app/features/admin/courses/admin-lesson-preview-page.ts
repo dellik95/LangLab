@@ -2,7 +2,10 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { LessonReader, parseHandbookJson, UiIcon, UiLessonHandbook, UiStateBox } from '../../../shared/ui';
+import { LessonReader } from '../../../shared/ui/lesson-reader/lesson-reader';
+import { parseHandbookJson } from '../../../shared/ui/lesson-handbook/handbook.models';
+import { UiIcon, UiStateBox } from '../../../shared/ui';
+import { UiLessonHandbook } from '../../../shared/ui/lesson-handbook/ui-lesson-handbook';
 import { AdminCoursesApiService } from './admin-courses-api.service';
 
 @Component({
@@ -11,7 +14,7 @@ import { AdminCoursesApiService } from './admin-courses-api.service';
   template: `
     <section class="space-y-6">
       @if (lesson(); as item) {
-        <nav aria-label="Breadcrumb" class="flex items-center justify-between gap-3 text-sm text-[var(--color-text-secondary)]">
+        <nav [attr.aria-label]="'controls.breadcrumb' | t" class="flex items-center justify-between gap-3 text-sm text-[var(--color-text-secondary)]">
           <a
             [routerLink]="['/admin/courses', item.courseId]"
             class="inline-flex items-center gap-1.5 text-[var(--color-primary)] hover:underline font-medium"

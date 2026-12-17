@@ -65,6 +65,7 @@ describe('VocabularyPage', () => {
 
   it('switches to SRS flashcards tab, flips with aria-pressed and shows FSRS-5 intervals', async () => {
     const apiStub = {
+      revision: () => 0,
       getDictionary: () => of(sampleDict),
       getDueReviews: () => of(sampleQueue),
       getCuratedLexemes: () => of([]),
@@ -103,7 +104,10 @@ describe('VocabularyPage', () => {
     expect(fixture.nativeElement.querySelectorAll('ll-select').length).toBeGreaterThanOrEqual(2);
 
     const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
+    expect(fixture.nativeElement.querySelector('ll-vocabulary-flashcards-tab')).toBeNull();
     tabs[1].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     expect((fixture.nativeElement.textContent as string)).toContain('FSRS-5');
@@ -135,6 +139,7 @@ describe('VocabularyPage', () => {
   it('hides SRS flashcards tab and skips due-reviews API call for Free users', async () => {
     let dueReviewsCalled = false;
     const apiStub = {
+      revision: () => 0,
       getDictionary: () => of(sampleDict),
       getDueReviews: () => {
         dueReviewsCalled = true;
@@ -177,6 +182,7 @@ describe('VocabularyPage', () => {
   it('omits CEFR level selector in the add-word form and saves without levelCode', async () => {
     let savedPayload: unknown = null;
     const apiStub = {
+      revision: () => 0,
       getDictionary: () => of(sampleDict),
       getDueReviews: () => of(sampleQueue),
       getCuratedLexemes: () => of([]),
@@ -207,7 +213,10 @@ describe('VocabularyPage', () => {
         b.querySelector('ll-icon') !== null && (b.textContent ?? '').trim().length > 0 && !b.className.includes('bg-[var(--color-surface-card)]'),
     );
     expect(addBtn).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('ll-vocabulary-add-word-modal')).toBeNull();
     addBtn!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     // Opens inside a modal dialog with styled ll-select (no native <select>)

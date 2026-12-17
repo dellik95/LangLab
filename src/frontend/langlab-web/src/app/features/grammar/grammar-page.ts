@@ -1,23 +1,14 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { GrammarApiService, GrammarTopicDetailDto, GrammarTopicSummaryDto } from '../../core/learning/grammar-api.service';
+import { GrammarApiService, GrammarTopicSummaryDto } from '../../core/learning/grammar-api.service';
 import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiHint,
-  UiIcon,
-  UiInteractiveText,
-  UiSelect,
-  UiSelectOption,
-  UiSpeakButton,
-  UiStateBox,
-} from '../../shared/ui';
-import { GrammarTopic, SPANISH_GRAMMAR_TOPICS } from './grammar-topics.data';
+import { UiAlert, UiBadge, UiButton, UiIcon, UiSelect, UiSelectOption, UiStateBox } from '../../shared/ui';
+import { UiInteractiveText } from '../../shared/ui/word-popover/ui-interactive-text';
+import { UiSpeakButton } from '../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-grammar-page',
@@ -27,7 +18,6 @@ import { GrammarTopic, SPANISH_GRAMMAR_TOPICS } from './grammar-topics.data';
     UiAlert,
     UiBadge,
     UiButton,
-    UiHint,
     UiIcon,
     UiInteractiveText,
     UiSelect,
@@ -36,40 +26,63 @@ import { GrammarTopic, SPANISH_GRAMMAR_TOPICS } from './grammar-topics.data';
   ],
   templateUrl: './grammar-page.html',
 })
-export class GrammarPage implements OnInit {
+export class GrammarPage {
   private readonly i18n = inject(I18nStore);
   private readonly router = inject(Router);
-  private readonly grammarApi = inject(GrammarApiService, { optional: true });
+  private readonly grammarApi = inject(GrammarApiService);
   protected readonly sessionStore = inject(SessionStore);
 
-  protected readonly levels = ['ALL', 'A1', 'A2', 'B1'] as const;
-  protected readonly categories = ['ALL', 'verbs', 'tenses', 'articles', 'pronouns', 'prepositions'] as const;
+  protected readonly levels = computed(() => ['ALL', ...new Set(this.dbTopics().map(topic => topic.levelCode))]);
+  protected readonly categories = computed(() => ['ALL', ...new Set(this.dbTopics().map(topic => topic.category))]);
 
-  protected readonly selectedLevel = signal<string>('ALL');
-  protected readonly selectedCategory = signal<string>('ALL');
-  protected readonly searchQuery = signal<string>('');
-  protected readonly loading = signal(false);
-  protected readonly loadingDetail = signal(false);
+  private readonly context = computed(() => this.sessionStore.learningContext());
+  protected readonly selectedLevel = linkedSignal({ source: this.context, computation: (): string => 'ALL' });
+  protected readonly selectedCategory = linkedSignal({ source: this.context, computation: (): string => 'ALL' });
+  protected readonly searchQuery = linkedSignal({ source: this.context, computation: (): string => '' });
   protected readonly startingPractice = signal(false);
-  protected readonly errorMessage = signal<string | null>(null);
-
-  protected readonly dbTopics = signal<readonly GrammarTopicSummaryDto[]>([]);
-  protected readonly activeDbTopic = signal<GrammarTopicDetailDto | null>(null);
-  protected readonly selectedSlug = signal<string | null>(null);
-
-  // Fallback for isolated unit tests without HttpClient
-  protected readonly fallbackTopics: readonly GrammarTopic[] = SPANISH_GRAMMAR_TOPICS;
-  protected readonly selectedFallbackId = signal<string>(SPANISH_GRAMMAR_TOPICS[0].id);
+  private readonly practiceError = linkedSignal({ source: this.context, computation: (): string | null => null });
+  private readonly topics = rxResource({
+    params: () => ({ language: this.context()?.language, generation: this.context()?.generation }),
+    stream: ({ params }) => this.grammarApi.listGrammarTopics({ language: params.language }),
+  });
+  protected readonly loading = this.topics.isLoading;
+  protected readonly dbTopics = computed(() => this.topics.hasValue()
+    ? this.topics.value().filter(topic => !this.context()?.language || topic.targetLanguage === this.context()?.language) : []);
+  protected readonly selectedSlug = linkedSignal<string | null>(() => this.filteredDbTopics()[0]?.slug ?? null);
+  private readonly detail = rxResource({
+    params: () => {
+      const slug = this.selectedSlug();
+      return slug ? { slug, language: this.context()?.language, generation: this.context()?.generation } : undefined;
+    },
+    stream: ({ params }) => this.grammarApi.getGrammarTopic(params.slug, params.language),
+  });
+  protected readonly loadingDetail = this.detail.isLoading;
+  protected readonly activeDbTopic = computed(() => this.detail.hasValue() &&
+    (!this.context()?.language || this.detail.value().targetLanguage === this.context()?.language) &&
+    this.detail.value().slug === this.selectedSlug() ? this.detail.value() : null);
+  protected readonly errorMessage = computed(() => this.practiceError() ?? (this.topics.error() || this.detail.error() ? 'common.errorGeneric' : null));
 
   protected readonly isEnglish = computed(() => this.i18n.locale() === 'en');
-  protected readonly useApiMode = computed(() => this.dbTopics().length > 0);
+  protected readonly detailError = this.detail.error;
+  protected readonly topicsError = this.topics.error;
+
+  protected retry(): void {
+    if (this.topics.error()) this.topics.reload();
+    else this.detail.reload();
+  }
+
+  protected categoryLabel(category: string): string {
+    const key = 'grammar.cat_' + category;
+    const label = this.i18n.translate(key);
+    return label === key ? category : label;
+  }
   protected readonly categoryOptions = computed<readonly UiSelectOption[]>(() =>
-    this.categories.map((cat) => ({
+    this.categories().map((cat) => ({
       value: cat,
       label:
         cat === 'ALL'
           ? this.i18n.translate('grammar.allCategories')
-          : this.i18n.translate(`grammar.cat_${cat}`),
+          : this.categoryLabel(cat),
     })),
   );
 
@@ -93,70 +106,29 @@ export class GrammarPage implements OnInit {
     });
   });
 
-  protected readonly activeFallbackTopic = computed<GrammarTopic>(
-    () => this.fallbackTopics.find((t) => t.id === this.selectedFallbackId()) ?? this.fallbackTopics[0],
-  );
-
   protected readonly canAskTutor = computed(() =>
     this.sessionStore.hasEntitlement(ENTITLEMENT_KEYS.aiTutor),
   );
 
-  ngOnInit(): void {
-    if (this.grammarApi) {
-      void this.loadTopics();
-    }
-  }
-
-  protected async loadTopics(): Promise<void> {
-    if (!this.grammarApi) return;
-    this.loading.set(true);
-    this.errorMessage.set(null);
-    try {
-      const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
-      const list = await firstValueFrom(this.grammarApi.listGrammarTopics({ language: lang }));
-      this.dbTopics.set(list);
-      if (list.length > 0) {
-        await this.selectDbTopic(list[0].slug);
-      }
-    } catch {
-      // Keep fallback topics visible if offline
-    } finally {
-      this.loading.set(false);
-    }
-  }
-
-  protected async selectDbTopic(slug: string): Promise<void> {
-    if (!this.grammarApi) return;
+  protected selectDbTopic(slug: string): void {
+    this.practiceError.set(null);
     this.selectedSlug.set(slug);
-    this.loadingDetail.set(true);
-    this.errorMessage.set(null);
-    try {
-      const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
-      const detail = await firstValueFrom(this.grammarApi.getGrammarTopic(slug, lang));
-      this.activeDbTopic.set(detail);
-    } catch {
-      this.errorMessage.set('common.errorGeneric');
-    } finally {
-      this.loadingDetail.set(false);
-    }
   }
 
   protected async onStartTopicPractice(slug: string): Promise<void> {
-    if (!this.grammarApi || this.startingPractice()) return;
+    const owner = this.context();
+    if (this.startingPractice() || this.activeDbTopic()?.slug !== slug) return;
     this.startingPractice.set(true);
-    this.errorMessage.set(null);
+    this.practiceError.set(null);
     try {
-      const lang = this.sessionStore.user()?.activeTargetLanguage ?? 'es';
+      const lang = this.activeDbTopic()?.targetLanguage ?? this.sessionStore.learningContext()?.language;
       const session = await firstValueFrom(this.grammarApi.startGrammarPractice(slug, lang));
+      if (owner !== this.context() || slug !== this.selectedSlug()) return;
       await this.router.navigate(['/app/practice/session', session.sessionId]);
     } catch {
-      this.errorMessage.set('practice.startError');
+      if (owner === this.context() && slug === this.selectedSlug()) this.practiceError.set('practice.startError');
     } finally {
       this.startingPractice.set(false);
     }
-  }
-
-  protected selectFallbackTopic(id: string): void {
-    this.selectedFallbackId.set(id);
   }
 }

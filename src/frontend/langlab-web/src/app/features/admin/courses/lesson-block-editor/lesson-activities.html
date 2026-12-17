@@ -1,0 +1,165 @@
+<div class="space-y-4">
+  <!-- Practice -->
+  <ll-card>
+    <div class="space-y-4">
+      <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+        <ll-icon name="target" [size]="16" class="text-[var(--color-primary)]" />
+        {{ 'studio.practiceSectionTitle' | t }}
+      </h3>
+
+      <ll-field [label]="'studio.readingWordsLabel' | t" fieldId="studio-words">
+        <ll-input
+          inputId="studio-words"
+          size="sm"
+          [value]="store.doc().practice.words.join(', ')"
+          (valueChange)="updatePracticeWordsCsv($event)"
+          placeholder="¡Hola!, Gracias, Por favor"
+        />
+      </ll-field>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[var(--color-text-secondary)]">{{
+            'editor.gaps' | t
+          }}</span>
+          <ll-button size="sm" variant="secondary" (clicked)="addGapExercise()">
+            <ll-icon name="plus" [size]="12" /> {{ 'editor.add' | t }}
+          </ll-button>
+        </div>
+        @for (g of store.doc().practice.gaps; track $index; let gIdx = $index) {
+          <div class="flex items-center gap-2">
+            <ll-input
+              size="sm"
+              [value]="g.prompt"
+              (valueChange)="updateGapExercise(gIdx, 'prompt', $event)"
+              placeholder="¡___ días!"
+            />
+            <ll-input
+              size="sm"
+              [value]="g.solution"
+              (valueChange)="updateGapExercise(gIdx, 'solution', $event)"
+              placeholder="Buenos"
+            />
+            <ll-button size="sm" variant="ghost" (clicked)="removeGapExercise(gIdx)"
+              ><ll-icon name="trash" [size]="13"
+            /></ll-button>
+          </div>
+        }
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[var(--color-text-secondary)]">{{
+            'editor.translations' | t
+          }}</span>
+          <ll-button size="sm" variant="secondary" (clicked)="addTranslationExercise()">
+            <ll-icon name="plus" [size]="12" /> {{ 'editor.add' | t }}
+          </ll-button>
+        </div>
+        @for (tr of store.doc().practice.translations; track $index; let tIdx = $index) {
+          <div class="flex items-center gap-2">
+            <ll-input
+              size="sm"
+              [value]="tr.prompt"
+              (valueChange)="updateTranslationExercise(tIdx, 'prompt', $event)"
+              [placeholder]="'editor.task' | t"
+            />
+            <ll-input
+              size="sm"
+              [value]="tr.solution"
+              (valueChange)="updateTranslationExercise(tIdx, 'solution', $event)"
+              [placeholder]="'editor.solution' | t"
+            />
+            <ll-button size="sm" variant="ghost" (clicked)="removeTranslationExercise(tIdx)"
+              ><ll-icon name="trash" [size]="13"
+            /></ll-button>
+          </div>
+        }
+      </div>
+    </div>
+  </ll-card>
+
+  <!-- Quiz -->
+  <ll-card>
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+          <ll-icon name="check-circle" [size]="16" class="text-[var(--color-primary)]" />
+          {{ 'editor.quiz' | t }} ( {{ store.doc().quiz.length }})
+        </h3>
+        <ll-button size="sm" variant="secondary" (clicked)="addQuizQuestion()">
+          <ll-icon name="plus" [size]="12" /> {{ 'editor.question' | t }}
+        </ll-button>
+      </div>
+      @for (q of store.doc().quiz; track $index; let qIdx = $index) {
+        <div
+          class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2"
+        >
+          <div class="flex items-center gap-2">
+            <ll-input
+              size="sm"
+              [value]="q.prompt"
+              (valueChange)="updateQuizQuestion(qIdx, 'prompt', $event)"
+              [placeholder]="'editor.prompt' | t"
+            />
+            <ll-button size="sm" variant="ghost" (clicked)="removeQuizQuestion(qIdx)"
+              ><ll-icon name="trash" [size]="13"
+            /></ll-button>
+          </div>
+          <div class="grid gap-1.5 sm:grid-cols-3">
+            @for (opt of q.options; track $index; let oIdx = $index) {
+              <ll-input
+                size="sm"
+                [value]="opt"
+                (valueChange)="updateQuizOption(qIdx, oIdx, $event)"
+                [placeholder]="'editor.option' | t: { index: oIdx + 1 }"
+              />
+            }
+          </div>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <ll-select
+              size="sm"
+              [options]="quizAnswerOptions(q.options)"
+              [value]="'' + q.answer"
+              (valueChange)="updateQuizAnswer(qIdx, $event)"
+            />
+            <ll-input
+              size="sm"
+              [value]="q.why"
+              (valueChange)="updateQuizQuestion(qIdx, 'why', $event)"
+              [placeholder]="'editor.explanation' | t"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  </ll-card>
+
+  <!-- Mission -->
+  <ll-card>
+    <div class="space-y-3">
+      <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+        <ll-icon name="rocket" [size]="16" class="text-[var(--color-primary)]" />
+        {{ 'editor.mission' | t }}
+      </h3>
+      <ll-input
+        size="sm"
+        [value]="store.doc().mission.title"
+        (valueChange)="updateMission('title', $event)"
+        [placeholder]="'editor.missionTitle' | t"
+      />
+      <ll-textarea
+        [rows]="2"
+        [value]="store.doc().mission.prompt"
+        (valueChange)="updateMission('prompt', $event)"
+        [placeholder]="'editor.missionBody' | t"
+      />
+      <ll-textarea
+        [rows]="2"
+        [value]="store.doc().mission.criteria.join('\n')"
+        (valueChange)="updateMissionCriteriaLines($event)"
+        [placeholder]="'editor.criteria' | t"
+      />
+    </div>
+  </ll-card>
+</div>

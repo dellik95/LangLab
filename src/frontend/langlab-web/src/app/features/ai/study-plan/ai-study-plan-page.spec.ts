@@ -1,7 +1,11 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { learningOptionsFixture } from '../../../core/languages/learning-options.fixture';
+import { SessionStore } from '../../../core/session/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { StudyPlanApi } from '../../../core/ai/study-plan-api.service';
 import { StudyPlansOverviewDto } from '../../../core/ai/ai.models';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { AiStudyPlanPage } from './ai-study-plan-page';
@@ -59,11 +63,19 @@ describe('AiStudyPlanPage', () => {
 
     TestBed.configureTestingModule({
       imports: [AiStudyPlanPage],
-      providers: [provideRouter([]), { provide: AiApiService, useValue: aiStub }],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), { provide: StudyPlanApi, useValue: aiStub }],
     });
 
+    TestBed.inject(SessionStore).setSession({
+      accessToken: 'token', expiresAtUtc: '', user: {
+        id: 'student', email: 'learner@example.com', displayName: 'Student', roles: ['Student'],
+        uiLocale: 'uk', activeTargetLanguage: 'es', onboardingCompleted: true,
+      },
+    });
     const fixture = TestBed.createComponent(AiStudyPlanPage);
     fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne('/api/languages/options').flush(learningOptionsFixture);
+    await fixture.whenStable();
     await new Promise((r) => setTimeout(r, 0));
     fixture.detectChanges();
 

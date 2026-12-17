@@ -1,3 +1,5 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { SessionInvalidation } from '../session/session-invalidation';
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { firstValueFrom } from 'rxjs';
@@ -74,6 +76,8 @@ export const StudentProgressStore = signalStore(
         rewardsRequest++;
         patchState(store, INITIAL_STATE);
       }
+
+      inject(SessionInvalidation).progress.pipe(takeUntilDestroyed()).subscribe(reset);
 
       function selectOwner(language?: string) {
         const current = sessionStore.learningContext();

@@ -28,31 +28,45 @@ function dependencies(file, source) {
 
 test('resolves barrels, type-only imports, re-exports and lazy imports', () => {
   const imports = dependencies(resolve(app, 'app.routes.ts'), [
-    "import type { Course } from './features/catalog/catalog-api.service';",
+    "import type { Course } from './features/catalog/catalog-query';",
     "export * from './shared/ui';",
     "const lazy = () => import('./layouts/admin/admin.routes');",
   ].join('\n'));
   assert.deepEqual(imports, [
-    'features/catalog/catalog-api.service.ts', 'shared/ui/index.ts', 'layouts/admin/admin.routes.ts',
+    'features/catalog/catalog-query.ts', 'shared/ui/index.ts', 'layouts/admin/admin.routes.ts',
+  ]);
+});
+
+function violations(graph) {
+  const result = new Set();
+  const admin = /^(features|layouts)\/admin\//;
+  for (const from of graph.keys()) {
+    if (!/^(core|shared|features|layouts)\//.test(from) || admin.test(from)) continue;
+    const pending = new Set(graph.get(from));
+    for (const to of pending) {
+      if (admin.test(to) || (/^(core|shared)\//.test(from) && to.startsWith('features/'))) {
+        result.add(from + ' -> ' + to);
+        continue;
+      }
+      for (const next of graph.get(to) ?? []) pending.add(next);
+    }
+  }
+  return [...result];
+}
+
+test('follows indirect imports through barrels and cycles', () => {
+  const files = new Map([
+    ['core/x.ts', ['index.ts']],
+    ['index.ts', ['index.ts', 'features/catalog/a.ts']],
+    ['features/student/x.ts', ['exports.ts']],
+    ['exports.ts', ['layouts/admin/b.ts']],
+  ]);
+  assert.deepEqual(violations(files), [
+    'core/x.ts -> features/catalog/a.ts', 'features/student/x.ts -> layouts/admin/b.ts',
   ]);
 });
 
 test('platform and student code keep their feature and admin boundaries', () => {
-  const exceptions = new Set([
-    // API1. Delete each entry when its contract has a shared owner.
-    'core/offline/offline-storage.service.ts -> features/catalog/catalog-api.service.ts',
-    'features/lesson-player/lesson-player-page.ts -> features/admin/admin-cms-api.service.ts',
-  ]);
-  const violations = new Set();
-  const admin = /^(features|layouts)\/admin\//;
-  for (const file of config.fileNames) {
-    const from = local(file);
-    if (!/^(core|shared|features|layouts)\//.test(from) || admin.test(from)) continue;
-    for (const to of dependencies(file, readFileSync(file, 'utf8'))) {
-      if (admin.test(to) || (/^(core|shared)\//.test(from) && to.startsWith('features/'))) {
-        violations.add(from + ' -> ' + to);
-      }
-    }
-  }
-  assert.deepEqual(violations, exceptions, 'Remove stale exceptions. New dependencies need a shared contract.');
+  const graph = new Map(config.fileNames.map(file => [local(file), dependencies(file, readFileSync(file, 'utf8'))]));
+  assert.deepEqual(violations(graph), [], 'New dependencies need a shared contract.');
 });

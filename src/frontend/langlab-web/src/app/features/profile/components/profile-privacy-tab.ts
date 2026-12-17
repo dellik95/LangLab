@@ -6,7 +6,7 @@ import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { DataRequestDto, PrivacyApiService } from '../../../core/profile/privacy-api.service';
-import { SessionStore } from '../../../core/session/session.store';
+import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
 import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink } from '../../../shared/ui';
 
 @Component({
@@ -57,10 +57,10 @@ import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink } from 
                     {{ req.type === 'Export' ? ('privacy.typeExport' | t) : ('privacy.typeDelete' | t) }}
                   </ll-badge>
                   <span class="font-semibold text-[var(--color-text-primary)]">
-                    {{ req.createdAtUtc | date : 'short' }}
+                    {{ req.createdAtUtc | date : 'short' : undefined : formatLocale() }}
                   </span>
                   <span class="text-[var(--color-text-secondary)]">
-                    · {{ req.isExpired ? ('privacy.statusExpired' | t) : (('privacy.expiresLabel' | t) + ': ' + (req.expiresAtUtc | date : 'shortDate')) }}
+                    · {{ req.isExpired ? ('privacy.statusExpired' | t) : (('privacy.expiresLabel' | t) + ': ' + (req.expiresAtUtc | date : 'shortDate' : undefined : formatLocale())) }}
                   </span>
                 </div>
 
@@ -144,7 +144,7 @@ import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink } from 
                 type="button"
                 [disabled]="!acknowledgeConsequences() || confirmPassword().length === 0 || deleting()"
                 (click)="onConfirmDelete()"
-                class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-danger)] px-4 py-2 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-danger-solid)] px-4 py-2 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50 cursor-pointer"
               >
                 <ll-icon name="trash" [size]="14" />
                 <span>{{ deleting() ? ('common.loading' | t) : ('privacy.deleteConfirmBtn' | t) }}</span>
@@ -165,8 +165,9 @@ import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiInput, UiLink } from 
 })
 export class ProfilePrivacyTab implements OnInit {
   private readonly privacyApi = inject(PrivacyApiService);
-  private readonly sessionStore = inject(SessionStore);
+  private readonly coordinator = inject(SessionCoordinator);
   private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
   private readonly router = inject(Router);
 
   protected readonly requests = signal<readonly DataRequestDto[]>([]);
@@ -234,7 +235,7 @@ export class ProfilePrivacyTab implements OnInit {
     this.error.set(null);
     try {
       await firstValueFrom(this.privacyApi.requestAccountDeletion(this.confirmPassword()));
-      this.sessionStore.clearSession();
+      await this.coordinator.clearSession();
       await this.router.navigate(['/']);
     } catch (err: unknown) {
       this.handleError(err);

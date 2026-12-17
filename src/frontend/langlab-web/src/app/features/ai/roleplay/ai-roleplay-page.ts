@@ -1,34 +1,34 @@
-import { DatePipe } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChatIntent, chatMessages } from '../chat-messages';
+import { AiMessages } from '../components/ai-messages';
+import { AiQuota } from '../components/ai-quota';
+import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { SessionStore } from '../../../core/session/session.store';
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
+import { Component, computed, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { AiApiService } from '../../../core/ai/ai-api.service';
+import { RoleplayApi } from '../../../core/ai/roleplay-api.service';
 import {
   AiMessageDto,
-  AiQuotaSummaryDto,
   RoleplayScenarioDto,
   RoleplaySessionDetailDto,
   RoleplaySessionSummaryDto,
 } from '../../../core/ai/ai.models';
-import { isApiError } from '../../../core/api/api-error.model';
+import { aiErrors } from '../ai-error';
+import { aiContext, aiHistory } from '../ai-tool';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import {
-  UiAlert,
-  UiBadge,
-  UiButton,
-  UiIcon,
-  UiSpeakButton,
-  UiStateBox,
-} from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiIcon, UiStateBox } from '../../../shared/ui';
+import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 import { AiToolsNav } from '../components/ai-tools-nav';
 
-const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as const;
 
 @Component({
   selector: 'll-ai-roleplay-page',
   imports: [
+    AiMessages,
+    AiQuota,
     AiToolsNav,
-    DatePipe,
     TranslatePipe,
     UiAlert,
     UiBadge,
@@ -39,26 +39,50 @@ const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'] as 
   ],
   templateUrl: './ai-roleplay-page.html',
 })
-export class AiRoleplayPage implements OnInit {
-  private readonly aiApi = inject(AiApiService);
+export class AiRoleplayPage {
+  private readonly languageStore = inject(LanguageRegistryStore);
+  private readonly sessionStore = inject(SessionStore);
+  private readonly usage = inject(AiUsageApi);
+  private readonly aiApi = inject(RoleplayApi);
   private readonly i18n = inject(I18nStore);
+  protected readonly language = computed(() =>
+    this.sessionStore.learningContext()?.language ?? this.languageStore.defaultLanguage()?.code ?? '',
+  );
+  protected readonly direction = computed(() => this.languageStore.findByCode(this.language()).writingDirection);
+  private readonly context = aiContext(this.language);
 
-  protected readonly spanishChars = SPANISH_CHARS;
+  protected readonly specialChars = computed(() => this.languageStore.findByCode(
+    this.language(),
+  ).specialChars);
 
-  protected readonly scenarios = signal<readonly RoleplayScenarioDto[]>([]);
-  protected readonly recentSessions = signal<readonly RoleplaySessionSummaryDto[]>([]);
-  protected readonly activeSession = signal<RoleplaySessionDetailDto | null>(null);
-  protected readonly quota = signal<AiQuotaSummaryDto | null>(null);
+  private readonly content = rxResource({
+    params: () => this.language() ? this.context.key() : undefined,
+    stream: ({ params }) => this.aiApi.listRoleplayScenarios(params.language, params.locale),
+  });
+  protected readonly scenarios = computed<readonly RoleplayScenarioDto[]>(() => this.content.hasValue() ? this.content.value() : []);
+  private readonly history = aiHistory(this.context, () => this.aiApi.listRoleplaySessions());
+  protected readonly recentSessions = this.history.items;
+  protected readonly activeSession = this.context.local<RoleplaySessionDetailDto | null>(null);
+  private readonly quotaSource = rxResource({
+    params: this.context.key,
+    stream: () => this.usage.getQuota('roleplay'),
+  });
+  protected readonly quota = computed(() => this.quotaSource.hasValue() ? this.quotaSource.value() : null);
 
-  protected readonly loading = signal(false);
-  protected readonly starting = signal(false);
-  protected readonly sending = signal(false);
-  protected readonly finishing = signal(false);
-  protected readonly showDiacritics = signal(false);
-  protected readonly draftText = signal('');
+  private readonly historyLoading = this.context.local(false);
+  protected readonly loading = computed(() => this.historyLoading() || this.history.loading() || this.content.isLoading());
+  private readonly intent = new ChatIntent();
+  private showSession(detail: RoleplaySessionDetailDto) {
+    this.activeSession.set({ ...detail, messages: chatMessages(detail.conversationId, detail.messages) });
+  }
 
-  protected readonly errorMessage = signal<string | null>(null);
-  protected readonly errorTraceId = signal<string | null>(null);
+  protected readonly starting = this.context.local(false);
+  protected readonly sending = this.context.local(false);
+  protected readonly finishing = this.context.local(false);
+  protected readonly showDiacritics = this.context.local(false);
+  protected readonly draftText = this.context.local('');
+
+  protected readonly errors = aiErrors(this.context.key, () => this.content.error() ?? this.history.error());
 
   protected readonly completedMissionsCount = computed(
     () => this.activeSession()?.missions.filter((m) => m.completed).length ?? 0,
@@ -78,20 +102,14 @@ export class AiRoleplayPage implements OnInit {
     return [];
   });
 
-  protected readonly compactRemainingTokens = computed(() => {
-    const tokens = this.quota()?.remainingTokens ?? 0;
-    return tokens >= 1000 ? `${(tokens / 1000).toFixed(1)}k` : String(tokens);
-  });
 
-  ngOnInit(): void {
-    void this.loadInitialData();
-  }
 
   protected async onStartScenario(scenario: RoleplayScenarioDto): Promise<void> {
     if (this.starting()) return;
+    this.onBackToScenarios();
     this.starting.set(true);
-    this.errorMessage.set(null);
-    this.errorTraceId.set(null);
+    this.errors.clear();
+    const valid = this.context.begin();
     try {
       const detail = await firstValueFrom(
         this.aiApi.startRoleplaySession({
@@ -99,33 +117,42 @@ export class AiRoleplayPage implements OnInit {
           instructionLocale: this.i18n.locale(),
         }),
       );
-      this.activeSession.set(detail);
+      if (!valid()) return;
+      this.showSession(detail);
       this.draftText.set('');
-      await this.refreshRecentSessions();
+      this.history.reload();
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     } finally {
-      this.starting.set(false);
+      if (valid()) this.starting.set(false);
     }
   }
 
   protected async onSelectSession(summary: RoleplaySessionSummaryDto): Promise<void> {
-    this.errorMessage.set(null);
-    this.errorTraceId.set(null);
-    this.loading.set(true);
+    this.onBackToScenarios();
+    this.historyLoading.set(true);
+    const valid = this.context.begin();
     try {
       const detail = await firstValueFrom(this.aiApi.getRoleplaySession(summary.id));
-      this.activeSession.set(detail);
+      if (!valid()) return;
+      this.showSession(detail);
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     } finally {
-      this.loading.set(false);
+      if (valid()) this.historyLoading.set(false);
     }
   }
 
   protected onBackToScenarios(): void {
+    this.context.cancel();
+    this.sending.set(false);
+    this.starting.set(false);
+    this.finishing.set(false);
+    this.historyLoading.set(false);
+    this.intent.clear();
+    this.draftText.set('');
     this.activeSession.set(null);
-    this.errorMessage.set(null);
+    this.errors.clear();
   }
 
   protected appendSpecialChar(ch: string): void {
@@ -137,7 +164,7 @@ export class AiRoleplayPage implements OnInit {
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.key === 'Enter' && !event.shiftKey && !event.repeat && !event.isComposing) {
       event.preventDefault();
       void this.onSendTurn();
     }
@@ -145,112 +172,54 @@ export class AiRoleplayPage implements OnInit {
 
   protected async onSendTurn(retryMessage?: AiMessageDto): Promise<void> {
     const session = this.activeSession();
-    if (!session || session.status === 'Completed' || this.sending()) {
+    if (!session || session.status === 'Completed' || this.sending() || this.finishing()) {
       return;
     }
 
     const content = retryMessage ? retryMessage.content : this.draftText().trim();
-    if (!content) {
+    if (!content || (retryMessage && retryMessage.conversationId !== session.conversationId)) {
       return;
     }
 
     this.sending.set(true);
-    this.errorMessage.set(null);
-    this.errorTraceId.set(null);
-    const clientMessageId = retryMessage?.clientMessageId || this.createClientMessageId();
-
+    this.errors.clear();
+    const request = this.intent.begin(session.conversationId, content, retryMessage);
+    const valid = this.context.begin();
     try {
-      if (!retryMessage) {
-        this.draftText.set('');
-      }
-      const res = await firstValueFrom(
-        this.aiApi.sendRoleplayMessage(session.id, { content, clientMessageId }),
-      );
-      this.activeSession.set(res.session);
-      void this.refreshRecentSessions();
-      void this.loadQuota();
+      const res = await firstValueFrom(this.aiApi.sendRoleplayMessage(session.id, request));
+      if (!valid()) return;
+      if (res.session.id !== session.id || res.session.conversationId !== session.conversationId) return;
+      this.showSession(res.session);
+      this.intent.clear();
+      if (!retryMessage && this.draftText().trim() === content) this.draftText.set('');
+      this.history.reload();
+      this.quotaSource.reload();
     } catch (err: unknown) {
-      this.applyError(err);
-      try {
-        const refreshed = await firstValueFrom(this.aiApi.getRoleplaySession(session.id));
-        this.activeSession.set(refreshed);
-      } catch {
-        // Keep current view state
-      }
+      if (valid()) this.errors.show(err);
     } finally {
-      this.sending.set(false);
+      if (valid()) this.sending.set(false);
     }
   }
 
   protected async onFinishSession(): Promise<void> {
     const session = this.activeSession();
-    if (!session || this.finishing()) {
+    if (!session || this.finishing() || this.sending()) {
       return;
     }
 
     this.finishing.set(true);
-    this.errorMessage.set(null);
-    this.errorTraceId.set(null);
+    this.errors.clear();
+    const valid = this.context.begin();
     try {
       const completed = await firstValueFrom(this.aiApi.finishRoleplaySession(session.id));
-      this.activeSession.set(completed);
-      void this.refreshRecentSessions();
-      void this.loadQuota();
+      if (!valid()) return;
+      this.showSession(completed);
+      this.history.reload();
+      this.quotaSource.reload();
     } catch (err: unknown) {
-      this.applyError(err);
+      if (valid()) this.errors.show(err);
     } finally {
-      this.finishing.set(false);
+      if (valid()) this.finishing.set(false);
     }
-  }
-
-  private async loadInitialData(): Promise<void> {
-    this.loading.set(true);
-    try {
-      const [scenarios, sessions] = await Promise.all([
-        firstValueFrom(this.aiApi.listRoleplayScenarios('es', this.i18n.locale())),
-        firstValueFrom(this.aiApi.listRoleplaySessions(20)),
-        this.loadQuota(),
-      ]);
-      this.scenarios.set(scenarios);
-      this.recentSessions.set(sessions);
-    } catch (err: unknown) {
-      this.applyError(err);
-    } finally {
-      this.loading.set(false);
-    }
-  }
-
-  private async refreshRecentSessions(): Promise<void> {
-    try {
-      const sessions = await firstValueFrom(this.aiApi.listRoleplaySessions(20));
-      this.recentSessions.set(sessions);
-    } catch {
-      // Non-blocking history refresh
-    }
-  }
-
-  private async loadQuota(): Promise<void> {
-    try {
-      const q = await firstValueFrom(this.aiApi.getQuota('roleplay'));
-      this.quota.set(q);
-    } catch {
-      // Non-critical quota indicator
-    }
-  }
-
-  private applyError(err: unknown): void {
-    if (isApiError(err)) {
-      this.errorMessage.set(err.detail || this.i18n.translate('common.errorGeneric'));
-      this.errorTraceId.set(err.traceId);
-    } else {
-      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
-      this.errorTraceId.set(null);
-    }
-  }
-
-  private createClientMessageId(): string {
-    return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-      ? crypto.randomUUID()
-      : `rp-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
   }
 }

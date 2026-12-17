@@ -8,6 +8,7 @@
     </ll-link>
   </ll-page-header>
 
+  @if (enrollmentError()) { <ll-alert tone="error" [message]="'common.errorGeneric' | t" /> }
   @if (enrolledNotice()) {
     <ll-alert tone="success" [message]="'path.enrolledSuccess' | t" />
   }
@@ -15,7 +16,7 @@
   @if (pathResource.isLoading() && !path()) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
   } @else if (pathResource.error() && !path()) {
-    <ll-state-box kind="error" [title]="'common.errorGeneric' | t" />
+    <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="pathResource.reload()" />
   } @else if (path(); as data) {
     <!-- CEFR Roadmap Level Stepper (A1–C2) -->
     <nav [attr.aria-label]="'path.levelsAriaLabel' | t" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">

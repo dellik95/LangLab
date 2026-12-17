@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Constants;
 using System.Text;
 using System.Text.Json;
 using LangLab.Ai.Application.Gateway;
@@ -216,6 +217,6 @@ public sealed class GenerateStudyPlanCommandHandler(
     private static string NormalizeLevel(string? level)
     {
         var norm = (level ?? "A2").Trim().ToUpperInvariant();
-        return norm is "A1" or "A2" or "B1" or "B2" or "C1" or "C2" ? norm : "A2";
+        return ProficiencyLevels.IsCefr(norm) ? norm : AiLearningDefaults.Level;
     }
 }

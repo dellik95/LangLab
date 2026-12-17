@@ -1,0 +1,95 @@
+<section class="space-y-6">
+  <ll-page-header
+    [title]="'m4.teamsTitle' | t"
+    [subtitle]="'m4.teamsSubtitle' | t"
+  >
+    <ll-icon headerIcon name="users" [size]="22" />
+  </ll-page-header>
+
+  @if (feedback(); as fb) {
+    <ll-alert [tone]="feedbackTone()" [message]="fb" />
+  }
+
+  <!-- Create Team + Accept Invite -->
+  <div class="grid gap-5 lg:grid-cols-2">
+    <ll-card>
+      <div class="space-y-4">
+        <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+          <ll-icon name="plus" [size]="17" class="text-[var(--color-primary)]" />
+          {{ 'm4.createTeamTitle' | t }}
+        </h2>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="sm:col-span-2">
+            <ll-field [label]="'m4.teamNameLabel' | t" fieldId="team-name">
+              <ll-input inputId="team-name" size="sm" [(value)]="newTeamName" [placeholder]="'m4.teamNamePlaceholder' | t" />
+            </ll-field>
+          </div>
+          <ll-field [label]="'m4.seatLimitLabel' | t" fieldId="team-seats">
+            <ll-input inputId="team-seats" size="sm" type="number" [(value)]="newTeamSeats" />
+          </ll-field>
+        </div>
+        <ll-button variant="primary" size="sm" [loading]="busy()" [disabled]="newTeamName().trim().length < 2" (clicked)="createTeam()">
+          <ll-icon name="users" [size]="14" />
+          {{ 'm4.createTeamBtn' | t }}
+        </ll-button>
+      </div>
+    </ll-card>
+
+    <ll-card>
+      <div class="space-y-4">
+        <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+          <ll-icon name="key" [size]="17" class="text-[var(--color-primary)]" />
+          {{ 'm4.acceptInviteTitle' | t }}
+        </h2>
+        <ll-field [label]="'m4.inviteTokenLabel' | t" fieldId="invite-token">
+          <ll-input inputId="invite-token" size="sm" [(value)]="acceptToken" [placeholder]="'m4.inviteTokenPlaceholder' | t" />
+        </ll-field>
+        <ll-button variant="secondary" size="sm" [loading]="busy()" [disabled]="!acceptToken().trim()" (clicked)="acceptInvite()">
+          <ll-icon name="check" [size]="14" />
+          {{ 'm4.joinTeamBtn' | t }}
+        </ll-button>
+      </div>
+    </ll-card>
+  </div>
+
+
+  @if (teamsResource.isLoading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (teamsResource.error()) {
+    <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="teamsResource.reload()" />
+  } @else {
+    <ll-team-list [teams]="teams()" [selectedTeamId]="activeTeamId()" (selected)="selectTeam($event)" />
+  }
+
+  @if (progressResource.isLoading()) {
+    <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (progressResource.error()) {
+    <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="progressResource.reload()" />
+  } @else if (progress(); as p) {
+    @for (team of [p.team]; track team.id) {
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ll-stat-card [value]="p.team.activeMemberCount + ' / ' + p.team.seatLimit" [label]="'m4.seatsUsedKpi' | t" tone="primary">
+          <ll-icon statIcon name="users" [size]="20" />
+        </ll-stat-card>
+        <ll-stat-card [value]="p.totalPeriodXp + ' XP'" [label]="'m4.teamXpKpi' | t" tone="warm">
+          <ll-icon statIcon name="bolt" [size]="20" />
+        </ll-stat-card>
+        <ll-stat-card [value]="p.totalCompletedLessons" [label]="'m4.teamLessonsKpi' | t" tone="success">
+          <ll-icon statIcon name="check-circle" [size]="20" />
+        </ll-stat-card>
+        <ll-stat-card [value]="p.assignments.length" [label]="'m4.teamAssignmentsKpi' | t" tone="sky">
+          <ll-icon statIcon name="book-open" [size]="20" />
+        </ll-stat-card>
+      </div>
+      <div class="grid gap-5 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-5">
+          <ll-team-members [progress]="p" (changed)="refreshTeam()" />
+        </div>
+        <div class="lg:col-span-5 space-y-5">
+          <ll-team-assignments [progress]="p" (changed)="progressResource.reload()" />
+          <ll-team-challenges [progress]="p" />
+        </div>
+      </div>
+    }
+  }
+</section>

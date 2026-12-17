@@ -10,7 +10,8 @@
   </div>
 
   <div class="grid gap-4 md:grid-cols-2">
-    <ll-field [label]="'admin.courseTitle' | t" fieldId="course-title" [required]="true">
+    <ll-field [label]="'admin.courseTitle' | t" fieldId="course-title"
+      [required]="true" [errorMessage]="requiredError('title')">
       <ll-input
         inputId="course-title"
         [value]="formModel().title"
@@ -22,7 +23,7 @@
       <ll-input inputId="course-cover" [value]="formModel().coverUrl" (valueChange)="updateField('coverUrl', $event)" />
     </ll-field>
     <ll-field [label]="'admin.courseCoverChoose' | t" fieldId="course-cover-file">
-      <input id="course-cover-file" type="file" accept="image/png,image/jpeg,image/webp"
+      <input id="course-cover-file" type="file" [accept]="imageAccept"
         class="block w-full text-sm" [disabled]="saving() || uploadingCover()" (change)="chooseCover($event)" />
       @if (uploadingCover()) {
         <p role="status" class="mt-2 text-sm">{{ 'admin.courseCoverUploading' | t }}</p>
@@ -32,7 +33,8 @@
       }
     </ll-field>
 
-    <ll-field [label]="'admin.courseSlug' | t" fieldId="course-slug" [required]="true">
+    <ll-field [label]="'admin.courseSlug' | t" fieldId="course-slug"
+      [required]="true" [errorMessage]="requiredError('slug')">
       <ll-input
         inputId="course-slug"
         [readonly]="editingCourse() !== null"
@@ -41,7 +43,8 @@
       />
     </ll-field>
 
-    <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="course-lang" [required]="true">
+    <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="course-lang"
+      [required]="true" [errorMessage]="requiredError('targetLanguage')">
       <ll-select
         inputId="course-lang"
         [disabled]="editingCourse() !== null"
@@ -51,19 +54,21 @@
       />
     </ll-field>
 
-    <ll-field [label]="'admin.courseLevel' | t" fieldId="course-level" [required]="true">
+    <ll-field [label]="'admin.courseLevel' | t" fieldId="course-level"
+      [required]="true" [errorMessage]="requiredError('levelCode')">
       <ll-select
         inputId="course-level"
-        [options]="levelSelectOptions"
+        [options]="levelSelectOptions()"
         [value]="formModel().levelCode"
         (valueChange)="updateField('levelCode', $event)"
       />
     </ll-field>
 
-    <ll-field [label]="'admin.courseInstructionLocale' | t" fieldId="course-instruction">
+    <ll-field [label]="'admin.courseInstructionLocale' | t" fieldId="course-instruction"
+      [required]="true" [errorMessage]="requiredError('instructionLocale')">
       <ll-select
         inputId="course-instruction"
-        [options]="instructionLocaleOptions"
+        [options]="instructionLocaleOptions()"
         [value]="formModel().instructionLocale"
         (valueChange)="updateField('instructionLocale', $event)"
       />
@@ -84,7 +89,7 @@
   </div>
 
   <div class="flex flex-wrap items-center gap-1.5">
-    @for (preset of programPresets; track preset) {
+    @for (preset of programPresets(); track preset) {
       <button
         type="button"
         (click)="updateField('program', preset)"

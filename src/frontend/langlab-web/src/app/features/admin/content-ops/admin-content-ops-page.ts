@@ -1,5 +1,10 @@
+import { PendingRows } from '../pending-rows';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { ContentImportResultDto, ContentOperationsApiService } from './content-operations-api.service';
+import { ContentIssueReportDto } from '../../../core/content/lesson-reports-api.service';
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -19,7 +24,6 @@ import {
   UiTabs,
   UiTextarea,
 } from '../../../shared/ui';
-import { AdminCmsApiService, ContentImportResultDto, ContentIssueReportDto } from '../admin-cms-api.service';
 import { AdminCoursesApiService } from '../courses/admin-courses-api.service';
 import { AdminTaxonomyTabComponent } from './admin-taxonomy-tab';
 
@@ -55,7 +59,7 @@ import { AdminTaxonomyTabComponent } from './admin-taxonomy-tab';
         <ll-alert [tone]="feedbackTone()" [message]="fb" />
       }
 
-      <ll-tabs [items]="tabs" [(activeId)]="activeTab" />
+      <ll-tabs [ariaLabel]="'nav.adminContentOps' | t" [items]="tabs()" [(activeId)]="activeTab">
 
       <!-- TAB 1: CONTENT QA & STUDENT REPORTS (#87 [H04]) -->
       @if (activeTab() === 'qa') {
@@ -84,7 +88,7 @@ import { AdminTaxonomyTabComponent } from './admin-taxonomy-tab';
                 {{ 'admin.cmsStudentReportsTitle' | t }}
               </h2>
               <div class="w-44">
-                <ll-select size="sm" icon="filter" [options]="reportStatusOptions" [(value)]="reportStatusFilter" />
+                <ll-select size="sm" icon="filter" [options]="reportStatusOptions()" [(value)]="reportStatusFilter" />
               </div>
             </div>
 
@@ -103,16 +107,16 @@ import { AdminTaxonomyTabComponent } from './admin-taxonomy-tab';
                   </div>
                   <p class="text-sm text-[var(--color-text-primary)]">{{ rep.description }}</p>
                   <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)]">
-                    <span class="text-xs text-[var(--color-text-muted)]">{{ rep.createdAtUtc | date: 'short' }}</span>
+                    <span class="text-xs text-[var(--color-text-muted)]">{{ rep.createdAtUtc | date: 'short' : undefined : formatLocale() }}</span>
                     <div class="flex items-center gap-1.5">
-                      <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="updateReport(rep, 'InProgress')">
-                        InProgress
+                      <ll-button size="sm" variant="secondary" [disabled]="pending.has(rep.id)" (clicked)="updateReport(rep, 'InProgress')">
+                        {{ 'controls.inProgress' | t }}
                       </ll-button>
-                      <ll-button size="sm" variant="primary" [disabled]="busy()" (clicked)="updateReport(rep, 'Resolved')">
-                        Resolved
+                      <ll-button size="sm" variant="primary" [disabled]="pending.has(rep.id)" (clicked)="updateReport(rep, 'Resolved')">
+                        {{ 'controls.resolved' | t }}
                       </ll-button>
-                      <ll-button size="sm" variant="ghost" [disabled]="busy()" (clicked)="updateReport(rep, 'Dismissed')">
-                        Dismissed
+                      <ll-button size="sm" variant="ghost" [disabled]="pending.has(rep.id)" (clicked)="updateReport(rep, 'Dismissed')">
+                        {{ 'controls.dismissed' | t }}
                       </ll-button>
                     </div>
                   </div>
@@ -241,7 +245,7 @@ import { AdminTaxonomyTabComponent } from './admin-taxonomy-tab';
                     </div>
                     <div class="flex items-center gap-2">
                       <ll-badge [tone]="job.status === 'Failed' ? 'danger' : 'success'">{{ job.status }}</ll-badge>
-                      <span class="text-[var(--color-text-muted)]">{{ job.createdAtUtc | date: 'shortTime' }}</span>
+                      <span class="text-[var(--color-text-muted)]">{{ job.createdAtUtc | date: 'shortTime' : undefined : formatLocale() }}</span>
                     </div>
                   </div>
                 } @empty {
@@ -288,13 +292,22 @@ import { AdminTaxonomyTabComponent } from './admin-taxonomy-tab';
       }
       <!-- TAB 4: CONTENT TAXONOMY & LOCALIZATION (#85 [H02]) -->
       @if (activeTab() === 'taxonomy') {
-        <ll-admin-taxonomy-tab />
+        @defer (on immediate) {
+          <ll-admin-taxonomy-tab />
+        } @placeholder {
+          <div class="min-h-24" aria-busy="true"></div>
+        } @error {
+          <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+        }
       }
+      </ll-tabs>
     </section>
   `,
 })
 export class AdminContentOpsPage {
-  private readonly cmsApi = inject(AdminCmsApiService);
+  private readonly i18n = inject(I18nStore);
+  protected readonly formatLocale = this.i18n.intlLocale;
+  private readonly contentOperationsApi = inject(ContentOperationsApiService);
   private readonly coursesApi = inject(AdminCoursesApiService);
 
   protected readonly activeTab = signal('qa');
@@ -303,57 +316,58 @@ export class AdminContentOpsPage {
   protected readonly importResult = signal<ContentImportResultDto | null>(null);
   protected readonly selectedExportCourseId = signal('');
   protected readonly exportedJson = signal('');
+  protected readonly pending = new PendingRows();
   protected readonly busy = signal(false);
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
 
-  protected readonly tabs: readonly UiTabItem[] = [
-    { id: 'qa', label: 'QA та скарги', iconName: 'flag' },
-    { id: 'taxonomy', label: 'Таксономія і переклади', iconName: 'folder' },
-    { id: 'import', label: 'Імпорт курсів', iconName: 'upload' },
-    { id: 'export', label: 'Експорт JSON', iconName: 'download' },
-  ];
+  protected readonly tabs = computed<readonly UiTabItem[]>(() => [
+    { id: 'qa', label: this.i18n.translate('controls.qa'), iconName: 'flag' },
+    { id: 'taxonomy', label: this.i18n.translate('controls.taxonomy'), iconName: 'folder' },
+    { id: 'import', label: this.i18n.translate('controls.import'), iconName: 'upload' },
+    { id: 'export', label: this.i18n.translate('controls.export'), iconName: 'download' },
+  ]);
 
-  protected readonly reportStatusOptions: readonly UiSelectOption[] = [
-    { value: 'all', label: 'Усі статуси / All' },
+  protected readonly reportStatusOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: 'all', label: this.i18n.translate('controls.allStatus') },
     { value: 'Open', label: 'Open' },
     { value: 'InProgress', label: 'InProgress' },
     { value: 'Resolved', label: 'Resolved' },
     { value: 'Dismissed', label: 'Dismissed' },
-  ];
+  ]);
 
-  private readonly healthResource = resource({
-    loader: () => firstValueFrom(this.cmsApi.getContentHealth('all')),
+  private readonly healthResource = rxResource({
+    params: () => this.activeTab() === 'qa' ? true : undefined,
+    stream: () => this.contentOperationsApi.getContentHealth('all'),
   });
 
-  private readonly reportsResource = resource({
-    params: () => this.reportStatusFilter(),
-    loader: ({ params }) => firstValueFrom(this.cmsApi.queryContentReports({ status: params })),
+  private readonly reportsResource = rxResource({
+    params: () => this.activeTab() === 'qa' ? this.reportStatusFilter() : undefined,
+    stream: ({ params }) => this.contentOperationsApi.queryContentReports({ status: params }),
   });
 
-  private readonly jobsResource = resource({
-    loader: () => firstValueFrom(this.cmsApi.listImportJobs(15)),
+  private readonly jobsResource = rxResource({
+    params: () => this.activeTab() === 'import' ? true : undefined,
+    stream: () => this.contentOperationsApi.listImportJobs(15),
   });
 
-  private readonly coursesResource = resource({
-    loader: () =>
-      firstValueFrom(
-        this.coursesApi.queryCourses({
-          search: null,
-          targetLanguage: null,
-          levelCode: null,
-          status: null,
-          page: 1,
-          pageSize: 50,
-        }),
-      ),
+  private readonly coursesResource = rxResource({
+    params: () => this.activeTab() === 'export' ? true : undefined,
+    stream: () => this.coursesApi.queryCourses({
+      search: null,
+      targetLanguage: null,
+      levelCode: null,
+      status: null,
+      page: 1,
+      pageSize: 50,
+    }),
   });
 
-  protected readonly health = computed(() => this.healthResource.value() ?? null);
-  protected readonly reports = computed(() => this.reportsResource.value()?.items ?? []);
-  protected readonly importJobs = computed(() => this.jobsResource.value() ?? []);
+  protected readonly health = computed(() => this.healthResource.hasValue() ? this.healthResource.value() : null);
+  protected readonly reports = computed(() => this.reportsResource.hasValue() ? this.reportsResource.value().items : []);
+  protected readonly importJobs = computed(() => this.jobsResource.hasValue() ? this.jobsResource.value() : []);
   protected readonly courseSelectOptions = computed<readonly UiSelectOption[]>(() =>
-    (this.coursesResource.value()?.items ?? []).map((c) => ({
+    (this.coursesResource.hasValue() ? this.coursesResource.value().items : []).map((c) => ({
       value: c.id,
       label: c.title,
       badge: `${c.targetLanguage.toUpperCase()} ${c.levelCode}`,
@@ -361,32 +375,37 @@ export class AdminContentOpsPage {
   );
 
   protected async updateReport(rep: ContentIssueReportDto, status: string): Promise<void> {
-    this.busy.set(true);
+    if (!this.pending.start(rep.id)) return;
     try {
-      await firstValueFrom(this.cmsApi.updateContentReportStatus(rep.id, status, null));
+      await firstValueFrom(this.contentOperationsApi.updateContentReportStatus(rep.id, status, null));
       this.reportsResource.reload();
-      this.healthResource.reload();
+    } catch (error) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
     } finally {
-      this.busy.set(false);
+      this.pending.finish(rep.id);
     }
   }
 
   protected async runImport(dryRun: boolean): Promise<void> {
+    const payload = this.importJson().trim();
+    if (this.busy() || !payload || (!dryRun && !confirm(this.i18n.translate('editor.importWarning')))) return;
     this.busy.set(true);
     this.feedback.set(null);
     try {
-      const res = await firstValueFrom(this.cmsApi.importCoursePackage(this.importJson(), dryRun));
+      const res = await firstValueFrom(this.contentOperationsApi.importCoursePackage(payload, dryRun));
+      if (this.importJson().trim() !== payload) return;
       this.importResult.set(res);
       this.jobsResource.reload();
       this.feedbackTone.set(res.errors.length === 0 ? 'success' : 'error');
       this.feedback.set(
         dryRun
-          ? `Dry-Run завершено: модулів +${res.modulesToCreate}/~${res.modulesToUpdate}, уроків +${res.lessonsToCreate}/~${res.lessonsToUpdate}.`
-          : `Імпорт курсу «${res.courseSlug}» успішно виконано.`,
+          ? this.i18n.translate('notices.dry', { modules: res.modulesToCreate, updatedModules: res.modulesToUpdate, lessons: res.lessonsToCreate, updatedLessons: res.lessonsToUpdate })
+          : this.i18n.translate('notices.imported', { course: res.courseSlug }),
       );
     } catch (err: unknown) {
       this.feedbackTone.set('error');
-      this.feedback.set(extractApiError(err, 'Import failed.'));
+      this.feedback.set(extractApiError(err, this.i18n.translate('common.errorGeneric')));
     } finally {
       this.busy.set(false);
     }
@@ -394,13 +413,16 @@ export class AdminContentOpsPage {
 
   protected async exportSelectedCourse(): Promise<void> {
     const id = this.selectedExportCourseId();
-    if (!id) return;
+    if (!id || this.busy()) return;
     this.busy.set(true);
     try {
-      const pkg = await firstValueFrom(this.cmsApi.exportCourse(id));
+      const pkg = await firstValueFrom(this.contentOperationsApi.exportCourse(id));
       this.exportedJson.set(JSON.stringify(pkg, null, 2));
       this.feedbackTone.set('success');
-      this.feedback.set('Пакет курсу експортовано у канонічний JSON.');
+      this.feedback.set(this.i18n.translate('notices.exported'));
+    } catch (error) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
     } finally {
       this.busy.set(false);
     }

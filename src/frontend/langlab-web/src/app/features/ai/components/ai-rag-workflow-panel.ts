@@ -1,3 +1,4 @@
+import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { Component, computed, inject, signal } from '@angular/core';
 import { SessionStore, ENTITLEMENT_KEYS } from '../../../core/session/session.store';
 import { RouterLink } from '@angular/router';
@@ -42,7 +43,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../sh
             size="sm"
             variant="primary"
             [loading]="running()"
-            [disabled]="topicQuery().trim().length < 3"
+            [disabled]="!level() || topicQuery().trim().length < 3"
             (clicked)="runWorkflow()"
           >
             <ll-icon name="rocket" [size]="14" />
@@ -118,6 +119,8 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../sh
   `,
 })
 export class AiRagWorkflowPanelComponent {
+  private readonly registry = inject(LanguageRegistryStore);
+  protected readonly level = computed(() => this.registry.data()?.defaultAiLevel);
   private readonly session = inject(SessionStore);
   protected readonly searchOnly = computed(() => !this.session.hasEntitlement(ENTITLEMENT_KEYS.aiTutor)
     || !this.session.hasEntitlement(ENTITLEMENT_KEYS.aiExerciseGenerator));
@@ -130,16 +133,18 @@ export class AiRagWorkflowPanelComponent {
   protected readonly result = signal<ExplainAndPracticeWorkflowResponse | null>(null);
 
   protected async runWorkflow(): Promise<void> {
-    if (this.topicQuery().trim().length < 3) return;
+    const levelCode = this.level();
+    const targetLanguage = this.session.learningContext()?.language ?? this.registry.defaultLanguage()?.code;
+    if (!levelCode || !targetLanguage || this.topicQuery().trim().length < 3) return;
     this.running.set(true);
     this.error.set(null);
     try {
       const res = await firstValueFrom(
         this.knowledgeApi.runExplainAndPractice({
           topicQuery: this.topicQuery().trim(),
-          targetLanguage: this.session.user()?.activeTargetLanguage ?? 'es',
+          targetLanguage,
           instructionLocale: this.i18n.locale(),
-          levelCode: 'A1',
+          levelCode,
           exerciseCount: 3,
         }),
       );

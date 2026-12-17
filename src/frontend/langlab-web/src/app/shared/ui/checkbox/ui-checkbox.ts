@@ -1,3 +1,5 @@
+import { UiFormControl } from '../field/ui-form-control';
+import type { FormCheckboxControl } from '@angular/forms/signals';
 import { Component, input, model } from '@angular/core';
 import { UiIcon } from '../icon/ui-icon';
 
@@ -19,13 +21,18 @@ export type CheckboxSize = 'sm' | 'md';
     >
       <span class="relative inline-flex shrink-0 items-center justify-center" [class]="variant() === 'switch' ? 'mt-0.5' : 'mt-0.5'">
         <input
-          [id]="inputId() || null"
+          #nativeControl
+          [attr.id]="id()"
           type="checkbox"
           class="peer sr-only"
           [checked]="checked()"
           [disabled]="disabled()"
           [attr.aria-label]="ariaLabel()"
-          [attr.aria-invalid]="invalid() || null"
+          [attr.aria-describedby]="describedBy()"
+          [attr.aria-invalid]="isInvalid() || null"
+          [required]="isRequired()"
+          [attr.aria-readonly]="readonly() || null"
+          (click)="onClick($event)"
           (change)="onNativeChange($event)"
         />
 
@@ -37,7 +44,7 @@ export type CheckboxSize = 'sm' | 'md';
               (size() === 'sm' ? 'h-5 w-9 ' : 'h-6 w-11 ') +
               (checked()
                 ? tone() === 'danger'
-                  ? 'border-[var(--color-danger)] bg-[var(--color-danger)]'
+                  ? 'border-[var(--color-danger)] bg-[var(--color-danger-solid)]'
                   : 'border-[var(--color-primary)] bg-[var(--color-primary)]'
                 : 'border-[var(--color-border)] bg-[var(--color-surface-subtle)] group-hover:border-[var(--color-primary)]/60')
             "
@@ -62,7 +69,7 @@ export type CheckboxSize = 'sm' | 'md';
               (size() === 'sm' ? 'h-4 w-4 rounded-md ' : 'h-5 w-5 rounded-lg ') +
               (checked()
                 ? tone() === 'danger'
-                  ? 'border-[var(--color-danger)] bg-[var(--color-danger)] text-white shadow-xs'
+                  ? 'border-[var(--color-danger)] bg-[var(--color-danger-solid)] text-white shadow-xs'
                   : 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white shadow-xs'
                 : invalid()
                   ? 'border-[var(--color-danger)] bg-[var(--color-surface-card)] text-transparent'
@@ -103,7 +110,7 @@ export type CheckboxSize = 'sm' | 'md';
     </label>
   `,
 })
-export class UiCheckbox {
+export class UiCheckbox extends UiFormControl implements FormCheckboxControl {
   readonly checked = model<boolean>(false);
   readonly variant = input<CheckboxVariant>('checkbox');
   readonly tone = input<CheckboxTone>('primary');
@@ -111,12 +118,13 @@ export class UiCheckbox {
   readonly layout = input<'inline' | 'between'>('inline');
   readonly label = input<string>('');
   readonly description = input<string>('');
-  readonly disabled = input<boolean>(false);
-  readonly invalid = input<boolean>(false);
-  readonly inputId = input<string>('');
-  readonly ariaLabel = input<string | null>(null);
+
+  protected onClick(event: Event): void {
+    if (this.readonly()) event.preventDefault();
+  }
 
   protected onNativeChange(event: Event): void {
+    if (this.readonly() || this.disabled()) return;
     const next = (event.target as HTMLInputElement).checked;
     this.checked.set(next);
   }

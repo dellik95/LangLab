@@ -11,13 +11,15 @@ public sealed record TranslationRow(Guid Id, string SourceText, string Translate
 public sealed record TranslationPage(List<TranslationRow> Items, int Count);
 public sealed record ProviderUsage(string Provider, string Status, int Requests, long Characters, decimal CostUsd, double LatencyMs);
 
+public enum ProviderUpdateResult { Updated, Missing, Conflict }
+
 public interface ITranslationAdministrationStore
 {
     Task<List<ProviderUsage>> GetUsageAsync(CancellationToken ct);
     Task<TranslationPage> SearchAsync(TranslationSearch search, CancellationToken ct);
     Task<string?> GetHistoryAsync(Guid id, CancellationToken ct);
     Task<TranslationEntry?> LoadAsync(Guid id, CancellationToken ct);
-    Task<bool> UpdateProviderAsync(TranslationProviderConfiguration input, CancellationToken ct);
+    Task<ProviderUpdateResult> UpdateProviderAsync(TranslationProviderUpdate input, CancellationToken ct);
     void Add(TranslationEntry entry);
     void Remove(TranslationEntry entry);
     Task<bool> TrySaveAsync(TranslationChangeAudit change, CancellationToken ct);

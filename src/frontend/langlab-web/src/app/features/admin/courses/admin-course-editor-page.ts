@@ -1,28 +1,26 @@
+import { rxResource } from '@angular/core/rxjs-interop';
+import { statusLabelKey, statusTone } from './course-status';
+import { CourseLessonForm } from './course-lesson-form';
+import { CourseModuleForm } from './course-module-form';
+import { LessonEditingApiService } from './lesson-editing-api.service';
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
-  BadgeTone,
   UiAlert,
   UiBadge,
   UiButton,
   UiCard,
   UiConfirmDialog,
-  UiField,
   UiIcon,
-  UiInput,
-  UiSelect,
-  UiSelectOption,
   UiStateBox,
   UiTabItem,
   UiTabs,
-  UiTextarea,
 } from '../../../shared/ui';
-import { AdminCmsApiService } from '../admin-cms-api.service';
 import {
   AdminCoursesApiService,
   AdminLessonDetailDto,
@@ -33,21 +31,6 @@ import { CourseDetailsForm } from './course-details-form';
 import { ModuleLessonGenerator } from './module-lesson-generator';
 import { LessonBlockEditorComponent } from './lesson-block-editor/lesson-block-editor';
 
-interface ModuleFormModel {
-  title: string;
-  summary: string;
-  status: PublicationStatusValue;
-}
-
-interface LessonFormModel {
-  slug: string;
-  title: string;
-  summary: string;
-  theoryText: string;
-  examplesText: string;
-  position: number;
-}
-
 @Component({
   selector: 'll-admin-course-editor-page',
   imports: [
@@ -57,6 +40,8 @@ interface LessonFormModel {
     LessonBlockEditorComponent,
     ModuleLessonGenerator,
     CourseDetailsForm,
+    CourseLessonForm,
+    CourseModuleForm,
     RouterLink,
     TranslatePipe,
     UiAlert,
@@ -64,20 +49,16 @@ interface LessonFormModel {
     UiButton,
     UiCard,
     UiConfirmDialog,
-    UiField,
     UiIcon,
-    UiInput,
-    UiSelect,
     UiStateBox,
     UiTabs,
-    UiTextarea,
   ],
   templateUrl: './admin-course-editor-page.html',
 })
 export class AdminCourseEditorPage {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(AdminCoursesApiService);
-  private readonly cmsApi = inject(AdminCmsApiService);
+  private readonly lessonEditingApi = inject(LessonEditingApiService);
   private readonly i18n = inject(I18nStore);
 
   protected readonly detailsOpen = signal(false);
@@ -89,7 +70,7 @@ export class AdminCourseEditorPage {
   protected readonly moduleToDelete = signal<AdminModuleDetailDto | null>(null);
 
   protected readonly aiModuleId = signal<string | null>(null);
-  protected readonly activeLessonModuleId = signal<string | null>(null);
+  protected readonly lessonParent = signal<AdminModuleDetailDto | null>(null);
   protected readonly lessonToDelete = signal<AdminLessonDetailDto | null>(null);
   protected readonly pendingCourseStatus = signal<PublicationStatusValue | null>(null);
 
@@ -97,39 +78,10 @@ export class AdminCourseEditorPage {
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
 
-  protected readonly moduleModel = signal<ModuleFormModel>({
-    title: '',
-    summary: '',
-    status: 'Draft',
-  });
-
-  protected readonly lessonModel = signal<LessonFormModel>({
-    slug: '',
-    title: '',
-    summary: '',
-    theoryText: '',
-    examplesText: '',
-    position: 1,
-  });
-
   protected readonly editorTabs = computed<readonly UiTabItem[]>(() => [
     { id: 'structure', label: this.i18n.translate('admin.cmsStructureTab'), iconName: 'layers' },
     { id: 'blocks', label: this.i18n.translate('admin.cmsBlockEditorTab'), iconName: 'code' },
   ]);
-
-  protected readonly pubStatusOptions = computed<readonly UiSelectOption[]>(() => [
-    { value: 'Draft', label: this.i18n.translate('admin.statusDraft') },
-    { value: 'Published', label: this.i18n.translate('admin.statusPublished') },
-    { value: 'Archived', label: this.i18n.translate('admin.statusArchived') },
-  ]);
-
-  protected updateModuleField<K extends keyof ModuleFormModel>(field: K, value: ModuleFormModel[K]): void {
-    this.moduleModel.update((prev) => ({ ...prev, [field]: value }));
-  }
-
-  protected updateLessonField<K extends keyof LessonFormModel>(field: K, value: LessonFormModel[K]): void {
-    this.lessonModel.update((prev) => ({ ...prev, [field]: value }));
-  }
 
   protected openLessonBlockEditor(mod: AdminModuleDetailDto, lesson: AdminLessonDetailDto): void {
     this.blockEditorLesson.set({ id: lesson.id, moduleTitle: mod.title });
@@ -140,51 +92,26 @@ export class AdminCourseEditorPage {
     this.courseResource.reload();
   }
 
-  protected readonly courseResource = resource({
+  protected readonly courseResource = rxResource({
     params: () => this.courseId(),
-    loader: ({ params }) => firstValueFrom(this.api.getCourse(params)),
+    stream: ({ params }) => this.api.getCourse(params),
   });
 
-  protected readonly course = computed(() => this.courseResource.value() ?? null);
+  protected readonly course = computed(() => this.courseResource.hasValue() ? this.courseResource.value() : null);
   protected readonly modules = computed(() => this.course()?.modules ?? []);
 
-  protected statusTone(status: PublicationStatusValue): BadgeTone {
-    switch (status) {
-      case 'Published':
-        return 'success';
-      case 'Archived':
-        return 'neutral';
-      default:
-        return 'warning';
-    }
-  }
-
-  protected statusLabelKey(status: PublicationStatusValue): string {
-    switch (status) {
-      case 'Published':
-        return 'admin.statusPublished';
-      case 'Archived':
-        return 'admin.statusArchived';
-      default:
-        return 'admin.statusDraft';
-    }
-  }
+  protected readonly statusTone = statusTone;
+  protected readonly statusLabelKey = statusLabelKey;
 
   protected openCreateModule(): void {
     this.editingModule.set(null);
     this.errorMessage.set(null);
-    this.moduleModel.set({ title: '', summary: '', status: 'Draft' });
     this.showModuleForm.set(true);
   }
 
   protected openEditModule(module: AdminModuleDetailDto): void {
     this.editingModule.set(module);
     this.errorMessage.set(null);
-    this.moduleModel.set({
-      title: module.title,
-      summary: module.summary,
-      status: module.status,
-    });
     this.showModuleForm.set(true);
   }
 
@@ -194,101 +121,7 @@ export class AdminCourseEditorPage {
   }
 
   protected openCreateLesson(module: AdminModuleDetailDto): void {
-    this.activeLessonModuleId.set(module.id);
-    this.errorMessage.set(null);
-    this.lessonModel.set({
-      slug: '',
-      title: '',
-      summary: '',
-      theoryText: '',
-      examplesText: '',
-      position: module.lessons.length + 1,
-    });
-  }
-
-  protected closeLessonForm(): void {
-    this.activeLessonModuleId.set(null);
-  }
-
-  protected async saveModule(event: Event): Promise<void> {
-    event.preventDefault();
-    if (this.saving()) {
-      return;
-    }
-
-    const value = this.moduleModel();
-    if (!value.title.trim()) {
-      return;
-    }
-
-    this.saving.set(true);
-    this.errorMessage.set(null);
-    this.traceId.set(null);
-
-    try {
-      const editing = this.editingModule();
-      if (editing) {
-        await firstValueFrom(
-          this.api.updateModule(editing.id, {
-            title: value.title.trim(),
-            summary: value.summary.trim(),
-            status: value.status,
-            expectedVersion: editing.version,
-          }),
-        );
-      } else {
-        await firstValueFrom(
-          this.api.createModule(this.courseId(), {
-            title: value.title.trim(),
-            summary: value.summary.trim(),
-          }),
-        );
-      }
-
-      this.closeModuleForm();
-      this.courseResource.reload();
-    } catch (error: unknown) {
-      this.handleError(error);
-    } finally {
-      this.saving.set(false);
-    }
-  }
-
-  protected async saveLesson(event: Event): Promise<void> {
-    event.preventDefault();
-    const moduleId = this.activeLessonModuleId();
-    if (!moduleId || this.saving()) {
-      return;
-    }
-
-    const value = this.lessonModel();
-    if (!value.title.trim() || !value.slug.trim()) {
-      return;
-    }
-
-    this.saving.set(true);
-    this.errorMessage.set(null);
-    this.traceId.set(null);
-
-    try {
-      await firstValueFrom(
-        this.api.createLesson(moduleId, {
-          slug: value.slug.trim().toLowerCase(),
-          title: value.title.trim(),
-          summary: value.summary.trim(),
-          theoryText: value.theoryText,
-          examplesText: value.examplesText,
-          position: Number(value.position) || null,
-        }),
-      );
-
-      this.closeLessonForm();
-      this.courseResource.reload();
-    } catch (error: unknown) {
-      this.handleError(error);
-    } finally {
-      this.saving.set(false);
-    }
+    this.lessonParent.set(module);
   }
 
   protected async moveModule(index: number, delta: -1 | 1): Promise<void> {
@@ -354,7 +187,7 @@ export class AdminCourseEditorPage {
     this.saving.set(true);
     this.errorMessage.set(null);
     try {
-      await firstValueFrom(this.cmsApi.reorderLessons(moduleId, orderedIds));
+      await firstValueFrom(this.lessonEditingApi.reorderLessons(moduleId, orderedIds));
       this.courseResource.reload();
     } catch (error: unknown) {
       this.handleError(error);

@@ -77,7 +77,7 @@ export const GOAL_RECOMMENDATIONS: Readonly<Record<LearningGoalId, GoalRecommend
 
 export function getGoalLabelKey(goalId: string): string {
   const key = goalId.trim().toLowerCase() as LearningGoalId;
-  return GOAL_RECOMMENDATIONS[key]?.labelKey ?? 'onboarding.goalTravel';
+  return GOAL_RECOMMENDATIONS[key]?.labelKey ?? goalId;
 }
 
 export function getGoalRecommendations(goals: readonly string[]): readonly GoalRecommendation[] {

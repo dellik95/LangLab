@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
-import { API_ROUTES } from '../constants/app.constants';
+import { SESSION_API_ROUTES } from '../constants/app.constants';
 
 export type UiThemeValue = 'System' | 'Light' | 'Dark';
 export type OnboardingStepValue = 'NotStarted' | 'Goals' | 'Level' | 'Interests' | 'Plan' | 'Completed';
@@ -55,19 +55,19 @@ export class ProfileApiService {
 
   getProfile(targetLanguage?: string): Observable<UserProfileDto> {
     const params = targetLanguage ? new HttpParams().set('targetLanguage', targetLanguage) : undefined;
-    return this.http.get<UserProfileDto>(buildApiUrl(this.apiBaseUrl, API_ROUTES.meProfile), { params });
+    return this.http.get<UserProfileDto>(buildApiUrl(this.apiBaseUrl, SESSION_API_ROUTES.meProfile), { params });
   }
 
   patchProfile(payload: PatchUserProfileDto): Observable<UserProfileDto> {
     return this.http.patch<UserProfileDto>(
-      buildApiUrl(this.apiBaseUrl, API_ROUTES.meProfile),
+      buildApiUrl(this.apiBaseUrl, SESSION_API_ROUTES.meProfile),
       payload,
     );
   }
 
   updateUiLocale(uiLocale: string): Observable<{ readonly uiLocale: string; readonly profileVersion: number }> {
     return this.http.put<{ readonly uiLocale: string; readonly profileVersion: number }>(
-      buildApiUrl(this.apiBaseUrl, API_ROUTES.meLocale),
+      buildApiUrl(this.apiBaseUrl, SESSION_API_ROUTES.meLocale),
       { uiLocale },
     );
   }

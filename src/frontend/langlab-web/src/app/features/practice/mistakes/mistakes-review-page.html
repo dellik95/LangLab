@@ -80,7 +80,7 @@
                     ×{{ item.wrongCount }} {{ 'ux.mistakesWrongTimes' | t }}
                   </ll-badge>
                   <span class="text-[var(--color-text-secondary)]">
-                    {{ item.lastMistakeAtUtc | date : 'short' }}
+                    {{ item.lastMistakeAtUtc | date : 'short' : undefined : formatLocale() }}
                   </span>
                 </div>
 

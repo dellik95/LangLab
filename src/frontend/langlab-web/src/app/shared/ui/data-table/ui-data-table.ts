@@ -14,6 +14,7 @@ export class UiDataTable {
   readonly loadingLabel = input('Loading...');
   readonly emptyTitle = input('No results');
   readonly emptyDescription = input<string | null>(null);
+  readonly paginationDisabled = input(false);
   readonly page = input(1);
   readonly totalPages = input(1);
   readonly prevLabel = input('Previous');

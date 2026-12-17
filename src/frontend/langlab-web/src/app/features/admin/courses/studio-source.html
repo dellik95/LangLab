@@ -1,0 +1,231 @@
+@if (feedback(); as fb) {
+  <ll-alert [tone]="feedbackTone()" [message]="fb" />
+}
+<div class="grid gap-6 lg:grid-cols-12 items-start">
+  <!-- Left: File Dropzone + Extracted/Pasted Material -->
+  <div class="lg:col-span-7 min-w-0 space-y-5">
+    <ll-card padding="lg">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2
+            class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+          >
+            <ll-icon name="upload" [size]="18" class="text-[var(--color-primary)]" />
+            {{ 'studio.step1MaterialTitle' | t }}
+          </h2>
+          <ll-badge tone="primary">.pptx · .docx · .pdf · .md · .txt</ll-badge>
+        </div>
+
+        <!-- Drag-and-Drop File Upload Zone -->
+        <div
+          (dragover)="onDragOver($event)"
+          (dragleave)="draggingOver.set(false)"
+          (drop)="onFileDrop($event)"
+          class="rounded-2xl border-2 border-dashed p-6 text-center transition-all space-y-3"
+          [class]="
+            draggingOver()
+              ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)]/40'
+              : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)]/70 hover:border-[var(--color-primary)]/60'
+          "
+        >
+          <span
+            class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+          >
+            <ll-icon name="file-text" [size]="24" />
+          </span>
+          <div class="space-y-1">
+            <p class="text-sm font-bold text-[var(--color-text-primary)]">
+              {{ 'studio.dropzoneHeading' | t }}
+            </p>
+            <p class="text-xs text-[var(--color-text-secondary)]">
+              {{ 'studio.dropzoneSubtitle' | t }}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <label
+              class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-95 cursor-pointer"
+            >
+              <ll-icon name="upload" [size]="14" />
+              <span>{{
+                extracting() ? ('common.loading' | t) : ('studio.chooseFileBtn' | t)
+              }}</span>
+              <input
+                id="ai-studio-file-input"
+                type="file"
+                accept=".pptx,.docx,.pdf,.md,.txt,.csv,.json"
+                class="sr-only"
+                (change)="onFileSelected($event)"
+              />
+            </label>
+          </div>
+
+          @if (extractedInfo(); as info) {
+            <div
+              class="mt-3 rounded-xl border border-[var(--color-success)]/35 bg-[var(--color-success-soft)]/40 px-3.5 py-2.5 text-left text-xs space-y-1"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-[var(--color-text-primary)] flex items-center gap-1.5">
+                  <ll-icon name="check-circle" [size]="14" class="text-[var(--color-success)]" />
+                  {{ info.fileName }}
+                </span>
+                <ll-badge tone="success"
+                  >{{ info.unitCount }} {{ info.unitLabel }} ·
+                  {{ info.characterCount }} chars</ll-badge
+                >
+              </div>
+              @for (w of info.warnings; track w) {
+                <p class="text-[11px] text-[var(--color-warning)]">{{ w }}</p>
+              }
+            </div>
+          }
+        </div>
+
+        <ll-field
+          [label]="'studio.courseTopicLabel' | t"
+          fieldId="ai-course-title"
+          [required]="true"
+        >
+          <ll-input
+            inputId="ai-course-title"
+            [(value)]="sourceTitle"
+            [placeholder]="'studio.courseTopicPlaceholder' | t"
+          />
+        </ll-field>
+
+        <ll-field
+          [label]="'studio.extractedOrPastedLabel' | t"
+          fieldId="ai-course-source"
+          [required]="true"
+          [hint]="'studio.extractedOrPastedHint' | t"
+        >
+          <ll-textarea
+            inputId="ai-course-source"
+            [rows]="9"
+            [(value)]="sourceText"
+            [placeholder]="'studio.sourceNotesPlaceholder' | t"
+          />
+        </ll-field>
+      </div>
+    </ll-card>
+  </div>
+
+  <!-- Right: Audience, Level, Style & Generate CTA -->
+  <div class="lg:col-span-5 space-y-5">
+    <ll-card padding="lg">
+      <div class="space-y-5">
+        <h2
+          class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+        >
+          <ll-icon name="sliders" [size]="18" class="text-[var(--color-primary)]" />
+          {{ 'studio.step2AudienceTitle' | t }}
+        </h2>
+
+        <!-- Visual Audience Selector Cards -->
+        <div class="space-y-2">
+          <span class="block text-xs font-bold text-[var(--color-text-secondary)]">
+            {{ 'studio.audienceLabel' | t }}
+          </span>
+          <div class="grid grid-cols-2 gap-2.5">
+            @for (aud of audienceCards; track aud.value) {
+              <button
+                type="button"
+                (click)="targetAudience.set(aud.value)"
+                [attr.aria-pressed]="targetAudience() === aud.value"
+                class="rounded-2xl border p-3 text-left transition-all space-y-1 cursor-pointer"
+                [class]="
+                  targetAudience() === aud.value
+                    ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)]/45 shadow-2xs'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] hover:border-[var(--color-primary)]/50'
+                "
+              >
+                <div class="flex items-center gap-2">
+                  <ll-icon [name]="aud.icon" [size]="16" class="text-[var(--color-primary)]" />
+                  <span class="text-xs font-extrabold text-[var(--color-text-primary)]">{{
+                    aud.labelKey | t
+                  }}</span>
+                </div>
+                <p class="text-[11px] text-[var(--color-text-secondary)] leading-snug">
+                  {{ aud.descKey | t }}
+                </p>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <ll-field [label]="'admin.targetLanguage' | t" fieldId="ai-lang">
+            <ll-select inputId="ai-lang" [options]="languageOptions()" [(value)]="targetLanguage" />
+          </ll-field>
+          <ll-field [label]="'admin.instructionLocale' | t" fieldId="ai-locale">
+            <ll-select
+              inputId="ai-locale"
+              [options]="localeOptions()"
+              [(value)]="instructionLocale"
+            />
+          </ll-field>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <ll-field [label]="'admin.levelCode' | t" fieldId="ai-level">
+            <ll-select inputId="ai-level" [options]="levelOptions()" [(value)]="levelCode" />
+          </ll-field>
+          <ll-field [label]="'studio.styleLabel' | t" fieldId="ai-style">
+            <ll-select inputId="ai-style" [options]="styleOptions()" [(value)]="pedagogicalStyle" />
+          </ll-field>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <ll-field [label]="'studio.modulesCountLabel' | t" fieldId="ai-mod-cnt">
+            <ll-input
+              type="number"
+              min="1"
+              step="1"
+              inputId="ai-mod-cnt"
+              [placeholder]="'studio.fromSource' | t"
+              [(value)]="desiredModules"
+            />
+          </ll-field>
+          <ll-field [label]="'studio.lessonsPerModuleLabel' | t" fieldId="ai-les-cnt">
+            <ll-input
+              type="number"
+              min="1"
+              step="1"
+              inputId="ai-les-cnt"
+              [placeholder]="'studio.fromSource' | t"
+              [(value)]="lessonsPerModule"
+            />
+          </ll-field>
+        </div>
+
+        <ll-field [label]="'studio.extraInstructionsLabel' | t" fieldId="ai-extra">
+          <ll-textarea
+            inputId="ai-extra"
+            [rows]="2"
+            [(value)]="additionalInstructions"
+            [placeholder]="'studio.extraInstructionsPlaceholder' | t"
+          />
+        </ll-field>
+
+        <ll-button
+          variant="primary"
+          [fullWidth]="true"
+          [loading]="generating()"
+          [disabled]="
+            !validCounts() ||
+            extracting() ||
+            !sourceTitle().trim() ||
+            sourceText().trim().length < 10
+          "
+          (clicked)="generateBlueprint()"
+        >
+          <ll-icon name="sparkles" [size]="16" />
+          {{
+            generating()
+              ? ('studio.generatingBlueprintStatus' | t)
+              : ('studio.generateBlueprintBtn' | t)
+          }}
+        </ll-button>
+      </div>
+    </ll-card>
+  </div>
+</div>

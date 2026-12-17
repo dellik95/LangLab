@@ -6,7 +6,8 @@ public interface IRemindersRepository
 {
     Task<ReminderPreference?> FindPreferenceByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
     Task<ReminderPreference?> FindPreferenceByUnsubscribeTokenAsync(string token, CancellationToken cancellationToken = default);
-    Task AddPreferenceAsync(ReminderPreference preference, CancellationToken cancellationToken = default);
+    Task<bool> TryCreatePreferenceAsync(ReminderPreference preference, CancellationToken cancellationToken);
+    Task<bool> TryUpdatePreferenceAsync(ReminderPreference preference, DateTimeOffset original, CancellationToken cancellationToken);
     Task<int> CountPushSubscriptionsAsync(Guid userId, CancellationToken cancellationToken = default);
     Task<PushSubscription?> FindPushSubscriptionByEndpointAsync(Guid userId, string endpoint, CancellationToken cancellationToken = default);
     Task AddPushSubscriptionAsync(PushSubscription subscription, CancellationToken cancellationToken = default);

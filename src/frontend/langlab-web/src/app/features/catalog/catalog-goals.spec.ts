@@ -1,4 +1,4 @@
-import { signal } from '@angular/core';
+import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 import { expect, it, vi } from 'vitest';
@@ -7,7 +7,7 @@ import { ProfileApiService } from '../../core/profile/profile-api.service';
 import { SessionStore } from '../../core/session/session.store';
 import { injectCatalogGoals } from './catalog-goals';
 
-it('loads goals once per learner and language, discarding late profile responses', () => {
+it('loads goals once per learner and language, discarding late profile responses', async () => {
   const requests: Subject<{ activeLanguageProfile: { goals: string[] } }>[] = [];
   const getProfile = vi.fn(() => {
     const result = new Subject<{ activeLanguageProfile: { goals: string[] } }>();
@@ -37,6 +37,7 @@ it('loads goals once per learner and language, discarding late profile responses
   expect(getProfile.mock.calls).toEqual([['es'], ['en']]);
   requests[1].next({ activeLanguageProfile: { goals: ['travel'] } });
   requests[0].next({ activeLanguageProfile: { goals: ['old'] } });
+  await TestBed.inject(ApplicationRef).whenStable();
   expect(goals()).toEqual(['travel']);
   signIn('another', 'en');
   expect(goals()).toEqual([]);

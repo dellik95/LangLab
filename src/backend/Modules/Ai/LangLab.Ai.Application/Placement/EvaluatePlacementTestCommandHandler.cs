@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Domain.Constants;
 using System.Text;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
@@ -9,11 +10,6 @@ namespace LangLab.Ai.Application.Placement;
 
 public sealed class EvaluatePlacementTestCommandHandler(IAgentRunner agentRunner)
 {
-    private static readonly HashSet<string> ValidCefrLevels = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "A1", "A2", "B1", "B2", "C1", "C2"
-    };
-
     public async Task<Outcome<PlacementEvaluationResultDto>> HandleAsync(
         Guid userId,
         EvaluatePlacementRequest request,
@@ -117,7 +113,7 @@ public sealed class EvaluatePlacementTestCommandHandler(IAgentRunner agentRunner
                 MaxOutputTokens: 650),
             output =>
                 !string.IsNullOrWhiteSpace(output.RecommendedLevel) &&
-                ValidCefrLevels.Contains(output.RecommendedLevel.Trim()) &&
+                ProficiencyLevels.IsCefr(output.RecommendedLevel.Trim()) &&
                 !string.IsNullOrWhiteSpace(output.Summary),
             cancellationToken);
 
@@ -200,13 +196,13 @@ public sealed class EvaluatePlacementTestCommandHandler(IAgentRunner agentRunner
     private static string NormalizeRecommendedLevel(string aiLevel, string baselineLevel)
     {
         var normalized = aiLevel.Trim().ToUpperInvariant();
-        if (!ValidCefrLevels.Contains(normalized))
+        if (!ProficiencyLevels.IsCefr(normalized))
         {
             return baselineLevel;
         }
 
         // Guard against wild AI hallucination (>1 CEFR band away from graded diagnostic baseline)
-        string[] order = ["A1", "A2", "B1", "B2", "C1", "C2"];
+        var order = ProficiencyLevels.Cefr.ToArray();
         var aiIdx = Array.IndexOf(order, normalized);
         var baseIdx = Array.IndexOf(order, baselineLevel);
         if (Math.Abs(aiIdx - baseIdx) > 1)

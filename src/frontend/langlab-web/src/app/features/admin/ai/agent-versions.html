@@ -1,0 +1,255 @@
+@if (editor.feedbackMessage(); as msg) {
+  <ll-alert [tone]="editor.feedbackTone()" [message]="msg" />
+}
+
+<div class="grid gap-5 lg:grid-cols-12">
+  <!-- Agent List -->
+  <div class="lg:col-span-5 space-y-3">
+    @for (agent of selection.agents(); track agent.agentKey) {
+      <ll-card>
+        <div class="space-y-3">
+          <button
+            type="button"
+            class="flex w-full items-start justify-between gap-2 text-left cursor-pointer"
+            [attr.aria-pressed]="selection.selectedAgentKey() === agent.agentKey"
+            (click)="selection.selectAgent(agent.agentKey)"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span
+                class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+                [class]="
+                  selection.selectedAgentKey() === agent.agentKey
+                    ? 'bg-[var(--color-primary)] text-white'
+                    : 'bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                "
+              >
+                <ll-icon name="cpu" [size]="18" />
+              </span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-[var(--color-text-primary)] truncate">
+                  {{ agent.agentKey }}
+                </div>
+                <div class="text-xs text-[var(--color-text-secondary)] truncate">
+                  {{ agent.provider }} · {{ agent.model }} · v{{ agent.activeVersion }}
+                </div>
+              </div>
+            </div>
+
+            <ll-badge [tone]="agent.isEnabled ? 'success' : 'neutral'" [dot]="true">
+              {{ (agent.isEnabled ? 'admin.aiEnabled' : 'admin.aiDisabled') | t }}
+            </ll-badge>
+          </button>
+
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)] text-xs"
+          >
+            <div class="flex items-center gap-2">
+              <ll-badge [tone]="editor.evalTone(agent.evalStatus)">
+                {{ 'editor.assessment' | t }} · {{ agent.evalStatus }}
+                @if (agent.evalPassRate !== null) {
+                  ({{ agent.evalPassRate * 100 | number: '1.0-0' : formatLocale() }}%)
+                }
+              </ll-badge>
+              <span class="text-[var(--color-text-muted)]">
+                {{ agent.totalVersions }} {{ 'admin.aiVersionsShort' | t }}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <ll-button
+                size="sm"
+                [variant]="agent.isEnabled ? 'secondary' : 'primary'"
+                [disabled]="editor.busy()"
+                (clicked)="editor.toggleAgent(agent.agentKey, !agent.isEnabled)"
+              >
+                {{ (agent.isEnabled ? 'admin.aiDisable' : 'admin.aiEnable') | t }}
+              </ll-button>
+              @if (agent.hasRollbackTarget) {
+                <ll-button
+                  size="sm"
+                  variant="ghost"
+                  [disabled]="editor.busy()"
+                  (clicked)="editor.rollbackAgent(agent.agentKey, null)"
+                >
+                  <ll-icon name="rotate-ccw" [size]="14" />
+                  {{ 'admin.aiRollback' | t }}
+                </ll-button>
+              }
+            </div>
+          </div>
+        </div>
+      </ll-card>
+    }
+  </div>
+
+  <!-- Selected Agent Version History -->
+  <div class="lg:col-span-7 space-y-4">
+    @if (selection.agentDetail(); as detail) {
+      <ll-card>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2
+                class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+              >
+                <ll-icon name="layers" [size]="18" class="text-[var(--color-primary)]" />
+                {{ detail.agentKey }} — {{ 'admin.aiVersionHistory' | t }}
+              </h2>
+              <p class="text-xs text-[var(--color-text-secondary)]">
+                {{ 'admin.aiEvalGateHint' | t }}
+              </p>
+            </div>
+            <ll-button variant="primary" size="sm" (clicked)="editor.openDraftEditorFromLatest()">
+              <ll-icon name="plus" [size]="15" />
+              {{ 'admin.aiNewDraftVersion' | t }}
+            </ll-button>
+          </div>
+
+          <div class="space-y-3">
+            @for (v of detail.versions; track v.id) {
+              <div
+                class="rounded-xl border p-3.5 space-y-2.5 transition-colors"
+                [class]="
+                  v.isActive
+                    ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)]/25'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)]/40'
+                "
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-sm text-[var(--color-text-primary)]">
+                      v{{ v.version }} · {{ v.promptVersion }}
+                    </span>
+                    <ll-badge [tone]="statusTone(v.status)" [dot]="true">
+                      {{ v.status }}
+                    </ll-badge>
+                    <ll-badge [tone]="editor.evalTone(v.evalStatus)">
+                      {{ 'editor.assessment' | t }} · {{ v.evalStatus }}
+                      @if (v.evalPassRate !== null) {
+                        ({{ v.evalPassRate * 100 | number: '1.0-0' : formatLocale() }}%)
+                      }
+                    </ll-badge>
+                  </div>
+                  <span class="text-xs text-[var(--color-text-muted)]">
+                    {{ v.createdAtUtc | date: 'short' : undefined : formatLocale() }}
+                  </span>
+                </div>
+
+                <div
+                  class="flex flex-wrap items-center gap-3 text-xs text-[var(--color-text-secondary)]"
+                >
+                  <span
+                    >{{ v.provider }} / <strong>{{ v.model }}</strong></span
+                  >
+                  <span>{{ 'admin.aiTemperature' | t }} · {{ v.temperature }}</span>
+                  <span>{{ 'admin.aiMaxTokens' | t }} · {{ v.maxOutputTokens }}</span>
+                  <span>{{ 'editor.agentTimeout' | t }} · {{ v.timeoutSeconds }}</span>
+                </div>
+
+                @if (v.notes) {
+                  <p class="text-xs text-[var(--color-text-secondary)] italic">{{ v.notes }}</p>
+                }
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <ll-button
+                    size="sm"
+                    variant="secondary"
+                    (clicked)="editor.loadVersionInPlayground(v)"
+                  >
+                    <ll-icon name="code" [size]="14" />
+                    {{ 'admin.aiOpenInPlayground' | t }}
+                  </ll-button>
+                  <ll-button
+                    size="sm"
+                    variant="secondary"
+                    [loading]="editor.evaluatingVersionId() === v.id"
+                    [disabled]="editor.busy()"
+                    (clicked)="editor.runGoldenEval(v)"
+                  >
+                    <ll-icon name="check-circle" [size]="14" />
+                    {{ 'admin.aiRunGoldenEval' | t }}
+                  </ll-button>
+                  @if (!v.isActive && v.status === 'Draft') {
+                    <ll-button
+                      size="sm"
+                      variant="primary"
+                      [disabled]="editor.busy() || v.evalStatus !== 'Passed'"
+                      (clicked)="editor.publishVersion(v)"
+                    >
+                      <ll-icon name="rocket" [size]="14" />
+                      {{ 'admin.publish' | t }}
+                    </ll-button>
+                  }
+                  @if (!v.isActive && v.status !== 'Draft') {
+                    <ll-button
+                      size="sm"
+                      variant="ghost"
+                      [disabled]="editor.busy()"
+                      (clicked)="editor.rollbackAgent(v.agentKey, v.id)"
+                    >
+                      <ll-icon name="rotate-ccw" [size]="14" />
+                      {{ 'admin.aiRestoreVersion' | t }}
+                    </ll-button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </ll-card>
+
+      @if (editor.latestEvalRun(); as evalRun) {
+        <ll-card>
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3
+                class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+              >
+                <ll-icon
+                  [name]="evalRun.passed ? 'check-circle' : 'alert-triangle'"
+                  [size]="16"
+                  [class]="
+                    evalRun.passed ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'
+                  "
+                />
+                {{ 'admin.aiLastEvalResult' | t }}: {{ evalRun.passedCases }}/{{
+                  evalRun.totalCases
+                }}
+                ({{ evalRun.passRate * 100 | number: '1.0-1' : formatLocale() }}% / min
+                {{ evalRun.threshold * 100 | number: '1.0-0' : formatLocale() }}%)
+              </h3>
+              <ll-badge [tone]="evalRun.passed ? 'success' : 'danger'">
+                {{ evalRun.passed ? 'PASSED' : 'FAILED' }}
+              </ll-badge>
+            </div>
+            <div class="space-y-1.5">
+              @for (c of evalRun.cases; track c.caseId) {
+                <div
+                  class="flex items-start justify-between gap-2 rounded-lg border border-[var(--color-border)] px-3 py-2 text-xs"
+                >
+                  <div class="min-w-0">
+                    <span class="font-mono font-semibold">{{ c.caseId }}</span>
+                    <span class="mx-1.5 text-[var(--color-text-muted)]"
+                      >· {{ c.instructionLocale }} ·</span
+                    >
+                    <span class="text-[var(--color-text-secondary)]">{{ c.inputPreview }}</span>
+                    @if (c.failureReason) {
+                      <p class="text-[var(--color-danger)] mt-0.5">{{ c.failureReason }}</p>
+                    }
+                  </div>
+                  <ll-icon
+                    [name]="c.passed ? 'check-circle' : 'x-circle'"
+                    [size]="16"
+                    [class]="
+                      c.passed ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'
+                    "
+                  />
+                </div>
+              }
+            </div>
+          </div>
+        </ll-card>
+      }
+    }
+  </div>
+</div>

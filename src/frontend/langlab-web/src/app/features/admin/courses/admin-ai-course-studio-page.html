@@ -1,0 +1,110 @@
+<section class="space-y-6 pb-8">
+  <ll-page-header
+    [title]="'studio.aiCourseStudioTitle' | t"
+    [subtitle]="'studio.aiCourseStudioSubtitle' | t"
+  >
+    <ll-icon headerIcon name="sparkles" [size]="22" />
+    <a
+      headerActions
+      routerLink="/admin/courses"
+      class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-xs font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)]"
+    >
+      <ll-icon name="chevron-left" [size]="14" />
+      {{ 'nav.adminCourses' | t }}
+    </a>
+  </ll-page-header>
+
+  @if (feedback(); as fb) {
+    <ll-alert [tone]="feedbackTone()" [message]="fb" />
+  }
+
+  @if (generating()) {
+    <ll-button variant="secondary" (clicked)="generation.cancel()">{{
+      'common.cancel' | t
+    }}</ll-button>
+  }
+  <ll-studio-source
+    [hidden]="!!blueprint()"
+    [generating]="generating()"
+    (generate)="generate($event)"
+  />
+  @if (committed(); as id) {
+    <a [routerLink]="['/admin/courses', id]">{{ 'editor.openCourse' | t }}</a>
+  } @else if (blueprint()) {
+    <!-- STEP 2: INTERACTIVE BLUEPRINT PREVIEW + VISUAL BLOCK STUDIO + COMMIT -->
+    <ll-card padding="lg">
+      <div class="space-y-4">
+        <div
+          class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--color-border)]"
+        >
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <ll-badge tone="success"
+                >{{ 'studio.lessonsReady' | t }} {{ readyCount() }}/{{ lessonCount() }}</ll-badge
+              >
+              <ll-badge tone="primary">{{ blueprint()!.levelCode }}</ll-badge>
+              <ll-badge tone="neutral"
+                >{{ blueprint()!.providerName }} · {{ blueprint()!.modelName }}</ll-badge
+              >
+            </div>
+            <p class="text-xs text-[var(--color-text-secondary)]">
+              {{ 'studio.previewEditBeforeCommitHint' | t }}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <ll-button
+              size="sm"
+              variant="secondary"
+              [disabled]="generating() || committing()"
+              (clicked)="blueprint.set(null)"
+            >
+              <ll-icon name="chevron-left" [size]="14" />
+              {{ 'studio.backToMaterialBtn' | t }}
+            </ll-button>
+            @if (!generating() && readyCount() < lessonCount()) {
+              <ll-button (clicked)="generate()">{{ 'studio.resumeLessons' | t }}</ll-button>
+            }
+            <ll-button
+              variant="primary"
+              [disabled]="!lessonCount() || readyCount() !== lessonCount() || generating()"
+              [loading]="committing()"
+              (clicked)="commitBlueprint()"
+            >
+              <ll-icon name="rocket" [size]="15" />
+              {{ 'studio.commitCourseToCmsBtn' | t }}
+            </ll-button>
+          </div>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-3">
+          <ll-field [label]="'admin.courseTitle' | t" fieldId="bp-title">
+            <ll-input
+              inputId="bp-title"
+              [value]="blueprint()!.title"
+              (valueChange)="updateBlueprintMeta('title', $event)"
+            />
+          </ll-field>
+          <ll-field [label]="'admin.slug' | t" fieldId="bp-slug">
+            <ll-input
+              inputId="bp-slug"
+              [value]="blueprint()!.slug"
+              (valueChange)="updateBlueprintMeta('slug', $event)"
+            />
+          </ll-field>
+          <ll-field [label]="'admin.summary' | t" fieldId="bp-summary">
+            <ll-input
+              inputId="bp-summary"
+              [value]="blueprint()!.summary"
+              (valueChange)="updateBlueprintMeta('summary', $event)"
+            />
+          </ll-field>
+        </div>
+      </div>
+    </ll-card>
+
+    <div [attr.inert]="committing() ? '' : null">
+      <ll-studio-preview (retry)="generate(undefined, $event)" />
+    </div>
+  }
+</section>
