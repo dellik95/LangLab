@@ -1,13 +1,21 @@
 import { inject, Service } from '@angular/core';
 import { catchError, concat, defer, EMPTY, expand, from, map, of, switchMap, takeUntil, takeWhile, timer } from 'rxjs';
 import { SessionCoordinator } from '../session/session-coordinator.service';
-import { SessionStore } from '../session/session.store';
+import { normalizePlan, PLAN_CODES, SessionStore } from '../session/session.store';
 import { BillingApiService, SUBSCRIPTION_STATUS, type SubscriptionDto } from './billing-api.service';
 
 const CHECK_INTERVAL_MS = 2_000;
 const CONFIRMATION_WINDOW_MS = 30_000;
 
 export type CheckoutState = 'returned' | 'waiting' | 'active' | 'pending' | 'failed' | 'missing' | 'cancel';
+
+export function coversSubscription(effective: string, subscribed: string): boolean {
+  const current = normalizePlan(effective);
+  const target = normalizePlan(subscribed);
+  if (target === PLAN_CODES.free) return false;
+  return current === target || current === PLAN_CODES.team ||
+    (current === PLAN_CODES.ultra && target === PLAN_CODES.pro);
+}
 
 export function grantsAccess(sub: SubscriptionDto) {
   return sub.status === SUBSCRIPTION_STATUS.active || sub.status === SUBSCRIPTION_STATUS.trialing;
@@ -22,7 +30,7 @@ export class BillingAccess {
   async refresh(sub: SubscriptionDto): Promise<boolean> {
     if (!grantsAccess(sub) || sub.planSyncPending !== false) return false;
     const updated = await this.coordinator.reloadAccess();
-    return updated && this.session.planCode() === sub.planCode.toLowerCase();
+    return updated && coversSubscription(this.session.planCode(), sub.planCode);
   }
 
   confirm(sessionId: string) {

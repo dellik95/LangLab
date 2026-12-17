@@ -16,14 +16,14 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214192454_PersistCheckoutIntentsAndWebhookRetries";
+    public override string LastMigrationId => "20261217131902_IntroduceProUltraAndQuotedTeam";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
             .HasDefaultSchema("billing")
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -154,24 +154,36 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = new Guid("20000000-0000-0000-0000-000000000002"),
                         AnnualPriceCents = 9588,
-                        Code = "premium",
+                        Code = "pro",
                         Currency = "EUR",
                         DisplayOrder = 2,
                         FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"srs.fsrs5\",\"ai.all_tools\",\"streak.2_freezes\"]",
                         IsActive = true,
                         MonthlyPriceCents = 999,
-                        Name = "Premium"
+                        Name = "Pro"
+                    },
+                    new
+                    {
+                        Id = new Guid("20000000-0000-0000-0000-000000000004"),
+                        AnnualPriceCents = 19188,
+                        Code = "ultra",
+                        Currency = "EUR",
+                        DisplayOrder = 3,
+                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"srs.fsrs5\",\"ai.all_tools\",\"ai.extended_quota\",\"streak.2_freezes\"]",
+                        IsActive = true,
+                        MonthlyPriceCents = 1999,
+                        Name = "Ultra"
                     },
                     new
                     {
                         Id = new Guid("20000000-0000-0000-0000-000000000003"),
-                        AnnualPriceCents = 19188,
+                        AnnualPriceCents = 0,
                         Code = "team",
                         Currency = "EUR",
-                        DisplayOrder = 3,
-                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"srs.fsrs5\",\"ai.extended_quota\",\"team.reports\"]",
+                        DisplayOrder = 4,
+                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"srs.fsrs5\",\"ai.all_tools\",\"ai.extended_quota\",\"streak.2_freezes\",\"team.reports\"]",
                         IsActive = true,
-                        MonthlyPriceCents = 1999,
+                        MonthlyPriceCents = 0,
                         Name = "Team"
                     });
             });

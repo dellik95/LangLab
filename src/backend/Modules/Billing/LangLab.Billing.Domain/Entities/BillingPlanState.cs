@@ -26,13 +26,11 @@ public sealed class BillingPlanState
 
     public static string EffectivePlan(IEnumerable<string> entitledPlans)
     {
-        // Team includes Premium benefits. No qualifying agreement means the free tier.
         var effective = PlanCodes.Free;
         foreach (var plan in entitledPlans)
         {
             if (!PlanCodes.IsValid(plan)) throw new InvalidOperationException("Unsupported billing plan.");
-            var normalized = PlanCodes.Normalize(plan);
-            if (normalized == PlanCodes.Team || effective == PlanCodes.Free) effective = normalized;
+            effective = PlanCodes.Highest(effective, plan);
         }
 
         return effective;

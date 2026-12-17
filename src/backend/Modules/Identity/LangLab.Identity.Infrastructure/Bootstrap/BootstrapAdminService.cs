@@ -1,3 +1,4 @@
+using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
@@ -73,7 +74,12 @@ public sealed class BootstrapAdminService(
             targetId: admin.Id,
             action: AuditAction.AdminBootstrapped,
             oldValueJson: null,
-            newValueJson: $"{{\"email\":\"{admin.Email}\",\"role\":\"{IdentityRoleNames.AdministratorDisplayName}\"}}",
+            newValueJson: JsonSerializer.Serialize(new
+            {
+                email = admin.Email,
+                role = IdentityRoleNames.AdministratorDisplayName,
+                manualPlanCode = admin.ManualPlanCode
+            }),
             traceId: BootstrapTraceId,
             createdAtUtc: nowUtc));
 

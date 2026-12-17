@@ -9,13 +9,19 @@ public sealed record RecordLessonPositionRequest(
     string? LastSectionId,
     int ActiveDurationSec,
     int? ProgressPercent = null,
-    string? EventId = null);
+    string? EventId = null,
+    DateTimeOffset? OccurredAtUtc = null,
+    Guid? ExpectedGeneration = null,
+    int? ExpectedLessonVersion = null);
 
 public sealed record CompleteLessonRequest(
     int ActiveDurationSec = 0,
     string? LastSectionId = null,
     string? StateJson = null,
-    string? EventId = null);
+    string? EventId = null,
+    DateTimeOffset? OccurredAtUtc = null,
+    Guid? ExpectedGeneration = null,
+    int? ExpectedLessonVersion = null);
 
 public sealed record LessonPositionResultDto(
     Guid LessonId,

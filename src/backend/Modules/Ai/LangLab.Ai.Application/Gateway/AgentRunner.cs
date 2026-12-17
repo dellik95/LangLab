@@ -10,6 +10,7 @@ using LangLab.Ai.Domain.Enums;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Identity.Contracts;
+using LangLab.Identity.Contracts.Authorization;
 using Microsoft.Extensions.Logging;
 using static LangLab.Ai.Application.Gateway.ExecutionJournal;
 
@@ -23,6 +24,7 @@ public sealed class AgentRunner(
     IAiGatewayOptions options,
     IClock clock,
     ILogger<AgentRunner> logger,
+    IEntitlementChecker entitlements,
     IUserLearningContextReader? learningContextReader = null) : IAgentRunner
 {
 
@@ -132,7 +134,7 @@ public sealed class AgentRunner(
             periodKey,
             request.EstimatedTokens,
             estimatedCost,
-            options.DefaultMonthlyTokenLimit,
+            await AgentTokenLimit.ResolveAsync(options, entitlements, request.UserId, agent.AgentKey, cancellationToken),
             options.DefaultMonthlySpendCapUsd,
             traceId,
             nowUtc,

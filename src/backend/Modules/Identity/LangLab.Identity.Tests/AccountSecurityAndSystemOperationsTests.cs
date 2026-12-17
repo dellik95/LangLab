@@ -97,7 +97,7 @@ public sealed class AccountSecurityAndSystemOperationsTests
         public Task<SystemJobRun?> FindJobRunAsync(Guid id, CancellationToken ct) => Task.FromResult(Jobs.FirstOrDefault(j => j.Id == id));
         public Task<bool> HasSucceededJobForBusinessKeyAsync(string businessKey, CancellationToken ct) => Task.FromResult(Jobs.Any(j => j.BusinessKey == businessKey && j.Status == "Succeeded"));
         public Task<bool> CanRetryEmailAsync(Guid id, CancellationToken ct) => Task.FromResult(true);
-        public Task<bool> TrySaveRetryAsync(CancellationToken ct) => Task.FromResult(true);
+        public Task<bool> TrySaveChangesAsync(CancellationToken ct) => Task.FromResult(true);
         public Task AddJobRunAsync(SystemJobRun run, CancellationToken ct) { Jobs.Add(run); return Task.CompletedTask; }
         public Task AddAuditEntryAsync(AuditEntry entry, CancellationToken ct) { Audits.Add(entry); return Task.CompletedTask; }
         public Task SaveChangesAsync(CancellationToken ct) => Task.CompletedTask;
@@ -220,6 +220,13 @@ public sealed class AccountSecurityAndSystemOperationsTests
         var settings = await listSettingsCommand.HandleAsync();
         var secretSetting = settings.Single(s => s.IsSecret);
         Assert.Equal(SystemDefaults.MaskedSecretValue, secretSetting.DisplayValue);
+        var masked = await updateSettingCommand.HandleAsync("test.secret",
+            new UpdateSystemSettingRequest(secretSetting.DisplayValue, ExpectedVersion: 1), adminId, "masked");
+        Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(masked.Value).Value);
+        var oversized = await updateSettingCommand.HandleAsync("test.value",
+            new UpdateSystemSettingRequest(new string('x', SystemSetting.TypedValueMaxLength + 1), ExpectedVersion: 1), adminId, "oversized");
+        Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(oversized.Value).Value);
+        Assert.Equal("hidden", repo.Settings.Single(s => s.IsSecret).TypedValue);
 
         // Optimistic version mismatch returns Conflict
         var stale = await updateSettingCommand.HandleAsync("test.value", new UpdateSystemSettingRequest("30000", ExpectedVersion: 99), adminId, "tr-1");

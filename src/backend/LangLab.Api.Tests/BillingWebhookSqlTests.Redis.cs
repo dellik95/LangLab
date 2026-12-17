@@ -42,13 +42,13 @@ public sealed partial class BillingWebhookSqlTests
         var reader = new UserEntitlementChecker(replica, b, second, clock);
         var sync = new UserBillingPlanSyncService(source, clock, writer);
         var subscriptionId = Guid.NewGuid();
-        var grant = new BillingPlanUpdate(Guid.NewGuid(), user, subscriptionId, 1, PlanCodes.Premium);
+        var grant = new BillingPlanUpdate(Guid.NewGuid(), user, subscriptionId, 1, PlanCodes.Pro);
         Assert.Equal(PlanCodes.Free, (await reader.GetUserEntitlementsAsync(user)).PlanCode);
         var old = await observer.GetDatabase().StringGetAsync(key);
         Assert.False(old.IsNull);
         Assert.Equal(BillingPlanResult.Applied, await sync.ApplyAsync(grant));
         Assert.False(await observer.GetDatabase().KeyExistsAsync(key));
-        Assert.Equal(PlanCodes.Premium, (await reader.GetUserEntitlementsAsync(user)).PlanCode);
+        Assert.Equal(PlanCodes.Pro, (await reader.GetUserEntitlementsAsync(user)).PlanCode);
         Assert.NotEqual(old, await observer.GetDatabase().StringGetAsync(key));
 
         var profileA = new CachedUserSessionProfileReader(source, a, first);
@@ -66,7 +66,7 @@ public sealed partial class BillingWebhookSqlTests
         Assert.Equal(PlanCodes.Free, (await reader.GetUserEntitlementsAsync(user)).PlanCode);
 
         await sync.ApplyAsync(grant with { MessageId = Guid.NewGuid(), Revision = 3 });
-        Assert.Equal(PlanCodes.Premium, (await reader.GetUserEntitlementsAsync(user)).PlanCode);
+        Assert.Equal(PlanCodes.Pro, (await reader.GetUserEntitlementsAsync(user)).PlanCode);
         // Model a writer isolated from Redis. The protected operation must still read SQL.
         await Receiver(source, a).ApplyAsync(revoke with { MessageId = Guid.NewGuid(), Revision = 4 });
         Assert.False((await reader.CheckAsync(user, EntitlementKeys.MobileOffline)).IsAllowed);

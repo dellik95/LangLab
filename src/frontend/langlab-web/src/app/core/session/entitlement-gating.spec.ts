@@ -48,7 +48,7 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
       .toEqual(['/app/ai-tutor', '/app/ai/translator']);
   });
 
-  it('shows all AI tools and enables paid entitlements for Premium plan students', () => {
+  it.each(['premium', 'pro', 'ultra'])('allows paid tools without team management for %s', (planCode) => {
     TestBed.configureTestingModule({
       imports: [AiToolsNav],
       providers: [provideRouter([])],
@@ -66,11 +66,11 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
         uiLocale: 'uk',
         activeTargetLanguage: 'es',
         onboardingCompleted: true,
-        planCode: PLAN_CODES.premium,
+        planCode,
       },
     });
 
-    expect(store.planCode()).toBe(PLAN_CODES.premium);
+    expect(store.planCode()).toBe(planCode === 'premium' ? PLAN_CODES.pro : planCode);
     expect(store.isPremiumOrHigher()).toBe(true);
     expect(store.hasAnyAiEntitlement()).toBe(true);
     expect(store.hasSrsFlashcards()).toBe(true);

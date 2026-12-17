@@ -17,7 +17,7 @@ public sealed class AiQuota : Entity<Guid>
     public DateTimeOffset UpdatedAtUtc { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
 
-    public int RemainingTokens => Math.Max(0, MonthlyTokenLimit - UsedTokens - ReservedTokens);
+    public int RemainingTokens => RemainingFor(MonthlyTokenLimit);
     public decimal RemainingSpendUsd => Math.Max(0m, MonthlySpendCapUsd - SpentUsd - ReservedUsd);
 
     private AiQuota() { }
@@ -45,15 +45,19 @@ public sealed class AiQuota : Entity<Guid>
         };
     }
 
-    public bool CanReserve(int requestedTokens, decimal estimatedCostUsd) =>
-        requestedTokens >= 0 && requestedTokens <= RemainingTokens && estimatedCostUsd >= 0m && !IsSpendCapReached(estimatedCostUsd);
+    public int RemainingFor(int limit) => (int)Math.Max(0L, (long)limit - UsedTokens - ReservedTokens);
+
+    public bool CanReserve(int requestedTokens, decimal estimatedCostUsd, int limit) =>
+        limit > 0 && requestedTokens >= 0 && requestedTokens <= RemainingFor(limit)
+        && estimatedCostUsd >= 0m && !IsSpendCapReached(estimatedCostUsd);
 
     public bool IsSpendCapReached(decimal estimatedCostUsd) =>
         SpentUsd + ReservedUsd + estimatedCostUsd > MonthlySpendCapUsd;
 
-    public void Reserve(int tokens, decimal estimatedCostUsd, DateTimeOffset nowUtc)
+    public void Reserve(int tokens, decimal estimatedCostUsd, DateTimeOffset nowUtc, int limit)
     {
-        if (!CanReserve(tokens, estimatedCostUsd)) throw new InvalidOperationException("Insufficient quota.");
+        if (!CanReserve(tokens, estimatedCostUsd, limit)) throw new InvalidOperationException("Insufficient quota.");
+        MonthlyTokenLimit = limit;
         ReservedTokens += tokens;
         ReservedUsd += estimatedCostUsd;
         UpdatedAtUtc = nowUtc;

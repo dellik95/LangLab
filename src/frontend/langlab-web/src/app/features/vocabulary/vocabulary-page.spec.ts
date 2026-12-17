@@ -88,7 +88,7 @@ describe('VocabularyPage', () => {
         uiLocale: 'uk',
         activeTargetLanguage: 'es',
         onboardingCompleted: true,
-        planCode: PLAN_CODES.premium,
+        planCode: PLAN_CODES.pro,
       },
     });
 

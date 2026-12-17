@@ -24,42 +24,9 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<AiQuota> GetOrCreateQuotaAsync(
-        Guid userId,
-        string agentKey,
-        string periodKey,
-        int defaultTokenLimit,
-        decimal defaultSpendCapUsd,
-        DateTimeOffset nowUtc,
-        CancellationToken cancellationToken = default)
-    {
-        var normalizedKey = agentKey.Trim().ToLowerInvariant();
-        var existing = await dbContext.AiQuotas
-            .FirstOrDefaultAsync(
-                q => q.UserId == userId && q.AgentKey == normalizedKey && q.PeriodKey == periodKey,
-                cancellationToken);
-
-        if (existing is not null)
-        {
-            return existing;
-        }
-
-        var created = AiQuota.Create(userId, normalizedKey, periodKey, defaultTokenLimit, defaultSpendCapUsd, nowUtc);
-        dbContext.AiQuotas.Add(created);
-        try
-        {
-            await dbContext.SaveChangesAsync(cancellationToken);
-            return created;
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && SqlServerErrors.IsUniqueViolation(sql.Number))
-        {
-            dbContext.Entry(created).State = EntityState.Detached;
-            return await dbContext.AiQuotas
-                .FirstAsync(
-                    q => q.UserId == userId && q.AgentKey == normalizedKey && q.PeriodKey == periodKey,
-                    cancellationToken);
-        }
-    }
+    public Task<AiQuota?> ReadQuotaAsync(Guid userId, string agentKey, string periodKey, CancellationToken ct) =>
+        dbContext.AiQuotas.AsNoTracking().SingleOrDefaultAsync(
+            q => q.UserId == userId && q.AgentKey == agentKey && q.PeriodKey == periodKey, ct);
 
     public async Task<BudgetReservationResult> TryReserveBudgetAsync(
         Guid userId,
@@ -69,7 +36,7 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
         string periodKey,
         int estimatedTokens,
         decimal estimatedCostUsd,
-        int defaultTokenLimit,
+        int monthlyTokenLimit,
         decimal defaultSpendCapUsd,
         string traceId,
         DateTimeOffset nowUtc,
@@ -97,14 +64,17 @@ public sealed class EfAiRepository(AiDbContext dbContext) : IAiRepository
                 };
             }
 
-            var quota = await GetOrCreateQuotaAsync(userId, normalizedKey, periodKey, defaultTokenLimit,
-                defaultSpendCapUsd, nowUtc, cancellationToken);
+            var quota = await dbContext.AiQuotas.SingleOrDefaultAsync(
+                q => q.UserId == userId && q.AgentKey == normalizedKey && q.PeriodKey == periodKey, cancellationToken)
+                ?? AiQuota.Create(userId, normalizedKey, periodKey, monthlyTokenLimit, defaultSpendCapUsd, nowUtc);
             if (quota.IsSpendCapReached(estimatedCostUsd))
                 return new(BudgetReservationStatus.SpendCapExceeded, null, null, RetryAfterSeconds: AiLimits.SpendCapRetrySeconds);
-            if (!quota.CanReserve(estimatedTokens, estimatedCostUsd))
+            if (!quota.CanReserve(estimatedTokens, estimatedCostUsd, monthlyTokenLimit))
                 return new(BudgetReservationStatus.TokenQuotaExceeded, null, null, RetryAfterSeconds: AiLimits.TokenLimitRetrySeconds);
 
-            quota.Reserve(estimatedTokens, estimatedCostUsd, nowUtc);
+            // The first reservation, the plan limit and the counters share one optimistic commit.
+            if (dbContext.Entry(quota).State == EntityState.Detached) dbContext.AiQuotas.Add(quota);
+            quota.Reserve(estimatedTokens, estimatedCostUsd, nowUtc, monthlyTokenLimit);
             var reservation = UsageReservation.Create(userId, requestId, normalizedKey, periodKey,
                 estimatedTokens, estimatedCostUsd, requestHash, traceId, nowUtc);
             dbContext.UsageReservations.Add(reservation);

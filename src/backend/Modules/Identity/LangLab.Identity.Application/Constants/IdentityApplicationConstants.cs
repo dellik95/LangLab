@@ -15,6 +15,12 @@ public static class IdentityApplicationConstants
 
 public static class OutboxMessageTypes
 {
+    public static readonly IReadOnlyList<string> EmailTypes = [ActivationEmail, PasswordResetEmail, StudyReminder];
+    public static string ActivationPrefix(Guid userId) => $"activation:{userId}:";
+    public static string ResendPrefix(Guid userId) => $"activation-resend:{userId}:";
+    public static string PasswordResetPrefix(Guid userId) => $"password-reset:{userId}:";
+    public static string StudyPrefix(Guid userId) => $"study:{userId:N}:";
+
     public const string ActivationEmail = "identity.email.activation";
     public const string StudyReminder = "identity.email.daily_study";
     public const string PasswordResetEmail = "identity.email.password_reset";

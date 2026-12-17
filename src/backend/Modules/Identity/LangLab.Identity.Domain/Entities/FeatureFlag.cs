@@ -4,6 +4,8 @@ namespace LangLab.Identity.Domain.Entities;
 
 public sealed class FeatureFlag
 {
+    public const int DescriptionMaxLength = 400;
+
     private FeatureFlag() { }
 
     public string Key { get; private set; } = string.Empty;

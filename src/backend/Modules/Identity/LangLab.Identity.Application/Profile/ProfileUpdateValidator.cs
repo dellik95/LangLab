@@ -1,5 +1,6 @@
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
+using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Identity.Domain.Constants;
 
 namespace LangLab.Identity.Application.Profile;
@@ -22,6 +23,14 @@ internal static class ProfileUpdateValidator
         {
             fieldErrors[FieldNames.UiLocale] = ["UI locale must be 'uk' or 'en'."];
         }
+
+        if (request.NativeLanguage is not null && LanguageCode.Create(request.NativeLanguage).Value is DomainFailure)
+            fieldErrors["nativeLanguage"] = ["Choose a valid native language code."];
+
+        if (request.Timezone is not null && (string.IsNullOrWhiteSpace(request.Timezone) ||
+            request.Timezone.Trim().Length > IdentityLimits.TimezoneMaxLength ||
+            !TimeZoneInfo.TryFindSystemTimeZoneById(request.Timezone.Trim(), out _)))
+            fieldErrors["timezone"] = ["Choose a valid time zone."];
 
         if (request.DailyMinutes.HasValue && !OnboardingConstants.AllowedDailyMinutes.Contains(request.DailyMinutes.Value))
         {

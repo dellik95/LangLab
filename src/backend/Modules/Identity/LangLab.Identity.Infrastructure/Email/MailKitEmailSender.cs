@@ -54,6 +54,15 @@ public sealed class MailKitEmailSender(IOptions<SmtpOptions> options) : IEmailSe
         }
 
         await client.SendAsync(new SendRequest(mime), cancellationToken);
-        await client.DisconnectAsync(true, cancellationToken);
+        // SendAsync already received the server acknowledgement. A failed QUIT cannot undo it.
+        try
+        {
+            await client.DisconnectAsync(true, cancellationToken);
+        }
+        catch (Exception ex) when (ex is IOException or OperationCanceledException or SmtpProtocolException
+            or SmtpCommandException or System.Net.Sockets.SocketException)
+        {
+            // Disposing the client closes the transport.
+        }
     }
 }

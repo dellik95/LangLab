@@ -1,5 +1,7 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
+using LangLab.Identity.Application.Constants;
+using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -210,6 +212,26 @@ public sealed class IdentityDataRetentionHandler(IdentityDbContext dbContext) : 
 
         var reminderDeliveries = await dbContext.ReminderDeliveries.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
         if (reminderDeliveries.Count > 0) { deleted += reminderDeliveries.Count; dbContext.ReminderDeliveries.RemoveRange(reminderDeliveries); }
+
+        // Activation and reset messages contain addresses and raw tokens even after delivery.
+        // Match the exact, delimited owner key, never free text from another user's message.
+        var activation = OutboxMessageTypes.ActivationPrefix(userId);
+        var resend = OutboxMessageTypes.ResendPrefix(userId);
+        var reset = OutboxMessageTypes.PasswordResetPrefix(userId);
+        var study = OutboxMessageTypes.StudyPrefix(userId);
+        var emails = await dbContext.OutboxMessages.Where(m => m.DedupeKey != null &&
+            ((m.Type == OutboxMessageTypes.ActivationEmail && (m.DedupeKey.StartsWith(activation) || m.DedupeKey.StartsWith(resend))) ||
+             (m.Type == OutboxMessageTypes.PasswordResetEmail && m.DedupeKey.StartsWith(reset)) ||
+             (m.Type == OutboxMessageTypes.StudyReminder && m.DedupeKey.StartsWith(study)))).ToListAsync(cancellationToken);
+        if (emails.Count > 0)
+        {
+            var ids = emails.Select(m => m.Id).ToArray();
+            var jobs = await dbContext.SystemJobRuns.Where(j => j.JobType == SystemJobRun.EmailDelivery && ids.Contains(j.Id))
+                .ToListAsync(cancellationToken);
+            dbContext.SystemJobRuns.RemoveRange(jobs);
+            dbContext.OutboxMessages.RemoveRange(emails);
+            deleted += emails.Count + jobs.Count;
+        }
 
         // Scrub any previous export archives owned by this user
         var exports = await dbContext.DataRequests

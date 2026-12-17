@@ -1,5 +1,6 @@
 using LangLab.Billing.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Primitives;
+using LangLab.BuildingBlocks.Domain.Constants;
 
 namespace LangLab.Billing.Domain.Entities;
 
@@ -13,6 +14,7 @@ public sealed class BillingPlan : Entity<Guid>
     public string? StripeMonthlyPriceId { get; private set; }
     public string? StripeAnnualPriceId { get; private set; }
     public string FeaturesJson { get; private set; } = "[]";
+    public bool RequiresQuote => Code == PlanCodes.Team;
     public bool IsActive { get; private set; } = true;
     public int DisplayOrder { get; private set; }
 

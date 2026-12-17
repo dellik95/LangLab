@@ -134,6 +134,7 @@ public static class TeamEndpoints
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization()
+        .Produces<TeamProgressDto>()
         .WithTags(ApiTags.Teams);
 
         return app;

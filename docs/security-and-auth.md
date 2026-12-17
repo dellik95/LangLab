@@ -58,7 +58,7 @@ sequenceDiagram
 | **Path Traversal Guard** | [`LocalMediaStorageService.cs`](../src/backend/Modules/Content/LangLab.Content.Infrastructure/Cms/LocalMediaStorageService.cs) | Нормалізація шляху + обов’язковий trailing `Path.DirectorySeparatorChar` на `fullRoot` проти префіксного обходу (`../media-other/`) |
 | **SSML Injection Guard** | [`SpeechSynthesisService.cs`](../src/backend/LangLab.Api/Speech/SpeechSynthesisService.cs) | `SecurityElement.Escape()` для тексту, `xmlLang` та `voice` перед формуванням Azure Speech SSML |
 | **Stripe Webhook Replay Protection** | [`PaymentGateways.cs`](../src/backend/Modules/Billing/LangLab.Billing.Infrastructure/Gateways/PaymentGateways.cs) | Constant-time HMAC-SHA256 перевірка підпису + перевірка 5-хвилинного вікна timestamp (`<= 300s`) + дедуплікація `BillingWebhookEvents` |
-| **Open Redirect Guard** | [`BillingHandler.cs`](../src/backend/Modules/Billing/LangLab.Billing.Application/BillingHandler.cs) | Перевірка `SuccessUrl` / `CancelUrl` на same-origin із `PublicApp:BaseUrl` перед передачею у платіжний шлюз |
+| **Open Redirect Guard** | [`CreateCheckoutSessionCommandHandler.cs`](../src/backend/Modules/Billing/LangLab.Billing.Application/Checkout/CreateCheckoutSessionCommandHandler.cs) | Перевірка `SuccessUrl` / `CancelUrl` на same-origin із `PublicApp:BaseUrl` перед передачею у платіжний шлюз |
 | **Sanitized Logging** | [`PrivacyLogSanitizer`](../src/backend/LangLab.Api/Telemetry/LangLabTelemetry.cs) | Редакція JWT, `Authorization`, `password`, `secret`, `token`, `apikey` у логах middleware та `GlobalExceptionHandler` |
 | **OpenAPI Exposure** | `Program.cs` | `MapOpenApi()` доступний лише у `Development` / `Testing` або за явним `OpenApi:Enabled=true` |
 
@@ -85,20 +85,21 @@ sequenceDiagram
 
 Доступ до платних функцій перевіряється **на сервері** через `.RequireEntitlement(EntitlementKeys.*)` і **на клієнті** через `entitlementGuard(...)` та `SessionStore.hasEntitlement(...)`:
 
-| Можливість (`EntitlementKeys`) | `free` | `pro` (Premium) | `team` |
-|---|:---:|:---:|:---:|
-| Базові курси, уроки, базові вправи, словник | Так | Так | Так |
-| Безлімітна практика та «Робота над помилками» (`practice.unlimited`) | Ні | Так | Так |
-| Автоматичний офлайн-режим PWA (`mobile.offline`) | Ні | Так | Так |
-| Генерація перекладу через AI (`ai.translator`) | Ні | Так | Так |
-| AI-тьютор і навчальний план (`ai.tutor`) | Ні | Так | Так |
-| Генератор вправ (`ai.exercise_generator`) | Ні | Так | Так |
-| Рольові діалоги (`ai.roleplay`) | Ні | Так | Так |
-| Перевірка письма (`ai.writing_review`) | Ні | Так | Так |
-| Speaking Coach (`ai.pronunciation`) | Ні | Так | Так |
-| Керування командами та ліцензіями (`teams.manage`) | Ні | Ні | Так |
+| Можливість (`EntitlementKeys`) | `free` | `pro` | `ultra` | `team` |
+|---|:---:|:---:|:---:|:---:|
+| Базові курси, уроки, базові вправи, словник | Так | Так | Так | Так |
+| Безлімітна практика та «Робота над помилками» (`practice.unlimited`) | Ні | Так | Так | Так |
+| Автоматичний офлайн-режим PWA (`mobile.offline`) | Ні | Так | Так | Так |
+| Генерація перекладу через AI (`ai.translator`) | Ні | Так | Так | Так |
+| AI-тьютор і навчальний план (`ai.tutor`) | Ні | Так | Так | Так |
+| Генератор вправ (`ai.exercise_generator`) | Ні | Так | Так | Так |
+| Рольові діалоги (`ai.roleplay`) | Ні | Так | Так | Так |
+| Перевірка письма (`ai.writing_review`) | Ні | Так | Так | Так |
+| Speaking Coach (`ai.pronunciation`) | Ні | Так | Так | Так |
+| Керування командами та ліцензіями (`team.manage`) | Ні | Ні | Ні | Так |
+| Токени на платного AI-агента за місяць | 0 | 100 000 | 300 000 | 500 000 власнику |
 
-> Адміністратори платформи та підписники плану `team` отримують найвищий рівень доступу. Зміна підписки через `BillingHandler` автоматично синхронізує `User.PlanCode` через `IUserBillingPlanSync` та інвалідує кеш прав.
+> Учасники зберігають власні квоти. Після втрати власником права керування команда доступна для читання до поновлення доступу. Billing передає версії тарифу в Identity через Outbox.
 
 ---
 

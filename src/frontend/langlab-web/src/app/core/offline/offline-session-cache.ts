@@ -1,6 +1,6 @@
 import { inject, Service, signal } from '@angular/core';
 import { Subject } from 'rxjs';
-import { AuthenticatedUserDto, ENTITLEMENT_KEYS, IDENTITY_ROLES, PLAN_CODES, SessionStore } from '../session/session.store';
+import { AuthenticatedUserDto, ENTITLEMENT_KEYS, IDENTITY_ROLES, normalizePlan, PLAN_CODES, SessionStore } from '../session/session.store';
 import { OfflineDatabase, STORE_CABINET_CACHE } from './offline-database';
 import type { OfflineSessionSnapshot } from './offline.models';
 
@@ -15,8 +15,7 @@ function hasUserOfflineEntitlement(user: AuthenticatedUserDto): boolean {
   if (user.entitlements && Object.prototype.hasOwnProperty.call(user.entitlements, ENTITLEMENT_KEYS.mobileOffline)) {
     return Boolean(user.entitlements[ENTITLEMENT_KEYS.mobileOffline]);
   }
-  const normalizedPlan = (user.planCode ?? PLAN_CODES.free).toLowerCase();
-  return normalizedPlan === PLAN_CODES.premium || normalizedPlan === PLAN_CODES.team;
+  return normalizePlan(user.planCode) !== PLAN_CODES.free;
 }
 
 @Service()

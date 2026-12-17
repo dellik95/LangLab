@@ -189,7 +189,7 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
         uiLocale: 'uk',
         activeTargetLanguage: 'es',
         onboardingCompleted: true,
-        planCode: PLAN_CODES.premium,
+        planCode: PLAN_CODES.pro,
         entitlements: { [ENTITLEMENT_KEYS.mobileOffline]: true },
       },
     });
@@ -225,7 +225,7 @@ describe('Offline Courses & Pro Entitlement Gating', () => {
       uiLocale: 'uk',
       activeTargetLanguage: 'es',
       onboardingCompleted: true,
-      planCode: PLAN_CODES.premium,
+      planCode: PLAN_CODES.pro,
       entitlements: { [ENTITLEMENT_KEYS.mobileOffline]: true },
     });
     expect(session.isAuthenticated()).toBe(true);

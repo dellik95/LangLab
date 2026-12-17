@@ -15,7 +15,7 @@ public sealed class StudentRewards(
     internal const int SecondsPerMinute = (int)TimeSpan.SecondsPerMinute;
     internal readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
 
-    internal async Task<(int XpAwarded, int DailyGoalBonusXp, int TotalXp, int CurrentStreak)> RecordRewardedActivityAsync(
+    internal async Task<(int XpAwarded, int DailyGoalBonusXp, int TotalXp, int CurrentStreak)> StageRewardedActivityAsync(
         Guid userId,
         Guid? lessonId,
         string targetLanguageCode,
@@ -25,7 +25,8 @@ public sealed class StudentRewards(
         string activityEventId,
         int durationSeconds,
         StudentLearningPreferences preferences,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? payloadHash = null)
     {
         var nowUtc = _timeProvider.GetUtcNow();
         var timezone = NormalizeTimezone(preferences.Timezone);
@@ -34,8 +35,11 @@ public sealed class StudentRewards(
         var dailyGoalMinutes = NormalizeDailyGoal(preferences.DailyMinutes);
         var clampedDuration = Math.Clamp(durationSeconds, 0, ContentLimits.MaxActiveIntervalSeconds);
 
-        var stats = await GetOrCreateStatsAsync(userId, targetLanguage, nowUtc, cancellationToken);
         var alreadyRewarded = await repository.HasXpTransactionAsync(userId, xpEventKey, cancellationToken);
+        var stats = alreadyRewarded
+            ? await repository.FindUserLanguageStatsAsync(userId, targetLanguage, cancellationToken)
+            : await GetOrCreateStatsAsync(userId, targetLanguage, nowUtc, cancellationToken);
+        if (stats is null) return (0, 0, 0, 0);
 
         var xpAwarded = 0;
         var dailyGoalBonusXp = 0;
@@ -60,20 +64,19 @@ public sealed class StudentRewards(
                 stats.RecordStudyDuration(clampedDuration, nowUtc);
             }
 
-            if (await repository.FindActivityAsync(userId, activityEventId, cancellationToken) is null)
-            {
-                var activity = LearningActivity.Create(
-                    userId,
-                    lessonId,
-                    targetLanguage,
-                    LearningActivityKind.PracticeCompleted,
-                    nowUtc,
-                    localDate,
-                    timezone,
-                    clampedDuration,
-                    activityEventId);
-                await repository.AddActivityAsync(activity, cancellationToken);
-            }
+            // The unique activity key must commit with its reward. A collision rolls both back.
+            var activity = LearningActivity.Create(
+                userId,
+                lessonId,
+                targetLanguage,
+                LearningActivityKind.PracticeCompleted,
+                nowUtc,
+                localDate,
+                timezone,
+                clampedDuration,
+                activityEventId,
+                payloadHash);
+            await repository.AddActivityAsync(activity, cancellationToken);
 
             var activeDatesLast7 = await GetDistinctActiveDaysIncludingAsync(
                 userId,
@@ -98,8 +101,6 @@ public sealed class StudentRewards(
                 stats,
                 nowUtc,
                 cancellationToken);
-
-            await repository.SaveChangesAsync(cancellationToken);
         }
 
         var effectiveStreak = StreakCalculator.ComputeEffectiveStreak(

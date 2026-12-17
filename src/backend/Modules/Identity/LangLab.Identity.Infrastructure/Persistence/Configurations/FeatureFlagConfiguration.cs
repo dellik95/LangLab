@@ -9,16 +9,16 @@ internal sealed class FeatureFlagConfiguration : IEntityTypeConfiguration<Featur
 {
     private const int KeyMaxLength = 128;
     private const int ScopeMaxLength = 32;
-    private const int DescriptionMaxLength = 400;
     private const string TableName = "FeatureFlags";
 
     public void Configure(EntityTypeBuilder<FeatureFlag> entity)
     {
         entity.ToTable(TableName);
         entity.HasKey(x => x.Key);
+        entity.Property(x => x.Version).IsConcurrencyToken();
         entity.Property(x => x.Key).HasMaxLength(KeyMaxLength).IsRequired();
         entity.Property(x => x.Scope).HasMaxLength(ScopeMaxLength).IsRequired();
         entity.Property(x => x.TargetLanguage).HasMaxLength(ValidationLimits.LanguageCodeMaxLength);
-        entity.Property(x => x.Description).HasMaxLength(DescriptionMaxLength).IsRequired();
+        entity.Property(x => x.Description).HasMaxLength(FeatureFlag.DescriptionMaxLength).IsRequired();
     }
 }

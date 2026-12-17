@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Enums;
+using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -36,7 +37,7 @@ public sealed class CatalogOperations(
         await foreach (var lesson in lessons.AsAsyncEnumerable().WithCancellation(ct))
         {
             yield return new(lesson.CourseId, lesson.Id, lesson.PublishedRevisionId, lesson.TargetLanguage.Value,
-                lesson.InstructionLocale, lesson.LevelCode, lesson.Published, lesson.LevelCode is "A1" or "A2" ? "Public" : "Premium",
+                lesson.InstructionLocale, lesson.LevelCode, lesson.Published, CourseAccess.IsFreeLevel(lesson.LevelCode) ? "Public" : "Premium",
                 $"{lesson.CourseTitle}: {lesson.Title}", string.Join("\n", new[] {lesson.Title, lesson.Summary,
                     lesson.TheoryText, lesson.ExamplesText, lesson.ContentJson}.Where(t => !string.IsNullOrWhiteSpace(t))));
         }
@@ -56,7 +57,7 @@ public sealed class CatalogOperations(
         var langCourses = await contentDb.Courses
             .AsNoTracking()
             .Where(c => c.Status == PublicationStatus.Published && c.TargetLanguage == langCode)
-            .OrderBy(c => c.LevelCode)
+            .OrderBy(c => c.LevelCode).ThenBy(c => c.Id)
             .Select(c => new
             {
                 c.Id,
@@ -78,7 +79,7 @@ public sealed class CatalogOperations(
             where m.Status == PublicationStatus.Published
             from l in m.Lessons
             where l.Status == PublicationStatus.Published
-            orderby c.LevelCode, m.Position, l.Position
+            orderby c.LevelCode, c.Id, m.Position, m.Id, l.Position, l.Id
             select new
             {
                 l.Id,

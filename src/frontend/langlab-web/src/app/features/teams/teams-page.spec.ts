@@ -7,7 +7,7 @@ import { TeamChallengesApiService } from '../../core/teams/team-challenges-api.s
 import { SessionStore } from '../../core/session/session.store';
 import { TeamsPage } from './teams-page';
 
-function setup() {
+function setup(isReadOnly = false) {
   const teams = [
     { id: 'one', name: 'First', targetLanguage: 'es', myRole: 'Owner' },
     { id: 'two', name: 'Second', targetLanguage: 'de', myRole: 'Student' },
@@ -17,7 +17,7 @@ function setup() {
   const api = {
     listMyTeams: vi.fn(() => of(teams)),
     getTeamProgress: (id: string) => of({ team: teams.find(t => t.id === id), members: [], assignments: [],
-      totalPeriodXp: 0, totalCompletedLessons: 0 }),
+      isReadOnly, totalPeriodXp: 0, totalCompletedLessons: 0 }),
     createInvite: vi.fn(() => pending),
     acceptInvite: vi.fn().mockReturnValueOnce(of(teams[1])).mockReturnValue(throwError(() => new HttpErrorResponse({ status: 409 }))),
   };
@@ -29,7 +29,7 @@ function setup() {
   TestBed.inject(SessionStore).setSession({
     accessToken: 'test', expiresAtUtc: '', user: {
       id: 'u', email: 'test@example.com', displayName: 'Student', uiLocale: 'uk',
-      activeTargetLanguage: 'es', roles: ['Student'], onboardingCompleted: true,
+      activeTargetLanguage: 'es', roles: ['Student'], planCode: 'team', onboardingCompleted: true,
     },
   });
   const fixture = TestBed.createComponent(TeamsPage);
@@ -38,6 +38,17 @@ function setup() {
 }
 
 describe('team ownership', () => {
+  it('keeps progress visible and hides all team writes while the owner is downgraded', async () => {
+    const { fixture, page, courses } = setup(true);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(page['progress']()?.isReadOnly).toBe(true);
+    expect(root.querySelector('ll-team-members')).not.toBeNull();
+    expect(root.querySelector('ll-team-invite, ll-team-assignments button, ll-team-challenges input')).toBeNull();
+    expect(courses.observed).toBe(false);
+  });
+
   it('cancels the previous course list, removes permissions and discards a late invitation', async () => {
     const { fixture, page, pending, api, courses } = setup();
     await vi.waitFor(() => {

@@ -37,6 +37,7 @@ public static class BillingErrorCodes
     public const string ProviderConfirmationRequired = "billing.provider_confirmation_required";
     public const string PortalRequired = "billing.portal_required";
     public const string PlanNotFound = "billing.plan_not_found";
+    public const string QuoteRequired = "billing.quote_required";
     public const string PlanNotBillable = "billing.plan_not_billable";
     public const string WithdrawalConsentRequired = "billing.withdrawal_consent_required";
     public const string SubscriptionNotFound = "billing.subscription_not_found";

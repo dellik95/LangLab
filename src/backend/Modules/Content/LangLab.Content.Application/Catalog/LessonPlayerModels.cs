@@ -21,7 +21,8 @@ public sealed record SaveLessonProgressRequest(
     int ActiveDurationSec = 0,
     string? EventId = null,
     DateTimeOffset? OccurredAtUtc = null,
-    Guid? ExpectedGeneration = null);
+    Guid? ExpectedGeneration = null,
+    int? ExpectedLessonVersion = null);
 public sealed record CourseProgressSummaryDto(
     Guid CourseId,
     string CourseSlug,
@@ -47,4 +48,5 @@ public sealed record PublishedLessonDto(
     Guid? NextLessonId,
     IReadOnlyList<PublicSyllabusModuleDto> Syllabus,
     LessonProgressDto? Progress,
-    IReadOnlyList<Guid> CompletedLessonIds);
+    IReadOnlyList<Guid> CompletedLessonIds,
+    int LessonVersion = 0);
