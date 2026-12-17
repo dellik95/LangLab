@@ -1,3 +1,4 @@
+import { PendingRows } from '../pending-rows';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ContentImportResultDto, ContentOperationsApiService } from './content-operations-api.service';
 import { ContentIssueReportDto } from '../../../core/content/lesson-reports-api.service';
@@ -108,13 +109,13 @@ import { AdminTaxonomyTabComponent } from './admin-taxonomy-tab';
                   <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)]">
                     <span class="text-xs text-[var(--color-text-muted)]">{{ rep.createdAtUtc | date: 'short' : undefined : formatLocale() }}</span>
                     <div class="flex items-center gap-1.5">
-                      <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="updateReport(rep, 'InProgress')">
+                      <ll-button size="sm" variant="secondary" [disabled]="pending.has(rep.id)" (clicked)="updateReport(rep, 'InProgress')">
                         {{ 'controls.inProgress' | t }}
                       </ll-button>
-                      <ll-button size="sm" variant="primary" [disabled]="busy()" (clicked)="updateReport(rep, 'Resolved')">
+                      <ll-button size="sm" variant="primary" [disabled]="pending.has(rep.id)" (clicked)="updateReport(rep, 'Resolved')">
                         {{ 'controls.resolved' | t }}
                       </ll-button>
-                      <ll-button size="sm" variant="ghost" [disabled]="busy()" (clicked)="updateReport(rep, 'Dismissed')">
+                      <ll-button size="sm" variant="ghost" [disabled]="pending.has(rep.id)" (clicked)="updateReport(rep, 'Dismissed')">
                         {{ 'controls.dismissed' | t }}
                       </ll-button>
                     </div>
@@ -315,6 +316,7 @@ export class AdminContentOpsPage {
   protected readonly importResult = signal<ContentImportResultDto | null>(null);
   protected readonly selectedExportCourseId = signal('');
   protected readonly exportedJson = signal('');
+  protected readonly pending = new PendingRows();
   protected readonly busy = signal(false);
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
@@ -373,21 +375,26 @@ export class AdminContentOpsPage {
   );
 
   protected async updateReport(rep: ContentIssueReportDto, status: string): Promise<void> {
-    this.busy.set(true);
+    if (!this.pending.start(rep.id)) return;
     try {
       await firstValueFrom(this.contentOperationsApi.updateContentReportStatus(rep.id, status, null));
       this.reportsResource.reload();
-      this.healthResource.reload();
+    } catch (error) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
     } finally {
-      this.busy.set(false);
+      this.pending.finish(rep.id);
     }
   }
 
   protected async runImport(dryRun: boolean): Promise<void> {
+    const payload = this.importJson().trim();
+    if (this.busy() || !payload || (!dryRun && !confirm(this.i18n.translate('editor.importWarning')))) return;
     this.busy.set(true);
     this.feedback.set(null);
     try {
-      const res = await firstValueFrom(this.contentOperationsApi.importCoursePackage(this.importJson(), dryRun));
+      const res = await firstValueFrom(this.contentOperationsApi.importCoursePackage(payload, dryRun));
+      if (this.importJson().trim() !== payload) return;
       this.importResult.set(res);
       this.jobsResource.reload();
       this.feedbackTone.set(res.errors.length === 0 ? 'success' : 'error');
@@ -398,7 +405,7 @@ export class AdminContentOpsPage {
       );
     } catch (err: unknown) {
       this.feedbackTone.set('error');
-      this.feedback.set(extractApiError(err, 'Import failed.'));
+      this.feedback.set(extractApiError(err, this.i18n.translate('common.errorGeneric')));
     } finally {
       this.busy.set(false);
     }
@@ -406,13 +413,16 @@ export class AdminContentOpsPage {
 
   protected async exportSelectedCourse(): Promise<void> {
     const id = this.selectedExportCourseId();
-    if (!id) return;
+    if (!id || this.busy()) return;
     this.busy.set(true);
     try {
       const pkg = await firstValueFrom(this.contentOperationsApi.exportCourse(id));
       this.exportedJson.set(JSON.stringify(pkg, null, 2));
       this.feedbackTone.set('success');
       this.feedback.set(this.i18n.translate('notices.exported'));
+    } catch (error) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
     } finally {
       this.busy.set(false);
     }

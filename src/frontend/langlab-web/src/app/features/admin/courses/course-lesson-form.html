@@ -1,0 +1,70 @@
+@if (errorMessage(); as message) {
+  <ll-alert tone="error" [message]="message" [traceId]="traceId()" />
+}
+<ll-card>
+  <form class="space-y-4" (submit)="saveLesson($event)" novalidate>
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-lg font-semibold">
+        {{ 'admin.addLesson' | t }}
+      </h2>
+      <ll-button variant="ghost" size="sm" [disabled]="saving()" (clicked)="cancelled.emit()">
+        <ll-icon name="x" [size]="15" />
+        {{ 'common.close' | t }}
+      </ll-button>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <ll-field [label]="'admin.lessonTitle' | t" fieldId="lesson-title" [required]="true">
+        <ll-input
+          inputId="lesson-title"
+          [value]="lessonModel().title"
+          (valueChange)="updateLessonField('title', $event)"
+        />
+      </ll-field>
+
+      <ll-field [label]="'admin.lessonSlug' | t" fieldId="lesson-slug" [required]="true">
+        <ll-input
+          inputId="lesson-slug"
+          [value]="lessonModel().slug"
+          (valueChange)="updateLessonField('slug', $event)"
+        />
+      </ll-field>
+    </div>
+
+    <ll-field [label]="'admin.lessonSummary' | t" fieldId="lesson-summary">
+      <ll-textarea
+        inputId="lesson-summary"
+        [rows]="2"
+        [value]="lessonModel().summary"
+        (valueChange)="updateLessonField('summary', $event)"
+      />
+    </ll-field>
+
+    <ll-field [label]="'admin.lessonTheory' | t" fieldId="lesson-theory">
+      <ll-textarea
+        inputId="lesson-theory"
+        [rows]="5"
+        [value]="lessonModel().theoryText"
+        (valueChange)="updateLessonField('theoryText', $event)"
+      />
+    </ll-field>
+
+    <ll-field [label]="'admin.lessonExamples' | t" fieldId="lesson-examples">
+      <ll-textarea
+        inputId="lesson-examples"
+        [rows]="4"
+        [value]="lessonModel().examplesText"
+        (valueChange)="updateLessonField('examplesText', $event)"
+      />
+    </ll-field>
+
+    <div class="flex justify-end gap-2">
+      <ll-button variant="secondary" [disabled]="saving()" (clicked)="cancelled.emit()">
+        {{ 'common.cancel' | t }}
+      </ll-button>
+      <ll-button type="submit" variant="primary" [loading]="saving()">
+        {{ 'common.save' | t }}
+      </ll-button>
+    </div>
+  </form>
+</ll-card>

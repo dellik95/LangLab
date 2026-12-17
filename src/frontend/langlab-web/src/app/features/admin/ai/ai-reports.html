@@ -1,0 +1,92 @@
+@if (feedbackMessage(); as msg) {
+  <ll-alert [tone]="feedbackTone()" [message]="msg" />
+}
+
+<div class="space-y-4">
+  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ll-select
+      [options]="reportStatusFilterOptions()"
+      [(value)]="reportsStatusFilter"
+      icon="filter"
+    />
+    <ll-select [options]="agentFilterOptions()" [(value)]="reportsAgentFilter" icon="cpu" />
+  </div>
+
+  <ll-card>
+    <div class="space-y-3">
+      <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+        <ll-icon name="shield" [size]="16" class="text-[var(--color-primary)]" />
+        {{ 'admin.aiSafetyReportsTitle' | t }}
+      </h3>
+
+      <div class="space-y-3">
+        @for (rep of reports.result()?.items ?? []; track rep.id) {
+          <div class="rounded-xl border border-[var(--color-border)] p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs">
+                <ll-badge tone="primary">{{ rep.agentKey }}</ll-badge>
+                <span class="font-mono text-[var(--color-text-muted)]">{{ rep.traceId }}</span>
+                <span class="font-mono text-[var(--color-text-muted)]">{{
+                  rep.anonymizedUserHash
+                }}</span>
+              </div>
+              <ll-badge [tone]="reportTone(rep.status)" [dot]="true">{{ rep.status }}</ll-badge>
+            </div>
+            <p class="text-sm font-medium text-[var(--color-text-primary)]">{{ rep.reason }}</p>
+            @if (rep.snippet) {
+              <p
+                class="rounded-lg bg-[var(--color-surface-canvas)] px-3 py-2 text-xs text-[var(--color-text-secondary)]"
+              >
+                {{ rep.snippet }}
+              </p>
+            }
+            <div
+              class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)]"
+            >
+              <span class="text-xs text-[var(--color-text-muted)]">
+                {{ rep.createdAtUtc | date: 'short' : undefined : formatLocale() }}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <ll-button
+                  size="sm"
+                  variant="secondary"
+                  [disabled]="pending.has(rep.id)"
+                  (clicked)="setReportStatus(rep, 'Reviewed')"
+                >
+                  {{ 'controls.reviewed' | t }}
+                </ll-button>
+                <ll-button
+                  size="sm"
+                  variant="primary"
+                  [disabled]="pending.has(rep.id)"
+                  (clicked)="setReportStatus(rep, 'Resolved')"
+                >
+                  {{ 'controls.resolved' | t }}
+                </ll-button>
+                <ll-button
+                  size="sm"
+                  variant="ghost"
+                  [disabled]="pending.has(rep.id)"
+                  (clicked)="setReportStatus(rep, 'Dismissed')"
+                >
+                  {{ 'controls.dismissed' | t }}
+                </ll-button>
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <div class="py-8 text-center text-sm text-[var(--color-text-muted)]">
+            {{ 'common.noResults' | t }}
+          </div>
+        }
+      </div>
+    </div>
+  </ll-card>
+</div>
+<ll-admin-pager
+  [data]="reports.result()"
+  [loading]="reports.loading()"
+  [failed]="reports.error()"
+  (go)="reports.page.set($event)"
+  (retry)="reports.reload()"
+/>

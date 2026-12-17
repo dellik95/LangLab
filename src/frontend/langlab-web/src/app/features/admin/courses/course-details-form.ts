@@ -1,5 +1,7 @@
+import { courseFields, type CourseFormModel } from './course-draft';
+import { imageAccept, mediaPayload, validMedia } from '../media/media-upload';
 import { MediaApiService } from '../media/media-api.service';
-import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -9,16 +11,6 @@ import { UiAlert, UiButton, UiField, UiInput, UiSelect, UiTextarea } from '../..
 import { AdminCourseDetailDto, AdminCoursesApiService } from './admin-courses-api.service';
 
 
-interface CourseFormModel {
-  slug: string;
-  targetLanguage: string;
-  instructionLocale: string;
-  levelCode: string;
-  program: string;
-  coverUrl: string;
-  title: string;
-  summary: string;
-}
 
 @Component({
   selector: 'll-course-details-form',
@@ -33,15 +25,18 @@ export class CourseDetailsForm {
   private readonly mediaApi = inject(MediaApiService);
   private readonly i18n = inject(I18nStore);
   private readonly languageStore = inject(LanguageRegistryStore);
+  private readonly destroy = inject(DestroyRef);
+  protected readonly imageAccept = imageAccept;
   protected readonly programPresets = this.languageStore.programs;
   protected readonly saving = signal(false);
   protected readonly uploadingCover = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
-  protected readonly formModel = linkedSignal<AdminCourseDetailDto | null, CourseFormModel>({
+  protected readonly formModel = linkedSignal<AdminCourseDetailDto | null, CourseFormModel & { baseVersion?: number }>({
     source: this.editingCourse,
     computation: (course, previous) => {
-      const draft = previous?.source === course ? previous.value : undefined;
-      const values = draft ?? course;
+      const sameCourse = previous && previous.source?.id === course?.id;
+      if (sameCourse && previous.value.baseVersion !== undefined) return previous.value;
+      const values = previous?.source === course ? previous.value : course;
       return {
         slug: values?.slug ?? '',
         targetLanguage: values?.targetLanguage || this.languageStore.defaultLanguage()?.code || '',
@@ -62,7 +57,9 @@ export class CourseDetailsForm {
   })));
 
   protected updateField<K extends keyof CourseFormModel>(field: K, value: CourseFormModel[K]): void {
-    this.formModel.update((prev) => ({ ...prev, [field]: value }));
+    this.formModel.update(prev => ({
+      ...prev, [field]: value, baseVersion: prev.baseVersion ?? this.editingCourse()?.version,
+    }));
   }
 
   protected async chooseCover(event: Event): Promise<void> {
@@ -73,10 +70,15 @@ export class CourseDetailsForm {
 
     this.uploadingCover.set(true);
     this.errorMessage.set(null);
-    const data = new FormData();
-    data.append('file', file);
+    const owner = this.editingCourse()?.id;
+    const original = this.formModel().coverUrl;
     try {
-      const asset = await firstValueFrom(this.mediaApi.uploadMedia(data));
+      if (!validMedia(file, true)) {
+        this.errorMessage.set(this.i18n.translate('editor.invalidMedia'));
+        return;
+      }
+      const asset = await firstValueFrom(this.mediaApi.uploadMedia(mediaPayload(file)));
+      if (this.destroy.destroyed || owner !== this.editingCourse()?.id || this.formModel().coverUrl !== original) return;
       if (asset.kind.toLowerCase() !== 'image') {
         this.errorMessage.set(this.i18n.translate('admin.courseCoverImageRequired'));
         return;
@@ -98,46 +100,27 @@ export class CourseDetailsForm {
     }
 
     const value = this.formModel();
-    if (!value.title.trim() || (!this.editingCourse() && !value.slug.trim())) {
+    const editing = this.editingCourse();
+    const scale = editing?.levelScale || this.languageStore.languages().find(lang => lang.code === value.targetLanguage)?.levelScale ||
+      this.languageStore.data()?.levelScale || '';
+    const fields = courseFields(value, scale);
+    if (!fields || (!editing && !value.slug.trim())) {
+      this.errorMessage.set(this.i18n.translate('editor.courseRequired'));
       return;
     }
-
     this.saving.set(true);
     this.errorMessage.set(null);
-
-
     try {
-      const editing = this.editingCourse();
       if (editing) {
-        await firstValueFrom(
-          this.api.updateCourse(editing.id, {
-            title: value.title.trim(),
-            summary: value.summary.trim(),
-            levelScale: editing.levelScale || this.languageStore.data()?.levelScale || '',
-            levelCode: value.levelCode,
-            program: value.program.trim() || null,
-            instructionLocale: value.instructionLocale,
-            coverUrl: value.coverUrl.trim() || null,
-            expectedVersion: editing.version,
-          }),
-        );
+        await firstValueFrom(this.api.updateCourse(editing.id, {
+          ...fields, expectedVersion: value.baseVersion ?? editing.version,
+        }));
       } else {
-        await firstValueFrom(
-          this.api.createCourse({
-            slug: value.slug.trim().toLowerCase(),
-            coverUrl: value.coverUrl.trim() || null,
-            targetLanguage: value.targetLanguage,
-            instructionLocale: value.instructionLocale,
-            levelScale: this.languageStore.languages().find(l => l.code === value.targetLanguage)?.levelScale ?? this.languageStore.data()?.levelScale ?? '',
-            levelCode: value.levelCode,
-            program: value.program.trim() || null,
-            title: value.title.trim(),
-            summary: value.summary.trim(),
-          }),
-        );
+        await firstValueFrom(this.api.createCourse({
+          ...fields, slug: value.slug.trim().toLowerCase(), targetLanguage: value.targetLanguage,
+        }));
       }
-
-      this.saved.emit();
+      if (!this.destroy.destroyed && this.formModel() === value) this.saved.emit();
     } catch (error: unknown) {
       if (isApiError(error)) {
         this.errorMessage.set(error.detail || this.i18n.translate('common.errorGeneric'));

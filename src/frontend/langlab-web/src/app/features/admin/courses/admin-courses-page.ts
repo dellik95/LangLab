@@ -1,3 +1,4 @@
+import { statusLabelKey, statusTone } from './course-status';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { CourseDetailsForm } from './course-details-form';
 import { NgOptimizedImage } from '@angular/common';
@@ -9,7 +10,6 @@ import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ThemeImagePipe } from '../../../core/theme/theme-image.pipe';
 import {
-  BadgeTone,
   PillOption,
   UiAlert,
   UiBadge,
@@ -125,27 +125,8 @@ export class AdminCoursesPage {
   protected openCreateForm(): void { this.showCreateForm.set(true); }
   protected closeForm(): void { this.showCreateForm.set(false); }
 
-  protected statusTone(status: PublicationStatusValue): BadgeTone {
-    switch (status) {
-      case 'Published':
-        return 'success';
-      case 'Archived':
-        return 'neutral';
-      default:
-        return 'warning';
-    }
-  }
-
-  protected statusLabelKey(status: PublicationStatusValue): string {
-    switch (status) {
-      case 'Published':
-        return 'admin.statusPublished';
-      case 'Archived':
-        return 'admin.statusArchived';
-      default:
-        return 'admin.statusDraft';
-    }
-  }
+  protected readonly statusTone = statusTone;
+  protected readonly statusLabelKey = statusLabelKey;
 
   protected promptStatusChange(
     course: AdminCourseSummaryDto,

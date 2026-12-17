@@ -53,6 +53,10 @@
 
   <ll-tabs [ariaLabel]="'nav.adminCourses' | t" [items]="editorTabs()" [(activeId)]="activeTab">
 
+  @if (courseResource.error()) {
+    <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+    <ll-button (clicked)="courseResource.reload()">{{ 'common.retry' | t }}</ll-button>
+  }
   @if (errorMessage(); as message) {
     <ll-alert tone="error" [message]="message" [traceId]="traceId()" />
   }
@@ -96,129 +100,12 @@
       </details>
     }
     @if (showModuleForm()) {
-      <ll-card>
-        <form class="space-y-4" (submit)="saveModule($event)" novalidate>
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-lg font-semibold">
-              {{ (editingModule() ? 'common.edit' : 'admin.addModule') | t }}
-            </h2>
-            <ll-button variant="ghost" size="sm" (clicked)="closeModuleForm()">
-              <ll-icon name="x" [size]="15" />
-              {{ 'common.close' | t }}
-            </ll-button>
-          </div>
-
-          <div class="grid gap-4 md:grid-cols-2">
-            <ll-field [label]="'admin.moduleTitle' | t" fieldId="module-title" [required]="true">
-              <ll-input
-                inputId="module-title"
-                [value]="moduleModel().title"
-                (valueChange)="updateModuleField('title', $event)"
-              />
-            </ll-field>
-
-            @if (editingModule() !== null) {
-              <ll-field [label]="'common.status' | t" fieldId="module-status">
-                <ll-select
-                  inputId="module-status"
-                  [options]="pubStatusOptions()"
-                  [value]="moduleModel().status"
-                  (valueChange)="updateModuleField('status', $any($event))"
-                />
-              </ll-field>
-            }
-          </div>
-
-          <ll-field [label]="'admin.courseSummary' | t" fieldId="module-summary">
-            <ll-textarea
-              inputId="module-summary"
-              [rows]="2"
-              [value]="moduleModel().summary"
-              (valueChange)="updateModuleField('summary', $event)"
-            />
-          </ll-field>
-
-          <div class="flex justify-end gap-2">
-            <ll-button variant="secondary" (clicked)="closeModuleForm()">
-              {{ 'common.cancel' | t }}
-            </ll-button>
-            <ll-button type="submit" variant="primary" [loading]="saving()">
-              {{ 'common.save' | t }}
-            </ll-button>
-          </div>
-        </form>
-      </ll-card>
+      <ll-course-module-form [courseId]="courseId()" [editingModule]="editingModule()"
+        (saved)="closeModuleForm(); courseResource.reload()" (cancelled)="closeModuleForm()" />
     }
-
-    @if (activeLessonModuleId() !== null) {
-      <ll-card>
-        <form class="space-y-4" (submit)="saveLesson($event)" novalidate>
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-lg font-semibold">
-              {{ 'admin.addLesson' | t }}
-            </h2>
-            <ll-button variant="ghost" size="sm" (clicked)="closeLessonForm()">
-              <ll-icon name="x" [size]="15" />
-              {{ 'common.close' | t }}
-            </ll-button>
-          </div>
-
-          <div class="grid gap-4 md:grid-cols-2">
-            <ll-field [label]="'admin.lessonTitle' | t" fieldId="lesson-title" [required]="true">
-              <ll-input
-                inputId="lesson-title"
-                [value]="lessonModel().title"
-                (valueChange)="updateLessonField('title', $event)"
-              />
-            </ll-field>
-
-            <ll-field [label]="'admin.lessonSlug' | t" fieldId="lesson-slug" [required]="true">
-              <ll-input
-                inputId="lesson-slug"
-                [value]="lessonModel().slug"
-                (valueChange)="updateLessonField('slug', $event)"
-              />
-            </ll-field>
-
-          </div>
-
-          <ll-field [label]="'admin.lessonSummary' | t" fieldId="lesson-summary">
-            <ll-textarea
-              inputId="lesson-summary"
-              [rows]="2"
-              [value]="lessonModel().summary"
-              (valueChange)="updateLessonField('summary', $event)"
-            />
-          </ll-field>
-
-          <ll-field [label]="'admin.lessonTheory' | t" fieldId="lesson-theory">
-            <ll-textarea
-              inputId="lesson-theory"
-              [rows]="5"
-              [value]="lessonModel().theoryText"
-              (valueChange)="updateLessonField('theoryText', $event)"
-            />
-          </ll-field>
-
-          <ll-field [label]="'admin.lessonExamples' | t" fieldId="lesson-examples">
-            <ll-textarea
-              inputId="lesson-examples"
-              [rows]="4"
-              [value]="lessonModel().examplesText"
-              (valueChange)="updateLessonField('examplesText', $event)"
-            />
-          </ll-field>
-
-          <div class="flex justify-end gap-2">
-            <ll-button variant="secondary" (clicked)="closeLessonForm()">
-              {{ 'common.cancel' | t }}
-            </ll-button>
-            <ll-button type="submit" variant="primary" [loading]="saving()">
-              {{ 'common.save' | t }}
-            </ll-button>
-          </div>
-        </form>
-      </ll-card>
+    @if (lessonParent(); as parent) {
+      <ll-course-lesson-form [parent]="parent" (saved)="lessonParent.set(null); courseResource.reload()"
+        (cancelled)="lessonParent.set(null)" />
     }
 
     @if (courseResource.isLoading()) {

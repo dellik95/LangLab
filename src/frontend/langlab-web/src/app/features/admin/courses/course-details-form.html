@@ -22,7 +22,7 @@
       <ll-input inputId="course-cover" [value]="formModel().coverUrl" (valueChange)="updateField('coverUrl', $event)" />
     </ll-field>
     <ll-field [label]="'admin.courseCoverChoose' | t" fieldId="course-cover-file">
-      <input id="course-cover-file" type="file" accept="image/png,image/jpeg,image/webp"
+      <input id="course-cover-file" type="file" [accept]="imageAccept"
         class="block w-full text-sm" [disabled]="saving() || uploadingCover()" (change)="chooseCover($event)" />
       @if (uploadingCover()) {
         <p role="status" class="mt-2 text-sm">{{ 'admin.courseCoverUploading' | t }}</p>
