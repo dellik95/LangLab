@@ -1,12 +1,13 @@
 using System.Security.Cryptography;
 using System.Text;
+using LangLab.Content.Domain.Constants;
 
 namespace LangLab.Content.Application.Offline;
 
 internal static class OfflineSyncRules
 {
     public static bool HasCourseLevelAccess(string levelCode, bool hasAllLevelsEntitlement) =>
-        hasAllLevelsEntitlement || string.Equals(levelCode, "A1", StringComparison.OrdinalIgnoreCase) || string.Equals(levelCode, "A2", StringComparison.OrdinalIgnoreCase);
+        hasAllLevelsEntitlement || CourseAccess.IsFreeLevel(levelCode);
 
     public static string ComputeSha256(string text)
     {

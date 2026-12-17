@@ -4,6 +4,10 @@ namespace LangLab.Identity.Domain.Entities;
 
 public sealed class SystemSetting
 {
+    public const int KeyMaxLength = 128;
+    public const int CategoryMaxLength = 48;
+    public const int TypedValueMaxLength = 2000;
+
     private SystemSetting() { }
 
     public string Key { get; private set; } = string.Empty;

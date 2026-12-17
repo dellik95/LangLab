@@ -53,15 +53,14 @@ public sealed class LessonPlayerHandlerTests
         var progress = new StudentProgressHandlerTests.InMemoryStudentProgressRepository(
             [StudentProgressHandlerTests.BuildLessonMeta(lesson1.Id, "Lesson", 1, 1)]);
         repository.Progresses = progress.Progresses;
-        var prefs = new StudentLearningPreferences("UTC", "es", 15);
-        var saveProgressCommand = new SaveProgressCommandHandler(new LessonProgressWriter(progress, new StudentRewards(progress)));
+        var saveProgressCommand = new SaveProgressCommandHandler(new LessonProgressWriter(progress, new StudentRewards(progress), new LessonTestContext()));
         var getPublishedLessonQuery = new GetPublishedLessonQueryHandler(repository);
         var getCourseProgressQuery = new GetCourseProgressQueryHandler(repository);
 
         var saveOutcome = await saveProgressCommand.HandleAsync(
             userId,
             lesson1.Id,
-            new SaveLessonProgressRequest(100, true, """{"completedSections":["sec-1"]}""", "handbook-sec-1"), prefs);
+            new SaveLessonProgressRequest(100, true, """{"completedSections":["sec-1"]}""", "handbook-sec-1"));
         var saved = Assert.IsType<LessonProgressDto>(saveOutcome.Value);
         Assert.True(saved.IsCompleted);
         Assert.Equal(100, saved.ProgressPercent);
@@ -81,10 +80,10 @@ public sealed class LessonPlayerHandlerTests
         Assert.Equal(50, courseProgress.ProgressPercent);
 
         var partial = new SaveLessonProgressRequest(67, false, """{"matchGameDone":false}""", "handbook-games");
-        var lateSave = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial, prefs);
+        var lateSave = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial);
         Assert.True(Assert.IsType<LessonProgressDto>(lateSave.Value).IsCompleted);
 
-        var reset = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial with { ResetTrainer = true }, prefs);
+        var reset = await saveProgressCommand.HandleAsync(userId, lesson1.Id, partial with { ResetTrainer = true });
         var reopened = Assert.IsType<LessonProgressDto>(reset.Value);
         Assert.False(reopened.IsCompleted);
         Assert.Null(reopened.CompletedAtUtc);

@@ -61,8 +61,8 @@ public sealed class TeamsAndLeaderboardsTests
         public Task<TeamCourseAssignment?> FindAssignmentAsync(Guid teamId, Guid courseId, CancellationToken ct) => Task.FromResult(Assignments.FirstOrDefault(a => a.TeamId == teamId && a.CourseId == courseId));
         public Task AddAssignmentAsync(TeamCourseAssignment assignment, CancellationToken ct) { Assignments.Add(assignment); return Task.CompletedTask; }
         public Task<IReadOnlyList<TeamCourseAssignment>> ListAssignmentsAsync(Guid teamId, CancellationToken ct) => Task.FromResult<IReadOnlyList<TeamCourseAssignment>>(Assignments.Where(a => a.TeamId == teamId).ToList());
-        public Task<IReadOnlyDictionary<Guid, CourseBasicInfo>> GetCoursesInfoAsync(IReadOnlyCollection<Guid> courseIds, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, CourseBasicInfo>>(courseIds.ToDictionary(id => id, id => new CourseBasicInfo(id, "Spanish A1", "A1")));
-        public Task<bool> CourseExistsAsync(Guid courseId, Guid teamId, CancellationToken ct) => Task.FromResult(true);
+        public Task<IReadOnlyDictionary<Guid, CourseBasicInfo>> GetCoursesInfoAsync(IReadOnlyCollection<Guid> courseIds, string targetLanguage, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, CourseBasicInfo>>(courseIds.ToDictionary(id => id, id => new CourseBasicInfo(id, "Spanish A1", "A1")));
+        public Task<bool> TrySaveTeamAsync(CancellationToken ct) => Task.FromResult(true);
         public Task<IReadOnlyDictionary<Guid, MemberActivitySlice>> ComputeMembershipBoundedActivityAsync(IReadOnlyList<TeamMember> members, string targetLanguage, DateTimeOffset nowUtc, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, MemberActivitySlice>>(Slices);
         public Task<IReadOnlyDictionary<Guid, int>> CountCourseCompletionsByMembersAsync(IReadOnlyList<TeamCourseAssignment> assignments, IReadOnlyList<TeamMember> members, DateTimeOffset nowUtc, CancellationToken ct) => Task.FromResult<IReadOnlyDictionary<Guid, int>>(new Dictionary<Guid, int>());
         public Task<bool> TryAcceptInvitationAtomicallyAsync(TeamInvitation invitation, Team team, Guid userId, string displayName, string email, DateTimeOffset nowUtc, CancellationToken ct)
@@ -162,6 +162,8 @@ public sealed class TeamsAndLeaderboardsTests
         var inv1 = (TeamInviteCreatedDto)(await createInviteCommand.HandleAsync(created.Id, ownerId, new CreateTeamInviteRequest("u2@x.com"))).Value!;
 
         // User 2 accepts invite -> fills seat 2/2
+        var wrongRecipient = await acceptInviteCommand.HandleAsync(user3Id, "Other", "test@example.com", new AcceptTeamInviteRequest(inv1.RawToken));
+        Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(wrongRecipient.Value).Value);
         var accept1 = await acceptInviteCommand.HandleAsync(user2Id, "User 2", "u2@x.com", new AcceptTeamInviteRequest(inv1.RawToken));
         Assert.IsType<TeamSummaryDto>(accept1.Value);
 

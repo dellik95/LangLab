@@ -67,13 +67,15 @@ public static partial class VocabularyEndpoints
         .Produces<RateReviewCardResponse>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status400BadRequest)
         .ProducesProblem(StatusCodes.Status403Forbidden)
-        .ProducesProblem(StatusCodes.Status404NotFound);
+        .ProducesProblem(StatusCodes.Status404NotFound)
+        .ProducesProblem(StatusCodes.Status409Conflict);
 
         app.MapPost(CompleteReviewSessionRoute, async (
             CompleteSrsSessionRequest request,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
             CompleteSrsSessionCommandHandler handler,
+            HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -84,13 +86,15 @@ public static partial class VocabularyEndpoints
             var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
             var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
             var result = await handler.HandleAsync(userId, request, prefs, ct);
-            return Results.Ok(result);
+            return result.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .RequireEntitlement(EntitlementKeys.SrsFlashcards)
         .WithName("CompleteSrsReviewSession")
         .WithTags(ApiTags.Vocabulary)
         .Produces<CompleteSrsSessionResponse>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status409Conflict)
         .ProducesProblem(StatusCodes.Status403Forbidden);
     }
 }

@@ -119,7 +119,7 @@ public sealed class AdminContentRepository(
         var lessonIds = module.Lessons.Select(l => l.Id).ToArray();
         if (module.Status != PublicationStatus.Draft ||
             module.Lessons.Any(l => l.Status != PublicationStatus.Draft || l.PublishedRevisionId.HasValue) ||
-            await dbContext.LessonProgresses.AnyAsync(p => lessonIds.Contains(p.LessonId), cancellationToken))
+            await HasLessonHistoryAsync(lessonIds, cancellationToken))
         {
             module.Archive();
             return;
@@ -192,11 +192,19 @@ public sealed class AdminContentRepository(
         return Task.CompletedTask;
     }
 
+    private Task<bool> HasLessonHistoryAsync(Guid[] ids, CancellationToken ct) =>
+        dbContext.Lessons.AnyAsync(l => ids.Contains(l.Id) && (
+            dbContext.LessonProgresses.Any(p => p.LessonId == l.Id) ||
+            dbContext.LearningActivities.Any(a => a.LessonId == l.Id) ||
+            dbContext.LessonRevisions.Any(r => r.LessonId == l.Id) ||
+            dbContext.ExerciseSessions.Any(s => s.LessonId == l.Id) ||
+            dbContext.ContentIssueReports.Any(i => i.LessonId == l.Id)), ct);
+
     public async Task RemoveLessonAsync(Lesson lesson, CancellationToken cancellationToken = default)
     {
         if (lesson.Status != PublicationStatus.Draft
             || lesson.PublishedRevisionId.HasValue
-            || await dbContext.LessonProgresses.AnyAsync(p => p.LessonId == lesson.Id, cancellationToken))
+            || await HasLessonHistoryAsync([lesson.Id], cancellationToken))
             lesson.Archive();
         else
             dbContext.Lessons.Remove(lesson);

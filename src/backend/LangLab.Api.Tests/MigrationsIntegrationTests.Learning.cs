@@ -24,10 +24,10 @@ public sealed partial class MigrationsIntegrationTests
         new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(_sqlContainer.GetConnectionString(),
             sql => sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;
 
-    private sealed class LearningContext : IUserLearningContextReader
+    private sealed class LearningContext(int dailyMinutes = 15) : IUserLearningContextReader
     {
         public Task<UserLearningContext> GetAsync(Guid userId, string? targetLanguageOverride = null,
-            CancellationToken cancellationToken = default) => Task.FromResult(new UserLearningContext("UTC", "es", 15));
+            CancellationToken cancellationToken = default) => Task.FromResult(new UserLearningContext("UTC", targetLanguageOverride ?? "en", targetLanguageOverride == "es" ? dailyMinutes : 30));
     }
 
     private sealed class OfflineReadCounter : DbCommandInterceptor
@@ -53,8 +53,8 @@ public sealed partial class MigrationsIntegrationTests
         await db.Database.MigrateAsync();
         var clock = new TestClock();
         var progress = new StudentProgressRepository(db);
-        var writer = new LessonProgressWriter(progress, new StudentRewards(progress));
-        var sync = new SyncActionsCommandHandler(new EfOfflineSyncRepository(db, writer, new LearningContext()), clock);
+        var writer = new LessonProgressWriter(progress, new StudentRewards(progress), new LearningContext());
+        var sync = new SyncActionsCommandHandler(new EfOfflineSyncRepository(db, writer), clock);
         var user = Guid.NewGuid();
 
         foreach (var size in new[] { 1, 10, ContentLimits.OfflineBatchMaxSize })
@@ -96,8 +96,8 @@ public sealed partial class MigrationsIntegrationTests
 
         var clock = new TestClock();
         var repo = new StudentProgressRepository(db);
-        var writer = new LessonProgressWriter(repo, new StudentRewards(repo));
-        var offline = new EfOfflineSyncRepository(db, writer, new LearningContext());
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LearningContext());
+        var offline = new EfOfflineSyncRepository(db, writer);
         var sync = new SyncActionsCommandHandler(offline, clock);
         var generation = Guid.NewGuid();
         var timestamp = clock.UtcNow.AddMinutes(-1);
@@ -127,6 +127,59 @@ public sealed partial class MigrationsIntegrationTests
         Assert.Equal(generation, own.TrainerGenerations![lesson.Id]);
         Assert.Empty(other.TrainerGenerations!);
         Assert.Equal(own.ChecksumSha256, other.ChecksumSha256);
+
+        // A direct edit can advance the entity version without a new CMS revision.
+        var original = Assert.Single(own.Lessons);
+        var edited = await db.Lessons.SingleAsync(x => x.Id == lesson.Id);
+        edited.Update("Changed", "", "Theory", "Example", 1, PublicationStatus.Published, edited.Version);
+        await db.SaveChangesAsync();
+        var updated = Assert.IsType<OfflineCourseManifestDto>((await manifest.HandleAsync(user, course.Id, true)).Value);
+        Assert.NotEqual(own.ChecksumSha256, updated.ChecksumSha256);
+        Assert.Equal(original.RevisionNumber, Assert.Single(updated.Lessons).RevisionNumber);
+        Assert.NotEqual(original.LessonVersion, Assert.Single(updated.Lessons).LessonVersion);
+        var obsolete = current with { ClientEventId = Guid.NewGuid().ToString(),
+            ExpectedLessonVersion = original.LessonVersion, OccurredAtUtc = timestamp.AddSeconds(6) };
+        var rejected = Assert.IsType<OfflineSyncBatchResponse>((await sync.HandleAsync(user, true, new([obsolete]))).Value);
+        Assert.Equal("StaleRevision", Assert.Single(rejected.Results).Status);
+        var direct = await writer.SaveAsync(user, new LessonChange(lesson.Id, 100, true, 30, "end", "{}",
+            Guid.NewGuid().ToString(), ExpectedLessonVersion: original.LessonVersion), default);
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(direct.Value).Value);
+        Assert.Equal(18, (await db.LessonProgresses.AsNoTracking().SingleAsync()).ActiveDurationSec);
+    }
+
+    [Fact]
+    public async Task Srs_session_retries_share_one_reward_and_reject_key_reuse()
+    {
+        var options = LearningOptions();
+        await using var db = new ContentDbContext(options);
+        await db.Database.MigrateAsync();
+        var user = Guid.NewGuid();
+        var preferences = new StudentLearningPreferences("UTC", "es", 15);
+        var request = new CompleteSrsSessionRequest("review-session", 2, 45);
+
+        async Task<Outcome<CompleteSrsSessionResponse>> Complete(CompleteSrsSessionRequest item)
+        {
+            await using var scope = new ContentDbContext(options);
+            var repository = new StudentProgressRepository(scope);
+            var handler = new CompleteSrsSessionCommandHandler(new StudentRewards(repository), repository);
+            return await handler.HandleAsync(user, item, preferences);
+        }
+
+        foreach (var item in new[] { request with { SessionKey = " " },
+            request with { SessionKey = new string('s', ContentLimits.EventIdMaxLength) },
+            request with { ReviewedCount = 0 } })
+            Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>((await Complete(item)).Value).Value);
+        Assert.Empty(await db.UserLanguageStats.ToListAsync());
+
+        var pair = await Task.WhenAll(Complete(request), Complete(request));
+        var responses = pair.Select(x => Assert.IsType<CompleteSrsSessionResponse>(x.Value)).ToArray();
+        Assert.Equal(XpRulesV1.SrsSessionCompletedXp, responses.Sum(r => r.XpAwarded));
+        Assert.All(responses, r => Assert.Equal(XpRulesV1.SrsSessionCompletedXp, r.TotalXp));
+        var conflict = await Complete(request with { ReviewedCount = 3 });
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(conflict.Value).Value);
+        Assert.Equal(45, (await db.UserLanguageStats.SingleAsync()).TotalStudySeconds);
+        Assert.Equal(45, (await db.LearningActivities.SingleAsync()).DurationSec);
+        Assert.Equal(XpRulesV1.SrsSessionCompletedXp, (await db.XpTransactions.SingleAsync()).Delta);
     }
 
     private sealed class ReviewFailure : SaveChangesInterceptor

@@ -198,7 +198,11 @@ services:
     depends_on:
       migrator:
         condition: service_completed_successfully
+      redis:
+        condition: service_healthy
     environment:
+      ConnectionStrings__Redis: "redis:6379"
+      CatalogCache__Prefix: "${CatalogCache__Prefix:-langlab:content:v2}"
       ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=LangLab;User Id=sa;Password=${LANGLAB_SQL_SA_PASSWORD:-LangLab_Dev_Pass123!};TrustServerCertificate=True;Encrypt=False;"
     networks:
       - langlab-net
@@ -241,6 +245,7 @@ services:
       ASPNETCORE_URLS: "http://+:8080"
       ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=LangLab;User Id=sa;Password=${LANGLAB_SQL_SA_PASSWORD:-LangLab_Dev_Pass123!};TrustServerCertificate=True;Encrypt=False;"
       ConnectionStrings__Redis: "redis:6379"
+      CatalogCache__Prefix: "${CatalogCache__Prefix:-langlab:content:v2}"
       ConnectionStrings__SpeechBlobs: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
       Smtp__Host: "mailpit"
       Smtp__Port: "1025"

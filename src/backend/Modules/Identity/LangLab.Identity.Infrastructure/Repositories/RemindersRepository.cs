@@ -6,6 +6,7 @@ using LangLab.Identity.Application.Constants;
 using Microsoft.Data.SqlClient;
 using LangLab.Identity.Application.Reminders;
 using LangLab.Identity.Domain.Entities;
+using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -78,7 +79,7 @@ public sealed class RemindersRepository(IdentityDbContext dbContext) : IReminder
         var row = await dbContext.Users
             .AsNoTracking()
             .Include(u => u.Profile)
-            .Where(u => u.Id == userId)
+            .Where(u => u.Id == userId && u.Status == UserStatus.Active)
             .Select(u => new
             {
                 u.Email,
@@ -99,7 +100,7 @@ public sealed class RemindersRepository(IdentityDbContext dbContext) : IReminder
             join u in dbContext.Users.AsNoTracking() on p.UserId equals u.Id
             join prof in dbContext.UserProfiles.AsNoTracking() on u.Id equals prof.UserId into profGroup
             from prof in profGroup.DefaultIfEmpty()
-            where p.EmailEnabled
+            where p.EmailEnabled && u.Status == UserStatus.Active
             select new
             {
                 Pref = p,
@@ -139,7 +140,7 @@ public sealed class RemindersRepository(IdentityDbContext dbContext) : IReminder
     public async Task EnqueueStudyReminderAsync(Guid userId, DateOnly localDate, DateTimeOffset now, CancellationToken ct)
     {
         var date = ReminderDelivery.DateKey(localDate);
-        var key = $"study:{userId:N}:{date}";
+        var key = $"{OutboxMessageTypes.StudyPrefix(userId)}{date}";
         var id = HashingHelpers.StableId(key);
         if (await dbContext.OutboxMessages.AnyAsync(m => m.Id == id, ct) ||
             await dbContext.ReminderDeliveries.AnyAsync(d => d.UserId == userId &&

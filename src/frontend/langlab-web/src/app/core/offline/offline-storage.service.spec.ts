@@ -148,6 +148,51 @@ describe('offline package refresh', () => {
     expect(service.pendingSyncCount()).toBe(0);
   });
 
+  it('drops progress from an older lesson but keeps its queued event bound to that version', async () => {
+    const version = (lessonVersion: number) => of({
+      ...manifest, lessons: manifest.lessons.map(lesson => ({ ...lesson, lessonVersion })),
+    });
+    vi.mocked(service.fetchCourseManifest).mockReturnValueOnce(version(1)).mockReturnValueOnce(version(2));
+    await service.downloadAndStoreCourse('alice', 'c1');
+    const eventId = crypto.randomUUID();
+    await service.saveLocalLessonProgress('alice', 'a', { ...progress, eventId });
+    await expect(service.saveLocalLessonProgress('alice', 'a', { ...progress, eventId, progressPercent: 70 })).rejects.toThrow();
+    await service.downloadAndStoreCourse('alice', 'c1');
+    expect((await service.getPackageByCourseId('alice', 'c1'))?.localProgress?.['a']).toBeUndefined();
+    expect(await service.listPendingActions('alice')).toMatchObject([
+      { clientEventId: eventId, expectedLessonVersion: 1, progressPercent: 40 },
+    ]);
+  });
+
+  it('removes unpublished material while preserving events for server reconciliation', async () => {
+    await service.downloadAndStoreCourse('alice', 'c1');
+    await service.saveLocalLessonProgress('alice', 'a', progress);
+    vi.mocked(service.fetchCourseManifest).mockReturnValueOnce(throwError(() =>
+      new HttpErrorResponse({ status: 404, error: { code: 'content.course.not_found' } })));
+    expect(await service.ensureCourseAutoCached('alice', 'c1', [], true)).toBeNull();
+    expect(await service.listPackagesForUser('alice')).toEqual([]);
+    expect(await service.listPendingActions('alice')).toHaveLength(1);
+  });
+
+  it('clears only a rejected completion and requests a fresh manifest', async () => {
+    await service.downloadAndStoreCourse('alice', 'c1');
+    await service.saveLocalLessonProgress('alice', 'a', { ...progress, isCompleted: true, progressPercent: 100 });
+    await service.saveLocalLessonProgress('alice', 'b', progress);
+    vi.spyOn(service, 'postSyncBatch').mockImplementation(batch => of({
+      results: batch.map(({ clientEventId, lessonId }) => ({
+        clientEventId, lessonId, status: lessonId === 'a' ? 'StaleRevision' as const : 'Applied' as const, reason: null,
+      })),
+      appliedCount: 1, duplicateCount: 0, rejectedCount: 1,
+    }));
+    await service.syncPendingActions('alice');
+    const stored = await service.getPackageByCourseId('alice', 'c1');
+    expect(stored?.localProgress?.['a']).toBeUndefined();
+    expect(stored?.localProgress?.['b']).toMatchObject(progress);
+    expect(stored?.needsRefresh).toBe(true);
+    await service.ensureCourseAutoCached('alice', 'c1');
+    expect(service.fetchCourseManifest).toHaveBeenCalledTimes(2);
+  });
+
   it('persists terminal outcomes separately and purges the revoked package without a retry loop', async () => {
     await service.downloadAndStoreCourse('alice', 'c1');
     const statuses = ['StaleRevision', 'Invalid', 'Conflict', 'RevokedAccess'] as const;

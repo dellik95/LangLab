@@ -1,3 +1,6 @@
+using System.Net;
+using System.Net.Sockets;
+using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Repositories;
 using LangLab.Identity.Application.SystemOps;
 using LangLab.Identity.Application.Reminders;
@@ -85,6 +88,19 @@ public sealed class OutboxEmailDeliveryTests
         Assert.Single(sender.Sent);
     }
 
+    [Theory]
+    [InlineData(21, 59, false)]
+    [InlineData(22, 0, true)]
+    [InlineData(0, 0, true)]
+    [InlineData(7, 59, true)]
+    [InlineData(8, 0, false)]
+    public void Quiet_hours_span_midnight_and_end_at_the_configured_minute(int hour, int minute, bool quiet)
+    {
+        var now = new DateTimeOffset(2026, 12, 14, hour, minute, 0, TimeSpan.Zero);
+        var preference = ReminderPreference.CreateDefault(Guid.NewGuid(), "UTC", now);
+        Assert.Equal(quiet, ReminderSchedule.IsQuiet(now, preference));
+    }
+
     [Fact]
     public async Task Uncertain_delivery_requires_operator_retry_and_unsubscribed_reminders_are_skipped()
     {
@@ -126,6 +142,64 @@ public sealed class OutboxEmailDeliveryTests
         Assert.Equal("Succeeded", job.Status);
         Assert.Single(sender.Sent);
         Assert.Empty(await db.ReminderDeliveries.ToListAsync());
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Smtp_disconnect_after_data_never_causes_an_automatic_resend(bool acknowledged)
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+        using var server = new TcpListener(IPAddress.Loopback, 0);
+        server.Start();
+        var sender = new MailKitEmailSender(Options.Create(new SmtpOptions
+        {
+            Host = IPAddress.Loopback.ToString(), Port = ((IPEndPoint)server.LocalEndpoint).Port
+        }));
+        var now = DateTimeOffset.UtcNow;
+        await using var db = new IdentityDbContext(new DbContextOptionsBuilder<IdentityDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        var message = new OutboxMessage
+        {
+            Type = OutboxMessageTypes.ActivationEmail, OccurredAtUtc = now,
+            PayloadJson = JsonSerializer.Serialize(new ActivationEmailOutboxPayload(
+                Guid.NewGuid(), "test@example.com", "Test", "uk", "token", now.AddHours(1)))
+        };
+        db.OutboxMessages.Add(message);
+        await db.SaveChangesAsync();
+        var processor = new IdentityOutboxProcessor(db, sender, new JsonResourceLocalizationService(),
+            Options.Create(new PublicAppOptions { BaseUrl = "http://localhost:4200" }), new FixedClock(now),
+            NullLogger<IdentityOutboxProcessor>.Instance);
+
+        var delivery = processor.ProcessPendingBatchAsync(timeout.Token);
+        using (var socket = await server.AcceptTcpClientAsync(timeout.Token))
+        {
+            using var stream = socket.GetStream();
+            using var input = new StreamReader(stream);
+            using var output = new StreamWriter(stream) { NewLine = "\r\n", AutoFlush = true };
+            await output.WriteLineAsync("220 localhost");
+            foreach (var command in new[] { "EHLO", "MAIL FROM", "RCPT TO", "DATA" })
+            {
+                Assert.StartsWith(command, await input.ReadLineAsync(timeout.Token));
+                await output.WriteLineAsync(command == "DATA" ? "354 Send data" : "250 OK");
+            }
+            string? line;
+            do
+            {
+                line = await input.ReadLineAsync(timeout.Token);
+                Assert.NotNull(line);
+            } while (line != ".");
+            if (acknowledged) await output.WriteLineAsync("250 Accepted");
+            // Disconnect either before the DATA acknowledgement or before the reply to QUIT.
+        }
+        await delivery;
+        server.Stop();
+        Assert.Equal(0, await processor.ProcessPendingBatchAsync(timeout.Token));
+        Assert.Equal(acknowledged, message.ProcessedAtUtc.HasValue);
+        if (acknowledged)
+            Assert.Empty(await db.SystemJobRuns.ToListAsync());
+        else
+            Assert.Equal("DeliveryUncertain", (await db.SystemJobRuns.SingleAsync()).ErrorMessage);
     }
 
     private sealed class FixedClock(DateTimeOffset now) : IClock

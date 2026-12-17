@@ -24,8 +24,11 @@ public sealed class GetProfileQueryHandler(IProfileRepository repository, ILangu
             ? user.Profile.ActiveTargetLanguage
             : requestedTargetLanguage.Trim().ToLowerInvariant();
 
-        var langProfile = user.LanguageProfiles.FirstOrDefault(lp =>
-            string.Equals(lp.TargetLanguage.Value, targetLang, StringComparison.OrdinalIgnoreCase));
+        var matches = MatchingProfiles(user, targetLang);
+        if (matches.Length > 1)
+            return (DomainFailure)new ConflictFailure(IdentityErrorCodes.ProfileVersionConflict,
+                "Multiple profiles for one language require review.");
+        var langProfile = matches.SingleOrDefault();
 
         if (langProfile is null)
         {

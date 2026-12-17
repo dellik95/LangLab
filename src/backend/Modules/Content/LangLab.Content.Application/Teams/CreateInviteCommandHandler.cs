@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Domain.Teams;
@@ -17,10 +18,7 @@ public sealed class CreateInviteCommandHandler(
         CreateTeamInviteRequest request,
         CancellationToken ct = default)
     {
-        if (string.IsNullOrWhiteSpace(request.Email) || !request.Email.Contains('@'))
-        {
-            return (DomainFailure)ValidationFailure.ForField("email", "Please provide a valid email address.");
-        }
+        if (Email.Create(request.Email).Value is DomainFailure invalid) return invalid;
 
         var membership = await repository.FindActiveMembershipAsync(teamId, actingUserId, ct);
         if (membership is null || membership.Role is not (TeamRoles.Owner or TeamRoles.Manager))

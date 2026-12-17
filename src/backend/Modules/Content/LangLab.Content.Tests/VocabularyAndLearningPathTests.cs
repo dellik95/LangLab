@@ -49,7 +49,7 @@ public sealed class VocabularyAndLearningPathTests
         var catalog = new CreateAdminLexemeCommandHandler(repo, LanguageNormalizerRegistry.CreateDefault());
         var getDueReviewsQuery = new GetDueReviewsQueryHandler(repo, clock);
         var rateCardCommand = new RateCardCommandHandler(repo, clock);
-        var completeSrsSessionCommand = new CompleteSrsSessionCommandHandler(new RecordSrsSessionCompletionCommandHandler(new StudentRewards(progressRepo, clock)));
+        var completeSrsSessionCommand = new CompleteSrsSessionCommandHandler(new StudentRewards(progressRepo, clock), progressRepo);
 
         // Admin lexeme creation prevents duplicates by (targetLanguage, normalizedLemma, partOfSpeech)
         var lex1 = Assert.IsType<AdminLexemeDto>((await catalog.HandleAsync(
@@ -101,7 +101,7 @@ public sealed class VocabularyAndLearningPathTests
         // Complete SRS session -> awards +10 XP idempotently
         var prefs = new StudentLearningPreferences("Europe/Kyiv", "es", 15);
         var srsDone = await completeSrsSessionCommand.HandleAsync(userA, new CompleteSrsSessionRequest("sess-1", 1, 45), prefs);
-        Assert.Equal(XpRulesV1.SrsSessionCompletedXp, srsDone.XpAwarded);
+        Assert.Equal(XpRulesV1.SrsSessionCompletedXp, Assert.IsType<CompleteSrsSessionResponse>(srsDone.Value).XpAwarded);
     }
 
     [Fact]

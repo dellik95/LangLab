@@ -1,4 +1,5 @@
 using System.Globalization;
+using LangLab.Identity.Domain.Entities;
 
 namespace LangLab.Identity.Application.Reminders;
 
@@ -14,6 +15,17 @@ public static class ReminderSchedule
     public static IReadOnlyList<string> DayCodes { get; } = Enum.GetValues<DayOfWeek>()
         .OrderBy(day => day == DayOfWeek.Sunday ? int.MaxValue : (int)day)
         .Select(day => day.ToString()[..DayAbbreviationLength]).ToArray();
+
+    public static bool IsQuiet(DateTimeOffset now, ReminderPreference preference)
+    {
+        if (!TimeZoneInfo.TryFindSystemTimeZoneById(preference.Timezone, out var zone) ||
+            !TimeOnly.TryParse(preference.QuietHoursStart, CultureInfo.InvariantCulture, out var start) ||
+            !TimeOnly.TryParse(preference.QuietHoursEnd, CultureInfo.InvariantCulture, out var end))
+            return true;
+
+        var local = TimeOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, zone).DateTime);
+        return local.IsBetween(start, end);
+    }
 
     public static DateOnly? DueDate(DateTimeOffset now, string timezone, string time, string days)
     {

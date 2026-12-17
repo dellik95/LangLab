@@ -100,6 +100,9 @@ export interface RecordLessonPositionRequest {
   readonly activeDurationSec: number;
   readonly progressPercent?: number | null;
   readonly eventId?: string | null;
+  readonly occurredAtUtc?: string;
+  readonly expectedGeneration?: string;
+  readonly expectedLessonVersion?: number;
 }
 
 export interface LessonPositionResultDto {
@@ -119,6 +122,9 @@ export interface CompleteLessonRequest {
   readonly lastSectionId?: string | null;
   readonly stateJson?: string | null;
   readonly eventId?: string | null;
+  readonly occurredAtUtc?: string;
+  readonly expectedGeneration?: string;
+  readonly expectedLessonVersion?: number;
 }
 
 export interface LessonCompletionResultDto {
@@ -138,6 +144,7 @@ export interface LessonCompletionResultDto {
 
 export interface SaveLessonProgressPayload {
   readonly expectedGeneration?: string;
+  readonly expectedLessonVersion?: number;
   readonly eventId?: string;
   readonly occurredAtUtc?: string;
   readonly activeDurationSec?: number;

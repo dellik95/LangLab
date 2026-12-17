@@ -70,13 +70,14 @@ public sealed class KnowledgeSearchReader(AiDbContext db, ILessonIndexSource cat
             foreach (var chunk in candidates[lesson.LessonId])
             {
                 if (chunk.CourseId == lesson.CourseId && chunk.RevisionId == lesson.RevisionId &&
+                    chunk.Title == lesson.Title && chunk.TextHash == KnowledgeChunker.Fingerprint(lesson.Language, chunk.Title, chunk.ContentText) &&
                     chunk.LevelCode == lesson.Level && chunk.InstructionLocale == lesson.Locale &&
                     chunk.Visibility == lesson.Visibility && hashes.Contains(chunk.TextHash))
                     allowed.Add(chunk.Id);
             }
         }
 
-        return rankedIds.Where(allowed.Contains).Take(limit).Select((id, rank) =>
+        return rankedIds.Where(allowed.Contains).Distinct().Take(limit).Select((id, rank) =>
         {
             var c = chunks[id];
             return new KnowledgeSearchHitDto(c.Id, c.CourseId, c.LessonId, c.RevisionId, c.TargetLanguage,

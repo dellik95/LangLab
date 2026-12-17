@@ -135,10 +135,17 @@ public sealed class KnowledgeRetrievalTests
         Assert.Equal(0, vectors.Queries);
         Assert.False(await db.AgentWorkflowRuns.AnyAsync());
 
-        vectors.Hits = [hitsPremSubj[0].ChunkId, hitsFree[0].ChunkId];
+        vectors.Hits = [hitsPremSubj[0].ChunkId, hitsFree[0].ChunkId, hitsFree[0].ChunkId];
         var scoped = await svc.SearchAsync("unrelated", "es", false, useVectors: true);
         Assert.Equal(publicLessonId, Assert.Single(scoped).LessonId);
         Assert.Equal(1, vectors.Queries);
+
+        await db.KnowledgeChunks.Where(c => c.Id == hitsFree[0].ChunkId)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(c => c.ContentText, "unrelated text"));
+        db.ChangeTracker.Clear();
+        Assert.Empty(await svc.SearchAsync("unrelated", "es", false, useVectors: true));
+        await svc.UpsertLessonAsync(catalog.Documents[0]);
+        Assert.Single(await svc.SearchAsync("ser estar location", "es", false));
 
         // Archiving lesson immediately excludes it from search (#56 [X07])
         await svc.ArchiveLessonAsync(publicLessonId);

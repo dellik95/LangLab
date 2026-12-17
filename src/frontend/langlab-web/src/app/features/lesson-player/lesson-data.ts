@@ -42,17 +42,20 @@ export function lessonData(lessonId: Signal<string>) {
       };
       const result = await load();
       abortSignal.throwIfAborted();
-      const pending = session.hasOfflineAccess() && offline.pendingSyncCount()
+      const queued = session.hasOfflineAccess() && offline.pendingSyncCount()
         ? (await offline.listPendingActions(userId)).filter(row => row.lessonId === id && row.kind === 'lesson_progress').at(-1)
         : undefined;
       abortSignal.throwIfAborted();
+      const { lessonVersion } = result.item;
+      const pending = queued?.expectedLessonVersion === undefined || queued.expectedLessonVersion === lessonVersion
+        ? queued : undefined;
       const progress = pending ? {
         lessonId: id, lastSectionId: pending.lastSectionId, stateJson: pending.stateJson ?? '{}',
         isCompleted: pending.isCompleted, progressPercent: pending.progressPercent,
         trainerGeneration: pending.resetTrainer ? pending.clientEventId : pending.expectedGeneration,
         completedAtUtc: pending.isCompleted ? pending.occurredAtUtc : null, updatedAtUtc: pending.occurredAtUtc,
       } : result.item.progress;
-      const attempt = writer.open(params.owner, progress, !!pending);
+      const attempt = writer.open({ ...params.owner, lessonVersion }, progress, !!pending);
       return { cached: result.cached, attempt, item: { ...result.item, progress: attempt.restore(progress) } };
     },
   });

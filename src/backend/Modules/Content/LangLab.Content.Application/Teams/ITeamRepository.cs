@@ -17,8 +17,8 @@ public interface ITeamRepository
     Task<TeamCourseAssignment?> FindAssignmentAsync(Guid teamId, Guid courseId, CancellationToken ct);
     Task AddAssignmentAsync(TeamCourseAssignment assignment, CancellationToken ct);
     Task<IReadOnlyList<TeamCourseAssignment>> ListAssignmentsAsync(Guid teamId, CancellationToken ct);
-    Task<IReadOnlyDictionary<Guid, CourseBasicInfo>> GetCoursesInfoAsync(IReadOnlyCollection<Guid> courseIds, CancellationToken ct);
-    Task<bool> CourseExistsAsync(Guid courseId, Guid teamId, CancellationToken ct);
+    Task<IReadOnlyDictionary<Guid, CourseBasicInfo>> GetCoursesInfoAsync(IReadOnlyCollection<Guid> courseIds, string targetLanguage, CancellationToken ct);
+    Task<bool> TrySaveTeamAsync(CancellationToken ct);
     Task<IReadOnlyDictionary<Guid, MemberActivitySlice>> ComputeMembershipBoundedActivityAsync(
         IReadOnlyList<TeamMember> members,
         string targetLanguage,

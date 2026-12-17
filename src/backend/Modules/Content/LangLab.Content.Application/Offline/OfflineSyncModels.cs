@@ -15,7 +15,8 @@ public sealed record OfflineLessonPackageDto(
     string TheoryText,
     string ExamplesText,
     string? ContentJson,
-    int RevisionNumber);
+    int RevisionNumber,
+    int LessonVersion = 0);
 public sealed record OfflineCourseManifestDto(
     Guid CourseId,
     string CourseSlug,
@@ -44,7 +45,8 @@ public sealed record OfflineSyncActionItem(
     string? StateJson = null,
     string? LastSectionId = null,
     bool ResetTrainer = false,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Guid? ExpectedGeneration = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Guid? ExpectedGeneration = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? ExpectedLessonVersion = null);
 public sealed record OfflineSyncBatchRequest(
     IReadOnlyList<OfflineSyncActionItem> Actions);
 public sealed record OfflineSyncItemResultDto(
@@ -75,4 +77,5 @@ public sealed record OfflineLessonCheckInfo(
     Guid CourseId,
     string CourseLevelCode,
     bool IsPublished,
-    int CurrentRevisionNumber);
+    int CurrentRevisionNumber,
+    int LessonVersion = 0);

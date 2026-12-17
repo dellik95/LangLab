@@ -111,7 +111,7 @@ import {
                       <div class="text-[var(--color-danger)]">{{ job.errorMessage }}</div>
                     }
                   </div>
-                  <ll-button size="sm" variant="secondary" [disabled]="pending.has(job.id)" (clicked)="retryJob(job)">
+                  <ll-button size="sm" variant="secondary" [disabled]="pending.has(job.id) || job.status !== 'Failed'" (clicked)="retryJob(job)">
                     <ll-icon name="rotate-ccw" [size]="13" />
                     {{ 'm4.retryJobBtn' | t }}
                   </ll-button>
@@ -406,7 +406,9 @@ export class AdminSystemOpsPage {
   }
 
   protected async retryJob(job: SystemJobRunDto): Promise<void> {
-    if (this.pending.has(job.id) || !confirm(this.i18n.translate('editor.retryJob', { key: job.businessKey }))) return;
+    if (job.status !== 'Failed' || this.pending.has(job.id)) return;
+    const question = job.errorMessage === 'DeliveryUncertain' ? 'editor.retryUncertainEmail' : 'editor.retryJob';
+    if (!confirm(this.i18n.translate(question, { key: job.businessKey }))) return;
     if (!this.pending.start(job.id)) return;
     this.feedback.set(null);
     try {

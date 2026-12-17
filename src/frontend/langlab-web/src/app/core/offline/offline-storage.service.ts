@@ -125,6 +125,7 @@ export class OfflineStorageService {
         resetTrainer: a.resetTrainer,
         activeDurationSec: a.activeDurationSec,
         expectedRevisionNumber: a.expectedRevisionNumber,
+        expectedLessonVersion: a.expectedLessonVersion,
         expectedGeneration: a.expectedGeneration,
         occurredAtUtc: a.occurredAtUtc,
         stateJson: a.stateJson ?? null,
@@ -170,7 +171,7 @@ export class OfflineStorageService {
 
     const isFresh =
       existing !== null &&
-      !forceRefresh &&
+      !forceRefresh && !existing.needsRefresh &&
       Date.now() - Date.parse(existing.downloadedAtUtc) < AUTO_REFRESH_TTL_MS;
 
     if (isFresh && existing) {
@@ -195,6 +196,12 @@ export class OfflineStorageService {
         const failure = normalizeHttpError(error);
         if (failure.status === HttpStatus.Forbidden && failure.code === COURSE_ACCESS_DENIED) {
           await this.deletePackage(userId, courseId);
+          return null;
+        }
+        if (failure.status === HttpStatus.NotFound && failure.code === 'content.course.not_found') {
+          // Remove unpublished material, keeping pending actions for server receipts.
+          await this.packages.remove(userId, courseId, () => this.canStore(userId, version));
+          if (this.canStore(userId, version)) await this.hydrateIndex(userId);
           return null;
         }
         // A transient failure does not invalidate a previously downloaded course.
@@ -314,12 +321,13 @@ export class OfflineStorageService {
           }
         : null;
 
-      const completedLessonIds = Object.entries(localMap)
-        .filter(([, p]) => p.isCompleted)
-        .map(([id]) => id);
+      const completedLessonIds = pkg.manifest.lessons
+        .filter(item => localMap[item.lessonId]?.isCompleted)
+        .map(item => item.lessonId);
 
       return {
         id: lesson.lessonId,
+        lessonVersion: lesson.lessonVersion,
         courseId: pkg.manifest.courseId,
         courseSlug: pkg.manifest.courseSlug,
         courseTitle: pkg.manifest.courseTitle,

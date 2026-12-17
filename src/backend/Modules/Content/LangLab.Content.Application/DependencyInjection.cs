@@ -59,7 +59,6 @@ public static class DependencyInjection
         services.AddScoped<RecordPositionCommandHandler>();
         services.AddScoped<CompleteLessonCommandHandler>();
         services.AddScoped<RecordPracticeCompletionCommandHandler>();
-        services.AddScoped<RecordSrsSessionCompletionCommandHandler>();
         services.AddScoped<GetRewardsSummaryQueryHandler>();
         services.AddScoped<GetDashboardQueryHandler>();
         services.AddScoped<GetProgressOverviewQueryHandler>();

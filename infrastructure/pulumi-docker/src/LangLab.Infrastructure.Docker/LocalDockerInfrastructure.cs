@@ -394,6 +394,7 @@ public static class LocalDockerInfrastructure
                 }
             }, new CustomResourceOptions { DependsOn = { sqlContainer } });
 
+            const string redisConnection = "ConnectionStrings__Redis=redis:6379";
             var importerContainer = new Container("content-importer", new ContainerArgs
             {
                 Name = $"{cfg.Prefix}-content-importer",
@@ -404,13 +405,14 @@ public static class LocalDockerInfrastructure
                 Wait = false,
                 Envs =
                 {
-                    internalSqlConn.Apply(c => $"ConnectionStrings__DefaultConnection={c}")
+                    internalSqlConn.Apply(c => $"ConnectionStrings__DefaultConnection={c}"),
+                    redisConnection
                 },
                 NetworksAdvanced =
                 {
                     new ContainerNetworksAdvancedArgs { Name = network.Name }
                 }
-            }, new CustomResourceOptions { DependsOn = { migratorContainer } });
+            }, new CustomResourceOptions { DependsOn = { migratorContainer, redisContainer } });
 
             var appDeps = new InputList<Resource>
             {
@@ -434,7 +436,7 @@ public static class LocalDockerInfrastructure
                 "ASPNETCORE_ENVIRONMENT=Development",
                 "ASPNETCORE_URLS=http://+:8080",
                 internalSqlConn.Apply(c => $"ConnectionStrings__DefaultConnection={c}"),
-                "ConnectionStrings__Redis=redis:6379",
+                redisConnection,
                 $"ConnectionStrings__SpeechBlobs=DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey={AzuriteAccountKey};BlobEndpoint=http://azurite:10000/devstoreaccount1;",
                 "Smtp__Host=mailpit",
                 "Smtp__Port=1025",

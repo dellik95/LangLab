@@ -15,7 +15,6 @@ public interface ISystemOpsRepository
     Task<bool> HasSucceededJobForBusinessKeyAsync(string businessKey, CancellationToken ct);
     Task AddJobRunAsync(SystemJobRun run, CancellationToken ct);
     Task AddAuditEntryAsync(AuditEntry entry, CancellationToken ct);
-    Task SaveChangesAsync(CancellationToken ct);
     Task<bool> CanRetryEmailAsync(Guid id, CancellationToken ct);
-    Task<bool> TrySaveRetryAsync(CancellationToken ct);
+    Task<bool> TrySaveChangesAsync(CancellationToken ct);
 }
