@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, inject, input, linkedSignal, model, viewChild, viewChildren } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, ElementRef, inject, input, linkedSignal, model, viewChild, viewChildren } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { DEFAULT_LOCALES } from '../../../core/constants/app.constants';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
@@ -9,6 +9,7 @@ import { LanguageRegistryStore } from '../../../core/languages/language-registry
   templateUrl: './char-palette-input.html',
 })
 export class CharPaletteInput {
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly registry = inject(LanguageRegistryStore);
   private readonly inputRef = viewChild<ElementRef<HTMLInputElement>>('answerInput');
 
@@ -37,6 +38,8 @@ export class CharPaletteInput {
     }
     event.preventDefault();
     this.activeIndex.set(next);
+    // Enter can return to the input and Tab can re-enter the toolbar before the next render.
+    this.changeDetector.detectChanges();
     this.buttons()[next].nativeElement.focus();
   }
 

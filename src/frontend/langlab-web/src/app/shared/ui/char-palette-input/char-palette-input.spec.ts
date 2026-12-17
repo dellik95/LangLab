@@ -101,7 +101,6 @@ describe('TargetText & CharPaletteInput (#105)', () => {
     const active = () => el.querySelector<HTMLButtonElement>('[role="toolbar"] button[tabindex="0"]')!;
     const press = (key: string, character: string) => {
       active().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
-      fixture.detectChanges();
       expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
       expect(active().textContent?.trim()).toBe(character);
       expect(document.activeElement).toBe(active());
