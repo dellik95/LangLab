@@ -29,7 +29,7 @@
         [attr.aria-pressed]="billingCycle() === 'monthly'"
         [class]="
           billingCycle() === 'monthly'
-            ? 'rounded-full bg-[var(--color-primary)] px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-colors cursor-pointer'
+            ? 'rounded-full bg-[var(--color-primary-solid)] px-5 py-2 text-xs sm:text-sm font-bold text-[var(--color-on-primary-solid)] shadow-xs transition-colors cursor-pointer'
             : 'rounded-full px-5 py-2 text-xs sm:text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer'
         "
       >
@@ -42,7 +42,7 @@
         [attr.aria-pressed]="billingCycle() === 'annual'"
         [class]="
           billingCycle() === 'annual'
-            ? 'inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-colors cursor-pointer'
+            ? 'inline-flex items-center gap-2 rounded-full bg-[var(--color-primary-solid)] px-5 py-2 text-xs sm:text-sm font-bold text-[var(--color-on-primary-solid)] shadow-xs transition-colors cursor-pointer'
             : 'inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs sm:text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer'
         "
       >
@@ -58,7 +58,7 @@
     </div>
   } @else if (pricing.isLoading()) {
     <p role="status" class="text-center">{{ 'common.loading' | t }}</p>
-  } @else if (paymentsEnabled() && sessionStore.isAuthenticated()) {
+  } @else if (paymentsEnabled() && currentPlan() === planCodes.free) {
     <div class="max-w-3xl mx-auto">
       <ll-checkbox inputId="checkout-waiver" [checked]="consent()" [disabled]="!!checkingOutPlan()"
         (checkedChange)="consent.set($event)">{{ 'billing.withdrawalWaiverText' | t }}</ll-checkbox>
@@ -81,256 +81,83 @@
     </div>
   }
 
-  <!-- 3 Plan Cards -->
-  <div class="grid gap-6 lg:grid-cols-3 items-stretch">
-    <!-- Free Plan -->
-    <article class="flex flex-col justify-between rounded-3xl ll-surface-card p-7 space-y-6">
-      <div class="space-y-5">
-        <div class="flex items-center justify-between gap-2">
-          <span
-            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]"
-            aria-hidden="true"
-          >
-            <ll-icon name="book-open" [size]="20" />
-          </span>
-          @if (isFreeCurrent()) {
-            <ll-badge tone="primary">{{ 'pricing.currentPlan' | t }}</ll-badge>
-          } @else if (isPremiumCurrent() || isTeamCurrent()) {
-            <ll-badge tone="success">{{ 'pricing.includedInPlan' | t }}</ll-badge>
+  @if (plans().length) {
+  <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4 items-stretch">
+    @for (plan of plans(); track plan.code) {
+      @let isFree = plan.code === planCodes.free;
+      @let current = currentPlan() === plan.code;
+      @let features = plan.requiresQuote ? teamFeatures : isFree ? freeFeatures : paidFeatures;
+      <article class="flex flex-col gap-5 rounded-3xl ll-surface-card p-6"
+        [class.ring-2]="current" [class.ring-primary]="current">
+        <header class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ plan.name }}</h2>
+            @if (current) { <ll-badge tone="primary">{{ 'pricing.currentPlan' | t }}</ll-badge> }
+            @else {
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]">
+                <ll-icon [name]="plan.requiresQuote ? 'users' : isFree ? 'book-open' : 'sparkles'" [size]="18" />
+              </span>
+            }
+          </div>
+          <p class="text-sm text-[var(--color-text-secondary)] min-h-10">
+            {{ (plan.requiresQuote ? 'pricing.teamDesc' : isFree ? 'pricing.freeDesc' :
+              plan.code === planCodes.ultra ? 'pricing.ultraDesc' : 'pricing.premiumDesc') | t }}
+          </p>
+        </header>
+        <div class="space-y-1">
+          @if (plan.requiresQuote) {
+            <p class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ 'pricing.byAgreement' | t }}</p>
+          } @else {
+            <p><span class="text-3xl font-extrabold tracking-tight">{{ price(plan) }}</span>
+              <span class="text-sm text-[var(--color-text-secondary)]"> / {{ 'pricing.perMonth' | t }}</span>
+            </p>
+            @if (!isFree && billingCycle() === 'annual') {
+              <p class="text-xs text-[var(--color-text-secondary)]">{{ 'pricing.billedAnnually' | t: { amount: price(plan, true) } }}</p>
+            }
           }
         </div>
-
-        <div class="space-y-1">
-          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ 'controls.free' | t }}</h2>
-          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
-            {{ 'pricing.freeDesc' | t }}
+        @if (plan.monthlyTokensPerAgent > 0) {
+          <p class="rounded-xl bg-[var(--color-primary-soft)] p-3 text-sm font-bold text-[var(--color-primary-on-soft)]">
+            {{ (plan.requiresQuote ? 'pricing.ownerQuota' : 'pricing.agentQuota') | t: { count: quotaFormat().format(plan.monthlyTokensPerAgent) } }}
           </p>
-        </div>
-
-        <div class="flex items-baseline gap-1.5">
-          <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">{{ price(free()) }}</span>
-          <span class="text-sm text-[var(--color-text-secondary)]">/ {{ 'pricing.perMonth' | t }}</span>
-        </div>
-
-        <ul class="space-y-2.5 text-sm text-[var(--color-text-primary)]">
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.freeBullet1' | t }}</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.freeBullet2' | t }}</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.freeBullet3' | t }}</span>
-          </li>
-        </ul>
-      </div>
-
-      @if (sessionStore.isAuthenticated()) {
-        @if (isFreeCurrent()) {
-          <a
-            routerLink="/app"
-            class="inline-flex w-full items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
-          >
-            {{ 'pricing.goToApp' | t }}
-          </a>
-        } @else {
-          <span
-            class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]/75 px-4 py-2.5 text-sm font-semibold text-[var(--color-text-secondary)]"
-          >
-            <ll-icon name="check" [size]="15" class="text-[var(--color-success)]" />
-            <span>{{ 'pricing.includedInPlan' | t }}</span>
-          </span>
         }
-      } @else {
-        <a
-          routerLink="/auth/register"
-          class="inline-flex w-full items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
-        >
-          {{ 'pricing.startFreeCta' | t }}
-        </a>
-      }
-    </article>
-
-    <!-- Premium Plan -->
-    <article class="relative flex flex-col justify-between rounded-3xl border-2 border-[var(--color-primary)]/45 bg-gradient-to-b from-[var(--color-accent-warm-soft)]/70 via-[var(--color-surface-card)] to-[var(--color-surface-card)] p-7 [box-shadow:var(--shadow-card-hover),var(--surface-sheen)] space-y-6">
-      <div class="space-y-5">
-        <div class="flex items-center justify-between gap-2">
-          <span
-            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)] ring-1 ring-inset ring-[var(--color-accent-warm)]/25"
-            aria-hidden="true"
-          >
-            <ll-icon name="sparkles" [size]="20" />
-          </span>
-          @if (isPremiumCurrent()) {
-            <span class="rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-bold text-white shadow-xs">
-              {{ 'pricing.currentPlan' | t }}
-            </span>
-          } @else if (isTeamCurrent()) {
-            <ll-badge tone="success">{{ 'pricing.includedInPlan' | t }}</ll-badge>
-          } @else {
-            <span class="rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-bold text-white shadow-xs">
-              {{ 'pricing.mostPopular' | t }}
-            </span>
-          }
-        </div>
-
-        <div class="space-y-1">
-          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ 'controls.premium' | t }}</h2>
-          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
-            {{ 'pricing.premiumDesc' | t }}
-          </p>
-        </div>
-
-        <div class="space-y-1">
-          <div class="flex items-baseline gap-1.5">
-            <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
-              {{ price(premium()) }}
-            </span>
-            <span class="text-sm text-[var(--color-text-secondary)]">/ {{ 'pricing.perMonth' | t }}</span>
-          </div>
-          @if (billingCycle() === 'annual') {
-            <p class="text-xs font-medium text-[var(--color-text-secondary)]">
-              {{ 'pricing.billedAnnuallyPremium' | t: { amount: price(premium(), true) } }}
-            </p>
-          }
-        </div>
-
         <ul class="space-y-2.5 text-sm text-[var(--color-text-primary)]">
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.premiumBullet1' | t }}</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.premiumBullet2' | t }}</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.premiumBullet3' | t }}</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.premiumBullet4' | t }}</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.premiumBullet5' | t }}</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.premiumBullet6' | t }}</span>
-          </li>
+          @for (feature of features; track feature) {
+            <li class="flex items-start gap-2">
+              <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
+              <span>{{ feature | t }}</span>
+            </li>
+          }
         </ul>
-      </div>
-
-      @if (isPremiumCurrent() || isTeamCurrent()) {
-        <a
-          routerLink="/app/ai-tutor"
-          class="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white [box-shadow:var(--shadow-primary-glow)] hover:brightness-105 transition-all"
-        >
-          {{ 'pricing.openAiTools' | t }}
-        </a>
-      } @else {
-        <button
-          type="button"
-          [disabled]="blocked() || !premium()"
-          (click)="onRequestPaidPlan('premium')"
-          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white [box-shadow:var(--shadow-primary-glow)] hover:brightness-105 transition-all cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
-        >
-          @if (!paymentsEnabled()) {
-            <ll-icon name="lock" [size]="14" />
-            <span>{{ 'pricing.paymentsSoonCta' | t }}</span>
-          } @else if (checkingOutPlan() === 'premium') {
-            <ll-icon name="refresh" [size]="15" class="animate-spin" />
-            <span>{{ 'billing.proceedToPayBtn' | t }}</span>
+        <div class="mt-auto">
+          @if (current || isFree) {
+            @if (!current && sessionStore.isAuthenticated()) {
+              <span class="block text-center text-sm font-semibold py-2.5">{{ 'pricing.includedInPlan' | t }}</span>
+            } @else {
+              <a [routerLink]="!current ? '/auth/register' : plan.requiresQuote ? '/app/teams' : isFree ? '/app' : '/app/ai-tutor'"
+                class="block w-full text-center rounded-xl border border-[var(--color-border)] px-4 py-2.5 text-sm font-bold hover:border-[var(--color-primary)]">
+                {{ (!current ? 'pricing.startFreeCta' : plan.requiresQuote ? 'pricing.openTeams' : isFree ? 'pricing.goToApp' : 'pricing.openAiTools') | t }}
+              </a>
+            }
+          } @else if (plan.requiresQuote) {
+            <a [href]="'mailto:' + contact()" class="block text-center rounded-xl border border-[var(--color-border)] px-4 py-2.5 text-sm font-bold hover:border-[var(--color-primary)]">
+              {{ 'pricing.contactUsCta' | t }}
+            </a>
+          } @else if (currentPlan() && currentPlan() !== planCodes.free) {
+            <a routerLink="/app/profile" [queryParams]="{tab: 'billing'}"
+              class="block text-center rounded-xl border border-[var(--color-border)] px-4 py-2.5 text-sm font-bold hover:border-[var(--color-primary)]">
+              {{ 'billing.manageSubscription' | t }}
+            </a>
           } @else {
-            <span>{{ 'pricing.getPremiumCta' | t }}</span>
-          }
-        </button>
-      }
-    </article>
-
-    <!-- Team Plan -->
-    <article class="flex flex-col justify-between rounded-3xl ll-surface-card p-7 space-y-6">
-      <div class="space-y-5">
-        <div class="flex items-center justify-between gap-2">
-          <span
-            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]"
-            aria-hidden="true"
-          >
-            <ll-icon name="users" [size]="20" />
-          </span>
-          @if (isTeamCurrent()) {
-            <ll-badge tone="primary">{{ 'pricing.currentPlan' | t }}</ll-badge>
+            <button type="button" [disabled]="blocked()" (click)="onRequestPaidPlan(plan.code)"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-primary-solid)] px-4 py-2.5 text-sm font-bold text-[var(--color-on-primary-solid)] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed">
+              @if (checkingOutPlan() === plan.code) { <ll-icon name="refresh" [size]="15" class="animate-spin" /> }
+              {{ (paymentsEnabled() ? 'pricing.choosePlan' : 'pricing.paymentsSoonCta') | t: { plan: plan.name } }}
+            </button>
           }
         </div>
-
-        <div class="space-y-1">
-          <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ 'controls.team' | t }}</h2>
-          <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
-            {{ 'pricing.teamDesc' | t }}
-          </p>
-        </div>
-
-        <div class="space-y-1">
-          <div class="flex items-baseline gap-1.5">
-            <span class="text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
-              {{ price(team()) }}
-            </span>
-            <span class="text-sm text-[var(--color-text-secondary)]">/ {{ 'pricing.perUserMonth' | t }}</span>
-          </div>
-          @if (billingCycle() === 'annual') {
-            <p class="text-xs font-medium text-[var(--color-text-secondary)]">
-              {{ 'pricing.billedAnnuallyTeam' | t: { amount: price(team(), true) } }}
-            </p>
-          }
-        </div>
-
-        <ul class="space-y-2.5 text-sm text-[var(--color-text-primary)]">
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.teamBullet1' | t }}</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.teamBullet2' | t }}</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <ll-icon name="check" [size]="16" class="text-[var(--color-success)] mt-0.5 shrink-0" />
-            <span>{{ 'pricing.teamBullet3' | t }}</span>
-          </li>
-        </ul>
-      </div>
-
-      @if (isTeamCurrent()) {
-        <a
-          routerLink="/app/teams"
-          class="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white [box-shadow:var(--shadow-primary-glow)] hover:brightness-105 transition-all"
-        >
-          {{ 'pricing.openTeams' | t }}
-        </a>
-      } @else {
-        <button
-          type="button"
-          [disabled]="blocked() || !team()"
-          (click)="onRequestPaidPlan('team')"
-          class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
-        >
-          @if (!paymentsEnabled()) {
-            <ll-icon name="lock" [size]="14" />
-            <span>{{ 'pricing.paymentsSoonCta' | t }}</span>
-          } @else if (checkingOutPlan() === 'team') {
-            <ll-icon name="refresh" [size]="15" class="animate-spin" />
-            <span>{{ 'billing.proceedToPayBtn' | t }}</span>
-          } @else {
-            <span>{{ 'pricing.contactUsCta' | t }}</span>
-          }
-        </button>
-      }
-    </article>
+      </article>
+    }
   </div>
 
   <!-- EU VAT & Transparency Note -->
@@ -352,31 +179,34 @@
         <thead>
           <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)]/70 text-xs uppercase tracking-wider text-[var(--color-text-secondary)]">
             <th scope="col" class="px-6 py-3.5 font-bold">{{ 'pricing.colFeature' | t }}</th>
-            <th scope="col" class="px-6 py-3.5 font-bold">{{ 'controls.free' | t }}</th>
-            <th scope="col" class="px-6 py-3.5 font-bold text-[var(--color-primary-on-soft)]">{{ 'controls.premium' | t }}</th>
-            <th scope="col" class="px-6 py-3.5 font-bold">{{ 'controls.team' | t }}</th>
+            @for (plan of plans(); track plan.code) {
+              <th scope="col" class="px-5 py-3.5 font-bold">{{ plan.name }}</th>
+            }
           </tr>
         </thead>
         <tbody class="divide-y divide-[var(--color-border)]">
-          @for (row of comparisonRows; track row.featureKey) {
-            <tr class="hover:bg-[var(--color-surface-subtle)]/40 transition-colors">
-              <th scope="row" class="px-6 py-4 font-semibold text-[var(--color-text-primary)]">
-                {{ row.featureKey | t }}
-              </th>
-              <td class="px-6 py-4 text-xs sm:text-sm" [class]="row.freeIncluded ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'">
-                {{ row.freeKey | t }}
+          <tr>
+            <th scope="row" class="px-5 py-4 font-semibold">{{ 'pricing.cmpAiTools' | t }}</th>
+            @for (plan of plans(); track plan.code) {
+              <td class="px-5 py-4">
+                @if (plan.monthlyTokensPerAgent) {
+                  {{ (plan.requiresQuote ? 'pricing.ownerQuota' : 'pricing.agentQuota') | t: { count: quotaFormat().format(plan.monthlyTokensPerAgent) } }}
+                } @else { {{ 'pricing.cmpNotIncluded' | t }} }
               </td>
-              <td class="px-6 py-4 text-xs sm:text-sm font-medium text-[var(--color-text-primary)] bg-[var(--color-primary-soft)]/20">
-                {{ row.premiumKey | t }}
-              </td>
-              <td class="px-6 py-4 text-xs sm:text-sm text-[var(--color-text-primary)]">
-                {{ row.teamKey | t }}
-              </td>
+            }
+          </tr>
+          @for (row of comparisonRows; track row.key) {
+            <tr>
+              <th scope="row" class="px-5 py-4 font-semibold">{{ row.label | t }}</th>
+              @for (plan of plans(); track plan.code) {
+                <td class="px-5 py-4">{{ (plan.entitlements[row.key] ? row.paid : row.basic) | t }}</td>
+              }
             </tr>
           }
         </tbody>
       </table>
     </div>
   </section>
+  }
 </section>
 }

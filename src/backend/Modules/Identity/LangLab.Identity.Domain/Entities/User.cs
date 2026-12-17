@@ -69,7 +69,7 @@ public sealed class User : AuditableAggregateRoot<Guid>
             PasswordHash = passwordHash,
             EmailConfirmedAtUtc = nowUtc,
             Status = UserStatus.Active,
-            PlanCode = PlanCodes.Premium,
+            PlanCode = PlanCodes.Pro,
             CredentialsVersion = 1,
             Profile = UserProfile.CreateDefault(userId, displayName, DefaultLocales.Ukrainian, DefaultLocales.Spanish)
         };
@@ -152,9 +152,7 @@ public sealed class User : AuditableAggregateRoot<Guid>
 
     public static string ResolvePlan(string? billing, string? grant, DateTimeOffset? until, DateTimeOffset now)
     {
-        var plan = PlanCodes.Normalize(billing);
-        if (until <= now || grant is null || plan == PlanCodes.Team) return plan;
-        return grant == PlanCodes.Team || plan == PlanCodes.Free ? PlanCodes.Normalize(grant) : plan;
+        return until <= now ? PlanCodes.Normalize(billing) : PlanCodes.Highest(billing, grant);
     }
 
     public void ChangePlan(string planCode)

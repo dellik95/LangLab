@@ -5,7 +5,8 @@ namespace LangLab.Content.Application.Teams;
 
 public sealed class GetTeamProgressQueryHandler(
     ITeamRepository repository,
-    IClock clock)
+    IClock clock,
+    TeamWriteAccess access)
 {
     public async Task<Outcome<TeamProgressDto>> HandleAsync(
         Guid teamId,
@@ -61,6 +62,7 @@ public sealed class GetTeamProgressQueryHandler(
             memberDtos,
             assignmentDtos,
             memberDtos.Sum(m => m.PeriodXp),
-            memberDtos.Sum(m => m.CompletedLessons));
+            memberDtos.Sum(m => m.CompletedLessons),
+            await access.IsReadOnlyAsync(team, ct));
     }
 }

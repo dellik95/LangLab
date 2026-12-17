@@ -63,7 +63,8 @@ public sealed class AiGatewayTests
         decimal monthlySpendCapUsd = 5.00m,
         string region = "swedencentral",
         bool enforceEu = true,
-        Microsoft.EntityFrameworkCore.Diagnostics.SaveChangesInterceptor? fault = null)
+        Microsoft.EntityFrameworkCore.Diagnostics.SaveChangesInterceptor? fault = null,
+        TestEntitlements? access = null)
     {
         var dbName = $"AiTests_{Guid.NewGuid():N}";
         var dbOptions = new DbContextOptionsBuilder<AiDbContext>()
@@ -93,9 +94,48 @@ public sealed class AiGatewayTests
             new PromptTemplateRenderer(),
             options,
             new FixedClock(new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero)),
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, access ?? new TestEntitlements());
 
         return (db, runner, provider, options);
+    }
+
+    [Fact]
+    public async Task Plan_changes_apply_to_both_summary_and_reservations_without_resetting_usage()
+    {
+        var access = new TestEntitlements();
+        var (db, runner, provider, options) = await CreateHarnessAsync(monthlyTokenLimit: 100_000, access: access);
+        var user = Guid.NewGuid();
+        var clock = new FixedClock(new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero));
+        var repo = new EfAiRepository(db);
+        var summary = new GetAiQuotaQueryHandler(repo, options, clock, access);
+        Assert.Equal(100_000, (await summary.HandleAsync(user)).RemainingTokens);
+        Assert.Empty(await db.AiQuotas.ToArrayAsync());
+        var active = await repo.TryReserveBudgetAsync(user, "reserved", "hash", AiAgentKeys.Translator,
+            "2026-12", 100_000, 0.1m, 100_000, 5m, "trace", clock.UtcNow);
+        Assert.Equal(BudgetReservationStatus.Reserved, active.Status);
+        Assert.Equal(0, (await summary.HandleAsync(user)).RemainingTokens);
+
+        access.Plan = "ultra";
+        var run = await runner.RunStructuredAsync<TranslationAgentOutput>(
+            BuildRequest(user, "upgrade"), _ => true);
+        Assert.IsType<AgentRunResult<TranslationAgentOutput>>(run.Value);
+        var upgraded = await summary.HandleAsync(user);
+        Assert.Equal(300_000, upgraded.MonthlyTokenLimit);
+        Assert.Equal(100_000, upgraded.ReservedTokens);
+        Assert.True(upgraded.UsedTokens > 0);
+
+        access.Plan = "premium";
+        await runner.RunStructuredAsync<TranslationAgentOutput>(BuildRequest(user, "downgrade"), _ => true);
+        Assert.Equal(1, provider.CallCount);
+        Assert.Equal(0, (await summary.HandleAsync(user)).RemainingTokens);
+        access.Plan = "free";
+        Assert.Equal(0, (await summary.HandleAsync(user)).MonthlyTokenLimit);
+        await repo.ReleaseReservationAsync(active.Reservation!.Id, ReservationState.Released, clock.UtcNow);
+        access.Plan = "team";
+        var renewed = await summary.HandleAsync(user);
+        Assert.Equal(500_000, renewed.MonthlyTokenLimit);
+        Assert.Equal(upgraded.UsedTokens, renewed.UsedTokens);
+        Assert.Equal(0, renewed.ReservedTokens);
     }
 
     [Fact]
@@ -265,7 +305,7 @@ public sealed class AiGatewayTests
                 new PromptTemplateRenderer(),
                 options,
                 clock,
-                NullLogger<AgentRunner>.Instance);
+                NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
             return await runner.RunStructuredAsync<TranslationAgentOutput>(
                 BuildRequest(userId, reqId, estimatedTokens: 500),

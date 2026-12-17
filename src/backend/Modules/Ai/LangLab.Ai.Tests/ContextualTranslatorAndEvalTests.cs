@@ -19,14 +19,6 @@ namespace LangLab.Ai.Tests;
 
 public sealed partial class ContextualTranslatorAndEvalTests
 {
-    private sealed class TestEntitlements : IEntitlementChecker
-    {
-        public Task<EntitlementCheckResult> CheckAsync(Guid userId, string entitlementKey, CancellationToken cancellationToken = default) =>
-            Task.FromResult(new EntitlementCheckResult(true, "test", "test", entitlementKey, "test"));
-        public Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(Guid userId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public Task InvalidateCacheAsync(Guid userId) => Task.CompletedTask;
-    }
-
     [GeneratedRegex(@"[\u0400-\u04FF]")]
     private static partial Regex CyrillicRegex();
 
@@ -64,7 +56,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
             new PromptTemplateRenderer(),
             options,
             clock,
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         var store = new TranslationStore(db, new Microsoft.Extensions.Caching.Memory.MemoryCache(new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions()),
             new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());

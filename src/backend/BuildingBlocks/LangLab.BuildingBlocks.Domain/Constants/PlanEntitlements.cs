@@ -3,24 +3,43 @@ namespace LangLab.BuildingBlocks.Domain.Constants;
 public static class PlanCodes
 {
     public const string Free = "free";
-    public const string Premium = "premium";
+    public const string Pro = "pro";
+    public const string Ultra = "ultra";
     public const string Team = "team";
 
+    // Previous checkout requests, subscriptions, grants and signed events keep their original code.
+    public const string LegacyPremium = "premium";
+
     public static string Normalize(string? planCode) =>
-        (planCode ?? string.Empty).Trim().ToLowerInvariant() switch
+        planCode?.Trim().ToLowerInvariant() switch
         {
-            Premium => Premium,
+            LegacyPremium or Pro => Pro,
+            Ultra => Ultra,
             Team => Team,
             _ => Free
         };
 
     public static bool IsValid(string? planCode) =>
-        (planCode ?? string.Empty).Trim().ToLowerInvariant() is Free or Premium or Team;
+        planCode?.Trim().ToLowerInvariant() is Free or LegacyPremium or Pro or Ultra or Team;
+
+    public static string Highest(string? first, string? second)
+    {
+        var left = Normalize(first);
+        var right = Normalize(second);
+        return (left, right) switch
+        {
+            (Team, _) or (_, Team) => Team,
+            (Ultra, _) or (_, Ultra) => Ultra,
+            (Pro, _) or (_, Pro) => Pro,
+            _ => Free
+        };
+    }
 
     public static string GetDisplayName(string planCode) =>
         Normalize(planCode) switch
         {
-            Premium => "Premium",
+            Pro => "Pro",
+            Ultra => "Ultra",
             Team => "Team",
             _ => "Free"
         };
@@ -71,23 +90,23 @@ public static class PlanEntitlementMatrix
     public static IReadOnlyDictionary<string, bool> ResolveEntitlements(string? planCode, bool isAdministrator = false)
     {
         var normalized = PlanCodes.Normalize(planCode);
-        var isPremiumOrHigher = isAdministrator || normalized is PlanCodes.Premium or PlanCodes.Team;
+        var isPaid = isAdministrator || normalized != PlanCodes.Free;
         var isTeam = isAdministrator || normalized == PlanCodes.Team;
 
         return new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase)
         {
-            [EntitlementKeys.CoursesAllLevels] = isPremiumOrHigher,
-            [EntitlementKeys.PracticeUnlimited] = isPremiumOrHigher,
-            [EntitlementKeys.VocabTapTranslate] = isPremiumOrHigher,
-            [EntitlementKeys.SrsFlashcards] = isPremiumOrHigher,
-            [EntitlementKeys.AiTranslator] = isPremiumOrHigher,
-            [EntitlementKeys.AiTutor] = isPremiumOrHigher,
-            [EntitlementKeys.AiExerciseGenerator] = isPremiumOrHigher,
-            [EntitlementKeys.AiRoleplay] = isPremiumOrHigher,
-            [EntitlementKeys.AiWritingReview] = isPremiumOrHigher,
-            [EntitlementKeys.AiPronunciation] = isPremiumOrHigher,
-            [EntitlementKeys.AnalyticsAdvanced] = isPremiumOrHigher,
-            [EntitlementKeys.MobileOffline] = isPremiumOrHigher,
+            [EntitlementKeys.CoursesAllLevels] = isPaid,
+            [EntitlementKeys.PracticeUnlimited] = isPaid,
+            [EntitlementKeys.VocabTapTranslate] = isPaid,
+            [EntitlementKeys.SrsFlashcards] = isPaid,
+            [EntitlementKeys.AiTranslator] = isPaid,
+            [EntitlementKeys.AiTutor] = isPaid,
+            [EntitlementKeys.AiExerciseGenerator] = isPaid,
+            [EntitlementKeys.AiRoleplay] = isPaid,
+            [EntitlementKeys.AiWritingReview] = isPaid,
+            [EntitlementKeys.AiPronunciation] = isPaid,
+            [EntitlementKeys.AnalyticsAdvanced] = isPaid,
+            [EntitlementKeys.MobileOffline] = isPaid,
             [EntitlementKeys.TeamManage] = isTeam
         };
     }
@@ -95,5 +114,5 @@ public static class PlanEntitlementMatrix
     public static string GetRequiredPlanDisplayName(string entitlementKey) =>
         string.Equals(entitlementKey, EntitlementKeys.TeamManage, StringComparison.OrdinalIgnoreCase)
             ? PlanCodes.GetDisplayName(PlanCodes.Team)
-            : PlanCodes.GetDisplayName(PlanCodes.Premium);
+            : PlanCodes.GetDisplayName(PlanCodes.Pro);
 }

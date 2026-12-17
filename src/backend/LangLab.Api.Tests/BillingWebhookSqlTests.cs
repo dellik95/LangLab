@@ -184,7 +184,7 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
         Assert.Equal(SubscriptionStatus.Incomplete,
             (await verify.Subscriptions.SingleAsync(s => s.CheckoutSessionId == $"cs_{b}")).Status);
         Assert.Equal(1, await verify.Invoices.CountAsync(i => i.UserId == user));
-        Assert.Equal(["premium"], sync.Plans);
+        Assert.Equal(["pro"], sync.Plans);
         Assert.Equal(1, (await verify.PlanStates.SingleAsync(s => s.UserId == user)).Revision);
         Assert.False(await verify.OutboxMessages.AnyAsync(m => m.DedupeKey == $"billing.plan-changed.v1:{user:N}:2"));
     }

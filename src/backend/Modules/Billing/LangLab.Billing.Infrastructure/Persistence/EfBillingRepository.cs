@@ -47,7 +47,10 @@ public sealed class EfBillingRepository(BillingDbContext dbContext) : IBillingRe
             .Where(s => s.UserId == userId)
             .OrderByDescending(s => s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trialing)
             .ThenByDescending(s => s.Status == SubscriptionStatus.PastDue)
-            .ThenByDescending(s => s.PlanCode == PlanCodes.Team && s.Status == SubscriptionStatus.Active)
+            .ThenByDescending(s => (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trialing)
+                && s.PlanCode == PlanCodes.Team)
+            .ThenByDescending(s => (s.Status == SubscriptionStatus.Active || s.Status == SubscriptionStatus.Trialing)
+                && s.PlanCode == PlanCodes.Ultra)
             .ThenByDescending(s => s.CreatedAtUtc)
             .ThenByDescending(s => s.Id)
             .FirstOrDefaultAsync(cancellationToken);

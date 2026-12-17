@@ -8,7 +8,8 @@ namespace LangLab.Content.Application.Teams;
 
 public sealed class CreateInviteCommandHandler(
     ITeamRepository repository,
-    IClock clock)
+    IClock clock,
+    TeamWriteAccess access)
 {
     public async Task<Outcome<TeamInviteCreatedDto>> HandleAsync(
         Guid teamId,
@@ -32,6 +33,9 @@ public sealed class CreateInviteCommandHandler(
         {
             return (DomainFailure)new NotFoundFailure("Team", teamId.ToString());
         }
+
+        if (await access.IsReadOnlyAsync(team, ct))
+            return (DomainFailure)TeamWriteAccess.ReadOnly();
 
         var activeCount = await repository.CountActiveMembersAsync(teamId, ct);
         if (activeCount >= team.SeatLimit)

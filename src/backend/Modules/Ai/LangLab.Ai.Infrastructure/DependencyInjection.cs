@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Ai.Application;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Admin;
@@ -43,7 +44,12 @@ public static class DependencyInjection
         services.AddScoped<LangLab.Ai.Contracts.IAiOperations, LangLab.Ai.Infrastructure.Persistence.AiOperations>();
         services.AddAiApplication();
 
-        services.Configure<AiGatewayOptions>(configuration.GetSection(AiGatewayOptions.SectionName));
+        services.AddOptions<AiGatewayOptions>()
+            .Bind(configuration.GetSection(AiGatewayOptions.SectionName))
+            .Validate(o => o.DefaultMonthlyTokenLimit > 0 && o.UltraMonthlyTokenLimit > o.DefaultMonthlyTokenLimit &&
+                o.TeamMonthlyTokenLimit > o.UltraMonthlyTokenLimit, "AI token limits must increase from Pro to Ultra to Team.")
+            .ValidateOnStart();
+        services.AddSingleton<IPlanTokenLimits>(sp => sp.GetRequiredService<IAiGatewayOptions>());
         services.AddSingleton<IAiGatewayOptions>(sp => sp.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
 
         var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);

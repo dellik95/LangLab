@@ -35,7 +35,8 @@ public sealed partial class RecoveryRunner
         var active = contracts.Where(s => BillingPlanState.GrantsAccess(s.Status, s.GracePeriodEndUtc, now)).ToArray();
         if (active.Any(s => s.Provider != BillingProviders.Stripe || !PlanCodes.IsValid(s.PlanCode) ||
             s.CurrentPeriodStartUtc > now || (s.Status != SubscriptionStatus.PastDue && s.CurrentPeriodEndUtc <= now) ||
-            !s.ExternalSubscriptionId.StartsWith(StripeSubscriptionPrefix, StringComparison.Ordinal)))
+            !s.ExternalSubscriptionId.StartsWith(StripeSubscriptionPrefix, StringComparison.Ordinal) ||
+            s.ExternalSubscriptionId.StartsWith("sub_pending", StringComparison.OrdinalIgnoreCase)))
             return Review("The source agreement needs provider verification.");
         var plan = BillingPlanState.EffectivePlan(active.Select(s => s.PlanCode));
         var agreements = active.Select(s => new
@@ -43,7 +44,7 @@ public sealed partial class RecoveryRunner
             s.Id, s.PlanCode, s.Status, s.CurrentPeriodStartUtc, s.CurrentPeriodEndUtc, s.GracePeriodEndUtc, s.UpdatedAtUtc
         }).ToArray();
         var evidence = new { Current = user, ExpectedPlan = plan, Revision = state?.Revision ?? 0, Agreements = agreements };
-        if (user.PlanCode == plan && user.BillingPlanRevision == evidence.Revision)
+        if (PlanCodes.IsValid(user.PlanCode) && PlanCodes.Normalize(user.PlanCode) == plan && user.BillingPlanRevision == evidence.Revision)
             return new(RecoveryStatus.NoChange, evidence);
         if (active.Length == 0)
             return Review("No verified active agreement. Do not remove historical or manual access automatically.");

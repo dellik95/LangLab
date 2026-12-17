@@ -7,7 +7,8 @@ namespace LangLab.Content.Application.Teams;
 
 public sealed class AcceptInviteCommandHandler(
     ITeamRepository repository,
-    IClock clock)
+    IClock clock,
+    TeamWriteAccess access)
 {
     public async Task<Outcome<TeamSummaryDto>> HandleAsync(
         Guid userId,
@@ -44,6 +45,9 @@ public sealed class AcceptInviteCommandHandler(
         {
             return (DomainFailure)new NotFoundFailure("Team", invite.TeamId.ToString());
         }
+
+        if (await access.IsReadOnlyAsync(team, ct))
+            return (DomainFailure)TeamWriteAccess.ReadOnly();
 
         var alreadyActive = await repository.FindActiveMembershipAsync(team.Id, userId, ct);
         if (alreadyActive is not null)

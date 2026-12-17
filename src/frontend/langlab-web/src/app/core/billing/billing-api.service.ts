@@ -9,6 +9,7 @@ export interface BillingStatusDto {
   readonly provider: string;
   readonly paymentsEnabled: boolean;
   readonly embeddedCheckoutEnabled?: boolean;
+  readonly teamContactEmail: string;
 }
 
 export interface BillingPlanDto {
@@ -19,6 +20,9 @@ export interface BillingPlanDto {
   readonly monthlyPriceCents: number;
   readonly annualPriceCents: number;
   readonly features: readonly string[];
+  readonly entitlements: Readonly<Record<string, boolean>>;
+  readonly monthlyTokensPerAgent: number;
+  readonly requiresQuote: boolean;
   readonly displayOrder: number;
 }
 

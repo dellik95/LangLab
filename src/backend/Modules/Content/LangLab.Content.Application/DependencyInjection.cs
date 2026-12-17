@@ -153,6 +153,7 @@ public static class DependencyInjection
         services.AddScoped<GetTranslationsQueryHandler>();
         services.AddScoped<UpsertTranslationCommandHandler>();
         services.AddScoped<ListMyTeamsQueryHandler>();
+        services.AddScoped<TeamWriteAccess>();
         services.AddScoped<CreateTeamCommandHandler>();
         services.AddScoped<CreateInviteCommandHandler>();
         services.AddScoped<AcceptInviteCommandHandler>();

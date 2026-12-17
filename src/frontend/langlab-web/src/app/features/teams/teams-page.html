@@ -11,7 +11,8 @@
   }
 
   <!-- Create Team + Accept Invite -->
-  <div class="grid gap-5 lg:grid-cols-2">
+  <div class="grid gap-5" [class.lg:grid-cols-2]="canCreate()">
+    @if (canCreate()) {
     <ll-card>
       <div class="space-y-4">
         <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
@@ -34,6 +35,7 @@
         </ll-button>
       </div>
     </ll-card>
+    }
 
     <ll-card>
       <div class="space-y-4">
@@ -66,6 +68,9 @@
   } @else if (progressResource.error()) {
     <ll-state-box kind="error" [title]="'common.errorGeneric' | t" [actionLabel]="'common.retry' | t" (action)="progressResource.reload()" />
   } @else if (progress(); as p) {
+    @if (p.isReadOnly) {
+      <ll-alert tone="info" [message]="'m4.teamReadOnly' | t" />
+    }
     @for (team of [p.team]; track team.id) {
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <ll-stat-card [value]="p.team.activeMemberCount + ' / ' + p.team.seatLimit" [label]="'m4.seatsUsedKpi' | t" tone="primary">

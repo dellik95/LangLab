@@ -1,5 +1,6 @@
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Domain.Constants;
+using LangLab.BuildingBlocks.Domain.Constants;
 
 namespace LangLab.Ai.Infrastructure.Options;
 
@@ -29,6 +30,17 @@ public sealed class AiGatewayOptions : IAiGatewayOptions
     public string Region { get; set; } = "swedencentral";
     public bool EnforceEuResidency { get; set; } = true;
     public int DefaultMonthlyTokenLimit { get; set; } = AiLimits.DefaultMonthlyTokenLimit;
+    public int UltraMonthlyTokenLimit { get; set; } = 300_000;
+    public int TeamMonthlyTokenLimit { get; set; } = 500_000;
+
+    public int MonthlyTokensPerAgent(string planCode) => PlanCodes.Normalize(planCode) switch
+    {
+        PlanCodes.Pro => DefaultMonthlyTokenLimit,
+        PlanCodes.Ultra => UltraMonthlyTokenLimit,
+        PlanCodes.Team => TeamMonthlyTokenLimit,
+        _ => 0
+    };
+
     public decimal DefaultMonthlySpendCapUsd { get; set; } = AiLimits.DefaultMonthlySpendCapUsd;
     public int MinTimeoutSeconds { get; set; }
     public bool AllowRequestModelOverride { get; set; }

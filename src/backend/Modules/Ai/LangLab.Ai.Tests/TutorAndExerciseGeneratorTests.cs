@@ -84,7 +84,7 @@ public sealed class TutorAndExerciseGeneratorTests
             new PromptTemplateRenderer(),
             options,
             clock,
-            NullLogger<AgentRunner>.Instance);
+            NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         var tutor = new TutorActions(
             new CreateConversationCommandHandler(tutorRepo, clock),

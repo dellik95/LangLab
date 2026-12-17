@@ -1,4 +1,5 @@
 import { computed, DestroyRef, Directive, inject, input, output, signal } from '@angular/core';
+import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { extractApiError } from '../../core/api/api-error.model';
 import { TeamsApiService, TeamProgressDto } from '../../core/teams/teams-api.service';
@@ -13,7 +14,10 @@ export abstract class TeamPanel {
   protected readonly busy = signal(false);
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error'>('success');
-  protected readonly canManage = computed(() => ['Owner', 'Manager'].includes(this.progress().team.myRole));
+  private readonly session = inject(SessionStore);
+  protected readonly canManage = computed(() => !this.progress().isReadOnly &&
+    this.session.hasEntitlement(ENTITLEMENT_KEYS.teamManage) &&
+    ['Owner', 'Manager'].includes(this.progress().team.myRole));
 
   protected async run<T>(write: (teamId: string) => Promise<T>, apply: (result: T) => string | null) {
     if (!this.canManage() || this.busy()) return;

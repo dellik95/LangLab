@@ -47,7 +47,7 @@ public static class DependencyInjection
         services.AddScoped<GenerateTranslationCommandHandler>();
         services.AddScoped<GetTranslationHistoryQueryHandler>();
         services.AddScoped<DeleteHistoryItemCommandHandler>();
-        services.AddScoped<GetOrCreateAiQuotaCommandHandler>();
+        services.AddScoped<GetAiQuotaQueryHandler>();
         services.AddScoped<TranslationGeneration>();
         services.AddScoped<IContextualTranslator>(sp => sp.GetRequiredService<TranslateCommandHandler>());
         services.AddScoped<ListConversationsQueryHandler>();

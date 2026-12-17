@@ -1,0 +1,18 @@
+using LangLab.BuildingBlocks.Domain.Constants;
+using LangLab.Identity.Contracts.Authorization;
+
+namespace LangLab.Ai.Tests;
+
+internal sealed class TestEntitlements : IEntitlementChecker
+{
+    internal string Plan { get; set; } = PlanCodes.Pro;
+
+    public Task<EntitlementCheckResult> CheckAsync(Guid userId, string entitlementKey, CancellationToken cancellationToken = default) =>
+        Task.FromResult(new EntitlementCheckResult(PlanEntitlementMatrix.ResolveEntitlements(Plan)[entitlementKey],
+            Plan, PlanCodes.GetDisplayName(Plan), entitlementKey, PlanEntitlementMatrix.GetRequiredPlanDisplayName(entitlementKey)));
+
+    public Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(Guid userId, CancellationToken cancellationToken = default) =>
+        throw new NotSupportedException();
+
+    public Task InvalidateCacheAsync(Guid userId) => Task.CompletedTask;
+}

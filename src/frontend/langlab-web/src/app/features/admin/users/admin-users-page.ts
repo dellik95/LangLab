@@ -1,3 +1,5 @@
+import { rxResource } from '@angular/core/rxjs-interop';
+import { BillingApiService } from '../../../core/billing/billing-api.service';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -25,7 +27,6 @@ import { UserAvatar } from '../../../shared/ui/shell';
 import {
   AdminUsersApiService,
   AdminUserSummaryDto,
-  UserPlanValue,
   UserStatusValue,
 } from './admin-users-api.service';
 
@@ -111,11 +112,11 @@ export class AdminUsersPage {
     });
   });
 
-  protected readonly planOptions: readonly UiSelectOption[] = [
-    { value: 'free', label: 'Free' },
-    { value: 'premium', label: 'Premium' },
-    { value: 'team', label: 'Team' },
-  ];
+  private readonly billing = inject(BillingApiService);
+  private readonly plans = rxResource({ stream: () => this.billing.getPlans() });
+  protected readonly planOptions = computed<readonly UiSelectOption[]>(() =>
+    this.plans.hasValue() ? this.plans.value().map(plan => ({ value: plan.code, label: plan.name })) : [],
+  );
 
   protected onSearchChange(next: string): void {
     this.searchText.set(next);
@@ -169,8 +170,8 @@ export class AdminUsersPage {
   }
 
   protected async onPlanValueChange(user: AdminUserSummaryDto, next: string): Promise<void> {
-    const nextPlan = next as UserPlanValue;
-    if (this.saving() || nextPlan === (user.planCode ?? 'free')) {
+    const nextPlan = this.planOptions().find(option => option.value === next)?.value;
+    if (!nextPlan || this.saving() || nextPlan === (user.planCode ?? 'free')) {
       return;
     }
 

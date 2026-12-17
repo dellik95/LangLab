@@ -1,4 +1,6 @@
 using System.Text.Json;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 
 namespace LangLab.Billing.Application;
@@ -7,7 +9,7 @@ internal static class BillingProjections
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    internal static BillingPlanDto MapPlan(BillingPlan p)
+    internal static BillingPlanDto MapPlan(BillingPlan p, IPlanTokenLimits limits)
     {
         string[] features;
         try
@@ -19,11 +21,12 @@ internal static class BillingProjections
             features = [];
         }
 
-        return new BillingPlanDto(p.Id, p.Code, p.Name, p.Currency, p.MonthlyPriceCents, p.AnnualPriceCents, features, p.DisplayOrder);
+        return new BillingPlanDto(p.Id, p.Code, p.Name, p.Currency, p.MonthlyPriceCents, p.AnnualPriceCents, features, p.DisplayOrder,
+            limits.MonthlyTokensPerAgent(p.Code), p.RequiresQuote);
     }
 
     internal static SubscriptionDto MapSubscription(Subscription s) => new(
-        s.Id, s.PlanCode, s.BillingCycle.ToString(), s.Status.ToString(), s.Provider,
+        s.Id, PlanCodes.Normalize(s.PlanCode), s.BillingCycle.ToString(), s.Status.ToString(), s.Provider,
         s.CurrentPeriodStartUtc, s.CurrentPeriodEndUtc, s.GracePeriodEndUtc, s.CancelAtPeriodEnd, s.CanceledAtUtc,
         CancellationPending: s.CancellationRequestId.HasValue && s.Status != Domain.Enums.SubscriptionStatus.Canceled);
 
