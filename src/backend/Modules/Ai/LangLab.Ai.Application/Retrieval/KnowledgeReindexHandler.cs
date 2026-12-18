@@ -1,30 +1,27 @@
-using LangLab.Ai.Contracts;
+using LangLab.Ai.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Contracts;
 
 namespace LangLab.Ai.Application.Retrieval;
 
-public sealed class KnowledgeReindexHandler(ILessonIndexSource catalog, IKnowledgeIndexSynchronizer synchronizer, IKnowledgeRepository repository)
+public sealed class KnowledgeReindexHandler(ILessonIndexSource catalog, IKnowledgeRepository repository,
+    IClock clock, ITokenCounter? tokenCounter = null)
 {
+    // SQL commits the revision and the pending work together. Provider outages never block the catalog.
+    private readonly KnowledgeRevisionWriter writer = new(repository, clock, null, tokenCounter);
+    private readonly KnowledgeCatalogScan scan = new(catalog, repository, tokenCounter);
+
     public async Task<ReindexResult> HandleAsync(CancellationToken ct)
     {
-        int lessons = 0, chunks = 0, archived = 0;
-        var missing = await repository.ActiveLessonIdsAsync(ct);
-        await foreach (var item in catalog.ReadLessonsForIndexAsync(ct))
-        {
-            missing.Remove(item.LessonId);
-            if (item.Published)
-            {
-                chunks += await synchronizer.UpsertLessonAsync(new(item.CourseId, item.LessonId, item.RevisionId,
-                    item.Language, item.Locale, item.Level, item.Visibility, item.Title, item.Text), ct);
-                lessons++;
-            }
-            else if (await synchronizer.ArchiveLessonAsync(item.LessonId, ct) > 0) archived++;
-        }
-        // Only a completed scan proves absence. Never sweep after a cancellation or a failed page.
-        foreach (var lessonId in missing)
+        var result = await scan.ReadAsync(ct);
+        int lessons = result.CurrentLessons, chunks = result.CurrentChunks, archived = 0;
+        foreach (var lessonId in result.Changes)
         {
             ct.ThrowIfCancellationRequested();
-            if (await synchronizer.ArchiveLessonAsync(lessonId, ct) > 0) archived++;
+            var update = await writer.RefreshAsync(lessonId, catalog, ct);
+            if (update.Archived) archived++;
+            if (update.Chunks > 0) lessons++;
+            chunks += update.Chunks;
         }
         return new(lessons, chunks, archived);
     }

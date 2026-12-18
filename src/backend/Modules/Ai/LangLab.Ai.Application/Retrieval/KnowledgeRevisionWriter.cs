@@ -1,3 +1,4 @@
+using LangLab.Content.Contracts;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LangLab.Ai.Application.Abstractions;
@@ -16,33 +17,40 @@ internal sealed partial class KnowledgeRevisionWriter(
     public async Task<int> UpsertLessonAsync(KnowledgeIndexDocument document, CancellationToken cancellationToken = default)
     {
         var existing = await repository.GetActiveChunksByLessonAsync(document.LessonId, cancellationToken);
-        var parts = chunker.SplitIntoChunks(document.FullText);
-        var hashes = parts.Select(part => KnowledgeChunker.Fingerprint(document.TargetLanguage, document.Title, part)).ToArray();
-        if (existing.Count == hashes.Length && existing.All(c => c.CourseId == document.CourseId &&
-            c.RevisionId == document.RevisionId && c.Visibility == document.Visibility &&
-            c.TargetLanguage == document.TargetLanguage && c.Title == document.Title &&
-            c.TextHash == KnowledgeChunker.Fingerprint(c.TargetLanguage, c.Title, c.ContentText) &&
-            c.InstructionLocale == document.InstructionLocale && c.LevelCode == document.LevelCode) &&
-            existing.Select(c => c.TextHash).Order().SequenceEqual(hashes.Order()))
-        {
-            await delivery.DeliverAsync(document.LessonId, cancellationToken);
-            if (vectorIndex != null) await vectorIndex.EnsureAsync(existing, cancellationToken);
-            return existing.Count;
-        }
+        var count = await ReplaceAsync(document, existing, cancellationToken);
+        await delivery.DeliverAsync(document.LessonId, cancellationToken);
+        if (vectorIndex != null && existing.Count > 0 && existing[0].IsActive)
+            await vectorIndex.EnsureAsync(existing, cancellationToken);
+        return count;
+    }
 
-        foreach (var old in existing)
-        {
-            old.Deactivate();
-        }
+    // Read the optimistic write set before re-reading Content. A delayed scan can never replay a stale payload.
+    public async Task<(int Chunks, bool Archived)> RefreshAsync(Guid lessonId, ILessonIndexSource catalog, CancellationToken ct)
+    {
+        var existing = await repository.GetActiveChunksByLessonAsync(lessonId, ct);
+        var lesson = await catalog.ReadCandidateLessonsAsync([lessonId], ct).SingleOrDefaultAsync(ct);
+        if (lesson is { Published: true })
+            return (await ReplaceAsync(KnowledgeDocument.From(lesson), existing, ct), false);
+
+        await RetireAsync(existing, ct);
+        return (0, existing.Count > 0);
+    }
+
+    private async Task<int> ReplaceAsync(KnowledgeIndexDocument document,
+        IReadOnlyList<KnowledgeChunk> existing, CancellationToken cancellationToken)
+    {
+        var parts = chunker.SplitIntoChunks(document.FullText);
+        if (document.Complete(existing, document.Hashes(parts))) return existing.Count;
+
+        var now = clock.UtcNow;
+        foreach (var old in existing) old.Deactivate(now);
 
         if (parts.Count == 0)
         {
             await repository.SaveChangesAsync(cancellationToken);
-            await delivery.DeliverAsync(document.LessonId, cancellationToken);
             return 0;
         }
 
-        var now = clock.UtcNow;
         var created = new List<KnowledgeChunk>(parts.Count);
         foreach (var part in parts)
         {
@@ -62,26 +70,26 @@ internal sealed partial class KnowledgeRevisionWriter(
                 part,
                 hash,
                 tokensJson,
-                now));
+                now, created.Count));
         }
 
         await repository.AddChunksAsync(created, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
-        await delivery.DeliverAsync(document.LessonId, cancellationToken);
         return created.Count;
     }
 
     public async Task<int> ArchiveLessonAsync(Guid lessonId, CancellationToken cancellationToken = default)
     {
         var existing = await repository.GetActiveChunksByLessonAsync(lessonId, cancellationToken);
-        foreach (var chunk in existing)
-        {
-            chunk.Deactivate();
-        }
-
-        await repository.SaveChangesAsync(cancellationToken);
+        await RetireAsync(existing, cancellationToken);
         await delivery.DeliverAsync(lessonId, cancellationToken);
         return existing.Count;
+    }
+
+    private async Task RetireAsync(IReadOnlyList<KnowledgeChunk> existing, CancellationToken ct)
+    {
+        foreach (var chunk in existing) chunk.Deactivate(clock.UtcNow);
+        if (existing.Count > 0) await repository.SaveChangesAsync(ct);
     }
 
     private const int MinimumTokenLength = 2;

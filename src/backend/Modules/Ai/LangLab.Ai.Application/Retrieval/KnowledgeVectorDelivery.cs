@@ -1,8 +1,10 @@
+using Microsoft.Extensions.Logging;
 using LangLab.Ai.Domain.Entities;
 
 namespace LangLab.Ai.Application.Retrieval;
 
-public sealed class KnowledgeVectorDelivery(IKnowledgeRepository repository, IKnowledgeVectorIndex? vectorIndex = null)
+public sealed class KnowledgeVectorDelivery(IKnowledgeRepository repository, IKnowledgeVectorIndex? vectorIndex = null,
+    ILogger<KnowledgeVectorDelivery>? logger = null)
 {
     public const int PageSize = 64;
 
@@ -32,9 +34,21 @@ public sealed class KnowledgeVectorDelivery(IKnowledgeRepository repository, IKn
     {
         if (vectorIndex == null) return (null, 0);
         var page = await repository.GetDeliveredPageAsync(after, PageSize, ct);
-        var drift = await vectorIndex.FindDriftAsync(page, ct);
-        if (repair && drift.Count > 0) await WriteVectorsAsync(drift, ct);
-        return (page.Count < PageSize ? null : page[^1].Id, drift.Count);
+        var differences = 0;
+        foreach (var group in page.GroupBy(c => c.LessonId))
+        {
+            try
+            {
+                var drift = await vectorIndex.FindDriftAsync(group.ToArray(), ct);
+                differences += drift.Count;
+                if (repair && drift.Count > 0) await WriteVectorsAsync(drift, ct);
+            }
+            catch (Exception ex) when (logger != null && !ct.IsCancellationRequested)
+            {
+                logger.LogWarning("Vector audit for lesson {Id} failed ({Type}), retry next pass", group.Key, ex.GetType().Name);
+            }
+        }
+        return (page.Count < PageSize ? null : page[^1].Id, differences);
     }
 
     public async Task ApplyAsync(IReadOnlyList<KnowledgeChunk> batch, CancellationToken ct)
