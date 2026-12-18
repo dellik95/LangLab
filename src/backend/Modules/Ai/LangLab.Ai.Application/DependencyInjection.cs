@@ -39,6 +39,8 @@ public static class DependencyInjection
         services.AddScoped<GetTranslationUsageQueryHandler>();
         services.AddScoped<GetTranslationRevisionHistoryQueryHandler>();
         services.AddScoped<KnowledgeReindexHandler>();
+        services.AddScoped<KnowledgeCatalogScan>();
+        services.AddScoped<KnowledgeDiagnostics>();
         services.AddSingleton<PromptTemplateRenderer>();
         services.AddSingleton<IAiContentModerator, RuleBasedAiContentModerator>();
         services.AddScoped<IAgentRunner, AgentRunner>();

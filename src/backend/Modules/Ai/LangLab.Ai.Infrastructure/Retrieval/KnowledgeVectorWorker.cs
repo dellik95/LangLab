@@ -9,52 +9,63 @@ namespace LangLab.Ai.Infrastructure.Retrieval;
 internal sealed class KnowledgeVectorWorker(IServiceScopeFactory scopes, KnowledgeVectorStoreOptions options, ILogger<KnowledgeVectorWorker> logger)
     : BackgroundService
 {
-    private static readonly TimeSpan Interval = TimeSpan.FromMinutes(1);
-    private const int BatchSize = KnowledgeVectorDelivery.PageSize;
+    private const int PageSize = KnowledgeVectorDelivery.PageSize;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        using var timer = new PeriodicTimer(Interval);
-        Guid? cursor = null;
-        Guid? auditCursor = null;
+        using var timer = new PeriodicTimer(options.SyncInterval);
+        Guid? after = null;
         try
         {
             do
             {
                 try
                 {
-                    await using var scope = scopes.CreateAsyncScope();
-                    var repository = scope.ServiceProvider.GetRequiredService<IKnowledgeRepository>();
-                    var delivery = scope.ServiceProvider.GetRequiredService<KnowledgeVectorDelivery>();
-                    var batch = await repository.GetPendingVectorsAsync(null, cursor, BatchSize, stoppingToken);
-                    cursor = batch.Count < BatchSize ? null : batch[^1].Id;
-                    foreach (var group in batch.GroupBy(c => c.LessonId))
+                    await DeliverPendingAsync(stoppingToken);
+                    do
                     {
-                        try
-                        {
-                            await delivery.ApplyAsync(group.ToArray(), stoppingToken);
-                        }
-                        catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
-                        {
-                            logger.LogWarning("Vector synchronization for lesson {Id} failed with {Type}", group.Key, ex.GetType().Name);
-                            // A failed acknowledgement must never be flushed with the next lesson.
-                            cursor = group.First().Id;
-                            break;
-                        }
-                    }
-
-                    var audit = await delivery.ReconcilePageAsync(auditCursor, stoppingToken, options.RepairIndexDrift);
-                    auditCursor = audit.Next;
-                    if (audit.Differences > 0)
-                        logger.LogWarning("Found {Count} divergent knowledge vectors. Repairs enabled {Repair}",
-                            audit.Differences, options.RepairIndexDrift);
+                        await using var scope = scopes.CreateAsyncScope();
+                        var delivery = scope.ServiceProvider.GetRequiredService<KnowledgeVectorDelivery>();
+                        var audit = await delivery.ReconcilePageAsync(after, stoppingToken, options.RepairIndexDrift);
+                        after = audit.Next;
+                        if (audit.Differences > 0)
+                            logger.LogInformation("Found {Count} divergent vectors. Repairs enabled {Repair}",
+                                audit.Differences, options.RepairIndexDrift);
+                    } while (after != null && options.RepairIndexDrift);
                 }
                 catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
                 {
-                    logger.LogWarning("Knowledge retry scan failed with {Type}", ex.GetType().Name);
+                    logger.LogWarning("Knowledge retry scan failed ({Type}), retry on next tick ({Interval})",
+                        ex.GetType().Name, options.SyncInterval);
                 }
             } while (await timer.WaitForNextTickAsync(stoppingToken));
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { }
+    }
+
+    private async Task DeliverPendingAsync(CancellationToken ct)
+    {
+        Guid? cursor = null;
+        do
+        {
+            await using var page = scopes.CreateAsyncScope();
+            var repository = page.ServiceProvider.GetRequiredService<IKnowledgeRepository>();
+            var batch = await repository.GetPendingVectorsAsync(null, cursor, PageSize, ct);
+            cursor = batch.Count < PageSize ? null : batch[^1].Id;
+            foreach (var lessonId in batch.Select(c => c.LessonId).Distinct())
+            {
+                try
+                {
+                    // Discard the whole unit of work on a failed acknowledgement. Re-read before delivery.
+                    await using var scope = scopes.CreateAsyncScope();
+                    var delivery = scope.ServiceProvider.GetRequiredService<KnowledgeVectorDelivery>();
+                    await delivery.DeliverAsync(lessonId, ct);
+                }
+                catch (Exception ex) when (!ct.IsCancellationRequested)
+                {
+                    logger.LogWarning("Vector synchronization for lesson {Id} failed with {Type}", lessonId, ex.GetType().Name);
+                }
+            }
+        } while (cursor != null);
     }
 }

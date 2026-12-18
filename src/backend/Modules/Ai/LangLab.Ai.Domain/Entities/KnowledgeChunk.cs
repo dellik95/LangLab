@@ -17,6 +17,9 @@ public sealed class KnowledgeChunk : Entity<Guid>
     public string EmbeddingModel { get; private set; } = "hybrid-tfidf-v1";
     public string TokensJson { get; private set; } = "[]";
     public bool IsActive { get; private set; } = true;
+    // A retired chunk releases its position, while its ID remains the vector deletion key.
+    public int? ActivePosition { get; private set; }
+    public DateTimeOffset? VectorPendingSinceUtc { get; private set; }
     public DateTimeOffset IndexedAtUtc { get; private set; }
 
     private KnowledgeChunk() { }
@@ -33,7 +36,7 @@ public sealed class KnowledgeChunk : Entity<Guid>
         string contentText,
         string textHash,
         string tokensJson,
-        DateTimeOffset nowUtc) => new()
+        DateTimeOffset nowUtc, int position = 0) => new()
         {
             Id = Guid.CreateVersion7(),
             CourseId = courseId,
@@ -49,16 +52,24 @@ public sealed class KnowledgeChunk : Entity<Guid>
             EmbeddingModel = "hybrid-tfidf-v1",
             TokensJson = tokensJson,
             IsActive = true,
+            ActivePosition = position,
+            VectorPendingSinceUtc = nowUtc,
             IndexedAtUtc = nowUtc
         };
 
     // The chunk itself is durable work: Id identifies the vector, IsActive selects upsert or removal.
     public bool VectorSynced { get; private set; }
 
-    public void AcknowledgeVector() => VectorSynced = true;
-
-    public void Deactivate()
+    public void AcknowledgeVector()
     {
+        VectorSynced = true;
+        VectorPendingSinceUtc = null;
+    }
+
+    public void Deactivate(DateTimeOffset nowUtc)
+    {
+        ActivePosition = null;
+        VectorPendingSinceUtc = nowUtc;
         IsActive = false;
         VectorSynced = false;
     }

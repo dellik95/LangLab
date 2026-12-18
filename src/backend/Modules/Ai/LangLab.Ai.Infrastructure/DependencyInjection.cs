@@ -78,6 +78,7 @@ public static class DependencyInjection
         services.AddSingleton<AiRetryPolicy>();
         services.AddKnowledgeVectorStore(configuration);
         services.AddScoped<KnowledgeVectorDelivery>();
+        services.AddHostedService<KnowledgeCatalogWorker>();
         if (services.Any(s => s.ServiceType == typeof(IKnowledgeVectorIndex)))
             services.AddHostedService<KnowledgeVectorWorker>();
         services.AddScoped<IKnowledgeRepository, EfKnowledgeRepository>();

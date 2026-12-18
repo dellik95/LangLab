@@ -19,6 +19,7 @@ route	DELETE	/api/public/demo/translate		anonymous	public-demo		-
 route	DELETE	/api/teams/{id:guid}/members/{userId:guid}		authenticated||			-
 route	GET	/api/admin/ai/agents	GetAdminAiAgents	AdminOnly||			-
 route	GET	/api/admin/ai/agents/{agentKey}	GetAdminAiAgentDetail	AdminOnly||			-
+route	GET	/api/admin/ai/knowledge/report		AdminOnly||			-
 route	GET	/api/admin/ai/knowledge/stats		AdminOnly||			-
 route	GET	/api/admin/ai/logs	GetAdminAiExecutionLogs	AdminOnly||			-
 route	GET	/api/admin/ai/reports	GetAdminAiSafetyReports	AdminOnly||			-
@@ -294,6 +295,7 @@ openapi	DELETE	/api/public/demo/translate		-	-	-	200|2946060911836CD132744A83FFA
 openapi	DELETE	/api/teams/{id}/members/{userId}		-	-	-	403|583FCE04482A0DF0D562508B6C3F824AB3B5EEA6F6D563A17D50C7DB6A0D1B61
 openapi	GET	/api/admin/ai/agents	GetAdminAiAgents	-	-	-	200|C824FA9B1EF9A5EC2F4F89CC3F9FEC82CF79BEF88DD3F5D564AD44B5CB97FE23
 openapi	GET	/api/admin/ai/agents/{agentKey}	GetAdminAiAgentDetail	-	-	-	200|F23D2F0ABB3D468130DE275E466716D87D6785DD53710C62D691356D97943AF9
+openapi	GET	/api/admin/ai/knowledge/report		-	-	-	200|3F9421590840358DC90A026D87BD80465A835299D9145EECB9CD3B8B7A786ED0
 openapi	GET	/api/admin/ai/knowledge/stats		-	-	-	200|3F9421590840358DC90A026D87BD80465A835299D9145EECB9CD3B8B7A786ED0
 openapi	GET	/api/admin/ai/logs	GetAdminAiExecutionLogs	-	-	-	200|A5E9DF36241004C5975A180ABA78FF529B6EAEFDFD1C9ADCBD4D0FEFFE114ED3
 openapi	GET	/api/admin/ai/reports	GetAdminAiSafetyReports	-	-	-	200|1C462DAA4454CB282A58749D35A7FA837618C1F186CADC755FF011F6B386D81F
