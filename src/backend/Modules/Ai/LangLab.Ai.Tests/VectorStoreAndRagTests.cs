@@ -85,7 +85,7 @@ public sealed class VectorStoreAndRagTests
         var afterDelete = await index.SearchAsync("Коли вживати ser замість estar?", "es", premium: true, limit: 2, CancellationToken.None);
         Assert.DoesNotContain(premiumCloser.Id, afterDelete);
         Assert.Contains(publicAllowed.Id, afterDelete);
-        publicAllowed.Deactivate();
+        publicAllowed.Deactivate(FixedNow);
         Assert.Same(publicAllowed, Assert.Single(await index.FindDriftAsync([publicAllowed], default)));
     }
 
@@ -317,21 +317,67 @@ public sealed class VectorStoreAndRagTests
         }
     }
 
+    [Fact]
+    public async Task Cold_start_repairs_following_pages_even_if_the_first_lesson_fails()
+    {
+        var options = new DbContextOptionsBuilder<AiDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
+        var index = new UnreliableIndex { Fail = false };
+        const int count = KnowledgeVectorDelivery.PageSize + 2;
+        await using (var seed = new AiDbContext(options))
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var chunk = KnowledgeChunk.Create(Guid.NewGuid(), Guid.NewGuid(), null, "es", "uk",
+                    "A1", "Public", "Title", "Sample material", "hash", "[]", FixedNow);
+                chunk.AcknowledgeVector();
+                seed.Add(chunk);
+            }
+            await seed.SaveChangesAsync();
+            index.UnavailableLesson = (await seed.KnowledgeChunks.OrderBy(c => c.Id).FirstAsync()).LessonId;
+        }
+
+        async Task<int> Restart(bool repair)
+        {
+            await using var db = new AiDbContext(options);
+            var delivery = new KnowledgeVectorDelivery(new EfKnowledgeRepository(db), index,
+                NullLogger<KnowledgeVectorDelivery>.Instance);
+            Guid? after = null;
+            int differences = 0;
+            do
+            {
+                var audit = await delivery.ReconcilePageAsync(after, default, repair);
+                differences += audit.Differences;
+                after = audit.Next;
+            } while (after != null);
+            return differences;
+        }
+
+        Assert.Equal(count, await Restart(false));
+        Assert.Empty(index.Ids);
+        Assert.Equal(count, await Restart(true));
+        Assert.Equal(count - 1, index.Ids.Count);
+        index.UnavailableLesson = null;
+        Assert.Equal(1, await Restart(true));
+        Assert.Equal(0, await Restart(true));
+        Assert.Equal(count, index.Ids.Count);
+    }
+
     private sealed class UnreliableIndex : IKnowledgeVectorIndex
     {
         public HashSet<Guid> Ids { get; } = [];
         public bool Fail { get; set; } = true;
+        public Guid? UnavailableLesson { get; set; }
         public Task<IReadOnlyList<KnowledgeChunk>> FindDriftAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct)
             => Task.FromResult<IReadOnlyList<KnowledgeChunk>>(chunks.Where(c => Ids.Contains(c.Id) != c.IsActive).ToList());
         public Task EnsureAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct)
         {
-            if (Fail) throw new IOException();
+            if (Fail || chunks.Any(c => c.LessonId == UnavailableLesson)) throw new IOException();
             Ids.UnionWith(chunks.Select(c => c.Id));
             return Task.CompletedTask;
         }
         public Task RemoveAsync(IReadOnlyList<KnowledgeChunk> chunks, CancellationToken ct)
         {
-            if (Fail) throw new IOException();
+            if (Fail || chunks.Any(c => c.LessonId == UnavailableLesson)) throw new IOException();
             Ids.ExceptWith(chunks.Select(c => c.Id));
             return Task.CompletedTask;
         }

@@ -1,5 +1,6 @@
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -9,7 +10,7 @@ namespace LangLab.Ai.Infrastructure.Persistence.Configurations;
 internal sealed class KnowledgeChunkConfiguration : IEntityTypeConfiguration<KnowledgeChunk>
 {
     private const int VisibilityMaxLength = 24;
-    private const int TitleMaxLength = 300;
+    private static readonly int TitleMaxLength = 2 * ValidationLimits.TitleMaxLength + ": ".Length;
     private const int EmbeddingModelMaxLength = 64;
     private const string TableName = "KnowledgeChunks";
 
@@ -30,6 +31,8 @@ internal sealed class KnowledgeChunkConfiguration : IEntityTypeConfiguration<Kno
         entity.HasIndex(x => new { x.TargetLanguage, x.IsActive, x.Visibility });
         entity.HasIndex(x => new { x.LessonId, x.IsActive });
         entity.HasIndex(x => x.TextHash);
+        entity.HasIndex(x => new { x.LessonId, x.ActivePosition }).IsUnique()
+            .HasFilter("[ActivePosition] IS NOT NULL");
         entity.Property(x => x.IsActive).IsConcurrencyToken();
         entity.Property(x => x.VectorSynced).HasDefaultValue(false);
         entity.HasIndex(x => new { x.LessonId, x.Id }).HasFilter("[VectorSynced] = 0");

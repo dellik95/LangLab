@@ -14,6 +14,7 @@ public static class AiRagWorkflowEndpoints
 {
     public const string KnowledgeSearchRoute = "/api/ai/knowledge/search";
     public const string ExplainAndPracticeWorkflowRoute = "/api/ai/workflows/explain-and-practice";
+    public const string AdminKnowledgeReportRoute = "/api/admin/ai/knowledge/report";
     public const string AdminKnowledgeStatsRoute = "/api/admin/ai/knowledge/stats";
     public const string AdminKnowledgeReindexRoute = "/api/admin/ai/knowledge/reindex";
 
@@ -61,6 +62,11 @@ public static class AiRagWorkflowEndpoints
         .RequireAuthorization()
         .WithName("RunExplainAndPracticeWorkflow")
         .WithTags(ApiTags.Ai);
+
+        app.MapGet(AdminKnowledgeReportRoute, async (KnowledgeDiagnostics diagnostics, CancellationToken ct) =>
+            Results.Ok(await diagnostics.ReadAsync(ct)))
+        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .WithTags(ApiTags.AdminAi);
 
         app.MapGet(AdminKnowledgeStatsRoute, async (
             KnowledgeRetrievalService retrieval,

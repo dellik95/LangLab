@@ -16,14 +16,14 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215084351_ScheduleTranslationAudit";
+    public override string LastMigrationId => "20261218092255_ProtectActiveKnowledgePositions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
             .HasDefaultSchema("ai")
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -777,6 +777,9 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<int?>("ActivePosition")
+                    .HasColumnType("int");
+
                 b.Property<string>("ContentText")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
@@ -824,12 +827,15 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Title")
                     .IsRequired()
-                    .HasMaxLength(300)
-                    .HasColumnType("nvarchar(300)");
+                    .HasMaxLength(402)
+                    .HasColumnType("nvarchar(402)");
 
                 b.Property<string>("TokensJson")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTimeOffset?>("VectorPendingSinceUtc")
+                    .HasColumnType("datetimeoffset");
 
                 b.Property<bool>("VectorSynced")
                     .ValueGeneratedOnAdd()
@@ -844,6 +850,10 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("TextHash");
+
+                b.HasIndex("LessonId", "ActivePosition")
+                    .IsUnique()
+                    .HasFilter("[ActivePosition] IS NOT NULL");
 
                 b.HasIndex("LessonId", "Id")
                     .HasFilter("[VectorSynced] = 0");

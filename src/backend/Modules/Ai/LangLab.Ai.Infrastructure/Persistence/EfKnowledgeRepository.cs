@@ -1,11 +1,22 @@
 using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Domain.Entities;
+using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Ai.Infrastructure.Persistence;
 
 public sealed class EfKnowledgeRepository(AiDbContext dbContext) : IKnowledgeRepository
 {
+    public async Task<IReadOnlyList<KnowledgeChunk>> ReadActiveAsync(Guid[] lessons, CancellationToken ct) =>
+        await dbContext.KnowledgeChunks.AsNoTracking().Where(c => c.IsActive && lessons.Contains(c.LessonId))
+            .ToArrayAsync(ct);
+
+    public async Task<IReadOnlyList<KnowledgeChunk>> ReadVectorPageAsync(Guid? after, int limit, CancellationToken ct) =>
+        await dbContext.KnowledgeChunks.AsNoTracking()
+            .Where(c => after == null || c.Id.CompareTo(after.GetValueOrDefault()) > 0)
+            .OrderBy(c => c.Id).Take(limit).ToArrayAsync(ct);
+
     public Task<int> PendingVectorCountAsync(CancellationToken ct) =>
         dbContext.KnowledgeChunks.CountAsync(c => !c.VectorSynced, ct);
 
@@ -61,5 +72,17 @@ public sealed class EfKnowledgeRepository(AiDbContext dbContext) : IKnowledgeRep
             .Take(Math.Clamp(limit, 1, 25))
             .ToListAsync(ct);
 
-    public Task SaveChangesAsync(CancellationToken ct = default) => dbContext.SaveChangesAsync(ct);
+    public async Task SaveChangesAsync(CancellationToken ct = default)
+    {
+        try
+        {
+            await dbContext.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql &&
+            SqlServerErrors.IsUniqueViolation(sql.Number) && ex.Entries.Any(e => e.Entity is KnowledgeChunk))
+        {
+            // The first insert has no previous IsActive token to check. Its unique position is the guard.
+            throw new DbUpdateConcurrencyException("Another writer indexed this lesson.", ex);
+        }
+    }
 }
