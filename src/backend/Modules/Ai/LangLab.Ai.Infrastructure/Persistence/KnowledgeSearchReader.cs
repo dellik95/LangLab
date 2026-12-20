@@ -41,19 +41,25 @@ public sealed class KnowledgeSearchReader(AiDbContext db, ILessonIndexSource cat
             var words = Regex.Matches(query.ToLowerInvariant(), @"[\p{L}\p{N}]{2,}")
                 .Select(m => m.Value).Distinct().Take(MaxQueryWords);
             var tokens = JsonSerializer.Serialize(words);
+            // Count each query term once per lesson, then cite the passage with the strongest overlap.
             ranked = await db.Database.SqlQuery<RankedChunk>($"""
                 WITH matches AS (
-                SELECT c.Id, c.LessonId, COUNT(DISTINCT q.value) AS Score, COUNT(*) AS Frequency
+                SELECT c.Id, c.LessonId, q.value AS Token,
+                    ROW_NUMBER() OVER (PARTITION BY c.LessonId, q.value ORDER BY c.Id) AS Occurrence
                 FROM ai.KnowledgeChunks c CROSS APPLY OPENJSON(c.TokensJson) t
                 JOIN OPENJSON({tokens}) q ON t.value = q.value
                 WHERE c.IsActive = 1 AND c.TargetLanguage = {language} AND ({premium} = 1 OR c.Visibility = {PublicVisibility})
-                GROUP BY c.Id, c.LessonId
+                ), chunks AS (
+                SELECT Id, LessonId, COUNT(DISTINCT Token) AS MatchingTerms, COUNT(*) AS Frequency,
+                    SUM(CASE WHEN Occurrence = 1 THEN 1 ELSE 0 END) AS NewTerms
+                FROM matches GROUP BY Id, LessonId
                 ), candidates AS (
-                SELECT Id, Score, Frequency,
-                    ROW_NUMBER() OVER (PARTITION BY LessonId ORDER BY Score DESC, Frequency DESC, Id) AS Position
-                FROM matches
+                SELECT Id, MatchingTerms, Frequency, SUM(NewTerms) OVER (PARTITION BY LessonId) AS Score,
+                    ROW_NUMBER() OVER (PARTITION BY LessonId ORDER BY MatchingTerms DESC, Frequency DESC, Id) AS Position
+                FROM chunks
                 )
-                SELECT TOP ({limit}) Id, Score FROM candidates WHERE Position = 1 ORDER BY Score DESC, Frequency DESC, Id
+                SELECT TOP ({limit}) Id, Score FROM candidates WHERE Position = 1
+                ORDER BY Score DESC, MatchingTerms DESC, Frequency DESC, Id
                 """).ToListAsync(ct);
         }
         var scores = ranked.ToDictionary(r => r.Id, r => r.Score);

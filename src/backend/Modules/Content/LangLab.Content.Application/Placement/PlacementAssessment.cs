@@ -1,5 +1,4 @@
 using System.Text.Json;
-using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Learning;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
@@ -243,7 +242,4 @@ internal sealed class PlacementAssessment(PlacementBank bank)
 
         return matches;
     }
-
-    internal static string NormalizeLanguage(string? language) =>
-        string.IsNullOrWhiteSpace(language) ? DefaultLocales.Spanish : language.Trim().ToLowerInvariant();
 }
