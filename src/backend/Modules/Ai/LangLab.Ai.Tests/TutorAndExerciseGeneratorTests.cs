@@ -319,6 +319,31 @@ public sealed class TutorAndExerciseGeneratorTests
         Assert.DoesNotContain("AnswerKeyJson", serializedStudentPayload, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("  ")]
+    [InlineData(" UNO ")]
+    public void Invalid_options_cannot_shift_the_correct_index(string? invalidOption)
+    {
+        var item = new GeneratedExerciseItemOutput("MultipleChoice", "Easy", "Choose", null,
+            "Explanation", ["uno", invalidOption!, "dos", "tres"], CorrectIndex: 2);
+        Assert.False(ExerciseGeneratorRules.ValidateGeneratedSet(new([item]), 1, "MultipleChoice"));
+    }
+
+    [Theory]
+    [InlineData("Mixed")]
+    [InlineData("MultipleChoice")]
+    public void Reordering_choices_does_not_make_a_new_question(string requestedType)
+    {
+        var item = new GeneratedExerciseItemOutput("MultipleChoice", "Easy", "Choose", null,
+            "Explanation", ["uno", "dos", "tres"], CorrectIndex: 1);
+        var repeated = item with { Prompt = " choose ", Options = ["DOS", " tres ", "uno"], CorrectIndex = 0 };
+        Assert.False(ExerciseGeneratorRules.ValidateGeneratedSet(new([item, repeated]), 2, requestedType));
+        var different = repeated with { Options = ["dos", "cuatro", "cinco"] };
+        Assert.True(ExerciseGeneratorRules.ValidateGeneratedSet(new([item, different]), 2, requestedType));
+        Assert.True(ExerciseGeneratorRules.ValidateGeneratedSet(new([item, repeated with { Prompt = "Count" }]), 2, requestedType));
+    }
+
     [Fact]
     public async Task ExerciseGenerator_InvalidAiOutput_MarksValidationFailedAndBlocksSessionStart()
     {
