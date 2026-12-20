@@ -32,6 +32,9 @@ internal static class KnowledgeVectorStoreRegistration
         var storeOptions = new KnowledgeVectorStoreOptions();
         configuration.GetSection(KnowledgeVectorStoreOptions.SectionName).Bind(storeOptions);
 
+        if (storeOptions.SyncInterval <= TimeSpan.Zero)
+            throw new InvalidOperationException("Knowledge:SyncInterval must be positive.");
+
         var embeddingOptions = ResolveEffectiveEmbeddingOptions(aiOptions, storeOptions);
 
         services.AddSingleton(storeOptions);
@@ -77,6 +80,8 @@ internal static class KnowledgeVectorStoreRegistration
         }
         else
         {
+            // SQL acknowledgements outlive every instance of the ephemeral store.
+            storeOptions.RepairIndexDrift = true;
             // Local / dev VectorStore backed by official Microsoft.Extensions.VectorData InMemoryVectorStore.
             services.AddSingleton<VectorStore>(sp =>
             {

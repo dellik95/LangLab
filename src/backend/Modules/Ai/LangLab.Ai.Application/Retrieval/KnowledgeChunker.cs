@@ -7,7 +7,6 @@ namespace LangLab.Ai.Application.Retrieval;
 
 public sealed partial class KnowledgeChunker(ITokenCounter? tokenCounter = null)
 {
-    private const int MinimumTextLength = 10;
     private const int EstimatedCharactersPerToken = 4;
     private const int MaxChunkTokens = 220;
     private const int OverlapTokens = 30;
@@ -23,7 +22,7 @@ public sealed partial class KnowledgeChunker(ITokenCounter? tokenCounter = null)
     public List<string> SplitIntoChunks(string text)
     {
         var raw = (text ?? string.Empty).Replace("\r\n", "\n", StringComparison.Ordinal).Trim();
-        if (raw.Length < MinimumTextLength)
+        if (raw.Length == 0)
         {
             return [];
         }
@@ -120,7 +119,7 @@ public sealed partial class KnowledgeChunker(ITokenCounter? tokenCounter = null)
             }
         }
 
-        return chunks;
+        return chunks.Distinct(StringComparer.Ordinal).ToList();
     }
 
     private IEnumerable<string> SplitOversizedUnitByWords(string text)
