@@ -61,7 +61,7 @@ if (BUILD) {
     event.waitUntil(pending.get(group));
   });
 
-  // Let the browser wait for existing tabs to close before retiring their hashed assets.
+  // Keep the previous worker and its hashed bundles until all of its tabs have closed.
   self.addEventListener('install', event => event.waitUntil(install()));
   self.addEventListener('activate', event => event.waitUntil((async () => {
     const keys = await caches.keys();
@@ -78,10 +78,30 @@ if (BUILD) {
     const path = url.pathname;
     const appNavigation = request.mode === 'navigate' &&
       (path === '/' || path === '/app' || path.startsWith('/app/') || path === '/courses' || path.startsWith('/courses/'));
-    if (appNavigation || (!url.search && assets.has(path))) {
-      // Navigation never writes personalized URLs to shared storage.
+    const dictionary = !url.search && path.startsWith('/i18n/') && assets.has(path);
+    if (appNavigation || dictionary) {
+      // Prefer live content, but only install() may replace the versioned shell.
+      // An online navigation can already point at bundles from the next deployment.
+      const cacheKey = appNavigation ? '/index.html' : path;
+      event.respondWith((async () => {
+        const cache = await caches.open(name);
+        let response;
+        try {
+          response = await fetch(request, { cache: 'no-cache' });
+        } catch {
+          return (await cache.match(cacheKey)) ?? Response.error();
+        }
+        if (!response.ok) return (await cache.match(cacheKey)) ?? response;
+        if (dictionary && cacheable(response) && response.headers.get('content-type')?.includes('json')) {
+          await cache.put(cacheKey, response.clone()).catch(() => undefined);
+        }
+        return response;
+      })());
+      return;
+    }
+    if (!url.search && assets.has(path)) {
       event.respondWith(caches.open(name).then(async cache =>
-        (await cache.match(appNavigation ? '/index.html' : path)) ?? fetch(request)));
+        (await cache.match(path)) ?? fetch(request)));
       return;
     }
     if (url.search || !images.has(path)) return;

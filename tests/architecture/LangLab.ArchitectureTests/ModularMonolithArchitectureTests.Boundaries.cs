@@ -40,6 +40,18 @@ public sealed partial class ModularMonolithArchitectureTests
     }
 
     [Fact]
+    public void Endpoints_consume_typed_settings_instead_of_reading_configuration()
+    {
+        var endpoints = Path.Combine(Path.GetDirectoryName(FindModulesDirectory())!, "LangLab.Api", "Endpoints");
+        foreach (var path in Directory.EnumerateFiles(endpoints, "*.cs", SearchOption.AllDirectories))
+        {
+            var source = File.ReadAllText(path);
+            Assert.DoesNotContain("IConfiguration", source);
+            Assert.DoesNotContain("Environment.GetEnvironmentVariable", source);
+        }
+    }
+
+    [Fact]
     public void Application_handlers_do_not_inject_other_concrete_handlers()
     {
         var handlers = ApplicationAssemblies.SelectMany(assembly => assembly.GetTypes())

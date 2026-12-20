@@ -1,0 +1,914 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Називати й упізнавати 23 міські об’єкти та заклади (plaza, museo, farmacia, hospital, <code>comisaría</code>, oficina de correos, biblioteca, <code>estación</code>, aeropuerto, parada, puente, <code>semáforo</code>) і описувати місто через hay та estar.",
+    "Системно застосовувати 9 головних прийменників рівня A1 (<code>a</code>, <code>de</code>, <code>en</code>, <code>con</code>, <code>sin</code>, <code>desde</code>, <code>hasta</code>, <code>por</code>, <code>para</code>) і точно розрізняти пари <code>de … a …</code> та <code>desde … hasta …</code>.",
+    "Безпомилково вживати особове <code>a</code> (a personal) перед прямим додатком — конкретною людиною (Visito a mi abuela, Conozco a Carlos), але НЕ ставити його перед речами й після дієслів tener та hay.",
+    "Правильно узгоджувати порядкові числівники primero/a — quinto/a за родом і числом та застосовувати обов’язкову апокопу primer / tercer перед іменниками чоловічого роду в однині."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "9 головних прийменників A1 та контраст «de … a …» проти «desde … hasta …»",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Прогулянка історичним центром Валенсії: міські заклади та система 9 головних прийменників A1.",
+        "altText": "Сонячна іспанська площа з вказівниками вулиць і міською інфраструктурою"
+      },
+      "notes": [
+        "Прийменники — це короткі незмінні службові слова, які зв’язують іменники, займенники й дієслова, показуючи напрямок, місце, походження, супровід, відсутність, межі часу й простору, мету та причину. У цьому уроці ми зводимо всі 9 базових прийменників рівня A1 (<code>a</code>, <code>de</code>, <code>en</code>, <code>con</code>, <code>sin</code>, <code>desde</code>, <code>hasta</code>, <code>por</code>, <code>para</code>) в єдину чітку систему для вільної орієнтації в іспанському місті.",
+        "Три головні просторові прийменники міста мають різні ролі: <code>en</code> позначає статичне місцезнаходження «де?» (<code>Estoy en el parque</code>, <code>Vivo en el centro</code>); <code>a</code> позначає напрямок руху «куди?» (<code>Voy al parque</code>, <code>Voy a la biblioteca</code>); <code>por</code> передає прогулянку або рух «по / через / поблизу» без однієї жорсткої точки (<code>Paseo por el parque</code>, <code>Hay una farmacia por aquí</code>). Ніколи не переносьте українську кальку «іду в бібліотеку» як <code>Voy en la biblioteca</code> — після <code>ir</code> завжди стоїть <code>a</code>!",
+        "Пам’ятайте обов’язкові злиття та особливі форми: <code>a + el = al</code> (<code>Voy al hospital</code>) і <code>de + el = del</code> (<code>Cerca del puente</code>); інші прийменники не зливаються (<code>en el parque</code>, <code>desde el centro</code>, <code>hasta el museo</code>, <code>por el barrio</code>). Після <code>con</code> діють особливі форми <code>conmigo</code> і <code>contigo</code>, а після <code>sin</code> неозначений артикль un/una зазвичай опускається: <code>una calle sin coches</code>, <code>salgo sin paraguas</code> (не <code>sin un paraguas</code>!).",
+        "Золоте правило пар меж у часі й просторі: <code>de … a …</code> зазвичай уживається <mark>БЕЗ</mark> артикля перед днями тижня, годинами чи короткими інтервалами (<code>Abierto de lunes a viernes</code>, <code>Trabajo de nueve a cinco</code>, <code>Voy de Valencia a Madrid</code>). Натомість <code>desde … hasta …</code> зазвичай іде З артиклем (або присвійним словом) перед годинами, датами й міськими орієнтирами, підкреслюючи точний відрізок «від … аж до …» (<code>Abierto desde las nueve hasta las ocho</code>, <code>Camino desde el parque hasta la estación</code>). Ніколи не змішуйте ці пари (помилка: <code>desde lunes a viernes</code> або <code>de las nueve hasta las ocho</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прийменник",
+            "Основні значення A1",
+            "Міський приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "a (+ el = al)",
+              "напрямок, точний час, особове «a»",
+              "Voy al museo a las diez.",
+              "Я йду до музею о десятій."
+            ],
+            [
+              "de (+ el = del)",
+              "походження, належність, початок інтервалу",
+              "La parada de autobús está cerca del banco.",
+              "Автобусна зупинка біля банку."
+            ],
+            [
+              "en",
+              "статичне місце (де?), місяць / пора року",
+              "El hospital está en la avenida principal.",
+              "Лікарня на головному проспекті."
+            ],
+            [
+              "con",
+              "супровід / наявність (conmigo, contigo)",
+              "Es una ciudad con muchos puentes.",
+              "Це місто з багатьма мостами."
+            ],
+            [
+              "sin",
+              "відсутність (без артикля un/una)",
+              "Es una calle peatonal sin coches.",
+              "Це пішохідна вулиця без машин."
+            ],
+            [
+              "desde",
+              "точна початкова точка в просторі чи часі",
+              "Camino desde la plaza hasta el parque.",
+              "Я йду від площі до парку."
+            ],
+            [
+              "hasta",
+              "кінцева межа («до / аж до»)",
+              "La biblioteca abre hasta las nueve.",
+              "Бібліотека працює до дев’ятої."
+            ],
+            [
+              "por",
+              "по / через / поблизу + причина, ціна, частина доби",
+              "Paseamos por el centro por la tarde.",
+              "Ми гуляємо центром пополудні."
+            ],
+            [
+              "para",
+              "отримувач, мета, призначення, дедлайн",
+              "Compro una guía para mi viaje.",
+              "Я купую путівник для своєї подорожі."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La oficina de correos abre de lunes a viernes, desde las ocho y media hasta las dos y media.",
+          "Поштове відділення працює з понеділка по п’ятницю, з пів на дев’яту до пів на третю.",
+          "",
+          "/la ofiˈθina ðe koˈreos ˈaβɾe ðe ˈlunes a ˈβjeɾnes ˈdezðe las ˈotʃo i ˈmeðja ˈasta las ˈdos i ˈmeðja/"
+        ],
+        [
+          "Los domingos paseo por el parque sin móvil y voy al cine con mis amigos.",
+          "Щонеділі я гуляю парком без телефона і ходжу в кіно зі своїми друзями.",
+          "",
+          "/los doˈmiŋɡos paˈseo poɾ el ˈpaɾke sim ˈmoβil i ˈβoj al ˈθine kom mis aˈmiɣos/"
+        ],
+        [
+          "Desde la estación hasta el puente hay solo diez minutos caminando.",
+          "Від вокзалу до мосту лише десять хвилин пішки.",
+          "",
+          "/ˈdezðe la estaˈθjon ˈasta el ˈpwente aj ˈsolo ˈdjeθ miˈnutos kamiˈnando/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три типові пастки з прийменниками",
+        "body": "1) Не кажіть <code>Voy en el banco</code> — для руху завжди <code>Voy al banco</code>. 2) Не змішуйте пари <code>de … a …</code> і <code>desde … hasta …</code>: правильно <code>de lunes a viernes</code> або <code>desde las nueve hasta las ocho</code>. 3) Після <code>sin</code> опускайте неозначений артикль: <code>sin paraguas</code>, <code>sin coches</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Особове «a» (a personal) перед конкретною людиною",
+      "notes": [
+        "В іспанській мові діє унікальне й обов’язкове правило, якого немає в українській: коли прямим додатком (кого? що?) після перехідного дієслова є конкретна жива людина, перед нею ставиться особове <code>a</code> (a personal). Воно не перекладається окремим словом, а граматично позначає, що об’єкт дії — людина: <code>Visito a mi abuela</code>, <code>Conozco a Carlos</code>, <code>Veo a mi profesora en la plaza</code>.",
+        "Особове <code>a</code> обов’язково вживається після дієслів <code>visitar</code>, <code>conocer</code>, <code>ver</code>, <code>buscar</code>, <code>llamar</code>, <code>esperar</code>, <code>invitar</code>, <code>escuchar</code>, <code>ayudar</code>, <code>querer</code> (любити когось), коли далі стоїть ім’я, родич, знайомий, конкретна особа з артиклем чи присвійним словом, а також <code>alguien / nadie</code> і питальне <code>¿A quién…?</code>: <code>Busco al médico del hospital</code> (<code>a + el = al!</code>), <code>¿Ves a alguien en la parada? — No veo a nadie.</code>, <code>¿A quién esperas en la estación?</code>.",
+        "<p>Особове <code>a</code> <mark>НІКОЛИ</mark> не ставиться:</p><ol><li>перед містами, будівлями й речами (<code>Visito el museo</code>, <code>Conozco Valencia</code>, <code>Busco la farmacia</code>)</li><li>після дієслова <code>tener</code> у значенні «мати родичів / друзів» і після безособового <code>hay</code> — це головний виняток рівня A1 (<code>Tengo dos hermanos</code>, <code>Tengo una amiga en Valencia</code>, <code>Hay mucha gente en la plaza</code>)</li><li>перед неконкретною, гіпотетичною людиною (<code>Busco un médico</code> = будь-якого лікаря, на відміну від <code>Busco al médico García</code> = конкретного лікаря).</li></ol>",
+        "Не плутайте особове <code>a</code> з напрямком руху <code>a</code>! Порівняйте три речення: <code>Voy a Valencia</code> (напрямок після <code>ir</code> — до міста), <code>Visito Valencia</code> (прямий додаток — місто, без <code>a</code>), <code>Visito a Elena en Valencia</code> (прямий додаток — конкретна людина, тому обов’язкове особове <code>a</code>). Для улюбленого домашнього собаки чи кота як члена родини іспанці зазвичай теж ставлять <code>a</code> (<code>Llevo a mi perro al parque</code>), але для звичайних тварин — ні (<code>Veo muchos pájaros</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "З речами чи місцями (без «a»)",
+            "З конкретною людиною (a / al)",
+            "Виняток tener / hay (без «a»)"
+          ],
+          "rows": [
+            [
+              "visitar",
+              "Visito el museo.",
+              "Visito a mi abuela.",
+              "—"
+            ],
+            [
+              "conocer",
+              "Conozco Valencia.",
+              "Conozco a Carlos.",
+              "—"
+            ],
+            [
+              "ver",
+              "Veo el puente.",
+              "Veo al profesor.",
+              "—"
+            ],
+            [
+              "buscar",
+              "Busco la farmacia.",
+              "Busco a mi hermana.",
+              "—"
+            ],
+            [
+              "esperar",
+              "Espero el autobús.",
+              "Espero a mis amigos.",
+              "—"
+            ],
+            [
+              "tener / hay",
+              "Tengo un mapa.",
+              "—",
+              "Tengo dos hermanos. / Hay mucha gente."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Conozco muy bien Valencia y también conozco a mucha gente del barrio.",
+          "Я дуже добре знаю Валенсію і також знаю багатьох людей із району.",
+          "",
+          "/koˈnoθko muj ˈβjem baˈlenθja i tamˈbjeŋ koˈnoθko a ˈmutʃa ˈxente ðel ˈbarjo/"
+        ],
+        [
+          "Los sábados visito a mi abuela y luego visito el museo del centro.",
+          "По суботах я відвідую свою бабусю, а потім відвідую музей у центрі.",
+          "",
+          "/los ˈsaβaðos biˈsito a mi aˈβwela i ˈlweɣo βiˈsito el muˈseo ðel ˈθentɾo/"
+        ],
+        [
+          "Tengo dos hermanos en Madrid, pero hoy espero a mi primo en la estación.",
+          "У мене є два брати в Мадриді, але сьогодні я чекаю свого двоюрідного брата на вокзалі.",
+          "",
+          "/ˈteŋɡo ˈðos eɾˈmanos em maˈðɾið ˈpeɾo oj esˈpeɾo a mi ˈpɾimo en la estaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золотий виняток: tener і hay БЕЗ особового «a»!",
+        "body": "Навіть перед конкретними родичами чи друзями після <code>tener</code> і <code>hay</code> особове <code>a</code> заборонене: <code>Tengo dos hermanos</code> (не <code>Tengo a dos hermanos</code>), <code>Hay mucha gente en la plaza</code>. Зате перед <code>el + людина</code> після <code>ver/esperar/conocer</code> не забудьте злиття: <code>Espero al profesor</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Порядкові числівники 1.º–5.º та апокопа primer / tercer",
+      "notes": [
+        "Порядкові числівники (<code>números</code> ordinales) називають порядок об’єктів у місті й будівлях: перша вулиця (<code>la primera calle</code>), третій світлофор (<code>el tercer semáforo</code>), друга зупинка (<code>la segunda parada</code>), четвертий поверх (<code>el cuarto piso</code>). В іспанській вони працюють як прикметники: узгоджуються з іменником у роді й числі (<code>-o</code> / <code>-a</code> / <code>-os</code> / <code>-as</code>) і зазвичай стоять ПЕРЕД іменником.",
+        "Головна особливість — обов’язкова апокопа (відсікання кінцевого <code>-o</code>) у <code>primero</code> і <code>tercero</code> перед іменником чоловічого роду в однині: <code>primero → primer</code> (<code>el primer puente</code>, <code>el primer semáforo</code>, <code>el primer piso</code>) і <code>tercero → tercer</code> (<code>el tercer puente</code>, <code>el tercer semáforo</code>, <code>el tercer piso</code>). Це та сама закономірність, яку ви вже бачили в <code>uno → un</code> і <code>bueno → buen</code>.",
+        "<p>Коли апокопи НЕМАЄ:</p><ol><li>перед іменниками жіночого роду завжди повна форма — <code>la primera calle</code>, <code>la tercera parada</code> (ніколи <code>la primer calle</code> чи <code>la tercer parada</code>!)</li><li>у множині — <code>los primeros días</code>, <code>los terceros pisos</code></li><li>коли числівник стоїть самостійно без іменника після нього — <code>Vivo en el primero / en el tercero</code> (Я живу на першому / на третьому поверсі).</li></ol><p>Числівники <code>segundo</code>, <code>cuarto</code> і <code>quinto</code> ніколи не скорочуються!</p>",
+        "На іспанських вивісках і в ліфтах порядкові записують скорочено з крапкою або без неї: «1.º / 1º» (чол. р.: primero), «1.ª / 1ª» (жін. р.: primera), «3.º / 3º» (tercero), «3.ª / 3ª» (tercera)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "№",
+            "Чол. р. одн. (перед іменником)",
+            "Чол. р. одн. (самостійно)",
+            "Жін. р. одн.",
+            "Множина",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "1.º / 1.ª",
+              "primer",
+              "primero",
+              "primera",
+              "primeros / primeras",
+              "el primer puente / la primera calle"
+            ],
+            [
+              "2.º / 2.ª",
+              "segundo",
+              "segundo",
+              "segunda",
+              "segundos / segundas",
+              "el segundo semáforo / la segunda parada"
+            ],
+            [
+              "3.º / 3.ª",
+              "tercer",
+              "tercero",
+              "tercera",
+              "terceros / terceras",
+              "el tercer piso / la tercera plaza"
+            ],
+            [
+              "4.º / 4.ª",
+              "cuarto",
+              "cuarto",
+              "cuarta",
+              "cuartos / cuartas",
+              "el cuarto banco / la cuarta planta"
+            ],
+            [
+              "5.º / 5.ª",
+              "quinto",
+              "quinto",
+              "quinta",
+              "quintos / quintas",
+              "el quinto edificio / la quinta calle"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La farmacia está en la primera calle y el aparcamiento está cerca del tercer semáforo.",
+          "Аптека знаходиться на першій вулиці, а паркінг — біля третього світлофора.",
+          "",
+          "/la faɾˈmaθja esˈta en la pɾiˈmeɾa ˈkaʎe i el apaɾkaˈmjento esˈta ˈθeɾka ðel teɾˈθeɾ seˈmafoɾo/"
+        ],
+        [
+          "Mi oficina está en la cuarta planta, pero la biblioteca está en el primer piso.",
+          "Мій офіс на четвертому поверсі, а бібліотека — на першому поверсі.",
+          "",
+          "/mi ofiˈθina esˈta en la ˈkwaɾta ˈplanta ˈpeɾo la βiβljoˈteka esˈta en el pɾiˈmeɾ ˈpiso/"
+        ],
+        [
+          "¿En qué piso vives? — Vivo en el tercero.",
+          "На якому поверсі ти живеш? — Я живу на третьому.",
+          "",
+          "/eŋ ke ˈpiso ˈβiβes ˈbiβo en el teɾˈθeɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Нумерація поверхів в Іспанії",
+        "body": "В Іспанії наземний поверх (наш перший поверх) називається <code>la planta baja</code> (у ліфті 0 або PB), а <code>el primer piso / la primera planta</code> — це вже наступний рівень над землею!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 23 міські об’єкти та заклади",
+      "notes": [
+        "Вивчіть 23 ключові слова міської інфраструктури Іспанії разом із родовим артиклем і вимовою es-ES. Зверніть увагу на звук <code>/θ/</code> у <code>ciudad</code>, <code>centro</code>, <code>plaza</code>, <code>farmacia</code>, <code>oficina</code>, <code>cine</code>, <code>estación</code> та на звук <code>/x/</code> у <code>gimnasio</code>.",
+        "Запам’ятайте важливий рід: <code>la calle</code>, <code>la avenida</code>, <code>la plaza</code>, <code>la parada</code>, <code>la estación</code> — жіночого роду, а <code>el puente</code> (міст) і <code>el semáforo</code> (світлофор) — чоловічого роду, тому <code>el primer puente</code>, <code>el tercer semáforo</code>, але <code>la primera calle</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la ciudad",
+              "місто",
+              "ім. ж. р.",
+              "/θjuˈðað/",
+              "Valencia es una ciudad muy luminosa."
+            ],
+            [
+              "el pueblo",
+              "містечко, село",
+              "ім. ч. р.",
+              "/ˈpweβlo/",
+              "Mis abuelos viven en un pueblo tranquilo."
+            ],
+            [
+              "el barrio",
+              "район, квартал",
+              "ім. ч. р.",
+              "/ˈbarjo/",
+              "En mi barrio hay muchas tiendas."
+            ],
+            [
+              "el centro",
+              "центр (міста)",
+              "ім. ч. р.",
+              "/ˈθentɾo/",
+              "El museo está en el centro."
+            ],
+            [
+              "la plaza",
+              "площа, майдан",
+              "ім. ж. р.",
+              "/ˈplaθa/",
+              "Quedo con Ana en la plaza del Ayuntamiento."
+            ],
+            [
+              "la calle",
+              "вулиця",
+              "ім. ж. р.",
+              "/ˈkaʎe/",
+              "La farmacia está en la primera calle."
+            ],
+            [
+              "la avenida",
+              "проспект",
+              "ім. ж. р.",
+              "/aβeˈniða/",
+              "Hay un banco grande en esta avenida."
+            ],
+            [
+              "el parque",
+              "парк",
+              "ім. ч. р.",
+              "/ˈpaɾke/",
+              "Corro todos los días por el parque."
+            ],
+            [
+              "el museo",
+              "музей",
+              "ім. ч. р.",
+              "/muˈseo/",
+              "Visitamos el museo el domingo por la mañana."
+            ],
+            [
+              "el banco",
+              "банк (також: лавка)",
+              "ім. ч. р.",
+              "/ˈbaŋko/",
+              "El banco abre de ocho y media a dos."
+            ],
+            [
+              "la farmacia",
+              "аптека",
+              "ім. ж. р.",
+              "/faɾˈmaθja/",
+              "Necesito ir a la farmacia ahora."
+            ],
+            [
+              "el hospital",
+              "лікарня",
+              "ім. ч. р.",
+              "/ospiˈtal/",
+              "Mi prima trabaja en el hospital."
+            ],
+            [
+              "la comisaría",
+              "поліцейський відділок",
+              "ім. ж. р.",
+              "/komisaˈɾia/",
+              "La comisaría está detrás de la plaza."
+            ],
+            [
+              "la oficina de correos",
+              "поштове відділення",
+              "вираз ж. р.",
+              "/ofiˈθina ðe koˈreos/",
+              "Envío una postal desde la oficina de correos."
+            ],
+            [
+              "la biblioteca",
+              "бібліотека",
+              "ім. ж. р.",
+              "/biβljoˈteka/",
+              "Estudio español en la biblioteca."
+            ],
+            [
+              "el gimnasio",
+              "спортзал, тренажерний зал",
+              "ім. ч. р.",
+              "/ximˈnasjo/",
+              "Voy al gimnasio tres veces por semana."
+            ],
+            [
+              "el cine",
+              "кінотеатр",
+              "ім. ч. р.",
+              "/ˈθine/",
+              "El cine está enfrente del parque."
+            ],
+            [
+              "la estación (de tren / autobuses)",
+              "вокзал, станція",
+              "ім. ж. р.",
+              "/estaˈθjon/",
+              "Espero a mi hermano en la estación."
+            ],
+            [
+              "el aeropuerto",
+              "аеропорт",
+              "ім. ч. р.",
+              "/aeɾoˈpweɾto/",
+              "El aeropuerto está lejos del centro."
+            ],
+            [
+              "la parada (de autobús / metro)",
+              "зупинка",
+              "ім. ж. р.",
+              "/paˈɾaða/",
+              "La parada está cerca del segundo semáforo."
+            ],
+            [
+              "el aparcamiento (el parking)",
+              "паркінг, автостоянка",
+              "ім. ч. р.",
+              "/apaɾkaˈmjento/",
+              "Hay un aparcamiento debajo de la plaza."
+            ],
+            [
+              "el puente",
+              "міст",
+              "ім. ч. р.",
+              "/ˈpwente/",
+              "El primer puente del parque es muy antiguo."
+            ],
+            [
+              "el semáforo",
+              "світлофор",
+              "ім. ч. р.",
+              "/seˈmafoɾo/",
+              "La biblioteca está al lado del tercer semáforo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Подвійне значення слова «el banco»",
+        "body": "В іспанській мові <code>el banco</code> означає і «банк» (фінансову установу), і «лавку» в парку чи на площі. Контекст завжди підкаже точне значення: <code>El banco abre de ocho y media a dos</code> (банк) vs <code>Descanso en un banco del parque</code> (лавка)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Плани на день у центрі Валенсії",
+      "notes": [
+        "Олена й Пабло розмовляють у кав’ярні біля вокзалу Estación del Norte у Валенсії. Зверніть увагу на живий контраст особового <code>a</code> перед конкретними людьми (<code>espero a mi amigo Marcos</code>, <code>¿Conoces a Marcos?</code>, <code>conozco a su hermana Lucía</code>, <code>visitamos a la abuela de Marcos</code>) та його відсутність перед місцями й після <code>tener</code> (<code>¿conoces el centro?</code>, <code>visitamos el museo</code>, <code>Ellos tienen dos perros</code>).",
+        "Простежте також за парами меж (<code>de nueve a cinco</code> без артиклів проти <code>desde las cuatro hasta las ocho</code> і <code>desde el primer puente hasta el cuarto</code> з артиклями) та за апокопою <code>el primer puente</code>, <code>el tercer piso</code> проти <code>la segunda calle</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "Olena, ¿conoces ya bien el centro de Valencia?",
+          "translation": "Олено, ти вже добре знаєш центр Валенсії?",
+          "note": "<code>el centro</code> — місце, тому без особового <code>a</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Bastante bien, sí. Me encanta esta ciudad porque tiene calles bonitas sin coches y un parque enorme con muchos puentes.",
+          "translation": "Досить добре, так. Я обожнюю це місто, тому що тут є гарні вулиці без машин і величезний парк із багатьма мостами.",
+          "note": "<code>sin coches</code> без артикля + <code>con muchos puentes</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Qué haces hoy por la tarde? ¿Vas al gimnasio?",
+          "translation": "Що ти робиш сьогодні пополудні? Йдеш у спортзал?",
+          "note": "Напрямок <code>ir + al gimnasio</code> (<code>a + el = al</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, hoy no. Primero voy a la oficina de correos porque necesito enviar una tarjeta postal para mi madre. La oficina abre hasta las dos y media, pero también hay otra cerca de la estación que abre desde las cuatro hasta las ocho.",
+          "translation": "Ні, сьогодні ні. Спочатку я йду на пошту, бо мені потрібно відправити листівку для моєї мами. Відділення працює до пів на третю, але є ще одне біля вокзалу, яке працює з четвертої до восьмої.",
+          "note": "<code>para mi madre</code> (отримувач) + <code>desde las cuatro hasta las ocho</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué bien! ¿Y después?",
+          "translation": "Як добре! А потім?",
+          "note": "Природна реакція в розмові."
+        },
+        {
+          "speaker": "Olena",
+          "target": "A las cinco espero a mi amigo Marcos delante del cine, en la segunda calle. ¿Conoces a Marcos?",
+          "translation": "О п’ятій я чекаю свого друга Маркоса перед кінотеатром, на другій вулиці. Ти знаєш Маркоса?",
+          "note": "Особове <code>a</code>: <code>espero a mi amigo</code>, <code>¿Conoces a Marcos?</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Sí, claro! Conozco a Marcos y también conozco a su hermana Lucía. Ellos tienen dos perros muy simpáticos.",
+          "translation": "Так, звісно! Я знаю Маркоса і також знаю його сестру Лусію. У них є два дуже милі собаки.",
+          "note": "<code>conozco a…</code> (людина) проти <code>tienen dos perros</code> (tener без <code>a</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Exacto! Primero visitamos el museo del barrio y luego visitamos a la abuela de Marcos. Ella vive en el tercer piso, enfrente de una farmacia y al lado de un banco.",
+          "translation": "Точно! Спочатку ми відвідуємо музей району, а потім відвідуємо бабусю Маркоса. Вона живе на третьому поверсі, навпроти аптеки й поруч із банком.",
+          "note": "Контраст <code>visitamos el museo</code> vs <code>visitamos a la abuela</code> + апокопа <code>tercer piso</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Suena genial. Yo trabajo hoy de nueve a cinco, pero mañana por la mañana podemos pasear por el parque desde el primer puente hasta el cuarto.",
+          "translation": "Звучить чудово. Сьогодні я працюю з дев’ятої до п’ятої, але завтра вранці ми можемо прогулятися парком від першого мосту до четвертого.",
+          "note": "<code>de nueve a cinco</code> vs <code>desde el primer puente hasta el cuarto</code> + <code>pasear por</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale, perfecto!",
+          "translation": "Гаразд, чудово!",
+          "note": "Іспанське підтвердження <code>¡Vale!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Парк Jardín del Turia у Валенсії",
+        "body": "Парк Турія у Валенсії прокладений у колишньому руслі річки й тягнеться майже на 9 кілометрів через усе місто — саме тому в ньому стільки історичних і сучасних мостів (puentes)!"
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Міський гід: прогулянка районом El Carmen у Валенсії",
+      "notes": [
+        "Прочитайте короткий міський путівник районом El Carmen — історичним серцем Валенсії, де майже немає широких проспектів, зате повно затишних площ, аптек, музеїв і кав’ярень. У цьому тексті поєднано всі три граматичні теми уроку: 9 прийменників, особове <code>a</code> та порядкові числівники з апокопою й без неї.",
+        "Зверніть увагу на приклади в тексті: <code>sin grandes avenidas</code> (без артикля після <code>sin</code>), <code>desde las nueve hasta las nueve de la noche</code> (пара меж з артиклем), <code>al lado del tercer semáforo</code> (злиття <code>del</code> + апокопа <code>tercer</code>), <code>en la primera calle / en la quinta calle</code> (жіночий рід без апокопи), <code>viven en el segundo o en el tercero</code> (самостійне вживання без слова <code>piso</code>) та <code>visitan a su familia</code> (особове <code>a</code> перед людьми)."
+      ],
+      "examples": [
+        [
+          "El Carmen es uno de los barrios más famosos de Valencia. Está en el centro histórico, cerca del gran parque del Turia. Es un barrio pequeño, sin grandes avenidas, pero con muchas plazas tranquilas.",
+          "Ель-Кармен — один із найвідоміших районів Валенсії. Він розташований в історичному центрі, поруч із великим парком Турія. Це невеликий район, без великих проспектів, але з багатьма тихими площами.",
+          "",
+          "/el ˈkaɾmen es ˈuno ðe los ˈbarjos mas faˈmosos de βaˈlenθja esˈta en el ˈθentɾo isˈtoɾiko ˈθeɾka ðel ɡɾam ˈpaɾke ðel ˈtuɾja/"
+        ],
+        [
+          "En la primera calle hay una farmacia abierta desde las nueve hasta las nueve de la noche y un banco. Detrás del museo hay una biblioteca municipal y al lado del tercer semáforo está la parada de autobús para ir a la estación o al aeropuerto.",
+          "На першій вулиці є аптека, відкрита з дев’ятої ранку до дев’ятої вечора, і банк. За музеєм розташована міська бібліотека, а поруч із третім світлофором знаходиться автобусна зупинка, щоб поїхати на вокзал або в аеропорт.",
+          "",
+          "/en la pɾiˈmeɾa ˈkaʎe aj ˈuna faɾˈmaθja aˈβjeɾta ˈdezðe las ˈnweβe ˈasta las ˈnweβe ðe la ˈnotʃe i um ˈbaŋko/"
+        ],
+        [
+          "También hay una comisaría cerca de la plaza principal y un aparcamiento público en la quinta calle. Muchos vecinos viven en el segundo o en el tercero, y por la tarde pasean por el barrio con sus amigos o visitan a su familia.",
+          "Також є поліцейський відділок біля головної площі та громадський паркінг на п’ятій вулиці. Багато мешканців живуть на другому чи третьому поверсі, а пополудні гуляють районом із друзями або відвідують свою родину.",
+          "",
+          "/tamˈbjen aj ˈuna komisaˈɾia ˈθeɾka ðe la ˈplaθa pɾinθiˈpal i un apaɾkaˈmjento ˈpuβliko en la ˈkinta ˈkaʎe/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Графік роботи закладів в Іспанії",
+        "body": "Невеликі поштові відділення, банки й магазини в Іспанії часто працюють у ранковий блок (наприклад, <code>de lunes a viernes, de ocho y media a dos y media</code>), тоді як аптеки в центрі нерідко відкриті без перерви <code>desde las nueve hasta las nueve</code> або навіть цілодобово (<code>farmacia 24 horas</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la ciudad",
+      "el barrio",
+      "la oficina de correos",
+      "la comisaría",
+      "la farmacia",
+      "la biblioteca",
+      "la estación",
+      "el puente",
+      "el semáforo",
+      "de … a …",
+      "desde … hasta …",
+      "primer / tercer"
+    ],
+    "gaps": [
+      {
+        "prompt": "Los martes voy ___ gimnasio después del trabajo. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Дієслово руху ir + іменник чоловічого роду el gimnasio.",
+        "explanation": "Після <code>ir</code> для напрямку завжди ставиться <code>a</code>, яке зливається з <code>el</code> у <code>al</code>: <code>Voy al gimnasio</code>."
+      },
+      {
+        "prompt": "La biblioteca está abierta ___ las nueve hasta las ocho de la tarde.",
+        "solution": "desde",
+        "accepted": [
+          "desde"
+        ],
+        "hint": "У реченні вже є <code>hasta</code> й артикль <code>las</code> — яка пара до <code>hasta</code>?",
+        "explanation": "Перед годинами з артиклями (<code>las nueve</code>, <code>las ocho</code>) вживаємо цілісну пару <code>desde … hasta …</code>."
+      },
+      {
+        "prompt": "Todos los domingos visito ___ mi abuela en su pueblo.",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "<code>mi abuela</code> — конкретна людина після дієслова visitar.",
+        "explanation": "Перехідне дієслово <code>visitar</code> + конкретна людина вимагає обов’язкового особового <code>a</code>: <code>visito a mi abuela</code>."
+      },
+      {
+        "prompt": "En la estación espero ___ profesor de español. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Конкретна людина <code>el profesor</code> після esperar: особове <code>a</code> + <code>el</code>.",
+        "explanation": "<code>esperar</code> + конкретна людина <code>el profesor</code> → особове <code>a</code> зливається з <code>el</code> у <code>al</code>."
+      },
+      {
+        "prompt": "La farmacia está después del ___ semáforo. (1.º)",
+        "solution": "primer",
+        "accepted": [
+          "primer"
+        ],
+        "hint": "<code>semáforo</code> — чоловічий рід однини одразу після порядкового числівника.",
+        "explanation": "Перед іменником чоловічого роду в однині <code>primero</code> обов’язково скорочується до <code>primer</code>."
+      },
+      {
+        "prompt": "La biblioteca está en la ___ calle a la derecha. (3.ª)",
+        "solution": "tercera",
+        "accepted": [
+          "tercera"
+        ],
+        "hint": "<code>la calle</code> — жіночий рід! Чи діє там апокопа?",
+        "explanation": "У жіночому роді апокопи немає: завжди <code>tercera</code> (<code>la tercera calle</code>), ніколи <code>tercer calle</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Поштове відділення працює з понеділка по п’ятницю.",
+        "solution": "La oficina de correos abre de lunes a viernes.",
+        "accepted": [
+          "La oficina de correos abre de lunes a viernes.",
+          "La oficina de correos está abierta de lunes a viernes."
+        ],
+        "hint": "Дні тижня без артиклів потребують пари <code>de … a …</code>.",
+        "explanation": "З днями тижня без артикля використовуємо пару <code>de … a …</code>: <code>abre de lunes a viernes</code>."
+      },
+      {
+        "prompt": "Я гуляю парком без телефона.",
+        "solution": "Paseo por el parque sin móvil.",
+        "accepted": [
+          "Paseo por el parque sin móvil.",
+          "Yo paseo por el parque sin móvil."
+        ],
+        "hint": "«гуляти по парку» = pasear por; після sin не ставимо артикль un.",
+        "explanation": "Прогулянка простором передається через <code>por</code> (<code>paseo por el parque</code>), а після <code>sin</code> опускаємо артикль (<code>sin móvil</code>)."
+      },
+      {
+        "prompt": "Я знаю Карлоса, але не знаю його району.",
+        "solution": "Conozco a Carlos, pero no conozco su barrio.",
+        "accepted": [
+          "Conozco a Carlos, pero no conozco su barrio.",
+          "Yo conozco a Carlos, pero no conozco su barrio."
+        ],
+        "hint": "Контраст: людина (Carlos) потребує особового <code>a</code>, а місце (su barrio) — ні!",
+        "explanation": "Перед конкретною людиною ставимо особове <code>a</code> (<code>Conozco a Carlos</code>), а перед місцем — ні (<code>no conozco su barrio</code>)."
+      },
+      {
+        "prompt": "У мене є два брати у Валенсії.",
+        "solution": "Tengo dos hermanos en Valencia.",
+        "accepted": [
+          "Tengo dos hermanos en Valencia.",
+          "Yo tengo dos hermanos en Valencia."
+        ],
+        "hint": "Пам’ятайте виняток дієслова tener щодо особового <code>a</code>!",
+        "explanation": "Після дієслова <code>tener</code> особове <code>a</code> ніколи не ставиться: <code>Tengo dos hermanos en Valencia.</code>"
+      },
+      {
+        "prompt": "Паркінг біля третього мосту.",
+        "solution": "El aparcamiento está cerca del tercer puente.",
+        "accepted": [
+          "El aparcamiento está cerca del tercer puente.",
+          "El parking está cerca del tercer puente."
+        ],
+        "hint": "<code>cerca de + el = del</code>, а <code>el puente</code> — чоловічого роду (апокопа!).",
+        "explanation": "Злиття <code>del</code> і обов’язкова апокопа <code>tercer</code> перед іменником чоловічого роду в однині <code>puente</code>."
+      },
+      {
+        "prompt": "Я живу на третьому поверсі. (коротко, без слова piso)",
+        "solution": "Vivo en el tercero.",
+        "accepted": [
+          "Vivo en el tercero.",
+          "Yo vivo en el tercero."
+        ],
+        "hint": "Коли порядковий стоїть самостійно без іменника, апокопи немає!",
+        "explanation": "Без іменника після числівника зберігається повна форма <code>tercero</code>: <code>Vivo en el tercero.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Прийменники, особове «a» та порядкові 1.º–5.º",
+      "items": [
+        {
+          "term": "ir a (al) · estar en · pasear por",
+          "meaning": "рух кудись · статичне місце де · прогулянка по / через"
+        },
+        {
+          "term": "de … a …",
+          "meaning": "інтервал зазвичай без артиклів (de lunes a viernes, de nueve a cinco)"
+        },
+        {
+          "term": "desde … hasta …",
+          "meaning": "точні межі зазвичай з артиклями (desde las nueve hasta las ocho, desde el parque hasta la estación)"
+        },
+        {
+          "term": "con (conmigo / contigo) · sin (+ Ø)",
+          "meaning": "з ким/чим · без чого (без артикля un/una: sin coches, sin paraguas)"
+        },
+        {
+          "term": "visitar a / conocer a / ver a / esperar a + людина",
+          "meaning": "особове «a» перед конкретною людиною (перед el → al: espero al profesor)"
+        },
+        {
+          "term": "tener / hay + Ø (без особового «a»)",
+          "meaning": "виняток: Tengo dos hermanos. / Hay mucha gente."
+        },
+        {
+          "term": "primer / primero / primera",
+          "meaning": "1-й / 1-ша (апокопа primer лише перед чол. р. одн.: el primer puente)"
+        },
+        {
+          "term": "segundo/a · tercer / tercero / tercera",
+          "meaning": "2-й/2-га · 3-й/3-тя (апокопа tercer лише перед чол. р. одн.: el tercer semáforo)"
+        },
+        {
+          "term": "cuarto/a · quinto/a",
+          "meaning": "4-й/4-та · 5-й/5-та (ніколи не скорочуються)"
+        }
+      ]
+    },
+    {
+      "title": "Місто, заклади та інфраструктура",
+      "items": [
+        {
+          "term": "la ciudad · el pueblo · el barrio · el centro",
+          "meaning": "місто · містечко/село · район · центр міста"
+        },
+        {
+          "term": "la plaza · la calle · la avenida",
+          "meaning": "площа · вулиця · проспект"
+        },
+        {
+          "term": "el parque · el museo · el cine",
+          "meaning": "парк · музей · кінотеатр"
+        },
+        {
+          "term": "el banco · la farmacia · el hospital",
+          "meaning": "банк (також лавка) · аптека · лікарня"
+        },
+        {
+          "term": "la comisaría · la oficina de correos",
+          "meaning": "поліцейський відділок · поштове відділення"
+        },
+        {
+          "term": "la biblioteca · el gimnasio",
+          "meaning": "бібліотека · спортзал"
+        },
+        {
+          "term": "la estación · el aeropuerto · la parada",
+          "meaning": "вокзал/станція · аеропорт · зупинка"
+        },
+        {
+          "term": "el aparcamiento (el parking)",
+          "meaning": "паркінг, автостоянка"
+        },
+        {
+          "term": "el puente · el semáforo",
+          "meaning": "міст · світлофор (обидва чоловічого роду!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск: «El banco abre ___ lunes ___ viernes.»",
+      "options": [
+        "desde / a",
+        "de / hasta",
+        "de / a",
+        "en / hasta"
+      ],
+      "answer": 2,
+      "why": "З днями тижня без артиклів використовуємо цілісну пару «de … a …» («de lunes a viernes»), не змішуючи її з «desde … hasta …»."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: «La farmacia abre ___ las nueve ___ las ocho de la tarde.»",
+      "options": [
+        "de / hasta",
+        "desde / hasta",
+        "desde / a",
+        "a / hasta"
+      ],
+      "answer": 1,
+      "why": "Перед годинами з артиклями («las nueve», «las ocho») вживається пара «desde … hasta …»."
+    },
+    {
+      "prompt": "Оберіть правильне речення з урахуванням правила особового «a»:",
+      "options": [
+        "Tengo a dos hermanos y visito mi abuela.",
+        "Tengo dos hermanos y visito a mi abuela.",
+        "Tengo dos hermanos y visito a el museo.",
+        "Tengo a dos hermanos y conozco a Valencia."
+      ],
+      "answer": 1,
+      "why": "Після «tener» особове «a» НЕ ставиться («Tengo dos hermanos»), а перед конкретною людиною після «visitar» воно обов’язкове («visito a mi abuela»)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Es un barrio muy tranquilo, ___ coches y ___ muchos árboles.»",
+      "options": [
+        "sin / con",
+        "con / sin",
+        "sin unos / con",
+        "sin los / por"
+      ],
+      "answer": 0,
+      "why": "«Тихий район» — без машин («sin coches», без неозначеного артикля!) і з багатьма деревами («con muchos árboles»)."
+    },
+    {
+      "prompt": "Заповніть пропуски: «El aparcamiento está cerca del ___ (3.º) puente y la parada está en la ___ (1.ª) calle.»",
+      "options": [
+        "tercero / primer",
+        "tercer / primer",
+        "tercero / primera",
+        "tercer / primera"
+      ],
+      "answer": 3,
+      "why": "Перед «puente» (чол. р. одн.) потрібна апокопа «tercer», а перед «calle» (жін. р.) апокопи немає — «primera»."
+    },
+    {
+      "prompt": "Куди ви звернетеся в ситуації: «Necesito enviar una carta y una tarjeta postal a Ucrania»?",
+      "options": [
+        "a la comisaría",
+        "a la biblioteca",
+        "a la oficina de correos",
+        "al aparcamiento"
+      ],
+      "answer": 2,
+      "why": "Листи й листівки («carta, tarjeta postal») відправляють на пошті — «la oficina de correos»."
+    },
+    {
+      "prompt": "Оберіть граматично БЕЗДОГАННЕ речення:",
+      "options": [
+        "Los domingos paseo a el parque sin un móvil.",
+        "Los domingos paseo en el parque sin un móvil.",
+        "Los domingos paseo por el parque sin móvil.",
+        "Los domingos voy por el parque sin el móvil."
+      ],
+      "answer": 2,
+      "why": "Гуляти парком = «pasear por el parque», а після «sin» неозначений артикль опускається («sin móvil»)."
+    }
+  ],
+  "mission": {
+    "title": "Мій район і мій улюблений день у місті",
+    "prompt": "<p>Напишіть зв’язний опис свого району або улюбленого міста (7–9 речень), а потім прочитайте його вголос. Обов’язково включіть:</p><ol><li>назву міста/району, поверх (en el primer/segundo/tercer/cuarto/quinto piso або самостійно en el tercero) і щонайменше 5 міських об’єктів із цього уроку через hay та estar</li><li>щонайменше 1 інтервал із <code>de … a …</code> або <code>desde … hasta …</code></li><li>щонайменше 1 речення з <code>sin</code> (без артикля!) та 1 з <code>por</code> (прогулянка містом)</li><li>2 речення на контраст особового <code>a</code> (одне з конкретною людиною та одне з tener або з місцем без <code>a</code>)</li><li>щонайменше 1 апокопу primer або tercer перед іменником чоловічого роду в однині.</li></ol><p>Працюйте суворо в Presente (без імператива й без <code>ir a + infinitivo</code>).</p>",
+    "criteria": [
+      "Вжито щонайменше 5 міських об’єктів із правильним родом та артиклями й правильно використано «de … a …» або «desde … hasta …» без змішування пар.",
+      "Є речення з «sin» без неозначеного артикля (наприклад, sin coches) і речення з просторовим «por» (pasear por…).",
+      "Поставлено особове «a» / «al» перед конкретною людиною та опущено його після «tener» / «hay» і перед місцями.",
+      "Застосовано апокопу primer або tercer перед іменником чоловічого роду в однині (зі збереженням primera / tercera у жіночому роді), і всі речення написані суворо в Presente."
+    ]
+  }
+}

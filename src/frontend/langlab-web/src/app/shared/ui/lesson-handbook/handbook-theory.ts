@@ -6,10 +6,11 @@ import { UiInteractiveText } from '../word-popover/ui-interactive-text';
 import type { HandbookTable } from './handbook.models';
 import { HandbookAlphabet } from './handbook-alphabet';
 import { HandbookExamples } from './handbook-examples';
+import { UiRichText } from '../rich-text/ui-rich-text';
 
 @Component({
   selector: 'll-handbook-theory',
-  imports: [TranslatePipe, UiIcon, UiInteractiveText, HandbookAlphabet, HandbookExamples],
+  imports: [TranslatePipe, UiIcon, UiInteractiveText, UiRichText, HandbookAlphabet, HandbookExamples],
   host: { class: 'contents' },
   templateUrl: './handbook-theory.html',
 })

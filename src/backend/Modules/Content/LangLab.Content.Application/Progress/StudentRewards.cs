@@ -42,7 +42,7 @@ public sealed class StudentRewards(
         var timezone = NormalizeTimezone(preferences.Timezone);
         var localDate = StreakCalculator.ToLocalDate(nowUtc, timezone);
         var targetLanguage = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
-        var dailyGoalMinutes = NormalizeDailyGoal(preferences.DailyMinutes);
+        var dailyGoalPoints = preferences.DailyGoalPoints;
         var clampedDuration = Math.Clamp(durationSeconds, 0, ContentLimits.MaxActiveIntervalSeconds);
 
         var priorAward = await repository.GetAwardedXpAsync(userId, xpEventKey, cancellationToken);
@@ -57,6 +57,7 @@ public sealed class StudentRewards(
 
         if (!alreadyRewarded)
         {
+            var today = await repository.GetDailyXpAsync(userId, targetLanguage, localDate, cancellationToken);
             xpAwarded = xpAmount;
             var xpTx = XpTransaction.Create(
                 userId,
@@ -96,19 +97,14 @@ public sealed class StudentRewards(
                 cancellationToken);
             stats.ApplyStreakUpdate(localDate, activeDatesLast7, nowUtc);
 
-            var priorTodaySeconds = await repository.GetStudySecondsOnLocalDateAsync(
-                userId,
-                targetLanguage,
-                localDate,
-                cancellationToken);
             dailyGoalBonusXp = await TryAwardDailyGoalAsync(
                 userId,
                 lessonId,
                 targetLanguage,
                 localDate,
                 timezone,
-                priorTodaySeconds + clampedDuration,
-                dailyGoalMinutes,
+                today with { Earned = today.Earned + xpAwarded },
+                dailyGoalPoints,
                 stats,
                 nowUtc,
                 cancellationToken);
@@ -127,15 +123,11 @@ public sealed class StudentRewards(
         Guid userId,
         LanguageCode targetLanguage,
         DateOnly todayLocalDate,
-        int dailyGoalMinutes,
+        int dailyGoalPoints,
         CancellationToken cancellationToken)
     {
         var stats = await repository.FindUserLanguageStatsAsync(userId, targetLanguage, cancellationToken);
-        var todaySeconds = await repository.GetStudySecondsOnLocalDateAsync(
-            userId,
-            targetLanguage,
-            todayLocalDate,
-            cancellationToken);
+        var today = await repository.GetDailyXpAsync(userId, targetLanguage, todayLocalDate, cancellationToken);
 
         var weekStart = todayLocalDate.AddDays(-(ContentLimits.DefaultDashboardPeriodDays - 1));
         var weeklyActiveDates = await repository.GetDistinctActivityLocalDatesInRangeAsync(
@@ -144,10 +136,6 @@ public sealed class StudentRewards(
             weekStart,
             todayLocalDate,
             cancellationToken);
-
-        var dailyGoalEventKey = $"daily-goal:{targetLanguage.Value}:{todayLocalDate:yyyy-MM-dd}";
-        var dailyGoalMetToday = todaySeconds >= dailyGoalMinutes * SecondsPerMinute ||
-            await repository.HasXpTransactionAsync(userId, dailyGoalEventKey, cancellationToken);
 
         var effectiveStreak = stats is null
             ? 0
@@ -172,9 +160,9 @@ public sealed class StudentRewards(
             ContentLimits.MaxStreakFreezes,
             weeklyActiveDates.Count,
             ContentLimits.WeeklyDaysForFreezeReward,
-            todaySeconds / SecondsPerMinute,
-            dailyGoalMinutes,
-            dailyGoalMetToday,
+            today.Total,
+            dailyGoalPoints,
+            today.GoalMet(dailyGoalPoints),
             completedLessonsCount,
             (stats?.TotalStudySeconds ?? 0) / SecondsPerMinute);
     }
@@ -220,23 +208,18 @@ public sealed class StudentRewards(
         LanguageCode targetLanguage,
         DateOnly localDate,
         string timezone,
-        int totalTodaySeconds,
-        int dailyGoalMinutes,
+        DailyXp today,
+        int dailyGoalPoints,
         UserLanguageStats stats,
         DateTimeOffset nowUtc,
         CancellationToken cancellationToken)
     {
-        if (totalTodaySeconds < dailyGoalMinutes * SecondsPerMinute)
+        if (today.GoalBonus > 0 || today.Earned < dailyGoalPoints)
         {
             return 0;
         }
 
         var eventKey = $"daily-goal:{targetLanguage.Value}:{localDate:yyyy-MM-dd}";
-        if (await repository.HasXpTransactionAsync(userId, eventKey, cancellationToken))
-        {
-            return 0;
-        }
-
         var bonus = XpRulesV1.DailyGoalMetXp;
         var xpTx = XpTransaction.Create(
             userId,

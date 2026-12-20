@@ -1,0 +1,904 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Accurately distinguish <code>¿Qué + noun?</code> (<code>¿Qué talla usas?</code>, <code>¿Qué color prefieres?</code>) from <code>¿Cuál / Cuáles + verb or de?</code> (<code>¿Cuál prefieres?</code>, <code>¿Cuáles son más baratos?</code>) in European Spanish.",
+    "Avoid repeating nouns using el / la / los / las + adjective / de (el azul, la <code>pequeña</code>, los de <code>algodón</code>, las de piel) without ever adding English-style uno.",
+    "Combine three-distance demonstratives (este / ese / aquel) with 100–1000 € prices and <code>¿Cuánto cuesta / cuestan?</code> naturally in a clothing store.",
+    "Use core retail vocabulary for sales, payment, and returns (las rebajas, el descuento, pagar con tarjeta / en efectivo, cambiar, devolver, el recibo).",
+    "Role-play a complete shopping interaction in Madrid during the seasonal sales from browsing models to paying at the checkout."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Clear es-ES Rule: ¿QUÉ? vs ¿CUÁL / CUÁLES?",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Shopping on Calle Fuencarral in Madrid during the summer sales (las rebajas): asking about sizes, colors, and models.",
+        "altText": "Clothing racks inside a shop on a Spanish shopping street"
+      },
+      "notes": [
+        "In a store filled with dozens of colors, sizes, and styles, choosing between <code>¿Qué?</code> and <code>¿Cuál / Cuáles?</code> comes up in almost every exchange. In contemporary European Spanish (es-ES), the rule is completely structural: look at WHAT PART OF SPEECH comes immediately after the question word!",
+        "1) <code>¿Qué + NOUN?</code> — <mark>ALWAYS</mark> when a noun comes directly after the question word (singular or plural): <code>¿Qué talla usas?</code>, <code>¿Qué color prefieres?</code>, <code>¿Qué zapatos cuestan 120 euros?</code>. <code>¿Qué?</code> is completely invariable and has no plural form. 2) <code>¿Cuál / Cuáles + VERB?</code> — when the noun is not stated and you are selecting one or more items from a known set (<code>¿Cuál prefieres?</code>, <code>¿Cuáles son más baratos?</code>), and before ser to request specific data (<code>¿Cuál es tu talla?</code>, <code>¿Cuál es el precio?</code>). 3) ¿Cuál / Cuáles + <code>de + group? — 'which of…'</code>: <code>¿Cuál de estos abrigos es de lana?</code>, <code>¿Cuáles de estas faldas son de algodón?</code>. 4) <code>¿Qué + ser?</code> — <mark>ONLY</mark> when asking for a definition of what something is: <code>¿Qué es un descuento?</code>.",
+        "Number &amp; tildes: <code>¿Cuál?</code> (singular) changes only for number to <code>¿Cuáles?</code> (plural), <mark>NEVER</mark> for gender (<code>¿Cuál es más barata?</code> for a shirt, <code>¿Cuál cuesta menos?</code> for a coat; <code>¿Cuáles te gustan más?</code> for boots). The written accent (<code>é</code>, <code>á</code>) is mandatory in questions! Notice the two equally natural ways to ask someone's size: <code>¿Qué talla usas?</code> (noun follows → <code>¿Qué?</code>) vs <code>¿Cuál es tu talla?</code> (verb es follows → <code>¿Cuál?</code>).",
+        "Spain norm vs English traps: English 'what' and 'which' overlap heavily ('What/Which color do you prefer?', 'What is your size?'), so never translate them literally. Also note that while some Latin American speakers say <code>¿Cuál camisa…?</code>, in Spain <code>¿Cuál + noun?</code> is considered incorrect! Always check what comes next: noun → <code>¿Qué?</code> (<code>¿Qué talla usas?</code>); verb or de → <code>¿Cuál / Cuáles?</code> (<code>¿Cuál es tu número de zapato?</code>, <code>¿Cuáles son más baratos?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pattern",
+            "Correct Form (ES)",
+            "English",
+            "Why This Form?"
+          ],
+          "rows": [
+            [
+              "+ noun (sg.)",
+              "¿Qué talla usas?",
+              "What size do you wear?",
+              "Followed directly by the noun talla → always ¿Qué?"
+            ],
+            [
+              "+ noun (sg.)",
+              "¿Qué color prefieres?",
+              "Which/What color do you prefer?",
+              "Followed directly by the noun color → always ¿Qué?"
+            ],
+            [
+              "+ noun (pl.)",
+              "¿Qué zapatos cuestan 120 euros?",
+              "Which shoes cost 120 euros?",
+              "¿Qué? is invariable before a plural noun"
+            ],
+            [
+              "+ verb (choose 1)",
+              "¿Cuál prefieres?",
+              "Which one do you prefer?",
+              "Followed directly by a verb (1 item) → ¿Cuál?"
+            ],
+            [
+              "+ verb (choose 2+)",
+              "¿Cuáles son más baratos?",
+              "Which ones are cheaper?",
+              "Followed directly by a plural verb → ¿Cuáles?"
+            ],
+            [
+              "+ ser (specific fact)",
+              "¿Cuál es tu número de zapato?",
+              "What is your shoe size?",
+              "Asking for specific data before ser → ¿Cuál?"
+            ],
+            [
+              "+ de (from a group)",
+              "¿Cuál de estos abrigos es de lana?",
+              "Which of these coats is wool?",
+              "Before de, always use ¿Cuál / Cuáles?"
+            ],
+            [
+              "+ ser (definition)",
+              "¿Qué es un descuento?",
+              "What is a discount?",
+              "Asking for a definition → ¿Qué es…?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué talla usas en camisas? — Uso la M.",
+          "What size do you wear in shirts? — I wear M.",
+          "",
+          ""
+        ],
+        [
+          "Aquí tienes dos chaquetas: una verde y una negra. ¿Cuál prefieres?",
+          "Here are two jackets: a green one and a black one. Which one do you prefer?",
+          "",
+          ""
+        ],
+        [
+          "Estos zapatos y aquellas botas están de oferta. ¿Cuáles son más baratos?",
+          "These shoes and those boots are on offer. Which ones are cheaper?",
+          "",
+          ""
+        ],
+        [
+          "¿Cuál es el precio de aquella chaqueta de cuero?",
+          "What is the price of that leather jacket over there?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Key European Spanish Check",
+        "body": "In Spain, <mark>NEVER</mark> put <code>¿Cuál?</code> directly before a noun: say <code>¿Qué talla usas?</code> (not <code>*¿Cuál talla?</code>). Conversely, before <code>es</code> for specific facts, always use <code>¿Cuál?</code>: <code>¿Cuál es tu número de zapato?</code> (not <code>*¿Qué es tu número?</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Avoiding Noun Repetition: EL / LA / LOS / LAS + Adjective / DE",
+      "notes": [
+        "In real store conversations, repeating the same clothing noun in every sentence sounds stiff (<code>¿Prefieres el jersey azul o el jersey verde? — Prefiero el jersey azul</code>). Spanish smoothly drops the repeated noun by keeping the definite article (el / la / los / las) in the omitted noun's gender and number plus an adjective or <code>de + noun</code> (<code>el azul</code>, <code>la pequeña</code>, <code>los de algodón</code>, <code>las de piel</code>).",
+        "<p>Three quick steps:</p><ol><li>Identify the gender and number of the omitted noun (<code>el abrigo</code> → m. sg., <code>la camiseta</code> → f. sg., <code>los pantalones</code> → m. pl., <code>las botas</code> → f. pl.)</li><li>Keep the matching definite article el / la / los / las</li><li>Add the distinguishing feature — an agreed adjective (<code>el azul</code>, <code>la pequeña</code>, <code>los más baratos</code>, <code>las negras</code>) or <code>de + material/location </code>(<code>el de lana</code>, <code>la de algodón</code>, <code>los de cuero</code>, <code>las del escaparate</code>, where <code>de + el = del!</code>).</li></ol><p>Sizes work the same way: <code>Uso la 38</code> (= la talla 38), <code>Tenemos la M y la L</code>.</p>",
+        "Helpful Spain leather nuance: real leather for shoes, bags, and jackets is very commonly called <code>de piel</code> (<code>unos zapatos de piel</code>, <code>los de piel</code>) as well as <code>de cuero</code> (<code>una chaqueta de cuero</code>, <code>los de cuero</code>). Both drop the article after <code>de</code>. Contractions <code>al / del</code> still apply before <code>el</code>: <code>el precio del azul</code> (the price of the blue one).",
+        "English vs Spanish trap: English replaces the omitted noun with 'one / ones' ('the blue one', 'the small one', 'the cotton ones'). In Spanish, <mark>NEVER</mark> add <code>uno / una / unos / unas</code> — the definite article already fills the noun's slot! Always say <code>Prefiero el azul</code> (<mark>NEVER</mark> <code>*Prefiero el azul uno</code>!), and never leave a bare adjective without the article when referring to a specific item (<code>Me gusta la azul</code>, not <code>*Me gusta azul</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Full Phrase (with repetition)",
+            "Natural Shortened Form (ES)",
+            "English"
+          ],
+          "rows": [
+            [
+              "el abrigo azul",
+              "el azul",
+              "the blue one (coat)"
+            ],
+            [
+              "la chaqueta pequeña",
+              "la pequeña",
+              "the small one (jacket)"
+            ],
+            [
+              "los pantalones de algodón",
+              "los de algodón",
+              "the cotton ones (trousers)"
+            ],
+            [
+              "las botas de cuero / de piel",
+              "las de cuero / las de piel",
+              "the leather ones (boots)"
+            ],
+            [
+              "el vestido del escaparate",
+              "el del escaparate",
+              "the one in the shop window (dress)"
+            ],
+            [
+              "las zapatillas más baratas",
+              "las más baratas",
+              "the cheaper ones (sneakers)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué camisa prefieres, la blanca o la gris? — Prefiero la gris.",
+          "Which shirt do you prefer, the white one or the gray one? — I prefer the gray one.",
+          "",
+          ""
+        ],
+        [
+          "Estos vaqueros son muy caros. ¿Cuánto cuestan los de algodón?",
+          "These jeans are very expensive. How much do the cotton ones cost?",
+          "",
+          ""
+        ],
+        [
+          "La chaqueta mediana me queda grande; quiero probarme la pequeña.",
+          "The medium jacket is too big on me; I want to try on the small one.",
+          "",
+          ""
+        ],
+        [
+          "Esta camisa es de poliéster, pero la de algodón cuesta 115 euros.",
+          "This shirt is polyester, whereas the cotton one costs 115 euros.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Never Add 'uno / una' Here!",
+        "body": "The definite article el / la / los / las completely replaces English 'one / ones'. Always say <code>Prefiero la azul</code>, <code>Quiero los negros</code>, <code>Me gustan las de piel</code> — never <code>*la azul una</code> or <code>*el azul uno</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Demonstratives, Prices 100–1000 €, Sales & Checkout Formulas",
+      "notes": [
+        "Real store conversations weave together three-distance demonstratives (este/esta/estos/estas — in my hand; ese/esa/esos/esas — near the assistant or listener; aquel/aquella/aquellos/aquellas — far away, e.g., in the display window <code>del escaparate</code>) with euro prices 100–1000 € and <code>¿Cuánto cuesta?</code> (singular) / <code>¿Cuánto cuestan?</code> (plural).",
+        "Quick 100–1000 € check: exact 100 is always <code>cien</code> (<code>cien euros</code>), while 101–199 use <code>ciento…</code> (<code>125 € = ciento veinticinco euros</code>). Remember the three irregular hundreds: 500 = 'quinientos', 700 = 'setecientos', 900 = 'novecientos'. Because 'euros' is masculine, hundreds before euros always end in <code>-os</code> ('doscientos cincuenta euros', 'trescientos veinte euros').",
+        "Payment, sales, and returns: lock in the paired prepositions — <code>pagar con tarjeta</code> (pay by card) vs <code>pagar en efectivo</code> (pay in cash). Use impersonal <code>se</code> for general store policies: <code>¿Se puede pagar con tarjeta?</code>, <code>¿Se pueden cambiar o devolver?</code>. 'cambiar' (to exchange) is a regular <code>-ar</code> verb, whereas 'devolver' (to return an item) is an o→ue boot verb: devuelvo, devuelves, devuelve, devolvemos, <code>devolvéis</code>, devuelven!",
+        "Common checkout mistakes: avoid swapping the payment prepositions (<code>*pagar en tarjeta / *con efectivo</code> → <code>pagar con tarjeta / en efectivo</code>), remember the stem change in 'devuelvo' (not <code>*devolvo</code>!), note that <code>las rebajas</code> (seasonal sales) is always feminine plural, and always keep <code>el recibo</code> (the receipt) for exchanges or returns."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Spanish Formula (ES)",
+            "English"
+          ],
+          "rows": [
+            [
+              "Ask the price (sg. / pl.)",
+              "¿Cuánto cuesta ese abrigo? / ¿Cuánto cuestan aquellas botas?",
+              "How much does that coat cost? / How much do those boots cost?"
+            ],
+            [
+              "State prices 100–1000 €",
+              "Cuesta cien euros. / Cuestan ciento noventa euros.",
+              "It costs 100 euros. / They cost 190 euros."
+            ],
+            [
+              "State a discount",
+              "Tiene un 30 % (treinta por ciento) de descuento.",
+              "It has a 30% discount."
+            ],
+            [
+              "Ask about payment",
+              "¿Se puede pagar con tarjeta o solo en efectivo?",
+              "Can one pay by card or only in cash?"
+            ],
+            [
+              "Ask about exchanges / returns",
+              "¿Se puede cambiar o devolver con el recibo?",
+              "Can it be exchanged or returned with the receipt?"
+            ],
+            [
+              "Conjugating devolver (o→ue)",
+              "devuelvo, devuelves, devuelve, devolvemos, devolvéis, devuelven",
+              "I return, you return, he/she returns…"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aquel abrigo de lana cuesta 240 euros, pero en las rebajas cuesta 168 euros.",
+          "That wool coat costs 240 euros, but during the sales it costs 168 euros.",
+          "",
+          ""
+        ],
+        [
+          "Pago con tarjeta, por favor. ¿Me da el recibo?",
+          "I am paying by card, please. May I have the receipt?",
+          "",
+          ""
+        ],
+        [
+          "Si el jersey no queda bien, puedes cambiar o devolver la prenda con el recibo.",
+          "If the sweater doesn't fit well, you can exchange or return the item with the receipt.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuánto cuestan aquellos abrigos grises del escaparate? — Cuestan 320 euros.",
+          "How much do those gray coats in the shop window cost? — They cost 320 euros.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Paired Payment Prepositions",
+        "body": "Memorize them as a contrasting pair: <code>con tarjeta</code> (by card) vs <code>en efectivo</code> (in cash). And remember: exact 100 € is <code>cien euros</code>, while 105 € is <code>ciento cinco euros</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Vocabulary: Shops, Sales, Payment & Returns (20 Words)",
+      "notes": [
+        "Learn 20 high-frequency retail words and phrases for shopping confidently in Spanish stores and malls.",
+        "Practice the Spain interdental [θ] in <code>el centro comercial</code> <code>/ˈθen.tɾo ko.meɾˈθjal/</code>, <code>el recibo</code> <code>/reˈθi.βo/</code>, and 'cerrado' <code>/θeˈra.ðo/</code>, plus the [x] sound in <code>las rebajas</code> <code>/reˈβa.xas/</code> and 'tarjeta' <code>/taɾˈxe.ta/</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (with article)",
+            "English",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la tienda de ropa",
+              "clothing store",
+              "noun f.",
+              "/ˈtjen.da ðe ˈro.pa/",
+              "Esta tienda de ropa está en el centro."
+            ],
+            [
+              "el centro comercial",
+              "shopping center / mall",
+              "noun m.",
+              "/ˈθen.tɾo ko.meɾˈθjal/",
+              "Los sábados hay mucha gente en el centro comercial."
+            ],
+            [
+              "el / la dependiente / dependienta",
+              "shop assistant / clerk",
+              "noun m./f.",
+              "/de.penˈdjen.te/",
+              "La dependienta es muy amable."
+            ],
+            [
+              "el / la cliente / clienta",
+              "customer / shopper",
+              "noun m./f.",
+              "/ˈkljen.te/",
+              "Muchos clientes buscan ofertas hoy."
+            ],
+            [
+              "las rebajas",
+              "seasonal sales",
+              "noun f. pl.",
+              "/reˈβa.xas/",
+              "En julio empiezan las rebajas en España."
+            ],
+            [
+              "el descuento",
+              "discount",
+              "noun m.",
+              "/desˈkwen.to/",
+              "Este abrigo tiene un 25 % de descuento."
+            ],
+            [
+              "la oferta",
+              "special offer / deal",
+              "noun f.",
+              "/oˈfeɾ.ta/",
+              "Las zapatillas blancas están de oferta."
+            ],
+            [
+              "barato / barata",
+              "cheap / inexpensive",
+              "adj.",
+              "/baˈɾa.to/",
+              "¿Cuáles son más baratos, estos o esos?"
+            ],
+            [
+              "caro / cara",
+              "expensive",
+              "adj.",
+              "/ˈka.ɾo/",
+              "Aquel bolso de piel es demasiado caro."
+            ],
+            [
+              "pagar",
+              "to pay",
+              "verb",
+              "/paˈɣaɾ/",
+              "¿Dónde se paga en esta tienda?"
+            ],
+            [
+              "con tarjeta",
+              "by card (payment)",
+              "phrase",
+              "/kon taɾˈxe.ta/",
+              "Prefiero pagar con tarjeta."
+            ],
+            [
+              "en efectivo",
+              "in cash (payment)",
+              "phrase",
+              "/en e.fekˈti.βo/",
+              "Hoy pago en efectivo."
+            ],
+            [
+              "cambiar",
+              "to exchange",
+              "verb",
+              "/kamˈbjaɾ/",
+              "¿Puedo cambiar esta camisa de talla?"
+            ],
+            [
+              "devolver (o→ue)",
+              "to return (item / money)",
+              "verb",
+              "/de.βolˈβeɾ/",
+              "Si queda mal, devuelvo los zapatos."
+            ],
+            [
+              "el recibo",
+              "receipt",
+              "noun m.",
+              "/reˈθi.βo/",
+              "Guardo siempre el recibo."
+            ],
+            [
+              "el cuero / la piel",
+              "leather",
+              "noun m. / f.",
+              "/ˈkwe.ɾo/ · /pjel/",
+              "Me gustan mucho las botas de piel."
+            ],
+            [
+              "el escaparate",
+              "shop window",
+              "noun m.",
+              "/es.ka.paˈɾa.te/",
+              "Me encanta el vestido azul del escaparate."
+            ],
+            [
+              "abierto / abierta",
+              "open",
+              "adj.",
+              "/aˈβjeɾ.to/",
+              "El centro comercial está abierto hasta las diez."
+            ],
+            [
+              "cerrado / cerrada",
+              "closed",
+              "adj.",
+              "/θeˈra.ðo/",
+              "Esta tienda está cerrada los domingos."
+            ],
+            [
+              "usar",
+              "to wear (a size), to use",
+              "verb",
+              "/uˈsaɾ/",
+              "¿Qué número usas en botas?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Seasonal Sales (las rebajas) in Spain",
+        "body": "Spain's two major seasonal sales (las rebajas) traditionally begin in January (right after Three Kings' Day on January 7) and in July. While major downtown chains in Madrid stay open daily, many neighborhood shops are closed on Sundays (<code>cerrado los domingos</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: On Calle Fuencarral During the Sales (Madrid)",
+      "notes": [
+        "Kateryna and Bohdan visit a shop on Madrid's popular shopping street Calle Fuencarral during the summer sales.",
+        "Spot the textbook contrast between <code>¿Qué modelos…?</code>, <code>¿Qué talla tienes…?</code> and <code>¿Cuál prefieres?</code>, <code>¿Cuál es tu talla?</code>, <code>¿Cuáles te gustan más?</code>, plus noun-omission forms (<code>la marrón</code>, <code>la M y la L</code>, <code>las negras</code>) and all three demonstrative distances (esta / esa / aquellas)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependiente",
+          "target": "¡Hola, buenas tardes! ¿Necesitáis ayuda?",
+          "translation": "Hi, good afternoon! Do you need any help?",
+          "note": "vosotros form (<code>necesitáis</code>) addressing two shoppers"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Hola! Buscamos una chaqueta de cuero y unas botas de piel. ¿Qué modelos están de oferta en las rebajas?",
+          "translation": "Hi! We are looking for a leather jacket and leather boots. Which models are on special offer in the sales?",
+          "note": "followed immediately by the noun modelos → <code>¿Qué modelos…?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Aquí tenemos esta chaqueta negra y esa marrón. Y en aquel escaparate están las botas con un 20 % de descuento.",
+          "translation": "Right here we have this black jacket and that brown one. And over in that shop window are the boots with a 20% discount.",
+          "note": "all three demonstrative distances: esta / esa / aquel"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¿Cuánto cuesta esta chaqueta negra?",
+          "translation": "How much does this black jacket cost?",
+          "note": "singular item → cuesta"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Esta cuesta 220 euros, pero la marrón cuesta 185 euros. ¿Cuál prefieres?",
+          "translation": "This one costs 220 euros, while the brown one costs 185 euros. Which one do you prefer?",
+          "note": "la <code>marrón</code> (= la chaqueta <code>marrón</code>); choosing 1 of 2 before verb → <code>¿Cuál?</code>"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "La marrón es más barata y muy bonita. ¿Qué talla tienes en la marrón?",
+          "translation": "The brown one is cheaper and very nice. What size do you have in the brown one?",
+          "note": "followed directly by the noun talla → <code>¿Qué talla…?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Tengo la M y la L. ¿Cuál es tu talla?",
+          "translation": "I have M and L. What is your size?",
+          "note": "specific fact before es → <code>¿Cuál es tu talla?</code>"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Uso la L. ¿Y cuánto cuestan aquellas botas marrones del escaparate?",
+          "translation": "I wear L. And how much do those brown boots over in the window cost?",
+          "note": "plural botas → cuestan; aquellas for far window; <code>de + el = del</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Aquellas cuestan 140 euros, y las negras de aquí cuestan 110 euros. ¿Cuáles te gustan más, Kateryna?",
+          "translation": "Those cost 140 euros, and the black ones here cost 110 euros. Which ones do you like more, Kateryna?",
+          "note": "las negras (= las botas negras); plural choice before verb → <code>¿Cuáles?</code>"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Me gustan más las negras porque son más baratas y combinan con todo.",
+          "translation": "I like the black ones more because they are cheaper and go with everything.",
+          "note": "las negras avoids repeating botas"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Read the Dialogue Prices Aloud",
+        "body": "Practice saying every price from the dialogue in full Spanish words: 220 € = doscientos veinte euros; 185 € = ciento ochenta y cinco euros; 140 € = ciento cuarenta euros; 110 € = ciento diez euros."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Paying at the Checkout, Returns & Opening Hours",
+      "notes": [
+        "Bohdan and Kateryna go to the register to pay, check the exchange and return policy with the receipt, and ask about the store's opening hours.",
+        "Track impersonal <code>¿Se puede pagar con tarjeta?</code> and <code>¿se pueden cambiar o devolver?</code>, <code>el recibo</code>, 'abiertos / cerrada', and the opening-hours pattern <code>de diez de la mañana a nueve de la noche</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependiente",
+          "target": "Entonces, son la chaqueta marrón de la talla L y las botas negras del número 38. En total son 295 euros.",
+          "translation": "So, that's the brown jacket in size L and the black boots in size 38. The total is 295 euros.",
+          "note": "295 = doscientos noventa y cinco; contrast talla L vs <code>número</code> 38"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Perfecto. ¿Se puede pagar con tarjeta?",
+          "translation": "Perfect. Can we pay by card?",
+          "note": "impersonal se puede + con tarjeta"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Sí, claro, aceptamos tarjeta y también efectivo.",
+          "translation": "Yes, of course, we accept cards as well as cash.",
+          "note": "tarjeta vs efectivo"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Una pregunta más: si la chaqueta o las botas no quedan bien en casa, ¿se pueden cambiar o devolver?",
+          "translation": "One more question: if the jacket or boots don't fit well at home, can they be exchanged or returned?",
+          "note": "plural se pueden agreeing with two items"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Sí, con el recibo puedes cambiar o devolver cualquier prenda en treinta días. Aquí tienes el recibo.",
+          "translation": "Yes, with the receipt you can exchange or return any item within thirty days. Here is your receipt.",
+          "note": "el recibo (receipt); cambiar (exchange) vs devolver (return)"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Muchas gracias! ¿Y qué horario tiene la tienda? ¿Está abierta los domingos?",
+          "translation": "Thank you very much! And what are the store's opening hours? Is it open on Sundays?",
+          "note": "<code>¿qué horario…?</code> (noun after <code>qué</code>); estar abierta (state); los domingos (no en)"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "De lunes a sábado estamos abiertos de diez de la mañana a nueve de la noche. Los domingos la tienda está cerrada.",
+          "translation": "From Monday to Saturday we are open from ten in the morning to nine at night. On Sundays the store is closed.",
+          "note": "recycles de… a… for days and hours + estar abiertos / cerrada"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Vale, genial! Muchas gracias y hasta luego.",
+          "translation": "Okay, great! Thank you very much and see you later.",
+          "note": "natural Spain closing with <code>¡Vale, genial!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Estar abierto / cerrado",
+        "body": "Whether a shop is open or closed is a state, so Spanish always uses <code>estar</code> + an agreed adjective: <code>La tienda está abierta / cerrada</code>, <code>Estamos abiertos de lunes a sábado</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Qué + noun?",
+      "¿Cuál / ¿Cuáles + verb / de?",
+      "el azul / la pequeña",
+      "los de algodón / las de piel",
+      "las rebajas / el descuento / la oferta",
+      "la tienda de ropa / el centro comercial",
+      "el/la dependiente / el/la cliente",
+      "pagar con tarjeta / en efectivo",
+      "cambiar / devolver (devuelvo)",
+      "el recibo / el escaparate",
+      "barato/a / caro/a",
+      "abierto/a / cerrado/a"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿___ talla usas en camisetas? — Uso la M.",
+        "solution": "Qué",
+        "accepted": [
+          "Qué",
+          "qué"
+        ],
+        "hint": "Look at what part of speech immediately follows the blank (<code>talla</code> is a noun!).",
+        "explanation": "A noun (<code>talla</code>) immediately follows the question word → in European Spanish, always <code>¿Qué?</code>."
+      },
+      {
+        "prompt": "Aquí tienes dos vestidos: uno rojo y uno azul. ¿___ prefieres?",
+        "solution": "Cuál",
+        "accepted": [
+          "Cuál",
+          "cuál"
+        ],
+        "hint": "The verb 'prefieres' follows directly, and you are selecting ONE dress from two.",
+        "explanation": "Selecting one item directly before a verb requires singular <code>¿Cuál?</code>."
+      },
+      {
+        "prompt": "¿___ son los zapatos más baratos de la tienda?",
+        "solution": "Cuáles",
+        "accepted": [
+          "Cuáles",
+          "cuáles"
+        ],
+        "hint": "Both the verb <code>son</code> and the noun <code>los zapatos</code> are plural.",
+        "explanation": "Before a plural verb when choosing from a group, use <code>¿Cuáles?</code>."
+      },
+      {
+        "prompt": "La camiseta grande me queda demasiado ancha; necesito ___. (la camiseta pequeña, no repetition)",
+        "solution": "la pequeña",
+        "accepted": [
+          "la pequeña"
+        ],
+        "hint": "Drop 'camiseta', keeping the feminine singular article + adjective (never add <code>una</code>!).",
+        "explanation": "<code>la camiseta</code> (fem. sg.) → shortened cleanly to <code>la pequeña</code> without <code>una</code>."
+      },
+      {
+        "prompt": "¿Se puede pagar ___ tarjeta o solo en efectivo?",
+        "solution": "con",
+        "accepted": [
+          "con"
+        ],
+        "hint": "Which preposition forms the fixed expression 'to pay by card'?",
+        "explanation": "Spanish always pairs <code>pagar con tarjeta</code> (by card) with <code>pagar en efectivo</code> (in cash)."
+      },
+      {
+        "prompt": "Si los zapatos me quedan pequeños, ___ los zapatos mañana. (yo / devolver)",
+        "solution": "devuelvo",
+        "accepted": [
+          "devuelvo"
+        ],
+        "hint": "'devolver' is an o→ue stem-changing verb in the Present Tense!",
+        "explanation": "The yo form of 'devolver' (o→ue) is 'devuelvo' (never <code>*devolvo</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "What shoe size do you wear? — I wear 40.",
+        "solution": "¿Qué número usas en zapatos? — Uso el 40.",
+        "accepted": [
+          "¿Qué número usas en zapatos? — Uso el 40.",
+          "¿Qué número usas en zapatos? Uso el 40.",
+          "¿Qué número de zapato usas? — Uso el 40.",
+          "¿Qué número de zapato usas? Uso el 40.",
+          "¿Cuál es tu número de zapato? — Uso el 40."
+        ],
+        "hint": "Use <code>¿Qué?</code> directly before the noun <code>número</code>; omit <code>número</code> in the reply with <code>el 40</code>.",
+        "explanation": "<code>¿Qué número usas en zapatos? — Uso el 40.</code> uses <code>¿Qué + noun?</code> and shortened <code>el 40</code>."
+      },
+      {
+        "prompt": "I don't like the green jacket; I prefer the blue one.",
+        "solution": "No me gusta la chaqueta verde; prefiero la azul.",
+        "accepted": [
+          "No me gusta la chaqueta verde; prefiero la azul.",
+          "No me gusta la chaqueta verde, prefiero la azul."
+        ],
+        "hint": "Replace 'the blue one' with <code>la azul</code> (never add <code>una</code>!).",
+        "explanation": "<code>No me gusta la chaqueta verde; prefiero la azul.</code> — feminine <code>la chaqueta</code> → <code>la azul</code>."
+      },
+      {
+        "prompt": "How much do those leather shoes over there cost? — They cost 150 euros.",
+        "solution": "¿Cuánto cuestan aquellos zapatos de piel? — Cuestan ciento cincuenta euros.",
+        "accepted": [
+          "¿Cuánto cuestan aquellos zapatos de piel? — Cuestan ciento cincuenta euros.",
+          "¿Cuánto cuestan aquellos zapatos de piel? Cuestan ciento cincuenta euros.",
+          "¿Cuánto cuestan aquellos zapatos de cuero? — Cuestan ciento cincuenta euros.",
+          "¿Cuánto cuestan aquellos zapatos de cuero? Cuestan ciento cincuenta euros.",
+          "¿Cuánto cuestan aquellos zapatos de piel? — Cuestan 150 euros.",
+          "¿Cuánto cuestan aquellos zapatos de cuero? — Cuestan 150 euros."
+        ],
+        "hint": "Far away + masculine plural → 'aquellos'; plural verb 'cuestan'; 150 = <code>ciento cincuenta</code>.",
+        "explanation": "<code>¿Cuánto cuestan aquellos zapatos de piel? — Cuestan ciento cincuenta euros.</code> combines far 'aquellos', plural 'cuestan', and <code>ciento cincuenta</code>."
+      },
+      {
+        "prompt": "Can one pay by card? I don't have money in cash.",
+        "solution": "¿Se puede pagar con tarjeta? No tengo dinero en efectivo.",
+        "accepted": [
+          "¿Se puede pagar con tarjeta? No tengo dinero en efectivo.",
+          "¿Puedo pagar con tarjeta? No tengo dinero en efectivo."
+        ],
+        "hint": "Use impersonal <code>¿Se puede pagar…?</code> + the contrast <code>con tarjeta</code> vs <code>en efectivo</code>.",
+        "explanation": "<code>¿Se puede pagar con tarjeta? No tengo dinero en efectivo.</code> uses both exact payment prepositions."
+      },
+      {
+        "prompt": "What is the price of that wool coat over there? — It costs 100 euros.",
+        "solution": "¿Cuál es el precio de aquel abrigo de lana? — Cuesta cien euros.",
+        "accepted": [
+          "¿Cuál es el precio de aquel abrigo de lana? — Cuesta cien euros.",
+          "¿Cuál es el precio de aquel abrigo de lana? Cuesta cien euros.",
+          "¿Cuál es el precio de aquel abrigo de lana? — Cuesta 100 euros."
+        ],
+        "hint": "Specific fact before <code>es</code> → <code>¿Cuál es el precio…?</code>; exact 100 is <code>cien</code> (not <code>ciento</code>!).",
+        "explanation": "<code>¿Cuál es el precio de aquel abrigo de lana? — Cuesta cien euros.</code> combines <code>¿Cuál es…?</code>, far <code>aquel</code>, and exact 100 <code>cien</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Store Grammar Formulas (¿Qué? / ¿Cuál? / el + adj.)",
+      "items": [
+        {
+          "term": "¿Qué + noun? (¿Qué talla usas? / ¿Qué color prefieres?)",
+          "meaning": "always invariable ¿Qué? directly before any noun in es-ES"
+        },
+        {
+          "term": "¿Cuál / ¿Cuáles + verb or de?",
+          "meaning": "selecting from a group without repeating the noun (¿Cuál prefieres? / ¿Cuáles son más baratos?)"
+        },
+        {
+          "term": "¿Cuál es tu talla? / ¿Cuál es el precio?",
+          "meaning": "asking for specific data before ser (¿Qué es…? is for definitions only!)"
+        },
+        {
+          "term": "el azul · la pequeña · los de algodón · las de piel",
+          "meaning": "avoiding noun repetition (article + adjective / de, never add uno!)"
+        },
+        {
+          "term": "este / ese / aquel + ¿Cuánto cuesta / cuestan?",
+          "meaning": "three demonstrative distances + asking singular / plural prices"
+        },
+        {
+          "term": "cien (100) vs ciento… (101–199) · quinientos (500)",
+          "meaning": "exact hundreds with masculine euros"
+        },
+        {
+          "term": "pagar con tarjeta vs pagar en efectivo",
+          "meaning": "to pay by card vs to pay in cash"
+        },
+        {
+          "term": "cambiar / devolver (devuelvo, o→ue) + el recibo",
+          "meaning": "to exchange / to return an item with the receipt"
+        }
+      ]
+    },
+    {
+      "title": "Shopping, Sales & Checkout Vocabulary",
+      "items": [
+        {
+          "term": "la tienda de ropa · el centro comercial",
+          "meaning": "clothing store · shopping center / mall"
+        },
+        {
+          "term": "el/la dependiente/a · el/la cliente/a",
+          "meaning": "shop assistant · customer / shopper"
+        },
+        {
+          "term": "las rebajas · el descuento · la oferta",
+          "meaning": "seasonal sales · discount · special offer"
+        },
+        {
+          "term": "barato/a · caro/a",
+          "meaning": "cheap / inexpensive · expensive"
+        },
+        {
+          "term": "el cuero · la piel",
+          "meaning": "leather (material for clothes, bags, and shoes)"
+        },
+        {
+          "term": "el escaparate · el recibo",
+          "meaning": "shop window · receipt"
+        },
+        {
+          "term": "estar abierto/a · estar cerrado/a",
+          "meaning": "to be open · to be closed"
+        },
+        {
+          "term": "¿Se puede pagar con tarjeta? / ¿Se puede devolver?",
+          "meaning": "Can one pay by card? / Can it be returned?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right question word in European Spanish (es-ES): ¿___ color te gusta más, el gris o el verde?",
+      "options": [
+        "Cuál",
+        "Qué",
+        "Cuáles",
+        "Quién"
+      ],
+      "answer": 1,
+      "why": "The noun 'color' immediately follows the question word, so even when choosing between two colors, es-ES requires '¿Qué?'."
+    },
+    {
+      "prompt": "Choose the right question word: ¿___ es el precio de este abrigo de lana?",
+      "options": [
+        "Qué",
+        "Cuáles",
+        "Cuál",
+        "Cuánto"
+      ],
+      "answer": 2,
+      "why": "Requesting a specific fact ('el precio', 'tu talla', 'tu número') before 'es' requires '¿Cuál?'."
+    },
+    {
+      "prompt": "Choose the right question word: Tenemos camisetas blancas y negras. ¿___ prefieres?",
+      "options": [
+        "Qué",
+        "Cuál",
+        "Cuánta",
+        "Cuáles"
+      ],
+      "answer": 3,
+      "why": "A verb ('prefieres') follows directly and refers to plural 'camisetas', requiring plural '¿Cuáles?'."
+    },
+    {
+      "prompt": "Choose the natural form without repeating 'las botas': Me encantan estas botas, pero ___ son más bonitas. (las botas del escaparate)",
+      "options": [
+        "las del escaparate",
+        "los del escaparate",
+        "las unas del escaparate",
+        "del escaparate"
+      ],
+      "answer": 0,
+      "why": "'las botas' is feminine plural → keep 'las' + contraction 'del escaparate' (never add 'unas'!)."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence for the checkout:",
+      "options": [
+        "¿Puedo pagar en tarjeta? No tengo dinero con efectivo.",
+        "¿Puedo pagar con tarjeta? No tengo dinero en efectivo.",
+        "¿Puedo pagar por tarjeta? No tengo dinero con efectivo.",
+        "¿Puedo pagar a tarjeta? No tengo dinero en efectivo."
+      ],
+      "answer": 1,
+      "why": "The fixed Spanish payment phrases are 'pagar con tarjeta' (by card) and 'en efectivo' (in cash)."
+    },
+    {
+      "prompt": "Choose the right wording for 100 € and 540 €: Aquel vestido cuesta ___ euros y este bolso cuesta ___ euros.",
+      "options": [
+        "ciento / cinco cientos cuarenta",
+        "cien / cinco cientos cuarenta",
+        "ciento / quinientos cuarenta",
+        "cien / quinientos cuarenta"
+      ],
+      "answer": 3,
+      "why": "Exact 100 before a noun is always 'cien' (not 'ciento'), and 500 takes the irregular stem 'quinientos'."
+    },
+    {
+      "prompt": "Choose the sentence with ZERO mistakes:",
+      "options": [
+        "¿Cuál talla usas? Prefiero la azul una.",
+        "¿Qué número usas? Si queda mal, yo devolvo los zapatos.",
+        "¿Qué talla usas? Si no queda bien, devuelvo la prenda con el recibo.",
+        "¿Qué es tu número de zapato? Esta tienda es cerrada los domingos."
+      ],
+      "answer": 2,
+      "why": "All three elements are accurate: '¿Qué + noun?', stem-changing 'devolver → devuelvo', and 'el recibo' (the other options contain '*Cuál talla', '*la azul una', '*devolvo', and '*es cerrada')."
+    }
+  ],
+  "mission": {
+    "title": "Dialogue in a Madrid Clothing Store During the Rebajas",
+    "prompt": "Write a realistic 8–10 line dialogue between a customer (Cliente) and a shop assistant (Dependiente/a) on Calle Fuencarral during the summer sales, then read both roles aloud. Cover the full interaction from comparing models and sizes to paying and asking about returns.",
+    "criteria": [
+      "Included at least one '¿Qué + noun?' question (e.g., ¿Qué talla tienes?) and one '¿Cuál / Cuáles + verb?' question (e.g., ¿Cuál prefieres?).",
+      "Used at least two noun-omission phrases 'el / la / los / las + adjective / de' (e.g., el negro, los de piel) without ever adding 'uno'.",
+      "Used at least two demonstratives of different distances (este / ese / aquel) and a realistic price between 100 € and 500 € with a discount (rebajas / descuento).",
+      "Asked about payment (con tarjeta / en efectivo) and exchanges or returns (cambiar / devolver / el recibo)."
+    ]
+  }
+}

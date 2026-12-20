@@ -1,0 +1,841 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Правильно будувати модальні конструкції <code>saber / poder / querer / preferir + інфінітив</code> в усіх 6 особах (включно з vosotros/as), відмінюючи лише перше дієслово.",
+    "Чітко розрізняти <code>saber + інфінітив</code> (уміння, набута навичка) та <code>poder + інфінітив</code> (фізична можливість, час або дозвіл зараз).",
+    "Оцінювати рівень володіння навичками за шкалою прислівників якості (muy bien, bastante bien, bien, un poco, mal, no… nada bien).",
+    "Упевнено розмежовувати <code>saber</code> (навички й факти) та <code>conocer</code> (міста, місця, твори культури) і застосувати весь Модуль 08 (Уроки 23–25) у реальному сценарії мовного обміну в Малазі."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Модальні конструкції з інфінітивом (saber, poder, querer, preferir) і контраст saber vs poder",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Вечір мовного обміну в центрі Малаги: знайомство, навички, хобі та плани на вихідні.",
+        "altText": "Люди спілкуються на вечірній зустрічі просто неба в Іспанії"
+      },
+      "notes": [
+        "Коли в іспанській мові два дієслова стоять поруч і описують уміння (saber), можливість або дозвіл (poder), бажання (querer) чи перевагу (preferir), діє золоте правило двох дієслів: відмінюється <mark>ЛИШЕ</mark> перше дієслово, а друге завжди залишається в інфінітиві (<code>-ar</code> / <code>-er</code> / <code>-ir</code>) <mark>БЕЗ</mark> жодного прийменника між ними! Помилково відмінювати обидва дієслова (<em>*Puedo hablo</em>) або вставляти прийменник (<em>*Quiero a viajar</em>) — правильно: <code>Puedo hablar</code>, <code>Quiero viajar</code>.",
+        "Чітко розрізняйте <code>saber + інфінітив</code> і <code>poder + інфінітив</code>: <code>saber</code> означає постійну навичку, якої людина навчилася (<code>Sé nadar</code>, <code>¿Sabes conducir?</code>, <code>Mi hermano sabe programar</code>), тоді як <code>poder</code> означає фізичну можливість, наявність часу чи дозвіл у конкретний момент (<code>Hoy no puedo nadar porque llueve</code>, <code>¿Puedes quedar el sábado?</code>, <code>Aquí podemos practicar español</code>). <code>Querer</code> виражає бажання (<code>Quiero practicar español</code>), а <code>preferir</code> — перевагу й працює як з інфінітивом (<code>Prefiero esquiar</code>), так і з іменником (<code>¿Prefieres el cine o el teatro?</code>).",
+        "Згадайте правило «чобітка» з Уроку 15: дієслова <code>poder</code> (o → ue), <code>querer</code> (e → ie) та <code>preferir</code> (e → ie) змінюють корінь у всіх формах, ОКРІМ <code>nosotros</code> і <code>vosotros</code> (podemos / <code>podéis</code>, queremos / <code>queréis</code>, preferimos / <code>preferís</code>). Форми <code>vosotros</code> обов’язково мають тильду (<code>sabéis</code>, <code>podéis</code>, <code>queréis</code>, <code>preferís</code>), а 1-ша особа однини від <code>saber</code> — <code>sé</code> — завжди пишеться з тильдою (на відміну від зворотного <code>se</code>).",
+        "Заперечна частка <code>no</code> завжди стоїть перед першим дієсловом (<code>No sé esquiar</code>, <code>Hoy no podemos quedar</code>). Якщо друге дієслово зворотне, його частка узгоджується з особою (<code>Quiero levantarme tarde</code>, <code>No puedo quedarme</code>). Увага на два сусідні нюанси: 1) дієслово <code>aprender</code> («вчитися») перед інфінітивом ВИМАГАЄ прийменника <code>a</code> (<code>Quiero aprender a nadar / a conducir</code>), але з іменником іде без <code>a</code> (<code>Quiero aprender español</code>); 2) дієслово <code>conducir</code> («водити авто») у формі <code>yo</code> має неправильний вигляд <code>conduzco</code> (як <code>conocer → conozco</code>). Обов’язки (tener que / hay que / deber) ми вивчимо пізніше, у Модулі 12 (Урок 36)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "SABER (непр. yo — уміти)",
+            "PODER (o→ue — могти)",
+            "QUERER (e→ie — хотіти)",
+            "PREFERIR (e→ie — надавати перевагу)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "sé (тильда!)",
+              "puedo",
+              "quiero",
+              "prefiero"
+            ],
+            [
+              "tú",
+              "sabes",
+              "puedes",
+              "quieres",
+              "prefieres"
+            ],
+            [
+              "él / ella / usted",
+              "sabe",
+              "puede",
+              "quiere",
+              "prefiere"
+            ],
+            [
+              "nosotros / nosotras",
+              "sabemos",
+              "podemos",
+              "queremos",
+              "preferimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "sabéis (тильда!)",
+              "podéis (тильда!)",
+              "queréis (тильда!)",
+              "preferís (тильда!)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "saben",
+              "pueden",
+              "quieren",
+              "prefieren"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Sé conducir, pero hoy no puedo conducir porque no tengo coche.",
+          "Я вмію водити машину, але сьогодні не можу водити, бо не маю автомобіля.",
+          "",
+          "/ˈse konduˈθiɾ ˈpeɾo oj no ˈpweðo konduˈθiɾ ˈpoɾke no ˈteŋɡo ˈkotʃe/"
+        ],
+        [
+          "¿Sabéis tocar la guitarra o el piano?",
+          "Ви (друзі) вмієте грати на гітарі чи на піаніно?",
+          "",
+          "/saˈβejs toˈkaɾ la ɣiˈtara o el ˈpjano/"
+        ],
+        [
+          "Queremos practicar español y preferimos hablar con gente local.",
+          "Ми хочемо практикувати іспанську й надаємо перевагу спілкуванню з місцевими людьми.",
+          "",
+          "/keˈɾemos pɾaktiˈkaɾ espaˈɲol i pɾefeˈɾimos aˈβlaɾ koŋ ˈxente loˈkal/"
+        ],
+        [
+          "Quiero aprender a tocar la guitarra y practicar todos los días.",
+          "Я хочу навчитися грати на гітарі й практикуватися щодня.",
+          "",
+          "/ˈkjeɾo apɾenˈdeɾ a toˈkaɾ la ɣiˈtara i pɾaktiˈkaɾ ˈtoðos los ˈðias/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Тест за 1 секунду: SABER vs PODER і пастка «aprender a»",
+        "body": "Навичка в голові / тілі → <code>saber + інфінітив</code> (<code>Sé nadar</code>). Час, обставини чи дозвіл зараз → <code>poder + інфінітив</code> (<code>Hoy no puedo nadar</code>). Після <code>saber, poder, querer, preferir</code> прийменника немає, а після <code>aprender</code> перед інфінітивом обов’язково ставимо <code>a</code>: <code>aprender a conducir</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Прислівники оцінки якості та контраст SABER проти CONOCER",
+      "notes": [
+        "Щоб реалістично оцінити свій рівень у будь-якій навичці (мовах, спорті, кулінарії, музиці), іспанська використовує незмінну шкалу прислівників якості: <code>muy bien</code> (дуже добре) → <code>bastante bien</code> (досить добре) → <code>bien</code> (добре) → <code>un poco</code> (трохи) → <code>mal</code> (погано) → <code>no… nada bien</code> (зовсім недобре / зовсім погано). Вони ставляться після дієслова або в кінці фрази: <code>Cocino muy bien</code>, <code>Sé dibujar bastante bien</code>, <code>Toco un poco la guitarra</code>.",
+        "<p>Зверніть увагу на три важливі правила цієї шкали:</p><ol><li>перед прислівником <code>bien</code> завжди ставимо <code>muy</code>, <mark>НІКОЛИ</mark> <code>mucho</code> (<code>Bailas muy bien</code>, не *mucho bien)</li><li>з <code>nada bien</code> обов’язкове подвійне заперечення з <code>no</code> перед дієсловом (<code>No canto nada bien</code>, не *Canto nada bien)</li><li>перед назвою мови після <code>un poco</code> ставимо прийменник <code>de</code> (<code>Hablo un poco de español</code>), і не плутайте прислівники <code>bien / mal</code> (із дієсловами: <code>Cocina bien</code>) із прикметниками <code>bueno / malo</code> (з іменниками: <code>Es un buen cocinero</code>).</li></ol>",
+        "У цьому уроці ми також закріплюємо контраст <code>saber</code> проти <code>conocer</code> (Урок 15) у темі хобі й місць. Обидва дієслова мають неправильну лише форму <code>yo</code> (<code>sé</code> з тильдою; <code>conozco</code>), але розподіл значень абсолютно чіткий: <code>saber</code> уживається з інфінітивами (навички: <code>Sé esquiar</code>), фактами, інформацією та питальними словами (<code>Sé el horario</code>, <code>No sé dónde está el museo</code>), а також із мовами (<code>Sé inglés</code> / <code>Sé hablar inglés</code>).",
+        "Натомість <code>conocer</code> <mark>НІКОЛИ</mark> не поєднується з інфінітивом і позначає особисте знайомство з містами, місцями, закладами та творами культури: <code>Conozco muy bien Málaga</code>, <code>¿Conocéis las playas cerca de Málaga?</code>, <code>¿Conoces esta canción española?</code>. Якщо вагаєтеся, запитайте себе: «Це вміння/інформація (saber) чи знайомство з місцем/річчю (conocer)?»"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Рівень",
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "5/5",
+              "muy bien",
+              "дуже добре",
+              "Sé nadar muy bien."
+            ],
+            [
+              "4/5",
+              "bastante bien",
+              "досить добре",
+              "Programo bastante bien."
+            ],
+            [
+              "3/5",
+              "bien",
+              "добре",
+              "Cocina bien."
+            ],
+            [
+              "2/5",
+              "un poco",
+              "трохи",
+              "Toco un poco la guitarra."
+            ],
+            [
+              "1/5",
+              "mal",
+              "погано",
+              "Dibujo mal."
+            ],
+            [
+              "0/5",
+              "no … nada bien",
+              "зовсім недобре / зовсім погано",
+              "No canto nada bien."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Контекст",
+            "Дієслово",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Навичка (+ інфінітив)",
+              "SABER (sé)",
+              "Sé cocinar paella muy bien.",
+              "Я дуже добре вмію готувати паелью."
+            ],
+            [
+              "Факт, інформація, питальне слово",
+              "SABER (sé)",
+              "¿Sabes a qué hora empieza el concierto?",
+              "Ти знаєш, о котрій починається концерт?"
+            ],
+            [
+              "Місто, місце, заклад",
+              "CONOCER (conozco)",
+              "Conozco un café muy tranquilo en Málaga.",
+              "Я знаю одну дуже спокійну кав’ярню в Малазі."
+            ],
+            [
+              "Фільм, пісня, книга, культура",
+              "CONOCER (conozco)",
+              "¿Conocéis esta serie española?",
+              "Ви (друзі) знаєте цей іспанський серіал?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hablo ucraniano e inglés muy bien, y hablo un poco de español.",
+          "Я дуже добре розмовляю українською й англійською, і трохи — іспанською.",
+          "",
+          "/ˈaβlo ukɾaˈnjano e iŋˈɡles muj ˈβjen i ˈaβlo um ˈpoko ðe espaˈɲol/"
+        ],
+        [
+          "No sé dibujar nada bien, pero me encanta la fotografía.",
+          "Я зовсім не вмію гарно малювати, але я обожнюю фотографію.",
+          "",
+          "/no ˈse ðiβuˈxaɾ ˈnaða ˈβjen ˈpeɾo me eŋˈkanta la fotoɣɾaˈfia/"
+        ],
+        [
+          "Conozco muy bien el centro de Málaga, pero no sé dónde está ese teatro nuevo.",
+          "Я дуже добре знаю центр Малаги, але не знаю, де розташований той новий театр.",
+          "",
+          "/koˈnoθko muj ˈβjen el ˈθentɾo ðe ˈmalaɣa ˈpeɾo no ˈse ˈðonde esˈta ˈese teˈatɾo ˈnweβo/"
+        ],
+        [
+          "¿Sabes hablar francés? — No, pero conozco bastante bien París.",
+          "Ти вмієш говорити французькою? — Ні, але я досить добре знаю Париж.",
+          "",
+          "/ˈsaβes aˈβlaɾ fɾanˈθes no ˈpeɾo koˈnoθko βasˈtante ˈβjem paˈɾis/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Три швидкі перевірки перед тим, як сказати фразу",
+        "body": "1) Із <code>bien</code> завжди <code>muy</code> (<code>muy bien</code>, не <code>mucho bien</code>). 2) Із <code>nada bien</code> завжди <code>no</code> перед дієсловом (<code>No canto nada bien</code>). 3) Із містами й місцями — <code>conocer</code> (<code>Conozco muy bien Barcelona</code>), а з інфінітивами й питальними словами — <code>saber</code> (<code>Sé programar</code>, <code>No sé dónde está</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: вміння, навички та оцінка якості",
+      "notes": [
+        "Вивчіть 18 ключових дієслів, виразів і прислівників якості з вимовою Іспанії (es-ES). Зверніть увагу на звук <code>/θ/</code> у <code>conducir</code> і <code>cocinar</code> та глухий <code>/x/</code> у <code>dibujar</code>.",
+        "Зверніть також увагу на живе розмовне слово <code>fatal</code> («жахливо / зовсім погано» — емоційний синонім до <code>muy mal</code>): <code>¡Canto fatal!</code> — дуже популярний вираз в Іспанії."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "conducir (yo conduzco)",
+              "водити (авто)",
+              "дієслово (-ir)",
+              "/konduˈθiɾ/",
+              "¿Sabes conducir?"
+            ],
+            [
+              "nadar",
+              "плавати",
+              "дієслово (-ar)",
+              "/naˈðaɾ/",
+              "Nado muy bien en la playa."
+            ],
+            [
+              "cocinar",
+              "готувати їжу",
+              "дієслово (-ar)",
+              "/koθiˈnaɾ/",
+              "Mi padre cocina bastante bien."
+            ],
+            [
+              "hablar idiomas",
+              "розмовляти іноземними мовами",
+              "вираз",
+              "/aˈβlaɾ iˈðjomas/",
+              "Quiero hablar varios idiomas."
+            ],
+            [
+              "tocar la guitarra",
+              "грати на гітарі",
+              "вираз",
+              "/toˈkaɾ la ɣiˈtara/",
+              "Sabe tocar la guitarra un poco."
+            ],
+            [
+              "esquiar",
+              "кататися на лижах",
+              "дієслово (-ar)",
+              "/eskiˈaɾ/",
+              "En invierno podemos esquiar."
+            ],
+            [
+              "dibujar",
+              "малювати (олівцем / лініями)",
+              "дієслово (-ar)",
+              "/diβuˈxaɾ/",
+              "No sé dibujar nada bien."
+            ],
+            [
+              "programar",
+              "програмувати",
+              "дієслово (-ar)",
+              "/pɾoɣɾaˈmaɾ/",
+              "Taras programa muy bien."
+            ],
+            [
+              "cantar",
+              "співати",
+              "дієслово (-ar)",
+              "/kanˈtaɾ/",
+              "Prefiero bailar, canto mal."
+            ],
+            [
+              "bailar",
+              "танцювати",
+              "дієслово (-ar)",
+              "/bajˈlaɾ/",
+              "¿Sabéis bailar salsa?"
+            ],
+            [
+              "preferir (e→ie)",
+              "надавати перевагу",
+              "дієслово (-ir)",
+              "/pɾefeˈɾiɾ/",
+              "Prefiero el cine español."
+            ],
+            [
+              "aprender (a + inf)",
+              "вчитися (робити щось)",
+              "дієслово (-er)",
+              "/apɾenˈdeɾ/",
+              "Quiero aprender a esquiar."
+            ],
+            [
+              "practicar",
+              "практикувати, тренувати",
+              "дієслово (-ar)",
+              "/pɾaktiˈkaɾ/",
+              "Practicamos español los martes."
+            ],
+            [
+              "muy bien",
+              "дуже добре",
+              "прислівник",
+              "/muj ˈbjen/",
+              "Cocinas muy bien."
+            ],
+            [
+              "bastante bien",
+              "досить добре",
+              "прислівник",
+              "/basˈtante ˈbjen/",
+              "Habla español bastante bien."
+            ],
+            [
+              "un poco",
+              "трохи",
+              "прислівник",
+              "/um ˈpoko/",
+              "Toco el piano un poco."
+            ],
+            [
+              "mal",
+              "погано",
+              "прислівник",
+              "/mal/",
+              "No puedo cantar, canto mal."
+            ],
+            [
+              "no … nada bien",
+              "зовсім недобре / зовсім погано",
+              "вираз",
+              "/no ˈnaða ˈbjen/",
+              "No sé dibujar nada bien."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Увага на наголос у дієслові «esquiar»",
+        "body": "У формах теперішнього часу дієслово <code>esquiar</code> розриває дифтонг тильдою в «чобітку»: <code>esquío, esquías, esquía, esquiamos, esquiáis, esquían</code> (<code>En invierno esquío mal</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Вечір мовного обміну в центрі Малаги (повний синтез Модуля 08)",
+      "notes": [
+        "Тарас із України знайомиться з Кармен і Хаві на вечорі мовного обміну (<code>intercambio de idiomas</code>) біля вулиці Ларіос у Малазі. У цьому діалозі зібрано весь матеріал Модуля 08: Урок 23 (gustar/encantar/aburrir, muy/mucho), Урок 24 (A <code>mí</code> me…, <code>¡Yo también!</code>, <code>¡A mí tampoco!</code>, hacer ciclismo, quedar con) та Урок 25 (saber/poder/querer/preferir + inf, aprender a, прислівники якості, saber vs conocer).",
+        "Зверніть увагу на конструкцію <code>Vivo en Málaga desde enero</code> («Я живу в Малазі з січня»): в іспанській теперішній час + <code>desde</code> природно описує дію, що почалася раніше й триває дотепер."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carmen",
+          "target": "¡Hola! Bienvenido al intercambio de idiomas de Málaga. Yo soy Carmen y él es Javi.",
+          "translation": "Привіт! Ласкаво просимо на мовний обмін у Малазі. Я Кармен, а це Хаві.",
+          "note": "Вітання на зустрічі мовного обміну."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Hola! Mucho gusto, soy Taras, de Ucrania. Vivo en Málaga desde enero y quiero practicar español.",
+          "translation": "Привіт! Дуже приємно, я Тарас, з України. Я живу в Малазі з січня і хочу практикувати іспанську.",
+          "note": "Теперішній час + <code>desde enero</code>; <code>quiero practicar</code> без прийменника."
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Qué bien! Hablas español bastante bien, Taras. ¿Sabes hablar otros idiomas también?",
+          "translation": "Як чудово! Ти досить добре розмовляєш іспанською, Тарасе. Ти вмієш говорити іншими мовами також?",
+          "note": "Прислівник <code>bastante bien</code> + <code>¿Sabes hablar…?</code> (навичка)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Gracias. Hablo ucraniano e inglés muy bien, y un poco de polaco. A mí me encantan los idiomas y la tecnología: soy programador y sé programar bastante bien.",
+          "translation": "Дякую. Я дуже добре розмовляю українською й англійською, і трохи польською. Я обожнюю мови й технології: я програміст і досить добре вмію програмувати.",
+          "note": "<code>un poco de</code> + мова; <code>A mí me encantan…</code>; <code>sé programar</code> (тильда в <code>sé</code>!)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Qué interesante! A mí me aburre un poco la informática, prefiero el arte y la música. Yo sé tocar la guitarra y canto un poco en un grupo con amigos.",
+          "translation": "Як цікаво! Мені трохи набридає інформатика, я надаю перевагу мистецтву й музиці. Я вмію грати на гітарі й трохи співаю в гурті з друзями.",
+          "note": "<code>preferir</code> + іменники; <code>sé tocar la guitarra</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Pues yo no canto nada bien, ¡canto fatal! Pero sé cocinar muy bien y me encanta el deporte: sé nadar, hago ciclismo y en invierno sé esquiar también.",
+          "translation": "Ну а я зовсім не вмію гарно співати, співаю жахливо! Але я дуже добре вмію готувати й обожнюю спорт: я вмію плавати, займаюся велоспортом, а взимку ще й вмію кататися на лижах.",
+          "note": "<code>no canto nada bien</code>, розмовне <code>fatal</code>, <code>sé cocinar / nadar / esquiar</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Yo también sé nadar muy bien! En cambio, no sé esquiar… quiero aprender a esquiar algún día. Oye, ¿vosotros conocéis bien las playas cerca de Málaga?",
+          "translation": "Я теж дуже добре вмію плавати! Натомість я не вмію кататися на лижах… хочу якось навчитися кататися на лижах. Слухайте, а ви добре знаєте пляжі біля Малаги?",
+          "note": "<code>¡Yo también!</code> (звичайне дієслово <code>sé</code>); <code>aprender a esquiar</code>; <code>conocéis</code> (місця!)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Sí, claro! Conocemos muchas playas muy bonitas. ¿Puedes quedar este sábado por la mañana con nosotros? Queremos ir a la playa y después comer juntos.",
+          "translation": "Так, звісно! Ми знаємо багато дуже гарних пляжів. Ти можеш зустрітися цієї суботи вранці з нами? Ми хочемо поїхати на пляж, а потім разом пообідати.",
+          "note": "<code>Conocemos muchas playas</code>; <code>¿Puedes quedar…?</code> (доступність за часом!)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "El sábado por la mañana sí puedo quedar, ¡me encanta la idea! Pero el domingo no puedo porque trabajo en un proyecto.",
+          "translation": "У суботу вранці так, я можу зустрітися, мені дуже подобається ця ідея! Але в неділю я не можу, бо працюю над проєктом.",
+          "note": "Підсилене ствердження <code>sí puedo quedar</code> і причина через <code>porque</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Perfecto! ¿Prefieres ir a las diez o a las once?",
+          "translation": "Ідеально! Ти надаєш перевагу піти о десятій чи об одинадцятій?",
+          "note": "<code>¿Prefieres ir…?</code> + годинник (Урок 21)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Prefiero a las once, porque no me gusta nada madrugar los fines de semana.",
+          "translation": "Я надаю перевагу об одинадцятій, бо мені зовсім не подобається вставати рано на вихідних.",
+          "note": "<code>no me gusta nada madrugar</code> (Урок 23)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡A mí tampoco! Pues quedamos a las once cerca de la calle Larios.",
+          "translation": "І мені теж ні! Тоді зустрічаємося об одинадцятій біля вулиці Ларіос.",
+          "note": "Реакція на <code>no me gusta</code> → <code>¡A mí tampoco!</code> (Урок 24)."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Повне поєднання Модуля 08 в одному діалозі",
+        "body": "Зверніть увагу на природні переходи між реакціями: Тарас відповідає <code>¡Yo también sé nadar!</code> на звичайне дієслово <code>sé</code>, а Кармен відповідає <code>¡A mí tampoco!</code> на заперечне <code>no me gusta nada</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Профілі учасників клубу «Sol de Málaga» та культура мовних обмінів в Іспанії",
+      "notes": [
+        "Вечори мовного обміну (<code>intercambios de idiomas</code>) — надзвичайно популярна традиція у Малазі, Мадриді, Валенсії, Барселоні та Гранаді. Учасники збираються в затишних кафе в центрі міста, пишуть короткий профіль у чаті клубу й невимушено спілкуються про свої хобі, уміння й плани на вихідні.",
+        "Прочитайте три реальні профілі учасників клубу <code>Sol de Málaga</code> та зверніть увагу, як гармонійно вони поєднують <code>conocer</code> (місця), <code>saber + inf</code> (уміння), <code>poder + inf</code> (вільний час), <code>querer aprender a + inf</code> (цілі) та шкалу якості."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Учасник клубу",
+            "Профіль іспанською (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Lucía (28 años, profesora)",
+              "Me encanta la lectura y conozco casi todas las librerías del centro. Sé cocinar muy bien y hablo francés bastante bien, pero no sé conducir. Los domingos prefiero descansar o pasear por la playa.",
+              "Я обожнюю читання і знаю майже всі книгарні в центрі. Я дуже добре вмію готувати і досить добре говорю французькою, але не вмію водити машину. По неділях я віддаю перевагу відпочивати або прогулюватися пляжем."
+            ],
+            [
+              "Diego (31 años, diseñador)",
+              "A mí me interesan el arte y la fotografía. Sé dibujar muy bien y también sé tocar un poco el piano. De lunes a viernes trabajo mucho y no puedo salir, pero los sábados sí puedo quedar con amigos.",
+              "Мене цікавлять мистецтво й фотографія. Я дуже добре вмію малювати, а також вмію трохи грати на піаніно. З понеділка по п’ятницю я багато працюю і не можу виходити гуляти, але по суботах так, я можу зустрічатися з друзями."
+            ],
+            [
+              "Marta y Dani (25 y 26 años, estudiantes)",
+              "Nos encanta el deporte y la naturaleza. Sabemos nadar y esquiar bastante bien, y jugamos al tenis los jueves. Queremos aprender a bailar salsa este año porque bailamos bastante mal.",
+              "Ми обожнюємо спорт і природу. Ми досить добре вміємо плавати й кататися на лижах, і граємо в теніс по четвергах. Ми хочемо навчитися танцювати сальсу цього року, бо танцюємо досить погано."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Малага та вулиця Ларіос (Calle Larios)",
+        "body": "Вулиця Маркес-де-Ларіос — головна пішохідна артерія історичного центру Малаги та улюблене місце зустрічі (<code>quedamos cerca de la calle Larios</code>) перед прогулянкою до моря чи вечором мовного обміну."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "saber + infinitivo",
+      "poder + infinitivo",
+      "querer + infinitivo",
+      "preferir + inf / nombre",
+      "aprender a + infinitivo",
+      "sé / conozco",
+      "muy bien / bastante bien",
+      "un poco / mal",
+      "no … nada bien",
+      "conducir / nadar / esquiar",
+      "cocinar / dibujar / programar",
+      "practicar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Los martes nosotros ___ español en el club. (poder + practicar)",
+        "solution": "podemos practicar",
+        "accepted": [
+          "podemos practicar"
+        ],
+        "hint": "У формі <code>nosotros</code> дієслово <code>poder</code> не змінює корінь, а друге дієслово лишається в інфінітиві!",
+        "explanation": "<code>Nosotros</code> від <code>poder</code> → <code>podemos</code> (без зміни кореня!) + інфінітив <code>practicar</code> без прийменника."
+      },
+      {
+        "prompt": "¿Vosotros ___ salsa o escuchar música en un café? (preferir + bailar)",
+        "solution": "preferís bailar",
+        "accepted": [
+          "preferís bailar"
+        ],
+        "hint": "Форма <code>vosotros</code> від <code>preferir</code> не має зміни кореня, але має тильду на <code>í</code>!",
+        "explanation": "Для <code>vosotros</code> маємо <code>preferís</code> (без зміни e→ie, із тильдою) + інфінітив <code>bailar</code>."
+      },
+      {
+        "prompt": "Mi hermano ___ a conducir este año. (querer + aprender)",
+        "solution": "quiere aprender",
+        "accepted": [
+          "quiere aprender"
+        ],
+        "hint": "3-тя особа однини від <code>querer</code> (e→ie) + інфінітив <code>aprender</code> (<code>a</code> вже стоїть перед conducir!).",
+        "explanation": "<code>Él quiere</code> + інфінітив <code>aprender</code>, після якого стоїть обов’язкове <code>a conducir</code>: <code>Mi hermano quiere aprender a conducir este año.</code>"
+      },
+      {
+        "prompt": "Yo ___ muy bien el centro de Málaga. (saber або conocer)",
+        "solution": "conozco",
+        "accepted": [
+          "conozco"
+        ],
+        "hint": "Особисте знайомство з містом або районом — яке дієслово у формі <code>yo</code>?",
+        "explanation": "Для знайомства з містами та місцями завжди вживаємо <code>conocer</code> (неправильна форма <code>yo</code> → <code>conozco</code>)."
+      },
+      {
+        "prompt": "No ___ dónde está el Museo de Arte. (yo — saber або conocer)",
+        "solution": "sé",
+        "accepted": [
+          "sé"
+        ],
+        "hint": "Інформація з питальним словом <code>dónde</code> → 1-ша особа однини з тильдою!",
+        "explanation": "Перед питальним словом <code>dónde</code> (факт/інформація) завжди вживаємо <code>saber</code> → <code>sé</code> (з обов’язковою тильдою)."
+      },
+      {
+        "prompt": "Yo no canto ___. (зовсім недобре / зовсім погано)",
+        "solution": "nada bien",
+        "accepted": [
+          "nada bien"
+        ],
+        "hint": "Частка <code>no</code> вже стоїть перед дієсловом — завершіть конструкцію подвійного заперечення 0/5!",
+        "explanation": "Нульовий рівень шкали якості утворюється через подвійне заперечення <code>no … nada bien</code>: <code>Yo no canto nada bien.</code>"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я дуже добре вмію плавати, але сьогодні не можу плавати.",
+        "solution": "Sé nadar muy bien, pero hoy no puedo nadar.",
+        "accepted": [
+          "Sé nadar muy bien, pero hoy no puedo nadar."
+        ],
+        "hint": "Уміння → <code>sé</code> (тильда!) + інфінітив; фізична можливість сьогодні → <code>no puedo</code> + інфінітив.",
+        "explanation": "Ідеальний контраст <code>saber</code> (постійна навичка) проти <code>poder</code> (можливість зараз): <code>Sé nadar muy bien, pero hoy no puedo nadar.</code>"
+      },
+      {
+        "prompt": "Я хочу навчитися водити машину.",
+        "solution": "Quiero aprender a conducir.",
+        "accepted": [
+          "Quiero aprender a conducir."
+        ],
+        "hint": "Після <code>querer</code> прийменника немає, а після <code>aprender</code> перед інфінітивом обов’язкове <code>a</code>!",
+        "explanation": "<code>Querer + aprender</code> (без <code>a</code>), але <code>aprender + a + conducir</code> (з <code>a</code>!): <code>Quiero aprender a conducir.</code>"
+      },
+      {
+        "prompt": "Моя сестра готує досить добре, але співає зовсім погано.",
+        "solution": "Mi hermana cocina bastante bien, pero no canta nada bien.",
+        "accepted": [
+          "Mi hermana cocina bastante bien, pero no canta nada bien."
+        ],
+        "hint": "«Досить добре» = <code>bastante bien</code>; для <code>nada bien</code> обов’язково поставте <code>no</code> перед дієсловом!",
+        "explanation": "Поєднання <code>bastante bien</code> і подвійного заперечення <code>no canta nada bien</code>."
+      },
+      {
+        "prompt": "Я дуже добре знаю Малагу, але не знаю, де цей кінотеатр.",
+        "solution": "Conozco muy bien Málaga, pero no sé dónde está este cine.",
+        "accepted": [
+          "Conozco muy bien Málaga, pero no sé dónde está este cine.",
+          "Conozco Málaga muy bien, pero no sé dónde está este cine."
+        ],
+        "hint": "Місто → <code>conozco</code>; питальне слово <code>dónde</code> → <code>no sé</code> (не забудьте тильди в <code>sé</code> і <code>dónde</code>!).",
+        "explanation": "Знайомство з містом виражає <code>conocer</code> (<code>Conozco muy bien Málaga</code>), а факт із питальним словом — <code>saber</code> (<code>no sé dónde está</code>)."
+      },
+      {
+        "prompt": "Ви (друзі) надаєте перевагу кататися на лижах чи плавати?",
+        "solution": "¿Preferís esquiar o nadar?",
+        "accepted": [
+          "¿Preferís esquiar o nadar?",
+          "¿Vosotros preferís esquiar o nadar?"
+        ],
+        "hint": "Форма <code>vosotros</code> від <code>preferir</code> не змінює корінь (тильда на <code>í</code>) + два інфінітиви.",
+        "explanation": "<code>Vosotros</code> від <code>preferir</code> → <code>preferís</code>, далі інфінітиви <code>esquiar o nadar</code> без прийменників."
+      },
+      {
+        "prompt": "Я розмовляю українською, англійською та трохи іспанською.",
+        "solution": "Hablo ucraniano, inglés y un poco de español.",
+        "accepted": [
+          "Hablo ucraniano, inglés y un poco de español."
+        ],
+        "hint": "Назви мов пишуться з малої літери; перед іменником мови після <code>un poco</code> ставимо <code>de</code>.",
+        "explanation": "<code>Un poco de español</code> потребує прийменника <code>de</code> перед назвою мови (і тильди в <code>inglés</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Модальні конструкції та SABER vs CONOCER",
+      "items": [
+        {
+          "term": "saber + інфінітив (sé, sabes, sabe, sabemos, sabéis, saben)",
+          "meaning": "уміти (постійна навичка): Sé nadar y programar."
+        },
+        {
+          "term": "poder + інфінітив (puedo… podemos, podéis, pueden)",
+          "meaning": "могти (можливість, час або дозвіл зараз): ¿Puedes quedar hoy?"
+        },
+        {
+          "term": "querer + інфінітив (quiero… queremos, queréis, quieren)",
+          "meaning": "хотіти (бажання без прийменника): Quiero practicar español."
+        },
+        {
+          "term": "preferir + інфінітив / іменник (prefiero… preferimos, preferís)",
+          "meaning": "надавати перевагу: Prefiero esquiar. / ¿Prefieres el cine o el teatro?"
+        },
+        {
+          "term": "aprender a + інфінітив",
+          "meaning": "вчитися робити щось (обов’язкове «a»!): Quiero aprender a conducir."
+        },
+        {
+          "term": "saber + факт / питальне слово / мова",
+          "meaning": "знати інформацію або мову: No sé dónde está el cine. / Sé inglés."
+        },
+        {
+          "term": "conocer (conozco…) + місто / місце / культура",
+          "meaning": "бути знайомим із місцем чи твором: Conozco muy bien Málaga."
+        },
+        {
+          "term": "conducir (yo conduzco)",
+          "meaning": "водити авто (неправильне yo на -zco, як conozco)"
+        },
+        {
+          "term": "Vivo en Málaga desde enero.",
+          "meaning": "теперішній час + «desde» для тривалої дії дотепер"
+        }
+      ]
+    },
+    {
+      "title": "Навички та шкала прислівників якості",
+      "items": [
+        {
+          "term": "muy bien · bastante bien · bien",
+          "meaning": "дуже добре (НЕ mucho bien!) · досить добре · добре"
+        },
+        {
+          "term": "un poco (+ de + мова)",
+          "meaning": "трохи (Toco un poco la guitarra. / Hablo un poco de español.)"
+        },
+        {
+          "term": "mal · fatal (розм.)",
+          "meaning": "погано · жахливо / зовсім погано (Canto fatal!)"
+        },
+        {
+          "term": "no … nada bien",
+          "meaning": "зовсім недобре (обов’язкове подвійне заперечення з «no»!)"
+        },
+        {
+          "term": "nadar · esquiar",
+          "meaning": "плавати · кататися на лижах (esquío, esquías…)"
+        },
+        {
+          "term": "cocinar · dibujar · programar",
+          "meaning": "готувати їжу · малювати (олівцем) · програмувати"
+        },
+        {
+          "term": "hablar idiomas · practicar",
+          "meaning": "розмовляти іноземними мовами · практикувати / тренувати"
+        },
+        {
+          "term": "tocar la guitarra · cantar · bailar",
+          "meaning": "грати на гітарі · співати · танцювати"
+        },
+        {
+          "term": "bien / mal vs bueno / malo",
+          "meaning": "прислівники з дієсловами (Cocina bien) vs прикметники з іменниками (Es un buen cocinero)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну пару: «Mi hermana ___ nadar muy bien, pero hoy no ___ nadar porque está enferma.»",
+      "options": [
+        "puede / sabe",
+        "sabe / puede",
+        "quiere / sabe",
+        "conoce / puede"
+      ],
+      "answer": 1,
+      "why": "Постійна навичка плавати → «sabe»; фізична неможливість сьогодні через хворобу → «no puede»."
+    },
+    {
+      "prompt": "Заповніть пропуск (ти): «¿___ conducir? Tenemos un coche nuevo.»",
+      "options": [
+        "Sabes",
+        "Conoces",
+        "Quieres",
+        "Prefieres"
+      ],
+      "answer": 0,
+      "why": "Уміти водити авто = набута навичка → «¿Sabes conducir?». «Conoces» ніколи не поєднується з інфінітивом."
+    },
+    {
+      "prompt": "Заповніть пропуск (vosotros): «Chicos, ¿___ quedar conmigo el sábado a las seis?»",
+      "options": [
+        "sabéis",
+        "podéis",
+        "conocéis",
+        "puedéis"
+      ],
+      "answer": 1,
+      "why": "Доступність за часом у суботу → «podéis» (форма vosotros від «poder» не змінює корінь і має тильду!)."
+    },
+    {
+      "prompt": "Заповніть пропуск (ти): «¿___ el cine o el teatro?»",
+      "options": [
+        "Sabes",
+        "Puedes",
+        "Prefieres",
+        "Conoces"
+      ],
+      "answer": 2,
+      "why": "Вибір одного варіанту з-поміж двох передається дієсловом «preferir» (працює і з іменниками!): «¿Prefieres el cine o el teatro?»."
+    },
+    {
+      "prompt": "Оберіть правильну пару: «___ tocar la guitarra muy bien, pero hoy no ___ tocar porque estoy en la oficina.»",
+      "options": [
+        "Puedo / sé",
+        "Sé / puedo",
+        "Conozco / puedo",
+        "Se / puedo"
+      ],
+      "answer": 1,
+      "why": "Навичка → «Sé» (обов’язкова тильда!); неможливість зараз в офісі → «no puedo»."
+    },
+    {
+      "prompt": "Оберіть правильну пару: «Yo ___ muy bien Madrid, pero no ___ dónde está este cine.»",
+      "options": [
+        "sé / conozco",
+        "conozco / conozco",
+        "sé / sé",
+        "conozco / sé"
+      ],
+      "answer": 3,
+      "why": "Знайомство з містом (Madrid) → «conozco»; інформація з питальним словом (dónde) → «sé»."
+    },
+    {
+      "prompt": "Яке речення побудоване БЕЗ жодної граматичної помилки?",
+      "options": [
+        "Hablo inglés muy bien, pero no dibujo nada bien.",
+        "Hablo inglés mucho bien, pero dibujo nada bien.",
+        "Puedo hablo tres idiomas bastante bien.",
+        "Quiero a viajar a Granada en primavera."
+      ],
+      "answer": 0,
+      "why": "Перед «bien» ставимо тільки «muy», із «nada bien» обов’язкове подвійне заперечення «no», друге дієслово стоїть в інфінітиві без «a»."
+    }
+  ],
+  "mission": {
+    "title": "Фінальний сценарій Модуля 08: Мовний обмін у клубі «Sol de Málaga»",
+    "prompt": "Частина 1: напиши повний профіль для клубу <code>Sol de Málaga</code> (8–10 речень), поєднавши весь Модуль 08 (Уроки 23–25) — свої вподобання з <code>gustar/encantar/no gustar nada</code> та <code>muy/mucho</code>, спорт чи інструменти (<code>jugar al / hacer / tocar</code>), що ти вмієш і не вмієш робити (<code>saber + inf</code>) із прислівниками оцінки якості, чого хочеш навчитися (<code>querer aprender a + inf</code>), що надаєш перевагу (<code>preferir</code>), яке місто добре знаєш (<code>conocer</code>) і коли можеш зустрітися (<code>poder + inf</code>). Частина 2: промов уголос і запиши природні відповіді на 3 репліки: 1) Carmen: <code>A mí me encanta pasear por la playa los sábados. ¿Y a ti?</code> (відреагуй через <code>A mí…</code>); 2) Javi: <code>Yo no sé tocar ningún instrumento, pero cocino muy bien. ¿Y tú?</code> (відреагуй через <code>Yo…</code>); 3) Carmen: <code>¿Puedes quedar conmigo el sábado a las seis? ¿Prefieres un café tranquilo o un parque?</code> (використай <code>contigo</code> і <code>prefiero…</code>).",
+    "criteria": [
+      "Урок 23: використано щонайменше 2 дієслова типу «gustar» з правильним узгодженням (однина/множина), обов’язковими артиклями перед іменниками та точним розрізненням «muy» і «mucho / mucha / muchos / muchas».",
+      "Урок 24: правильно вжито колокації хобі («jugar al / hacer / tocar»), «contigo» у Частині 2 та безпомилкові реакції компаса («A mí…» на репліку 1 і «Yo…» на репліку 2).",
+      "Урок 25: використано «saber + inf», «poder + inf», «querer (aprender a) + inf», «preferir», щонайменше 2 прислівники шкали якості («muy bien / bastante bien / un poco / mal / no… nada bien») і «conocer» із назвою міста чи місця.",
+      "Граматична чистота A1: жодного відмінювання другого дієслова (*puedo hablo), жодного «mucho bien», «yo gusto» чи «saber» перед містом."
+    ]
+  }
+}

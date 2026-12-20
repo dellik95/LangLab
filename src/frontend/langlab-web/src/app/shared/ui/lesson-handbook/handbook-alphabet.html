@@ -40,7 +40,7 @@
             <span class="text-sm text-[var(--color-text-secondary)]">— {{ activeLtr.translation }}</span>
           </div>
           @if (activeLtr.note) {
-            <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">{{ activeLtr.note }}</p>
+            <ll-rich-text [content]="activeLtr.note" [inline]="true" class="text-sm text-[var(--color-text-secondary)] leading-relaxed" />
           }
         </div>
       </div>

@@ -7,16 +7,16 @@ import {
   UiField,
   UiIcon,
   UiInput,
+  UiRichTextEditor,
   UiSelect,
   UiSelectOption,
-  UiTextarea,
 } from '../../../../shared/ui';
 import { EditableHandbookBlock } from './lesson-block-studio.helpers';
 import { BlockEditorStore } from './block-editor.store';
 
 @Component({
   selector: 'll-block-fields',
-  imports: [UiField, UiInput, UiButton, UiIcon, UiTextarea, UiSelect, TranslatePipe],
+  imports: [UiField, UiInput, UiButton, UiIcon, UiRichTextEditor, UiSelect, TranslatePipe],
   templateUrl: './block-fields.html',
 })
 export class BlockFields {

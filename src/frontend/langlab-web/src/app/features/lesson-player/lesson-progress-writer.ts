@@ -203,7 +203,7 @@ export class LessonProgressWriter {
       if (!canQueue(error)) throw error;
       return queue();
     }
-    if (payload.isCompleted && this.current(owner)) void this.rewards.loadRewards(this.session.user()?.activeTargetLanguage);
+    if (this.current(owner)) void this.rewards.loadRewards(this.session.user()?.activeTargetLanguage);
     return 'saved';
   }
 }

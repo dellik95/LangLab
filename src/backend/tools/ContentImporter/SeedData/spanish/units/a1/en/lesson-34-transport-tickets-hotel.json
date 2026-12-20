@@ -1,0 +1,923 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Accurately use the preposition en with modes of transport without an article (en metro, en tren, en <code>autobús</code>, en <code>avión</code>, en coche, en taxi) and contrast it with 'a pie' (on foot).",
+    "Conjugate Spain's everyday verb coger across all 6 persons of the Present Tense (cojo, coges, coge, cogemos, <code>cogéis</code>, cogen, with g → j in yo) and in the imperative (coge / coja) paired with an article.",
+    "Buy train and city transport tickets in Spain (billete sencillo / de ida y vuelta, AVE, Cercanías) and ask about platforms (<code>andén</code>), lines (<code>línea</code>), transfers (transbordo), schedules, and delays (retraso).",
+    "Handle hotel check-in smoothly in the Present Tense (Tengo una reserva a nombre de…, <code>habitación</code> individual/doble, planta baja, desayuno incluido) and politely report room issues (No funciona/funcionan…, Falta/Faltan…, No hay…)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Preposition 'en' with Transport vs. 'a pie' & Spain's Verb COGER",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "Arriving in Madrid: Atocha station, public transit, and confident check-in at a Spanish hotel.",
+        "altText": "Traveler with a suitcase at the reception desk of a modern hotel in Spain"
+      },
+      "notes": [
+        "To state how / by what mode of transport you travel, Spanish uses one clean pattern: movement verb (ir, viajar, venir, llegar) + <code>en</code> + bare singular transport noun with <strong>NO</strong> article (<code>Voy en metro</code>, <code>Viajo en tren</code>, <code>Llego en taxi</code>, <code>Voy en autobús / en tranvía / en coche / en bicicleta / en avión</code>). Never use <code>por</code> for English 'by train'. The key exception is going on foot, which is always 'a pie' (<code>El hotel está cerca: vamos a pie</code>—never <code>en pie</code>, which means 'standing up'!).",
+        "Notice the crisp difference with and without an article after <code>en</code>: <code>Voy a Madrid en tren</code> (no article) expresses mode of transport ('by train'), whereas <code>Ahora estoy en el tren</code> (with <code>el</code>) describes your physical location right now ('I am on/inside the train').",
+        "To say 'to take / catch a specific train, bus, metro, or taxi', contemporary Spain Spanish uses 'coger' + article + transport (<code>Cojo el metro</code>, <code>Cogemos un taxi</code>, <code>Coge la línea 1</code>). Keep the contrast sharp: <code>en</code> takes <strong>NO</strong> article (<code>Voy en metro</code>), while 'coger' requires an article (<code>Cojo el metro</code>).",
+        "'coger' is an <code>-er</code> verb that is completely regular EXCEPT in <code>yo</code>, where 'g' changes to 'j' before <code>o</code> to preserve the <code>/x/</code> sound: <code>yo cojo</code> (never <code>yo cogo</code>!). In <code>vosotros</code>, 'g' stays 'g' before <code>e</code> with a mandatory tilde: <code>cogéis</code> (never <code>cojéis</code>!). Recall the Lesson 33 imperative forms too: 'coge' (<code>tú</code>) / 'coja' (usted)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "COGER (Presente)",
+            "IPA (es-ES)",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "cojo (g → j!)",
+              "/ˈkoxo/",
+              "Cojo el metro en Atocha.",
+              "I take the metro at Atocha."
+            ],
+            [
+              "tú",
+              "coges",
+              "/ˈkoxes/",
+              "¿Coges el autobús o vas a pie?",
+              "Are you taking the bus or going on foot?"
+            ],
+            [
+              "él / ella / usted",
+              "coge",
+              "/ˈkoxe/",
+              "Ana coge un taxi al aeropuerto.",
+              "Ana takes a taxi to the airport."
+            ],
+            [
+              "nosotros / nosotras",
+              "cogemos",
+              "/koˈxemos/",
+              "Cogemos el AVE a las diez.",
+              "We take the AVE at ten."
+            ],
+            [
+              "vosotros / vosotras",
+              "cogéis (tilde!)",
+              "/koˈxejs/",
+              "¿Qué línea cogéis vosotros?",
+              "Which line do you all take?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "cogen",
+              "/ˈkoxen/",
+              "Mis padres cogen el avión el viernes.",
+              "My parents take the plane on Friday."
+            ],
+            [
+              "Imperative (tú / usted)",
+              "coge / coja",
+              "/ˈkoxe/ · /ˈkoxa/",
+              "Coja la línea 1 hasta Sol.",
+              "Take line 1 to Sol."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Normalmente voy a la oficina en metro, pero los viernes vuelvo a casa a pie.",
+          "Normally I go to the office by metro, but on Fridays I walk back home.",
+          "",
+          "/noɾmalˈmente ˈβoj a la ofiˈθina em ˈmetɾo ˈpeɾo los ˈβjeɾnes ˈbwelβo a ˈkasa a ˈpje/"
+        ],
+        [
+          "Para ir de Madrid a Sevilla, nosotros cogemos el AVE; en avión es menos cómodo.",
+          "To go from Madrid to Seville, we take the AVE high-speed train; by plane it's less convenient.",
+          "",
+          "/ˈpaɾa ˈiɾ ðe maˈðɾið a seˈβiʎa noˈsotɾos koˈxemos el ˈaβe en aˈβjon es ˈmenos ˈkomoðo/"
+        ],
+        [
+          "¿Vosotros cogéis un taxi al aeropuerto o vais en Cercanías?",
+          "Are you (all, Spain) taking a taxi to the airport or going by Cercanías commuter train?",
+          "",
+          "/boˈsotɾos koˈxejs un ˈtaksi al aeɾoˈpweɾto o ˈβajs en θeɾkaˈnias/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain vs. Latin America: 'coger' vs. 'tomar'",
+        "body": "In Spain, 'coger' is 100% polite, everyday Spanish for taking transport (<code>coger el metro / el tren / un taxi</code>). In several Latin American countries (notably Argentina, Uruguay, and Mexico), however, 'coger' is taboo slang, so speakers there always use 'tomar' (<code>tomar el metro</code>). Use 'coger' confidently in Spain and switch to 'tomar' in Latin America!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "At the Station & Metro: Buying Tickets, Schedules & Transfers",
+      "notes": [
+        "Across Spain's transit network—AVE high-speed trains (Alta Velocidad Española), Cercanías commuter trains, Metro, and city buses—ticket-office dialogues and scheduled departures naturally use the Present Tense (<code>El próximo tren sale a las cinco</code>), with no future tense needed!",
+        "Use ready-made counter formulas to buy tickets: <code>Quiero un billete sencillo para Toledo, por favor</code> (one-way/single), <code>¿Me da dos billetes de ida y vuelta a Valencia?</code> (round-trip/return), <code>¿Cuánto cuesta el billete?</code>, and <code>¿Se puede pagar con tarjeta?</code>. In Spain, transport tickets (train, flight, metro, bus) are always <code>el billete</code>, whereas museum, cinema, and concert tickets use <code>la entrada</code>.",
+        "Master the exact station prepositions: departing from a place or platform uses <code>salir de</code> (<code>El AVE sale del andén 4</code>, <code>¿De qué andén sale el tren?</code>—never drop <code>de</code>!); arriving at or in a destination <mark>ALWAYS</mark> uses 'llegar a' (<code>El tren llega a Valencia a las doce</code>—never <code>llega en Valencia</code>!); getting off at a stop uses <code>bajar en</code> (<code>Baje en la tercera parada</code>); transferring lines uses <code>hacer transbordo en</code> (<code>¿Necesito hacer transbordo?</code>, <code>Hago transbordo en Sol</code>).",
+        "To express a delay, Spanish uses <code>tener</code> or <code>salir con</code>: <code>El tren tiene diez minutos de retraso</code> or <code>El tren sale con retraso</code> (never <code>es retraso</code> or <code>está retraso</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Spanish Formula (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "One-way ticket",
+              "Quiero un billete sencillo para…",
+              "I'd like a one-way ticket to…"
+            ],
+            [
+              "Round-trip ticket",
+              "Un billete de ida y vuelta a / para…",
+              "A round-trip / return ticket to…"
+            ],
+            [
+              "Ask the platform",
+              "¿De qué andén sale el tren?",
+              "Which platform does the train leave from?"
+            ],
+            [
+              "Departure & arrival",
+              "Sale de Atocha y llega a Sevilla.",
+              "It departs from Atocha and arrives in Seville."
+            ],
+            [
+              "Train / flight delay",
+              "Tiene quince minutos de retraso.",
+              "It has a 15-minute delay."
+            ],
+            [
+              "Metro transfer",
+              "¿Necesito hacer transbordo?",
+              "Do I need to transfer / change lines?"
+            ],
+            [
+              "Getting off at a stop",
+              "Coja la línea 1 y baje en la cuarta parada.",
+              "Take line 1 and get off at the fourth stop."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El AVE a Valencia sale del andén 6 a las once y media y llega a la una y veinte.",
+          "The AVE to Valencia departs from platform 6 at 11:30 and arrives at 1:20.",
+          "",
+          "/el ˈaβe a βaˈlenθja ˈsale ðel anˈden ˈsejs a las ˈonθe i ˈmeðja i ˈʎeɣa a la ˈuna i ˈβejnte/"
+        ],
+        [
+          "Para llegar a Gran Vía, coja la línea 1 y baje en la quinta parada; no necesita hacer transbordo.",
+          "To reach Gran Vía, take line 1 and get off at the fifth stop; you don't need to transfer.",
+          "",
+          "/ˈpaɾa ʎeˈɣaɾ a ɣɾam ˈbia ˈkoxa la ˈlinea ˈuno i ˈβaxe en la ˈkinta paˈɾaða no neθeˈsita aˈθeɾ tɾansˈβoɾðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch 'llegar a' and 'el billete'!",
+        "body": "English says <code>arrive in Madrid</code>, but Spanish <mark>ALWAYS</mark> uses 'llegar a' (<code>llega a Madrid</code>, <code>llega al aeropuerto</code>—never <code>llega en</code>). And in Spain, transport tickets are always <code>el billete</code>, not <code>la entrada</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "At Hotel Reception: Present-Tense Check-In & Reporting Room Issues",
+      "notes": [
+        "Checking into a hotel in Spain requires zero past tenses! The most natural opener at reception is pure Present Tense: <code>Buenas tardes, tengo una reserva a nombre de… para tres noches</code> (always <code>a nombre de</code>, never <code>en nombre de</code> or <code>bajo el nombre de</code>!). Then confirm room type (<code>habitación individual</code> = single / <code>habitación doble</code> = double) and breakfast (<code>¿Está incluido el desayuno? ¿A qué hora y dónde es el desayuno?</code>).",
+        "Remember Spanish hotel floor numbering: elevator button '0' or 'PB' is <code>la planta baja</code> (ground floor, where reception and breakfast usually are), while '1' is <code>la primera planta</code> (one level above street level!). Reception hands you your room key or card: <code>Aquí tiene su llave / su tarjeta</code>.",
+        "Three crisp Present Tense structures let you politely report any room issue: 1) 'No funciona' (singular: <code>no funciona el aire acondicionado / el wifi / la televisión</code>) vs. 'No funcionan' (plural: <code>no funcionan las luces del baño</code>). Remember: people 'trabajan', while devices and services 'funcionan'—never say <code>el aire no trabaja</code>!",
+        "2) 'Falta' (singular: <code>Falta una toalla en el baño</code>) vs. 'Faltan' (plural: <code>Faltan dos toallas / Faltan dos vasos</code>)—'faltar' agrees in number with the item that follows it, just like <code>gustar</code>! 3) <code>No hay</code> (always invariable for uncountables or general absence): <code>No hay agua caliente en la ducha</code>, <code>No hay wifi</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Issue Type",
+            "Singular (ES)",
+            "Plural (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Not working (device)",
+              "No funciona el aire acondicionado / el wifi.",
+              "No funcionan las luces.",
+              "The AC/wifi doesn't work · The lights don't work"
+            ],
+            [
+              "Missing item(s)",
+              "Falta una toalla.",
+              "Faltan dos toallas.",
+              "A towel is missing · Two towels are missing"
+            ],
+            [
+              "There is no…",
+              "No hay agua caliente.",
+              "No hay toallas.",
+              "There is no hot water · There are no towels"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, tengo una reserva a nombre de Maksym Petrenko para una habitación doble con desayuno incluido.",
+          "Good afternoon, I have a reservation under the name Maksym Petrenko for a double room with breakfast included.",
+          "",
+          "/ˈbwenas ˈtaɾðes ˈteŋɡo ˈuna reˈseɾβa a ˈnombɾe ðe makˈsim peˈtɾeŋko ˈpaɾa ˈuna aβitaˈθjon ˈdoβle kon desaˈjuno iŋkluˈiðo/"
+        ],
+        [
+          "Perdone, en la habitación 205 no funciona el wifi y faltan dos toallas en el baño.",
+          "Excuse me, in room 205 the wifi isn't working and two towels are missing in the bathroom.",
+          "",
+          "/peɾˈðone en la aβitaˈθjon dosˈθjentos ˈθiŋko no funˈθjona el ˈwifi i ˈfaltan ˈdos toˈaʎas en el ˈbaɲo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "How 'el wifi' Sounds in Spain",
+        "body": "In Spain, <code>el wifi</code> is generally masculine and pronounced <code>/el ˈwifi/</code> ('wee-fee')! And always check number agreement: <code>no funciona el wifi</code> (sg.), but <code>no funcionan las luces</code> and <code>faltan dos toallas</code> (pl.)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 25 Transport, Station & Hotel Words",
+      "notes": [
+        "Learn 25 high-frequency travel words with their exact gender and European Spanish (es-ES) IPA. Notice interdental <code>/θ/</code> in <code>Cercanías</code>, 'sencillo', <code>recepción</code>, and 'acondicionado', plus silent 'h' in 'hotel' and <code>habitación</code>.",
+        "This vocabulary set completes Module 11 and equips you to navigate Spanish cities, metros, train stations, and hotels independently."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el tren (AVE / Cercanías)",
+              "train (AVE high-speed / Cercanías commuter)",
+              "m. noun",
+              "/ˈtɾen/ · /ˈaβe/ · /θeɾkaˈnias/",
+              "Viajamos de Madrid a Sevilla en AVE."
+            ],
+            [
+              "el metro",
+              "metro, subway, underground",
+              "m. noun",
+              "/ˈmetɾo/",
+              "Todos los días cojo el metro."
+            ],
+            [
+              "el autobús",
+              "bus",
+              "m. noun",
+              "/awtoˈβus/",
+              "Voy a la universidad en autobús."
+            ],
+            [
+              "el tranvía",
+              "tram, streetcar",
+              "m. noun",
+              "/tɾamˈbia/",
+              "En Sevilla hay un tranvía muy moderno."
+            ],
+            [
+              "el taxi",
+              "taxi, cab",
+              "m. noun",
+              "/ˈtaksi/",
+              "Cogemos un taxi para ir al aeropuerto."
+            ],
+            [
+              "el avión",
+              "airplane, plane",
+              "m. noun",
+              "/aˈβjon/",
+              "El avión sale a las siete de la mañana."
+            ],
+            [
+              "a pie",
+              "on foot",
+              "adv. phrase",
+              "/a ˈpje/",
+              "El hotel está cerca: voy a pie."
+            ],
+            [
+              "el billete sencillo",
+              "one-way / single ticket",
+              "m. phrase",
+              "/biˈʎete senˈθiʎo/",
+              "Quiero un billete sencillo para Toledo."
+            ],
+            [
+              "el billete de ida y vuelta",
+              "round-trip / return ticket",
+              "m. phrase",
+              "/biˈʎete ðe ˈiða i ˈβwelta/",
+              "¿Cuánto cuesta un billete de ida y vuelta?"
+            ],
+            [
+              "el andén",
+              "platform",
+              "m. noun",
+              "/anˈden/",
+              "El tren sale del andén número cinco."
+            ],
+            [
+              "la línea",
+              "line (metro / bus)",
+              "f. noun",
+              "/ˈlinea/",
+              "Coja la línea 1 dirección Sol."
+            ],
+            [
+              "el transbordo",
+              "transfer, connection",
+              "m. noun",
+              "/tɾansˈβoɾðo/",
+              "Hago transbordo en la estación de Sol."
+            ],
+            [
+              "la salida",
+              "departure; exit",
+              "f. noun",
+              "/saˈliða/",
+              "La salida del tren es a las diez y cuarto."
+            ],
+            [
+              "la llegada",
+              "arrival",
+              "f. noun",
+              "/ʎeˈɣaða/",
+              "La llegada a Valencia es a las doce."
+            ],
+            [
+              "el retraso",
+              "delay",
+              "m. noun",
+              "/reˈtɾaso/",
+              "El AVE tiene diez minutos de retraso."
+            ],
+            [
+              "el hotel",
+              "hotel",
+              "m. noun",
+              "/oˈtel/",
+              "Nuestro hotel está cerca de Gran Vía."
+            ],
+            [
+              "la recepción",
+              "reception, front desk",
+              "f. noun",
+              "/reθepˈθjon/",
+              "Dejo la llave en la recepción."
+            ],
+            [
+              "la reserva",
+              "reservation, booking",
+              "f. noun",
+              "/reˈseɾβa/",
+              "Tengo una reserva a nombre de Carlos."
+            ],
+            [
+              "la habitación individual / doble",
+              "single / double room",
+              "f. phrase",
+              "/aβitaˈθjon indiβiˈðwal / ˈdoβle/",
+              "Es una habitación doble para dos noches."
+            ],
+            [
+              "la llave / la tarjeta",
+              "key / key card",
+              "f. noun",
+              "/ˈʎaβe/ · /taɾˈxeta/",
+              "Aquí tiene la tarjeta de su habitación."
+            ],
+            [
+              "el desayuno incluido",
+              "breakfast included",
+              "m. phrase",
+              "/desaˈjuno iŋkluˈiðo/",
+              "La reserva tiene el desayuno incluido."
+            ],
+            [
+              "la planta baja",
+              "ground floor (0 / PB)",
+              "f. phrase",
+              "/ˈplanta ˈβaxa/",
+              "El restaurante está en la planta baja."
+            ],
+            [
+              "el wifi",
+              "wi-fi",
+              "m. noun",
+              "/ˈwifi/",
+              "Perdone, no funciona el wifi."
+            ],
+            [
+              "el aire acondicionado",
+              "air conditioning",
+              "m. phrase",
+              "/ˈajɾe akondiθjoˈnaðo/",
+              "Hace calor y no funciona el aire acondicionado."
+            ],
+            [
+              "la toalla",
+              "towel",
+              "f. noun",
+              "/toˈaʎa/",
+              "En el baño falta una toalla."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Masculine 'el tranvía'!",
+        "body": "Even though <code>tranvía</code> ends in <code>-a</code>, it is masculine: <code>el tranvía</code>, <code>un tranvía moderno</code>. As a mode of transport, drop the article as usual: <code>Voy en tranvía</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: At the Madrid-Puerta de Atocha Ticket Office",
+      "notes": [
+        "Bohdan buys a train ticket to Toledo and asks how to take the metro to his hotel near Gran Vía. Notice how smoothly all Module 11 skills combine: ticket buying, euro prices, platforms (<code>del andén 4 o 5</code>), delays (<code>tienen cinco minutos de retraso</code>), usted imperatives ('Coja', 'pase', 'baje'), <code>en metro</code> vs. 'a pie', and <code>yo cojo el metro</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Bohdan",
+          "target": "Buenos días. Quiero un billete de ida y vuelta para Toledo, para mañana por la mañana, por favor.",
+          "translation": "Good morning. I would like a round-trip ticket to Toledo, for tomorrow morning, please.",
+          "note": "Ticket-buying formula <code>billete de ida y vuelta</code>."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Buenos días. El primer tren sale de Atocha a las ocho y cincuenta y llega a Toledo a las nueve y veinticinco. ¿Para qué hora prefiere la vuelta?",
+          "translation": "Good morning. The first train departs from Atocha at 8:50 and arrives in Toledo at 9:25. What time do you prefer for the return?",
+          "note": "'primer tren' apocope + <code>sale de</code> + 'llega a'."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "A las seis y media de la tarde, por favor. ¿Cuánto cuesta el billete?",
+          "translation": "At 6:30 in the evening, please. How much is the ticket?",
+          "note": "Asking the price (Lesson 27)."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Son veintisiete euros con ochenta céntimos. ¿Paga con tarjeta o en efectivo?",
+          "translation": "That's twenty-seven euros and eighty cents. Are you paying by card or in cash?",
+          "note": "Payment options <code>con tarjeta o en efectivo</code> (Lesson 30)."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Con tarjeta. Perdone, ¿de qué andén sale normalmente ese tren?",
+          "translation": "By card. Excuse me, which platform does that train normally leave from?",
+          "note": "<code>¿de qué andén sale…?</code> (mandatory <code>de</code>!)."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Normalmente sale del andén 4 o 5, pero mire las pantallas de salidas diez minutos antes. A veces los trenes tienen cinco minutos de retraso.",
+          "translation": "Normally it leaves from platform 4 or 5, but check the departure screens ten minutes beforehand. Sometimes trains have a five-minute delay.",
+          "note": "<code>sale del andén</code> + <code>tienen cinco minutos de retraso</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Vale, muchas gracias. Y una pregunta sobre Madrid: ¿cómo se va desde aquí a Gran Vía en transporte público?",
+          "translation": "Okay, thank you very much. And one question about Madrid: how do you get from here to Gran Vía by public transport?",
+          "note": "<code>¿cómo se va…?</code> + <code>en transporte público</code>."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Muy fácil. Coja el metro aquí mismo, la línea 1 dirección Pinar de Chamartín. No necesita hacer transbordo: pase cuatro estaciones y baje en la quinta parada, Gran Vía. Está a diez minutos en metro, pero también puede ir a pie en unos treinta minutos.",
+          "translation": "Very easy. Take the metro right here, line 1 toward Pinar de Chamartín. You don't need to transfer: go past four stations and get off at the fifth stop, Gran Vía. It's ten minutes by metro, though you can also go on foot in about thirty minutes.",
+          "note": "usted imperatives ('Coja', 'pase', 'baje') + <code>en metro</code> vs. 'a pie'."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Hoy llevo una maleta grande, así que cojo el metro. ¡Muchas gracias por todo!",
+          "translation": "Today I have a big suitcase, so I'm taking the metro. Thank you very much for everything!",
+          "note": "1st-sg. <code>yo cojo el metro</code> (g → j + article!)."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "¡De nada y buen viaje!",
+          "translation": "You're welcome, and have a great trip!",
+          "note": "Natural travel farewell."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Atocha Station & Spain's AVE Network",
+        "body": "Madrid-Puerta de Atocha is Spain's flagship rail hub, famous for the indoor tropical garden inside its historic hall. AVE high-speed trains connect Madrid with Valencia or Seville in roughly 2 to 2.5 hours."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: At Hotel Reception near Gran Vía (Check-In & Room Issues)",
+      "notes": [
+        "Bohdan checks into his hotel and returns to reception 15 minutes later about two small room issues. Notice how the entire interaction stays strictly in the Present Tense—no past tenses needed!",
+        "Focus on the fixed check-in and complaint formulas: <code>Tengo una reserva a nombre de…</code>, <code>habitación individual con desayuno incluido</code>, <code>en la planta baja</code>, <code>en la tercera planta</code>, 'no funciona el aire acondicionado', and <code>falta una toalla</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes! Bienvenido al Hotel Sol Gran Vía.",
+          "translation": "Good afternoon! Welcome to Hotel Sol Gran Vía.",
+          "note": "Warm reception welcome."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Buenas tardes. Tengo una reserva a nombre de Bohdan Savchenko para dos noches.",
+          "translation": "Good afternoon. I have a reservation under the name Bohdan Savchenko for two nights.",
+          "note": "Present Tense check-in formula: <code>tengo una reserva a nombre de…</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Un momento, por favor… Sí, aquí está: una habitación individual con desayuno incluido. ¿Me puede dar su pasaporte, por favor?",
+          "translation": "One moment, please… Yes, here it is: a single room with breakfast included. Could you give me your passport, please?",
+          "note": "<code>habitación individual con desayuno incluido</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Sí, claro, aquí tiene. Perdone, ¿a qué hora es el desayuno?",
+          "translation": "Yes, of course, here you are. Excuse me, what time is breakfast?",
+          "note": "Polite <code>aquí tiene</code> (usted) + breakfast time question."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El desayuno es desde las siete y media hasta las diez y media, en el comedor de la planta baja. Aquí tiene la tarjeta de su habitación, la 308, en la tercera planta. El ascensor está al fondo, a la derecha. La contraseña del wifi está en la tarjeta.",
+          "translation": "Breakfast is from 7:30 until 10:30, in the dining room on the ground floor. Here is your room key card, room 308, on the third floor. The elevator is at the back, on the right. The wifi password is on the card.",
+          "note": "'desde… hasta…' + 'planta baja' (floor 0) vs. 'tercera planta' (3rd floor)."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Perdone otra vez. Soy de la habitación 308. Tengo dos pequeños problemas: no funciona el aire acondicionado y hace bastante calor, y también falta una toalla en el baño.",
+          "translation": "Excuse me again. I'm from room 308. I have two small problems: the air conditioning isn't working and it's quite warm, and a towel is also missing in the bathroom.",
+          "note": "15 minutes later: singular 'no funciona el aire acondicionado' and <code>falta una toalla</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Lo siento mucho, señor Savchenko. Ahora mismo sube el técnico para revisar el aire acondicionado y en cinco minutos le suben dos toallas limpias. ¿Funciona bien el wifi?",
+          "translation": "I am very sorry, Mr. Savchenko. The technician is coming up right now to check the air conditioning, and in five minutes they'll bring you two clean towels. Is the wifi working well?",
+          "note": "Reception response + <code>¿Funciona bien el wifi?</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Sí, el wifi funciona muy bien. ¡Muchas gracias por su rapidez!",
+          "translation": "Yes, the wifi works very well. Thank you very much for your quick help!",
+          "note": "Polite thank-you."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Reception Formula for Room Issues",
+        "body": "Open concisely and politely: <code>Perdone, soy de la habitación [number].</code> Then state the exact issue using 'no funciona(n)…', 'falta(n)…', or <code>no hay…</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "en metro / en tren",
+      "a pie",
+      "coger (cojo)",
+      "el billete sencillo",
+      "de ida y vuelta",
+      "el andén",
+      "el transbordo",
+      "el retraso",
+      "a nombre de",
+      "la planta baja",
+      "no funciona(n)",
+      "falta(n)"
+    ],
+    "gaps": [
+      {
+        "prompt": "Para ir a Barcelona prefiero viajar ___ tren.",
+        "solution": "en",
+        "accepted": [
+          "en"
+        ],
+        "hint": "Preposition for mode of transport without an article.",
+        "explanation": "Mode of transport in Spanish always takes <code>en</code> with no article: <code>viajar en tren</code>."
+      },
+      {
+        "prompt": "El museo está muy cerca del hotel, así que vamos ___.",
+        "solution": "a pie",
+        "accepted": [
+          "a pie"
+        ],
+        "hint": "Fixed expression 'on foot' (watch out: never en pie!).",
+        "explanation": "'On foot' is always 'a pie' (<code>en pie</code> means 'standing up')."
+      },
+      {
+        "prompt": "Para llegar a tiempo al aeropuerto, yo siempre ___ un taxi. (coger)",
+        "solution": "cojo",
+        "accepted": [
+          "cojo"
+        ],
+        "hint": "1st-person singular (yo) of coger shifts g → j!",
+        "explanation": "To preserve the <code>/x/</code> sound before <code>o</code>, <code>yo</code> is spelled 'cojo' (never 'cogo')."
+      },
+      {
+        "prompt": "¿Vosotros ___ el Cercanías en Atocha o vais a pie? (coger)",
+        "solution": "cogéis",
+        "accepted": [
+          "cogéis"
+        ],
+        "hint": "2nd-person plural (vosotros) of an <code>-er</code> verb: keep 'g' before <code>e</code> and add a tilde!",
+        "explanation": "Before <code>e</code>, 'g' stays 'g' and the vosotros <code>-er</code> ending is <code>-éis</code>: <code>cogéis</code>."
+      },
+      {
+        "prompt": "Perdone, en mi habitación no ___ las luces del baño. (funcionar)",
+        "solution": "funcionan",
+        "accepted": [
+          "funcionan"
+        ],
+        "hint": "Check the number of the subject <code>las luces</code> (plural!).",
+        "explanation": "<code>las luces</code> is plural, so 'funcionar' must agree in the plural: <code>no funcionan las luces</code>."
+      },
+      {
+        "prompt": "Disculpe, en la habitación 204 ___ dos toallas en el baño. (faltar)",
+        "solution": "faltan",
+        "accepted": [
+          "faltan"
+        ],
+        "hint": "<code>dos toallas</code> is plural—match 'faltar' in number!",
+        "explanation": "'faltar' agrees in number with the item after it: plural <code>dos toallas</code> takes 'faltan'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I would like a round-trip ticket to Madrid, please.",
+        "solution": "Quiero un billete de ida y vuelta para Madrid, por favor.",
+        "accepted": [
+          "Quiero un billete de ida y vuelta para Madrid, por favor.",
+          "Quiero un billete de ida y vuelta a Madrid, por favor."
+        ],
+        "hint": "Round-trip ticket = un billete de ida y vuelta.",
+        "explanation": "Standard ticket-office formula: <code>Quiero un billete de ida y vuelta para Madrid, por favor.</code>"
+      },
+      {
+        "prompt": "I go downtown by metro, but I return to the hotel on foot.",
+        "solution": "Voy al centro en metro, pero vuelvo al hotel a pie.",
+        "accepted": [
+          "Voy al centro en metro, pero vuelvo al hotel a pie.",
+          "Yo voy al centro en metro, pero vuelvo al hotel a pie."
+        ],
+        "hint": "<code>en metro</code> (no article) vs. 'a pie'; don't forget <code>a + el = al</code>!",
+        "explanation": "Contrast <code>en metro</code> (no article) with 'a pie', plus the <code>al</code> contractions."
+      },
+      {
+        "prompt": "The train departs from platform 4 and arrives in Valencia at twelve.",
+        "solution": "El tren sale del andén 4 y llega a Valencia a las doce.",
+        "accepted": [
+          "El tren sale del andén 4 y llega a Valencia a las doce.",
+          "El tren sale del andén cuatro y llega a Valencia a las doce."
+        ],
+        "hint": "<code>salir de + el = del andén</code> and 'llegar a' (never llegar en!).",
+        "explanation": "Exact station prepositions: <code>sale del andén 4</code> and <code>llega a Valencia</code>."
+      },
+      {
+        "prompt": "I have a reservation under the name Sofía Melnyk.",
+        "solution": "Tengo una reserva a nombre de Sofía Melnyk.",
+        "accepted": [
+          "Tengo una reserva a nombre de Sofía Melnyk.",
+          "Yo tengo una reserva a nombre de Sofía Melnyk."
+        ],
+        "hint": "Fixed Present Tense check-in phrase: <code>a nombre de</code> (never en nombre de!).",
+        "explanation": "Hotel check-in uses Present Tense and <code>a nombre de</code>: <code>Tengo una reserva a nombre de…</code>"
+      },
+      {
+        "prompt": "Excuse me, the air conditioning isn't working.",
+        "solution": "Perdone, no funciona el aire acondicionado.",
+        "accepted": [
+          "Perdone, no funciona el aire acondicionado.",
+          "Disculpe, no funciona el aire acondicionado.",
+          "Perdone, el aire acondicionado no funciona."
+        ],
+        "hint": "Use 'funcionar' (singular!) for machines/devices, never <code>trabajar</code>.",
+        "explanation": "Devices and appliances use 'funcionar': 'Perdone, no funciona el aire acondicionado.'"
+      },
+      {
+        "prompt": "Two towels are missing in the bathroom.",
+        "solution": "En el baño faltan dos toallas.",
+        "accepted": [
+          "En el baño faltan dos toallas.",
+          "Faltan dos toallas en el baño."
+        ],
+        "hint": "<code>dos toallas</code> is plural, so use 'faltan'!",
+        "explanation": "'faltar' agrees with plural <code>dos toallas</code>: <code>En el baño faltan dos toallas.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Transport, COGER & Station Formulas",
+      "items": [
+        {
+          "term": "en metro / tren / autobús / tranvía / avión / coche / taxi",
+          "meaning": "mode of transport (always 'en' with NO article!)"
+        },
+        {
+          "term": "a pie",
+          "meaning": "on foot (never 'en pie'!)"
+        },
+        {
+          "term": "coger: cojo, coges, coge, cogemos, cogéis, cogen",
+          "meaning": "to take / catch transport (Spain; g → j in yo; + article: cojo el metro)"
+        },
+        {
+          "term": "AVE · Cercanías",
+          "meaning": "high-speed train · commuter rail in Spain"
+        },
+        {
+          "term": "el billete sencillo / de ida y vuelta",
+          "meaning": "one-way ticket / round-trip (return) ticket"
+        },
+        {
+          "term": "salir de (+ andén) · llegar a (+ place)",
+          "meaning": "depart from (platform) · arrive at / in"
+        },
+        {
+          "term": "hacer transbordo en · bajar en (+ parada)",
+          "meaning": "transfer / change lines at · get off at (stop)"
+        },
+        {
+          "term": "la salida · la llegada · tener retraso",
+          "meaning": "departure/exit · arrival · to be delayed"
+        },
+        {
+          "term": "la línea",
+          "meaning": "metro or bus line"
+        }
+      ]
+    },
+    {
+      "title": "Hotel Check-In & Room Issues",
+      "items": [
+        {
+          "term": "Tengo una reserva a nombre de…",
+          "meaning": "I have a reservation under the name… (always 'a nombre de'!)"
+        },
+        {
+          "term": "la recepción · el hotel",
+          "meaning": "reception / front desk · hotel (silent h!)"
+        },
+        {
+          "term": "la habitación individual / doble",
+          "meaning": "single / double room"
+        },
+        {
+          "term": "el desayuno incluido",
+          "meaning": "breakfast included"
+        },
+        {
+          "term": "la planta baja (0 / PB)",
+          "meaning": "ground floor (street level)"
+        },
+        {
+          "term": "la llave / la tarjeta",
+          "meaning": "key / key card"
+        },
+        {
+          "term": "No funciona / No funcionan…",
+          "meaning": "Doesn't work (sg.) / Don't work (pl.) — for devices!"
+        },
+        {
+          "term": "Falta / Faltan…",
+          "meaning": "Is missing (sg.) / Are missing (pl.)"
+        },
+        {
+          "term": "No hay agua caliente · el wifi · el aire acondicionado · la toalla",
+          "meaning": "There is no hot water · wi-fi (/ˈwifi/) · air conditioning · towel"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blanks: 'Yo siempre ___ el metro para ir al centro, pero hoy voy ___ porque hace sol.'",
+      "options": [
+        "cogo / en pie",
+        "cojo / a pie",
+        "coja / a pie",
+        "cojo / en pie"
+      ],
+      "answer": 1,
+      "why": "In 'yo', 'coger' shifts g → j ('cojo'), and 'on foot' is always 'a pie'."
+    },
+    {
+      "prompt": "Fill in the blank: '¿Vosotros ___ el AVE o vais en avión a Sevilla?'",
+      "options": [
+        "cogéis",
+        "cojéis",
+        "cogís",
+        "cogeis"
+      ],
+      "answer": 0,
+      "why": "'coger' is an -er verb; before 'e', 'g' remains 'g' and vosotros takes a tilde: 'cogéis'."
+    },
+    {
+      "prompt": "Fill in the blanks: 'El AVE sale ___ andén 7 y llega ___ Valencia a las doce y media.'",
+      "options": [
+        "de el / en",
+        "del / en",
+        "al / a",
+        "del / a"
+      ],
+      "answer": 3,
+      "why": "'salir de + el = del' ('del andén 7') and 'llegar a' ('llega a Valencia', never 'en'!)"
+    },
+    {
+      "prompt": "What is the Spanish word for changing from metro line 1 to line 3 at Sol station?",
+      "options": [
+        "el retraso",
+        "el andén",
+        "el transbordo",
+        "el billete sencillo"
+      ],
+      "answer": 2,
+      "why": "Changing from one line to another is called 'el transbordo' ('hacer transbordo en Sol')."
+    },
+    {
+      "prompt": "Fill in the blank: 'Perdone, tengo una reserva ___ nombre de Laura García.'",
+      "options": [
+        "en",
+        "por",
+        "de",
+        "a"
+      ],
+      "answer": 3,
+      "why": "The fixed Spanish hotel booking formula is 'a nombre de…' (never 'en nombre de')."
+    },
+    {
+      "prompt": "Fill in the blanks: 'Perdone, en la habitación 201 no ___ las luces y ___ una toalla.'",
+      "options": [
+        "funciona / falta",
+        "funcionan / falta",
+        "funcionan / faltan",
+        "trabajan / falta"
+      ],
+      "answer": 1,
+      "why": "Plural 'las luces' takes 'funcionan' and singular 'una toalla' takes 'falta'. Never use 'trabajar' for devices."
+    },
+    {
+      "prompt": "Which sentence accurately fixes 'El aire acondicionado no trabaja y falta dos toallas'?",
+      "options": [
+        "El aire acondicionado no funciona y falta dos toallas.",
+        "El aire acondicionado no trabaja y faltan dos toallas.",
+        "El aire acondicionado no funciona y faltan dos toallas.",
+        "El aire acondicionado no funcionan y faltan dos toallas."
+      ],
+      "answer": 2,
+      "why": "Devices use 'funciona' (singular with 'el aire acondicionado'), and plural 'dos toallas' requires 'faltan'."
+    },
+    {
+      "prompt": "Where is the hotel restaurant if reception tells you 'Está en la planta baja'?",
+      "options": [
+        "On the ground floor (street level, elevator button 0 / PB)",
+        "On the third floor",
+        "In the basement under the car park",
+        "On the hotel rooftop"
+      ],
+      "answer": 0,
+      "why": "In Spain, 'la planta baja' is the ground / street-level floor (marked 0 or PB in elevators)."
+    }
+  ],
+  "mission": {
+    "title": "Module 11 Capstone: Arriving in Madrid (L32 + L33 + L34)",
+    "prompt": "Complete this 3-stage Madrid traveler scenario in writing and speak all 3 parts aloud, integrating all of Module 11 (strictly Present Tense + L33 affirmative imperative; NO past tenses, NO <code>ir a + infinitive</code>, and NO tener que / hay que!). Stage 1 (Atocha Station, usted, 3–4 sentences): buy a round-trip ticket (<code>billete de ida y vuelta</code>) to Seville or Valencia, ask the price, platform (<code>andén</code>), arrival time, which metro line goes downtown, and whether you need a transfer (transbordo). Stage 2 (Getting to the Hotel &amp; Texting a Friend, 4–5 sentences): politely ask a passerby (usted) whether there is a pharmacy nearby and how to get to your hotel; then text a friend (<code>tú</code>) walking directions from the station to your hotel with at least 1 ordinal (primer/segunda/tercer), 1 sentence with personal 'a' (e.g. <code>Espero a mi amiga Marta en la plaza</code>), and 1 sentence with <code>en</code> + transport or 'a pie'. Stage 3 (Hotel Reception, 4–5 sentences): check in (<code>Tengo una reserva a nombre de…</code>, room type, nights, breakfast, floor), then add a separate polite message reporting 2 room issues—one singular ('no funciona / falta') and one plural ('no funcionan / faltan').",
+    "criteria": [
+      "L32: included city places, accurate prepositions (al, del, desde… hasta…), at least 1 properly agreed ordinal (primer / segunda / tercera), and personal 'a' before a specific person.",
+      "L33: used polite street formulas ('Perdone, ¿hay… por aquí?', '¿Cómo se va a…?') and consistent tú directions with NO negative imperatives or attached pronouns.",
+      "L34: accurately used 'en' + bare transport vs. 'a pie', 'coger' (cojo), station terms (billete de ida y vuelta, andén, línea, transbordo), check-in ('tengo una reserva a nombre de…'), and 2 room issues (1 singular + 1 plural).",
+      "Maintained A1 grammar purity: no past tenses, ir a + infinitive, tener que / hay que, 'en pie', 'cogo', or 'en nombre de'."
+    ]
+  }
+}

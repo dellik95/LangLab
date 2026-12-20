@@ -1,0 +1,866 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Use polite formulas for asking directions in both <code>tú</code> and usted registers (Perdona / Perdone, <code>¿dónde está…?</code>, <code>¿cómo se va a…?</code>, <code>¿hay… por aquí?</code>).",
+    "Accurately form and recognize the affirmative imperative of 8 key direction verbs for <code>tú</code> (sigue, gira, cruza, toma, coge, baja, sube, pasa) and usted (siga, gire, cruce, tome, coja, baje, suba, pase), including spelling shifts z → c and g → j.",
+    "Use the practical Present Tense alternative (sigues todo recto, giras a la derecha) together with ordinals and street landmarks (esquina, manzana, rotonda, paso de peatones, a cinco minutos a pie).",
+    "Name the four compass points (<code>el norte</code>, <code>el sur</code>, <code>el este</code>, <code>el oeste</code>) and describe geographic location in a city or across Spain (en el sur de España, al norte del centro)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Polite Formulas for Asking Directions & Compass Points",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Navigating historic Seville: polite street questions and step-by-step city directions.",
+        "altText": "Spanish city street with directional signs and pedestrian area"
+      },
+      "notes": [
+        "When stopping a stranger on the street in Spain, always open with a polite attention-getter: 'Perdone' (formal <code>usted</code>, for adults or older strangers) or 'Perdona' (informal <code>tú</code>, for peers or younger people). You will also hear 'Disculpe / Disculpa' or simple <code>Perdón</code>.",
+        "Choose your question structure based on what you are looking for. For a specific, known place with a definite article (<code>el / la</code>), ask <code>¿Dónde está la Catedral / el museo?</code> or <code>¿Cómo se va a la estación / al parque?</code> (remember <code>a + el = al</code>!). In <code>¿Cómo se va a…?</code>, impersonal <code>se</code> (Lesson 28) means the verb <code>va</code> is <mark>ALWAYS</mark> 3rd-person singular (never <code>se vas</code>!).",
+        "For any nearby service with an indefinite article (<code>un / una</code>), use <code>hay</code> and the natural phrase <code>por aquí</code> ('around here'): <code>Perdona, ¿hay una farmacia por aquí?</code>, <code>Perdone, ¿hay un banco por aquí cerca?</code>. Keep <code>hay</code> and <code>estar</code> cleanly apart: <code>¿Dónde está la Catedral?</code> (specific landmark) vs. <code>¿Hay una farmacia por aquí?</code> (any pharmacy). To check distance, ask <code>¿Está cerca o lejos?</code> or <code>¿Está lejos a pie?</code>.",
+        "All four compass points are masculine and lowercase: <code>el norte</code> (north), <code>el sur</code> (south), <code>el este</code> (east), <code>el oeste</code> (west). Contrast <code>en el [point] de</code> (inside a region/country: <code>Sevilla está en el sur de España</code>) with <code>al [point] de</code> (located in a direction from a landmark: <code>El parque está al sur del centro</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Purpose",
+            "Spanish Formula (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Formal attention (usted)",
+              "Perdone,… / Disculpe,…",
+              "Excuse me,… (formal)"
+            ],
+            [
+              "Informal attention (tú)",
+              "Perdona,… / Disculpa,…",
+              "Excuse me,… (informal)"
+            ],
+            [
+              "Find a specific place",
+              "¿Dónde está el museo?",
+              "Where is the museum?"
+            ],
+            [
+              "Ask the route to a place",
+              "¿Cómo se va al parque?",
+              "How do you get to the park?"
+            ],
+            [
+              "Find any nearby service",
+              "¿Hay una farmacia por aquí?",
+              "Is there a pharmacy around here?"
+            ],
+            [
+              "Check walking distance",
+              "¿Está muy lejos a pie?",
+              "Is it very far on foot?"
+            ],
+            [
+              "Compass points",
+              "el norte / el sur / el este / el oeste",
+              "north / south / east / west"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cómo se va a la Plaza de España? ¿Está lejos a pie?",
+          "Excuse me, how do you get to Plaza de España? Is it far on foot?",
+          "",
+          "/peɾˈðone ˈkomo se ˈβa a la ˈplaθa ðe esˈpaɲa esˈta ˈlexos a ˈpje/"
+        ],
+        [
+          "Perdona, ¿hay una parada de metro por aquí cerca?",
+          "Excuse me, is there a metro stop somewhere around here?",
+          "",
+          "/peɾˈðona aj ˈuna paˈɾaða ðe ˈmetɾo poɾ aˈki ˈθeɾka/"
+        ],
+        [
+          "Sevilla está en el sur de España, y el barrio de Santa Cruz está al este de la Catedral.",
+          "Seville is in the south of Spain, and the Santa Cruz neighborhood is east of the Cathedral.",
+          "",
+          "/seˈβiʎa esˈta en el ˈsuɾ ðe esˈpaɲa i el ˈbarjo ðe ˈsanta ˈkɾuθ esˈta al ˈeste ðe la kateˈðɾal/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch 'hay' vs. 'estar' and '¿Cómo se va a…?'",
+        "body": "Never say <code>¿Dónde hay la Catedral?</code> or <code>¿Cómo se vas al parque?</code>. For a specific place, always use <code>¿Dónde está la Catedral?</code> or impersonal <code>¿Cómo se va al parque?</code> (always 3rd-sg. <code>va</code> + 'a'); for any nearby service, use <code>¿Hay una farmacia por aquí?</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Basic Affirmative Imperative for Directions (tú & usted)",
+      "notes": [
+        "The affirmative imperative (Imperativo Afirmativo) gives crisp, clear instructions: 'Go straight! Turn right! Cross the square!'. At A1 level we focus strictly on affirmative forms (<strong>NO</strong> negative commands and <strong>NO</strong> attached pronouns!) for core direction verbs in <code>tú</code> (to a friend or peer) and <code>usted</code> (to an adult/older stranger).",
+        "Golden shortcut for <code>tú</code>: for all these direction verbs, the <code>tú</code> affirmative imperative is 100% identical to the 3rd-person singular Presente (<code>él / ella</code>)! Just drop <code>-s</code> from Presente <code>tú</code>: girar → <code>¡Gira!</code>, cruzar → <code>¡Cruza!</code>, seguir (e→i) → <code>¡Sigue!</code>, coger → <code>¡Coge!</code>, subir → <code>¡Sube!</code>, bajar → <code>¡Baja!</code>, pasar → <code>¡Pasa!</code>, tomar → <code>¡Toma!</code>.",
+        "Golden shortcut for <code>usted</code> ('the opposite-vowel rule'): take the Presente <code>yo</code> stem (drop <code>-o</code>) and add the opposite vowel: <code>-ar</code> verbs take <code>-e</code> (girar/giro → 'gire', tomar/tomo → 'tome', bajar/bajo → 'baje', pasar/paso → 'pase', perdonar/perdono → 'perdone'), while <code>-er / -ir</code> verbs take <code>-a</code> (subir/subo → 'suba', seguir/sigo → 'siga'). Notice that 'sigue' keeps silent <code>u</code> before <code>e</code> for hard <code>/g/</code>, whereas 'siga' drops <code>u</code> before 'a'!",
+        "<p>Two mandatory spelling changes in <code>usted</code> keep the pronunciation intact:</p><ol><li>'cruzar' (z → c before e): 'cruce' (never 'cruze'!)</li><li>'coger' (g → j before a, matching yo 'cojo'): 'coja' (never 'coga'!).</li></ol><p>Keep your register consistent throughout (<code>Siga y gire</code> or <code>Sigue y gira</code>). Quick Spain recognition note: addressing a group of friends (<code>vosotros</code>) simply swaps the infinitive's final <code>-r</code> for <code>-d</code> (girad, cruzad, seguid, coged).</p>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive",
+            "Meaning (EN)",
+            "Presente yo (clue)",
+            "tú Imperative",
+            "usted Imperative",
+            "Note"
+          ],
+          "rows": [
+            [
+              "seguir (e→i)",
+              "continue, keep going",
+              "sigo",
+              "sigue",
+              "siga",
+              "e→i; drop 'u' in siga"
+            ],
+            [
+              "girar",
+              "turn",
+              "giro",
+              "gira",
+              "gire",
+              "regular -ar → -e"
+            ],
+            [
+              "cruzar",
+              "cross",
+              "cruzo",
+              "cruza",
+              "cruce",
+              "spelling z → c"
+            ],
+            [
+              "tomar",
+              "take (street / turn)",
+              "tomo",
+              "toma",
+              "tome",
+              "regular -ar → -e"
+            ],
+            [
+              "coger",
+              "take / catch (Spain)",
+              "cojo",
+              "coge",
+              "coja",
+              "spelling g → j"
+            ],
+            [
+              "bajar",
+              "go down, get off",
+              "bajo",
+              "baja",
+              "baje",
+              "regular -ar → -e"
+            ],
+            [
+              "subir",
+              "go up, get on",
+              "subo",
+              "sube",
+              "suba",
+              "regular -ir → -a"
+            ],
+            [
+              "pasar",
+              "pass, go past",
+              "paso",
+              "pasa",
+              "pase",
+              "regular -ar → -e"
+            ],
+            [
+              "perdonar",
+              "excuse",
+              "perdono",
+              "perdona",
+              "perdone",
+              "polite opener"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Siga todo recto por esta avenida, cruce el paso de peatones y gire a la derecha en el segundo semáforo.",
+          "Go straight ahead along this avenue, cross the crosswalk, and turn right at the second traffic light.",
+          "",
+          "/ˈsiɣa ˈtoðo ˈrekto poɾ ˈesta aβeˈniða ˈkɾuθe el ˈpaso ðe peaˈtones i ˈxiɾe a la ðeˈɾetʃa en el seˈɣundo seˈmafoɾo/"
+        ],
+        [
+          "Pasa el puente, sube por la primera calle y coge el autobús en la rotonda.",
+          "Pass the bridge, go up the first street, and catch the bus at the roundabout.",
+          "",
+          "/ˈpasa el ˈpwente ˈsuβe poɾ la pɾiˈmeɾa ˈkaʎe i ˈkoxe el awtoˈβus en la roˈtonda/"
+        ],
+        [
+          "Tome la tercera calle a la izquierda y baje dos manzanas hasta la plaza.",
+          "Take the third street on the left and go down two blocks to the square.",
+          "",
+          "/ˈtome la teɾˈθeɾa ˈkaʎe a la iθˈkjeɾða i ˈβaxe ˈðos manˈθanas ˈasta la ˈplaθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Master Three Spelling-Sensitive usted Forms: siga, cruce, coja",
+        "body": "Avoid the classic spelling traps 'sigua', 'cruze', and 'coga'. Check pronunciation: 'siga' (no u before a), 'cruce' (z → c before e for <code>/θ/</code>), and 'coja' (g → j before a for <code>/x/</code>). Always keep register consistent (<code>Siga y gire</code>, never <code>Siga y gira</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The Practical Present Tense Alternative & Street Landmarks",
+      "notes": [
+        "In everyday spoken Spanish in Spain, locals very frequently give directions not only with the imperative, but also using the ordinary Present Tense (Presente) in <code>tú</code> ('You go straight, you cross the square, you turn left…') or <code>usted</code> ('You go straight…'). It sounds warm, natural, and conversational—especially for multi-step routes with sequencers like <code>primero, luego, después, al final</code>.",
+        "Notice a handy overlap: forms like 'sigue / gira / cruza' are BOTH the <code>tú</code> imperative AND the <code>usted</code> Present Tense form! Context makes the register completely clear: talking to a friend, <code>Sigue todo recto</code> is an informal imperative, whereas <code>Usted sigue todo recto, luego gira…</code> is polite descriptive Present Tense.",
+        "Lock in Spain's essential street collocations: <code>seguir todo recto</code> (always invariable <code>todo recto</code>, never <code>toda recta</code>!), <code>girar a la derecha / a la izquierda</code> (turn right / left—no <code>de</code>, unlike static <code>a la derecha del museo</code>), <code>en la esquina</code> (on the corner), <code>al final de la calle</code> (at the end of the street), and <code>estar a + [number] + minutos a pie</code> (<code>Está a cinco minutos a pie</code>—preposition 'a' twice, never <code>en cinco minutos en pie</code>!).",
+        "Watch out for the two meanings of <code>la manzana</code>: in food (Lesson 26) it means 'apple', while in Spanish city directions it means 'city block' (<code>dos manzanas</code> = two blocks). And in Spain, 'straight ahead' is always <code>todo recto</code> while 'to the right' is <code>a la derecha</code>—so there is never any confusion!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Direction Style",
+            "tú Register (Informal)",
+            "usted Register (Formal)"
+          ],
+          "rows": [
+            [
+              "Imperative (crisp command)",
+              "Sigue todo recto, cruza la plaza y gira a la derecha.",
+              "Siga todo recto, cruce la plaza y gire a la derecha."
+            ],
+            [
+              "Present Tense (soft walkthrough)",
+              "Primero sigues todo recto, luego cruzas la plaza y giras a la derecha.",
+              "Usted sigue todo recto, luego cruza la plaza y gira a la derecha."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Es muy fácil: sigues todo recto tres manzanas, cruzas el paso de peatones y el museo está en la esquina, a cinco minutos a pie.",
+          "It's very easy: you go straight ahead for three blocks, cross the crosswalk, and the museum is on the corner, five minutes away on foot.",
+          "",
+          "/es muj ˈfaθil ˈsiɣes ˈtoðo ˈrekto ˈtɾez manˈθanas ˈkɾuθas el ˈpaso ðe peaˈtones i el muˈseo esˈta en la esˈkina a ˈθiŋko miˈnutos a ˈpje/"
+        ],
+        [
+          "En la rotonda coges la segunda avenida a la izquierda y bajas hasta el río.",
+          "At the roundabout you take the second avenue on the left and go down to the river.",
+          "",
+          "/en la roˈtonda ˈkoxes la seˈɣunda aβeˈniða a la iθˈkjeɾða i ˈβaxas ˈasta el ˈrio/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Golden Walking-Distance Formula: 'a cinco minutos a pie'",
+        "body": "Spanish uses 'a' for distance away and 'a pie' for 'on foot': <code>La estación está a cinco minutos a pie.</code> Never translate it literally as <code>en cinco minutos en pie</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: Direction Verbs, Landmarks & Compass Points",
+      "notes": [
+        "Learn all 21 essential words and phrases for asking and giving directions with European Spanish (es-ES) IPA. Notice interdental <code>/θ/</code> in 'cruzar', <code>izquierda</code>, 'manzana', <code>cerca</code>, and <code>cinco</code>, and <code>/x/</code> in 'girar', 'coger', 'bajar', and <code>lejos</code>.",
+        "Combine these seamlessly with Lesson 32 ordinals: <code>en el primer semáforo</code>, <code>en la segunda esquina</code>, <code>tome la tercera calle a la izquierda</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "todo recto",
+              "straight ahead",
+              "adv. phrase",
+              "/ˈtoðo ˈrekto/",
+              "Siga todo recto hasta el puente."
+            ],
+            [
+              "a la derecha",
+              "to the right, on the right",
+              "adv. phrase",
+              "/a la ðeˈɾetʃa/",
+              "Gira a la derecha en el semáforo."
+            ],
+            [
+              "a la izquierda",
+              "to the left, on the left",
+              "adv. phrase",
+              "/a la iθˈkjeɾða/",
+              "Tome la segunda calle a la izquierda."
+            ],
+            [
+              "girar",
+              "to turn",
+              "verb (-ar)",
+              "/xiˈɾaɾ/",
+              "Gire a la derecha en la esquina."
+            ],
+            [
+              "cruzar",
+              "to cross",
+              "verb (-ar)",
+              "/kɾuˈθaɾ/",
+              "Cruce la avenida por el paso de peatones."
+            ],
+            [
+              "seguir (e→i)",
+              "to continue, keep going",
+              "verb (-ir)",
+              "/seˈɣiɾ/",
+              "Sigue todo recto tres manzanas."
+            ],
+            [
+              "pasar",
+              "to pass, go past",
+              "verb (-ar)",
+              "/paˈsaɾ/",
+              "Pasa el banco y el museo está allí."
+            ],
+            [
+              "tomar",
+              "to take (a street / turn / transport)",
+              "verb (-ar)",
+              "/toˈmaɾ/",
+              "Toma la primera avenida a la izquierda."
+            ],
+            [
+              "coger",
+              "to take / catch (Spain)",
+              "verb (-er)",
+              "/koˈxeɾ/",
+              "Coja la tercera calle después del parque."
+            ],
+            [
+              "bajar",
+              "to go down; to get off",
+              "verb (-ar)",
+              "/baˈxaɾ/",
+              "Baja por esta calle hasta la plaza."
+            ],
+            [
+              "subir",
+              "to go up; to get on",
+              "verb (-ir)",
+              "/suˈβiɾ/",
+              "Sube por la avenida hasta la rotonda."
+            ],
+            [
+              "la esquina",
+              "street corner",
+              "f. noun",
+              "/esˈkina/",
+              "La farmacia está en la esquina."
+            ],
+            [
+              "la manzana",
+              "city block",
+              "f. noun",
+              "/manˈθana/",
+              "Camina dos manzanas todo recto."
+            ],
+            [
+              "la rotonda",
+              "roundabout",
+              "f. noun",
+              "/roˈtonda/",
+              "En la rotonda, gira a la izquierda."
+            ],
+            [
+              "el paso de peatones",
+              "crosswalk, zebra crossing",
+              "m. phrase",
+              "/ˈpaso ðe peaˈtones/",
+              "Cruza por el paso de peatones."
+            ],
+            [
+              "el norte",
+              "north",
+              "m. noun",
+              "/ˈnoɾte/",
+              "Bilbao está en el norte de España."
+            ],
+            [
+              "el sur",
+              "south",
+              "m. noun",
+              "/ˈsuɾ/",
+              "Sevilla está en el sur de España."
+            ],
+            [
+              "el este",
+              "east",
+              "m. noun",
+              "/ˈeste/",
+              "Valencia está en el este de España."
+            ],
+            [
+              "el oeste",
+              "west",
+              "m. noun",
+              "/oˈeste/",
+              "El río está al oeste del centro."
+            ],
+            [
+              "cerca / lejos",
+              "near, close / far",
+              "adverbs",
+              "/ˈθeɾka/ · /ˈlexos/",
+              "¿Está cerca o lejos del metro?"
+            ],
+            [
+              "a cinco minutos a pie",
+              "five minutes away on foot",
+              "adv. phrase",
+              "/a ˈθiŋko miˈnutos a ˈpje/",
+              "La estación está a cinco minutos a pie."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Two Meanings of 'la manzana'",
+        "body": "At the supermarket <code>una manzana</code> is an apple, but when a Spaniard tells you <code>Siga dos manzanas todo recto</code>, it means two city blocks!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: Formal Street Directions in Seville (usted)",
+      "notes": [
+        "Taras, a traveler from Ukraine, asks an older Seville local for directions near the Cathedral. Watch the consistent formal <code>usted</code> register from start to finish: 'Perdone', 'Siga', 'pase', 'cruce' (z → c), 'Mire', 'baje', 'tome', and <code>puede coger</code>.",
+        "Notice Taras's practical real-world habit: he repeats the route back aloud in 1st-person Presente ('sigo, bajo, tomo, cruzo') to double-check every step."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Taras",
+          "target": "Buenos días. Perdone, ¿hay una farmacia por aquí cerca?",
+          "translation": "Good morning. Excuse me, is there a pharmacy somewhere around here?",
+          "note": "Formal 'Perdone' + <code>¿hay una… por aquí cerca?</code>."
+        },
+        {
+          "speaker": "Señora",
+          "target": "Sí, claro, muy cerca. Siga todo recto por esta avenida, pase el primer semáforo y cruce el paso de peatones. La farmacia está en la esquina, justo enfrente de un banco. Está a tres minutos a pie.",
+          "translation": "Yes, of course, very close. Go straight ahead along this avenue, pass the first traffic light, and cross the crosswalk. The pharmacy is on the corner, right opposite a bank. It's three minutes away on foot.",
+          "note": "usted imperatives: 'Siga', 'pase', 'cruce' (z → c) + 'a tres minutos a pie'."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Muchas gracias! Y perdone otra pregunta: ¿cómo se va desde aquí a la Plaza de España? ¿Está muy lejos?",
+          "translation": "Thank you very much! And excuse me for one more question: how do you get from here to Plaza de España? Is it very far?",
+          "note": "Impersonal <code>¿cómo se va…?</code> + <code>desde aquí</code>."
+        },
+        {
+          "speaker": "Señora",
+          "target": "No, está al sur del centro, a unos quince minutos a pie. Es un paseo muy bonito. Mire, desde la farmacia, baje por la avenida de la Constitución hasta la gran rotonda. En la rotonda, tome la segunda salida a la izquierda y cruce el parque. Al final del parque está la Plaza de España.",
+          "translation": "No, it's south of the center, about fifteen minutes on foot. It's a very lovely walk. Look, from the pharmacy, go down Avenida de la Constitución to the big roundabout. At the roundabout, take the second exit on the left and cross the park. At the end of the park is Plaza de España.",
+          "note": "<code>al sur del centro</code> + usted imperatives 'Mire', 'baje', 'tome', 'cruce'."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Entonces: sigo todo recto, bajo hasta la rotonda, tomo la segunda salida a la izquierda y cruzo el parque. ¿Verdad?",
+          "translation": "So: I go straight ahead, go down to the roundabout, take the second exit on the left, and cross the park. Right?",
+          "note": "Confirming directions aloud in 1st-sg. Presente (yo)."
+        },
+        {
+          "speaker": "Señora",
+          "target": "¡Exacto! También puede coger el metro en la parada Puerta de Jerez, pero hoy hace muy buen tiempo para caminar.",
+          "translation": "Exactly! You can also take the metro at the Puerta de Jerez stop, though today the weather is lovely for walking.",
+          "note": "<code>puede coger</code> (usted) + <code>hace muy buen tiempo</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Genial! Muchísimas gracias por su ayuda.",
+          "translation": "Great! Thank you so much for your help.",
+          "note": "<code>gracias por su ayuda</code> (possessive <code>su</code> for usted)."
+        },
+        {
+          "speaker": "Señora",
+          "target": "De nada, ¡buen paseo!",
+          "translation": "You're welcome, enjoy your walk!",
+          "note": "Warm Spanish farewell."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Repeat Directions Back Aloud!",
+        "body": "Locals in Spain are happy to help but often speak briskly. Repeating the route back in <code>yo</code> Presente (<code>Entonces: sigo recto, bajo… ¿verdad?</code>) is the easiest real-life trick to make sure you caught every turn."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Text Message from a Friend in Santa Cruz (tú)",
+      "notes": [
+        "Spanish friend Diego texts Iryna directions from the metro exit to a cozy <code>café</code> in Seville's Barrio de Santa Cruz.",
+        "See how naturally Diego blends conversational <code>tú</code> Presente ('subes, pasas, giras, sigues') with crisp <code>tú</code> imperatives ('Cruza, coge') plus compass cues (<code>hacia el este</code>, <code>al norte de la biblioteca</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "¡Hola, Diego! Ya estoy en la salida del metro. Perdona, ¿dónde está exactamente la cafetería? No conozco bien este barrio.",
+          "translation": "Hi, Diego! I'm at the metro exit already. Sorry, where exactly is the café? I don't know this neighborhood well yet.",
+          "note": "Informal 'Perdona' + specific <code>¿dónde está la cafetería?</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Hola, Iryna! Es superfácil, estás a cinco minutos a pie. Primero subes una manzana hacia el este y pasas la plaza pequeña con los naranjos. Luego giras a la izquierda en la segunda calle y sigues todo recto hasta el final. Cruza el paso de peatones y coge la primera calle estrecha a la derecha: la cafetería está justo allí, al norte de la biblioteca.",
+          "translation": "Hi, Iryna! It's super easy, you're five minutes away on foot. First you go up one block to the east and pass the little square with the orange trees. Then you turn left on the second street and go straight ahead to the end. Cross the crosswalk and take the first narrow street on the right: the café is right there, north of the library.",
+          "note": "<code>tú</code> Presente ('subes, pasas, giras, sigues') + <code>tú</code> imperative ('Cruza, coge') + <code>hacia el este</code>, <code>al norte de</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Vale, perfecto! Subo una manzana, paso la plaza, giro a la izquierda en la segunda calle y cruzo el paso de peatones. ¡Llego en cinco minutos!",
+          "translation": "Okay, perfect! I go up one block, pass the square, turn left on the second street, and cross the crosswalk. I'll be there in five minutes!",
+          "note": "Confirming the route in yo Presente + natural <code>¡Llego en cinco minutos!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Distance 'a cinco minutos' vs. Arrival 'en cinco minutos'",
+        "body": "Use 'a' for how far away a place is (<code>La cafetería está a cinco minutos a pie</code>), and <code>en</code> for how soon you will arrive (<code>¡Llego en cinco minutos!</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "Perdone / Perdona",
+      "¿Cómo se va a…?",
+      "todo recto",
+      "a la derecha",
+      "a la izquierda",
+      "sigue / siga",
+      "gira / gire",
+      "cruza / cruce",
+      "coge / coja",
+      "la esquina",
+      "la rotonda",
+      "a cinco minutos a pie"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿___ una parada de metro por aquí?",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "Asking about any nearby stop (indefinite article una).",
+        "explanation": "Asking if any unspecified service exists nearby always uses <code>¿Hay…?</code>."
+      },
+      {
+        "prompt": "Perdona, ¿cómo se ___ al museo de arte?",
+        "solution": "va",
+        "accepted": [
+          "va"
+        ],
+        "hint": "Impersonal 'how do you get to…' always takes 3rd-person singular.",
+        "explanation": "Impersonal <code>¿Cómo se va a…?</code> always uses 3rd-person singular <code>va</code> (never <code>se vas</code>)."
+      },
+      {
+        "prompt": "(usted) ___ todo recto dos manzanas hasta el semáforo. (seguir)",
+        "solution": "Siga",
+        "accepted": [
+          "Siga",
+          "siga"
+        ],
+        "hint": "usted imperative of seguir (yo sigo) → opposite vowel <code>-a</code> (drop the u!).",
+        "explanation": "The <code>yo</code> stem 'sig-' + opposite vowel <code>-a</code> gives 'Siga' (no <code>u</code> before 'a')."
+      },
+      {
+        "prompt": "(usted) Siga recto y ___ la avenida por el paso de peatones. (cruzar)",
+        "solution": "cruce",
+        "accepted": [
+          "cruce",
+          "Cruce"
+        ],
+        "hint": "<code>-ar</code> verb in usted imperative takes -e, with spelling shift z → c!",
+        "explanation": "In 'cruzar', 'z' changes to 'c' before <code>e</code> to preserve <code>/θ/</code>: 'cruce'."
+      },
+      {
+        "prompt": "(usted) En la rotonda, ___ la primera calle a la derecha. (coger)",
+        "solution": "coja",
+        "accepted": [
+          "coja",
+          "Coja"
+        ],
+        "hint": "usted imperative of coger (yo cojo): spelling shift g → j!",
+        "explanation": "From <code>yo cojo</code> + <code>-a</code> we form 'coja' (with 'j' to keep the <code>/x/</code> sound)."
+      },
+      {
+        "prompt": "La estación no está lejos: está ___ cinco minutos a pie.",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "Fixed walking-distance phrase 'five minutes away on foot'.",
+        "explanation": "Distance in minutes takes the preposition 'a': <code>Está a cinco minutos a pie</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Excuse me, how do you get to the station? (formal, usted)",
+        "solution": "Perdone, ¿cómo se va a la estación?",
+        "accepted": [
+          "Perdone, ¿cómo se va a la estación?",
+          "Disculpe, ¿cómo se va a la estación?"
+        ],
+        "hint": "Formal Perdone + impersonal formula <code>¿cómo se va a…?</code>.",
+        "explanation": "Polite 'Perdone' + impersonal <code>¿cómo se va a la estación?</code>."
+      },
+      {
+        "prompt": "Excuse me, is there a pharmacy around here? (informal, tú)",
+        "solution": "Perdona, ¿hay una farmacia por aquí?",
+        "accepted": [
+          "Perdona, ¿hay una farmacia por aquí?",
+          "Perdona, ¿hay una farmacia por aquí cerca?"
+        ],
+        "hint": "Informal Perdona + hay (indefinite una) + por <code>aquí</code>.",
+        "explanation": "For any nearby pharmacy, use <code>¿hay una farmacia por aquí?</code>."
+      },
+      {
+        "prompt": "Go straight ahead and turn right. (formal, usted)",
+        "solution": "Siga todo recto y gire a la derecha.",
+        "accepted": [
+          "Siga todo recto y gire a la derecha."
+        ],
+        "hint": "Keep formal usted in both verbs: seguir → siga, girar → gire.",
+        "explanation": "Both imperatives stay consistently in <code>usted</code>: <code>Siga todo recto y gire a la derecha.</code>"
+      },
+      {
+        "prompt": "Go two blocks and turn left at the roundabout. (informal, tú)",
+        "solution": "Sigue dos manzanas y gira a la izquierda en la rotonda.",
+        "accepted": [
+          "Sigue dos manzanas y gira a la izquierda en la rotonda.",
+          "Sigue todo recto dos manzanas y gira a la izquierda en la rotonda."
+        ],
+        "hint": "<code>tú</code> imperative = <code>él</code>/ella Presente (sigue, gira); 'block' = la manzana.",
+        "explanation": "In <code>tú</code> use 'Sigue' (e→i) and 'gira', with <code>la rotonda</code> for roundabout."
+      },
+      {
+        "prompt": "Cross the crosswalk and take the metro. (formal, usted)",
+        "solution": "Cruce el paso de peatones y coja el metro.",
+        "accepted": [
+          "Cruce el paso de peatones y coja el metro.",
+          "Cruce por el paso de peatones y coja el metro.",
+          "Cruce el paso de peatones y tome el metro."
+        ],
+        "hint": "Two usted spelling changes: cruzar → cruce (z → c), coger → coja (g → j).",
+        "explanation": "Mandatory spelling-adjusted <code>usted</code> imperatives: 'Cruce' and 'coja'."
+      },
+      {
+        "prompt": "Seville is in the south of Spain.",
+        "solution": "Sevilla está en el sur de España.",
+        "accepted": [
+          "Sevilla está en el sur de España."
+        ],
+        "hint": "Location inside a country: <code>estar + en el sur de… </code>(lowercase).",
+        "explanation": "Location within a country uses <code>estar en el sur de…</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Asking Directions & tú / usted Imperative Pairs",
+      "items": [
+        {
+          "term": "Perdona / Perdone",
+          "meaning": "Excuse me (informal tú / formal usted)"
+        },
+        {
+          "term": "¿Dónde está el / la…?",
+          "meaning": "Where is the…? (specific place)"
+        },
+        {
+          "term": "¿Cómo se va a / al…?",
+          "meaning": "How do you get to…? (always 3rd-sg. va!)"
+        },
+        {
+          "term": "¿Hay un / una… por aquí?",
+          "meaning": "Is there a… around here? (any nearby place)"
+        },
+        {
+          "term": "sigue / siga",
+          "meaning": "continue / go on (seguir: e→i; drop u in siga)"
+        },
+        {
+          "term": "gira / gire",
+          "meaning": "turn (girar)"
+        },
+        {
+          "term": "cruza / cruce",
+          "meaning": "cross (cruzar: z → c before e)"
+        },
+        {
+          "term": "coge / coja · toma / tome",
+          "meaning": "take / catch (coger: g → j before a)"
+        },
+        {
+          "term": "sube / suba · baja / baje · pasa / pase",
+          "meaning": "go up / go down / go past (tú / usted)"
+        }
+      ]
+    },
+    {
+      "title": "Street Landmarks, Distance & Compass Points",
+      "items": [
+        {
+          "term": "todo recto",
+          "meaning": "straight ahead (invariable!)"
+        },
+        {
+          "term": "a la derecha / a la izquierda",
+          "meaning": "to the right / to the left"
+        },
+        {
+          "term": "la esquina",
+          "meaning": "street corner (en la esquina)"
+        },
+        {
+          "term": "la manzana",
+          "meaning": "city block (dos manzanas)"
+        },
+        {
+          "term": "la rotonda",
+          "meaning": "roundabout"
+        },
+        {
+          "term": "el paso de peatones",
+          "meaning": "crosswalk, zebra crossing"
+        },
+        {
+          "term": "al final de la calle",
+          "meaning": "at the end of the street"
+        },
+        {
+          "term": "a cinco minutos a pie",
+          "meaning": "five minutes away on foot (double 'a'!)"
+        },
+        {
+          "term": "el norte · el sur · el este · el oeste",
+          "meaning": "north · south · east · west (all masculine, lowercase)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blanks in formal usted: 'Perdone, ___ todo recto y ___ el paso de peatones.'",
+      "options": [
+        "sigue / cruza",
+        "siga / cruze",
+        "siga / cruce",
+        "sigua / cruce"
+      ],
+      "answer": 2,
+      "why": "In the usted imperative: 'seguir' → 'siga' (no u before a) and 'cruzar' → 'cruce' (z → c spelling shift before e)."
+    },
+    {
+      "prompt": "Choose the correct question to ask a stranger for directions:",
+      "options": [
+        "Perdone, ¿cómo se vas a la biblioteca?",
+        "Perdone, ¿dónde hay la biblioteca?",
+        "Perdone, ¿cómo se va a la biblioteca?",
+        "Perdone, ¿cómo se va la biblioteca?"
+      ],
+      "answer": 2,
+      "why": "Impersonal '¿Cómo se va a…?' always takes 3rd-person singular 'va' and requires the preposition 'a' before the destination."
+    },
+    {
+      "prompt": "Choose the exact usted imperative forms of 'coger' and 'subir':",
+      "options": [
+        "coga / suba",
+        "coja / sube",
+        "coje / suba",
+        "coja / suba"
+      ],
+      "answer": 3,
+      "why": "From 'yo cojo' we form 'coja' (g → j before a), and '-ir' verb 'subir' takes opposite vowel '-a' → 'suba'."
+    },
+    {
+      "prompt": "Fill in the blank: 'Sigue ___ por esta calle hasta la rotonda.'",
+      "options": [
+        "toda recta",
+        "todo recto",
+        "a la recto",
+        "todos rectos"
+      ],
+      "answer": 1,
+      "why": "'todo recto' ('straight ahead') is completely invariable and never agrees with feminine 'calle'."
+    },
+    {
+      "prompt": "Which sentence stays consistently in the formal usted register with zero errors?",
+      "options": [
+        "Siga todo recto y gira a la izquierda en la rotonda.",
+        "Sigue todo recto y gire a la izquierda en la rotonda.",
+        "Siga todo recto y gire a la izquierda en la rotonda.",
+        "Sigues todo recto y gire a la izquierda en la rotonda."
+      ],
+      "answer": 2,
+      "why": "Once you begin in formal usted ('Siga'), the second verb must also stay in usted ('gire')."
+    },
+    {
+      "prompt": "How do you say 'The station is five minutes away on foot'?",
+      "options": [
+        "La estación está en cinco minutos en pie.",
+        "La estación está a cinco minutos a pie.",
+        "La estación está de cinco minutos a pie.",
+        "La estación está a cinco minutos en pie."
+      ],
+      "answer": 1,
+      "why": "The exact Spanish formula for walking distance is 'estar a + [number] + minutos a pie'."
+    },
+    {
+      "prompt": "Complete the geography sentence about Spain: 'Sevilla está en ___ de España, y Bilbao está en ___.'",
+      "options": [
+        "el norte / el sur",
+        "el oeste / el este",
+        "el sur / el norte",
+        "el este / el oeste"
+      ],
+      "answer": 2,
+      "why": "Seville (Andalusia) is in the south ('el sur'), while Bilbao (Basque Country) is in the north ('el norte') of Spain."
+    }
+  ],
+  "mission": {
+    "title": "Two Routes in Your City (usted & tú)",
+    "prompt": "Complete two realistic tasks in writing, then speak both aloud. Task 1 (Formal — usted, 4–5 sentences): a tourist at the station asks you: <code>Perdone, ¿cómo se va al centro histórico? ¿Está lejos a pie?</code>. Give polite step-by-step directions in the usted affirmative imperative (at least 4 verbs from siga, gire, cruce, pase, tome, coja, baje, suba; 2 street landmarks; and 1 ordinal). Task 2 (Informal — <code>tú</code>, 4–5 sentences): a friend texts you: 'Perdona, <code>¿hay una buena cafetería o un parque bonito cerca de tu casa?</code> <code>¿Cómo se va desde la parada?</code>'. Give directions in <code>tú</code> (<code>tú</code> imperative or <code>tú</code> Presente), including 1 compass point and walking time ('a … minutos a pie'). Stay strictly within A1 boundaries: NO negative imperatives, NO attached pronouns, NO tener que, and NO <code>ir a + infinitive</code>.",
+    "criteria": [
+      "Task 1 uses at least 4 accurate usted imperative forms with consistent register and correct spelling (siga, cruce, coja).",
+      "Task 1 includes at least 2 street landmarks (semáforo, esquina, manzana, rotonda, paso de peatones) and 1 ordinal (primer / segunda / tercer).",
+      "Task 2 stays consistent in tú (imperative or Presente), includes 1 compass point (norte, sur, este, oeste), and uses 'a … minutos a pie'.",
+      "Zero untaught grammar is used: no negative imperatives, attached pronouns, tener que, or ir a + infinitive."
+    ]
+  }
+}

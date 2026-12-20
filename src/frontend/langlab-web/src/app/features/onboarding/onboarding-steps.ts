@@ -12,7 +12,7 @@ export function onboardingRequest(step: number, draft: PatchUserProfileDto): Pat
     case 3: return { ...base, onboardingStep: 'Interests', interests: draft.interests };
     case 4: return {
       ...base, onboardingStep: 'Completed', completeOnboarding: true,
-      dailyMinutes: draft.dailyMinutes || undefined, uiLocale: draft.uiLocale, timezone: draft.timezone,
+      dailyGoalPoints: draft.dailyGoalPoints || undefined, uiLocale: draft.uiLocale, timezone: draft.timezone,
     };
     default: throw new RangeError('Unknown onboarding step');
   }

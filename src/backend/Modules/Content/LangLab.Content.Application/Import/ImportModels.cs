@@ -74,7 +74,8 @@ public enum ImportAction
     SkipLesson,
     UpdateLesson,
     ArchiveLesson,
-    ArchiveModule
+    ArchiveModule,
+    RefreshLessonMetadata
 }
 
 public sealed record ImportDecision(string SourceKey, ImportAction Action);

@@ -28,7 +28,7 @@ internal static class ProfileMapping
                 langProfile.TargetLanguage.Value,
                 langProfile.LevelScale,
                 langProfile.LevelCode,
-                langProfile.DailyMinutes,
+                langProfile.DailyGoalPoints,
                 langProfile.OnboardingStep,
                 langProfile.CompletedAtUtc,
                 goals,

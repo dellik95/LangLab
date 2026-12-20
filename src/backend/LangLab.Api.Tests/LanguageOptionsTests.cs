@@ -38,8 +38,8 @@ public sealed class LanguageOptionsTests
         Assert.InRange(options.DefaultExerciseCount, options.ExerciseMinCount, options.ExerciseMaxCount);
         Assert.Equal(OnboardingConstants.SuggestedGoals, options.Goals);
         Assert.Equal(OnboardingConstants.SuggestedInterests, options.Interests);
-        Assert.Equal(OnboardingConstants.AllowedDailyMinutes, options.DailyMinutes);
-        Assert.Contains(options.DefaultDailyMinutes, options.DailyMinutes);
+        Assert.Equal(OnboardingConstants.AllowedDailyGoalPoints, options.DailyGoalPoints);
+        Assert.Contains(options.DefaultDailyGoalPoints, options.DailyGoalPoints);
         Assert.Contains(DefaultLocales.Ukrainian, options.InstructionLocales);
         var original = await client.GetFromJsonAsync<LanguageProfileDto[]>(LanguageEndpoints.LanguagesRoute);
         Assert.Equal("de", Assert.Single(original!).Code);

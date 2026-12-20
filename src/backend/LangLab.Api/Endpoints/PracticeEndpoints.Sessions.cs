@@ -28,7 +28,7 @@ public static partial class PracticeEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
-            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
+            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyGoalPoints);
             var outcome = await handler.HandleAsync(userId, request ?? new StartExerciseSessionRequest(), prefs, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/exercise-sessions/{dto.SessionId}", dto));
         })

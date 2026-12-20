@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Configuration;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;

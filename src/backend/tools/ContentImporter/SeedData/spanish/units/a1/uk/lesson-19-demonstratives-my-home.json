@@ -1,0 +1,862 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Узгоджувати за родом і числом усі три ряди вказівних слів (este/a/os/as, ese/a/os/as, aquel/lla/llos/llas) відповідно до просторових зон <code>aquí</code> / <code>ahí</code> / <code>allí</code> — як перед іменником, так і замість нього.",
+    "Правильно вживати незмінні вказівні займенники середнього роду esto, eso, aquello для невідомих об’єктів та ідей — і ніколи не ставити їх перед іменником.",
+    "Точно оцінювати житло за допомогою незмінних квантифікаторів poco / bastante / muy / demasiado + прикметник і 15 прикметників опису житла.",
+    "Читати й порівнювати реалістичні іспанські оголошення piso en alquiler (площа, поверх, exterior/interior, меблювання, gastos incluidos).",
+    "Виконати підсумковий сценарій Модуля 06: описати орендовану або власну квартиру, поєднавши hay (L17), estar із прийменниками місця (L18), ser із прикметниками та вказівні слова (L19)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Вказівні слова трьох дистанцій (este / ese / aquel) і середні займенники (esto / eso / aquello)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Огляд квартири в оренду в Барселоні: вказуємо на кімнати й меблі на трьох відстанях та оцінюємо житло.",
+        "altText": "Світла простора квартира в Іспанії з балконом і сучасними меблями"
+      },
+      "notes": [
+        "Іспанські вказівні слова точно дзеркалять три просторові зони з Уроку 18: Зона 1 (<code>aquí</code> — біля мене) → <code>este / esta / estos / estas</code>; Зона 2 (<code>ahí</code> — біля тебе / середня відстань) → <code>ese / esa / esos / esas</code>; Зона 3 (<code>allí</code> — далеко від обох) → <code>aquel / aquella / aquellos / aquellas</code>. Вони виконують дві ролі: (1) детермінатив перед іменником — стоїть ЗАМІСТЬ артикля (<code>este salón</code>, <code>esta cocina</code>, ніколи <code>el este salón</code>!); (2) самостійний займенник замість уже названого іменника — за сучасною нормою RAE (2010) тильда на ньому <strong>НЕ</strong> ставиться (<code>¿Qué dormitorio prefieres, este o aquel? — Prefiero este.</code>).",
+        "Особлива увага на закінчення чоловічого роду: в однині вони закінчуються на -e або -l (<code>este</code>, <code>ese</code>, <code>aquel</code> — <mark>НІКОЛИ</mark> <code>esto piso</code> чи <code>eso sofá</code>!), а в множині переходять на <code>-os</code> (<code>estos</code>, <code>esos</code>, <code>aquellos</code> — форм <code>estes</code> та <code>eses</code> в іспанській <strong>НЕ</strong> існує!). Крім того, пам’ятайте зв’язок із Уроком 17: вказівне слово робить предмет конкретним, тому після <code>hay</code> його ставити ЗАБОРОНЕНО (<code>Este sillón está aquí</code>, не <code>Aquí hay este sillón</code>!).",
+        "Три незмінні займенники середнього роду — <code>esto</code>, <code>eso</code>, <code>aquello</code> — уживаються <mark>ТІЛЬКИ</mark> самостійно (без іменника і без множини!) у трьох ситуаціях: (1) коли предмет невідомий і ви ще не знаєте його назви й роду (<code>¿Qué es esto?</code> — Що це?, <code>¿Qué es eso?</code> — Що то біля тебе?); (2) коли ви реагуєте на цілу ідею, новину чи факт (<code>El piso tiene gastos incluidos. — ¡Eso es fantástico!</code>); (3) для узагальненої речі без назви (<code>Aquello de allí es muy antiguo.</code>).",
+        "Порівняння з українською та типові помилки: в українській середній рід «це» працює і сам по собі («Що це?»), і перед іменником середнього роду («це вікно»). В іспанській <code>esto / eso / aquello</code> <mark>НІКОЛИ</mark> не стоять перед іменником: для «це вікно» треба знати рід <code>la ventana</code> → <code>esta ventana</code>! Уникайте також помилок <code>esto piso</code> (правильно <code>este piso</code>), <code>estes cuadros</code> (<code>estos cuadros</code>) та <code>¿Qué es este?</code> про незнайому річ (правильно <code>¿Qué es esto?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Зона (L18)",
+            "Чол. одн.",
+            "Жін. одн.",
+            "Чол. мн.",
+            "Жін. мн.",
+            "Середній (ТІЛЬКИ без іменника!)"
+          ],
+          "rows": [
+            [
+              "aquí (біля мене)",
+              "este",
+              "esta",
+              "estos (НЕ estes!)",
+              "estas",
+              "esto"
+            ],
+            [
+              "ahí (біля тебе)",
+              "ese",
+              "esa",
+              "esos (НЕ eses!)",
+              "esas",
+              "eso"
+            ],
+            [
+              "allí (далеко)",
+              "aquel",
+              "aquella",
+              "aquellos",
+              "aquellas",
+              "aquello"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este piso es muy luminoso, pero ese piso es un poco oscuro.",
+          "Ця квартира дуже світла, а та (біля тебе) трохи темна.",
+          "",
+          ""
+        ],
+        [
+          "Aquellas habitaciones son tranquilas y amplias.",
+          "Он ті кімнати тихі й просторі.",
+          "",
+          ""
+        ],
+        [
+          "Estos sillones son cómodos, pero aquellos son antiguos.",
+          "Ці крісла зручні, а он ті — старі.",
+          "",
+          ""
+        ],
+        [
+          "¿Qué es esto? — Es un armario antiguo.",
+          "Що це? — Це стара шафа.",
+          "",
+          ""
+        ],
+        [
+          "El edificio tiene ascensor. — ¡Eso es muy práctico!",
+          "У будинку є ліфт. — Це дуже практично!",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три головні пастки вказівних слів",
+        "body": "1) <code>esto / eso / aquello</code> <mark>НІКОЛИ</mark> не стоять перед іменником (<code>este piso</code>, не <code>esto piso</code>!). 2) Множина чоловічого роду — <code>estos / esos</code> (форм <code>estes / eses</code> не існує!). 3) Без артикля поруч і ніколи після <code>hay</code> (<code>Este sofá está aquí</code>, не <code>El este sofá</code> і не <code>Hay este sofá</code>!)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Квантифікатори ступеня (poco / bastante / muy / demasiado + прикметник) та оцінка житла",
+      "notes": [
+        "Щоб точно передати відтінки оцінки квартири чи меблів, іспанська ставить перед прикметником один із чотирьох незмінних прислівників ступеня: <code>poco</code> (не дуже, мало) &lt; <code>bastante</code> (досить) &lt; <code>muy</code> (дуже) &lt; <code>demasiado</code> (занадто — із відтінком надмірності та проблеми!).",
+        "Правило абсолютної незмінності перед прикметником: змінюється за родом і числом <mark>ТІЛЬКИ</mark> прикметник, а сам квантифікатор завжди «заморожується» у базовій формі! Кажемо <code>Esta cocina es demasiado pequeña</code> (<mark>НІКОЛИ</mark> <code>demasiada pequeña</code>!), <code>Estas habitaciones son poco luminosas</code> (<strong>НІКОЛИ</strong> <code>pocas luminosas</code>!) та <code>Esas habitaciones son bastante tranquilas</code> (<strong>НІКОЛИ</strong> <code>bastantes tranquilas</code>!).",
+        "Контраст <code>muy</code> проти <code>demasiado</code>: <code>Este sofá es muy grande</code> = «Цей диван дуже великий» (нейтрально або схвально), а <code>Este sofá es demasiado grande</code> = «Цей диван занадто великий» (проблема — не поміститься в кімнату!). А <code>poco + прикметник</code> дає м’яку оцінку нестачі ознаки: <code>Este pasillo es poco luminoso</code> («Цей коридор не дуже світлий»).",
+        "<code>ser</code> проти <code>estar</code> в описах житла: постійні характеристики квартири й району вживаються із <code>ser</code> (<code>es céntrico, es luminoso, es exterior, es tranquilo, es cómodo</code>), а стан меблювання, чистоти та поверх — з <code>estar</code> (<code>está amueblado</code>, <code>está muy limpio</code>, <code>está en la planta 3</code>). У стислих оголошеннях дієслова часто опускають: <code>Piso exterior, amueblado, 78 m²</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Квантифікатор (незмінний!)",
+            "Значення (UK)",
+            "Відтінок",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "poco + прикм.",
+              "мало, не дуже",
+              "м’яка нестача ознаки",
+              "Este pasillo es poco luminoso.",
+              "Цей коридор не дуже світлий."
+            ],
+            [
+              "bastante + прикм.",
+              "досить, доволі",
+              "помірний / достатній рівень",
+              "El salón es bastante amplio.",
+              "Вітальня досить простора."
+            ],
+            [
+              "muy + прикм.",
+              "дуже",
+              "високий рівень (нейтрально / позитивно)",
+              "Ese barrio es muy tranquilo.",
+              "Той район дуже тихий."
+            ],
+            [
+              "demasiado + прикм.",
+              "занадто, надто",
+              "надмірність (негативна оцінка!)",
+              "Aquella cocina es demasiado pequeña.",
+              "Он та кухня занадто маленька."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este piso es muy céntrico y bastante moderno.",
+          "Ця квартира дуже центральна й досить сучасна.",
+          "",
+          ""
+        ],
+        [
+          "Aquel dormitorio es interior y demasiado oscuro.",
+          "Он та спальня виходить у внутрішній двір і занадто темна.",
+          "",
+          ""
+        ],
+        [
+          "Estas habitaciones interiores son poco luminosas.",
+          "Ці внутрішні кімнати не дуже світлі.",
+          "",
+          ""
+        ],
+        [
+          "Este barrio es bastante céntrico, pero la calle es un poco ruidosa.",
+          "Цей район досить центральний, але вулиця трохи галаслива.",
+          "",
+          ""
+        ],
+        [
+          "El apartamento está amueblado y los gastos están incluidos.",
+          "Квартира мебльована, і комунальні витрати включені.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Квантифікатор перед прикметником не змінюється!",
+        "body": "Перед прикметником слова <code>demasiado</code>, <code>poco</code> і <code>bastante</code> працюють як прислівники, тому <mark>ЗАВЖДИ</mark> залишаються без змін: <code>demasiado pequeña</code>, <code>poco luminosas</code>, <code>bastante tranquilas</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник: прикметники житла та лексика оренди (22 слова)",
+      "notes": [
+        "Вивчіть 15 ключових прикметників для оцінки квартири й району — зручно запам’ятовувати їх антонімічними парами: grande ↔ <code>pequeño</code>, luminoso ↔ oscuro, moderno ↔ antiguo, tranquilo ↔ ruidoso, exterior ↔ interior.",
+        "Зверніть увагу на прикметники, які не змінюються за родом: <code>grande</code> (мн. grandes), <code>exterior</code> (мн. exteriores), <code>interior</code> (мн. interiores). У прикметниках <code>cómodo</code> і <code>céntrico</code> тильда зберігається у всіх формах (<code>cómoda</code>, <code>céntrica</code>, <code>cómodos</code>, <code>céntricas</code>).",
+        "7 базових слів і виразів для читання іспанських оголошень про оренду: <code>el alquiler</code> (<code>piso en alquiler</code>), <code>la planta</code>, <code>la planta baja</code>, <code>el metro cuadrado (m²)</code>, <code>los gastos incluidos</code>, <code>el barrio</code>, <code>el anuncio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español",
+            "Українська",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "grande",
+              "великий / велика",
+              "прикметник",
+              "/ˈɡɾande/",
+              "Este salón es muy grande."
+            ],
+            [
+              "pequeño / pequeña",
+              "маленький / маленька",
+              "прикметник",
+              "/peˈkeɲo/",
+              "Aquella cocina es demasiado pequeña."
+            ],
+            [
+              "luminoso / luminosa",
+              "світлий / світла",
+              "прикметник",
+              "/lumiˈnoso/",
+              "Este piso exterior es muy luminoso."
+            ],
+            [
+              "oscuro / oscura",
+              "темний / темна",
+              "прикметник",
+              "/osˈkuɾo/",
+              "Ese pasillo es un poco oscuro."
+            ],
+            [
+              "moderno / moderna",
+              "сучасний / сучасна",
+              "прикметник",
+              "/moˈðeɾno/",
+              "El baño es bastante moderno."
+            ],
+            [
+              "antiguo / antigua",
+              "старий, старовинний / -а",
+              "прикметник",
+              "/anˈtiɣwo/",
+              "Ese edificio es antiguo, pero bonito."
+            ],
+            [
+              "cómodo / cómoda",
+              "зручний / зручна",
+              "прикметник",
+              "/ˈkomoðo/",
+              "Este sofá es muy cómodo."
+            ],
+            [
+              "tranquilo / tranquila",
+              "тихий, спокійний / -а",
+              "прикметник",
+              "/tɾaŋˈkilo/",
+              "Mi barrio es muy tranquilo."
+            ],
+            [
+              "ruidoso / ruidosa",
+              "галасливий, шумний / -а",
+              "прикметник",
+              "/rwiˈðoso/",
+              "Aquella avenida es demasiado ruidosa."
+            ],
+            [
+              "céntrico / céntrica",
+              "центральний / -а (в центрі)",
+              "прикметник",
+              "/ˈθentɾiko/",
+              "Quiero un piso céntrico."
+            ],
+            [
+              "exterior",
+              "зовнішній (вікна на вулицю)",
+              "прикметник",
+              "/eksteˈɾjoɾ/",
+              "Estos dos dormitorios son exteriores."
+            ],
+            [
+              "interior",
+              "внутрішній (вікна у двір)",
+              "прикметник",
+              "/inteˈɾjoɾ/",
+              "Ese dormitorio interior es muy tranquilo."
+            ],
+            [
+              "amueblado / amueblada",
+              "мебльований / -а (з estar)",
+              "прикметник",
+              "/amweˈβlaðo/",
+              "El piso está amueblado."
+            ],
+            [
+              "amplio / amplia",
+              "просторий / простора",
+              "прикметник",
+              "/ˈampljo/",
+              "Este salón es bastante amplio."
+            ],
+            [
+              "limpio / limpia",
+              "чистий / чиста (з estar)",
+              "прикметник",
+              "/ˈlimpjo/",
+              "La cocina está muy limpia."
+            ],
+            [
+              "el alquiler (en alquiler)",
+              "оренда (в оренду)",
+              "іменник чол.",
+              "/el alkiˈleɾ/",
+              "Leo un anuncio de piso en alquiler."
+            ],
+            [
+              "la planta",
+              "поверх (в Іспанії)",
+              "іменник жін.",
+              "/la ˈplanta/",
+              "El piso está en la planta 3."
+            ],
+            [
+              "la planta baja",
+              "перший (наземний) поверх",
+              "іменник жін.",
+              "/la ˈplanta ˈbaxa/",
+              "Aquel apartamento está en la planta baja."
+            ],
+            [
+              "el metro cuadrado (m²)",
+              "квадратний метр (м²)",
+              "іменник чол.",
+              "/el ˈmetɾo kwaˈðɾaðo/",
+              "Este piso tiene 65 metros cuadrados."
+            ],
+            [
+              "los gastos incluidos",
+              "комунальні витрати включено",
+              "вираз чол. мн.",
+              "/los ˈɡastos iŋkluˈiðos/",
+              "Este alquiler tiene los gastos incluidos."
+            ],
+            [
+              "el barrio",
+              "район (міста)",
+              "іменник чол.",
+              "/el ˈbarjo/",
+              "El Eixample es un barrio muy céntrico."
+            ],
+            [
+              "el anuncio",
+              "оголошення",
+              "іменник чол.",
+              "/el aˈnunθjo/",
+              "Este anuncio es muy claro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Словник іспанської оренди: exterior, planta baja, gastos",
+        "body": "В іспанських оголошеннях <code>exterior</code> означає вікна на вулицю (дуже світло, але може бути шумно), а <code>interior</code> — вікна у внутрішній двір-колодязь (тихіше, але темніше). А <code>planta baja</code> — наземний (наш 1-й) поверх, тому <code>planta 1</code> відповідає українському 2-му поверху!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Огляд квартири в оренду в Барселоні (Ешампле)",
+      "notes": [
+        "Тарас приїхав до Барселони й оглядає квартиру в оренду в районі Ешампле разом із рієлтором Мартою.",
+        "Зверніть увагу на всі ролі вказівних у живій розмові: займенник <code>Este es el piso...</code> (без тильди!), детермінативи зони 1 (<code>este salón, este sofá, este barrio, este alquiler</code>), невідомий предмет (<code>¿Qué es eso?</code>), зона 3 (<code>aquella puerta, aquel dormitorio, Prefiero aquel dormitorio</code>), реакція на цілий факт (<code>¡Eso es fantástico!</code>) та незмінне <code>poco luminoso</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "Bienvenido, Taras. Este es el piso en alquiler del anuncio. Está en la planta 3 y tiene 78 metros cuadrados.",
+          "translation": "Ласкаво просимо, Тарасе. Це та квартира в оренду з оголошення. Вона розташована на 3-му поверсі й має 78 квадратних метрів.",
+          "note": "займенник Este (без тильди) узгоджується з piso"
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Buenos días, Marta! ¡Qué amplio es este salón! Y además es muy luminoso.",
+          "translation": "Доброго дня, Марто! Яка простора ця вітальня! І до того ж вона дуже світла.",
+          "note": "este <code>salón</code> — зона 1 (без артикля поруч)"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, porque este salón es exterior y tiene dos ventanas grandes y un balcón. El piso está totalmente amueblado y muy limpio.",
+          "translation": "Так, тому що ця вітальня виходить на вулицю і має два великих вікна й балкон. Квартира повністю мебльована й дуже чиста.",
+          "note": "es exterior (ser) проти <code>está</code> amueblado y limpio (estar)"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Este sofá es bastante cómodo. Y, perdón, ¿qué es eso, allí al lado de la puerta?",
+          "translation": "Цей диван досить зручний. Перепрошую, а що то таке, он там біля дверей?",
+          "note": "<code>¿qué es eso?</code> — середній займенник для невідомого предмета"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Eso? Es un armario antiguo, pero muy práctico. Y aquella puerta del fondo es la cocina.",
+          "translation": "Ото? Це стара, але дуже практична шафа. А он ті двері в глибині — це кухня.",
+          "note": "aquella puerta — зона 3 (далеко в глибині кімнати)"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Aquí está la cocina... Es moderna, aunque un poco pequeña. ¿La nevera es nueva?",
+          "translation": "Ось кухня... Вона сучасна, хоча трохи маленька. Холодильник новий?",
+          "note": "поєднання <code>aquí</code> <code>está</code> + опис із ser"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es nueva. Y en el pasillo están los dos dormitorios y el baño. Este dormitorio de aquí es exterior, y aquel dormitorio de allí es interior.",
+          "translation": "Так, новий. А в коридорі розташовані дві спальні й ванна. Ось ця спальня тут виходить на вулицю, а он та спальня там — у внутрішній двір.",
+          "note": "чітка пара дистанцій: Este... de <code>aquí</code> проти aquel... de <code>allí</code>"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Este dormitorio exterior es muy luminoso, pero la calle es un poco ruidosa. Aquel dormitorio interior es poco luminoso, pero muy tranquilo. Prefiero aquel dormitorio.",
+          "translation": "Ця зовнішня спальня дуже світла, але вулиця трохи галаслива. Он та внутрішня спальня не дуже світла, але дуже тиха. Я віддаю перевагу он тій спальні.",
+          "note": "poco luminoso (незмінне poco); prefiero (L15, e→ie)"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Claro, es muy buena idea. Además, este barrio es muy céntrico y en este alquiler los gastos están incluidos.",
+          "translation": "Звісно, це дуже гарна ідея. До того ж цей район дуже центральний, і в цій оренді комунальні витрати включено.",
+          "note": "este barrio, este alquiler; los gastos <code>están</code> incluidos"
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Eso es fantástico! Este piso es perfecto.",
+          "translation": "Це чудово! Ця квартира ідеальна.",
+          "note": "Eso — реакція на цілу новину про комунальні витрати"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Дві головні функції середнього ESO",
+        "body": "У діалозі слово <code>eso</code> звучить двічі в обох своїх ключових ролях: спочатку про невідомий предмет (<code>¿qué es eso?</code>), а наприкінці — як реакція на цілий факт (<code>¡Eso es fantástico!</code>). В обох випадках після нього немає іменника!"
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Читаємо іспанські оголошення про оренду (Anuncio A vs Anuncio B)",
+      "notes": [
+        "Порівняйте два реалістичні оголошення про оренду в Барселоні: простору квартиру в центральному районі Ешампле (Anuncio A) та невелику квартиру у тихому районі Грасія (Anuncio B). Зверніть увагу, як стисло іспанські оголошення подають площу (m²), поверх (planta), світло (exterior / interior), ліфт (con / sin ascensor) і меблювання (amueblado).",
+        "Перевірте розуміння деталей: квартира A виходить на вулицю, дуже світла, має 78 м², 3-й поверх із ліфтом, 2 спальні, балкон, меблі й включені комунальні витрати (але без гаража). Квартира B — внутрішня, 52 м², наземний поверх (planta baja) у старому будинку без ліфта, 1 спальня, маленька тераса, без меблів і без включених комунальних, проте дуже близько від метро."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Характеристика",
+            "Anuncio A — Eixample (Barcelona)",
+            "Anuncio B — Gràcia (Barcelona)"
+          ],
+          "rows": [
+            [
+              "Тип і світло",
+              "Piso exterior muy luminoso y céntrico",
+              "Apartamento interior, un poco oscuro, barrio muy tranquilo"
+            ],
+            [
+              "Площа й поверх",
+              "78 m², planta 3, edificio con ascensor",
+              "52 m², planta baja, edificio antiguo sin ascensor"
+            ],
+            [
+              "Кімнати",
+              "2 dormitorios, 1 salón amplio con balcón, cocina moderna, 1 baño",
+              "1 dormitorio pequeño, 1 salón, 1 cocina, 1 baño, terraza pequeña"
+            ],
+            [
+              "Меблювання й комунальні",
+              "Está amueblado y muy limpio. Gastos incluidos.",
+              "No está amueblado. Gastos no incluidos."
+            ],
+            [
+              "Інше",
+              "No hay garaje. Consultar por teléfono.",
+              "Muy cerca del metro. Consultar por correo electrónico."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El piso del Eixample es exterior, tiene 78 metros cuadrados y está en la planta 3 con ascensor.",
+          "Квартира в Ешампле зовнішня, має 78 квадратних метрів і розташована на 3-му поверсі з ліфтом.",
+          "",
+          ""
+        ],
+        [
+          "El apartamento de Gràcia tiene 52 metros cuadrados y está en la planta baja, sin ascensor.",
+          "Квартира в Грасії має 52 квадратні метри й розташована на першому (наземному) поверсі, без ліфта.",
+          "",
+          ""
+        ],
+        [
+          "El piso del Eixample tiene balcón, pero el apartamento de Gràcia tiene una terraza pequeña.",
+          "У квартирі в Ешампле є балкон, а у квартирі в Грасії є маленька тераса.",
+          "",
+          ""
+        ],
+        [
+          "En ninguno de los dos anuncios hay garaje.",
+          "У жодному з двох оголошень немає гаража.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Нумерація поверхів в Іспанії",
+        "body": "В Іспанії перший наземний поверх називається <code>planta baja</code> (0), тому <code>planta 1</code> — це український 2-й поверх, а <code>planta 3</code> відповідає українському 4-му поверху. Завжди перевіряйте в оголошенні рядок <code>con ascensor / sin ascensor</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "este / esta / estos / estas",
+      "ese / esa / esos / esas",
+      "aquel / aquella / aquellos / aquellas",
+      "esto / eso / aquello",
+      "poco / bastante / muy / demasiado + adj.",
+      "luminoso ↔ oscuro",
+      "moderno ↔ antiguo",
+      "tranquilo ↔ ruidoso",
+      "exterior ↔ interior",
+      "céntrico / cómodo / amplio",
+      "amueblado / limpio",
+      "piso en alquiler / planta baja / gastos incluidos"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ (aquí) piso es muy luminoso y céntrico.",
+        "solution": "Este",
+        "accepted": [
+          "Este",
+          "este"
+        ],
+        "hint": "<code>el piso</code> — чоловічого роду однини, зона <code>aquí</code>. Пам’ятайте: <code>esto</code> ніколи не стоїть перед іменником!",
+        "explanation": "Для чоловічого роду однини в зоні <code>aquí</code> завжди вживаємо <code>Este</code> (<code>Este piso</code>)."
+      },
+      {
+        "prompt": "___ (allí) ventanas son grandes y exteriores.",
+        "solution": "Aquellas",
+        "accepted": [
+          "Aquellas",
+          "aquellas"
+        ],
+        "hint": "<code>las ventanas</code> — жіночий рід множини, зона <code>allí</code> (далеко від обох).",
+        "explanation": "Зона <code>allí</code> + жіночий рід множини дає <code>Aquellas</code> (<code>Aquellas ventanas</code>)."
+      },
+      {
+        "prompt": "Esta cocina es ___ (занадто) pequeña.",
+        "solution": "demasiado",
+        "accepted": [
+          "demasiado"
+        ],
+        "hint": "«занадто» перед прикметником <code>pequeña</code>. Чи змінюється цей квантифікатор за родом?",
+        "explanation": "Перед прикметником <code>demasiado</code> є прислівником і залишається незмінним → <code>demasiado pequeña</code>."
+      },
+      {
+        "prompt": "Esas habitaciones interiores son ___ (не дуже) luminosas.",
+        "solution": "poco",
+        "accepted": [
+          "poco"
+        ],
+        "hint": "«не дуже / мало» перед прикметником <code>luminosas</code> — незмінний квантифікатор!",
+        "explanation": "Перед прикметником <code>poco</code> ніколи не змінюється на <code>pocas</code> → <code>poco luminosas</code>."
+      },
+      {
+        "prompt": "¿Qué es ___ (ahí, невідомий предмет), detrás de tu silla?",
+        "solution": "eso",
+        "accepted": [
+          "eso"
+        ],
+        "hint": "Предмет біля співрозмовника (<code>ahí</code>) ще невідомий, його рід не визначено — потрібен середній займенник.",
+        "explanation": "Для невідомого предмета в зоні <code>ahí</code> вживається незмінний середній займенник <code>eso</code>."
+      },
+      {
+        "prompt": "¿Qué sofá prefieres, este o ___ (allí, займенник)?",
+        "solution": "aquel",
+        "accepted": [
+          "aquel"
+        ],
+        "hint": "Займенник замінює <code>el sofá</code> (чол. одн.) у зоні <code>allí</code> — без тильди!",
+        "explanation": "Чоловічий рід однини для зони <code>allí</code> — <code>aquel</code> (за нормою RAE тильда не ставиться)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ця квартира має 65 квадратних метрів і дуже світла.",
+        "solution": "Este piso tiene 65 metros cuadrados y es muy luminoso.",
+        "accepted": [
+          "Este piso tiene 65 metros cuadrados y es muy luminoso.",
+          "Este piso tiene sesenta y cinco metros cuadrados y es muy luminoso."
+        ],
+        "hint": "«Ця квартира» = <code>Este piso</code> (без артикля!); «має 65 м²» = <code>tiene 65 metros cuadrados</code>; «дуже світла» = <code>es muy luminoso</code>.",
+        "explanation": "<code>Este piso tiene 65 metros cuadrados y es muy luminoso.</code> — узгодження в чоловічому роді однини з <code>piso</code>."
+      },
+      {
+        "prompt": "Та кухня (біля тебе) занадто маленька, але вона дуже чиста.",
+        "solution": "Esa cocina es demasiado pequeña, pero está muy limpia.",
+        "accepted": [
+          "Esa cocina es demasiado pequeña, pero está muy limpia."
+        ],
+        "hint": "Зона <code>ahí</code> + <code>la cocina</code> → <code>Esa cocina</code>; <code>demasiado</code> незмінне перед <code>pequeña</code>; стан чистоти → <code>está muy limpia</code>.",
+        "explanation": "Поєднання <code>ser</code> для розміру (<code>es demasiado pequeña</code>) та <code>estar</code> для стану чистоти (<code>está muy limpia</code>)."
+      },
+      {
+        "prompt": "Он ті кімнати не дуже світлі, але дуже тихі.",
+        "solution": "Aquellas habitaciones son poco luminosas, pero muy tranquilas.",
+        "accepted": [
+          "Aquellas habitaciones son poco luminosas, pero muy tranquilas.",
+          "Aquellas habitaciones son poco luminosas, pero son muy tranquilas."
+        ],
+        "hint": "Зона <code>allí</code> + <code>las habitaciones</code> → <code>Aquellas habitaciones</code>; <code>poco</code> незмінне перед <code>luminosas</code>!",
+        "explanation": "<code>Aquellas habitaciones son poco luminosas, pero muy tranquilas.</code> — квантифікатор <code>poco</code> залишається незмінним."
+      },
+      {
+        "prompt": "Що це? — Це стара шафа.",
+        "solution": "¿Qué es esto? — Es un armario antiguo.",
+        "accepted": [
+          "¿Qué es esto? — Es un armario antiguo.",
+          "¿Qué es esto? Es un armario antiguo."
+        ],
+        "hint": "Для невідомого предмета біля себе використовуйте середній займенник <code>esto</code>; «шафа» = <code>el armario</code>.",
+        "explanation": "У питанні про незнайому річ завжди ставимо середнє <code>esto</code>: <code>¿Qué es esto? — Es un armario antiguo.</code>"
+      },
+      {
+        "prompt": "Квартира мебльована, і комунальні витрати включено. — Це чудово!",
+        "solution": "El piso está amueblado y los gastos están incluidos. — ¡Eso es fantástico!",
+        "accepted": [
+          "El piso está amueblado y los gastos están incluidos. — ¡Eso es fantástico!",
+          "El piso está amueblado y los gastos están incluidos. ¡Eso es fantástico!",
+          "El piso está amueblado y los gastos están incluidos. — ¡Eso es genial!"
+        ],
+        "hint": "Стан меблювання й включені витрати передаються через <code>estar</code>; реакція на цілий факт → середній займенник <code>Eso</code>.",
+        "explanation": "<code>está amueblado</code> та <code>están incluidos</code> (estar), а на весь факт реагуємо через середній займенник <code>¡Eso es fantástico!</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Вказівні слова та квантифікатори ступеня",
+      "items": [
+        {
+          "term": "aquí → este / esta / estos / estas",
+          "meaning": "цей / ця / ці (біля мене; НЕ estes і без артикля поруч!)"
+        },
+        {
+          "term": "ahí → ese / esa / esos / esas",
+          "meaning": "той / та / ті (біля тебе; НЕ eses!)"
+        },
+        {
+          "term": "allí → aquel / aquella / aquellos / aquellas",
+          "meaning": "он той / он та / он ті (далеко від обох)"
+        },
+        {
+          "term": "esto · eso · aquello",
+          "meaning": "незмінні середні займенники (невідомий предмет або факт — НІКОЛИ перед іменником!)"
+        },
+        {
+          "term": "¿Qué es esto? / ¡Eso es fantástico!",
+          "meaning": "Що це? / Це чудово! (реакція на цілу новину)"
+        },
+        {
+          "term": "Prefiero este / ese / aquel.",
+          "meaning": "вказівний займенник замість іменника (без тильди за нормою RAE)"
+        },
+        {
+          "term": "poco + прикметник (незмінне!)",
+          "meaning": "не дуже (poco luminosas, НЕ pocas!)"
+        },
+        {
+          "term": "bastante + прикметник (незмінне!)",
+          "meaning": "досить, доволі (bastante tranquilas)"
+        },
+        {
+          "term": "muy + прикметник",
+          "meaning": "дуже (muy céntrico, muy amplio)"
+        },
+        {
+          "term": "demasiado + прикметник (незмінне!)",
+          "meaning": "занадто — надмірність (demasiado pequeña, НЕ demasiada!)"
+        }
+      ]
+    },
+    {
+      "title": "Опис житла й оголошення про оренду",
+      "items": [
+        {
+          "term": "luminoso/a ↔ oscuro/a",
+          "meaning": "світлий ↔ темний"
+        },
+        {
+          "term": "moderno/a ↔ antiguo/a",
+          "meaning": "сучасний ↔ старий, старовинний"
+        },
+        {
+          "term": "tranquilo/a ↔ ruidoso/a",
+          "meaning": "тихий, спокійний ↔ галасливий"
+        },
+        {
+          "term": "exterior ↔ interior",
+          "meaning": "вікна на вулицю ↔ вікна у внутрішній двір"
+        },
+        {
+          "term": "grande ↔ pequeño/a · amplio/a",
+          "meaning": "великий ↔ маленький · просторий"
+        },
+        {
+          "term": "céntrico/a · cómodo/a",
+          "meaning": "центральний (в центрі) · зручний"
+        },
+        {
+          "term": "estar amueblado/a · estar limpio/a",
+          "meaning": "бути мебльованим · бути чистим (стан із estar)"
+        },
+        {
+          "term": "piso en alquiler · el anuncio · el barrio",
+          "meaning": "квартира в оренду · оголошення · район міста"
+        },
+        {
+          "term": "la planta · la planta baja",
+          "meaning": "поверх · перший (наземний) поверх (0)"
+        },
+        {
+          "term": "el metro cuadrado (m²) · los gastos incluidos",
+          "meaning": "квадратний метр · комунальні витрати включено"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне вказівне слово для зони aquí: ___ dormitorios son bastante amplios.",
+      "options": [
+        "Estes",
+        "Estos",
+        "Esto",
+        "Esta"
+      ],
+      "answer": 1,
+      "why": "Множина чоловічого роду від «este» — «Estos» («Estos dormitorios»). Форми «Estes» не існує, а «Esto» ніколи не стоїть перед іменником."
+    },
+    {
+      "prompt": "Як правильно запитати про невідомий предмет біля себе: «Що це таке?»",
+      "options": [
+        "¿Qué es este?",
+        "¿Qué es esta?",
+        "¿Qué es esto?",
+        "¿Qué es el esto?"
+      ],
+      "answer": 2,
+      "why": "Коли назва й рід предмета ще невідомі, завжди вживається незмінний середній займенник «esto» → «¿Qué es esto?»."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення з квантифікатором:",
+      "options": [
+        "Esta cocina es demasiada pequeña.",
+        "Esas habitaciones son pocas luminosas.",
+        "Esta habitación es demasiado oscura.",
+        "Estos salones son bastantes amplios."
+      ],
+      "answer": 2,
+      "why": "Перед прикметником квантифікатори «demasiado», «poco» і «bastante» завжди незмінні → «demasiado oscura»."
+    },
+    {
+      "prompt": "Оберіть правильне вказівне слово для зони allí (далеко): ¿Prefieres este piso o ___?",
+      "options": [
+        "aquello",
+        "aquel",
+        "aquella",
+        "ese"
+      ],
+      "answer": 1,
+      "why": "Займенник замінює «el piso» (чол. одн.) у зоні «allí» → «aquel» (без тильди!). «aquello» — середній рід, «ese» — зона «ahí»."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення (пам’ятайте правило L17 про hay та артиклі!):",
+      "options": [
+        "Esto apartamento está en la planta baja.",
+        "El este barrio es muy céntrico.",
+        "En el salón hay aquel sillón cómodo.",
+        "Aquel sillón cómodo está en el salón."
+      ],
+      "answer": 3,
+      "why": "Вказівні слова роблять предмет конкретним, тому вживаються з «estar» (не з «hay»!), замінюють артикль (не «El este») і перед іменником не мають середнього роду (не «Esto apartamento»)."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію на новину «El piso tiene los gastos incluidos»:",
+      "options": [
+        "¡Este es fantástico!",
+        "¡Eso es fantástico!",
+        "¡Ese es fantástico!",
+        "¡Esos es fantástico!"
+      ],
+      "answer": 1,
+      "why": "Щоб відреагувати на щойно почутий факт або ситуацію цілком, іспанська використовує незмінний середній займенник «Eso» → «¡Eso es fantástico!»."
+    },
+    {
+      "prompt": "Що означає в іспанському оголошенні про оренду «piso exterior, planta baja, gastos incluidos»?",
+      "options": [
+        "Квартира у дворі, 2-й поверх, без комунальних",
+        "Квартира з вікнами на вулицю, перший (наземний) поверх, комунальні витрати включено",
+        "Квартира без меблів, останній поверх, є гараж",
+        "Квартира біля метро, 3-й поверх, без ліфта"
+      ],
+      "answer": 1,
+      "why": "«exterior» = вікна на вулицю, «planta baja» = перший (наземний) поверх (0), «gastos incluidos» = комунальні витрати включено в оренду."
+    },
+    {
+      "prompt": "За оголошеннями про оренду в Барселоні (Anuncio A — Eixample vs Anuncio B — Gràcia), яка квартира мебльована й має ліфт?",
+      "options": [
+        "Anuncio A (el piso del Eixample)",
+        "Anuncio B (el apartamento de Gràcia)",
+        "Обидві квартири (los dos)",
+        "Жодна квартира (ninguno)"
+      ],
+      "answer": 0,
+      "why": "В Anuncio A (Eixample) зазначено «planta 3, edificio con ascensor, está amueblado y gastos incluidos», тоді як Anuncio B (Gràcia) — «planta baja, sin ascensor, no está amueblado»."
+    }
+  ],
+  "mission": {
+    "title": "Фінальний сценарій Модуля 06: Опис мого житла або ідеальної квартири в Барселоні",
+    "prompt": "Ви щойно оглянули квартиру в оренду в Барселоні (або хочете показати другу свою реальну квартиру/кімнату). Напишіть повідомлення другу на 8–10 речень і проговоріть його вголос, як голосове повідомлення. Поєднайте всі три уроки Модуля 06 (L17, L18, L19) і дотримуйтесь меж A1: не вживайте чисел понад 100 (цін &gt;100 €), дієслова gustar, точного часу на годиннику чи минулих часів!",
+    "criteria": [
+      "L17 (hay / estar / ser / tener): указано місто/район (estar), площу (<100 м²) і поверх (tener / estar), перелічено кімнати (hay із неозначеними детермінативами) та 1 відсутню зручність (no hay без артикля).",
+      "L18 (прийменники місця + del): описано розташування меблів за допомогою щонайменше 3 просторових прийменників (із мінімум 1 злиттям del) і 1 прислівника з aquí / ahí / allí.",
+      "L19 (вказівні + квантифікатори + прикметники): використано мінімум 2 дистанції вказівних (este/esta... і ese/aquel... без артикля поруч), 1 середній займенник eso, мінімум 4 прикметники житла та 2 незмінні квантифікатори (poco / bastante / muy / demasiado + прикметник).",
+      "Усна перевірка й межі A1: повідомлення прочитано вголос із чіткими тильдами (está, están, salón, balcón, sofá, cómodo, céntrico, aquí, ahí, allí) без невивчених конструкцій."
+    ]
+  }
+}

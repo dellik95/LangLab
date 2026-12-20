@@ -87,10 +87,10 @@ export class ProfilePage implements OnInit {
     { value: 'Light', label: this.i18n.translate('profile.themeLight') },
     { value: 'Dark', label: this.i18n.translate('profile.themeDark') },
   ]);
-  protected readonly dailyMinutesOptions = computed<readonly UiSelectOption[]>(() =>
-    this.languageStore.dailyMinutes().map((mins) => ({
-      value: String(mins),
-      label: `${mins} ${this.i18n.translate('onboarding.minutesSuffix')}`,
+  protected readonly dailyGoalPointsOptions = computed<readonly UiSelectOption[]>(() =>
+    this.languageStore.dailyGoalPoints().map((pts) => ({
+      value: String(pts),
+      label: `${pts} ${this.i18n.translate('onboarding.pointsSuffix')}`,
     })),
   );
 
@@ -122,8 +122,8 @@ export class ProfilePage implements OnInit {
     validate(path.uiLocale, ({ value }) => isUiLocale(value()) ? null : { kind: 'locale' });
     validate(path.levelCode, ({ value }) => !value() || value() === this.snapshot().levelCode || this.languageStore.levels().includes(value())
       ? null : { kind: 'level' });
-    validate(path.dailyMinutes, ({ value }) => value() === this.snapshot().dailyMinutes || this.languageStore.dailyMinutes().includes(Number(value()))
-      ? null : { kind: 'minutes' });
+    validate(path.dailyGoalPoints, ({ value }) => value() === this.snapshot().dailyGoalPoints || this.languageStore.dailyGoalPoints().includes(Number(value()))
+      ? null : { kind: 'points' });
   });
   protected readonly isDirty = computed(() => JSON.stringify(this.model()) !== JSON.stringify(this.snapshot()));
   protected readonly isFormInvalid = computed(() => !this.fields().valid() || this.conflict());

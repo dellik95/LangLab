@@ -18,8 +18,8 @@ export class LandingPage {
   private readonly i18n = inject(I18nStore);
   private readonly languageStore = inject(LanguageRegistryStore);
   protected readonly duration = computed(() => {
-    const minutes = this.languageStore.dailyMinutes();
-    return minutes.length ? this.i18n.translate('seo.daily', { min: Math.min(...minutes), max: Math.max(...minutes) }) : '';
+    const points = this.languageStore.dailyGoalPoints();
+    return points.length ? this.i18n.translate('seo.daily', { min: Math.min(...points), max: Math.max(...points) }) : '';
   });
   protected readonly cefrRoadmap = computed(() => this.languageStore.levels().map(code => ({
     code, description: this.i18n.levelDescription(code),

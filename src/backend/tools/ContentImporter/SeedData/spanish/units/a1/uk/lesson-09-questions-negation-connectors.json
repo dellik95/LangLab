@@ -1,0 +1,1000 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Утворювати інтонаційні запитання «так/ні» без допоміжних дієслів і давати природні ствердні й заперечні відповіді.",
+    "Обирати й писати з тильдою всі 9 базових питальних слів (<code>¿Qué?</code>, <code>¿Quién/es?</code>, <code>¿Cómo?</code>, <code>¿Dónde?</code>, <code>¿De dónde?</code>, <code>¿Cuándo?</code>, <code>¿Cuánto/a/os/as?</code>, <code>¿Cuál/es?</code>, <code>¿Por qué?</code>) і відповідати через porque (разом, без тильди).",
+    "Ставити просте заперечення no в точній позиції перед дієсловом або перед зворотним займенником (No me llamo..., No se dedica...).",
+    "Безпомилково вживати базові сполучники y/e, o/u, pero, <code>también</code> і tampoco в реальному діалозі знайомства й реєстрації в Іспанії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Інтонаційні запитання та всі 9 питальних слів із тильдою",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Підсумок Модуля 03: запитання, заперечення та сполучники в живому спілкуванні в Іспанії",
+        "altText": "Іспанська площа як символ живого діалогу, запитань і зв'язного мовлення"
+      },
+      "notes": [
+        "В іспанській мові є два основні типи запитань. Запитання «так/ні» (preguntas totales) утворюються просто висхідною інтонацією та обов'язковими парними знаками <code>¿ ... ?</code>, без жодних допоміжних дієслів на кшталт англійського do/does (<code>¿Eres ucraniano?</code>, <code>¿Tienes pasaporte?</code>). Якщо підмет названо, він часто стоїть після дієслова (<code>¿Es español Carlos?</code>, <code>¿Tiene usted pasaporte?</code>).",
+        "Спеціальні запитання (preguntas parciales) починаються з питального слова, яке в іспанській мові <mark>ЗАВЖДИ</mark> має графічний наголос (тильду): <code>¿Qué?</code>, <code>¿Quién/es?</code>, <code>¿Cómo?</code>, <code>¿Dónde?</code>, <code>¿De dónde?</code>, <code>¿Cuándo?</code>, <code>¿Cuánto/a/os/as?</code>, <code>¿Cuál/es?</code>, <code>¿Por qué?</code>. Якщо є прийменник (de, a), він завжди виноситься на самий початок перед питальним словом (<code>¿De dónde eres?</code>, <code>¿A qué te dedicas?</code>).",
+        "Три питальні слова змінюються за числом або родом: <code>¿Quién?</code> (однина) → <code>¿Quiénes?</code> (множина: <code>¿Quiénes son los profesores?</code>); <code>¿Cuál?</code> (однина) → <code>¿Cuáles?</code> (множина: <code>¿Cuáles son tus apellidos?</code>); <code>¿Cuánto / Cuánta / Cuántos / Cuántas?</code> узгоджується з іменником (<code>¿Cuántos años tienes?</code>, <code>¿Cuántas clases tenéis?</code>). У сталих анкетних формулах (<code>¿Cuál es tu número de teléfono?</code>, <code>¿Cuál es su correo electrónico?</code>) ти бачиш короткі слова tu/tus («твій/твої») і su/sus («ваш/ваші» на usted), повну систему яких ми розберемо вже в Уроці 10.",
+        "<p>Запам'ятай дві критичні відмінності:</p><ol><li>запитання про причину — <code>¿Por qué?</code> (ДВА слова з тильдою), а відповідь «тому що» — <code>porque</code> (ОДНЕ слово без тильди!)</li><li>перед дієсловом ser для конкретних анкетних даних (телефон, адреса, e-mail, прізвище) вживається <code>¿Cuál es...?</code>, а <strong>НЕ</strong> *<code>¿Qué es...?</code> (<code>¿Qué es el DNI?</code> запитує визначення, а <code>¿Cuál es tu número de DNI?</code> — конкретне значення).</li></ol>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Питальне слово (ES)",
+            "Українська (UK)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¿Qué?",
+              "Що? Який (+ іменник)?",
+              "¿Qué es el DNI? / ¿Qué idioma es?",
+              "Що таке DNI? / Яка це мова?"
+            ],
+            [
+              "¿Quién? / ¿Quiénes?",
+              "Хто? (одн. / мн.)",
+              "¿Quién es la profesora? / ¿Quiénes son ellos?",
+              "Хто викладачка? / Хто вони?"
+            ],
+            [
+              "¿Cómo?",
+              "Як? (також в іменах)",
+              "¿Cómo te llamas? / ¿Cómo se apellida usted?",
+              "Як тебе звати? / Яке ваше прізвище?"
+            ],
+            [
+              "¿Dónde?",
+              "Де? (для події з ser!)",
+              "¿Dónde es la clase? — En Academia Sol.",
+              "Де відбувається заняття? — В Academia Sol."
+            ],
+            [
+              "¿De dónde?",
+              "Звідки?",
+              "¿De dónde sois?",
+              "Звідки ви (множина)?"
+            ],
+            [
+              "¿Cuándo?",
+              "Коли?",
+              "¿Cuándo es el curso? — Mañana.",
+              "Коли курс? — Завтра."
+            ],
+            [
+              "¿Cuánto/a/os/as?",
+              "Скільки?",
+              "¿Cuántos años tienes? / ¿Cuántas personas son?",
+              "Скільки тобі років? / Скільки це людей?"
+            ],
+            [
+              "¿Cuál? / ¿Cuáles?",
+              "Який / Котрий? (дані перед ser)",
+              "¿Cuál es tu número de móvil? / ¿Cuáles son tus apellidos?",
+              "Який твій номер мобільного? / Які твої прізвища?"
+            ],
+            [
+              "¿Por qué?",
+              "Чому? (2 слова + тильда)",
+              "¿Por qué tienes prisa?",
+              "Чому ти поспішаєш?"
+            ],
+            [
+              "porque (відповідь)",
+              "тому що (1 слово, без тильди)",
+              "Porque tengo clase.",
+              "Тому що в мене заняття."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuál es tu correo electrónico? — Es olga.k@correo.es.",
+          "Яка твоя електронна пошта? — olga.k@correo.es.",
+          "",
+          ""
+        ],
+        [
+          "¿Quiénes son los estudiantes de Ucrania? — Son Maksym y Olena.",
+          "Хто студенти з України? — Це Максим і Олена.",
+          "",
+          ""
+        ],
+        [
+          "¿Por qué tienes un diccionario de español? — Porque soy estudiante de español.",
+          "Чому в тебе є іспанський словник? — Тому що я студент(ка) іспанської.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántas clases tenéis? — Tenemos cuatro clases.",
+          "Скільки у вас занять? — У нас чотири заняття.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Про ¿Cuál es...? та ¿Dónde es...?",
+        "body": "Перед ser для конкретних даних завжди обирай <code>¿Cuál es tu dirección / correo / número?</code> (не *<code>¿Qué es...?</code>). А конструкція <code>¿Dónde es...?</code> із дієсловом ser вживається для місця проведення події (заняття, курсу); для фізичного розташування людей і речей іспанська використовує estar (Урок 12)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Просте заперечення NO: точна позиція в реченні",
+      "notes": [
+        "Щоб зробити ствердне речення заперечним, в іспанській мові достатньо поставити слово <code>no</code> безпосередньо ПЕРЕД дієвідмінюваним дієсловом: <code>No soy francés</code>, <code>Carlos no tiene coche</code>, <code>No tenemos prisa</code>. На відміну від англійської, не потрібно жодних допоміжних дієслів, а позиція <code>no</code> перед дієсловом природно збігається з українським «не».",
+        "Найважливіша пастка для початківців — займенникові (зворотні) дієслова <code>llamarse</code>, <code>apellidarse</code> та <code>dedicarse</code>: частка <code>no</code> завжди стоїть ПЕРЕД займенником (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>, <code>os</code>), і між займенником та дієсловом нічого вставляти не можна! Правильно: <code>No me llamo Pedro</code>, <code>Ella no se apellida Ruiz</code>, <code>No nos dedicamos al turismo</code> (ніколи не *Me no llamo!).",
+        "У повній заперечній відповіді на запитання «так/ні» вживаються два слова <code>no</code>: перше <code>No,</code> означає коротку відповідь «Ні» і відділяється комою, а друге <code>no</code> заперечує дієслово: <code>—¿Tienes frío? —No, no tengo frío</code>. Без другого <code>no</code> друга частина речення стала б ствердною!",
+        "У Модулі 03 ми відпрацьовуємо саме просте заперечення <code>no</code> з п'ятьма вивченими дієсловами; особливе іспанське подвійне заперечення (nada, nadie, nunca) буде в Уроці 14."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип речення",
+            "Ствердження",
+            "Заперечення",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "ser",
+              "Soy inglés.",
+              "No soy inglés.",
+              "Я не англієць."
+            ],
+            [
+              "tener",
+              "Tenemos pasaporte.",
+              "No tenemos pasaporte.",
+              "У нас немає паспорта."
+            ],
+            [
+              "llamarse",
+              "Me llamo Luis.",
+              "No me llamo Luis.",
+              "Мене звати не Луїс."
+            ],
+            [
+              "dedicarse a",
+              "Se dedica al diseño.",
+              "No se dedica al diseño.",
+              "Він/Вона не займається дизайном."
+            ],
+            [
+              "Відповідь «Ні»",
+              "¿Eres médico?",
+              "No, no soy médico.",
+              "Ні, я не лікар."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "No me apellido Gómez; me apellido García.",
+          "Моє прізвище не Гомес; моє прізвище Гарсія.",
+          "",
+          ""
+        ],
+        [
+          "¿Tenéis coche? — No, no tenemos coche.",
+          "У вас є машина? — Ні, у нас немає машини.",
+          "",
+          ""
+        ],
+        [
+          "Elena no se dedica a la medicina; es arquitecta.",
+          "Елена не займається медициною; вона архітекторка.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Займенник і дієслово нерозривні!",
+        "body": "Ніколи не став <code>no</code> між займенником і дієсловом (<em>*Me no llamo, *Se no dedica — помилка!</em>). Правильний порядок завжди: <code>no + me/te/se/nos/os + дієслово </code>(<code>No me llamo Carlos</code>, <code>No me dedico al turismo</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Базові сполучники: y/e, o/u, pero, también, tampoco",
+      "notes": [
+        "П'ять базових сполучників перетворюють окремі короткі фрази на плавну іспанську мову: додавання (y / e — «і/та»), вибір (o / u — «або/чи»), протиставлення (pero — «але», зазвичай після коми), згода зі ствердженням (<code>también</code> — «також/теж») і згода із запереченням (tampoco — «також ні / теж не»).",
+        "<p>Два правила милозвучності (подібно до українського чергування «і/й»):</p><ol><li>сполучник <code>y</code> змінюється на <code>e</code> перед словами, що починаються на звук <code>/i/</code> (літери i- або hi-): <code>español e inglés</code>, <code>polaco e italiano</code>, <code>Marta e Inés</code>, <code>profesores e ingenieros</code> (але перед дифтонгом hie-, як у <code>agua y hielo</code>, і на початку питання <code>¿Y Inés?</code> залишається y!)</li><li>сполучник <code>o</code> змінюється на <code>u</code> перед словами на звук <code>/o/</code> (літери o- або ho-): <code>siete u ocho</code>, <code>setenta u ochenta</code>, <code>hotel u hostal</code>.</li></ol>",
+        "Для україномовних критично важливий суворий поділ між <code>también</code> і <code>tampoco</code>. В українській ми можемо сказати «Я теж» і на ствердження, і на заперечення, але в іспанській для стверджень (+) вживається <mark>ТІЛЬКИ</mark> <code>también</code> (<code>—Tengo frío. —Yo también</code>), а для заперечень (-) — <mark>ТІЛЬКИ</mark> <code>tampoco</code> (<code>—No tengo coche. —Yo tampoco</code>). Форми *Yo no <code>también</code> не існує!",
+        "Зверни увагу на дві деталі: коли <code>tampoco</code> стоїть ПЕРЕД дієсловом, друге <code>no</code> <strong>НЕ</strong> додається (<code>Tampoco soy italiano</code>, ніколи не *Tampoco no soy italiano!). І не плутай у вимові <code>pero</code> («але», одне r <code>/ɾ/</code>) із <code>perro</code> («собака», подвійне rr <code>/r/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сполучник",
+            "Функція",
+            "Правило",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "y / e",
+              "Додавання",
+              "e перед i- / hi-",
+              "Sofía e Isabel son profesoras.",
+              "Софія та Ісабель — викладачки."
+            ],
+            [
+              "o / u",
+              "Вибір",
+              "u перед o- / ho-",
+              "¿Tienes siete u ocho clases?",
+              "У тебе сім чи вісім занять?"
+            ],
+            [
+              "pero",
+              "Протиставлення",
+              "Контраст між частинами",
+              "Soy ucraniano, pero tengo DNI.",
+              "Я українець, але в мене є DNI."
+            ],
+            [
+              "también",
+              "Ствердна згода",
+              "Лише зі ствердженнями (+)",
+              "—Tengo frío. —Yo también.",
+              "—Мені холодно. —Мені теж."
+            ],
+            [
+              "tampoco",
+              "Заперечна згода",
+              "Лише із запереченнями (-)",
+              "—No tengo prisa. —Yo tampoco.",
+              "—Я не поспішаю. —Я теж ні."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Carlos es abogado e ingeniero.",
+          "Карлос — адвокат та інженер.",
+          "",
+          ""
+        ],
+        [
+          "¿El profesor tiene setenta u ochenta estudiantes?",
+          "У викладача сімдесят чи вісімдесят студентів?",
+          "",
+          ""
+        ],
+        [
+          "No soy profesora, pero me dedico a la educación.",
+          "Я не викладачка, але я займаюся освітою.",
+          "",
+          ""
+        ],
+        [
+          "—No tengo pasaporte español. —Yo tampoco.",
+          "—У мене немає іспанського паспорта. —У мене теж.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Швидка формула для сполучників",
+        "body": "Перед i-/hi- → e (<code>francés e inglés</code>); перед o-/ho- → u (<code>siete u ocho</code>); згода з «+» → <code>Yo también</code>; згода з «-» → <code>Yo tampoco</code> (ніколи *Yo no <code>también</code>, і перед дієсловом без no: <code>Tampoco soy médico</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку та підсумкові приклади Модуля 03",
+      "notes": [
+        "Перевір вимову всіх 9 питальних слів і базових сполучників, а також чотирьох ключових навчальних іменників: зверни увагу, що <code>el idioma</code> (мова) — чоловічого роду, попри закінчення на <code>-a</code> (як el <code>día</code>, el mapa, el problema з Уроку 06!), а в слові <code>diccionario</code> подвійне cc звучить як <code>/kθ/</code> (<code>/dik.θjoˈna.ɾjo/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Переклад",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "¿qué?",
+              "що? який (+ іменник)?",
+              "пит.",
+              "/ˈke/",
+              "¿Qué idioma es?"
+            ],
+            [
+              "¿quién? / ¿quiénes?",
+              "хто? (одн. / мн.)",
+              "пит.",
+              "/ˈkjen / ˈkje.nes/",
+              "¿Quiénes son ellos?"
+            ],
+            [
+              "¿cómo?",
+              "як?",
+              "пит.",
+              "/ˈko.mo/",
+              "¿Cómo te llamas?"
+            ],
+            [
+              "¿dónde?",
+              "де?",
+              "пит.",
+              "/ˈdon.de/",
+              "¿Dónde es la clase?"
+            ],
+            [
+              "¿de dónde?",
+              "звідки?",
+              "пит.",
+              "/de ˈdon.de/",
+              "¿De dónde eres?"
+            ],
+            [
+              "¿cuándo?",
+              "коли?",
+              "пит.",
+              "/ˈkwan.do/",
+              "¿Cuándo es el curso?"
+            ],
+            [
+              "¿cuánto / a / os / as?",
+              "скільки?",
+              "пит.",
+              "/ˈkwan.to/",
+              "¿Cuántos años tienes?"
+            ],
+            [
+              "¿cuál? / ¿cuáles?",
+              "який / котрий? (одн. / мн.)",
+              "пит.",
+              "/ˈkwal / ˈkwa.les/",
+              "¿Cuál es tu correo?"
+            ],
+            [
+              "¿por qué?",
+              "чому?",
+              "пит.",
+              "/poɾ ˈke/",
+              "¿Por qué tienes prisa?"
+            ],
+            [
+              "porque",
+              "тому що",
+              "спол.",
+              "/ˈpoɾ.ke/",
+              "Porque tengo clase."
+            ],
+            [
+              "no",
+              "ні; не",
+              "присл.",
+              "/ˈno/",
+              "No, no soy francés."
+            ],
+            [
+              "y / e",
+              "і, та (e перед i-/hi-)",
+              "спол.",
+              "/i / e/",
+              "polaco e inglés"
+            ],
+            [
+              "o / u",
+              "або, чи (u перед o-/ho-)",
+              "спол.",
+              "/o / u/",
+              "siete u ocho"
+            ],
+            [
+              "pero",
+              "але",
+              "спол.",
+              "/ˈpe.ɾo/",
+              "Tengo sueño, pero no tengo frío."
+            ],
+            [
+              "también",
+              "також, теж (+)",
+              "присл.",
+              "/tamˈbjen/",
+              "Yo también soy estudiante."
+            ],
+            [
+              "tampoco",
+              "також ні, теж не (-)",
+              "присл.",
+              "/tamˈpo.ko/",
+              "—No tengo coche. —Yo tampoco."
+            ],
+            [
+              "el idioma",
+              "мова (іноземна, чол. рід!)",
+              "ім. (ч.)",
+              "/iˈðjo.ma/",
+              "¿Qué idioma es?"
+            ],
+            [
+              "la clase",
+              "заняття, урок; клас",
+              "ім. (ж.)",
+              "/ˈkla.se/",
+              "¿Cuántas clases tenéis?"
+            ],
+            [
+              "el curso",
+              "курс",
+              "ім. (ч.)",
+              "/ˈkuɾ.so/",
+              "¿Cuándo es el curso?"
+            ],
+            [
+              "el diccionario",
+              "словник",
+              "ім. (ч.)",
+              "/dik.θjoˈna.ɾjo/",
+              "Tengo un diccionario español."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuál es tu número de teléfono? — Es 612 45 78 90.",
+          "Який твій номер телефону? — 612 45 78 90.",
+          "",
+          ""
+        ],
+        [
+          "¿Quiénes son Marta e Inés? — Son las profesoras.",
+          "Хто Марта й Інес? — Це викладачки.",
+          "",
+          ""
+        ],
+        [
+          "¿Tienes veintisiete u ochenta euros?",
+          "У тебе двадцять сім чи вісімдесят євро?",
+          "",
+          ""
+        ],
+        [
+          "¿Por qué tienes sueño? — Porque tengo seis clases.",
+          "Чому ти хочеш спати? — Тому що в мене шість занять.",
+          "",
+          ""
+        ],
+        [
+          "No me llamo Javier; me llamo Jorge.",
+          "Мене звати не Хав'єр; мене звати Хорхе.",
+          "",
+          ""
+        ],
+        [
+          "No tenemos coche y tampoco tenemos ordenador.",
+          "У нас немає машини і також немає комп'ютера.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Уточнення анкети на рецепції (usted)",
+      "notes": [
+        "У цьому діалозі поєднано всі навички Модуля 03 у формальному регістрі usted: формули <code>¿cuál es su nombre / número de móvil / correo electrónico?</code>, подвійне <code>no</code> у ввічливому виправленні (<code>No, no soy polaco</code>), заміна o → u (<code>setenta u ochenta</code>) та подія з ser (<code>¿Dónde es la clase y cuándo es el curso?</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes, señor! Perdón, ¿cuál es su nombre completo?",
+          "translation": "Добрий вечір, пане! Вибачте, яке ваше повне ім'я?",
+          "note": "<code>¿cuál es...?</code> із формальним su"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Me llamo Andrii y me apellido Savchenko.",
+          "translation": "Мене звати Андрій, а моє прізвище Савченко.",
+          "note": "Ім'я та прізвище"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Es usted polaco o ucraniano?",
+          "translation": "Ви поляк чи українець?",
+          "note": "Питання вибору з o"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, no soy polaco; soy ucraniano.",
+          "translation": "Ні, я не поляк; я українець.",
+          "note": "Повна заперечна відповідь із двома no"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perdón. ¿Tiene usted treinta y ocho años?",
+          "translation": "Вибачте. Вам тридцять вісім років?",
+          "note": "Інтонаційне питання так/ні на usted"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Sí, tengo treinta y ocho años.",
+          "translation": "Так, мені тридцять вісім років.",
+          "note": "Ствердна відповідь"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Y la dirección es Calle de Alcalá, número setenta u ochenta?",
+          "translation": "А адреса — вулиця Алькала, будинок сімдесят чи вісімдесят?",
+          "note": "Заміна o → u перед ochenta"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Número ochenta, piso dos, puerta B.",
+          "translation": "Будинок вісімдесят, поверх два, квартира B.",
+          "note": "Точне уточнення адреси"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Y cuál es su número de móvil?",
+          "translation": "А який ваш номер мобільного?",
+          "note": "<code>¿cuál?</code> для конкретного номера"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Es seis, cinco, uno — cuarenta y nueve — dieciséis — cero cuatro.",
+          "translation": "651 49 16 04.",
+          "note": "Іспанське диктування 3 цифри + 3 пари"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Y cuál es su correo electrónico?",
+          "translation": "А яка ваша електронна пошта?",
+          "note": "Запит e-mail через <code>¿cuál?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Es andrii.s@correo.es. ¿Dónde es la clase y cuándo es el curso?",
+          "translation": "andrii.s@correo.es. Де відбувається заняття і коли курс?",
+          "note": "Подія з <code>ser + обидва питальні слова з тильдою</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El curso es en Academia Sol, piso 2, y la clase es mañana. ¡Gracias!",
+          "translation": "Курс у Academia Sol, поверх 2, а заняття завтра. Дякую!",
+          "note": "Поєднання двох частин сполучником y"
+        }
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Знайомство студентів у коридорі (tú)",
+      "notes": [
+        "Ця жива розмова об'єднує всі теми Модуля 03: <code>tampoco</code> без зайвого no (<code>y tampoco soy polaco</code>), два приклади заміни y → e перед i- (<code>diseñadora e ingeniera</code>, <code>Marta e Ignacio</code>), контраст <code>¿por qué?</code> і <code>Porque</code>, множина <code>¿Quiénes?</code> і злиття <code>del curso</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "¡Hola! ¿Eres estudiante de español?",
+          "translation": "Привіт! Ти студентка іспанської?",
+          "note": "Питання так/ні без допоміжного дієслова"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Hola! Sí, soy estudiante de español. Me llamo Inés. ¿Y tú? ¿Cómo te llamas?",
+          "translation": "Привіт! Так, я студентка іспанської. Мене звати Інес. А тебе? Як тебе звати?",
+          "note": "Питальне <code>¿Cómo?</code> із тильдою"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Me llamo Andrii. Encantado. ¿De dónde eres, Inés?",
+          "translation": "Мене звати Андрій. Дуже приємно. Звідки ти, Інес?",
+          "note": "Прийменник De на початку питання"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Soy de Italia, soy italiana. ¿Eres alemán o polaco?",
+          "translation": "Я з Італії, я італійка. Ти німець чи поляк?",
+          "note": "Альтернатива через o"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, no soy alemán y tampoco soy polaco; soy ucraniano.",
+          "translation": "Ні, я не німець і також не поляк; я українець.",
+          "note": "tampoco перед дієсловом без додаткового no"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Qué bien! ¿A qué te dedicas?",
+          "translation": "Чудово! Чим ти займаєшся?",
+          "note": "Повторення dedicarse a"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Soy programador, pero también soy estudiante de español. ¿Y tú?",
+          "translation": "Я програміст, але також я студент іспанської. А ти?",
+          "note": "pero + <code>también</code> у ствердженні"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Soy diseñadora e ingeniera. No tengo coche en Madrid, pero tengo un piso en el centro.",
+          "translation": "Я дизайнерка й інженерка. У мене немає машини в Мадриді, але в мене є квартира в центрі.",
+          "note": "Заміна y → e перед ingeniera"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Yo tampoco tengo coche! Perdón, ¿por qué tienes mucha prisa?",
+          "translation": "У мене теж немає машини! Вибач, чому ти дуже поспішаєш?",
+          "note": "Реакція Yo tampoco + питання <code>¿por qué?</code>"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Porque tengo clase con la profesora Marta. ¿Quiénes son los profesores del curso?",
+          "translation": "Тому що в мене заняття з викладачкою Мартою. Хто викладачі курсу?",
+          "note": "Porque (1 слово без тильди) + множина <code>¿Quiénes?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Son Marta e Ignacio. ¡Son unos profesores excelentes!",
+          "translation": "Марта та Ігнасіо. Вони чудові викладачі!",
+          "note": "y → e перед Ignacio + unos перед оцінним прикметником"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Genial! ¿Cuál es tu número de teléfono?",
+          "translation": "Класно! Який твій номер телефону?",
+          "note": "<code>¿Cuál es tu...?</code> для особистих даних"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Es seis, cinco, uno — cuarenta y nueve — dieciséis — cero cuatro. ¡Hasta mañana, Inés!",
+          "translation": "651 49 16 04. До завтра, Інес!",
+          "note": "Прощання <code>¡Hasta mañana!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Повний набір для першої розмови в Іспанії",
+        "body": "Усього з п'ятьма дієсловами (<code>ser</code>, <code>tener</code>, <code>llamarse</code>, <code>apellidarse</code>, <code>dedicarse</code>), числами 0–100, запитаннями й сполучниками ти вже здатен самостійно пройти реєстрацію в академії й підтримати живу бесіду при знайомстві!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Cuál?",
+      "¿Quiénes?",
+      "¿Por qué?",
+      "porque",
+      "¿Cuántos?",
+      "¿Dónde?",
+      "¿Cuándo?",
+      "pero",
+      "también",
+      "tampoco",
+      "el idioma",
+      "el diccionario"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ me llamo Roberto; me llamo Raúl. (заперечення)",
+        "solution": "No",
+        "accepted": [
+          "No",
+          "no"
+        ],
+        "hint": "Куди ставиться заперечення зі зворотним дієсловом llamarse?",
+        "explanation": "Заперечення <code>No</code> завжди стоїть перед зворотним займенником <code>me</code>: <code>No me llamo Roberto</code>."
+      },
+      {
+        "prompt": "En el curso somos estudiantes de Italia, Polonia ___ Inglaterra. (сполучник «і»)",
+        "solution": "e",
+        "accepted": [
+          "e"
+        ],
+        "hint": "Подивися на першу літеру слова <code>Inglaterra</code>.",
+        "explanation": "Перед словом на звук <code>/i/</code> (<code>Inglaterra</code>) сполучник y змінюється на <code>e</code> для милозвучності."
+      },
+      {
+        "prompt": "Soy arquitecta, ___ no tengo ordenador nuevo. (протиставлення)",
+        "solution": "pero",
+        "accepted": [
+          "pero"
+        ],
+        "hint": "Який сполучник поєднує дві контрастні думки («але»)?",
+        "explanation": "Для протиставлення після коми вживається <code>pero</code>: <code>Soy arquitecta, pero no tengo ordenador nuevo</code>."
+      },
+      {
+        "prompt": "—No tengo coche en Barcelona. —Yo ___. (згода із запереченням)",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "Попередня репліка заперечна (<code>No tengo...</code>). Яке слово означає «теж ні»?",
+        "explanation": "Згода із запереченням передається виключно словом <code>tampoco</code>: <code>Yo tampoco</code> (ніколи *Yo no <code>también</code>)."
+      },
+      {
+        "prompt": "—Tengo mucha hambre. —Yo ___. (згода зі ствердженням)",
+        "solution": "también",
+        "accepted": [
+          "también"
+        ],
+        "hint": "Попередня репліка ствердна (<code>Tengo...</code>). Не забудь тильду на <code>é</code>!",
+        "explanation": "Згода зі ствердженням передається словом <code>también</code>: <code>Yo también</code>."
+      },
+      {
+        "prompt": "¿La academia tiene setenta ___ ochenta estudiantes? (сполучник «чи/або»)",
+        "solution": "u",
+        "accepted": [
+          "u"
+        ],
+        "hint": "Подивися на першу літеру слова <code>ochenta</code>.",
+        "explanation": "Перед словом на o- (<code>ochenta</code>) сполучник o змінюється на <code>u</code>: <code>setenta u ochenta</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Яка твоя електронна пошта? (неформально, tú)",
+        "solution": "¿Cuál es tu correo electrónico?",
+        "accepted": [
+          "¿Cuál es tu correo electrónico?",
+          "¿Cuál es tu correo?"
+        ],
+        "hint": "Перед ser для конкретних даних вживається <code>¿Cuál?</code>, а не <code>¿Qué?</code>.",
+        "explanation": "Для запиту конкретних контактних даних використовуй <code>¿Cuál es tu correo electrónico?</code> із тильдою в <code>Cuál</code>."
+      },
+      {
+        "prompt": "Чому ти поспішаєш? — Тому що в мене заняття.",
+        "solution": "¿Por qué tienes prisa? — Porque tengo clase.",
+        "accepted": [
+          "¿Por qué tienes prisa? — Porque tengo clase.",
+          "¿Por qué tienes prisa? Porque tengo clase.",
+          "¿Por qué tienes prisa? - Porque tengo clase."
+        ],
+        "hint": "У запитанні — два слова з тильдою (<code>¿Por qué?</code>), у відповіді — одне слово без тильди (Porque).",
+        "explanation": "Чіткий контраст: <code>¿Por qué tienes prisa?</code> (2 слова + тильда) → <code>Porque tengo clase.</code> (1 слово без тильди)."
+      },
+      {
+        "prompt": "Мене звати не Карлос, а моє прізвище не Руїс.",
+        "solution": "No me llamo Carlos y no me apellido Ruiz.",
+        "accepted": [
+          "No me llamo Carlos y no me apellido Ruiz.",
+          "No me llamo Carlos y no me apellido Ruiz",
+          "No me llamo Carlos, y no me apellido Ruiz."
+        ],
+        "hint": "Слово <code>no</code> завжди стоїть перед займенником <code>me</code> (ніколи *me no).",
+        "explanation": "В обох зворотних дієсловах <code>no</code> передує <code>me</code>: <code>No me llamo Carlos y no me apellido Ruiz</code>."
+      },
+      {
+        "prompt": "Софія та Ісабель — іспанки.",
+        "solution": "Sofía e Isabel son españolas.",
+        "accepted": [
+          "Sofía e Isabel son españolas"
+        ],
+        "hint": "Зверни увагу на першу літеру імені <code>Isabel</code> та жіночу множину національності з малої літери.",
+        "explanation": "Перед <code>Isabel</code> сполучник y змінюється на <code>e</code>, а <code>españolas</code> пишеться з малої літери."
+      },
+      {
+        "prompt": "Хто викладачі курсу?",
+        "solution": "¿Quiénes son los profesores del curso?",
+        "accepted": [
+          "¿Quiénes son los profesores del curso?"
+        ],
+        "hint": "Підмет у множині вимагає <code>¿Quiénes?</code>, а <code>de + el зливається в <code>del</code></code>.",
+        "explanation": "Множина <code>¿Quiénes?</code> із тильдою + <code>son los profesores</code> + злиття <code>del curso</code>."
+      },
+      {
+        "prompt": "У нас немає машини і також немає комп'ютера.",
+        "solution": "No tenemos coche y tampoco tenemos ordenador.",
+        "accepted": [
+          "No tenemos coche y tampoco tenemos ordenador.",
+          "No tenemos coche y tampoco tenemos ordenador"
+        ],
+        "hint": "Коли <code>tampoco</code> стоїть перед дієсловом, друге <code>no</code> НЕ додається.",
+        "explanation": "Перед дієсловом <code>tampoco</code> вже містить заперечення, тому кажемо <code>y tampoco tenemos ordenador</code> (без no)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Усі 9 питальних слів із тильдою та porque",
+      "items": [
+        {
+          "term": "¿Qué?",
+          "meaning": "Що? / Який (+ іменник)?"
+        },
+        {
+          "term": "¿Quién? / ¿Quiénes?",
+          "meaning": "Хто? (однина / множина)"
+        },
+        {
+          "term": "¿Cómo?",
+          "meaning": "Як? (і в питаннях про ім'я/прізвище)"
+        },
+        {
+          "term": "¿Dónde? / ¿De dónde?",
+          "meaning": "Де? (подія з ser) / Звідки?"
+        },
+        {
+          "term": "¿Cuándo?",
+          "meaning": "Коли?"
+        },
+        {
+          "term": "¿Cuánto / Cuánta / Cuántos / Cuántas?",
+          "meaning": "Скільки? (узгоджується з іменником)"
+        },
+        {
+          "term": "¿Cuál? / ¿Cuáles?",
+          "meaning": "Який / Котрий? (перед ser для анкетних даних)"
+        },
+        {
+          "term": "¿Por qué?",
+          "meaning": "Чому? (2 слова + тильда)"
+        },
+        {
+          "term": "porque",
+          "meaning": "тому що (1 слово, без тильди)"
+        }
+      ]
+    },
+    {
+      "title": "Заперечення, сполучники та лексика",
+      "items": [
+        {
+          "term": "No me llamo... / No se dedica...",
+          "meaning": "no завжди перед зворотним займенником"
+        },
+        {
+          "term": "No, no soy...",
+          "meaning": "повна заперечна відповідь із двома no"
+        },
+        {
+          "term": "y → e (перед i- / hi-)",
+          "meaning": "і, та (español e inglés, Marta e Inés)"
+        },
+        {
+          "term": "o → u (перед o- / ho-)",
+          "meaning": "або, чи (siete u ocho, setenta u ochenta)"
+        },
+        {
+          "term": "pero",
+          "meaning": "але (протиставлення)"
+        },
+        {
+          "term": "también / Yo también",
+          "meaning": "також, теж (лише зі ствердженнями +)"
+        },
+        {
+          "term": "tampoco / Yo tampoco",
+          "meaning": "також ні, теж не (лише із запереченнями -)"
+        },
+        {
+          "term": "el idioma",
+          "meaning": "мова (іноземна, чоловічий рід!)"
+        },
+        {
+          "term": "la clase / el curso / el diccionario",
+          "meaning": "заняття / курс / словник"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "¿___ es tu correo electrónico?",
+      "options": [
+        "Qué",
+        "Cuál",
+        "Quién",
+        "Dónde"
+      ],
+      "answer": 1,
+      "why": "Перед дієсловом ser для запиту конкретних персональних даних (e-mail, телефон, адреса) завжди вживається «¿Cuál?»."
+    },
+    {
+      "prompt": "¿___ son los profesores de español?",
+      "options": [
+        "Quién",
+        "Cuál",
+        "Quiénes",
+        "Qué"
+      ],
+      "answer": 2,
+      "why": "Оскільки «son» і «los profesores» стоять у множині, потрібна форма множини «¿Quiénes?»."
+    },
+    {
+      "prompt": "—¿___ tienes mucha prisa? —___ tengo clase. (Обери правильну пару)",
+      "options": [
+        "Porque / Por qué",
+        "Por qué / Porque",
+        "Por qué / Por qué",
+        "Porque / Porque"
+      ],
+      "answer": 1,
+      "why": "У запитанні «Чому?» завжди пишемо два слова з тильдою («Por qué»), а у відповіді «Тому що» — одне слово без тильди («Porque»)."
+    },
+    {
+      "prompt": "Carlos es profesor ___ ingeniero.",
+      "options": [
+        "y",
+        "e",
+        "u",
+        "o"
+      ],
+      "answer": 1,
+      "why": "Перед словом на i- («ingeniero») сполучник y змінюється на «e» для милозвучності."
+    },
+    {
+      "prompt": "¿Tienes siete ___ ocho clases?",
+      "options": [
+        "o",
+        "y",
+        "e",
+        "u"
+      ],
+      "answer": 3,
+      "why": "Перед словом на o- («ocho») сполучник o змінюється на «u»."
+    },
+    {
+      "prompt": "Яка репліка правильно відповідає «Я теж ні» на речення «No tengo pasaporte español»?",
+      "options": [
+        "Yo no también.",
+        "Yo también no.",
+        "Yo tampoco.",
+        "Yo tampoco no."
+      ],
+      "answer": 2,
+      "why": "Форми *no también в іспанській не існує; для згоди із запереченням вживається «Yo tampoco»."
+    },
+    {
+      "prompt": "Який варіант правильно заперечує речення «Me dedico al turismo»?",
+      "options": [
+        "Me no dedico al turismo.",
+        "No me dedico al turismo.",
+        "Me dedico no al turismo.",
+        "Tampoco no me dedico al turismo."
+      ],
+      "answer": 1,
+      "why": "Частка «no» завжди стоїть перед зворотним займенником «me», ніколи між «me» і дієсловом: «No me dedico al turismo»."
+    }
+  ],
+  "mission": {
+    "title": "Фінальна місія Модуля 03: знайомство в Academia Sol",
+    "prompt": "Ти щойно зареєструвався на курсі в Мадриді й знайомишся в коридорі з новою одногрупницею Лаурою (на <code>tú</code>). Напиши діалог із 8 реплік (4 твої репліки + 4 репліки Лаури), а потім прочитай його вголос за обидві ролі. Використовуй лише 5 вивчених дієслів (<code>ser</code>, <code>tener</code>, <code>llamarse</code>, <code>apellidarse</code>, <code>dedicarse</code>), додай щонайменше 4 різні питальні слова з тильдою, відповідь із <code>porque</code>, ввічливе виправлення з <code>no</code> + <code>pero</code>, реакцію <code>Yo también</code> або <code>Yo tampoco</code> та хоча б одне число 0–100 словами.",
+    "criteria": [
+      "Діалог містить 8 зв'язних реплік і використовує виключно 5 вивчених дієслів (ser, tener, llamarse, apellidarse, dedicarse).",
+      "Є щонайменше 4 різні питальні слова (усі з тильдами та парними ¿ ?), а також чіткий контраст «¿Por qué?» і «Porque».",
+      "Включено ввічливе виправлення з правильною позицією «no» та протиставленням «pero».",
+      "Правильно вжито «también» (+) або «tampoco» (-), число 0–100 словами та за потреби заміни y → e або o → u."
+    ]
+  }
+}

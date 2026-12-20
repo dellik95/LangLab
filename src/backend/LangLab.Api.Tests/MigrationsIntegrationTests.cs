@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Configuration;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Domain.Constants;
@@ -427,7 +428,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         {
             await using var db = new ContentDbContext(options);
             var repo = new StudentProgressRepository(db);
-            var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LearningContext(dailyMinutes: 5));
+            var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LearningContext(dailyGoalPoints: 50));
             var outcome = await writer.SaveAsync(userId,
                 new LessonChange(id, 100, true, 180, "quiz", "{}", id.ToString()), default);
             Assert.IsType<LessonWriteResult>(outcome.Value);

@@ -1,0 +1,864 @@
+{
+  "place": "Santander, España",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 35,
+  "xpReward": 75,
+  "objectives": [
+    "Розпізнавати три групи інфінітивів в іспанській мові (<code>-ar</code>, <code>-er</code>, <code>-ir</code>) та відокремлювати основу дієслова від закінчення.",
+    "Правильно відмінювати регулярні дієслова на <code>-ar</code> в усіх шести особах (включно з vosotros/vosotras із обов’язковою тильдою <code>-áis</code>).",
+    "Упевнено вживати 18 найчастотніших дієслів на <code>-ar</code> у стверджувальних, заперечних та питальних реченнях про роботу, навчання й побут.",
+    "Виражати частотність дій за шкалою від siempre (100%) до nunca (0%) у правильній позиції в реченні."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Система дієвідмін і теперішній час правильних дієслів на -AR",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-daily-routine.webp",
+        "caption": "Щоденні звички, робота й навчання — сфера правильних дієслів на -AR у теперішньому часі",
+        "altText": "Ілюстрація повсякденного життя в Іспанії з дієсловами дії на -AR"
+      },
+      "notes": [
+        "В іспанській мові початкова форма дієслова (інфінітив — відповідає українському «що робити?») завжди закінчується на <code>-ar</code>, <code>-er</code> або <code>-ir</code>. Це три дієвідміни: 1-ша (<code>-ar</code>: hablar, trabajar, estudiar — близько 80% усіх іспанських дієслів!), 2-га (<code>-er</code>) та 3-тя (<code>-ir</code>), які ми опануємо в наступному уроці. Теперішній час (Presente de Indicativo) описує регулярні звички (Normalmente trabajo en la oficina), загальні факти (Hablo ucraniano, <code>inglés</code> y un poco de <code>español</code>) та дії поточного періоду (Estudio <code>español</code> en Valencia).",
+        "Утворення складається з двох простих кроків: спершу відкинь закінчення <code>-ar</code> від інфінітива, щоб отримати основу (hablar → habl-, trabajar → trabaj-, estudiar → estudi-), а потім додай особове закінчення: <code>-o</code>, <code>-as</code>, <code>-a</code>, <code>-amos</code>, <code>-áis</code>, <code>-an</code>. Заперечення утворюється часткою no безпосередньо перед дієсловом (No trabajo en casa), а запитання — висхідною інтонацією та парними знаками ¿ ? (<code>¿Trabajas en Valencia?</code> / <code>¿Dónde trabajas?</code>).",
+        "Як і в українській мові («Працюю в офісі» = Trabajo en la oficina), особові закінчення самі чітко показують виконавця дії, тому займенники yo, <code>tú</code>, nosotros, vosotros зазвичай опускають, якщо немає потреби в контрасті чи наголосі. Зверни увагу на дві іспанські особливості: дієслово tomar в Іспанії постійно означає «пити / їсти напій чи легку страву» (Tomo un <code>café</code>, <code>¿Tomáis agua?</code>), а слово agua має жіночий рід (las aguas, el agua <code>fría</code>), проте в однині бере артикль el (el agua), щоб уникнути збігу двох наголошених «а».",
+        "Уникай трьох типових помилок початківців: не залишай <code>-ar</code> перед закінченням (неправильно: hablaro → правильно: hablo), не додавай зайве ser чи estar перед дієсловом дії (неправильно: Soy trabajo / Estoy estudio → правильно: Trabajo / Estudio) і не замінюй форму vosotros (<code>-áis</code>) на ellos/ustedes (<code>-an</code>) у звертанні до групи друзів в Іспанії."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Закінчення",
+            "HABLAR (говорити)",
+            "TRABAJAR (працювати)",
+            "ESTUDIAR (вчитися)",
+            "Наголос"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-o",
+              "hablo",
+              "trabajo",
+              "estudio",
+              "на основі (HA-blo)"
+            ],
+            [
+              "tú",
+              "-as",
+              "hablas",
+              "trabajas",
+              "estudias",
+              "на основі (HA-blas)"
+            ],
+            [
+              "él / ella / usted",
+              "-a",
+              "habla",
+              "trabaja",
+              "estudia",
+              "на основі (HA-bla)"
+            ],
+            [
+              "nosotros / nosotras",
+              "-amos",
+              "hablamos",
+              "trabajamos",
+              "estudiamos",
+              "на -a- (ha-BLA-mos)"
+            ],
+            [
+              "vosotros / vosotras",
+              "-áis",
+              "habláis",
+              "trabajáis",
+              "estudiáis",
+              "на -á- з тильдою (ha-BLÁIS)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-an",
+              "hablan",
+              "trabajan",
+              "estudian",
+              "на основі (HA-blan)"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Trabajo en una oficina en Valencia.",
+          "Я працюю в офісі у Валенсії.",
+          "",
+          ""
+        ],
+        [
+          "¿Hablas español o inglés con tus compañeros?",
+          "Ти розмовляєш іспанською чи англійською зі своїми колегами?",
+          "",
+          ""
+        ],
+        [
+          "Mi hermana estudia idiomas en la universidad.",
+          "Моя сестра вивчає мови в університеті.",
+          "",
+          ""
+        ],
+        [
+          "Nosotros cocinamos en casa y descansamos.",
+          "Ми готуємо вдома і відпочиваємо.",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotros desayunáis café con leche?",
+          "Ви (друзі) снідаєте кавою з молоком?",
+          "",
+          ""
+        ],
+        [
+          "El profesor pregunta y los estudiantes contestan.",
+          "Викладач запитує, а студенти відповідають.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обов’язкова тильда у vosotros (-áis)",
+        "body": "У формі vosotros/vosotras закінчення <code>-áis</code> завжди пишеться з графічним наголосом над <code>á</code>: <code>habláis</code>, <code>trabajáis</code>, <code>estudiáis</code>, <code>tomáis</code>. Тильда показує, що наголос падає на <code>a</code> в дифтонгу ai. Пропущена тильда (trabajais) — це орфографічна помилка."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Прислівники частотності: шкала від siempre до nunca",
+      "notes": [
+        "Прислівники та вирази частотності (adverbios de frecuencia) показують, як часто відбувається регулярна дія — від 100% (siempre) до 0% (nunca). Вони дозволяють точно описувати стиль життя, роботу, навчання й побутові звички ще до вивчення календаря та годинника.",
+        "Усі прислівники частотності є незмінними словами (не змінюються за родом чи числом). Слова siempre, casi siempre, normalmente, a menudo та a veces зазвичай стоять перед дієсловом або на початку чи в кінці речення: Normalmente desayuno en casa, Desayuno en casa normalmente, A veces trabajo en un <code>café</code>.",
+        "Заперечні прислівники nunca (ніколи) та casi nunca (майже ніколи) у цьому уроці ставимо перед дієсловом <mark>БЕЗ</mark> частки no: Nunca tomo <code>café</code> (Я ніколи не п’ю каву), Casi nunca cenamos en casa (Ми майже ніколи не вечеряємо вдома). Варіант із nunca після дієслова (No tomo <code>café</code> nunca) належить до правила подвійного заперечення, яке детально розберемо вже в Уроці 14.",
+        "Головна пастка для україномовних — калька «ніколи не» перед дієсловом: ніколи не пиши <code>Nunca no trabajo</code>! В іспанській мові nunca перед дієсловом уже саме виражає заперечення (Nunca trabajo). Також запам’ятай сталі сполучення з прийменником a: тільки <code>a veces</code> і <code>a menudo</code>, а не <code>en veces</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Частота",
+            "Іспанська",
+            "Вимова (IPA)",
+            "Українська",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "100%",
+              "siempre",
+              "/ˈsjem.pɾe/",
+              "завжди",
+              "Siempre desayuno en casa."
+            ],
+            [
+              "~85%",
+              "casi siempre",
+              "/ˈka.si ˈsjem.pɾe/",
+              "майже завжди",
+              "Casi siempre estudio en la universidad."
+            ],
+            [
+              "~75%",
+              "normalmente",
+              "/noɾ.mal.ˈmen.te/",
+              "зазвичай",
+              "Normalmente trabajo en la oficina."
+            ],
+            [
+              "~60%",
+              "a menudo",
+              "/a me.ˈnu.ðo/",
+              "часто",
+              "Caminamos a menudo en la ciudad."
+            ],
+            [
+              "~40%",
+              "a veces",
+              "/a ˈβe.θes/",
+              "іноді",
+              "A veces cocino con mi hermana."
+            ],
+            [
+              "~10%",
+              "casi nunca",
+              "/ˈka.si ˈnuŋ.ka/",
+              "майже ніколи",
+              "Casi nunca miramos el móvil en clase."
+            ],
+            [
+              "0%",
+              "nunca",
+              "/ˈnuŋ.ka/",
+              "ніколи",
+              "Nunca trabajo en un café."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Siempre escucho música española en casa.",
+          "Я завжди слухаю іспанську музику вдома.",
+          "",
+          ""
+        ],
+        [
+          "A veces cenamos en casa de mi abuela.",
+          "Іноді ми вечеряємо вдома у моєї бабусі.",
+          "",
+          ""
+        ],
+        [
+          "Casi nunca cocino, pero limpio la casa siempre.",
+          "Я майже ніколи не готую, але завжди прибираю дім.",
+          "",
+          ""
+        ],
+        [
+          "Nunca miramos el móvil en clase.",
+          "Ми ніколи не дивимося в телефон на занятті.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золоте правило для nunca і casi nunca перед дієсловом",
+        "body": "В українській ми кажемо «ніколи <strong>НЕ</strong> п’ю», але в іспанській, коли nunca або casi nunca стоять перед дієсловом, частку no <strong>НЕ</strong> додаємо: правильно <code>Nunca tomo café</code> і <code>Casi nunca cenamos fuera</code>. Неправильно: <code>Nunca no tomo café</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "18 базових дієслів на -AR та повсякденна лексика",
+      "notes": [
+        "Усі 18 дієслів на <code>-ar</code> нижче — на 100% правильні: їхня основа ніколи не змінюється в теперішньому часі. Вони покривають ключові дії спілкування, роботи, навчання, харчування, подорожей та відпочинку.",
+        "Зверни увагу на граматичний рід базових іменників: el idioma закінчується на <code>-a</code>, але має чоловічий рід (un idioma bonito, dos idiomas), як і el problema, el mapa, el <code>día</code> з Уроку 6. Слово el <code>móvil</code> — стандартна назва мобільного телефона в Іспанії."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово (-ar)",
+            "Українська",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "hablar",
+              "говорити, розмовляти",
+              "/a.ˈβlaɾ/",
+              "Hablo español con mis amigos."
+            ],
+            [
+              "trabajar",
+              "працювати",
+              "/tɾa.βa.ˈxaɾ/",
+              "¿Dónde trabajas?"
+            ],
+            [
+              "estudiar",
+              "вчитися, вивчати",
+              "/es.tu.ˈðjaɾ/",
+              "Estudiamos español en Valencia."
+            ],
+            [
+              "escuchar",
+              "слухати",
+              "/es.ku.ˈtʃaɾ/",
+              "Escucho música tranquila en casa."
+            ],
+            [
+              "mirar",
+              "дивитися (на)",
+              "/mi.ˈɾaɾ/",
+              "Miramos las fotos de Madrid."
+            ],
+            [
+              "tomar",
+              "брати; пити/їсти напій чи закуску",
+              "/to.ˈmaɾ/",
+              "Siempre tomo un café."
+            ],
+            [
+              "desayunar",
+              "снідати",
+              "/de.sa.ʝu.ˈnaɾ/",
+              "¿Qué desayunas normalmente?"
+            ],
+            [
+              "cenar",
+              "вечеряти",
+              "/θe.ˈnaɾ/",
+              "Casi siempre cenamos en casa."
+            ],
+            [
+              "comprar",
+              "купувати",
+              "/kom.ˈpɾaɾ/",
+              "Compro libros y café."
+            ],
+            [
+              "viajar",
+              "подорожувати",
+              "/bja.ˈxaɾ/",
+              "Viajáis a menudo a España."
+            ],
+            [
+              "caminar",
+              "ходити пішки, гуляти",
+              "/ka.mi.ˈnaɾ/",
+              "Camino en la ciudad con mi amigo."
+            ],
+            [
+              "cocinar",
+              "готувати їжу",
+              "/ko.θi.ˈnaɾ/",
+              "Mi madre cocina muy bien."
+            ],
+            [
+              "limpiar",
+              "прибирати, чистити",
+              "/lim.ˈpjaɾ/",
+              "A veces limpio la casa."
+            ],
+            [
+              "descansar",
+              "відпочивати",
+              "/des.kan.ˈsaɾ/",
+              "Descansamos en el sofá."
+            ],
+            [
+              "enseñar",
+              "викладати, навчати",
+              "/en.se.ˈɲaɾ/",
+              "Ana enseña inglés en Valencia."
+            ],
+            [
+              "preguntar",
+              "запитувати",
+              "/pɾe.ɣun.ˈtaɾ/",
+              "Siempre pregunto en clase."
+            ],
+            [
+              "contestar",
+              "відповідати",
+              "/kon.tes.ˈtaɾ/",
+              "Los estudiantes contestan bien."
+            ],
+            [
+              "necesitar",
+              "потребувати",
+              "/ne.θe.si.ˈtaɾ/",
+              "Necesito un café y agua."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Іменник з артиклем",
+            "Українська",
+            "Рід і примітка",
+            "Вимова (IPA)"
+          ],
+          "rows": [
+            [
+              "el idioma",
+              "мова (іноземна)",
+              "чоловічий рід (виняток на -a)",
+              "/el i.ˈðjo.ma/"
+            ],
+            [
+              "el café",
+              "кава; кафе",
+              "чоловічий рід",
+              "/el ka.ˈfe/"
+            ],
+            [
+              "el agua",
+              "вода",
+              "жіночий рід, в однині артикль el",
+              "/el ˈa.ɣwa/"
+            ],
+            [
+              "la música",
+              "музика",
+              "жіночий рід",
+              "/la ˈmu.si.ka/"
+            ],
+            [
+              "la casa",
+              "дім, будинок",
+              "жіночий рід",
+              "/la ˈka.sa/"
+            ],
+            [
+              "la oficina",
+              "офіс",
+              "жіночий рід",
+              "/la o.fi.ˈθi.na/"
+            ],
+            [
+              "la universidad",
+              "університет",
+              "жіночий рід",
+              "/la u.ni.βeɾ.si.ˈðað/"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Повторення роду: el idioma та el agua",
+        "body": "Кажи <code>un idioma bonito, hablo tres idiomas</code> (чоловічий рід!). А для води в загальному значенні після дієслова артикль не потрібен: <code>Necesito agua, por favor</code> або <code>Tomo agua</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У кафе-коворкінгу в Русафі (Валенсія)",
+      "notes": [
+        "Олена (програмістка з України) знайомиться з іспанськими студентами Мартою й Хаві в затишному кафе району Русафа у Валенсії. Зверни увагу, як природно поєднуються дієслова на <code>-ar</code>, форма vosotros (<code>-áis</code>) у звертанні до двох однолітків та прислівники частотності.",
+        "У діалозі також повторюються правила попередніх уроків: професія без артикля після ser (Soy programadora) та сталий вираз <code>cenar fuera</code> (вечеряти поза домом)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Hola! ¿Trabajas aquí normalmente?",
+          "translation": "Привіт! Ти зазвичай працюєш тут?",
+          "note": "<code>tú</code> → trabajas; normalmente в кінці запитання"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! A veces. Soy programadora y casi siempre trabajo en casa, pero a menudo necesito un café tranquilo y un buen café con leche.",
+          "translation": "Привіт! Іноді. Я програмістка і майже завжди працюю вдома, але часто потребую тихого кафе та хорошої кави з молоком.",
+          "note": "Soy programadora (без артикля); a veces, casi siempre, a menudo"
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Qué bien! Yo soy Javi y ella es Marta. ¿Cómo te llamas?",
+          "translation": "Як чудово! Я Хаві, а вона — Марта. Як тебе звати?",
+          "note": "повторення ser і llamarse"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Me llamo Olena. Encantada. ¿Vosotros trabajáis aquí también?",
+          "translation": "Мене звати Олена. Дуже приємно. Ви (обоє) також працюєте тут?",
+          "note": "vosotros → <code>trabajáis</code> із тильдою"
+        },
+        {
+          "speaker": "Marta",
+          "target": "No, nosotros estudiamos en la universidad de Valencia. Yo estudio idiomas y Javi estudia medicina. A veces descansamos y tomamos un café aquí.",
+          "translation": "Ні, ми вчимося в університеті Валенсії. Я вивчаю мови, а Хаві вивчає медицину. Іноді ми відпочиваємо й п’ємо тут каву.",
+          "note": "estudiamos, descansamos, tomamos (<code>-amos</code>)"
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Hablas español muy bien! ¿Estudias español en una academia?",
+          "translation": "Ти дуже добре розмовляєш іспанською! Ти вивчаєш іспанську в мовній школі?",
+          "note": "hablas, estudias (<code>-as</code>)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Gracias. Sí, estudio en una academia muy buena. La profesora enseña muy bien, pregunta a menudo y nosotros contestamos en español. Nunca hablamos inglés en clase.",
+          "translation": "Дякую. Так, я вчуся в дуже хорошій академії. Викладачка чудово викладає, часто запитує, а ми відповідаємо іспанською. Ми ніколи не говоримо англійською на занятті.",
+          "note": "Nunca hablamos — без no перед дієсловом"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Genial! ¿Y tú cocinas en casa o cenas fuera normalmente?",
+          "translation": "Супер! А ти зазвичай готуєш удома чи вечеряєш поза домом?",
+          "note": "cenar fuera — вечеряти не вдома"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Casi siempre cocino en casa. A veces camino en la ciudad, compro libros y escucho música española. ¿Vosotros viajáis a menudo?",
+          "translation": "Майже завжди готую вдома. Іноді гуляю містом, купую книжки та слухаю іспанську музику. Ви часто подорожуєте?",
+          "note": "vosotros → <code>viajáis</code> (<code>-áis</code>)"
+        },
+        {
+          "speaker": "Javi",
+          "target": "Sí, viajamos a veces a Madrid o a Barcelona, pero casi nunca descansamos porque siempre estudiamos y trabajamos.",
+          "translation": "Так, ми іноді подорожуємо до Мадрида чи Барселони, але майже ніколи не відпочиваємо, бо завжди вчимося і працюємо.",
+          "note": "casi nunca descansamos — без no"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кафе-коворкінги та живе vosotros в Іспанії",
+        "body": "У великих містах Іспанії, як-от Валенсія чи Сантандер, багато молодих фахівців працюють у спокійних кафе за чашкою <code>café</code> con leche. Звертаючись до двох друзів чи студентів, в Іспанії завжди обирають неформальне vosotros (<code>¿Trabajáis?</code> <code>¿Viajáis?</code>)."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Профіль для мовного обміну та дружня пропозиція «¿Hablamos?»",
+      "notes": [
+        "В університетських містах Іспанії дуже популярні зустрічі для мовного обміну (intercambio de idiomas). Короткий профіль Карлоса нижче показує, як легко поєднати знайомі дієслова (<code>me llamo</code>, <code>soy</code>, <code>tengo</code>) із десятком нових дієслів на <code>-ar</code> (<code>enseño</code>, trabajo, hablo, desayuno, cocino, camino, escucho, miro, tomo, estudias, hablamos).",
+        "Зверни увагу на останнє питання <code>¿Hablamos?</code> — граматично це 1-ша особа множини теперішнього часу («Ми говоримо?»), але в живій іспанській мові воно дуже часто звучить як дружня пропозиція: «Поговоримо?»."
+      ],
+      "examples": [
+        [
+          "¡Hola! Me llamo Carlos y soy de Valencia. Tengo veinticinco años y enseño español a estudiantes italianos y ucranianos.",
+          "Привіт! Мене звати Карлос, і я з Валенсії. Мені 25 років, і я викладаю іспанську італійським та українським студентам.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente trabajo en una oficina, pero a veces trabajo en casa. Hablo español, inglés y un poco de francés.",
+          "Зазвичай я працюю в офісі, але іноді працюю вдома. Я розмовляю іспанською, англійською та трохи французькою.",
+          "",
+          ""
+        ],
+        [
+          "Siempre desayuno en casa y casi siempre cocino con mi hermana. A menudo camino en la ciudad, escucho música y miro fotos de viajes.",
+          "Я завжди снідаю вдома й майже завжди готую зі своєю сестрою. Я часто гуляю містом, слухаю музику й дивлюся фотографії з подорожей.",
+          "",
+          ""
+        ],
+        [
+          "Nunca miro el móvil en clase y casi nunca tomo café en casa. ¿Estudias español? ¿Hablamos?",
+          "Я ніколи не дивлюся в телефон на занятті й майже ніколи не п’ю каву вдома. Ти вивчаєш іспанську? Поговоримо?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевірка перед Уроком 14",
+        "body": "Закріпи формулу <code>основа + -o, -as, -a, -amos, -áis, -an</code> і шкалу частотності до автоматизму. Вже в наступному уроці ти додаси групи <code>-er</code> та <code>-ir</code> і повне іспанське подвійне заперечення!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablar",
+      "trabajar",
+      "estudiar",
+      "escuchar",
+      "desayunar",
+      "cocinar",
+      "viajar",
+      "descansar",
+      "necesitar",
+      "siempre",
+      "a menudo",
+      "a veces"
+    ],
+    "gaps": [
+      {
+        "prompt": "Normalmente (yo, desayunar) ___ en casa.",
+        "solution": "desayuno",
+        "accepted": [
+          "desayuno"
+        ],
+        "hint": "Підмет yo → відкинь <code>-ar</code> і додай закінчення <code>-o</code>.",
+        "explanation": "Основа desayun- + закінчення <code>-o</code> для yo дає <code>desayuno</code>."
+      },
+      {
+        "prompt": "¿Dónde (vosotros, estudiar) ___ idiomas?",
+        "solution": "estudiáis",
+        "accepted": [
+          "estudiáis"
+        ],
+        "hint": "Форма vosotros для дієслів на <code>-ar</code> має обов’язкову тильду (<code>-áis</code>).",
+        "explanation": "Основа estudi- + <code>-áis</code> дає <code>estudiáis</code> (зверни увагу на два <code>i</code>: у основі та в закінченні)."
+      },
+      {
+        "prompt": "Marta (trabajar) ___ en una oficina muy moderna.",
+        "solution": "trabaja",
+        "accepted": [
+          "trabaja"
+        ],
+        "hint": "Marta = ella (3-тя особа однини).",
+        "explanation": "Для ella відкидаємо <code>-ar</code> і додаємо <code>-a</code>: trabaj- + <code>-a</code> = <code>trabaja</code>."
+      },
+      {
+        "prompt": "Mis amigos (viajar) ___ a menudo a España.",
+        "solution": "viajan",
+        "accepted": [
+          "viajan"
+        ],
+        "hint": "Mis amigos = ellos (3-тя особа множини).",
+        "explanation": "Для ellos додаємо закінчення <code>-an</code>: viaj- + <code>-an</code> = <code>viajan</code>."
+      },
+      {
+        "prompt": "(Nosotros, necesitar) ___ un mapa de la ciudad.",
+        "solution": "Necesitamos",
+        "accepted": [
+          "Necesitamos",
+          "necesitamos"
+        ],
+        "hint": "Підмет nosotros → закінчення <code>-amos</code>.",
+        "explanation": "Основа necesit- + <code>-amos</code> дає <code>Necesitamos</code>."
+      },
+      {
+        "prompt": "¿Tú (limpiar) ___ la casa a veces?",
+        "solution": "limpias",
+        "accepted": [
+          "limpias"
+        ],
+        "hint": "Підмет <code>tú</code> → закінчення <code>-as</code>.",
+        "explanation": "Основа limpi- + <code>-as</code> дає <code>limpias</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Зазвичай я працюю вдома, але іноді працюю в кафе.",
+        "solution": "Normalmente trabajo en casa, pero a veces trabajo en un café.",
+        "accepted": [
+          "Normalmente trabajo en casa, pero a veces trabajo en un café.",
+          "Trabajo normalmente en casa, pero a veces trabajo en un café.",
+          "Yo normalmente trabajo en casa, pero a veces trabajo en un café."
+        ],
+        "hint": "Використай normalmente, a veces та дієслово trabajar у формі yo (без зайвого займенника).",
+        "explanation": "Займенник yo зазвичай опускаємо; normalmente та a veces природно стоять перед дієсловом trabajo."
+      },
+      {
+        "prompt": "Ви (друзі) часто подорожуєте до Іспанії?",
+        "solution": "¿Viajáis a menudo a España?",
+        "accepted": [
+          "¿Viajáis a menudo a España?",
+          "¿Vosotros viajáis a menudo a España?",
+          "¿A menudo viajáis a España?"
+        ],
+        "hint": "Для друзів у множині в Іспанії вживаємо vosotros (<code>viajáis</code> із тильдою) та <code>a menudo</code>.",
+        "explanation": "Форма vosotros від viajar — <code>viajáis</code> (обов’язково з тильдою!), а напрямок руху передає прийменник a (a España)."
+      },
+      {
+        "prompt": "Моя мама завжди готує дуже добре.",
+        "solution": "Mi madre siempre cocina muy bien.",
+        "accepted": [
+          "Mi madre siempre cocina muy bien.",
+          "Mi madre cocina siempre muy bien."
+        ],
+        "hint": "Mi madre = ella → cocina; «завжди» = siempre.",
+        "explanation": "Для ella дієслово cocinar має форму <code>cocina</code>, а вираз «дуже добре» — <code>muy bien</code>."
+      },
+      {
+        "prompt": "Ми ніколи не дивимося в телефон на занятті.",
+        "solution": "Nunca miramos el móvil en clase.",
+        "accepted": [
+          "Nunca miramos el móvil en clase.",
+          "Nosotros nunca miramos el móvil en clase."
+        ],
+        "hint": "Постав nunca перед дієсловом mirar (nosotros) БЕЗ частки no; телефон в Іспанії — el <code>móvil</code>.",
+        "explanation": "Коли nunca стоїть перед дієсловом, no не додається: <code>Nunca miramos el móvil en clase</code>."
+      },
+      {
+        "prompt": "Мені потрібна вода, будь ласка.",
+        "solution": "Necesito agua, por favor.",
+        "accepted": [
+          "Necesito agua, por favor.",
+          "Yo necesito agua, por favor."
+        ],
+        "hint": "Використай дієслово necesitar (yo) + вода без артикля.",
+        "explanation": "Для yo дієслово necesitar має форму <code>necesito</code>; вода в загальному значенні вживається без артикля."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ключові правильні дієслова на -AR",
+      "items": [
+        {
+          "term": "hablar / trabajar / estudiar",
+          "meaning": "говорити / працювати / вчитися"
+        },
+        {
+          "term": "escuchar / mirar",
+          "meaning": "слухати / дивитися (на)"
+        },
+        {
+          "term": "tomar un café / agua",
+          "meaning": "пити каву / воду"
+        },
+        {
+          "term": "desayunar / cenar",
+          "meaning": "снідати / вечеряти"
+        },
+        {
+          "term": "cocinar / limpiar / comprar",
+          "meaning": "готувати / прибирати / купувати"
+        },
+        {
+          "term": "viajar / caminar / descansar",
+          "meaning": "подорожувати / гуляти пішки / відпочивати"
+        },
+        {
+          "term": "enseñar / preguntar / contestar",
+          "meaning": "викладати / запитувати / відповідати"
+        },
+        {
+          "term": "necesitar",
+          "meaning": "потребувати"
+        },
+        {
+          "term": "-o, -as, -a, -amos, -áis, -an",
+          "meaning": "закінчення правильних дієслів на -ar"
+        },
+        {
+          "term": "cenar fuera",
+          "meaning": "вечеряти поза домом"
+        }
+      ]
+    },
+    {
+      "title": "Шкала частотності та базові іменники",
+      "items": [
+        {
+          "term": "siempre / casi siempre",
+          "meaning": "завжди (100%) / майже завжди (~85%)"
+        },
+        {
+          "term": "normalmente / a menudo",
+          "meaning": "зазвичай (~75%) / часто (~60%)"
+        },
+        {
+          "term": "a veces",
+          "meaning": "іноді (~40%, завжди з прийменником a)"
+        },
+        {
+          "term": "casi nunca / nunca",
+          "meaning": "майже ніколи (~10%) / ніколи (0%, перед дієсловом без no)"
+        },
+        {
+          "term": "el idioma",
+          "meaning": "мова (чоловічого роду!)"
+        },
+        {
+          "term": "el agua (f.)",
+          "meaning": "вода (жіночого роду, але в однині з el)"
+        },
+        {
+          "term": "el café / el móvil",
+          "meaning": "кава або кафе / мобільний телефон (es-ES)"
+        },
+        {
+          "term": "la oficina / la universidad / la casa",
+          "meaning": "офіс / університет / дім"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильну форму дієслова: Mis padres ___ en un hotel tranquilo en Valencia.",
+      "options": [
+        "trabaja",
+        "trabajas",
+        "trabajan",
+        "trabajáis"
+      ],
+      "answer": 2,
+      "why": "Mis padres (мої батьки) відповідає особі ellos, тому правильне закінчення -ar — -an (trabajan)."
+    },
+    {
+      "prompt": "Обери правильну форму для vosotros: ¿Vosotros ___ español con vuestra profesora?",
+      "options": [
+        "hablan",
+        "habláis",
+        "hablas",
+        "hablamos"
+      ],
+      "answer": 1,
+      "why": "Форма vosotros для правильних дієслів на -ar завжди має закінчення -áis із обов’язковою тильдою (habláis)."
+    },
+    {
+      "prompt": "Заповни пропуск: Yo casi siempre ___ en casa porque cocino bien.",
+      "options": [
+        "ceno",
+        "cenas",
+        "cena",
+        "cenamos"
+      ],
+      "answer": 0,
+      "why": "Для підмета yo відкидаємо -ar від cenar і додаємо закінчення -o (ceno)."
+    },
+    {
+      "prompt": "Обери правильну форму: Mi hermana y yo ___ música española a menudo.",
+      "options": [
+        "escuchan",
+        "escucháis",
+        "escucho",
+        "escuchamos"
+      ],
+      "answer": 3,
+      "why": "«Mi hermana y yo» (моя сестра і я) — це nosotros/nosotras, тому потрібне закінчення -amos (escuchamos)."
+    },
+    {
+      "prompt": "Заповни пропуск у запитанні: ¿Tú ___ un café o agua?",
+      "options": [
+        "tomo",
+        "toma",
+        "tomas",
+        "tomáis"
+      ],
+      "answer": 2,
+      "why": "Для підмета tú регулярні дієслова на -ar завжди закінчуються на -as (tomas)."
+    },
+    {
+      "prompt": "Обери правильну форму: El profesor ___ y los estudiantes contestan en español.",
+      "options": [
+        "preguntas",
+        "pregunta",
+        "preguntan",
+        "pregunto"
+      ],
+      "answer": 1,
+      "why": "El profesor — 3-тя особа однини (él), тому закінчення -a (pregunta)."
+    },
+    {
+      "prompt": "Яке речення з прислівником nunca побудовано граматично правильно?",
+      "options": [
+        "Nunca no desayuno café.",
+        "Nunca desayuno café.",
+        "No nunca desayuno café.",
+        "En veces desayuno café."
+      ],
+      "answer": 1,
+      "why": "Коли nunca стоїть перед дієсловом, частка no не ставиться: правильно «Nunca desayuno café.»"
+    },
+    {
+      "prompt": "Якого граматичного роду слово «el idioma» і як сказати «іноді» іспанською?",
+      "options": [
+        "Чоловічого роду; a veces",
+        "Жіночого роду; a veces",
+        "Чоловічого роду; en veces",
+        "Жіночого роду; a menudo"
+      ],
+      "answer": 0,
+      "why": "Слово el idioma — виняток чоловічого роду (un idioma bonito), а «іноді» завжди пишеться з прийменником a: «a veces»."
+    }
+  ],
+  "mission": {
+    "title": "Профіль для мовного обміну в Іспанії",
+    "prompt": "Напиши короткий профіль (6–7 речень) для мовного обміну, а потім прочитай його вголос. Представся, назви мови, якими володієш (hablar), опиши свою роботу, навчання й звички за допомогою правильних дієслів на <code>-ar</code> та шкали частотності, а наприкінці постав одне дружнє запитання у формі <code>tú</code> або vosotros.",
+    "criteria": [
+      "Вказано ім’я, походження, професію або навчання (без артикля після ser) та мови з дієсловом hablo.",
+      "Вжито щонайменше 4 інші правильні дієслова на -ar (наприклад: trabajar, estudiar, desayunar, cocinar, escuchar, caminar, viajar, descansar) із точним закінченням -o.",
+      "Використано мінімум 3 різні прислівники частотності, зокрема nunca або casi nunca перед дієсловом без частки no.",
+      "У кінці є одне коректне запитання з парними знаками ¿ ? у формі tú (-as) або vosotros (-áis із тильдою)."
+    ]
+  }
+}

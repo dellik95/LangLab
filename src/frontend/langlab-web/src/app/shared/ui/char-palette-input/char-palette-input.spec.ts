@@ -36,7 +36,7 @@ describe('TargetText & CharPaletteInput (#105)', () => {
       goals: ['travel'], interests: ['daily-life'],
       tutorModes: ['grammar'], writingTypes: ['email'], exerciseTypes: ['Mixed'],
       exerciseMinCount: 1, exerciseMaxCount: 4, defaultExerciseCount: 3,
-      levels: ['A1'], levelScale: 'CEFR', defaultAiLevel: 'A1', programs: [], dailyMinutes: [15], defaultDailyMinutes: 15,
+      levels: ['A1'], levelScale: 'CEFR', defaultAiLevel: 'A1', programs: [], dailyGoalPoints: [30, 50], defaultDailyGoalPoints: 50,
       instructionLocales: ['uk', 'en'], languages: [
       {
         code: 'es',

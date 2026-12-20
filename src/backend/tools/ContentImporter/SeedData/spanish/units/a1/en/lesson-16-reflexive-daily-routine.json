@@ -1,0 +1,890 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Confidently use all six reflexive pronouns (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>, <code>os</code>, <code>se</code>) directly before the conjugated verb, including in negatives and questions.",
+    "Conjugate both regular (levantarse, ducharse, lavarse, peinarse, quedarse) and stem-changing (despertarse, acostarse, dormirse, vestirse) reflexive verbs accurately.",
+    "Use the definite article (never a possessive!) with body parts and distinguish reflexive vs. non-reflexive verb pairs (lavar/lavarse, dormir/dormirse).",
+    "Narrate a complete daily routine from morning to night using por la <code>mañana</code> / por la tarde / por la noche, temprano / tarde, and sequence connectors."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Reflexive Verbs (-se) & Reflexive Pronouns",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-daily-routine.webp",
+        "caption": "Reflexive verbs express everyday routine actions that you perform on yourself",
+        "altText": "Illustration of a Spanish daily routine featuring reflexive verbs"
+      },
+      "notes": [
+        "A reflexive verb (verbo reflexivo) expresses an action the subject performs on themselves or a transition into a new state. In the infinitive, reflexive verbs always end in -se: levantarse (to get up), ducharse (to take a shower), vestirse (to get dressed), despertarse (to wake up), dormirse (to fall asleep), quedarse (to stay). You already met your first one in Lesson 4: llamarse (Me llamo...).",
+        "Follow a clean three-step algorithm: (1) drop -se from the infinitive (levantarse → levantar); (2) pick the matching reflexive pronoun (yo → me, <code>tú</code> → te, <code>él</code>/ella/usted → se, nosotros/as → nos, vosotros/as → os, ellos/ellas/ustedes → se) and place it directly BEFORE the conjugated verb; (3) conjugate the verb using Module 05 rules—including the 'boot' rule for despertarse (e→ie), acostarse (o→ue), dormirse (o→ue), and vestirse (e→i).",
+        "In negative sentences, 'no' (or <code>nunca</code>) <mark>ALWAYS</mark> sits BEFORE the reflexive pronoun—never separate the pronoun from the verb! Right: <code>No me levanto temprano</code>, <code>Nunca me acuesto temprano</code>. Notice that the vosotros reflexive pronoun is <code>os</code> (no 'v'—never 'vos'!): <code>¿Os levantáis temprano?</code>, <code>¿Os quedáis en casa?</code>. And <code>se</code> serves both 3rd person singular (<code>él</code>/ella/usted) and 3rd person plural (ellos/ellas/ustedes).",
+        "Because English rarely uses 'myself' in daily routines ('I get up, I shower, I shave'), English speakers often forget the Spanish reflexive pronoun (wrong: Yo levanto temprano / Ducho por la <code>mañana</code> → right: Me levanto temprano / Me ducho por la <code>mañana</code>). Also keep nosotros/vosotros outside the boot: <code>Nos acostamos</code>, never <code>Nos acuestamos</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Pronoun",
+            "LEVANTARSE (reg. -ar)",
+            "DESPERTARSE (e→ie)",
+            "ACOSTARSE (o→ue)",
+            "VESTIRSE (e→i)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "me",
+              "me levanto",
+              "me despierto",
+              "me acuesto",
+              "me visto"
+            ],
+            [
+              "tú",
+              "te",
+              "te levantas",
+              "te despiertas",
+              "te acuestas",
+              "te vistes"
+            ],
+            [
+              "él / ella / usted",
+              "se",
+              "se levanta",
+              "se despierta",
+              "se acuesta",
+              "se viste"
+            ],
+            [
+              "nosotros / nosotras",
+              "nos",
+              "nos levantamos",
+              "nos despertamos",
+              "nos acostamos",
+              "nos vestimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "os",
+              "os levantáis",
+              "os despertáis",
+              "os acostáis",
+              "os vestís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "se",
+              "se levantan",
+              "se despiertan",
+              "se acuestan",
+              "se visten"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me despierto temprano, me ducho y me visto.",
+          "I wake up early, take a shower, and get dressed.",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotros os acostáis tarde normalmente?",
+          "Do you (all, informal Spain) usually go to bed late?",
+          "",
+          ""
+        ],
+        [
+          "No me maquillo nunca, pero me peino siempre.",
+          "I never put on makeup, but I always comb my hair.",
+          "",
+          ""
+        ],
+        [
+          "Por la mañana me despierto temprano, pero no me levanto enseguida.",
+          "In the morning I wake up early, but I don't get up right away.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Golden Rules of Reflexive Verbs",
+        "body": "1) The pronoun <mark>ALWAYS</mark> precedes the conjugated verb (me levanto, os <code>acostáis</code>). 2) 'No' <mark>ALWAYS</mark> goes before the pronoun (No me acuesto, never <code>Me no acuesto</code>). 3) For vosotros use <code>os</code>, and keep nosotros/vosotros outside the boot (nos acostamos, os <code>despertáis</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Definite Articles with Body Parts & Reflexive vs. Non-Reflexive Contrast",
+      "notes": [
+        "In Spanish, whenever a reflexive verb is followed by a body part or hair, you <mark>MUST</mark> use the definite article (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>) and <mark>NEVER</mark> a possessive determiner (<code>mi</code>, <code>tu</code>, <code>su</code>, <code>nuestro</code>)! Say: <code>Me lavo la cara</code> (I wash my face), <code>Te lavas las manos</code> (You wash your hands), <code>Nos lavamos los dientes</code> (We brush our teeth), <code>Se peina el pelo</code> (She combs her hair).",
+        "Why not mi/tu/su? Because the reflexive pronoun (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>) ALREADY identifies whose face, hands, or teeth are involved. Saying <code>Me lavo mis dientes</code> sounds redundant to Spanish speakers ('I wash myself my teeth'). Also remember the Lesson 6 gender exception: <code>la mano / las manos</code> is feminine!",
+        "Many verbs work in pairs—non-reflexive vs. reflexive. Without the pronoun, the action targets another object or person (Lavo el coche — I wash the car; Despierto a mi hermano — I wake my brother up). With the reflexive pronoun, the subject acts on themselves or shifts state (Me lavo las manos — I wash my hands; Me despierto temprano — I wake up early).",
+        "Pay special attention to dormir vs. dormirse: <code>Duermo muy bien</code> describes the state of sleeping ('I sleep very well'), whereas <code>Me acuesto y me duermo rápido</code> describes the moment of falling asleep ('I go to bed and fall asleep quickly'). In European Spanish, a car is <code>el coche</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Non-Reflexive (action on sb./sth.)",
+            "Example",
+            "Reflexive (action on oneself / state change)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "lavar (to wash sth.)",
+              "Lavo el coche.",
+              "lavarse (to wash oneself)",
+              "Me lavo las manos."
+            ],
+            [
+              "levantar (to lift, raise)",
+              "Levanto la mano en clase.",
+              "levantarse (to get up)",
+              "Me levanto temprano."
+            ],
+            [
+              "despertar (to wake sb. up)",
+              "Despierto a mi hermano.",
+              "despertarse (to wake up)",
+              "Me despierto temprano."
+            ],
+            [
+              "dormir (to sleep — state)",
+              "Duermo muy bien.",
+              "dormirse (to fall asleep — transition)",
+              "Me duermo rápido."
+            ],
+            [
+              "llamar (to call sb.)",
+              "Llamo a mi madre.",
+              "llamarse (to be named)",
+              "Me llamo Pablo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Vosotros os laváis las manos siempre antes de comer?",
+          "Do you (all) always wash your hands before eating?",
+          "",
+          ""
+        ],
+        [
+          "Por la noche cenamos, nos lavamos los dientes y nos acostamos tarde.",
+          "At night we have dinner, brush our teeth, and go to bed late.",
+          "",
+          ""
+        ],
+        [
+          "Yo lavo el coche a veces, pero siempre me lavo la cara por la mañana.",
+          "I wash the car sometimes, but I always wash my face in the morning.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente duermo muy bien, pero a veces no me duermo rápido.",
+          "I usually sleep very well, but sometimes I don't fall asleep quickly.",
+          "",
+          ""
+        ],
+        [
+          "Mi hermano se afeita por la mañana y mi hermana se maquilla.",
+          "My brother shaves in the morning and my sister puts on makeup.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Definite Article—NEVER Possessive—with Body Parts!",
+        "body": "Always say <code>me lavo la cara / las manos / los dientes</code> and <code>me peino el pelo</code>. Never use <code>mi/mis</code> or 'nuestros' with a body part after a reflexive verb!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Parts of the Day, temprano / tarde & Sequence Connectors",
+      "notes": [
+        "We will learn exact clock times in Module 7 (Lesson 21), yet right now you can structure an entire day smoothly from morning to night using three sets of routine markers: parts of the day, early/late adverbs, and five sequence connectors.",
+        "General parts of the day without an exact clock time <mark>ALWAYS</mark> use <code>por</code> + definite article <code>la</code>: <code>por la mañana</code> (in the morning), <code>por la tarde</code> (in the afternoon / early evening—in Spain, la tarde stretches from midday lunch right into evening!), and <code>por la noche</code> (at night / late evening). Distinguish the noun <code>la tarde</code> (afternoon) from the adverb 'tarde' without an article ('late'): <code>Me despierto temprano, pero me acuesto tarde</code>.",
+        "To connect your routine naturally, link events with sequence connectors: Primero (First) → Luego (Then) → Después (Afterwards / Next) → Más tarde (Later) → Por <code>último</code> (Finally / Lastly). Avoid the common mistake <code>en la mañana / en la noche</code>—always use <code>por</code> for general parts of the day!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Category",
+            "Spanish",
+            "English",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Part of day",
+              "por la mañana",
+              "in the morning",
+              "Trabajo por la mañana."
+            ],
+            [
+              "Part of day",
+              "por la tarde",
+              "in the afternoon",
+              "Por la tarde voy al cine."
+            ],
+            [
+              "Part of day",
+              "por la noche",
+              "at night / late evening",
+              "Ceno por la noche."
+            ],
+            [
+              "Time adverb",
+              "temprano / tarde",
+              "early / late",
+              "Me despierto temprano y me acuesto tarde."
+            ],
+            [
+              "Connectors",
+              "Primero · Luego · Después",
+              "First · Then · Afterwards",
+              "Primero me ducho, luego me visto, después desayuno."
+            ],
+            [
+              "Connectors",
+              "Más tarde · Por último",
+              "Later · Finally",
+              "Más tarde vuelvo a casa. Por último me acuesto."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero, por la mañana me despierto, me levanto y me ducho.",
+          "First, in the morning I wake up, get up, and take a shower.",
+          "",
+          ""
+        ],
+        [
+          "Luego, me visto y desayuno un café con pan.",
+          "Then, I get dressed and have coffee and bread for breakfast.",
+          "",
+          ""
+        ],
+        [
+          "Después, voy al trabajo y escribo correos en la oficina.",
+          "Afterwards, I go to work and write emails at the office.",
+          "",
+          ""
+        ],
+        [
+          "Más tarde, por la tarde vuelvo a casa, hago deporte y descanso un poco.",
+          "Later, in the afternoon I return home, do sport, and rest a little.",
+          "",
+          ""
+        ],
+        [
+          "Por último, por la noche ceno, me lavo los dientes y me acuesto tarde.",
+          "Finally, at night I have dinner, brush my teeth, and go to bed late.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Always POR la mañana / tarde / noche!",
+        "body": "Never translate English 'in the morning' as <code>en la mañana</code>. Standard Spain Spanish always uses <code>por</code> for general parts of the day: <code>por la mañana</code>, <code>por la tarde</code>, <code>por la noche</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Daily Routine Vocabulary: Reflexive Verbs, Body Parts & Connectors",
+      "notes": [
+        "The first table brings together 11 essential daily routine reflexive verbs—four follow the boot stem-change rule (despertarse, vestirse, acostarse, dormirse), while seven conjugate completely regularly.",
+        "The second table covers the four key grooming body parts, the three parts of the day, early/late adverbs, and all five sequence connectors with European Spanish IPA."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Reflexive Verb",
+            "English",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "despertarse (e→ie)",
+              "to wake up",
+              "/des.peɾ.ˈtaɾ.se/",
+              "Me despierto temprano."
+            ],
+            [
+              "levantarse",
+              "to get up",
+              "/le.βan.ˈtaɾ.se/",
+              "¿Te levantas tarde?"
+            ],
+            [
+              "ducharse",
+              "to take a shower",
+              "/du.ˈtʃaɾ.se/",
+              "Siempre me ducho por la mañana."
+            ],
+            [
+              "lavarse",
+              "to wash (oneself)",
+              "/la.ˈβaɾ.se/",
+              "Nos lavamos las manos."
+            ],
+            [
+              "peinarse",
+              "to comb one's hair",
+              "/pej.ˈnaɾ.se/",
+              "Me peino el pelo."
+            ],
+            [
+              "vestirse (e→i)",
+              "to get dressed",
+              "/bes.ˈtiɾ.se/",
+              "Se viste muy rápido."
+            ],
+            [
+              "acostarse (o→ue)",
+              "to go to bed",
+              "/a.kos.ˈtaɾ.se/",
+              "En España se acuestan tarde."
+            ],
+            [
+              "dormirse (o→ue)",
+              "to fall asleep",
+              "/doɾ.ˈmiɾ.se/",
+              "Nunca me duermo temprano."
+            ],
+            [
+              "quedarse",
+              "to stay",
+              "/ke.ˈðaɾ.se/",
+              "A veces me quedo en casa."
+            ],
+            [
+              "maquillarse",
+              "to put on makeup",
+              "/ma.ki.ˈʎaɾ.se/",
+              "Laura no se maquilla nunca."
+            ],
+            [
+              "afeitarse",
+              "to shave",
+              "/a.fej.ˈtaɾ.se/",
+              "Pablo se afeita a veces."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Word / Phrase",
+            "English",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la cara",
+              "face",
+              "/la ˈka.ɾa/",
+              "Me lavo la cara con agua fría."
+            ],
+            [
+              "la mano / las manos",
+              "hand / hands (f.!)",
+              "/las ˈma.nos/",
+              "Te lavas las manos."
+            ],
+            [
+              "el diente / los dientes",
+              "tooth / teeth",
+              "/los ˈdjen.tes/",
+              "Me lavo los dientes."
+            ],
+            [
+              "el pelo",
+              "hair",
+              "/el ˈpe.lo/",
+              "Se peina el pelo."
+            ],
+            [
+              "por la mañana",
+              "in the morning",
+              "/poɾ la ma.ˈɲa.na/",
+              "Trabajo por la mañana."
+            ],
+            [
+              "por la tarde",
+              "in the afternoon",
+              "/poɾ la ˈtaɾ.ðe/",
+              "Por la tarde voy al cine."
+            ],
+            [
+              "por la noche",
+              "at night",
+              "/poɾ la ˈno.tʃe/",
+              "Ceno por la noche."
+            ],
+            [
+              "temprano",
+              "early",
+              "/tem.ˈpɾa.no/",
+              "Nos despertamos temprano."
+            ],
+            [
+              "tarde",
+              "late",
+              "/ˈtaɾ.ðe/",
+              "¿Os acostáis tarde?"
+            ],
+            [
+              "primero",
+              "first",
+              "/pɾi.ˈme.ɾo/",
+              "Primero me ducho."
+            ],
+            [
+              "luego",
+              "then",
+              "/ˈlwe.ɣo/",
+              "Luego desayuno café y pan."
+            ],
+            [
+              "después",
+              "afterwards, next",
+              "/des.ˈpwes/",
+              "Después voy a la oficina."
+            ],
+            [
+              "más tarde",
+              "later",
+              "/mas ˈtaɾ.ðe/",
+              "Más tarde vuelvo a casa."
+            ],
+            [
+              "por último",
+              "finally, lastly",
+              "/poɾ ˈul.ti.mo/",
+              "Por último me acuesto."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Gender Check: las manos",
+        "body": "Even though 'mano' ends in <code>-o</code>, it is feminine: <code>la mano, las manos</code>. Always say <code>Me lavo las manos</code>, never <code>los manos</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Module 05 Capstone Dialogue: New Flatmates in Chamberí (Madrid)",
+      "notes": [
+        "Sofiia (from Ukraine) has just moved into a shared flat in Madrid's Chamberí neighborhood and is comparing daily routines with her Spanish flatmates, Laura and Pablo.",
+        "This capstone conversation weaves together ALL of Module 05: regular <code>-ar/-er/-ir</code> verbs (<code>desayuno</code>, <code>trabajo</code>, <code>estudio</code>, <code>como</code>, <code>leo</code>, <code>cocinamos</code>), stem-changers (queremos, vuelvo, duermo), irregular yo (hago, salgo, pongo), <code>ir a + place </code>(voy al trabajo, vamos al cine), double negation (no me despierto temprano nunca, no tenemos <code>ningún</code> problema), reflexive verbs, body parts with articles, parts of the day, and all five sequence connectors—with zero clock times!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura",
+          "target": "¡Bienvenida al piso, Sofiia! Queremos conocer un poco tu rutina. ¿Te levantas temprano por la mañana?",
+          "translation": "Welcome to the flat, Sofiia! We want to know a bit about your routine. Do you get up early in the morning?",
+          "note": "queremos (outside boot); te levantas; por la <code>mañana</code>"
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "Sí, normalmente me despierto temprano, pero a veces no me levanto enseguida. Primero me lavo la cara y los dientes, luego me ducho y me visto. Después desayuno un café con pan y voy al trabajo. ¿Vosotros os levantáis temprano también?",
+          "translation": "Yes, I usually wake up early, but sometimes I don't get up right away. First I wash my face and brush my teeth, then I take a shower and get dressed. Afterwards I have coffee and bread for breakfast and go to work. Do you two get up early as well?",
+          "note": "no me levanto; la cara y los dientes; me visto (e→i); os <code>levantáis</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Yo sí, porque trabajo en una oficina en el centro. Me levanto temprano, me afeito a veces, me ducho y salgo rápido de casa. Nunca desayuno en casa; siempre tomo un café en un café de la calle.",
+          "translation": "I do, because I work in an office in the center. I get up early, shave sometimes, take a shower, and leave home quickly. I never have breakfast at home; I always have a coffee at a café on our street.",
+          "note": "me afeito; salgo (irregular yo); Nunca desayuno"
+        },
+        {
+          "speaker": "Laura",
+          "target": "Pues yo no me despierto temprano nunca, porque estudio en la universidad por la tarde. Por la mañana duermo muy bien, luego me levanto tranquila, me peino el pelo, pongo música y estudio un poco. No me maquillo casi nunca.",
+          "translation": "Well, I never wake up early, because I study at the university in the afternoon. In the morning I sleep very well, then I get up calmly, comb my hair, put on music, and study a little. I almost never wear makeup.",
+          "note": "no me despierto temprano nunca (double negation); duermo (sleep); el pelo; pongo"
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "¡Qué bien! Así no tenemos ningún problema por la mañana. ¿Y qué hacéis por la tarde y por la noche?",
+          "translation": "How great! That way we don't have any problem in the morning. And what do you two do in the afternoon and at night?",
+          "note": "no tenemos <code>ningún</code> problema; <code>hacéis</code> (vosotros)"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Yo vuelvo a casa por la tarde, como y descanso un poco. Más tarde hago deporte o salgo con amigos. A veces vamos al cine.",
+          "translation": "I return home in the afternoon, have lunch, and rest a little. Later I do sport or go out with friends. Sometimes we go to the cinema.",
+          "note": "vuelvo a casa; Más tarde; hago deporte; vamos al cine"
+        },
+        {
+          "speaker": "Laura",
+          "target": "Yo vuelvo tarde de la universidad. Por la noche cenamos todos en casa a veces, cocinamos comida sencilla y hablamos español. Por último, nos lavamos los dientes y nos acostamos bastante tarde, como casi todo el mundo en España.",
+          "translation": "I come back late from the university. At night we all sometimes have dinner at home, cook simple food, and speak Spanish. Finally, we brush our teeth and go to bed pretty late, like almost everyone in Spain.",
+          "note": "Por <code>último</code>; nos lavamos los dientes; nos acostamos (outside boot!)"
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "Yo también me quedo en casa a menudo por la noche, leo un libro y me duermo tranquila. ¡Creo que vivimos muy bien juntos!",
+          "translation": "I also often stay at home at night, read a book, and fall asleep peacefully. I think we live very well together!",
+          "note": "me quedo en casa; me duermo (fall asleep, o→ue)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain's Daily Rhythm: Late Dinner & Late Bedtime",
+        "body": "In Spain, people truly eat dinner and go to bed much later than in most other European countries (cenamos tarde y nos acostamos tarde), and <code>la tarde</code> is a long, lively second half of the day."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "despertarse",
+      "levantarse",
+      "ducharse",
+      "lavarse",
+      "peinarse",
+      "vestirse",
+      "acostarse",
+      "dormirse",
+      "quedarse",
+      "por la mañana",
+      "temprano",
+      "por último"
+    ],
+    "gaps": [
+      {
+        "prompt": "Por la mañana (yo, levantarse) ___ temprano.",
+        "solution": "me levanto",
+        "accepted": [
+          "me levanto"
+        ],
+        "hint": "Subject yo → reflexive pronoun me before regular verb levantar.",
+        "explanation": "For yo, remove -se, place <code>me</code> before the verb, and conjugate levantar: <code>me levanto</code>."
+      },
+      {
+        "prompt": "Luego (yo, vestirse) ___ rápido y desayuno.",
+        "solution": "me visto",
+        "accepted": [
+          "me visto"
+        ],
+        "hint": "vestirse has an e→i stem change (yo is inside the boot) + pronoun me.",
+        "explanation": "For yo, vestirse shifts e to i and takes <code>me</code> directly before the verb: <code>me visto</code>."
+      },
+      {
+        "prompt": "¿(Tú, afeitarse) ___ por la mañana o por la noche?",
+        "solution": "Te afeitas",
+        "accepted": [
+          "Te afeitas",
+          "te afeitas"
+        ],
+        "hint": "Subject <code>tú</code> → reflexive pronoun te + regular <code>-ar</code> ending <code>-as</code>.",
+        "explanation": "For <code>tú</code>, place <code>te</code> directly before 'afeitas': <code>Te afeitas</code>."
+      },
+      {
+        "prompt": "Mis padres (acostarse) ___ temprano y duermen bien.",
+        "solution": "se acuestan",
+        "accepted": [
+          "se acuestan"
+        ],
+        "hint": "Mis padres = ellos → pronoun se + o→ue stem change in acostarse.",
+        "explanation": "ellos is inside the boot, so o becomes ue with pronoun <code>se</code> in front: <code>se acuestan</code>."
+      },
+      {
+        "prompt": "Nosotros no (quedarse) ___ en casa por la tarde.",
+        "solution": "nos quedamos",
+        "accepted": [
+          "nos quedamos"
+        ],
+        "hint": "Subject nosotros → pronoun nos (after 'no'!) + quedamos.",
+        "explanation": "For nosotros, use reflexive pronoun <code>nos</code> right after 'no': <code>nos quedamos</code>."
+      },
+      {
+        "prompt": "¿(Vosotros, despertarse) ___ temprano o tarde?",
+        "solution": "Os despertáis",
+        "accepted": [
+          "Os despertáis",
+          "os despertáis"
+        ],
+        "hint": "vosotros → pronoun os + outside the boot (no ie!) + mandatory tilde <code>-áis</code>.",
+        "explanation": "In vosotros, stem despert- stays unchanged, the pronoun is <code>os</code>, and the ending is <code>-áis</code>: <code>Os despertáis</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I wash my hands before eating.",
+        "solution": "Me lavo las manos antes de comer.",
+        "accepted": [
+          "Me lavo las manos antes de comer.",
+          "Yo me lavo las manos antes de comer."
+        ],
+        "hint": "lavarse (yo) + feminine definite article las manos (NEVER mis manos!) + antes de comer.",
+        "explanation": "With body parts after a reflexive verb, Spanish uses the definite article: <code>Me lavo las manos antes de comer.</code>"
+      },
+      {
+        "prompt": "In the morning I get up early.",
+        "solution": "Por la mañana me levanto temprano.",
+        "accepted": [
+          "Por la mañana me levanto temprano.",
+          "Me levanto temprano por la mañana."
+        ],
+        "hint": "'In the morning' = por la <code>mañana</code> (not en!); levantarse (yo) + temprano.",
+        "explanation": "General parts of the day always take <code>por</code>: <code>Por la mañana me levanto temprano.</code>"
+      },
+      {
+        "prompt": "In Spain we go to bed late.",
+        "solution": "Nos acostamos tarde en España.",
+        "accepted": [
+          "Nos acostamos tarde en España.",
+          "En España nos acostamos tarde.",
+          "Nosotros nos acostamos tarde en España."
+        ],
+        "hint": "acostarse in nosotros (outside the boot — no ue!) + tarde + en España.",
+        "explanation": "nosotros is outside the boot, so stem acost- never shifts to ue: <code>Nos acostamos tarde en España.</code>"
+      },
+      {
+        "prompt": "I never put on makeup (use double negation with no).",
+        "solution": "No me maquillo nunca.",
+        "accepted": [
+          "No me maquillo nunca.",
+          "Yo no me maquillo nunca."
+        ],
+        "hint": "Place 'no' BEFORE reflexive pronoun <code>me</code> + maquillarse (yo) + nunca.",
+        "explanation": "'No' always precedes the reflexive pronoun <code>me</code>, while post-verbal <code>nunca</code> completes the double negation."
+      },
+      {
+        "prompt": "Do you (plural informal) take a shower in the morning or at night?",
+        "solution": "¿Os ducháis por la mañana o por la noche?",
+        "accepted": [
+          "¿Os ducháis por la mañana o por la noche?",
+          "¿Vosotros os ducháis por la mañana o por la noche?"
+        ],
+        "hint": "For vosotros, use reflexive pronoun <code>os</code> + <code>ducháis</code> (with tilde!) + por la <code>mañana</code> o por la noche.",
+        "explanation": "For vosotros, use <code>os</code> (never se!) and accented <code>-áis</code>: <code>¿Os ducháis por la mañana o por la noche?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Reflexive Daily Routine Verbs & Body Parts",
+      "items": [
+        {
+          "term": "me, te, se, nos, os, se",
+          "meaning": "6 reflexive pronouns (always before conjugated verb)"
+        },
+        {
+          "term": "despertarse (e→ie) / levantarse",
+          "meaning": "to wake up (me despierto) / to get up (me levanto)"
+        },
+        {
+          "term": "ducharse / lavarse / peinarse",
+          "meaning": "to shower / to wash oneself / to comb one's hair"
+        },
+        {
+          "term": "vestirse (e→i)",
+          "meaning": "to get dressed (me visto, but nos vestimos)"
+        },
+        {
+          "term": "acostarse (o→ue) / dormirse (o→ue)",
+          "meaning": "to go to bed (me acuesto) / to fall asleep (me duermo)"
+        },
+        {
+          "term": "quedarse / maquillarse / afeitarse",
+          "meaning": "to stay / to put on makeup / to shave"
+        },
+        {
+          "term": "me lavo la cara / las manos / los dientes",
+          "meaning": "wash my face / hands / brush my teeth (definite article!)"
+        },
+        {
+          "term": "me peino el pelo",
+          "meaning": "I comb my hair"
+        },
+        {
+          "term": "No me levanto temprano.",
+          "meaning": "'no' always stands before the reflexive pronoun"
+        }
+      ]
+    },
+    {
+      "title": "Parts of the Day, Sequence Connectors & Verb Contrasts",
+      "items": [
+        {
+          "term": "por la mañana / por la tarde / por la noche",
+          "meaning": "in the morning / afternoon / at night (always with por!)"
+        },
+        {
+          "term": "temprano ↔ tarde",
+          "meaning": "early ↔ late"
+        },
+        {
+          "term": "Primero / Luego / Después",
+          "meaning": "First / Then / Afterwards"
+        },
+        {
+          "term": "Más tarde / Por último",
+          "meaning": "Later / Finally, lastly"
+        },
+        {
+          "term": "dormir ↔ dormirse",
+          "meaning": "to sleep (state) ↔ to fall asleep (transition)"
+        },
+        {
+          "term": "lavar ↔ lavarse",
+          "meaning": "to wash sth. (el coche) ↔ to wash oneself (las manos)"
+        },
+        {
+          "term": "despertar ↔ despertarse",
+          "meaning": "to wake someone up ↔ to wake up"
+        },
+        {
+          "term": "levantar ↔ levantarse",
+          "meaning": "to lift/raise sth. ↔ to get up"
+        },
+        {
+          "term": "el coche (es-ES)",
+          "meaning": "car"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct form of despertarse (e→ie): Por la mañana yo ___ temprano.",
+      "options": [
+        "me desperto",
+        "me despierto",
+        "despierto me",
+        "se despierto"
+      ],
+      "answer": 1,
+      "why": "Pronoun 'me' precedes the verb, and yo triggers the e→ie stem change: 'me despierto'."
+    },
+    {
+      "prompt": "Choose the correct vosotros form of acostarse (o→ue): ¿Vosotros ___ tarde normalmente?",
+      "options": [
+        "os acuestáis",
+        "os acostáis",
+        "se acostáis",
+        "nos acostáis"
+      ],
+      "answer": 1,
+      "why": "The vosotros pronoun is 'os', and vosotros stays outside the boot (no ue): 'os acostáis'."
+    },
+    {
+      "prompt": "Choose the correct form of vestirse (e→i): Mi hermana ___ muy rápido antes de ir a la universidad.",
+      "options": [
+        "se viste",
+        "se veste",
+        "me viste",
+        "te viste"
+      ],
+      "answer": 0,
+      "why": "Mi hermana = ella → pronoun 'se' + e→i stem change in 3rd person singular: 'se viste'."
+    },
+    {
+      "prompt": "Choose the correct form of lavarse: Nosotros siempre ___ los dientes por la noche.",
+      "options": [
+        "se lavamos",
+        "nos lavamos",
+        "os lavamos",
+        "lavamos nos"
+      ],
+      "answer": 1,
+      "why": "For nosotros, the reflexive pronoun is 'nos', placed before the verb: 'nos lavamos'."
+    },
+    {
+      "prompt": "Choose the correct negative word order: Yo ___ temprano nunca.",
+      "options": [
+        "no me levanto",
+        "me no levanto",
+        "no levanto me",
+        "no se levanto"
+      ],
+      "answer": 0,
+      "why": "'No' always precedes the reflexive pronoun: 'no me levanto' (never split me + levanto!)."
+    },
+    {
+      "prompt": "Choose the correct form of quedarse: Mis amigos ___ en casa cuando están cansados.",
+      "options": [
+        "nos quedan",
+        "os quedan",
+        "se quedan",
+        "quedan se"
+      ],
+      "answer": 2,
+      "why": "Mis amigos = ellos → reflexive pronoun 'se' before the verb: 'se quedan'."
+    },
+    {
+      "prompt": "How do you fix the mistake in 'Me lavo mis dientes'?",
+      "options": [
+        "Lavo mis dientes.",
+        "Me lavo dientes.",
+        "Me lavo los dientes.",
+        "Se lavo los dientes."
+      ],
+      "answer": 2,
+      "why": "After a reflexive verb, body parts take the definite article instead of a possessive: 'Me lavo los dientes.'"
+    },
+    {
+      "prompt": "What is the difference between 'dormir' and 'dormirse'?",
+      "options": [
+        "dormir = to sleep (state), dormirse = to fall asleep (transition)",
+        "dormir = to fall asleep, dormirse = to wake up",
+        "dormir is only for yo, while dormirse is for all other persons",
+        "There is no difference in meaning between them"
+      ],
+      "answer": 0,
+      "why": "dormir describes the state of sleeping (Duermo bien), whereas reflexive dormirse describes falling asleep (Me duermo rápido)."
+    }
+  ],
+  "mission": {
+    "title": "Module 05 Capstone Scenario: Your Routine for New Flatmates in Madrid",
+    "prompt": "Imagine you have just moved into a shared flat in Madrid's Chamberí neighborhood and are sharing your typical day with Laura and Pablo (8–10 sentences), then deliver it aloud without reading. Do NOT use exact clock times!",
+    "criteria": [
+      "Uses all three parts of the day (por la mañana, por la tarde, por la noche with 'por'!), temprano/tarde, and at least 4 sequence connectors (primero, luego, después, más tarde, por último) with zero clock times.",
+      "Includes at least 5 reflexive verbs (including at least 2 stem-changers: despertarse, vestirse, acostarse, dormirse) and at least 1 body-part phrase with a definite article (la cara / los dientes / las manos / el pelo).",
+      "Combines at least 4 non-reflexive verbs from Module 05 (regular -ar/-er/-ir, irregular yo, ir a + place).",
+      "Includes one accurate double-negation sentence and one friendly vosotros question for Laura and Pablo (¿Vosotros os...?)."
+    ]
+  }
+}

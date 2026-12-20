@@ -16,14 +16,14 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214140356_SeparateManualPlanGrants";
+    public override string LastMigrationId => "20261220173754_RenameDailyMinutesToDailyGoalPoints";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
             .HasDefaultSchema("identity")
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -183,6 +183,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("Status")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasMaxLength(24)
                     .HasColumnType("nvarchar(24)");
@@ -268,6 +269,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<int>("Version")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
 
                 b.HasKey("Key");
@@ -868,6 +870,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<int>("Version")
+                    .IsConcurrencyToken()
                     .HasColumnType("int");
 
                 b.HasKey("Key");
@@ -1013,7 +1016,7 @@ partial class IdentityDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid?>("CreatedBy")
                     .HasColumnType("uniqueidentifier");
 
-                b.Property<int>("DailyMinutes")
+                b.Property<int>("DailyGoalPoints")
                     .HasColumnType("int");
 
                 b.Property<string>("GoalsJson")

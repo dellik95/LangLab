@@ -1,0 +1,828 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Form and use <code>estar + gerundio in all 6 persons </code>(including vosotros <code>estáis</code>) to describe actions in progress right now (ahora, ahora mismo, en este momento).",
+    "Accurately form regular gerunds (<code>-ar</code> → <code>-ando</code>, <code>-er/-ir</code> → <code>-iendo</code>) and the 6 core A1 irregular gerunds (leyendo, oyendo, yendo, durmiendo, pidiendo, vistiendo).",
+    "Place reflexive pronouns in both valid positions (me estoy duchando / estoy <code>duchándome</code>) and apply the mandatory written-accent rule when attaching the pronoun.",
+    "Clearly distinguish <code>estar + gerundio </code>(right now), Presente (habitual routine), and <code>ir a + infinitivo </code>(future plan), and confidently use Spain's phone and chat expressions to arrange a meet-up (<code>¿Dígame?</code>, Soy…, <code>¿Quedamos a las…?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ongoing Actions Right Now: ESTAR + Gerund (Regular, 6 Irregulars & Reflexives)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Coordinating a meet-up in Barcelona: describing actions happening right now with estar + gerundio.",
+        "altText": "Friends in Spain coordinating their plans before meeting downtown"
+      },
+      "notes": [
+        "The verbal periphrasis <code>estar + gerundio</code> describes an action actively in progress right at this second (often paired with 'ahora', <code>ahora mismo</code>, <code>en este momento</code>): <code>Ahora mismo estoy esperando el autobús</code>. It pairs conjugated <code>estar</code> (keep the written accents on <code>estás</code>, <code>está</code>, <code>estáis</code>, <code>están</code>!) with an invariable gerund that <mark>NEVER</mark> changes for gender or number (always 'esperando', never *esperandos!). For regular verbs, drop the infinitive ending and add <code>-ando</code> (<code>-ar</code>: hablar → hablando) or <code>-iendo</code> (<code>-er/-ir</code>: comer → comiendo, escribir → escribiendo). Good news: <code>-ar</code> and <code>-er</code> stem-changing verbs are completely regular in the gerund (pensando, volviendo, jugando).",
+        "<p>Memorize the 6 core A1 irregular gerunds in two tidy groups:</p><ol><li>the <code>-yendo</code> group (when a vowel precedes <code>-iendo</code>—or for ir—i turns into y to avoid three vowels in a row): leer → 'leyendo', <code>oír</code> → 'oyendo', ir → 'yendo'</li><li>the <code>-ir</code> stem-changing group (o → u, e → i): dormir → 'durmiendo', pedir → 'pidiendo', vestir(se) → 'vistiendo'.</li></ol>",
+        "<p>With reflexive verbs, the pronoun (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>, <code>os</code>, <code>se</code>) has two equally valid positions:</p><ol><li>before <code>estar</code> with no accent on the gerund (<code>Ahora me estoy duchando</code>, <code>Lucía se está vistiendo</code>)</li><li>attached to the end of the gerund—WHERE A WRITTEN ACCENT IS MANDATORY (<code>Ahora estoy duchándome</code>, <code>Lucía está vistiéndose</code>)!</li></ol><p>Why? In du-CHAN-do, stress falls on the second-to-last syllable (llana ending in a vowel → no accent). Attaching <code>-me</code> adds a syllable: du-CHÁN-do-me—stress is now on the third-to-last syllable (<code>esdrújula</code> from Lesson 02), and ALL <code>esdrújulas</code> must carry a written accent (-ándo- / -iéndo-)!</p>",
+        "The #1 rule for English speakers: Spanish <code>estar + gerundio</code> is <mark>NEVER</mark> used for future arrangements (never say *Mañana estoy viajando!), and it is normally <strong>NOT</strong> used with stative verbs (<code>ser, estar, tener, querer, saber, gustar, poder</code>). Keep your three A1 time tools cleanly separated: 1) habit (Presente): <code>Todos los días desayuno a las ocho</code>; 2) right now (<code>estar + gerundio</code>): <code>Ahora mismo estoy desayunando</code>; 3) future plan (<code>ir a + infinitivo</code>): <code>Mañana voy a desayunar con Ana</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "estar (accents!)",
+            "Regular gerund",
+            "Reflexive (Position 1 / Position 2 with accent)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "estoy",
+              "hablando / comiendo / saliendo",
+              "me estoy duchando / estoy duchándome"
+            ],
+            [
+              "tú",
+              "estás",
+              "hablando / comiendo / saliendo",
+              "te estás duchando / estás duchándote"
+            ],
+            [
+              "él / ella / usted",
+              "está",
+              "hablando / comiendo / saliendo",
+              "se está vistiendo / está vistiéndose"
+            ],
+            [
+              "nosotros / nosotras",
+              "estamos",
+              "hablando / comiendo / saliendo",
+              "nos estamos preparando / estamos preparándonos"
+            ],
+            [
+              "vosotros / vosotras (Spain)",
+              "estáis",
+              "hablando / comiendo / saliendo",
+              "os estáis preparando / estáis preparándoos"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "están",
+              "hablando / comiendo / saliendo",
+              "se están vistiendo / están vistiéndose"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Infinitive",
+            "Irregular Gerund",
+            "Pattern",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "leer (to read)",
+              "leyendo",
+              "i → y",
+              "Estoy leyendo tu mensaje."
+            ],
+            [
+              "oír (to hear)",
+              "oyendo",
+              "i → y",
+              "¿Estás oyendo ese ruido?"
+            ],
+            [
+              "ir (to go)",
+              "yendo",
+              "i → y",
+              "Ahora mismo estoy yendo al metro."
+            ],
+            [
+              "dormir (to sleep)",
+              "durmiendo",
+              "o → u",
+              "Shh, el niño está durmiendo."
+            ],
+            [
+              "pedir (to order / ask for)",
+              "pidiendo",
+              "e → i",
+              "Estamos pidiendo dos cafés."
+            ],
+            [
+              "vestir(se) (to get dressed)",
+              "vistiendo",
+              "e → i",
+              "Me estoy vistiendo ahora mismo."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ahora mismo estoy saliendo de casa y voy hacia el metro.",
+          "Right now I am leaving home and heading to the metro.",
+          "",
+          "/aˈoɾa ˈmizmo esˈtoj saˈljendo ðe ˈkasa i ˈβoj ˈaθja el ˈmetɾo/"
+        ],
+        [
+          "¿Qué estáis haciendo vosotros en este momento?",
+          "What are you all (informal, Spain) doing at this moment?",
+          "",
+          "/ke esˈtajs aˈθjendo βoˈsotɾos en ˈeste moˈmento/"
+        ],
+        [
+          "Un momento, por favor: Sofía está duchándose y ahora sale.",
+          "One moment, please: Sofía is taking a shower and is coming right out.",
+          "",
+          "/um moˈmento poɾ faˈβoɾ soˈfia esˈta ðuˈtʃandose i aˈoɾa ˈsale/"
+        ],
+        [
+          "Mis padres están leyendo el periódico y tomando café en la terraza.",
+          "My parents are reading the newspaper and having coffee on the terrace.",
+          "",
+          "/mis ˈpaðɾes esˈtan leˈʝendo el peˈɾjoðiko i toˈmando kaˈfe en la teˈraθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Top 4 Mistakes with estar + gerundio",
+        "body": "1) Never use the gerund for future plans (<em>*Mañana estoy viajando → <code>Mañana voy a viajar</code></em>); 2) memorize the 6 irregulars ('leyendo, durmiendo, pidiendo', never *leiendo / *dormiendo); 3) always add the accent when attaching a pronoun (<code>estoy duchándome</code>, <code>está vistiéndose</code>); 4) never use <code>ser</code> instead of <code>estar</code>, and avoid gerunds with stative verbs like <code>tener hambre</code> (<code>Ahora tenemos hambre</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Phone Calls, WhatsApp Chats & Arranging to Meet in Spain (quedar)",
+      "notes": [
+        "Spain has instantly recognizable everyday formulas for answering the phone and coordinating a meet-up ('quedar') by voice or WhatsApp. When picking up a call in Spain, the universal polite standard is <code>¿Dígame?</code>, alongside shorter <code>¿Diga?</code> or casual <code>¿Sí?</code> (unlike Latin American <code>¿Aló?</code> or <code>¿Bueno?</code>).",
+        "When identifying yourself on the phone, Spanish <mark>ALWAYS</mark> uses 1st-person <code>ser</code>: <code>Hola, soy Marta</code> ('Hi, it's Marta')—never translate English 'it's' literally (<em>*Hola, es Marta</em>) and never use <code>estoy</code>! Conversely, to ask if someone is there or say you have arrived, always use <code>estar</code>: <code>¿Está Clara?</code> ('Is Clara there?'), <code>Ya estoy aquí</code> ('I'm already here').",
+        "For noisy streets or weak signal, learn the 1st-person Presente of <code>oír</code> (to hear): <code>Perdona, no te oigo bien</code> ('Sorry, I can't hear you well'—Presente forms: oigo, oyes, oye, <code>oímos</code>, <code>oís</code>, oyen). Ask someone to hold with <code>Un momento, por favor</code>. While <code>estoy yendo</code> is grammatical, Spaniards very often say <code>¡Ya voy!</code> ('Coming / I'm on my way!') or <code>Voy de camino</code> ('I'm on the way!').",
+        "Set an exact meeting time and place using <code>¿Quedamos a las [time] en [place]?</code>—remember the prepositions: clock time always takes 'a' (<code>a las siete y cuarto</code>) and meeting spots take <code>en</code> (<code>en la salida del metro</code>, <code>en la puerta de la librería</code>). Confirm warmly with <code>¡Por supuesto!</code> ('Of course!'), <code>¡Perfecto!</code> ('Perfect!'), and <code>¡Ahora nos vemos!</code> ('See you in a bit!')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Spanish (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Pick up the phone (Spain)",
+              "¿Dígame? / ¿Sí?",
+              "Hello? (speaking)"
+            ],
+            [
+              "Identify yourself",
+              "Hola, soy Marta.",
+              "Hi, it's Marta."
+            ],
+            [
+              "Ask to hold",
+              "Un momento, por favor.",
+              "One moment, please."
+            ],
+            [
+              "Bad connection",
+              "No te oigo bien.",
+              "I can't hear you well."
+            ],
+            [
+              "Say 'right now'",
+              "Ahora mismo / En este momento",
+              "Right now / At this moment"
+            ],
+            [
+              "Arrange to meet",
+              "¿Quedamos a las siete?",
+              "Shall we meet at seven?"
+            ],
+            [
+              "Meeting spot",
+              "En la salida del metro / En la puerta de…",
+              "At the metro exit / At the entrance of…"
+            ],
+            [
+              "Confirm",
+              "¡Por supuesto! / ¡Perfecto!",
+              "Of course! / Perfect!"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dígame? — Hola, soy David. ¿Está Clara? — Sí, un momento, ahora mismo se está vistiendo.",
+          "Hello? — Hi, it's David. Is Clara there? — Yes, one moment, she's getting dressed right now.",
+          "",
+          "/ˈdiɣame ˈola soj daˈβið esˈta ˈklaɾa si um moˈmento aˈoɾa ˈmizmo se esˈta βisˈtjendo/"
+        ],
+        [
+          "¿Quedamos a las seis y cuarto en la salida del metro de Catalunya? — ¡Por supuesto, perfecto!",
+          "Shall we meet at 6:15 at the Catalunya metro exit? — Of course, perfect!",
+          "",
+          "/keˈðamos a las ˈsejs i ˈkwaɾto en la saˈliða ðel ˈmetɾo ðe kataˈluɲa poɾ suˈpwesto peɾˈfekto/"
+        ],
+        [
+          "Hoy estoy trabajando en casa, pero mañana voy a ir a la oficina.",
+          "Today I am working from home, but tomorrow I am going to go to the office.",
+          "",
+          "/oj esˈtoj tɾaβaˈxando eŋ ˈkasa ˈpeɾo maˈɲana ˈβoj a ˈiɾ a la ofiˈθina/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Golden Phone Pairs: Soy vs. Estoy & a las vs. en",
+        "body": "On the phone, identity always uses <code>ser</code> (<code>Soy Olena</code>), while location always uses <code>estar</code> (<code>Ya estoy aquí</code>). When arranging to meet, clock time takes 'a' (<code>a las ocho</code>) and the meeting place takes <code>en</code> (<code>en la salida del metro</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: Right Now, Phone Calls & Meet-Ups",
+      "notes": [
+        "Learn 18 essential words and phrases for phone calls, WhatsApp chats, and coordinating meet-ups with European Spanish (es-ES) IPA. Listen for <code>/θ/</code> in 'cruzar' and watch the written accents in <code>¿Dígame?</code> and <code>oír</code> (ger. oyendo).",
+        "Both <code>mandar un mensaje</code> and <code>enviar un mensaje</code> mean 'to send a message', with <code>mandar un mensaje / un WhatsApp</code> being the most conversational everyday choice in Spain."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ahora",
+              "now",
+              "adverb",
+              "/aˈoɾa/",
+              "Ahora estoy estudiando español."
+            ],
+            [
+              "ahora mismo",
+              "right now, right this second",
+              "phrase",
+              "/aˈoɾa ˈmizmo/",
+              "Ahora mismo estoy saliendo de casa."
+            ],
+            [
+              "en este momento",
+              "at this moment",
+              "phrase",
+              "/en ˈeste moˈmento/",
+              "En este momento no puedo hablar."
+            ],
+            [
+              "¿Dígame?",
+              "Hello? (on the phone, Spain)",
+              "expression",
+              "/ˈdiɣame/",
+              "— ¿Dígame? — Hola, soy Carlos."
+            ],
+            [
+              "Un momento",
+              "One moment",
+              "expression",
+              "/um moˈmento/",
+              "Un momento, por favor, ahora vengo."
+            ],
+            [
+              "Por supuesto",
+              "Of course",
+              "expression",
+              "/por suˈpwesto/",
+              "— ¿Nos vemos luego? — ¡Por supuesto!"
+            ],
+            [
+              "¡Perfecto!",
+              "Perfect!",
+              "interjection",
+              "/perˈfekto/",
+              "— Quedamos a las siete. — ¡Perfecto!"
+            ],
+            [
+              "llamar por teléfono",
+              "to call on the phone",
+              "phrase",
+              "/ʎaˈmar por teˈlefono/",
+              "Estoy llamando por teléfono a Marta."
+            ],
+            [
+              "mandar un mensaje",
+              "to send a message",
+              "phrase",
+              "/manˈdar um menˈsaxe/",
+              "Te estoy mandando un mensaje ahora."
+            ],
+            [
+              "esperar",
+              "to wait",
+              "verb (-ar)",
+              "/espeˈrar/",
+              "Estoy esperando en la plaza."
+            ],
+            [
+              "llegar",
+              "to arrive",
+              "verb (-ar)",
+              "/ʎeˈɣar/",
+              "Ya estoy llegando al centro."
+            ],
+            [
+              "oír (ger. oyendo)",
+              "to hear",
+              "verb (-ir)",
+              "/oˈir/",
+              "Perdona, no te oigo bien en el metro."
+            ],
+            [
+              "prepararse",
+              "to get ready",
+              "reflexive",
+              "/prepaˈrarse/",
+              "Nos estamos preparando para salir."
+            ],
+            [
+              "cruzar",
+              "to cross",
+              "verb (-ar)",
+              "/kruˈθar/",
+              "Estoy cruzando la calle ahora mismo."
+            ],
+            [
+              "la salida del metro",
+              "metro exit",
+              "noun phrase (f)",
+              "/la saˈliða ðel ˈmetro/",
+              "Quedamos en la salida del metro."
+            ],
+            [
+              "la puerta",
+              "door, entrance",
+              "noun (f)",
+              "/la ˈpwerta/",
+              "Estoy en la puerta de la cafetería."
+            ],
+            [
+              "el ruido",
+              "noise",
+              "noun (m)",
+              "/el ˈrwiðo/",
+              "Hay mucho ruido en la calle."
+            ],
+            [
+              "el retraso",
+              "delay, lateness",
+              "noun (m)",
+              "/el reˈtraso/",
+              "El metro tiene un poco de retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Conversational Shortcut: '¡Ya voy!'",
+        "body": "Although <code>estoy yendo</code> is completely grammatical, when someone calls you or asks if you're heading out, Spaniards most naturally say <code>¡Ya voy!</code> ('Coming / I'm on my way!') or <code>Voy de camino</code> ('I'm on the way!')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: Phone Call Before Meeting Up in Barcelona",
+      "notes": [
+        "Nuria calls Adrián to coordinate meeting near Plaça de Catalunya in Barcelona. Four of the 6 core irregular gerunds appear naturally in one everyday call: <code>me estoy vistiendo</code>, <code>estoy yendo</code>, <code>está pidiendo</code>, and <code>está leyendo</code>.",
+        "Also notice Adrián using both reflexive positions: first before estar without an accent (<code>me estoy vistiendo</code>), and at the end attached to the gerund with a mandatory accent (<code>estoy preparándome</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Adrián",
+          "target": "¿Dígame?",
+          "translation": "Hello?",
+          "note": "Standard polite phone greeting in Spain."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Hola, Adrián! Soy Nuria. ¿Dónde estás? ¿Qué estás haciendo?",
+          "translation": "Hi, Adrián! It's Nuria. Where are you? What are you doing?",
+          "note": "Identifying yourself with <code>Soy Nuria</code> + <code>¿Qué estás haciendo?</code>."
+        },
+        {
+          "speaker": "Adrián",
+          "target": "¡Hola, Nuria! Perdona, ahora mismo me estoy vistiendo. Es que hoy tengo un poco de retraso.",
+          "translation": "Hi, Nuria! Sorry, right now I'm getting dressed. The thing is I'm running a bit late today.",
+          "note": "Irregular gerund 'vistiendo' (e → i) + reflexive Position 1."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡No pasa nada! Yo ya estoy saliendo de mi piso y estoy yendo hacia la estación de metro.",
+          "translation": "No problem! I'm already leaving my flat and heading to the metro station.",
+          "note": "Regular 'saliendo' + irregular 'yendo' (ir → yendo)."
+        },
+        {
+          "speaker": "Adrián",
+          "target": "¡Genial! ¿Estás cogiendo la línea verde?",
+          "translation": "Great! Are you taking the green line?",
+          "note": "Spain's standard transit verb 'coger': <code>cogiendo la línea verde</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Sí, y además estoy mandando un mensaje a Marc para saber dónde está. Un momento… ¡Ah! Dice que está pidiendo un café en la terraza cerca de Plaça de Catalunya y está leyendo un libro mientras espera.",
+          "translation": "Yes, and I'm also sending a message to Marc to find out where he is. One moment… Oh! He says he's ordering a coffee on the terrace near Plaça de Catalunya and reading a book while he waits.",
+          "note": "Two irregular gerunds in one turn: 'pidiendo' (e → i) and 'leyendo' (i → y)."
+        },
+        {
+          "speaker": "Adrián",
+          "target": "¡Qué bien! Oye, no oigo muy bien, ¿hay mucho ruido ahí?",
+          "translation": "Nice! Hey, I can't hear very well—is there a lot of noise there?",
+          "note": "1st-person Presente of <code>oír</code>: <code>no oigo muy bien</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Sí, es que estoy cruzando una avenida muy grande. Entonces, ¿quedamos a las siete y cuarto en la salida del metro de Plaça de Catalunya?",
+          "translation": "Yes, I'm crossing a really big avenue. So, shall we meet at 7:15 at the Plaça de Catalunya metro exit?",
+          "note": "Meet-up formula: <code>¿quedamos a las [time] en [place]?</code>."
+        },
+        {
+          "speaker": "Adrián",
+          "target": "¡Por supuesto, perfecto! Ya estoy preparándome; en diez minutos salgo.",
+          "translation": "Of course, perfect! I'm getting ready right now; I'll head out in ten minutes.",
+          "note": "Position 2 with mandatory accent: <code>preparándome</code> + Presente 'salgo' for imminent departure."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Vale! Ahora nos vemos.",
+          "translation": "Okay! See you soon.",
+          "note": "Natural sign-off before meeting: <code>¡Ahora nos vemos!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "4 Core Irregular Gerunds in One Call",
+        "body": "Read the dialogue aloud once more, focusing on 'vistiendo', 'yendo', 'pidiendo', 'leyendo', and the stressed <code>á</code> in <code>preparándome</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Quick WhatsApp Chat Before Meeting",
+      "notes": [
+        "Minutes later, the friends update each other in their group chat. Notice the crisp contrast between actions right now (<code>estoy esperando</code>, <code>estoy llegando</code>, <code>estoy subiendo</code>) and a plan for later tonight (<code>¿qué vamos a cenar después?</code>, <code>vamos a cenar</code>—always via <code>ir a + infinitivo!</code>).",
+        "Also note <code>llego en cinco minutos</code>: for imminent arrival or departure, Spaniards naturally use simple Presente ('salgo, llego')."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marc (19:10)",
+          "target": "Chicos, ¿dónde estáis? Yo estoy esperando en la puerta de la librería, al lado de la salida del metro.",
+          "translation": "Guys, where are you? I'm waiting at the entrance of the bookshop, next to the metro exit.",
+          "note": "Vosotros <code>estáis</code> + right-now action <code>estoy esperando</code>."
+        },
+        {
+          "speaker": "Nuria (19:11)",
+          "target": "¡Ya estoy llegando! Estoy subiendo las escaleras del metro ahora mismo.",
+          "translation": "I'm almost there! I'm walking up the metro stairs right now.",
+          "note": "Two actions in progress with <code>ahora mismo</code>."
+        },
+        {
+          "speaker": "Adrián (19:12)",
+          "target": "Yo estoy en el metro todavía, pero llego en cinco minutos. Por cierto, ¿qué vamos a cenar después? ¿Vamos a una pizzería?",
+          "translation": "I'm still on the metro, but I'll be there in five minutes. By the way, what are we going to have for dinner afterwards? Shall we go to a pizzeria?",
+          "note": "Contrast: evening plan uses <code>vamos a cenar</code> (<code>ir a + inf</code>), NOT a gerund!"
+        },
+        {
+          "speaker": "Marc (19:13)",
+          "target": "¡Por supuesto! Primero tomamos algo aquí y luego vamos a cenar.",
+          "translation": "Of course! First we grab a drink here and then we'll go for dinner.",
+          "note": "Confirmation <code>¡Por supuesto!</code> + sequence <code>Primero… y luego…</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "WhatsApp Is Everyday Life in Spain",
+        "body": "In Spain, friends coordinate nearly every meet-up with rapid WhatsApp texts or voice notes: <code>¿Dónde estáis?</code>, <code>Ya estoy llegando</code>, <code>Llego en cinco minutos</code>, <code>¡Ahora nos vemos!</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "estar + gerundio",
+      "ahora mismo",
+      "en este momento",
+      "leyendo",
+      "oyendo",
+      "durmiendo",
+      "pidiendo",
+      "vistiendo",
+      "yendo",
+      "¿Dígame?",
+      "estoy duchándome",
+      "la salida del metro"
+    ],
+    "gaps": [
+      {
+        "prompt": "En este momento nosotros ___ unas tapas en el bar. (estar + pedir)",
+        "solution": "estamos pidiendo",
+        "accepted": [
+          "estamos pidiendo"
+        ],
+        "hint": "nosotros → estamos + irregular gerund of pedir (e → i).",
+        "explanation": "'pedir' forms the irregular gerund 'pidiendo' (e → i): <code>estamos pidiendo</code>."
+      },
+      {
+        "prompt": "¿Qué ___ tú ahora en el salón? (estar + leer)",
+        "solution": "estás leyendo",
+        "accepted": [
+          "estás leyendo"
+        ],
+        "hint": "<code>tú</code> → <code>estás</code> (with accent!) + irregular gerund of leer (i → y).",
+        "explanation": "'leer' forms 'leyendo' (i → y), and <code>estás</code> requires a written accent on <code>á</code>."
+      },
+      {
+        "prompt": "Un momento, yo ___ ahora mismo. (estar + ducharse)",
+        "solution": "me estoy duchando",
+        "accepted": [
+          "me estoy duchando",
+          "estoy duchándome"
+        ],
+        "hint": "Reflexive verb: me before estoy OR attached with an accent (<code>duchándome</code>).",
+        "explanation": "Both versions are correct: <code>me estoy duchando</code> or <code>estoy duchándome</code> (mandatory accent on <code>á</code>!)."
+      },
+      {
+        "prompt": "¿Vosotros ___ ese concierto desde el balcón? (estar + oír)",
+        "solution": "estáis oyendo",
+        "accepted": [
+          "estáis oyendo"
+        ],
+        "hint": "vosotros → <code>estáis</code> (with accent!) + irregular gerund of <code>oír</code> (i → y).",
+        "explanation": "<code>oír</code> forms 'oyendo', paired with Spain's vosotros form <code>estáis</code>."
+      },
+      {
+        "prompt": "Marta y Pablo ___ un mensaje a sus padres. (estar + mandar)",
+        "solution": "están mandando",
+        "accepted": [
+          "están mandando"
+        ],
+        "hint": "Marta y Pablo (ellos) → <code>están</code> + regular <code>-ando</code> gerund.",
+        "explanation": "'mandar' is a regular <code>-ar</code> verb, giving 'mandando': <code>están mandando</code>."
+      },
+      {
+        "prompt": "Los niños ___ para ir al colegio. (estar + vestirse)",
+        "solution": "se están vistiendo",
+        "accepted": [
+          "se están vistiendo",
+          "están vistiéndose"
+        ],
+        "hint": "vestirse has irregular gerund vistiendo (e → i); add accent on <code>é</code> if attached!",
+        "explanation": "Correct forms: <code>se están vistiendo</code> or <code>están vistiéndose</code> (<code>esdrújula</code> accent on <code>é</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "He is getting dressed right now. (use vestirse)",
+        "solution": "Ahora mismo se está vistiendo.",
+        "accepted": [
+          "Ahora mismo se está vistiendo.",
+          "Ahora mismo está vistiéndose.",
+          "Él se está vistiendo ahora mismo.",
+          "Él está vistiéndose ahora mismo."
+        ],
+        "hint": "Right now = Ahora mismo; irregular gerund of vestirse = vistiendo.",
+        "explanation": "Both versions work: <code>Ahora mismo se está vistiendo.</code> or <code>Ahora mismo está vistiéndose.</code> (accent on <code>é</code>!)."
+      },
+      {
+        "prompt": "Tomorrow evening I'm meeting up with Ana. (watch the tense choice!)",
+        "solution": "Mañana por la noche voy a quedar con Ana.",
+        "accepted": [
+          "Mañana por la noche voy a quedar con Ana.",
+          "Mañana por la noche quedo con Ana.",
+          "Mañana por la tarde voy a quedar con Ana.",
+          "Mañana por la tarde quedo con Ana."
+        ],
+        "hint": "Future arrangement—NEVER use <code>estar + gerundio! Use ir a + quedar con</code>.",
+        "explanation": "Spanish uses <code>ir a + infinitivo</code> (<code>voy a quedar con Ana</code>) or simple Presente for future plans, never the gerund!"
+      },
+      {
+        "prompt": "— Hello? (on the phone, Spain) — Hi, it's David.",
+        "solution": "¿Dígame? — Hola, soy David.",
+        "accepted": [
+          "¿Dígame? — Hola, soy David.",
+          "¿Dígame? Hola, soy David.",
+          "¿Dígame? — ¡Hola, soy David!"
+        ],
+        "hint": "Answer calls in Spain with <code>¿Dígame?</code>, and identify yourself using soy.",
+        "explanation": "Callers in Spanish always identify themselves in the 1st person with <code>ser</code>: <code>¿Dígame? — Hola, soy David.</code>"
+      },
+      {
+        "prompt": "Shall we meet at eight at the metro exit?",
+        "solution": "¿Quedamos a las ocho en la salida del metro?",
+        "accepted": [
+          "¿Quedamos a las ocho en la salida del metro?"
+        ],
+        "hint": "Preposition for clock time = a (a las ocho); preposition for place = en (en la salida del metro).",
+        "explanation": "Exact meet-up formula: <code>¿Quedamos a las ocho en la salida del metro?</code>."
+      },
+      {
+        "prompt": "Shh, please, my little brother is sleeping.",
+        "solution": "Shh, por favor, mi hermano pequeño está durmiendo.",
+        "accepted": [
+          "Shh, por favor, mi hermano pequeño está durmiendo.",
+          "Por favor, mi hermano pequeño está durmiendo."
+        ],
+        "hint": "dormir has the irregular gerund durmiendo (o → u).",
+        "explanation": "Right-now action + irregular gerund of 'dormir': <code>está durmiendo</code>."
+      },
+      {
+        "prompt": "Today I am working from home, but tomorrow I am going to go to the office.",
+        "solution": "Hoy estoy trabajando en casa, pero mañana voy a ir a la oficina.",
+        "accepted": [
+          "Hoy estoy trabajando en casa, pero mañana voy a ir a la oficina.",
+          "Hoy trabajo en casa, pero mañana voy a ir a la oficina."
+        ],
+        "hint": "Contrast: ongoing today (estoy trabajando) vs. plan for tomorrow (voy a ir).",
+        "explanation": "Clear tense contrast: <code>estoy trabajando</code> (right now) vs. <code>voy a ir</code> (tomorrow)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "ESTAR + Gerund, 6 Core Irregulars & Reflexives",
+      "items": [
+        {
+          "term": "estoy / estás / está / estamos / estáis / están + gerundio",
+          "meaning": "action happening right now (keep the accents on estar!)"
+        },
+        {
+          "term": "-ar → -ando / -er, -ir → -iendo",
+          "meaning": "regular gerund endings (hablando, comiendo, saliendo)"
+        },
+        {
+          "term": "leer → leyendo · oír → oyendo · ir → yendo",
+          "meaning": "3 irregular gerunds with i → y"
+        },
+        {
+          "term": "dormir → durmiendo · pedir → pidiendo · vestir → vistiendo",
+          "meaning": "3 irregular -ir gerunds (o → u, e → i)"
+        },
+        {
+          "term": "me estoy duchando = estoy duchándome",
+          "meaning": "reflexive gerund: mandatory written accent (-ándo- / -iéndo-) when attached!"
+        },
+        {
+          "term": "Presente vs estar + gerundio vs ir a + inf",
+          "meaning": "habitual routine vs right now vs future plan (gerund NEVER for future!)"
+        },
+        {
+          "term": "ahora · ahora mismo · en este momento",
+          "meaning": "now · right now · at this moment"
+        }
+      ]
+    },
+    {
+      "title": "Phone Calls & Arranging to Meet in Spain",
+      "items": [
+        {
+          "term": "¿Dígame? / ¿Diga? / ¿Sí?",
+          "meaning": "Hello? (answering the phone in Spain)"
+        },
+        {
+          "term": "Hola, soy… / ¿Está…?",
+          "meaning": "Hi, it's… (always ser!) / Is … there? (always estar!)"
+        },
+        {
+          "term": "Un momento, por favor · No te oigo bien",
+          "meaning": "One moment, please · I can't hear you well"
+        },
+        {
+          "term": "¿Quedamos a las… en…?",
+          "meaning": "Shall we meet at… at…? (a + time, en + place)"
+        },
+        {
+          "term": "la salida del metro · la puerta",
+          "meaning": "metro exit · door / entrance"
+        },
+        {
+          "term": "llamar por teléfono · mandar un mensaje",
+          "meaning": "to call on the phone · to send a message"
+        },
+        {
+          "term": "esperar · llegar · cruzar · prepararse",
+          "meaning": "to wait · to arrive · to cross · to get ready"
+        },
+        {
+          "term": "¡Por supuesto! · ¡Perfecto! · ¡Ya voy! · ¡Ahora nos vemos!",
+          "meaning": "Of course! · Perfect! · I'm on my way! · See you soon!"
+        },
+        {
+          "term": "el ruido · el retraso",
+          "meaning": "noise · delay / lateness"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blank: 'Ahora mismo mis amigos ___ en la salida del metro.'",
+      "options": [
+        "son esperando",
+        "están esperando",
+        "están esperandos",
+        "estamos esperando"
+      ],
+      "answer": 1,
+      "why": "Ongoing right-now action requires 'estar' ('están' for mis amigos) + invariable gerund 'esperando' (never add -s!)."
+    },
+    {
+      "prompt": "Choose the right option for tomorrow's plan: 'Mañana por la mañana yo ___ a Madrid en tren.'",
+      "options": [
+        "estoy viajando",
+        "estoy viajar",
+        "voy a viajar",
+        "soy viajando"
+      ],
+      "answer": 2,
+      "why": "Spanish NEVER uses 'estar + gerundio' for future plans—tomorrow's trip requires 'voy a viajar'."
+    },
+    {
+      "prompt": "Choose the right form for a daily routine: 'Todos los días Lucía ___ café con leche a las ocho.'",
+      "options": [
+        "está tomando",
+        "toma",
+        "va a tomando",
+        "es tomando"
+      ],
+      "answer": 1,
+      "why": "'Todos los días' signals a habitual routine, which takes simple Presente ('toma')."
+    },
+    {
+      "prompt": "Fill in the blank: 'Shh, no hables alto: el bebé ___ en el dormitorio.'",
+      "options": [
+        "está durmiendo",
+        "está dormiendo",
+        "es durmiendo",
+        "está dormir"
+      ],
+      "answer": 0,
+      "why": "'dormir' is one of the 6 core A1 irregular gerunds (o → u): 'está durmiendo'."
+    },
+    {
+      "prompt": "How do you identify yourself on the phone in Spain: '— ¿Dígame? — Hola, ___ Javier. ¿Está Elena?'",
+      "options": [
+        "estoy",
+        "es",
+        "está",
+        "soy"
+      ],
+      "answer": 3,
+      "why": "On the phone, Spanish always identifies the caller in the 1st person with 'ser': 'Hola, soy Javier'."
+    },
+    {
+      "prompt": "Which sentence with a reflexive gerund is spelled accurately?",
+      "options": [
+        "Ahora mismo estoy preparandome para la reunión.",
+        "Ahora mismo me estoy preparándome para la reunión.",
+        "Ahora mismo estoy preparándome para la reunión.",
+        "Ahora mismo estoy preparando me para la reunión."
+      ],
+      "answer": 2,
+      "why": "Attaching '-me' turns 'preparándome' into an esdrújula, making the written accent on 'á' mandatory—and never duplicate the pronoun."
+    },
+    {
+      "prompt": "Which group lists ONLY correct irregular gerunds of 'leer, oír, pedir'?",
+      "options": [
+        "leyendo, oyendo, pidiendo",
+        "leiendo, oiendo, pediendo",
+        "leyendo, oiendo, pidiendo",
+        "leyendo, oyendo, pediendo"
+      ],
+      "answer": 0,
+      "why": "'leer → leyendo' (i → y), 'oír → oyendo' (i → y), and 'pedir → pidiendo' (e → i)."
+    }
+  ],
+  "mission": {
+    "title": "Phone Call or WhatsApp Chat Before Meeting Up",
+    "prompt": "Write a short phone dialogue or WhatsApp chat (8–10 lines between two friends—A and B) coordinating a meet-up tonight in your city or Barcelona, then read both roles aloud. Be sure to include: an authentic Spanish phone opening (<code>¿Dígame?</code>, Soy…), at least 3 actions happening right now via <code>estar + gerundio </code>(including 1 irregular gerund—leyendo, oyendo, durmiendo, pidiendo, vistiendo, or yendo—and 1 reflexive verb with the mandatory accent if attached!), 1 future plan for tonight via <code>ir a + infinitivo</code>, and an exact meeting time and place using <code>¿Quedamos a las… en…?</code>.",
+    "criteria": [
+      "The call opens authentically for Spain (¿Dígame?, Soy…).",
+      "At least 3 ongoing actions use estar + gerundio, including 1 irregular gerund and 1 reflexive verb (with a written accent on á/é if attached!).",
+      "The evening plan uses ir a + infinitivo (NOT estar + gerundio!).",
+      "Exact time and place are agreed with accurate prepositions: ¿Quedamos a las… en…?."
+    ]
+  }
+}

@@ -7,6 +7,17 @@ namespace LangLab.Ai.Application.StudyPlanner;
 public static class AiStudyPlanRules
 {
     internal const int PlanDays = 7;
+    private const double EstimatedPointsPerMinute = 3;
+    private const int MinimumEstimatedMinutes = 10;
+    private const int MaximumEstimatedMinutes = 60;
+    private const int MinimumRequestedMinutes = 5;
+    private const int MaximumRequestedMinutes = 120;
+
+    internal static int ResolveDailyMinutes(int? requestedMinutes, int dailyGoalPoints) =>
+        requestedMinutes is int minutes
+            ? Math.Clamp(minutes, MinimumRequestedMinutes, MaximumRequestedMinutes)
+            : Math.Clamp((int)Math.Round(dailyGoalPoints / EstimatedPointsPerMinute),
+                MinimumEstimatedMinutes, MaximumEstimatedMinutes);
 
     internal static readonly HashSet<string> AllowedActivityTypes = new(StringComparer.OrdinalIgnoreCase)
     {

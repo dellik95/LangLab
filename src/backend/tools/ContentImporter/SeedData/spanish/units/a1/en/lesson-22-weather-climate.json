@@ -1,0 +1,778 @@
+{
+  "place": "San Sebastián, España",
+  "heroImage": "/images/cities/san-sebastian.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Ask about the weather (<code>¿Qué tiempo hace hoy?</code>) and describe it using all three models: hace + noun/degrees, <code>está</code> + adjective, and hay + visible phenomenon.",
+    "Accurately use the stem-changing impersonal verbs llover → llueve and nevar → nieva in the present tense (Presente).",
+    "Reliably distinguish the 3-way temperature contrast: tener <code>frío</code>/calor (person), hace <code>frío</code>/calor (weather), and estar <code>frío</code>/a / caliente (object, food, or drink).",
+    "Read present-tense weather forecasts across Spanish cities and combine dates (L20), schedules (L21), and weather (L22) in the Module 07 capstone scenario."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "The Three Weather Models & Impersonal Verbs llover / nevar",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Spain's contrasting climates: from the rainy green north (Bilbao, San Sebastián) to hot Seville and snowy Granada mountains",
+        "altText": "Illustration of weather, sunshine, clouds, and climates across Spain"
+      },
+      "notes": [
+        "Unlike English, which relies on 'it is' for almost every weather phrase, Spanish divides weather descriptions into three clear grammatical models (<code>hacer</code>, <code>estar</code>, <code>hay</code>) plus two dedicated impersonal verbs (llover, nevar), always conjugated in the 3rd person singular with no subject pronoun. The standard weather question always uses hacer: <code>¿Qué tiempo hace hoy?</code> (What is the weather like today?).",
+        "Model 1 — HACE + noun or temperature: for general weather sensations and degrees ('hace sol, hace calor, hace <code>frío</code>, hace viento, hace fresco, hace buen tiempo, hace mal tiempo, hace 25 grados'). Notice how bueno and malo drop their final <code>-o</code> before the masculine singular noun tiempo: buen tiempo (never <code>*bueno tiempo</code>) and mal tiempo (never <code>*malo tiempo</code>). Model 2 — ESTÁ + adjective: for current sky/day conditions (<code>está despejado, está nublado, está lluvioso, está soleado</code>). Model 3 — <strong>HAY</strong> + noun (no definite article): for the existence of visible phenomena (<code>hay nubes, hay niebla, hay tormenta, hay nieve</code>).",
+        "The precipitation verbs llover (to rain) and nevar (to snow) follow the stem-changing patterns learned in Lesson 15: llover (o→ue) → llueve (<code>Llueve mucho en Bilbao</code>), nevar (e→ie) → nieva (<code>En invierno nieva en Granada</code>). At A1, present-tense Presente covers both habitual weather ('it rains in autumn') and current weather ('it is raining right now'), as well as tomorrow's forecast (<code>Mañana hace calor en Sevilla</code>).",
+        "Watch the intensity modifiers closely: before nouns after hace / hay, use mucho/mucha/muchos/muchas (<code>hace mucho calor</code>, <code>hace mucho viento</code>, <code>hay mucha niebla</code>); after llueve / nieva, use invariable mucho / poco (<code>llueve mucho</code>); before adjectives after <code>está</code>, use muy (<code>está muy nublado</code>). Avoid direct English transfer: <code>*Es frío hoy</code> → <code>Hace frío hoy</code>, <code>*Hace nublado</code> → <code>Está nublado</code>, <code>*Hace muy calor</code> → <code>Hace mucho calor</code>, <code>*llove / *neva</code> → <code>llueve / nieva</code>. Also keep el tiempo (weather or time) separate from el clima (long-term regional climate; masculine!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Model",
+            "Formula",
+            "Key Phrases (ES)",
+            "English"
+          ],
+          "rows": [
+            [
+              "1. HACE",
+              "hace + noun / degrees",
+              "Hace sol / calor / frío / viento / fresco. Hace buen / mal tiempo. Hace 22 grados.",
+              "It's sunny / hot / cold / windy / cool. Nice / bad weather. It's 22 degrees."
+            ],
+            [
+              "2. ESTÁ",
+              "está + adjective",
+              "Está despejado / soleado. Está nublado / lluvioso.",
+              "It's clear / sunny. It's cloudy / rainy."
+            ],
+            [
+              "3. HAY",
+              "hay + visible phenomenon",
+              "Hay nubes / niebla / tormenta. Hay mucho viento / nieve.",
+              "There are clouds / fog / a storm. There's strong wind / snow."
+            ],
+            [
+              "4. Verbs",
+              "llover (o→ue) / nevar (e→ie)",
+              "Llueve mucho / poco. En invierno nieva en Granada.",
+              "It rains a lot / a little. In winter it snows in Granada."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué tiempo hace hoy en Madrid? — Hoy hace sol y hace 20 grados.",
+          "What's the weather like today in Madrid? — Today it's sunny and 20 degrees.",
+          "",
+          ""
+        ],
+        [
+          "En Bilbao normalmente está nublado y llueve mucho en otoño.",
+          "In Bilbao it's normally cloudy and it rains a lot in autumn.",
+          "",
+          ""
+        ],
+        [
+          "Por la mañana hay niebla cerca del río, pero a mediodía está despejado.",
+          "In the morning there is fog near the river, but at noon it is clear.",
+          "",
+          ""
+        ],
+        [
+          "Mañana hace mal tiempo y hay tormenta en Barcelona.",
+          "Tomorrow the weather is bad and there is a storm in Barcelona.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Noun = hace + mucho; Adjective = está + muy",
+        "body": "In weather expressions, calor, <code>frío</code>, and viento are nouns, so always say <code>Hace mucho calor / Hace mucho viento</code> (never <code>*Es calor</code> or <code>*Hace muy viento</code>!). By contrast, nublado and despejado are adjectives, so always say <code>Está muy nublado</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Crucial 3-Way Temperature Contrast: TENER vs HACER vs ESTAR",
+      "notes": [
+        "English uses a single verb ('to be') for all three temperature contexts: 'I am cold', 'It is cold', and 'The coffee is cold'. Spanish strictly separates them into three completely different verbs depending on whether you are talking about a person, the weather, or an object / food / drink.",
+        "1) A PERSON feels cold or hot → <code>TENER + frío / calor </code>(Lesson 08 review). Conjugate tener for the person (tengo, tienes, tiene, tenemos, <code>tenéis</code>, tienen), while the nouns <code>frío</code> / calor stay invariable: <code>Tengo mucho frío</code>, <code>Ana tiene calor</code>, <code>¿Tenéis frío vosotros?</code>. Intensifier: mucho.",
+        "2) WEATHER or outdoor air → HACE + <code>frío</code> / calor (Lesson 22). Always impersonal hace + invariable noun: <code>En enero hace frío</code>, <code>En agosto en Sevilla hace mucho calor</code>. Intensifier: also mucho.",
+        "3) AN OBJECT, FOOD, DRINK, OR WATER → <code>ESTAR + frío/a/os/as or caliente/s </code>(Lesson 12 review). Both estar (<code>está</code> / <code>están</code>) and the adjective agree in gender and number with the noun: <code>El café está muy caliente</code>, <code>La sopa está fría</code>, <code>El agua está muy fría</code> (note: el agua is feminine!), <code>Las patatas están frías</code>. Intensifier before adjectives: muy. <mark>NEVER</mark> say <code>*Estoy caliente</code> to mean 'I am hot' (it carries an awkward sexual connotation in Spanish!) and don't say <code>*Soy frío</code> (that means 'I am an emotionally cold person')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "Structure",
+            "Agreement & Intensifier",
+            "Examples (ES)"
+          ],
+          "rows": [
+            [
+              "Person",
+              "tener + frío / calor (noun)",
+              "tener conjugates; frío/calor stay invariable (+ mucho)",
+              "Tengo frío. Marta tiene mucho calor. ¿Tenéis frío?"
+            ],
+            [
+              "Weather / air",
+              "hace + frío / calor (noun)",
+              "Always impersonal hace; frío/calor stay invariable (+ mucho)",
+              "Hoy hace frío en Madrid. En agosto hace mucho calor."
+            ],
+            [
+              "Object, food, drink",
+              "estar + frío/a/os/as or caliente/s (adjective)",
+              "estar and adjective agree with the noun (+ muy)",
+              "El té está muy caliente. El agua está fría. Las patatas están frías."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy hace mucho frío en la calle, yo tengo frío, pero mi café está muy caliente.",
+          "Today it's very cold outside, I am cold, but my coffee is very hot. (All 3 models in one sentence!)",
+          "",
+          ""
+        ],
+        [
+          "En verano hace mucho calor en Sevilla; nosotros tenemos calor y bebemos agua muy fría.",
+          "In summer it is very hot in Seville; we are hot and we drink very cold water.",
+          "",
+          ""
+        ],
+        [
+          "¿Tenéis frío vosotros? — No, aquí dentro estamos bien, pero el agua está fría.",
+          "Are you (pl.) cold? — No, inside here we're fine, but the water is cold.",
+          "",
+          ""
+        ],
+        [
+          "Hace frío en la terraza, llevo mi abrigo y bebo un té muy caliente.",
+          "It's cold on the terrace; I wear my coat and drink a very hot tea.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "NEVER Say '*Estoy caliente' About Yourself!",
+        "body": "When a person feels hot or cold, always use tener: <code>Tengo calor</code> / <code>Tengo frío</code>. Saying <code>*Estoy caliente</code> has a sexual meaning in Spanish, while <code>*Soy frío</code> describes an emotionally cold personality rather than body temperature."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Weather Reports & Regional Climates Across Spain (Present Tense)",
+      "notes": [
+        "Spain is a country of dramatic regional climate contrasts! On a single October day (<code>Viernes, 17 de octubre</code>), the northern coast in Bilbao or San Sebastián can be cloudy and rainy (15 °C), central Madrid cool and foggy at dawn before clearing to a sunny 20 °C at noon, southern Seville hot and cloudless at 28 °C, and the high Sierra Nevada peaks near Granada already dusted with snow!",
+        "Explore the 5-city Spanish forecast table below for Friday, October 17, and Saturday. Notice how smoothly all of Module 07 connects: calendar dates and days (Lesson 20), parts of the day and clock times (Lesson 21), and all three weather models plus llueve (Lesson 22).",
+        "At A1, both today's and tomorrow's weather forecasts are stated naturally in Presente: <code>Mañana sábado hace buen tiempo todo el día</code>, <code>Mañana hace 29 grados</code>, <code>Por la noche hay tormenta y llueve fuerte</code>. No future tense is needed to discuss near-term forecasts."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "City (Region)",
+            "Today's Weather (Viernes, 17 de octubre)",
+            "Temperature",
+            "Tomorrow (Sábado)"
+          ],
+          "rows": [
+            [
+              "Madrid (Center)",
+              "Por la mañana hace fresco y hay un poco de niebla. Al mediodía está despejado y hace sol.",
+              "11 °C – 20 °C",
+              "Hace buen tiempo todo el día."
+            ],
+            [
+              "Bilbao (North)",
+              "Está muy nublado, hace bastante viento y llueve casi todo el día.",
+              "15 °C",
+              "Por la mañana todavía hay nubes y llueve un poco."
+            ],
+            [
+              "Seville (South)",
+              "Hace mucho sol y hace calor. No hay nubes.",
+              "28 °C (a las 15:00)",
+              "Mañana hace 29 grados."
+            ],
+            [
+              "Barcelona (East)",
+              "Hay nubes y claros, con una temperatura agradable. Por la noche hay tormenta y llueve fuerte.",
+              "22 °C",
+              "Changeable weather after the night storm."
+            ],
+            [
+              "Granada (South / Mountains)",
+              "Por la mañana hace frío, pero por la tarde hace sol. En las montañas altas ya hay nieve.",
+              "8 °C – 19 °C",
+              "Cold morning and sunny afternoon."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En enero nieva en Sierra Nevada, cerca de Granada.",
+          "In January it snows in Sierra Nevada, near Granada.",
+          "",
+          ""
+        ],
+        [
+          "En primavera el clima de Valencia es muy agradable.",
+          "In spring the climate of Valencia is very pleasant.",
+          "",
+          ""
+        ],
+        [
+          "Hoy hace mucho viento y hay tormenta, así que necesito un paraguas.",
+          "Today it's very windy and there's a storm, so I need an umbrella.",
+          "",
+          ""
+        ],
+        [
+          "En agosto en Sevilla hace 40 grados; los turistas tienen mucho calor.",
+          "In August in Seville it is 40 degrees; tourists feel very hot.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Green Spain (La España Verde) vs the Hot South",
+        "body": "Spain's northern Atlantic coast (San Sebastián, Bilbao, Santander, Galicia) is nicknamed La España Verde because frequent clouds and rain keep the hills lush all year. Meanwhile, inland Andalusia (Seville, Córdoba) routinely climbs above 38–40 °C in summer!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Phone Call Between Olena (in Madrid) and Javier (in Bilbao)",
+      "notes": [
+        "Olena is packing for a weekend trip to Bilbao and calls her friend Javier to check the weather and decide what to bring. Watch how naturally the conversation weaves together all three weather models, the complete 3-way temperature contrast (<code>hace muy mal tiempo / hace 14 grados</code> — weather; <code>tengo frío</code> — Javier; <code>mi té está muy caliente</code> — drink), and practical advice with necesitar (<code>necesitas un abrigo y un paraguas</code>).",
+        "Notice the Module 07 spiral review too: <code>llueve desde las ocho de la mañana</code>, <code>mañana sábado… a las once y media de la mañana</code>, and <code>¿vosotros cenáis tarde también? — Sí, cenamos a las nueve y media de la noche</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Javier! ¿Qué tal por Bilbao? ¿Qué tiempo hace allí hoy?",
+          "translation": "Hi, Javier! How are things in Bilbao? What's the weather like there today?",
+          "note": "<code>¿Qué tiempo hace…?</code> — core weather question."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Olena! Pues aquí hoy hace muy mal tiempo: está muy nublado, hace viento y llueve desde las ocho de la mañana.",
+          "translation": "Hi, Olena! Well, here today the weather is really bad: it's very cloudy, it's windy, and it's been raining since eight in the morning.",
+          "note": "Multiple models in one line: hace mal tiempo, <code>está</code> muy nublado, hace viento, llueve desde las ocho de la <code>mañana</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Uf, qué diferencia! Aquí en Madrid hace sol y hace 21 grados. Estoy en una terraza y tomo un café con leche.",
+          "translation": "Wow, what a difference! Here in Madrid it's sunny and 21 degrees. I'm on a terrace having a coffee with milk.",
+          "note": "hace sol y hace 21 grados — weather and temperature."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Qué suerte! Yo estoy en casa con mi abrigo cerca porque tengo frío. Pero mi té está muy caliente y eso ayuda.",
+          "translation": "How lucky! I'm at home with my coat nearby because I'm cold. But my tea is very hot and that helps.",
+          "note": "3-way contrast in action: tengo <code>frío</code> (person) vs mi <code>té</code> <code>está</code> muy caliente (drink)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Entonces mañana sábado, cuando llego a Bilbao a las once y media de la mañana, ¿necesito abrigo y paraguas?",
+          "translation": "So tomorrow, Saturday, when I arrive in Bilbao at 11:30 a.m., do I need a coat and an umbrella?",
+          "note": "necesitar — clean way to ask about needed gear."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Sí, claro! Mañana hace 14 grados y llueve por la mañana. Necesitas un abrigo y un paraguas, sin duda.",
+          "translation": "Yes, of course! Tomorrow it's 14 degrees and it rains in the morning. You definitely need a coat and an umbrella.",
+          "note": "Presente for tomorrow's forecast + por la <code>mañana</code> (no clock hour)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale, gracias! ¿Y en Bilbao vosotros cenáis tarde también?",
+          "translation": "Okay, thanks! And in Bilbao do you (pl.) also have dinner late?",
+          "note": "vosotros <code>cenáis</code> — natural Spain plural address."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, cenamos a las nueve y media de la noche. ¡Hasta mañana, Olena!",
+          "translation": "Yes, we have dinner at 9:30 p.m. See you tomorrow, Olena!",
+          "note": "a las nueve y media de la noche — exact time + de."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "How llueve and nieva Work at A1",
+        "body": "In present-tense Presente, llueve and nieva cover both habitual rain/snow ('it rains in autumn') and current weather ('it is raining right now'). A separate progressive structure is introduced later in Module 12."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Weather, Climate & Seasonal Gear Vocabulary",
+      "notes": [
+        "Learn these 18 essential words with articles and European Spanish IPA. Watch two masculine gender traps: el clima (masculine -ma noun, just like el problema) and el paraguas (masculine and invariable in the plural: el paraguas → los paraguas)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "IPA",
+            "Example Sentence"
+          ],
+          "rows": [
+            [
+              "el tiempo",
+              "weather (also: time)",
+              "/el ˈtjempo/",
+              "¿Qué tiempo hace en Sevilla?"
+            ],
+            [
+              "el clima",
+              "climate (m. -ma noun!)",
+              "/el ˈklima/",
+              "El clima de España es muy variado."
+            ],
+            [
+              "el sol",
+              "sun",
+              "/el sol/",
+              "Hoy hace mucho sol."
+            ],
+            [
+              "la lluvia",
+              "rain",
+              "/la ˈʝuβja/",
+              "En otoño hay mucha lluvia en el norte."
+            ],
+            [
+              "la nieve",
+              "snow",
+              "/la ˈnjeβe/",
+              "En invierno hay nieve en las montañas."
+            ],
+            [
+              "el viento",
+              "wind",
+              "/el ˈbjento/",
+              "Hace mucho viento en la playa."
+            ],
+            [
+              "la nube",
+              "cloud",
+              "/la ˈnuβe/",
+              "Hoy no hay nubes en el cielo."
+            ],
+            [
+              "la niebla",
+              "fog",
+              "/la ˈnjeβla/",
+              "A las siete de la mañana hay niebla."
+            ],
+            [
+              "la tormenta",
+              "storm, thunderstorm",
+              "/la toɾˈmenta/",
+              "Por la tarde hay tormenta en Valencia."
+            ],
+            [
+              "la temperatura / el grado",
+              "temperature / degree",
+              "/la tempeɾaˈtuɾa/ · /el ˈɣɾaðo/",
+              "Hace 25 grados en Barcelona."
+            ],
+            [
+              "el calor / el frío / el fresco",
+              "heat / cold / coolness",
+              "/el kaˈloɾ/ · /el ˈfɾio/ · /el ˈfɾesko/",
+              "Por la noche hace un poco de fresco."
+            ],
+            [
+              "agradable",
+              "pleasant, mild",
+              "/aɣɾaˈðaβle/",
+              "Hace una temperatura muy agradable."
+            ],
+            [
+              "despejado / despejada",
+              "clear, cloudless",
+              "/despeˈxaðo/",
+              "El cielo está despejado."
+            ],
+            [
+              "nublado / nublada",
+              "cloudy, overcast",
+              "/nuˈβlaðo/",
+              "En Bilbao hoy está muy nublado."
+            ],
+            [
+              "lluvioso / lluviosa",
+              "rainy",
+              "/ʝuˈβjoso/",
+              "Noviembre es un mes lluvioso."
+            ],
+            [
+              "llover (o→ue) / nevar (e→ie)",
+              "to rain (llueve) / to snow (nieva)",
+              "/ʝoˈβeɾ/ · /neˈβaɾ/",
+              "Hoy llueve desde las nueve."
+            ],
+            [
+              "el paraguas",
+              "umbrella (m., invariable pl.!)",
+              "/el paˈɾaɣwas/",
+              "Llueve mucho; llevo un paraguas."
+            ],
+            [
+              "el abrigo",
+              "coat",
+              "/el aˈβɾiɣo/",
+              "Hace frío y necesito mi abrigo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Two Tricky Masculine Nouns: el clima & el paraguas",
+        "body": "Even though clima ends in <code>-a</code>, it is masculine (el clima, like el problema and el mapa). Likewise, paraguas ('for water / against rain') is masculine and does not change in the plural: un paraguas → dos paraguas."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el tiempo",
+      "el clima",
+      "hace sol",
+      "hace calor",
+      "hace frío",
+      "hace viento",
+      "está nublado",
+      "está despejado",
+      "hay niebla",
+      "hay tormenta",
+      "el paraguas",
+      "el abrigo"
+    ],
+    "gaps": [
+      {
+        "prompt": "En verano ___ mucho calor en Sevilla.",
+        "solution": "hace",
+        "accepted": [
+          "Hace"
+        ],
+        "hint": "Which weather verb pairs with nouns like calor, <code>frío</code>, sol, and viento?",
+        "explanation": "Weather sensations with nouns (calor, <code>frío</code>, sol, viento) always require impersonal hace: <code>hace mucho calor</code>."
+      },
+      {
+        "prompt": "Hoy el cielo no está despejado; ___ muy nublado.",
+        "solution": "está",
+        "accepted": [
+          "Está"
+        ],
+        "hint": "nublado is a sky-condition adjective, and notice muy right before it!",
+        "explanation": "Sky adjectives (nublado, despejado, lluvioso) always use the estar model: <code>está muy nublado</code>."
+      },
+      {
+        "prompt": "Por la mañana ___ mucha niebla en las montañas.",
+        "solution": "hay",
+        "accepted": [
+          "Hay"
+        ],
+        "hint": "Fog (la niebla) is a visible atmospheric phenomenon (noun).",
+        "explanation": "Visible weather phenomena (niebla, nubes, tormenta) take impersonal hay: <code>hay mucha niebla</code>."
+      },
+      {
+        "prompt": "En diciembre ___ en las montañas de Granada. (verb nevar)",
+        "solution": "nieva",
+        "accepted": [
+          "Nieva"
+        ],
+        "hint": "Remember the e→ie stem change in nevar.",
+        "explanation": "nevar undergoes an e→ie stem change in the 3rd person singular: <code>nieva</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ frío? Aquí dentro hace un poco de fresco. (verb tener)",
+        "solution": "tenéis",
+        "accepted": [
+          "Tenéis"
+        ],
+        "hint": "People feeling cold use tener <code>frío</code> — what is the vosotros form of tener?",
+        "explanation": "For people feeling cold, conjugate tener; the vosotros form is <code>tenéis</code>: <code>¿Vosotros tenéis frío?</code>"
+      },
+      {
+        "prompt": "Hoy hace ___ viento en la playa. (muy / mucho)",
+        "solution": "mucho",
+        "accepted": [
+          "Mucho"
+        ],
+        "hint": "el viento is a masculine singular noun, not an adjective!",
+        "explanation": "Before the masculine singular noun viento, always use mucho (never muy): <code>hace mucho viento</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "What's the weather like today in Madrid?",
+        "solution": "¿Qué tiempo hace hoy en Madrid?",
+        "accepted": [
+          "¿Qué tiempo hace en Madrid hoy?",
+          "¿Qué tiempo hace hoy en Madrid"
+        ],
+        "hint": "The standard weather question combines el tiempo with hacer.",
+        "explanation": "The canonical Spanish weather question is <code>¿Qué tiempo hace hoy en Madrid?</code>"
+      },
+      {
+        "prompt": "It is cold outside. I am cold. The coffee is cold.",
+        "solution": "Hace frío en la calle. Tengo frío. El café está frío.",
+        "accepted": [
+          "Hace frío. Tengo frío. El café está frío.",
+          "Hace frío en la calle. Yo tengo frío. El café está frío."
+        ],
+        "hint": "Apply the 3-way contrast: weather (hacer), person (tener), drink (estar).",
+        "explanation": "Three distinct verbs for three meanings: weather → <code>Hace frío (en la calle)</code>, person → <code>Tengo frío</code>, drink → <code>El café está frío</code>."
+      },
+      {
+        "prompt": "Today in Bilbao it is very cloudy and it rains a lot.",
+        "solution": "Hoy en Bilbao está muy nublado y llueve mucho.",
+        "accepted": [
+          "En Bilbao hoy está muy nublado y llueve mucho.",
+          "Hoy está muy nublado en Bilbao y llueve mucho.",
+          "Hoy en Bilbao está muy nublado y llueve mucho"
+        ],
+        "hint": "nublado is an adjective with <code>está</code> muy; 'it rains a lot' uses llover (o→ue) + mucho.",
+        "explanation": "Combines the <code>está</code> + adjective model (<code>está muy nublado</code>) with impersonal llover (<code>llueve mucho</code>)."
+      },
+      {
+        "prompt": "The soup is very hot, and the water is cold.",
+        "solution": "La sopa está muy caliente y el agua está fría.",
+        "accepted": [
+          "La sopa está muy caliente, y el agua está fría.",
+          "La sopa está muy caliente y el agua está fría"
+        ],
+        "hint": "Both subjects are food/drink (estar); remember el agua is feminine → <code>fría</code>!",
+        "explanation": "Food and drinks take <code>estar + agreeing adjective</code>; agua takes the singular article el yet remains feminine: <code>el agua está fría</code>."
+      },
+      {
+        "prompt": "In winter it snows in the mountains and it is very cold.",
+        "solution": "En invierno nieva en las montañas y hace mucho frío.",
+        "accepted": [
+          "En invierno nieva en las montañas y hace mucho frío"
+        ],
+        "hint": "en invierno (L20) + nevar (e→ie → nieva) + hace mucho <code>frío</code>.",
+        "explanation": "Combines season (en invierno), stem-changing nevar → nieva, and the weather expression hace mucho <code>frío</code>."
+      },
+      {
+        "prompt": "Today there is a storm, so I need an umbrella.",
+        "solution": "Hoy hay tormenta, así que necesito un paraguas.",
+        "accepted": [
+          "Hoy hay tormenta, así que necesito un paraguas",
+          "Hoy hay tormenta, por eso necesito un paraguas."
+        ],
+        "hint": "A storm is a visible phenomenon (hay tormenta); umbrella is masculine (un paraguas).",
+        "explanation": "Visible weather events use hay (<code>Hoy hay tormenta</code>), and paraguas is masculine (<code>un paraguas</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Three Weather Models & 3-Way Temperature Contrast",
+      "items": [
+        {
+          "term": "¿Qué tiempo hace hoy?",
+          "meaning": "What is the weather like today?"
+        },
+        {
+          "term": "hace sol / calor / frío / viento / fresco",
+          "meaning": "it's sunny / hot / cold / windy / cool"
+        },
+        {
+          "term": "hace buen tiempo / mal tiempo",
+          "meaning": "the weather is nice / bad (shortened buen/mal)"
+        },
+        {
+          "term": "hace 25 grados",
+          "meaning": "it's 25 degrees (air temperature)"
+        },
+        {
+          "term": "está despejado / nublado / lluvioso",
+          "meaning": "it's clear / cloudy / rainy (estar + adjective)"
+        },
+        {
+          "term": "hay nubes / niebla / tormenta / nieve",
+          "meaning": "there are clouds / fog / a storm / snow (hay + phenomenon)"
+        },
+        {
+          "term": "llover → llueve · nevar → nieva",
+          "meaning": "it rains (o→ue) · it snows (e→ie)"
+        },
+        {
+          "term": "tener frío / calor (person)",
+          "meaning": "to feel cold / hot (Tengo mucho frío)"
+        },
+        {
+          "term": "estar frío/a / caliente (object, food)",
+          "meaning": "to be cold / hot (El café está muy caliente)"
+        }
+      ]
+    },
+    {
+      "title": "Weather, Climate & Gear Vocabulary",
+      "items": [
+        {
+          "term": "el tiempo (/el ˈtjempo/)",
+          "meaning": "weather (also: time)"
+        },
+        {
+          "term": "el clima (/el ˈklima/)",
+          "meaning": "climate (masculine -ma noun!)"
+        },
+        {
+          "term": "la lluvia (/la ˈʝuβja/)",
+          "meaning": "rain"
+        },
+        {
+          "term": "la nieve (/la ˈnjeβe/)",
+          "meaning": "snow"
+        },
+        {
+          "term": "el viento (/el ˈbjento/)",
+          "meaning": "wind (hace mucho viento)"
+        },
+        {
+          "term": "la nube / la niebla / la tormenta",
+          "meaning": "cloud / fog / storm"
+        },
+        {
+          "term": "la temperatura / el grado",
+          "meaning": "temperature / degree"
+        },
+        {
+          "term": "el paraguas (/el paˈɾaɣwas/)",
+          "meaning": "umbrella (masculine, invariable plural)"
+        },
+        {
+          "term": "el abrigo (/el aˈβɾiɣo/)",
+          "meaning": "coat"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct verb: 'En verano ___ mucho calor en Sevilla.'",
+      "options": [
+        "está",
+        "hace",
+        "hay",
+        "es"
+      ],
+      "answer": 1,
+      "why": "Weather sensations with nouns like calor, frío, sol, and viento always take impersonal hace: 'hace mucho calor'."
+    },
+    {
+      "prompt": "Choose the correct verb: 'Hoy el cielo no está despejado; ___ muy nublado.'",
+      "options": [
+        "hace",
+        "hay",
+        "está",
+        "tiene"
+      ],
+      "answer": 2,
+      "why": "nublado is a sky-condition adjective, so it requires the verb estar: 'está muy nublado'."
+    },
+    {
+      "prompt": "Complete the sentence: 'Por la mañana ___ mucha niebla en las montañas.'",
+      "options": [
+        "hay",
+        "está",
+        "es",
+        "hace"
+      ],
+      "answer": 0,
+      "why": "Fog (la niebla) is a visible weather phenomenon, so Spanish uses impersonal hay: 'hay mucha niebla'."
+    },
+    {
+      "prompt": "Choose the right Presente form of nevar: 'En invierno ___ mucho en el norte de Europa.'",
+      "options": [
+        "neva",
+        "nieva",
+        "hace nieva",
+        "está nieva"
+      ],
+      "answer": 1,
+      "why": "nevar is an e→ie stem-changing verb, so its 3rd-person singular present form is 'nieva'."
+    },
+    {
+      "prompt": "Which word accurately completes 'Hoy hace ___ viento en la playa.'?",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "muchos"
+      ],
+      "answer": 1,
+      "why": "el viento is a masculine singular noun, so it takes mucho (never muy!): 'hace mucho viento'."
+    },
+    {
+      "prompt": "How do you correctly say that you feel cold in a room?",
+      "options": [
+        "Soy frío en la habitación.",
+        "Estoy frío en la habitación.",
+        "Tengo frío en la habitación.",
+        "Hago frío en la habitación."
+      ],
+      "answer": 2,
+      "why": "When a person feels cold or hot, Spanish always uses tener frío / tener calor: 'Tengo frío'."
+    },
+    {
+      "prompt": "Which sentence has NO grammatical error?",
+      "options": [
+        "La sopa está muy frío, no quiero comer.",
+        "En Bilbao llove mucho en otoño.",
+        "El cielo hace muy nublado hoy.",
+        "En verano en Sevilla tengo mucho calor y el agua está caliente."
+      ],
+      "answer": 3,
+      "why": "'tengo mucho calor' (person) and 'el agua está caliente' (drink + singular el before stressed a-) are both accurate! The other options contain errors (fría, llueve, está nublado)."
+    },
+    {
+      "prompt": "Choose the correct trio of verbs: 'Hoy ___ despejado, ___ sol y no ___ nubes.'",
+      "options": [
+        "hace / está / hay",
+        "está / hace / hay",
+        "hay / hace / está",
+        "es / está / hay"
+      ],
+      "answer": 1,
+      "why": "Adjective despejado requires está ('está despejado'), noun sol takes hace ('hace sol'), and visible phenomenon nubes takes hay ('no hay nubes')."
+    }
+  ],
+  "mission": {
+    "title": "Module 07 Capstone: Planning a Weekend Visit to a Friend in Spain",
+    "prompt": "Imagine you live in Madrid and are writing a message (8–10 sentences) to a friend in another Spanish city (such as Seville or Bilbao) before a weekend trip, then speaking it aloud. Bring together all of Module 07 strictly in Presente: include today's day and date (Hoy es…), your trip day (el <code>sábado</code> … de … — no en!), and the season (L20); exact train departure and arrival times (sale a las…, llega a las… + de la <code>mañana</code>/tarde), Spanish lunch or dinner time, and one detail with por la <code>mañana</code>/tarde/noche (L21); weather in both cities using at least 2 different models (hace / <code>está</code> / hay / llueve), one 3-way contrast example (tengo <code>frío</code>/calor or <code>café</code> <code>está</code> caliente), and the gear you take (llevo abrigo / necesito un paraguas) (L22).",
+    "criteria": [
+      "Calendar (L20): includes today's day and date, the trip day with el (never en), and a season — all written in lowercase.",
+      "Time & Schedules (L21): includes at least 2 exact event times with a la / a las, accurately contrasts de la mañana/tarde/noche (with hour) vs por la mañana/tarde/noche (without hour), and reflects Spanish meal times.",
+      "Weather & Contrast (L22): uses at least 2 different weather models (hace, está, hay, or llueve/nieva) plus at least one clear 3-way temperature contrast example (tengo frío/calor or está caliente/fría).",
+      "Strict A1 Boundaries: every verb stays cleanly in Presente — no near-future ir a + inf, no me gusta, and no estar + gerundio."
+    ]
+  }
+}

@@ -37,7 +37,6 @@ public static class ContentLimits
     public const int EventIdMaxLength = 128;
     public const int TimezoneMaxLength = 64;
     public const int MaxActiveIntervalSeconds = 300;
-    public const int DefaultDailyGoalMinutes = 15;
     public const int DefaultDashboardPeriodDays = 7;
     public const int MaxProgressPeriodDays = 90;
     public const int MaxStreakFreezes = 2;
@@ -47,7 +46,12 @@ public static class ContentLimits
 public static class XpRulesV1
 {
     public const int RuleVersion = 1;
-    public const int LessonCompletedXp = 20;
+    public const int LessonSectionXp = 3;
+    public const int LessonExerciseXp = 5;
+    public const int LessonQuizQuestionXp = 5;
+    public const int LessonGameXp = 10;
+    public const int LessonMissionXp = 15;
+    public const int LessonCompletedXp = 25;
     public const int PracticeCompletedXp = 15;
     public const int SrsSessionCompletedXp = 10;
     public const int DailyGoalMetXp = 10;

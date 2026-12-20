@@ -47,12 +47,6 @@ public interface IStudentProgressRepository
         int limit,
         CancellationToken cancellationToken = default);
 
-    Task<int> GetStudySecondsOnLocalDateAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        DateOnly localDate,
-        CancellationToken cancellationToken = default);
-
     Task<IReadOnlyList<DateOnly>> GetDistinctActivityLocalDatesInRangeAsync(
         Guid userId,
         LanguageCode targetLanguage,
@@ -66,6 +60,17 @@ public interface IStudentProgressRepository
     Task<int?> GetAwardedXpAsync(
         Guid userId,
         string eventKey,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlySet<string>> GetExistingXpEventKeysAsync(
+        Guid userId,
+        IReadOnlyCollection<string> eventKeys,
+        CancellationToken cancellationToken = default);
+
+    Task<DailyXp> GetDailyXpAsync(
+        Guid userId,
+        LanguageCode targetLanguage,
+        DateOnly localDate,
         CancellationToken cancellationToken = default);
 
     Task AddXpTransactionAsync(

@@ -7,7 +7,7 @@ export type TranslationTree = { readonly [key: string]: string | TranslationTree
 
 async function readDictionary(locale: UiLocale): Promise<TranslationTree> {
   const [response, data] = await Promise.all([
-    fetch('/i18n/' + locale + '.json', { credentials: 'omit' }),
+    fetch('/i18n/' + locale + '.json', { credentials: 'omit', cache: 'no-cache' }),
     locale === 'uk' ? import('@angular/common/locales/uk') : import('@angular/common/locales/en-GB'),
   ]);
   if (!response.ok) throw new Error('Dictionary unavailable');

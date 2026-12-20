@@ -1,5 +1,7 @@
+using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Constants;
@@ -41,7 +43,7 @@ internal sealed partial class LessonAssetsEnricher
                 var correctIdx = Math.Clamp(q.Answer, 0, options.Length - 1);
                 var sourceKey = Truncate($"{lessonKey}:quiz:{qIdx + 1}", ContentLimits.SourceKeyMaxLength);
                 var explanation = Truncate(
-                    string.IsNullOrWhiteSpace(q.Why) ? (localized ? $"Correct answer: \"{options[correctIdx]}\"." : $"Правильна відповідь: «{options[correctIdx]}».") : q.Why.Trim(),
+                    string.IsNullOrWhiteSpace(q.Why) ? (localized ? $"Correct answer: \"{options[correctIdx]}\"." : $"Правильна відповідь: «{options[correctIdx]}».") : StripRichTextHtml(q.Why),
                     ExerciseLimits.ExplanationMaxLength);
 
                 var (exId, wasCreated) = EnsureExercise(
@@ -89,10 +91,10 @@ internal sealed partial class LessonAssetsEnricher
 
                 var sourceKey = Truncate($"{lessonKey}:gap:{gIdx + 1}", ContentLimits.SourceKeyMaxLength);
                 var prompt = Truncate((localized ? $"Fill in the blank:" : $"Заповніть пропуск (урок «{lesson.Title}»):"), ExerciseLimits.PromptMaxLength);
-                var hint = string.IsNullOrWhiteSpace(gap.Hint) ? null : Truncate(gap.Hint.Trim(), ExerciseLimits.HintMaxLength);
+                var hint = string.IsNullOrWhiteSpace(gap.Hint) ? null : Truncate(StripRichTextHtml(gap.Hint), ExerciseLimits.HintMaxLength);
                 var explanation = Truncate(
                     !string.IsNullOrWhiteSpace(gap.Explanation)
-                        ? gap.Explanation.Trim()
+                        ? StripRichTextHtml(gap.Explanation)
                         : (localized ? $"Correct answer: \"{solution}\"." : $"Правильне слово для пропуску: «{solution}»."),
                     ExerciseLimits.ExplanationMaxLength);
                 var acceptedGapVariants = BuildAcceptedVariants(solution, gap.Accepted, stripTrailingPunct: false);
@@ -141,10 +143,10 @@ internal sealed partial class LessonAssetsEnricher
 
                 var sourceKey = Truncate($"{lessonKey}:tr:{tIdx + 1}", ContentLimits.SourceKeyMaxLength);
                 var prompt = Truncate((localized ? $"Translate into Spanish:" : $"Перекладіть іспанською (тема «{lesson.Title}»):"), ExerciseLimits.PromptMaxLength);
-                var hint = string.IsNullOrWhiteSpace(tr.Hint) ? null : Truncate(tr.Hint.Trim(), ExerciseLimits.HintMaxLength);
+                var hint = string.IsNullOrWhiteSpace(tr.Hint) ? null : Truncate(StripRichTextHtml(tr.Hint), ExerciseLimits.HintMaxLength);
                 var explanation = Truncate(
                     !string.IsNullOrWhiteSpace(tr.Explanation)
-                        ? tr.Explanation.Trim()
+                        ? StripRichTextHtml(tr.Explanation)
                         : (localized ? $"Correct translation: \"{solution}\"." : $"Правильний переклад: «{solution}»."),
                     ExerciseLimits.ExplanationMaxLength);
                 var accepted = BuildAcceptedVariants(solution, tr.Accepted, stripTrailingPunct: true);
@@ -234,4 +236,22 @@ internal sealed partial class LessonAssetsEnricher
 
         return list.ToArray();
     }
+
+    private static string StripRichTextHtml(string? input)
+    {
+        if (string.IsNullOrWhiteSpace(input))
+        {
+            return string.Empty;
+        }
+
+        var withoutTags = HtmlTagRegex().Replace(input, " ");
+        var decoded = WebUtility.HtmlDecode(withoutTags);
+        return WhitespaceRegex().Replace(decoded, " ").Trim();
+    }
+
+    [GeneratedRegex(@"<[^>]+>", RegexOptions.Compiled)]
+    private static partial Regex HtmlTagRegex();
+
+    [GeneratedRegex(@"\s+", RegexOptions.Compiled)]
+    private static partial Regex WhitespaceRegex();
 }

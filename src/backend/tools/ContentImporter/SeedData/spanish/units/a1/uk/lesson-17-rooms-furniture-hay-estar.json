@@ -1,0 +1,799 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Називати з правильним артиклем 25 базових слів на тему житла, кімнат, елементів будинку й меблів (включно з іспанськими реаліями piso, <code>salón</code>, nevera, ascensor).",
+    "Правильно вживати незмінне безособове hay в однині й множині, у запитаннях (<code>¿Hay...?</code>, <code>¿Cuántos/as ... hay?</code>) і запереченнях (no hay).",
+    "Застосовувати суворе правило детермінативів із hay: лише неозначені артиклі, числа, mucho/poco або нульовий артикль — і ніколи el/la/los/las чи присвійні.",
+    "Чітко розрізняти й обирати між hay (наявність), estar (розташування конкретного об’єкта) та ser (опис і характеристика).",
+    "Скласти коротку розповідь про кімнати та меблі у своїй квартирі чи будинку іспанською мовою."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Безособове дієслово HAY і золоте правило детермінативів",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Сучасна іспанська квартира (piso) у Валенсії: вчимося називати кімнати й меблі та повідомляти про їхню наявність через hay.",
+        "altText": "Світла вітальня та інтер’єр іспанської квартири з меблями"
+      },
+      "notes": [
+        "<strong>HAY</strong> (вимовляється [ai̯], літера h німа!) — це особлива безособова форма теперішнього часу дієслова haber. Вона означає «є, існує, наявний / є, існують, наявні» і <mark>НІКОЛИ</mark> не змінюється за особою чи числом: <code>En el salón hay un sofá</code> (однина) і <code>En el salón hay dos sofás</code> (множина) мають абсолютно однакову форму hay.",
+        "Формули вживання: (1) Ствердження: (Місце) + hay + неозначений іменник / число / квантифікатор (<code>En mi piso hay tres habitaciones</code>). (2) Заперечення: no hay + іменник зазвичай <mark>БЕЗ</mark> артикля (<code>En mi piso no hay terraza</code>, <code>No hay ascensor</code>), або з <code>ningún</code>/ninguna для підсилення (<code>Aquí no hay ninguna silla</code>). (3) Запитання: так/ні — <code>¿Hay ascensor en el edificio?</code>; про кількість — <code>¿Cuánto/a/os/as + іменник + hay?</code> (<code>¿Cuántas habitaciones hay en tu casa?</code>).",
+        "Важливі деталі роду, множини й іспанських реалій: <code>el sofá</code> — чоловічого роду (множина los <code>sofás</code>); в іменниках на -ón/-ión у множині тильда зникає: <code>la habitación → las habitaciones</code>, <code>el salón → los salones</code>, <code>el balcón → los balcones</code>. В Іспанії <code>piso</code> — звичайна квартира, <code>casa</code> — приватний будинок або поняття «дім» (<code>en casa</code> = вдома), а <code>apartamento</code> — невелика квартира на 1 спальню або житло для відпустки.",
+        "Порівняння з українською та типові помилки: українське «є» теж незмінне, але воно може поєднуватися з конкретними словами («Ось є мій стіл»). В іспанській hay і означені слова (el/la/los/las, mi/tu/su, власні імена) КАТЕГОРИЧНО несумісні! Не кажіть <code>En el salón hay el sofá</code> (правильно: <code>En el salón hay un sofá</code> або <code>El sofá está en el salón</code>), <code>En mi casa hay mi cama</code> (правильно: <code>Mi cama está en mi dormitorio</code>) чи <code>¿Cuántos baños son?</code> (правильно: <code>¿Cuántos baños hay?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Можна після HAY",
+            "Приклад (ES)",
+            "НЕ можна після HAY",
+            "Правильна заміна з ESTAR"
+          ],
+          "rows": [
+            [
+              "Неозначений артикль (un, una, unos, unas)",
+              "Hay una cama y unas sillas.",
+              "Означений артикль (el, la, los, las)",
+              "La cama está en el dormitorio."
+            ],
+            [
+              "Числівник (dos, tres, cuatro...)",
+              "Hay tres dormitorios.",
+              "Присвійні слова (mi, tu, su, nuestro...)",
+              "Mi escritorio está en la habitación."
+            ],
+            [
+              "Квантифікатори (mucho/a/os/as, poco/a/os/as)",
+              "Hay muchos libros. / Hay poca luz.",
+              "Власні імена людей (Ana, Carlos...)",
+              "Ana está en el salón."
+            ],
+            [
+              "Нульовий артикль (множина, речовини, заперечення/питання)",
+              "Hay ventanas. / No hay garaje.",
+              "—",
+              "—"
+            ],
+            [
+              "Неозначені слова (algo, nada, alguien, nadie, ningún/a)",
+              "No hay nadie en casa.",
+              "—",
+              "—"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En el dormitorio hay una cama grande y un armario.",
+          "У спальні є велике ліжко й шафа.",
+          "",
+          ""
+        ],
+        [
+          "En la cocina hay cuatro sillas y una mesa.",
+          "На кухні є чотири стільці й стіл.",
+          "",
+          ""
+        ],
+        [
+          "En mi piso hay mucha luz, pero no hay balcón.",
+          "У моїй квартирі багато світла, але немає балкона.",
+          "",
+          ""
+        ],
+        [
+          "¿Hay ascensor en tu edificio? — No, no hay ascensor, pero hay garaje.",
+          "У твоєму будинку є ліфт? — Ні, ліфта немає, але є гараж.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántas ventanas hay en el salón?",
+          "Скільки вікон у вітальні?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Золота заборона для HAY",
+        "body": "Ніколи не ставте після hay означений артикль (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>), присвійні слова (<code>mi</code>, <code>tu</code>, <code>su</code>) або імена людей! А в загальному запереченні no hay опускайте навіть неозначений артикль: <code>No hay ascensor</code>, <code>No hay garaje</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Матриця вибору: HAY проти ESTAR проти SER (і TENER)",
+      "notes": [
+        "Щоб миттєво обирати правильне дієслово в темі житла, користуйтеся 3-кроковим алгоритмом: Крок 1 — я описую постійну якість, розмір, тип або називаю, що це за об’єкт? Обирайте <strong>SER</strong> (<code>es / son</code>: <code>El baño es pequeño</code>). Крок 2 — я вказую місцезнаходження КОНКРЕТНОГО, уже відомого об’єкта або людини (el/la/los/las, mi/tu/su, ім’я)? Обирайте <strong>ESTAR</strong> (<code>está / están</code>: <code>El baño está en el pasillo</code>). Крок 3 — я повідомляю про наявність або кількість невизначеного предмета (un/una, число, mucho/poco, без артикля)? Обирайте незмінне <strong>HAY</strong> (<code>En la casa hay un baño</code>).",
+        "Простежте, як три дієслова працюють разом в одному зв’язному описі: <code>En mi piso hay una cocina.</code> (наявність — уперше згадуємо кухню) → <code>La cocina es grande y muy práctica.</code> (опис постійних якостей → ser) → <code>La nevera y la mesa están en la cocina.</code> (розташування конкретних предметів → estar).",
+        "Роль дієслова <strong>TENER</strong> у темі житла: коли підметом речення є сама квартира (<mark>БЕЗ</mark> прийменника en на початку), іспанська використовує tener: <code>Mi piso tiene tres habitaciones</code> («Моя квартира має три кімнати»). Коли ж речення починається з обставини місця <code>En mi piso</code>, вживаємо hay: <code>En mi piso hay tres habitaciones</code> («У моїй квартирі є три кімнати»). Ніколи не кажіть <code>Mi piso hay dos dormitorios</code> — у hay немає підмета-власника!",
+        "Типові пастки для українськомовних учнів: (1) Українська часто опускає дієслово-зв’язку («Ванна в коридорі. Ванна маленька»), але іспанська <mark>ЗАВЖДИ</mark> вимагає дієслово (<code>El baño está en el pasillo. El baño es pequeño</code>). (2) Не плутайте <code>¿Dónde está el baño?</code> (де розташована конкретна ванна в цій квартирі) і <code>¿Hay un baño aquí?</code> (чи є тут взагалі ванна). (3) На відміну від незмінного hay, estar змінюється за числом: <code>Las sillas están en la terraza</code> (не <code>está</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Критерій",
+            "HAY (Наявність)",
+            "ESTAR (Розташування)",
+            "SER (Опис / Ідентичність)"
+          ],
+          "rows": [
+            [
+              "Головне питання",
+              "Що тут є? Скільки є?",
+              "Де саме конкретний об’єкт?",
+              "Який він? Що це?"
+            ],
+            [
+              "Форми (3-тя ос.)",
+              "hay (завжди одна форма!)",
+              "está (одн.) / están (мн.)",
+              "es (одн.) / son (мн.)"
+            ],
+            [
+              "Типові слова поруч",
+              "un/una/unos/unas, числа, mucho/poco, нульовий артикль",
+              "el/la/los/las, mi/tu/su/nuestro, імена, aquí/ahí/allí",
+              "прикметники (grande, pequeño, bonito, tranquilo), іменники"
+            ],
+            [
+              "Зразок (однина)",
+              "En la casa hay un baño.",
+              "El baño está en el pasillo.",
+              "El baño es pequeño."
+            ],
+            [
+              "Зразок (множина)",
+              "En el salón hay dos lámparas.",
+              "Las lámparas están en el salón.",
+              "Las lámparas son bonitas."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En mi piso hay tres habitaciones y dos baños.",
+          "У моїй квартирі є три кімнати й дві ванні.",
+          "",
+          ""
+        ],
+        [
+          "La nevera está en la cocina.",
+          "Холодильник — на кухні.",
+          "",
+          ""
+        ],
+        [
+          "Mis libros están en la estantería del dormitorio.",
+          "Мої книжки — на книжковій полиці в спальні.",
+          "",
+          ""
+        ],
+        [
+          "El dormitorio es tranquilo, pero la cocina es pequeña.",
+          "Спальня тиха, але кухня маленька.",
+          "",
+          ""
+        ],
+        [
+          "Mi apartamento tiene un balcón muy bonito.",
+          "У моїй невеликій квартирі є дуже гарний балкон.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "En mi piso hay... проти Mi piso tiene...",
+        "body": "Починаєте з прийменника місця <code>En mi piso...</code> — ставте <code>hay</code> (<code>En mi piso hay dos dormitorios</code>). Робите квартиру підметом без <code>en</code> — ставте <code>tiene</code> (<code>Mi piso tiene dos dormitorios</code>). Обидві конструкції природні й рівнозначні!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник: типи житла, кімнати та меблі в Іспанії (25 слів)",
+      "notes": [
+        "Опануйте 25 базових іменників із правильним означеним артиклем: 3 типи житла (casa, piso, apartamento), 10 кімнат і елементів будинку (<code>habitación</code>, dormitorio, <code>salón</code>, cocina, <code>baño</code>, terraza, <code>balcón</code>, pasillo, garaje, ascensor) та 12 головних предметів меблів і техніки.",
+        "Звертайте особливу увагу на рід і наголос: <code>el sofá</code> (чоловічий рід!), <code>el garaje</code> (чол.), <code>la habitación</code> (жін., мн. las habitaciones — без тильди), <code>el salón</code> (мн. los salones), <code>el balcón</code> (мн. los balcones), <code>la lámpara</code> (тильда на першому складі), <code>la televisión</code> (жін., мн. las televisiones).",
+        "Вимова норми Іспанії (es-ES): звертайте увагу на міжзубний звук [θ] у словах <code>la habitación</code> [la aβitaˈθjon], <code>la cocina</code> [la koˈθina], <code>la terraza</code> [la teˈraθa], <code>el ascensor</code> [el asθenˈsoɾ], а також на звук [x] у <code>el garaje</code> [el ɡaˈɾaxe]."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (з артиклем)",
+            "Українська",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la casa",
+              "будинок, дім",
+              "іменник жін.",
+              "/la ˈkasa/",
+              "Vivo en una casa grande."
+            ],
+            [
+              "el piso",
+              "квартира (Іспанія)",
+              "іменник чол.",
+              "/el ˈpiso/",
+              "Mi piso está en Valencia."
+            ],
+            [
+              "el apartamento",
+              "невелика квартира, апартаменти",
+              "іменник чол.",
+              "/el apaɾtaˈmento/",
+              "El apartamento tiene un dormitorio."
+            ],
+            [
+              "la habitación",
+              "кімната",
+              "іменник жін.",
+              "/la aβitaˈθjon/",
+              "En el piso hay cuatro habitaciones."
+            ],
+            [
+              "el dormitorio",
+              "спальня",
+              "іменник чол.",
+              "/el doɾmiˈtoɾjo/",
+              "Duermo en el dormitorio pequeño."
+            ],
+            [
+              "el salón",
+              "вітальня",
+              "іменник чол.",
+              "/el saˈlon/",
+              "En el salón hay un sofá."
+            ],
+            [
+              "la cocina",
+              "кухня",
+              "іменник жін.",
+              "/la koˈθina/",
+              "Normalmente cocino en la cocina."
+            ],
+            [
+              "el baño",
+              "ванна кімната, туалет",
+              "іменник чол.",
+              "/el ˈbaɲo/",
+              "¿Dónde está el baño, por favor?"
+            ],
+            [
+              "la terraza",
+              "тераса",
+              "іменник жін.",
+              "/la teˈraθa/",
+              "Por la tarde descansamos en la terraza."
+            ],
+            [
+              "el balcón",
+              "балкон",
+              "іменник чол.",
+              "/el balˈkon/",
+              "En el salón hay un balcón."
+            ],
+            [
+              "el pasillo",
+              "коридор",
+              "іменник чол.",
+              "/el paˈsiʎo/",
+              "El pasillo es grande."
+            ],
+            [
+              "el garaje",
+              "гараж",
+              "іменник чол.",
+              "/el ɡaˈɾaxe/",
+              "En nuestro edificio no hay garaje."
+            ],
+            [
+              "el ascensor",
+              "ліфт",
+              "іменник чол.",
+              "/el asθenˈsoɾ/",
+              "¿Hay ascensor en tu casa?"
+            ],
+            [
+              "la cama",
+              "ліжко",
+              "іменник жін.",
+              "/la ˈkama/",
+              "En mi dormitorio hay una cama grande."
+            ],
+            [
+              "la mesa",
+              "стіл",
+              "іменник жін.",
+              "/la ˈmesa/",
+              "La mesa está en el salón."
+            ],
+            [
+              "la silla",
+              "стілець",
+              "іменник жін.",
+              "/la ˈsiʎa/",
+              "En la cocina hay cuatro sillas."
+            ],
+            [
+              "el sofá",
+              "диван",
+              "іменник чол.",
+              "/el soˈfa/",
+              "El sofá es muy grande."
+            ],
+            [
+              "el armario",
+              "шафа",
+              "іменник чол.",
+              "/el aɾˈmaɾjo/",
+              "Mi armario está en el dormitorio."
+            ],
+            [
+              "la estantería",
+              "книжкова полиця, стелаж",
+              "іменник жін.",
+              "/la estanteˈɾia/",
+              "En la estantería hay muchos libros."
+            ],
+            [
+              "el escritorio",
+              "письмовий стіл",
+              "іменник чол.",
+              "/el eskɾiˈtoɾjo/",
+              "Trabajo en el escritorio por la mañana."
+            ],
+            [
+              "la lámpara",
+              "лампа, світильник",
+              "іменник жін.",
+              "/la ˈlampaɾa/",
+              "En el dormitorio hay dos lámparas."
+            ],
+            [
+              "la ventana",
+              "вікно",
+              "іменник жін.",
+              "/la benˈtana/",
+              "El salón tiene tres ventanas."
+            ],
+            [
+              "la puerta",
+              "двері",
+              "іменник жін.",
+              "/la ˈpweɾta/",
+              "La puerta está abierta."
+            ],
+            [
+              "la nevera",
+              "холодильник (Іспанія)",
+              "іменник жін.",
+              "/la neˈβeɾa/",
+              "En la nevera hay agua y leche."
+            ],
+            [
+              "la televisión",
+              "телевізор, телебачення",
+              "іменник жін.",
+              "/la teleβiˈsjon/",
+              "En mi habitación no hay televisión."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанські реалії житла (es-ES)",
+        "body": "В Іспанії для звичайної квартири кажуть <code>el piso</code>, для вітальні — <code>el salón</code>, для холодильника — <code>la nevera</code> (у Латинській Америці частіше трапляються departamento/apartamento, sala, refrigerador/heladera). А в житлових будинках старого центру часто важливо одразу уточнити: <code>¿Hay ascensor?</code>"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Відеоекскурсія новою квартирою у Валенсії",
+      "notes": [
+        "Олена живе в Мадриді й розмовляє по відеозв’язку зі своїм другом Пабло, який щойно переїхав у нову квартиру в районі Русафа у Валенсії.",
+        "Зверніть увагу на живу взаємодію всіх дієслів уроку: <code>El piso está en Ruzafa y es bastante grande</code> (локація + опис), <code>Hay dos dormitorios...</code> (незмінне hay перед множиною), <code>no hay terraza ni garaje</code> (нульовий артикль у запереченні), контраст <code>¿Dónde está la televisión?</code> проти <code>En los dormitorios no hay televisión</code> і присвійне <code>Mi escritorio está en el dormitorio</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Pablo! ¿Qué tal tu nuevo piso en Valencia?",
+          "translation": "Привіт, Пабло! Як твоя нова квартира у Валенсії?",
+          "note": "el piso — квартира в Іспанії"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Hola, Olena! ¡Muy bien! Estoy muy contento. El piso está en Ruzafa y es bastante grande.",
+          "translation": "Привіт, Олено! Дуже добре! Я дуже задоволений. Квартира розташована в Русафі й вона досить велика.",
+          "note": "поєднання локації (<code>está</code>) та опису (es) в одному реченні"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien! ¿Cuántas habitaciones hay en el piso?",
+          "translation": "Як чудово! Скільки кімнат у квартирі?",
+          "note": "la <code>habitación</code> (жін. рід) → <code>¿Cuántas habitaciones hay...?</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Hay dos dormitorios, un salón, una cocina y un baño. También hay un balcón pequeño en el salón, pero no hay terraza ni garaje.",
+          "translation": "Є дві спальні, вітальня, кухня й ванна. Також у вітальні є невеликий балкон, але немає ані тераси, ані гаража.",
+          "note": "незмінне hay для переліку; у запереченні no hay без артикля"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¿Y hay ascensor en el edificio?",
+          "translation": "А ліфт у будинку є?",
+          "note": "питання про наявність зручності з нульовим артиклем"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Sí, claro, hay ascensor. Aquí ves el salón: hay un sofá muy grande, una mesa, cuatro sillas y una estantería con muchos libros.",
+          "translation": "Так, звісно, є ліфт. Ось тут ти бачиш вітальню: є дуже великий диван, стіл, чотири стільці й книжкова полиця з багатьма книжками.",
+          "note": "hay + un/una + число cuatro; el <code>sofá</code> — чоловічий рід"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Tu salón es muy bonito! ¿Y dónde está la televisión?",
+          "translation": "Твоя вітальня дуже гарна! А де телевізор?",
+          "note": "конкретний телевізор (la <code>televisión</code>) → <code>está</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "La televisión también está aquí, en el salón. En los dormitorios no hay televisión.",
+          "translation": "Телевізор теж тут, у вітальні. У спальнях телевізора немає.",
+          "note": "контраст: la <code>televisión</code> <code>está</code> vs no hay <code>televisión</code> (нульовий артикль)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¿Y tu dormitorio? ¿Qué hay en tu dormitorio?",
+          "translation": "А твоя спальня? Що є у твоїй спальні?",
+          "note": "<code>¿Qué hay...?</code> — універсальне питання про наявність"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "En mi dormitorio hay una cama, un armario grande, un escritorio y una lámpara. Mi escritorio está en el dormitorio porque trabajo en casa por la mañana.",
+          "translation": "У моїй спальні є ліжко, велика шафа, письмовий стіл і лампа. Мій письмовий стіл стоїть у спальні, тому що вранці я працюю вдома.",
+          "note": "присвійне mi escritorio вимагає <code>está</code> (не hay!)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¿Y la cocina? ¿Es grande?",
+          "translation": "А кухня? Вона велика?",
+          "note": "питання про постійну якість → ser (es)"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "No, la cocina es pequeña, pero tiene una ventana grande y una nevera nueva. ¡Ah! Y mis padres están aquí, en Valencia, porque quieren ver el piso.",
+          "translation": "Ні, кухня маленька, але має велике вікно й новий холодильник. О! І мої батьки тут, у Валенсії, тому що вони хочуть подивитися квартиру.",
+          "note": "tiene для кухні-підмета; mis padres <code>están</code> (локація); quieren ver (L15)"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Контраст la televisión está проти no hay televisión",
+        "body": "Коли Пабло каже про конкретний телевізор у квартирі (<code>La televisión está aquí</code>), він бере артикль la і дієслово <code>está</code>. А коли каже про відсутність будь-якого телевізора у спальнях (<code>En los dormitorios no hay televisión</code>), артикль зникає після no hay!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el piso / la casa / el apartamento",
+      "la habitación (las habitaciones)",
+      "el dormitorio",
+      "el salón (los salones)",
+      "la cocina / la nevera",
+      "el baño / el pasillo",
+      "la terraza / el balcón",
+      "el garaje / el ascensor",
+      "el sofá / la cama / el armario",
+      "el escritorio / la estantería",
+      "hay / no hay",
+      "¿Cuántos/as ... hay?"
+    ],
+    "gaps": [
+      {
+        "prompt": "En nuestro piso ___ tres habitaciones y un baño.",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "Після місця <code>En nuestro piso</code> йде число <code>tres</code> і неозначений артикль <code>un</code> — яке дієслово передає наявність?",
+        "explanation": "Наявність і кількість із числами та неозначеними артиклями завжди передає незмінне <code>hay</code>."
+      },
+      {
+        "prompt": "El baño ___ en el pasillo.",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Ідеться про розташування конкретної ванної кімнати (<code>El baño</code>, однина). Не забудьте тильду!",
+        "explanation": "Розташування конкретного предмета в однині (<code>El baño</code>) вимагає <code>estar</code> → <code>está</code>."
+      },
+      {
+        "prompt": "Los dormitorios ___ grandes y tranquilos.",
+        "solution": "son",
+        "accepted": [
+          "son"
+        ],
+        "hint": "Опис постійних якостей кімнат у множині (<code>grandes y tranquilos</code>).",
+        "explanation": "Постійна характеристика в множині (<code>los dormitorios</code>) потребує дієслова <code>ser</code> → <code>son</code>."
+      },
+      {
+        "prompt": "¿Dónde ___ tus sillas? — En la terraza.",
+        "solution": "están",
+        "accepted": [
+          "están"
+        ],
+        "hint": "Присвійне <code>tus</code> + множина <code>sillas</code> + запитання <code>¿Dónde...?</code> (розташування).",
+        "explanation": "Розташування конкретних стільців у множині вимагає <code>están</code> (обов’язково з тильдою!)."
+      },
+      {
+        "prompt": "En mi edificio no hay ascensor, pero el edificio ___ muy bonito.",
+        "solution": "es",
+        "accepted": [
+          "es"
+        ],
+        "hint": "У другій частині речення описується постійна якість будинку (<code>muy bonito</code>).",
+        "explanation": "Для характеристики будинку (<code>muy bonito</code>) в однині вживається <code>ser</code> → <code>es</code>."
+      },
+      {
+        "prompt": "¿___ una lámpara en tu escritorio? — Sí, mi lámpara está aquí.",
+        "solution": "Hay",
+        "accepted": [
+          "Hay",
+          "hay"
+        ],
+        "hint": "Запитання про наявність із неозначеним артиклем <code>una lámpara</code>.",
+        "explanation": "Запитання про наявність із <code>una</code> вимагає безособового <code>Hay</code> (<code>¿Hay una lámpara...?</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У нашій квартирі є велика вітальня й маленький балкон.",
+        "solution": "En nuestro piso hay un salón grande y un balcón pequeño.",
+        "accepted": [
+          "En nuestro piso hay un salón grande y un balcón pequeño.",
+          "Nuestro piso tiene un salón grande y un balcón pequeño."
+        ],
+        "hint": "<code>piso</code> — чоловічого роду (<code>nuestro piso</code>); для наявності вжийте <code>hay</code> + неозначені артиклі <code>un ... y un ...</code>, прикметники ставте після іменників.",
+        "explanation": "<code>En nuestro piso hay un salón grande y un balcón pequeño.</code> (Також природно без <code>en</code>: <code>Nuestro piso tiene...</code>)"
+      },
+      {
+        "prompt": "Де стоїть холодильник? — Холодильник на кухні.",
+        "solution": "¿Dónde está la nevera? — La nevera está en la cocina.",
+        "accepted": [
+          "¿Dónde está la nevera? — La nevera está en la cocina.",
+          "¿Dónde está la nevera? La nevera está en la cocina."
+        ],
+        "hint": "Конкретний холодильник (<code>la nevera</code> в Іспанії) + розташування → дієслово <code>estar</code> із тильдами в <code>¿Dónde?</code> та <code>está</code>.",
+        "explanation": "Для конкретного об’єкта з означеним артиклем <code>la nevera</code> завжди вживається <code>está</code>, ніколи не <code>hay</code>."
+      },
+      {
+        "prompt": "У будинку немає гаража, але є ліфт.",
+        "solution": "En el edificio no hay garaje, pero hay ascensor.",
+        "accepted": [
+          "En el edificio no hay garaje, pero hay ascensor.",
+          "En el edificio no hay garaje, pero hay un ascensor."
+        ],
+        "hint": "Після <code>no hay</code> артикль опускається (<code>no hay garaje</code>); зручність будівлі <code>hay ascensor</code> теж природно звучить без артикля.",
+        "explanation": "<code>En el edificio no hay garaje, pero hay ascensor.</code> — типова іспанська модель із нульовим артиклем у запереченні й переліку зручностей."
+      },
+      {
+        "prompt": "Скільки стільців у вітальні? — Є шість стільців.",
+        "solution": "¿Cuántas sillas hay en el salón? — Hay seis sillas.",
+        "accepted": [
+          "¿Cuántas sillas hay en el salón? — Hay seis sillas.",
+          "¿Cuántas sillas hay en el salón? Hay seis sillas."
+        ],
+        "hint": "<code>la silla</code> — жіночого роду (<code>¿Cuántas sillas...?</code>); у відповіді незмінне <code>Hay</code> + число <code>seis</code>.",
+        "explanation": "<code>¿Cuántas</code> узгоджується з жіночим родом множини <code>sillas</code>, а <code>hay</code> не змінюється перед числом <code>seis</code>."
+      },
+      {
+        "prompt": "Моя книжкова полиця — у спальні, і на полиці є багато книжок.",
+        "solution": "Mi estantería está en el dormitorio, y en la estantería hay muchos libros.",
+        "accepted": [
+          "Mi estantería está en el dormitorio, y en la estantería hay muchos libros.",
+          "Mi estantería está en el dormitorio y en la estantería hay muchos libros."
+        ],
+        "hint": "<code>Mi estantería</code> (присвійне → <code>está</code>); «багато книжок» (<code>muchos libros</code> → <code>hay</code>).",
+        "explanation": "Присвійне <code>mi</code> вимагає <code>está</code> для розташування, а квантифікатор <code>muchos</code> поєднується з <code>hay</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули HAY, ESTAR, SER і TENER",
+      "items": [
+        {
+          "term": "hay + un/una/unos/unas · числа · mucho/poco",
+          "meaning": "наявність і кількість (завжди одна незмінна форма для однини й множини)"
+        },
+        {
+          "term": "no hay + іменник (без артикля)",
+          "meaning": "загальна відсутність (No hay ascensor. No hay garaje.)"
+        },
+        {
+          "term": "¿Hay...? / ¿Cuántos/as ... hay?",
+          "meaning": "Чи є...? / Скільки ... є?"
+        },
+        {
+          "term": "el/la/los/las або mi/tu/su + está / están",
+          "meaning": "розташування конкретного предмета або людини (НІКОЛИ з hay!)"
+        },
+        {
+          "term": "¿Dónde está el baño?",
+          "meaning": "Де розташована ванна кімната? (конкретна → estar)"
+        },
+        {
+          "term": "es / son + прикметник",
+          "meaning": "постійний опис житла й меблів (El piso es grande. Las lámparas son bonitas.)"
+        },
+        {
+          "term": "En mi piso hay... = Mi piso tiene...",
+          "meaning": "із прийменником місця «en» — hay; із квартирою як підметом без «en» — tiene"
+        },
+        {
+          "term": "el sofá · las habitaciones · los salones · los balcones",
+          "meaning": "ключовий рід (sofá — чол.) і зникнення тильди в множині на -es"
+        }
+      ]
+    },
+    {
+      "title": "Типи житла, кімнати та меблі (Іспанія)",
+      "items": [
+        {
+          "term": "el piso · la casa · el apartamento",
+          "meaning": "квартира (Іспанія) · будинок / дім · невелика квартира"
+        },
+        {
+          "term": "la habitación · el dormitorio",
+          "meaning": "кімната · спальня"
+        },
+        {
+          "term": "el salón · la cocina · el baño",
+          "meaning": "вітальня · кухня · ванна кімната / туалет"
+        },
+        {
+          "term": "la terraza · el balcón · el pasillo",
+          "meaning": "тераса · балкон · коридор"
+        },
+        {
+          "term": "el garaje · el ascensor",
+          "meaning": "гараж · ліфт"
+        },
+        {
+          "term": "la cama · el armario",
+          "meaning": "ліжко · шафа"
+        },
+        {
+          "term": "la mesa · la silla · el sofá",
+          "meaning": "стіл · стілець · диван"
+        },
+        {
+          "term": "la estantería · el escritorio",
+          "meaning": "книжкова полиця / стелаж · письмовий стіл"
+        },
+        {
+          "term": "la lámpara · la ventana · la puerta",
+          "meaning": "лампа · вікно · двері"
+        },
+        {
+          "term": "la nevera · la televisión",
+          "meaning": "холодильник (Іспанія) · телевізор"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть єдиний граматично правильний варіант: En mi salón hay ___.",
+      "options": [
+        "el sofá grande",
+        "un sofá grande",
+        "mi sofá grande",
+        "tu sofá grande"
+      ],
+      "answer": 1,
+      "why": "Після «hay» можна ставити лише неозначений артикль («un sofá grande»), число або квантифікатор; означений артикль («el») і присвійні («mi, tu») із «hay» заборонені."
+    },
+    {
+      "prompt": "Оберіть правильний варіант для заперечення: En la cocina no hay ___.",
+      "options": [
+        "televisión",
+        "la televisión",
+        "mi televisión",
+        "su televisión"
+      ],
+      "answer": 0,
+      "why": "У загальному запереченні після «no hay» артикль опускається («no hay televisión»). Означений артикль «la» і присвійні «mi/su» несумісні з «hay»."
+    },
+    {
+      "prompt": "Оберіть правильне питальне слово: ¿___ dormitorios hay en vuestra casa?",
+      "options": [
+        "Cuánto",
+        "Cuántas",
+        "Cuántos",
+        "Cuánta"
+      ],
+      "answer": 2,
+      "why": "«el dormitorio» — іменник чоловічого роду, тому в множині «dormitorios» потрібна форма «¿Cuántos dormitorios...?»."
+    },
+    {
+      "prompt": "Оберіть правильне дієслово: ¿Dónde ___ la nevera?",
+      "options": [
+        "hay",
+        "está",
+        "es",
+        "están"
+      ],
+      "answer": 1,
+      "why": "Йдеться про розташування конкретного холодильника в однині («la nevera»), тому потрібна форма «está» (від «estar»)."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення про квартиру:",
+      "options": [
+        "Mi casa hay dos baños y una terraza.",
+        "En mi casa hay los dos baños.",
+        "En mi casa hay dos baños y una terraza.",
+        "En mi casa están dos baños y una terraza."
+      ],
+      "answer": 2,
+      "why": "«hay» — безособове дієслово, тому перед місцем обов’язковий прийменник «en» («En mi casa hay...»), а після «hay» стоять число «dos» і неозначений артикль «una»."
+    },
+    {
+      "prompt": "Оберіть правильну пару дієслів для множини: En mi piso ___ tres dormitorios, y los dormitorios ___ tranquilos.",
+      "options": [
+        "están / son",
+        "hay / están",
+        "son / son",
+        "hay / son"
+      ],
+      "answer": 3,
+      "why": "Для наявності з числом «tres» беремо незмінне «hay», а для постійної характеристики в множині («tranquilos») — «son» (від «ser»)."
+    },
+    {
+      "prompt": "Оберіть рядок із правильним родом слова «sofá» та правильною множиною слова «habitación»:",
+      "options": [
+        "la sofá / las habitaciónes",
+        "el sofá / las habitaciones",
+        "el sofá / las habitaciónes",
+        "la sofá / las habitaciones"
+      ],
+      "answer": 1,
+      "why": "«el sofá» — іменник чоловічого роду, а у множині слова «la habitación» тильда зникає: «las habitaciones»."
+    }
+  ],
+  "mission": {
+    "title": "Екскурсія твоєю квартирою для друга з Валенсії",
+    "prompt": "Ваш іспанський друг із Валенсії просить розповісти про ваше житло (реальне або вигадане) у короткому повідомленні на 6–8 речень і прочитати його вголос. Поєднайте всі чотири дієслова уроку (<code>estar</code>, <code>ser</code>, <code>hay</code>, <code>tener</code>) і лексику кімнат та меблів, не використовуючи ще невивчених вказівних слів (este/ese/aquel) або просторових прийменників, окрім en.",
+    "criteria": [
+      "Указано, де розташоване житло (estar) і яке воно за характером/розміром (ser), а також скільки в ньому кімнат (En mi piso hay... або Mi piso tiene...).",
+      "Описано меблі у вітальні та спальні через незмінне hay (лише з un/una/unos/unas, числами чи mucho/poco — жодного el/la чи mi/tu після hay!).",
+      "Додано щонайменше 1 заперечення no hay без артикля (наприклад, no hay garaje або no hay televisión).",
+      "Указано розташування 2 конкретних предметів через estar (наприклад, Mi escritorio está en el dormitorio; la nevera está en la cocina) із правильними родами й тильдами."
+    ]
+  }
+}

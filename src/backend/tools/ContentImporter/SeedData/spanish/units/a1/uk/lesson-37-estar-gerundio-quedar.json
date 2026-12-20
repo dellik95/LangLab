@@ -1,0 +1,828 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Утворювати й уживати <code>estar + gerundio в усіх 6 особах </code>(включно з vosotros <code>estáis</code>) для опису дій у момент мовлення (ahora, ahora mismo, en este momento).",
+    "Безпомилково формувати правильні герундії (<code>-ar</code> → <code>-ando</code>, <code>-er/-ir</code> → <code>-iendo</code>) та 6 базових неправильних герундіїв A1 (leyendo, oyendo, yendo, durmiendo, pidiendo, vistiendo).",
+    "Ставити зворотний займенник в обох правильних позиціях (me estoy duchando / estoy <code>duchándome</code>) та застосовувати правило обов’язкової тильди при приєднанні займенника.",
+    "Чітко розрізняти <code>estar + gerundio </code>(прямо зараз), Presente (регулярна звичка) та <code>ir a + infinitivo </code>(майбутній план), і вільно користуватися телефонними та чат-формулами Іспанії для зустрічей (<code>¿Dígame?</code>, Soy…, <code>¿Quedamos a las…?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Тривала дія прямо зараз: ESTAR + gerundio (правильні, 6 неправильних і зворотні)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Координація зустрічі в Барселоні: описуємо дії прямо зараз із конструкцією estar + gerundio.",
+        "altText": "Друзі в Іспанії спілкуються перед зустріччю в центрі міста"
+      },
+      "notes": [
+        "Перифраза <code>estar + gerundio</code> описує дію, яка триває прямо в цю секунду, у момент мовлення (часто з маркерами <code>ahora</code>, <code>ahora mismo</code>, <code>en este momento</code>): <code>Ahora mismo estoy esperando el autobús</code>. Вона складається з відміняного дієслова <code>estar</code> (з обов’язковими тильдами в <code>estás</code>, <code>está</code>, <code>estáis</code>, <code>están</code>!) і незмінного герундія, який ніколи не змінюється за родом чи числом (завжди <code>esperando</code>, ніколи *esperandos!). Для правильних дієслів відкидаємо закінчення інфінітива й додаємо <code>-ando</code> (для <code>-ar</code>: hablar → hablando) або <code>-iendo</code> (для <code>-er/-ir</code>: comer → comiendo, escribir → escribiendo). Дієслова на <code>-ar</code> і <code>-er</code> зі зміною кореня в герундії цілком правильні: pensando, volviendo, jugando.",
+        "<p>Запам’ятайте 6 базових неправильних герундіїв рівня A1, поділених на дві прозорі групи:</p><ol><li>група <code>-yendo</code> (коли основа закінчується на голосний або дієслово ir, щоб уникнути трьох голосних поспіль, i переходить у y): leer → <code>leyendo</code>, <code>oír</code> → <code>oyendo</code>, ir → <code>yendo</code></li><li>група дієслів на <code>-ir</code> зі зміною кореня (o → u, e → i): dormir → <code>durmiendo</code>, pedir → <code>pidiendo</code>, vestir(se) → <code>vistiendo</code>.</li></ol>",
+        "<p>Зі зворотними дієсловами займенник (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>, <code>os</code>, <code>se</code>) має два однаково правильні місця:</p><ol><li>перед <code>estar</code> без тильди на герундії (<code>Ahora me estoy duchando</code>, <code>Lucía se está vistiendo</code>)</li><li>приєднаним у кінці герундія — І ТОДІ ТИЛЬДА ОБОВ’ЯЗКОВА (<code>Ahora estoy duchándome</code>, <code>Lucía está vistiéndose</code>)!</li></ol><p>Чому? У слові du-CHAN-do наголос падає на передостанній склад (llana на голосний → без тильди). Приєднання <code>-me</code> додає склад: du-CHÁN-do-me — наголос стає третім складом із кінця (<code>esdrújula</code> з Уроку 02), а всі <code>esdrújulas</code> завжди пишуться з тильдою (-ándo- / -iéndo-)!</p>",
+        "Критичне правило контрасту: в іспанській <code>estar + gerundio</code> <mark>НІКОЛИ</mark> не вживається для майбутніх планів (на відміну від англійської!) і зазвичай не вживається з дієсловами стану (<code>ser, estar, tener, querer, saber, gustar, poder</code>). Тримайте три часові інструменти чітко окремо: 1) звичка (Presente): <code>Todos los días desayuno a las ocho</code>; 2) прямо зараз (<code>estar + gerundio</code>): <code>Ahora mismo estoy desayunando</code>; 3) майбутній план (<code>ir a + infinitivo</code>): <code>Mañana voy a desayunar con Ana</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "estar (тильди!)",
+            "Регулярний герундій",
+            "Зворотний (Позиція 1 / Позиція 2 з тильдою)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "estoy",
+              "hablando / comiendo / saliendo",
+              "me estoy duchando / estoy duchándome"
+            ],
+            [
+              "tú",
+              "estás",
+              "hablando / comiendo / saliendo",
+              "te estás duchando / estás duchándote"
+            ],
+            [
+              "él / ella / usted",
+              "está",
+              "hablando / comiendo / saliendo",
+              "se está vistiendo / está vistiéndose"
+            ],
+            [
+              "nosotros / nosotras",
+              "estamos",
+              "hablando / comiendo / saliendo",
+              "nos estamos preparando / estamos preparándonos"
+            ],
+            [
+              "vosotros / vosotras (Іспанія)",
+              "estáis",
+              "hablando / comiendo / saliendo",
+              "os estáis preparando / estáis preparándoos"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "están",
+              "hablando / comiendo / saliendo",
+              "se están vistiendo / están vistiéndose"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Інфінітив",
+            "Неправильний герундій",
+            "Тип зміни",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "leer (читати)",
+              "leyendo",
+              "i → y",
+              "Estoy leyendo tu mensaje."
+            ],
+            [
+              "oír (чути)",
+              "oyendo",
+              "i → y",
+              "¿Estás oyendo ese ruido?"
+            ],
+            [
+              "ir (іти, їхати)",
+              "yendo",
+              "i → y",
+              "Ahora mismo estoy yendo al metro."
+            ],
+            [
+              "dormir (спати)",
+              "durmiendo",
+              "o → u",
+              "Shh, el niño está durmiendo."
+            ],
+            [
+              "pedir (замовляти, просити)",
+              "pidiendo",
+              "e → i",
+              "Estamos pidiendo dos cafés."
+            ],
+            [
+              "vestir(se) (одягатися)",
+              "vistiendo",
+              "e → i",
+              "Me estoy vistiendo ahora mismo."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ahora mismo estoy saliendo de casa y voy hacia el metro.",
+          "Прямо зараз я виходжу з дому і йду до метро.",
+          "",
+          "/aˈoɾa ˈmizmo esˈtoj saˈljendo ðe ˈkasa i ˈβoj ˈaθja el ˈmetɾo/"
+        ],
+        [
+          "¿Qué estáis haciendo vosotros en este momento?",
+          "Що ви (друзі) робите в цей момент?",
+          "",
+          "/ke esˈtajs aˈθjendo βoˈsotɾos en ˈeste moˈmento/"
+        ],
+        [
+          "Un momento, por favor: Sofía está duchándose y ahora sale.",
+          "Хвилинку, будь ласка: Софія приймає душ і зараз вийде.",
+          "",
+          "/um moˈmento poɾ faˈβoɾ soˈfia esˈta ðuˈtʃandose i aˈoɾa ˈsale/"
+        ],
+        [
+          "Mis padres están leyendo el periódico y tomando café en la terraza.",
+          "Мої батьки читають газету й п’ють каву на терасі.",
+          "",
+          "/mis ˈpaðɾes esˈtan leˈʝendo el peˈɾjoðiko i toˈmando kaˈfe en la teˈraθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "ТОП-4 помилки з estar + gerundio",
+        "body": "1) Не вживайте герундій для майбутніх планів (<em>*Mañana estoy viajando → <code>Mañana voy a viajar</code></em>); 2) пам’ятайте 6 неправильних форм (<code>leyendo, durmiendo, pidiendo</code>, ніколи *leiendo / *dormiendo); 3) не забувайте тильду при приєднанні займенника (<code>estoy duchándome</code>, <code>está vistiéndose</code>); 4) не вживайте <code>estar + gerundio</code> зі станами на кшталт <code>tener hambre</code> (<code>Ahora tenemos hambre</code>, а не *estamos teniendo hambre)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Телефонні розмови, WhatsApp-чат і домовленість про зустріч (quedar)",
+      "notes": [
+        "В Іспанії існують чіткі й одразу впізнавані формули для телефонних дзвінків і швидкої координації зустрічей (<code>quedar</code>) голосом або в WhatsApp. Знімаючи слухавку, в Іспанії стандартно кажуть <code>¿Dígame?</code> (нейтрально й ввічливо), коротше <code>¿Diga?</code> або серед знайомих <code>¿Sí?</code> (на відміну від латиноамериканських <code>¿Aló?</code> чи <code>¿Bueno?</code>).",
+        "Представляючись по телефону, в іспанській <mark>ЗАВЖДИ</mark> називають себе в 1-й особі через <code>ser</code>: <code>Hola, soy Marta</code> («Привіт, це Марта») — ніколи не кажіть *Hola, es Marta чи *Hola, estoy Marta! Натомість щоб запитати, чи людина біля телефону, або повідомити, що ви вже на місці, завжди вживайте <code>estar</code>: <code>¿Está Clara?</code> («Клара є?»), <code>Ya estoy aquí</code> («Я вже тут»).",
+        "Коли зв’язок поганий або на вулиці шумно, корисно знати 1-шу особу дієслова <code>oír</code> (чути): <code>Perdona, no te oigo bien</code> («Вибач, я тебе погано чую» — форми Presente: oigo, oyes, oye, <code>oímos</code>, <code>oís</code>, oyen). А щоб попросити зачекати, вживайте <code>Un momento, por favor</code>. Хоча <code>estoy yendo</code> граматично правильне, у розмові іспанці ще частіше кажуть <code>¡Ya voy!</code> («Уже йду!») або <code>Voy de camino</code> («Я вже в дорозі!»).",
+        "Для точної домовленості про зустріч використовуйте формулу <code>¿Quedamos a las [година] en [місце]?</code> — пам’ятайте про прийменники: точний час завжди вимагає <code>a</code> (<code>a las siete y cuarto</code>), а місце зустрічі — <code>en</code> (<code>en la salida del metro</code>, <code>en la puerta de la librería</code>). Підтверджуйте зустріч живими фразами <code>¡Por supuesto!</code> («Звісно!»), <code>¡Perfecto!</code> («Ідеально!») і <code>¡Ahora nos vemos!</code> («Скоро побачимося!»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Іспанською (ES)",
+            "Українською (UK)"
+          ],
+          "rows": [
+            [
+              "Зняти слухавку (Іспанія)",
+              "¿Dígame? / ¿Sí?",
+              "Алло? / Слухаю?"
+            ],
+            [
+              "Представитися",
+              "Hola, soy Marta.",
+              "Привіт, це Марта."
+            ],
+            [
+              "Попросити зачекати",
+              "Un momento, por favor.",
+              "Хвилинку, будь ласка."
+            ],
+            [
+              "Поганий зв’язок",
+              "No te oigo bien.",
+              "Я тебе погано чую."
+            ],
+            [
+              "Сказати «прямо зараз»",
+              "Ahora mismo / En este momento",
+              "Прямо зараз / У цей момент"
+            ],
+            [
+              "Запропонувати зустріч",
+              "¿Quedamos a las siete?",
+              "Зустрінемося о сьомій?"
+            ],
+            [
+              "Назвати точку зустрічі",
+              "En la salida del metro / En la puerta de…",
+              "Біля виходу з метро / Біля входу…"
+            ],
+            [
+              "Підтвердити",
+              "¡Por supuesto! / ¡Perfecto!",
+              "Звісно! / Ідеально!"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dígame? — Hola, soy David. ¿Está Clara? — Sí, un momento, ahora mismo se está vistiendo.",
+          "Слухаю? — Привіт, це Давід. Клара вдома (біля телефону)? — Так, хвилинку, вона прямо зараз одягається.",
+          "",
+          "/ˈdiɣame ˈola soj daˈβið esˈta ˈklaɾa si um moˈmento aˈoɾa ˈmizmo se esˈta βisˈtjendo/"
+        ],
+        [
+          "¿Quedamos a las seis y cuarto en la salida del metro de Catalunya? — ¡Por supuesto, perfecto!",
+          "Зустрінемося о шостій п’ятнадцять біля виходу з метро Каталунья? — Звісно, ідеально!",
+          "",
+          "/keˈðamos a las ˈsejs i ˈkwaɾto en la saˈliða ðel ˈmetɾo ðe kataˈluɲa poɾ suˈpwesto peɾˈfekto/"
+        ],
+        [
+          "Hoy estoy trabajando en casa, pero mañana voy a ir a la oficina.",
+          "Сьогодні я працюю вдома, але завтра збираюся поїхати в офіс.",
+          "",
+          "/oj esˈtoj tɾaβaˈxando eŋ ˈkasa ˈpeɾo maˈɲana ˈβoj a ˈiɾ a la ofiˈθina/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золота пара на телефоні: Soy vs Estoy і a las vs en",
+        "body": "На телефоні ваша ідентичність — завжди <code>Soy Olena</code>, а місцезнаходження — завжди <code>Ya estoy aquí</code>. У домовленостях час бере <code>a</code> (<code>a las ocho</code>), а місце — <code>en</code> (<code>en la salida del metro</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: момент мовлення, телефон і зустрічі",
+      "notes": [
+        "Вивчіть 18 ключових слів і виразів для телефонних розмов, WhatsApp-чатів і координації зустрічей із вимовою Іспанії (es-ES). Зверніть увагу на звук <code>/θ/</code> у <code>cruzar</code>, тильду в <code>¿Dígame?</code> та <code>oír</code> (ger. oyendo).",
+        "Дієслова <code>mandar un mensaje</code> і <code>enviar un mensaje</code> є синонімами («надіслати повідомлення»), але в живій розмовній мові Іспанії <code>mandar un mensaje / un WhatsApp</code> звучить максимально природно."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "ahora",
+              "зараз",
+              "прислівник",
+              "/aˈoɾa/",
+              "Ahora estoy estudiando español."
+            ],
+            [
+              "ahora mismo",
+              "прямо зараз, саме в цю мить",
+              "вираз",
+              "/aˈoɾa ˈmizmo/",
+              "Ahora mismo estoy saliendo de casa."
+            ],
+            [
+              "en este momento",
+              "у цей момент",
+              "вираз",
+              "/en ˈeste moˈmento/",
+              "En este momento no puedo hablar."
+            ],
+            [
+              "¿Dígame?",
+              "Алло? / Слухаю? (Іспанія)",
+              "вираз",
+              "/ˈdiɣame/",
+              "— ¿Dígame? — Hola, soy Carlos."
+            ],
+            [
+              "Un momento",
+              "Хвилинку / Один момент",
+              "вираз",
+              "/um moˈmento/",
+              "Un momento, por favor, ahora vengo."
+            ],
+            [
+              "Por supuesto",
+              "Звісно / Безперечно",
+              "вираз",
+              "/por suˈpwesto/",
+              "— ¿Nos vemos luego? — ¡Por supuesto!"
+            ],
+            [
+              "¡Perfecto!",
+              "Ідеально! / Чудово!",
+              "вигук",
+              "/perˈfekto/",
+              "— Quedamos a las siete. — ¡Perfecto!"
+            ],
+            [
+              "llamar por teléfono",
+              "телефонувати",
+              "вираз",
+              "/ʎaˈmar por teˈlefono/",
+              "Estoy llamando por teléfono a Marta."
+            ],
+            [
+              "mandar un mensaje",
+              "надсилати повідомлення",
+              "вираз",
+              "/manˈdar um menˈsaxe/",
+              "Te estoy mandando un mensaje ahora."
+            ],
+            [
+              "esperar",
+              "чекати",
+              "дієслово (-ar)",
+              "/espeˈrar/",
+              "Estoy esperando en la plaza."
+            ],
+            [
+              "llegar",
+              "прибувати, приходити",
+              "дієслово (-ar)",
+              "/ʎeˈɣar/",
+              "Ya estoy llegando al centro."
+            ],
+            [
+              "oír (ger. oyendo)",
+              "чути",
+              "дієслово (-ir)",
+              "/oˈir/",
+              "Perdona, no te oigo bien en el metro."
+            ],
+            [
+              "prepararse",
+              "збиратися, готуватися",
+              "зворотне",
+              "/prepaˈrarse/",
+              "Nos estamos preparando para salir."
+            ],
+            [
+              "cruzar",
+              "переходити (вулицю / площу)",
+              "дієслово (-ar)",
+              "/kruˈθar/",
+              "Estoy cruzando la calle ahora mismo."
+            ],
+            [
+              "la salida del metro",
+              "вихід із метро",
+              "іменник (f)",
+              "/la saˈliða ðel ˈmetro/",
+              "Quedamos en la salida del metro."
+            ],
+            [
+              "la puerta",
+              "двері, вхід",
+              "іменник (f)",
+              "/la ˈpwerta/",
+              "Estoy en la puerta de la cafetería."
+            ],
+            [
+              "el ruido",
+              "шум",
+              "іменник (m)",
+              "/el ˈrwiðo/",
+              "Hay mucho ruido en la calle."
+            ],
+            [
+              "el retraso",
+              "затримка, запізнення",
+              "іменник (m)",
+              "/el reˈtraso/",
+              "El metro tiene un poco de retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Живий розмовний штрих: «¡Ya voy!»",
+        "body": "Хоча форма <code>estoy yendo</code> цілком правильна, коли вас гукають або питають, чи ви вже вирушили, іспанці зазвичай відповідають коротко й жваво: <code>¡Ya voy!</code> («Уже йду!») або <code>Voy de camino</code> («Я вже в дорозі!»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Телефонний дзвінок перед зустріччю в Барселоні",
+      "notes": [
+        "Нурія телефонує Адріану, щоб скоординувати зустріч біля площі Каталунья в Барселоні. У цьому дзвінку одразу 4 із 6 неправильних герундіїв звучать максимально природно: <code>me estoy vistiendo</code>, <code>estoy yendo</code>, <code>está pidiendo</code> та <code>está leyendo</code>.",
+        "Зверніть увагу також на обидві позиції зворотного займенника в репліках Адріана: спершу без тильди (<code>me estoy vistiendo</code>), а в кінці — приєднано з обов’язковою тильдою (<code>estoy preparándome</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Adrián",
+          "target": "¿Dígame?",
+          "translation": "Слухаю?",
+          "note": "Стандартна відповідь на телефонний дзвінок в Іспанії."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Hola, Adrián! Soy Nuria. ¿Dónde estás? ¿Qué estás haciendo?",
+          "translation": "Привіт, Адріане! Це Нурія. Де ти? Що ти зараз робиш?",
+          "note": "Представлення через <code>Soy Nuria</code> + <code>¿Qué estás haciendo?</code>."
+        },
+        {
+          "speaker": "Adrián",
+          "target": "¡Hola, Nuria! Perdona, ahora mismo me estoy vistiendo. Es que hoy tengo un poco de retraso.",
+          "translation": "Привіт, Нуріє! Вибач, прямо зараз я одягаюся. Справа в тому, що я сьогодні трохи запізнююся.",
+          "note": "Неправильний герундій <code>vistiendo</code> (e → i) + позиція 1 зворотного займенника."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡No pasa nada! Yo ya estoy saliendo de mi piso y estoy yendo hacia la estación de metro.",
+          "translation": "Нічого страшного! Я вже виходжу зі своєї квартири і йду до станції метро.",
+          "note": "Регулярний <code>saliendo</code> + неправильний <code>yendo</code> (ir → yendo)."
+        },
+        {
+          "speaker": "Adrián",
+          "target": "¡Genial! ¿Estás cogiendo la línea verde?",
+          "translation": "Чудово! Ти сідаєш на зелену лінію?",
+          "note": "Іспанське <code>coger</code> для транспорту: <code>cogiendo la línea verde</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Sí, y además estoy mandando un mensaje a Marc para saber dónde está. Un momento… ¡Ah! Dice que está pidiendo un café en la terraza cerca de Plaça de Catalunya y está leyendo un libro mientras espera.",
+          "translation": "Так, і ще я надсилаю повідомлення Марку, щоб дізнатися, де він. Хвилинку… А! Він каже, що замовляє каву на терасі біля Plaça de Catalunya і читає книжку, поки чекає.",
+          "note": "Два неправильні герундії в одній репліці: <code>pidiendo</code> (e → i) і <code>leyendo</code> (i → y)."
+        },
+        {
+          "speaker": "Adrián",
+          "target": "¡Qué bien! Oye, no oigo muy bien, ¿hay mucho ruido ahí?",
+          "translation": "Як добре! Слухай, я не дуже добре чую, там дуже шумно?",
+          "note": "1-ша особа Presente від <code>oír</code>: <code>no oigo muy bien</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Sí, es que estoy cruzando una avenida muy grande. Entonces, ¿quedamos a las siete y cuarto en la salida del metro de Plaça de Catalunya?",
+          "translation": "Так, справа в тому, що я переходжу дуже великий проспект. Тоді зустрінемося о сьомій п’ятнадцять біля виходу з метро Plaça de Catalunya?",
+          "note": "Формула зустрічі: <code>¿quedamos a las [час] en [місце]?</code>."
+        },
+        {
+          "speaker": "Adrián",
+          "target": "¡Por supuesto, perfecto! Ya estoy preparándome; en diez minutos salgo.",
+          "translation": "Звісно, ідеально! Я вже збираюся; за десять хвилин виходжу.",
+          "note": "Позиція 2 з обов’язковою тильдою: <code>preparándome</code> + Presente <code>salgo</code> для близького виходу."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Vale! Ahora nos vemos.",
+          "translation": "Гаразд! Скоро побачимося.",
+          "note": "Природне прощання перед зустріччю: <code>¡Ahora nos vemos!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "4 неправильні герундії в одній живій розмові",
+        "body": "Прочитайте діалог ще раз уголос, звертаючи особливу увагу на звучання <code>vistiendo</code>, <code>yendo</code>, <code>pidiendo</code>, <code>leyendo</code> та наголос на <code>á</code> у слові <code>preparándome</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Швидкий WhatsApp-чат перед зустріччю",
+      "notes": [
+        "За кілька хвилин друзі координуються в груповому чаті. Це ідеальна ілюстрація контрасту між діями прямо зараз (<code>estoy esperando</code>, <code>estoy llegando</code>, <code>estoy subiendo</code>) та планом на пізніший вечір (<code>¿qué vamos a cenar después?</code>, <code>vamos a cenar</code> — завжди через <code>ir a + infinitivo!</code>).",
+        "Зверніть увагу також на <code>llego en cinco minutos</code>: для дуже близького прибуття чи виходу в Іспанії часто використовують простий Presente (<code>salgo, llego</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marc (19:10)",
+          "target": "Chicos, ¿dónde estáis? Yo estoy esperando en la puerta de la librería, al lado de la salida del metro.",
+          "translation": "Друзі, де ви? Я чекаю біля входу в книгарню, поруч із виходом із метро.",
+          "note": "Форма vosotros <code>estáis</code> + дія зараз <code>estoy esperando</code>."
+        },
+        {
+          "speaker": "Nuria (19:11)",
+          "target": "¡Ya estoy llegando! Estoy subiendo las escaleras del metro ahora mismo.",
+          "translation": "Я вже підходжу! Піднімаюся сходами з метро прямо зараз.",
+          "note": "Дві дії в процесі з маркером <code>ahora mismo</code>."
+        },
+        {
+          "speaker": "Adrián (19:12)",
+          "target": "Yo estoy en el metro todavía, pero llego en cinco minutos. Por cierto, ¿qué vamos a cenar después? ¿Vamos a una pizzería?",
+          "translation": "Я ще в метро, але буду за п’ять хвилин. До речі, що ми будемо вечеряти потім? Підемо до піцерії?",
+          "note": "Контраст: для плану на вечір вживаємо <code>vamos a cenar</code> (<code>ir a + inf</code>), а НЕ герундій!"
+        },
+        {
+          "speaker": "Marc (19:13)",
+          "target": "¡Por supuesto! Primero tomamos algo aquí y luego vamos a cenar.",
+          "translation": "Звісно! Спочатку вип’ємо чогось тут, а потім підемо вечеряти.",
+          "note": "Підтвердження <code>¡Por supuesto!</code> + послідовність <code>Primero… y luego…</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "WhatsApp — головний канал координації в Іспанії",
+        "body": "В Іспанії друзі майже завжди координують зустрічі короткими повідомленнями або голосовими в WhatsApp: <code>¿Dónde estáis?</code>, <code>Ya estoy llegando</code>, <code>Llego en cinco minutos</code>, <code>¡Ahora nos vemos!</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "estar + gerundio",
+      "ahora mismo",
+      "en este momento",
+      "leyendo",
+      "oyendo",
+      "durmiendo",
+      "pidiendo",
+      "vistiendo",
+      "yendo",
+      "¿Dígame?",
+      "estoy duchándome",
+      "la salida del metro"
+    ],
+    "gaps": [
+      {
+        "prompt": "En este momento nosotros ___ unas tapas en el bar. (estar + pedir)",
+        "solution": "estamos pidiendo",
+        "accepted": [
+          "estamos pidiendo"
+        ],
+        "hint": "nosotros → estamos + неправильний герундій від pedir (e → i).",
+        "explanation": "Дієслово <code>pedir</code> має неправильний герундій <code>pidiendo</code> (e → i): <code>estamos pidiendo</code>."
+      },
+      {
+        "prompt": "¿Qué ___ tú ahora en el salón? (estar + leer)",
+        "solution": "estás leyendo",
+        "accepted": [
+          "estás leyendo"
+        ],
+        "hint": "<code>tú</code> → <code>estás</code> (з тильдою!) + неправильний герундій від leer (i → y).",
+        "explanation": "Для <code>leer</code> герундій — <code>leyendo</code> (i → y), а <code>estás</code> має тильду на <code>á</code>."
+      },
+      {
+        "prompt": "Un momento, yo ___ ahora mismo. (estar + ducharse)",
+        "solution": "me estoy duchando",
+        "accepted": [
+          "me estoy duchando",
+          "estoy duchándome"
+        ],
+        "hint": "Зворотне дієслово: me перед estoy АБО злито з тильдою (<code>duchándome</code>).",
+        "explanation": "Обидва варіанти правильні: <code>me estoy duchando</code> або <code>estoy duchándome</code> (з обов’язковою тильдою на <code>á</code>!)."
+      },
+      {
+        "prompt": "¿Vosotros ___ ese concierto desde el balcón? (estar + oír)",
+        "solution": "estáis oyendo",
+        "accepted": [
+          "estáis oyendo"
+        ],
+        "hint": "vosotros → <code>estáis</code> (з тильдою!) + неправильний герундій від <code>oír</code> (i → y).",
+        "explanation": "Дієслово <code>oír</code> утворює герундій <code>oyendo</code>, а форма vosotros від estar — <code>estáis</code>."
+      },
+      {
+        "prompt": "Marta y Pablo ___ un mensaje a sus padres. (estar + mandar)",
+        "solution": "están mandando",
+        "accepted": [
+          "están mandando"
+        ],
+        "hint": "Marta y Pablo (ellos) → <code>están</code> + регулярний герундій на <code>-ando</code>.",
+        "explanation": "<code>Mandar</code> — правильне дієслово на <code>-ar</code>, отже герундій — <code>mandando</code>: <code>están mandando</code>."
+      },
+      {
+        "prompt": "Los niños ___ para ir al colegio. (estar + vestirse)",
+        "solution": "se están vistiendo",
+        "accepted": [
+          "se están vistiendo",
+          "están vistiéndose"
+        ],
+        "hint": "vestirse має неправильний герундій vistiendo (e → i); при приєднанні тильда на <code>é</code>!",
+        "explanation": "Правильно: <code>se están vistiendo</code> або <code>están vistiéndose</code> (<code>esdrújula</code> з тильдою на <code>é</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Прямо зараз він одягається. (використайте vestirse)",
+        "solution": "Ahora mismo se está vistiendo.",
+        "accepted": [
+          "Ahora mismo se está vistiendo.",
+          "Ahora mismo está vistiéndose.",
+          "Él se está vistiendo ahora mismo.",
+          "Él está vistiéndose ahora mismo."
+        ],
+        "hint": "Прямо зараз = Ahora mismo; неправильний герундій від vestirse = vistiendo.",
+        "explanation": "Обидва варіанти правильні: <code>Ahora mismo se está vistiendo.</code> або <code>Ahora mismo está vistiéndose.</code> (з тильдою на <code>é</code>!)."
+      },
+      {
+        "prompt": "Завтра ввечері я зустрічаюся з Аною. (обережно з вибором конструкції!)",
+        "solution": "Mañana por la noche voy a quedar con Ana.",
+        "accepted": [
+          "Mañana por la noche voy a quedar con Ana.",
+          "Mañana por la noche quedo con Ana.",
+          "Mañana por la tarde voy a quedar con Ana.",
+          "Mañana por la tarde quedo con Ana."
+        ],
+        "hint": "Майбутній план — НІКОЛИ не <code>estar + gerundio! Використайте ir a + queda</code>r con.",
+        "explanation": "Для майбутніх планів іспанська вживає <code>ir a + infinitivo</code> (<code>voy a quedar con Ana</code>) або простий Presente, але ніколи герундій!"
+      },
+      {
+        "prompt": "— Слухаю? — Привіт, це Давід. (телефонна розмова в Іспанії)",
+        "solution": "¿Dígame? — Hola, soy David.",
+        "accepted": [
+          "¿Dígame? — Hola, soy David.",
+          "¿Dígame? Hola, soy David.",
+          "¿Dígame? — ¡Hola, soy David!"
+        ],
+        "hint": "В Іспанії знімають слухавку словом <code>¿Dígame?</code>, а представляються через soy.",
+        "explanation": "По телефону себе завжди називають у 1-й особі через <code>ser</code>: <code>¿Dígame? — Hola, soy David.</code>"
+      },
+      {
+        "prompt": "Зустрінемося о восьмій біля виходу з метро?",
+        "solution": "¿Quedamos a las ocho en la salida del metro?",
+        "accepted": [
+          "¿Quedamos a las ocho en la salida del metro?"
+        ],
+        "hint": "Прийменник часу = a (a las ocho), прийменник місця = en (en la salida del metro).",
+        "explanation": "Точна формула домовленості: <code>¿Quedamos a las ocho en la salida del metro?</code>."
+      },
+      {
+        "prompt": "Тсс, будь ласка, мій молодший брат спить.",
+        "solution": "Shh, por favor, mi hermano pequeño está durmiendo.",
+        "accepted": [
+          "Shh, por favor, mi hermano pequeño está durmiendo.",
+          "Por favor, mi hermano pequeño está durmiendo."
+        ],
+        "hint": "dormir має неправильний герундій durmiendo (o → u).",
+        "explanation": "Дія прямо зараз + неправильний герундій від <code>dormir</code>: <code>está durmiendo</code>."
+      },
+      {
+        "prompt": "Сьогодні я працюю вдома, але завтра збираюся поїхати в офіс.",
+        "solution": "Hoy estoy trabajando en casa, pero mañana voy a ir a la oficina.",
+        "accepted": [
+          "Hoy estoy trabajando en casa, pero mañana voy a ir a la oficina.",
+          "Hoy trabajo en casa, pero mañana voy a ir a la oficina."
+        ],
+        "hint": "Контраст: процес сьогодні (estoy trabajando) vs план на завтра (voy a ir).",
+        "explanation": "Чітке розмежування часів: <code>estoy trabajando</code> (зараз) і <code>voy a ir</code> (завтра)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "ESTAR + gerundio, 6 неправильних форм і зворотні",
+      "items": [
+        {
+          "term": "estoy / estás / está / estamos / estáis / están + gerundio",
+          "meaning": "дія, що триває прямо зараз (пам’ятайте тильди в estar!)"
+        },
+        {
+          "term": "-ar → -ando / -er, -ir → -iendo",
+          "meaning": "утворення регулярного герундія (hablando, comiendo, saliendo)"
+        },
+        {
+          "term": "leer → leyendo · oír → oyendo · ir → yendo",
+          "meaning": "3 неправильні герундії групи i → y"
+        },
+        {
+          "term": "dormir → durmiendo · pedir → pidiendo · vestir → vistiendo",
+          "meaning": "3 неправильні герундії на -ir (o → u, e → i)"
+        },
+        {
+          "term": "me estoy duchando = estoy duchándome",
+          "meaning": "зворотний герундій: при приєднанні тильда (-ándo- / -iéndo-) обов’язкова!"
+        },
+        {
+          "term": "Presente vs estar + gerundio vs ir a + inf",
+          "meaning": "звичайна рутина vs прямо зараз vs майбутній план (герундій НЕ для майбутнього!)"
+        },
+        {
+          "term": "ahora · ahora mismo · en este momento",
+          "meaning": "зараз · прямо зараз · у цей момент"
+        }
+      ]
+    },
+    {
+      "title": "Телефонні розмови й координація зустрічей в Іспанії",
+      "items": [
+        {
+          "term": "¿Dígame? / ¿Diga? / ¿Sí?",
+          "meaning": "Алло? / Слухаю? (стандарт в Іспанії)"
+        },
+        {
+          "term": "Hola, soy… / ¿Está…?",
+          "meaning": "Привіт, це… (завжди ser!) / … біля телефону? (завжди estar!)"
+        },
+        {
+          "term": "Un momento, por favor · No te oigo bien",
+          "meaning": "Хвилинку, будь ласка · Я тебе погано чую"
+        },
+        {
+          "term": "¿Quedamos a las… en…?",
+          "meaning": "Зустрінемося о… біля…? (a + час, en + місце)"
+        },
+        {
+          "term": "la salida del metro · la puerta",
+          "meaning": "вихід із метро · двері / вхід"
+        },
+        {
+          "term": "llamar por teléfono · mandar un mensaje",
+          "meaning": "телефонувати · надсилати повідомлення"
+        },
+        {
+          "term": "esperar · llegar · cruzar · prepararse",
+          "meaning": "чекати · прибувати · переходити вулицю · збиратися"
+        },
+        {
+          "term": "¡Por supuesto! · ¡Perfecto! · ¡Ya voy! · ¡Ahora nos vemos!",
+          "meaning": "Звісно! · Ідеально! · Уже йду! · Скоро побачимося!"
+        },
+        {
+          "term": "el ruido · el retraso",
+          "meaning": "шум · затримка / запізнення"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск: «Ahora mismo mis amigos ___ en la salida del metro.»",
+      "options": [
+        "son esperando",
+        "están esperando",
+        "están esperandos",
+        "estamos esperando"
+      ],
+      "answer": 1,
+      "why": "Тривала дія прямо зараз вимагає «estar» («están» для mis amigos) + незмінний герундій «esperando» (без -s!)."
+    },
+    {
+      "prompt": "Оберіть правильний варіант для плану на завтра: «Mañana por la mañana yo ___ a Madrid en tren.»",
+      "options": [
+        "estoy viajando",
+        "estoy viajar",
+        "voy a viajar",
+        "soy viajando"
+      ],
+      "answer": 2,
+      "why": "В іспанській «estar + gerundio» НІКОЛИ не вживається для майбутніх планів — для завтрашньої поїздки потрібна перифраза «voy a viajar»."
+    },
+    {
+      "prompt": "Оберіть правильну форму для щоденної звички: «Todos los días Lucía ___ café con leche a las ocho.»",
+      "options": [
+        "está tomando",
+        "toma",
+        "va a tomando",
+        "es tomando"
+      ],
+      "answer": 1,
+      "why": "Маркер «Todos los días» вказує на регулярну рутину, яка виражається простим Presente («toma»)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Shh, no hables alto: el bebé ___ en el dormitorio.»",
+      "options": [
+        "está durmiendo",
+        "está dormiendo",
+        "es durmiendo",
+        "está dormir"
+      ],
+      "answer": 0,
+      "why": "Дієслово «dormir» належить до 6 неправильних герундіїв A1 (o → u): «está durmiendo»."
+    },
+    {
+      "prompt": "Як правильно представитися по телефону в Іспанії: «— ¿Dígame? — Hola, ___ Javier. ¿Está Elena?»",
+      "options": [
+        "estoy",
+        "es",
+        "está",
+        "soy"
+      ],
+      "answer": 3,
+      "why": "По телефону в іспанській завжди представляються в 1-й особі через «ser»: «Hola, soy Javier»."
+    },
+    {
+      "prompt": "Оберіть речення зі зворотним герундієм БЕЗ орфографічної помилки:",
+      "options": [
+        "Ahora mismo estoy preparandome para la reunión.",
+        "Ahora mismo me estoy preparándome para la reunión.",
+        "Ahora mismo estoy preparándome para la reunión.",
+        "Ahora mismo estoy preparando me para la reunión."
+      ],
+      "answer": 2,
+      "why": "При приєднанні займенника «-me» слово «preparándome» стає esdrújula, тому тильда на «á» обов’язкова, а дублювання займенника є помилкою."
+    },
+    {
+      "prompt": "Який ряд містить ЛИШЕ правильні неправильні герундії від «leer, oír, pedir»?",
+      "options": [
+        "leyendo, oyendo, pidiendo",
+        "leiendo, oiendo, pediendo",
+        "leyendo, oiendo, pidiendo",
+        "leyendo, oyendo, pediendo"
+      ],
+      "answer": 0,
+      "why": "«leer → leyendo» (i → y), «oír → oyendo» (i → y), «pedir → pidiendo» (e → i)."
+    }
+  ],
+  "mission": {
+    "title": "Телефонний дзвінок або WhatsApp-чат перед зустріччю",
+    "prompt": "Напишіть короткий телефонний діалог або WhatsApp-чат (8–10 реплік між двома друзями — А і Б), які домовляються про зустріч сьогодні ввечері у вашому місті або в Барселоні, і прочитайте обидві ролі вголос. Обов’язково включіть: початок дзвінка в іспанському стилі (<code>¿Dígame?</code>, Soy…), мінімум 3 дії просто зараз через <code>estar + gerundio </code>(включно з 1 неправильним герундієм — leyendo, oyendo, durmiendo, pidiendo, vistiendo або yendo — та 1 зворотним дієсловом із правильною тильдою, якщо приєднане), 1 майбутній план на вечір через <code>ir a + infinitivo та точний час і місце зу</code>стрічі через <code>¿Quedamos a las… en…?</code>.",
+    "criteria": [
+      "Дзвінок починається автентично для Іспанії (¿Dígame?, Soy…).",
+      "Вжито мінімум 3 дії в процесі через estar + gerundio, включно з 1 неправильним герундієм і 1 зворотним дієсловом (із тильдою на á/é при приєднанні займенника!).",
+      "Майбутній план на вечір оформлено через ir a + infinitivo (а НЕ через estar + gerundio!).",
+      "Чітко вказано час і місце зустрічі з правильними прийменниками: ¿Quedamos a las… en…?."
+    ]
+  }
+}

@@ -11,7 +11,7 @@ export interface UserLanguageProfileDto {
   readonly targetLanguage: string;
   readonly levelScale: string;
   readonly levelCode: string | null;
-  readonly dailyMinutes: number;
+  readonly dailyGoalPoints: number;
   readonly onboardingStep: OnboardingStepValue;
   readonly completedAtUtc: string | null;
   readonly goals: readonly string[];
@@ -41,7 +41,7 @@ export interface PatchUserProfileDto {
   readonly theme?: UiThemeValue;
   readonly activeTargetLanguage?: string;
   readonly levelCode?: string;
-  readonly dailyMinutes?: number;
+  readonly dailyGoalPoints?: number;
   readonly onboardingStep?: OnboardingStepValue;
   readonly goals?: readonly string[];
   readonly interests?: readonly string[];

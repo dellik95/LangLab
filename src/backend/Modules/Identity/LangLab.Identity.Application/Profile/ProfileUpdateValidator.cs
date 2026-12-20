@@ -32,9 +32,9 @@ internal static class ProfileUpdateValidator
             !TimeZoneInfo.TryFindSystemTimeZoneById(request.Timezone.Trim(), out _)))
             fieldErrors["timezone"] = ["Choose a valid time zone."];
 
-        if (request.DailyMinutes.HasValue && !OnboardingConstants.AllowedDailyMinutes.Contains(request.DailyMinutes.Value))
+        if (request.DailyGoalPoints.HasValue && !OnboardingConstants.AllowedDailyGoalPoints.Contains(request.DailyGoalPoints.Value))
         {
-            fieldErrors["dailyMinutes"] = [$"Daily minutes must be one of: {string.Join(", ", OnboardingConstants.AllowedDailyMinutes)}."];
+            fieldErrors["dailyGoalPoints"] = [$"Daily goal points must be one of: {string.Join(", ", OnboardingConstants.AllowedDailyGoalPoints)}."];
         }
 
         if (request.LevelCode is not null &&

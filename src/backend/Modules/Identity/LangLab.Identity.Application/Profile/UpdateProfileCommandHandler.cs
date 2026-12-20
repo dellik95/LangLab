@@ -77,7 +77,7 @@ public sealed class UpdateProfileCommandHandler(
         langProfile.ApplyUpdate(
             activeLanguageMeta!.LevelScale,
             request.LevelCode?.Trim().ToUpperInvariant(),
-            request.DailyMinutes,
+            request.DailyGoalPoints,
             request.OnboardingStep,
             goalsJson,
             interestsJson,

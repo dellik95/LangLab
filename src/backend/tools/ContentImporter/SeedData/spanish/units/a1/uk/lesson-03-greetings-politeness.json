@@ -1,0 +1,855 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Обирати правильне привітання відповідно до реального часу доби в Іспанії (<code>¡Hola!</code>, <code>¡Buenos días!</code>, <code>¡Buenas tardes!</code>, <code>¡Buenas noches!</code>, <code>¡Buenas!</code>).",
+    "Розрізняти неформальний (<code>tú</code>) і формальний (usted) регістри в готових формулах запитання про самопочуття та природно відповідати на них.",
+    "Природно прощатися та реагувати в побуті Іспанії (<code>¡Hasta luego!</code>, <code>¡Adiós!</code>, Gracias, De nada, Por favor, Perdón, <code>¡Vale!</code>).",
+    "Вживати фрази виживання в розмові (No entiendo, Más despacio, por favor, <code>¿Puedes/Puede repetir?</code>, <code>¿Cómo se dice…?</code>, <code>¿Cómo se escribe?</code>) у поєднанні з диктуванням по літерах."
+  ],
+  "blocks": [
+    {
+      "kind": "culture",
+      "title": "Вітання за реальним розпорядком дня в Іспанії",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Ранкове й денне вітання на терасі іспанського кафе в Мадриді",
+        "altText": "Друзі вітаються за столиком у сонячному іспанському кафе"
+      },
+      "notes": [
+        "В Іспанії вибір вітання за часом доби прив’язаний не до астрономічного полудня о 12:00, а до традиційного іспанського розпорядку прийомів їжі: обід триває приблизно о 14:00, а вечеря — близько 20:30–21:30. Тому о 13:15 у мадридському кафе чи крамниці іспанці й далі кажуть <code>¡Buenos días!</code>. Переходити на <code>¡Buenas tardes!</code> о 12:15 звучить для носіїв Іспанії дещо неприродно, бо день ще не дійшов до обіду.",
+        "Зверніть увагу на незмінну множину в усіх трьох часових вітаннях: <code>¡Buenos días!</code> (закінчення <code>-os</code> і обов’язкова тильда в <code>días</code>, <code>/ˈbwenos ˈdias/</code>), <code>¡Buenas tardes!</code> (закінчення <code>-as</code>, <code>/ˈbwenas ˈtaɾdes/</code>) і <code>¡Buenas noches!</code> (закінчення <code>-as</code>, ch = <code>/tʃ/</code>, <code>/ˈbwenas ˈnotʃes/</code>). А скорочене дружнє <code>¡Buenas!</code> (<code>/ˈbwenas/</code>) — улюблене універсальне вітання в Іспанії, коли ви заходите в бар, магазин або ліфт у будь-який час доби. Усі вирази з дієсловами в цьому уроці ми вчимо як цілісні готові формули — правила артиклів, множини й відмінювання розберемо в наступних модулях.",
+        "Пора року теж трохи рухає вечірню межу: узимку темніє швидше, тому <code>¡Buenas noches!</code> починають казати вже близько 20:00, а влітку сонце заходить після 21:30, тож навіть о 20:45 ви часто почуєте <code>¡Buenas tardes!</code>. Крім того, <code>¡Buenas noches!</code> працює і як вітання пізно ввечері, і як прощання «На добраніч!».",
+        "Типові помилки україномовних: по-перше, українське «Доброго дня!» охоплює і 11:00, і 16:00, тоді як в іспанській потрібно чітко розділяти час до ~14:00 (<code>¡Buenos días!</code>) і після ~14:00 (<code>¡Buenas tardes!</code>). По-друге, ніколи не кажіть в однині <code>¡Bueno día!</code> і не плутайте закінчення <code>¡Buenas días!</code> — правильна форма в Іспанії завжди <code>¡Buenos días!</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Час в Іспанії",
+            "Привітання (ES)",
+            "IPA",
+            "Переклад і нюанс"
+          ],
+          "rows": [
+            [
+              "Будь-коли",
+              "¡Hola!",
+              "/ˈola/",
+              "Привіт! / Вітаю! (німа h; поєднується: ¡Hola, buenos días!)"
+            ],
+            [
+              "~06:00 – ~14:00",
+              "¡Buenos días!",
+              "/ˈbwenos ˈdias/",
+              "Доброго ранку / дня! (в Іспанії аж до обіду ~14:00!)"
+            ],
+            [
+              "~14:00 – ~20:30",
+              "¡Buenas tardes!",
+              "/ˈbwenas ˈtaɾdes/",
+              "Доброго дня! / Добрий вечір! (після обіду до темряви)"
+            ],
+            [
+              "Після ~20:30",
+              "¡Buenas noches!",
+              "/ˈbwenas ˈnotʃes/",
+              "Добрий вечір! / На добраніч! (і вітання, і прощання)"
+            ],
+            [
+              "Будь-коли (дружньо)",
+              "¡Buenas!",
+              "/ˈbwenas/",
+              "Вітаю! / Добридень! (крамниця, кафе, ліфт)"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! ¡Buenos días! ¿Qué tal?",
+          "Привіт! Доброго ранку! Як справи? (до ~14:00)",
+          "",
+          "/ˈola ˈbwenos ˈdias ˈke ˈtal/"
+        ],
+        [
+          "¡Buenas tardes!",
+          "Доброго дня! (після ~14:00 до сутінків)",
+          "",
+          "/ˈbwenas ˈtaɾdes/"
+        ],
+        [
+          "¡Buenas noches! ¡Hasta mañana!",
+          "На добраніч! До завтра! (після ~20:30)",
+          "",
+          "/ˈbwenas ˈnotʃes ˈasta maˈɲana/"
+        ],
+        [
+          "¡Buenas! Café con leche, por favor.",
+          "Вітаю! Каву з молоком, будь ласка.",
+          "",
+          "/ˈbwenas kaˈfe kon ˈletʃe poɾ faˈβoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чому о 13:15 у Мадриді все ще ¡Buenos días!?",
+        "body": "В Іспанії межею між ранком і другою половиною дня є обід (близько 14:00). Заходячи в кафе о 13:15, сміливо вітайтеся <code>¡Buenos días!</code> — це прозвучить по-справжньому природно."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Регістр tú проти usted у готових формулах вітання",
+      "notes": [
+        "Як і в українській («ти» проти «Ви»), в іспанській є два стилі звертання до однієї людини: неформальний (<code>tú</code>) та формальний (usted). На рівні цього уроку ми використовуємо їх у нерозривних готових парах: <code>¿Cómo estás?</code> і <code>¿Y tú?</code> (на «ти») проти <code>¿Cómo está usted?</code> і <code>¿Y usted?</code> (на «Ви»).",
+        "Важлива культурна відмінність: у сучасній Іспанії на <code>tú</code> (tutear) звертаються набагато ширше, ніж в Україні на «ти». Це абсолютна норма з друзями, однокурсниками, колегами, викладачами в мовних школах, молодими й середнього віку офіціантами чи продавцями та новими знайомими вашого віку. Формальне usted в Іспанії бережуть для значно старших незнайомців, банків, державних установ, офіційних ділових зустрічей або коли співрозмовник першим звернувся до вас на usted.",
+        "Якщо не впевнені в дистанції, вас завжди виручить універсальний місток <code>¿Qué tal?</code> («Як справи?») — він природно звучить і з друзями, і в нейтрально-ввічливій розмові. Для порівняння: у частині країн Латинської Америки (наприклад, у Колумбії чи Коста-Риці) usted використовують частіше навіть серед ровесників, а в Іспанії ровесники майже одразу переходять на <code>tú</code>.",
+        "Дві найчастіші помилки початківців: по-перше, змішувати регістри в одній фразі (<code>¿Cómo estás usted?</code> або <code>¿Cómo está tú?</code>). Запам’ятайте просту візуальну підказку: закінчення <code>-s</code> належить до <code>tú</code> (<code>¿Cómo estás?</code> + <code>¿Y tú?</code>), а форма без <code>-s</code> належить до usted (<code>¿Cómo está usted?</code> + <code>¿Y usted?</code>). По-друге, ніколи не забувайте тильди в питальних словах та в <code>estás</code> / <code>está</code> / <code>tú</code>: <code>¿Cómo estás?</code>, <code>¿Qué tal?</code>, <code>¿Y tú?</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Регістр",
+            "Запитання (ES)",
+            "Українською",
+            "Зустрічне питання"
+          ],
+          "rows": [
+            [
+              "Універсально",
+              "¿Qué tal?",
+              "Як справи?",
+              "¿Y tú? (неформ.) / ¿Y usted? (форм.)"
+            ],
+            [
+              "Неформально (tú)",
+              "¿Cómo estás?",
+              "Як ти? / Як твої справи?",
+              "¿Y tú? (А ти?)"
+            ],
+            [
+              "Формально (usted)",
+              "¿Cómo está usted?",
+              "Як Ви? / Як Ваші справи?",
+              "¿Y usted? (А Ви?)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Відповідь (ES)",
+            "IPA",
+            "Український переклад"
+          ],
+          "rows": [
+            [
+              "¡Genial! / ¡Fenomenal!",
+              "/xeˈnjal/ · /fenomeˈnal/",
+              "Чудово! / Супер!"
+            ],
+            [
+              "Muy bien, gracias.",
+              "/ˈmuj ˈbjen ˈɡɾaθjas/",
+              "Дуже добре, дякую."
+            ],
+            [
+              "Bien, gracias.",
+              "/ˈbjen ˈɡɾaθjas/",
+              "Добре, дякую."
+            ],
+            [
+              "Todo bien.",
+              "/ˈtoðo ˈbjen/",
+              "Усе добре."
+            ],
+            [
+              "Regular. / Así, así.",
+              "/reɡuˈlaɾ/ · /aˈsi aˈsi/",
+              "Так собі / Помалу."
+            ],
+            [
+              "Mal.",
+              "/ˈmal/",
+              "Погано."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "— ¡Hola! ¿Cómo estás? — ¡Genial, gracias! ¿Y tú?",
+          "— Привіт! Як ти? — Чудово, дякую! А ти? (неформально, tú)",
+          "",
+          "/ˈola ˈkomo esˈtas/"
+        ],
+        [
+          "— ¡Buenas tardes! ¿Cómo está usted? — Muy bien, gracias. ¿Y usted?",
+          "— Доброго дня! Як Ваші справи? — Дуже добре, дякую. А Ваші? (формально, usted)",
+          "",
+          "/ˈkomo esˈta usˈteð/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не змішуй tú та usted!",
+        "body": "Ніколи не кажіть <code>¿Cómo estás usted?</code>. Тримайте пари нерозривними: із <code>tú</code> завжди йде <code>-s</code> (<code>¿Cómo estás?</code> · <code>¿Y tú?</code> · <code>¿Puedes repetir?</code>), а з usted — форма без <code>-s</code> (<code>¿Cómo está usted?</code> · <code>¿Y usted?</code> · <code>¿Puede repetir?</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Прощання, ввічливість, культове ¡Vale! і фрази виживання",
+      "notes": [
+        "Прощання №1 у щоденній Іспанії — це <code>¡Hasta luego!</code> (<code>/ˈasta ˈlweɣo/</code>, німа h!). Іспанці кажуть його буквально скрізь — навіть коли виходять із маленької крамниці чи кафе і більше ніколи не побачать продавця. Універсальне <code>¡Adiós!</code> завжди пишеться з тильдою на <code>ó</code>, <code>¡Hasta mañana!</code> (до завтра) має літеру <code>ñ</code>, а з друзями часто звучать <code>¡Nos vemos!</code> (побачимось) і <code>¡Chao!</code>.",
+        "Головна пастка для україномовних у словах ввічливості — плутати <code>Por favor</code> і <code>De nada</code> через те, що в українській в обох випадках часто кажуть «будь ласка». Запам’ятайте чіткий поділ: <code>Por favor</code> — це «будь ласка» виключно під час прохання, а на подяку <code>Gracias / Muchas gracias</code> завжди відповідаємо <code>De nada</code> («Нема за що / Будь ласка»). Ще одна візитівка саме Іспанії — коротке слово <code>¡Vale!</code> (<code>/ˈbale/</code>, v звучить як b) у значенні «Добре! / Домовились! / Окей!» (у Латинській Америці частіше кажуть <code>¡Bueno!</code> або <code>¡Listo!</code>).",
+        "Іспанці говорять дуже швидко, тому з першого дня вивчіть фрази виживання, які врятують будь-який діалог: <code>No entiendo</code> (я не розумію), <code>Más despacio, por favor</code> (повільніше, будь ласка), <code>¿Puedes repetir, por favor?</code> (на <code>tú</code>) / <code>¿Puede repetir, por favor?</code> (на usted), «<code>¿Cómo se dice «...» en español?</code>» (як сказати «...» іспанською?), «<code>¿Qué significa «...»?</code>» (що означає «...»?) та <code>¿Cómo se escribe?</code> (як це пишеться? — прямий місток до диктування по літерах з Уроку 01!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прощання (ES)",
+            "IPA",
+            "Українською",
+            "Коли вживати"
+          ],
+          "rows": [
+            [
+              "¡Hasta luego!",
+              "/ˈasta ˈlweɣo/",
+              "До зустрічі! / Бувайте!",
+              "№1 в Іспанії навіть із незнайомцями (німа h!)"
+            ],
+            [
+              "¡Adiós!",
+              "/aˈðjos/",
+              "До побачення! / Бувай!",
+              "Універсальне прощання (тильда на ó!)"
+            ],
+            [
+              "¡Hasta mañana!",
+              "/ˈasta maˈɲana/",
+              "До завтра!",
+              "Якщо побачитесь завтра (ñ = /ɲ/)"
+            ],
+            [
+              "¡Hasta pronto!",
+              "/ˈasta ˈpɾonto/",
+              "До швидкої зустрічі!",
+              "Якщо побачитесь незабаром"
+            ],
+            [
+              "¡Nos vemos! / ¡Chao!",
+              "/nos ˈbemos/ · /ˈtʃao/",
+              "Побачимось! / Па-па!",
+              "Неформально з друзями"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Ввічливість і реакції",
+            "IPA",
+            "Українською",
+            "Примітка"
+          ],
+          "rows": [
+            [
+              "Por favor",
+              "/poɾ faˈβoɾ/",
+              "Будь ласка (прохання)",
+              "На початку або в кінці прохання"
+            ],
+            [
+              "(Muchas) gracias",
+              "/ˈmutʃas ˈɡɾaθjas/",
+              "(Дуже) дякую",
+              "ci = міжзубне /θj/ в Іспанії"
+            ],
+            [
+              "De nada",
+              "/de ˈnaða/",
+              "Нема за що / Будь ласка",
+              "Тільки у відповідь на Gracias!"
+            ],
+            [
+              "Perdón",
+              "/peɾˈðon/",
+              "Перепрошую / Вибачте",
+              "Якщо перебили чи зачепили (тильда!)"
+            ],
+            [
+              "Disculpa / Disculpe",
+              "/disˈkulpa/ · /disˈkulpe/",
+              "Вибач (tú) / Вибачте (usted)",
+              "Щоб чемно привернути увагу"
+            ],
+            [
+              "Lo siento",
+              "/lo ˈsjento/",
+              "Мені шкода / Вибачте",
+              "Щире вибачення або співчуття"
+            ],
+            [
+              "¡Vale!",
+              "/ˈbale/",
+              "Добре! / Окей! / Домовились!",
+              "Культове слово Іспанії (v = /b/)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Фраза виживання (ES)",
+            "IPA",
+            "Український переклад"
+          ],
+          "rows": [
+            [
+              "No entiendo.",
+              "/no enˈtjendo/",
+              "Я не розумію."
+            ],
+            [
+              "Más despacio, por favor.",
+              "/ˈmas desˈpaθjo poɾ faˈβoɾ/",
+              "Повільніше, будь ласка."
+            ],
+            [
+              "¿Puedes / Puede repetir, por favor?",
+              "/ˈpweðes repeˈtiɾ/",
+              "Можеш (tú) / Можете (usted) повторити, будь ласка?"
+            ],
+            [
+              "¿Cómo se dice «...» en español?",
+              "/ˈkomo se ˈdiθe ... en espaˈɲol/",
+              "Як сказати «...» іспанською?"
+            ],
+            [
+              "¿Qué significa «...»?",
+              "/ˈke siɣniˈfika/",
+              "Що означає «...»?"
+            ],
+            [
+              "¿Cómo se escribe?",
+              "/ˈkomo se esˈkɾiβe/",
+              "Як це пишеться?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "— Muchas gracias. — De nada.",
+          "— Дуже дякую. — Нема за що (будь ласка).",
+          "",
+          "/ˈmutʃas ˈɡɾaθjas · de ˈnaða/"
+        ],
+        [
+          "Perdón, no entiendo. Más despacio, por favor.",
+          "Перепрошую, я не розумію. Повільніше, будь ласка.",
+          "",
+          "/peɾˈðon no enˈtjendo ˈmas desˈpaθjo poɾ faˈβoɾ/"
+        ],
+        [
+          "Disculpe, ¿puede repetir, por favor?",
+          "Вибачте, можете повторити, будь ласка? (формально)",
+          "",
+          "/disˈkulpe ˈpweðe repeˈtiɾ poɾ faˈβoɾ/"
+        ],
+        [
+          "¡Vale! ¡Hasta mañana! ¡Adiós!",
+          "Добре! До завтра! До побачення!",
+          "",
+          "/ˈbale ˈasta maˈɲana aˈðjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Por favor ≠ De nada",
+        "body": "Ніколи не відповідайте <code>Por favor</code> на <code>Gracias</code>! Просимо — <code>Por favor</code>, відповідаємо на подяку — виключно <code>De nada</code>. А на згоду в Іспанії сміливо кажіть <code>¡Vale!</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1 (неформально, tú) — Кафе в Мадриді о 13:15",
+      "notes": [
+        "Марта й Тарас — однолітки, які зустрічаються в мадридському кафе о 13:15. Зверніть увагу, чому звучить <code>¡Buenos días!</code> (до обіду о 14:00), як послідовно тримається дружній регістр <code>tú</code> (<code>¿Cómo estás?</code>, <code>¿Y tú?</code>, <code>¿Puedes repetir?</code>, <code>¡Nos vemos!</code>) і як діалог органічно повторює алфавіт і вимову <code>/θ/</code> з Уроків 01–02."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Hola! ¡Buenos días!",
+          "translation": "Привіт! Доброго ранку (дня)!",
+          "note": "О 13:15 в Іспанії все ще <code>¡Buenos días!</code> (до обіду)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Hola, Marta! ¿Qué tal?",
+          "translation": "Привіт, Марто! Як справи?",
+          "note": "Універсальне дружнє запитання."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Genial! ¿Y tú? ¿Cómo estás?",
+          "translation": "Чудово! А ти? Як ти?",
+          "note": "Неформальний регістр <code>tú</code>: <code>¿Y tú?</code> та <code>estás</code> із <code>-s</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Muy bien, gracias. Perdón, ¿cómo se dice «juice» en español?",
+          "translation": "Дуже добре, дякую. Перепрошую, як сказати «juice» іспанською?",
+          "note": "Фраза виживання для вивчення нових слів."
+        },
+        {
+          "speaker": "Marta",
+          "target": "«Zumo».",
+          "translation": "«Zumo».",
+          "note": "Норма Іспанії: z = міжзубне <code>/θ/</code> (<code>/ˈθumo/</code>)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perdón, no entiendo. ¿Puedes repetir, por favor?",
+          "translation": "Вибач, я не розумію. Можеш повторити, будь ласка?",
+          "note": "Puedes (із <code>-s</code>) узгоджується з регістром <code>tú</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Zumo: zeta – u – eme – o.",
+          "translation": "Zumo: зета – у – еме – о.",
+          "note": "Спіральне повторення алфавіту з Уроку 01!"
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Ah, vale! Muchas gracias.",
+          "translation": "А, зрозуміло (окей)! Дуже дякую.",
+          "note": "Культове іспанське <code>¡vale!</code> + подяка."
+        },
+        {
+          "speaker": "Marta",
+          "target": "De nada. ¡Hasta mañana!",
+          "translation": "Нема за що. До завтра!",
+          "note": "Тільки De nada у відповідь на Gracias."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Hasta luego! ¡Nos vemos!",
+          "translation": "До зустрічі! Побачимось!",
+          "note": "Найприродніша пара прощань між друзями в Іспанії."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Спіральне повторення Модуля 01",
+        "body": "У цій короткій розмові працюють одразу всі три уроки модуля: диктування zeta – u – eme – o (L01), міжзубне <code>/θ/</code> у zumo, gracias і тильди (L02) та живі формули вітання й прощання (L03)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2 (формально, usted) — Рецепція мовної школи о 15:30",
+      "notes": [
+        "Тепер порівняйте той самий контекст у формальному регістрі usted: 15:30 (вже після обіду, отже <code>¡Buenas tardes!</code>), Олена спілкується зі старшим адміністратором сеньйором Гомесом. Простежте за чотирма формальними маркерами: <code>¿Cómo está usted?</code>, <code>¿Y usted?</code>, <code>Disculpe</code> та <code>¿Puede repetir?</code> (усі без <code>-s</code>!). Також запам’ятайте ввічливу реакцію <code>Sí, claro</code> («Так, звісно»)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Señor Gómez",
+          "target": "¡Buenas tardes! ¿Cómo está usted?",
+          "translation": "Доброго дня! Як Ваші справи?",
+          "note": "15:30 = <code>¡Buenas tardes!</code>; формальний регістр usted."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Buenas tardes! Muy bien, gracias. ¿Y usted?",
+          "translation": "Доброго дня! Дуже добре, дякую. А Ваші?",
+          "note": "Послідовне звертання на usted."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "Bien, gracias. Correo electrónico, por favor.",
+          "translation": "Добре, дякую. Електронна пошта, будь ласка.",
+          "note": "Лексика реєстрації з Уроку 01."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Disculpe, no entiendo. Más despacio, por favor. ¿Puede repetir?",
+          "translation": "Вибачте, я не розумію. Повільніше, будь ласка. Можете повторити?",
+          "note": "Disculpe + <code>¿Puede repetir?</code> — бездоганний формальний стиль."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "Sí, claro: co-rre-o e-lec-tró-ni-co, por favor.",
+          "translation": "Так, звісно: е-лек-трон-на пош-та, будь ласка.",
+          "note": "Sí, claro (<code>/ˈsi ˈklaɾo/</code>) = «Так, звісно»."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Ah, vale! olena-sol@example.es.",
+          "translation": "А, добре! olena-sol@example.es.",
+          "note": "<code>¡Vale!</code> природно звучить і в нейтрально-ввічливій розмові."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "¿Cómo se escribe?",
+          "translation": "Як це пишеться?",
+          "note": "Ключове запитання для переходу до диктування по літерах."
+        },
+        {
+          "speaker": "Olena",
+          "target": "O – ele – e – ene – a – guion – ese – o – ele – arroba – e – equis – a – eme – pe – ele – e – punto – e – ese.",
+          "translation": "О – еле – е – ене – а – дефіс – есе – о – еле – собачка – е – екіс – а – еме – пе – еле – е – крапка – е – есе.",
+          "note": "Повне диктування з guion (-), arroba (@), punto (.)."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "¡Perfecto! Muchas gracias.",
+          "translation": "Чудово! Дуже дякую.",
+          "note": "Парні знаки ¡ ! та міжзубне <code>/θ/</code> у gracias."
+        },
+        {
+          "speaker": "Olena",
+          "target": "De nada. ¡Hasta luego!",
+          "translation": "Нема за що. До зустрічі!",
+          "note": "Ввічливе прощання з німою h у Hasta."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "¡Adiós! ¡Hasta luego!",
+          "translation": "До побачення! До зустрічі!",
+          "note": "Тильда в <code>¡Adiós!</code> обов’язкова."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Чотири ознаки формального стилю usted у діалозі",
+        "body": "Зверніть увагу на послідовність: <code>¿Cómo está usted?</code>, <code>¿Y usted?</code>, Disculpe та <code>¿Puede repetir?</code>. Якщо співрозмовник звертається до вас на usted, підтримуйте той самий стиль протягом усієї розмови."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¡Buenos días!",
+      "¡Buenas tardes!",
+      "¡Buenas noches!",
+      "¡Buenas!",
+      "¿Qué tal?",
+      "¿Cómo estás?",
+      "¡Hasta luego!",
+      "¡Adiós!",
+      "Por favor",
+      "Muchas gracias",
+      "De nada",
+      "¡Vale!"
+    ],
+    "gaps": [
+      {
+        "prompt": "(З другом-однокурсником) ¡Hola, Carlos! ¿Cómo ___? (estás / está usted)",
+        "solution": "estás",
+        "hint": "Однокурсник — це неформальний регістр <code>tú</code> (форма із <code>-s</code>).",
+        "explanation": "У неформальному звертанні на <code>tú</code> готова формула завжди закінчується на <code>-s</code>: <code>¿Cómo estás?</code>."
+      },
+      {
+        "prompt": "(З літнім паном у банку) ¡Buenos días! ¿Cómo ___? (estás / está usted)",
+        "solution": "está usted",
+        "accepted": [
+          "está"
+        ],
+        "hint": "У банку зі старшим незнайомцем обираємо формальне usted (без <code>-s</code>).",
+        "explanation": "Для формального звертання на «Ви» використовуємо формулу <code>¿Cómo está usted?</code> (без <code>-s</code>)."
+      },
+      {
+        "prompt": "(З однолітком у кафе) — Muy bien, gracias. ¿Y ___? (tú / usted)",
+        "solution": "tú",
+        "hint": "З однолітком у кафе в Іспанії спілкуються на «ти» (не забудь тильду!).",
+        "explanation": "У дружньому спілкуванні в Іспанії ставимо зустрічне питання <code>¿Y tú?</code> (обов’язково з тильдою над <code>ú</code>)."
+      },
+      {
+        "prompt": "(Із директором школи на «Ви») Disculpe, no entiendo. ¿___ repetir, por favor? (Puedes / Puede)",
+        "solution": "Puede",
+        "accepted": [
+          "puede"
+        ],
+        "hint": "Слово Disculpe вже задає формальний регістр usted.",
+        "explanation": "Із формальним Disculpe узгоджується форма без <code>-s</code>: <code>¿Puede repetir, por favor?</code> (Puedes належить до <code>tú</code>)."
+      },
+      {
+        "prompt": "(У магазині у відповідь на подяку) — ¡Muchas gracias! — ___. ¡Hasta luego! (Por favor / De nada)",
+        "solution": "De nada",
+        "accepted": [
+          "de nada"
+        ],
+        "hint": "Не плутай «будь ласка» у проханні з відповіддю на «дякую»!",
+        "explanation": "У відповідь на Gracias завжди кажемо De nada («Нема за що»); Por favor використовується лише для прохань."
+      },
+      {
+        "prompt": "(На рецепції, коли не знаєш, як записати прізвище по літерах) Perdón, ¿cómo se ___? (dice / escribe)",
+        "solution": "escribe",
+        "hint": "Тобі потрібне написання по літерах, а не переклад слова.",
+        "explanation": "<code>¿Cómo se escribe?</code> запитує «Як це пишеться?», тоді як <code>¿Cómo se dice?</code> питає «Як це сказати?»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Доброго ранку! Як справи? (використай універсальне ¿Qué tal?)",
+        "solution": "¡Buenos días! ¿Qué tal?",
+        "accepted": [
+          "¡Buenos días, ¿qué tal?!",
+          "Buenos días, ¿qué tal?"
+        ],
+        "hint": "Не забудь закінчення <code>-os</code> у Buenos, парні знаки ¡ ! / ¿ ? і тильди в <code>días</code> та Qué.",
+        "explanation": "<code>¡Buenos días!</code> <code>¿Qué tal?</code> — природне ранково-денне вітання в Іспанії аж до ~14:00."
+      },
+      {
+        "prompt": "Доброго дня! Як Ваші справи? (після 14:00, формально на usted)",
+        "solution": "¡Buenas tardes! ¿Cómo está usted?",
+        "accepted": [
+          "¡Buenas tardes! ¿Cómo está?"
+        ],
+        "hint": "Після обіду в Іспанії кажемо <code>¡Buenas tardes!</code>, а для usted — форму без <code>-s</code>.",
+        "explanation": "<code>¡Buenas tardes!</code> <code>¿Cómo está usted?</code> поєднує точне денне вітання з послідовним формальним регістром."
+      },
+      {
+        "prompt": "Дуже добре, дякую. А ти?",
+        "solution": "Muy bien, gracias. ¿Y tú?",
+        "hint": "Постав тильду в слові <code>tú</code> та парні знаки ¿ ?.",
+        "explanation": "Muy bien, gracias. <code>¿Y tú?</code> — класична неформальна відповідь і зустрічне запитання."
+      },
+      {
+        "prompt": "Перепрошую, я не розумію. Повільніше, будь ласка.",
+        "solution": "Perdón, no entiendo. Más despacio, por favor.",
+        "accepted": [
+          "Disculpe, no entiendo. Más despacio, por favor.",
+          "Perdón, no entiendo. Más despacio, por favor"
+        ],
+        "hint": "Не забудь тильди в словах Perdón і Más.",
+        "explanation": "Комбінація фраз виживання Perdón, no entiendo. Más despacio, por favor. рятує в будь-якій швидкій розмові."
+      },
+      {
+        "prompt": "Добре (окей)! До зустрічі! (використай культові фрази Іспанії)",
+        "solution": "¡Vale! ¡Hasta luego!",
+        "accepted": [
+          "Vale, ¡hasta luego!",
+          "¡Vale, hasta luego!"
+        ],
+        "hint": "Іспанське «окей» (<code>¡Vale!</code>) + прощання №1 з німою літерою h.",
+        "explanation": "<code>¡Vale!</code> <code>¡Hasta luego!</code> (<code>/ˈbale ˈasta ˈlweɣo/</code>) — найприродніше завершення щоденної розмови в Іспанії."
+      },
+      {
+        "prompt": "Як це пишеться?",
+        "solution": "¿Cómo se escribe?",
+        "hint": "Обов’язкові парні знаки ¿ ? та тильда в питальному слові Cómo.",
+        "explanation": "<code>¿Cómo se escribe?</code> — ключова формула, щоб попросити продиктувати слово по літерах."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Вітання, самопочуття та прощання",
+      "items": [
+        {
+          "term": "¡Buenos días! (/ˈbwenos ˈdias/)",
+          "meaning": "Доброго ранку / дня! (в Іспанії до ~14:00)"
+        },
+        {
+          "term": "¡Buenas tardes! (/ˈbwenas ˈtaɾdes/)",
+          "meaning": "Доброго дня! (приблизно 14:00–20:30)"
+        },
+        {
+          "term": "¡Buenas noches! (/ˈbwenas ˈnotʃes/)",
+          "meaning": "Добрий вечір! / На добраніч! (після ~20:30)"
+        },
+        {
+          "term": "¡Buenas! (/ˈbwenas/)",
+          "meaning": "Вітаю! (дружньо в будь-який час доби)"
+        },
+        {
+          "term": "¿Qué tal? (/ˈke ˈtal/)",
+          "meaning": "Як справи? (універсальна формула)"
+        },
+        {
+          "term": "¿Cómo estás? / ¿Cómo está usted?",
+          "meaning": "Як ти? (tú) / Як Ви? (usted)"
+        },
+        {
+          "term": "(Muy) bien · ¡Genial! · Regular · Mal",
+          "meaning": "(Дуже) добре · Чудово! · Так собі · Погано"
+        },
+        {
+          "term": "¡Hasta luego! (/ˈasta ˈlweɣo/)",
+          "meaning": "До зустрічі! (прощання №1 в Іспанії)"
+        },
+        {
+          "term": "¡Adiós! (/aˈðjos/)",
+          "meaning": "До побачення! / Бувай!"
+        },
+        {
+          "term": "¡Hasta mañana! (/ˈasta maˈɲana/)",
+          "meaning": "До завтра!"
+        },
+        {
+          "term": "¡Nos vemos! (/nos ˈbemos/)",
+          "meaning": "Побачимось! (неформально)"
+        }
+      ]
+    },
+    {
+      "title": "Ввічливість і фрази виживання",
+      "items": [
+        {
+          "term": "Por favor (/poɾ faˈβoɾ/)",
+          "meaning": "Будь ласка (тільки для прохання!)"
+        },
+        {
+          "term": "(Muchas) gracias (/ˈmutʃas ˈɡɾaθjas/)",
+          "meaning": "(Дуже) дякую"
+        },
+        {
+          "term": "De nada (/de ˈnaða/)",
+          "meaning": "Нема за що / Будь ласка (відповідь на Gracias)"
+        },
+        {
+          "term": "Perdón · Disculpa / Disculpe",
+          "meaning": "Перепрошую · Вибач (tú) / Вибачте (usted)"
+        },
+        {
+          "term": "Lo siento (/lo ˈsjento/)",
+          "meaning": "Мені шкода / Щиро вибачаюся"
+        },
+        {
+          "term": "¡Vale! (/ˈbale/)",
+          "meaning": "Добре! / Окей! / Домовились! (Іспанія)"
+        },
+        {
+          "term": "No entiendo. · Más despacio, por favor.",
+          "meaning": "Я не розумію. · Повільніше, будь ласка."
+        },
+        {
+          "term": "¿Puedes / Puede repetir, por favor?",
+          "meaning": "Можеш (tú) / Можете (usted) повторити, будь ласка?"
+        },
+        {
+          "term": "¿Cómo se dice…? · ¿Cómo se escribe?",
+          "meaning": "Як сказати…? · Як це пишеться?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ви заходите в кафе в Мадриді о 13:15 (ще до іспанського обіду). Яке вітання найбільш природне?",
+      "options": [
+        "¡Buenas noches!",
+        "¡Buenos días!",
+        "¡Buenas tardes!",
+        "¡Hasta mañana!"
+      ],
+      "answer": 1,
+      "why": "В Іспанії обідають близько 14:00, тому до ~14:00 нормою залишається ¡Buenos días!. ¡Buenas tardes! починається після обіду."
+    },
+    {
+      "prompt": "Ви приходите на заняття в мовній школі в Іспанії о 16:00. Як привітатися?",
+      "options": [
+        "¡Buenos días!",
+        "¡Buenas noches!",
+        "¡Buenas tardes!",
+        "¡De nada!"
+      ],
+      "answer": 2,
+      "why": "Проміжок приблизно з 14:00 до 20:30 в Іспанії — це завжди ¡Buenas tardes!."
+    },
+    {
+      "prompt": "О 21:30 ви заходите в ресторан у центрі Іспанії. Яке привітання обрати?",
+      "options": [
+        "¡Buenas tardes!",
+        "¡Buenos días!",
+        "¡Buenas noches!",
+        "¡Hasta pronto!"
+      ],
+      "answer": 2,
+      "why": "Після ~20:30–21:00 в Іспанії вживають ¡Buenas noches! — воно працює і як вечірнє вітання, і як «На добраніч!»."
+    },
+    {
+      "prompt": "Ви виходите з невеликої крамниці в Мадриді. Яке прощання є №1 у повсякденній Іспанії?",
+      "options": [
+        "¡Hasta luego!",
+        "¡Buenos días!",
+        "¡Lo siento!",
+        "¡De nada!"
+      ],
+      "answer": 0,
+      "why": "¡Hasta luego! (з німою h: /ˈasta ˈlweɣo/) — найпоширеніше щоденне прощання в Іспанії навіть із незнайомцями."
+    },
+    {
+      "prompt": "Співрозмовник каже вам: «¡Muchas gracias!». Яка правильна відповідь?",
+      "options": [
+        "Por favor.",
+        "De nada.",
+        "Perdón.",
+        "No entiendo."
+      ],
+      "answer": 1,
+      "why": "На подяку завжди відповідають De nada («Нема за що»). Por favor означає «будь ласка» виключно під час прохання!"
+    },
+    {
+      "prompt": "Друг у Мадриді пропонує випити кави. Яким словом найприродніше відповісти «Окей! / Домовились!» в Іспанії?",
+      "options": [
+        "¡Regular!",
+        "¡Lo siento!",
+        "¡Vale!",
+        "¡Mal!"
+      ],
+      "answer": 2,
+      "why": "¡Vale! (/ˈbale/) — культове іспанське слово для «Добре! / Окей! / Домовились!»."
+    },
+    {
+      "prompt": "Яка пара фраз повністю витримана у формальному регістрі usted (без змішування з tú)?",
+      "options": [
+        "¿Cómo está usted? / ¿Puede repetir, por favor?",
+        "¿Cómo estás usted? / ¿Puede repetir, por favor?",
+        "¿Cómo está usted? / ¿Puedes repetir, por favor?",
+        "¿Cómo estás? / ¿Y usted?"
+      ],
+      "answer": 0,
+      "why": "Для usted обидві формули йдуть без -s: ¿Cómo está usted? та ¿Puede repetir, por favor?."
+    },
+    {
+      "prompt": "Яку фразу ви скажете, щоб дізнатися, як слово пишеться по літерах?",
+      "options": [
+        "¿Qué significa?",
+        "¿Cómo se dice?",
+        "Más despacio, por favor.",
+        "¿Cómo se escribe?"
+      ],
+      "answer": 3,
+      "why": "¿Cómo se escribe? запитує про написання по літерах, відкриваючи прямий місток до алфавіту з Уроку 01."
+    }
+  ],
+  "mission": {
+    "title": "Фінальний сценарій Модуля 01: перший візит до мовної школи в Мадриді (15:30)",
+    "prompt": "Об’єднай усі навички Уроків 01–03! О 15:30 на рецепції мовної школи в Мадриді ти спілкуєшся з паном Гомесом (формальний регістр usted). Напиши й прочитай вголос 4 репліки: (1) привітайся відповідно до 15:30, відповідай на <code>¿Cómo está usted?</code> і ввічливо запитай у відповідь на usted; (2) скажи, що не розумієш, і попроси говорити повільніше та повторити на usted; (3) скажи <code>¡Vale!</code> і продиктуй по літерах своє ім’я та пошту imya-cafe@example.es; (4) подякуй і природно попрощайся.",
+    "criteria": [
+      "Для 15:30 обрано точне вітання ¡Buenas tardes! (а не ¡Buenos días!).",
+      "Формальний регістр usted витримано послідовно без змішування з tú: ¿Y usted?, Disculpe або Perdón, ¿Puede repetir, por favor? (без -s).",
+      "Використано іспанське ¡Vale!, правильні іспанські назви літер RAE та символи guion (-), arroba (@), punto (.).",
+      "Збережено всі парні знаки ¿ ? і ¡ !, тильди (¡Adiós!, ¿Y usted?), літеру ñ у mañana, німу h у Hasta та міжзубне /θ/ у gracias і despacio."
+    ]
+  }
+}

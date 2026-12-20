@@ -21,7 +21,8 @@
     @for (item of items(); track item.id ?? item; let idx = $index) {
       @let correct = solved().includes(idx);
       @let invalid = wrong().has(idx);
-      <div class="min-w-0 rounded-2xl border p-4 space-y-3"
+      <div [id]="'handbook-' + (kind() === 'gaps' ? 'gap-' : 'translation-') + idx"
+        class="scroll-mt-28 min-w-0 rounded-2xl border p-4 space-y-3"
         [class.border-[var(--color-success)]]="correct"
         [class.bg-[var(--color-success-soft)]/30]="correct"
         [class.border-[var(--color-danger)]]="invalid"
@@ -45,10 +46,16 @@
               {{ correct ? '✓' : '💡' }}
               <ll-interactive-text [text]="item.solution" [targetLanguage]="targetLanguage()" [lessonId]="lessonId()" />
             </p>
-            @if (item.explanation) { <p>{{ item.explanation }}</p> }
+            @if (item.explanation) { <ll-rich-text [content]="item.explanation" /> }
           } @else {
             @if (invalid) {
-              <p class="font-semibold text-[var(--color-danger)]">{{ item.hint || ('lesson.tryAgainHint' | t) }}</p>
+              <div class="font-semibold text-[var(--color-danger)]">
+                @if (item.hint) {
+                  <ll-rich-text [content]="item.hint" [inline]="true" />
+                } @else {
+                  {{ 'lesson.tryAgainHint' | t }}
+                }
+              </div>
             }
             <button type="button" class="font-bold text-[var(--color-primary)] hover:underline cursor-pointer"
               (click)="reveal(idx)">{{ 'lesson.showSolution' | t }}</button>

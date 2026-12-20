@@ -1,0 +1,864 @@
+{
+  "place": "Santander, España",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 35,
+  "xpReward": 75,
+  "objectives": [
+    "Recognize the three Spanish infinitive verb groups (<code>-ar</code>, <code>-er</code>, <code>-ir</code>) and separate a verb's stem from its ending.",
+    "Conjugate regular <code>-ar</code> verbs accurately across all six persons (including vosotros/vosotras with the mandatory tilde <code>-áis</code>).",
+    "Use 18 high-frequency <code>-ar</code> verbs confidently in affirmative, negative, and interrogative sentences about work, study, and daily habits.",
+    "Express frequency of actions on a scale from siempre (100%) to nunca (0%) in the correct sentence position."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Conjugation System & Present Tense of Regular -AR Verbs",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-daily-routine.webp",
+        "caption": "Everyday habits, work, and study — the world of regular -AR verbs in the Present Tense",
+        "altText": "Illustration of everyday Spanish life featuring regular -AR action verbs"
+      },
+      "notes": [
+        "In Spanish, the dictionary form of a verb (the infinitive, like 'to speak' or 'to work') always ends in <code>-ar</code>, <code>-er</code>, or <code>-ir</code>. These are the three conjugations: 1st conjugation (<code>-ar</code>: hablar, trabajar, estudiar — around 80% of all Spanish verbs!), 2nd conjugation (<code>-er</code>), and 3rd conjugation (<code>-ir</code>), which we will cover in Lesson 14. The Present Indicative (Presente de Indicativo) expresses regular habits (Normalmente trabajo en la oficina), general facts (Hablo ucraniano, <code>inglés</code> y un poco de <code>español</code>), and ongoing situations (Estudio <code>español</code> en Valencia).",
+        "Formation takes just two transparent steps: drop the <code>-ar</code> ending to reveal the stem (hablar → habl-, trabajar → trabaj-, estudiar → estudi-), then attach the personal ending: <code>-o</code>, <code>-as</code>, <code>-a</code>, <code>-amos</code>, <code>-áis</code>, <code>-an</code>. To make a sentence negative, place 'no' directly before the verb (No trabajo en casa). To ask a question, raise your intonation and wrap the sentence in ¿ ? (<code>¿Trabajas en Valencia?</code> / <code>¿Dónde trabajas?</code>).",
+        "Unlike English, Spanish uses six distinct endings and <mark>NEVER</mark> uses an auxiliary 'do/does' in questions or negatives (Do you work? = <code>¿Trabajas?</code> / I don't work = No trabajo). Because the ending already identifies the subject, pronouns like yo, <code>tú</code>, nosotros, and vosotros are usually dropped unless you want emphasis or contrast. Also note two everyday Spain usages: 'tomar' commonly means 'to have' a drink or snack (Tomo un <code>café</code>, <code>¿Tomáis agua?</code>), and <code>agua</code> is feminine (las aguas, el agua <code>fría</code>) yet takes <code>el</code> in the singular (el agua) to avoid clashing two stressed 'a' sounds.",
+        "Avoid three classic beginner traps: never keep <code>-ar</code> before the ending (wrong: hablaro → right: hablo), never translate English <code>am/is/are + -ing</code> or 'do/does' literally (wrong: <code>¿Haces trabajas?</code> / Soy estudiando → right: <code>¿Trabajas?</code> / Estudio), and never confuse <code>tú</code> (<code>-as</code>) with <code>él</code>/ella/usted (<code>-a</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Ending",
+            "HABLAR (to speak)",
+            "TRABAJAR (to work)",
+            "ESTUDIAR (to study)",
+            "Word Stress"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-o",
+              "hablo",
+              "trabajo",
+              "estudio",
+              "on stem (HA-blo)"
+            ],
+            [
+              "tú",
+              "-as",
+              "hablas",
+              "trabajas",
+              "estudias",
+              "on stem (HA-blas)"
+            ],
+            [
+              "él / ella / usted",
+              "-a",
+              "habla",
+              "trabaja",
+              "estudia",
+              "on stem (HA-bla)"
+            ],
+            [
+              "nosotros / nosotras",
+              "-amos",
+              "hablamos",
+              "trabajamos",
+              "estudiamos",
+              "on -a- (ha-BLA-mos)"
+            ],
+            [
+              "vosotros / vosotras",
+              "-áis",
+              "habláis",
+              "trabajáis",
+              "estudiáis",
+              "on -á- with tilde (ha-BLÁIS)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-an",
+              "hablan",
+              "trabajan",
+              "estudian",
+              "on stem (HA-blan)"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Trabajo en una oficina en Valencia.",
+          "I work in an office in Valencia.",
+          "",
+          ""
+        ],
+        [
+          "¿Hablas español o inglés con tus compañeros?",
+          "Do you speak Spanish or English with your colleagues?",
+          "",
+          ""
+        ],
+        [
+          "Mi hermana estudia idiomas en la universidad.",
+          "My sister studies languages at the university.",
+          "",
+          ""
+        ],
+        [
+          "Nosotros cocinamos en casa y descansamos.",
+          "We cook at home and rest.",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotros desayunáis café con leche?",
+          "Do you (all, informal Spain) have coffee with milk for breakfast?",
+          "",
+          ""
+        ],
+        [
+          "El profesor pregunta y los estudiantes contestan.",
+          "The teacher asks and the students answer.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Mandatory Tilde in vosotros (-áis)",
+        "body": "The vosotros/vosotras ending <code>-áis</code> <mark>ALWAYS</mark> carries a written accent over <code>á</code>: <code>habláis</code>, <code>trabajáis</code>, <code>estudiáis</code>, <code>tomáis</code>. It marks stress on the 'a' in the diphthong ai. Omitting the tilde (trabajais) is a spelling error."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Frequency Adverbs: From siempre to nunca",
+      "notes": [
+        "Frequency adverbs and expressions (adverbios de frecuencia) show how often a regular action takes place—from 100% (siempre) down to 0% (nunca). They let you talk naturally about your lifestyle, work, studies, and habits without needing weekday names or exact clock times yet.",
+        "All frequency adverbs are invariable (they never change for gender or number). Expressions like siempre, casi siempre, normalmente, a menudo, and a veces usually sit before the verb or at the beginning or end of the sentence: Normalmente desayuno en casa, Desayuno en casa normalmente, A veces trabajo en un <code>café</code>.",
+        "In this lesson, place the negative adverbs nunca (never) and casi nunca (almost never) BEFORE the verb <mark>WITHOUT</mark> 'no': Nunca tomo <code>café</code> (I never drink coffee), Casi nunca cenamos en casa (We almost never have dinner at home). Placing nunca after the verb (No tomo <code>café</code> nunca) uses Spanish double negation, which we will master in Lesson 14.",
+        "Never combine <code>nunca</code> and 'no' before the verb (wrong: Nunca no trabajo / No nunca trabajo → right: Nunca trabajo). Also memorize the fixed preposition 'a' in 'a veces' (sometimes) and 'a menudo' (often)—never say <code>en veces</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Frequency",
+            "Spanish",
+            "IPA (es-ES)",
+            "English",
+            "Example"
+          ],
+          "rows": [
+            [
+              "100%",
+              "siempre",
+              "/ˈsjem.pɾe/",
+              "always",
+              "Siempre desayuno en casa."
+            ],
+            [
+              "~85%",
+              "casi siempre",
+              "/ˈka.si ˈsjem.pɾe/",
+              "almost always",
+              "Casi siempre estudio en la universidad."
+            ],
+            [
+              "~75%",
+              "normalmente",
+              "/noɾ.mal.ˈmen.te/",
+              "usually / normally",
+              "Normalmente trabajo en la oficina."
+            ],
+            [
+              "~60%",
+              "a menudo",
+              "/a me.ˈnu.ðo/",
+              "often",
+              "Caminamos a menudo en la ciudad."
+            ],
+            [
+              "~40%",
+              "a veces",
+              "/a ˈβe.θes/",
+              "sometimes",
+              "A veces cocino con mi hermana."
+            ],
+            [
+              "~10%",
+              "casi nunca",
+              "/ˈka.si ˈnuŋ.ka/",
+              "almost never",
+              "Casi nunca miramos el móvil en clase."
+            ],
+            [
+              "0%",
+              "nunca",
+              "/ˈnuŋ.ka/",
+              "never",
+              "Nunca trabajo en un café."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Siempre escucho música española en casa.",
+          "I always listen to Spanish music at home.",
+          "",
+          ""
+        ],
+        [
+          "A veces cenamos en casa de mi abuela.",
+          "Sometimes we have dinner at my grandmother's house.",
+          "",
+          ""
+        ],
+        [
+          "Casi nunca cocino, pero limpio la casa siempre.",
+          "I almost never cook, but I always clean the house.",
+          "",
+          ""
+        ],
+        [
+          "Nunca miramos el móvil en clase.",
+          "We never look at our mobile phone in class.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Golden Rule for Pre-Verbal nunca & casi nunca",
+        "body": "Just like English 'I never drink', Spanish <code>Nunca tomo café</code> uses <strong>NO</strong> extra 'no' when nunca or casi nunca comes before the verb. Never write <code>Nunca no tomo café</code> or <code>No nunca tomo café</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "18 Core -AR Verbs & Everyday Nouns",
+      "notes": [
+        "All 18 <code>-ar</code> verbs below are 100% regular—their stem never shifts in the Present Tense. Together they cover everyday communication, work, study, meals, travel, and relaxing.",
+        "Pay attention to noun gender: <code>el idioma</code> ends in <code>-a</code> yet is masculine (un idioma bonito, dos idiomas), just like el problema, el mapa, and el <code>día</code> from Lesson 6. And in Spain, a mobile phone is always <code>el móvil</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb (-ar)",
+            "English",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "hablar",
+              "to speak, to talk",
+              "/a.ˈβlaɾ/",
+              "Hablo español con mis amigos."
+            ],
+            [
+              "trabajar",
+              "to work",
+              "/tɾa.βa.ˈxaɾ/",
+              "¿Dónde trabajas?"
+            ],
+            [
+              "estudiar",
+              "to study",
+              "/es.tu.ˈðjaɾ/",
+              "Estudiamos español en Valencia."
+            ],
+            [
+              "escuchar",
+              "to listen (to)",
+              "/es.ku.ˈtʃaɾ/",
+              "Escucho música tranquila en casa."
+            ],
+            [
+              "mirar",
+              "to look (at), to watch",
+              "/mi.ˈɾaɾ/",
+              "Miramos las fotos de Madrid."
+            ],
+            [
+              "tomar",
+              "to take; to have (a drink/snack)",
+              "/to.ˈmaɾ/",
+              "Siempre tomo un café."
+            ],
+            [
+              "desayunar",
+              "to have breakfast",
+              "/de.sa.ʝu.ˈnaɾ/",
+              "¿Qué desayunas normalmente?"
+            ],
+            [
+              "cenar",
+              "to have dinner",
+              "/θe.ˈnaɾ/",
+              "Casi siempre cenamos en casa."
+            ],
+            [
+              "comprar",
+              "to buy",
+              "/kom.ˈpɾaɾ/",
+              "Compro libros y café."
+            ],
+            [
+              "viajar",
+              "to travel",
+              "/bja.ˈxaɾ/",
+              "Viajáis a menudo a España."
+            ],
+            [
+              "caminar",
+              "to walk",
+              "/ka.mi.ˈnaɾ/",
+              "Camino en la ciudad con mi amigo."
+            ],
+            [
+              "cocinar",
+              "to cook",
+              "/ko.θi.ˈnaɾ/",
+              "Mi madre cocina muy bien."
+            ],
+            [
+              "limpiar",
+              "to clean",
+              "/lim.ˈpjaɾ/",
+              "A veces limpio la casa."
+            ],
+            [
+              "descansar",
+              "to rest, to relax",
+              "/des.kan.ˈsaɾ/",
+              "Descansamos en el sofá."
+            ],
+            [
+              "enseñar",
+              "to teach",
+              "/en.se.ˈɲaɾ/",
+              "Ana enseña inglés en Valencia."
+            ],
+            [
+              "preguntar",
+              "to ask (a question)",
+              "/pɾe.ɣun.ˈtaɾ/",
+              "Siempre pregunto en clase."
+            ],
+            [
+              "contestar",
+              "to answer, to reply",
+              "/kon.tes.ˈtaɾ/",
+              "Los estudiantes contestan bien."
+            ],
+            [
+              "necesitar",
+              "to need",
+              "/ne.θe.si.ˈtaɾ/",
+              "Necesito un café y agua."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Noun with Article",
+            "English",
+            "Gender & Note",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "el idioma",
+              "language",
+              "masculine (-a exception)",
+              "/el i.ˈðjo.ma/"
+            ],
+            [
+              "el café",
+              "coffee; café",
+              "masculine",
+              "/el ka.ˈfe/"
+            ],
+            [
+              "el agua",
+              "water",
+              "feminine, takes 'el' in singular",
+              "/el ˈa.ɣwa/"
+            ],
+            [
+              "la música",
+              "music",
+              "feminine",
+              "/la ˈmu.si.ka/"
+            ],
+            [
+              "la casa",
+              "house, home",
+              "feminine",
+              "/la ˈka.sa/"
+            ],
+            [
+              "la oficina",
+              "office",
+              "feminine",
+              "/la o.fi.ˈθi.na/"
+            ],
+            [
+              "la universidad",
+              "university",
+              "feminine",
+              "/la u.ni.βeɾ.si.ˈðað/"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Gender Check: el idioma & el agua",
+        "body": "Say <code>un idioma bonito, hablo tres idiomas</code> (masculine!). And when asking for or drinking water in general, no article is needed: <code>Necesito agua, por favor</code> or <code>Tomo agua</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Coworking Café in Ruzafa (Valencia)",
+      "notes": [
+        "Olena (a programmer from Ukraine) meets Spanish university students Marta and Javi at a cozy <code>café</code> in Valencia's Ruzafa neighborhood. Notice how naturally regular <code>-ar</code> verbs, the Spain vosotros form (<code>-áis</code>), and frequency adverbs weave together.",
+        "This dialogue also spirals key earlier rules: no article with professions after ser (Soy programadora) and the useful phrase <code>cenar fuera</code> (to eat dinner out)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Hola! ¿Trabajas aquí normalmente?",
+          "translation": "Hi! Do you usually work here?",
+          "note": "<code>tú</code> → trabajas; normalmente at the end of the question"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! A veces. Soy programadora y casi siempre trabajo en casa, pero a menudo necesito un café tranquilo y un buen café con leche.",
+          "translation": "Hi! Sometimes. I'm a programmer and I almost always work at home, but I often need a quiet café and a good coffee with milk.",
+          "note": "Soy programadora (no article); a veces, casi siempre, a menudo"
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Qué bien! Yo soy Javi y ella es Marta. ¿Cómo te llamas?",
+          "translation": "How nice! I'm Javi and she's Marta. What's your name?",
+          "note": "spiral review of ser and llamarse"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Me llamo Olena. Encantada. ¿Vosotros trabajáis aquí también?",
+          "translation": "My name is Olena. Nice to meet you. Do you two work here too?",
+          "note": "vosotros → <code>trabajáis</code> with tilde"
+        },
+        {
+          "speaker": "Marta",
+          "target": "No, nosotros estudiamos en la universidad de Valencia. Yo estudio idiomas y Javi estudia medicina. A veces descansamos y tomamos un café aquí.",
+          "translation": "No, we study at the University of Valencia. I study languages and Javi studies medicine. Sometimes we relax and have a coffee here.",
+          "note": "estudiamos, descansamos, tomamos (<code>-amos</code>)"
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Hablas español muy bien! ¿Estudias español en una academia?",
+          "translation": "You speak Spanish very well! Do you study Spanish at a language school?",
+          "note": "hablas, estudias (<code>-as</code>)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Gracias. Sí, estudio en una academia muy buena. La profesora enseña muy bien, pregunta a menudo y nosotros contestamos en español. Nunca hablamos inglés en clase.",
+          "translation": "Thanks. Yes, I study at a very good academy. The teacher teaches really well, asks questions often, and we answer in Spanish. We never speak English in class.",
+          "note": "Nunca hablamos — no extra 'no' before the verb"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Genial! ¿Y tú cocinas en casa o cenas fuera normalmente?",
+          "translation": "Awesome! And do you usually cook at home or have dinner out?",
+          "note": "cenar fuera — to have dinner out"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Casi siempre cocino en casa. A veces camino en la ciudad, compro libros y escucho música española. ¿Vosotros viajáis a menudo?",
+          "translation": "I almost always cook at home. Sometimes I walk in the city, buy books, and listen to Spanish music. Do you two travel often?",
+          "note": "vosotros → <code>viajáis</code> (<code>-áis</code>)"
+        },
+        {
+          "speaker": "Javi",
+          "target": "Sí, viajamos a veces a Madrid o a Barcelona, pero casi nunca descansamos porque siempre estudiamos y trabajamos.",
+          "translation": "Yes, we sometimes travel to Madrid or Barcelona, but we almost never rest because we always study and work.",
+          "note": "casi nunca descansamos — without 'no'"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Coworking Cafés & Everyday vosotros in Spain",
+        "body": "Across Spanish cities like Valencia and Santander, remote workers and students often study in quiet <code>cafés</code> over a <code>café</code> con leche. When speaking to two friends or classmates in Spain, always use informal vosotros (<code>¿Trabajáis?</code> <code>¿Viajáis?</code>)."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Language-Exchange Profile & Friendly '¿Hablamos?'",
+      "notes": [
+        "In Spanish university towns, language exchanges (intercambios de idiomas) are a popular way to make friends and practice speaking. Carlos's short profile below blends familiar verbs (<code>me llamo</code>, <code>soy</code>, <code>tengo</code>) with a dozen new regular <code>-ar</code> verbs (<code>enseño</code>, trabajo, hablo, desayuno, cocino, camino, escucho, miro, tomo, estudias, hablamos).",
+        "Notice the closing question <code>¿Hablamos?</code> — grammatically it is 1st person plural present tense ('Do we talk?'), yet in living Spanish it works naturally as a warm invitation: 'Shall we talk?'"
+      ],
+      "examples": [
+        [
+          "¡Hola! Me llamo Carlos y soy de Valencia. Tengo veinticinco años y enseño español a estudiantes italianos y ucranianos.",
+          "Hi! My name is Carlos and I am from Valencia. I am 25 years old and I teach Spanish to Italian and Ukrainian students.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente trabajo en una oficina, pero a veces trabajo en casa. Hablo español, inglés y un poco de francés.",
+          "I usually work in an office, but sometimes I work at home. I speak Spanish, English, and a little French.",
+          "",
+          ""
+        ],
+        [
+          "Siempre desayuno en casa y casi siempre cocino con mi hermana. A menudo camino en la ciudad, escucho música y miro fotos de viajes.",
+          "I always have breakfast at home and almost always cook with my sister. I often walk in the city, listen to music, and look at travel photos.",
+          "",
+          ""
+        ],
+        [
+          "Nunca miro el móvil en clase y casi nunca tomo café en casa. ¿Estudias español? ¿Hablamos?",
+          "I never look at my mobile phone in class and I almost never drink coffee at home. Are you studying Spanish? Shall we talk?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Ready for Lesson 14",
+        "body": "Lock in the <code>-ar</code> pattern (stem + <code>-o</code>, <code>-as</code>, <code>-a</code>, <code>-amos</code>, <code>-áis</code>, <code>-an</code>) and the frequency scale. In the very next lesson, you will add <code>-er</code> and <code>-ir</code> verbs plus Spanish double negation!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablar",
+      "trabajar",
+      "estudiar",
+      "escuchar",
+      "desayunar",
+      "cocinar",
+      "viajar",
+      "descansar",
+      "necesitar",
+      "siempre",
+      "a menudo",
+      "a veces"
+    ],
+    "gaps": [
+      {
+        "prompt": "Normalmente (yo, desayunar) ___ en casa.",
+        "solution": "desayuno",
+        "accepted": [
+          "desayuno"
+        ],
+        "hint": "Subject is yo → drop <code>-ar</code> and add <code>-o</code>.",
+        "explanation": "Stem desayun- + <code>-o</code> for yo gives 'desayuno'."
+      },
+      {
+        "prompt": "¿Dónde (vosotros, estudiar) ___ idiomas?",
+        "solution": "estudiáis",
+        "accepted": [
+          "estudiáis"
+        ],
+        "hint": "The vosotros ending for <code>-ar</code> verbs always takes a tilde (<code>-áis</code>).",
+        "explanation": "Stem estudi- + <code>-áis</code> gives <code>estudiáis</code> (keep both 'i's: one in the stem, one in the ending)."
+      },
+      {
+        "prompt": "Marta (trabajar) ___ en una oficina muy moderna.",
+        "solution": "trabaja",
+        "accepted": [
+          "trabaja"
+        ],
+        "hint": "Marta = ella (3rd person singular).",
+        "explanation": "For ella, drop <code>-ar</code> and add <code>-a</code>: trabaj- + <code>-a</code> = 'trabaja'."
+      },
+      {
+        "prompt": "Mis amigos (viajar) ___ a menudo a España.",
+        "solution": "viajan",
+        "accepted": [
+          "viajan"
+        ],
+        "hint": "Mis amigos = ellos (3rd person plural).",
+        "explanation": "For ellos, attach <code>-an</code>: viaj- + <code>-an</code> = 'viajan'."
+      },
+      {
+        "prompt": "(Nosotros, necesitar) ___ un mapa de la ciudad.",
+        "solution": "Necesitamos",
+        "accepted": [
+          "Necesitamos",
+          "necesitamos"
+        ],
+        "hint": "Subject is nosotros → ending <code>-amos</code>.",
+        "explanation": "Stem necesit- + <code>-amos</code> gives 'Necesitamos'."
+      },
+      {
+        "prompt": "¿Tú (limpiar) ___ la casa a veces?",
+        "solution": "limpias",
+        "accepted": [
+          "limpias"
+        ],
+        "hint": "Subject is <code>tú</code> → ending <code>-as</code>.",
+        "explanation": "Stem limpi- + <code>-as</code> gives 'limpias'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I usually work at home, but sometimes I work in a café.",
+        "solution": "Normalmente trabajo en casa, pero a veces trabajo en un café.",
+        "accepted": [
+          "Normalmente trabajo en casa, pero a veces trabajo en un café.",
+          "Trabajo normalmente en casa, pero a veces trabajo en un café.",
+          "Yo normalmente trabajo en casa, pero a veces trabajo en un café."
+        ],
+        "hint": "Use normalmente, a veces, and trabajar in the yo form (dropping yo is most natural).",
+        "explanation": "Subject pronoun yo is normally dropped; normalmente and a veces sit naturally before <code>trabajo</code>."
+      },
+      {
+        "prompt": "Do you (plural informal) often travel to Spain?",
+        "solution": "¿Viajáis a menudo a España?",
+        "accepted": [
+          "¿Viajáis a menudo a España?",
+          "¿Vosotros viajáis a menudo a España?",
+          "¿A menudo viajáis a España?"
+        ],
+        "hint": "Use Spain's informal plural vosotros (<code>viajáis</code> with tilde) and 'a menudo'.",
+        "explanation": "The vosotros form of viajar is <code>viajáis</code> (mandatory tilde!), and destinations take 'a' (a España)."
+      },
+      {
+        "prompt": "My mother always cooks very well.",
+        "solution": "Mi madre siempre cocina muy bien.",
+        "accepted": [
+          "Mi madre siempre cocina muy bien.",
+          "Mi madre cocina siempre muy bien."
+        ],
+        "hint": "Mi madre = ella → cocina; 'always' = siempre.",
+        "explanation": "For ella, cocinar becomes 'cocina', followed by <code>muy bien</code>."
+      },
+      {
+        "prompt": "We never look at our mobile phone in class.",
+        "solution": "Nunca miramos el móvil en clase.",
+        "accepted": [
+          "Nunca miramos el móvil en clase.",
+          "Nosotros nunca miramos el móvil en clase."
+        ],
+        "hint": "Place nunca before mirar (nosotros) WITHOUT 'no'; mobile phone in Spain is <code>el móvil</code>.",
+        "explanation": "When nunca precedes the verb, do not add 'no': <code>Nunca miramos el móvil en clase</code>."
+      },
+      {
+        "prompt": "I need water, please.",
+        "solution": "Necesito agua, por favor.",
+        "accepted": [
+          "Necesito agua, por favor.",
+          "Yo necesito agua, por favor."
+        ],
+        "hint": "Use necesitar (yo) + water without an article.",
+        "explanation": "For yo, necesitar is 'necesito'; uncountable water in general takes no article."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Core Regular -AR Verbs",
+      "items": [
+        {
+          "term": "hablar / trabajar / estudiar",
+          "meaning": "to speak / to work / to study"
+        },
+        {
+          "term": "escuchar / mirar",
+          "meaning": "to listen (to) / to look (at)"
+        },
+        {
+          "term": "tomar un café / agua",
+          "meaning": "to have a coffee / water"
+        },
+        {
+          "term": "desayunar / cenar",
+          "meaning": "to have breakfast / to have dinner"
+        },
+        {
+          "term": "cocinar / limpiar / comprar",
+          "meaning": "to cook / to clean / to buy"
+        },
+        {
+          "term": "viajar / caminar / descansar",
+          "meaning": "to travel / to walk / to rest"
+        },
+        {
+          "term": "enseñar / preguntar / contestar",
+          "meaning": "to teach / to ask / to answer"
+        },
+        {
+          "term": "necesitar",
+          "meaning": "to need"
+        },
+        {
+          "term": "-o, -as, -a, -amos, -áis, -an",
+          "meaning": "regular -ar present tense endings"
+        },
+        {
+          "term": "cenar fuera",
+          "meaning": "to have dinner out"
+        }
+      ]
+    },
+    {
+      "title": "Frequency Scale & Everyday Nouns",
+      "items": [
+        {
+          "term": "siempre / casi siempre",
+          "meaning": "always (100%) / almost always (~85%)"
+        },
+        {
+          "term": "normalmente / a menudo",
+          "meaning": "usually (~75%) / often (~60%)"
+        },
+        {
+          "term": "a veces",
+          "meaning": "sometimes (~40%, always with 'a')"
+        },
+        {
+          "term": "casi nunca / nunca",
+          "meaning": "almost never (~10%) / never (0%, before verb without 'no')"
+        },
+        {
+          "term": "el idioma",
+          "meaning": "language (masculine noun!)"
+        },
+        {
+          "term": "el agua (f.)",
+          "meaning": "water (feminine, takes 'el' in singular)"
+        },
+        {
+          "term": "el café / el móvil",
+          "meaning": "coffee or café / mobile phone (es-ES)"
+        },
+        {
+          "term": "la oficina / la universidad / la casa",
+          "meaning": "office / university / house, home"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct verb form: Mis padres ___ en un hotel tranquilo en Valencia.",
+      "options": [
+        "trabaja",
+        "trabajas",
+        "trabajan",
+        "trabajáis"
+      ],
+      "answer": 2,
+      "why": "Mis padres (my parents) equals ellos, so regular -ar takes -an (trabajan)."
+    },
+    {
+      "prompt": "Choose the correct vosotros form: ¿Vosotros ___ español con vuestra profesora?",
+      "options": [
+        "hablan",
+        "habláis",
+        "hablas",
+        "hablamos"
+      ],
+      "answer": 1,
+      "why": "The vosotros form for regular -ar verbs always ends in -áis with a mandatory tilde (habláis)."
+    },
+    {
+      "prompt": "Fill in the blank: Yo casi siempre ___ en casa porque cocino bien.",
+      "options": [
+        "ceno",
+        "cenas",
+        "cena",
+        "cenamos"
+      ],
+      "answer": 0,
+      "why": "For subject yo, drop -ar from cenar and add -o (ceno)."
+    },
+    {
+      "prompt": "Choose the correct verb form: Mi hermana y yo ___ música española a menudo.",
+      "options": [
+        "escuchan",
+        "escucháis",
+        "escucho",
+        "escuchamos"
+      ],
+      "answer": 3,
+      "why": "'Mi hermana y yo' (my sister and I) equals nosotros/nosotras, taking -amos (escuchamos)."
+    },
+    {
+      "prompt": "Complete the question: ¿Tú ___ un café o agua?",
+      "options": [
+        "tomo",
+        "toma",
+        "tomas",
+        "tomáis"
+      ],
+      "answer": 2,
+      "why": "For subject tú, regular -ar verbs always end in -as (tomas)."
+    },
+    {
+      "prompt": "Choose the correct verb form: El profesor ___ y los estudiantes contestan en español.",
+      "options": [
+        "preguntas",
+        "pregunta",
+        "preguntan",
+        "pregunto"
+      ],
+      "answer": 1,
+      "why": "El profesor is 3rd person singular (él), requiring -a (pregunta)."
+    },
+    {
+      "prompt": "Which sentence with 'nunca' is grammatically correct?",
+      "options": [
+        "Nunca no desayuno café.",
+        "Nunca desayuno café.",
+        "No nunca desayuno café.",
+        "En veces desayuno café."
+      ],
+      "answer": 1,
+      "why": "When nunca comes before the verb, do not add 'no': 'Nunca desayuno café.' is correct."
+    },
+    {
+      "prompt": "What is the grammatical gender of 'el idioma', and how do you say 'sometimes' in Spanish?",
+      "options": [
+        "Masculine; a veces",
+        "Feminine; a veces",
+        "Masculine; en veces",
+        "Feminine; a menudo"
+      ],
+      "answer": 0,
+      "why": "'el idioma' is a masculine noun ending in -a (un idioma bonito), and 'sometimes' is always 'a veces' (with 'a')."
+    }
+  ],
+  "mission": {
+    "title": "Your Language-Exchange Profile in Spain",
+    "prompt": "Write a short language-exchange profile (6–7 sentences) and then read it aloud. Introduce yourself, state the languages you speak (hablar), describe your work, studies, and habits using regular <code>-ar</code> verbs and frequency adverbs, and close with one friendly question using <code>tú</code> or vosotros.",
+    "criteria": [
+      "Includes your name, origin, profession or studies (no article after ser), and languages using hablo.",
+      "Uses at least 4 other regular -ar verbs (e.g., trabajar, estudiar, desayunar, cocinar, escuchar, caminar, viajar, descansar) with accurate -o endings.",
+      "Includes at least 3 different frequency adverbs, with nunca or casi nunca before the verb and no extra 'no'.",
+      "Ends with one friendly question wrapped in ¿ ? using tú (-as) or vosotros (-áis with tilde)."
+    ]
+  }
+}
