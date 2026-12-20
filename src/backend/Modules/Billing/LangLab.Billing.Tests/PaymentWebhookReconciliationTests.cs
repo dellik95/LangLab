@@ -43,10 +43,10 @@ public sealed class PaymentWebhookReconciliationTests
     public void EffectivePlan_UsesTheHighestRemainingTierAcrossAgreements()
     {
         var state = BillingPlanState.ForUser(userId);
-        Assert.Equal("team", state.Advance(Guid.NewGuid(), ["team", "premium"]));
-        Assert.Equal("team", state.Advance(Guid.NewGuid(), ["premium", "team"]));
-        Assert.Equal("pro", state.Advance(Guid.NewGuid(), ["premium"]));
-        Assert.Equal("ultra", state.Advance(Guid.NewGuid(), ["premium", "ultra", "pro"]));
+        Assert.Equal("team", state.Advance(Guid.NewGuid(), ["team", "pro"]));
+        Assert.Equal("team", state.Advance(Guid.NewGuid(), ["pro", "team"]));
+        Assert.Equal("pro", state.Advance(Guid.NewGuid(), ["pro"]));
+        Assert.Equal("ultra", state.Advance(Guid.NewGuid(), ["pro", "ultra", "pro"]));
         Assert.Equal("team", state.Advance(Guid.NewGuid(), ["team", "ultra"]));
         Assert.Equal("free", state.Advance(Guid.NewGuid(), []));
         Assert.Equal(6, state.Revision);
@@ -409,11 +409,11 @@ public sealed class PaymentWebhookReconciliationTests
         foreach (var key in pendingOnly ? new[] { "A" } : ["A", "B"])
         {
             var start = Now.AddDays(key == "A" ? -2 : -1);
-            var sub = Subscription.CreatePending(userId, "premium", BillingCycle.Monthly, StripeFixture.Provider, $"cs_{key}", start);
+            var sub = Subscription.CreatePending(userId, "pro", BillingCycle.Monthly, StripeFixture.Provider, $"cs_{key}", start);
             db.Subscriptions.Add(sub);
             if (pendingOnly) continue;
             sub.Activate($"sub_{key}", start, start.AddMonths(1), start);
-            db.Invoices.Add(Invoice.CreatePaidInvoice(key, userId, sub.Id, "premium", 826, 21, 173, 999,
+            db.Invoices.Add(Invoice.CreatePaidInvoice(key, userId, sub.Id, "pro", 826, 21, 173, 999,
                 "ES", "Test", "test@example.org", null, $"pi_{key}", start));
         }
         await db.SaveChangesAsync();

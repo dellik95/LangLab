@@ -2,7 +2,6 @@ import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { firstValueFrom, of } from 'rxjs';
-import { PlacementEvaluationResultDto } from '../../core/ai/ai.models';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { PlacementApiService, PlacementAttemptDto } from '../../core/learning/placement-api.service';
 import { ProfileApiService, UserProfileDto } from '../../core/profile/profile-api.service';
@@ -135,7 +134,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
       nextPlacementQuestion: () => Promise<void>;
       submitPlacementTest: () => Promise<void>;
       selectedLevel: () => string;
-      placementResult: () => PlacementEvaluationResultDto | null;
+      placementResult: () => PlacementAttemptDto | null;
     };
 
     await cmp.ngOnInit();

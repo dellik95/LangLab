@@ -44,14 +44,13 @@ public static class DependencyInjection
         services.AddSingleton<PromptTemplateRenderer>();
         services.AddSingleton<IAiContentModerator, RuleBasedAiContentModerator>();
         services.AddScoped<IAgentRunner, AgentRunner>();
-        services.AddScoped<TranslateCommandHandler>();
+        services.AddScoped<GuestTranslation>();
         services.AddScoped<ResolveTranslationBatchCommandHandler>();
-        services.AddScoped<GenerateTranslationCommandHandler>();
         services.AddScoped<GetTranslationHistoryQueryHandler>();
         services.AddScoped<DeleteHistoryItemCommandHandler>();
         services.AddScoped<GetAiQuotaQueryHandler>();
         services.AddScoped<TranslationGeneration>();
-        services.AddScoped<IContextualTranslator>(sp => sp.GetRequiredService<TranslateCommandHandler>());
+        services.AddScoped<IContextualTranslator>(sp => sp.GetRequiredService<ResolveTranslationBatchCommandHandler>());
         services.AddScoped<ListConversationsQueryHandler>();
         services.AddScoped<CreateConversationCommandHandler>();
         services.AddScoped<GetConversationQueryHandler>();
@@ -81,8 +80,6 @@ public static class DependencyInjection
         services.AddScoped<CreateSpeakingAttemptCommandHandler>();
         services.AddScoped<GetSpeakingAudioQueryHandler>();
         services.AddScoped<DeleteSpeakingAudioCommandHandler>();
-        services.AddScoped<GetPlacementTestQueryHandler>();
-        services.AddScoped<EvaluatePlacementTestCommandHandler>();
         services.AddScoped<AiSafetyReportHandler>();
         services.AddScoped<IAiExerciseGrader, AiExerciseGrader>();
         services.AddScoped<IAiCourseArchitect, AiCourseArchitectService>();

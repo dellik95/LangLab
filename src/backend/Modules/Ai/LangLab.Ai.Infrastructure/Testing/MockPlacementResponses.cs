@@ -1,12 +1,11 @@
 using System.Text.RegularExpressions;
-using LangLab.Ai.Application.Placement;
-using LangLab.Ai.Contracts;
+using LangLab.Content.Contracts;
 
 namespace LangLab.Ai.Infrastructure.Testing;
 
 internal static class MockPlacementResponses
 {
-    internal static PlacementAgentOutput Build(string userPrompt, bool isUk)
+    internal static PlacementFeedback Build(string userPrompt, bool isUk)
     {
         var baselineMatch = Regex.Match(userPrompt, @"Baseline CEFR level from diagnostic scoring:\s*(A1|A2|B1|B2|C1|C2)", RegexOptions.IgnoreCase);
         var level = baselineMatch.Success ? baselineMatch.Groups[1].Value.ToUpperInvariant() : "A1";
@@ -39,6 +38,6 @@ internal static class MockPlacementResponses
                 "Expanding active vocabulary through SRS and dialogues"
             };
 
-        return new PlacementAgentOutput(level, summary, strengths, focusAreas);
+        return new PlacementFeedback(level, summary, strengths, focusAreas);
     }
 }

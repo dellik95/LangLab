@@ -2,7 +2,6 @@ import { computed, inject, Signal, signal, WritableSignal } from '@angular/core'
 import { isApiError } from '../../core/api/api-error.model';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { firstValueFrom } from 'rxjs';
-import { PlacementEvaluationResultDto } from '../../core/ai/ai.models';
 import { PlacementApiService, PlacementAttemptDto } from '../../core/learning/placement-api.service';
 
 export class OnboardingPlacement {
@@ -39,8 +38,11 @@ export class OnboardingPlacement {
   readonly selectedAdaptiveOption = signal<number | null>(null);
   readonly responseText = signal('');
   readonly placementSelfNote = signal('');
-  readonly placementResult = signal<PlacementEvaluationResultDto | null>(null);
+  readonly placementResult = signal<(PlacementAttemptDto & { recommendedLevel: string }) | null>(null);
 
+  readonly scoredQuestions = computed(() =>
+    this.placementResult()?.breakdown.reduce((sum, band) => sum + band.total, 0) ?? 0,
+  );
   readonly currentPlacementQuestion = computed(() => this.adaptiveAttempt()?.nextQuestion);
   readonly placementTotal = computed(() => this.adaptiveAttempt()?.totalPlannedQuestions ?? 0);
   readonly placementAnsweredCount = computed(() => this.adaptiveAttempt()?.answeredCount ?? 0);
@@ -172,19 +174,7 @@ export class OnboardingPlacement {
 
   private applyCompletedAdaptiveResult(finished: PlacementAttemptDto): void {
     const level = finished.recommendedLevel ?? this.cefrLevels()[0] ?? '';
-    this.placementResult.set({
-      recommendedLevel: level,
-      scorePercent: finished.scorePercent,
-      correctCount: finished.correctCount,
-      totalQuestions: finished.breakdown.reduce((sum, band) => sum + band.total, 0),
-      summary: finished.summary ?? '',
-      strengths: finished.strengths,
-      focusAreas: finished.focusAreas,
-      breakdown: finished.breakdown,
-      model: 'adaptive-cefr',
-      traceId: finished.attemptId,
-      usedAiEvaluation: !!finished.usedAiEvaluation,
-    });
+    this.placementResult.set({ ...finished, recommendedLevel: level });
     this.selectedLevel.set(level);
   }
 }

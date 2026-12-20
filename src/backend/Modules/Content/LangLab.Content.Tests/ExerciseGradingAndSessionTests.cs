@@ -128,11 +128,10 @@ public sealed class ExerciseGradingAndSessionTests
 
         var exRepo = new InMemoryExerciseRepo(exercises);
         var progressRepo = new StubProgressRepo();
-        var progressHandler = new RecordPracticeCompletionCommandHandler(new StudentRewards(progressRepo), progressRepo);
         var startPracticeSessionCommand = new StartPracticeSessionCommandHandler(exRepo);
         var getPracticeSessionQuery = new RefreshPracticeSessionCommandHandler(exRepo);
         var submitPracticeAnswerCommand = new SubmitPracticeAnswerCommandHandler(exRepo, _grader);
-        var completeSessionCommand = new CompleteSessionCommandHandler(exRepo, progressHandler);
+        var completeSessionCommand = new CompleteSessionCommandHandler(exRepo, new StudentRewards(progressRepo), progressRepo);
         var retryErrorsCommand = new RetryErrorsCommandHandler(exRepo);
         var prefs = new StudentLearningPreferences("Europe/Kyiv", "es", 15);
 
@@ -180,6 +179,11 @@ public sealed class ExerciseGradingAndSessionTests
         Assert.Equal(3, completed.CorrectItems);
         Assert.Equal(1, completed.ErrorCount);
         Assert.Equal(XpRulesV1.PracticeCompletedXp, completed.XpAwarded);
+
+        var replay = Assert.IsType<CompleteSessionResponse>((await completeSessionCommand.HandleAsync(userId, session.SessionId, prefs)).Value);
+        Assert.Equal(completed.XpAwarded, replay.XpAwarded);
+        Assert.Equal(completed.TotalXp, replay.TotalXp);
+        Assert.Equal(1, progressRepo.AwardCount);
 
         // Retry errors -> brand-new 1-item session, original session remains Completed with 75%
         var retrySession = Assert.IsType<ExerciseSessionDto>((await retryErrorsCommand.HandleAsync(userId, session.SessionId)).Value);
@@ -232,6 +236,7 @@ public sealed class ExerciseGradingAndSessionTests
 
     private sealed class StubProgressRepo : IStudentProgressRepository
     {
+        public int AwardCount => _xp.Count;
         private readonly List<LearningActivity> _activities = [];
         private readonly List<XpTransaction> _xp = [];
         private readonly List<UserLanguageStats> _stats = [];
@@ -247,7 +252,7 @@ public sealed class ExerciseGradingAndSessionTests
         public Task<IReadOnlyList<LearningActivity>> GetRecentActivitiesAsync(Guid userId, LanguageCode lang, int limit, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LearningActivity>>([]);
         public Task<int> GetStudySecondsOnLocalDateAsync(Guid userId, LanguageCode lang, DateOnly date, CancellationToken ct = default) => Task.FromResult(0);
         public Task<IReadOnlyList<DateOnly>> GetDistinctActivityLocalDatesInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<DateOnly>>([]);
-        public Task<bool> HasXpTransactionAsync(Guid userId, string eventKey, CancellationToken ct = default) => Task.FromResult(_xp.Any(t => t.UserId == userId && t.EventKey == eventKey));
+        public Task<int?> GetAwardedXpAsync(Guid userId, string eventKey, CancellationToken ct = default) => Task.FromResult(_xp.SingleOrDefault(t => t.UserId == userId && t.EventKey == eventKey)?.Delta);
         public Task AddXpTransactionAsync(XpTransaction tx, CancellationToken ct = default) { _xp.Add(tx); return Task.CompletedTask; }
         public Task<IReadOnlyList<XpTransaction>> GetXpTransactionsInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<XpTransaction>>([]);
         public Task<int> GetCompletedLessonsCountForLanguageAsync(Guid userId, LanguageCode lang, CancellationToken ct = default) => Task.FromResult(0);

@@ -49,7 +49,7 @@ public sealed partial class BillingWebhookSqlTests
             Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = JsonContent.Create(paid) }));
         await using var db = database.Open(catalog: catalog);
         await db.Database.MigrateAsync();
-        db.Subscriptions.Add(Subscription.CreatePending(Guid.NewGuid(), "premium", BillingCycle.Monthly, StripeFixture.Provider, session, start));
+        db.Subscriptions.Add(Subscription.CreatePending(Guid.NewGuid(), "pro", BillingCycle.Monthly, StripeFixture.Provider, session, start));
         await db.SaveChangesAsync();
         await using var services = ReconciliationServices(catalog, StripeFixture.Gateway(stripe));
         if (invoiceFirst)
@@ -131,7 +131,7 @@ public sealed partial class BillingWebhookSqlTests
         Assert.Empty(sync.Plans);
         var retryAt = (await db.WebhookEvents.AsNoTracking().SingleAsync()).NextReconciliationAtUtc;
         Assert.True(retryAt > clock.UtcNow);
-        db.Subscriptions.Add(Subscription.CreatePending(Guid.NewGuid(), "premium", BillingCycle.Monthly, StripeFixture.Provider, session, clock.UtcNow));
+        db.Subscriptions.Add(Subscription.CreatePending(Guid.NewGuid(), "pro", BillingCycle.Monthly, StripeFixture.Provider, session, clock.UtcNow));
         await db.SaveChangesAsync();
         var completed = JsonSerializer.Serialize(new
         {
@@ -208,7 +208,7 @@ public sealed partial class BillingWebhookSqlTests
         Assert.True(deferred.NextReconciliationAtUtc > clock.UtcNow);
         Assert.False(deferred.RequiresReview);
         Assert.NotNull(deferred.SignedObjectHash);
-        db.Subscriptions.Add(Subscription.CreatePending(user, "premium", BillingCycle.Monthly, StripeFixture.Provider, session, clock.UtcNow));
+        db.Subscriptions.Add(Subscription.CreatePending(user, "pro", BillingCycle.Monthly, StripeFixture.Provider, session, clock.UtcNow));
         await db.SaveChangesAsync();
 
         await using var restarted = ReconciliationServices(catalog, gateway);
@@ -266,7 +266,7 @@ public sealed partial class BillingWebhookSqlTests
             var body = JsonSerializer.Serialize(new { id, type = CheckoutCompleted, data = new { @object = original } });
             Assert.Equal(BillingWebhookEvent.PendingReconciliation, (await ReceiveSignedAsync(services, body)).Status);
         }
-        db.Subscriptions.Add(Subscription.CreatePending(Guid.NewGuid(), "premium", BillingCycle.Monthly, StripeFixture.Provider, session, clock.UtcNow));
+        db.Subscriptions.Add(Subscription.CreatePending(Guid.NewGuid(), "pro", BillingCycle.Monthly, StripeFixture.Provider, session, clock.UtcNow));
         await db.SaveChangesAsync();
         var worker = services.GetRequiredService<WebhookReconciliationWorker>();
         clock.UtcNow = clock.UtcNow.AddMinutes(1);

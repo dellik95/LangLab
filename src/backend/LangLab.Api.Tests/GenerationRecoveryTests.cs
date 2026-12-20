@@ -164,7 +164,7 @@ public sealed class GenerationRecoveryTests
         var speech = new EfSpeechAudioCacheStore(content, clock);
         var nextSpeech = new EfSpeechAudioCacheStore(nextContent, clock);
         var owner = Guid.NewGuid();
-        var digest = SpeechSynthesisService.ComputeContentHash("voice", "hola");
+        var digest = SpeechSynthesisService.ComputeContentHash("OpenAiCompatible", "es-ES", "voice", "hola");
         var oldTranslation = (await translator.TryStartAsync(owner, digest, default))!.Value;
         var oldSpeech = (await speech.TryStartAsync(digest, default))!.Value;
         Assert.Null(await nextTranslator.TryStartAsync(owner, digest, default));

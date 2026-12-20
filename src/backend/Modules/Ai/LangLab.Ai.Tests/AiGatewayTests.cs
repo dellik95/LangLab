@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
@@ -80,13 +81,12 @@ public sealed class AiGatewayTests
             Provider = "Mock",
             Region = region,
             EnforceEuResidency = enforceEu,
-            DefaultMonthlyTokenLimit = monthlyTokenLimit,
             DefaultMonthlySpendCapUsd = monthlySpendCapUsd,
         };
 
         var provider = new MockLlmProvider();
         var repo = new EfAiRepository(db);
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = monthlyTokenLimit, Ultra = 300_000, Team = 500_000 },
             repo,
             provider,
             new RuleBasedAiContentModerator(),
@@ -106,7 +106,7 @@ public sealed class AiGatewayTests
         var user = Guid.NewGuid();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero));
         var repo = new EfAiRepository(db);
-        var summary = new GetAiQuotaQueryHandler(repo, options, clock, access);
+        var summary = new GetAiQuotaQueryHandler(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 }, repo, options, clock, access);
         Assert.Equal(100_000, (await summary.HandleAsync(user)).RemainingTokens);
         Assert.Empty(await db.AiQuotas.ToArrayAsync());
         var active = await repo.TryReserveBudgetAsync(user, "reserved", "hash", AiAgentKeys.Translator,
@@ -123,7 +123,7 @@ public sealed class AiGatewayTests
         Assert.Equal(100_000, upgraded.ReservedTokens);
         Assert.True(upgraded.UsedTokens > 0);
 
-        access.Plan = "premium";
+        access.Plan = "pro";
         await runner.RunStructuredAsync<TranslationAgentOutput>(BuildRequest(user, "downgrade"), _ => true);
         Assert.Equal(1, provider.CallCount);
         Assert.Equal(0, (await summary.HandleAsync(user)).RemainingTokens);
@@ -285,7 +285,6 @@ public sealed class AiGatewayTests
             Provider = "Mock",
             Region = "swedencentral",
             EnforceEuResidency = true,
-            DefaultMonthlyTokenLimit = 600, // Only enough for ONE 500-token reservation!
             DefaultMonthlySpendCapUsd = 5.00m,
         };
 
@@ -296,7 +295,7 @@ public sealed class AiGatewayTests
         async Task<Outcome<AgentRunResult<TranslationAgentOutput>>> InvokeAsync(string reqId)
         {
             await using var db = new AiDbContext(dbOptions);
-            var runner = new AgentRunner(
+            var runner = new AgentRunner(new PlanTokenLimits { Pro = 600, Ultra = 300_000, Team = 500_000 },
                 new EfAiRepository(db),
                 provider,
                 new RuleBasedAiContentModerator(),

@@ -40,7 +40,7 @@ public sealed class CachedUserSessionProfileReader(
             string.IsNullOrWhiteSpace(row.ActiveTargetLanguage) ? DefaultLocales.Spanish : row.ActiveTargetLanguage.Trim().ToLowerInvariant(),
             string.IsNullOrWhiteSpace(row.Timezone) ? OnboardingConstants.DefaultTimezone : row.Timezone.Trim());
 
-        if (cacheKey is not null) cache.Set(cacheKey, snapshot, RedisIdentityCache.SnapshotLifetime);
+        if (cacheKey is not null) cache.Set(cacheKey, snapshot, generations!.SnapshotLifetime);
         return snapshot;
     }
 

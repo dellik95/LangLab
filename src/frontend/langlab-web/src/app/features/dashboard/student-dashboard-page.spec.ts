@@ -26,7 +26,7 @@ describe('student dashboard sections', () => {
     ] });
     const signIn = (language: string) => TestBed.inject(SessionStore).setSession({
       accessToken: 'test', expiresAtUtc: '', user: {
-        id: 'student', email: 'test@example.com', displayName: 'Student', uiLocale: 'uk', planCode: 'premium',
+        id: 'student', email: 'test@example.com', displayName: 'Student', uiLocale: 'uk', planCode: 'pro',
         activeTargetLanguage: language, roles: ['Student'], onboardingCompleted: true,
       },
     });

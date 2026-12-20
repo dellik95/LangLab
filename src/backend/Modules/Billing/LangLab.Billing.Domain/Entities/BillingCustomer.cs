@@ -18,7 +18,6 @@ public sealed class BillingCustomer : Entity<Guid>
     public DateTimeOffset UpdatedAtUtc { get; private set; }
 
     private const string StripeCustomerPrefix = "cus_";
-    private const int LegacyPlaceholderLength = 20;
 
     private BillingCustomer() { }
 
@@ -31,9 +30,7 @@ public sealed class BillingCustomer : Entity<Guid>
             || ExternalCustomerId.Length == StripeCustomerPrefix.Length)
             return null;
 
-        // Older pending accounts used a truncated user ID that looked like a Stripe customer.
-        var legacyReference = $"{StripeCustomerPrefix}{UserId:N}"[..LegacyPlaceholderLength];
-        return ExternalCustomerId == legacyReference ? null : ExternalCustomerId;
+        return ExternalCustomerId;
     }
 
     public static BillingCustomer Create(

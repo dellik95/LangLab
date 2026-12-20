@@ -1,3 +1,5 @@
+global using LangLab.BuildingBlocks.Infrastructure.Recovery;
+global using static LangLab.BuildingBlocks.Infrastructure.Recovery.RecoveryResult;
 using System.Security.Cryptography;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
@@ -7,9 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace LangLab.Recovery;
 
 public enum RecoveryArea { Learning, Quota, Billing, Deletion }
-public enum RecoveryStatus { Preview, Applied, NoChange, NeedsReview, Stale, PendingDelivery }
 public sealed record RecoveryTarget(RecoveryArea Area, Guid Id, string? Language = null);
-public sealed record RecoveryResult(RecoveryStatus Status, object Evidence, string? Confirmation = null);
 
 /// <summary>One reviewed target per run. A retry always re-reads both the evidence and the projection.</summary>
 public sealed partial class RecoveryRunner(string connectionString, TimeProvider? timeProvider = null)
@@ -51,7 +51,4 @@ public sealed partial class RecoveryRunner(string connectionString, TimeProvider
         if (confirmation is null) return new(RecoveryStatus.Preview, evidence, fingerprint);
         return confirmation == fingerprint ? null : Stale();
     }
-
-    private static RecoveryResult Review(string reason) => new(RecoveryStatus.NeedsReview, reason);
-    private static RecoveryResult Stale() => new(RecoveryStatus.Stale, "Data changed. Refresh the preview.");
 }

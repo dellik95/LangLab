@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
@@ -9,7 +10,7 @@ internal static class BillingProjections
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    internal static BillingPlanDto MapPlan(BillingPlan p, IPlanTokenLimits limits)
+    internal static BillingPlanDto MapPlan(BillingPlan p, PlanTokenLimits limits)
     {
         string[] features;
         try

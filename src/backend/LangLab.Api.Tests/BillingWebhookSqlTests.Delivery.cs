@@ -49,7 +49,7 @@ public sealed partial class BillingWebhookSqlTests
         var user = User.Register(Email.FromTrusted("rollback@example.org"), "test", "Test", "uk", "es");
         identity.Users.Add(user);
         await identity.SaveChangesAsync();
-        var sub = Subscription.CreatePending(user.Id, "premium", BillingCycle.Monthly, StripeFixture.Provider, "cs_roll", clock.UtcNow);
+        var sub = Subscription.CreatePending(user.Id, "pro", BillingCycle.Monthly, StripeFixture.Provider, "cs_roll", clock.UtcNow);
         sub.Activate("sub_roll", clock.UtcNow, clock.UtcNow.AddMonths(1), clock.UtcNow);
         billing.Subscriptions.Add(sub);
         var messageId = Guid.NewGuid();
@@ -114,7 +114,7 @@ public sealed partial class BillingWebhookSqlTests
     public async Task CompetingConsumers_DuplicateCannotChangeTheUserTwice()
     {
         var user = await RegisterAsync();
-        var update = new BillingPlanUpdate(Guid.NewGuid(), user, Guid.NewGuid(), 1, "premium");
+        var update = new BillingPlanUpdate(Guid.NewGuid(), user, Guid.NewGuid(), 1, "pro");
         using var cache = new MemoryCache(new MemoryCacheOptions());
         await using var losingContext = database.OpenIdentity(new BeforeFirstSave(async () =>
         {
@@ -192,6 +192,9 @@ public sealed partial class BillingWebhookSqlTests
             legacy.AwaitPlanSync(sub.Id);
             db.AddRange(sub, legacy, malformed);
             await db.SaveChangesAsync();
+            await BillingDataUpgrade.ApplyAsync(db);
+            await BillingDataUpgrade.ApplyAsync(db);
+            Assert.Single(await db.OutboxMessages.Where(x => x.Id == legacy.Id).ToListAsync());
         }
 
         await using var services = Services();
@@ -311,6 +314,8 @@ public sealed partial class BillingWebhookSqlTests
         .AddScoped<IBillingRepository, EfBillingRepository>()
         .AddScoped<IPaymentStore>(sp => sp.GetRequiredService<IBillingRepository>())
         .AddScoped<IBillingPlanDispatcher, BillingPlanDispatcher>()
+        .AddScoped<ConfirmCancellationCommandHandler>()
+        .AddSingleton<IPaymentGateway, DisabledPaymentGateway>()
         .AddSingleton<BillingPlanWorker>()
         .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
 

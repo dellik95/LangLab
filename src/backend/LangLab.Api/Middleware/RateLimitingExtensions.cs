@@ -20,6 +20,9 @@ public static class RateLimitPolicies
 
 public sealed class RateLimitingOptions
 {
+    public int DemoPermitLimit { get; init; } = RateLimitPolicies.DefaultDemoPermitLimit;
+    public int DemoWindowSeconds { get; init; } = RateLimitPolicies.DefaultDemoWindowSeconds;
+    public int SegmentsPerWindow { get; init; } = RateLimitPolicies.DefaultSegmentsPerWindow;
     public int AuthPermitLimit { get; init; } = RateLimitPolicies.DefaultAuthPermitLimit;
     public int AuthWindowSeconds { get; init; } = RateLimitPolicies.DefaultAuthWindowSeconds;
 }
@@ -30,7 +33,8 @@ public static class RateLimitingExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.Configure<RateLimitingOptions>(configuration.GetSection(RateLimitPolicies.SectionName));
+        services.AddOptionsWithValidateOnStart<RateLimitingOptions, ValidateRateLimitingOptions>()
+            .Bind(configuration.GetSection(RateLimitPolicies.SectionName));
 
         services.AddRateLimiter(limiter =>
         {
@@ -46,7 +50,7 @@ public static class RateLimitingExtensions
                     {
                         PermitLimit = opts.AuthPermitLimit,
                         Window = TimeSpan.FromSeconds(opts.AuthWindowSeconds),
-                        SegmentsPerWindow = RateLimitPolicies.DefaultSegmentsPerWindow,
+                        SegmentsPerWindow = opts.SegmentsPerWindow,
                         QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
                         QueueLimit = 0
                     });
@@ -54,14 +58,15 @@ public static class RateLimitingExtensions
 
             limiter.AddPolicy(RateLimitPolicies.PublicDemo, httpContext =>
             {
+                var opts = httpContext.RequestServices.GetRequiredService<IOptions<RateLimitingOptions>>().Value;
                 var ipKey = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
                 return RateLimitPartition.GetSlidingWindowLimiter(
                     $"demo:{ipKey}",
                     _ => new SlidingWindowRateLimiterOptions
                     {
-                        PermitLimit = RateLimitPolicies.DefaultDemoPermitLimit,
-                        Window = TimeSpan.FromSeconds(RateLimitPolicies.DefaultDemoWindowSeconds),
-                        SegmentsPerWindow = RateLimitPolicies.DefaultSegmentsPerWindow,
+                        PermitLimit = opts.DemoPermitLimit,
+                        Window = TimeSpan.FromSeconds(opts.DemoWindowSeconds),
+                        SegmentsPerWindow = opts.SegmentsPerWindow,
                         QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
                         QueueLimit = 0
                     });

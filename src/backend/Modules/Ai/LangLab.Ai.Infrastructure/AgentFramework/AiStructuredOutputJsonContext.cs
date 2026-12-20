@@ -2,7 +2,6 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using LangLab.Ai.Application.ExerciseGenerator;
-using LangLab.Ai.Application.Placement;
 using LangLab.Ai.Application.Roleplay.Summary;
 using LangLab.Ai.Application.Roleplay.Turns;
 using LangLab.Ai.Application.Speaking;
@@ -24,7 +23,6 @@ namespace LangLab.Ai.Infrastructure.AgentFramework;
 [JsonSerializable(typeof(TranslationAgentOutput))]
 [JsonSerializable(typeof(TutorAgentOutput))]
 [JsonSerializable(typeof(ExerciseGeneratorAgentOutput))]
-[JsonSerializable(typeof(PlacementAgentOutput))]
 [JsonSerializable(typeof(PlacementFeedback))]
 [JsonSerializable(typeof(RoleplayTurnOutput))]
 [JsonSerializable(typeof(RoleplayFinishAgentOutput))]

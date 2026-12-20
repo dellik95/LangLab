@@ -36,8 +36,8 @@ public sealed class OnboardingPlacementTests
             var ai = scope.ServiceProvider.GetRequiredService<AiDbContext>();
             await ai.Database.MigrateAsync();
             await AiAgentSeeder.SeedAsync(ai);
-            attempt = await scope.ServiceProvider.GetRequiredService<StartOrResumePlacementAttemptCommandHandler>()
-                .HandleAsync(user, new("es", "uk"));
+            attempt = Assert.IsType<PlacementAttemptDto>((await scope.ServiceProvider.GetRequiredService<StartOrResumePlacementAttemptCommandHandler>()
+                .HandleAsync(user, new("es", "uk"))).Value);
         }
         while (attempt.NextQuestion is { } q)
         {

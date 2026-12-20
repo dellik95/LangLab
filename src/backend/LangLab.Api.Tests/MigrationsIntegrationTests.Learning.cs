@@ -1,6 +1,7 @@
 using System.Data.Common;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.Exercises;
 using LangLab.Content.Application.Offline;
 using LangLab.Content.Application.Progress;
 using LangLab.Content.Application.Vocabulary.Reviews;
@@ -180,6 +181,42 @@ public sealed partial class MigrationsIntegrationTests
         Assert.Equal(45, (await db.UserLanguageStats.SingleAsync()).TotalStudySeconds);
         Assert.Equal(45, (await db.LearningActivities.SingleAsync()).DurationSec);
         Assert.Equal(XpRulesV1.SrsSessionCompletedXp, (await db.XpTransactions.SingleAsync()).Delta);
+    }
+
+    [Fact]
+    public async Task Practice_completion_rolls_back_rewards_and_reloads_after_a_concurrent_completion()
+    {
+        var options = LearningOptions();
+        await using var db = new ContentDbContext(options);
+        await db.Database.MigrateAsync();
+        var user = Guid.NewGuid();
+        var session = ExerciseSession.Create(user, LanguageCode.FromTrusted("es"), "mixed", DateTimeOffset.UtcNow.AddMinutes(-1));
+        db.ExerciseSessions.Add(session);
+        await db.SaveChangesAsync();
+
+        async Task<CompleteSessionResponse> Complete(ContentDbContext context)
+        {
+            var progress = new StudentProgressRepository(context);
+            var handler = new CompleteSessionCommandHandler(new ExerciseRepository(context), new StudentRewards(progress), progress);
+            var outcome = await handler.HandleAsync(user, session.Id, new StudentLearningPreferences("UTC", "es", 15));
+            return Assert.IsType<CompleteSessionResponse>(outcome.Value);
+        }
+
+        await using var failed = new ContentDbContext(new DbContextOptionsBuilder<ContentDbContext>(options)
+            .AddInterceptors(new ReviewFailure()).Options);
+        await Assert.ThrowsAsync<IOException>(() => Complete(failed));
+        Assert.False(await db.XpTransactions.AnyAsync(x => x.UserId == user));
+        Assert.Equal(ExerciseSessionStatus.InProgress,
+            (await db.ExerciseSessions.AsNoTracking().SingleAsync(s => s.Id == session.Id)).Status);
+
+        await using var other = new ContentDbContext(options);
+        await other.ExerciseSessions.Where(x => x.Id == session.Id).LoadAsync();
+        var results = await Task.WhenAll(Complete(db), Complete(other));
+        Assert.Equal(results[0].CompletedAtUtc, results[1].CompletedAtUtc);
+        Assert.All(results, result => Assert.Equal(XpRulesV1.PracticeCompletedXp, result.XpAwarded));
+        Assert.Equal(XpRulesV1.PracticeCompletedXp, (await db.UserLanguageStats.AsNoTracking().SingleAsync(x => x.UserId == user)).TotalXp);
+        Assert.Single(await db.XpTransactions.Where(x => x.UserId == user).ToListAsync());
+        Assert.Single(await db.LearningActivities.Where(x => x.UserId == user).ToListAsync());
     }
 
     private sealed class ReviewFailure : SaveChangesInterceptor

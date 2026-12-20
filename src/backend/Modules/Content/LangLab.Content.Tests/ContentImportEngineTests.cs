@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Import;
 using System.Text;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
@@ -39,7 +40,7 @@ public sealed class ContentImportEngineTests : IDisposable
             repo,
             new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])),
             TimeProvider.System);
-        var adapter = new SpanishLessonsAdapter();
+        var adapter = new SpanishLessonsReader();
 
         // 1. Dry-run predicts exact counts without persisting
         var dryReport = await engine.RunAsync(adapter, _tempDir, DefaultLocales.Spanish, dryRun: true);
@@ -107,7 +108,7 @@ public sealed class ContentImportEngineTests : IDisposable
             repo,
             new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])),
             TimeProvider.System);
-        var adapter = new SpanishLessonsAdapter();
+        var adapter = new SpanishLessonsReader();
 
         var report = await engine.RunAsync(adapter, seedPath, DefaultLocales.Spanish, dryRun: false, publishImported: true);
 
@@ -191,7 +192,7 @@ public sealed class ContentImportEngineTests : IDisposable
         var engine = new ContentImportEngine(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])), TimeProvider.System);
         foreach (var preview in new[] { true, false })
         {
-            var report = await engine.RunAsync(new SpanishLessonsAdapter(), _tempDir, DefaultLocales.Spanish, preview);
+            var report = await engine.RunAsync(new SpanishLessonsReader(), _tempDir, DefaultLocales.Spanish, preview);
             Assert.Contains(expected, Assert.Single(report.Errors));
             Assert.Empty(repo.Courses);
         }
@@ -214,7 +215,7 @@ public sealed class ContentImportEngineTests : IDisposable
 
         var repo = new InMemoryImportRepository();
         var engine = new ContentImportEngine(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])), TimeProvider.System);
-        var report = await engine.RunAsync(new SpanishLessonsAdapter(), _tempDir, DefaultLocales.Spanish, false);
+        var report = await engine.RunAsync(new SpanishLessonsReader(), _tempDir, DefaultLocales.Spanish, false);
         Assert.Contains(expected, Assert.Single(report.Errors));
         Assert.Empty(repo.Courses);
         Assert.Empty(repo.ImportMaps);
@@ -225,7 +226,7 @@ public sealed class ContentImportEngineTests : IDisposable
     {
         var repo = new InMemoryImportRepository();
         var engine = new ContentImportEngine(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])), TimeProvider.System);
-        var adapter = new SpanishLessonsAdapter();
+        var adapter = new SpanishLessonsReader();
         var root = FindCanonicalSpanishSeedDir();
         Assert.Empty((await engine.RunAsync(adapter, root, DefaultLocales.Spanish, false, true)).Errors);
         var source = (await adapter.ReadAsync(root, DefaultLocales.Spanish)).First();
@@ -257,9 +258,9 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal(PublicationStatus.Archived, module.Status);
     }
 
-    private sealed class FixedPackage(ImportedCourseInput course) : IContentSourceAdapter
+    private sealed class FixedPackage(ImportedCourseInput course) : IContentPackageReader
     {
-        public string AdapterName => "sample";
+        public string SourceName => "sample";
         public Task<IReadOnlyList<ImportedCourseInput>> ReadAsync(string path, string language, CancellationToken ct = default)
             => Task.FromResult<IReadOnlyList<ImportedCourseInput>>([course]);
     }
@@ -336,6 +337,19 @@ public sealed class ContentImportEngineTests : IDisposable
 
     private sealed class InMemoryImportRepository : IContentImportRepository
     {
+        private readonly List<ImportImage> catalog = [];
+
+        public Task<IReadOnlyList<ImportImage>> FindImagesAsync(string language, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<ImportImage>>(catalog);
+
+        public Task<LessonEnrichmentReport> StageAssetsAsync(string language, IReadOnlyList<ImportLesson> lessons,
+            IReadOnlyList<MediaAsset> images, bool preview, CancellationToken ct)
+        {
+            if (!preview) catalog.AddRange(images.Select(m => new ImportImage(m.Id, m.Sha256, m.PublicUrl)));
+            return Task.FromResult(new LessonEnrichmentReport(0, 0, 0, 0));
+        }
+
+
         public List<Course> Courses { get; } = [];
         public List<CourseModule> Modules { get; } = [];
         public List<Lesson> Lessons { get; } = [];

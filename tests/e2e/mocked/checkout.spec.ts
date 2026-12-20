@@ -17,10 +17,10 @@ test('a checkout return waits for access, retries reads and can be reopened with
       case '/api/billing/checkout': checkoutPosts++; break;
       case '/api/me/subscription':
         reads.push(url.searchParams.get('checkoutSessionId') ?? '');
-        return respond({ planCode: 'premium', status: 'Active', planSyncPending: reads.length === 1 });
+        return respond({ planCode: 'pro', status: 'Active', planSyncPending: reads.length === 1 });
       case '/api/me':
         profileReads++;
-        return profileReads === 1 ? respond({}, 503) : respond({ ...user, planCode: 'premium' });
+        return profileReads === 1 ? respond({}, 503) : respond({ ...user, planCode: 'pro' });
     }
     return respond({}, 404);
   });

@@ -1,25 +1,12 @@
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { UserSessionsApi } from '../user-sessions-api';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { API_BASE_URL, buildApiUrl } from '../../../core/api/api-config';
-import { API_ROUTES } from '../../../core/constants/api-routes';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { MfaApiService, MfaEnrollSetupDto, MfaStatusDto } from '../../../core/auth/mfa-api.service';
 import { ExternalLoginsApiService, ExternalLoginDto } from '../../../core/auth/external-logins-api.service';
 import { UiAlert, UiBadge, UiButton, UiField, UiIcon, UiInput, UiStateBox } from '../../../shared/ui';
-
-export interface UserSessionItem {
-  readonly sessionId: string;
-  readonly familyId: string;
-  readonly deviceSummary: string;
-  readonly maskedIp: string | null;
-  readonly createdAtUtc: string;
-  readonly lastActiveAtUtc: string;
-  readonly expiresAtUtc: string;
-  readonly isCurrent: boolean;
-}
 
 @Component({
   selector: 'll-profile-security-tab',
@@ -239,17 +226,18 @@ export interface UserSessionItem {
 export class ProfileSecurityTab implements OnInit {
   private readonly i18n = inject(I18nStore);
   protected readonly formatLocale = this.i18n.intlLocale;
-  private readonly http = inject(HttpClient);
-  private readonly apiBaseUrl = inject(API_BASE_URL);
+  private readonly sessionsApi = inject(UserSessionsApi);
+  private readonly sessionList = this.sessionsApi.listResource();
   private readonly mfaApi = inject(MfaApiService);
   private readonly externalLoginsApi = inject(ExternalLoginsApiService);
 
-  protected readonly loading = signal(true);
-  protected readonly sessions = signal<readonly UserSessionItem[]>([]);
+  protected readonly loading = this.sessionList.isLoading;
+  protected readonly sessions = computed(() => this.sessionList.hasValue() ? this.sessionList.value() : []);
   protected readonly revokingId = signal<string | null>(null);
   protected readonly revokingAll = signal(false);
   protected readonly notice = signal<string | null>(null);
-  protected readonly error = signal<string | null>(null);
+  private readonly actionError = signal<string | null>(null);
+  protected readonly error = computed(() => this.actionError() ?? (this.sessionList.error() ? 'common.errorGeneric' : null));
 
   protected readonly mfaStatus = signal<MfaStatusDto | null>(null);
   protected readonly enrollSetup = signal<MfaEnrollSetupDto | null>(null);
@@ -262,7 +250,6 @@ export class ProfileSecurityTab implements OnInit {
   protected readonly mfaTone = signal<'success' | 'error' | 'info'>('info');
 
   ngOnInit(): void {
-    void this.loadSessions();
     void this.loadSecurityState();
   }
 
@@ -362,37 +349,16 @@ export class ProfileSecurityTab implements OnInit {
     this.mfaMessage.set(httpErr?.detail ?? httpErr?.error?.detail ?? httpErr?.message ?? 'Security operation failed.');
   }
 
-  protected async loadSessions(): Promise<void> {
-    this.loading.set(true);
-    this.error.set(null);
-    try {
-      const list = await firstValueFrom(
-        this.http.get<readonly UserSessionItem[]>(
-          buildApiUrl(this.apiBaseUrl, API_ROUTES.meSessions),
-        ),
-      );
-      this.sessions.set(list);
-    } catch {
-      this.error.set('common.errorGeneric');
-    } finally {
-      this.loading.set(false);
-    }
-  }
-
   protected async onRevokeOne(sessionId: string): Promise<void> {
     this.revokingId.set(sessionId);
     this.notice.set(null);
-    this.error.set(null);
+    this.actionError.set(null);
     try {
-      await firstValueFrom(
-        this.http.delete(
-          buildApiUrl(this.apiBaseUrl, `${API_ROUTES.meSessions}/${encodeURIComponent(sessionId)}`),
-        ),
-      );
-      this.sessions.update((list) => list.filter((s) => s.sessionId !== sessionId));
+      await firstValueFrom(this.sessionsApi.revoke(sessionId));
+      this.sessionList.update(list => list.filter(s => s.sessionId !== sessionId));
       this.notice.set('security.sessionRevoked');
     } catch {
-      this.error.set('common.errorGeneric');
+      this.actionError.set('common.errorGeneric');
     } finally {
       this.revokingId.set(null);
     }
@@ -401,18 +367,13 @@ export class ProfileSecurityTab implements OnInit {
   protected async onRevokeOtherSessions(): Promise<void> {
     this.revokingAll.set(true);
     this.notice.set(null);
-    this.error.set(null);
+    this.actionError.set(null);
     try {
-      await firstValueFrom(
-        this.http.post(
-          buildApiUrl(this.apiBaseUrl, `${API_ROUTES.meSessions}/revoke-all`),
-          { revokeCurrentToo: false },
-        ),
-      );
-      await this.loadSessions();
+      await firstValueFrom(this.sessionsApi.revokeOthers());
+      this.sessionList.reload();
       this.notice.set('security.allOtherRevoked');
     } catch {
-      this.error.set('common.errorGeneric');
+      this.actionError.set('common.errorGeneric');
     } finally {
       this.revokingAll.set(false);
     }

@@ -207,8 +207,9 @@ public sealed class AccountSecurityAndSystemOperationsTests
         var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
         var clock = new FakeClock(now);
         var repo = new InMemorySystemOpsRepo();
-        var listSettingsCommand = new ListSettingsCommandHandler(repo);
-        var updateSettingCommand = new UpdateSettingCommandHandler(repo, clock);
+        var editable = new EditableSettingsOptions { Keys = ["test.secret", "test.value"] };
+        var listSettingsCommand = new ListSettingsCommandHandler(editable, repo);
+        var updateSettingCommand = new UpdateSettingCommandHandler(editable, repo, clock);
         var listSystemJobsCommand = new ListSystemJobsCommandHandler(repo);
         var retryJobCommand = new RetryJobCommandHandler(repo, clock);
         var adminId = Guid.CreateVersion7();

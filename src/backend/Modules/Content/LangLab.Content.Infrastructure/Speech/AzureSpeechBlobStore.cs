@@ -7,11 +7,11 @@ using Azure.Storage.Blobs.Models;
 using Azure.Storage.Sas;
 using LangLab.Content.Application.Speech;
 using LangLab.Content.Contracts;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace LangLab.Content.Infrastructure.Speech;
 
-public sealed class AzureSpeechBlobStore(IConfiguration configuration, IClock? clock = null) : ISpeechBlobStore
+public sealed class AzureSpeechBlobStore(IOptions<SpeechOptions> settings, IClock? clock = null) : ISpeechBlobStore
 {
     private const string ContainerName = "tts";
     private const string BlobResource = "b";
@@ -24,9 +24,9 @@ public sealed class AzureSpeechBlobStore(IConfiguration configuration, IClock? c
     private readonly Lazy<BlobServiceClient> service = new(() =>
     {
         var options = new BlobClientOptions(BlobClientOptions.ServiceVersion.V2023_11_03);
-        if (configuration.GetConnectionString("SpeechBlobs") is { Length: > 0 } connection)
+        if (settings.Value.BlobConnectionString is { Length: > 0 } connection)
             return new BlobServiceClient(connection, options);
-        var account = configuration["Storage:AccountName"] ?? throw new InvalidOperationException("Storage:AccountName is required for TTS.");
+        var account = settings.Value.StorageAccountName ?? throw new InvalidOperationException("Storage:AccountName is required for TTS.");
         return new BlobServiceClient(new Uri($"https://{account}.blob.core.windows.net"), new DefaultAzureCredential(), options);
     }, LazyThreadSafetyMode.PublicationOnly);
     private BlobContainerClient Container => service.Value.GetBlobContainerClient(ContainerName);
@@ -81,7 +81,7 @@ public sealed class AzureSpeechBlobStore(IConfiguration configuration, IClock? c
 
     private Uri RewritePublicBlobUri(Uri sasUri)
     {
-        var publicBase = configuration["Speech:PublicBlobBaseUrl"];
+        var publicBase = settings.Value.PublicBlobBaseUrl;
         if (string.IsNullOrWhiteSpace(publicBase) || !Uri.TryCreate(publicBase.Trim(), UriKind.Absolute, out var baseUri))
         {
             return sasUri;

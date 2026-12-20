@@ -9,6 +9,14 @@ namespace LangLab.Content.Infrastructure.Retention;
 
 public sealed class ContentDataRetentionHandler(ContentDbContext dbContext, ICommunityProfileReader? profiles = null) : IDataRetentionHandler
 {
+    public static async Task<bool?> HasDeletionReceiptAsync(ContentDbContext db, Guid id, CancellationToken ct)
+    {
+        if (!await db.ProcessedMessages.AnyAsync(p => p.MessageId == id && p.HandlerName == DeletionCoverage, ct))
+            return false;
+        return await db.Set<DeletionReceipt>().AnyAsync(r => r.Id == id, ct) ? true : null;
+    }
+
+
     public const string DeletionCoverage = "content.user-deletion.v2";
     public string ModuleName => "Content";
 

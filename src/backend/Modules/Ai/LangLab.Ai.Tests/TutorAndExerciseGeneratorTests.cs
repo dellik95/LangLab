@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using System.Text.Json;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.ExerciseGenerator;
@@ -66,7 +67,6 @@ public sealed class TutorAndExerciseGeneratorTests
             Provider = "Mock",
             Region = "swedencentral",
             EnforceEuResidency = true,
-            DefaultMonthlyTokenLimit = 50_000,
             DefaultMonthlySpendCapUsd = 5.00m
         };
 
@@ -77,7 +77,7 @@ public sealed class TutorAndExerciseGeneratorTests
         var genRepo = new EfExerciseGeneratorRepository(db);
         var launcher = new StubPrivateSessionLauncher();
 
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 50_000, Ultra = 300_000, Team = 500_000 },
             aiRepo,
             customProvider ?? provider,
             new RuleBasedAiContentModerator(),

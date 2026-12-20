@@ -1,20 +1,7 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
-import { API_BASE_URL, buildApiUrl } from '../../../core/api/api-config';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { ExternalLoginsApiService } from '../../../core/auth/external-logins-api.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiAlert } from '../../../shared/ui';
-
-interface OidcProviderAvailabilityDto {
-  readonly provider: string;
-  readonly enabledByFlag: boolean;
-  readonly configured: boolean;
-  readonly ready: boolean;
-}
-
-interface OidcProvidersResponseDto {
-  readonly google: OidcProviderAvailabilityDto;
-}
 
 @Component({
   selector: 'll-google-signin-button',
@@ -51,31 +38,22 @@ interface OidcProvidersResponseDto {
     }
   `,
 })
-export class GoogleSignInButton implements OnInit {
-  private readonly http = inject(HttpClient);
-  private readonly apiBaseUrl = inject(API_BASE_URL);
+export class GoogleSignInButton {
+  private readonly logins = inject(ExternalLoginsApiService);
+  private readonly providers = this.logins.providersResource();
 
   readonly mode = input<'login' | 'register'>('login');
   readonly returnUrl = input<string | null>(null);
 
-  private readonly googleStatus = signal<OidcProviderAvailabilityDto | null>(null);
+  private readonly googleStatus = computed(() =>
+    this.providers.hasValue() ? this.providers.value().google : null,
+  );
   protected readonly notConfiguredNotice = signal(false);
 
   protected readonly visible = computed(() => {
     const s = this.googleStatus();
     return s === null ? true : s.enabledByFlag;
   });
-
-  async ngOnInit(): Promise<void> {
-    try {
-      const res = await firstValueFrom(
-        this.http.get<OidcProvidersResponseDto>(buildApiUrl(this.apiBaseUrl, '/api/auth/oidc/providers')),
-      );
-      this.googleStatus.set(res.google);
-    } catch {
-      // Keep button visible; backend handles graceful redirect if unconfigured
-    }
-  }
 
   protected onClickGoogle(): void {
     const status = this.googleStatus();
@@ -84,11 +62,6 @@ export class GoogleSignInButton implements OnInit {
       return;
     }
 
-    const ret = this.returnUrl();
-    const qs = new URLSearchParams({ flow: 'login' });
-    if (ret && ret.startsWith('/') && !ret.startsWith('//')) {
-      qs.set('returnUrl', ret);
-    }
-    window.location.href = buildApiUrl(this.apiBaseUrl, `/api/auth/oidc/google/authorize?${qs.toString()}`);
+    window.location.href = this.logins.googleLoginUrl(this.returnUrl());
   }
 }

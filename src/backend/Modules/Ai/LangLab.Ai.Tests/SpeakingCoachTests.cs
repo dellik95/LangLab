@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
 using LangLab.Ai.Application.Safety;
@@ -38,7 +39,7 @@ public sealed class SpeakingCoachTests
 
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 11, 30, 0, TimeSpan.Zero));
         var options = new AiGatewayOptions { Provider = "Mock", Region = "swedencentral", EnforceEuResidency = true };
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
             new EfAiRepository(db),
             new MockLlmProvider(),
             new RuleBasedAiContentModerator(),

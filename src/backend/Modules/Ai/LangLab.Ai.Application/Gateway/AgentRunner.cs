@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -17,6 +18,7 @@ using static LangLab.Ai.Application.Gateway.ExecutionJournal;
 namespace LangLab.Ai.Application.Gateway;
 
 public sealed class AgentRunner(
+    PlanTokenLimits limits,
     IAiRepository repository,
     IAiChatProvider provider,
     IAiContentModerator moderator,
@@ -134,7 +136,7 @@ public sealed class AgentRunner(
             periodKey,
             request.EstimatedTokens,
             estimatedCost,
-            await AgentTokenLimit.ResolveAsync(options, entitlements, request.UserId, agent.AgentKey, cancellationToken),
+            await AgentTokenLimit.ResolveAsync(limits, entitlements, request.UserId, agent.AgentKey, cancellationToken),
             options.DefaultMonthlySpendCapUsd,
             traceId,
             nowUtc,

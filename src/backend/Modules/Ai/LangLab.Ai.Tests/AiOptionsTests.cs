@@ -55,7 +55,6 @@ public sealed class AiOptionsTests
     [InlineData("AI:Retry:BaseDelayMs", "49", "AI:Retry:BaseDelayMs")]
     [InlineData("AI:Retry:MaxDelayMs", "200", "AI:Retry:MaxDelayMs")]
     [InlineData("AI:Retry:JitterFactor", "NaN", "AI:Retry:JitterFactor")]
-    [InlineData("AI:TeamMonthlyTokenLimit", "300000", "AI:TeamMonthlyTokenLimit")]
     [InlineData("AI:DefaultMonthlySpendCapUsd", "-1", "AI:DefaultMonthlySpendCapUsd")]
     [InlineData("Knowledge:Provider", "unknown", "Knowledge:Provider")]
     [InlineData("Knowledge:Provider", "CosmosNoSql", "Knowledge:CosmosEndpoint")]

@@ -1,18 +1,17 @@
 using LangLab.BuildingBlocks.Infrastructure.Caching;
 using Microsoft.Extensions.Caching.Hybrid;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
 
 namespace LangLab.Content.Infrastructure.Languages;
 
-public sealed class CatalogCache(IConfiguration configuration, HybridCache cache, ILogger<CatalogCache> logger)
-    : RedisGenerationStore(configuration, logger, configuration["CatalogCache:Prefix"] ?? "langlab:content:v2",
-        TimeSpan.FromSeconds(30))
+public sealed class CatalogCache(IOptions<CatalogCacheOptions> settings, HybridCache cache, ILogger<CatalogCache> logger)
+    : RedisGenerationStore(settings.Value, logger, TimeSpan.FromSeconds(settings.Value.SnapshotSeconds))
 {
-    private static readonly HybridCacheEntryOptions Options = new()
+    private readonly HybridCacheEntryOptions entryOptions = new()
     {
-        Expiration = TimeSpan.FromSeconds(30),
-        LocalCacheExpiration = TimeSpan.FromSeconds(30)
+        Expiration = TimeSpan.FromSeconds(settings.Value.SnapshotSeconds),
+        LocalCacheExpiration = TimeSpan.FromSeconds(settings.Value.SnapshotSeconds)
     };
     private string localGeneration = Guid.NewGuid().ToString("N");
 
@@ -22,7 +21,7 @@ public sealed class CatalogCache(IConfiguration configuration, HybridCache cache
             ? await ReadGenerationAsync(ContentCacheKeys.CatalogTag, ct)
             : Volatile.Read(ref localGeneration);
         if (generation is null) return await load(ct);
-        return await cache.GetOrCreateAsync($"{generation}:{key}", load, Options,
+        return await cache.GetOrCreateAsync($"{generation}:{key}", load, entryOptions,
             tags: [ContentCacheKeys.CatalogTag], cancellationToken: ct);
     }
 

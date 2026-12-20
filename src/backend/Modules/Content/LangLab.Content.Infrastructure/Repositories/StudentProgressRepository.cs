@@ -166,13 +166,14 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
             .Distinct()
             .ToListAsync(cancellationToken);
 
-    public Task<bool> HasXpTransactionAsync(
+    public Task<int?> GetAwardedXpAsync(
         Guid userId,
         string eventKey,
         CancellationToken cancellationToken = default) =>
         dbContext.XpTransactions
             .AsNoTracking()
-            .AnyAsync(t => t.UserId == userId && t.EventKey == eventKey, cancellationToken);
+            .Where(t => t.UserId == userId && t.EventKey == eventKey)
+            .Select(t => (int?)t.Delta).SingleOrDefaultAsync(cancellationToken);
 
     public Task AddXpTransactionAsync(
         XpTransaction transaction,

@@ -6,7 +6,7 @@ import { BillingApiService } from './billing-api.service';
 import { BillingAccess, type CheckoutState } from './billing-access';
 
 describe('Checkout confirmation', () => {
-  const active = { status: 'Active', planCode: 'premium', planSyncPending: false };
+  const active = { status: 'Active', planCode: 'pro', planSyncPending: false };
   function setup() {
     vi.useFakeTimers();
     const getMySubscription = vi.fn().mockReturnValue(of(null));
@@ -37,7 +37,7 @@ describe('Checkout confirmation', () => {
     expect(test.reloadAccess).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(2000);
     expect(test.states.at(-1)).toBe('waiting');
-    test.planCode.mockReturnValue('premium');
+    test.planCode.mockReturnValue('pro');
     await vi.advanceTimersByTimeAsync(2000);
     expect(test.states.at(-1)).toBe('active');
     expect(test.getMySubscription.mock.calls).toEqual(Array(4).fill(['cs_test']));
@@ -50,7 +50,7 @@ describe('Checkout confirmation', () => {
     test.start();
     await vi.advanceTimersByTimeAsync(30000);
     expect(test.states).toEqual(['returned', 'pending']);
-    test.planCode.mockReturnValue('premium');
+    test.planCode.mockReturnValue('pro');
     test.start();
     await vi.advanceTimersByTimeAsync(0);
     expect(test.states.at(-1)).toBe('active');

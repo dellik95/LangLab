@@ -3,6 +3,7 @@
     <RootNamespace>LangLab.Identity.Application</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Billing\LangLab.Billing.Contracts\LangLab.Billing.Contracts.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
     <ProjectReference Include="..\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
     <ProjectReference Include="..\LangLab.Identity.Domain\LangLab.Identity.Domain.csproj" />

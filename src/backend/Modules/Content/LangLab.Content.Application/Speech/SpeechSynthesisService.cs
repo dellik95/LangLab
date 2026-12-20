@@ -122,11 +122,10 @@ public sealed class SpeechSynthesisService(
         var voicesResponse = await GetVoicesAsync(langCode, cancellationToken);
         var voice = ResolveVoice(opts, request.Voice, voicesResponse.Voices);
         var provider = opts.Provider.ToString();
-        var legacyHash = ComputeContentHash(localeTag, voice, cleanedText);
-        var contentHash = ProviderHash(provider, legacyHash);
+        var contentHash = ComputeContentHash(provider, localeTag, voice, cleanedText);
 
         var result = await cache.EnsureAvailableAsync(contentHash,
-            ct => EnsureAudioAsync(opts, localeTag, voice, cleanedText, provider, contentHash, legacyHash, ct),
+            ct => EnsureAudioAsync(opts, localeTag, voice, cleanedText, provider, contentHash, ct),
             cancellationToken);
 
         if (!result)
@@ -137,13 +136,13 @@ public sealed class SpeechSynthesisService(
     }
 
     private async ValueTask<bool> EnsureAudioAsync(SpeechOptions options, string language, string voice,
-        string text, string provider, string hash, string legacyHash, CancellationToken ct)
+        string text, string provider, string hash, CancellationToken ct)
     {
         var delay = GenerationTicket.InitialProbeDelay;
         while (true)
         {
             ct.ThrowIfCancellationRequested();
-            var existing = await persistentStore.FindByHashAsync(hash, legacyHash, provider, ct);
+            var existing = await persistentStore.FindByHashAsync(hash, provider, ct);
             if (existing is { AudioData.Length: 0 } && existing.ContentHash == hash &&
                 await blobs.FindSizeAsync(hash, ct) is not null)
                 return true;
@@ -158,7 +157,7 @@ public sealed class SpeechSynthesisService(
             var published = false;
             try
             {
-                var stored = await persistentStore.FindByHashAsync(hash, legacyHash, provider, ct);
+                var stored = await persistentStore.FindByHashAsync(hash, provider, ct);
                 var size = await blobs.FindSizeAsync(hash, ct);
                 if (size is null)
                 {
@@ -213,21 +212,20 @@ public sealed class SpeechSynthesisService(
 
         var provider = opts.Provider.ToString();
         var hashPairs = cleanedList
-            .Select(text => (Text: text, Legacy: ComputeContentHash(localeTag, voice, text)))
-            .Select(p => (p.Text, p.Legacy, Hash: ProviderHash(provider, p.Legacy)))
+            .Select(text => (Text: text, Hash: ComputeContentHash(provider, localeTag, voice, text)))
             .ToArray();
 
         var existingHashes = await persistentStore.GetExistingHashesAsync(
-            hashPairs.SelectMany(p => new[] { p.Hash, p.Legacy }), provider,
+            hashPairs.Select(p => p.Hash), provider,
             cancellationToken);
 
         var alreadyCached = 0;
         var synthesized = 0;
         var failed = 0;
 
-        foreach (var (text, legacy, hash) in hashPairs)
+        foreach (var (text, hash) in hashPairs)
         {
-            if (existingHashes.Contains(hash) || existingHashes.Contains(legacy))
+            if (existingHashes.Contains(hash))
             {
                 alreadyCached++;
                 continue;
@@ -303,13 +301,9 @@ public sealed class SpeechSynthesisService(
             .Replace("…", " ", StringComparison.Ordinal)
             .Trim();
 
-    private static string ProviderHash(string provider, string legacyHash) =>
-        HashingHelpers.Sha256Hex($"{provider}|{legacyHash}");
-
-    public static string ComputeContentHash(string language, string voice, string cleanedText) =>
-        HashingHelpers.Sha256Hex($"{language.Trim().ToLowerInvariant()}|{voice.Trim().ToLowerInvariant()}|{cleanedText}");
-
-    public static string ComputeContentHash(string voice, string cleanedText) =>
-        ComputeContentHash("es-es", voice, cleanedText);
-
+    public static string ComputeContentHash(string provider, string language, string voice, string cleanedText)
+    {
+        var content = HashingHelpers.Sha256Hex($"{language.Trim().ToLowerInvariant()}|{voice.Trim().ToLowerInvariant()}|{cleanedText}");
+        return HashingHelpers.Sha256Hex($"{provider}|{content}");
+    }
 }

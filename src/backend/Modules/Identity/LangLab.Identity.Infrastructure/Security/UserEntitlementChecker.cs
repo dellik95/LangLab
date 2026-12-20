@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using LangLab.Identity.Domain.Entities;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Contracts.Authorization;
@@ -32,7 +33,7 @@ public sealed class UserEntitlementChecker(
         }
 
         var decision = await ReadCurrentAsync(userId, cancellationToken);
-        if (cacheKey is not null) cache.Set(cacheKey, decision, RedisIdentityCache.SnapshotLifetime);
+        if (cacheKey is not null) cache.Set(cacheKey, decision, generations!.SnapshotLifetime);
         return decision.Snapshot;
     }
 

@@ -346,8 +346,8 @@ public sealed class StudentProgressHandlerTests
                     .Distinct()
                     .ToList());
 
-        public Task<bool> HasXpTransactionAsync(Guid userId, string eventKey, CancellationToken cancellationToken = default) =>
-            Task.FromResult(XpTransactions.Any(t => t.UserId == userId && t.EventKey == eventKey));
+        public Task<int?> GetAwardedXpAsync(Guid userId, string eventKey, CancellationToken cancellationToken = default) =>
+            Task.FromResult(XpTransactions.SingleOrDefault(t => t.UserId == userId && t.EventKey == eventKey)?.Delta);
 
         public Task AddXpTransactionAsync(XpTransaction transaction, CancellationToken cancellationToken = default)
         {

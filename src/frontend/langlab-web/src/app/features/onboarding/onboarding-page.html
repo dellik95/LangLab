@@ -256,7 +256,7 @@
                           ✨ {{ 'onboarding.placementResultBadge' | t : { level: result.recommendedLevel } }}
                         </ll-badge>
                         <ll-badge tone="neutral">
-                          {{ 'onboarding.placementResultScore' | t : { correct: result.correctCount, total: result.totalQuestions, percent: result.scorePercent } }}
+                          {{ 'onboarding.placementResultScore' | t : { correct: result.correctCount, total: placement.scoredQuestions(), percent: result.scorePercent } }}
                         </ll-badge>
                       </div>
                       <ll-button variant="secondary" size="sm" (clicked)="placement.startPlacementTest(true)">

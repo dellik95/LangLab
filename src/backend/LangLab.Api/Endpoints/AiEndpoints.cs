@@ -53,8 +53,6 @@ public static partial class AiEndpoints
     public const string SpeechAttemptAudioRoute = "/api/ai/speech-attempts/{id:guid}/audio";
 
     // Onboarding AI Placement Test
-    public const string PlacementTestRoute = "/api/ai/placement-test";
-    public const string PlacementEvaluateRoute = "/api/ai/placement-test/evaluate";
 
     public static IEndpointRouteBuilder MapAiEndpoints(this IEndpointRouteBuilder app)
     {
@@ -76,7 +74,7 @@ public static partial class AiEndpoints
         static async Task<IResult> HandleTranslateAsync(
             TranslateTextRequest request,
             IUserLearningContextReader contextReader,
-            TranslateCommandHandler handler,
+            IContextualTranslator translator,
             HttpContext httpContext,
             CancellationToken ct)
         {
@@ -93,7 +91,7 @@ public static partial class AiEndpoints
             }
 
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.HandleAsync(userId, effectiveRequest, traceId, ct);
+            var outcome = await translator.TranslateAsync(userId, effectiveRequest, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         }
 

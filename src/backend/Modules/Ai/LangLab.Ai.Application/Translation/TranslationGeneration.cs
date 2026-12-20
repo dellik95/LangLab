@@ -13,6 +13,14 @@ public sealed class TranslationGeneration(
     ITranslationStore store,
     IClock clock)
 {
+    public async Task<Outcome<TranslationEntry>> GenerateAsync(Guid userId, TranslateTextRequest normalized,
+        string correlationId, string? selectedProvider, CancellationToken cancellationToken)
+    {
+        await foreach (var (_, outcome) in GenerateMissingAsync(userId, userId, [normalized], correlationId, selectedProvider, cancellationToken))
+            return outcome;
+        throw new InvalidOperationException("Missing translation outcome");
+    }
+
     private const int ProviderBatchSize = 10;
 
     internal const string LanguagePattern = "^[a-z]{2,3}(-[a-z0-9]{2,8})?$";

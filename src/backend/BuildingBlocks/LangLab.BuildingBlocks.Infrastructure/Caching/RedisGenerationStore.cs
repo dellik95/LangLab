@@ -1,5 +1,4 @@
 using System.Diagnostics.Metrics;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using StackExchange.Redis;
 
@@ -8,10 +7,6 @@ namespace LangLab.BuildingBlocks.Infrastructure.Caching;
 /// <summary>Redis holds opaque generations only. Each replica keeps its own short-lived snapshots.</summary>
 public abstract class RedisGenerationStore : IAsyncDisposable
 {
-    private const string ConnectionName = "Redis";
-    private const int ConnectRetryCount = 1;
-    private const int ConnectTimeoutMilliseconds = 1_500;
-    private const int CommandTimeoutMilliseconds = 750;
     private static readonly Meter Meter = new("LangLab.Cache");
     private static readonly Counter<long> Failures = Meter.CreateCounter<long>("cache.redis.failures");
     private readonly Task<ConnectionMultiplexer>? connection;
@@ -19,20 +14,20 @@ public abstract class RedisGenerationStore : IAsyncDisposable
     private readonly TimeSpan lifetime;
     private readonly string prefix;
 
-    protected RedisGenerationStore(IConfiguration configuration, ILogger logger, string prefix, TimeSpan lifetime)
+    protected RedisGenerationStore(RedisGenerationOptions settings, ILogger logger, TimeSpan lifetime)
     {
         this.logger = logger;
-        this.prefix = prefix;
+        prefix = settings.Prefix;
         this.lifetime = lifetime;
-        var value = configuration.GetConnectionString(ConnectionName);
+        var value = settings.ConnectionString;
         if (string.IsNullOrWhiteSpace(value)) return;
 
         var options = ConfigurationOptions.Parse(value);
         options.AbortOnConnectFail = false;
         options.BacklogPolicy = BacklogPolicy.FailFast;
-        options.ConnectRetry = ConnectRetryCount;
-        options.ConnectTimeout = ConnectTimeoutMilliseconds;
-        options.AsyncTimeout = CommandTimeoutMilliseconds;
+        options.ConnectRetry = settings.ConnectRetries;
+        options.ConnectTimeout = settings.ConnectTimeoutMilliseconds;
+        options.AsyncTimeout = settings.CommandTimeoutMilliseconds;
         connection = ConnectionMultiplexer.ConnectAsync(options);
     }
 
