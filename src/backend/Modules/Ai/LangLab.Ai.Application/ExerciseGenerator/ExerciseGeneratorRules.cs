@@ -19,6 +19,7 @@ internal static class ExerciseGeneratorRules
         }
 
         var enforceSingleType = !string.Equals(requestedType, "Mixed", StringComparison.OrdinalIgnoreCase);
+        var choices = new List<(string Prompt, HashSet<string> Options)>();
 
         foreach (var item in output.Exercises)
         {
@@ -32,6 +33,17 @@ internal static class ExerciseGeneratorRules
             if (!TryNormalizeExercise(Guid.Empty, 1, "topic", item, "ai:check", out _))
             {
                 return false;
+            }
+
+            if (canonicalType == "MultipleChoice")
+            {
+                var prompt = item.Prompt.Trim();
+                var options = item.Options!.Select(o => o.Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                if (choices.Any(previous => string.Equals(previous.Prompt, prompt, StringComparison.OrdinalIgnoreCase)
+                    && previous.Options.SetEquals(options)))
+                    return false;
+
+                choices.Add((prompt, options));
             }
         }
 
@@ -63,12 +75,10 @@ internal static class ExerciseGeneratorRules
         {
             case "MultipleChoice":
                 {
-                    var options = item.Options?
-                        .Select(o => o?.Trim() ?? string.Empty)
-                        .Where(o => o.Length > 0)
-                        .Distinct(StringComparer.OrdinalIgnoreCase)
-                        .ToArray() ?? [];
-                    if (options.Length < 3 || options.Length > 5 ||
+                    // Removing an option can silently move a valid answer index to the wrong choice.
+                    var options = item.Options?.Select(o => o?.Trim() ?? string.Empty).ToArray() ?? [];
+                    if (options.Length is < 3 or > 5 || options.Any(string.IsNullOrEmpty) ||
+                        options.Distinct(StringComparer.OrdinalIgnoreCase).Count() != options.Length ||
                         item.CorrectIndex is null ||
                         item.CorrectIndex < 0 ||
                         item.CorrectIndex >= options.Length)

@@ -53,6 +53,10 @@ public sealed class GenerationRecoveryTests
             return job;
         }
         var paid = Seed("paid", output, old);
+        var ambiguous = Seed("ambiguous", """
+            {"exercises":[{"exerciseType":"MultipleChoice","difficulty":"Easy","prompt":"hola",
+              "explanation":"hi","options":["bye"," BYE ","hi","no"],"correctIndex":2}]}
+            """, old);
         var broken = Seed("broken", "{", old);
         var expired = Seed("expired", null, old);
         var live = Seed("live", null, clock.UtcNow);
@@ -67,6 +71,8 @@ public sealed class GenerationRecoveryTests
         var jobs = await db.GenerationJobs.Include(x => x.Exercises).ToDictionaryAsync(x => x.Id);
         Assert.Equal(GenerationJobStatus.Completed, jobs[paid.Id].Status);
         Assert.Equal("hola", Assert.Single(jobs[paid.Id].Exercises).Prompt);
+        Assert.Equal(GenerationJobStatus.ValidationFailed, jobs[ambiguous.Id].Status);
+        Assert.Empty(jobs[ambiguous.Id].Exercises);
         Assert.Equal(GenerationJobStatus.ValidationFailed, jobs[broken.Id].Status);
         Assert.Equal(GenerationJobStatus.Failed, jobs[expired.Id].Status);
         Assert.Equal(GenerationJobStatus.Pending, jobs[live.Id].Status);
